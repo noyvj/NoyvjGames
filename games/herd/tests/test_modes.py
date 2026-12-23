@@ -629,3 +629,17 @@ def test_the_reduced_motion_switch_covers_the_crate_animation():
     css = game_css()
     assert ".crate-pop { animation: none; }" in css
     assert 'html[data-reduced-motion="true"] .crate-pop' in css and "prefers-reduced-motion" in css
+
+
+def test_the_income_inspector_names_each_active_modifier(game_env):
+    m = game_env.module
+    fix_day(game_env)
+    farm = game_env.farm
+    farm.herd_size, farm.round_number = 10, 8
+    farm.commodities_enabled = farm.disasters_enabled = True
+    m.runstate.daily_boon = [m.day_key(DAY), "fair_prices"]
+    m.runstate.explain_kind = "income"
+    m.render()
+    text = game_env.elements["explain-output"].innerHTML
+    for label in ("Daily perk", "Commodity prices", "Disaster"):
+        assert label in text

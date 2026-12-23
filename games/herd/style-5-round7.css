@@ -219,6 +219,8 @@ html[data-reduced-motion="true"] .mobile-strip-label, html[data-reduced-motion="
 .modes-list { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.5rem; }
 .modes-list li { padding: 0.4rem 0.5rem; border: 1px solid rgba(127, 127, 127, 0.35); border-radius: 8px; font-size: 0.85rem; }
 .modes-panel textarea { width: 100%; box-sizing: border-box; font-family: monospace; }
+.map-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; margin: 0.4rem 0; }
+.map-plot { min-height: 44px; font-size: 1.3rem; padding: 0; border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 6px; background: rgba(127, 127, 127, 0.1); cursor: pointer; }
 .crate-shelf { font-size: 1.6rem; margin: 0.2rem 0; }
 .crate-shelf-item { display: inline-block; margin-right: 0.4rem; }
 .crate-pop { animation: crate-pop 0.9s ease-out 1; }

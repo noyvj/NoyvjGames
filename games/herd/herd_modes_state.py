@@ -11,6 +11,7 @@ from herd_modifiers import COMMODITIES, CONTRACT_ROUNDS, DAILY_BOONS
 from herd_crate import clean_shelf
 from herd_ladder import clean_medals
 from herd_snapshot import clean_challenge_beat
+from herd_paddocks import clean_plots
 
 _DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -38,6 +39,8 @@ def modes_save_fields():
         state["commodities_enabled"] = True
     if farm.contracts:
         state["contracts"] = {kind: list(value) for kind, value in farm.contracts.items()}
+    if farm.map_plots:
+        state["map_plots"] = dict(farm.map_plots)
     if farm.challenge_beat is not None:
         state["challenge_beat"] = list(farm.challenge_beat)
     return state
@@ -81,4 +84,5 @@ def modes_load(data):
     farm.disaster_blunts = max(0, _safe_int(data.get("disaster_blunts"), 0))
     farm.commodities_enabled = data.get("commodities_enabled") is True
     farm.contracts = _clean_contracts(data.get("contracts")) if farm.commodities_enabled else {}
+    farm.map_plots = clean_plots(data.get("map_plots"))
     farm.challenge_beat = clean_challenge_beat(data.get("challenge_beat"))

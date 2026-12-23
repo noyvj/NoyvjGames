@@ -61,6 +61,7 @@ _PART_NAMES = (
     "herd_runstate",
     "herd_util",
     "herd_modifiers",
+    "herd_paddocks",
     "herd_model",
     "herd_purchases",
     "herd_blind",

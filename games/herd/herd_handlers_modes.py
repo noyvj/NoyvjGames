@@ -9,6 +9,7 @@ import herd_runstate as runstate
 import herd_modifiers as mods
 from herd_achievements import _display_milestone_toast
 from herd_crate import open_crate
+from herd_paddocks import PLOT_KINDS, clear_plot, place_plot
 from herd_purchases import _confirm_dialog_ask
 from herd_savegame import get_state
 from herd_snapshot import make_snapshot, read_snapshot
@@ -42,6 +43,19 @@ def set_mode(name, on):
     return True
 
 
+def on_map_plot(cell):
+    """Builds the chosen plot kind on a square, or clears it with the Clear tool. True when the map changed."""
+    try:
+        row, col = (int(part) for part in cell.split(","))
+    except ValueError:
+        return False
+    if runstate.sandbox_active:
+        return False
+    if runstate.map_tool == "clear":
+        return clear_plot(runstate.farm, row, col)
+    return place_plot(runstate.farm, row, col, runstate.map_tool)
+
+
 def _refocus(act):
     """The panel is redrawn after every action, so keyboard users get their place back."""
     finder = getattr(document, "querySelector", None)
@@ -67,6 +81,12 @@ def on_modes_click(event=None):
             _display_milestone_toast(f"\U0001F381 Crate opened: {label}.")
     elif kind == "toggle":
         changed = set_mode(arg, bool(getattr(target, "checked", False)))
+    elif kind == "tool":
+        changed = arg in PLOT_KINDS or arg == "clear"
+        if changed:
+            runstate.map_tool = arg
+    elif kind == "plot":
+        changed = on_map_plot(arg)
     elif kind == "contract":
         changed = mods.sign_contract(runstate.farm, arg)
     else:

@@ -8,6 +8,7 @@ import random
 
 import herd_runstate as runstate
 import herd_modifiers as mods
+import herd_paddocks as paddocks
 from herd_rules import (
     AUDIT_EVERY, AUDIT_FINE_INCOME_ROUNDS, AUDIT_GOODWILL_BONUS, AUDIT_LOG_MAX, AUDIT_PERKS,
     EVENT_BUY_PRICE, EVENT_SELL_PRICE, EVENT_UNITS, FARM_EVENTS, FARM_EVENT_CHANCE,
@@ -149,6 +150,7 @@ class FarmState:
         self.commodities_enabled = False
         self.contracts = {}  # kind -> [locked price, rounds left]
         self.crate_taken = False
+        self.map_plots = {}  # GF-9: "row,col" -> plot kind
         self.challenge_beat = None  # F-5: [score to beat, rounds the sender had played] from a snapshot
         self.regional_cap_enabled = False
         self.policy_offer_pending = False
@@ -691,11 +693,11 @@ class FarmState:
         return 1 - (self.coupling_ratio() / BASE_COUPLING_RATIO)
 
     def methane_this_round(self):
-        return (
+        return max(0.0, (
             self.herd_size * self.coupling_ratio()
             + self.poultry_size * self.poultry_coupling_ratio()
             + self.satellite_size * self.satellite_coupling_ratio()
-        )
+        ) - paddocks.map_methane_cut(self))  # GF-9: the ranch map's links
 
     def grow_herd_cost(self):
         """F6 — a rising growth-cost curve: the very first unit still
@@ -756,14 +758,15 @@ class FarmState:
         boon = mods.boon_income_multiplier()  # GF-30
         commodity = mods.commodity_multiplier(self, herd_income, poultry, satellite)  # GF-7
         disaster = mods.disaster_multiplier(self)  # GF-8
-        raw_income = (herd_income + poultry + satellite) * supply * season * label * audit * boon * commodity * disaster
+        map_bonus = paddocks.map_income_bonus(self)  # GF-9: housing in the ranch map's paddocks and sheds
+        raw_income = ((herd_income + poultry + satellite + map_bonus) * supply * season * label * audit * boon * commodity * disaster)
         pressure = self.pressure_fraction()
         biogas = self.biogas_sales()
         return {
             "herd_base": herd_base, "plant_fraction": fraction, "plant_blend": plant_blend,
             "certification": certification, "welfare": welfare, "herd_income": herd_income,
             "poultry": poultry, "satellite": satellite, "supply": supply, "season": season, "label": label,
-            "audit": audit, "boon": boon, "commodity": commodity, "disaster": disaster, "raw": raw_income, "pressure": pressure, "after_pressure": raw_income * (1 - pressure),
+            "audit": audit, "boon": boon, "commodity": commodity, "disaster": disaster, "map_bonus": map_bonus, "raw": raw_income, "pressure": pressure, "after_pressure": raw_income * (1 - pressure),
             "biogas": biogas, "total": raw_income * (1 - pressure) + biogas,
         }
 
@@ -886,5 +889,6 @@ def clone_farm(source):
     twin.audit_log = [list(entry) for entry in source.audit_log]
     twin.policy_history = [list(entry) for entry in source.policy_history]
     twin.contracts = {kind: list(value) for kind, value in source.contracts.items()}
+    twin.map_plots = dict(source.map_plots)
     twin.undo_snapshot = None
     return twin

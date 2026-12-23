@@ -16,6 +16,10 @@ from herd_achievements import _display_milestone_toast
 from herd_crate import COSMETIC_ORDER, CRATE_PRIZES, crate_offer, crate_ready, shelf_summary
 from herd_ladder import CHALLENGES, MEDALS, MEDAL_GLYPHS, challenge_status, ladder_counts, ladder_eligible, update_medals
 from herd_snapshot import challenge_line
+from herd_paddocks import (
+    MAP_COLS, MAP_ROWS, PLOT_KINDS, PLOT_ORDER, cleaned_sheds, housed_units, kind_at, linked_paddocks, map_income_bonus,
+    map_methane_cut,
+)
 
 
 def _button(act, text, pressed=None, disabled=False, title=""):
@@ -148,6 +152,38 @@ def disaster_html():
     return "".join(parts)
 
 
+def map_html():
+    farm = runstate.farm
+    tools = "".join(
+        _button(f"tool:{k}", f"{PLOT_KINDS[k]['glyph']} {PLOT_KINDS[k]['label']} ({PLOT_KINDS[k]['cost']})", pressed=(runstate.map_tool == k), title=PLOT_KINDS[k]["text"])
+        for k in PLOT_ORDER
+    ) + _button("tool:clear", "Clear a plot (refund)", pressed=(runstate.map_tool == "clear"))
+    linked, cleaned = set(linked_paddocks(farm)), set(cleaned_sheds(farm))
+    cells = []
+    for r in range(MAP_ROWS):
+        for c in range(MAP_COLS):
+            kind = kind_at(farm, r, c)
+            if kind is None:
+                label, glyph = f"Row {r + 1}, column {c + 1}: empty", "\u00B7"
+            else:
+                extra = " (linked)" if (r, c) in linked else (" (cleaned)" if (r, c) in cleaned else "")
+                label, glyph = f"Row {r + 1}, column {c + 1}: {PLOT_KINDS[kind]['label']}{extra}", PLOT_KINDS[kind]["glyph"]
+            mark = "*" if (r, c) in linked or (r, c) in cleaned else ""
+            cells.append(f'<button type="button" class="map-plot" data-act="plot:{r},{c}" aria-label="{html.escape(label, quote=True)}" title="{html.escape(label, quote=True)}">{glyph}{mark}</button>')
+    herd, birds = housed_units(farm)
+    summary = (
+        f"Housed: {herd} of {farm.herd_size} herd units and {birds} of {farm.poultry_size} birds. Income from housing {map_income_bonus(farm):+.1f} a round, "
+        f"methane from links {-map_methane_cut(farm):+.1f} a round. A * marks a plot with a link or a filter beside it."
+    )
+    return (
+        '<p class="meter-label">Ranch expansion map</p>'
+        '<p class="comparison-message">Pick a plot type, then a square. A pipe beside a paddock links it; a biofilter beside a shed cleans it.</p>'
+        f'<div class="modes-row">{tools}</div>'
+        f'<div class="map-grid" role="group" aria-label="Ranch map, {MAP_ROWS} rows of {MAP_COLS} plots">{"".join(cells)}</div>'
+        f'<p class="comparison-message">{html.escape(summary)}</p>'
+    )
+
+
 def render_modes():
     """Redraws every box in #modes-panel and files any new challenge medal. Runs from render()."""
     for medal_text in update_medals():
@@ -157,5 +193,6 @@ def render_modes():
     document.getElementById("ladder-box").innerHTML = ladder_html()
     document.getElementById("market-box").innerHTML = market_html()
     document.getElementById("disaster-box").innerHTML = disaster_html()
+    document.getElementById("map-box").innerHTML = map_html()
     document.getElementById("challenge-line").innerText = challenge_line(runstate.farm)
     runstate.crate_opening = None

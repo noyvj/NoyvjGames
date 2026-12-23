@@ -131,6 +131,7 @@ _loadout_options_key = ""
 
 # GF-30 daily perk: [YYYY-MM-DD, boon id] or None; GF-27 prestige shelf and crates; GF-11 best medal per challenge (1 bronze .. 3 gold).
 daily_boon = None
+map_tool = "paddock"  # GF-9: the plot kind the next click on the ranch map builds ("clear" removes one); never saved
 crate_shelf = []
 crates_opened = 0
 crate_opening = None  # one tick (never saved): the prize just taken, so the next render plays the lid animation once
@@ -186,6 +187,7 @@ LIVE_NAMES = (
     "loadout_status_text",
     "_loadout_options_key",
     "daily_boon",
+    "map_tool",
     "crate_shelf",
     "crates_opened",
     "crate_opening",

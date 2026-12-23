@@ -78,6 +78,14 @@ def explain_income_nodes():
         if runstate.farm.trust_rounds_left > 0:
             reason.append(f"market trust shaken for {runstate.farm.trust_rounds_left} more rounds")
         nodes.append(_node("Regulator standing", f"x{b['audit']:.3f}", ", ".join(reason)))
+    if b["map_bonus"]:
+        nodes.append(_node("Ranch map housing", _signed(b["map_bonus"]), "animals housed in paddocks and sheds earn 5% more"))
+    for key, label, note in (
+        ("boon", "Daily perk", "today's pick"), ("commodity", "Commodity prices", "meat, dairy and eggs against their contracts"),
+        ("disaster", "Disaster", "an unblunted disaster hits this round"),
+    ):
+        if abs(b[key] - 1) > 1e-9:
+            nodes.append(_node(label, f"x{b[key]:.3f}", note))
     nodes.append(_node("Income before pressure", f"{b['raw']:.1f}"))
     nodes.append(_node("Market/regulatory pressure", f"-{b['pressure'] * 100:.0f}%", f"takes {b['raw'] * b['pressure']:.1f} of it; see the Pressure breakdown"))
     if b["biogas"]:

@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: the ranch expansion map. A small grid of plots (3 rows of 4) in Daily perk, crate, challenges and modes: build paddocks (house 6 herd units, +5% income on each), poultry sheds (8 birds), capture pipes and biofilters. A pipe beside a paddock links it (15% less methane from the animals housed there) and a biofilter beside a shed cleans it (30% less methane from its birds). Clearing a plot refunds its whole cost, so you can rearrange freely, and an empty map changes nothing."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: the policy advisor now has a line for you after every round, a short speech bubble about where the farm stands (pressure eating income, behind or ahead of the pure-growth farm, or down in the clean band). It is the same line for the same farm, and the story-text switch hides it with the other flavour text. Rival ranches are not in yet."
   },
   {
