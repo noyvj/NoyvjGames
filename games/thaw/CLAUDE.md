@@ -74,6 +74,7 @@ This game exists to simulate what happens if things continue as they are. Unlike
 | `thaw_settingscode.py` | Copyable settings code (export, decode, import, re-apply). |
 | `thaw_savestate.py` | `get_state()`, `steward_summary()`, the developer history readout. |
 | `thaw_renderer.py` | `render()`: redraws the whole page, calling every panel's render function. |
+| `thaw_share.py` | Challenge codes (G-8): remembered positions, the code, taking over a friend's run. |
 | `thaw_loading.py` | `load_state()`: restores a save, then redraws. |
 | `thaw_handlers.py` | Every `on_*` click handler and the `_make_*_handler` factories. A new handler goes here. |
 
@@ -103,6 +104,9 @@ Thaw has no `handle()` and no view dict: it is DOM-driven. The regions are objec
 - **GG-16 research grants / GG-4 crises (`thaw_events.py`):** both opt-in, chosen before round 1 (`set_grants`, `set_crises`), state in `runstate.grants` / `runstate.crises` (dicts, replaced on load), written to the save only while on (`export_events_state` / `import_events_state`, validated), both make the run unranked. Rolls are `event_roll(salt, round)` (crc32, never random). `on_advance_round` calls `resolve_crises()` then `resolve_grants()` after Region D has played; their sentences reach the screen-reader announcement through `take_announcements()`. Desk cards come from `grants_desk_html()` / `crises_desk_html()`.
 - **GG-11 story mode (`thaw_story.py`):** `#station-crew` (own element, listed in the shared story toggle's `data-story-selectors`, so the Story switch hides it). `CREW_LINES[label][mood]` (two lines each, picked by round parity), `region_mood()`, `ending_key()` (two or more critical = thin, none critical and spread within `STORY_SPREAD_EVEN` = holds, else uneven). Derived from the live regions every render; nothing saved.
 - **G-7 run report (`thaw_report.py`, `run-report.js`):** `run_report()` (a global the page reads by name) returns `{svg, summary}`; the SVG is standalone (plain attributes, light colours) so PNG export and print need no page CSS. `run-report.js` builds the button, the `.print-summary` poster (shared/print-summary.css prints only it) and the Print / Save PNG buttons (SVG file fallback). Desktop: `#run-report` is a member of the archive window.
+
+## G-8 challenge codes (`thaw_share.py`, after `thaw_director.py`)
+The `#share-run` section (static markup; `render_share()`): make, copy, take over, go back. A code is the shared run code (`run_code`, mode `takeover`, score = degrees saved x100, stats = hand-over and target round, data = zlib JSON of Regions A to C, numbers only). Positions are remembered in memory at the start of each round (`checkpoints`, cleared by `load_state`). Taking over uses the Director sandbox's set-aside with `runstate.sandbox["friend"]`, so anything new that must ignore friend runs tests `sandbox is not None`, and Director-only code tests `directing()`. A new game variable that changes round numbers must be added to the code (and `SAMPLE_STEPS` still has to fit `run_code.MAX_DATA`) or listed in `handover_problem()`. Tests `tests/test_share_codes.py`.
 
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.

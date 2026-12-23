@@ -550,6 +550,13 @@
     <div id="run-report" class="section run-report"></div>
 
     <details id="run-setup" class="section tool-section"><summary>Run setup: difficulty and extras</summary><div id="run-setup-body"></div></details>
+    <details id="share-run" class="section tool-section"><summary>Challenge a friend (run codes)</summary>
+      <p id="share-status" class="comparison-message"></p>
+      <p><label>Hand over from <select id="share-round"></select></label> <button id="share-make-button" class="secondary" type="button">Make code</button> <button id="share-copy-button" class="secondary" type="button">Copy</button></p>
+      <textarea id="share-code" rows="3" maxlength="2000" spellcheck="false" style="width:100%;box-sizing:border-box" aria-label="Challenge code (yours, or paste a friend's)"></textarea>
+      <p><button id="share-take-button" class="secondary" type="button">Take over this run</button> <button id="share-leave-button" class="secondary" type="button" hidden>Back to my game</button></p>
+      <p id="share-message" class="comparison-message" role="status"></p>
+    </details>
 
     <!-- G-29: names any save fields that had to be replaced by defaults. -->
     <div id="load-notice" class="section load-notice" role="alert" hidden>
