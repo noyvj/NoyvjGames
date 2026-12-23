@@ -118,6 +118,13 @@ PUZZLES = (
 )
 
 
+# GH-9 Autopilot: seconds per cycle and the funds price of each tier, the most cycles one catch-up runs, and the cycle
+# number it stops at (the cycle log is saved, so it must not grow without end).
+AUTOPILOT_TIERS = {1: {"seconds": 60, "cost": 0}, 2: {"seconds": 30, "cost": 500}, 3: {"seconds": 15, "cost": 1500}}
+AUTOPILOT_CATCH_UP = 200
+AUTOPILOT_LAST_CYCLE = 1000
+
+
 def clean_tuning(raw):
     """H-2: a tuning that really changes the rules (all fields in range), else None: bad values and the normal rules
     both give None, because a chain with the normal rules is not custom."""

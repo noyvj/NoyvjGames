@@ -23,6 +23,9 @@ from loop_renderer import render
 from loop_rules import (
     BUY_KINDS, CIRCULARITY_INVESTMENTS, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, GAME_ID, LAB_BAY, LAB_VARIANTS, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, TUNER_FIELDS, clean_note,
 )
+from loop_autopilot import (
+    buy_upgrade, due_cycles, now_ms, render_autopilot, run_cycles, set_autopilot, show_message,
+)
 from loop_franchise import franchise_message
 from loop_lab import lab_buy, lab_fund_bonus, lab_has
 from loop_puzzles import enter_puzzle, leave_puzzle, note_puzzle_result
@@ -354,6 +357,27 @@ def _make_widen_handler(measure):
     def handler(event=None):
         _run_action(lambda: runstate.chain.invest_widen(measure))
     return handler
+
+
+def on_autopilot_toggle(event=None):
+    """GH-9: the opt-in timer, on or off."""
+    if set_autopilot(not runstate.chain.auto_on, now_ms()):
+        show_message("")
+        _run_action(lambda: None)
+
+
+def on_autopilot_upgrade(event=None):
+    _run_action(buy_upgrade)
+
+
+def autopilot_tick(now):
+    """GH-9: the page's once-a-second clock (autopilot.js). Runs whatever is due, else only moves the countdown."""
+    now = int(now)
+    due = due_cycles(now)
+    if due:
+        _run_action(lambda: run_cycles(due))
+    elif runstate.chain.auto_on:
+        render_autopilot(now)
 
 
 def on_invest_culture(event=None):

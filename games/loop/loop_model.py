@@ -107,6 +107,10 @@ class ChainState:
         self.lab_funds = 0
         self.lab_variants = []
         self.lab_bay = 0
+        # GH-9: the autopilot (tier 0 = never switched on; auto_last is the epoch ms the timer counts from).
+        self.auto_on = False
+        self.auto_tier = 0
+        self.auto_last = 0
         # GH-6: the puzzle this chain is playing (a PUZZLES entry), or None for an ordinary chain. Never saved.
         self.puzzle = None
         self.widen = {m: 0 for m in CIRCULARITY_INVESTMENTS}  # GH-8: widenings per measure (a bottleneck level only)
@@ -212,6 +216,7 @@ class ChainState:
         bar = self.franchise_bar()
         return (
             self.puzzle is None and bar is not None and self.first_loop_closed_cycle is not None and not self.assist_used
+            and self.auto_tier == 0
             and self.tuning is None and self.standard_score() >= bar
         )
 
@@ -659,8 +664,11 @@ class ChainState:
         if not self.can_rewind():
             return False
         saved = self.rewind_snapshot
+        mark = self.auto_last
         self.__dict__.clear()
         self.__dict__.update(copy.deepcopy(saved))
+        if self.auto_tier:
+            self.auto_last = mark  # GH-9: the undone cycle is not owed again by the timer
         self.rewind_used = True
         self.rewind_snapshot = None
         return True

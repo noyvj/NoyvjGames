@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "Autopilot: once a chain has closed its loop you can switch on a timer that runs cycles by itself, also while you are away, and spend funds to make it faster. It is off unless you turn it on, Advance Cycle still works, and a chain that uses it stays out of your records."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "Bottleneck mode: the tenth puzzle level, Factory floor, is open from the start. Repair, Reuse and Recycling each pass only so many units a cycle, the overflow visibly backs up, and you widen the narrow ones like a small factory."
   },
   {

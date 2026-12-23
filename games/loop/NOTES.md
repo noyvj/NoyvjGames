@@ -734,3 +734,6 @@ Nine levels, every fifth adds a rule (level 5: extraction budget). 3 stars at pa
 
 ## GH-8 Bottleneck mode (2026-12-24)
 A level flag (`bottleneck`), never a save field: cap 12 units a cycle per internal measure, widen +6 for 40 funds, four at most; level 10 (mode, always open) has target 70, 100 funds, 20 cycles, par 4. Supply over a cap is wasted (not exported). It is offered only through the level select, so progress inside it is not saved.
+
+## GH-9 Autopilot (2026-12-24)
+Opens at the first closed loop. Tiers 60 s (free), 30 s (500 funds), 15 s (1500). `floor(elapsed / interval)` cycles, at most 200 per catch-up and never past cycle 1000 (the cycle log is saved); extra time is dropped, and a clock set back owes nothing. A chain with a tier sets no bests, speed flags, franchise or best ghost and pays 1 patent at most; achievements still count. Time spent inside a puzzle is made up on leaving it.

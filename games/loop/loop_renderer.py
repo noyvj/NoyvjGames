@@ -13,6 +13,7 @@ from loop_effects import damage_strain_tier
 from loop_best_ghost import maybe_update_best_ghost, render_best_ghost
 from loop_ghost_codes import render_ghost
 from loop_info_panel import render_info_page
+from loop_autopilot import render_autopilot
 from loop_lab import render_lab
 from loop_puzzles import render_puzzle, unlock_puzzle_controls
 from loop_ledger import render_ledger_and_past
@@ -64,6 +65,7 @@ def render():
     picker.hidden = runstate.chain.total_produced > 0
     render_run_options()
     render_lab()
+    render_autopilot()
     for key in GOODS_CATEGORIES:
         button = document.getElementById(f"goods-category-{key}-button")
         if key == runstate.chain.goods_category:

@@ -165,6 +165,8 @@ ELEMENT_IDS = [
     "lab-body",
     "lab-summary",
     "puzzle-bar",
+    "autopilot-panel",
+    "autopilot-body",
     "franchise-summary",
     "franchise-body",
     "cards-panel",

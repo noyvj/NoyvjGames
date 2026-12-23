@@ -130,6 +130,8 @@ def _build_state():
         state["lab_variants"] = list(runstate.chain.lab_variants)
     if runstate.chain.lab_bay:
         state["lab_bay"] = runstate.chain.lab_bay
+    if runstate.chain.auto_tier:  # GH-9
+        state["autopilot"] = {"on": runstate.chain.auto_on, "tier": runstate.chain.auto_tier, "last": runstate.chain.auto_last}
     state.update(slots_to_save())  # H-5: the other chains and the slot names (nothing for a plain one-chain save)
     career = career_state()
     if career:
@@ -185,6 +187,7 @@ LOAD_CHECKS = (
     ("lab_funds", "Loop Lab starting funds", 0),
     ("lab_variants", "Loop Lab variants", None),
     ("lab_bay", "Remanufacturing Bay", 0),
+    ("autopilot", "Autopilot", None),
 )
 load_report = []  # [(name, "reset" | "repaired")] from the most recent load
 

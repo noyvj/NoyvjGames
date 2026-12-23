@@ -2,13 +2,14 @@
 
 import loop_runstate as runstate
 from loop_achievements import _seed_achievement_toast_baseline
-from loop_career import _finite_number, load_career
+from loop_autopilot import catch_up_message, due_cycles, now_ms, run_cycles, show_message
+from loop_career import _finite_number, _update_career, load_career
 from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_puzzles import leave_puzzle
 from loop_renderer import render
 from loop_rules import (
-    ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
+    ALL_GOODS, ASSIST_MODES, AUTOPILOT_TIERS, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
     DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS,
     PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, REDESIGN_MAX_LEVEL, clean_tuning,
@@ -150,6 +151,14 @@ def load_state(data):
     runstate.chain.lab_variants = [m for m in LAB_VARIANTS if isinstance(variants, list) and m in variants]
     bay = data.get("lab_bay")
     runstate.chain.lab_bay = bay if type(bay) is int and 0 <= bay <= LAB_BAY["max"] else 0
+    # GH-9: all three autopilot values, or none of them.
+    auto = data.get("autopilot")
+    auto = auto if isinstance(auto, dict) else {}
+    tier, last = auto.get("tier"), auto.get("last")
+    valid = type(tier) is int and tier in AUTOPILOT_TIERS and type(last) is int and 0 <= last < 10**14
+    runstate.chain.auto_tier = tier if valid else 0
+    runstate.chain.auto_last = last if valid else 0
+    runstate.chain.auto_on = valid and auto.get("on") is True
     plan_clear()
     load_career(data.get("career"))
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
@@ -176,6 +185,11 @@ def load_state(data):
     load_slots(data)  # H-5: the other chains waiting in their slots
     load_report[:] = integrity_report(data)
     load_report.extend(slot_report)
+    owed = due_cycles(now_ms())  # GH-9: the autopilot makes up the time away (after the integrity check above)
+    run_cycles(owed)
+    if owed:
+        _update_career()
     render()
+    show_message(catch_up_message(owed))
     _seed_achievement_toast_baseline()
     return True

@@ -50,7 +50,7 @@ def patents_for(chain):
     else:
         log = chain.circular_fraction_log
         earned = 1 if len(log) >= 5 and max(log) >= 0.5 else 0
-    return min(earned, 1) if chain.assist_used else earned
+    return min(earned, 1) if chain.assist_used or chain.auto_tier else earned
 
 
 def award_patents(chain):
@@ -185,8 +185,8 @@ def _update_career():
         plate = plate_for_mix(runstate.chain.last_cycle_mix)
         if plate:
             career_plates.add(plate)
-    if runstate.chain.assist_used:
-        return  # H-8: an assisted chain adds to what you have tried, never to speed flags or mastery records
+    if runstate.chain.assist_used or runstate.chain.auto_tier:
+        return  # H-8 / GH-9: an assisted chain adds to what you have tried, never to speed flags or mastery records
     standard = runstate.chain.size == DEFAULT_CHAIN_SIZE and not franchised() and not runstate.chain.lab_used()  # speed flags are tuned for the plain start
     if runstate.chain.first_loop_closed_cycle is not None and standard:
         if runstate.chain.first_loop_closed_cycle <= SPEED_CLOSE_CYCLE:
