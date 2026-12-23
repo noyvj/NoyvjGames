@@ -455,3 +455,11 @@ Recommended: not yet. The first version stays separate, so the main score, leade
 ### La71. Herd: Extension Officer farms. One fixed set of three farms, or a new set each season drawn from the run seed?
 
 Recommended: one fixed set for now, so three stars is proven reachable without luck.
+
+### Re1. Resident (Ohm): the authored table of how much each Signal mode rewards each playstyle (`resident/affordances.py`) holds my own guesses with a reason per mode. Do you want to review it, or is it fine for now?
+
+Recommended: fine for now. Say "review" and I will list the table in plain words.
+
+### Re2. Resident (Ohm): Ohm's irrational dislike is "row 5", and the fake player opens on E5, so the dislike fires in almost every game. Keep it, or change it to something rarer (for example sums of 7)?
+
+Recommended: change it to sums of 7, which is rarer and matches the plan. Say "keep" to leave row 5.
