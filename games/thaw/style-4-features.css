@@ -315,3 +315,14 @@ html[data-lite="true"] .mascot .mascot-face { animation: none; }
 /* G-7: the run report poster (printed through shared/print-summary.css, which prints only .print-summary). */
 .run-report-poster { margin-top: 0.6rem; }
 .run-report-poster svg { display: block; border-radius: 6px; }
+
+/* GG-10: the sensor-routing puzzle on the station desk (built by thaw_stabilise.py). Colours follow the page text, so the
+   map reads in the light theme too; every cell also carries a glyph and a border style, never colour alone. */
+.sensor-grid { display: grid; grid-template-columns: repeat(5, 44px); gap: 4px; margin: 0.5rem 0; max-width: 100%; }
+.sensor-cell { box-sizing: border-box; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; font: inherit; font-size: 1.1rem; line-height: 1; color: inherit; background: rgba(127, 127, 127, 0.12); border: 2px solid currentColor; border-radius: 6px; cursor: pointer; }
+.sensor-cell--station { font-weight: 700; border-style: double; border-width: 4px; cursor: default; }
+.sensor-cell--sensor { border-radius: 50%; cursor: default; }
+.sensor-cell--blocked { border-style: dashed; background: rgba(127, 127, 127, 0.35); cursor: default; }
+.sensor-cell--cable { font-weight: 700; background: rgba(127, 127, 127, 0.3); }
+.sensor-cell--empty { border-color: rgba(127, 127, 127, 0.7); }
+.sensor-cell:focus-visible { outline: 3px solid #d4a017; outline-offset: 2px; }

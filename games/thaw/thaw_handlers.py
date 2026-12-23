@@ -10,6 +10,7 @@ from thaw_achievements import (
     _check_new_achievements_for_toast, render_skins, set_skin, update_achievements_display,
 )
 from thaw_events import resolve_crises, resolve_grants, take_announcements
+from thaw_stabilise import move_cursor, offer_puzzles
 from thaw_flavour import start_temperature_roll
 from thaw_loading import load_state
 from thaw_mechanics import (
@@ -137,6 +138,23 @@ def on_run_setup_click(event=None):
         render()
         _check_new_achievements_for_toast()
         _refocus_action(action)
+
+
+def on_desk_keydown(event=None):
+    """GG-10: arrow keys, Home and End move the one tab stop around the sensor map (only while a cell has focus)."""
+    target = getattr(event, "target", None)
+    closest = getattr(target, "closest", None)
+    if closest is None or closest(".sensor-cell") is None:
+        return
+    cell = move_cursor(getattr(event, "key", ""))
+    if cell is None:
+        return
+    event.preventDefault()
+    render()
+    try:
+        document.querySelector(f'[data-stab-cell="{cell}"], [data-action="stab-cell:{cell}"]').focus()
+    except Exception:  # noqa: BLE001 -- no focus support (tests)
+        pass
 
 
 def _refocus_action(action):
@@ -466,6 +484,7 @@ def on_advance_round(event=None):
     _auto_play_worst_case_region()
     resolve_crises()  # GG-4: before the grants, so a gamble sees the round's real result
     resolve_grants()  # GG-16
+    offer_puzzles()  # GG-10: a region that went critical this round gets a sensor puzzle
     _record_round_events()
     if escalation_level(region.round_number) > level_before:
         _announce_escalation(escalation_level(region.round_number))

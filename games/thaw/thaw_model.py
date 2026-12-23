@@ -9,7 +9,7 @@ from thaw_rules import (
     MAX_FEEDBACK_DAMPENING, MELT_THRESHOLD, OUTPUT_INCOME_PER_UNIT, POLICY_STANCES, RESCUE_COST,
     RESCUE_DAMPENING_BONUS, RESCUE_DURATION_ROUNDS, RESCUE_MAX_DAMPENING, RESTORATION_MAX_ACCELERATION,
     RESTORATION_MAX_PER_ROUND, RESTORATION_PER_PRESERVE_UNIT, RESTORATION_STREAK_ROUNDS,
-    SECOND_WARMING_MILESTONE, STARTING_FUNDS,
+    SECOND_WARMING_MILESTONE, STABILISE_BONUS, STARTING_FUNDS,
 )
 
 
@@ -180,6 +180,8 @@ class RegionState:
         # G-16: the feedback dampening in effect at the end of each round, parallel to
         # temperature_history (older saves have none, which the hover readout says plainly).
         self.dampening_history = []
+        # GG-10: rounds left of the sensor-routing dampening bonus (0 unless that optional mode gave one).
+        self.stabilise_rounds_left = 0
 
     def base_rise(self):
         """The background rise for this region's current round."""
@@ -316,9 +318,12 @@ class RegionState:
         dampening achievements and readouts keep using so a temporary
         emergency boost can't earn a permanent-protection achievement."""
         base = self.feedback_dampening_fraction()
+        value = base
         if self.rescue_active():
-            return max(base, min(RESCUE_MAX_DAMPENING, base + RESCUE_DAMPENING_BONUS))
-        return base
+            value = max(base, min(RESCUE_MAX_DAMPENING, base + RESCUE_DAMPENING_BONUS))
+        if self.stabilise_rounds_left > 0:  # GG-10: a solved sensor puzzle adds a little, never past the rescue ceiling
+            value = min(RESCUE_MAX_DAMPENING, value + STABILISE_BONUS)
+        return value
 
     def intervention_feedback_message(self):
         """Iteration Pass 3 fix: an immediate, legible efficacy readout
@@ -391,6 +396,8 @@ class RegionState:
         self.temperature += self.current_rise_rate()
         if self.rescue_rounds_left > 0:
             self.rescue_rounds_left -= 1
+        if self.stabilise_rounds_left > 0:
+            self.stabilise_rounds_left -= 1
         if self.melt_started_round is None and self.is_melting():
             self.melt_started_round = current_round
             self.just_started_melting = True

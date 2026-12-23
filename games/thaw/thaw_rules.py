@@ -250,3 +250,18 @@ DIFFICULTIES = {
     "standard": {"label": "Standard", "rise": 1.0, "feedback": 1.0, "funds": 0.0, "monitor_cost": 20},
     "severe": {"label": "Severe", "rise": 1.2, "feedback": 1.25, "funds": -60.0, "monitor_cost": 25},
 }
+
+
+# GG-10: sensor routing (Th8: an UNTIMED "route N sensors" puzzle, never a timed minigame). Optional, chosen before round 1.
+# When a managed region first goes critical a puzzle is put on the station desk: lay cable on a 5x5 map so every sensor
+# joins the station. Solving it by hand gives the region STABILISE_BONUS more dampening for STABILISE_HAND_ROUNDS rounds;
+# "Solve it for me" lays a plain shortest-route plan and gives the same bonus for STABILISE_AUTO_ROUNDS rounds, so the
+# sim is never gated and nothing is lost by passing. Cells are numbered row by row, 0 to 24.
+STABILISE_SIZE = 5
+STABILISE_STATION = 12
+STABILISE_BLOCKED = 4
+STABILISE_MIN_PAR = 4  # every layout needs at least this much cable, so none is solved by a click or two
+STABILISE_BONUS = 0.10
+STABILISE_HAND_ROUNDS = 3
+STABILISE_AUTO_ROUNDS = 2
+STABILISE_MAX_OPEN = 3
