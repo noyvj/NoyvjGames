@@ -332,6 +332,8 @@ def test_no_resident_source_file_imports_a_network_module():
                     names = [a.name for a in node.names]
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     names = [node.module]
+                if name == "sync.py":  # RES-4: the one module allowed to talk to the owner notes (only urllib, never socket/http); a wake loads it only with --sync
+                    names = [n for n in names if n.split(".")[0] != "urllib"]
                 offenders += ["%s: %s" % (name, n) for n in names if n.split(".")[0] in banned]
     assert offenders == []
 
@@ -351,7 +353,7 @@ def test_only_the_standard_library_is_imported():
                     elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
                         found.add(node.module.split(".")[0])
     third_party = found - local
-    allowed = {"argparse", "copy", "datetime", "importlib", "json", "math", "os", "random", "shutil", "sys", "time", "zlib"}
+    allowed = {"argparse", "copy", "datetime", "importlib", "json", "math", "os", "platform", "random", "re", "shutil", "sys", "time", "urllib", "zlib"}
     assert third_party <= allowed, third_party - allowed
     if stdlib_ok:
         assert third_party <= stdlib_ok

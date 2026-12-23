@@ -14,6 +14,10 @@ Caps (resident/caps.py), all enforced here:
   2 wakes per day (counted from usage.jsonl by the real UTC day the wake happens)
 
 Exit codes: 0 done, 2 bad arguments (or a mode that is not available), 3 the daily wake cap is reached.
+
+--sync (off by default; run_wake() never syncs, so tests and plain wakes do no network I/O) publishes the state, diary and
+usage to the owner notes store after a successful wake, see resident/sync.py. A failed sync prints one line and does not
+change the exit code.
 """
 
 import argparse
@@ -163,6 +167,7 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     }, seed=seed)
 
     diary_path = diary.append_entry(state_dir, entry)
+    diary.append_record(state_dir, day, wake_of_day, entry, state["moods"], mode=mode)
     st.save_state(state_path, state)
     seconds = round(max(0.0, timer() - started), 3)
     log.append({"kind": "wake", "at": now.isoformat(), "day": day, "date": puzzle_date, "mode": mode, "seed": seed,
@@ -176,6 +181,17 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     }
 
 
+def sync_after_wake(state_dir, url=None):
+    """Publish the wake to the owner notes store (only ever called for --sync). One line out, never an exception, never an exit code."""
+    try:
+        from resident import sync  # imported here so a wake without --sync never loads a network library
+        admin, owner = sync.load_tokens(state_dir)
+        result = sync.sync_resident(state_dir, base_url=url, admin_token=admin, owner_token=owner)
+        (sys.stdout if result.ok else sys.stderr).write(result.line + "\n")
+    except Exception as exc:  # a sync problem must never crash a wake
+        sys.stderr.write("sync failed: %s\n" % exc.__class__.__name__)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Wake Ohm once: play one Signal game, update its state, write one diary entry.")
     parser.add_argument("--fake", action="store_true", help="use the fake model (the only provider so far)")
@@ -183,6 +199,8 @@ def main(argv=None):
     parser.add_argument("--date", default=None, help="UTC puzzle date YYYY-MM-DD (default: today)")
     parser.add_argument("--seed", type=int, default=None, help="seed for the fake player and tie-breaks (default: derived from the day and wake number)")
     parser.add_argument("--state-dir", default=DEFAULT_STATE_DIR, help="where state.json, diary.md and usage.jsonl live")
+    parser.add_argument("--sync", action="store_true", help="after the wake, publish state, diary and usage to the owner notes store (off by default; needs tokens, see resident/README.md)")
+    parser.add_argument("--sync-url", default=None, help="the notes server (default: NOYVJ_API_BASE or the live backend)")
     parser.add_argument("--quiet", action="store_true", help="print only the summary line, not the transcript and entry")
     args = parser.parse_args(argv)
     if not args.fake:
@@ -200,6 +218,8 @@ def main(argv=None):
     sys.stdout.write("\nwake %d: %s on %s, %s, %d calls, %d moves, %.3f s. state: %s\n" % (
         res["wake_of_day"], res["mode"], res["date"], "won" if res["signals"]["won"] else "lost", res["calls"], res["moves"],
         res["seconds"], res["paths"]["state"]))
+    if args.sync:
+        sync_after_wake(args.state_dir, args.sync_url)
     return 0
 
 

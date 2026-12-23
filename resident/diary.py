@@ -8,10 +8,14 @@ Rules the templates keep (a test checks them over many seeds and moods):
 The wording is chosen by a seeded random, so the same wake always writes the same entry.
 """
 
+import json
 import os
 import random
+import re
+import zlib
 
 FILE_NAME = "diary.md"
+RECORDS_FILE = "diary.jsonl"  # the same entries as structured records (id, date, text, mood), what the owner-notes sync reads
 HEADER = "# Ohm's diary\n\nWritten by Ohm, the small robot in the radio room. Plain text. Newest at the bottom.\n"
 
 MODE_WORDS = {"daily_easy": "the easy daily", "daily_hard": "the hard daily", "practice": "a practice puzzle"}
@@ -116,3 +120,72 @@ def append_entry(folder, entry):
             handle.write(HEADER)
         handle.write("\n" + entry)
     return path
+
+
+def entry_body(entry):
+    """The entry text without its '## date, wake n of m' heading line."""
+    lines = entry.strip("\n").split("\n")
+    if lines and lines[0].startswith("## "):
+        lines = lines[1:]
+    return "\n".join(lines).strip("\n")
+
+
+def entry_id(day, wake_of_day, body):
+    """A stable id: the day, the wake number and a short checksum of the text, so two machines never collide."""
+    return "%s-w%d-%08x" % (day, int(wake_of_day), zlib.crc32(body.encode("utf-8")) & 0xFFFFFFFF)
+
+
+def append_record(folder, day, wake_of_day, entry, moods, mode=None):
+    """Append one structured record for ``entry`` to diary.jsonl (one JSON line). Returns the record."""
+    body = entry_body(entry)
+    record = {"id": entry_id(day, wake_of_day, body), "date": day, "wake": int(wake_of_day), "text": body,
+              "mood": dict((k, round(float(v), 4)) for k, v in sorted(moods.items())), "mode": mode}
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, RECORDS_FILE), "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, sort_keys=True) + "\n")
+    return record
+
+
+_HEADING = re.compile(r"^## (\d{4}-\d{2}-\d{2}), wake (\d+) of \d+\s*$")
+
+
+def read_records(folder):
+    """Every diary entry in ``folder`` as records, oldest first: diary.jsonl, plus any entry that only exists in diary.md
+    (older wakes) with ``mood`` None. Unreadable lines are skipped; a missing folder gives []."""
+    records = []
+    seen = set()
+    try:
+        with open(os.path.join(folder, RECORDS_FILE), "r", encoding="utf-8") as handle:
+            for line in handle:
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(rec, dict) and isinstance(rec.get("id"), str) and isinstance(rec.get("text"), str):
+                    records.append(rec)
+                    seen.add((rec.get("date"), rec.get("wake")))
+    except (OSError, UnicodeDecodeError):
+        pass
+    try:
+        with open(os.path.join(folder, FILE_NAME), "r", encoding="utf-8") as handle:
+            text = handle.read()
+    except (OSError, UnicodeDecodeError):
+        text = ""
+    current = None
+    chunks = []
+    for line in text.split("\n"):
+        m = _HEADING.match(line)
+        if m:
+            current = [m.group(1), int(m.group(2)), []]
+            chunks.append(current)
+        elif current is not None:
+            current[2].append(line)
+    for day, wake_of_day, lines in chunks:
+        if (day, wake_of_day) in seen:
+            continue
+        body = "\n".join(lines).strip("\n")
+        if body:
+            records.append({"id": entry_id(day, wake_of_day, body), "date": day, "wake": wake_of_day, "text": body,
+                            "mood": None, "mode": None})
+    records.sort(key=lambda r: (str(r.get("date")), int(r.get("wake") or 0), r["id"]))
+    return records

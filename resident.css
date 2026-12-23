@@ -1,0 +1,64 @@
+/* Ohm's page (resident.html): plain text, no art, no motion. Same palette as ideas.html. */
+:root {
+  --bg: #0e1020; --panel: #171a2e; --panel-2: #1e2240; --line: rgba(140, 160, 255, 0.22);
+  --text: #eaeaf0; --muted: #9aa1c4; --accent: #8fa6ff; --focus: #ffd666;
+}
+:root[data-theme="light"] {
+  --bg: #f3f4fa; --panel: #ffffff; --panel-2: #eef0fb; --line: rgba(60, 70, 140, 0.25);
+  --text: #1b2033; --muted: #5a6182; --accent: #3b50c4; --focus: #b07d00;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+a { color: var(--accent); }
+code { background: var(--panel-2); padding: 0 0.25rem; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; }
+button, a.back, .skip { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 0.4rem 0.9rem; min-height: 44px; min-width: 44px; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, a:focus-visible, main:focus-visible, .skip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--panel); padding: 0.6rem 1rem; z-index: 30; }
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+header.bar { background: var(--panel); border-bottom: 1px solid var(--line); padding: 0.5rem 1rem;
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+header.bar h1 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+header.bar .sub { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+header.bar .spacer { flex: 1; }
+a.back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.3rem; }
+main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+main:focus { outline: none; }
+main h2 { margin: 1.6rem 0 0.5rem; font-size: 1.15rem; }
+.count, .muted { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+#status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; margin: 0 0 0.4rem; }
+#problem, #empty { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.2rem 1rem 1rem; }
+#problem h2, #empty h2 { margin-top: 0.8rem; }
+
+.moods { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.moods li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.9rem; }
+.mood-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; }
+.mood-name { font-weight: 600; }
+.mood-word { color: var(--muted); }
+.track { height: 14px; margin-top: 0.4rem; border: 1px solid var(--accent); border-radius: 7px; background: var(--panel-2); overflow: hidden; }
+.fill { height: 100%; background: var(--accent); }
+
+.facts { margin: 0; display: grid; gap: 0.5rem; }
+.facts > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.9rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0.15rem 0 0; overflow-wrap: anywhere; }
+.facts ul { margin: 0.15rem 0 0; padding-left: 1.2rem; }
+
+.entry { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 1rem; margin-bottom: 0.7rem; }
+.entry h3 { margin: 0 0 0.3rem; font-size: 0.95rem; }
+.entry .text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry .entry-mood { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+.memories { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.memories li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.9rem; overflow-wrap: anywhere; }
+.memories .meta { display: block; font-size: 0.8rem; color: var(--muted); }
+#wishes-body:empty { display: none; }
+#usage-line { overflow-wrap: anywhere; }
+
+@media (forced-colors: active) {
+  .track { border-color: CanvasText; }
+  .fill { background: Highlight; }
+}

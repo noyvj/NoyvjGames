@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PAGES = {
     "admin.html": "shared/owner-gate.js",
     "ideas.html": "shared/owner-gate.js",
+    "resident.html": "shared/owner-gate.js",
     "warframe_build_tracker/index.html": "../shared/owner-gate.js",
 }
 

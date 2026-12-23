@@ -1,6 +1,6 @@
 /*
  * "Owner only" dropdown in the hub nav: links to the unlisted owner pages (admin, the ideas answer
- * sheet, the Warframe tracker), shown only while signed in as the owner account "noyvj".
+ * sheet, Ohm's resident page, the Warframe tracker), shown only while signed in as the owner account "noyvj".
  *
  * The links are deliberately NOT in index.html: this script builds the dropdown only after the
  * account checks out, so they are not in the page for anyone else (the pages themselves are also
@@ -21,6 +21,7 @@
   const LINKS = [
     ["Admin", "admin.html"],
     ["Ideas answer sheet", "ideas.html"],
+    ["Resident (Ohm)", "resident.html"],
     ["Warframe tracker", "warframe_build_tracker/index.html"],
   ];
 

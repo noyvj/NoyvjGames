@@ -2,9 +2,9 @@
 
 A small AI character, **Ohm** (the Optimizer: a careful, literal, slightly apologetic repair robot), who plays
 Signal on a local copy of the game engine, remembers what happened, has moods and writes a plain-text diary.
-This folder is steps RES-1 to RES-3 of `planning/resident-plan.md`: everything here runs on the owner's Mac with the
-**fake model** (templates), costs nothing and needs no network. Real model providers, the owner page and the
-schedule come in later steps.
+This folder is steps RES-1 to RES-4 of `planning/resident-plan.md`: everything here runs on the owner's Mac with the
+**fake model** (templates) and costs nothing. A wake needs no network unless you add `--sync` (RES-4, below). Real model
+providers and the schedule come in later steps.
 
 Python 3.9+, standard library only (no `pip install`). Nothing in here is imported by the site; nothing here edits
 `games/`, `shared/`, `app/` or any hub file.
@@ -24,13 +24,43 @@ Exit codes: 0 done, 2 bad arguments, 3 the 2-wakes-a-day cap is reached.
 
 ## Where things are saved
 
-`--state-dir` (default `resident/data/`, ignored by git through `resident/.gitignore`) holds three local files:
+`--state-dir` (default `resident/data/`, ignored by git through `resident/.gitignore`) holds these local files:
 
 | File | What | Notes |
 |------|------|-------|
 | `state.json` | moods, biases, memories, history | versioned (`schema`), written atomically; a corrupt file is copied to `state.json.corrupt` and the defaults are used, never a crash |
 | `diary.md` | one entry per wake, newest at the bottom | plain markdown |
+| `diary.jsonl` | the same diary entries as structured records (id, date, wake, text, mood numbers); what the sync reads | one JSON line per wake, written next to `diary.md` |
 | `usage.jsonl` | one JSON line per wake: calls, moves, seconds, mode, seed | also what the wakes-per-day cap reads |
+
+## Sync to the owner page (RES-4)
+
+    /usr/bin/python3 -m resident.wake --fake --sync         # wake, then publish
+    /usr/bin/python3 -m resident.wake --fake --sync --sync-url http://127.0.0.1:8000   # another server (settings: NOYVJ_API_BASE)
+
+`--sync` is OFF by default; plain wakes and every test do no network I/O (a test pins that, and `resident/sync.py` is the
+only module that imports `urllib`, loaded only with `--sync`). After a successful wake it pulls, merges and pushes three
+private notes in the owner notes store (`GET/PUT /owner/notes/<key>`, 1 MB each; this module keeps each under 600 KB):
+
+| Note | Holds |
+|------|-------|
+| `resident-state` | moods, biases, memories, history, counters, `wish` (a null placeholder until RES-7) |
+| `resident-diary` | newest diary entries (id, date, wake, text, mood snapshot); oldest dropped first when too big; each text cut at 4,000 chars |
+| `resident-usage` | the newest 200 usage records |
+
+Merge, so a second machine does not wipe the first: diary and usage are unions by id/record; state takes the scalars from
+the side with the newer `updated`, unions the memories and never overwrites `wish`/`wishes` (the owner page's keys). The
+local files are never changed by a sync. A failure (no token, offline, refused, too big) is ONE line on stderr and never
+fails the wake. The page that shows the notes is `resident.html` (owner-gated, linked from the owner-only menu as "Resident (Ohm)").
+
+**Tokens (never printed, logged or put in a URL; a plain-http address is refused unless it is localhost).** Reading a note
+works with the admin token (env `NOYVJ_ADMIN_TOKEN`, else the repo's `.ai-admin-token`). **Writing a note does NOT work
+with the admin token: the backend (`app/routes_owner.py`) only accepts the owner's session token for PUT**, on purpose.
+So a write needs that token in env `NOYVJ_OWNER_TOKEN` or in the file `<state-dir>/owner-token` (git-ignored with the rest
+of `resident/data/`). Both are sent; if the backend is ever changed to let the admin token write `resident-*` notes the
+sync works unchanged.
+
+**What is private:** everything in `resident/data/`, the three notes, and both tokens. The repo holds code only.
 
 ## The caps (enforced in code, tested)
 
@@ -66,4 +96,4 @@ Memory pruning: at most 200 memories; when full the oldest unpinned one goes fir
   touched (a test checks that no network module is imported, in a real wake).
 - The player never sees the hidden answer before the puzzle ends (a test pins the exact set of view keys).
 - The diary never mentions the owner being away or streaks, and moods have no input for time away (tested).
-- No secrets are read or printed: this folder has no keys and no tokens.
+- No secrets are stored or printed: this folder holds no keys or tokens; `sync.py` reads them from the environment or git-ignored files only, and scrubs them from any message.
