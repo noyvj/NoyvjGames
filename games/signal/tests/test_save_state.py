@@ -350,3 +350,56 @@ def test_a_broken_ui_hook_cannot_break_loading(g, monkeypatch):
     monkeypatch.setitem(sys.modules, "js", fake)
     fresh(g)
     assert g.m.load_state({"schema": 1}) is True
+
+
+def _faked(state, key="2026-09-27:easy"):
+    """The same save with every reading of one record replaced by a made-up value and a claimed win."""
+    state = copy.deepcopy(state)
+    rec = state["days"][key]
+    for ping in rec["pings"]:
+        ping[2] = 7 if ping[2] != 7 else 6
+    return state
+
+
+@pytest.mark.parametrize("opened", [True, False])
+def test_loading_rechecks_the_readings_of_the_puzzle_that_was_open(g, opened):
+    g.set_day(0)
+    g.call("boot")
+    g.call("open", date="2026-09-27", mode="easy")
+    g.call("ping", r=4, c=4)
+    g.call("ping", r=1, c=1)
+    state = json.loads(json.dumps(g.m.get_state()))
+    real = state["days"]["2026-09-27:easy"]["pings"]
+    g.m.reset_engine()
+    g.set_day(0)
+    if opened:
+        g.call("boot")
+    assert g.m.load_state(_faked(state)) is True
+    assert g.m.get_state()["days"]["2026-09-27:easy"]["pings"] == real
+
+
+def test_a_faked_win_cannot_push_out_the_real_record_of_the_open_puzzle(g):
+    g.set_day(0)
+    g.call("boot")
+    g.call("open", date="2026-09-27", mode="easy")
+    g.win_current(pings=2)
+    state = json.loads(json.dumps(g.m.get_state()))
+    real = state["days"]["2026-09-27:easy"]
+    fake = copy.deepcopy(state)
+    fake["days"]["2026-09-27:easy"].update(pings=[], pings_used=0, guess=[[1, 1], [7, 7]])
+    g.m.load_state(fake)
+    assert g.m.get_state()["days"]["2026-09-27:easy"] == real
+
+
+def test_loading_rechecks_the_practice_puzzle(g):
+    g.set_day(0)
+    g.call("boot")
+    g.call("practice", mode="easy")
+    g.call("ping", r=4, c=4)
+    state = json.loads(json.dumps(g.m.get_state()))
+    real = state["practice"]["pings"]
+    fake = copy.deepcopy(state)
+    fake["practice"]["pings"][0][2] = 7 if real[0][2] != 7 else 6
+    g.m.reset_engine()
+    assert g.m.load_state(fake) is True
+    assert g.m.get_state()["practice"]["pings"] == real

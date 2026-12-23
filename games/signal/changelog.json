@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "Loading a save now re-checks the readings of the puzzle you had open against the real puzzle, so an edited save cannot keep made-up readings."
+    },
+    {
       "date": "2026-12-23",
       "entry": "New: Replay. Every finished run is kept on this device as a short replay (the puzzle plus your moves), and a new Replay panel plays it back move by move: Play, Pause, Step, 1x to 8x speed and a scrubber, read-only, so watching never changes your save or stats. Open it from a result card (Watch replay) or paste a replay code a friend sent. A replay code in a bug report lets us see exactly the puzzle and moves you saw."
     },
