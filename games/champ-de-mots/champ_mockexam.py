@@ -132,7 +132,7 @@ def _on_tick(finished):
         return
     try:
         _element("mockexam-time-line").innerText = f"Time left: {clock_text(clock.clock_remaining(EXAM_CLOCK) or 0)}"
-    except KeyError:
+    except (KeyError, AttributeError):  # the fake page raises, a real page gives None
         pass
 
 
@@ -169,7 +169,7 @@ def _set_range(lo, hi):
 def _read_range():
     try:
         lo, hi = int(_element("mockexam-lo-select").value), int(_element("mockexam-hi-select").value)
-    except (KeyError, ValueError):
+    except (KeyError, ValueError, AttributeError):
         lo, hi = exam["lo"], exam["hi"]
     return min(lo, hi), max(lo, hi)
 

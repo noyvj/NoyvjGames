@@ -412,3 +412,11 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .cloze-text { font-size: 1.1rem; line-height: 1.6; }
 .cloze-now { font-weight: 700; border-bottom: 3px solid currentColor; }
 .cloze-done { font-weight: 700; }
+
+/* L-10: the conjugation matrix grid (a label column and three verb columns). */
+.matrix-grid { display: grid; grid-template-columns: minmax(4.5rem, auto) repeat(3, minmax(0, 1fr)); gap: 0.35rem; align-items: center; width: 100%; max-width: 32rem; }
+.matrix-head { font-weight: 700; font-size: 0.9rem; }
+.matrix-cell { padding: 0.35rem 0.4rem; border: 1px solid rgba(128, 128, 128, 0.4); border-radius: 6px; text-align: center; }
+.matrix-cell--solved { font-weight: 700; border-width: 2px; }
+.matrix-input { width: 100%; min-width: 0; box-sizing: border-box; text-align: center; }
+.matrix-input--again { border-style: dashed; border-width: 2px; }

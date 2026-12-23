@@ -127,6 +127,7 @@ _PART_NAMES = (
     "champ_detective",
     "champ_cloze_data",
     "champ_cloze",
+    "champ_matrix",
     "champ_practice",
     "champ_wateropts",
     "champ_farm",

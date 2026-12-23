@@ -187,3 +187,25 @@ def test_a_cloze_story_is_played_through_in_the_page_on_a_phone(base):
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         assert page.errors == []
         browser.close()
+
+
+def test_the_conjugation_matrix_is_filled_checked_and_finished_on_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.click("#matrix-toggle-button")
+        page.click("#matrix-start-button")
+        page.wait_for_selector(".matrix-input")
+        assert page.locator(".matrix-input").count() == 9
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        for _ in range(9):
+            field = page.locator(".matrix-input").first
+            cell = field.get_attribute("id").split("-")
+            expected = page.evaluate(
+                f"pyodide.runPython('import __main__ as g; g.matrix[\"forms\"][{cell[3]}][{cell[2]}]')")
+            field.fill(expected)
+            page.click("#matrix-check-button")
+        page.wait_for_selector("#matrix-again-button")
+        assert "Grid finished" in page.inner_text("#matrix-panel")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()

@@ -102,7 +102,7 @@ def _on_tick(finished):
         _element("focus-time-line").innerText = time_line
         _element("focus-crops-line").innerText = crops
         _element("focus-crops-word").innerText = crops_word
-    except KeyError:
+    except (KeyError, AttributeError):  # the fake page raises, a real page gives None
         pass
 
 

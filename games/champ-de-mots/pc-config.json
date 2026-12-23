@@ -161,6 +161,11 @@
       "Cloze stories"
     ],
     [
+      "matrix-panel",
+      "matrix-toggle-button",
+      "Conjugation matrix"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -311,6 +316,7 @@
       "#mockexam-toggle-button",
       "#detective-toggle-button",
       "#cloze-toggle-button",
+      "#matrix-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",
