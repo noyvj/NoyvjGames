@@ -10,6 +10,7 @@ loadout = None  # GG-29: the chosen loadout key for Region A (thaw_rules.LOADOUT
 grants = {"on": False, "offer": None, "gamble": None, "safe": 0, "won": 0, "lost": 0}  # GG-16 (thaw_events.new_grants)
 crises = {"on": False, "active": [], "defused": 0, "landed": 0}  # GG-4 (thaw_events.new_crises)
 stabilise = {"on": False, "open": [], "hand": 0, "auto": 0, "tidy": 0}  # GG-10 (thaw_stabilise.new_stabilise)
+challenge = None  # GG-9: {"id": key, "done": None or {"saved", "medal"}} while a ladder run is under way (thaw_challenge)
 boon_in_run = False  # GG-30: a daily boon was claimed during this run (marks it unranked)
 difficulty = "standard"  # G-6: "gentle" | "standard" | "severe" (thaw_rules.DIFFICULTIES)
 temp_unit = "c"
@@ -103,6 +104,7 @@ LIVE_NAMES = (
     "boon_in_run",
     "crises",
     "stabilise",
+    "challenge",
     "grants",
     "loadout",
     "boon_monitor_discount",

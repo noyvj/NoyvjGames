@@ -6,7 +6,7 @@ from js import document
 
 import thaw_runstate as runstate
 from thaw_bridge import _escape
-from thaw_model import deg, invest_cost, region, region_d
+from thaw_model import deg, invest_block_reason, invest_cost, previews_hidden, region, region_d
 from thaw_presets import PRESET_WEIGHTS, preset_preview_text, preset_tooltip_text, render_custom_preset
 from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CRITICAL_ACCELERATION_FACTOR, MELT_THRESHOLD, POLICY_STANCES,
@@ -291,7 +291,7 @@ def render_secondary_region(prefix, r):
     for preset_name in PRESET_WEIGHTS:
         document.getElementById(f"{prefix}-preset-{preset_name}-button").title = (
             preset_tooltip_text(preset_name)
-            + ("" if runstate.hard_mode else " " + preset_preview_text(r, preset_name))  # GG-23: no previews
+            + ("" if previews_hidden() else " " + preset_preview_text(r, preset_name))  # GG-23: no previews
         )
     render_custom_preset(prefix, r)
     document.getElementById(f"{prefix}-funds-display").innerText = f"Funds: {r.funds:.0f}"
@@ -323,7 +323,7 @@ def render_secondary_region(prefix, r):
         document.getElementById(f"{prefix}-{category}-count").innerText = str(r.capacity[category])
         invest_button = document.getElementById(f"{prefix}-{category}-invest-button")
         invest_button.innerText = f"{CATEGORY_ICON[category]} ({invest_cost(category)})"
-        invest_button.disabled = r.funds < invest_cost(category)
+        invest_button.disabled = r.funds < invest_cost(category) or bool(invest_block_reason(r, category))
 
 
 def render_worst_case_region():

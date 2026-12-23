@@ -2,7 +2,7 @@
 
 import thaw_runstate as runstate
 from thaw_rules import (
-    ACCEL_HISTORY_MAX, BASE_TEMP_RISE_PER_ROUND, CATEGORIES, CRITICAL_ACCELERATION_FACTOR,
+    ACCEL_HISTORY_MAX, BASE_TEMP_RISE_PER_ROUND, CATEGORIES, CATEGORY_LABEL, CHALLENGE_BY_KEY, CRITICAL_ACCELERATION_FACTOR,
     DAMPENING_PER_MONITOR_UNIT, DIFFICULTIES, DAMPENING_PER_PRESERVE_UNIT, FEEDBACK_RATE_PER_DEGREE_OVER,
     HOLD_LINE_CAP_EROSION, HOLD_LINE_ESCALATION_EVERY, HOLD_LINE_ESCALATION_STEP, HOLD_LINE_EVENTS,
     HOLD_LINE_MIN_CAP, HOLD_LINE_MIN_UNTIPPED, INVEST_COST, LONG_GAME_INCOME_SCALE, LONG_GAME_WARMING_SCALE,
@@ -36,6 +36,40 @@ def difficulty_setting(name):
 def feedback_rate():
     """The methane feedback per degree over the melt threshold, scaled by the difficulty (G-6)."""
     return FEEDBACK_RATE_PER_DEGREE_OVER * difficulty_setting("feedback")
+
+
+def challenge_def():
+    """GG-9: the table row of the ladder challenge now being played, or None."""
+    c = runstate.challenge
+    return CHALLENGE_BY_KEY.get(c["id"]) if c else None
+
+
+def challenge_blind_now():
+    """True while a ladder challenge's "blind until round N" is in force (the game's own round counter, Region A's)."""
+    c = challenge_def()
+    return bool(c and not runstate.challenge.get("done") and region.round_number <= c["mods"].get("blind_until", 0))
+
+
+def previews_hidden():
+    """GG-23 hard mode, or a ladder challenge's blind stretch: no next-round preview and no dampening forecast."""
+    return runstate.hard_mode or challenge_blind_now()
+
+
+def invest_block_reason(r, category):
+    """GG-9: why a ladder challenge's rule stops this purchase ("" when nothing does, which is always so outside one)."""
+    c = challenge_def()
+    if c is None:
+        return ""
+    mods = c["mods"]
+    if category in mods.get("locked", ()):
+        return f"{c['title']}: {CATEGORY_LABEL[category]} is closed in this challenge."
+    until = mods.get("only_output_until", 0)
+    if until and category != "output" and r.round_number <= until:
+        return f"{c['title']}: only Output can be bought until round {until}."
+    cap = mods.get("cap", 0)
+    if cap and sum(r.capacity.values()) >= cap:
+        return f"{c['title']}: at most {cap} units in a region."
+    return ""
 
 
 def invest_cost(category):
@@ -267,7 +301,7 @@ class RegionState:
 
     def invest(self, category):
         cost = invest_cost(category)
-        if self.funds < cost:
+        if self.funds < cost or invest_block_reason(self, category):
             return False
         intervention = category in ("preserve", "monitor")
         was_headed_critical = intervention and self.projected_next_acceleration() >= CRITICAL_ACCELERATION_FACTOR

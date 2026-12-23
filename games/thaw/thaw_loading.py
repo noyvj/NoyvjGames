@@ -14,6 +14,7 @@ from thaw_renderer import render
 from thaw_saveparts import _apply_region_state, load_problems, render_load_notice, sanitize_save
 from thaw_events import import_events_state
 from thaw_sciencelog import MAX_PINNED, _cap_science_log, science_log
+from thaw_challenge import import_challenge_state
 from thaw_setup import import_setup_state
 
 
@@ -61,6 +62,7 @@ def load_state(data):
         ):
             runstate.run_over = True
             runstate.run_result = {"survived": survived, "saved": float(saved_avg), "reason": reason}
+    import_challenge_state(data, load_problems)  # GG-9: a finished ladder run is over again
     region_data = data.get("region")
     if isinstance(region_data, dict):
         _apply_region_state(region, region_data)

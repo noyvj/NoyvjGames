@@ -10,6 +10,8 @@ from thaw_achievements import (
     _check_new_achievements_for_toast, render_skins, set_skin, update_achievements_display,
 )
 from thaw_events import resolve_crises, resolve_grants, take_announcements
+from thaw_challenge import challenge_status_text, check_challenge_end, start_challenge, start_problem
+from thaw_rules import CHALLENGE_BY_KEY
 from thaw_stabilise import move_cursor, offer_puzzles
 from thaw_flavour import start_temperature_roll
 from thaw_loading import load_state
@@ -138,6 +140,17 @@ def on_run_setup_click(event=None):
         render()
         _check_new_achievements_for_toast()
         _refocus_action(action)
+
+
+def on_ladder_start(level_id):
+    """The level screen's Play button: starts the rung (or says why it cannot), then redraws."""
+    if start_challenge(level_id):
+        document.getElementById("sr-announcer").innerText = (
+            f"Ladder challenge started: {CHALLENGE_BY_KEY[level_id]['title']}. {challenge_status_text()}"
+        )
+        render()
+    else:
+        document.getElementById("sr-announcer").innerText = start_problem() or "That ladder challenge could not start."
 
 
 def on_desk_keydown(event=None):
@@ -489,6 +502,7 @@ def on_advance_round(event=None):
     if escalation_level(region.round_number) > level_before:
         _announce_escalation(escalation_level(region.round_number))
     check_run_end()
+    check_challenge_end()  # GG-9: a ladder run ends after its last round
     # G-10: announce before render() so the balance flag is still set.
     document.getElementById("sr-announcer").innerText = (round_announcement() + " " + take_announcements()).strip()
     render()
