@@ -317,3 +317,25 @@ SURVEY_TIERS = (
 )
 SURVEY_MAPS = ((1, 0, 2), (1, 2, 0), (0, 2, 1), (2, 1, 0), (0, 1, 2), (2, 0, 1))  # tier index of Regions A, B, C per map
 SURVEY_COST = 30.0
+
+
+# GG-8: the Director sandbox (on the shared practice-sandbox toggle, shared/sandbox-mode.js). A toy mode: three AI stewards of a
+# chosen skill run Regions A to C on the fixed plans of GG-21, and the player is the Director of the background, spending Director
+# points on bumps (a volcanic eruption, soot on the ice, a heat dome on one region) to try to tip the regions into the critical
+# tier. Nothing in it is saved, scored for the community, or earns anything; the real game is set aside whole and put back
+# unchanged. Points are fixed (start, then a fixed amount each round), so nothing is random.
+# (key, label, steward plan key in thaw_runs.STEWARDS, one-line blurb)
+DIRECTOR_SKILLS = (
+    ("novice", "Novice", "rasmus", "Pours everything into Output for 14 rounds, then scrambles to protect."),
+    ("steady", "Steady", "bea", "Protects up to half the ceiling and puts the rest into Output."),
+    ("expert", "Expert", "kai", "Buys Preservation first and keeps buying it up to the ceiling."),
+)
+DIRECTOR_START_POINTS = 4
+DIRECTOR_POINTS_PER_ROUND = 2
+DIRECTOR_MAX_POINTS = 10
+# (key, label, reach: "all" regions or "one" chosen region, degrees added, Director point cost)
+DIRECTOR_BUMPS = (
+    ("volcano", "Volcanic eruption", "all", 1.2, 3),
+    ("soot", "Soot on the ice", "all", 0.6, 1),
+    ("heat_dome", "Heat dome", "one", 2.0, 2),
+)

@@ -88,6 +88,8 @@ def pace_values(rounds):
 def _maybe_update_pace():
     """Called every render(): when Region A has saved more degrees than the stored best run, store this
     run's path as the new best (the baseline line on screen does not change until next time)."""
+    if runstate.sandbox is not None:  # GG-8: the Director sandbox never banks a record
+        return
     saved = region.temperature_saved()
     history = region.temperature_history
     if saved <= 0 or len(history) < 2:

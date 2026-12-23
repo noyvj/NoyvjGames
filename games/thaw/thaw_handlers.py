@@ -13,6 +13,7 @@ from thaw_events import resolve_crises, resolve_grants, take_announcements
 from thaw_challenge import challenge_status_text, check_challenge_end, start_challenge, start_problem
 from thaw_rules import CHALLENGE_BY_KEY
 from thaw_stabilise import move_cursor, offer_puzzles
+from thaw_director import after_round as director_after_round, before_round as director_before_round, enter as director_enter, is_active as sandbox_is_active, leave as director_leave
 from thaw_flavour import start_temperature_roll
 from thaw_loading import load_state
 from thaw_mechanics import (
@@ -36,7 +37,7 @@ from thaw_renderer import render
 from thaw_rules import CATEGORIES, RESCUE_COST
 from thaw_runs import _announce_escalation, check_run_end, render_compare
 from thaw_saveparts import load_problems, render_load_notice
-from thaw_savestate import get_state
+from thaw_savestate import get_state, live_state
 from thaw_setup import handle_setup_action
 from thaw_sciencelog import (
     MAX_PINNED, _auto_play_worst_case_region, _log_action, _record_round_events, render_science_log,
@@ -483,7 +484,10 @@ def on_advance_round(event=None):
     if runstate.run_over:
         return
     # GG-17: remember exactly how things stand before this round (one rewind per run uses it).
-    runstate._undo_snapshot = json.loads(json.dumps(get_state()))
+    if sandbox_is_active():  # GG-8: the stewards act first; there is no rewind in the sandbox
+        director_before_round()
+    else:
+        runstate._undo_snapshot = json.loads(json.dumps(get_state()))
     level_before = escalation_level(region.round_number)
     temperature_before = region.temperature
     region.advance_round()
@@ -503,6 +507,8 @@ def on_advance_round(event=None):
         _announce_escalation(escalation_level(region.round_number))
     check_run_end()
     check_challenge_end()  # GG-9: a ladder run ends after its last round
+    if sandbox_is_active():
+        director_after_round()  # GG-8
     # G-10: announce before render() so the balance flag is still set.
     document.getElementById("sr-announcer").innerText = (round_announcement() + " " + take_announcements()).strip()
     render()
@@ -535,3 +541,32 @@ def on_settings_reset_click(event=None):
     big-spend threshold."""
     set_confirm_threshold(0)
     render_confirm_threshold()
+
+
+# --- GG-8: the three functions shared/sandbox-mode.js calls through Pyodide ----------------------------------
+def _sync_sandbox_page():
+    """Tells shared/sandbox-mode.js to re-read sandbox_is_active() (its banner and button follow it)."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+    except ImportError:
+        return
+    shared = getattr(window, "NoyvjSandbox", None)
+    if shared is not None:
+        shared.sync()
+
+
+def sandbox_enter():
+    """The real game is set aside whole and a fresh sandbox game starts (the Director sandbox, GG-8)."""
+    director_enter(live_state())
+    render()
+    return True
+
+
+def sandbox_leave():
+    """The real game comes back exactly as it was."""
+    director_leave()
+    render()
+    return True
+
+
+runstate.leave_sandbox_hook = lambda: (director_leave(), _sync_sandbox_page())

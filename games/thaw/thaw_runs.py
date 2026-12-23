@@ -246,6 +246,8 @@ def _build_note():
 
 def record_field_note():
     """Appends this run's summary and saves the list (keeping the newest FIELD_NOTES_MAX)."""
+    if runstate.sandbox is not None:  # GG-8
+        return
     field_notes.append(_clean_note(_build_note()))
     del field_notes[:-FIELD_NOTES_MAX]
     _write_local_storage_item(FIELD_NOTES_KEY, json.dumps(field_notes))

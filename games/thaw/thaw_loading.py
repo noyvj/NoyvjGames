@@ -30,6 +30,8 @@ def load_state(data):
     before that region existed — leaves that region's live state
     untouched instead of crashing, same reasoning as every other
     per-field fallback in _apply_region_state()."""
+    if runstate.sandbox is not None and runstate.leave_sandbox_hook is not None:
+        runstate.leave_sandbox_hook()  # GG-8: loading a save leaves the Director sandbox first (the real game is put back, then replaced)
     if not isinstance(data, dict):
         load_problems[:] = ["the whole save (it is not a game save at all)"]
         render_load_notice()

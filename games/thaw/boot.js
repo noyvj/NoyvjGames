@@ -26,6 +26,7 @@ const THAW_PY_MODULES = [
   "thaw_stabilise.py",
   "thaw_challenge.py",
   "thaw_survey.py",
+  "thaw_director.py",
   "thaw_story.py",
   "thaw_setup.py",
   "thaw_report.py",

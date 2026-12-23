@@ -2,6 +2,7 @@
 
 import math
 
+import thaw_runstate as runstate
 from thaw_rules import FIELD_NOTES_CURVE_POINTS
 
 
@@ -32,6 +33,8 @@ def _read_local_storage_item(key):
 
 
 def _write_local_storage_item(key, value):
+    if runstate.sandbox is not None:  # GG-8: nothing in the Director sandbox writes browser storage
+        return
     try:
         import js  # noqa: PLC0415
     except ImportError:

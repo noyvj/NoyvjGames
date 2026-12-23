@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: the Director sandbox, a toy mode on the shared practice-sandbox button. Three AI stewards of a skill you pick (Novice, Steady or Expert) run Regions A to C, and you direct the background: spend Director points on a volcanic eruption, soot on the ice or a heat dome on one region and try to tip the regions into the critical tier. The points are fixed (no luck). Your real game is set aside whole and comes back unchanged, and nothing in the sandbox is saved, scored or earns an achievement."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: survey mode, an optional setting in Run setup (off by default, chosen before round 1). Each region sits on hidden permafrost: one lean, one middling, one rich. Rich ground makes methane feedback hit harder but pays more Output income; lean ground is the reverse. A free hint names a region that is not the richest, and a survey (30 funds from that region) shows its ground for good. The ground is fixed by a map number, never random, and Region D mirrors Region A so the no-action comparison stays fair. A run that uses it is unranked, and with the setting off nothing in the game changes."
   },
   {

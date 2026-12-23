@@ -209,7 +209,10 @@ def achievement_ids_earned():
     """Every achievement id currently satisfied, in catalog order — the
     value that rides the existing save/sync mechanism via get_state()'s
     "achievements_earned" field (ACHIEVEMENTS-SYSTEM-DESIGN.md). Always
-    recomputed, never itself a save input."""
+    recomputed, never itself a save input. GG-8: inside the Director sandbox it is the REAL game's list, so nothing
+    played there earns anything."""
+    if runstate.sandbox is not None:
+        return list(runstate.sandbox["real_state"].get("achievements_earned", []))
     return [entry["id"] for entry in ACHIEVEMENTS if ACHIEVEMENT_CHECKS[entry["id"]]()]
 
 
@@ -353,6 +356,8 @@ def _check_new_achievements_for_toast():
     render() itself, since load_state() also calls render() and a loaded
     save with several achievements already earned must not flood the
     player with toasts for all of them at once."""
+    if runstate.sandbox is not None:  # GG-8: nothing in the Director sandbox earns anything
+        return
     earned_now = set(achievement_ids_earned())
     newly = earned_now - runstate._achievements_seen_ids
     if newly:

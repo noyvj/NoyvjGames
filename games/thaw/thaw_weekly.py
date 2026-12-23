@@ -67,6 +67,8 @@ _listening = []
 
 def sync_weekly(render_fn):
     """Called at the end of render(): shows the card and checks the challenge. Redraws once when it chose the preset."""
+    if runstate.sandbox is not None:  # GG-8: the sandbox never counts toward the weekly challenge
+        return
     if not _listening:
         _listening.append(weekly_lib.listen(render_fn))
     weekly_adapter.sync()
