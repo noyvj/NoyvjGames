@@ -483,3 +483,55 @@ class UpdatePins(Base):
     user_id = Column(String, ForeignKey("users.id"), primary_key=True)
     pins_json = Column(Text, nullable=False, default="{}", server_default="{}")
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class FriendRun(Base):
+    """FY-55: the run code a player chose to share with their friends, one per (account, game). The code is a
+    checked RUN-<GAME>-... string (friend_runs.py): numbers only, nothing typed. Only accepted friends can read
+    it. A new table, so create_all builds it and patch_schema() needs no statement. Removed with the account and
+    part of its export."""
+
+    __tablename__ = "friend_runs"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", name="uq_friend_run"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    code = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class ClaimReport(Base):
+    """CH-6: a Chronicle "this claim looks wrong" report. Anonymous: no account column at all. The note is the
+    only text a player types (500 characters at most). A new table, so create_all builds it and patch_schema()
+    needs no statement."""
+
+    __tablename__ = "claim_reports"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    game_id = Column(String, nullable=False, index=True)
+    set_id = Column(String, nullable=False)
+    set_version = Column(Integer, nullable=False)
+    claim_id = Column(String, nullable=False)
+    claim_text = Column(Text, nullable=False)
+    confidence = Column(String, nullable=False)
+    reason = Column(String, nullable=False)
+    note = Column(Text, nullable=False, default="")
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    is_resolved = Column(Boolean, nullable=False, default=False)
+    resolved_at = Column(DateTime(timezone=True), nullable=True)
+    is_fixed = Column(Boolean, nullable=False, default=False)
+    fixed_note = Column(String, nullable=True)
+    fixed_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class ActivitySetting(Base):
+    """Y-11: whether an account wants its username shown in the hub activity feed (off unless switched on).
+    A new table, so create_all builds it. Removed with the account and part of its export."""
+
+    __tablename__ = "activity_settings"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    show_name = Column(Boolean, nullable=False, default=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

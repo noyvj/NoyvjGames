@@ -55,7 +55,7 @@
   async function act(method, path, body, statusEl, okText) {
     const res = await api(method, path, body);
     if (statusEl) statusEl.textContent = res.ok ? okText : failText(res);
-    if (res.ok) await load();
+    if (res.ok) { await load(); loadRuns(); }
     return res;
   }
 
@@ -115,6 +115,43 @@
       li.append(results);
       box.append(li);
     });
+  }
+
+  // FY-55: run codes shared between friends. Listed by name, never ranked or compared.
+  async function loadRuns() {
+    const res = await api("GET", "/users/me/friend-runs");
+    const ok = res.ok && res.data && Array.isArray(res.data.mine) && Array.isArray(res.data.friends) && window.NoyvjRunCode;
+    $("fr-runs-card").hidden = !ok;
+    if (!ok) return;
+    const list = $("fr-runs");
+    list.textContent = "";
+    const add = (who, run, mine) => {
+      const d = window.NoyvjRunCode.decode(run.code, run.game);
+      if (!d.ok) return;
+      const actions = [button("Copy code", "Copy " + who + " " + gameName(run.game) + " run code", async () => {
+        const copied = await window.NoyvjRunCode.copyText(d.code);
+        $("fr-run-status").textContent = copied ? "Copied " + d.code : "Copy this code by hand: " + d.code;
+      })];
+      if (mine) {
+        actions.push(button("Remove", "Stop sharing your " + gameName(run.game) + " run", async () => {
+          const out = await api("DELETE", "/users/me/friend-runs/" + encodeURIComponent(run.game));
+          $("fr-run-status").textContent = out.ok ? "Removed." : failText(out);
+          if (out.ok) loadRuns();
+        }));
+      }
+      const li = personRow((mine ? "You" : who) + ", " + gameName(run.game), actions);
+      li.append(el("p", "fr-line", window.NoyvjRunCode.describe(d, { prefix: "Run" }) + (run.date ? " (shared " + run.date + ")" : "")));
+      const open = el("a", "", "Open " + gameName(run.game));
+      const found = games.find((g) => g.slug === run.game);
+      open.href = found && found.href ? found.href : "games/" + encodeURIComponent(run.game) + "/index.html";
+      const p = el("p", "fr-line");
+      p.append(open);
+      li.append(p);
+      list.append(li);
+    };
+    res.data.mine.forEach((r) => add("your", r, true));
+    res.data.friends.forEach((r) => add(String(r.username), r, false));
+    $("fr-runs-none").hidden = list.children.length > 0;
   }
 
   function renderFriend(friend) {
@@ -197,7 +234,7 @@
     }
     const loaded = window.HubGames ? window.HubGames.load() : Promise.resolve([]);
     games = (await loaded.catch(() => [])) || [];
-    if (await load()) loadMine();
+    if (await load()) { loadMine(); loadRuns(); }
   }
 
   [["fr-accept", "accept_requests"], ["fr-share", "share_activity"], ["fr-profile", "profile_friends"]].forEach(([id, key]) => {
@@ -206,6 +243,14 @@
       $("fr-settings-status").textContent = res.ok ? "Saved." : failText(res);
       if (!res.ok) event.target.checked = !event.target.checked;
     });
+  });
+  $("fr-run-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const code = $("fr-run-code").value.trim();
+    if (!code) return;
+    const res = await api("PUT", "/users/me/friend-runs", { code });
+    $("fr-run-status").textContent = res.ok ? "Shared. Your accepted friends can see it now." : failText(res);
+    if (res.ok) { $("fr-run-code").value = ""; loadRuns(); }
   });
   $("fr-add-form").addEventListener("submit", async (event) => {
     event.preventDefault();

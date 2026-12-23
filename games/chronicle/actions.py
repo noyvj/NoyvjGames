@@ -440,7 +440,7 @@ def _act_report(req, out):
         raise _Bad(error)
     out["report"] = payload
     out["sent"] = False
-    out["notice"] = "Reporting opens soon. Nothing was sent; this report is saved on this device only."
+    out["notice"] = "Report prepared and saved on this device. Nothing has been sent; Send report sends exactly what is shown here."
     return False
 
 

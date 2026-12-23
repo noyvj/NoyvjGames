@@ -4,7 +4,15 @@
   "changes": [
     {
       "date": "2026-12-24",
+      "subject": "Merge cross-game hub batch (H-24 next-up chip, D-16 readability switches, Y-6 game info pages, Y-7, Y-8, Y-23)"
+    },
+    {
+      "date": "2026-12-24",
       "subject": "Y-17: follow games and get a mark when they update (signed-in players)"
+    },
+    {
+      "date": "2026-12-24",
+      "subject": "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
     },
     {
       "date": "2026-12-24",
@@ -17,14 +25,6 @@
     {
       "date": "2026-10-09",
       "subject": "Backend: reserved owner name, ratings summary, problem reports, player profiles (FY-16, Y-31, Z-17 partial, Z-7 partial, Y-1; agent-built, reviewed)"
-    },
-    {
-      "date": "2026-10-09",
-      "subject": "Save widget: top-right pill with a live saved line; save time machine with backend snapshots (Z-22, Z-10; agent-built, reviewed)"
-    },
-    {
-      "date": "2026-10-08",
-      "subject": "Hub and backend: admin sparklines, account export and delete, sort leaders, What's New votes, reduce data (agent-built, reviewed)"
     }
   ],
   "generated_by": "scripts/generate-terms-meta.py (from the git history of terms.html)"

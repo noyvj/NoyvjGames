@@ -40,10 +40,12 @@
       if (!isObj(item)) continue;
       const label = typeof item.label === "string" ? item.label.trim() : "";
       if (label.length < 1 || label.length > 40) continue;
-      if (!isNum(item.value)) continue;
+      // C-25: a letter grade comes as `text` (up to 4 characters) in place of a number.
+      const text = typeof item.text === "string" && /^[A-Za-z0-9+-]{1,4}$/.test(item.text) ? item.text : null;
+      if (!isNum(item.value) && !text) continue;
       const unit = item.unit === undefined || item.unit === null ? "" : item.unit;
       if (typeof unit !== "string" || unit.length > 12) continue;
-      const clean = { label, value: item.value, unit };
+      const clean = isNum(item.value) ? { label, value: item.value, unit } : { label, text, unit: "" };
       if (typeof item.note === "string" && item.note.trim() && item.note.length <= 80) clean.note = item.note.trim();
       out.push(clean);
     }
@@ -96,6 +98,7 @@
   }
   // "5 of 6", "42%", "1.2°C", "1,234".
   function formatItem(item) {
+    if (item.text) return item.text;
     const unit = item.unit || "";
     const num = formatValue(item.value);
     if (!unit) return num;
@@ -104,6 +107,7 @@
   }
   // 0..1 when the number is a fraction of a known total (then a small bar can sit beside the number), else null.
   function fraction(item) {
+    if (item.text) return null;
     const unit = item.unit || "";
     if (unit === "%") return Math.min(1, Math.max(0, item.value / 100));
     const m = /^of (\d+(?:\.\d+)?)$/.exec(unit);

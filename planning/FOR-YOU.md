@@ -267,3 +267,19 @@ Recommended: yes.
 ### Lo8. Should Loop's daily chain get an opt-in leaderboard?
 
 Recommended: yes.
+
+### So1. A run you share with friends stays until you remove it (one per game). Should it expire instead?
+
+Recommended: no, keep it until you remove it.
+
+### So2. Cameo unlocks (the hermit crab on Lighthouse, the fox in Herd) are remembered per device. Should they follow your account?
+
+Recommended: not yet.
+
+### So3. The community feed shows anonymous per-game "saved games played" counts (only when 3 or more) without anyone opting in. Is that fine?
+
+Recommended: yes, nobody is identified.
+
+### So4. Please read the new terms-page lines about shared run codes, claim reports and the activity feed before you push.
+
+Recommended: read, then push.

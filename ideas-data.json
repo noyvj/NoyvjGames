@@ -298,6 +298,26 @@
        "n": "Lo8",
        "text": "**Should Loop's daily chain get an opt-in leaderboard?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "So1",
+       "text": "**A run you share with friends stays until you remove it (one per game). Should it expire instead?** Recommended: no, keep it until you remove it.",
+       "answered": false
+      },
+      {
+       "n": "So2",
+       "text": "**Cameo unlocks (the hermit crab on Lighthouse, the fox in Herd) are remembered per device. Should they follow your account?** Recommended: not yet.",
+       "answered": false
+      },
+      {
+       "n": "So3",
+       "text": "**The community feed shows anonymous per-game \"saved games played\" counts (only when 3 or more) without anyone opting in. Is that fine?** Recommended: yes, nobody is identified.",
+       "answered": false
+      },
+      {
+       "n": "So4",
+       "text": "**Please read the new terms-page lines about shared run codes, claim reports and the activity feed before you push.** Recommended: read, then push.",
+       "answered": false
       }
      ]
     }

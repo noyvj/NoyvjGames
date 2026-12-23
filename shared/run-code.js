@@ -22,6 +22,8 @@
  *   describe(decoded[, {prefix, unit, stats, modes}]) -> "Their run: 4,210 pts, 3 storms, hard mode"
  *   mountCopy(el, opts)    "Copy run code" for a run-end screen
  *   mountPaste(el, opts)   "Paste a run code" field that shows the friend's ghost summary
+ *   Signed-in players (FY-55) also get "Share with friends" on mountCopy and a "Friends' runs" list on mountPaste, for
+ *   the games in SHARE_GAMES. Nothing is sent until Share is pressed; signed out or offline, neither appears.
  * Text is only ever written with textContent. Nothing here calls the network.
  */
 (function () {
@@ -384,6 +386,9 @@ html[data-theme="light"]{--nrc-bg:rgba(255,255,255,.94);--nrc-fg:#1b2033;--nrc-m
 .noyvj-rc *{box-sizing:border-box}
 .noyvj-rc-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .noyvj-rc-label{font-weight:600}
+.noyvj-rc-friend{flex:1 1 11rem;min-width:0;overflow-wrap:anywhere}
+.noyvj-rc-friends{margin-top:.6rem}
+.noyvj-rc-friends .noyvj-rc-row{margin-top:.35rem}
 label.noyvj-rc-label{display:block;margin-bottom:.4rem}
 .noyvj-rc-code{flex:1 1 12rem;min-width:0;padding:.3rem .55rem;border:1px dashed var(--nrc-border);border-radius:6px;font:700 .95rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all}
 .noyvj-rc-btn{min-height:44px;min-width:44px;padding:.4rem .9rem;border:2px solid var(--nrc-border);border-radius:8px;background:transparent;color:var(--nrc-fg);font:600 .9rem system-ui,sans-serif;cursor:pointer}
@@ -442,6 +447,21 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
 
   const NOT_VERIFIED = "Run codes are not checked against a server: anyone can write one with any result, so treat it as a friendly challenge, not proof.";
 
+  // ---- friends (FY-55): signed-in players only, and every failure is silent ----------------------
+  const API_BASE = "https://noyvjgames.fastapicloud.dev";
+  const TOKEN_KEY = "hub_bearer_token";   // shared/hub-auth.js
+  const SHARE_GAMES = ["aftermath", "grid", "loop", "thaw", "tide"];   // app/friend_runs.py GAMES
+  function token() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
+  const canShare = (game) => SHARE_GAMES.indexOf(game) >= 0 && !!token();
+  function friendsApi(method, path, body) {
+    const headers = { Authorization: "Bearer " + token() };
+    if (body) headers["Content-Type"] = "application/json";
+    return fetch(API_BASE + path, { method, headers, cache: "no-store", body: body ? JSON.stringify(body) : undefined })
+      .then((res) => res.json().catch(() => null).then((data) => ({ ok: res.ok, status: res.status, data })))
+      .catch(() => ({ ok: false, status: 0, data: null }));
+  }
+  const shareRun = (code) => friendsApi("PUT", "/users/me/friend-runs", { code });
+
   // ---- "Copy run code" (run-end screen) -----------------------------------------------------------
   /**
    * mountCopy(container, { game, run | getRun, label, buttonLabel, describe, onCopy })
@@ -463,6 +483,11 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
     const code = el("code", "noyvj-rc-code", "");
     const btn = el("button", "noyvj-rc-btn", "", { type: "button" });
     row.append(label, code, btn);
+    let share = null;
+    if (canShare(opts.game)) {
+      share = el("button", "noyvj-rc-btn noyvj-rc-share", "Share with friends", { type: "button" });
+      row.append(share);
+    }
     const preview = el("p", "noyvj-rc-preview", "");
     const hint = el("p", "noyvj-rc-hint", "Send this to a friend: they can paste it to see your run. " + NOT_VERIFIED);
     const status = el("p", "noyvj-rc-status", "", { role: "status", "aria-live": "polite" });
@@ -483,6 +508,7 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
       btn.textContent = "⧉ " + btnLabel;
       btn.disabled = !r.code;
       btn.setAttribute("aria-label", btnLabel);
+      if (share) share.disabled = !r.code;
       preview.hidden = !r.code;
       preview.textContent = r.code ? "A friend will see: " + describe(decode(r.code, opts.game), opts.describe) : "";
       hint.hidden = !r.code;
@@ -513,6 +539,20 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
         }
       });
     });
+    if (share) {
+      share.addEventListener("click", () => {
+        const r = build(source());
+        paint(r);
+        if (!r.code) return;
+        status.textContent = "Sharing...";
+        shareRun(r.code).then((res) => {
+          status.textContent = res.ok ? "✓ Your accepted friends can now see this run (Friends page)."
+            : res.status === 401 ? "Sign in on the hub again to share."
+              : res.status === 429 ? "Too many actions just now. Try again later."
+                : "Sharing did not work just now. You can still copy the code.";
+        });
+      });
+    }
     update();
     return { update, destroy() { root.remove(); }, element: root };
   }
@@ -548,6 +588,27 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
     const result = el("div", "noyvj-rc-result", "", { role: "status", "aria-live": "polite" });
     form.append(label, row, hint, err, result);
     host.appendChild(form);
+    if (canShare(opts.game)) listFriendRuns();
+    function listFriendRuns() {
+      friendsApi("GET", "/users/me/friend-runs?game=" + encodeURIComponent(opts.game)).then((res) => {
+        const runs = res.ok && res.data && Array.isArray(res.data.friends) ? res.data.friends : [];
+        const usable = runs.map((r) => ({ name: String(r.username || ""), d: decode(r.code, opts.game) })).filter((r) => r.name && r.d.ok);
+        if (!usable.length || !form.isConnected) return;
+        const box = el("div", "noyvj-rc-friends");
+        box.append(el("p", "noyvj-rc-label", "Friends' runs"));
+        usable.forEach((r) => {
+          const line = el("div", "noyvj-rc-row");
+          const view = el("button", "noyvj-rc-btn", "View", { type: "button", "aria-label": "View " + r.name + "'s run" });
+          view.addEventListener("click", () => {
+            input.value = r.d.code;
+            form.requestSubmit();
+          });
+          line.append(el("span", "noyvj-rc-friend", describe(r.d, Object.assign({}, opts.describe, { prefix: r.name }))), view);
+          box.append(line);
+        });
+        form.insertBefore(box, result);
+      });
+    }
 
     function setError(message) {
       err.hidden = !message;

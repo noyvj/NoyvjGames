@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "Claim reports can now be sent. Press Report a problem beside a claim, Prepare report to see exactly what it holds, then Send report. No name or account goes with it, and the draft stays on your device if sending does not work."
+    },
+    {
       "date": "2026-10-08",
       "entry": "New: a Copy result button under the Archive copies a one-line result (how much of the set's archive you found, and your achievements) to share. Earned achievements now have a Share button, and a Credits link sits at the bottom of the page."
     },

@@ -148,3 +148,17 @@ def test_fits_a_phone_and_light_theme(harness):
     bg = h.page.evaluate("getComputedStyle(document.querySelector('.steward-card')).backgroundColor")
     assert bg.startswith("rgba(255, 255, 255") or bg.startswith("rgb(255, 255, 255")
     assert h.errors == []
+
+
+def test_a_letter_grade_shows_beside_the_numbers(harness):
+    """C-25: Grid's best clean share, operator grade and resilience."""
+    saves = [save("grid", "2026-12-24T12:00:00", {"summary": [
+        {"label": "Best clean share in a round", "value": 62, "unit": "%"},
+        {"label": "Operator grade", "text": "B", "unit": ""},
+        {"label": "Grid resilience", "value": 74, "unit": "of 100"},
+    ]}), save("tide", "2026-12-24T12:00:00", {"summary": [
+        {"label": "Too long", "text": "excellent", "unit": ""}, {"label": "Markup", "text": "<b>", "unit": ""}]})]
+    h = open_page(harness, saves=saves)
+    numbers = h.page.locator("#grid .steward-stat-number").all_inner_texts()
+    assert numbers == ["62%", "B", "74 of 100"] and h.page.locator("#grid .steward-bar").count() == 2
+    assert "does not carry summary numbers" in card_text(h, "tide") and h.errors == []

@@ -103,6 +103,16 @@ EXPECTED_ROUTES = [
     ("GET", "/challenges/{code}"),
     ("POST", "/challenges/{code}/results"),
     ("DELETE", "/challenges/{code}"),
+    ("GET", "/users/me/friend-runs"),
+    ("PUT", "/users/me/friend-runs"),
+    ("DELETE", "/users/me/friend-runs/{game_id}"),
+    ("POST", "/claim-reports"),
+    ("GET", "/claim-reports"),
+    ("PATCH", "/claim-reports/{report_id}"),
+    ("PATCH", "/claim-reports/{report_id}/fixed"),
+    ("GET", "/activity"),
+    ("GET", "/users/me/activity"),
+    ("PUT", "/users/me/activity"),
 ]
 
 

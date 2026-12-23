@@ -13,7 +13,7 @@ from grid_rules import (
     POLICY_LEVER_DURATION, SCENARIOS, SEED_GAME, SNAPSHOT_MAX, WEATHER_LOG_MAX_ENTRIES,
 )
 from grid_career_data import _sync_perks, save_career_to_storage, validate_career
-from grid_achievements import ACHIEVEMENTS, achievement_ids_earned, renewable_capacity_share
+from grid_achievements import ACHIEVEMENTS, achievement_ids_earned
 from grid_shadow import SHADOW_MAX_ACTIONS
 
 
@@ -469,9 +469,9 @@ def load_report_text():
 # B-23: a few honest, already-computed numbers for the hub's Climate Steward page. Written into the save as a
 # read-only `summary` list ({label, value, unit, note?}); never read back by load_state().
 def steward_summary():
-    played = len(runstate.state.clean_fraction_log)
+    log = runstate.state.clean_fraction_log
     return [
-        {"label": "Renewable share of capacity", "value": round(renewable_capacity_share() * 100), "unit": "%"},
-        {"label": "Rounds played", "value": played, "unit": ""},
-        {"label": "Plants built", "value": int(sum(runstate.state.cumulative_built.values())), "unit": ""},
+        {"label": "Best clean share in a round", "value": round(max(log, default=0) * 100), "unit": "%"},
+        {"label": "Operator grade", "text": runstate.state.benchmark_grade() or "-", "unit": ""},
+        {"label": "Grid resilience", "value": runstate.state.resilience_score(), "unit": "of 100"},
     ]
