@@ -35,6 +35,7 @@ from thaw_rules import (
 )
 from thaw_runs import render_field_notes, render_hold_line
 from thaw_setup import render_run_setup
+from thaw_story import render_station_crew
 from thaw_saveparts import render_load_notice
 from thaw_savestate import render_history_readout
 from thaw_sciencelog import render_science_log
@@ -81,6 +82,7 @@ def render():
     render_highlights()
     render_hold_line()
     render_run_setup()
+    render_station_crew()  # GG-11
     render_field_notes()
     render_temp_unit()
     _render_hard_mode()

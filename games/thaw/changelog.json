@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: story mode, The Station Crew. Three crew members (a field ecologist, a sensor technician and a climate modeller) comment on their own region each round, with a different mood for calm, melting, critical and recovering regions, and from round 4 the page names the ending the spread of outcomes points to: The Network Holds, Uneven Ground or Thin Ice, each with a hopeful closing note. It changes no number and adds nothing to your save, and the Story switch (bottom left) hides it with the other story text."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: optional crisis events (Run setup > Crisis events, off by default, chosen before round 1): a wildfire, sinkhole road, heatwave or funding slump can put a warning on one region with a 2-3 round countdown, shown at the station desk and announced to screen readers. Add a Preservation or Monitoring unit to that region in time and it is defused; if not, a small setback lands (a little extra warming, or a 20-fund repair bill, never below zero). Warnings come on a fixed schedule from the round number, so nothing is luck. A run with crises on is marked unranked."
   },
   {

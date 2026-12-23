@@ -60,7 +60,7 @@
     {
       "id": "pc-story-panel",
       "title": "Four regions, one story",
-      "members": ["#shared-research"],
+      "members": ["#shared-research", "#station-crew"],
       "group": "Details",
       "label": "🧊 Four regions, one story"
     },
