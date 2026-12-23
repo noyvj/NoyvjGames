@@ -53,3 +53,9 @@ The six launch keepers are fixed by your answer: the **builder** first (he knock
 
 My lean (not a decision): **Option 2** fits your taste best (a notebook being filled in, collecting and completing, no deadline), with Option 1's caretaker as one recurring character inside it.
 
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **Dg3** Dream game: which main story do you want (three options are written in `planning/DREAM-GAME-PLAN.md`: 1 The Sleeping Caretaker, 2 The Ledger of the Cabin, 3 Why It Is Always Night)?
+  Decision: Option 2 (the Ledger of the Cabin: a notebook you fill in, collecting and completing, no deadline), with Option 1's broken caretaker machine as a recurring character inside it. Say "2", another number, or a mix; keeper quests (TODO DG-4) wait on this.

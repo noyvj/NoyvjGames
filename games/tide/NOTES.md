@@ -603,3 +603,32 @@ Tide's second community line (the first, D9, is the seawall pace median). No new
 - **The line.** `#coastline-community` (`.comparison-message`, `data-mview="coast"`, right under `#community-index`, in the dashboard "Coastline" panel and the Desktop "Sea level, damage and adaptation" window). An inline script at the end of `index.html` (copied to `pc.html`) fetches `GET /stats/games/tide`, reads `fields.coastline_kept.mean` and `.count` and hands them to `set_community_coastline(mean, count)`; `coastline_community_text()` owns the wording: "Players keep on average 4.3 of 6 coastline rows dry; you keep 5 (from 12 settlements)." On other terms (another coastline, sea scenario, custom rules or a daily) it shows only the average, names the standard terms and says there is nothing to compare. The number is a plain group mean (the backend hides any field with fewer than 3 values and never returns a min or max); no percentile is shown. `render()` redraws it every time so "you keep" follows the sea.
 - **Reduce data.** The script makes no request while `hub_reduce_data` is `"1"` (or unset with the browser's Data Saver on); nothing is cached, so the line then stays hidden. Every failure leaves it hidden.
 - Tests: `tests/test_r30_coastline_community.py` (34).
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La28** Tide: should the three scenario speeds really follow the IPCC numbers (R4-TI-11)? Changing them would move the game's pinned balance tests; the planned note beside the picker already shows the IPCC figures (0.44, 0.56 and 0.77 m by 2100) with their source.
+  Decision: no, keep the game's own simpler speeds and let the note show the real numbers. Say "change" to move the game's numbers too.
+- **La29** Tide: rescue boats (R4-PI-2). May storm seasons show one to three boats as dots, where you choose which of two gates to open for each, a wrong choice just leaves the boat waiting in harbour until the next season (nobody lost), and Restore stays available?
+  Decision: yes. Say yes and the local AI can build it.
+- **La30** Tide: harbour mysteries (R4-PI-10). May there be six short cases, each with three tide-log entries and three possible causes to name, where every cause is a real natural thing with a named source and a wrong guess just lets you try again?
+  Decision: yes. Say yes and the local AI can build it.
+- **La31** Tide: wreck sites (R4-PI-22) need a "survey". May you spend one free survey per season on a tile to reveal a site, with six invented sites of three salvage items each (no real shipwrecks)?
+  Decision: yes. Say yes and the local AI can build it.
+- **La32** Tide: chart-reading puzzles (R4-PI-24). May there be eight hand-made puzzles where two bearings and a depth reading let you tap where the lighthouse stands, with a generous tolerance and a check button?
+  Decision: yes. Say yes and the local AI can build it.
+- **La33** Tide: the boatyard (R4-PI-25). May it be six old boats, each needing four parts sorted from a shelf by a plain rule, each joining a shelf with the last captain's quiet log, nothing timed?
+  Decision: yes. Say yes and the local AI can build it.
+- **La65** Tide: Specimen Jars (R4-PI-3). How many jars, and what reveals each one?
+  Decision: all 24 species, each revealed by reaching a threshold on one ocean measure, shown as a CSS jar shelf.
+- **Ti1** Tide: Lucky Catch (GD-13) was changed from a roll on each Advance Season to a shoal that arrives after every 3rd season and waits until you cast the net, so no luck is involved and a 12-species collection is always completable. Is that acceptable?
+  Decision: yes.
+- **Ti2** Tide: the rival harbours (GD-6) are beaten by having at least their season-10 population AND funds, and a beaten rival's opening becomes a starting preset. Is that the right rule?
+  Decision: yes.
+- **Ti3** Tide: reef corals (GD-7) bleach at acidity 15 or more and come back as young corals when it falls; healthy corals add up to +20% fishing yield and cut storm surge by up to 25%. Are those numbers right?
+  Decision: yes.
+- **Ti4** Tide: for GD-2 (Charter Marks), what are the earn rates, and may a starting sandbag tier be a purchasable unlock?
+  Decision: I will propose rates if you say "propose".
+- **Ti5** Tide: for GD-10 (Harbor Trials levels), what par scores and star thresholds do you want?
+  Decision: I will propose them from the existing scenarios if you say "propose".

@@ -298,3 +298,10 @@ move 6 px and lasts until pointerup with `e.pointerType === "touch"` and a secon
 
 ### R4-DEPC-7, R4-DEMO-6, R4-DEMO-8, R4-DEMO-9 (alternate layouts): not designed in this pass
 They need the shared phone-layout decision (bottom sheet versus the existing sticky dock) asked in the LA-13 report.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La54** Dead Reckoning: "fix marks" and "waypoints" (R4-DEPC-4, R4-DEMO-3). What should these be?
+  Decision: a fix mark is a pencil cross you put on the chart as a note (at most 5 per chart, not scored, cleared on a new chart, not saved), and "Add a waypoint" sets the ruler point there. Say yes and Claude writes the steps.

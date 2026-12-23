@@ -664,3 +664,26 @@ The best-run pace line (G-21) now runs through `shared/ghost.py` (written to the
 ## Z-6 Weekly challenge (2026-12-23)
 
 - **Z-6 Weekly challenge.** `thaw_weekly.py` (before `thaw_renderer` in `_PART_NAMES` and in `boot.js`; the page also loads `shared/weekly.js` and writes `shared/weekly.py` into Pyodide): the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`; this game implements its own ones: its modifiers are two presets with a goal (`thaw_severe_calm`: Severe, no round reading critical through round 24, from `region.acceleration_history`; `thaw_standard_saved`: Standard, `temperature_saved()` of 20 by round 24): taking it on calls `set_difficulty()` before round 1 (a Severe run is already unranked). `render()` ends with `sync_weekly(render)`. Tests: `tests/test_weekly.py`. A `weekly_lib.Adapter` shows the corner card only in that game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device), and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal that cannot be met on this run says nothing is lost.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La48** Thaw: the Ice Core Archive (R4-PT-4) needs an unlock rule. May core number n open when your furthest round in any region reaches n + 1, so a long game (about 50 rounds) opens all 30?
+  Decision: yes. It reads the existing archive progress, so nothing new is saved. Say yes, or give your own rule.
+- **La49** Thaw: the temperature chart legend (R4-THPC-2). There is no single chart to put a legend on, as each region draws its own graph. May the legend simply show and hide the four region cards instead of building a new combined chart?
+  Decision: yes. Say "new chart" if you want one combined chart.
+- **La50** Thaw: graph zoom (R4-THPC-6). A bare mouse wheel would trap page scrolling. May zoom be Ctrl+wheel plus two buttons, "Last 10" and "All", with the plain wheel left alone?
+  Decision: yes, the same rule as Aftermath's map. Say yes and the local AI can build it.
+- **La66** Thaw: drone fleet (R4-PT-1, needs art and a wiring puzzle) and changing how a region fails (R4-PT-2).
+  Decision: defer both until a scope talk.
+- **Th5** Thaw: Thaw has Invest buttons, not funding sliders, so the phone funds bar (R4-THMO-2) is an extra planning section that presses the Invest buttons; the normal Invest rows stay because investing cannot be undone. Is that fine?
+  Decision: yes. Say "no" to hide the normal Invest rows on phones.
+- **Th6** Thaw: focus mode (R4-THMO-7) is opt-in with an "All" button as the default. Should phones start focused on Region A instead?
+  Decision: no, keep "All" as the default. Say "yes" to start focused on Region A.
+- **Th7** Thaw: the four new per-device phone switches are not part of the exported settings code. Should they be added to it?
+  Decision: not yet. Say "yes" to add them.
+- **Th8** Thaw: GG-10 asks for a 10-second "stabilise" minigame, but nothing in the games is timed. May it become an untimed "route N sensors" puzzle, or be dropped?
+  Decision: make it an untimed puzzle.
+- **Th9** Thaw: runs that use difficulty presets, the daily boon, grants or crises are unranked; loadouts stay ranked like policy stances. Is that right?
+  Decision: yes.

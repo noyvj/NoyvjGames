@@ -1408,3 +1408,26 @@ def test_the_boreal_forest_opens_and_a_plot_can_be_cleared(base):
         assert page.page_errors == []
         browser.close()
 ```
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La20** Canopy: the river (R4-CA-1) needs a shape. May it be a fixed river down one column, only on a new River level set, where plots beside it grow about 20 percent faster and clearing a plot upstream slows the plots directly downstream by about 10 percent until it is replanted?
+  Decision: yes, River levels only, so the numbers the main game's tests pin never change. Say yes and the local AI can build it; or give your own percentages.
+- **La21** Canopy: access roads (R4-CA-2). May a road be a fixed line of tiles on a new Roads level set, where clearing a plot touching the road costs about 20 percent less but each road tile lowers the wildlife count on both sides a little, shown with a visible split line?
+  Decision: yes, new Roads levels only. Say yes and the local AI can build it.
+- **La22** Canopy: natural regrowth (R4-CA-3) lets a bare plot beside three or more mature plots recover for free. Should it be an opt-in Settings switch, off by default, and never active in the Pacifist and Scorched challenges or the replant contract?
+  Decision: yes, opt-in, with drifting seed specks that stop under Reduce Motion. Say "on by default" if you want it always on.
+- **La23** Canopy: wildlife rescue (R4-PC-1). May clearing a plot show a displaced animal that you tap and then drop onto any mature plot, with a shelter badge the first time each kind is rescued, an animal that is never moved simply waiting, and nothing timed?
+  Decision: yes. Say yes and the local AI can build it.
+- **La24** Canopy: forest fog (R4-PC-7). May it be an opt-in Settings switch (off by default) that hides unexplored plots in pale mist, clears them when you tend a neighbour, and never blocks any action?
+  Decision: yes, opt-in and still under Reduce Motion. Say yes and the local AI can build it.
+- **La25** Canopy: farmer partners (R4-PC-12). May there be three invented neighbouring farmers, each a card with a request (for example a tree line on their north edge) and a one-sentence reason from their side, planned on a practice board with a plain checklist and nothing penalised?
+  Decision: yes. Say yes and the local AI can build it.
+- **La26** Canopy: the bed-time mode (R4-CAMO-7) hides numbers except one. Which one: "Mature trees" (for example 12 of 36)? It would reuse the existing dim and calm settings without editing the shared files.
+  Decision: Mature trees. Say yes, or name a different number.
+- **La68** Canopy: Boreal and Tropical forests (R4-CA-4). Should they be extra regions that unlock as the main forest grows (like Highland and Wetland), or a forest type you pick when starting a new forest?
+  Decision: extra unlockable regions (at forest values 10,000 and 20,000), growing at 0.6x and 1.5x speed. These numbers are game choices; the loss causes are sourced. Say yes and the local AI can build it from the steps already written.
+- **La69** Canopy: should finding every species in the Boreal or Tropical region earn an achievement?
+  Decision: not yet; it can be a later item.

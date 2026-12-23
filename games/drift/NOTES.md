@@ -1296,3 +1296,26 @@ def run_whatif(index, swap):
 ## Z-6 Weekly challenge (2026-12-23)
 
 - **Z-6 Weekly challenge.** `drift_weekly.py` (before `drift_renderer` in `_PART_NAMES` and in `boot.js`; the page also loads `shared/weekly.js` and writes `shared/weekly.py` into Pyodide): the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`; this game implements its own ones: its modifiers are three difficulty tiers with a round limit (`drift_standard_thriving` 16, `drift_rigorous_net_positive` 14, `drift_demanding_thriving` 12): taking it on calls `apply_tier()` where `tier_available()` allows, the check reads `current_tier_id()`, `region.thriving_round` and `region.net_positive_round`. `render()` calls `sync_weekly(render)` right after the trend graph. Tests: `tests/test_weekly.py`. A `weekly_lib.Adapter` shows the corner card only in that game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device), and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal that cannot be met on this run says nothing is lost.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **Dr1** Drift: the Council vote (GI-23) is an inline card above Advance Round, not a pop-up. Is that fine?
+  Decision: yes, an inline card keeps the page calm.
+- **Dr2** Drift: should a run that uses the new opt-in systems (grants, advisors, seasons) be tagged like a Planner-assist run, so tier bests stay clean?
+  Decision: yes, tag the run.
+- **Dr3** Drift: should the passive comparison region also get grants, advisors and votes? Only seasons are mirrored there now.
+  Decision: no, keep the comparison plain.
+- **La13** Drift: the arrival mix (R4-DR-1) wants a bar showing who arrived. May it be three groups (households with children, single adults, older adults) that each need a different service (schools and childcare, housing, health), with the split fixed per round and the total arrivals unchanged?
+  Decision: yes. Keeping the total unchanged leaves the existing balance numbers alone, and groups stay counts, never people. Say yes and the local AI can build it.
+- **La14** Drift: modular versus permanent housing (R4-DR-5). May modular units cost about 60 percent as much and add capacity at once but cost about 50 percent more to run each round, while permanent homes cost full price, finish two rounds later and are cheap to keep?
+  Decision: yes, as a choice on the housing button with those starting numbers (the local AI tunes them with the balance tests). Say yes, or give your own numbers.
+- **La15** Drift: the neighbour book (R4-PD-1) is a card per housed household with an invented note, which breaks Drift's rule: "Institutions, not individuals ... Never individual migrant stories or named people." Keep the rule, or change it?
+  Decision: keep the rule. Say "keep" and the local AI builds the same collector's book as a "service book": one page per kind of service you build (clinic, school, language class, bus line) with a short factual note. Say "change" only if you want invented household cards, which lifts the rule.
+- **La16** Drift: Arkship mode (R4-PD-4) retells the game as a space habitat taking in refugees from a failing colony. Could it be one more skin (words and colours swapped, ring-ships in place of towns, same rules) rather than a new mode?
+  Decision: yes, as a skin using the existing skin switch, with no new art beyond colours. Say "later" to park it.
+- **La17** Drift: the region charter (R4-PD-5) says "every five-round council goal", but Drift has no five-round goal (the Mayor's Council offers one pick every 10 rounds). May it be one charter clause for each council program you adopt (nine at most)?
+  Decision: yes. Say yes and the local AI can build it as a four-step chain.
+- **La18** Drift: a building search (R4-DRPC-5) as Ctrl+F would replace the browser's own find, and buildings have no names. May it be a small Find box, opened with the / key, that highlights buildings by kind (housing, services, infrastructure) instead?
+  Decision: yes, and leave Ctrl+F alone. Say yes and the local AI can build it.

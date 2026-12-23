@@ -233,3 +233,12 @@ LGPC-1 can follow the zoom: the zoom leaves presses on `[data-pin]` alone on pur
 action (pick the source on pointerdown, the destination found with `magnetPin` on pointerup), plus a preview line drawn
 in a separate overlay SVG (not inside `#lg-board`, which the engine replaces). LGPC-4 needs an engine view of a chip's
 inside circuit and Duplicate/Delete rules for wired chips; left for a later pass.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **Lg1** Logic Gates: on Desktop, A, O and X now add an AND, OR or XOR chip, and Shift+N adds a NOT because plain N already means "Next level". Is Shift+N acceptable?
+  Decision: yes. Say "no" and name the key you would rather use for NOT.
+- **Lg2** Logic Gates: clicking a truth-table row to set the switches counts as a switch flip in the stats. Is that fine?
+  Decision: yes, it is still you flipping switches. Say "no" to leave those clicks out of the flips stat.

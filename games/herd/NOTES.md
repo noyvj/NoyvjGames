@@ -1777,3 +1777,22 @@ def test_a_visit_and_the_end_of_a_round_in_the_real_page(base):
      `achievements.json` and the hub's counts); add two later if wanted.
   3. More than one season layout (other farm sets, or a new set each season from the run seed)? Default: one fixed
      layout, so par and the three-star mark are proved by search; a rotating set would need par recomputed per set.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **He1** Herd: the Calm barn word (R4-HEMO-7) says "Healthy farm" only while methane pressure on income is under 25 percent, then "Methane is rising". Keep that, or always show "Healthy farm"?
+  Decision: keep it, so the word stays honest. Say "always" to show the literal words every time.
+- **He2** Herd: the new thin top strip (R4-HEMO-2) replaces the shared funds, herd and methane bar on phones, and it leaves out herd size. Is that OK?
+  Decision: yes. Say "no" to keep herd size in the strip.
+- **He3** Herd: "Pin as a goal" on a lever (R4-HEPC-3) only adds a visible Goal badge. Should a pinned goal also feed the pinned-stats strip or the report card?
+  Decision: not yet. Say "yes" and name where.
+- **He4** Herd: should a farm that uses the daily perk (GF-30) be unranked for the leaderboard? It currently still counts, because every player gets the same perk pair on a given date.
+  Decision: keep it ranked.
+- **La19** Herd: the three-round lever planner (R4-HEPC-7) is already largely built as the what-if planner, which looks 5 or 10 rounds ahead. Keep it as built, or add a 3-round view as well?
+  Decision: add the 3-round view (a one-line change to `PLAN_HORIZONS = (3, 5, 10)`) and tick the item done. Say "keep" to tick it done with 5 and 10 only.
+- **La70** Herd: Extension Officer mode (R4-PH-2). Should a good advisory season feed the main game (for example one legacy point for the first three-star season), and should the mode have achievements?
+  Decision: not yet. The first version stays separate, so the main score, leaderboard and achievement counts are untouched; both can be later items.
+- **La71** Herd: Extension Officer farms. One fixed set of three farms, or a new set each season drawn from the run seed?
+  Decision: one fixed set for now, so three stars is proven reachable without luck.

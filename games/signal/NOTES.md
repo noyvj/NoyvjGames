@@ -156,3 +156,14 @@ def test_a_win_locates_a_probe_and_a_loss_does_not(g):
 - **Tests:** engine as above; browser `tests/test_distress_calls_browser.py` (NEW): open the panel, wait for
   `window.SignalPage.engineReady`, 8 sectors listed, the line reads "Sector 1: 0 of 6 probes located.", sector 2's count
   reads "opens after sector 1", `#result-calls` hidden, no page errors.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La27** Signal: "hold Space" for the ping reach rings (R4-SIPC-5) clashes with Space, which already marks a tile. Which key instead? (Held Shift is already the distance ruler on the Desktop page.)
+  Decision: G, for "guide". Say yes and the local AI can build it with the rings drawn only from your own pings.
+- **La58** Signal: distress-call map (R4-PU-4). Should archive and practice solves count toward the map, and should its eight sectors get names?
+  Decision: yes, every solve counts (it is not a streak), and plain sector numbers, no names.
+- **Si1** Signal: the hold-to-aim bubble (R4-SIMO-1) shows the tile name and what is already known there; a real "ping preview" would be a free ping, which Signal never allows. Is the bubble enough?
+  Decision: yes. Say "no" if you want a different kind of preview.

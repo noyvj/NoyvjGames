@@ -802,3 +802,26 @@ Boss rounds (GC-10), ribbon effects (GC-6), challenges (GC-27), town support (GC
 - Every new panel is a `<details id="x-panel">` in `index.html` and a `composites` entry in `pc-config.json` (a Desktop window under the Game menu). `style-6-features.css` holds their styles. Saved numbers must stay at or above 0 (the shared smoke test flags a negative one).
 - `index.html` is now above the old 16,500-token cap (this game's own cap is 18,000 in `tests/test_file_sizes.py`); `shared/tests/test_game_file_sizes.py` still lists 16,500 for Grid and must be raised to match.
 - Left out on purpose: GC-5 (five new plant types touch every `PLANT_TYPES` table, row, icon and test: a job of its own) and C-30 (render() measured about 5 ms in Pyodide, and closed log panels already skip their work, so there was nothing slow to batch).
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **Gr1** Grid: two challenge rules were adjusted so they can be won: Coal Forever asks for grade B (A is only reachable by building coal in the last round), and Frugal means at most 300 spent between two rounds (a 300 lifetime cap is unwinnable). Is that OK?
+  Decision: yes.
+- **La38** Grid: the dispatch puzzle (GC-3). May it be an optional step each round, with tap-to-order instead of dragging (tap a plant to place it next in the queue), where cheapest-first earns full revenue and any other order loses up to 10 percent of it, and a Skip button?
+  Decision: yes. Say yes and the local AI can build it.
+- **La39** Grid: a siting map (GC-7) and transmission lines (R4-GR-3) both need places for plants. May one small 6 by 6 tile map serve both (tiles of ridge, desert, river and plain, the city on one tile), where a plant more than 3 tiles from the city delivers 80 percent unless you pay for a line, and coal or nuclear beside the city costs a little revenue?
+  Decision: yes, as an opt-in Map mode at the start of a run, default off, so existing balance tests hold. Say yes and the local AI can build it.
+- **La40** Grid: neighbour trading (GC-22) has no "negotiated price" rule. May the neighbour instead offer one fixed take-it-or-leave-it price each round (no haggling), with the interconnector limit at 2 units?
+  Decision: yes (no luck, no haggling). Say yes and the local AI can build it.
+- **La41** Grid: the winter and summer split (R4-GR-4) changes every demand and revenue test. May it be an opt-in Two seasons mode (default off) with the normal round untouched?
+  Decision: yes. Say yes and the local AI can build it.
+- **La42** Grid: fault tracing (R4-PG-17). May a flicker show three dials (frequency, voltage, load) and three possible causes, where naming the right one adds about 5 percent revenue for that round and a wrong guess costs nothing?
+  Decision: yes. Say yes and the local AI can build it.
+- **La43** Grid: equippable parts (R4-PG-20). May each plant have three slots and 12 parts in all, each unlocked by a fixed milestone (no random drops) and each changing one number by about 5 percent?
+  Decision: yes. Say yes and the local AI can build it.
+- **La44** Grid: the Continental Grid endgame (R4-PG-22). May it open after you finish a normal run, run four regions one after another, and show numbers in billions with a plain "bn" label and no new mechanics beyond sums?
+  Decision: yes. Say yes and the local AI can build it.
+- **La45** Grid: the parts catalogue (R4-PG-14) asked for 40 components, but the open EIA data covers only 17 real plant types that fit the game. Keep the 17 as the full catalogue, or name another source for the rest?
+  Decision: keep the 17 and call that the catalogue. Say "NREL" to also look at NREL's technology baseline later.

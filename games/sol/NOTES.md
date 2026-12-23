@@ -958,3 +958,24 @@ def update_research_fork_list():
 ## Z-6 Weekly challenge (2026-12-23)
 
 - **Z-6 Weekly challenge.** `sol_weekly.py` (before `sol_run` in `_PART_NAMES` and in `boot.js`; the page also loads `shared/weekly.js` and writes `shared/weekly.py` into Pyodide): the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`; this game implements its own ones: its modifiers are two snapshot goals read from Earth's `planet_state` (`sol_lean_earth`, `sol_green_economy`): every condition must hold at the same moment, checked from `tick()` once a second while the challenge is taken on; a Scarcity Run is never judged; nothing in the game changes. Tests: `tests/test_weekly.py`. A `weekly_lib.Adapter` shows the corner card only in that game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device), and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal that cannot be met on this run says nothing is lost.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La34** SOL: the signature buildings (R4-SO-3), one per world with a special rule. May each rule only change that world's own numbers (about plus 10 percent on one thing there), so the core simulation and other worlds never move?
+  Decision: yes, in-world effects only (the Venus example about neighbouring ecology is skipped). Say yes and the local AI can build all eight; or say "cross-world" to allow effects between worlds.
+- **La35** SOL: alternate openings (R4-SO-11). May there be one first, a Mars start chosen from the new-game screen from day one (not unlocked later), with a fixed starting kit and its own early unlock order, and Venus later?
+  Decision: yes, Mars only first. Say yes and the local AI can build it.
+- **La36** SOL: rescue worlds (R4-SO-13). May there be six hand-made puzzle scenarios (for example "Ceres starts with no water and 5 percent ecology; bring it above 50 percent with six buildings"), with no timer and a free retry?
+  Decision: yes, six first. Say yes and the local AI can write them; Claude checks each is solvable.
+- **La37** SOL: the express opening (R4-PS-9). May it be a separate Quick start option on the new-game screen that teaches the first world by playing and opens the second system within five minutes, with the normal opening and its numbers untouched?
+  Decision: yes. Say yes and the local AI can build it.
+- **La61** SOL: what does a transfer move (R4-SO-2, R4-PS-26)? Travel is free view-switching now, and the eight worlds use eight different resources.
+  Decision: cargo, not the view. A depot turns one world's surplus into another world's resource at 70% value (capped at 200, the cap doubling per upgrade); transfer windows make shipments cheaper at the synodic window, and travel stays free.
+- **La62** SOL: Mastery web (R4-PS-12). How big, and does it sit alongside the prestige tree?
+  Decision: about 30 small nodes in 5 branches, 1 point per achievement and per first visit to a world, no refunds, separate from prestige.
+- **La63** SOL: Other Stars (R4-PS-22). May a seeded star system reuse SOL's eight world templates with renamed worlds and re-tuned numbers?
+  Decision: yes; a true world-data layer is too big a refactor.
+- **La64** SOL: tidy base (R4-PS-29). What does the base map look like?
+  Decision: a 6x6 grid per world of building icons, a neatness bonus of at most +5% yield, no art beyond emoji.

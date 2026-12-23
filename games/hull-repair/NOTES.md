@@ -373,3 +373,14 @@ def test_a_second_finger_cancels_the_first_fingers_line(base):
         assert page.page_errors == []
         browser.close()
 ```
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **Hr1** Hull Repair: on a phone the old "Next room" button is hidden and replaced by the big "One more board" button (R4-HRMO-10). Is that OK, or should both show?
+  Decision: yes, one button is enough. Say "no" to show both.
+- **Hr2** Hull Repair: the phone progress card (R4-HRMO-7) sits on the page behind the opening screen, not on the opening screen itself, because the shared opening screen has no slot for extra content. Is the in-page card acceptable?
+  Decision: yes. Say "no" and I will add a slot to the shared opening screen.
+- **La57** Hull Repair: zoom to fit (R4-HRMO-3). Double-tap already takes back two cells of a line, so may "fit the whole board" be a "Whole board" button instead of a double-tap?
+  Decision: yes.

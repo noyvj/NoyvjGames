@@ -1818,3 +1818,18 @@ def test_the_send_button_sends_and_the_line_says_so(game_env):
 ## Z-6 Weekly challenge (2026-12-23)
 
 - **Z-6 Weekly challenge.** `aftermath_weekly.py` (before `aftermath_renderer` in `_PART_NAMES` and in `boot.js`; the page also loads `shared/weekly.js` and writes `shared/weekly.py` into Pyodide): the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`; this game implements its own ones: its modifiers are two run options with a result (`aftermath_deluge_famine`: both curses, finish with 25 resources; `aftermath_fortified_slum`: the twist, finish with 120), on a plain classic run only: taking it on calls `set_curses()` / `set_twist()` while `can_change_options()`, and the check reads `runstate.run`. `render()` calls `sync_weekly(render)` after `render_challenge()`. Tests: `tests/test_weekly.py`. A `weekly_lib.Adapter` shows the corner card only in that game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device), and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal that cannot be met on this run says nothing is lost.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **Af1** Aftermath: the insurance and bet prices (insurance costs 50% of the damage midpoint and pays 60% back; the bet stakes 20 for 30 back at 85% of the midpoint) are my guesses. Are they about right, or should they cost more?
+  Decision: keep them for now; say "more" and I will raise them.
+- **Af2** Aftermath: the cursed-season names (Deluge, Famine, Blindfold) and the tier names (Singed, Scorched, Cinderborn) are my own wording. Any changes?
+  Decision: keep them. Tell me the names you would rather have.
+- **Af3** Aftermath: should the Compound Disaster boss (GE-4) reuse the emergency actions between its two phases, or get its own button?
+  Decision: reuse the emergency actions.
+- **Af4** Aftermath: for the challenge gauntlet (GE-11), should gauntlet runs switch the skill tree off so the par is fixed and provable?
+  Decision: yes, tree off, so every gauntlet has one provable par.
+- **La7** Aftermath: the skill map already pans and zooms (E-2), with Ctrl+wheel to zoom so the page can still scroll. For the hover card on each skill (R4-AFPC-1), keep Ctrl+wheel, and show the skill's earned rank instead of "which runs used it" (the game keeps ranks by use, not a list of runs)?
+  Decision: yes to both. Say yes and the local AI adds the hover card (cost, effect, rank) and the item is done; say "plain wheel" if you want the wheel alone to zoom.

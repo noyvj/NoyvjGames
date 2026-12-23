@@ -1032,3 +1032,14 @@ An optional way to see how one other settlement went, as a dashed line beside yo
 - **Needs from outside this folder:** `sw.js` / `offline-manifest.json` precache lists should gain `games/continuum/peers.js` and `peers.py`; the account export and `account_data.delete_account` do not yet know the new `ghost_series` table (reads join `users` and publishes sweep orphans, and the foreign key cascades on Postgres, but the export should list it); the backend change goes live with the owner's push.
 
 - **Seed system (Z-1e, 2026-10-12).** Continuum keeps its own geography seed as the accepted seed system (not `shared/seed.py`): the K-12 map is a pure function of one seed number through its own LCG (`geography.generate`), shown, re-rollable, typable and saved as `campaign.ui["geography"]["seed"]` only when a map is chosen. The only `random` use (`naming.py`) is `random.Random(seed)` of an argument (exempt in `shared/tests/test_runtime_random_use.py`).
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La46** Continuum: the relic hunt (R4-PO-2) needs 64 relics (eight per era). May they be invented objects of the settlement (a clay seed jar, a signal lamp) with a one-sentence description and no real-world claim, found by tapping a glowing object in that era's Look Back view, with a "relics left: n" counter so nothing is hidden?
+  Decision: yes. Say yes and the local AI can draft the 64; Claude reads them over.
+- **La47** Continuum: the low-power 2D view (R4-COMO-6). Is the existing 2D diorama (plus the 2D/3D button and lite mode) enough, or do you want a new flat map with a tap sheet per building?
+  Decision: the existing diorama is enough. Say yes and the item is ticked done; say "new map" to build the flat map.
+- **La67** Continuum: Lantern keeper walking mode (R4-PO-1) and collectable robot caretakers (R4-PO-4). Both need 3D art direction.
+  Decision: defer both.

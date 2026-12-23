@@ -9,7 +9,7 @@ Company and motivation for the owner while building; ideas and dreams, not playt
 - **Runs on the owner's Mac**, started by hand at first (a timer later). Not GitHub Actions, not the backend.
 - **The model is local and free.** The model call is behind one small interface with three providers: `fake` (templates, for tests, costs nothing), `ollama` (host and model are settings, so it can point at the Mac or the Alienware laptop's Ollama), and `claude` (optional, paid, off by default). The owner is setting the Alienware back up; Ollama is NOT installed on the Mac and the owner said not to install it (use fake mode until the Alienware answers).
 - **Everything private.** State, memories, diary, dreams, wishes and the usage log live in the owner notes store (`PUT/GET /owner/notes/resident-state`, `resident-diary`, `resident-usage`; 1 MB each, written with the admin token the Mac already has in `.ai-admin-token`). The diary page `resident.html` is behind `shared/owner-gate.js` and is linked from the owner-only menu (`shared/owner-links.js`), so it shows up only when signed in as `noyvj`. The repo only holds code and the persona prompt (public is fine).
-- **Character: Ohm, the Optimizer** (see Playstyles below). Literal, precise, a little apologetic, keeps tallies of its own mistakes, hates being wrong. Starting biases: favourite game Signal, a grudge against one corner of the grid, an irrational dislike of sums of 7. These shift slowly. Never guilts the owner for being away.
+- **Character: Ohm, the Optimizer** (see Playstyles below). Literal, precise, a little apologetic, keeps tallies of its own mistakes, hates being wrong. Starting biases: favourite game Signal and a grudge against one corner of the grid. NO built-in irrational dislike (owner, 2026-12-23): dislikes are LEARNED from play instead, for example 'I usually lose when I try row 5, so now I am wary of row 5'. These shift slowly. Never guilts the owner for being away.
 - **First game: Signal** (DOM-free engine `signal_actions.handle_dict`, five-minute puzzles, daily seed plus practice, settable clock). In v1 "what to play" means which Signal mode (daily easy, daily hard, practice) its mood picks. Each later game is one adapter file (Station Medic next). A game adapter lists the legal moves from the view, strips anything a player could not see (the hidden answer), and every move the model picks is checked against that list and then by the engine.
 - **Caps (no money, so counts and time):** 40 moves per game, 80 model calls per wake, 2 wakes per day, every call and its seconds logged. A manual "wake up now" button/command exists from the first step; the scheduled timer comes last.
 - **Wishes:** dreams are unlimited (a journal the owner can use or ignore). Only ONE wish is active at a time; a new one is blocked until the owner finishes or dismisses it with buttons on the owner page. When the owner builds a wish, the next wake notices (the wish names what to look for), plays it and reacts. It only requests; it never changes code or the site.
@@ -42,3 +42,12 @@ A second game, art, animation, mood visuals, chat or visitors, public diary.
 
 ## Risks
 Small local models write generic ideas (mitigated by the citation rule and by pointing the dream step at the Alienware's larger model); the owner gate hides the page client-side only (the data is protected by the backend); the Mac must be on for a wake.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **Re1** Resident (Ohm): the authored table of how much each Signal mode rewards each playstyle (`resident/affordances.py`) holds my own guesses with a reason per mode. Do you want to review it, or is it fine for now?
+  Decision: fine for now. Say "review" and I will list the table in plain words.
+- **Re2** Resident (Ohm): Ohm's irrational dislike is "row 5", and the fake player opens on E5, so the dislike fires in almost every game. Keep it, or change it to something rarer (for example sums of 7)?
+  Decision: OWNER OVERRIDE (answer: no): Don’t give it an irrational dislike for now. Maybe it can learn “I usually lose if I try row 5 so now I’m scared to even use row 5” or something as it plays | recommendation was: change it to sums of 7, which is rarer and matches the plan. Say "keep" to leave row 5.

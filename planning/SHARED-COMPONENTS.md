@@ -877,3 +877,32 @@ Adoption: one line after `renderAchievements();` in the page's render function, 
 
 ## Replay format (Z-14, built 2026-12-23, pilot Signal)
 `shared/replay.py` and `shared/replay.js` (same rules, tested identical): a versioned record `{v, game, seed, mode, inputs, result}` where a schema passed in by the game lists the allowed actions and their whole-number arguments, so a code can carry nothing else; strict validation (any bad value rejects the whole record), caps, and a share code `REPLAY-<GAME>-XXXXX-...-CCCC`. `replay(handle, record, schema, start, frame)` feeds the inputs back deterministically and returns frames. A game adopts it by: writing a schema, a sandboxed `replay_run` (fresh state, clock set to the puzzle day, the player's state restored afterwards, nothing saved or reported), and a recorder hook that keeps only requests the engine accepted. Signal's example: `games/signal/signal_replay.py`, `app-4-replay.js` and its Replay section in `games/signal/CLAUDE.md`. A replay code attached to a bug report reproduces the puzzle on any device; a generator change needs a `SEED_VERSION` bump.
+
+## Owner decisions (answered 2026-12-23)
+
+The owner answered these on the ideas sheet; "yes" means the recommended answer is accepted.
+
+- **La1** Herd, Canopy, SOL and Grid: should each get three play styles (Herd: Techie, Naturalist, Dealmaker; Canopy: Ranger, Naturalist, Planner; SOL: Hands-on miner, Trade baron, Hands-off overseer; Grid: Engineer, Economist, Campaigner) with their own goal list and badge, so every style can reach 100 percent? (R4-PH-5, R4-PC-6, R4-PS-3, R4-PG-5)
+  Decision: yes, as goal lists only. Each style gets about six goals built from things the game already counts, all three lists are visible at once and can be done in any order, no style locks anything or changes a balance number, and in Grid a style only changes which numbers the dashboard highlights (no perks). Say yes and the local AI can build all four.
+- **La2** Canopy and Tide: should each get an extra space scenario (Canopy's Dome Garden on Mars with thin soil and hardy invented wildlife, R4-PC-4; Tide's Europa dome harbour under an icy moon, R4-PI-16)?
+  Decision: yes, as a separate mode on the first screen from the start (not unlocked after finishing), about five levels each, with the main game untouched. Say yes and the local AI can write the level data and numbers for both; say "later" to keep them parked.
+- **La55** Phone bottom sheets (Dead Reckoning R4-DEMO-6/8/9 and R4-DEPC-7, Aftermath R4-AFMO-1/3, Chronicle R4-CLMO-1/4, Heist R4-HCMO-1, Lighthouse R4-LHMO-7, Station Medic R4-SMMO-1/4, Drift R4-DRMO-1, Trade Empire R4-TEMO-1, Continuum R4-COMO-1). May a sheet change height (peek, half, full) by tapping a handle button or with keys, instead of dragging to snap points?
+  Decision: yes, tap and keyboard first; dragging can come later as an extra. Drag gestures on boards and sheets failed most often in the local AI's audits.
+- **La56** Swipes that spend or commit (Herd R4-HEMO-1 swipe to buy, Drift R4-DRMO-7, Champ R4-CHMO-2 swipe to water). Should a swipe ever spend or commit something?
+  Decision: OWNER OVERRIDE (answer: no): I think in some circumstances (ie watering with a huge canopy map) it should be able to commit because if it’s something you have to tap a lot it can be tiring. Maybe only left to right swiping so scrolling doesn’t accidentally swipe? | recommendation was: no. Swipes only move between views; spending stays a tap, with undo.
+- **Q8_1b** Constellations: the game has the 88 official constellations (the Western list). Do you also want a few sky pictures from other cultures, such as Aboriginal Australian sky stories or Chinese constellations, added as optional charts with their sources?
+  Decision: not yet. Those traditions belong to living communities, so they need careful, named sources and ideally their own wording, which is a bigger job. Say "yes" to add a few later, "no" to stay with the official 88. (Your Q8_2 note about wanting both hemispheres is covered: the atlas already has northern and southern skies.)
+- **Rp1** Replay: today's own daily puzzle cannot be replayed until the viewer has finished it themselves, so a crafted give-up replay code cannot reveal an unfinished answer. That also means you cannot reproduce today's unfinished puzzle from a bug report on the same day. Is that right?
+  Decision: yes, it protects the daily; past days and practice codes replay fine.
+- **Rp2** Replay: should the Report a problem button attach the current replay code to a bug report automatically? (It needs a small backend change.)
+  Decision: yes, later, with the backend items.
+- **Rp3** Replay: should other games adopt the replay format next? Each needs a small schema, a sandboxed handler and a recorder hook. Which first?
+  Decision: Dead Reckoning or Station Medic.
+- **Wk1** Weekly challenge: the hub Today strip already has a sample "Weekly challenge" item from `today.json`; should I retire it now that the real weekly card exists?
+  Decision: yes, retire it.
+- **Wk2** Weekly challenge: the thresholds were set against simple bots, not a person (Grid, Drift, Thaw are comfortable; Aftermath needs 25 resources with both curses and 120 with the twist; SOL's Earth goals are estimates). Do you want to try a week and tell me if any is too hard or too easy?
+  Decision: yes, try them and tell me.
+- **Wk3** Weekly challenge: extend the pilot to the games that were left out (Loop, Herd, Tide, Champ, Canopy, Continuum, Trade Empire)?
+  Decision: yes, after you have tried the first five.
+- **Wk4** Weekly challenge: the Drift "Standard" tier challenge assumes the Crisis Calendar stays on. Is that what you want?
+  Decision: yes.
