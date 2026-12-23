@@ -140,7 +140,8 @@ def setup():
     )
     for select_id in ("routing-source", "routing-dest"):
         document.getElementById(select_id).addEventListener("change", create_proxy(on_routing_change))
-    document.getElementById("run-setup-body").addEventListener("click", create_proxy(on_run_setup_click))
+    for container in ("run-setup-body", "station-desk"):
+        document.getElementById(container).addEventListener("click", create_proxy(on_run_setup_click))
     document.getElementById("undo-button").addEventListener("click", create_proxy(on_undo))
     document.getElementById("load-notice-dismiss").addEventListener("click", create_proxy(on_dismiss_load_notice))
     document.getElementById("replay-slider").addEventListener("input", create_proxy(on_replay_change))

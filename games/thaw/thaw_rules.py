@@ -198,6 +198,14 @@ PLANNER_H = 110
 PLAN_ORDER = ("preserve", "monitor", "output")  # what gets bought first when funds run short
 
 
+# GG-30: the optional daily boon. Once a day (the player's own calendar day) an opted-in player may pick one of two
+# tiny boons. No streak, nothing lost for skipping a day.
+BOON_FUNDS = 10.0
+BOON_MONITOR_DISCOUNT = 5
+BOON_STORAGE_KEY = "thaw_daily_boon_v1"
+BOON_CHOICES = ("funds", "monitor", "skip")
+
+
 # G-6: three named difficulty presets (Th2: no free sliders), chosen once before round 1 like the long game. Each
 # scales the background rise and the methane feedback, shifts every region's starting funds and sets the Monitoring
 # cost. Standard is the game as it always was; a Gentle or Severe run is tagged unranked and stays out of the
