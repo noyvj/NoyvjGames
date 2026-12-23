@@ -688,3 +688,5 @@ ATLAS_BY_ID = {a["id"]: a for a in ATLAS_REGIONS}
 DECISION_VERBS = ("invest", "policy", "realloc", "brace", "council", "community")
 DECISION_LOG_MAX = 2000
 SCRUBBER_MIN_ROUND = 3
+
+MENTOR_BONUS_POINTS = 1  # GI-28: for reaching Thriving no later than the mentor run did

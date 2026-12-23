@@ -8,7 +8,9 @@ import drift_runstate as runstate
 from drift_collection import COLLECTION_EXTRA_HTML, RUN_BANKED_HOOKS, _run_token
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
-from drift_rules import CAPACITY_LABEL, REGION_NAME_MAX_LENGTH, SPEND_KEYS, _finite_number, _small_int
+from drift_rules import (
+    CAPACITY_LABEL, INVEST_COST, REGION_NAME_MAX_LENGTH, SPEND_KEYS, _finite_number, _small_int,
+)
 from drift_tiers import current_tier_id, tier_name
 from drift_trendgraph import wellbeing_band
 
@@ -48,7 +50,22 @@ def _clean_entry(raw):
         "roi": round(_finite_number(raw.get("roi"), 0.0), 2),
         "spend": {key: round(_finite_number(spend.get(key), 0.0), 1) for key in SPEND_KEYS},
         "curve": [round(v, 1) for v in points],
+        **_clean_guide(raw),
     }
+
+
+def _clean_guide(raw):
+    """GI-28: the run's build order ([housing, services, infrastructure] buys per round) and its Thriving round, when the
+    entry has them (runs archived before the mentor guide do not)."""
+    out = {}
+    build = raw.get("build")
+    if (isinstance(build, list) and 0 < len(build) <= ARCHIVE_CURVE_MAX_POINTS
+            and all(isinstance(r, list) and len(r) == 3 and all(_small_int(n, 0) for n in r) for r in build)):
+        out["build"] = [list(r) for r in build]
+    thriving = raw.get("thriving")
+    if _small_int(thriving, 1):
+        out["thriving"] = thriving
+    return out
 
 
 def _clean_archive(raw):
@@ -77,7 +94,16 @@ def archive_entry(completed_round):
         "token": _run_token(), "name": region.region_name, "difficulty": tier_name(current_tier_id()),
         "round": completed_round, "band": wellbeing_band(score), "net_positive": region.net_positive_round,
         "roi": round(region.investment_roi() or 0.0, 2), "spend": dict(region.spend_by_type), "curve": curve,
+        "thriving": region.thriving_round, "build": build_order(),
     }
+
+
+def build_order():
+    """Buys per round, read from the ledger (only while it still reaches back to round 1)."""
+    rows = region.ledger[:ARCHIVE_CURVE_MAX_POINTS]
+    if not rows or rows[0]["round"] != 1:
+        return []
+    return [[max(0, int(round(row[t] / INVEST_COST[t]))) for t in ("housing", "services", "infrastructure")] for row in rows]
 
 
 def bank_run(completed_round):

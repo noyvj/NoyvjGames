@@ -222,6 +222,8 @@ def tier_best_note():
     """The line under the tier-best table."""
     if region.atlas_region:
         return "A Region Atlas start has its own numbers, so it does not update the tier bests."
+    if region.mentor:
+        return "This run follows a mentor guide, so it does not update any bests."
     if region.legacy_perks or region.hard_mode:
         return "This run uses Legacy perks or Hard Mode, so it does not update any bests."
     if runstate.opt_in_run:

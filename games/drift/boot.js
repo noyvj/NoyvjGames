@@ -30,6 +30,7 @@ const DRIFT_PY_MODULES = [
   "drift_advisors.py",
   "drift_decisions.py",
   "drift_legacy.py",
+  "drift_mentor.py",
   "drift_dual.py",
   "drift_extras.py",
   "drift_weekly.py",

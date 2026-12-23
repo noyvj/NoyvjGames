@@ -334,3 +334,6 @@ html[data-theme="light"] .archive-key--2 { border-top-color: #1d6b3d; }
 }
 html.high-contrast .dual-row:hover, html.high-contrast .dual-row:focus { border-left-color: #ffffff; }
 #dual-toggle-button[aria-expanded="true"] { border-color: rgba(76, 156, 110, 0.6); }
+
+/* GI-28: the mentor guide reads faintly, so it never competes with the real numbers. */
+.mentor-guide { opacity: 0.75; font-style: italic; }

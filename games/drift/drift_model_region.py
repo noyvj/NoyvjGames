@@ -139,6 +139,7 @@ class RegionState:
         # GI-4: the Region Atlas start (None = the home region) and the income per round that start earns.
         self.atlas_region = None
         self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.mentor = None  # GI-28: the past run being followed ({"name", "thriving", "build", "curve"}) or None
         self.decision_log = []  # GI-10: [round, verb, argument, count] per decision, for the What-if replay
         # I1/I7: people pushed on from a neighbouring region in critical
         # strain. Derived each round from the neighbour's state (see

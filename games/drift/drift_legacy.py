@@ -22,8 +22,11 @@ from drift_rules import (
 from drift_tiers import _now_ms, current_tier_id
 from drift_undo import _take_round_start_snapshot
 
-# Extra points a finished run earns beyond the base, tier and Hard Mode ones (the mentor guide adds itself here).
+# Later modules (the mentor guide) hook in: extra points at banking (round -> (points, note)), extra HTML for the end of
+# the Legacy panel, and extra HTML above the Community Spaces row.
 BONUS_HOOKS = []
+PANEL_HOOKS = []
+ROW_HOOKS = []
 
 
 def _clean_legacy(raw):
@@ -181,7 +184,7 @@ def legacy_panel_html():
         f'<p class="comparison-message">{this_region_text()}</p>',
     ]
     if not earned and not region.legacy_perks:
-        return "".join(lines)
+        return "".join(lines + [hook() for hook in PANEL_HOOKS])
     open_start = region.can_set_start()
     using = bool(region.legacy_perks)
     buttons = []
@@ -198,7 +201,7 @@ def legacy_panel_html():
             + ("Choose before round 1. " if open_start else "These can only be chosen before round 1 of a new region. ")
             + "A region that uses them is tagged like Planner assist: it does not update personal or tier bests.</p>"
         )
-    return "".join(lines)
+    return "".join(lines + [hook() for hook in PANEL_HOOKS])
 
 
 def community_row_html():
@@ -216,7 +219,7 @@ def community_row_html():
 
 def render_legacy():
     document.getElementById("legacy-body").innerHTML = legacy_panel_html()
-    document.getElementById("legacy-capacity").innerHTML = community_row_html()
+    document.getElementById("legacy-capacity").innerHTML = "".join(hook() for hook in ROW_HOOKS) + community_row_html()
     try:
         from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
 

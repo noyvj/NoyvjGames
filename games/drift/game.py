@@ -70,6 +70,7 @@ _PART_NAMES = (
     "drift_advisors",
     "drift_decisions",
     "drift_legacy",
+    "drift_mentor",
     "drift_dual",
     "drift_extras",
     "drift_weekly",
