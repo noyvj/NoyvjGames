@@ -351,6 +351,8 @@ def record_compare_result(better_than, count):
     """Keeps one comparison result (called by the page script after a successful percentile lookup).
     `better_than` is the percent of other saved regions whose warming accelerated MORE than Region A's.
     A repeat of the same round/percent/count is ignored; only the newest five stay."""
+    if runstate.sandbox is not None:  # GG-8: a sandbox comparison is not part of the real game
+        return False
     entry = _clean_compare_entry({
         "round": region.round_number, "better_than": better_than, "count": count,
         "factor": region.average_acceleration_factor,

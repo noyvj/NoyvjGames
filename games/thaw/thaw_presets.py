@@ -5,7 +5,7 @@ from pyodide.ffi import create_proxy
 
 import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
-from thaw_model import RegionState, deg, invest_cost, region, region_b, region_c, region_d
+from thaw_model import RegionState, deg, invest_cost, previews_hidden, region, region_b, region_c, region_d
 from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, FORECAST_TOLERANCE, PLANNER_MAX_UNITS,
 )
@@ -181,7 +181,7 @@ def render_custom_preset(prefix, r):
     button.innerText = custom_preset_label()
     button.disabled = not runstate.custom_preset
     button.title = custom_preset_tooltip_text() + (
-        " " + custom_preset_preview_text(r) if runstate.custom_preset and not runstate.hard_mode else ""
+        " " + custom_preset_preview_text(r) if runstate.custom_preset and not previews_hidden() else ""
     )
     save = document.getElementById(f"{prefix}-preset-save-button")
     save.disabled = not any(r.capacity[c] > 0 for c in CATEGORIES)

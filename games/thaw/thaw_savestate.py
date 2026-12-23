@@ -20,7 +20,7 @@ def history_readout_text():
     the graphs really draw and roughly how big the save is."""
     stored = len(region.temperature_history)
     drawn = len(graph_indexes(region.temperature_history))
-    size = len(json.dumps(get_state(), separators=(",", ":")))
+    size = len(json.dumps(live_state(), separators=(",", ":")))
     return (
         f"History: {stored} rounds stored per region, graphs draw {drawn} points each; "
         f"save about {size / 1024:.1f} KB."
@@ -34,6 +34,14 @@ def render_history_readout():
 
 
 def get_state():
+    """What the save widget stores. GG-8: while the Director sandbox is on this is the REAL game as it stood when the
+    sandbox opened (the sandbox itself is never saved)."""
+    if runstate.sandbox is not None:
+        return json.loads(json.dumps(runstate.sandbox["real_state"]))
+    return live_state()
+
+
+def live_state():
     """Return every module-level mutable global needed to fully
     reconstruct the game — all four regions (primary + Region B/C/D) plus
     the info-page toggle and the two achievement-only flags — as a plain,

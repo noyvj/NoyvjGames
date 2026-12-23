@@ -9,6 +9,11 @@ boon_monitor_discount = 0  # GG-30: how much cheaper Monitoring is today (0 unle
 loadout = None  # GG-29: the chosen loadout key for Region A (thaw_rules.LOADOUTS), or None
 grants = {"on": False, "offer": None, "gamble": None, "safe": 0, "won": 0, "lost": 0}  # GG-16 (thaw_events.new_grants)
 crises = {"on": False, "active": [], "defused": 0, "landed": 0}  # GG-4 (thaw_events.new_crises)
+stabilise = {"on": False, "open": [], "hand": 0, "auto": 0, "tidy": 0}  # GG-10 (thaw_stabilise.new_stabilise)
+challenge = None  # GG-9: {"id": key, "done": None or {"saved", "medal"}} while a ladder run is under way (thaw_challenge)
+sandbox = None  # GG-8: the Director sandbox (thaw_director.new_sandbox) while it is on, else None
+leave_sandbox_hook = None  # thaw_director sets this so load_state can leave the sandbox
+survey = {"on": False, "seed": 0, "revealed": []}  # GG-6 (thaw_survey.new_survey)
 boon_in_run = False  # GG-30: a daily boon was claimed during this run (marks it unranked)
 difficulty = "standard"  # G-6: "gentle" | "standard" | "severe" (thaw_rules.DIFFICULTIES)
 temp_unit = "c"
@@ -101,6 +106,10 @@ LIVE_NAMES = (
     "difficulty",
     "boon_in_run",
     "crises",
+    "stabilise",
+    "challenge",
+    "survey",
+    "sandbox",
     "grants",
     "loadout",
     "boon_monitor_discount",

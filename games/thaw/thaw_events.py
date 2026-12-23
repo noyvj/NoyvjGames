@@ -22,6 +22,11 @@ def event_roll(salt, round_number):
     return (zlib.crc32(f"{salt}:{int(round_number)}".encode()) % 1000) / 1000.0
 
 
+def add_note(text):
+    """Queues one sentence for the screen-reader announcement after the next Advance Round."""
+    _notes.append(text)
+
+
 def take_announcements():
     text = " ".join(_notes)
     del _notes[:]

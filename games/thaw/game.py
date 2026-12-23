@@ -28,8 +28,9 @@ from thaw_handlers import (
     on_temp_unit_change, on_toggle_achievements, on_toggle_archive, on_toggle_changelog,
     on_toggle_climate_scientist, on_toggle_community_compare, on_toggle_framing, on_toggle_hard_mode,
     on_toggle_hold_the_line, on_toggle_info_page, on_toggle_long_game, on_toggle_worst_case_region, on_undo,
-    on_run_setup_click,
+    on_desk_keydown, on_ladder_start, on_run_setup_click,
 )
+from thaw_challenge import set_start_hook
 from thaw_model import SECONDARY_REGIONS
 from thaw_presets import PRESET_WEIGHTS, load_confirm_threshold, preset_tooltip_text
 from thaw_renderer import render
@@ -63,6 +64,10 @@ _PART_NAMES = (
     "thaw_pace",
     "thaw_settingscode",
     "thaw_events",
+    "thaw_stabilise",
+    "thaw_challenge",
+    "thaw_survey",
+    "thaw_director",
     "thaw_story",
     "thaw_setup",
     "thaw_report",
@@ -113,6 +118,7 @@ except TypeError:  # a host without module subclassing: plain names still work, 
 
 
 def setup():
+    set_start_hook(on_ladder_start)  # GG-9: the level screen's Play button
     runstate.confirm_threshold = load_confirm_threshold()
     load_skins()  # GG-18
     document.getElementById("crate-open-button").addEventListener("click", create_proxy(on_open_crate))
@@ -146,6 +152,7 @@ def setup():
         document.getElementById(select_id).addEventListener("change", create_proxy(on_routing_change))
     for container in ("run-setup-body", "station-desk"):
         document.getElementById(container).addEventListener("click", create_proxy(on_run_setup_click))
+    document.getElementById("station-desk").addEventListener("keydown", create_proxy(on_desk_keydown))
     document.getElementById("undo-button").addEventListener("click", create_proxy(on_undo))
     document.getElementById("load-notice-dismiss").addEventListener("click", create_proxy(on_dismiss_load_notice))
     document.getElementById("replay-slider").addEventListener("input", create_proxy(on_replay_change))

@@ -137,8 +137,9 @@ def _steward_move(policy, r):
 def simulate_steward(policy):
     """Plays a whole Hold the Line run for one steward on three fresh regions. Returns
     {"survived", "saved"} using the same rules as the player's run."""
-    saved_flags = (runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount)
+    saved_flags = (runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount, runstate.challenge)
     runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount = True, False, "standard", 0
+    runstate.challenge = None  # a ladder rule must not change the stewards' fixed plans
     try:
         rs = [RegionState() for _ in range(3)]
         survived = 0
@@ -152,7 +153,8 @@ def simulate_steward(policy):
             survived += 1
         return {"survived": survived, "saved": round(average_saved(rs), 3)}
     finally:
-        runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount = saved_flags
+        (runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount,
+         runstate.challenge) = saved_flags
 
 
 def steward_scores():
@@ -244,6 +246,8 @@ def _build_note():
 
 def record_field_note():
     """Appends this run's summary and saves the list (keeping the newest FIELD_NOTES_MAX)."""
+    if runstate.sandbox is not None:  # GG-8
+        return
     field_notes.append(_clean_note(_build_note()))
     del field_notes[:-FIELD_NOTES_MAX]
     _write_local_storage_item(FIELD_NOTES_KEY, json.dumps(field_notes))
@@ -415,8 +419,8 @@ def render_compare():
 # --- rendering and handlers for the mode itself ---------------------------------------------
 def result_lines():
     """The end-of-run panel as a list of text lines (empty until the run is over)."""
-    if not runstate.run_over or runstate.run_result is None:
-        return []
+    if not runstate.run_over or runstate.run_result is None or runstate.challenge is not None:
+        return []  # a ladder result is drawn by thaw_challenge
     survived, saved = runstate.run_result["survived"], runstate.run_result["saved"]
     title, nxt, needed = run_title(saved)
     beaten = stewards_beaten(survived)

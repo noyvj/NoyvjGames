@@ -250,3 +250,92 @@ DIFFICULTIES = {
     "standard": {"label": "Standard", "rise": 1.0, "feedback": 1.0, "funds": 0.0, "monitor_cost": 20},
     "severe": {"label": "Severe", "rise": 1.2, "feedback": 1.25, "funds": -60.0, "monitor_cost": 25},
 }
+
+
+# GG-10: sensor routing (Th8: an UNTIMED "route N sensors" puzzle, never a timed minigame). Optional, chosen before round 1.
+# When a managed region first goes critical a puzzle is put on the station desk: lay cable on a 5x5 map so every sensor
+# joins the station. Solving it by hand gives the region STABILISE_BONUS more dampening for STABILISE_HAND_ROUNDS rounds;
+# "Solve it for me" lays a plain shortest-route plan and gives the same bonus for STABILISE_AUTO_ROUNDS rounds, so the
+# sim is never gated and nothing is lost by passing. Cells are numbered row by row, 0 to 24.
+STABILISE_SIZE = 5
+STABILISE_STATION = 12
+STABILISE_BLOCKED = 4
+STABILISE_MIN_PAR = 4  # every layout needs at least this much cable, so none is solved by a click or two
+STABILISE_BONUS = 0.10
+STABILISE_HAND_ROUNDS = 3
+STABILISE_AUTO_ROUNDS = 2
+STABILISE_MAX_OPEN = 3
+
+
+# GG-9: the challenge ladder. Named modifier runs of a fixed length, picked from the shared level select before round 1
+# (every fifth one is a mode or a mechanic). The score is the average degrees saved across Regions A to C when the last round
+# has been played; three medals (bronze, silver, gold) are score bands. Modifiers (all optional keys): "cap" (most units a
+# region may hold in total), "only_output_until" (until that round only Output may be bought), "locked" (categories that cannot
+# be bought at all), "funds" (starting funds shift for every region), "difficulty" (a G-6 preset key) and "blind_until" (the
+# next-round preview, the dampening forecast and the graphs are hidden up to that round: the GG-23 and GG-25 behaviour).
+# Nothing here is random and nothing is timed; a challenge run is unranked. Medal bands come from the reference plans in
+# tests/test_challenge_ladder.py: the gold band is 95%, silver 60% and bronze 25% (rounded down to 0.1) of the best of four
+# fixed reference plans, and the tests re-derive them, so a change to the maths cannot leave a medal out of reach.
+CHALLENGE_MEDALS = ("bronze", "silver", "gold")
+CHALLENGE_STORAGE_KEY = "thaw_ladder_v1"
+CHALLENGES = (
+    {"id": "first_thaw", "title": "First Thaw", "kind": "level", "rounds": 16, "mods": {},
+     "blurb": "No twist: sixteen rounds, save as many degrees as you can.", "medals": (1.3, 3.1, 4.9)},
+    {"id": "minimalist", "title": "Minimalist", "kind": "level", "rounds": 16, "mods": {"cap": 10},
+     "blurb": "At most ten units in each region, so every unit has to count.", "medals": (1.2, 3.0, 4.8)},
+    {"id": "output_pivot", "title": "All-in Output, then pivot", "kind": "level", "rounds": 18,
+     "mods": {"only_output_until": 6},
+     "blurb": "Only Output can be bought until round 6. Then protect what you can.", "medals": (2.2, 5.4, 8.6)},
+    {"id": "old_ways", "title": "Old Ways", "kind": "level", "rounds": 16, "mods": {"locked": ("monitor",)},
+     "blurb": "No Monitoring and Response: Preservation and Output only.", "medals": (1.3, 3.1, 4.9)},
+    {"id": "severe_season", "title": "Severe Season", "kind": "mode", "rounds": 16, "mods": {"difficulty": "severe"},
+     "blurb": "A mode: the Severe preset (faster rise, stronger methane, fewer funds, dearer Monitoring).", "medals": (2.7, 6.6, 10.4)},
+    {"id": "shoestring", "title": "Shoestring", "kind": "level", "rounds": 16, "mods": {"funds": -150.0},
+     "blurb": "Start every region with 150 fewer funds.", "medals": (1.3, 3.1, 4.9)},
+    {"id": "pure_preservation", "title": "Pure Preservation", "kind": "level", "rounds": 16, "mods": {"locked": ("output",)},
+     "blurb": "Output is closed, so there is no income: spend the starting funds wisely.", "medals": (1.3, 3.1, 4.9)},
+    {"id": "minimalist_two", "title": "Minimalist II", "kind": "level", "rounds": 18, "mods": {"cap": 7},
+     "blurb": "At most seven units in each region.", "medals": (1.3, 3.3, 5.2)},
+    {"id": "blind_five", "title": "Blind Until Round 5", "kind": "level", "rounds": 16, "mods": {"blind_until": 5},
+     "blurb": "No previews and no graphs until round 5: read the numbers.", "medals": (1.3, 3.1, 4.9)},
+    {"id": "blind_ten", "title": "Blind Until Round 10", "kind": "mechanic", "rounds": 20, "mods": {"blind_until": 10},
+     "blurb": "A new rule: previews, dampening forecasts and graphs stay hidden for the first ten rounds.", "medals": (3.6, 8.7, 13.8)},
+)
+CHALLENGE_BY_KEY = {c["id"]: c for c in CHALLENGES}
+
+
+# GG-6: survey mode (optional, off by default, chosen before round 1). Each managed region sits on hidden permafrost of a
+# fixed carbon density: lean, middling or rich. A richer region tips harder (its methane feedback is multiplied by the density)
+# but pays more (its Output income is multiplied by the income factor). The three regions hold the three tiers once each, in
+# an order fixed by the map number (0 to 5, never random); Region D mirrors Region A's ground. Paying SURVEY_COST funds
+# from a region's own funds reveals its tier, and a free hint names one region that is NOT the richest.
+# (key, label, carbon density multiplier on the methane feedback, income multiplier on Output)
+SURVEY_TIERS = (
+    ("lean", "Lean", 0.8, 0.9),
+    ("middling", "Middling", 1.0, 1.0),
+    ("rich", "Rich", 1.3, 1.25),
+)
+SURVEY_MAPS = ((1, 0, 2), (1, 2, 0), (0, 2, 1), (2, 1, 0), (0, 1, 2), (2, 0, 1))  # tier index of Regions A, B, C per map
+SURVEY_COST = 30.0
+
+
+# GG-8: the Director sandbox (on the shared practice-sandbox toggle, shared/sandbox-mode.js). A toy mode: three AI stewards of a
+# chosen skill run Regions A to C on the fixed plans of GG-21, and the player is the Director of the background, spending Director
+# points on bumps (a volcanic eruption, soot on the ice, a heat dome on one region) to try to tip the regions into the critical
+# tier. Nothing in it is saved, scored for the community, or earns anything; the real game is set aside whole and put back
+# unchanged. Points are fixed (start, then a fixed amount each round), so nothing is random.
+# (key, label, steward plan key in thaw_runs.STEWARDS, one-line blurb)
+DIRECTOR_SKILLS = (
+    ("novice", "Novice", "rasmus", "Pours everything into Output for 14 rounds, then scrambles to protect."),
+    ("steady", "Steady", "bea", "Protects up to half the ceiling and puts the rest into Output."),
+    ("expert", "Expert", "kai", "Buys Preservation first and keeps buying it up to the ceiling."),
+)
+DIRECTOR_START_POINTS = 4
+DIRECTOR_POINTS_PER_ROUND = 2
+DIRECTOR_MAX_POINTS = 10
+# (key, label, reach: "all" regions or "one" chosen region, degrees added, Director point cost)
+DIRECTOR_BUMPS = (
+    ("volcano", "Volcanic eruption", "all", 1.2, 3),
+    ("soot", "Soot on the ice", "all", 0.6, 1),
+    ("heat_dome", "Heat dome", "one", 2.0, 2),
+)

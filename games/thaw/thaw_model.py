@@ -2,14 +2,14 @@
 
 import thaw_runstate as runstate
 from thaw_rules import (
-    ACCEL_HISTORY_MAX, BASE_TEMP_RISE_PER_ROUND, CATEGORIES, CRITICAL_ACCELERATION_FACTOR,
+    ACCEL_HISTORY_MAX, BASE_TEMP_RISE_PER_ROUND, CATEGORIES, CATEGORY_LABEL, CHALLENGE_BY_KEY, CRITICAL_ACCELERATION_FACTOR,
     DAMPENING_PER_MONITOR_UNIT, DIFFICULTIES, DAMPENING_PER_PRESERVE_UNIT, FEEDBACK_RATE_PER_DEGREE_OVER,
     HOLD_LINE_CAP_EROSION, HOLD_LINE_ESCALATION_EVERY, HOLD_LINE_ESCALATION_STEP, HOLD_LINE_EVENTS,
     HOLD_LINE_MIN_CAP, HOLD_LINE_MIN_UNTIPPED, INVEST_COST, LONG_GAME_INCOME_SCALE, LONG_GAME_WARMING_SCALE,
     MAX_FEEDBACK_DAMPENING, MELT_THRESHOLD, OUTPUT_INCOME_PER_UNIT, POLICY_STANCES, RESCUE_COST,
     RESCUE_DAMPENING_BONUS, RESCUE_DURATION_ROUNDS, RESCUE_MAX_DAMPENING, RESTORATION_MAX_ACCELERATION,
     RESTORATION_MAX_PER_ROUND, RESTORATION_PER_PRESERVE_UNIT, RESTORATION_STREAK_ROUNDS,
-    SECOND_WARMING_MILESTONE, STARTING_FUNDS,
+    SECOND_WARMING_MILESTONE, STABILISE_BONUS, STARTING_FUNDS,
 )
 
 
@@ -36,6 +36,40 @@ def difficulty_setting(name):
 def feedback_rate():
     """The methane feedback per degree over the melt threshold, scaled by the difficulty (G-6)."""
     return FEEDBACK_RATE_PER_DEGREE_OVER * difficulty_setting("feedback")
+
+
+def challenge_def():
+    """GG-9: the table row of the ladder challenge now being played, or None."""
+    c = runstate.challenge
+    return CHALLENGE_BY_KEY.get(c["id"]) if c else None
+
+
+def challenge_blind_now():
+    """True while a ladder challenge's "blind until round N" is in force (the game's own round counter, Region A's)."""
+    c = challenge_def()
+    return bool(c and not runstate.challenge.get("done") and region.round_number <= c["mods"].get("blind_until", 0))
+
+
+def previews_hidden():
+    """GG-23 hard mode, or a ladder challenge's blind stretch: no next-round preview and no dampening forecast."""
+    return runstate.hard_mode or challenge_blind_now()
+
+
+def invest_block_reason(r, category):
+    """GG-9: why a ladder challenge's rule stops this purchase ("" when nothing does, which is always so outside one)."""
+    c = challenge_def()
+    if c is None:
+        return ""
+    mods = c["mods"]
+    if category in mods.get("locked", ()):
+        return f"{c['title']}: {CATEGORY_LABEL[category]} is closed in this challenge."
+    until = mods.get("only_output_until", 0)
+    if until and category != "output" and r.round_number <= until:
+        return f"{c['title']}: only Output can be bought until round {until}."
+    cap = mods.get("cap", 0)
+    if cap and sum(r.capacity.values()) >= cap:
+        return f"{c['title']}: at most {cap} units in a region."
+    return ""
 
 
 def invest_cost(category):
@@ -180,6 +214,11 @@ class RegionState:
         # G-16: the feedback dampening in effect at the end of each round, parallel to
         # temperature_history (older saves have none, which the hover readout says plainly).
         self.dampening_history = []
+        # GG-10: rounds left of the sensor-routing dampening bonus (0 unless that optional mode gave one).
+        self.stabilise_rounds_left = 0
+        # GG-6: this region's hidden ground (survey mode). 1.0 and 1.0 outside that mode, which changes no number.
+        self.carbon_density = 1.0
+        self.income_factor = 1.0
 
     def base_rise(self):
         """The background rise for this region's current round."""
@@ -193,7 +232,7 @@ class RegionState:
         actually change: whether next round tips into the critical tier."""
         next_temperature = self.temperature + self.current_rise_rate()
         excess = max(0.0, next_temperature - MELT_THRESHOLD)
-        bonus = excess * feedback_rate() * warming_scale() * (1 - self.effective_dampening_fraction())
+        bonus = excess * feedback_rate() * self.carbon_density * warming_scale() * (1 - self.effective_dampening_fraction())
         return (self.base_rise() + bonus) / self.base_rise()
 
     def restoration_active(self):
@@ -203,7 +242,7 @@ class RegionState:
         """acceleration_factor() as it would read on investment dampening
         alone, so a temporary rescue can't count toward stabilization."""
         excess = max(0.0, self.temperature - MELT_THRESHOLD)
-        bonus = excess * feedback_rate() * warming_scale() * (1 - self.feedback_dampening_fraction())
+        bonus = excess * feedback_rate() * self.carbon_density * warming_scale() * (1 - self.feedback_dampening_fraction())
         return (self.base_rise() + bonus) / self.base_rise()
 
     def _apply_restoration(self):
@@ -265,7 +304,7 @@ class RegionState:
 
     def invest(self, category):
         cost = invest_cost(category)
-        if self.funds < cost:
+        if self.funds < cost or invest_block_reason(self, category):
             return False
         intervention = category in ("preserve", "monitor")
         was_headed_critical = intervention and self.projected_next_acceleration() >= CRITICAL_ACCELERATION_FACTOR
@@ -316,9 +355,12 @@ class RegionState:
         dampening achievements and readouts keep using so a temporary
         emergency boost can't earn a permanent-protection achievement."""
         base = self.feedback_dampening_fraction()
+        value = base
         if self.rescue_active():
-            return max(base, min(RESCUE_MAX_DAMPENING, base + RESCUE_DAMPENING_BONUS))
-        return base
+            value = max(base, min(RESCUE_MAX_DAMPENING, base + RESCUE_DAMPENING_BONUS))
+        if self.stabilise_rounds_left > 0:  # GG-10: a solved sensor puzzle adds a little, never past the rescue ceiling
+            value = min(RESCUE_MAX_DAMPENING, value + STABILISE_BONUS)
+        return value
 
     def intervention_feedback_message(self):
         """Iteration Pass 3 fix: an immediate, legible efficacy readout
@@ -361,7 +403,7 @@ class RegionState:
         how far past it the temperature has climbed. Intervention
         investment dampens this, never the background rise itself."""
         excess = max(0.0, self.temperature - MELT_THRESHOLD)
-        raw_bonus = excess * feedback_rate() * warming_scale()
+        raw_bonus = excess * feedback_rate() * self.carbon_density * warming_scale()
         return raw_bonus * (1 - self.effective_dampening_fraction())
 
     def current_rise_rate(self):
@@ -382,7 +424,7 @@ class RegionState:
         ) / self.acceleration_samples
 
     def advance_round(self):
-        self.funds += self.capacity["output"] * output_income_per_unit()
+        self.funds += self.capacity["output"] * output_income_per_unit() * self.income_factor
         current_round = self.round_number
         self.round_events = []
         base_rise_at_start = self.base_rise()
@@ -391,6 +433,8 @@ class RegionState:
         self.temperature += self.current_rise_rate()
         if self.rescue_rounds_left > 0:
             self.rescue_rounds_left -= 1
+        if self.stabilise_rounds_left > 0:
+            self.stabilise_rounds_left -= 1
         if self.melt_started_round is None and self.is_melting():
             self.melt_started_round = current_round
             self.just_started_melting = True
@@ -417,7 +461,7 @@ class RegionState:
 
         counterfactual_excess = max(0.0, self.counterfactual_temperature - MELT_THRESHOLD)
         counterfactual_rate = base_rise_at_start + (
-            counterfactual_excess * feedback_rate() * warming_scale()
+            counterfactual_excess * feedback_rate() * self.carbon_density * warming_scale()
         )
         self.counterfactual_temperature += counterfactual_rate
 

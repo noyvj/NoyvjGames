@@ -13,7 +13,10 @@ from thaw_mechanics import (
     _render_forecast, _render_framing, _render_long_game, render_carbon_bank, render_crate,
     render_shared_research,
 )
-from thaw_model import SECONDARY_REGIONS, deg, invest_cost, output_income_per_unit, region, region_b, region_c
+from thaw_model import (
+    SECONDARY_REGIONS, deg, invest_block_reason, invest_cost, output_income_per_unit, previews_hidden, region, region_b,
+    region_c,
+)
 from thaw_pace import _maybe_update_pace, ghost_sentence, pace_values, render_pace
 from thaw_weekly import sync_weekly
 from thaw_panels import (
@@ -35,6 +38,7 @@ from thaw_rules import (
     SECOND_WARMING_MILESTONE, TEMPERATURE_METER_MAX,
 )
 from thaw_runs import render_field_notes, render_hold_line
+from thaw_challenge import render_blind_stretch
 from thaw_setup import render_run_setup
 from thaw_story import render_station_crew
 from thaw_saveparts import render_load_notice
@@ -83,6 +87,7 @@ def render():
     render_highlights()
     render_hold_line()
     render_run_setup()
+    render_blind_stretch()  # GG-9 / GG-25
     render_station_crew()  # GG-11
     render_field_notes()
     render_temp_unit()
@@ -214,20 +219,20 @@ def render():
         document.getElementById(f"{category}-count").innerText = str(region.capacity[category])
         invest_button = document.getElementById(f"{category}-invest-button")
         invest_button.innerText = f"Invest ({invest_cost(category)})"
-        invest_button.disabled = region.funds < invest_cost(category)
+        invest_button.disabled = region.funds < invest_cost(category) or bool(invest_block_reason(region, category))
 
     # G12: a small inline forecast of each investment's effect, so a
     # player can see what a click would do before making it rather than
     # inferring it from the constants tables in How to Play.
     # GG-23: hard mode hides these previews.
     document.getElementById("output-forecast").innerText = (
-        "" if runstate.hard_mode else f"+{output_income_per_unit():g} funds/round"
+        "" if previews_hidden() else f"+{output_income_per_unit() * region.income_factor:g} funds/round"
     )
     document.getElementById("preserve-forecast").innerText = (
-        "" if runstate.hard_mode else f"+{DAMPENING_PER_PRESERVE_UNIT * 100:.0f}% dampening"
+        "" if previews_hidden() else f"+{DAMPENING_PER_PRESERVE_UNIT * 100:.0f}% dampening"
     )
     document.getElementById("monitor-forecast").innerText = (
-        "" if runstate.hard_mode else f"+{DAMPENING_PER_MONITOR_UNIT * 100:.0f}% dampening"
+        "" if previews_hidden() else f"+{DAMPENING_PER_MONITOR_UNIT * 100:.0f}% dampening"
     )
 
     for prefix, r in SECONDARY_REGIONS.items():
@@ -269,7 +274,7 @@ def render():
     # preview rather than information about the current state.
     # G10: one combined tooltip covering all three managed regions, each
     # with its projected temperature after the coming round.
-    if runstate.hard_mode:  # GG-23: no preview at all
+    if previews_hidden():  # GG-23 (or a ladder challenge's blind stretch): no preview at all
         document.getElementById("advance-round-button").title = "Hard mode: no preview of the next round."
     else:
         document.getElementById("advance-round-button").title = "\n".join(

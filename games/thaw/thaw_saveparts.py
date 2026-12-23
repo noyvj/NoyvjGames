@@ -5,7 +5,9 @@ import math
 from js import document
 
 from thaw_mechanics import CARBON_BANK_CAP, FRAMINGS
-from thaw_rules import ACCEL_HISTORY_MAX, CATEGORIES, CATEGORY_LABEL, POLICY_STANCES, RESCUE_DURATION_ROUNDS
+from thaw_rules import (
+    ACCEL_HISTORY_MAX, CATEGORIES, CATEGORY_LABEL, POLICY_STANCES, RESCUE_DURATION_ROUNDS, STABILISE_HAND_ROUNDS,
+)
 
 
 # ===========================================================================
@@ -24,7 +26,7 @@ FIELD_LABELS = {
     "rescue_rounds_left": "rescue rounds left", "policy_stance": "policy stance",
     "dampening_history": "dampening history", "stabilized_rounds": "steady rounds", "restored_total": "restored warming",
     "best_stable_streak": "best stable streak", "acceleration_history": "acceleration history",
-    "just_started_melting": "melt flag", "just_invested_intervention": "investment flag",
+    "stabilise_rounds_left": "sensor bonus rounds", "just_started_melting": "melt flag", "just_invested_intervention": "investment flag",
     "just_delayed_milestone": "milestone flag", "milestone_delay_announced": "milestone note flag",
     "just_became_critical": "critical flag", "just_preempted_melt": "pre-emptive flag",
 }
@@ -43,6 +45,7 @@ _REGION_RULES = {
     "acceleration_samples": ("int", 0, 1000000000),
     "rescue_used": ("bool", 0, 0),
     "rescue_rounds_left": ("int", 0, RESCUE_DURATION_ROUNDS),
+    "stabilise_rounds_left": ("int", 0, STABILISE_HAND_ROUNDS),
     "stabilized_rounds": ("int", 0, 100000),
     "restored_total": ("num", 0, 1000000),
     "best_stable_streak": ("int", 0, 100000),
@@ -219,6 +222,9 @@ def _region_state_dict(r):
     # load, so retuning a stance can never leave a stale number in a save.
     if r.policy_stance is not None:
         data["policy_stance"] = r.policy_stance
+    # GG-10: written only while a sensor-routing bonus is running.
+    if r.stabilise_rounds_left:
+        data["stabilise_rounds_left"] = r.stabilise_rounds_left
     # G15: likewise written only once restoration has actually started.
     if r.stabilized_rounds or r.restored_total:
         data["stabilized_rounds"] = r.stabilized_rounds
@@ -310,6 +316,11 @@ def _apply_region_state(r, data):
         r.rescue_rounds_left = saved_rescue_rounds
     if r.rescue_rounds_left > 0:
         r.rescue_used = True
+    saved_stab = data.get("stabilise_rounds_left")
+    r.stabilise_rounds_left = (
+        saved_stab if isinstance(saved_stab, int) and not isinstance(saved_stab, bool)
+        and 0 <= saved_stab <= STABILISE_HAND_ROUNDS else 0
+    )
     saved_streak = data.get("stabilized_rounds")
     if isinstance(saved_streak, int) and not isinstance(saved_streak, bool) and 0 <= saved_streak <= 100000:
         r.stabilized_rounds = saved_streak

@@ -17,6 +17,15 @@ from thaw_events import (
     can_toggle_crises, can_toggle_grants, crises_desk_html, crises_setup_text, grants_desk_html, grants_setup_text,
     set_crises, set_grants, take_grant,
 )
+from thaw_stabilise import (
+    can_toggle_stabilise, export_stabilise_state, handle_action as handle_stabilise_action, import_stabilise_state,
+    stabilise_desk_html, stabilise_setup_text,
+)
+from thaw_challenge import export_challenge_state, handle_ladder_action, ladder_desk_html, ladder_setup_html
+from thaw_director import desk_html as director_desk_html, handle_action as handle_director_action, is_active as sandbox_on, setup_note_html
+from thaw_survey import (
+    export_survey_state, handle_action as handle_survey_action, import_survey_state, survey_desk_html, survey_setup_html,
+)
 from thaw_sciencelog import _log_action
 
 _ALL_REGIONS = (region, region_b, region_c, region_d)
@@ -308,6 +317,9 @@ def _events_html():
         + '<p class="meter-label">Research grants (optional)</p>'
         + _toggle_html("setup-grants-toggle", "grants-toggle", "Research grants", grants, grants_setup_text(),
                        not can_toggle_grants())
+        + '<p class="meter-label">Sensor routing (optional)</p>'
+        + _toggle_html("setup-stabilise-toggle", "stabilise-toggle", "Sensor routing", runstate.stabilise["on"],
+                       stabilise_setup_text(), not can_toggle_stabilise())
     )
 
 
@@ -322,12 +334,16 @@ def _write_if_changed(element_id, html):
 
 
 def run_setup_html():
-    return "".join(f'<div class="setup-block">{part}</div>' for part in (_difficulty_html(), _loadout_html(), _boon_html(), _events_html()))
+    if sandbox_on():  # GG-8: the other run settings are paused inside the Director sandbox
+        return setup_note_html()
+    return "".join(f'<div class="setup-block">{part}</div>' for part in (_difficulty_html(), _loadout_html(), _boon_html(), _events_html(), survey_setup_html(), ladder_setup_html()))
 
 
 def desk_html():
     """Everything waiting at the station desk (later sections add their cards here)."""
-    return "".join((crises_desk_html(), grants_desk_html(), _boon_desk_html()))
+    if sandbox_on():
+        return director_desk_html()
+    return "".join((crises_desk_html(), grants_desk_html(), stabilise_desk_html(), survey_desk_html(), ladder_desk_html(), _boon_desk_html()))
 
 
 def render_run_setup():
@@ -343,6 +359,16 @@ def handle_setup_action(action):
     """One click on a data-action button of the setup panel or the station desk. Returns True when the
     game changed (the caller then redraws)."""
     kind, _, value = str(action).partition(":")
+    if kind == "director":
+        return handle_director_action(value)
+    if sandbox_on():  # GG-8: only the Director's own buttons work inside the sandbox
+        return False
+    if kind in ("survey", "survey-toggle", "survey-map"):
+        return handle_survey_action(action)
+    if kind == "ladder":
+        return handle_ladder_action(action)
+    if kind == "stabilise-toggle" or kind.startswith("stab-"):
+        return handle_stabilise_action(action)
     if kind == "difficulty":
         return set_difficulty(value)
     if kind == "crises-toggle":
@@ -370,6 +396,9 @@ def export_setup_state(state):
         state["boon"] = True
     if runstate.loadout:
         state["loadout"] = runstate.loadout
+    export_stabilise_state(state)
+    export_challenge_state(state)
+    export_survey_state(state)
 
 
 def import_setup_state(data, problems):
@@ -380,6 +409,8 @@ def import_setup_state(data, problems):
         runstate.difficulty = "standard"
         if "difficulty" in data:
             problems.append("difficulty")
+    import_stabilise_state(data, problems)
+    import_survey_state(data, problems)
     runstate.boon_in_run = data.get("boon") is True
     if "boon" in data and data.get("boon") is not True:
         problems.append("daily boon flag")

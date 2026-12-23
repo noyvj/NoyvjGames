@@ -5,7 +5,7 @@ from js import document
 import thaw_runstate as runstate
 from thaw_bridge import _escape
 from thaw_graphs import graph_indexes
-from thaw_model import RegionState, deg, invest_cost, region, region_b, region_c, region_d
+from thaw_model import RegionState, deg, invest_cost, previews_hidden, region, region_b, region_c, region_d
 from thaw_rules import (
     CATEGORIES, MELT_THRESHOLD, PLANNER_H, PLANNER_MAX_UNITS, PLANNER_ROUNDS, PLANNER_W,
     PLAN_ORDER,
@@ -36,6 +36,7 @@ def _plan_int(raw):
 def _scratch_copy(r):
     scratch = RegionState()
     _apply_region_state(scratch, _region_state_dict(r))
+    scratch.carbon_density, scratch.income_factor = r.carbon_density, r.income_factor  # GG-6: derived, never saved
     return scratch
 
 
@@ -122,7 +123,7 @@ def _planner_inputs():
 
 
 def render_planner():
-    if runstate.hard_mode:  # GG-23
+    if previews_hidden():  # GG-23
         document.getElementById("planner-chart").innerHTML = ""
         document.getElementById("planner-readout").innerText = (
             "Hard mode is on, so the forecast planner is switched off. Use the forecast box to test your own read."
