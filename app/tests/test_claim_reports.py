@@ -6,9 +6,11 @@ from main import app
 
 client = TestClient(app)
 ADMIN = {"X-Admin-Token": "test-admin-token"}
-GOOD = {"kind": "chronicle-claim-report", "set_id": "presidents-sample", "set_version": 1, "set_status": "sample-draft",
-        "claim_id": "c-e-washington-oath-date", "claim_text": "Washington took the oath.", "confidence": "documented",
-            "source_urls": ["https://example.org/a"], "reason": "wrong_date", "note": "  check this  "}
+GOOD = {
+    "kind": "chronicle-claim-report", "set_id": "presidents-sample", "set_version": 1, "set_status": "sample-draft",
+    "claim_id": "c-e-washington-oath-date", "claim_text": "Washington took the oath.", "confidence": "documented",
+    "source_urls": ["https://example.org/a"], "reason": "wrong_date", "note": "  check this  ",
+}
 
 
 def test_a_report_is_stored_without_any_account_and_can_be_marked():
