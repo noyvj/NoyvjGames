@@ -284,4 +284,7 @@ def atlas_status_text():
 
 
 def render_atlas_status():
-    document.getElementById("atlas-status").innerText = atlas_status_text()
+    """The line under the toolbar: what the chosen start is. The home region only mentions the Atlas before round 1."""
+    line = document.getElementById("atlas-status")
+    line.innerText = atlas_status_text() if region.atlas_region or region.can_set_start() else ""
+    line.hidden = not line.innerText

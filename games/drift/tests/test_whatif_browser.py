@@ -15,6 +15,8 @@ def test_a_what_if_can_be_replayed(base):
         page.click("#scrubber-toggle-button", force=True)
         assert page.is_visible("#scrubber-panel")
         assert page.locator("#scrubber-round-select option").count() == 3
+        # centred first: the fixed ad bar covers the bottom strip of the viewport
+        page.eval_on_selector("#scrubber-run-button", "e => e.scrollIntoView({block: 'center'})")
         page.click("#scrubber-run-button", force=True)
         page.wait_for_function("document.querySelector('#scrubber-result').textContent.startsWith('What-if:')")
         assert page.locator("#trend-graph .trend-line--whatif").count() == 1

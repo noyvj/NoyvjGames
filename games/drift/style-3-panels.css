@@ -362,3 +362,6 @@ html.reduce-motion .lucky-break { animation: none; }
 .district-school { border-style: double; border-width: 5px; }
 .district-clinic { border-style: dashed; border-width: 3px; }
 .district-blocked { border-style: dotted; opacity: 0.6; }
+
+/* GI-10: the What-if controls are full-size targets. */
+#scrubber-panel select, #scrubber-panel button { min-height: 44px; margin: 4px 0; }
