@@ -14,6 +14,7 @@ const TIDE_PY_MODULES = [
   "tide_model_season.py",
   "tide_coastline.py",
   "tide_library.py",
+  "tide_ghost.py",
   "tide_graphs.py",
   "tide_panels.py",
   "tide_achievements.py",
@@ -56,7 +57,8 @@ async function main() {
   const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
   pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
   // D-3 / GD-5: the shared run-code and seed modules (run_code.py needs seed.py next to it).
-  for (const f of ["seed.py", "run_code.py"]) {
+  // Z-3d2: ghost.py is the shared best-run ghost (the graph's faint dashed best-run line is built through it).
+  for (const f of ["seed.py", "run_code.py", "ghost.py"]) {
     const src = await (await fetch("../../shared/" + f)).text();
     pyodide.FS.writeFile(f, src, { encoding: "utf8" });
   }

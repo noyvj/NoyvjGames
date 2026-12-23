@@ -60,6 +60,7 @@ You run a coastal settlement, balancing fishing/industry output against ocean he
 | `tide_model_season.py` | `SettlementSeasonMixin` (part 3): Harbor Ledger rows, snapshots and scrubber data, descriptions, ticker messages and `advance_season()`; then the assembled `SettlementState(...)` and the creation of the live `state`. A new SettlementState method goes in the mixin for its topic. |
 | `tide_coastline.py` | Damage messages, the coastline grid renderers (current, mini, before/now) and the season scrubber (`scrub_view`, `scrub_to`, `render_scrubber`). |
 | `tide_library.py` | Session library data: saved runs, validation, picks, the overlay record, delete. |
+| `tide_ghost.py` | Z-3d2: the ghost of your best run (shared `ghost.py`): record in localStorage `tide-ghost-v1`, baseline fixed at page load, the dashed line for the graph, sentence and off switch. Never in a save. |
 | `tide_graphs.py` | SVG graphs (sparklines, acidity and fish history, delayed consequence), the graph range and marker preferences, `render_graphs`. |
 | `tide_panels.py` | The info page render, the personal best coastline (localStorage), the What's New changelog. |
 | `tide_achievements.py` | Achievements and ranks: catalog loading, checks, progress, panel, toast, community rarity request. |

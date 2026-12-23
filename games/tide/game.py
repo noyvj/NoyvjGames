@@ -29,7 +29,7 @@ from tide_handlers import (
     on_run_code_load, on_scene_theme_change, on_scrub_input, on_scrub_live, on_sea_scenario_change,
     on_set_baseline, on_set_checkpoint, on_settlement_name_change, on_ticker_search, on_toggle_achievements,
     on_toggle_acid_boss, on_toggle_almanac, on_toggle_changelog, on_toggle_chess, on_toggle_daily,
-    on_toggle_graph_markers, on_toggle_hard_lag, on_toggle_info_page, on_toggle_ledger, on_toggle_library,
+    on_toggle_ghost, on_toggle_graph_markers, on_toggle_hard_lag, on_toggle_info_page, on_toggle_ledger, on_toggle_library,
     on_toggle_planner, on_toggle_session_summary, on_toggle_storms, on_why_button, on_workshop_apply,
     on_workshop_reset, on_workshop_slider,
 )
@@ -61,6 +61,7 @@ _PART_NAMES = (
     "tide_model_season",
     "tide_coastline",
     "tide_library",
+    "tide_ghost",
     "tide_graphs",
     "tide_panels",
     "tide_achievements",
@@ -171,6 +172,7 @@ def setup():
         ("library-select-b", "change", _make_library_select_handler("library_b")),
         ("library-overlay-select", "change", _make_library_select_handler("library_overlay_id")),
         ("planner-length", "change", on_planner_length),
+        ("ghost-toggle", "change", on_toggle_ghost),  # Z-3d2
     ):
         el = document.getElementById(element_id)
         if el is not None:

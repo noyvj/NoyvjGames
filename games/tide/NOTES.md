@@ -632,3 +632,7 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: I will propose rates if you say "propose".
 - **Ti5** Tide: for GD-10 (Harbor Trials levels), what par scores and star thresholds do you want?
   Decision: I will propose them from the existing scenarios if you say "propose".
+
+## Z-3d2 Tide on the shared ghost (2026-12-24)
+- `tide_ghost.py` (between `tide_library` and `tide_graphs`; boot.js also writes `shared/ghost.py` into Pyodide). Record: localStorage `tide-ghost-v1` = `{"result": damage avoided, "trace": shared trace of fishing yield in percent}`, replaced only when a standard run (not `keeps_records_out()`) with at least 4 seasons beats `result`. The baseline raced on screen is fixed at page load (`runstate.ghost_baseline`), so the line never chases your own run. Off switch: localStorage `tide-ghost-on` ("0" = off), checkbox `#ghost-toggle`; sentence in `#ghost-note` and in the graph's accessible name. Nothing is saved with a run. The D-3 friend-run ghosts (`_ghosts`, run codes) are a different, replayed overlay and are unchanged.
+- Tests: `tests/test_shared_ghost.py` (engine and wiring), `tests/test_shared_ghost_browser.py` (real page).

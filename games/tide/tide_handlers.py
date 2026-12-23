@@ -27,6 +27,7 @@ from tide_flavour import (
     theme_unlocked,
 )
 from tide_graphs import _save_graph_prefs, render_graphs
+from tide_ghost import set_ghost_enabled
 from tide_library import library_save_current
 from tide_libraryview import render_library
 from tide_loading import load_state
@@ -513,6 +514,13 @@ def on_settlement_name_change(event):
 
 def on_set_baseline(event=None):
     runstate.state.set_comparison_baseline()
+    render()
+
+
+def on_toggle_ghost(event=None):
+    """Z-3d2: the 'Show the ghost of my best run' checkbox: remembered on this device, never in a save."""
+    target = getattr(event, "target", None)
+    set_ghost_enabled(True if target is None else bool(getattr(target, "checked", True)))
     render()
 
 

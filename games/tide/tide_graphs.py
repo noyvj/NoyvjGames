@@ -8,6 +8,7 @@ from js import document
 
 import tide_runstate as runstate
 from tide_bridge import _read_local_storage_item, _write_local_storage_item
+from tide_ghost import ghost_note_text, ghost_svg, ghost_values
 from tide_library import library_overlay_record
 from tide_rules import FISH_DAMAGE_SCALE, GRAPH_MARKER_LIMIT, GRAPH_PREFS_KEY, GRAPH_RANGES
 
@@ -197,12 +198,18 @@ def acidity_fish_history_svg():
             text += f" | {overlay['name']}: {extra}"
         lines.append(text)
     drawn = ""
+    ghost_fractions = ghost_values(len(live_fish))  # Z-3d2: your best earlier run's fishing yield, behind everything else
+    ghost_view = ghost_fractions[start:] if ghost_fractions else None
+    if ghost_view:
+        drawn += ghost_svg(ghost_view, step, SPARKLINE_HEIGHT, html.escape(ghost_note_text(), quote=False))
     if overlay:
         drawn += _series_svg(_xy(over_acid[start:], step), "acidity", dash="3 3", width=1.4, opacity=0.75)
         drawn += _series_svg(_xy(over_fish[start:], step), "fish", dash="3 3", width=1.4, opacity=0.75)
     drawn += _series_svg(_xy(acid_view, step), "acidity")
     drawn += _series_svg(_xy(fish_view, step), "fish")
     compare_note = f" Dashed lines: the saved session {overlay['name']}." if overlay else ""
+    if ghost_view:
+        compare_note += " " + ghost_note_text() + " The faint long-dashed line is your best earlier run's fishing yield."
     return (
         f'<svg viewBox="0 0 {SPARKLINE_WIDTH} {SPARKLINE_HEIGHT}" '
         f'class="acidity-fish-sparkline" role="img" tabindex="0"{_crosshair_attr(lines)} '

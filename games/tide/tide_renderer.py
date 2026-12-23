@@ -22,6 +22,7 @@ from tide_events import render_acid_boss, render_brace, render_chess, render_pos
 from tide_flavour import (
     render_crew, render_critters_and_quip, render_delta_popover, render_market, render_scene_theme,
 )
+from tide_ghost import maybe_update_ghost, render_ghost
 from tide_graphs import render_graphs
 from tide_libraryview import render_library
 from tide_panels import (
@@ -135,7 +136,9 @@ def render():
 
     # D15 / D7: the trend graphs (range, markers, crosshair data, compared session).
     render_graph_controls()
+    maybe_update_ghost()  # Z-3d2
     render_graphs()
+    render_ghost()
     consequence_text = document.getElementById("delayed-consequence-text")
     if consequence_text is not None:
         consequence_text.innerText = runstate.state.delayed_consequence_text()
