@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "An Undo last action button now sits next to Restore the shift, so a phone can step back one action too. It is free, works exactly like the Z key on a keyboard, and does nothing (with a short sentence) when there is nothing to take back or the shift is finished."
+    },
+    {
       "date": "2026-10-11",
       "entry": "A difficulty choice at the top of the page: Easy, Normal or Hard, Normal by default and remembered on this device. Easy opens the nudge and the hint together on the first press and lets each seal allow one more point of cost. Hard has no answer step and tighter seals, and keeps its own seals. Normal is the game exactly as it was, nothing is locked by any choice, and every achievement can be earned on Normal."
     },
