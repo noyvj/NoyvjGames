@@ -15,7 +15,7 @@ Source: the Quick ideas round (B2), owner-approved: "fix quirky robots by solvin
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine and checker | Wiring model, probes, parts, consistent-wiring search, shelf 1 (6 robots) with proofs | Not started |
+| 1 | Engine and checker | Wiring model, probes, parts, consistent-wiring search, shelf 1 (6 robots) with proofs | Done |
 | 2 | Bay UI | SVG patch bay, probe buttons, cable dragging and keyboard, Test Rig, save contract. Playable slice | Not started |
 | 3 | Shelves 2-4 | 18 more robots, inverters and stuck wires, Friends shelf and visit queue | Not started |
 | 4 | Shelves 5-6, gifts, hints, goals | 12 more robots (36), 36 gifts, hint ladder, three-goals strip. First complete game | Not started |
