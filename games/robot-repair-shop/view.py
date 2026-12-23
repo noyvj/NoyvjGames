@@ -1,9 +1,12 @@
 """Turns the shop into the one dict the page draws. Every word on screen that describes a motion comes from here."""
 
+import friends
+import gifts
 import render
 import render_bay
 import robots
 import rules
+import solver
 
 MOTOR_NOUNS = {"wave": "arm", "turn": "body", "tilt": "head", "step": "foot", "wink": "eye", "flap": "antenna"}
 
@@ -66,6 +69,25 @@ def figures(shop, poses, mood):
     return out
 
 
+def notes_view(shop):
+    """Chalk Notes (a gift): per bay and port, what your probes still allow."""
+    robot, attempt = shop.robot, shop.attempt
+    out = []
+    for k, known in enumerate(solver.knowledge(robot, attempt.log)):
+        bay = robot.bays[k]
+        lines = []
+        for p, port in enumerate(known["ports"]):
+            moves = [rules.motion_words(bay.wanted[c]) for c in port["motions"]]
+            text = moves[0] if len(moves) == 1 else "one of: " + "; ".join(moves)
+            faults = [rules.FAULT_WORDS[f] for f in port["faults"] if f != "none"]
+            if faults:
+                text += " (%s%s)" % ("" if "none" not in port["faults"] else "may be: ", " or ".join(faults))
+            lines.append("Port %d drives %s." % (p + 1, text))
+        name = "" if len(robot.bays) == 1 else " %s" % rules.BAY_NAMES[k]
+        out.append({"title": "Chalk notes%s" % name + (": you know this wiring." if known["known"] else ""), "lines": lines})
+    return out
+
+
 def robot_view(shop):
     robot, attempt = shop.robot, shop.attempt
     k = robots.SHELF_OF[robot.id]
@@ -85,6 +107,7 @@ def robot_view(shop):
         "bays": bays, "bin": bin_view(robot, attempt), "fixed": robot.id in shop.fixed, "tag": robot.id in shop.tags, "par": robot.par,
         "probes": attempt.probes, "rewires": attempt.rewires, "fails": attempt.fails, "helped": attempt.helped, "can_restart": not attempt.pristine(),
         "log": [entry_text(robot, e) for e in attempt.log], "next": robots.next_robot(shop.fixed, robot.id),
+        "notes": notes_view(shop) if friends.has_tool(shop, "chalk") else [],
     }
 
 
@@ -102,8 +125,28 @@ def shelves_view(shop):
     return out
 
 
+def door_view(shop):
+    return [{"id": rid, "name": robots.BY_ID[rid].name} for rid in shop.door]
+
+
+def friends_view(shop):
+    """One slot per robot, filled once it is a friend. The gift is described once collected."""
+    out = []
+    for robot in robots.ALL_ROBOTS:
+        rid = robot.id
+        if rid not in shop.fixed:
+            out.append({"id": rid, "friend": False, "name": "", "svg": "", "gift": None, "state": "empty"})
+            continue
+        state = "gifted" if rid in shop.gifts else "door" if rid in shop.door else "later"
+        gift = dict(gifts.gift_for(rid)) if state == "gifted" else None
+        out.append({"id": rid, "friend": True, "name": robot.name, "svg": render.robot_svg(robot.hue, robot.shape, [], robot.name),
+                    "gift": gift, "state": state})
+    return out
+
+
 def totals(shop):
-    return {"robots": len(robots.ALL_ROBOTS), "fixed": len(shop.fixed), "tags": len(shop.tags), "clean": len(shop.clean)}
+    return {"robots": len(robots.ALL_ROBOTS), "fixed": len(shop.fixed), "friends": len(shop.fixed), "gifts": len(shop.gifts),
+            "tags": len(shop.tags), "clean": len(shop.clean)}
 
 
 def build(shop, message, ok, extra):
@@ -117,4 +160,6 @@ def build(shop, message, ok, extra):
     robot["figures"] = figures(shop, poses, mood)
     robot["mood"] = mood
     return {"ok": ok, "message": message, "robot": robot, "shelves": shelves_view(shop), "totals": totals(shop), "tally": dict(shop.tally),
+            "door": door_view(shop), "friends": friends_view(shop),
+            "tools": {t: friends.has_tool(shop, t) for t in gifts.TOOLS},
             "last": lines, "test": extra.get("test"), "verdict": extra.get("verdict")}

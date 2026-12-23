@@ -1,6 +1,7 @@
 """The shop's memory and its save format. Only what differs from a fresh game is written, so a fresh game saves as {} and every field is checked
 on its own when a save is read back (a bad field falls back to its default)."""
 
+import friends
 import robots
 import rules
 
@@ -118,6 +119,9 @@ class Shop:
         self.tags = set()                                       # fixed within par, on a first clean Test Rig run, with no wiring hint
         self.clean = set()                                      # fixed on the first Test Rig run
         self.tally = {k: 0 for k in TALLY_KEYS}
+        self.queue = []                                         # fixed robots that will visit after the next repair (oldest first)
+        self.door = []                                          # visitors waiting at the door
+        self.gifts = set()                                      # robots whose gift you have
 
     # ---- the bench ---------------------------------------------------------------------------------------------------------------------------
     @property
@@ -141,7 +145,9 @@ class Shop:
                 attempts[rid] = self.attempts[rid].to_dict()
         if attempts:
             data["attempts"] = attempts
-        for name in ("fixed", "tags", "clean"):
+        if self.queue:
+            data["queue"] = list(self.queue)
+        for name in ("fixed", "tags", "clean", "door", "gifts"):
             value = [i for i in robots.ORDER if i in getattr(self, name)]
             if value:
                 data[name] = value
@@ -161,5 +167,10 @@ class Shop:
         self.attempts = {rid: clean_attempt(raw[rid], robots.BY_ID[rid]) for rid in robots.ORDER if rid in raw}
         tally = data.get("tally") if isinstance(data.get("tally"), dict) else {}
         self.tally = {k: whole(tally.get(k), default=0) for k in TALLY_KEYS}
+        queue = data.get("queue") if isinstance(data.get("queue"), list) else []
+        self.queue = list(dict.fromkeys(i for i in queue if isinstance(i, str) and i in robots.BY_ID))
+        self.door = ids_in(data.get("door"))
+        self.gifts = set(ids_in(data.get("gifts")))
+        friends.tidy(self)
         cur = data.get("cur")
         self.current = cur if isinstance(cur, str) and cur in robots.BY_ID else robots.ORDER[0]

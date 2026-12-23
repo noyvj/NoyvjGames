@@ -7,16 +7,20 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   open                          the current view
   pick {robot}                  bring a robot to the bench (its shelf must be open)
   next                          the next open robot that is not fixed yet
-  press {cmd}                   probe: press a command (a number) and see what moves; free and unlimited
+  press {cmd, also?}            probe: press a command (a number) and see what moves; free and unlimited. With the Twin Probe tool, `also`
+                                presses a second command at the same moment
   plug {bay, socket, port}      move a cable: the socket's cable goes into that port (the other cable takes its old port)
   part {bay, port, part}        fit a part from the bin into a port; part "" takes it out
   test                          the Test Rig: every command in order, Right or Wrong; all right means fixed
   restart                       put this robot's cables and parts back as it arrived and start a fresh attempt (a fix is never lost)
+  visit {robot}                 let a visitor in at the door and take their gift
   reset                         start the whole shop over
 """
 
 import json
 
+import friends
+import gifts
 import robots
 import rules
 import state
@@ -48,6 +52,13 @@ def press(request):
     if cmd is None:
         return _no("That command does not exist.")
     commands = [cmd]
+    if request.get("also") is not None:
+        also = _index(request.get("also"), robot.n)
+        if not friends.has_tool(shop, "twin"):
+            return _no("You do not have the Twin Probe yet.")
+        if also is None or also == cmd:
+            return _no("The Twin Probe needs two different commands.")
+        commands.append(also)
     rows, steps_list = [], []
     for c in commands:
         steps = robot.path(attempt.cables, attempt.parts, c)
@@ -67,6 +78,10 @@ def press(request):
                 moved = True
         right = right and robot.command_right(attempt.cables, attempt.parts, c)
         lines.append("%s: %s" % (robot.words[c], rules.path_words(robot, steps)))
+    if len(steps_list) > 1:
+        moves = [rules.motion_words(*r) for pose in poses for r in pose]
+        lines = ["%s and %s together: %s." % (robot.words[commands[0]], robot.words[commands[1]],
+                                              "; ".join(moves) if moves else "nothing moves")]
     mood = "pleased" if right else ("puzzled" if moved else "dim")
     _transient.update(last={"poses": poses, "mood": mood, "lines": lines}, test=None, verdict=None)
     return _view(" ".join(lines))
@@ -134,6 +149,7 @@ def _fixed_now(robot, attempt):
     tag = clean and not attempt.helped and attempt.probes <= robot.par
     if tag:
         shop.tags.add(robot.id)
+    friends.on_repair(shop, robot.id)
     return {"kind": "fixed" if first else "tune", "first_run": clean, "tag": tag, "caption": robot.caption}
 
 
@@ -157,6 +173,8 @@ def test_rig(_request):
     words = "%s is fixed!" % robot.name if verdict["kind"] == "fixed" else "%s still works perfectly." % robot.name
     if verdict["tag"]:
         words += " A few-probes tag: you needed %d of %d." % (attempt.probes, robot.par)
+    if shop.door:
+        words += " Someone is at the door."
     return _view(words)
 
 
@@ -188,6 +206,15 @@ def next_one(_request):
     return pick({"robot": rid})
 
 
+def visit(request):
+    rid = request.get("robot")
+    if not isinstance(rid, str) or not friends.collect(shop, rid):
+        return _no("Nobody by that name is at the door.")
+    gift = gifts.gift_for(rid)
+    _forget()
+    return _view("%s comes in and gives you: %s. %s" % (robots.BY_ID[rid].name, gift["name"], gift["text"]))
+
+
 def reset(_request):
     shop.__init__()
     _forget()
@@ -195,7 +222,7 @@ def reset(_request):
 
 
 ACTIONS = {"open": lambda _r: _view(), "pick": pick, "next": next_one, "press": press, "plug": plug, "part": fit, "test": test_rig,
-           "restart": restart, "reset": reset}
+           "restart": restart, "visit": visit, "reset": reset}
 
 
 def handle(request_json):

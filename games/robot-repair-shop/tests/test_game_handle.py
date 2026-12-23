@@ -31,13 +31,17 @@ def fix_current():
     return ask(action="test")
 
 
+def totals(fixed=0, gifts=0, tags=0, clean=0):
+    return {"robots": len(robots.ALL_ROBOTS), "fixed": fixed, "friends": fixed, "gifts": gifts, "tags": tags, "clean": clean}
+
+
 def test_a_fresh_view_has_the_first_robot_on_the_bench():
     v = ask(action="open")
     r = v["robot"]
     assert v["ok"] and r["id"] == robots.ORDER[0] and r["name"] == "Pip" and r["words"] == ["Hello", "Tea time", "Good night"]
     assert len(r["bays"]) == 1 and "rr-bay" in r["bays"][0]["svg"] and "rr-robot" in r["figures"][0]["svg"]
     assert r["mood"] == "waiting" and r["log"] == [] and not r["fixed"] and r["probes"] == 0
-    assert v["totals"] == {"robots": len(robots.ALL_ROBOTS), "fixed": 0, "tags": 0, "clean": 0}
+    assert v["totals"] == totals()
 
 
 def test_a_probe_says_what_moved_and_is_written_in_the_log():
@@ -66,7 +70,7 @@ def test_a_wrong_test_run_says_right_or_wrong_and_costs_only_the_tag():
 def test_fixing_first_go_with_few_probes_earns_the_tag():
     v = fix_current()
     assert v["verdict"] == {"kind": "fixed", "first_run": True, "tag": True, "caption": robots.ALL_ROBOTS[0].caption, "right": 3, "of": 3}
-    assert v["robot"]["tag"] and v["totals"] == {"robots": len(robots.ALL_ROBOTS), "fixed": 1, "tags": 1, "clean": 1}
+    assert v["robot"]["tag"] and v["totals"] == totals(1, 0, 1, 1)
     assert all(row["right"] for row in v["test"]) and v["message"].startswith("Pip is fixed!")
 
 

@@ -39,6 +39,7 @@
   </div>
   <div class="game-toolbar">
     <button id="shelves-toggle-button" type="button" aria-expanded="false" aria-controls="shelves-panel">Robots</button>
+    <button id="friends-toggle-button" type="button" aria-expanded="false" aria-controls="friends-panel">Friends</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">Quirky robots roll into Sparrow Row Workshop. Press a command, watch what moves, and put their cables right. Nothing is timed and nothing is lost.</p>
@@ -47,6 +48,11 @@
     <h2 id="shelves-heading">Robots</h2>
     <p class="note">Pick any robot on an open shelf, in any order. A shelf opens when four robots on the one before it are fixed.</p>
     <div id="shelves-body"></div>
+  </section>
+  <section id="friends-panel" class="panel" hidden aria-labelledby="friends-heading">
+    <h2 id="friends-heading">Friends shelf</h2>
+    <p class="note">Every robot you mend joins the shelf. After your next repair it comes back to the door with a small gift, and waits until you let it in. Gifts are keepsakes and a few tools.</p>
+    <ul id="friends-body" class="friends-grid"></ul>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -70,10 +76,18 @@
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Robots repaired</span><span id="stat-fixed" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Friends</span><span id="stat-friends" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Gifts</span><span id="stat-gifts" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Few-probe tags</span><span id="stat-tags" class="stat-value">0</span></div>
   </section>
 
-  <section id="bench-panel" class="panel" aria-labelledby="bench-heading">
+  <section id="door-card" class="panel door-card" hidden aria-labelledby="door-heading">
+    <h2 id="door-heading">Someone is at the door</h2>
+    <p class="note">They will wait as long as you like.</p>
+    <div id="door-list" class="door-list"></div>
+  </section>
+
+  <section id="bench-panel" class="panel" tabindex="-1" aria-labelledby="bench-heading">
     <p id="bench-shelf" class="note bench-shelf"></p>
     <h2 id="bench-heading">Pip</h2>
     <p id="bench-story" class="story-text"></p>
@@ -83,6 +97,7 @@
         <div id="figure-holder" class="figure-holder"></div>
         <p id="lamp-word" class="lamp-word" data-mood="waiting"></p>
         <div id="probe-buttons" class="probe-buttons" role="group" aria-label="Press a command (a probe)"></div>
+        <p id="twin-row" class="note twin-row" hidden><label><input type="checkbox" id="twin-checkbox"> Twin Probe: press two commands at once</label></p>
         <ul id="last-lines" class="last-lines"></ul>
         <p id="probe-count" class="note"></p>
       </div>
@@ -92,6 +107,7 @@
         <p id="picked-status" class="note picked-status" aria-live="polite"></p>
         <div id="bays-holder" class="bays-holder"></div>
         <p id="bin-text" class="note"></p>
+        <div id="notes-holder"></div>
       </div>
     </div>
     <div class="bench-buttons">

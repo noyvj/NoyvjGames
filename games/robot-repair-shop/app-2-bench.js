@@ -6,6 +6,7 @@
   var A = window.RobotRepairApp;
   var $ = A.$, el = A.el, send = A.send, setText = A.setText;
   var picked = null;            // {bay, socket} of the cable in hand
+  var twinFirst = null;         // the first command of a Twin Probe press
   var dragFrom = null;
   var MOODS = { waiting: "Waiting", pleased: "Pleased", puzzled: "Puzzled", dim: "Dim", content: "Content" };
 
@@ -202,6 +203,18 @@
         holder.appendChild(btn);
       });
     }
+    $("twin-row").hidden = !A.view.tools.twin;
+    markTwin();
+    var notes = $("notes-holder");
+    notes.textContent = "";
+    r.notes.forEach(function (n) {
+      var box = el("div", "chalk");
+      box.appendChild(el("h4", null, n.title));
+      var ul = el("ul");
+      n.lines.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      box.appendChild(ul);
+      notes.appendChild(box);
+    });
     var lines = $("last-lines");
     lines.textContent = "";
     A.view.last.forEach(function (t) { lines.appendChild(el("li", null, t)); });
@@ -292,10 +305,35 @@
       A.askThen("robot-repair-shop-restart", "Put this robot back as it arrived? The cables, parts, probe log and probe count start again. A fix you already made stays yours.",
         "Take it apart again", function () { A.clearPicked(); send({ action: "restart" }); });
     });
+    $("twin-checkbox").addEventListener("change", function () { twinFirst = null; markTwin(); });
     document.addEventListener("keydown", onKey);
   };
 
-  A.press = function (cmd) { send({ action: "press", cmd: cmd }); };
+  // With the Twin Probe switched on, the first press is held and the second sends both.
+  A.press = function (cmd) {
+    var twin = $("twin-checkbox");
+    if (!A.view.tools.twin || !twin.checked) { twinFirst = null; send({ action: "press", cmd: cmd }); return; }
+    if (twinFirst === null || twinFirst.robot !== A.view.robot.id) {
+      twinFirst = { robot: A.view.robot.id, cmd: cmd };
+      markTwin();
+      A.announce(A.view.robot.words[cmd] + " is held. Press the second command.");
+    } else if (twinFirst.cmd === cmd) {
+      twinFirst = null;
+      markTwin();
+    } else {
+      var first = twinFirst.cmd;
+      twinFirst = null;
+      send({ action: "press", cmd: first, also: cmd });
+    }
+  };
+
+  function markTwin() {
+    $("probe-buttons").querySelectorAll("[data-cmd]").forEach(function (btn) {
+      var held = twinFirst !== null && twinFirst.robot === A.view.robot.id && Number(btn.getAttribute("data-cmd")) === twinFirst.cmd;
+      if ($("twin-checkbox").checked && A.view.tools.twin) btn.setAttribute("aria-pressed", String(held));
+      else btn.removeAttribute("aria-pressed");
+    });
+  }
 
   function typing(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable); }
 

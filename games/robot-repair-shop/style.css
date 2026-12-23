@@ -143,3 +143,18 @@ html[data-animate="on"]:not([data-reduced-motion="true"]) .rr-body.moved { anima
 .rr-port .rr-parttext { fill: var(--bg); font-weight: 800; font-size: 12px; text-anchor: middle; }
 .rr-jack:focus-visible rect, .rr-port:focus-visible rect { stroke: var(--focus); stroke-width: 4; }
 .rr-jack.picked rect { stroke: var(--lamp); stroke-width: 4; stroke-dasharray: 6 3; }
+
+.door-card { border-color: var(--lamp); border-width: 2px; }
+.door-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.twin-row label { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; }
+.twin-row input { width: 1.25rem; height: 1.25rem; }
+.probe-btn[aria-pressed="true"] { border: 3px dashed var(--lamp); }
+.chalk { border: 1px dashed var(--line); border-radius: 10px; padding: 0.1rem 0.6rem; margin: 0.4rem 0; }
+.chalk ul { margin: 0.2rem 0 0.4rem; padding-left: 1.1rem; font-size: 0.85rem; }
+.friends-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.4rem; }
+.friend { border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem; display: flex; flex-direction: column; gap: 0.15rem; align-items: center; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.friend.empty { border-style: dashed; justify-content: center; min-height: 5rem; }
+.friend.door { border-color: var(--lamp); border-width: 2px; }
+.friend-pic { width: 5rem; }
+.friend-empty { font-size: 2rem; color: var(--muted); }
+.gift-name { font-weight: 700; color: var(--lamp); }

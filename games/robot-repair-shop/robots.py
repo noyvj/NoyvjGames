@@ -2,10 +2,19 @@
 its par right."""
 
 import robots_1
+import robots_2
+import robots_3
+import robots_4
 
 SHELVES = (
     {"id": "helpers", "name": "Little Helpers", "blurb": "Three wires each. Press a command, see what moves, then put the cables right.",
      "new": "Press a command and watch: the robot tells you where that port goes.", "robots": robots_1.ROBOTS},
+    {"id": "folk", "name": "Four-Wire Folk", "blurb": "Four cables each. The same idea with one more wire to hold in your head.",
+     "new": "Four ports now. Probing three is enough to work out the fourth.", "robots": robots_2.ROBOTS},
+    {"id": "inverters", "name": "Inverters", "blurb": "One port swaps left and right. The inverter in the bin puts it straight.",
+     "new": "A port here swaps left and right. Fit the inverter into that port.", "robots": robots_3.ROBOTS},
+    {"id": "stuck", "name": "Stuck Wires", "blurb": "One port never fires until the bypass is in it. Some also swap sides.",
+     "new": "A dead port: fit the bypass to make it speak. Its movement stays secret until you do.", "robots": robots_4.ROBOTS},
 )
 
 ALL_ROBOTS = tuple(r for shelf in SHELVES for r in shelf["robots"])
