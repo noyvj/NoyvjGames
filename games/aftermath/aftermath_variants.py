@@ -1,4 +1,4 @@
-"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28), cursed seasons (GE-7), emergency actions (GE-6), insurance and bets (GE-12). Fixed tables and pure helpers; no browser calls, no state.
+"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28), cursed seasons (GE-7), emergency actions (GE-6), insurance and bets (GE-12), place art (E-8). Fixed tables and pure helpers; no browser calls, no state.
 
 Every variant is opt-in, chosen before a run's first event and shown beforehand, and none of them is decided by luck
 (a "surprise" is a fixed function of the run number, so the same run number always gets the same one)."""
@@ -224,3 +224,30 @@ def cover_text(cover):
     if cover["kind"] == "insurance":
         return f"insured (paid {paid:.0f}, got back {back:.0f})"
     return f"bet won (stake {paid:.0f}, got back {back:.0f})" if back else f"bet lost (stake {paid:.0f})"
+
+
+# E-8: place art. The settlement picture takes the look of the scenario's place (a class on the art plus a small glyph),
+# and each event that resolves lays a short weather overlay over it. The art is decorative (the scenario is also written
+# out in the scenario line); the overlay is an effect, so Settings' Reduce motion and Effects off both remove it.
+PLACE_ART = {
+    "classic": ("Mixed settlement", "\U0001F3D8\ufe0f"),
+    "coastal": ("Coastal harbor", "\u2693"),
+    "inland": ("Inland farm town", "\U0001F33E"),
+    "urban": ("Dense city", "\U0001F3D9\ufe0f"),
+    "san_francisco": ("San Francisco", "\U0001F309"),
+    "houston": ("Houston", "\U0001F680"),
+    "phoenix": ("Phoenix", "\U0001F335"),
+    "chicago": ("Chicago", "\U0001F306"),
+    "heat_season": ("Heat season town", "\u2600\ufe0f"),
+}
+WEATHER_OVERLAY = {
+    "flood": "rain", "storm": "storm", "heatwave": "heat", "heat_mortality": "heat",
+    "supply_chain": "haze", "infrastructure_failure": "haze", "civil_unrest": "haze",
+}
+WEATHER_OVERLAY_MS = 2400
+
+
+def place_art_for(scenario, custom=False):
+    """(key, label, glyph) for a run's scenario; a hand-built schedule or an unknown name gets the mixed settlement."""
+    key = scenario if scenario in PLACE_ART and not custom else "classic"
+    return (key, *PLACE_ART[key])

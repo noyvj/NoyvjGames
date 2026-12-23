@@ -149,6 +149,41 @@ html[data-effects="false"] .schedule-strip .schedule-chip--next { animation: non
 .chronicle-empty { font-style: italic; opacity: 0.85; }
 /* BATCH3-END */
 
+/* E-8: the settlement art takes the look of the run's place (sky, ground and a small glyph), and each resolved event
+   lays a short weather overlay over it. The place look is still art (no motion); the overlay is an effect: Settings'
+   Reduce motion, the Effects switch and the system's reduced-motion setting all remove it. */
+.settlement-place-mark { position: absolute; right: 6px; bottom: 22px; font-size: 16px; line-height: 1; z-index: 3; }
+.settlement-visual--place-coastal .settlement-visual-sky { background: linear-gradient(180deg, #17304a 0%, #0c1b2c 70%, #07111c 100%); }
+.settlement-visual--place-coastal .settlement-visual-ground { background: linear-gradient(180deg, #1c5c86, #0b2a40); }
+.settlement-visual--place-inland .settlement-visual-sky { background: linear-gradient(180deg, #4a3a14 0%, #2a2008 70%, #1a1405 100%); }
+.settlement-visual--place-inland .settlement-visual-ground { background: linear-gradient(180deg, #8a7a2a, #4a3f12); }
+.settlement-visual--place-urban .settlement-visual-sky { background: linear-gradient(180deg, #2b2f3a 0%, #181b24 70%, #0d0f15 100%); }
+.settlement-visual--place-urban .settlement-visual-ground { background: linear-gradient(180deg, #3a3f4c, #14171e); }
+.settlement-visual--place-san_francisco .settlement-visual-sky { background: linear-gradient(180deg, #3a2a3a 0%, #1f1522 70%, #120b14 100%); }
+.settlement-visual--place-san_francisco .settlement-visual-ground { background: linear-gradient(180deg, #b0432b, #4a1a10); }
+.settlement-visual--place-houston .settlement-visual-sky { background: linear-gradient(180deg, #1c3a30 0%, #0f221c 70%, #08130f 100%); }
+.settlement-visual--place-houston .settlement-visual-ground { background: linear-gradient(180deg, #2f6a56, #123026); }
+.settlement-visual--place-phoenix .settlement-visual-sky { background: linear-gradient(180deg, #5a2c10 0%, #331708 70%, #1d0d04 100%); }
+.settlement-visual--place-phoenix .settlement-visual-ground { background: linear-gradient(180deg, #c27a3a, #5e3512); }
+.settlement-visual--place-chicago .settlement-visual-sky { background: linear-gradient(180deg, #24344a 0%, #131d2c 70%, #0a1019 100%); }
+.settlement-visual--place-chicago .settlement-visual-ground { background: linear-gradient(180deg, #55657a, #222b38); }
+.settlement-visual--place-heat_season .settlement-visual-sky { background: linear-gradient(180deg, #5a1a10 0%, #340d08 70%, #1c0604 100%); }
+.settlement-visual--place-heat_season .settlement-visual-ground { background: linear-gradient(180deg, #b84a2a, #4e1a0e); }
+.settlement-weather { position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 2; }
+.settlement-weather.weather--rain {
+  background: repeating-linear-gradient(105deg, rgba(170, 210, 255, 0.75) 0 1px, transparent 1px 7px); animation: weather-rain 2.4s linear 1;
+}
+.settlement-weather.weather--storm {
+  background: repeating-linear-gradient(100deg, rgba(190, 205, 225, 0.8) 0 1px, transparent 1px 5px), rgba(18, 24, 40, 0.5);
+  animation: weather-rain 2.4s linear 1;
+}
+.settlement-weather.weather--heat { background: linear-gradient(0deg, rgba(255, 150, 60, 0.55), rgba(255, 150, 60, 0) 75%); animation: weather-fade 2.4s ease-in-out 1; }
+.settlement-weather.weather--haze { background: rgba(165, 165, 175, 0.5); animation: weather-fade 2.4s ease-in-out 1; }
+@keyframes weather-rain { 0% { opacity: 0; background-position: 0 -20px; } 15%, 85% { opacity: 1; } 100% { opacity: 0; background-position: 14px 70px; } }
+@keyframes weather-fade { 0%, 100% { opacity: 0; } 25%, 70% { opacity: 1; } }
+html[data-effects="false"] .settlement-weather, html[data-reduced-motion="true"] .settlement-weather { display: none; }
+@media (prefers-reduced-motion: reduce) { .settlement-weather { display: none; } }
+
 /* ============================================================
    Y11b light-theme polish (2026-09-27). Light-only rules from a
    computed-style WCAG contrast scan of the light theme. Dark is

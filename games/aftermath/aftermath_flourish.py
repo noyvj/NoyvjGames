@@ -8,6 +8,7 @@ from aftermath_bonuses import DEFAULT_LOOK, SETTLEMENT_LOOKS, look_label, look_t
 from aftermath_panels import _flash_element
 from aftermath_persist import _el, skill_tree_strength
 from aftermath_rules import EVENT_CATEGORY, EVENT_ICON, MAX_MITIGATION, SKILLS
+from aftermath_variants import PLACE_ART, WEATHER_OVERLAY, WEATHER_OVERLAY_MS, place_art_for
 
 
 # ---------------------------------------------------------------------------
@@ -88,12 +89,40 @@ def look_text(run_state):
     return f"Settlement look: {look_label(current)} ({where}). Looks seen: {len(looks_seen(run_state))} of {len(SETTLEMENT_LOOKS)}."
 
 
+def _art_child(visual, element_id, class_name):
+    """The decorative child `element_id` of the settlement art, created on first use (the page holds no markup for it)."""
+    child = _el(element_id)
+    if child is None:
+        child = document.createElement("div")
+        child.id = element_id
+        child.className = class_name
+        child.setAttribute("aria-hidden", "true")
+        visual.appendChild(child)
+    return child
+
+
+def render_settlement_place():
+    """E-8: the art takes the look of the run's place (a class for the colours, a glyph and a tooltip for the words)."""
+    visual = _el("settlement-visual")
+    if visual is None:
+        return
+    key, label, glyph = place_art_for(runstate.run.scenario, bool(runstate.run.custom_events))
+    for other in PLACE_ART:
+        visual.classList.remove(f"settlement-visual--place-{other}")
+    visual.classList.add(f"settlement-visual--place-{key}")
+    visual.title = label
+    mark = _art_child(visual, "settlement-place-mark", "settlement-place-mark")
+    mark.innerText = glyph
+    mark.title = label
+
+
 def render_settlement_look():
     visual = _el("settlement-visual")
     if visual is not None:
         for key, _label in SETTLEMENT_LOOKS:
             visual.classList.remove(f"settlement-visual--{key}")
         visual.classList.add(f"settlement-visual--{getattr(runstate.run, 'look', DEFAULT_LOOK)}")
+    render_settlement_place()
     text = _el("settlement-look-display")
     if text is not None:
         text.innerText = look_text(runstate.run)
@@ -262,10 +291,24 @@ def _flash_if_present(element_id, duration_ms, css_class):
         _flash_element(element_id, duration_ms, css_class)
 
 
+def weather_overlay_class(event_type):
+    return f"weather--{WEATHER_OVERLAY.get(event_type, 'haze')}"
+
+
+def _play_weather_overlay(entry):
+    """E-8: lays the event's weather (rain, storm, heat or haze) over the settlement art for a couple of seconds."""
+    visual = _el("settlement-visual")
+    if visual is None:
+        return
+    _art_child(visual, "settlement-weather", "settlement-weather")
+    _flash_if_present("settlement-weather", WEATHER_OVERLAY_MS, weather_overlay_class(entry["type"]))
+
+
 def play_hit_effect(entry):
     """Plays the effect for a just-resolved event (no-op when effects are off)."""
     if not effects_enabled():
         return False
+    _play_weather_overlay(entry)  # E-8
     _flash_if_present("settlement-visual", HIT_EFFECT_MS, hit_effect_class(entry["type"]))
     _flash_if_present("hit-number", HIT_EFFECT_MS, "hit-number--pop")
     return True

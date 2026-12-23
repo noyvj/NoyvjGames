@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: the settlement picture now follows the scenario you chose. Coastal gets a harbor sky and water, Inland a farm town, Urban a dense city, and San Francisco, Houston, Phoenix, Chicago and Heat season each their own colours and a small glyph (a tooltip on the art names the place; the scenario line already says it in words). Each event you face also lays its weather over the picture for a couple of seconds: rain for floods, rain and a dark sky for storms, a heat glow for heatwaves and heat emergencies, a grey haze for supply, infrastructure and unrest shocks. The weather is an effect, so Reduce motion and the Effects switch in Settings remove it; the place look itself changes no numbers."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: a recap highlight reel at the end of every run. Above the event table, two cards show the run's worst hit and its best save in words (the event, the damage, how much was prevented). With effects on, they appear one after the other over about five seconds and a Skip highlights button shows both at once. With Reduce motion or the effects switch off in Settings (or your system's reduced-motion setting) both cards are simply there, with no animation and no Skip button. It plays once per run and then sits at rest."
   },
   {
