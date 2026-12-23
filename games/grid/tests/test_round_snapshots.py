@@ -109,3 +109,34 @@ def test_scrub_lines_empty_fleet(game_env):
     }
     res = game_env.module.scrub_lines(snap)
     assert "Fleet after the round: no plants" in res
+
+
+def test_scrubber_readout_follows_the_slider(game_env):
+    m = game_env.module
+    for _ in range(3):
+        game_env.state.advance_round(rng=lambda: 1.0, age_rng=lambda: 1.0)
+    m.render_scrubber()
+    assert game_env.elements["scrub-readout"].innerText.startswith("Round 3:")
+    assert game_env.elements["scrub-slider"].max == "3" and game_env.elements["scrub-slider"].value == "3"
+    game_env.elements["scrub-slider"].value = "2"
+    game_env.elements["scrub-slider"].dispatch("input", None)
+    assert game_env.elements["scrub-readout"].innerText.startswith("Round 2:")
+    game_env.elements["scrub-slider"].value = "99"
+    game_env.elements["scrub-slider"].dispatch("input", None)
+    assert game_env.elements["scrub-readout"].innerText.startswith("Round 3:")
+
+
+def test_scrubber_with_no_rounds_played(game_env):
+    game_env.module.render()
+    assert game_env.elements["scrub-readout"].innerText == "No rounds played yet."
+    game_env.elements["scrub-slider"].dispatch("input", None)
+    assert game_env.elements["scrub-readout"].innerText == "No rounds played yet."
+
+
+def test_scrubber_never_changes_the_game(game_env):
+    m = game_env.module
+    game_env.state.advance_round(rng=lambda: 1.0, age_rng=lambda: 1.0)
+    before = m.get_state()
+    game_env.elements["scrub-slider"].value = "1"
+    game_env.elements["scrub-slider"].dispatch("input", None)
+    assert m.get_state() == before

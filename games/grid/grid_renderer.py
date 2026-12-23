@@ -34,7 +34,7 @@ from grid_summary import update_summary_panel
 from grid_skyline import render_skyline
 from grid_achievement_cards import update_achievements_display
 from grid_sandbox import render_sandbox_balance
-from grid_fleet import render_fleet_overview
+from grid_fleet import render_fleet_overview, render_plan_table
 from grid_runsetup import render_run_setup_and_extras
 from grid_coach import render_autoplan, render_coach
 from grid_arbitrage import _render_arbitrage_and_emergency
@@ -42,7 +42,7 @@ from grid_schematic import render_schematic
 from grid_realgrid import render_capacity_factors, render_real_grid, render_regional_grid
 from grid_slots import render_slots
 from grid_gridley import render_gridley, render_needle_gauge, render_rank
-from grid_advance import render_auto_advance, render_round_animation_setting, render_round_recap
+from grid_advance import render_auto_advance, render_round_animation_setting, render_round_recap, render_scrubber
 from grid_careerpanel import (
     _career_proxies, _js_window, _to_js, career_heatmap_html, career_history_charts_html, career_history_rows,
     career_lifetime_lines, career_next_perk_text, career_panel_lines, career_records_text,
@@ -123,7 +123,9 @@ def render():
     render_schematic()
     render_slots()
     render_chart_tables()
+    render_plan_table()
     render_fleet_overview()
+    render_scrubber()
     render_coach()
     render_autoplan()
     render_rank()

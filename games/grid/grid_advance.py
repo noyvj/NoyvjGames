@@ -174,3 +174,27 @@ def scrub_lines(snapshot):
         weather_str = f"renewable output {abs(p):.0f}% {direction} nameplate"
 
     return f"Round {r}: demand {demand:g}, funds after the round {funds:.0f}. Fleet after the round: {fleet}. Disruption: {disp_str}. Weather: {weather_str}."
+
+
+def render_scrubber():
+    snapshots = runstate.state.round_snapshots
+    n = len(snapshots)
+    slider = document.getElementById("scrub-slider")
+    slider.min = "1"
+    slider.max = str(max(1, n))
+    slider.value = str(max(1, n))
+    document.getElementById("scrub-readout").innerText = scrub_lines(snapshots[-1]) if n else "No rounds played yet."
+
+
+def on_scrub_input(event=None):
+    snapshots = runstate.state.round_snapshots
+    n = len(snapshots)
+    if n == 0:
+        return
+    slider = document.getElementById("scrub-slider")
+    try:
+        i = int(float(slider.value))
+    except (TypeError, ValueError):
+        return
+    i = max(1, min(n, i))
+    document.getElementById("scrub-readout").innerText = scrub_lines(snapshots[i - 1])

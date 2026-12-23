@@ -25,8 +25,9 @@ from grid_views import TREND_CHECKBOX_PREFS, update_bench
 from grid_announce import _seed_achievement_toast_baseline
 from grid_summary import on_toggle_summary_panel
 from grid_achievement_cards import on_toggle_achievements
-from grid_fleet import FLEET_COLUMNS
+from grid_fleet import FLEET_COLUMNS, PLAN_COLUMNS
 from grid_callouts import _make_mix_hover_handler
+from grid_advance import on_scrub_input
 from grid_renderer import render
 from grid_handlers_panels import (
     _make_fleet_sort_handler, _make_pref_checkbox_handler, _make_pref_select_handler, on_accept_grant,
@@ -36,12 +37,12 @@ from grid_handlers_panels import (
     on_toggle_career, on_toggle_ironman, on_undo_build,
 )
 from grid_handlers_play import (
-    _make_build_handler, _make_maintain_handler, _make_maintenance_schedule_handler, _make_plant_key_handler,
-    _make_retire_handler, _make_sandbox_balance_handler, on_advance_round, on_auto_advance,
+    _make_build_handler, _make_maintain_handler, _make_maintenance_schedule_handler, _make_plan_sort_handler,
+    _make_plant_key_handler, _make_retire_handler, _make_sandbox_balance_handler, on_advance_round, on_auto_advance,
     on_autoplan_build, on_connect_regional_grid, on_cycle_arbitrage_mode, on_cycle_scenario, on_decline_policy,
     on_difficulty_preset_change, on_dismiss_maintain_callout, on_dismiss_renewable_milestone,
     on_dismiss_retire_callout, on_enact_carbon_pricing, on_enact_renewable_subsidy, on_invest_demand_response,
-    on_real_grid_change, on_sandbox_balance_reset, on_shadow_change, on_toggle_steeper_demand,
+    on_plan_table_click, on_real_grid_change, on_sandbox_balance_reset, on_shadow_change, on_toggle_steeper_demand,
     on_toggle_weather_variability,
 )
 
@@ -162,6 +163,7 @@ def setup():
         document.getElementById(f"{plant_type}-maintenance-schedule-select").addEventListener(
             "change", create_proxy(_make_maintenance_schedule_handler(plant_type))
         )
+    document.getElementById("scrub-slider").addEventListener("input", create_proxy(on_scrub_input))
     document.getElementById("settings-reset-button").addEventListener("click", create_proxy(on_reset_prefs))
     document.getElementById("confirm-reset-button").addEventListener("click", create_proxy(on_reset_confirmations))
     document.getElementById("pref-coach").addEventListener("change", create_proxy(_make_pref_checkbox_handler("coach")))
@@ -204,6 +206,11 @@ def setup():
         document.getElementById(f"fleet-sort-{fleet_key}").addEventListener(
             "click", create_proxy(_make_fleet_sort_handler(fleet_key))
         )
+    for plan_key, _label in PLAN_COLUMNS:
+        document.getElementById(f"plan-sort-{plan_key}").addEventListener(
+            "click", create_proxy(_make_plan_sort_handler(plan_key))
+        )
+    document.getElementById("plan-body").addEventListener("click", create_proxy(on_plan_table_click))
     for element_id, pref_key in TREND_CHECKBOX_PREFS:
         document.getElementById(element_id).addEventListener(
             "change", create_proxy(_make_pref_checkbox_handler(pref_key))

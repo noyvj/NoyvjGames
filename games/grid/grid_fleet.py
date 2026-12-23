@@ -5,7 +5,9 @@ Part of the split of the old single-file game.py: see "File map" in games/grid/C
 from js import document
 
 import grid_runstate as runstate
-from grid_rules import GENERATION_TYPES, PLANT_ICON, PLANT_LABEL, PLANT_TYPES, WEAR_TIER_GLYPH
+from grid_rules import (
+    EMISSIONS_FACTOR, GENERATION_TYPES, PLANT_CAPACITY, PLANT_ICON, PLANT_LABEL, PLANT_TYPES, WEAR_TIER_GLYPH,
+)
 
 
 # ---- C-14 sortable fleet overview ---------------------------------------------------------------------------------
@@ -110,3 +112,76 @@ def render_fleet_overview():
         else:
             button.innerText = label
             button.title = f"Sort by {label.lower()}."
+
+
+# ---- R4-GRPC-8 plan table -------------------------------------------------------------------------------------------
+# One row per plant type for ONE more unit: what it costs now, what it adds, what it emits and how many rounds of full
+# revenue pay it back. Sortable like the fleet overview; a row's Build button builds one unit.
+PLAN_COLUMNS = (
+    ("plant", "Plant"),
+    ("cost", "Cost"),
+    ("output", "Output"),
+    ("emissions", "Emissions per round"),
+    ("payback", "Payback (rounds)"),
+)
+
+
+def plan_rows():
+    rows = []
+    for plant_type in PLANT_TYPES:
+        cost = runstate.state.plant_cost(plant_type)
+        output = PLANT_CAPACITY[plant_type]
+        generating = plant_type in GENERATION_TYPES
+        rows.append({
+            "type": plant_type,
+            "plant": PLANT_LABEL[plant_type],
+            "cost": cost,
+            "output": output,
+            "emissions": output * EMISSIONS_FACTOR[plant_type],
+            "payback": cost / (output * runstate.state.revenue_per_unit) if generating else None,
+            "affordable": runstate.state.funds >= cost,
+        })
+    return rows
+
+
+def sort_plan_rows(rows, key, reverse):
+    """Stable sort by one column; a row with no value for it (a battery has no payback) always goes last."""
+    with_value = [r for r in rows if r[key] is not None]
+    without = [r for r in rows if r[key] is None]
+    return sorted(with_value, key=lambda r: r[key], reverse=reverse) + without
+
+
+def set_plan_sort(key):
+    """Click a header: the same column flips, a new column sorts low to high."""
+    if key not in dict(PLAN_COLUMNS):
+        return False
+    if key == runstate.plan_sort_key:
+        runstate.plan_sort_reverse = not runstate.plan_sort_reverse
+    else:
+        runstate.plan_sort_key = key
+        runstate.plan_sort_reverse = False
+    return True
+
+
+def plan_table_body_html(rows):
+    out = []
+    for row in rows:
+        payback = "-" if row["payback"] is None else f"{row['payback']:.1f}"
+        disabled = "" if row["affordable"] else ' disabled title="Cannot afford yet"'
+        out.append(
+            f'<tr><th scope="row">{PLANT_ICON[row["type"]]} {row["plant"]}</th><td>{row["cost"]:.0f}</td>'
+            f'<td>{row["output"]}</td><td>{row["emissions"]:g}</td><td>{payback}</td>'
+            f'<td><button type="button" class="secondary plan-build" data-plant="{row["type"]}"{disabled}>Build</button></td></tr>'
+        )
+    return "".join(out)
+
+
+def render_plan_table():
+    rows = sort_plan_rows(plan_rows(), runstate.plan_sort_key, runstate.plan_sort_reverse)
+    document.getElementById("plan-body").innerHTML = plan_table_body_html(rows)
+    for key, label in PLAN_COLUMNS:
+        button = document.getElementById(f"plan-sort-{key}")
+        if key == runstate.plan_sort_key:
+            button.innerText = f"{label} {'▼' if runstate.plan_sort_reverse else '▲'}"
+        else:
+            button.innerText = label
