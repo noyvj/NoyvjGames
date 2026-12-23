@@ -246,3 +246,91 @@ html.high-contrast .news-ticker { border-left-color: #ffffff; background: #00000
 html.high-contrast[data-theme="light"] .news-ticker { background: #ffffff; color: #000000; border-left-color: #000000; }
 .settings-control-group button.active, #news-ticker-toggle-button.active { border-color: rgba(76, 156, 110, 0.6); background: rgba(76, 156, 110, 0.14); color: #7fd6a3; }
 html[data-theme="light"] #news-ticker-toggle-button.active { color: #1d6b3d; }
+
+/* I-11: Settings > Tone > Numbers only (terms.js toggles html.numbers-only): the story-style extras go, the figures stay. */
+html.numbers-only .arrival-stream, html.numbers-only #thriving-vignette-box, html.numbers-only #story-chapters, html.numbers-only #news-ticker { display: none !important; }
+#vocab-group button.active, #numbers-only-toggle-button.active { border-color: rgba(76, 156, 110, 0.6); background: rgba(76, 156, 110, 0.14); color: #7fd6a3; }
+html[data-theme="light"] #vocab-group button.active, html[data-theme="light"] #numbers-only-toggle-button.active { color: #1d6b3d; }
+
+/* GI-24: seasons tint the skyline picture (static, so there is nothing to switch off for Reduce Motion; turning the Seasons
+   system off removes the data-season value and with it the tint). The season is always also written out in #season-display. */
+.region-visual[data-season="spring"] { filter: hue-rotate(-14deg) saturate(1.1); }
+.region-visual[data-season="summer"] { filter: saturate(1.25) brightness(1.06); }
+.region-visual[data-season="autumn"] { filter: sepia(0.4) saturate(1.3); }
+.region-visual[data-season="winter"] { filter: saturate(0.65) brightness(1.08) hue-rotate(14deg); }
+html.high-contrast .region-visual[data-season] { filter: none; }
+
+/* The optional systems panel (GI-24 and the systems after it): one row per system. */
+.extras-row { margin: 0 0 0.7rem; }
+.extras-row .comparison-message { margin: 0.3rem 0 0; }
+
+/* The decision card above Advance Round (grants, council votes, emergency responses). Buttons keep a 44px target on phones. */
+.decision-card { border-left: 3px solid #c9a13c; }
+.decision-card .decision-line { margin: 0 0 0.5rem; font-size: 0.9rem; line-height: 1.4; }
+.decision-card .decision-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.6rem; }
+@media (max-width: 600px) {
+  .decision-card button { min-height: 44px; }
+}
+html.high-contrast .decision-card { border-left-color: #ffffff; }
+html.high-contrast[data-theme="light"] .decision-card { border-left-color: #000000; }
+.advisor-row { margin: 0 0 0.7rem; }
+.advisor-row .comparison-message { margin: 0 0 0.3rem; }
+.decision-buttons button[disabled] { opacity: 0.6; }
+
+/* I-1: the Region Archive's comparison chart. Each line has its own dash pattern and letter (the legend also names it). */
+.archive-chart { display: block; width: 100%; max-width: 420px; height: 130px; margin: 0.5rem 0; background: rgba(20, 22, 31, 0.35); border-radius: 6px; }
+.archive-grid { stroke: rgba(160, 170, 200, 0.35); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.archive-line { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.archive-line--0 { stroke: #8fa8ff; stroke-dasharray: none; }
+.archive-line--1 { stroke: #e0b25c; stroke-dasharray: 8 4; }
+.archive-line--2 { stroke: #7fd6a3; stroke-dasharray: 2 3; }
+.archive-line-label { fill: currentColor; font-size: 9px; }
+.archive-legend { list-style: none; margin: 0 0 0.6rem; padding: 0; font-size: 0.85rem; }
+.archive-key { display: inline-block; width: 1.6rem; height: 0; margin-right: 0.3rem; vertical-align: middle; border-top: 3px solid #8fa8ff; }
+.archive-key--1 { border-top: 3px dashed #e0b25c; }
+.archive-key--2 { border-top: 3px dotted #7fd6a3; }
+html[data-theme="light"] .archive-chart { background: rgba(255, 255, 255, 0.7); }
+html[data-theme="light"] .archive-line--0, html[data-theme="light"] .archive-key { border-top-color: #2f4fb8; stroke: #2f4fb8; }
+html[data-theme="light"] .archive-line--1 { stroke: #8a5b00; }
+html[data-theme="light"] .archive-key--1 { border-top-color: #8a5b00; }
+html[data-theme="light"] .archive-line--2 { stroke: #1d6b3d; }
+html[data-theme="light"] .archive-key--2 { border-top-color: #1d6b3d; }
+.collection-list button { margin-left: 0.3rem; }
+@media (max-width: 600px) {
+  .collection-list button { min-height: 44px; }
+}
+
+/* I-10: Side by side. Two columns on a wide screen, one at a time (tabs) on a phone. The linked highlight is a hover or
+   focus on a line lighting the same measure in both columns; it needs no script and is a bold outline, not a colour alone. */
+.dual-tabs { display: none; gap: 0.4rem; margin: 0 0 0.6rem; }
+.dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.dual-col h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.dual-row { padding: 0.3rem 0.5rem; border-left: 3px solid transparent; border-radius: 4px; font-size: 0.9rem; }
+.dual-row:focus-visible { outline: 2px solid #8fa8ff; outline-offset: 1px; }
+.dual-grid:has(.dual-row[data-metric="funds"]:hover) .dual-row[data-metric="funds"],
+.dual-grid:has(.dual-row[data-metric="funds"]:focus) .dual-row[data-metric="funds"],
+.dual-grid:has(.dual-row[data-metric="capacity"]:hover) .dual-row[data-metric="capacity"],
+.dual-grid:has(.dual-row[data-metric="capacity"]:focus) .dual-row[data-metric="capacity"],
+.dual-grid:has(.dual-row[data-metric="housing"]:hover) .dual-row[data-metric="housing"],
+.dual-grid:has(.dual-row[data-metric="housing"]:focus) .dual-row[data-metric="housing"],
+.dual-grid:has(.dual-row[data-metric="services"]:hover) .dual-row[data-metric="services"],
+.dual-grid:has(.dual-row[data-metric="services"]:focus) .dual-row[data-metric="services"],
+.dual-grid:has(.dual-row[data-metric="infrastructure"]:hover) .dual-row[data-metric="infrastructure"],
+.dual-grid:has(.dual-row[data-metric="infrastructure"]:focus) .dual-row[data-metric="infrastructure"],
+.dual-grid:has(.dual-row[data-metric="strain"]:hover) .dual-row[data-metric="strain"],
+.dual-grid:has(.dual-row[data-metric="strain"]:focus) .dual-row[data-metric="strain"],
+.dual-grid:has(.dual-row[data-metric="integrated"]:hover) .dual-row[data-metric="integrated"],
+.dual-grid:has(.dual-row[data-metric="integrated"]:focus) .dual-row[data-metric="integrated"],
+.dual-grid:has(.dual-row[data-metric="wellbeing"]:hover) .dual-row[data-metric="wellbeing"],
+.dual-grid:has(.dual-row[data-metric="wellbeing"]:focus) .dual-row[data-metric="wellbeing"] {
+  border-left-color: #c9a13c; background: rgba(201, 161, 60, 0.16); font-weight: 700;
+}
+@media (max-width: 600px) {
+  .dual-tabs { display: flex; }
+  .dual-tab { flex: 1; min-height: 44px; }
+  .dual-grid { grid-template-columns: 1fr; }
+  .dual-grid[data-dual-tab="region"] .dual-col--neighbor, .dual-grid[data-dual-tab="neighbor"] .dual-col--region { display: none; }
+  .dual-row { min-height: 44px; display: flex; align-items: center; }
+}
+html.high-contrast .dual-row:hover, html.high-contrast .dual-row:focus { border-left-color: #ffffff; }
+#dual-toggle-button[aria-expanded="true"] { border-color: rgba(76, 156, 110, 0.6); }

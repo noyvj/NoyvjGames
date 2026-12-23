@@ -386,6 +386,10 @@ button.primary:disabled::after {
   stroke-width: 1.5;
   stroke-dasharray: 1.5 3;
 }
+.trend-line--rival { stroke: var(--text-muted, #9aa3b5); stroke-width: 1.2; fill: none; opacity: 0.85; }
+.trend-line--rival-frugal { stroke-dasharray: 8 3; }
+.trend-line--rival-builder { stroke-dasharray: 6 2 1 2; }
+.trend-line--rival-reactive { stroke-dasharray: 2 2; }
 
 .trend-legend {
   font-size: 0.7rem;
@@ -641,3 +645,5 @@ html.easy-read-font .comparison-message { font-style: normal; }
   outline: 3px solid #f0e442;
   outline-offset: 2px;
 }
+.rivals-card { margin-top: 0.5rem; }
+.rivals-card ol { margin: 0.3rem 0 0.3rem 1.2rem; }
