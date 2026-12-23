@@ -94,6 +94,8 @@ class GridStateCampaign:
         if not self.unstarted():
             return False
         self.campaign_level = ""
+        self.daily_date = ""  # GC-29
+        self.map_on = False  # GC-7: a level has its own fixed start
         self.campaign_result, self.campaign_won_round, self.campaign_stars = "", 0, 0
         self.campaign_spend, self.campaign_message, self.campaign_banked = 0, "", False
         self.steeper_demand_growth_enabled = False

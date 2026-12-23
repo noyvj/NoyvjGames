@@ -21,6 +21,8 @@ from grid_rules import (
 from grid_state_round import GridStateRound
 from grid_state_extras import GridStateExtras
 from grid_state_features import GridStateFeatures
+from grid_daily import GridStateDaily
+from grid_siting import GridStateSiting
 from grid_challenges import GridStateChallenges
 from grid_town import GridStateTown
 from grid_storm import GridStateStorm
@@ -36,7 +38,7 @@ from grid_dispatch import GridStateDispatch
 
 
 class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign, GridStateCustom, GridStateReplay, GridStateNewPlants,
-                GridStateNeighbours, GridStateDispatch):
+                GridStateNeighbours, GridStateDispatch, GridStateDaily, GridStateSiting):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -200,6 +202,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         if not result["ok"]:
             return False
         self.seed = result["seed"]
+        self.daily_date = ""  # GC-29: a typed or shared seed is not the daily grid
         self.plant_names = {t: [] for t in PLANT_TYPES}
         self.name_serial = {t: 0 for t in PLANT_TYPES}
         return True
@@ -258,6 +261,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
             else None
         )
         self.scenario = scenario_id
+        self.map_sites, self.map_lines = [], []  # GC-7: a fresh start has nothing on the map (and its funds are reset)
         self._apply_start_option()
         return True
 
@@ -421,6 +425,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         }
         self.funds -= cost
         self.lifetime_build_spend += cost
+        self.map_place(plant_type)  # GC-7: on the picked tile (map mode only)
         old_count = self.plant_counts[plant_type]
         # A freshly built unit has age 0, so it dilutes the type's average
         # fleet age proportionally rather than the average staying put.

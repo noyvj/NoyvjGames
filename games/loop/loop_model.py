@@ -7,7 +7,8 @@ from loop_rules import (
     CHAIN_SIZES, CIRCULARITY_INVESTMENTS, COMBO_BONUS_PER_LEVEL, COMBO_CAP, CULTURE_BASE_COST, CULTURE_DEMAND_REDUCTION,
     CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
     EXTRACTION_COST_PER_UNIT, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, FRANCHISE_SCORE_BARS, GOODS_TIERS,
-    IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS, LEDGER_MAX, MAX_COST_MULTIPLIER,
+    IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS, LANDFILL_HEAP, LANDFILL_RIG_COST,
+    LANDFILL_RIG_MAX, LANDFILL_RIG_UNITS, LANDFILL_SAFE_SHARE, LANDFILL_TOXIC_COST, LEDGER_MAX, MAX_COST_MULTIPLIER,
     OVERSEAS_IMPORT_SUPPLY_PER_UNIT, PARTNER_COSTS, PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, PRODUCTION_TARGET, REDESIGN_BASE_COST, REDESIGN_MAX_LEVEL, REDESIGN_SUPPLY_BONUS,
     REGIONAL_IMPORT_SUPPLY_PER_UNIT, SALE_PRICE_PER_UNIT, SHOCK_DEMAND_MULTIPLIER,
@@ -113,6 +114,14 @@ class ChainState:
         self.auto_last = 0
         # GH-6: the puzzle this chain is playing (a PUZZLES entry), or None for an ordinary chain. Never saved.
         self.puzzle = None
+        # GH-7: a side scenario's own starting damage (units of extraction that happened before it began; it counts for the
+        # damage meter only, never for the circular shares) and its own shock calendar (cycle -> shock). Never saved.
+        self.legacy_damage = 0.0
+        self.shock_plan = None
+        # GH-26: the Landfill Mining start (chosen before the first cycle): dig rigs owned and heap units mined so far.
+        self.landfill = False
+        self.landfill_rigs = 0
+        self.landfill_dug = 0.0
         self.widen = {m: 0 for m in CIRCULARITY_INVESTMENTS}  # GH-8: widenings per measure (a bottleneck level only)
 
     def throughput_cap(self, measure):
@@ -145,10 +154,13 @@ class ChainState:
         return self.puzzle is None or kind in self.puzzle["allowed"]
 
     def puzzle_outcome(self):
-        """GH-6: "won" or "failed" once the puzzle is decided, else "" (also "" for an ordinary chain)."""
+        """GH-6: "won" or "failed" once the puzzle is decided, else "" (also "" for an ordinary chain). A GH-7 daily
+        chain has no goal: it is "done" after its last cycle."""
         level = self.puzzle
         if level is None or not self.circular_fraction_log:
             return ""
+        if level["goal"] is None:
+            return "done" if len(self.circular_fraction_log) >= level["limit"] else ""
         budget = level.get("max_extracted")
         if budget is not None and self.total_extracted > budget:
             return "failed"
@@ -204,6 +216,51 @@ class ChainState:
         self.tier = tier
         return True
 
+    def is_custom(self):
+        """A chain on its own rules (the Sandbox Tuner, or the GH-26 heap): filed in Past Chains, never in the records."""
+        return self.tuning is not None or self.landfill
+
+    def set_landfill(self, on):
+        """GH-26: only before the first cycle; it cannot be switched off once a rig has been bought."""
+        if not self.can_choose_mode() or (self.landfill_rigs and not on):
+            return False
+        self.landfill = bool(on)
+        return True
+
+    def heap_left(self):
+        return max(0.0, LANDFILL_HEAP - self.landfill_dug) if self.landfill else 0.0
+
+    def rig_cost(self):
+        return self._scaled(LANDFILL_RIG_COST)
+
+    def can_buy_rig(self):
+        return (
+            self.landfill and self.puzzle is None and self.landfill_rigs < LANDFILL_RIG_MAX and self.heap_left() > 0
+            and self.funds >= self.rig_cost()
+        )
+
+    def buy_rig(self):
+        if not self.can_buy_rig():
+            return False
+        cost = self.rig_cost()
+        self.funds -= cost
+        self.landfill_rigs += 1
+        self.lifetime_investment_spend += cost
+        return True
+
+    def landfill_mined(self):
+        """GH-26: heap units the rigs bring in this cycle: never more than the rigs, the heap, or what is still needed
+        after every other source, so dug material is never sold on as surplus."""
+        if not (self.landfill and self.landfill_rigs):
+            return 0.0
+        others = sum(self._base_supply(m) for m in CIRCULARITY_INVESTMENTS) + self.imported_supply()
+        return max(0.0, min(self.landfill_rigs * LANDFILL_RIG_UNITS, self.heap_left(), self.material_need() - others))
+
+    def toxic_cost_per_unit(self):
+        """GH-26: the bill on each mined unit; Repair and Reuse bring it down to nothing."""
+        cover = (self.measure_supply("repair") + self.measure_supply("reuse")) / (LANDFILL_SAFE_SHARE * self.target)
+        return LANDFILL_TOXIC_COST * max(0.0, 1.0 - cover)
+
     def franchise_bar(self):
         """The score (on the 50-unit scale) that opens the next franchise level; None at the top level."""
         return FRANCHISE_SCORE_BARS[self.franchise] if self.franchise < FRANCHISE_MAX_LEVEL else None
@@ -217,7 +274,7 @@ class ChainState:
         return (
             self.puzzle is None and bar is not None and self.first_loop_closed_cycle is not None and not self.assist_used
             and self.auto_tier == 0
-            and self.tuning is None and self.standard_score() >= bar
+            and not self.is_custom() and self.standard_score() >= bar
         )
 
     def can_tune(self):
@@ -354,13 +411,16 @@ class ChainState:
 
     def active_shock(self):
         """GH-3: this cycle's shock, or None (always None with the mode off)."""
-        return shock_for_cycle(self.cycle_number) if self.market_shocks else None
+        return self._shock_at(self.cycle_number) if self.market_shocks else None
+
+    def _shock_at(self, cycle):
+        return shock_for_cycle(cycle) if self.shock_plan is None else self.shock_plan.get(cycle)
 
     def next_shock(self):
         """GH-3: a NEW shock that starts next cycle (the early warning), else None."""
         if not self.market_shocks:
             return None
-        coming = shock_for_cycle(self.cycle_number + 1)
+        coming = self._shock_at(self.cycle_number + 1)
         return coming if coming is not None and coming["step"] == 1 else None
 
     def blocked_partner(self):
@@ -431,9 +491,14 @@ class ChainState:
         return True
 
     def _uncapped_supply(self, measure):
-        """Units one measure supplies per cycle, after every multiplier. The secret
-        yard's built-in scrap line (GH-14) counts as recycling, so every view of the
+        """Units one measure supplies per cycle. Mined heap material (GH-26) counts as recycling, so every view of the
         supply (maps, passport, contribution lines) keeps summing to the same total."""
+        supply = self._base_supply(measure)
+        return supply + self.landfill_mined() if measure == "recycle" else supply
+
+    def _base_supply(self, measure):
+        """Units from the investments themselves, after every multiplier. The secret yard's built-in scrap line (GH-14)
+        counts as recycling."""
         base = self.circularity_investment[measure] * self.supply_per_unit(measure) * self.measure_multiplier(measure)
         if measure == "reuse":
             base += self.lab_bay * LAB_BAY["supply"]  # GH-4: the fourth slot counts with reuse in every view
@@ -600,7 +665,7 @@ class ChainState:
         if not self.circular_fraction_log:
             return "steady"
         last_extraction = self.target * (1.0 - self.circular_fraction_log[-1])
-        prev_damage = min(1.0, max(0.0, self.total_extracted - last_extraction) / ENVIRONMENTAL_DAMAGE_SCALE)
+        prev_damage = min(1.0, (max(0.0, self.total_extracted - last_extraction) + self.legacy_damage) / ENVIRONMENTAL_DAMAGE_SCALE)
         prev_mult = 1.0 + prev_damage * (self.cost_cap() - 1.0)
         return "rising" if self.extraction_cost_multiplier() > prev_mult + 1e-9 else "steady"
 
@@ -635,7 +700,7 @@ class ChainState:
         """0..1 — cumulative land/emissions damage from lifetime new
         extraction, capped so extraction never becomes literally
         impossible, just steadily more expensive."""
-        return min(1.0, self.total_extracted / ENVIRONMENTAL_DAMAGE_SCALE)
+        return min(1.0, (self.total_extracted + self.legacy_damage) / ENVIRONMENTAL_DAMAGE_SCALE)
 
     def extraction_cost_multiplier(self):
         return 1.0 + self.damage_fraction() * (self.cost_cap() - 1.0)
@@ -689,6 +754,8 @@ class ChainState:
         ledger_multiplier = self.price_multiplier()
         extraction = self.new_extraction_needed()
         cost = extraction * EXTRACTION_COST_PER_UNIT * self.price_multiplier()
+        mined = self.landfill_mined()  # GH-26
+        cost += mined * self.toxic_cost_per_unit() if mined else 0.0
         if extraction <= 0.0 and self.active_shock() is not None:
             self.shocks_shrugged += 1  # GH-3: a closed cycle that landed on a shock
         revenue = self.target * SALE_PRICE_PER_UNIT * self.revenue_multiplier()
@@ -745,6 +812,7 @@ class ChainState:
         self.circular_fraction_log.append(self.circular_fraction_this_cycle())
         self.total_extracted += extraction
         self.total_produced += self.target
+        self.landfill_dug += mined
         self.cycle_number += 1
         done = self.cycle_number - 1
         if self.rival_on and self.rival_crossover_cycle is None and self.funds > rival_funds_after(done, self.target):

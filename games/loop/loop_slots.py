@@ -16,7 +16,7 @@ SLOT_NAME_MAX = 20
 # out, and a chain switched in takes the live ones.
 SHARED_KEYS = (
     "career", "past_chains", "chains_completed_count", "goods_categories_tried", "regional_hint_seen", "summary",
-    "achievements_earned", "lifetime_circular_fraction", "slots", "slot_active",
+    "achievements_earned", "lifetime_circular_fraction", "slots", "slot_active", "juggle",
 )
 REQUIRED_STATE_KEYS = {
     "cycle_number": int, "funds": (int, float), "total_extracted": (int, float), "total_produced": (int, float),

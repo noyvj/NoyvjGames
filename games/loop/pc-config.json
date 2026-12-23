@@ -126,6 +126,7 @@
       "h1",
       ".game-toolbar",
       "#slot-switcher",
+      "#next-up-chip",
       ".story-chapters"
     ],
     "stagebar": [],

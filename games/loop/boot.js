@@ -25,10 +25,13 @@ const LOOP_PY_MODULES = [
   "loop_narrator.py",
   "loop_cards.py",
   "loop_franchise.py",
+  "loop_landfill.py",
+  "loop_daily.py",
   "loop_puzzles.py",
   "loop_autopilot.py",
   "loop_runoptions.py",
   "loop_slots.py",
+  "loop_juggle.py",
   "loop_savegame.py",
   "loop_renderer.py",
   "loop_handlers.py",
@@ -59,6 +62,11 @@ function wireMaterialCards(pyodide) {
     });
   });
 }
+
+// H-24: the "next up" chip under the toolbar. loop_achievements.py sends the list on every redraw.
+window.loopNextUp = function (text) {
+  if (window.NoyvjNextUp) window.NoyvjNextUp.show("#next-up-chip", JSON.parse(text), { opens: "#achievements-toggle-button" });
+};
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -95,12 +103,15 @@ async function main() {
   window.MATERIALS_JSON = await fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
   wireMaterialCards(pyodide);
+  if (window.LoopDaily) window.LoopDaily.mount(pyodide); // GH-7: the "Today's run" button
 
   if (window.GameTutorial) {
     GameTutorial.init(loopTutorialSteps(), { gameId: "loop" });
   }
+  if (window.LoopDock) window.LoopDock.init(); // H-11: the three-tab bottom dock on narrow screens
   if (window.MobileHud) {
     MobileHud.init([
+      { selector: "#cycle-display", label: "" },
       { selector: "#funds-display", label: "" },
       { selector: "#circular-fraction-display", label: "" },
       { selector: "#damage-display", label: "" },

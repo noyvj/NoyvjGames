@@ -6,6 +6,7 @@ import copy
 
 import grid_runstate as runstate
 from grid_rules import SCENARIOS
+from grid_career_data import _sync_perks
 from grid_savegame import (
     _load_career, _load_regional_grid, _load_round3_fields, _load_round6_fields, _load_round_history_fields,
     _load_round_snapshots, _load_shadow, _merge_plant_dict, compute_load_report, load_report,
@@ -84,6 +85,7 @@ def load_state(data):
     _load_round6_fields(data)
     runstate.state.features_load(data)
     runstate.state.sync_custom_growth()
+    _sync_perks()  # GC-29: again, now that the seed and the daily date are in (a daily grid has no perks)
     # "achievements_earned" is intentionally never read back here — see
     # get_state()'s comment and ACHIEVEMENTS-SYSTEM-DESIGN.md §1.
 

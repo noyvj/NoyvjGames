@@ -7,6 +7,7 @@ import json
 from js import document
 from pyodide.ffi import create_proxy
 
+import loop_daily
 import loop_runstate as runstate
 from loop_career import career_puzzles
 from loop_model import ChainState
@@ -228,10 +229,11 @@ def render_puzzle():
     render_factory()
     if level is None:
         return
-    document.getElementById("puzzle-goal").innerText = (
+    daily = bool(level.get("daily"))  # GH-7: the same bar, with the day's words
+    document.getElementById("puzzle-goal").innerText = loop_daily.goal_text() if daily else (
         f"Puzzle: {level['title']}. {goal_text(level)} Your own chain is set aside; nothing you do here changes it."
     )
-    document.getElementById("puzzle-progress").innerText = progress_text()
+    document.getElementById("puzzle-progress").innerText = loop_daily.progress_text() if daily else progress_text()
     document.getElementById("goods-category-picker").hidden = True
     document.getElementById("relabel-goods-panel").hidden = True
     over = bool(chain.puzzle_outcome())

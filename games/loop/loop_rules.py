@@ -118,6 +118,47 @@ PUZZLES = (
 )
 
 
+# GH-7 Daily Seed chain: everybody gets the same scenario for one UTC date, worked out from shared/seed.py's daily seed.
+# It runs DAILY_CYCLES cycles; the result is the ordinary score. One price spike, one demand surge and one port strike
+# (SHOCK_STRIKE_CYCLES long, starting between DAILY_STRIKE_FIRST and DAILY_STRIKE_LAST) are spread over the run.
+DAILY_CYCLES = 12
+DAILY_DAMAGE_PCTS = (0, 10, 20, 30)  # environmental damage already done when the day's chain starts
+DAILY_STRIKE_FIRST = 3
+DAILY_STRIKE_LAST = 8
+DAILY_KEEP = 30  # how many dates of personal bests this browser keeps
+
+
+# GH-26 Landfill Mining: a start option (before the first cycle). The chain begins beside a waste heap of LANDFILL_HEAP
+# units. Each dig rig feeds up to LANDFILL_RIG_UNITS units a cycle from the heap into the loop, only as much as the cycle
+# still needs, until the heap is gone. Every mined unit carries a toxicity bill of up to LANDFILL_TOXIC_COST funds, which
+# falls to nothing as Repair and Reuse together supply LANDFILL_SAFE_SHARE of the production target.
+LANDFILL_HEAP = 600.0
+LANDFILL_RIG_COST = 20
+LANDFILL_RIG_UNITS = 8.0
+LANDFILL_RIG_MAX = 7
+LANDFILL_TOXIC_COST = 1.5
+LANDFILL_SAFE_SHARE = 0.4
+
+
+# GH-27 Two-chain juggling (an optional mode with its own panel and its own numbers): two goods categories run at once on
+# one funds pool and one damage meter, each with the usual production target and the usual investments. JUGGLE_SPILL of
+# every investment's supply also reaches the OTHER chain (by-products). The three trade partners are shared; each supplies
+# one side a cycle on the fixed, public rotation of juggle_side(). Goods sell for less here, so it takes a few cycles.
+JUGGLE_FUNDS = 200.0
+JUGGLE_SALE_PRICE = 4.0
+JUGGLE_SPILL = 0.25
+JUGGLE_DAMAGE_SCALE = 1000.0  # two chains, twice the room
+JUGGLE_MAX_BUYS = 200  # a ceiling on any one count, for loading saves
+JUGGLE_PARTNER_TURNS = {"trade": (1, 0), "regional": (2, 1), "overseas": (3, 0)}  # (cycles per side, rotation offset)
+
+
+def juggle_side(kind, cycle):
+    """Which chain (0 or 1) a partner supplies on a cycle: the Trade Link swaps every cycle, the Regional Partner every
+    two (starting with the second chain), the Overseas Consortium every three."""
+    turn, offset = JUGGLE_PARTNER_TURNS[kind]
+    return ((int(cycle) - 1) // turn + offset) % 2
+
+
 # GH-9 Autopilot: seconds per cycle and the funds price of each tier, the most cycles one catch-up runs, and the cycle
 # number it stops at (the cycle log is saved, so it must not grow without end).
 AUTOPILOT_TIERS = {1: {"seconds": 60, "cost": 0}, 2: {"seconds": 30, "cost": 500}, 3: {"seconds": 15, "cost": 1500}}

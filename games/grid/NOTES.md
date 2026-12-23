@@ -838,3 +838,28 @@ Every new thing is off or locked until the player chooses it; new save keys are 
 - **Storm preparation (FY-28).** In `grid_storm.py`: `storm_prep` = {round, items}; auto-advance waits while `prep_pending()`.
 - **Dispatch (GC-3).** `grid_dispatch.py`; a complete queue multiplies the round's base revenue by 1 - 0.10 x wrong pairs / comparable pairs. The 24-hour picture never changes a number.
 - **Performance (C-30).** Measured: `render()` about 14 ms and an Advance Round click 25-36 ms with the CPU slowed 4x, so there is no per-round spinner; `boot.js` shows a loading state while Pyodide starts.
+
+## File map details
+The longer descriptions moved out of CLAUDE.md to keep it under its size cap.
+- `grid_town.py`: Coal town loyalty (GC-14): GridState mixin (Town Support meter, retraining, phased closures, a one-round protest that pauses building) (no page code: GridState must work without `js`). Uses the build-blocker, after-retire and round-end hooks of `grid_state_features.py`; resilience reads `town_resilience_adjust()`.
+- `grid_storm.py`: Storm-prep rounds (GC-24): GridState mixin; opt-in `storm_enabled`, a named storm every 6th round from round 6 (name, track, radius from `stream("storm", n)`), forecast 3 rounds ahead, insulation fee, `storm_hits()`, a capacity adjuster for the storm round and a repair bill at round end. Never destroys a plant.
+- `grid_rnd.py`: R&D lab (GC-20): GridState mixin; `invest_rnd(type)` spends funds on a seeded try (`stream("rnd", n)`), odds 25% +20% per dead end in a row, certain after 4, a dead end refunds half, a breakthrough lowers that renewable's cost decay by 0.015 (max 3 levels, read in `_learning_curve_cost`). Capacity upgrades were left out: capacity is read in too many places.
+- `grid_market.py`: Energy market (GC-18): GridState mixin; opt-in `market_enabled`; spot price multiplier random-walks each round (`stream("market", n)`, range 0.6-1.6), revenue from met demand is multiplied by it (a `revenue_multiplier` hook, exactly 1 when off), a 4-round contract locks the price and adds 10% when all demand is met, `market_contract_earned` and `market_contract_cost` keep the running comparison with riding the spot.
+- `grid_autopilot.py`: Autopilot manager (GC-16): GridState mixin; priority rules (`autopilot_rules`, up to 3 of a plant or `cheapest_renewable` plus a reserve of 0/100/200/400), `autopilot_step()`, slots from the career perks `autopilot_basic` (2 rules, one unit per rule) and `autopilot_smart` (3 rules, builds what next round's demand needs, max 3). The run button is `on_autopilot_run` in `grid_extras_handlers.py`, which calls `on_auto_advance(before_round=...)` so it stops at the same events as Auto-advance.
+- `grid_campaign.py`: Handcrafted puzzle campaign (GC-12): GridState mixin and the twelve levels (`CAMPAIGN_LEVELS`: fixed start, banned plant types, goal cover/clean/renewable, par rounds and par spend from a build-plan search; the plans are in `tests/test_campaign.py`). A level is calm: `disruption_probability()`, `aging_breakdown_probability()` and grants are off while `campaign_level` is set. Stars: 1 won, 2 by par rounds, 3 also within par spend.
+
+## GC-29 the daily grid (2026-12-24)
+"Today's run" now passes the date to `start_todays_run(seed, date)`, which calls `GridState.start_daily_grid(date)`:
+standard start, weather variability on, every optional mode off, career perks off (`_sync_perks` keeps them off).
+`daily_plan(date)` gives a demand pace per block of 5 rounds and two permanent surges. Each of the first 20 rounds adds
+(share of demand met) x (1 - fossil share); the score is the average as 0 to 100, fixed after round 20. An optional mode
+switched on during the run marks the score "with extras", which never replaces an unmarked one. Without a date (an old
+page) the button still only sets the seed. Friend comparison is not built: there is no friend system, and an opt-in
+leaderboard would need a board in `app/boards.py`.
+
+## GC-7 the siting map (2026-12-24)
+Owner decision La39: one small map serves GC-7 and the transmission lines of R4-GR-3 (both built here). Off by default,
+switched on before the first build (`set_map`). Plants (not batteries) need a picked tile (a build blocker says so), three
+to a tile. The effect is on the round's delivered output (a `capacity_adjuster`), not on installed capacity, emissions or
+the clean score. Units lost to damage, breakdown, retire or undo drop the newest site of their type (`map_sync`).
+The daily grid and campaign levels leave the map off; the what-if replay and the replay code do not model it.

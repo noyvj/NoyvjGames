@@ -4,11 +4,11 @@
   if (!window.NoyvjSeed || !window.NoyvjSeed.daily) return;
   window.NoyvjSeed.daily.mountButton("#todays-run-slot", {
     game: "grid",
-    onStart: function (seed) {
+    onStart: function (seed, info) {
       var note = document.getElementById("todays-run-note");
       try {
         var fn = window.pyodide.globals.get("start_todays_run");
-        note.textContent = fn(seed);
+        note.textContent = info && info.date ? fn(seed, info.date) : fn(seed);
         fn.destroy();
       } catch (e) {
         note.textContent = "The grid is still starting up. Try again in a moment.";

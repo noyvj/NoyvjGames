@@ -23,6 +23,8 @@ from loop_messages import (
 )
 from loop_cards import render_cards
 from loop_franchise import render_franchise
+from loop_juggle import render_juggle
+from loop_landfill import render_landfill
 from loop_narrator import render_narrator
 from loop_planner import render_planner
 from loop_readouts import (
@@ -64,6 +66,8 @@ def render():
     picker = document.getElementById("goods-category-picker")
     picker.hidden = runstate.chain.total_produced > 0
     render_run_options()
+    render_landfill()  # GH-26
+    render_juggle()  # GH-27
     render_lab()
     render_autopilot()
     for key in GOODS_CATEGORIES:

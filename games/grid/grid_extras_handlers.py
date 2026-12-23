@@ -20,6 +20,7 @@ from grid_newplants_ui import apply_newplants_action, render_newplants
 from grid_neighbours_ui import apply_neighbours_action, render_neighbours
 from grid_dispatch_ui import apply_dispatch_action, render_dispatch
 from grid_features_ui import apply_storm_prep_action
+from grid_siting_ui import build_map
 from grid_after_action import after_action
 from grid_announce import _check_new_achievements_for_toast
 from grid_runs import _start_new_run
@@ -244,8 +245,27 @@ def on_dispatch_click(event=None):
         render()
 
 
+def on_toggle_map(event=None):
+    """GC-7: the siting map, before the first build only."""
+    if runstate.state.set_map(not runstate.state.map_on):
+        render()
+
+
+def _make_map_tile_handler(tile):
+    def handler(event=None):
+        if runstate.state.map_select(tile):
+            render()
+    return handler
+
+
+def on_buy_line(event=None):
+    if runstate.state.buy_line(runstate.state.map_selected):
+        render()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
+    build_map(on_toggle_map, _make_map_tile_handler, on_buy_line)
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
     document.getElementById("storm-toggle-button").addEventListener("click", create_proxy(on_toggle_storm_season))
     document.getElementById("storm-insulate-button").addEventListener("click", create_proxy(on_insulate_for_storm))

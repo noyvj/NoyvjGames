@@ -4,6 +4,7 @@ import loop_runstate as runstate
 from loop_achievements import _seed_achievement_toast_baseline
 from loop_autopilot import catch_up_message, due_cycles, now_ms, run_cycles, show_message
 from loop_career import _finite_number, _update_career, load_career
+from loop_juggle import load_juggle
 from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_puzzles import leave_puzzle
@@ -11,6 +12,7 @@ from loop_renderer import render
 from loop_rules import (
     ALL_GOODS, ASSIST_MODES, AUTOPILOT_TIERS, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
     DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS,
+    LANDFILL_HEAP, LANDFILL_RIG_MAX,
     PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, REDESIGN_MAX_LEVEL, clean_tuning,
 )
@@ -151,6 +153,14 @@ def load_state(data):
     runstate.chain.lab_variants = [m for m in LAB_VARIANTS if isinstance(variants, list) and m in variants]
     bay = data.get("lab_bay")
     runstate.chain.lab_bay = bay if type(bay) is int and 0 <= bay <= LAB_BAY["max"] else 0
+    # GH-26: both landfill values, or an ordinary chain.
+    heap = data.get("landfill")
+    heap = heap if isinstance(heap, dict) else {}
+    rigs, dug = heap.get("rigs"), heap.get("dug")
+    valid = type(rigs) is int and 0 <= rigs <= LANDFILL_RIG_MAX and _finite_number(dug, 0.0, LANDFILL_HEAP)
+    runstate.chain.landfill = valid
+    runstate.chain.landfill_rigs = rigs if valid else 0
+    runstate.chain.landfill_dug = float(dug) if valid else 0.0
     # GH-9: all three autopilot values, or none of them.
     auto = data.get("autopilot")
     auto = auto if isinstance(auto, dict) else {}
@@ -161,6 +171,7 @@ def load_state(data):
     runstate.chain.auto_on = valid and auto.get("on") is True
     plan_clear()
     load_career(data.get("career"))
+    load_juggle(data.get("juggle"))  # GH-27
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
     runstate.chain.lifetime_export_revenue = data.get("lifetime_export_revenue", 0.0)
     runstate.chain.donate_surplus = data.get("donate_surplus") is True

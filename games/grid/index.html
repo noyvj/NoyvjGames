@@ -148,6 +148,8 @@
       <!-- Z-5c: "Today's run" (shared/seed.js): the UTC date's seed for a fresh run, the same for everyone that day. -->
       <div id="todays-run-slot"></div>
       <p id="todays-run-note" class="comparison-message" role="status"></p>
+      <p id="daily-grid-status" class="comparison-message" hidden></p>
+      <p id="daily-grid-history" class="comparison-message" hidden></p>
       <details class="run-setup-details">
         <summary>Run setup: loadout, seed, Ironman</summary>
       <!-- GC-2b: starting loadout (bought in the Career upgrade tree), the run seed, and the opt-in Ironman toggle (GC-21). -->
@@ -581,6 +583,8 @@
       <details class="info-toggle"><summary>i</summary><p>Connects a smaller neighbouring grid that leans on your own spare capacity instead of building its own plants. Whatever surplus generation you're not already using serves it for a little revenue; anything it still needs costs shared funds instead. One-way once connected -- its history becomes part of this run.</p></details>
       <p id="regional-grid-display" class="comparison-message" hidden></p>
     </div>
+
+    <details id="map-panel" class="section"><summary>🗺️ Siting map (optional mode)</summary><div id="map-body"></div></details>
 
     <div id="plants" class="section">
       <p class="meter-label">Power Plants

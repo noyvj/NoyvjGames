@@ -197,6 +197,7 @@ ELEMENT_IDS = [
     "rival-bar-rival",
     # H-10 / H-28 / H-1: ledger, notes, past chains.
     "cycle-note-input",
+    "cycle-note-row",
     "ledger-table",
     "ledger-sort-select",
     "ledger-copy-button",

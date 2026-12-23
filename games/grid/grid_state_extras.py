@@ -211,13 +211,15 @@ class GridStateExtras:
         self.demand_response_level += 1
         return True
 
-    def demand_growth_this_round(self):
+    def demand_growth_this_round(self, into=None):
         """TODO-C7: DEMAND_GROWTH_PER_ROUND (doubled if the steeper-demand
         difficulty toggle is on), trimmed by demand-response investment,
         floored so growth can never go negative or stall out entirely.
         Single source of truth for advance_round()/projection()/the
         demand-growth-arrow tooltip, so all three always agree."""
         growth = self.base_demand_growth
+        if self.daily_active():  # GC-29: the date sets the pace of the round being moved into
+            growth = self.daily_growth(into or self.round_number + 1)
         if self.steeper_demand_growth_enabled:
             growth *= STEEP_DEMAND_GROWTH_MULTIPLIER
         growth -= self.demand_response_level * DEMAND_RESPONSE_REDUCTION_PER_LEVEL

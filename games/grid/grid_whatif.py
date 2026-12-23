@@ -32,6 +32,7 @@ def _whatif_grid(source):
     grid.steeper_demand_growth_enabled = source.steeper_demand_growth_enabled
     grid.weather_variability_enabled = source.weather_variability_enabled
     grid.apply_scenario(source.scenario)
+    grid.daily_date = source.daily_date  # GC-29: the same demand pace and surges
     return grid
 
 
