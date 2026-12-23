@@ -261,3 +261,12 @@ html[data-high-contrast="true"][data-theme="light"] .founding-skill { background
   .run-option-check { min-height: 44px; }
   .run-option-check input { width: 1.6rem; height: 1.6rem; }
 }
+
+/* GE-6 / GE-12: emergency actions, insurance and a bet (buttons stacked full width; 44px targets on phones) */
+.event-actions { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.5rem 0; }
+.event-action-button { width: 100%; text-align: left; white-space: normal; padding: 0.45rem 0.7rem; font-size: 0.85rem; min-height: 2.4rem; }
+.event-action-button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; font-weight: 700; }
+@media (pointer: coarse), (max-width: 640px) {
+  .event-action-button { min-height: 44px; }
+}
+

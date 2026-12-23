@@ -34,6 +34,7 @@ from aftermath_persist import (
 from aftermath_renderer import render
 from aftermath_rules import EVENT_LABEL, GROWTH_COST, RESILIENCE_COST, SCENARIOS, SKILLS
 from aftermath_runoptions import apply_run_options
+from aftermath_variants import EMERGENCY_ACTIONS
 from aftermath_runview import _copy_to_clipboard, announce, event_announcement, run_summary_text
 from aftermath_skillmap import note_skill_reveal, render_skill_move, reveal_text, skill_rank_callout_text
 from aftermath_tools import (
@@ -434,6 +435,32 @@ def on_scenario_change(event=None):
         runstate.run = RunState(run_number=runstate.run.run_number, extended=runstate.run.extended, scenario=value)
         apply_run_options(runstate.run)  # GE-24: a new RunState forgets the Run options, so read them again
     render()
+
+
+def _make_event_action_handler(kind, key):
+    """GE-6 / GE-12: one handler per button in the 'before the next event' panel. Pressing an armed button cancels it
+    (and gives its price back); nothing is ever spent that a click cannot take back before Face Next Event."""
+    def handler(event=None):
+        run = runstate.run
+        if kind == "emergency":
+            if run.emergency_armed == key:
+                run.disarm_emergency()
+                message = "Emergency action cancelled; the cost is back."
+            elif run.arm_emergency(key):
+                message = f"{EMERGENCY_ACTIONS[key]['label']} armed for the next event."
+            else:
+                message = run.emergency_status(key)[1] or "That is not available now."
+        else:
+            if run.cover is not None and run.cover["kind"] == key:
+                run.clear_cover()
+                message = "Cancelled; the price is back."
+            elif run.set_cover(key):
+                message = "Insurance bought for the next event." if key == "insurance" else "Bet placed on the next event."
+            else:
+                message = "That is not available now (one cover at a time, and you need the resources)."
+        render()
+        announce(message)
+    return handler
 
 
 def on_run_options_change(event=None):

@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: insurance and a bet before each event, next to the emergency actions. Insurance costs half the middle of the damage range shown for the next event and gives back 60% of whatever the event really does. A bet stakes 20: you get 30 back if the damage comes in at or under 85% of the middle of the range as it was when you placed the bet (you can still invest to get there); otherwise the stake is spent. Both are opt-in, priced on the button, one at a time, and pressing the button again cancels and refunds the full price. Challenge runs have neither."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: emergency actions, a few buttons under the next-event line. Deploy Crews (needs Reinforced Infrastructure, 40 resources, +25% mitigation), Open Shelters (needs Community Reserves, 30, +20%) and Ration Supplies (needs Adaptive Growth Practices, 20, +15%) each give a burst of mitigation to the next event only, once per run and one per event. The cost and effect are on the button, the damage preview already includes it, the waterfall names it, and pressing an armed button cancels it and gives the cost back. Challenge runs have none, and the 85% cap still holds."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Cursed Seasons, an optional group in the Run options panel. Take up to three curses before a run: Deluge (every flood is 1.5 times as severe), Famine (growth pays half as much) or Blindfold (Early Warning Systems does nothing this run). Each curse raises the knowledge the run pays out (one x1.25, two x1.5, three x2, never lower), and a finished run carries its tier in Past Runs for bragging rights: Singed, Scorched or Cinderborn. Taking none costs nothing, no achievement needs a curse, and the skill you silence is never taken away."
   },
   {

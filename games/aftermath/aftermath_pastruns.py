@@ -17,7 +17,7 @@ from aftermath_rules import (
     SEVERITY_VARIATION_RANGE_PER_SKILL, SKILLS, adjusted_score, adjusted_text, severity_bounds,
     severity_label,
 )
-from aftermath_variants import curse_text, omen_text
+from aftermath_variants import EMERGENCY_ACTIONS, cover_text, curse_text, omen_text
 
 
 # ===========================================================================
@@ -178,6 +178,8 @@ def _render_event_breakdown_lines(container, event_log, show_category=False):
             f"{category_prefix}{EVENT_ICON[entry['type']]} {EVENT_LABEL[entry['type']]} — "
             f"{entry['damage']:.0f} damage ({severity_label(entry['severity'])} intensity)"
             + (f" \u00b7 {omen_text(entry['omen'])}" if entry.get("omen") else "")  # GE-27
+            + (f" \u00b7 {EMERGENCY_ACTIONS[entry['emergency']]['label']} used" if entry.get("emergency") in EMERGENCY_ACTIONS else "")  # GE-6
+            + (f" \u00b7 {cover_text(entry.get('cover'))}" if cover_text(entry.get("cover")) else "")  # GE-12
         )
         container.appendChild(line)
 

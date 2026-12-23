@@ -1,7 +1,9 @@
-"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28), cursed seasons (GE-7). Fixed tables and pure helpers; no browser calls, no state.
+"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28), cursed seasons (GE-7), emergency actions (GE-6), insurance and bets (GE-12). Fixed tables and pure helpers; no browser calls, no state.
 
 Every variant is opt-in, chosen before a run's first event and shown beforehand, and none of them is decided by luck
 (a "surprise" is a fixed function of the run number, so the same run number always gets the same one)."""
+
+import math
 
 
 # GE-24: a starting twist is a quirk a run begins with. `resources` and `resilience` are added once, when the twist is
@@ -153,3 +155,72 @@ def curse_text(curses):
         return ""
     names = ", ".join(CURSES[key]["label"] for key in curses)
     return f"{curse_tier(curses)} ({names}): knowledge \u00d7{curse_multiplier(curses):g}"
+
+
+# GE-6: emergency actions. Each can be used once per run, on one event, and is unlocked by a skill the player owns. It costs
+# resources up front (refunded if cancelled before the event) and adds a burst of mitigation to that event only, still
+# under the 85% cap. One per event, so each is a decision about which event needs it.
+EMERGENCY_ACTIONS = {
+    "deploy_crews": {
+        "label": "Deploy Crews", "icon": "\U0001F692", "skill": "reinforced_infrastructure", "cost": 40, "bonus": 0.25,
+    },
+    "open_shelters": {
+        "label": "Open Shelters", "icon": "\U0001F3EB", "skill": "community_reserves", "cost": 30, "bonus": 0.20,
+    },
+    "ration_supplies": {
+        "label": "Ration Supplies", "icon": "\U0001F96B", "skill": "adaptive_growth", "cost": 20, "bonus": 0.15,
+    },
+}
+
+
+def clean_emergency_key(value):
+    return value if isinstance(value, str) and value in EMERGENCY_ACTIONS else None
+
+
+def clean_emergency_used(value):
+    """The distinct valid emergency keys in the catalogue's order."""
+    chosen = set(value) if isinstance(value, (list, tuple, set)) else set()
+    return [key for key in EMERGENCY_ACTIONS if key in chosen]
+
+
+# GE-12: insurance and bets between events. Both are priced from the preview range (low, high) the player can see, both
+# are opt-in, only one of the two can be held for an event, and either is refunded in full if cancelled before the event.
+#  - Insurance: pay half of the range's midpoint now; recover 60% of the damage the event really does.
+#  - Bet: stake BET_STAKE now; get BET_RETURN_SHARE x the stake back if the damage comes in at or under 85% of the range's
+#    midpoint as it was when the bet was placed (the player can still invest to get there). Otherwise the stake is spent.
+INSURANCE_PREMIUM_SHARE = 0.5
+INSURANCE_RECOVER_SHARE = 0.6
+BET_STAKE = 20
+BET_RETURN_SHARE = 1.5
+BET_LIMIT_SHARE = 0.85
+COVER_KINDS = ("insurance", "bet")
+
+
+def insurance_premium(low, high):
+    return int(math.ceil(INSURANCE_PREMIUM_SHARE * (low + high) / 2))
+
+
+def bet_limit(low, high):
+    """The damage the bet must come in at or under, from the range shown when it is placed (one decimal)."""
+    return round(BET_LIMIT_SHARE * (low + high) / 2, 1)
+
+
+def clean_cover(value):
+    """A saved cover ({"kind", "paid", "limit"}) checked field by field, or None."""
+    if not isinstance(value, dict) or value.get("kind") not in COVER_KINDS:
+        return None
+    paid, limit = value.get("paid"), value.get("limit", 0.0)
+    for number in (paid, limit):
+        if isinstance(number, bool) or not isinstance(number, (int, float)) or not math.isfinite(number) or number < 0:
+            return None
+    return {"kind": value["kind"], "paid": int(paid), "limit": float(limit)}
+
+
+def cover_text(cover):
+    """'insured (paid 20, got back 24)' / 'bet won (stake 20, got back 30)' / 'bet lost (stake 20)' for an event_log entry's cover."""
+    if not isinstance(cover, dict) or cover.get("kind") not in COVER_KINDS:
+        return ""
+    paid, back = cover.get("paid", 0), cover.get("back", 0)
+    if cover["kind"] == "insurance":
+        return f"insured (paid {paid:.0f}, got back {back:.0f})"
+    return f"bet won (stake {paid:.0f}, got back {back:.0f})" if back else f"bet lost (stake {paid:.0f})"

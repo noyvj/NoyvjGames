@@ -21,6 +21,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_flourish.py",
   "aftermath_model_run.py",
   "aftermath_runoptions.py",
+  "aftermath_eventactions.py",
   "aftermath_renderer.py",
   "aftermath_actions.py",
   "aftermath_savestate.py",

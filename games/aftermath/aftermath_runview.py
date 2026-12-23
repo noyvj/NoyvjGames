@@ -13,7 +13,7 @@ from aftermath_rules import (
     SCENARIOS, adjusted_text, entry_is_flawless, entry_mitigation, entry_prevented, flawless_count,
     held_streak, severity_label,
 )
-from aftermath_variants import INSIGHT_BONUS_KNOWLEDGE, INSIGHT_SPARKLE, curse_text, omen_text
+from aftermath_variants import EMERGENCY_ACTIONS, INSIGHT_BONUS_KNOWLEDGE, INSIGHT_SPARKLE, cover_text, curse_text, omen_text
 
 
 # ---- GE-15 hint, GE-13 popup, E-5 announcements -------------------------
@@ -49,6 +49,10 @@ def event_announcement(entry):
     )
     if entry.get("omen"):  # GE-27
         text += f" {omen_text(entry['omen'])}."
+    if entry.get("emergency") in EMERGENCY_ACTIONS:  # GE-6
+        text += f" {EMERGENCY_ACTIONS[entry['emergency']]['label']} used."
+    if cover_text(entry.get("cover")):  # GE-12
+        text += f" You were {cover_text(entry['cover'])}."
     if entry_is_flawless(entry):
         text += " Flawless Defense." + (f" {INSIGHT_SPARKLE} Double knowledge." if entry.get("insight") else "")
     return text

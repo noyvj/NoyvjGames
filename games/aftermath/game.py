@@ -22,7 +22,7 @@ from aftermath_bonuses import load_cached_community_resilience
 from aftermath_challenges import build_library_buttons
 from aftermath_codex import INVEST_STEPS
 from aftermath_handlers import (
-    _make_pin_handler, _make_unlock_handler, on_builder_clear, on_builder_draft_event, on_builder_save,
+    _make_event_action_handler, _make_pin_handler, _make_unlock_handler, on_builder_clear, on_builder_draft_event, on_builder_save,
     on_builder_saved_event, on_copy_chronicle, on_copy_run_summary, on_export_progress, on_founding_begin,
     on_founding_event, on_import_progress, on_invest_growth, on_invest_resilience, on_neighbour_aid_setting,
     on_past_runs_controls_change, on_past_runs_event, on_preset_apply, on_preset_from_turn,
@@ -36,6 +36,7 @@ from aftermath_handlers import (
 from aftermath_pastruns import load_mentor_enabled
 from aftermath_persist import _el, probe_storage
 from aftermath_renderer import _make_step_handler, render
+from aftermath_eventactions import EVENT_ACTION_BUTTON_IDS, build_event_actions
 from aftermath_runoptions import RUN_OPTION_IDS, build_run_options
 from aftermath_rules import SKILLS
 from aftermath_skillmap import build_skill_map, clear_skill_map_selection
@@ -65,6 +66,7 @@ _PART_NAMES = (
     "aftermath_flourish",
     "aftermath_model_run",
     "aftermath_runoptions",
+    "aftermath_eventactions",
     "aftermath_renderer",
     "aftermath_actions",
     "aftermath_savestate",
@@ -124,6 +126,9 @@ def _wire_round3_batch2():
     build_run_options()  # GE-24 and the options after it: the controls are built here, then wired
     for _option_id in RUN_OPTION_IDS:
         _listen(_option_id, "change", on_run_options_change)
+    build_event_actions()  # GE-6 / GE-12
+    for _button_id, (_kind, _key) in EVENT_ACTION_BUTTON_IDS.items():
+        _listen(_button_id, "click", _make_event_action_handler(_kind, _key))
     build_library_buttons()
     _listen("skill-search-input", "input", on_skill_search)
     _listen("skill-filter-clear", "click", on_skill_filter_clear)
