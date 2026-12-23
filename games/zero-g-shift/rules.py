@@ -267,7 +267,7 @@ def move_words(info, bay):
         stop = " and stopped on the bumper" if bay.terr[info["to"]] == BUMPER else ""
         out.append("You slid %s %s%s" % (d, _cells(info["cells"]), stop))
     if push:
-        text = "%s the %s %s; it slid %s" % ("then pushed" if info["cells"] else "You pushed", crate_name(push["kind"]), d, _cells(push["cells"]))
+        text = "%s the %s %s; it slid %s" % ("Then you pushed" if info["cells"] else "You pushed", crate_name(push["kind"]), d, _cells(push["cells"]))
         if push["docked"]:
             text += " and docked on its pad"
         if push["hatch"]:

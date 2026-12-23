@@ -154,14 +154,18 @@ class Analysis:
 
 
 _CACHE = {}
+KEEP = 4         # analyses kept at once: a phone should not hold all 48 position tables
 
 
 def analysis(bay):
-    """The cached analysis of a bay (one per bay id and rows)."""
+    """The cached analysis of a bay (one per bay id and rows; the four most recently used are kept)."""
     key = (bay.id, bay.rows, bay.door)
-    found = _CACHE.get(key)
+    found = _CACHE.pop(key, None)
     if found is None:
-        found = _CACHE[key] = Analysis(bay)
+        found = Analysis(bay)
+        while len(_CACHE) >= KEEP:
+            del _CACHE[next(iter(_CACHE))]
+    _CACHE[key] = found
     return found
 
 

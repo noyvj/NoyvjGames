@@ -6,7 +6,7 @@ Seed: `planning/zero-g-shift-plan.md` (Quick ideas round A9, TODO QI-9). Persona
 In a weightless cargo bay every thrust sends you or a crate gliding until something stops it, so you plan each slide to dock every crate. Forty-eight bays on six decks of the freight hauler Marrow.
 
 ## Stack
-- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only. The bay, the pieces and the ship are SVG strings built in Python (`render.py`) so their markup is unit-tested.
+- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); the page is four glue-only scripts (`app-1-core.js` helpers, engine list and `send()`; `app-2-bay.js` the bay, swipe, keys, slide animation; `app-3-panels.js` stats and the Bays panel; `app.js` wire and boot). The bay, the pieces and the ship are SVG strings built in Python (`render.py`) so their markup is unit-tested.
 - Runs from any static server. No audio files, and no sound at all in this build. Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code.
 
 ## Core constraints (do not violate without asking)
@@ -26,7 +26,7 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
 | 1 | Engine and solver | `rules.py`, `solver.py` (full-graph BFS: par, shortest lines, dead states), `tools/gen.py` + `tools/build_bays.py`, deck 1 (8 bays) with proofs | Done |
-| 2 | Bay UI | SVG bay, swipe/tap/keys/buttons, slide animation (toggleable), step back and restart, save contract. Playable slice | Pending |
+| 2 | Bay UI | SVG bay, swipe/keys/buttons, slide animation (toggleable), step back and restart, Can I still win?, save contract. Playable slice | Done |
 | 3 | Decks 2-4 | 24 more bays, posts, pads, hatches, manifest panel | Pending |
 | 4 | Decks 5-6, hints, goals | 16 more bays (48), bumpers and doors, hint ladder, three-goals strip, par medals. First complete game | Pending |
 | 5 | Standard kit | Opening screen, tutorial, About, What's New, keyboard help, confirm dialogs, light theme, accessibility | Pending |
@@ -41,3 +41,11 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 ## Milestone 1 notes
 - `solver.Analysis(bay)` walks the whole position graph from the start (the largest authored bay has well under 40,000 positions; a test caps it), then searches backwards from every cleared position, so one table answers par, the number of shortest solutions, "can this position still be won", the best next move and one stored shortest line. `solver.analysis(bay)` caches it per bay. `first_broken_move(bay, line)` binary-searches a played line for the move after which the bay could no longer be cleared (winnable prefixes stay winnable going backwards).
 - Plan deviation: deck 1 ("Cargo Floor") is one crate on open floor with a few wall segments, deck 2 ("Crates") has two or three crates with their own shapes and letters, deck 3 adds posts and duplicate kinds. The plan's "Crates (one crate)" would have made decks 1 and 2 the same.
+
+## Milestone 2 notes (Bay UI)
+- `game.py` actions: `open`, `pick {bay}`, `next`, `thrust {d}` (U D L R), `back`, `restart`, `check`, `reset`. The reply is the whole view: `ok message bay verdict move decks totals tally`. `bay` has `id name number of deck deck_name deck_new rows w h cell pad svg label words moves line par best medal docked crates clear_now status can_back can_restart undo_restart next door door_open`; `move` is the last thrust for the slide animation (`d`, `player [[x,y],[x,y]]`, `push` or null) and is never saved.
+- An attempt is the string of moves played in a bay (`lines[bay]`, replayed through `rules.replay`, at most 400 moves). Step back drops the last move; Restart empties the line and sets it aside (`aside[bay]`), and Step back with an empty line brings the aside back; any new thrust forgets the aside. "Can I still win?" (`check`) uses the full-graph solver table (`solver.analysis`, the four most recent bays kept) and names the move that broke the bay via `first_broken_move`; it never changes the position. A clear bay takes no more thrusts (Step back or Restart to try for fewer moves).
+- Clearing records the fewest moves in `cleared[bay]`; medals (`progress.medal`): Par (at par), Par + 3 (within 3 of par), Done. States only go up.
+- Save (`get_state`, only non-default keys, a fresh game is `{}`): `schema cur cleared lines aside tally rungs facts`. `facts` = `long` (longest slide seen, cells), `hatch`, `back_out` (a Step back from a position that could no longer be cleared) and `pure` (bays cleared in exactly par with no hint). `load` validates each field: cleared values must be whole numbers from the bay's par to 400, lines are cut back to the moves that really play.
+- Page: swipe on the bay, arrow keys or WASD, the four thrust buttons, Z/B/Backspace step back, R restart, C check. Slide animation is a CSS transition of the player and pushed crate (`glide()` in `app-2-bay.js`), switchable in Settings (`zero-g-shift-animate`) and off when reduced motion is on.
+- Files the page fetches at load (for the later service-worker precache): `index.html`, `style.css`, `settings.js`, `app-1-core.js`, `app-2-bay.js`, `app-3-panels.js`, `app.js`, `icons/favicon-zero-g-shift.svg`, `game.py` and the engine modules `rules.py solver.py bays_cargo.py bays.py progress.py render.py`. `tools/` is never loaded.
