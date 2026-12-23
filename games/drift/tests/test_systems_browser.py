@@ -46,3 +46,21 @@ def test_a_grant_appears_in_the_decision_card_and_pays_when_the_goal_is_met(base
         assert int(page.inner_text("#funds-display").split(":")[1]) > funds_before
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_council_vote_appears_when_funds_cover_only_one_purchase_and_refunds_it(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.evaluate("document.querySelector('#extras-body').closest('details').open = true")
+        page.click("button[data-act='toggle:votes']")
+        for _ in range(14):  # 300 funds down to 20: one purchase left, not two
+            page.click("#housing-invest-button")
+        assert page.inner_text("#funds-display") == "Funds: 20"
+        page.wait_for_function("!document.getElementById('decision-card').hidden")
+        assert "Council vote" in page.inner_text("#decision-card")
+        page.click("button[data-act='vote:housing']")
+        page.wait_for_function("document.getElementById('decision-card').innerText.includes('backed Housing')")
+        page.click("#housing-invest-button")
+        assert page.inner_text("#funds-display") == "Funds: 3"  # 20 spent, 15% (3 funds) back
+        assert page.page_errors == []
+        browser.close()

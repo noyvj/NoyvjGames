@@ -1,5 +1,7 @@
 """RegionState (the receiving region: capacity, arrivals, strain, integration, wellbeing, the round advance) and the creation of the one live region."""
 
+import copy
+
 import drift_runstate as runstate
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
@@ -12,7 +14,7 @@ from drift_rules import (
     INVEST_COST, LEARNING_INTEGRATION_BONUS, LEARNING_STORAGE_KEY, LEDGER_FIELDS, LEDGER_MAX_ENTRIES,
     PERFECT_FIT_FUNDS_PER_STREAK, PERFECT_FIT_MARGIN, PERFECT_FIT_STREAK_CAP, POLICIES, POLICY_BASE_COST,
     POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_LOSS_FRACTION, REALLOCATION_UNITS,
-    SECOND_WAVE_ARRIVALS_MULTIPLIER, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
+    SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
     SECOND_WAVE_TRIGGER_INTEGRATION, SESSION_MILESTONE_INTERVAL, SPEND_KEYS, STARTING_FUNDS,
     STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, calendar_event_for_round,
     season_for_round, trend_indicator,
@@ -171,6 +173,11 @@ class RegionState:
         # (id, start, deadline, base capacity) or None, last is the latest result for the card.
         self.grants_enabled = False
         self.grants = self.new_grants()
+        # GI-23: opt-in Council votes. vote is this round's vote ({"round", "choice"}) or None; rebate maps a capacity
+        # type to the share of its next purchase's cost that is refunded (it is cleared when the round advances).
+        self.votes_enabled = False
+        self.vote = None
+        self.rebate = {}
 
     def total_capacity(self):
         return sum(self.capacity[t] for t in CAPACITY_TYPES)
@@ -233,6 +240,31 @@ class RegionState:
         if "arrivals_mult" not in spec:
             return 1.0
         return spec["braced_arrivals_mult"] if self.round_number in self.braced_rounds else spec["arrivals_mult"]
+
+    # ---- GI-23: Council votes ----
+    def vote_available(self):
+        """True when Council votes is on, no vote has been cast this round and funds cover a Housing or an Integration
+        Services purchase but not both."""
+        if not self.votes_enabled or (self.vote is not None and self.vote["round"] == self.round_number):
+            return False
+        costs = [INVEST_COST[t] for t in VOTE_CHOICES]
+        return min(costs) <= self.funds < sum(costs)
+
+    def cast_vote(self, choice):
+        if choice not in VOTE_CHOICES or not self.vote_available():
+            return False
+        self.vote = {"round": self.round_number, "choice": choice}
+        self.rebate[choice] = max(self.rebate.get(choice, 0.0), VOTE_REBATE_FRACTION)
+        self.round_buys += 1
+        return True
+
+    def round_scoped_snapshot(self):
+        """What Reset this round must put back besides funds and capacity: the votes and rebates made this round."""
+        return {"vote": copy.deepcopy(self.vote), "rebate": dict(self.rebate)}
+
+    def restore_round_scoped(self, snap):
+        self.vote = copy.deepcopy(snap.get("vote"))
+        self.rebate = dict(snap.get("rebate", {}))
 
     # ---- GI-7: Grant Applications ----
     @staticmethod
@@ -318,7 +350,9 @@ class RegionState:
         self.capacity[capacity_type] += CAPACITY_PER_INVESTMENT[capacity_type]
         if capacity_type == "services":
             self.cumulative_services_investment += cost
-        self._record_spend(capacity_type, cost)
+        refund = cost * self.rebate.pop(capacity_type, 0.0)  # GI-23: a council rebate on this purchase
+        self.funds += refund
+        self._record_spend(capacity_type, cost - refund)
         return True
 
     def _record_spend(self, key, amount):
@@ -530,6 +564,7 @@ class RegionState:
         if event is not None:
             self._finish_calendar_event(event, braced)
         self.round_number += 1
+        self.rebate = {}  # GI-23: a rebate never carries into the next round
         self._update_grants(completed_round)  # GI-7
 
         # Iteration Pass 3 — turning-point detection: the first round

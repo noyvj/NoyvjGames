@@ -559,3 +559,17 @@ GRANT_TEMPLATES = [
     {"id": "balanced_growth", "name": "Balanced Growth Grant", "need": {"housing": 20.0, "services": 16.0}, "reward": 110.0},
 ]
 GRANT_BY_ID = {t["id"]: t for t in GRANT_TEMPLATES}
+
+
+# GI-23: Council votes (opt-in). When funds can pay for a Housing or an Integration Services purchase but not both, the
+# council offers a two-button vote for the round: the path it backs refunds VOTE_REBATE_FRACTION of the cost of the next
+# purchase of that kind this round. One vote a round, nothing is random, and either path is fine (it is a small nudge,
+# not a test). The flavour line depends only on the round number.
+VOTE_REBATE_FRACTION = 0.15
+VOTE_CHOICES = ("housing", "services")
+VOTE_FLAVOUR = [
+    ("A councillor points to the waiting list for places to live.", "A councillor points to the queue for language classes."),
+    ("The housing office asks for the next block to be started now.", "The learning office asks for another classroom to be opened now."),
+    ("Residents' groups ask that new homes come before new programs.", "Residents' groups ask that programs come before new homes."),
+    ("The budget chair notes that homes can be started quickly.", "The budget chair notes that classes pay back soonest."),
+]

@@ -29,6 +29,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: Council votes (optional). Under Council and calendar > Optional systems, switch Council votes on and, in any round where your funds pay for a Housing or an Integration Services purchase but not both, a two-button vote appears above Advance Round with a short line for each side. Whichever path the council backs gets 15% of its next purchase that round refunded. One vote a round, either choice is fine, nothing is random, and Reset this round takes a vote back with the funds."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Grant Applications (optional). Under Council and calendar > Optional systems, switch Grant Applications on and from round 4 a funding grant is offered above the Advance Round button: add a stated amount of capacity (for example 16 Integration Services) within five rounds and it pays out when that round ends. A grant you miss just lapses, with no penalty, and the next one follows in a few rounds. The grants come in a fixed order, so nothing is random."
   },
   {

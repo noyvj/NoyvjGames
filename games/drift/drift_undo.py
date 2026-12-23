@@ -33,6 +33,7 @@ def _take_round_start_snapshot():
         "braced_rounds": list(region.braced_rounds),
         "neighbor": copy.deepcopy(runstate.neighbor.__dict__) if runstate.neighbor is not None else None,
         "support_sent": runstate.neighbor_support_sent,
+        "scoped": region.round_scoped_snapshot(),
     }
 
 
@@ -59,6 +60,8 @@ def reset_round():
     region.round_spend = dict(snap["round_spend"])
     region.braced_rounds = list(snap.get("braced_rounds", region.braced_rounds))
     region.round_buys = 0
+    if "scoped" in snap:  # GI-23: this round's votes and rebates go back too
+        region.restore_round_scoped(snap["scoped"])
     runstate.neighbor = _clone_region(snap["neighbor"]) if snap["neighbor"] is not None else None
     runstate.neighbor_support_sent = snap["support_sent"]
     return True
