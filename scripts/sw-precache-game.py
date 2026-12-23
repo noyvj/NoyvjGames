@@ -7,6 +7,7 @@
 Runtime files are the .py, .js and .css files directly in games/<slug>/ (not tests/, tools/, data/ or the generated
 pc.* files, which sw.js lists in its own Desktop block). They go right after the game's "games/<slug>/game.py" line.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -16,10 +17,19 @@ SW = ROOT / "sw.js"
 SKIP = {"conftest.py", "requirements-dev.txt", "harness.py"}
 
 
+def lazy_pack_files(slug):
+    """Files a game loads on demand (games/<slug>/modules.json packs): they stay out of the precache."""
+    manifest = ROOT / "games" / slug / "modules.json"
+    if not manifest.is_file():
+        return set()
+    return {p["url"] for p in json.loads(manifest.read_text(encoding="utf-8")).get("packs", [])}
+
+
 def runtime_files(slug):
     out = []
+    lazy = lazy_pack_files(slug)
     for p in sorted((ROOT / "games" / slug).iterdir()):
-        if not p.is_file() or p.suffix not in {".py", ".js", ".css"} or p.name in SKIP:
+        if not p.is_file() or p.suffix not in {".py", ".js", ".css"} or p.name in SKIP or p.name in lazy:
             continue
         if p.name.startswith("pc.") or p.name.startswith("test_") or p.name.startswith("layout-pref"):
             continue

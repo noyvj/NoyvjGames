@@ -8692,19 +8692,19 @@
     {
      "path": "games/dead-reckoning/charts_compass.py",
      "bytes": 3943,
-     "precached": true,
+     "precached": false,
      "pack": "chapter-compass"
     },
     {
      "path": "games/dead-reckoning/charts_fixes.py",
      "bytes": 5283,
-     "precached": true,
+     "precached": false,
      "pack": "chapter-fixes"
     },
     {
      "path": "games/dead-reckoning/charts_fog.py",
      "bytes": 4228,
-     "precached": true,
+     "precached": false,
      "pack": "chapter-fog"
     },
     {
@@ -8720,19 +8720,19 @@
     {
      "path": "games/dead-reckoning/charts_tides.py",
      "bytes": 4112,
-     "precached": true,
+     "precached": false,
      "pack": "chapter-tides"
     },
     {
      "path": "games/dead-reckoning/charts_two.py",
      "bytes": 8447,
-     "precached": true,
+     "precached": false,
      "pack": "chapter-ships"
     },
     {
      "path": "games/dead-reckoning/charts_wind.py",
      "bytes": 5597,
-     "precached": true,
+     "precached": false,
      "pack": "chapter-wind"
     },
     {
@@ -8773,13 +8773,13 @@
     {
      "path": "games/dead-reckoning/genmake.py",
      "bytes": 13308,
-     "precached": true,
+     "precached": false,
      "pack": "practice"
     },
     {
      "path": "games/dead-reckoning/gentwo.py",
      "bytes": 6713,
-     "precached": true,
+     "precached": false,
      "pack": "two-ships"
     },
     {
@@ -8865,7 +8865,7 @@
     {
      "path": "games/dead-reckoning/soundings.py",
      "bytes": 2413,
-     "precached": true,
+     "precached": false,
      "pack": "soundings"
     },
     {
