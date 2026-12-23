@@ -101,3 +101,16 @@ def test_a_page_without_the_art_still_resolves_events(game_env):
     m.render()
     game_env.resolve_event()
     assert len(m.run.event_log) == 1
+
+
+def test_a_quick_second_event_replaces_the_weather_instead_of_stacking(game_env):
+    game_env.resolve_event()  # flood: rain
+    game_env.resolve_event()  # heatwave, before the rain's timer has fired
+    weather = game_env.elements["settlement-weather"]
+    assert weather.classList.contains("weather--heat") and not weather.classList.contains("weather--rain")
+
+
+def test_the_desktop_script_opens_the_run_options_window_by_default():
+    from .pagefiles import GAME_DIR
+    text = (GAME_DIR / "pc.js").read_text(encoding="utf-8")
+    assert '"run-options-panel"' in text.split("DOMContentLoaded", 1)[1]

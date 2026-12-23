@@ -300,7 +300,9 @@ def _play_weather_overlay(entry):
     visual = _el("settlement-visual")
     if visual is None:
         return
-    _art_child(visual, "settlement-weather", "settlement-weather")
+    overlay = _art_child(visual, "settlement-weather", "settlement-weather")
+    for name in set(WEATHER_OVERLAY.values()):  # a quick second event replaces the first one's weather, never stacks with it
+        overlay.classList.remove(f"weather--{name}")
     _flash_if_present("settlement-weather", WEATHER_OVERLAY_MS, weather_overlay_class(entry["type"]))
 
 
