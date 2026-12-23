@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<script src="shared/owner-gate.js"></script>
+<title>Ohm, the resident</title>
+<!-- Deliberately not linked from the hub nav or listed anywhere except the owner-only menu that
+     shared/owner-links.js builds for the signed-in owner (same as admin.html and ideas.html), and not in
+     sitemap.xml. Reads three owner notes written by resident/sync.py on the owner's Mac
+     (GET /owner/notes/resident-state, resident-diary and resident-usage, with the owner's session token) and
+     shows them as plain text: moods, biases, the diary, memories and a usage line. Nothing is written from
+     here yet (the wish buttons are RES-7). Text only: no art, no animation. -->
+<link rel="icon" href="icons/icon-192.png">
+<script src="shared/theme.js"></script>
+<link rel="stylesheet" href="resident.css">
+<script src="resident.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <h1>Ohm <span class="sub">the resident</span></h1>
+  <span class="spacer"></span>
+  <button id="refresh-btn" type="button">Refresh</button>
+  <a class="back" href="index.html">Back to the hub</a>
+</header>
+
+<main id="main" tabindex="-1">
+  <p id="status" role="status" aria-live="polite">Loading Ohm's notes…</p>
+
+  <section id="empty" aria-labelledby="empty-title" hidden>
+    <h2 id="empty-title">Ohm has not woken yet</h2>
+    <p class="muted">Nothing has been synced. On the Mac, run <code>python3 -m resident.wake --fake --sync</code> from the repo folder; see <code>resident/README.md</code>.</p>
+  </section>
+
+  <section id="problem" role="alert" hidden>
+    <h2>Could not load Ohm's notes</h2>
+    <p id="problem-text"></p>
+    <button id="retry-btn" type="button">Try again</button>
+  </section>
+
+  <div id="content" hidden>
+    <section aria-labelledby="h-mood">
+      <h2 id="h-mood">Mood</h2>
+      <ul id="moods" class="moods" aria-label="Ohm's three moods"></ul>
+    </section>
+
+    <section aria-labelledby="h-likes">
+      <h2 id="h-likes">Favourite, grudge and dislikes</h2>
+      <dl id="likes" class="facts"></dl>
+    </section>
+
+    <section aria-labelledby="h-usage">
+      <h2 id="h-usage">Usage</h2>
+      <p id="usage-line"></p>
+    </section>
+
+    <section id="wishes" aria-labelledby="h-wishes" data-step="RES-7">
+      <h2 id="h-wishes">Wishes</h2>
+      <p class="muted" id="wishes-note">No wish buttons yet.</p>
+      <!-- RES-7: the single active wish and its finish / dismiss buttons go inside this container. -->
+      <div id="wishes-body"></div>
+    </section>
+
+    <section aria-labelledby="h-diary">
+      <h2 id="h-diary">Diary <span class="count" id="diary-count"></span></h2>
+      <div id="diary"></div>
+      <button id="more-diary" type="button" hidden>Show older entries</button>
+    </section>
+
+    <section aria-labelledby="h-memories">
+      <h2 id="h-memories">Memories <span class="count" id="memory-count"></span></h2>
+      <ul id="memories" class="memories"></ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

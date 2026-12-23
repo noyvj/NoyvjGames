@@ -31,7 +31,7 @@ def test_ideas_data_has_no_warframe_and_no_answer_text():
 def test_owner_links_live_only_in_the_owner_script():
     js = (ROOT / "shared" / "owner-links.js").read_text(encoding="utf-8")
     assert 'const OWNER = "noyvj"' in js
-    for link in ("admin.html", "ideas.html", "warframe_build_tracker/index.html"):
+    for link in ("admin.html", "ideas.html", "resident.html", "warframe_build_tracker/index.html"):
         assert link in js
     for name in ("index.html", "script.js", "style.css"):
         text = (ROOT / name).read_text(encoding="utf-8").lower()
