@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 93;
+const SW_VERSION = 94;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -316,6 +316,13 @@ const PRECACHE_URLS = [
   "games/tide/index.html",
   "games/tide/style.css",
   "games/tide/game.py",
+  "games/tide/tide_boards.py",
+  "games/tide/tide_catch.py",
+  "games/tide/tide_model_extras.py",
+  "games/tide/tide_prefs.py",
+  "games/tide/tide_reef.py",
+  "games/tide/tide_rivals.py",
+  "games/tide/tide_scene.py",
   "games/tide/boot.js",
   "games/tide/community-coastline.js",
   "games/tide/copy-wiring.js",

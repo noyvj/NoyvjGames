@@ -515,3 +515,23 @@ Recommended: yes.
 ### Lo4. Loop: the paper page style (H-6) is called "Paper craft". Is that the right name?
 
 Recommended: yes.
+
+### Ti1. Tide: Lucky Catch (GD-13) was changed from a roll on each Advance Season to a shoal that arrives after every 3rd season and waits until you cast the net, so no luck is involved and a 12-species collection is always completable. Is that acceptable?
+
+Recommended: yes.
+
+### Ti2. Tide: the rival harbours (GD-6) are beaten by having at least their season-10 population AND funds, and a beaten rival's opening becomes a starting preset. Is that the right rule?
+
+Recommended: yes.
+
+### Ti3. Tide: reef corals (GD-7) bleach at acidity 15 or more and come back as young corals when it falls; healthy corals add up to +20% fishing yield and cut storm surge by up to 25%. Are those numbers right?
+
+Recommended: yes.
+
+### Ti4. Tide: for GD-2 (Charter Marks), what are the earn rates, and may a starting sandbag tier be a purchasable unlock?
+
+Recommended: I will propose rates if you say "propose".
+
+### Ti5. Tide: for GD-10 (Harbor Trials levels), what par scores and star thresholds do you want?
+
+Recommended: I will propose them from the existing scenarios if you say "propose".
