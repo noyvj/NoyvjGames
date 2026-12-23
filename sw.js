@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 86;
+const SW_VERSION = 87;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1170,6 +1170,29 @@ const PRECACHE_URLS = [
   "games/mirror-lab/pc.html",
   "games/mirror-lab/pc.css",
   "games/mirror-lab/pc.js",
+  "games/picture-grid/index.html",
+  "games/picture-grid/style.css",
+  "games/picture-grid/game.py",
+  "games/picture-grid/app.js",
+  "games/picture-grid/settings.js",
+  "games/picture-grid/changelog.json",
+  "games/picture-grid/achievements.json",
+  "games/picture-grid/achievements.py",
+  "games/picture-grid/goals.py",
+  "games/picture-grid/hints.py",
+  "games/picture-grid/info.py",
+  "games/picture-grid/nonogram.py",
+  "games/picture-grid/pictures.py",
+  "games/picture-grid/pictures_g1.py",
+  "games/picture-grid/pictures_g2.py",
+  "games/picture-grid/pictures_g3.py",
+  "games/picture-grid/pictures_g4.py",
+  "games/picture-grid/pictures_g5.py",
+  "games/picture-grid/pictures_g6.py",
+  "games/picture-grid/sources.json",
+  "games/picture-grid/pc.html",
+  "games/picture-grid/pc.css",
+  "games/picture-grid/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

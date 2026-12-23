@@ -1,0 +1,47 @@
+{
+ "achievements_earned": [
+  "slow_light"
+ ],
+ "assist": {
+  "autodot": 1
+ },
+ "hints": {
+  "hammer": 2
+ },
+ "moves": {
+  "flask": 1,
+  "hammer": 3,
+  "key": 2
+ },
+ "schema": 1,
+ "slides": 1,
+ "tally": {
+  "clears": 1,
+  "dots": 4,
+  "fills": 8,
+  "hints": 3
+ },
+ "work": {
+  "flask": [
+   "x...x",
+   ".....",
+   ".....",
+   ".....",
+   "....."
+  ],
+  "hammer": [
+   "x.##x",
+   "x...x",
+   "x...x",
+   "x...x",
+   "x...x"
+  ],
+  "key": [
+   ".....",
+   ".##..",
+   ".....",
+   ".....",
+   "....."
+  ]
+ }
+}

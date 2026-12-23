@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Picture Grid",
+  "description": "Nonograms in a quiet gallery: fill each grid from the number clues on its rows and columns, and every solved picture is hung on a wall of space, robot and machine scenes. Sixty pictures, each with exactly one solution, nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/picture-grid/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/picture-grid.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Short session"
+  ],
+  "dateCreated": "2026-10-12",
+  "dateModified": "2026-10-22",
+  "timeRequired": "PT20M"
+}

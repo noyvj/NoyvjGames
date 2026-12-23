@@ -674,6 +674,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, mirror_lab_request
+        elif slug == "picture-grid":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, picture_grid_request
         else:
             raise KeyError(slug)
 
@@ -698,9 +703,14 @@ def mirror_lab_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'bench': 'c1-1'}, {'action': 'pick', 'bench': 'c1-2'}, {'action': 'place', 'r': 3, 'c': 4, 'piece': 'mirror'}, {'action': 'place', 'r': 3, 'c': 2, 'piece': 'mirror'}, {'action': 'flip', 'r': 3, 'c': 4}, {'action': 'pickup', 'r': 3, 'c': 4}, {'action': 'move', 'r': 3, 'c': 4, 'to_r': 3, 'to_c': 2}, {'action': 'clear_bench'}, {'action': 'hint'}, {'action': 'place_answer'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
 
 
+def picture_grid_request(rng, last):
+    """Picture Grid: one of the requests listed in games/picture-grid/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'picture': 'hammer'}, {'action': 'pick', 'picture': 'key'}, {'action': 'paint', 'cells': [[0, 1], [0, 2], [0, 3]], 'value': 1}, {'action': 'paint', 'cells': [[0, 0], [0, 4]], 'value': 2}, {'action': 'paint', 'cells': [[1, 1], [1, 2]], 'value': 1}, {'action': 'paint', 'cells': [[0, 1]], 'value': 0}, {'action': 'undo'}, {'action': 'redo'}, {'action': 'assist', 'name': 'check', 'on': True}, {'action': 'assist', 'name': 'autodot', 'on': True}, {'action': 'assist', 'name': 'focus', 'on': False}, {'action': 'retry'}, {'action': 'hint'}, {'action': 'hint', 'confirm': True}, {'action': 'slideshow'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

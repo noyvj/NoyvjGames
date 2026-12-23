@@ -31,12 +31,12 @@
       ]
     },
     "canopy": {
-      "commit_count": 145,
-      "last_updated": "2026-10-22",
+      "commit_count": 147,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-13: Canopy two new regions (R4-CA-4) spec and 6 local-AI steps; owner questions La68-La69; Canopy display test joins paths for Windows",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "local-ai: R4-CAPC-6-1: NEW file tests/test_season_frames.py. Season time-lapse part 1: record a frame at each season's end. (1) canopy_worldvars.py, at the end: SEASON_FRAMES_MAX = 20; SEASON_FRAME_LETTER = {PRESERVED: \"P\", BARE: \"B\", REPLANTING: \"R\", RECOVERED: \"C\"}; season_frames = [] (a list changed in place). (2) canopy_weather.py: import SEASON_FRAME_LETTER, SEASON_FRAMES_MAX, season_frames from canopy_worldvars. In _end_season, directly after the line runstate.season_min_relations = runstate.community_relations (the last of the two lines under runstate.season_cleared = False), append to season_frames: {\"n\": runstate.forest_tick // SEASON_CYCLE_TICKS, \"label\": ended, \"cols\": runstate.GRID_COLS, \"cells\": \"\".join(\"X\" if plot.blocked else SEASON_FRAME_LETTER[plot.state] for plot in runstate.plots)} and then del season_frames[:-SEASON_FRAMES_MAX]. (3) canopy_gbstate.py: import season_frames from canopy_worldvars (add to the existing import); in _reset_gb_state, directly after del _gb_toast_queue[:] add del season_frames[:]. Tests (game_env.tick(n) runs n ticks; m = game_env.module): m.season_frames == [] at the start; after game_env.tick(40) there is 1 frame with n 1, label \"Spring\", cols == m.runstate.GRID_COLS, len(cells) == len(m.plots) and set(cells) == {\"P\"}; tick(3), game_env.select(0), game_env.clear(), tick(37): the newest frame's cells[0] == \"B\"; 22 times tick(40) keep 20 frames, the last n 22 and the first n 3; game_env.reset_session() empties the list."
+        "Audit fix R4-CAPC-6-2: season frame loader accepted a space in cells (letters must be only P B R C X); add load-validation and save round-trip wiring tests",
+        "local-ai: R4-CAPC-6-2: Season time-lapse part 2: saves. (1) canopy_savestate.py: add season_frames to its canopy_worldvars import. In get_state() path _gb_state_fields(): directly before the line out.update(_gb2_state_fields()) add: if season_frames: out[\"season_frames\"] = copy.deepcopy(season_frames) (written only when not empty). (2) canopy_gbstate.py: add SEASON_FRAMES_MAX to the canopy_worldvars import. Add _load_season_frames(data) above _load_gb_state: del season_frames[:]; saved = data.get(\"season_frames\"); return unless it is a list; for each item that is a dict keep a NEW dict {\"n\", \"label\", \"cols\", \"cells\"} only if n = int(_number_or(item.get(\"n\"), 0, 0, 10 ** 6)) >= 1, cells is a non-empty str of at most 1600 characters using only the letters P B R C X, cols is a real int (not bool) from 1 to 40 and len(cells) % cols == 0; label is item[\"label\"][:20] if a str else \"\"; finally del season_frames[:-SEASON_FRAMES_MAX]. In _load_gb_state call it directly before _load_gb2_state(data). Tests (append): a fresh m.get_state() has no \"season_frames\"; after game_env.tick(80) data = m.get_state() has 2 frames; game_env.reset_session(), m.load_state(copy.deepcopy(data)) twice gives m.season_frames == data[\"season_frames\"]; a list [\"x\", {\"n\": 1, \"cols\": 3, \"cells\": \"PPPQ\"}, {\"n\": 2, \"cols\": 4, \"cells\": \"PPPPP\"}, one good frame] keeps only the good one; with the key deleted a load gives []. (tests/test_season_frames.py is the NEW file made by an earlier step of this chain.)",
+        "LA-13: Canopy two new regions (R4-CA-4) spec and 6 local-AI steps; owner questions La68-La69; Canopy display test joins paths for Windows"
       ]
     },
     "champ-de-mots": {
@@ -49,12 +49,12 @@
       ]
     },
     "chronicle": {
-      "commit_count": 24,
-      "last_updated": "2026-10-22",
+      "commit_count": 26,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Audit tooling and step-writing lessons from the Chronicle pilot: tick both TODO lists, replaces lines keep only ids, manual label overrides (FY-11 and CH-11 are not for the local AI), lessons in FOR-CLAUDE.md, Chronicle file shapes in its map",
-        "R4-CLP-21 review: year tests use the g/p fixtures (no leaked global state), add the no-leak, range, bad-input and read-only checks; document the year action in CLAUDE.md"
+        "Audit R4-CLP-23-1: wiring tests for the shelf engine (dispatch, no-puzzle refusal, stored round, replace keeps place, full-shelf replace, reset); no code change needed",
+        "local-ai: R4-CLP-23-1: Puzzle shelf, engine part 1: save and remove. (1) core.py: add `MAX_BOOKMARKS = 20` and `BOOKMARK_NAME_MAX = 30` next to MAX_IDS, and `\"bookmarks\": []` to the dict _blank_state() returns. (2) actions.py: import both from core; add `_act_bookmark(req)` in the style of _act_start: name = _str(req, 'name').strip(); empty -> _Bad('Give the bookmark a name.'); longer than BOOKMARK_NAME_MAX -> _Bad('Names are at most 30 characters.'); sess = S['session'], None -> _Bad('Open a puzzle first.'); entry = {'name': name, 'set': sess['set'], 'section': sess['section'], 'round': sess['round']}; a bookmark with the same name is replaced in place, a new name is appended, and with MAX_BOOKMARKS present a new name raises _Bad('The shelf is full (20). Remove one first.'); return True. Add `_act_unbookmark(req)`: removes the bookmark with that exact name or raises _Bad('No bookmark with that name.'); return True. In game.py add both to the `from actions import (...)` list and to _MUTATORS as 'bookmark' and 'unbookmark'. NEW file tests/test_bookmarks.py (fixtures p, g; p.call(action, **kwargs)): bookmark name='Nice' -> g.S['bookmarks'] == [{'name': 'Nice', 'set': 'presidents-sample', 'section': 's1', 'round': 0}]; the same name again keeps length 1; empty, spaces-only and 31-character names give ok False; with b0..b19 saved, 'b20' gives ok False and the list stays 20; unbookmark removes one, an unknown name gives ok False.",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "circuit-playground": {
@@ -145,12 +145,12 @@
       ]
     },
     "grid": {
-      "commit_count": 148,
-      "last_updated": "2026-10-22",
+      "commit_count": 157,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Local-AI queue: done and redo step lines (refresh_queue reads them from incoming-tasks.txt), Grid audit rules in Grid's map, notes for the Windows session"
+        "Audit fix R4-GRPC-8 steps 1, 3, 4 and C-15 step 5: the plan table and the round scrubber were markup with no code behind them",
+        "Audit fix LA7-GRID-4: draw the capacity table (render_capacity_factors), load data/capacity_factors.json in boot.js, wiring tests for the markup, pc-config member, table rows and the load-failure message",
+        "local-ai: LA7-GRID-3: Markup for the capacity table. (1) index.html: directly below the line <p id=\"real-grid-source\" class=\"comparison-message\" hidden></p> add on ONE line, no comment: <details id=\"capacity-factor-panel\" class=\"info-toggle\"><summary>Nameplate against what plants really deliver</summary><div id=\"capacity-factor-table\" class=\"shadow-table\"></div><p id=\"capacity-factor-source\" class=\"comparison-message\"></p></details> (2) tests/conftest.py: in ELEMENT_IDS, directly after the line \"real-grid-source\", add three lines \"capacity-factor-panel\", \"capacity-factor-table\", \"capacity-factor-source\", (3) pc-config.json: in the composite with id pc-compare-panel, directly after the member \"#real-grid-source\", add \"#capacity-factor-panel\". Test (append; from .pagefiles import page_text, and json, Path): page_text('index.html') contains the three ids; the pc-compare-panel composite lists \"#capacity-factor-panel\". Do not edit pc.html (the human regenerates it). (tests/test_capacity_factors_view.py is the NEW file made by an earlier step of this chain.)"
       ]
     },
     "heist-committee": {
@@ -260,12 +260,12 @@
       ]
     },
     "mirror-lab": {
-      "commit_count": 21,
-      "last_updated": "2026-10-22",
+      "commit_count": 22,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Mirror Lab: registered on the hub (QI-10-R)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "mirror-lab: 9 test files written by the local AI (test-writing tasks T-/EDGE-)",
-        "Local-AI readiness batch D: For-the-local-AI map, helper and example browser test, register.json for Mirror Lab, Picture Grid, Reaction Bench, Constellations, Teach the Machine, Slingshot, Rule Finder (LA-1d, LA-3a); docs and tests only"
+        "mirror-lab: 9 test files written by the local AI (test-writing tasks T-/EDGE-)"
       ]
     },
     "night-cameras": {
@@ -518,5 +518,5 @@
     }
   },
   "generated_at": "2026-12-23",
-  "total_commits": 2510
+  "total_commits": 2528
 }

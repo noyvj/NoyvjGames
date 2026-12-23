@@ -109,6 +109,12 @@
    "pyodide_ms": 3676,
    "total_kb": 5935.7
   },
+  "picture-grid": {
+   "first_interactive_ms": 3541,
+   "own_kb": 446.0,
+   "pyodide_ms": 3539,
+   "total_kb": 5890.8
+  },
   "pocket-bazaar": {
    "first_interactive_ms": 3573,
    "own_kb": 348.5,

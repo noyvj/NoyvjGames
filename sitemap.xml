@@ -80,13 +80,13 @@
   </url>
   <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/canopy/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/grid/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -230,6 +230,12 @@
   </url>
   <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/mirror-lab/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/picture-grid/</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

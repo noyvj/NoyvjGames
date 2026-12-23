@@ -32,6 +32,7 @@
     "rule-finder": "Rule Finder",
     "constellations": "Constellations",
     "mirror-lab": "Mirror Lab",
+    "picture-grid": "Picture Grid",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it
