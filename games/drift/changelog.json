@@ -29,6 +29,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: Grant Applications (optional). Under Council and calendar > Optional systems, switch Grant Applications on and from round 4 a funding grant is offered above the Advance Round button: add a stated amount of capacity (for example 16 Integration Services) within five rounds and it pays out when that round ends. A grant you miss just lapses, with no penalty, and the next one follows in a few rounds. The grants come in a fixed order, so nothing is random."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Seasons (optional). Under Council and calendar > Optional systems, switch Seasons on and the rounds cycle through Spring, Summer, Harvest and Winter, three rounds each, in a fixed order. Winter brings housing pressure (about 10% more people arrive, 5% less income), the harvest adds about 15% to income, spring brings 5% more people and summer 5% more income. The current season and the next one are written under the round number, the five-round forecast includes them, the skyline picture is tinted to match, and the passive comparison region meets the same seasons. Off by default; nothing is random."
   },
   {

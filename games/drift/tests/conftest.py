@@ -35,6 +35,7 @@ ELEMENT_IDS = [
     "round-display",
     "season-display",
     "extras-body",
+    "decision-card",
     "funds-display",
     "total-capacity-display",
     "personal-best-display",

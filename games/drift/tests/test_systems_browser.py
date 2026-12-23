@@ -24,3 +24,25 @@ def test_the_seasons_button_works_and_the_season_is_written_under_the_round(base
         page.wait_for_function("document.getElementById('season-display').hidden")
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_grant_appears_in_the_decision_card_and_pays_when_the_goal_is_met(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.evaluate("document.querySelector('#extras-body').closest('details').open = true")
+        page.click("button[data-act='toggle:grants']")
+        for expected in ("2", "3", "4"):
+            page.click("#advance-round-button")
+            page.wait_for_function(f"document.getElementById('round-display').innerText.includes('{expected}')")
+        page.wait_for_function("!document.getElementById('decision-card').hidden")
+        assert "Language Hub Grant" in page.inner_text("#decision-card")
+        funds_before = int(page.inner_text("#funds-display").split(":")[1])
+        page.click("#services-invest-button")
+        page.click("#services-invest-button")
+        assert "pays out when this round ends" in page.inner_text("#decision-card")
+        page.click("#advance-round-button")
+        page.wait_for_function("document.getElementById('round-display').innerText.includes('5')")
+        assert "Grant paid" in page.inner_text("#decision-card")
+        assert int(page.inner_text("#funds-display").split(":")[1]) > funds_before
+        assert page.page_errors == []
+        browser.close()

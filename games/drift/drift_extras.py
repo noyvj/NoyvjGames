@@ -4,6 +4,8 @@ button and a status line, plus the one click handler that serves every button th
 from js import document
 
 from drift_model_region import region
+from drift_decisions import render_decision_card
+from drift_grants import grants_state_fields, grants_status_text, load_grants
 from drift_seasons import render_seasons, seasons_status_text
 
 
@@ -12,9 +14,18 @@ def _toggle_seasons():
     return "Seasons are on: the rounds now cycle through the four seasons." if region.seasons_enabled else "Seasons are off."
 
 
+def _toggle_grants():
+    region.grants_enabled = not region.grants_enabled
+    return (
+        "Grant Applications are on: a funding grant is offered from round 4." if region.grants_enabled
+        else "Grant Applications are off."
+    )
+
+
 # toggle id -> (label, is it on, status text, toggle function)
 SYSTEMS = {
     "seasons": ("Seasons", lambda: region.seasons_enabled, seasons_status_text, _toggle_seasons),
+    "grants": ("Grant Applications", lambda: region.grants_enabled, grants_status_text, _toggle_grants),
 }
 
 
@@ -29,6 +40,7 @@ def render_extras():
         )
     document.getElementById("extras-body").innerHTML = "".join(rows)
     render_seasons()
+    render_decision_card()
 
 
 def action_from_event(event):
@@ -55,6 +67,7 @@ def systems_state_fields():
     saved = {}
     if region.seasons_enabled:
         saved["seasons"] = True
+    saved.update(grants_state_fields())
     return {"systems": saved} if saved else {}
 
 
@@ -63,3 +76,4 @@ def load_systems(data):
     raw = data.get("systems") if isinstance(data, dict) else None
     raw = raw if isinstance(raw, dict) else {}
     region.seasons_enabled = raw.get("seasons") is True
+    load_grants(raw.get("grants"))

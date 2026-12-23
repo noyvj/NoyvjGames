@@ -263,3 +263,13 @@ html.high-contrast .region-visual[data-season] { filter: none; }
 /* The optional systems panel (GI-24 and the systems after it): one row per system. */
 .extras-row { margin: 0 0 0.7rem; }
 .extras-row .comparison-message { margin: 0.3rem 0 0; }
+
+/* The decision card above Advance Round (grants, council votes, emergency responses). Buttons keep a 44px target on phones. */
+.decision-card { border-left: 3px solid #c9a13c; }
+.decision-card .decision-line { margin: 0 0 0.5rem; font-size: 0.9rem; line-height: 1.4; }
+.decision-card .decision-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.6rem; }
+@media (max-width: 600px) {
+  .decision-card button { min-height: 44px; }
+}
+html.high-contrast .decision-card { border-left-color: #ffffff; }
+html.high-contrast[data-theme="light"] .decision-card { border-left-color: #000000; }

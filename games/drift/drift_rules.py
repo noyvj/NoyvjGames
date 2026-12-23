@@ -543,3 +543,19 @@ def season_for_round(round_number):
     """The season a round falls in (a dict from SEASONS)."""
     index = ((max(1, int(round_number)) - 1) // SEASON_LENGTH) % len(SEASONS)
     return SEASONS[index]
+
+
+# GI-7: Grant Applications (opt-in). A grant asks for a capacity mix (so many units of capacity added since the offer)
+# within GRANT_ROUNDS rounds and pays its reward the round the goal is met. A grant that is not met just lapses: no
+# penalty, and the next offer comes GRANT_GAP rounds later. Offers follow GRANT_TEMPLATES in order, so the schedule is
+# fixed and shown, never random. Nothing is checked until the end of a round.
+GRANT_FIRST_ROUND = 4
+GRANT_ROUNDS = 5
+GRANT_GAP = 2
+GRANT_TEMPLATES = [
+    {"id": "language_hub", "name": "Language Hub Grant", "need": {"services": 16.0}, "reward": 70.0},
+    {"id": "shelter_fund", "name": "Shelter Fund", "need": {"housing": 30.0}, "reward": 70.0},
+    {"id": "lifelines", "name": "Lifelines Grant", "need": {"infrastructure": 12.0}, "reward": 60.0},
+    {"id": "balanced_growth", "name": "Balanced Growth Grant", "need": {"housing": 20.0, "services": 16.0}, "reward": 110.0},
+]
+GRANT_BY_ID = {t["id"]: t for t in GRANT_TEMPLATES}

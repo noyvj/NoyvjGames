@@ -24,6 +24,8 @@ const DRIFT_PY_MODULES = [
   "drift_report.py",
   "drift_newsview.py",
   "drift_seasons.py",
+  "drift_grants.py",
+  "drift_decisions.py",
   "drift_extras.py",
   "drift_renderer.py",
   "drift_handlers.py",

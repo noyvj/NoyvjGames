@@ -6,6 +6,7 @@ from drift_rules import (
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
     CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
     CRISIS_START_ARRIVALS, CRISIS_START_FUNDS, CRISIS_START_SEVERITY, DRIFT_LOG_MAX_ENTRIES,
+    GRANT_BY_ID, GRANT_FIRST_ROUND, GRANT_GAP, GRANT_ROUNDS, GRANT_TEMPLATES,
     GENERATIONAL_FUNDS_ROUNDS_EQUIVALENT, GENERATIONAL_GAP_CLOSURE, GENERATIONS_PROJECTED,
     GENERATION_GROWTH_MULTIPLIER, INTEGRATION_CONTRIBUTION_PER_PERSON, INTEGRATION_RATE_PER_SERVICES_UNIT,
     INVEST_COST, LEARNING_INTEGRATION_BONUS, LEARNING_STORAGE_KEY, LEDGER_FIELDS, LEDGER_MAX_ENTRIES,
@@ -165,6 +166,11 @@ class RegionState:
         self.second_wave_start_round = None
         # GI-24: opt-in seasons (income and arrivals shift a little with the season of each round).
         self.seasons_enabled = False
+        # GI-7: opt-in Grant Applications. offers counts grants offered so far (it picks the next template), done and
+        # lapsed count results, next_round is the first round a new grant may be offered, active is the open grant
+        # (id, start, deadline, base capacity) or None, last is the latest result for the card.
+        self.grants_enabled = False
+        self.grants = self.new_grants()
 
     def total_capacity(self):
         return sum(self.capacity[t] for t in CAPACITY_TYPES)
@@ -227,6 +233,52 @@ class RegionState:
         if "arrivals_mult" not in spec:
             return 1.0
         return spec["braced_arrivals_mult"] if self.round_number in self.braced_rounds else spec["arrivals_mult"]
+
+    # ---- GI-7: Grant Applications ----
+    @staticmethod
+    def new_grants():
+        return {"offers": 0, "done": 0, "lapsed": 0, "next_round": GRANT_FIRST_ROUND, "active": None, "last": None}
+
+    def grant_progress(self, active=None):
+        """{capacity type: (gained since the offer, needed)} for the open grant, or {}."""
+        active = self.grants["active"] if active is None else active
+        if not active:
+            return {}
+        need = GRANT_BY_ID[active["id"]]["need"]
+        return {t: (max(0.0, self.capacity[t] - active["base"].get(t, 0.0)), amount) for t, amount in need.items()}
+
+    def grant_met(self):
+        progress = self.grant_progress()
+        return bool(progress) and all(gained >= amount for gained, amount in progress.values())
+
+    def _update_grants(self, completed_round):
+        """Called once per round after the round counter moved on: pay a met grant, lapse one past its deadline, and
+        offer the next one when it is time. Does nothing while Grant Applications is off."""
+        if not self.grants_enabled:
+            return
+        grants = self.grants
+        active = grants["active"]
+        if active is not None:
+            template = GRANT_BY_ID[active["id"]]
+            result = None
+            if self.grant_met():
+                self.funds += template["reward"]
+                grants["done"] += 1
+                result = "paid"
+            elif completed_round >= active["deadline"]:
+                grants["lapsed"] += 1
+                result = "lapsed"
+            if result is not None:
+                grants["last"] = {"id": active["id"], "result": result, "round": completed_round}
+                grants["active"] = None
+                grants["next_round"] = self.round_number + GRANT_GAP
+        if grants["active"] is None and self.round_number >= grants["next_round"]:
+            template = GRANT_TEMPLATES[grants["offers"] % len(GRANT_TEMPLATES)]
+            grants["offers"] += 1
+            grants["active"] = {
+                "id": template["id"], "start": self.round_number, "deadline": self.round_number + GRANT_ROUNDS - 1,
+                "base": {t: self.capacity[t] for t in template["need"]},
+            }
 
     # ---- GI-24: Seasons ----
     def season(self, round_number=None):
@@ -478,6 +530,7 @@ class RegionState:
         if event is not None:
             self._finish_calendar_event(event, braced)
         self.round_number += 1
+        self._update_grants(completed_round)  # GI-7
 
         # Iteration Pass 3 — turning-point detection: the first round
         # cumulative integration contribution catches up to what was
