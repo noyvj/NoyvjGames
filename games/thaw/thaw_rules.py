@@ -196,3 +196,57 @@ PLANNER_MAX_UNITS = 99
 PLANNER_W = 320
 PLANNER_H = 110
 PLAN_ORDER = ("preserve", "monitor", "output")  # what gets bought first when funds run short
+
+
+# GG-4: crisis events. From CRISIS_FIRST_ROUND a round whose fixed roll falls under CRISIS_CHANCE puts a warning on one
+# managed region (never two on one region, at most CRISIS_MAX_ACTIVE at once) with a 2-3 round countdown. CRISIS_NEED more
+# Preservation or Monitoring units in that region defuse it. (key, label, effect, amount, blurb): a "bump" adds that many
+# degrees (also to the no-action line, like a cascade), "funds" is a repair bill of that many funds, never below zero.
+CRISIS_FIRST_ROUND = 3
+CRISIS_CHANCE = 0.3
+CRISIS_MAX_ACTIVE = 2
+CRISIS_NEED = 1
+CRISIS_KINDS = (
+    ("wildfire", "Wildfire", "bump", 0.5, "A boreal wildfire is heading for the region."),
+    ("sinkhole", "Sinkhole road", "funds", 20.0, "Thawing ground is about to swallow a supply road."),
+    ("heatwave", "Heatwave", "bump", 0.4, "A heatwave is building over the region."),
+    ("slump", "Funding slump", "funds", 20.0, "A funder is about to pause its payments."),
+)
+
+
+# GG-16: research-grant notes. A note arrives when the round's fixed roll falls under GRANT_CHANCE.
+GRANT_SAFE = 30.0
+GRANT_GAMBLE = 60.0
+GRANT_CHANCE = 0.2
+GRANT_FIRST_ROUND = 2
+
+
+# GG-29: starting loadouts for Region A, chosen once before anything is invested (a second axis next to the policy
+# stance). (key, label, blurb, starting funds shift, dampening shift, achievement that unlocks it; None = always open).
+# A negative dampening is clamped so the total never drops below 0%.
+LOADOUTS = (
+    ("scout", "Scout", "Eyes on the ground first: 20 fewer starting funds, a 4% permafrost-protection head start.", -20.0, 0.04, None),
+    ("builder", "Builder", "Build the economy: 60 extra starting funds, no head start.", 60.0, 0.0, "triple_threat"),
+    ("gambler", "Gambler", "Bank on growth: 90 extra starting funds, but 6% less protection until investment covers it.", 90.0, -0.06, "tipping_point_witnessed"),
+)
+LOADOUT_UNLOCKS_KEY = "thaw_loadout_unlocks_v1"
+
+
+# GG-30: the optional daily boon. Once a day (the player's own calendar day) an opted-in player may pick one of two
+# tiny boons. No streak, nothing lost for skipping a day.
+BOON_FUNDS = 10.0
+BOON_MONITOR_DISCOUNT = 5
+BOON_STORAGE_KEY = "thaw_daily_boon_v1"
+BOON_CHOICES = ("funds", "monitor", "skip")
+
+
+# G-6: three named difficulty presets (Th2: no free sliders), chosen once before round 1 like the long game. Each
+# scales the background rise and the methane feedback, shifts every region's starting funds and sets the Monitoring
+# cost. Standard is the game as it always was; a Gentle or Severe run is tagged unranked and stays out of the
+# community comparison.
+DIFFICULTY_KEYS = ("gentle", "standard", "severe")
+DIFFICULTIES = {
+    "gentle": {"label": "Gentle", "rise": 0.8, "feedback": 0.75, "funds": 100.0, "monitor_cost": 15},
+    "standard": {"label": "Standard", "rise": 1.0, "feedback": 1.0, "funds": 0.0, "monitor_cost": 20},
+    "severe": {"label": "Severe", "rise": 1.2, "feedback": 1.25, "funds": -60.0, "monitor_cost": 25},
+}

@@ -6,10 +6,10 @@ from js import document
 
 import thaw_runstate as runstate
 from thaw_bridge import _escape
-from thaw_model import deg, region, region_d
+from thaw_model import deg, invest_cost, region, region_d
 from thaw_presets import PRESET_WEIGHTS, preset_preview_text, preset_tooltip_text, render_custom_preset
 from thaw_rules import (
-    CATEGORIES, CATEGORY_ICON, CRITICAL_ACCELERATION_FACTOR, INVEST_COST, MELT_THRESHOLD, POLICY_STANCES,
+    CATEGORIES, CATEGORY_ICON, CRITICAL_ACCELERATION_FACTOR, MELT_THRESHOLD, POLICY_STANCES,
     RESCUE_COST,
 )
 
@@ -322,8 +322,8 @@ def render_secondary_region(prefix, r):
     for category in CATEGORIES:
         document.getElementById(f"{prefix}-{category}-count").innerText = str(r.capacity[category])
         invest_button = document.getElementById(f"{prefix}-{category}-invest-button")
-        invest_button.innerText = f"{CATEGORY_ICON[category]} ({INVEST_COST[category]})"
-        invest_button.disabled = r.funds < INVEST_COST[category]
+        invest_button.innerText = f"{CATEGORY_ICON[category]} ({invest_cost(category)})"
+        invest_button.disabled = r.funds < invest_cost(category)
 
 
 def render_worst_case_region():

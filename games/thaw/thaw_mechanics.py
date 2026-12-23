@@ -329,6 +329,14 @@ def unranked_reasons():
         reasons.append("the long game")
     if runstate.hold_the_line:
         reasons.append("Hold the Line")
+    if runstate.crises["on"]:
+        reasons.append("crisis events")  # GG-4
+    if runstate.grants["on"]:
+        reasons.append("research grants")  # GG-16
+    if runstate.boon_in_run or runstate.boon_monitor_discount > 0:
+        reasons.append("a daily boon")  # GG-30
+    if runstate.difficulty != "standard":
+        reasons.append("a custom difficulty")  # G-6
     return reasons
 
 

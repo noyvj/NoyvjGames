@@ -13,7 +13,7 @@ from thaw_mechanics import (
     _render_forecast, _render_framing, _render_long_game, render_carbon_bank, render_crate,
     render_shared_research,
 )
-from thaw_model import SECONDARY_REGIONS, deg, output_income_per_unit, region, region_b, region_c
+from thaw_model import SECONDARY_REGIONS, deg, invest_cost, output_income_per_unit, region, region_b, region_c
 from thaw_pace import _maybe_update_pace, ghost_sentence, pace_values, render_pace
 from thaw_panels import (
     render_climate_scientist, render_info_page, update_changelog_display, update_community_compare_panel,
@@ -31,9 +31,11 @@ from thaw_records import (
 )
 from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, DAMPENING_PER_MONITOR_UNIT, DAMPENING_PER_PRESERVE_UNIT,
-    INVEST_COST, SECOND_WARMING_MILESTONE, TEMPERATURE_METER_MAX,
+    SECOND_WARMING_MILESTONE, TEMPERATURE_METER_MAX,
 )
 from thaw_runs import render_field_notes, render_hold_line
+from thaw_setup import render_run_setup
+from thaw_story import render_station_crew
 from thaw_saveparts import render_load_notice
 from thaw_savestate import render_history_readout
 from thaw_sciencelog import render_science_log
@@ -79,6 +81,8 @@ def render():
     render_rate_inspector()
     render_highlights()
     render_hold_line()
+    render_run_setup()
+    render_station_crew()  # GG-11
     render_field_notes()
     render_temp_unit()
     _render_hard_mode()
@@ -208,8 +212,8 @@ def render():
         )
         document.getElementById(f"{category}-count").innerText = str(region.capacity[category])
         invest_button = document.getElementById(f"{category}-invest-button")
-        invest_button.innerText = f"Invest ({INVEST_COST[category]})"
-        invest_button.disabled = region.funds < INVEST_COST[category]
+        invest_button.innerText = f"Invest ({invest_cost(category)})"
+        invest_button.disabled = region.funds < invest_cost(category)
 
     # G12: a small inline forecast of each investment's effect, so a
     # player can see what a click would do before making it rather than

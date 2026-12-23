@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-23",
+    "entry": "New: a run report poster (Run report button, next to the scientist's log on Desktop). It shows the three region graphs, the temperature saved against no action, the best region and the top lines of the scientist's log (pinned lines first) on one light poster. Print it or save it as PDF with your browser's print dialog, or save it as a PNG; nothing leaves your device. The same facts are read out for a screen reader. Also moved: the station desk (boon, grant and crisis cards) now sits right above the Invest buttons, and in the Desktop side column right below Advance Round."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: story mode, The Station Crew. Three crew members (a field ecologist, a sensor technician and a climate modeller) comment on their own region each round, with a different mood for calm, melting, critical and recovering regions, and from round 4 the page names the ending the spread of outcomes points to: The Network Holds, Uneven Ground or Thin Ice, each with a hopeful closing note. It changes no number and adds nothing to your save, and the Story switch (bottom left) hides it with the other story text."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: optional crisis events (Run setup > Crisis events, off by default, chosen before round 1): a wildfire, sinkhole road, heatwave or funding slump can put a warning on one region with a 2-3 round countdown, shown at the station desk and announced to screen readers. Add a Preservation or Monitoring unit to that region in time and it is defused; if not, a small setback lands (a little extra warming, or a 20-fund repair bill, never below zero). Warnings come on a fixed schedule from the round number, so nothing is luck. A run with crises on is marked unranked."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: optional research-grant notes (Run setup > Research grants, off by default, chosen before round 1). Now and then a note arrives at the station desk on a fixed schedule: take 30 funds now, or gamble for 60 funds that pay only if no region is critical after the next round. The odds are shown with every note (from each region's own projection), the safe pick is always there and you can pass for nothing. A run with grants on is marked unranked."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: starting loadouts (Run setup > Starting loadout). Pick Scout, Builder or Gambler for Region A before you invest anything: Scout gives a 4% permafrost-protection head start for 20 fewer funds, Builder 60 extra funds, Gambler 90 extra funds but 6% less protection until your investment covers it. Scout is open from the start; Builder unlocks with the All Three Fronts achievement and Gambler with The Tipping Point, and an unlock is kept on this device. A loadout stacks with the policy stance and is saved with the game."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: an optional daily boon (Run setup > Daily boon, off by default). The first time you play each day, the station desk offers one tiny boon: +10 funds for Region A, or Monitoring 5 cheaper for the day, or Not today. There is no streak and skipping costs nothing. The choice is remembered on this device only (not in your save); a run that used a boon is marked unranked."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: Run setup > Difficulty. Pick Gentle, Standard or Severe before the first round. Gentle slows the background rise (x0.8) and the methane feedback (x0.75), adds 100 starting funds and makes Monitoring cost 15; Severe does the opposite (x1.2, x1.25, 60 fewer funds, Monitoring 25). Standard is the game as it always was. A non-Standard run is marked unranked and kept out of the community comparison, and the choice is saved with the game."
+  },
+  {
     "date": "2026-10-12",
     "entry": "Changed: the best-run pace line now runs through the site's shared ghost. Region A's graph labels the dashed line Ghost: best run (dashed), and a screen reader gets one plain sentence about it (for example: Ghost: you are 0.4 degrees ahead of your best run at round 7; lower temperature is ahead). A best run longer than 120 rounds is now thinned evenly instead of cut off, so the line can cover the whole run. Your stored best run, your save and every number in the game are unchanged, and Hide the best-run pace line in Settings still switches the whole thing off."
   },

@@ -5,9 +5,9 @@ from pyodide.ffi import create_proxy
 
 import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
-from thaw_model import RegionState, deg, region, region_b, region_c, region_d
+from thaw_model import RegionState, deg, invest_cost, region, region_b, region_c, region_d
 from thaw_rules import (
-    CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, FORECAST_TOLERANCE, INVEST_COST, PLANNER_MAX_UNITS,
+    CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, FORECAST_TOLERANCE, PLANNER_MAX_UNITS,
 )
 
 
@@ -65,13 +65,13 @@ def _run_preset(r, weights):
     spent = dict.fromkeys(categories, 0.0)
     invested_any = False
     while True:
-        affordable = [c for c in categories if r.funds >= INVEST_COST[c]]
+        affordable = [c for c in categories if r.funds >= invest_cost(c)]
         if not affordable:
             break
         target = min(affordable, key=lambda c: spent[c] / weights[c])
         if not r.invest(target):
             break
-        spent[target] += INVEST_COST[target]
+        spent[target] += invest_cost(target)
         invested_any = True
     return invested_any
 

@@ -218,6 +218,9 @@ ELEMENT_IDS = [
     "crate-display",
     "crate-open-button",
     "crate-visual",
+    "run-setup-body",
+    "station-desk",
+    "station-crew",
 ]
 for _category in CATEGORIES:
     ELEMENT_IDS += [f"{_category}-name", f"{_category}-count", f"{_category}-invest-button"]
