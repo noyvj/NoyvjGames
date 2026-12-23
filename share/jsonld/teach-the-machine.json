@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Teach the Machine",
+  "description": "Switch features on and off for a small, patient learning machine, press Train, and open up every wrong answer to see exactly which feature fooled it. A toy with invented data, not a claim about larger systems. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/teach-the-machine/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/teach-the-machine.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Systems simulation"
+  ],
+  "dateCreated": "2026-10-12",
+  "dateModified": "2026-12-23",
+  "timeRequired": "PT20M"
+}

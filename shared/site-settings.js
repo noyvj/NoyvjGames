@@ -31,6 +31,7 @@
     "constellations": { scale: "constellations-text-scale", motion: "constellations-reduced-motion" },
     "mirror-lab": { scale: "mirror-lab-text-scale", motion: "mirror-lab-reduced-motion" },
     "picture-grid": { scale: "picture-grid-text-scale", motion: "picture-grid-reduced-motion" },
+    "teach-the-machine": { scale: "teach-the-machine-text-scale", motion: "teach-the-machine-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

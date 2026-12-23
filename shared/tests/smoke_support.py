@@ -679,6 +679,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, picture_grid_request
+        elif slug == "teach-the-machine":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, teach_the_machine_request
         else:
             raise KeyError(slug)
 
@@ -708,9 +713,14 @@ def picture_grid_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'picture': 'hammer'}, {'action': 'pick', 'picture': 'key'}, {'action': 'paint', 'cells': [[0, 1], [0, 2], [0, 3]], 'value': 1}, {'action': 'paint', 'cells': [[0, 0], [0, 4]], 'value': 2}, {'action': 'paint', 'cells': [[1, 1], [1, 2]], 'value': 1}, {'action': 'paint', 'cells': [[0, 1]], 'value': 0}, {'action': 'undo'}, {'action': 'redo'}, {'action': 'assist', 'name': 'check', 'on': True}, {'action': 'assist', 'name': 'autodot', 'on': True}, {'action': 'assist', 'name': 'focus', 'on': False}, {'action': 'retry'}, {'action': 'hint'}, {'action': 'hint', 'confirm': True}, {'action': 'slideshow'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
 
 
+def teach_the_machine_request(rng, last):
+    """Teach the Machine: one of the requests listed in games/teach-the-machine/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'lesson': 'ripe-crates'}, {'action': 'pick', 'lesson': 'safe-doors'}, {'action': 'toggle', 'feature': 'glow'}, {'action': 'toggle', 'feature': 'stripes'}, {'action': 'toggle', 'feature': 'weight'}, {'action': 'reset_switches'}, {'action': 'train'}, {'action': 'test'}, {'action': 'why', 'case': 'U1'}, {'action': 'close_why'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint', 'confirm': True}, {'action': 'hint_apply'}, {'action': 'aside', 'case': 'T1'}, {'action': 'options', 'fair': False}, {'action': 'options', 'fair': True}, {'action': 'hint'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

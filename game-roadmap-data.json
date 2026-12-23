@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 118,
-      "last_updated": "2026-10-22",
+      "commit_count": 130,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Local-AI readiness batch a: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Z-6: aftermath weekly challenge adapter (pilot): card, setup, check, tests",
+        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld"
       ]
     },
     "ai-mistakes": {
@@ -31,30 +31,30 @@
       ]
     },
     "canopy": {
-      "commit_count": 147,
+      "commit_count": 149,
       "last_updated": "2026-12-23",
       "recent_commits": [
-        "Audit fix R4-CAPC-6-2: season frame loader accepted a space in cells (letters must be only P B R C X); add load-validation and save round-trip wiring tests",
-        "local-ai: R4-CAPC-6-2: Season time-lapse part 2: saves. (1) canopy_savestate.py: add season_frames to its canopy_worldvars import. In get_state() path _gb_state_fields(): directly before the line out.update(_gb2_state_fields()) add: if season_frames: out[\"season_frames\"] = copy.deepcopy(season_frames) (written only when not empty). (2) canopy_gbstate.py: add SEASON_FRAMES_MAX to the canopy_worldvars import. Add _load_season_frames(data) above _load_gb_state: del season_frames[:]; saved = data.get(\"season_frames\"); return unless it is a list; for each item that is a dict keep a NEW dict {\"n\", \"label\", \"cols\", \"cells\"} only if n = int(_number_or(item.get(\"n\"), 0, 0, 10 ** 6)) >= 1, cells is a non-empty str of at most 1600 characters using only the letters P B R C X, cols is a real int (not bool) from 1 to 40 and len(cells) % cols == 0; label is item[\"label\"][:20] if a str else \"\"; finally del season_frames[:-SEASON_FRAMES_MAX]. In _load_gb_state call it directly before _load_gb2_state(data). Tests (append): a fresh m.get_state() has no \"season_frames\"; after game_env.tick(80) data = m.get_state() has 2 frames; game_env.reset_session(), m.load_state(copy.deepcopy(data)) twice gives m.season_frames == data[\"season_frames\"]; a list [\"x\", {\"n\": 1, \"cols\": 3, \"cells\": \"PPPQ\"}, {\"n\": 2, \"cols\": 4, \"cells\": \"PPPPP\"}, one good frame] keeps only the good one; with the key deleted a load gives []. (tests/test_season_frames.py is the NEW file made by an earlier step of this chain.)",
-        "LA-13: Canopy two new regions (R4-CA-4) spec and 6 local-AI steps; owner questions La68-La69; Canopy display test joins paths for Windows"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld",
+        "Audit fix R4-CAPC-6-2: season frame loader accepted a space in cells (letters must be only P B R C X); add load-validation and save round-trip wiring tests"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 146,
-      "last_updated": "2026-10-23",
+      "commit_count": 165,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "Merge remote-tracking branch 'origin/main'",
-        "Champ de Mots: FREN152 oral exam study guide page (generated from the course catalog)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Champ CLAUDE.md under its size limit",
+        "Champ CLAUDE.md under its size limit",
+        "Champ batch and resident page merged: precache and manifest, CLAUDE.md trimmed, tick 12 items, FOR-YOU Cm1-Cm5"
       ]
     },
     "chronicle": {
-      "commit_count": 26,
+      "commit_count": 27,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "Audit R4-CLP-23-1: wiring tests for the shelf engine (dispatch, no-puzzle refusal, stored round, replace keeps place, full-shelf replace, reset); no code change needed",
-        "local-ai: R4-CLP-23-1: Puzzle shelf, engine part 1: save and remove. (1) core.py: add `MAX_BOOKMARKS = 20` and `BOOKMARK_NAME_MAX = 30` next to MAX_IDS, and `\"bookmarks\": []` to the dict _blank_state() returns. (2) actions.py: import both from core; add `_act_bookmark(req)` in the style of _act_start: name = _str(req, 'name').strip(); empty -> _Bad('Give the bookmark a name.'); longer than BOOKMARK_NAME_MAX -> _Bad('Names are at most 30 characters.'); sess = S['session'], None -> _Bad('Open a puzzle first.'); entry = {'name': name, 'set': sess['set'], 'section': sess['section'], 'round': sess['round']}; a bookmark with the same name is replaced in place, a new name is appended, and with MAX_BOOKMARKS present a new name raises _Bad('The shelf is full (20). Remove one first.'); return True. Add `_act_unbookmark(req)`: removes the bookmark with that exact name or raises _Bad('No bookmark with that name.'); return True. In game.py add both to the `from actions import (...)` list and to _MUTATORS as 'bookmark' and 'unbookmark'. NEW file tests/test_bookmarks.py (fixtures p, g; p.call(action, **kwargs)): bookmark name='Nice' -> g.S['bookmarks'] == [{'name': 'Nice', 'set': 'presidents-sample', 'section': 's1', 'round': 0}]; the same name again keeps length 1; empty, spaces-only and 31-character names give ok False; with b0..b19 saved, 'b20' gives ok False and the list stays 20; unbookmark removes one, an unknown name gives ok False.",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "local-ai: R4-CLP-23-1: Puzzle shelf, engine part 1: save and remove. (1) core.py: add `MAX_BOOKMARKS = 20` and `BOOKMARK_NAME_MAX = 30` next to MAX_IDS, and `\"bookmarks\": []` to the dict _blank_state() returns. (2) actions.py: import both from core; add `_act_bookmark(req)` in the style of _act_start: name = _str(req, 'name').strip(); empty -> _Bad('Give the bookmark a name.'); longer than BOOKMARK_NAME_MAX -> _Bad('Names are at most 30 characters.'); sess = S['session'], None -> _Bad('Open a puzzle first.'); entry = {'name': name, 'set': sess['set'], 'section': sess['section'], 'round': sess['round']}; a bookmark with the same name is replaced in place, a new name is appended, and with MAX_BOOKMARKS present a new name raises _Bad('The shelf is full (20). Remove one first.'); return True. Add `_act_unbookmark(req)`: removes the bookmark with that exact name or raises _Bad('No bookmark with that name.'); return True. In game.py add both to the `from actions import (...)` list and to _MUTATORS as 'bookmark' and 'unbookmark'. NEW file tests/test_bookmarks.py (fixtures p, g; p.call(action, **kwargs)): bookmark name='Nice' -> g.S['bookmarks'] == [{'name': 'Nice', 'set': 'presidents-sample', 'section': 's1', 'round': 0}]; the same name again keeps length 1; empty, spaces-only and 31-character names give ok False; with b0..b19 saved, 'b20' gives ok False and the list stays 20; unbookmark removes one, an unknown name gives ok False."
       ]
     },
     "circuit-playground": {
@@ -74,21 +74,21 @@
       ]
     },
     "continuum": {
-      "commit_count": 118,
-      "last_updated": "2026-10-22",
+      "commit_count": 120,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Audit R4-COPC-1: wheel zoom is a 10 percent step as written (was linear), one touch finger orbits again, pointerup matched by pointer id, middle-press mousedown suppressed; browser tests use browser_helpers and the spec values",
-        "local-ai: R4-COPC-1-6: Settlement camera, part 6 of 6 (browser test for the two-finger tap from part 5; add to tests/test_camera_controls_browser.py, a NEW file from part 2, using its scene_ready skip rule). Test `test_a_two_finger_tap_returns_to_the_last_preset`: click #camera-preset-closeup-button, dispatch a wheel (deltaY -100) so cameraState().distance changes from 5.5. Then on #visual3d-container dispatch two PointerEvent pointerdown with pointerType \"touch\", pointerId 1 and 2, bubbles true, clientX 200 and 260, clientY 200; then on window pointerup for pointerId 2 and then 1. cameraState() equals {yaw: 0.7, pitch: 0.4, distance: 5.5, targetX: 0, targetZ: 0}. Second test: the same wheel, the two pointerdowns, a window pointermove for pointerId 1 with clientX 240 (40 px), then the pointerups: distance stays at the wheel value. Third: one finger only (pointerId 1 down and up) changes nothing."
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "dead-reckoning": {
-      "commit_count": 62,
-      "last_updated": "2026-10-22",
+      "commit_count": 63,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Audit R4-DEPC-5-1: replace weak browser test with the step-2 spec (distance, bearing, ruler untouched, plain click still opens it); reset held R on window blur"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "deep-descent": {
@@ -106,12 +106,12 @@
       ]
     },
     "drift": {
-      "commit_count": 115,
-      "last_updated": "2026-10-22",
+      "commit_count": 129,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Audited drift I-5: make the non-visual mode work"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Z-6: drift weekly challenge adapter (pilot): card, setup, check, tests",
+        "Z-3e4: Drift opts in to the shared ghost: your best region's wellbeing per round, dashed on the trend graph with the shared sentence and an off switch"
       ]
     },
     "evidence-hunt": {
@@ -145,30 +145,30 @@
       ]
     },
     "grid": {
-      "commit_count": 157,
+      "commit_count": 173,
       "last_updated": "2026-12-23",
       "recent_commits": [
-        "Audit fix R4-GRPC-8 steps 1, 3, 4 and C-15 step 5: the plan table and the round scrubber were markup with no code behind them",
-        "Audit fix LA7-GRID-4: draw the capacity table (render_capacity_factors), load data/capacity_factors.json in boot.js, wiring tests for the markup, pc-config member, table rows and the load-failure message",
-        "local-ai: LA7-GRID-3: Markup for the capacity table. (1) index.html: directly below the line <p id=\"real-grid-source\" class=\"comparison-message\" hidden></p> add on ONE line, no comment: <details id=\"capacity-factor-panel\" class=\"info-toggle\"><summary>Nameplate against what plants really deliver</summary><div id=\"capacity-factor-table\" class=\"shadow-table\"></div><p id=\"capacity-factor-source\" class=\"comparison-message\"></p></details> (2) tests/conftest.py: in ELEMENT_IDS, directly after the line \"real-grid-source\", add three lines \"capacity-factor-panel\", \"capacity-factor-table\", \"capacity-factor-source\", (3) pc-config.json: in the composite with id pc-compare-panel, directly after the member \"#real-grid-source\", add \"#capacity-factor-panel\". Test (append; from .pagefiles import page_text, and json, Path): page_text('index.html') contains the three ids; the pc-compare-panel composite lists \"#capacity-factor-panel\". Do not edit pc.html (the human regenerates it). (tests/test_capacity_factors_view.py is the NEW file made by an earlier step of this chain.)"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Z-6 weekly pilot and Z-3e4 merged: precache and manifest, Grid CLAUDE.md trimmed under its limit, tick Z-3e4 and Z-6, FOR-YOU Wk1-Wk4",
+        "Z-6: grid weekly challenge adapter (pilot): card, setup, check, tests"
       ]
     },
     "heist-committee": {
-      "commit_count": 32,
-      "last_updated": "2026-10-22",
+      "commit_count": 33,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "heist-committee: 33 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "22 test files from the 2026-10-12 local-AI review branch"
       ]
     },
     "herd": {
-      "commit_count": 131,
-      "last_updated": "2026-10-22",
+      "commit_count": 141,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-13: Herd Extension Officer (R4-PH-2) spec and 7 local-AI steps, par proved by search; owner questions La70-La71; queue files rebuilt",
-        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Herd: F-5 the score to beat is never negative (saves hold no negative numbers; found by the smoke test)",
+        "Herd: GF-20 farm event tests patch the module copy FarmState really runs in"
       ]
     },
     "housing-board": {
@@ -179,12 +179,12 @@
       ]
     },
     "hull-repair": {
-      "commit_count": 66,
-      "last_updated": "2026-10-22",
+      "commit_count": 67,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "keep-talking": {
@@ -203,21 +203,21 @@
       ]
     },
     "lexis": {
-      "commit_count": 55,
-      "last_updated": "2026-10-22",
+      "commit_count": 57,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "lexis: 32 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "lighthouse": {
-      "commit_count": 49,
-      "last_updated": "2026-10-22",
+      "commit_count": 50,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "lighthouse: 69 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "22 test files from the 2026-10-12 local-AI review branch"
       ]
     },
     "loadout-lab": {
@@ -228,21 +228,21 @@
       ]
     },
     "logic-gates": {
-      "commit_count": 61,
-      "last_updated": "2026-10-22",
+      "commit_count": 62,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Audit R4-LGPC-8-1: reset the timing_on global after each timing test; clearer test name"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "loop": {
-      "commit_count": 94,
-      "last_updated": "2026-10-22",
+      "commit_count": 107,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-1c: Loop readiness pass: CLAUDE.md 94 KB down to 24 KB (history moved verbatim to NOTES.md), For-the-local-AI map, browser helper and example browser test; four tests read files as utf-8",
-        "LA-7: dated live-data snapshots (Loop materials, Chronicle history sets, SOL wonders and transfer data, Canopy regions, carbon and wildlife, Grid capacity factors, learning curve, Moon facts and reference plants, Tide sea-level pathways and specimens, Thaw ice cores) with fetch scripts, tests and local-AI steps",
-        "Loop: split game.py, index.html and style.css into files under about 12k tokens (SP-0a)"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Merge branch 'main' into batch/loop-1",
+        "Loop: keep a 360px phone from scrolling sideways (Credits link, Settings selects)"
       ]
     },
     "material-match": {
@@ -297,21 +297,21 @@
       ]
     },
     "picture-grid": {
-      "commit_count": 16,
-      "last_updated": "2026-10-22",
+      "commit_count": 17,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Picture Grid: registered on the hub (QI-12-R)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "picture-grid: 5 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "22 test files from the 2026-10-12 local-AI review branch"
       ]
     },
     "pocket-bazaar": {
-      "commit_count": 53,
-      "last_updated": "2026-10-22",
+      "commit_count": 54,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "Local AI runner: fail a step whose new or changed test file is empty, asserts nothing or is all skipped (LA-11 hand-off, test_quality.py); size tests count LF bytes",
-        "Pocket Bazaar: split app.js into ordered scripts sharing one namespace object (LA-1e), File map in CLAUDE.md, script-part and file-size tests; no behaviour change",
-        "22 test files from the 2026-10-12 local-AI review branch"
+        "Pocket Bazaar: split app.js into ordered scripts sharing one namespace object (LA-1e), File map in CLAUDE.md, script-part and file-size tests; no behaviour change"
       ]
     },
     "query-the-archive": {
@@ -352,12 +352,12 @@
       ]
     },
     "robot-script": {
-      "commit_count": 47,
-      "last_updated": "2026-10-22",
+      "commit_count": 48,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Local AI runner: fail a step whose new or changed test file is empty, asserts nothing or is all skipped (LA-11 hand-off, test_quality.py); size tests count LF bytes",
-        "Robot Script: split app.js into ordered scripts sharing one namespace object (LA-1e), File map in CLAUDE.md, script-part and file-size tests; no behaviour change"
+        "Local AI runner: fail a step whose new or changed test file is empty, asserts nothing or is all skipped (LA-11 hand-off, test_quality.py); size tests count LF bytes"
       ]
     },
     "rule-finder": {
@@ -384,12 +384,12 @@
       ]
     },
     "signal": {
-      "commit_count": 49,
-      "last_updated": "2026-10-22",
+      "commit_count": 56,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Audit signal: drop trailing blank lines in game.py (flake8 W391 left by the parts split)"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Z-14: Signal changelog entry and CLAUDE.md (file map, replay, bug-repro use)",
+        "Z-14: Signal browser tests for the recorder, Replay panel, pasted codes, Desktop window and 360px layout"
       ]
     },
     "slingshot": {
@@ -402,12 +402,12 @@
       ]
     },
     "sol": {
-      "commit_count": 105,
-      "last_updated": "2026-10-22",
+      "commit_count": 108,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
-        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Z-6: sol weekly challenge adapter (pilot): card, setup, check, tests",
+        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld"
       ]
     },
     "space-museum": {
@@ -418,12 +418,12 @@
       ]
     },
     "station-medic": {
-      "commit_count": 71,
-      "last_updated": "2026-10-22",
+      "commit_count": 72,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "station-medic: 8 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "22 test files from the 2026-10-12 local-AI review branch"
       ]
     },
     "stranded": {
@@ -436,12 +436,12 @@
       ]
     },
     "teach-the-machine": {
-      "commit_count": 14,
-      "last_updated": "2026-10-22",
+      "commit_count": 17,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "teach-the-machine: 3 test files written by the local AI (test-writing tasks T-/EDGE-)",
-        "Local-AI readiness batch D: For-the-local-AI map, helper and example browser test, register.json for Mirror Lab, Picture Grid, Reaction Bench, Constellations, Teach the Machine, Slingshot, Rule Finder (LA-1d, LA-3a); docs and tests only"
+        "Teach the Machine milestone 7: Desktop boot and wrap-up",
+        "Teach the Machine milestone 6: 14 achievements",
+        "Teach the Machine milestone 4: shelves 4-5, hint ladder, goals"
       ]
     },
     "terminal-logs": {
@@ -452,12 +452,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 123,
-      "last_updated": "2026-10-22",
+      "commit_count": 134,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "LA-7: dated live-data snapshots (Loop materials, Chronicle history sets, SOL wonders and transfer data, Canopy regions, carbon and wildlife, Grid capacity factors, learning curve, Moon facts and reference plants, Tide sea-level pathways and specimens, Thaw ice cores) with fetch scripts, tests and local-AI steps",
-        "Local-AI readiness batch b: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Z-6: thaw weekly challenge adapter (pilot): card, setup, check, tests",
+        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
       ]
     },
     "the-quiet-program": {
@@ -475,21 +475,21 @@
       ]
     },
     "tide": {
-      "commit_count": 106,
-      "last_updated": "2026-10-22",
+      "commit_count": 109,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "LA-7: dated live-data snapshots (Loop materials, Chronicle history sets, SOL wonders and transfer data, Canopy regions, carbon and wildlife, Grid capacity factors, learning curve, Moon facts and reference plants, Tide sea-level pathways and specimens, Thaw ice cores) with fetch scripts, tests and local-AI steps",
-        "Local-AI readiness batch b: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Tide: D-13 GD-6 GD-7 GD-13 GD-15 GD-16 living harbour scene, flood ripple/foam/shake, boat traffic, rival harbours, Reef Builder, Lucky Catch",
+        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld"
       ]
     },
     "trade-empire": {
-      "commit_count": 107,
-      "last_updated": "2026-10-22",
+      "commit_count": 109,
+      "last_updated": "2026-12-23",
       "recent_commits": [
-        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Local-AI readiness batch a: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
+        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games",
+        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8"
       ]
     },
     "undersleep": {
@@ -518,5 +518,5 @@
     }
   },
   "generated_at": "2026-12-23",
-  "total_commits": 2528
+  "total_commits": 2654
 }

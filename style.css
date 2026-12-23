@@ -2662,3 +2662,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #e8c77a;
 }
+
+/* Teach the Machine: registered by scripts/register_game.py; colours from games/teach-the-machine/register.json. */
+.title-card-thumb--teach-the-machine {
+  --thumb-glow: #ffb454;
+  background: radial-gradient(circle at 50% 45%, #ffb45433 0 30%, transparent 31%), linear-gradient(160deg, #18222c 0%, #0b0f13 100%);
+}
+.title-card-thumb--teach-the-machine::before {
+  content: "T";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffb454;
+}

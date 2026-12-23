@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 102;
+const SW_VERSION = 103;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1282,6 +1282,30 @@ const PRECACHE_URLS = [
   "games/picture-grid/pc.html",
   "games/picture-grid/pc.css",
   "games/picture-grid/pc.js",
+  "games/teach-the-machine/index.html",
+  "games/teach-the-machine/style.css",
+  "games/teach-the-machine/game.py",
+  "games/teach-the-machine/app.js",
+  "games/teach-the-machine/settings.js",
+  "games/teach-the-machine/changelog.json",
+  "games/teach-the-machine/achievements.json",
+  "games/teach-the-machine/achievements.py",
+  "games/teach-the-machine/goals.py",
+  "games/teach-the-machine/hints.py",
+  "games/teach-the-machine/info.py",
+  "games/teach-the-machine/learner.py",
+  "games/teach-the-machine/lessonkit.py",
+  "games/teach-the-machine/lessons.py",
+  "games/teach-the-machine/lessons_s1.py",
+  "games/teach-the-machine/lessons_s2.py",
+  "games/teach-the-machine/lessons_s3.py",
+  "games/teach-the-machine/lessons_s4.py",
+  "games/teach-the-machine/lessons_s5.py",
+  "games/teach-the-machine/why.py",
+  "games/teach-the-machine/sources.json",
+  "games/teach-the-machine/pc.html",
+  "games/teach-the-machine/pc.css",
+  "games/teach-the-machine/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

@@ -163,6 +163,12 @@
    "pyodide_ms": 1126,
    "total_kb": 5768.1
   },
+  "teach-the-machine": {
+   "first_interactive_ms": 4142,
+   "own_kb": 423.3,
+   "pyodide_ms": 4137,
+   "total_kb": 5863.7
+  },
   "thaw": {
    "first_interactive_ms": 1656,
    "own_kb": 314.7,

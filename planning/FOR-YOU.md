@@ -115,3 +115,15 @@ Recommended: no, keep Review untimed; the reel can use the practice screens only
 ### Cm5. Champ: should the farm layout sandbox's decor (L-11) be earned by achievements (coin-free, matching your answer to La3)?
 
 Recommended: yes.
+
+### Tm1. Teach the Machine: the shelves still unlock when you clear any five of the eight on the previous shelf (as the plan said). Should every lesson be open from the start instead, as with the other games?
+
+Recommended: yes, open from the start; I will change it carefully (save-compatible).
+
+### Tm2. Teach the Machine: should the Fair Treatment About card get real two-sided AI Incident Database summaries? (I could not verify real cases, so it currently uses dated Wikipedia facts.)
+
+Recommended: no, keep the dated Wikipedia facts.
+
+### Tm3. Teach the Machine: are Ridge deck and Deep deck fine as the two invented groups in the fairness lessons?
+
+Recommended: yes.

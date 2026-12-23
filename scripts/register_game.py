@@ -302,6 +302,7 @@ def main(argv):
     ok &= run([PY, "scripts/generate-last-updated.py"], "game-last-updated / game-manifest / game-added")
     ok &= run([PY, "scripts/generate-roadmap-data.py"], "roadmap data")
     ok &= run([PY, "scripts/generate-seo.py"], "sitemap, robots, JSON-LD, meta")
+    ok &= run([PY, "scripts/sync-game-jsonld.py"], "inline JSON-LD in each game page")
     ok &= run([PY, "scripts/generate-share-cards.py"], "share cards")
     ok &= run([PY, "scripts/generate-save-fixtures.py", slug], "save fixtures")
     ok &= run([PY, "scripts/generate-offline-manifest.py"], "offline manifest")
