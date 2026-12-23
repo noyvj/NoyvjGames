@@ -34,6 +34,7 @@ from grid_summary import update_summary_panel
 from grid_skyline import render_skyline
 from grid_ribbon import render_ribbon
 from grid_challenge_ui import render_challenges
+from grid_features_ui import render_town
 from grid_achievement_cards import update_achievements_display
 from grid_sandbox import render_sandbox_balance
 from grid_fleet import render_fleet_overview, render_plan_table
@@ -137,6 +138,7 @@ def render():
     render_skyline()
     render_ribbon()
     render_challenges()
+    render_town()
     render_number_settings()
     render_confirmation_settings()
     document.getElementById("global-comparison-message").innerText = global_comparison_message(
@@ -269,7 +271,9 @@ def render():
 
         build_button = document.getElementById(f"{plant_type}-build-button")
         build_button.innerText = f"Build ({cost:.0f})"
-        build_button.disabled = runstate.state.funds < cost
+        blocked = runstate.state.build_block_reason(plant_type)  # a paused build (protest, storm ...) says why
+        build_button.disabled = runstate.state.funds < cost or bool(blocked)
+        build_button.title = blocked
 
         retire_button = document.getElementById(f"{plant_type}-retire-button")
         retire_button.disabled = count <= 0

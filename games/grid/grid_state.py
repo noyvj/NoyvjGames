@@ -22,9 +22,10 @@ from grid_state_round import GridStateRound
 from grid_state_extras import GridStateExtras
 from grid_state_features import GridStateFeatures
 from grid_challenges import GridStateChallenges
+from grid_town import GridStateTown
 
 
-class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges):
+class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -394,7 +395,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
 
     def build_plant(self, plant_type):
         cost = self.plant_cost(plant_type)
-        if self.funds < cost:
+        if self.funds < cost or self.build_block_reason(plant_type):
             return False
         self.plant_name_list(plant_type)  # name the units already standing before the new one
         previous = {
@@ -490,6 +491,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         # money exploit. plant_cost() already equals the base cost for
         # non-renewables, so this changes nothing for fossil/nuclear.
         self.funds += self._learning_curve_cost(plant_type) * REFUND_FRACTION
+        self.features_after_retire(plant_type)
         return True
 
     def maintenance_cost(self, plant_type):

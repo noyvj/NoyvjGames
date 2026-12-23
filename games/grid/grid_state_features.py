@@ -13,12 +13,26 @@ import copy
 
 FEATURE_FIELDS = []  # (name, default factory, clean function), in registration order
 ROUND_START_HOOKS = []  # functions(state), run at the start of advance_round()
+BUILD_BLOCKERS = []  # functions(state, plant_type) -> reason text, or "" when building is allowed
+AFTER_RETIRE_HOOKS = []  # functions(state, plant_type), run after a successful retire_plant()
 ROUND_END_HOOKS = []  # functions(state, info), run at the end of advance_round(); info says what the round did
 
 
 def round_start_hook(function):
     """Decorator: run function(state) at the start of every advance_round()."""
     ROUND_START_HOOKS.append(function)
+    return function
+
+
+def build_blocker(function):
+    """Decorator: function(state, plant_type) returns why building is paused right now ("" = allowed)."""
+    BUILD_BLOCKERS.append(function)
+    return function
+
+
+def after_retire_hook(function):
+    """Decorator: run function(state, plant_type) after a successful retire."""
+    AFTER_RETIRE_HOOKS.append(function)
     return function
 
 
@@ -81,6 +95,17 @@ class GridStateFeatures:
             if value != default():
                 out[name] = copy.deepcopy(value)
         return out
+
+    def build_block_reason(self, plant_type):
+        for blocker in BUILD_BLOCKERS:
+            reason = blocker(self, plant_type)
+            if reason:
+                return reason
+        return ""
+
+    def features_after_retire(self, plant_type):
+        for hook in AFTER_RETIRE_HOOKS:
+            hook(self, plant_type)
 
     def features_round_start(self):
         for hook in ROUND_START_HOOKS:

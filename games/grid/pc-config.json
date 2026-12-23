@@ -153,6 +153,15 @@
       ],
       "group": "Game",
       "label": "🏅 Challenges"
+    },
+    {
+      "id": "pc-town-panel",
+      "title": "Town support",
+      "members": [
+        "#town-panel"
+      ],
+      "group": "Game",
+      "label": "🏘️ Town support"
     }
   ],
   "readouts": [

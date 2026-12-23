@@ -209,6 +209,7 @@ ELEMENT_IDS += ["scrub-panel", "scrub-slider", "scrub-readout"]
 ELEMENT_IDS += ["boss-toggle-button", "boss-display"]
 ELEMENT_IDS += ["ribbon-note", "pref-ribbon-juice"]
 ELEMENT_IDS += ["challenge-panel", "challenge-summary", "challenge-cycle-button", "challenge-text", "challenge-bests"]
+ELEMENT_IDS += ["town-panel", "town-summary", "town-text", "town-meter", "town-retrain-button", "town-phased-button"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

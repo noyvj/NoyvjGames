@@ -18,6 +18,19 @@ def on_cycle_challenge(event=None):
     render()
 
 
+def on_fund_retraining(event=None):
+    """GC-14: spend funds to raise the town's support (and end a protest)."""
+    runstate.state.fund_retraining()
+    render()
+
+
+def on_toggle_town_phased(event=None):
+    runstate.state.toggle_town_phased()
+    render()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
+    document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
+    document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: Town support. Retiring a coal or gas plant now tests a Town Support meter (a new panel): workers lose jobs, so support dips. Fund retraining to win it back, or switch on Phased closures to halve the hit for a small fee. If support crashes, the town protests for one round and building is paused (retraining ends it at once, and it never repeats by itself). The meter nudges the resilience score by up to 5 points. It only starts once you retire a fossil plant, so older runs are unchanged."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: opt-in challenges. A Challenges panel offers four goals to pick before your first build: Net-Zero Sprint (90% of capacity from solar, wind and hydro, in as few rounds as you can), Coal Forever (grade B or better after 20 rounds with at least two coal plants still standing), Frugal (never more than 300 funds spent on building and maintenance between two rounds, grade C or better) and Nuclear Renaissance (grade B or better with no wind or solar ever built). Each has its own badge and saved best. Missing one costs nothing: the run carries on as a normal run."
     },
     {
