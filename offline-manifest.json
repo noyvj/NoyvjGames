@@ -2497,7 +2497,7 @@
     },
     {
      "path": "games/aftermath/aftermath_actions.py",
-     "bytes": 9884,
+     "bytes": 10996,
      "precached": true
     },
     {
@@ -2506,8 +2506,13 @@
      "precached": true
     },
     {
+     "path": "games/aftermath/aftermath_boss.py",
+     "bytes": 5176,
+     "precached": true
+    },
+    {
      "path": "games/aftermath/aftermath_challenges.py",
-     "bytes": 27978,
+     "bytes": 30278,
      "precached": true
     },
     {
@@ -2521,8 +2526,18 @@
      "precached": true
     },
     {
+     "path": "games/aftermath/aftermath_districts.py",
+     "bytes": 5781,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_districtsui.py",
+     "bytes": 7336,
+     "precached": true
+    },
+    {
      "path": "games/aftermath/aftermath_eventactions.py",
-     "bytes": 5871,
+     "bytes": 6263,
      "precached": true
     },
     {
@@ -2531,18 +2546,38 @@
      "precached": true
     },
     {
+     "path": "games/aftermath/aftermath_gauntlet.py",
+     "bytes": 5953,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_gauntletui.py",
+     "bytes": 3585,
+     "precached": true
+    },
+    {
      "path": "games/aftermath/aftermath_handlers.py",
-     "bytes": 23127,
+     "bytes": 25243,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_model_run.py",
-     "bytes": 35604,
+     "bytes": 44503,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_monuments.py",
-     "bytes": 4112,
+     "bytes": 4191,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_mystery.py",
+     "bytes": 4070,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_mysteryui.py",
+     "bytes": 4612,
      "precached": true
     },
     {
@@ -2552,12 +2587,12 @@
     },
     {
      "path": "games/aftermath/aftermath_pastruns.py",
-     "bytes": 33579,
+     "bytes": 33981,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_persist.py",
-     "bytes": 26761,
+     "bytes": 27761,
      "precached": true
     },
     {
@@ -2567,7 +2602,7 @@
     },
     {
      "path": "games/aftermath/aftermath_renderer.py",
-     "bytes": 20879,
+     "bytes": 21513,
      "precached": true
     },
     {
@@ -2577,7 +2612,7 @@
     },
     {
      "path": "games/aftermath/aftermath_runoptions.py",
-     "bytes": 10625,
+     "bytes": 13117,
      "precached": true
     },
     {
@@ -2587,12 +2622,12 @@
     },
     {
      "path": "games/aftermath/aftermath_runview.py",
-     "bytes": 27880,
+     "bytes": 28752,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_savestate.py",
-     "bytes": 11615,
+     "bytes": 12929,
      "precached": true
     },
     {
@@ -2617,17 +2652,17 @@
     },
     {
      "path": "games/aftermath/aftermath_weekly.py",
-     "bytes": 3914,
+     "bytes": 3938,
      "precached": true
     },
     {
      "path": "games/aftermath/boot.js",
-     "bytes": 5117,
+     "bytes": 5308,
      "precached": true
     },
     {
      "path": "games/aftermath/changelog.json",
-     "bytes": 28468,
+     "bytes": 31791,
      "precached": false
     },
     {
@@ -2647,7 +2682,7 @@
     },
     {
      "path": "games/aftermath/game.py",
-     "bytes": 11874,
+     "bytes": 13085,
      "precached": true
     },
     {
@@ -2717,7 +2752,7 @@
     },
     {
      "path": "games/aftermath/style-4-tools.css",
-     "bytes": 19998,
+     "bytes": 21568,
      "precached": true
     },
     {
@@ -3000,7 +3035,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15089428,
+   "bytes": 15153872,
    "bytes_complete": true
   },
   "herd": {
@@ -14070,7 +14105,7 @@
     },
     {
      "path": "games/slingshot/sources.json",
-     "bytes": 4833,
+     "bytes": 4853,
      "precached": true
     },
     {
@@ -14488,7 +14523,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14496581,
+   "bytes": 14496601,
    "bytes_complete": true
   },
   "trade-empire": {

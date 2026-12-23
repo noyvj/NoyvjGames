@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-24",
+    "entry": "New: settlement districts mode. Tick it in Run options and the settlement becomes a 3x3 grid (Harbor, Market, Hill, Riverside, Old Town, Farmland, Depot, Campus, Clinic). Every resilience and growth unit you buy goes into the district you have selected (click it, or move with the arrow keys), and you can place or lift units later for free. Each kind of event hits three named districts and shares its damage between them: a flood hits the Harbor, Market and Riverside, a heatwave the Market, Old Town and Farmland, and so on. The next event names its districts before you face it. Resilience in a hit district shields it twice as well as the classic 5% a unit; growth in a hit district pays half that event. Nothing is random, nothing is lost, and the classic rules are untouched. A districts run is kept off records, ghosts and run codes, like the boss run, but still earns knowledge."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: two mystery nodes at the foot of the skill tree, shown as a question mark. Each says only which skills it needs until you own them; then it reveals what it does and its exact odds, and you can buy it with knowledge. Lucky Break (needs Early Warning Systems and Community Reserves) halves the damage of one event in ten, and Windfall Harvest (needs Adaptive Growth Practices and Reinforced Infrastructure) doubles growth income on one event in ten. Which events is fixed by the run number, never a roll: the card names this run's events and the next-event line shows a banner before each one. They are extras beside the skills, not skills: your skill count, the all-skills achievement and the Second Founding are unchanged, a reset never takes one away, and run 1 and challenge runs never use them."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: the challenge gauntlet. Open Run options and you will find four hand-built schedules (The Three Floods, Blackout Week, Everyone Is Angry and Long Hot Summer), each with a fixed severity for every event and a par score. They are separate from the numbered runs: your skill tree and memory are switched off, so every gauntlet is the same for everyone, no knowledge is earned and your history is left alone. Finish one to tick it off (a worse try never removes a tick), reach par to mark that too, and when it ends the game shows a line of purchases that reaches the best possible score. Par is exact: the best reachable score is worked out by a full search and par is 90% of it."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: the Compound Disaster boss. In Run options you can tick an extra last event for the run: a Storm, then an Infrastructure Failure straight after it, each 1.25 times as severe as the same event would be. A line above the buttons says what it needs (about how many more resilience units to reach 50% mitigation against each phase), and the emergency actions you own work before each phase as they do for any event. Facing both phases pays 4 extra knowledge; holding both (each prevents at least half of its damage) pays 8. It is never luck: the severity comes from the same fixed run-number pattern as every event. A boss run is kept off the records, ghosts, run codes and monuments, so choosing it never changes a score you are comparing against."
+  },
+  {
     "date": "2026-12-23",
     "entry": "New: the weekly challenge. In weeks when the hub picks Aftermath, a small card in the corner offers a run with the Deluge and Famine curses (finish with 25 resources) or the Fortified Slum twist (finish with 120). Tap Take it on and the option is set for you before the first event; the card tracks the run and says when you have done it. Nothing is timed and you can step back at any time with nothing lost."
   },

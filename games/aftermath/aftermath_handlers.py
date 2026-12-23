@@ -5,8 +5,12 @@ from js import document, localStorage
 
 import aftermath_runstate as runstate
 from aftermath_achievements import _check_new_achievements_for_toast, update_achievements_display
-from aftermath_actions import begin_second_founding, start_custom_run
+from aftermath_actions import begin_second_founding, start_custom_run, start_gauntlet
 from aftermath_bonuses import entry_aid, run_timer_enabled
+from aftermath_districtsui import act_on_selected, move_selection, select_district
+from aftermath_districts import DISTRICTS
+from aftermath_mystery import MYSTERY_NODES
+from aftermath_mysteryui import buy_mystery
 from aftermath_challenges import (
     _builder_message, _custom_named, builder_draft, builder_move, builder_remove, delete_custom_schedule,
     render_ghost, save_custom_schedule, schedule_code,
@@ -432,7 +436,7 @@ def on_scenario_change(event=None):
     schedule immediately; between runs it is read by start_new_run(); once a
     run is underway the choice can no longer change it."""
     value = document.getElementById("scenario-select").value
-    if value in SCENARIOS and runstate.run.event_index == 0 and not runstate.run.is_complete() and not runstate.run.normalised:
+    if value in SCENARIOS and runstate.run.event_index == 0 and not runstate.run.is_complete() and not runstate.run.normalised and not runstate.run.gauntlet:
         runstate.run = RunState(run_number=runstate.run.run_number, extended=runstate.run.extended, scenario=value)
         apply_run_options(runstate.run)  # GE-24: a new RunState forgets the Run options, so read them again
     render()
@@ -461,6 +465,58 @@ def _make_event_action_handler(kind, key):
                 message = "That is not available now (one cover at a time, and you need the resources)."
         render()
         announce(message)
+    return handler
+
+
+def _make_gauntlet_handler(key):
+    """GE-11: one handler per Start button in the gauntlet list (start_gauntlet says why when a run is under way)."""
+    def handler(event=None):
+        start_gauntlet(key)
+    return handler
+
+
+def _make_district_select_handler(key):
+    """GE-8: pressing a district selects it (units you buy next go there)."""
+    def handler(event=None):
+        if select_district(key):
+            render()
+            announce(f"{DISTRICTS[key]['label']} selected.")
+    return handler
+
+
+def _make_district_action_handler(action, kind):
+    """GE-8: place or lift one resilience or growth unit in the selected district (free, nothing is lost)."""
+    def handler(event=None):
+        moved = act_on_selected(action, kind)
+        render()
+        if moved:
+            where = DISTRICTS[runstate.run.district_cursor]["label"]
+            announce(f"{'Placed a' if action == 'place' else 'Lifted a'} {'resilience' if kind == 'res' else 'growth'} unit {'in' if action == 'place' else 'out of'} {where}.")
+    return handler
+
+
+def on_districts_keydown(event=None):
+    """GE-8: arrow keys move the selection around the 3x3 grid and keep focus on the selected district."""
+    key = move_selection(getattr(event, "key", ""))
+    if key is None:
+        return
+    prevent = getattr(event, "preventDefault", None)
+    if prevent is not None:
+        prevent()
+    render()
+    button = _el(f"district-{key}-button")
+    focus = getattr(button, "focus", None)
+    if focus is not None:
+        focus()
+
+
+def _make_mystery_handler(key):
+    """GE-17: one handler per unlock button in the mystery nodes panel."""
+    def handler(event=None):
+        bought = buy_mystery(key)
+        render()
+        if bought:
+            announce(f"{MYSTERY_NODES[key]['label']} revealed and unlocked. {MYSTERY_NODES[key]['blurb']}")
     return handler
 
 

@@ -5,14 +5,22 @@ import math
 
 import aftermath_runstate as runstate
 from aftermath_achievements import _note_achievement_progress, _season_run_finished
+from aftermath_boss import (
+    BOSS_PHASES, BOSS_REUSES_EMERGENCY_ACTIONS, BOSS_SEVERITY_FACTOR, boss_knowledge,
+)
 from aftermath_bonuses import (
     DEFAULT_LOOK, TIMER_MAX_STEP, adaptive_growth_bonus, category_memory_bonus, category_mitigation_bonus,
     category_skill_bonus, early_warning_mitigation_bonus, entry_aid, founding_owned,
     founding_star_resources, look_for_skill_count, mutual_aid_mitigation_bonus, neighbour_aid_due,
     record_societal_memory, run_timer_enabled, starting_resilience_bonus, starting_resources_bonus,
 )
-from aftermath_challenges import _note_challenge_result, _record_shared_daily, file_run_ghost
+from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
 from aftermath_chronicle import _chronicle_payout_notes
+from aftermath_districts import (
+    DEFAULT_DISTRICT, DISTRICT_HITS, DISTRICT_MITIGATION_PER_UNIT, DISTRICT_ORDER, auto_layout, income_units, placed, resilience_part,
+)
+from aftermath_gauntlet import GAUNTLETS, GAUNTLET_TREE_OFF, clean_gauntlet_key
+from aftermath_mystery import MYSTERY_NODES, mystery_hit, mystery_node_active
 from aftermath_monuments import earn_monument
 from aftermath_pastruns import _report_hardest_schedule, expected_damage_range
 from aftermath_persist import (
@@ -34,7 +42,7 @@ from aftermath_variants import (
 
 class RunState:
     def __init__(self, run_number=1, extended=False, scenario=DEFAULT_SCENARIO,
-                 normalised=False, draw=None, custom_events=None, custom_name=None, challenge=None):
+                 normalised=False, draw=None, custom_events=None, custom_name=None, challenge=None, gauntlet=None):
         """Reads current skill-tree bonuses at creation time — a new run
         starts a little more capable than the last, per unlocked skills.
 
@@ -61,6 +69,13 @@ class RunState:
             self.custom_name = custom_name if isinstance(custom_name, str) and custom_name else None
             self.schedule = list(custom_events)
             self.extended = False
+        # GE-11: a gauntlet run plays a hand-built schedule with fixed severities. With GAUNTLET_TREE_OFF (Af4) it is built
+        # normalised, like a friend's challenge: no tree, no memory, no options, no knowledge, so its par is one proved number.
+        self.gauntlet = clean_gauntlet_key(gauntlet)
+        if self.gauntlet:
+            self.schedule = list(GAUNTLETS[self.gauntlet]["events"])
+            self.extended, self.custom_events, self.custom_name = False, None, None
+            normalised = normalised or GAUNTLET_TREE_OFF
         # E-4: a challenge run (a friend's run code) ignores the player's own tree: no starting
         # bonuses, no skill or memory mitigation, severity from the code's draw at the
         # un-widened band. `challenge` keeps the code and the sender's result for comparison.
@@ -113,10 +128,22 @@ class RunState:
         self.omens = False
         # GE-28: opt-in critical insights (saved only when on).
         self.insight = False
+        # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
+        self.boss = False
+        # GE-8: the opt-in districts mode. `layout` is None in a classic run; in districts mode it is
+        # {"res": {district: units}, "grow": {district: units}} and the placed units are all there is (saved only when on).
+        self.layout = None
+        self.district_cursor = DEFAULT_DISTRICT  # where bought units go; a view choice, never saved
+        self._alloc_districts = []  # the district each undoable purchase went to
+
+    @property
+    def off_records(self):
+        """A boss run (GE-4) or a districts run (GE-8) plays by different numbers, so it is kept off records, ghosts and codes."""
+        return bool(self.boss or self.layout is not None)
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
-        return self.event_index == 0 and not self.allocation_history and not self.is_complete()
+        return self.event_index == 0 and not self.allocation_history and not self.is_complete() and not self.gauntlet
 
     def set_twist(self, key):
         """GE-24: begins the run with a quirk, taking back the previous one's changes first, so choosing again never
@@ -130,7 +157,48 @@ class RunState:
         self.growth_capacity += new.get("growth", 0) - old.get("growth", 0)
         self.starting_resources = self.resources
         self.twist = key
+        if self.layout is not None:  # GE-8: the starting units follow the twist
+            self.layout = auto_layout(self.resilience_capacity, self.growth_capacity)
         return True
+
+    # ---- GE-8: settlement districts -------------------------------------------------------------
+    def set_districts(self, flag):
+        """Switches the districts mode on (laying the starting units out in a fixed order) or off. Same rules as set_omens."""
+        if self.normalised or self.gauntlet or not self.can_change_options():
+            return False
+        self.layout = auto_layout(self.resilience_capacity, self.growth_capacity) if flag else None
+        self.district_cursor = DEFAULT_DISTRICT
+        return True
+
+    def district_pool(self, kind):
+        """Units of a kind ('res' or 'grow') owned but not placed (they do nothing until placed)."""
+        capacity = self.resilience_capacity if kind == "res" else self.growth_capacity
+        return capacity - placed(self.layout, kind)
+
+    def place_unit(self, kind, key):
+        """Moves one unplaced unit into a district. Free, and Lift undoes it."""
+        if self.layout is None or key not in DISTRICT_ORDER or kind not in ("res", "grow") or self.is_complete():
+            return False
+        if self.district_pool(kind) < 1:
+            return False
+        self.layout[kind][key] += 1
+        return True
+
+    def lift_unit(self, kind, key):
+        """Takes one unit out of a district into the unplaced pool. Free: nothing is lost, it can be placed again."""
+        if self.layout is None or key not in DISTRICT_ORDER or kind not in ("res", "grow") or self.is_complete():
+            return False
+        if self.layout[kind][key] < 1:
+            return False
+        self.layout[kind][key] -= 1
+        return True
+
+    def _trim_layout(self, prefer):
+        """After capacity shrank (an undo): drop placed units that no longer exist, from `prefer` first, then the fullest."""
+        for kind, capacity in (("res", self.resilience_capacity), ("grow", self.growth_capacity)):
+            while placed(self.layout, kind) > capacity:
+                key = prefer if self.layout[kind].get(prefer, 0) > 0 else max(DISTRICT_ORDER, key=lambda k: self.layout[kind][k])
+                self.layout[kind][key] -= 1
 
     # ---- GE-6: emergency actions ----------------------------------------------------------------
     def emergency_bonus(self):
@@ -142,6 +210,8 @@ class RunState:
         action = EMERGENCY_ACTIONS[key]
         if self.is_complete() or self.normalised:
             return "closed", "Emergency actions are not available here."
+        if self.boss_phase_at(self.event_index) and not BOSS_REUSES_EMERGENCY_ACTIONS:  # GE-4 / Af3
+            return "closed", "Emergency actions are closed for the Compound Disaster."
         if self.emergency_armed == key:
             return "armed", ""
         if key in self.emergency_used:
@@ -219,6 +289,34 @@ class RunState:
             self.emergency_armed = None
         return extras
 
+    # ---- GE-4: the Compound Disaster boss --------------------------------------------------------
+    def set_boss(self, flag, force=False):
+        """Adds (or removes) the two boss phases at the end of the schedule. Same rules as set_omens, and a built schedule
+        has no boss. `force` is for load_state, which rebuilds a saved run that is already under way."""
+        if self.normalised or self.custom_events or not (force or self.can_change_options()):
+            return False
+        flag = bool(flag)
+        if flag and not self.boss:
+            self.schedule = list(self.schedule) + list(BOSS_PHASES)  # a copy: the scenario's own list is never changed
+        elif self.boss and not flag:
+            self.schedule = list(self.schedule[:-len(BOSS_PHASES)])
+        self.boss = flag
+        return True
+
+    def boss_phase_at(self, index):
+        """0 for an ordinary event, 1 or 2 for the first or second phase of the boss."""
+        start = len(self.schedule) - len(BOSS_PHASES)
+        return index - start + 1 if self.boss and index >= start else 0
+
+    # ---- GE-17: mystery nodes (an overlay on the skill tree, kept in meta["mystery"], never in SKILLS) -----------------
+    def mystery_active(self, node_id):
+        """True when the player owns the node and still owns the skills it needs (a challenge run has neither)."""
+        return not self.normalised and mystery_node_active(runstate.meta.get("mystery", ()), runstate.skill_tree.unlocked, node_id)
+
+    def mystery_hits(self, index):
+        """The ids of the owned mystery nodes that touch event `index` of this run, in catalogue order."""
+        return [node for node in MYSTERY_NODES if self.mystery_active(node) and mystery_hit(node, self.run_number, index)]
+
     def set_curses(self, keys):
         """GE-7: takes up to three curses for the run (unknown keys are dropped). Same rules as set_omens."""
         if not self.can_change_options() or self.normalised:
@@ -261,6 +359,10 @@ class RunState:
         factor = OMENS[omen]["factor"] if omen else 1.0
         if "deluge" in self.curses and self.schedule[index] == "flood":  # GE-7
             factor *= CURSE_FLOOD_FACTOR
+        if self.boss_phase_at(index):  # GE-4
+            factor *= BOSS_SEVERITY_FACTOR
+        if "lucky_break" in self.mystery_hits(index):  # GE-17: a fixed one event in ten has its damage halved
+            factor *= MYSTERY_NODES["lucky_break"]["damage_factor"]
         return factor
 
     def growth_locked(self):
@@ -270,9 +372,11 @@ class RunState:
     def growth_lost(self):
         return TWISTS[self.twist]["growth_lost"]
 
-    def growth_income(self):
-        """The resources growth pays at each event (GE-24: some twists make the first units pay nothing)."""
-        return int(max(0, self.growth_capacity - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
+    def growth_income(self, event_type=None):
+        """The resources growth pays at each event (GE-24: some twists make the first units pay nothing). GE-8: in districts
+        mode only placed units pay, and those in a district `event_type` hits pay half."""
+        units = self.growth_capacity if self.layout is None else income_units(self.layout, event_type)
+        return int(max(0, units - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
 
     def growth_scale(self):
         """GE-7: 0.5 under the Famine curse, else 1."""
@@ -300,6 +404,8 @@ class RunState:
         """The severity multiplier for event `index` of this run: the player's own pattern
         (widened by their tree and career), or, in a challenge run, the code's fixed draw at the
         plain band so both players face the same numbers."""
+        if self.gauntlet:  # GE-11: written into the table, the same for everyone, never a hash
+            return GAUNTLETS[self.gauntlet]["severities"][index] * self.severity_modifier(index)
         if self.normalised:
             return event_severity(self.draw, index, 0, 0)
         return event_severity(self.run_number, index, skill_tree_strength()) * self.severity_modifier(index)
@@ -317,6 +423,8 @@ class RunState:
             return False
         self.resources -= RESILIENCE_COST
         self.resilience_capacity += 1
+        if self.layout is not None:
+            self.layout["res"][self.district_cursor] += 1  # GE-8: new units go to the selected district
         if record:
             self._record_allocation("resilience", 1)
         _note_achievement_progress(ever_invested_resilience=True)
@@ -329,6 +437,8 @@ class RunState:
             return False
         self.resources -= GROWTH_COST
         self.growth_capacity += 1
+        if self.layout is not None:
+            self.layout["grow"][self.district_cursor] += 1
         if record:
             self._record_allocation("growth", 1)
         _note_achievement_progress(ever_invested_growth=True)
@@ -338,6 +448,7 @@ class RunState:
     def _record_allocation(self, kind, units):
         self._timer_touch()  # GE-23
         self.allocation_history.append((kind, units))
+        self._alloc_districts.append(self.district_cursor)  # GE-8
 
     def _timer_touch(self):
         """GE-23: called at every action. Starts the timer at the run's first action (when the switch is on),
@@ -371,6 +482,7 @@ class RunState:
         if not self.allocation_history or self.is_complete():
             return False
         kind, units = self.allocation_history.pop()
+        district = self._alloc_districts.pop() if self._alloc_districts else self.district_cursor  # GE-8
         if kind == "resilience":
             self.resilience_capacity -= units
             self.resources += RESILIENCE_COST * units
@@ -382,6 +494,8 @@ class RunState:
         else:
             self.growth_capacity -= units
             self.resources += GROWTH_COST * units
+        if self.layout is not None:
+            self._trim_layout(district)  # GE-8
         return True
 
     # E-15: x1 / x5 / Max steps.
@@ -395,6 +509,8 @@ class RunState:
     def resilience_units_to_cap(self):
         """How many more resilience units fit before general mitigation
         reaches MAX_MITIGATION (more would be wasted)."""
+        if self.layout is not None:  # GE-8: the cap is per district, so it is the selected district's room to its own cap
+            return max(0, int(math.ceil(MAX_MITIGATION / DISTRICT_MITIGATION_PER_UNIT - 1e-9)) - self.layout["res"][self.district_cursor])
         gap = MAX_MITIGATION - self._raw_mitigation()
         if gap <= 1e-9:
             return 0
@@ -451,8 +567,15 @@ class RunState:
             self._record_allocation("preset", (bought_r, bought_g))
         return bought_r, bought_g
 
-    def mitigation_fraction(self):
-        from_resilience = self.resilience_capacity * RESILIENCE_MITIGATION_PER_UNIT
+    def _resilience_part(self, event_type=None):
+        """What the resilience owned gives: 5% a unit in a classic run; in districts mode the average over the districts the
+        event hits (all nine when no event is named)."""
+        if self.layout is not None:
+            return resilience_part(self.layout, event_type)
+        return self.resilience_capacity * RESILIENCE_MITIGATION_PER_UNIT
+
+    def mitigation_fraction(self, event_type=None):
+        from_resilience = self._resilience_part(event_type)
         return min(
             MAX_MITIGATION,
             from_resilience + early_warning_mitigation_bonus(self._unlocked()) + mutual_aid_mitigation_bonus(self._unlocked()),
@@ -462,7 +585,7 @@ class RunState:
         """Total damage reduction for one event: the general mitigation
         plus any category-specific specialization bonus, still capped at
         MAX_MITIGATION so nothing ever reaches full immunity."""
-        return min(MAX_MITIGATION, self.mitigation_fraction() + self.category_bonus(event_type) + self.emergency_bonus())
+        return min(MAX_MITIGATION, self.mitigation_fraction(event_type) + self.category_bonus(event_type) + self.emergency_bonus())
 
     def damage_breakdown(self, event_type, severity):
         """E-18: base damage, the severity change, each mitigation source (in
@@ -473,7 +596,7 @@ class RunState:
         base = EVENT_BASE_DAMAGE[event_type]
         unmitigated = base * severity
         sources = [
-            ("Resilience investment", self.resilience_capacity * RESILIENCE_MITIGATION_PER_UNIT),
+            ("Resilience investment", self._resilience_part(event_type)),
             ("Early Warning Systems", early_warning_mitigation_bonus(self._unlocked())),
             ("Mutual Aid Network", mutual_aid_mitigation_bonus(self._unlocked())),
             ("Category skill", category_skill_bonus(event_type, self._unlocked())),
@@ -507,28 +630,35 @@ class RunState:
             return False
 
         self._timer_touch()  # GE-23
-        self.resources += self.growth_income()  # GE-24: a twist can make the first units pay nothing
+        hits = self.mystery_hits(self.event_index)  # GE-17
+        event_type = self.schedule[self.event_index]
+        income = self.growth_income(event_type)  # GE-24: a twist can make the first units pay nothing; GE-8: hit districts pay half
+        self.resources += income * 2 if "windfall" in hits else income
         aid = neighbour_aid_due(self)  # R-31: planned, shown beforehand, a fixed function of the run number
         self.resources += aid
 
-        event_type = self.schedule[self.event_index]
         severity = self.severity_at(self.event_index)
         damage = EVENT_BASE_DAMAGE[event_type] * severity * (1 - self.mitigation_for(event_type))
         self.last_breakdown = self.damage_breakdown(event_type, severity)  # E-18
         self.resources = max(0.0, self.resources - damage)
         self.damage_taken += damage
         extras = self._settle_cover_and_emergency(damage)  # GE-6 / GE-12
+        phase = self.boss_phase_at(self.event_index)
+        if phase:
+            extras["boss"] = phase  # GE-4: the saved log says which entries were the boss
         omen = self.omen_at(self.event_index)  # GE-27
         insight = self.insight_at(self.event_index)  # GE-28
         self.event_log.append({
             "type": event_type, "damage": damage, "severity": severity,
-            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **extras,
+            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}),
+            **({"hit": list(DISTRICT_HITS[event_type])} if self.layout is not None else {}), **extras,
         })
         if insight and entry_is_flawless(self.event_log[-1]):
             self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double
         self.event_index += 1
         self.resources_log.append(self.resources)  # Z-3d
         self.allocation_history = []  # GE-18: nothing to undo after Resolve
+        self._alloc_districts = []
         if entry_is_flawless(self.event_log[-1]):
             _note_achievement_progress(ever_flawless_defense=True)  # GE-15
 
@@ -536,7 +666,9 @@ class RunState:
         if severity_label(severity) == "severe" and self.resources > 0:
             _note_achievement_progress(ever_survived_severe_event=True)
 
-        if self.is_complete() and self.normalised:
+        if self.is_complete() and self.gauntlet:
+            _note_gauntlet_result(self)  # GE-11: a gauntlet earns nothing for the tree; it ticks the gauntlet list
+        elif self.is_complete() and self.normalised:
             _note_challenge_result(self)  # E-4: a friend's challenge earns nothing for the tree
             _record_shared_daily(self)  # Z-5c: Today's run on today's seed counts once in the shared daily record
         elif self.is_complete():
@@ -584,6 +716,8 @@ class RunState:
                         **({"omens": True} if self.omens else {}),
                         **({"insight": True} if self.insight else {}),
                         **({"curses": list(self.curses)} if self.curses else {}),
+                        **({"boss": True} if self.boss else {}),
+                        **({"districts": True} if self.layout is not None else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -596,7 +730,7 @@ class RunState:
                 earn_monument(self)  # GE-30: a top-three score leaves a monument
                 record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
                 _season_run_finished(self.resources)
-                if not self.custom_events:  # E-13: a hand-built schedule never competes on the board
+                if not self.custom_events and not self.off_records:  # E-13 / GE-4 / GE-8: a hand-built or boss schedule never competes on the board
                     _report_hardest_schedule(self)  # E23
 
                 # Playstyle achievements -- only recorded the first time a
@@ -645,7 +779,8 @@ class RunState:
             base = max(1, round(base * factor))
         flawless = flawless_count(self.event_log)
         insights = self.insight_count()  # GE-28
-        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE
+        _faced, boss_held, boss_bonus = boss_knowledge(self.event_log)  # GE-4
+        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE + boss_bonus
         before_curses = base + bonus
         multiplier = curse_multiplier(self.curses)  # GE-7: never below 1, so a curse can only add
         total = max(before_curses, int(before_curses * multiplier + 0.5))
@@ -658,7 +793,9 @@ class RunState:
             "base": base,
             "floor_applied": raw < 1,
             "flawless": flawless,
-            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE,
+            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE - boss_bonus,
+            "boss_bonus": boss_bonus,
+            "boss_held": boss_held,
             "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
             "total": total,
             "schedule_factor": factor,

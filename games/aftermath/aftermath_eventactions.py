@@ -3,6 +3,7 @@
 from js import document
 
 import aftermath_runstate as runstate
+from aftermath_boss import boss_hint
 from aftermath_persist import _el
 from aftermath_rules import SKILLS
 from aftermath_variants import (
@@ -33,6 +34,10 @@ def build_event_actions():
     if box is None:
         return
     box.innerHTML = ""
+    note = _make("p", "boss-note", "comparison-message boss-note")  # GE-4: what the Compound Disaster needs, while the run has one
+    note.setAttribute("role", "status")
+    note.hidden = True
+    box.appendChild(note)
     box.appendChild(_make("p", "event-actions-heading", "meter-label", "Before the next event (all optional, all refundable until you face it)"))
     for button_id, (kind, key) in EVENT_ACTION_BUTTON_IDS.items():
         button = _make("button", button_id, "secondary event-action-button")
@@ -135,3 +140,7 @@ def render_event_actions():
     status = _el("event-actions-status")
     if status is not None:
         status.innerText = event_actions_status(run)
+    note = _el("boss-note")
+    if note is not None:
+        note.innerText = boss_hint(run)
+        note.hidden = not note.innerText

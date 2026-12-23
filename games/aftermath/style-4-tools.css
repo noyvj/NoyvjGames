@@ -270,3 +270,21 @@ html[data-high-contrast="true"][data-theme="light"] .founding-skill { background
   .event-action-button { min-height: 44px; }
 }
 
+/* GE-11: the challenge gauntlet list inside Run options; GE-4: the boss hint line above the event actions. */
+.gauntlet-row { border-top: 1px solid rgba(140, 160, 255, 0.2); padding: 0.4rem 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.gauntlet-name { font-weight: 700; margin: 0; }
+.gauntlet-row button { align-self: flex-start; min-height: 44px; }
+.boss-note { border-left: 3px solid currentColor; padding-left: 0.6rem; }
+/* GE-17: the mystery nodes at the foot of the skill tree. */
+.mystery-panel { margin: 0.6rem 0; }
+.mystery-card { border-top: 1px solid rgba(140, 160, 255, 0.2); padding: 0.4rem 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.mystery-title { font-weight: 700; margin: 0; }
+.mystery-card button { align-self: flex-start; min-height: 44px; white-space: normal; }
+/* GE-8: the settlement districts grid (3x3, 44px targets; a district that the next event hits is also dashed, and says so in words). */
+.districts-panel { margin: 0.5rem 0; }
+.districts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.district-button { min-height: 44px; padding: 0.3rem 0.2rem; font-size: 0.8rem; white-space: pre-line; overflow-wrap: anywhere; text-align: center; }
+.district-button--hit { border-style: dashed; border-width: 2px; }
+.district-button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; font-weight: 700; }
+.districts-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.districts-actions button { min-height: 44px; flex: 1 1 10rem; white-space: normal; }

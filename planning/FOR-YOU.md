@@ -143,3 +143,15 @@ Recommended: yes.
 ### Sl1. Slingshot: the "Double Assist" achievement means finishing two missions that each need a gravity assist (no single mission passes two planets). Should a mission needing two planet passes be built later?
 
 Recommended: no, keep it as two assist missions.
+
+### Bo1. Aftermath: the Compound Disaster boss can be switched on for normal and Extended Runs. Should it be limited to Extended Runs only?
+
+Recommended: no, keep it on both.
+
+### Af5. Aftermath: in every gauntlet the best line is "grow first, then buy nothing", because a growth unit pays 8 every event and a resilience unit saves only 2 to 3. Should gauntlets get twists (such as growth locked) so resilience matters?
+
+Recommended: yes, add one twist to two of the four gauntlets and re-prove their pars.
+
+### Af6. Aftermath: the mystery nodes sit beside the skill tree and do not appear on the skill map, so skill counts and achievements are unchanged. Is that right?
+
+Recommended: yes, keep them off the map.

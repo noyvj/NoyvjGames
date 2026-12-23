@@ -12,6 +12,8 @@ from aftermath_achievements import (
 from aftermath_actions import challenge_run_from_code
 from aftermath_bonuses import TIMER_MAX_SECONDS, run_timer_enabled
 from aftermath_challenges import _load_resources_log, daily_seed_of_code, ghost_run_eligible
+from aftermath_districts import clean_layout, layout_to_lists
+from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
 from aftermath_persist import _now, skill_tree_strength
 from aftermath_renderer import render
@@ -76,12 +78,18 @@ def get_state():
         **({"challenge_daily": True} if runstate.run.normalised and runstate.run.challenge and runstate.run.challenge.get("daily_seed") else {}),
         **({"custom_events": list(runstate.run.custom_events), "custom_name": runstate.run.custom_name or ""}
            if runstate.run.custom_events and not runstate.run.normalised else {}),
+        # GE-11: a challenge gauntlet run keeps its key (the events and severities are rebuilt from the table on load).
+        **({"gauntlet": runstate.run.gauntlet} if runstate.run.gauntlet else {}),
         # GE-24: the starting twist, only when the run has one.
         **({"twist": runstate.run.twist} if runstate.run.twist != DEFAULT_TWIST else {}),
         # GE-27: lucky breaks and dark omens, only when switched on.
         **({"omens": True} if runstate.run.omens else {}),
         # GE-28: critical insights, only when switched on.
         **({"insight": True} if runstate.run.insight else {}),
+        # GE-4: the Compound Disaster boss (two more events at the end of the schedule), only when switched on.
+        **({"boss": True} if runstate.run.boss else {}),
+        # GE-8: the districts mode and where every unit is placed, only when switched on.
+        **({"districts": layout_to_lists(runstate.run.layout)} if runstate.run.layout is not None else {}),
         # GE-7: the curses taken, only when there are any.
         **({"curses": list(runstate.run.curses)} if runstate.run.curses else {}),
         # GE-6 / GE-12: emergency actions spent, the one armed for the next event and the cover held for it (resources
@@ -131,6 +139,8 @@ def load_state(data):
             restored.run_number = data["run_number"]
             if data.get("challenge_daily") is True:  # Z-5c: only a classic-mode code can be a Today's run
                 restored.challenge["daily_seed"] = daily_seed_of_code(data["challenge_code"])
+    if restored is None and clean_gauntlet_key(data.get("gauntlet")):  # GE-11: absent from older saves; an unknown name is no gauntlet
+        restored = RunState(run_number=data["run_number"], gauntlet=data["gauntlet"])
     if restored is None:
         custom = data.get("custom_events")
         restored = RunState(
@@ -140,6 +150,8 @@ def load_state(data):
             custom_name=data.get("custom_name") if isinstance(data.get("custom_name"), str) else None,
         )
     runstate.run = restored
+    if data.get("boss") is True:  # GE-4: absent from older saves; a challenge or built schedule has no boss
+        runstate.run.set_boss(True, force=True)
     runstate.run.event_index = data["event_index"]
     runstate.run.resources = data["resources"]
     runstate.run.resilience_capacity = data["resilience_capacity"]
@@ -147,6 +159,8 @@ def load_state(data):
     runstate.run.damage_taken = data["damage_taken"]
     runstate.run.event_log = copy.deepcopy(data["event_log"])
     runstate.run.resources_log = _load_resources_log(data.get("resources_log"), runstate.run.event_index)  # Z-3d: absent in older saves
+    if not runstate.run.normalised:  # GE-8: absent from older saves; a layout that does not fit the saved units is dropped
+        runstate.run.layout = clean_layout(data.get("districts"), runstate.run.resilience_capacity, runstate.run.growth_capacity)
     saved_seconds = data.get("timer_seconds")  # GE-23: absent from older saves; a bad value is ignored
     if (
         isinstance(saved_seconds, (int, float)) and not isinstance(saved_seconds, bool)
