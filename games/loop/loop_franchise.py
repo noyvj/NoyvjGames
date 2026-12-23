@@ -53,8 +53,8 @@ def franchise_status_text():
     bar = chain.franchise_bar()
     if bar is None:
         return held + "That is the top level."
-    if chain.assist_used or chain.tuning:
-        return held + "A chain that used Assist or custom rules cannot be franchised; start a plain chain."
+    if chain.assist_used or chain.is_custom():
+        return held + "A chain that used Assist, custom rules or a landfill start cannot be franchised; start a plain chain."
     if chain.first_loop_closed_cycle is None:
         return held + f"To franchise: close the loop, then reach a score of {bar:.0f} (on the 50-unit scale)."
     return held + f"Score {chain.standard_score():.0f} of {bar:.0f} needed (on the 50-unit scale)."

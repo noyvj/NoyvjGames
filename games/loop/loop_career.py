@@ -40,8 +40,8 @@ CAREER_BEST_FIELDS = ("fastest_close", "lowest_extraction", "best_score", "best_
 
 def patents_for(chain):
     """GH-4: what a chain earns when it is finished. A closed loop: 2 (3 when a standard chain closed early); five or more
-    cycles reaching half circular: 1; an assisted chain 1 at most; a custom chain none."""
-    if chain.tuning:
+    cycles reaching half circular: 1; an assisted chain 1 at most; a custom or landfill chain none."""
+    if chain.is_custom():
         return 0
     closed = chain.first_loop_closed_cycle
     if closed is not None:
@@ -61,7 +61,7 @@ def award_patents(chain):
 
 def founder_stats():
     """H-12: (cycles run, chains closed, goods mastered) across the whole career, including the chain in play."""
-    live = runstate.chain.tuning is None and runstate.chain.puzzle is None  # H-2 / GH-6: a custom (tuned) chain never counts toward the career
+    live = not runstate.chain.is_custom() and runstate.chain.puzzle is None  # H-2 / GH-6 / GH-26: these never count toward the career
     cycles = career_counts["cycles"] + (len(runstate.chain.circular_fraction_log) if live else 0)
     closed = career_counts["chains_closed"] + (1 if live and runstate.chain.first_loop_closed_cycle is not None else 0)
     mastered = len(career_closed_categories & set(ALL_GOODS))
@@ -177,8 +177,8 @@ def split_best_key(key):
 def _update_career():
     """Idempotent: folds the current chain into the career records. Called after every
     action, so it must only ever add or improve."""
-    if runstate.chain.tuning or runstate.chain.puzzle:
-        return  # H-2 / GH-6: custom and puzzle chains are left out of every record, plate and speed flag
+    if runstate.chain.is_custom() or runstate.chain.puzzle:
+        return  # H-2 / GH-6 / GH-26: custom, landfill and puzzle chains are left out of every record, plate and speed flag
     category = runstate.chain.picked_category
     if runstate.chain.last_cycle_mix is not None:  # the last cycle ran fully closed
         career_closed_categories.add(category)

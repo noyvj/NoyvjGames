@@ -97,6 +97,8 @@ def _build_state():
         state["first_close_trade_free"] = runstate.chain.first_close_trade_free
     if runstate.chain.rewind_used:
         state["rewind_used"] = True
+    if runstate.chain.landfill:  # GH-26
+        state["landfill"] = {"rigs": runstate.chain.landfill_rigs, "dug": runstate.chain.landfill_dug}
     if runstate.chain.ledger:
         state["ledger"] = ledger_to_save()
     if past_chains:
@@ -188,6 +190,7 @@ LOAD_CHECKS = (
     ("lab_variants", "Loop Lab variants", None),
     ("lab_bay", "Remanufacturing Bay", 0),
     ("autopilot", "Autopilot", None),
+    ("landfill", "Landfill mining", None),
 )
 load_report = []  # [(name, "reset" | "repaired")] from the most recent load
 

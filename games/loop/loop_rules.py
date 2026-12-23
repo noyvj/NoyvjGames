@@ -128,6 +128,18 @@ DAILY_STRIKE_LAST = 8
 DAILY_KEEP = 30  # how many dates of personal bests this browser keeps
 
 
+# GH-26 Landfill Mining: a start option (before the first cycle). The chain begins beside a waste heap of LANDFILL_HEAP
+# units. Each dig rig feeds up to LANDFILL_RIG_UNITS units a cycle from the heap into the loop, only as much as the cycle
+# still needs, until the heap is gone. Every mined unit carries a toxicity bill of up to LANDFILL_TOXIC_COST funds, which
+# falls to nothing as Repair and Reuse together supply LANDFILL_SAFE_SHARE of the production target.
+LANDFILL_HEAP = 600.0
+LANDFILL_RIG_COST = 20
+LANDFILL_RIG_UNITS = 8.0
+LANDFILL_RIG_MAX = 7
+LANDFILL_TOXIC_COST = 1.5
+LANDFILL_SAFE_SHARE = 0.4
+
+
 # GH-9 Autopilot: seconds per cycle and the funds price of each tier, the most cycles one catch-up runs, and the cycle
 # number it stops at (the cycle log is saved, so it must not grow without end).
 AUTOPILOT_TIERS = {1: {"seconds": 60, "cost": 0}, 2: {"seconds": 30, "cost": 500}, 3: {"seconds": 15, "cost": 1500}}

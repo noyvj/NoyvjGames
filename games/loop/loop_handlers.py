@@ -343,6 +343,15 @@ def on_puzzle_start(level_id):
         _seed_achievement_toast_baseline()
 
 
+def on_toggle_landfill(event=None):
+    """GH-26: the landfill start, before the first cycle."""
+    _run_action(lambda: runstate.chain.set_landfill(not runstate.chain.landfill))
+
+
+def on_buy_rig(event=None):
+    _run_action(runstate.chain.buy_rig)
+
+
 def on_daily_start(date_text):
     """GH-7: "Today's run" pressed (loop-daily.js passes the UTC date)."""
     if enter_daily(str(date_text)):

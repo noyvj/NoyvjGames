@@ -11,6 +11,7 @@ from loop_renderer import render
 from loop_rules import (
     ALL_GOODS, ASSIST_MODES, AUTOPILOT_TIERS, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
     DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS,
+    LANDFILL_HEAP, LANDFILL_RIG_MAX,
     PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, REDESIGN_MAX_LEVEL, clean_tuning,
 )
@@ -151,6 +152,14 @@ def load_state(data):
     runstate.chain.lab_variants = [m for m in LAB_VARIANTS if isinstance(variants, list) and m in variants]
     bay = data.get("lab_bay")
     runstate.chain.lab_bay = bay if type(bay) is int and 0 <= bay <= LAB_BAY["max"] else 0
+    # GH-26: both landfill values, or an ordinary chain.
+    heap = data.get("landfill")
+    heap = heap if isinstance(heap, dict) else {}
+    rigs, dug = heap.get("rigs"), heap.get("dug")
+    valid = type(rigs) is int and 0 <= rigs <= LANDFILL_RIG_MAX and _finite_number(dug, 0.0, LANDFILL_HEAP)
+    runstate.chain.landfill = valid
+    runstate.chain.landfill_rigs = rigs if valid else 0
+    runstate.chain.landfill_dug = float(dug) if valid else 0.0
     # GH-9: all three autopilot values, or none of them.
     auto = data.get("autopilot")
     auto = auto if isinstance(auto, dict) else {}

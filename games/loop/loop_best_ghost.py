@@ -73,7 +73,7 @@ runstate.best_ghost_baseline = runstate.best_ghost       # what this session rac
 
 def best_ghost_eligible():
     chain = runstate.chain
-    return not chain.assist_used and chain.auto_tier == 0 and chain.tuning is None and not chain.lab_used() and chain.puzzle is None
+    return not chain.assist_used and chain.auto_tier == 0 and not chain.is_custom() and not chain.lab_used() and chain.puzzle is None
 
 
 def best_ghost_enabled():
@@ -125,7 +125,7 @@ def best_ghost_sentence():
 def best_ghost_note_text():
     """The sentence under the graph: the shared comparison, or what the ghost is and how to get one."""
     if not best_ghost_eligible():
-        return "Ghost: not used on an assisted or custom-rules chain, because those never count toward a best."
+        return "Ghost: not used on an assisted or custom-rules chain, or a landfill start, because those never count toward a best."
     baseline = runstate.best_ghost_baseline
     if baseline is None:
         return (f"Ghost: run {BEST_GHOST_MIN_CYCLES} or more cycles and your best chain is kept here to race next time, "

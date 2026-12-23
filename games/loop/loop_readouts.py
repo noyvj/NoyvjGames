@@ -421,4 +421,6 @@ def mode_status_text():
             )
     if runstate.chain.tuning:
         parts.append("Custom chain (Sandbox Tuner): left out of records and the achievements that measure difficulty.")
+    if runstate.chain.landfill:
+        parts.append("Landfill mining chain: left out of records and the achievements that measure difficulty.")
     return " ".join(parts)

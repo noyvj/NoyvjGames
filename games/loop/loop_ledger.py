@@ -161,6 +161,8 @@ def past_chain_record():
         record["size"] = runstate.chain.size  # H-25: labelled by chain size
     if runstate.chain.tuning:
         record["custom"] = True  # H-2: tagged custom
+    if runstate.chain.landfill:
+        record["landfill"] = True  # GH-26
     if runstate.chain.franchise:
         record["franchise"] = runstate.chain.franchise  # GH-10: the level it started at
     if runstate.chain.tier != DEFAULT_GOODS_TIER:
@@ -173,7 +175,7 @@ def archive_chain():
     record = past_chain_record()
     if record is None:
         return False
-    if not record.get("custom"):  # H-2: a custom chain is filed in Past Chains but never counts toward the career
+    if not (record.get("custom") or record.get("landfill")):  # H-2 / GH-26: filed, never counted toward the career
         career_counts["cycles"] += record["cycles"]  # H-12: the finished chain joins the career totals
         if record["closed"] is not None:
             career_counts["chains_closed"] += 1
@@ -215,6 +217,8 @@ def past_chains_from_save(raw):
             record["assisted"] = True
         if item.get("custom") is True:
             record["custom"] = True
+        if item.get("landfill") is True:
+            record["landfill"] = True
         level = item.get("franchise")
         if isinstance(level, int) and not isinstance(level, bool) and 1 <= level <= FRANCHISE_MAX_LEVEL:
             record["franchise"] = level
@@ -232,6 +236,8 @@ def past_chain_line(index, record):
     size = f" ({CHAIN_SIZES[record['size']]['label'].lower()} chain)" if record.get("size") else ""
     if record.get("custom"):
         size += " (custom rules)"
+    if record.get("landfill"):
+        size += " (landfill start)"
     if record.get("tier"):
         size += f" ({GOODS_TIERS[record['tier']]['label'].lower()} tier)"
     if record.get("franchise"):

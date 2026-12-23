@@ -184,7 +184,7 @@ def _achievement_ids_earned():
     value that rides the existing save/sync mechanism via get_state()'s
     "achievements_earned" field (ACHIEVEMENTS-SYSTEM-DESIGN.md). Always
     recomputed, never itself a save input."""
-    custom = runstate.chain.tuning is not None  # H-2: a custom chain earns only the career-wide ones, kept apart from its rules
+    custom = runstate.chain.is_custom()  # H-2 / GH-26: a custom or landfill chain earns only the career-wide ones
     return [
         entry["id"] for entry in ACHIEVEMENTS
         if (not custom or entry["id"] in CAREER_WIDE_ACHIEVEMENTS) and ACHIEVEMENT_CHECKS[entry["id"]]()

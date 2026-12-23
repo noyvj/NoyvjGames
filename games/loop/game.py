@@ -37,7 +37,7 @@ from loop_puzzles import build_puzzle_bar
 from loop_autopilot import build_autopilot
 from loop_ghost_codes import restore_ghost
 from loop_handlers import (
-    on_daily_start, _make_lab_variant_handler, on_lab_bay, on_lab_funds, on_puzzle_leave, on_puzzle_retry, _make_widen_handler,
+    on_buy_rig, on_daily_start, on_toggle_landfill, _make_lab_variant_handler, on_lab_bay, on_lab_funds, on_puzzle_leave, on_puzzle_retry, _make_widen_handler,
     autopilot_tick, on_autopilot_toggle, on_autopilot_upgrade,
     _make_buy_multiple_handler, _make_circularity_handler, _make_size_handler, _make_focus_handler,
     _make_goods_category_handler, _make_mode_handler, _make_tier_handler, on_franchise, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
@@ -52,6 +52,7 @@ from loop_info_panel import on_toggle_info_page
 from loop_ledger import on_copy_ledger
 from loop_renderer import render
 from loop_franchise import build_franchise
+from loop_landfill import build_landfill
 from loop_runoptions import build_run_options, wire_tuner
 from loop_slotactions import _make_slot_handler, _make_slot_rename_handler
 from loop_slots import SLOT_COUNT, build_slots
@@ -88,7 +89,7 @@ _PART_NAMES = (
     "loop_narrator",
     "loop_cards",
     "loop_franchise",
-    "loop_franchise",
+    "loop_landfill",
     "loop_daily",
     "loop_puzzles",
     "loop_autopilot",
@@ -159,6 +160,7 @@ def setup():
     build_autopilot(on_autopilot_toggle, on_autopilot_upgrade)  # GH-9
     build_lab(on_lab_funds, _make_lab_variant_handler, on_lab_bay)  # GH-4
     build_puzzle_bar(on_puzzle_retry, on_puzzle_leave, _make_widen_handler)  # GH-6 / GH-8
+    build_landfill(on_toggle_landfill, on_buy_rig)  # GH-26
     build_slots()  # H-5: the three chain-slot buttons and the rename boxes
     for slot in range(SLOT_COUNT):
         document.getElementById(f"slot-{slot}-button").addEventListener("click", create_proxy(_make_slot_handler(slot)))
