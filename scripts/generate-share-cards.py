@@ -7,9 +7,8 @@ What it writes (all committed; re-run when a game is added, renamed or re-themed
   share/hub.png            1200x630 card for the hub and its public pages
   share/<slug>.png         1200x630 card per hub-linked game
   share/meta/hub.html      the head snippet used by the hub (also injected into index.html)
-  share/meta/<slug>.html   a ready-to-paste head snippet per game (title, description, canonical,
-                           Open Graph, Twitter). Game pages are NOT edited here: the main session wires
-                           these in later.
+  share/meta/<slug>.html   the head snippet per game (title, description, canonical, Open Graph, Twitter)
+  games/<slug>/index.html  the same block, inserted or refreshed after </title> (run generate-pc-pages.py after)
   <public page>.html       an idempotent block between
                            `<!-- share-meta:start -->` and `<!-- share-meta:end -->` is added to (or
                            refreshed in) the hub and the public hub pages listed in sitedata.PUBLIC_PAGES.
@@ -475,6 +474,20 @@ def game_card(game):
     return canvas.convert("RGB")
 
 
+HUB_GAP, HUB_TOP, HUB_BOTTOM = 14, 330, 562      # the tile area of the hub card, clear of the footer
+
+
+def hub_grid(count):
+    """(columns, tile size) for the largest tiles that fit every game inside the hub card."""
+    best = (1, 0)
+    for cols in range(1, max(count, 1) + 1):
+        rows = -(-count // cols)
+        size = min(100, (W - 144 - (cols - 1) * HUB_GAP) // cols, (HUB_BOTTOM - HUB_TOP - (rows - 1) * HUB_GAP) // rows)
+        if size > best[1]:
+            best = (cols, size)
+    return best
+
+
 def hub_card(games):
     canvas = diagonal_gradient(W, H, ["#0b0d17", "#1a2140", "#0b0d17"])
     art = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
@@ -484,12 +497,12 @@ def hub_card(games):
     draw.text((72, 78), "NoyvjGames", font=fit_text(draw, "NoyvjGames", 1000, 124), fill=rgb("#ffffff"))
     draw.text((72, 226), "Small AI-assisted game demos, built one milestone at a time.", font=font(34, bold=False), fill=rgb("#ffffff", 230))
     draw.text((72, 276), f"{len(games)} games in your browser. Nothing to install.", font=font(28, bold=False), fill=rgb("#8fb0e8"))
-    cols = 7
-    size, gap = 100, 16
+    cols, size = hub_grid(len(games))
+    gap = HUB_GAP
     left = (W - (cols * size + (cols - 1) * gap)) // 2
     for i, game in enumerate(games):
         col, row = i % cols, i // cols
-        paste_shadowed(canvas, favicon_tile(game["slug"], size), (left + col * (size + gap), 330 + row * (size + gap)), blur=8, alpha=120)
+        paste_shadowed(canvas, favicon_tile(game["slug"], size), (left + col * (size + gap), HUB_TOP + row * (size + gap)), blur=8, alpha=120)
     draw_footer(draw, 586)
     return canvas.convert("RGB")
 
@@ -531,6 +544,14 @@ def inject(text, block):
     return re.sub(r"(</title>\n)", lambda m: m.group(1) + block, text, count=1)
 
 
+def inject_game(text, block):
+    """inject() for a game page: a description line outside the block is dropped, so there is exactly one."""
+    text = re.sub(re.escape(START.split(" (")[0]) + r".*?" + re.escape(END) + r"\n?", "", text, count=1, flags=re.S)
+    head, sep, rest = text.partition("</head>")
+    head = re.sub(r'^[ \t]*<meta name="description"[^>]*>[ \t]*\n', "", head, flags=re.M)
+    return inject(head + sep + rest, block)
+
+
 def build_outputs(games):
     """{relative path: text} for every snippet and page block (the PNGs are written separately)."""
     out = {}
@@ -545,9 +566,14 @@ def build_outputs(games):
             + meta_block(title, game["blurb"], sitedata.game_url(game["slug"]), sitedata.share_image_url(game["slug"]),
                          f"{game['name']} on NoyvjGames")
         )
+    # Each hub-linked game page gets the same block as its snippet (its own older description line, if any, goes).
+    for game in games:
+        path = sitedata.ROOT / "games" / game["slug"] / "index.html"
+        if not path.exists():
+            continue
+        block = out[f"share/meta/{game['slug']}.html"].split("\n", 1)[1]
+        out[f"games/{game['slug']}/index.html"] = inject_game(path.read_text(encoding="utf-8"), block)
     for filename, title, description, _in_sitemap in sitedata.PUBLIC_PAGES:
-        if filename in ("terms.html",):
-            continue  # terms.html is not part of this batch's file ownership
         path = sitedata.ROOT / filename
         if not path.exists():
             continue

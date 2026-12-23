@@ -21,7 +21,7 @@ import sitedata  # noqa: E402
 
 OWNER_WORDS = ["admin", "ideas", "warframe", "leaderboards", "owner-gate", "owner-links"]
 META_PAGES = ["index.html", "achievements.html", "whats-new.html", "roadmap.html", "sources.html",
-              "credits.html", "help.html", "events.html"]
+              "credits.html", "help.html", "events.html", "terms.html"]
 GAMES = sitedata.load_games()
 
 
@@ -56,7 +56,7 @@ def test_sitemap_lists_existing_files_only():
         assert local_path(url).is_file(), f"{url} has no file"
     for game in GAMES:
         assert sitedata.game_url(game["slug"]) in locs
-    for page in META_PAGES + ["terms.html"]:
+    for page in META_PAGES:
         assert sitedata.page_url(page) in locs
     for url in locs:
         assert not any(word in url for word in OWNER_WORDS), f"owner page in sitemap: {url}"
@@ -141,6 +141,31 @@ def test_public_pages_carry_open_graph_and_twitter_meta(page):
     if "shared/lite-mode.css" in head:
         assert head.rstrip().endswith('lite-mode.css">')
     assert head.index("share-meta:start") < head.index("shared/theme.js")
+
+
+@pytest.mark.parametrize("name", ["index.html", "pc.html"])
+@pytest.mark.parametrize("slug", [g["slug"] for g in GAMES])
+def test_game_pages_carry_their_social_card(slug, name):
+    page = ROOT / "games" / slug / name
+    if not page.exists():
+        pytest.skip("no such page")
+    head = page.read_text(encoding="utf-8").split("</head>")[0]
+    assert head.count('name="description"') == 1 and head.count('property="og:title"') == 1
+    assert f'content="{sitedata.BASE_URL}share/{slug}.png"' in head
+    assert f'<link rel="canonical" href="{sitedata.game_url(slug)}">' in head
+    assert 'name="twitter:card"' in head
+
+
+def test_the_hub_card_fits_every_game_tile():
+    pytest.importorskip("PIL")
+    spec = importlib.util.spec_from_file_location("cards", ROOT / "scripts" / "generate-share-cards.py")
+    cards = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cards)
+    for count in (1, 14, 34, 60, 90):
+        cols, size = cards.hub_grid(count)
+        rows = -(-count // cols)
+        assert size > 0 and cols * size + (cols - 1) * cards.HUB_GAP <= 1200 - 144
+        assert cards.HUB_TOP + rows * size + (rows - 1) * cards.HUB_GAP <= cards.HUB_BOTTOM
 
 
 def test_card_generator_draws_in_code_and_fetches_nothing():
