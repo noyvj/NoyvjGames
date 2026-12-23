@@ -108,7 +108,8 @@
       "id": "leaderboards",
       "topic": "playing",
       "q": "Are there leaderboards?",
-      "a": "A few games (currently SOL, Aftermath, Herd and Signal) offer an opt-in community board. Nothing is submitted unless you turn it on in that game."
+      "a": "A few games (currently SOL, Aftermath, Herd and Signal) offer an opt-in community board. Nothing is submitted unless you turn it on in that game. The Leaderboards page lists every board, and with an account it has a Friends tab.",
+      "links": [{ "label": "Leaderboards", "href": "leaderboards.html" }]
     },
     {
       "id": "friends",

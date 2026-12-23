@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="hub-prefs.js"></script>
 <script src="shared/theme.js"></script>
+<script src="shared/lite-mode.js"></script>
 <script src="shared/site-settings.js"></script>
 <style>
   /* Page-only styles (kept here so the shared stylesheet is untouched). Colours are borrowed
@@ -34,6 +35,8 @@
   .lb-play { display: inline-block; margin-top: 0.4rem; font-size: 0.9rem; }
   .lb-tab[hidden], .lb-card[hidden], .lb-controls[hidden], .lb-windows[hidden] { display: none !important; }
 </style>
+<link rel="stylesheet" href="shared/a11y.css">
+<link rel="stylesheet" href="shared/lite-mode.css">
 </head>
 <body>
   <a class="skip-link" href="#lb-main">Skip to content</a>
@@ -44,6 +47,8 @@
       <a href="achievements.html">Achievements</a>
       <a href="whats-new.html">What's New</a>
       <a href="roadmap.html">Roadmap</a>
+      <a href="profile.html">Your profile</a>
+      <a href="friends.html">Friends</a>
       <button type="button" class="hub-nav-button theme-toggle">Theme</button>
     </nav>
     <h1>Leaderboards</h1>
@@ -57,6 +62,10 @@
       <label>Game <select id="lb-game"></select></label>
       <label>Board <select id="lb-board"></select></label>
     </div>
+    <div id="lb-scope" class="lb-windows" role="group" aria-label="Who to show" hidden>
+      <button type="button" data-scope="all" aria-pressed="true">&#10003; Everyone</button>
+      <button type="button" data-scope="friends" aria-pressed="false">Friends</button>
+    </div>
     <div id="lb-windows" class="lb-windows" role="group" aria-label="Leaderboard period" hidden></div>
 
     <section id="lb-card" class="lb-card" aria-live="polite" hidden>
@@ -65,6 +74,7 @@
       <p id="lb-message"></p>
       <ol id="lb-rows" class="lb-rows"></ol>
       <p id="lb-mine"></p>
+      <p id="lb-friends-note" hidden><a href="friends.html">Manage your friends list</a></p>
       <a id="lb-play" class="lb-play" href="#"></a>
     </section>
 
@@ -76,7 +86,7 @@
       <ul id="lb-my-scores"></ul>
     </section>
 
-    <p class="lb-note">Scores are reported by each player's browser, so these are friendly boards, not anti-cheat ones. A board stays blank until at least three players have joined it, and days and weeks use UTC. A friends-only tab will come once the friends list exists.</p>
+    <p class="lb-note">Scores are reported by each player's browser, so these are friendly boards, not anti-cheat ones. A board stays blank until at least three players have joined it, and days and weeks use UTC. The Friends tab shows you and the friends who switched sharing on, by name.</p>
   </main>
 
   <script src="shared/hub-auth.js"></script>
@@ -96,6 +106,8 @@
       const boardSel = $("lb-board");
       let registry = [];
       let windowName = null;
+      let scope = "all";
+      let renders = 0;
 
       function authHeaders() {
         try { return typeof hubAuthHeaders === "function" ? hubAuthHeaders() : {}; } catch (e) { return {}; }
@@ -147,11 +159,25 @@
         box.hidden = false;
       }
 
+      function fillScope() {
+        $("lb-scope").hidden = !signedIn();
+        $("lb-scope").querySelectorAll("button").forEach((button) => {
+          const on = button.dataset.scope === scope;
+          button.setAttribute("aria-pressed", String(on));
+          button.textContent = `${on ? "✓ " : ""}${button.dataset.scope === "friends" ? "Friends" : "Everyone"}`;
+        });
+      }
+
       async function render() {
         const board = currentBoard();
         if (!board) return;
         fillWindows();
-        const data = await fetchJson(`/leaderboard/${board.game_id}/${board.board}?window=${windowName}`, { headers: authHeaders() });
+        fillScope();
+        const turn = ++renders;
+        const friendsTab = scope === "friends" && signedIn();
+        const data = await fetchJson(`/leaderboard/${board.game_id}/${board.board}?window=${windowName}${friendsTab ? "&scope=friends" : ""}`, { headers: authHeaders() });
+        if (turn !== renders) return;   // the player has switched game, period or tab since
+        $("lb-friends-note").hidden = !friendsTab;
         const card = $("lb-card");
         card.hidden = false;
         $("lb-title").textContent = `${gameName(board.game_id)}: ${board.label}`;
@@ -165,10 +191,18 @@
           $("lb-message").textContent = "This leaderboard is unavailable right now.";
           return;
         }
+        // An older server ignores scope=friends and sends the public board: never show that as "friends".
+        if (friendsTab && data.scope !== "friends") {
+          $("lb-period").textContent = "";
+          $("lb-message").textContent = "The friends tab is not available right now.";
+          return;
+        }
         $("lb-period").textContent = data.window === "alltime" ? "All time" : `Period ${data.period} (UTC)`;
         $("lb-message").textContent = data.suppressed
           ? `This board shows names once at least ${data.min_visible} players have joined it.`
-          : (data.entries.length ? "" : "No one has joined this board yet.");
+          : friendsTab && !data.entries.some((row) => !row.you)
+            ? "None of your friends have a score here. They show up once they join this board and switch on sharing."
+            : (data.entries.length ? "" : "No one has joined this board yet.");
         data.entries.forEach((row) => {
           const li = document.createElement("li");
           if (row.you) li.className = "lb-you";
@@ -213,6 +247,9 @@
         render();
       });
 
+      $("lb-scope").querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => { scope = button.dataset.scope; render(); });
+      });
       gameSel.addEventListener("change", () => { fillBoards(); windowName = null; render(); });
       boardSel.addEventListener("change", () => { windowName = null; render(); });
 

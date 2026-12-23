@@ -25,7 +25,7 @@ HUB_DESCRIPTION = (
 )
 
 # Public hub pages: (file, title, description, in_sitemap). Owner-only and thin backend-driven pages
-# (admin, ideas, warframe_build_tracker, leaderboards, settings, 404) are deliberately absent.
+# (admin, ideas, warframe_build_tracker, leaderboards, friends, profile, settings, 404) are deliberately absent.
 PUBLIC_PAGES = [
     ("index.html", "NoyvjGames", None, True),
     ("achievements.html", "Achievements - NoyvjGames",
@@ -53,8 +53,7 @@ PUBLIC_PAGES = [
 ]
 
 # Pages that must never be listed or linked from public pages.
-OWNER_ONLY = ["admin.html", "ideas.html", "warframe_build_tracker", "leaderboards.html", "ideas-data.json",
-              "ideas-answers.local.json"]
+OWNER_ONLY = ["admin.html", "ideas.html", "warframe_build_tracker", "ideas-data.json", "ideas-answers.local.json"]
 
 
 def read_json(name, default=None):

@@ -54,6 +54,7 @@ const PRECACHE_URLS = [
   "./whats-new-data.js",
   "./profile.js",
   "./profile.html",
+  "./leaderboards.html",
   "./friends.html",
   "./friends.js",
   "./hub-today.js",

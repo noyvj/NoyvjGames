@@ -27,7 +27,7 @@ EXCLUDE_GAMES = set()
 # Hub pages that load shared/theme.js and are public (owner pages and the 404 shell are left out).
 HUB_PAGES = ["index.html", "settings.html", "help.html", "credits.html", "achievements.html",
              "map.html", "my-stats.html", "steward.html", "whats-new.html", "roadmap.html", "sources.html", "terms.html",
-             "friends.html"]
+             "friends.html", "leaderboards.html"]
 
 THEME_TAG = re.compile(r'^([ \t]*)<script src="((?:\.\./\.\./)?shared/)theme\.js"[^>]*></script>[ \t]*\n', re.M)
 

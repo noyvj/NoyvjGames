@@ -155,7 +155,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_scores.py**
 - GET /leaderboard -> `boards`, `min_visible`, `top_n`; public
-- GET /leaderboard/{game_id}/{board}?window&period -> `game_id`, `board`, `label`, `order`, `unit`, `windows`, `window`, `period`, `min_visible`, `suppressed`, `total`, `entries`, `mine`, `shows_username`; session?
+- GET /leaderboard/{game_id}/{board}?window&period&scope -> `game_id`, `board`, `label`, `order`, `unit`, `windows`, `window`, `period`, `min_visible`, `suppressed`, `scope`, `total`, `entries`, `mine`, `shows_username`; session? (`scope=friends` needs a session: the caller and sharing friends, by username)
 - POST /scores: `ScoreSubmit` (`game`, `board`, `score`, `detail?`, `opt_in?`, `windows?`) -> `accepted`, `improved`, `results` (or `accepted`, `reason`); session
 - DELETE /scores/{game_id}/{board} -> `removed`; GET /users/me/scores -> `scores`, `show_username`; DELETE /users/me/scores -> `removed`; session
 - GET/PUT /users/me/leaderboard-privacy (`LeaderboardPrivacyIn`: `show_username`) -> `show_username`; session

@@ -174,3 +174,26 @@ def test_export_and_delete_cover_the_friends_data():
     assert after.query(FriendActivity).filter(FriendActivity.last_game == "loop").count() == 0
     after.close()
     assert listing(a)["friends"] == []
+
+
+def test_the_friends_tab_of_a_board_holds_only_you_and_friends_who_share():
+    a, b = befriend("fr_board_a", "fr_board_b")
+    quiet = signup("fr_board_quiet")
+    switches(quiet, accept_requests=True)
+    add(a, "fr_board_quiet")
+    client.post("/users/me/friends/fr_board_a/accept", headers=quiet)
+    stranger = signup("fr_board_stranger")
+    switches(b, share_activity=True)
+    board = "/leaderboard/canopy/community_investment"
+    for headers, score in ((a, 5), (b, 9), (quiet, 50), (stranger, 70)):
+        res = client.post("/scores", json={"game": "canopy", "board": "community_investment", "score": score, "opt_in": True}, headers=headers)
+        assert res.status_code == 200, res.text
+
+    public = client.get(board, headers=a).json()
+    assert public["scope"] == "all" and public["total"] >= 4
+    mine = client.get(board, params={"scope": "friends"}, headers=a).json()
+    assert mine["scope"] == "friends" and mine["suppressed"] is False and mine["total"] == 2
+    assert [(row["name"], row["score"], row["you"]) for row in mine["entries"]] == [("fr_board_b", 9, False), ("fr_board_a", 5, True)]
+    assert (mine["mine"]["rank"], mine["mine"]["name"]) == (2, "fr_board_a")
+    assert client.get(board, params={"scope": "friends"}).status_code == 401
+    assert client.get(board, params={"scope": "mine"}, headers=a).status_code == 422
