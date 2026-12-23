@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "entry": "A run that uses an optional system (Seasons, Council votes, Emergency Response, Grant Applications) or hires an advisor is now tagged like a Planner-assist run: it does not move your personal best or any tier best, so those stay a clean record of the base game. Achievements still count, switching the system off again does not remove the tag, and the Optional systems panel and the tier panel say so."
+  },
+  {
     "date": "2026-10-11",
     "entry": "New: Region Report. A 📄 Region Report window sums up the region so far: name, difficulty, the key rounds (first purchase, turning point, Thriving, second wave, strain peak), each sub-score from first round to now, a spending and return table and the council programs and coda choice you picked. Copy it as plain text or print it as a clean black-on-white card."
   },

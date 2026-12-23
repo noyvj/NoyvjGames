@@ -217,6 +217,16 @@ def tier_best_table_html():
     return f"<table class=\"ledger-table tier-table\"><thead>{head}</thead><tbody>{''.join(rows)}</tbody></table>"
 
 
+def tier_best_note():
+    """The line under the tier-best table."""
+    if runstate.opt_in_run:
+        return ("This run uses an optional system (seasons, votes, emergency response, grants or advisors), "
+                "so it does not update any bests.")
+    if runstate.assisted_run:
+        return "This run is assisted, so it does not update any bests."
+    return "Bests are kept in this browser. Assisted runs and custom mixes do not update them."
+
+
 def render_tier_panel():
     tier_id = current_tier_id()
     label = f"Difficulty tier: {tier_name(tier_id)}" + (" (assisted run)" if runstate.assisted_run else "")
@@ -233,8 +243,4 @@ def render_tier_panel():
             button.classList.remove("active")
     document.getElementById("tier-note").innerText = runstate.tier_note_text
     document.getElementById("tier-best-table").innerHTML = tier_best_table_html()
-    document.getElementById("tier-best-note").innerText = (
-        "Bests are kept in this browser. Assisted runs and custom mixes do not update them."
-        if runstate.assisted_run is False
-        else "This run is assisted, so it does not update any bests."
-    )
+    document.getElementById("tier-best-note").innerText = tier_best_note()

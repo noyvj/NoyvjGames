@@ -66,6 +66,7 @@ tier_note_text = ""
 
 assist_mode = "off"
 assisted_run = False
+opt_in_run = False  # FY-D3: this run switched on an optional system (seasons, votes, emergency, grants) or hired an advisor
 
 confirm_threshold = 0
 
@@ -124,6 +125,7 @@ LIVE_NAMES = (
     "tier_note_text",
     "assist_mode",
     "assisted_run",
+    "opt_in_run",
     "confirm_threshold",
     "save_baseline_round",
     "nudge_snooze_round",

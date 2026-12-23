@@ -2,6 +2,7 @@
 
 from js import document
 
+from drift_assist import tag_opt_in_run
 from drift_model_region import region
 from drift_rules import ADVISOR_BY_ID, ADVISOR_MAX, ADVISOR_SALARY, ADVISORS, _small_int
 
@@ -51,6 +52,7 @@ def advisor_action(arg):
     if advisor is None:
         return ""
     if verb == "hire" and region.hire_advisor(advisor_id):
+        tag_opt_in_run()  # FY-D3
         return f"Hired the {advisor['name']} for {advisor['hire']:.0f} funds. {advisor['passive_text'].capitalize()} while hired."
     if verb == "fire" and region.fire_advisor(advisor_id):
         return f"Let the {advisor['name']} go and got {advisor['refund']:.0f} funds back. You can hire again any time."

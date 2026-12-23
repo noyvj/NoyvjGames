@@ -10,6 +10,7 @@ from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
     render_decision_card, votes_state_fields, votes_status_text,
 )
+from drift_assist import tag_loaded_systems, tag_opt_in_run
 from drift_dual import dual_action, render_dual
 from drift_grants import grants_state_fields, grants_status_text, load_grants
 from drift_seasons import render_seasons, seasons_status_text
@@ -17,11 +18,15 @@ from drift_seasons import render_seasons, seasons_status_text
 
 def _toggle_seasons():
     region.seasons_enabled = not region.seasons_enabled
+    if region.seasons_enabled:
+        tag_opt_in_run()
     return "Seasons are on: the rounds now cycle through the four seasons." if region.seasons_enabled else "Seasons are off."
 
 
 def _toggle_grants():
     region.grants_enabled = not region.grants_enabled
+    if region.grants_enabled:
+        tag_opt_in_run()
     return (
         "Grant Applications are on: a funding grant is offered from round 4." if region.grants_enabled
         else "Grant Applications are off."
@@ -30,6 +35,8 @@ def _toggle_grants():
 
 def _toggle_votes():
     region.votes_enabled = not region.votes_enabled
+    if region.votes_enabled:
+        tag_opt_in_run()
     return (
         "Council votes are on: a vote appears when your funds cover only one of Housing or Integration Services."
         if region.votes_enabled else "Council votes are off."
@@ -38,6 +45,8 @@ def _toggle_votes():
 
 def _toggle_emergency():
     region.emergency_enabled = not region.emergency_enabled
+    if region.emergency_enabled:
+        tag_opt_in_run()
     return (
         "Emergency Response is on: surge rounds offer three responses." if region.emergency_enabled
         else "Emergency Response is off."
@@ -62,6 +71,10 @@ def render_extras():
             f'data-act="toggle:{key}" aria-pressed="{"true" if on else "false"}">{label}: {"ON" if on else "OFF"}</button>'
             f'<p class="comparison-message">{status()}</p></div>'
         )
+    rows.append(
+        '<p class="comparison-message">Switching any of these on, or hiring an advisor, tags the run like Planner assist: '
+        "it will not update personal bests or tier bests, and the tag stays if you switch it off. Achievements still count.</p>"
+    )
     document.getElementById("extras-body").innerHTML = "".join(rows)
     render_seasons()
     render_decision_card()
@@ -119,3 +132,4 @@ def load_systems(data):
     load_votes(raw.get("votes"))
     load_emergency(raw.get("emergency"))
     load_advisors(raw.get("advisors"))
+    tag_loaded_systems()
