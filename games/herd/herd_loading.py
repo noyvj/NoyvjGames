@@ -17,6 +17,7 @@ from herd_savegame import (
     _load_policy_fields, _load_progress_fields, _offer_recovery, check_save, get_state, render_save_recovery,
 )
 from herd_renderer import render
+from herd_modes_state import modes_load
 
 
 def load_state(data):
@@ -123,6 +124,7 @@ def _apply_state(data):
     runstate.farm.supply_chain_investment = min(SUPPLY_CHAIN_MAX_UNITS, _safe_int(data.get("supply_chain_investment"), 0))
     _load_progress_fields(data)
     runstate.replay_index = None  # F-3
+    modes_load(data)  # GF-30, GF-27, GF-11, GF-8, GF-7, F-5
     runstate.farm.variation_enabled = data.get("variation_enabled") is True
     runstate.farm.regional_cap_enabled = data.get("regional_cap_enabled") is True
     runstate.farm.policy_offer_pending = data.get("policy_offer_pending") is True

@@ -20,6 +20,7 @@ from herd_barns import DEFAULT_BARN, _load_barns
 from herd_loadouts import _load_audits, _load_loadouts
 from herd_collection import BREEDS, COMBOS, _valid_ids
 from herd_family import FAMILY_BRANCHES
+from herd_modes_state import modes_save_fields
 
 
 # SAVE-BUTTON-INTEGRATION.md contract for the shared shared/save-widget.js:
@@ -149,6 +150,7 @@ def get_state():
         state["legacy_points"] = runstate.legacy_points
     if runstate.legacy_perks:
         state["legacy_perks"] = dict(runstate.legacy_perks)
+    state.update(modes_save_fields())  # GF-30, GF-27, GF-11, GF-8, GF-7, F-5: only when not default
     return state
 
 

@@ -37,6 +37,7 @@ from herd_savegame import on_recovery_dismiss
 from herd_settings_code import on_settings_export
 from herd_summary import on_toggle_report_card
 from herd_renderer import render
+from herd_handlers_modes import on_modes_click, on_snapshot_load, on_snapshot_make
 from herd_handlers_play import (
     _make_bulk_handler, _make_decoupling_handler, _make_perk_handler, _make_policy_handler,
     _make_poultry_handler, _make_satellite_handler, on_advance_round, on_event_choice, on_grow_herd, on_grow_poultry,
@@ -59,6 +60,7 @@ _PART_NAMES = (
     "herd_rules",
     "herd_runstate",
     "herd_util",
+    "herd_modifiers",
     "herd_model",
     "herd_purchases",
     "herd_blind",
@@ -73,6 +75,10 @@ _PART_NAMES = (
     "herd_rules_ui",
     "herd_ledger",
     "herd_succession",
+    "herd_crate",
+    "herd_ladder",
+    "herd_snapshot",
+    "herd_modes_state",
     "herd_extras",
     "herd_collection",
     "herd_round",
@@ -85,10 +91,12 @@ _PART_NAMES = (
     "herd_savegame",
     "herd_settings_code",
     "herd_summary",
+    "herd_modes",
     "herd_renderer",
     "herd_loading",
     "herd_handlers_play",
     "herd_handlers_panels",
+    "herd_handlers_modes",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -221,6 +229,9 @@ def setup():
         "change", create_proxy(on_lever_history_filter)
     )
     document.getElementById("round-replay-slider").addEventListener("input", create_proxy(on_replay_slide))
+    document.getElementById("modes-panel").addEventListener("click", create_proxy(on_modes_click))
+    document.getElementById("snapshot-make-button").addEventListener("click", create_proxy(on_snapshot_make))
+    document.getElementById("snapshot-load-button").addEventListener("click", create_proxy(on_snapshot_load))
     for mode, element_id in BULK_BUTTON_IDS.items():
         document.getElementById(element_id).addEventListener("click", create_proxy(_make_bulk_handler(mode)))
     document.getElementById("herd-size-slider").addEventListener("input", create_proxy(on_herd_slider_input))

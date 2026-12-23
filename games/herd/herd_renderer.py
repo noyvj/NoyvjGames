@@ -37,6 +37,7 @@ from herd_pins import render_pins
 from herd_mixer import render_mixer
 from herd_family import render_family_story
 from herd_profile import render_profile
+from herd_modes import render_modes
 from herd_summary import report_card_html
 
 
@@ -177,4 +178,5 @@ def render():
     render_blind_run()
     render_loadouts()
     render_audit()
+    render_modes()
     render_sandbox()

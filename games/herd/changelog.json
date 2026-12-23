@@ -1,6 +1,30 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: farm snapshots. Make a challenge code of your farm mid-run, with your best score attached as the score to beat, and send it to a friend. Loading a code (it asks first, because it replaces the farm you are playing) shows the score to beat and how far ahead or behind you are. The score to beat also travels inside a normal save-widget code of that farm."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: optional commodity prices. Switch on Trade commodities and meat, dairy and eggs each follow a fixed price cycle that multiplies that part of your income, with the next three rounds shown in a ticker. Bad seasons raise prices a little and a plant-demand surge lowers meat and dairy and lifts eggs. A contract locks today's price for this round and the next two, with no fee: it is a choice, not a risk you must take."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: optional disasters. Switch on Disasters and a heatwave, disease outbreak, feed-price spike or flood hits at the end of round 8 and every 6th round after, in that order, shown 2 rounds ahead with the one thing that blunts it (Herd Caps, breeding or welfare, Feed Additives or a Feed Hedge, Capture Systems). A disaster only trims that round's income by a quarter or a fifth, never takes cows or the funds you hold, and does nothing when you are covered."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: the challenge ladder with bronze, silver and gold medals and a trophy shelf. Three goals are read from the farm you are already playing: Decouple by round 15 (a herd of 15 at a coupling ratio of 0.5 or lower; gold by round 9), Profit under a 15 methane cap (20 rounds, no round above 15 methane; gold at 500 funds) and Poultry only (never buy a cow; gold at a score of 200 after 20 rounds). A medal is kept for good. Farms with custom rules, a starting loadout or the sandbox earn none."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: a certification crate. Every certified farm earns a crate with three prizes shown before you open it: your next two ribbons, medals and other keepsakes for the prestige shelf (it stays across generations, four to collect) and a small repeatable perk (40 funds, or one spare Feed Additives unit). You choose, so every keepsake can be collected without luck. The new keepsake pops in with a short animation that the reduced-motion setting turns off."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: a daily perk. Each calendar day offers two small boons from a fixed rotation (Feed boost, Fair prices, Cheap calves, Cool barns, Steady levers). Open Daily perk, crate, challenges and modes, pick one (or neither) and it works that day, for any farm; tomorrow's pair is shown today. Everyone sees the same pair on a given date, nothing is random, and a day you do not play costs nothing."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: the family legacy tree. The legacy perks you buy between generations are now drawn as a tree in three branches (Savings, Herd, Farm), and four new perks join it: Biogas Inheritance (start each generation with a Methane Capture unit), Heritage Breeding Line (breeding matures in 2 rounds instead of 3), Second Opinion (once per generation, ask the policy advisor for a different pair of options) and Heritage Farmhouse (a new barn style). A farm certified by round 15 now earns one more legacy point, and the succession panel lists both early goals with a tick when they are done. The perk buttons are still there for keyboard and screen-reader play; a perk whose earlier step you do not own yet says what it needs."
   },
   {

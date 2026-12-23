@@ -5,6 +5,7 @@ const HERD_PY_MODULES = [
   "herd_rules.py",
   "herd_runstate.py",
   "herd_util.py",
+  "herd_modifiers.py",
   "herd_model.py",
   "herd_purchases.py",
   "herd_blind.py",
@@ -19,6 +20,10 @@ const HERD_PY_MODULES = [
   "herd_rules_ui.py",
   "herd_ledger.py",
   "herd_succession.py",
+  "herd_crate.py",
+  "herd_ladder.py",
+  "herd_snapshot.py",
+  "herd_modes_state.py",
   "herd_extras.py",
   "herd_collection.py",
   "herd_round.py",
@@ -31,10 +36,12 @@ const HERD_PY_MODULES = [
   "herd_savegame.py",
   "herd_settings_code.py",
   "herd_summary.py",
+  "herd_modes.py",
   "herd_renderer.py",
   "herd_loading.py",
   "herd_handlers_play.py",
   "herd_handlers_panels.py",
+  "herd_handlers_modes.py",
 ];
 
 async function main() {

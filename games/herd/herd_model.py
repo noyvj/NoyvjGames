@@ -7,6 +7,7 @@ import copy
 import random
 
 import herd_runstate as runstate
+import herd_modifiers as mods
 from herd_rules import (
     AUDIT_EVERY, AUDIT_FINE_INCOME_ROUNDS, AUDIT_GOODWILL_BONUS, AUDIT_LOG_MAX, AUDIT_PERKS,
     EVENT_BUY_PRICE, EVENT_SELL_PRICE, EVENT_UNITS, FARM_EVENTS, FARM_EVENT_CHANCE,
@@ -141,6 +142,14 @@ class FarmState:
         self.genetics_pending = []  # rounds-remaining for each in-progress unit
         self.supply_chain_investment = 0
         self.variation_enabled = False
+        # GF-8 disasters and GF-7 commodity contracts (both opt-in), GF-27 crate: each saved only when not default.
+        self.disasters_enabled = False
+        self.disaster_hits = 0
+        self.disaster_blunts = 0
+        self.commodities_enabled = False
+        self.contracts = {}  # kind -> [locked price, rounds left]
+        self.crate_taken = False
+        self.challenge_beat = None  # F-5: [score to beat, rounds the sender had played] from a snapshot
         self.regional_cap_enabled = False
         self.policy_offer_pending = False
         self.subsidy_rounds_left = 0
@@ -205,6 +214,7 @@ class FarmState:
         self.event_active = False
         self.event_data = None
         self.event_choice_made = False
+        self.just_disaster = None
 
     def event_effect_possible(self, effect):
         """True when the farm can take this event effect right now (None, the refusal, always can)."""
@@ -400,7 +410,7 @@ class FarmState:
 
     # ---- F27 policy advisor ----
     def decoupling_cost(self, measure):
-        cost = DECOUPLING_MEASURES[measure]["cost"]
+        cost = DECOUPLING_MEASURES[measure]["cost"] * mods.boon_lever_cost_multiplier()  # GF-30
         if "green_loan" in self.audit_perks:
             cost = max(1, cost - 1)  # GF-3: an audit perk
         if self.subsidy_rounds_left > 0:
@@ -601,7 +611,7 @@ class FarmState:
             + self.decoupling_investment["caps"] * WELFARE_CAPS
             + self.genetics_active * WELFARE_GENETICS
         )
-        return min(WELFARE_MAX, score)
+        return min(WELFARE_MAX, score + mods.boon_welfare_bonus())  # GF-30: the daily perk
 
     def welfare_multiplier(self):
         return 1 + WELFARE_INCOME_BONUS_MAX * (self.welfare() - WELFARE_START) / (WELFARE_MAX - WELFARE_START)
@@ -612,6 +622,9 @@ class FarmState:
             return 0.0
         raw = season_for_round(self.round_number if round_number is None else round_number)[1]
         return raw * runstate.ranch_rules["season_swing"] / 100.0
+
+    def demand_surge_on(self, round_number):
+        return self.variation_enabled and demand_surge_active(round_number)
 
     def plant_income_multiplier(self, round_number=None):
         r = self.round_number if round_number is None else round_number
@@ -645,6 +658,7 @@ class FarmState:
             self.decoupling_investment[m] * DECOUPLING_MEASURES[m]["ratio_reduction"]
             for m in DECOUPLING_MEASURES
         ) + self.genetics_active * GENETICS_RATIO_REDUCTION
+        reduction += self.decoupling_investment["feed"] * DECOUPLING_MEASURES["feed"]["ratio_reduction"] * mods.boon_feed_bonus()  # GF-30
         return max(MIN_COUPLING_RATIO, BASE_COUPLING_RATIO - reduction)
 
     def plant_based_fraction(self):
@@ -689,7 +703,7 @@ class FarmState:
         after that costs marginally more, reflecting real land/logistics
         constraints on scaling a herd rather than a flat per-unit price
         forever."""
-        return HERD_GROWTH_COST + self.herd_size * runstate.ranch_rules["growth_slope"]
+        return (HERD_GROWTH_COST + self.herd_size * runstate.ranch_rules["growth_slope"]) * mods.boon_herd_cost_multiplier()
 
     def grow_herd(self):
         cost = self.grow_herd_cost()
@@ -739,21 +753,26 @@ class FarmState:
         satellite = self.satellite_net_income()
         label = self.label_multiplier()
         audit = self.audit_multiplier()
-        raw_income = (herd_income + poultry + satellite) * supply * season * label * audit
+        boon = mods.boon_income_multiplier()  # GF-30
+        commodity = mods.commodity_multiplier(self, herd_income, poultry, satellite)  # GF-7
+        disaster = mods.disaster_multiplier(self)  # GF-8
+        raw_income = (herd_income + poultry + satellite) * supply * season * label * audit * boon * commodity * disaster
         pressure = self.pressure_fraction()
         biogas = self.biogas_sales()
         return {
             "herd_base": herd_base, "plant_fraction": fraction, "plant_blend": plant_blend,
             "certification": certification, "welfare": welfare, "herd_income": herd_income,
             "poultry": poultry, "satellite": satellite, "supply": supply, "season": season, "label": label,
-            "audit": audit, "raw": raw_income, "pressure": pressure, "after_pressure": raw_income * (1 - pressure),
+            "audit": audit, "boon": boon, "commodity": commodity, "disaster": disaster, "raw": raw_income, "pressure": pressure, "after_pressure": raw_income * (1 - pressure),
             "biogas": biogas, "total": raw_income * (1 - pressure) + biogas,
         }
 
     def advance_round(self):
         pressure = self.pressure_fraction()
         season = 1 + self.season_modifier()
+        self.just_disaster = mods.note_disaster(self)  # GF-8: counted before the income is paid (one tick, not saved)
         self.funds += self.income_breakdown()["total"]
+        mods.tick_contracts(self)  # GF-7
         self.methane += self.methane_this_round()
         self.max_pressure_fraction_seen = max(self.max_pressure_fraction_seen, pressure)
 
@@ -866,5 +885,6 @@ def clone_farm(source):
     twin.lever_log = [list(entry) for entry in source.lever_log]
     twin.audit_log = [list(entry) for entry in source.audit_log]
     twin.policy_history = [list(entry) for entry in source.policy_history]
+    twin.contracts = {kind: list(value) for kind, value in source.contracts.items()}
     twin.undo_snapshot = None
     return twin
