@@ -412,3 +412,22 @@ html[data-high-contrast="true"] .waterfall-seg--taken { background: repeating-li
 .past-run-card--streak { box-shadow: 0 0 12px rgba(255, 150, 60, 0.45); border-color: rgba(255, 150, 60, 0.6); }
 
 .run-epitaph { margin: 0.5rem 0 0; font-style: italic; font-size: 0.85rem; }
+
+/* GE-29: the run recap reel (worst hit and best save). With effects on the two cards appear one after the other over
+   about five seconds; the page code only adds .run-reel--animated while that is allowed (effects on, reduced motion off),
+   and the rules below show the cards at once for the system's own reduced-motion setting too. */
+.run-reel { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.6rem 0; }
+.run-reel-card { margin: 0; padding: 0.55rem 0.8rem; border: 1px solid rgba(140, 160, 255, 0.35); border-radius: 8px; font-size: 0.9rem; }
+.run-reel-card--worst { border-left: 5px solid #d8794c; }
+.run-reel-card--best { border-left: 5px solid #4fc98a; }
+.run-reel-skip { width: auto; align-self: flex-start; min-height: 44px; padding: 0.4rem 0.9rem; }
+.run-reel--animated .run-reel-card { opacity: 0; animation: run-reel-card-in 0.6s ease-out forwards; }
+@keyframes run-reel-card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-reel--animated .run-reel-card { opacity: 1; animation: none; }
+}
+html[data-reduced-motion="true"] .run-reel--animated .run-reel-card,
+html[data-effects="false"] .run-reel--animated .run-reel-card { opacity: 1; animation: none; }

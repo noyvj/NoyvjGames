@@ -30,6 +30,7 @@ from aftermath_pastruns import (
     runs_completed_text, severity_tooltip_text, streak_text, toughest_badge_title, toughest_run_text,
     toughest_run_yet, toughest_survived_run_badge_earned,
 )
+from aftermath_reel import render_run_reel
 from aftermath_persist import curriculum_message
 from aftermath_rules import (
     EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, EVENT_SCHEDULE, SCENARIOS, SKILLS, adjusted_text,
@@ -166,6 +167,7 @@ def render():
             f"{adjusted_text(runstate.run.run_score(), runstate.run.event_log)}"  # E-9
         )
         run_summary_panel.appendChild(stats)
+        render_run_reel(run_summary_panel, runstate.run)  # GE-29: the worst hit and the best save, before the table
         _render_event_breakdown_lines(run_summary_panel, runstate.run.event_log)
         # E-23: where the knowledge points came from.
         breakdown = document.createElement("div")

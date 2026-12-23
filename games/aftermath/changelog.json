@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: a recap highlight reel at the end of every run. Above the event table, two cards show the run's worst hit and its best save in words (the event, the damage, how much was prevented). With effects on, they appear one after the other over about five seconds and a Skip highlights button shows both at once. With Reduce motion or the effects switch off in Settings (or your system's reduced-motion setting) both cards are simply there, with no animation and no Skip button. It plays once per run and then sits at rest."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: legacy monuments. When a finished run lands in your top three scores (once you have played at least four), a small monument joins the settlement picture (a moai for your best run, a tower for second, a fountain for third) with a plaque showing the settlement's name, run and score on hover, and every monument is listed on a Trophy shelf at the foot of Past Runs. They are kept for good even when later runs push that run down the table. Runs helped by neighbour aid and hand-built schedules never earn one."
   },
   {

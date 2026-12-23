@@ -27,7 +27,7 @@ from aftermath_handlers import (
     on_founding_event, on_import_progress, on_invest_growth, on_invest_resilience, on_neighbour_aid_setting,
     on_past_runs_controls_change, on_past_runs_event, on_preset_apply, on_preset_from_turn,
     on_preset_list_event, on_preset_save, on_preset_select, on_reset_skill_tree, on_resolve_event,
-    on_run_options_change, on_run_timer_setting, on_save_health_export, on_scenario_change, on_settlement_name_change,
+    on_run_options_change, on_run_summary_click, on_run_timer_setting, on_save_health_export, on_scenario_change, on_settlement_name_change,
     on_skill_filter_clear, on_skill_map_pin, on_skill_map_search, on_skill_map_unlock, on_skill_move,
     on_skill_move_select, on_skill_search, on_toggle_achievements, on_toggle_changelog, on_toggle_chronicle,
     on_toggle_codex, on_toggle_ghost, on_toggle_info_page, on_toggle_mentor, on_toggle_past_runs,
@@ -66,6 +66,7 @@ _PART_NAMES = (
     "aftermath_chronicle",
     "aftermath_flourish",
     "aftermath_monuments",
+    "aftermath_reel",
     "aftermath_model_run",
     "aftermath_runoptions",
     "aftermath_eventactions",
@@ -130,6 +131,7 @@ def _wire_round3_batch2():
         _listen(_option_id, "change", on_run_options_change)
     build_event_actions()  # GE-6 / GE-12
     build_trophy_shelf()  # GE-30
+    _listen("run-summary-panel", "click", on_run_summary_click)  # GE-29: the reel's Skip button
     for _button_id, (_kind, _key) in EVENT_ACTION_BUTTON_IDS.items():
         _listen(_button_id, "click", _make_event_action_handler(_kind, _key))
     build_library_buttons()

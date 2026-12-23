@@ -17,6 +17,7 @@ from aftermath_chronicle import (
 )
 from aftermath_codex import render_codex_panel, render_stats_panel
 from aftermath_flourish import play_hit_effect
+from aftermath_reel import skip_reel
 from aftermath_model_run import RunState
 from aftermath_panels import (
     _confirm_dialog_ask, _display_skill_unlock_toast, _flash_element, _maybe_trigger_callouts,
@@ -461,6 +462,13 @@ def _make_event_action_handler(kind, key):
         render()
         announce(message)
     return handler
+
+
+def on_run_summary_click(event=None):
+    """GE-29: the Skip button inside the recap reel (the summary is rebuilt on every render, so the click is caught here)."""
+    target = getattr(event, "target", None)
+    if target is not None and getattr(target, "id", "") == "run-reel-skip" and skip_reel():
+        render()
 
 
 def on_run_options_change(event=None):
