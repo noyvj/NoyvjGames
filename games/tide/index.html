@@ -524,6 +524,8 @@
         <button id="graph-markers-toggle" class="secondary graph-chip" type="button" aria-pressed="false">Series markers: Off</button>
       </div>
       <div id="acidity-fish-graph" data-mview="meters" class="mini-graph"></div>
+      <p id="ghost-note" class="comparison-message" data-mview="meters" role="status" hidden></p>
+      <label id="ghost-toggle-wrap" class="ghost-toggle-label" data-mview="meters" hidden><input type="checkbox" id="ghost-toggle" checked> Show the ghost of my best run</label>
       <!-- D7: the lag itself as a picture -- acidity when banked vs. the
            fish yield it causes later. Collapsed by default. -->
       <details class="sea-level-stats-toggle" data-mview="meters">
@@ -828,6 +830,8 @@
 <!-- wiring-oct8:start -->
   <!-- Z-20 shared Copy result button, Z-27 achievement Share buttons, Y-29 Credits link (2026-10-08). -->
   <script src="../../shared/seed.js"></script>
+  <script src="../../shared/level-select.js"></script>
+  <script src="../../shared/skill-tree.js"></script>
   <script src="../../shared/copy-result.js" data-game-id="tide"></script>
   <script src="../../shared/achievement-share.js" data-game-id="tide" data-game-name="Tide"></script>
   <script src="copy-wiring.js"></script>

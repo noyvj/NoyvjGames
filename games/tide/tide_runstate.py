@@ -89,6 +89,10 @@ state = None  # tide_model_season creates the SettlementState here when it is im
 
 best_coastline_saved = None  # tide_panels sets the stored best here when it is imported (load_best_coastline_saved())
 
+# Z-3d2: the ghost of your best run (tide_ghost.py): the record kept on this device, and the one raced this session.
+ghost_best = None
+ghost_baseline = None
+
 almanac = None  # tide_almanac creates the empty almanac here when it is imported; game.py fills it from localStorage before setup()
 
 
@@ -128,4 +132,6 @@ LIVE_NAMES = (
     "_FAVICON_ORIGINAL",
     "afford_pin",
     "community_coastline",
+    "ghost_best",
+    "ghost_baseline",
 )

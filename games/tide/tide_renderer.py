@@ -5,6 +5,7 @@ from js import document
 import tide_runstate as runstate
 from tide_achievements import _sync_earned_and_toast, update_achievements_display
 from tide_almanac import almanac_sync, render_almanac, render_planner
+from tide_charter import charter_sync
 from tide_chrome import (
     render_fish_warning_banner, render_graph_controls, update_session_summary_display, update_tab_status,
 )
@@ -22,6 +23,7 @@ from tide_events import render_acid_boss, render_brace, render_chess, render_pos
 from tide_flavour import (
     render_crew, render_critters_and_quip, render_delta_popover, render_market, render_scene_theme,
 )
+from tide_ghost import maybe_update_ghost, render_ghost
 from tide_graphs import render_graphs
 from tide_libraryview import render_library
 from tide_panels import (
@@ -135,7 +137,9 @@ def render():
 
     # D15 / D7: the trend graphs (range, markers, crosshair data, compared session).
     render_graph_controls()
+    maybe_update_ghost()  # Z-3d2
     render_graphs()
+    render_ghost()
     consequence_text = document.getElementById("delayed-consequence-text")
     if consequence_text is not None:
         consequence_text.innerText = runstate.state.delayed_consequence_text()
@@ -162,7 +166,7 @@ def render():
         document.getElementById(f"{category}-count").innerText = str(runstate.state.capacity[category])
         invest_button = document.getElementById(f"{category}-invest-button")
         invest_button.innerText = f"Invest ({runstate.state.invest_cost(category)})"
-        invest_button.disabled = runstate.state.funds < runstate.state.invest_cost(category)
+        invest_button.disabled = runstate.state.funds < runstate.state.invest_cost(category) or not runstate.state.invest_allowed()
         # D-7: three buttons all reading "Invest (30)" are ambiguous to a screen reader.
         invest_button.setAttribute(
             "aria-label", plain(f"Invest {runstate.state.invest_cost(category)} funds in {INVEST_LABELS[category]}")
@@ -185,6 +189,7 @@ def render():
     render_daily()
     render_planner()
     almanac_sync()
+    charter_sync()  # GD-2
     render_almanac()
     update_tab_status()
     render_tide_oct9()

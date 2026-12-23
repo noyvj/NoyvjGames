@@ -360,20 +360,30 @@ class SettlementTownMixin:
         self.funds = max(0.0, self.funds - HERITAGE_UPKEEP * self.protected_heritage_count())
 
     # ---- D21 citizen science -----------------------------------------
+    def monitor_cooling(self):
+        """True while the cooldown after the last monitoring report is still running."""
+        return self.monitoring_last_season != 0 and self.season - self.monitoring_last_season < MONITOR_COOLDOWN_SEASONS
+
+    def monitor_bonus_ready(self):
+        """GD-2: with the Charter's second monitoring charge, one more report may be funded while the cooldown runs, once
+        per cooldown (the charge is used up by that report and comes back after the next full cooldown)."""
+        return (self.charter_has("second_monitor") and self.monitor_cooling()
+                and self.charter.get("bonus") != self.monitoring_last_season)
+
     def can_monitor(self):
         if self.monitoring_reports >= len(CITIZEN_SCIENCE_FACTS) or self.funds < MONITOR_COST:
             return False
-        return (
-            self.monitoring_last_season == 0
-            or self.season - self.monitoring_last_season >= MONITOR_COOLDOWN_SEASONS
-        )
+        return not self.monitor_cooling() or self.monitor_bonus_ready()
 
     def fund_monitoring(self):
         if not self.can_monitor():
             return False
+        used_bonus = self.monitor_cooling()
         self.funds -= MONITOR_COST
         self.monitoring_reports += 1
         self.monitoring_last_season = self.season
+        if used_bonus:
+            self.charter["bonus"] = self.season
         self._log_ticker("Monitoring report in: " + CITIZEN_SCIENCE_FACTS[self.monitoring_reports - 1])
         return True
 
@@ -546,7 +556,14 @@ class SettlementTownMixin:
 
     def keeps_records_out(self):
         """Custom-rule runs and Daily Tide runs stay out of the Almanac, the personal best and the library."""
-        return self.workshop_active() or bool(self.daily)
+        return self.workshop_active() or bool(self.daily) or bool(self.trial) or self.charter_run()
+
+    def charter_run(self):
+        """GD-2: True for a run started with Harbor Charter perks (a head start the standard records do not share)."""
+        return bool(self.charter and self.charter.get("perks"))
+
+    def charter_has(self, perk):
+        return bool(self.charter and perk in self.charter.get("perks", ()))
 
     def set_chess_mode(self, enabled):
         if self.season > 1 and enabled != self.chess_mode:

@@ -361,6 +361,8 @@ html[data-theme="light"] .graph-readout {
   border-color: rgba(70, 95, 170, 0.5);
 }
 html[data-theme="light"] .graph-chip[aria-pressed="true"] { border-color: #1b5f84; box-shadow: inset 0 0 0 1px #1b5f84; }
+html[data-theme="light"] .ghost-polyline { stroke: #5a6378; }
+html[data-theme="light"] .ghost-label { fill: #4a5268; }
 html[data-theme="light"] .coastline-grid--scrubbed { outline-color: #1d3fa8; }
 html[data-theme="light"] .planner-input { background: #ffffff; color: #1b2233; border: 1px solid rgba(70, 95, 170, 0.45); }
 

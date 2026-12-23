@@ -171,6 +171,12 @@
   display: block;
 }
 
+/* Z-3d2: the ghost of your best run (a faint long-dashed fishing-yield line, labelled in text) and its off switch. */
+.ghost-polyline { stroke: #9aa3b5; stroke-width: 1.5; stroke-dasharray: 7 4; opacity: 0.65; pointer-events: none; }
+.ghost-label { font-size: 5px; fill: #9aa3b5; opacity: 0.9; pointer-events: none; }
+.ghost-toggle-label { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.85rem; cursor: pointer; }
+.ghost-toggle-label input { width: 22px; height: 22px; }
+
 /* D13/Z6: .personal-best-display + its ::before medal prefix now live in
    the shared shared/personal-best.css (opt-in <link> in index.html)
    instead of being redefined per game -- see that file's header comment. */
@@ -486,3 +492,6 @@ html[data-reduced-motion="true"] .catch-net--cast { animation: none; }
 .catch-list { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.2rem 1rem; font-size: 0.85rem; }
 .catch-species { opacity: 0.7; }
 .catch-species--found { opacity: 1; }
+/* GD-10: the Harbor Trials board (the trial map itself is shared/level-select.js). */
+.board-section button { min-height: 44px; }
+.trial-list { margin: 0.4rem 0; padding-left: 1.2rem; font-size: 0.85rem; }

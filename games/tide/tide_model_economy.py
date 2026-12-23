@@ -99,7 +99,7 @@ class SettlementEconomyMixin:
 
     def invest(self, category):
         cost = self.invest_cost(category)
-        if self.funds < cost:
+        if self.funds < cost or not self.invest_allowed():  # GD-10: some Harbor Trials cap the investments per season
             return False
         old_tier_index = self.current_tier_index() if category == "adaptation" else None
         self.funds -= cost

@@ -251,6 +251,7 @@ ELEMENT_IDS = [
 ]
 # 2026-12-23 batch: the living scene, flood shake, harbour boards and the extra Settings rows.
 ELEMENT_IDS += ["tide-scene", "tide-boards", "tide-extra-settings"]
+ELEMENT_IDS += ["ghost-note", "ghost-toggle", "ghost-toggle-wrap"]  # Z-3d2
 for _key in ("10", "20", "all"):
     ELEMENT_IDS.append(f"graph-range-{_key}")
 for _n in range(1, 6):

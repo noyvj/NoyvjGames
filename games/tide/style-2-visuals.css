@@ -645,3 +645,19 @@ html[data-theme="light"] .tide-scene-caption { background: rgba(255, 255, 255, 0
 .tide-hull::after { content: ""; position: absolute; left: 11px; bottom: 6px; width: 2px; height: 9px; background: #4a3a30; transform: rotate(20deg); }
 @media (prefers-reduced-motion: reduce) { .tide-boat { animation: none; } }
 html[data-reduced-motion="true"] .tide-boat { animation: none; }
+
+/* --- GD-2 Harbor Charter piers: a still cosmetic pier on the left of the scene (nothing moves, so Reduce motion changes
+   nothing). The style is set by data-pier on the scene; the board names each style in words. --- */
+.tide-pier { position: absolute; left: 3%; bottom: 30px; width: 34%; height: 9px; z-index: 3; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #8a5a34 0 14px, #6f4527 14px 16px); border-radius: 2px; }
+.tide-pier::after { content: ""; position: absolute; left: 6%; right: 6%; top: 9px; height: 10px;
+  background: repeating-linear-gradient(90deg, #5a3a22 0 3px, transparent 3px 22%); }
+.tide-scene[data-pier="stone"] .tide-pier { background: repeating-linear-gradient(90deg, #9aa3ab 0 18px, #6e767d 18px 20px); border-bottom: 2px solid #4d555b; }
+.tide-scene[data-pier="stone"] .tide-pier::after { background: repeating-linear-gradient(90deg, #6e767d 0 4px, transparent 4px 24%); }
+.tide-scene[data-pier="lantern"] .tide-pier { background: repeating-linear-gradient(90deg, #9aa3ab 0 18px, #6e767d 18px 20px); border-bottom: 2px solid #4d555b; }
+.tide-scene[data-pier="lantern"] .tide-pier::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 7px;
+  background: radial-gradient(circle at 6px 4px, #ffe17a 0 3px, rgba(255, 225, 122, 0) 4px) 0 0 / 24px 7px repeat-x; }
+.tide-scene[data-pier="coral"] .tide-pier { background: repeating-linear-gradient(90deg, #ef8f84 0 18px, #d96a5e 18px 20px); border-bottom: 2px solid #b0463c; }
+.tide-scene[data-pier="coral"] .tide-pier::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 6px;
+  background: radial-gradient(circle at 8px 6px, #ef8f84 0 5px, rgba(239, 143, 132, 0) 6px) 0 0 / 16px 6px repeat-x; }
+.tide-scene[data-pier="coral"] .tide-pier::after, .tide-scene[data-pier="lantern"] .tide-pier::after { background: repeating-linear-gradient(90deg, #7d4a46 0 3px, transparent 3px 22%); }

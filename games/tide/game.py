@@ -29,7 +29,7 @@ from tide_handlers import (
     on_run_code_load, on_scene_theme_change, on_scrub_input, on_scrub_live, on_sea_scenario_change,
     on_set_baseline, on_set_checkpoint, on_settlement_name_change, on_ticker_search, on_toggle_achievements,
     on_toggle_acid_boss, on_toggle_almanac, on_toggle_changelog, on_toggle_chess, on_toggle_daily,
-    on_toggle_graph_markers, on_toggle_hard_lag, on_toggle_info_page, on_toggle_ledger, on_toggle_library,
+    on_charter_buy, on_charter_refund, on_charter_refund_all, on_level_start, on_toggle_ghost, on_toggle_graph_markers, on_toggle_hard_lag, on_toggle_info_page, on_toggle_ledger, on_toggle_library,
     on_toggle_planner, on_toggle_session_summary, on_toggle_storms, on_why_button, on_workshop_apply,
     on_workshop_reset, on_workshop_slider,
 )
@@ -38,6 +38,8 @@ from tide_prefs import SCENE_PREFS
 from tide_readouts import _make_net_funds_handler, load_afford_pin
 from tide_renderer import render
 from tide_scene import build_scene_settings
+from tide_charter import set_tree_handlers
+from tide_trials import set_start_handler
 from tide_rules import (
     CATEGORIES, CREW, DIVERSIFY_COST, GRAPH_RANGES, LEDGER_KEYS, PLANNER_MAX_SEASONS, TICKER_FILTERS,
     WORKSHOP_DEFAULTS,
@@ -53,6 +55,7 @@ _PART_NAMES = (
     "tide_rules",
     "tide_runstate",
     "tide_coasts",
+    "tide_trialdata",
     "tide_bridge",
     "tide_prefs",
     "tide_model_town",
@@ -61,6 +64,7 @@ _PART_NAMES = (
     "tide_model_season",
     "tide_coastline",
     "tide_library",
+    "tide_ghost",
     "tide_graphs",
     "tide_panels",
     "tide_achievements",
@@ -78,6 +82,8 @@ _PART_NAMES = (
     "tide_catch",
     "tide_reef",
     "tide_rivals",
+    "tide_trials",
+    "tide_charter",
     "tide_boards",
     "tide_workshop",
     "tide_events",
@@ -128,6 +134,8 @@ except TypeError:  # a host without module subclassing: plain names still work, 
 
 
 def setup():
+    set_start_handler(on_level_start)  # GD-10: Play in the shared level select
+    set_tree_handlers(on_charter_buy, on_charter_refund, on_charter_refund_all)  # GD-2: the shared skill tree's callbacks
     for category in CATEGORIES:
         document.getElementById(f"{category}-invest-button").addEventListener(
             "click", create_proxy(_make_invest_handler(category))
@@ -171,6 +179,7 @@ def setup():
         ("library-select-b", "change", _make_library_select_handler("library_b")),
         ("library-overlay-select", "change", _make_library_select_handler("library_overlay_id")),
         ("planner-length", "change", on_planner_length),
+        ("ghost-toggle", "change", on_toggle_ghost),  # Z-3d2
     ):
         el = document.getElementById(element_id)
         if el is not None:
