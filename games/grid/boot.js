@@ -55,12 +55,22 @@ const GRID_PY_MODULES = [
   "grid_advance.py",
   "grid_careerpanel.py",
   "grid_replay_ui.py",
+  "grid_weekly.py",
   "grid_renderer.py",
   "grid_loading.py",
   "grid_handlers_panels.py",
   "grid_handlers_play.py",
   "grid_extras_handlers.py",
 ];
+
+// Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -91,6 +101,9 @@ async function main() {
   // Shared ghost-run trace (shared/ghost.py, Z-3c): the best run's clean share and funds are recorded and compared through it.
   const ghostSource = await (await fetch("../../shared/ghost.py")).text();
   pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
+  // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded below): this game's modifiers are campaign levels.
+  const weeklySource = await (await fetch("../../shared/weekly.py")).text();
+  pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
   const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
   pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
   const [achievementsJson, changelogJson, code] = await Promise.all([
@@ -101,6 +114,7 @@ async function main() {
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
+  await weeklyReady;
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {
