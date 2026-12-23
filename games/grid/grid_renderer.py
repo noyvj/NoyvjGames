@@ -39,7 +39,7 @@ from grid_runsetup import render_run_setup_and_extras
 from grid_coach import render_autoplan, render_coach
 from grid_arbitrage import _render_arbitrage_and_emergency
 from grid_schematic import render_schematic
-from grid_realgrid import render_real_grid, render_regional_grid
+from grid_realgrid import render_capacity_factors, render_real_grid, render_regional_grid
 from grid_slots import render_slots
 from grid_gridley import render_gridley, render_needle_gauge, render_rank
 from grid_advance import render_auto_advance, render_round_animation_setting, render_round_recap
@@ -54,6 +54,7 @@ def render():
     render_info_page()
     render_shadow()
     render_real_grid()
+    render_capacity_factors()
     render_regional_grid()
     update_achievements_display()
     update_changelog_display()

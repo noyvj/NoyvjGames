@@ -48,3 +48,40 @@ def test_capacity_factor_note_content(capacity_data, game_env):
 def test_load_capacity_factors_falls_back_to_the_local_file(game_env, capacity_data):
     """With no CAPACITY_FACTORS_JSON window global the loader reads data/capacity_factors.json."""
     assert game_env.module.load_capacity_factors() == capacity_data
+
+
+def test_capacity_factor_markup_in_index_and_pc_config():
+    from .pagefiles import page_text
+
+    html = page_text("index.html")
+    for element_id in ("capacity-factor-panel", "capacity-factor-table", "capacity-factor-source"):
+        assert f'id="{element_id}"' in html
+    config = json.loads((Path(__file__).resolve().parents[1] / "pc-config.json").read_text(encoding="utf-8"))
+    members = []
+    for composite in config["composites"]:
+        if composite["id"] == "pc-compare-panel":
+            members = composite["members"]
+    assert "#capacity-factor-panel" in members
+
+
+def test_render_draws_a_header_and_six_plant_rows_and_the_source(game_env):
+    game_env.module.render()
+    table = game_env.elements["capacity-factor-table"]
+    assert len(table.children) == 7
+    assert table.children[0].className == "shadow-row shadow-row--head"
+    assert game_env.elements["capacity-factor-source"].innerText.startswith(
+        "Source: U.S. Energy Information Administration")
+
+
+def test_render_says_so_when_the_data_cannot_be_loaded(game_env, monkeypatch):
+    monkeypatch.setattr(game_env.module, "read_data_json", lambda *args: None)
+    game_env.module.render()
+    assert game_env.elements["capacity-factor-table"].children == []
+    assert game_env.elements["capacity-factor-source"].innerText == "Capacity factor data could not be loaded."
+
+
+def test_boot_script_hands_the_file_to_python_under_the_name_the_loader_reads():
+    from .pagefiles import page_text
+
+    assert "window.CAPACITY_FACTORS_JSON" in page_text("index.html")
+    assert "data/capacity_factors.json" in page_text("index.html")
