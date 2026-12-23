@@ -8,7 +8,7 @@ Built by Claude (Sonnet 5.5) on 2026-12-23 for milestones 4, 6 and 7 (the local 
 | 4 | Shelves 4-5, hints, goals | Done | `teach-the-machine-milestone-04` |
 | 5 | Standard kit | Done (2026-10-12) | |
 | 6 | Achievements | Done | `teach-the-machine-milestone-06` |
-| 7 | Desktop boot and wrap-up | Not started | |
+| 7 | Desktop boot and wrap-up | Done | `teach-the-machine-milestone-07` |
 | R | Register in the hub | Not started (the main session runs `scripts/register_game.py`) | |
 
 ## Milestone 4 (done)
@@ -20,3 +20,6 @@ Built by Claude (Sonnet 5.5) on 2026-12-23 for milestones 4, 6 and 7 (the local 
 ## Milestone 6 (done)
 - `achievements.py` (14, facts computed from the cleared lessons, tally and notebook), `achievements.json` manifest, `achievements_earned` projection in the save, the Achievements panel and toast, tour step.
 - Tests: `tests/test_achievements.py` (manifest, thresholds, save projection never read back, wiring, and a real play-through that earns all 14), `tests/test_m6_browser.py`.
+
+## Milestone 7 (done)
+- `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, the `layout-pref.js` line in `index.html`, changelog, docs. Tests: `tests/test_desktop_boot.py`, `tests/test_m7_browser.py`.

@@ -174,9 +174,9 @@ def test_both_themes_and_high_contrast_define_the_colours():
 def test_the_about_page_has_a_pledge_how_it_works_and_dated_sourced_facts():
     import info
     v = info.view()
-    assert v["pledge"] and v["how"] and len(v["facts"]) >= 3
+    assert v["pledge"] and v["how"] and len(v["facts"]) >= 5
     for fact in v["facts"]:
-        assert fact["fact"] and fact["tie_in"] and fact["source"]["url"].startswith("https://") and fact["source"]["date_read"] == "2026-10-12"
+        assert fact["fact"] and fact["tie_in"] and fact["source"]["url"].startswith("https://") and fact["source"]["date_read"] in ("2026-10-12", "2026-12-23")
     assert "invented" in v["framing"] and "does not claim" in v["framing"]            # honest about being a toy, not a claim about real systems
     assert v["live"]["api"].startswith("https://en.wikipedia.org/api/rest_v1/page/summary/")
 

@@ -13,7 +13,7 @@
     "#18222c",
     "#0b0f13"
   ],
-  "status": "Milestones 1 to 6 of 7 built (not finished: the Desktop boot is still to come): switch features on and off for a small learning machine called Pip, press Train, press Test, and open every wrong answer in a Why panel (40 lessons on five shelves, from sorting basics to shortcuts and fair treatment, every lesson proved clearable by trying every set of switches, a hint ladder, three goals, a Failure Notebook, 14 achievements, the standard kit). Invented data only, nothing timed or lost. Hub-linked, no BCM tag",
+  "status": "All 7 milestones built (with a Desktop layout): switch features on and off for a small learning machine called Pip, press Train, press Test, and open every wrong answer in a Why panel (40 lessons on five shelves, from sorting basics to shortcuts and fair treatment, every lesson proved clearable by trying every set of switches, a hint ladder, three goals, a Failure Notebook, 14 achievements, the standard kit). Invented data only, nothing timed or lost. Hub-linked, no BCM tag",
   "smoke_actions": [
     {
       "action": "reset"
@@ -84,6 +84,9 @@
     {
       "action": "options",
       "fair": true
+    },
+    {
+      "action": "hint"
     }
   ],
   "smoke_steps": 300

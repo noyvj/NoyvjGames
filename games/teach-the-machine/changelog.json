@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "Teach the Machine now has a Desktop layout for wide windows with a mouse. The lesson fills the window, and a column on the right holds your three goals, the suggestion button, Pip's tree and the unseen cases with their Why buttons. The icons open the lessons, the Failure Notebook, the achievements and Settings, and the Menu holds the tutorial, About and What's New. The Classic layout is unchanged, and both share the same save."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "Teach the Machine now has 14 achievements, in a new Achievements panel with a number on each one (for example Why Collected, The Right Few, Shortcut Spotted and Fair Treatment). None is timed or needs luck, and a small message tells you when one is earned. Three of them (All Forty, Fair Treatment, Full Notebook) wait for the Fair Treatment shelf if you have switched it off in Settings."
     },
     {

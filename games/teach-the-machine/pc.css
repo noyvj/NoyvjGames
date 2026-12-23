@@ -1,0 +1,35 @@
+/* Teach the Machine, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched.
+   The lesson (Pip, the switches, Train and Test, the training cases) is the stage and scrolls inside its own frame; the side area is a
+   column with the three goals, the suggestion box, the done card, Pip's tree, the unseen cases and the Why box. The stats strip sits in
+   the top bar. The frame, windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title stats tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { grid-area: tools; justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+#pc-topbar > #stats { grid-area: stats; margin: 0; grid-template-columns: repeat(6, minmax(4.6rem, 7.5rem)); justify-content: center; align-self: center; }
+html[data-layout="pc"] .stat { display: flex; flex-direction: column; }
+#pc-stagebar:empty { display: none; }
+@media (max-width: 1180px) {
+  /* A narrower window: the six stats take their own row under the title and the icons. */
+  #pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools" "stats stats"; }
+  #pc-topbar > #stats { grid-template-columns: repeat(6, minmax(0, 1fr)); justify-self: stretch; }
+}
+
+/* The stage: the lesson fills the window and scrolls inside itself. */
+#pc-stage > #lesson-panel { flex: 1 1 0; min-height: 0; margin: 0; overflow-y: auto; }
+#pc-stage #lesson-panel .switches { margin: 0.4rem 0; }
+#pc-stage .feature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.4rem; }
+
+#pc-body { grid-template-rows: minmax(0, 1fr); }
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(22rem, 38vw, 38rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; padding-right: 0.2rem; }
+#pc-side > * { margin: 0; flex: 0 0 auto; }
+#pc-side #goals { margin: 0; }
+#pc-side .box { margin: 0; }
+#pc-side .hint-item { flex-direction: column; gap: 0.1rem; }
+#pc-side .hint-label { flex-basis: auto; }
+
+/* The back link must not sit on top of the title (the shared touch-target rule gives it a 44px box); messages float above the page instead of pushing it. */
+#pc-topbar > .hub-back-link { min-height: 0; align-items: flex-start; }
+html[data-layout="pc"] #toast.on { position: fixed; left: 50%; transform: translateX(-50%); bottom: 4.2rem; z-index: 60; max-width: min(44rem, 90vw); text-align: center; }
