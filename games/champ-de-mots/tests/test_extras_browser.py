@@ -151,3 +151,23 @@ def test_a_mock_exam_runs_in_the_page_and_ends_with_a_result_on_a_phone(base):
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         assert page.errors == []
         browser.close()
+
+
+def test_the_error_detective_finds_and_fixes_a_planted_mistake_on_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.click("#detective-toggle-button")
+        page.click("#detective-start-button")
+        page.wait_for_selector(".detective-word")
+        words = page.locator(".detective-word").count()
+        assert words >= 3
+        find = "pyodide.runPython('import __main__ as g; g.detective[\"challenge\"][\"index\"]')"
+        index = page.evaluate(find)
+        page.click(f"#detective-word-{index}")
+        fixed = page.evaluate("pyodide.runPython('import __main__ as g; g.detective[\"challenge\"][\"fixed_word\"]')")
+        page.locator("#detective-panel").get_by_role("button", name=fixed, exact=True).click()
+        page.wait_for_selector("#detective-next-button")
+        assert "Fixed." in page.inner_text("#detective-message")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()

@@ -401,3 +401,9 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 
 /* L-21: the weekly recap card. Static. */
 .recap-title { margin: 0; }
+
+/* L-4: the error detective. The sentence is a row of tappable words (44px targets come from the shared touch-target sheet). */
+.detective-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; font-size: 1.15rem; }
+.detective-gap { white-space: pre-wrap; }
+.detective-word--picked { font-weight: 700; text-decoration: underline; }
+.detective-word--fixed { font-weight: 700; border-bottom: 3px solid currentColor; }

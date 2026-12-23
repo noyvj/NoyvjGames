@@ -163,6 +163,8 @@ ELEMENT_IDS = [
     "seasons-panel",
     "mockexam-toggle-button",
     "mockexam-panel",
+    "detective-toggle-button",
+    "detective-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",

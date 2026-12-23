@@ -151,6 +151,11 @@
       "Mock exam"
     ],
     [
+      "detective-panel",
+      "detective-toggle-button",
+      "Error detective"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -299,6 +304,7 @@
       "#hardcore-toggle-button",
       "#seasons-toggle-button",
       "#mockexam-toggle-button",
+      "#detective-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",
