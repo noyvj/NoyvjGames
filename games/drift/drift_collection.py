@@ -12,8 +12,7 @@ from drift_achievements import (
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, RUN_HISTORY_STORAGE_KEY,
-    RUN_STARS_NET_POSITIVE_ROUND, RUN_STARS_ROI, RUN_STARS_ROUND, RUN_STARS_WELLBEING,
+    ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, RUN_HISTORY_STORAGE_KEY, RUN_STARS_NET_POSITIVE_ROUND, RUN_STARS_ROI, RUN_STARS_ROUND, RUN_STARS_WELLBEING, is_week_id,
 )
 from drift_visuals import _set_pressed
 
@@ -247,6 +246,8 @@ def atlas_cleared_now(completed_round):
     """The Atlas level id this round clears ("home" for the ordinary start), or None. A region is cleared on the round
     it first reaches Thriving, if that is by ATLAS_CLEAR_ROUND; assisted runs never clear one (like the tier bests)."""
     if runstate.assisted_run or region.thriving_round != completed_round or completed_round > ATLAS_CLEAR_ROUND:
+        return None
+    if is_week_id(region.atlas_region):  # GI-12: a week region is not an Atlas level
         return None
     return region.atlas_region or "home"
 

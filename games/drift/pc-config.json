@@ -19,7 +19,7 @@
       ["settings-toggle-button", "⚙️"]
     ],
     "menu": [
-      {"heading": "Game", "ids": ["accelerated-severity-toggle-button", "crisis-start-toggle-button", "atlas-open-button", "non-visual-toggle-button"]},
+      {"heading": "Game", "ids": ["accelerated-severity-toggle-button", "crisis-start-toggle-button", "atlas-open-button", "region-week-button", "non-visual-toggle-button"]},
       {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
       {"heading": "Records", "ids": ["ledger-toggle-button", "scrubber-toggle-button", "collection-toggle-button", "report-toggle-button", "dual-toggle-button", "changelog-toggle-button"]}
     ]

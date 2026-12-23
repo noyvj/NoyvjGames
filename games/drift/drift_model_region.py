@@ -7,7 +7,7 @@ from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
     COMMUNITY_CAPACITY, COMMUNITY_COST, COMMUNITY_THROUGHPUT, COMMUNITY_THROUGHPUT_OPEN, LEGACY_FUND_PERKS,
-    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, ATLAS_BY_ID, DECISION_LOG_MAX, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
+    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, DECISION_LOG_MAX, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
     CRISIS_START_ARRIVALS, CRISIS_START_FUNDS, CRISIS_START_SEVERITY, DRIFT_LOG_MAX_ENTRIES,
     GRANT_BY_ID, GRANT_FIRST_ROUND, GRANT_GAP, GRANT_ROUNDS, GRANT_TEMPLATES,
     GENERATIONAL_FUNDS_ROUNDS_EQUIVALENT, GENERATIONAL_GAP_CLOSURE, GENERATIONS_PROJECTED,
@@ -18,7 +18,7 @@ from drift_rules import (
     ADVISOR_BY_ID, ADVISOR_CRASH_COURSE_PEOPLE, ADVISOR_MAX, ADVISOR_SALARY, ADVISOR_SUPPLY_RUN_FUNDS,
     ADVISOR_SURGE_BUILD_REBATE, EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
     SECOND_WAVE_TRIGGER_INTEGRATION, SESSION_MILESTONE_INTERVAL, SPEND_KEYS, STARTING_FUNDS,
-    STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, calendar_event_for_round,
+    STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, is_week_id, scheduled_event, start_profile,
     season_for_round, trend_indicator,
 )
 
@@ -265,10 +265,11 @@ class RegionState:
 
     # ---- GI-2 / GI-11: the Crisis Calendar ----
     def calendar_event(self, round_number=None):
-        """The event on a round (default: the current one), or None when the calendar is off."""
-        if not self.calendar_enabled:
+        """The event on a round (default: the current one), or None when the calendar is off. A Region of the Week
+        always has its own schedule on (GI-12)."""
+        if not self.calendar_enabled and not is_week_id(self.atlas_region):
             return None
-        return calendar_event_for_round(self.round_number if round_number is None else round_number)
+        return scheduled_event(self.atlas_region, self.round_number if round_number is None else round_number)
 
     def brace_target(self):
         """The braceable, unbraced event the player can still pay to soften: the current
@@ -863,7 +864,7 @@ class RegionState:
     # bought at a fixed cost per fixed capacity step, so spend is exactly
     # recoverable from standing capacity -- no separate counter needed.
     def total_invested(self):
-        given = ATLAS_BY_ID[self.atlas_region]["capacity"] if self.atlas_region else {}  # GI-4: not bought
+        given = start_profile(self.atlas_region)["capacity"] if self.atlas_region else {}  # GI-4: not bought
         return sum(
             max(0.0, self.capacity[t] - given.get(t, 0.0)) / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t]
             for t in CAPACITY_TYPES
@@ -905,11 +906,15 @@ class RegionState:
     def apply_atlas(self, atlas_id):
         """Start this region as an Atlas region (None = the home region); turns Crisis Start off. Returns False and
         changes nothing when it is too late or the id is unknown."""
-        if not self.can_set_start() or (atlas_id is not None and atlas_id not in ATLAS_BY_ID):
+        profile = start_profile(atlas_id)
+        if not self.can_set_start() or (atlas_id is not None and profile is None):
             return False
-        profile = ATLAS_BY_ID.get(atlas_id)
+        if is_week_id(self.atlas_region) and not is_week_id(atlas_id):
+            self.calendar_enabled = False  # GI-12: the week switched it on
         self.crisis_start_enabled = False
         self.atlas_region = atlas_id
+        if is_week_id(atlas_id):
+            self.calendar_enabled = True
         self.base_income = profile["income"] if profile else BASE_REGIONAL_INCOME_PER_ROUND
         self.funds = (profile["funds"] if profile else STARTING_FUNDS) + self.legacy_funds_bonus()
         self.total_arrivals = profile["arrivals"] if profile else 0.0

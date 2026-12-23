@@ -33,9 +33,7 @@ from drift_report import (
     _celebrate_band_rise, _clear_band_note, region_report_html, region_report_text, render_report,
 )
 from drift_rules import (
-    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, INVEST_COST, NEIGHBOR_SUPPORT_AMOUNT, POLICIES,
-    POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float,
-    _to_int,
+    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, INVEST_COST, NEIGHBOR_SUPPORT_AMOUNT, POLICIES, POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float, _to_int, is_week_id,
 )
 from drift_settings import (
     CONFIRM_CHOICES, CONFIRM_STORAGE_KEY, GLOSSARY_ORDER, _guard_large_move, _note_save_activity,
@@ -44,6 +42,7 @@ from drift_settings import (
 )
 from drift_tiers import TIERS, _set_accelerated_severity, apply_tier, choose_atlas
 from drift_trendgraph import TREND_LAYER_LABEL, TREND_RANGES, wellbeing_band
+from drift_regionweek import toggle_region_week
 from drift_undo import (
     _take_full_snapshot, _take_round_start_snapshot, play_rounds, render_round_tools, render_scrubber, reset_round,
     rewind_available, run_whatif, use_rewind_token,
@@ -186,6 +185,9 @@ def _make_skin_handler(skin_id):
 
 
 def on_toggle_calendar(event=None):
+    if is_week_id(region.atlas_region):  # GI-12: the week's schedule stays on
+        announce("The Region of the Week keeps its event schedule on.")
+        return
     region.calendar_enabled = not region.calendar_enabled
     runstate.calendar_note_text = ""
     render()
@@ -651,6 +653,14 @@ def on_atlas_start(level_id):
     render()
     announce(message)
     return ok
+
+
+def on_toggle_region_week(event=None):
+    """GI-12: start this week's region, or go back to the home region."""
+    _ok, message = toggle_region_week()
+    runstate.round_tools_message = message
+    render()
+    announce(message)
 
 
 def on_toggle_scrubber(event=None):

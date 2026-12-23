@@ -16,6 +16,7 @@ const DRIFT_PY_MODULES = [
   "drift_calendar.py",
   "drift_collection.py",
   "drift_undo.py",
+  "drift_regionweek.py",
   "drift_tiers.py",
   "drift_archive.py",
   "drift_plans.py",
@@ -66,6 +67,9 @@ async function main() {
   // GI-9: the shared skill-tree rules (the Legacy tree); the tree itself is drawn by shared/skill-tree.js via legacy.js.
   const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
   pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
+  // GI-12: the shared seeded generator the Region of the Week is made from.
+  const seedSource = await (await fetch("../../shared/seed.py")).text();
+  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
   // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
   await Promise.all(DRIFT_PY_MODULES.map(async (name) => {
     const moduleSource = await (await fetch(name)).text();

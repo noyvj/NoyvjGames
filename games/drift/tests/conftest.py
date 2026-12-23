@@ -40,6 +40,7 @@ ELEMENT_IDS = [
     "legacy-body",
     "legacy-capacity",
     "atlas-status",
+    "region-week-button",
     "scrubber-toggle-button",
     "scrubber-panel",
     "scrubber-note",

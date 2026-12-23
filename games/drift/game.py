@@ -26,7 +26,7 @@ from drift_handlers import (
     on_region_name_input, on_reset_round, on_rewind, on_support_neighbor, on_toggle_accelerated_severity,
     on_toggle_achievements, on_toggle_calendar, on_toggle_changelog, on_toggle_coda, on_toggle_collection,
     on_scrubber_change, on_scrubber_clear, on_scrubber_run, on_systems_click, on_toggle_crisis_start, on_toggle_dual,
-    on_toggle_info_page, on_toggle_ledger, on_toggle_scrubber, setup_batch3,
+    on_toggle_info_page, on_toggle_ledger, on_toggle_region_week, on_toggle_scrubber, setup_batch3,
 )
 from drift_ghost import _ghost_el
 from drift_messages import CODA_LEGACY_CHOICES
@@ -56,6 +56,7 @@ _PART_NAMES = (
     "drift_calendar",
     "drift_collection",
     "drift_undo",
+    "drift_regionweek",
     "drift_tiers",
     "drift_archive",
     "drift_plans",
@@ -174,6 +175,7 @@ def setup():
         ("play-rounds-button", on_play_rounds),
         ("ledger-toggle-button", on_toggle_ledger),
         ("scrubber-toggle-button", on_toggle_scrubber),
+        ("region-week-button", on_toggle_region_week),
         ("scrubber-run-button", on_scrubber_run),
         ("scrubber-clear-button", on_scrubber_clear),
         ("collection-toggle-button", on_toggle_collection),

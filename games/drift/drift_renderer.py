@@ -34,6 +34,7 @@ from drift_rules import (
     THRIVING_WELLBEING_SCORE, subscore_arrow, subscore_sparkline, trend_indicator,
 )
 from drift_tiers import _maybe_update_tier_best, render_atlas_status
+from drift_regionweek import render_region_week
 from drift_trendgraph import wellbeing_band
 from drift_undo import render_round_tools, render_scrubber
 from drift_weekly import sync_weekly
@@ -292,6 +293,7 @@ def render():
     else:
         crisis_button.classList.remove("active")
     render_atlas_status()  # GI-4
+    render_region_week()  # GI-12
     document.getElementById("realloc-button").disabled = not (
         region.funds >= REALLOCATION_FUNDS_COST
         and any(region.capacity[t] >= REALLOCATION_UNITS for t in CAPACITY_TYPES)

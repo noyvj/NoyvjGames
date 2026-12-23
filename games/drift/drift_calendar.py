@@ -8,7 +8,7 @@ from drift_messages import integration_turning_point_message, thriving_callout_m
 from drift_model_region import region
 from drift_rules import (
     BOSS_ROUNDS, CALENDAR_KINDS, CALENDAR_LAST_ROUND, COUNCIL_BRANCHES, COUNCIL_INTERVAL, COUNCIL_PROGRAMS,
-    PERFECT_FIT_FUNDS_PER_STREAK, PERFECT_FIT_MARGIN, PERFECT_FIT_STREAK_CAP, calendar_event_for_round,
+    PERFECT_FIT_FUNDS_PER_STREAK, PERFECT_FIT_MARGIN, PERFECT_FIT_STREAK_CAP, scheduled_event,
     council_next_program,
 )
 
@@ -76,7 +76,7 @@ def perfect_fit_message():
 def calendar_next_event(after_round):
     """The first scheduled event on a round after `after_round`, or None."""
     for r in range(after_round + 1, CALENDAR_LAST_ROUND + 1):
-        event = calendar_event_for_round(r)
+        event = scheduled_event(region.atlas_region, r)
         if event is not None:
             return event
     return None

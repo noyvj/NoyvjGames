@@ -10,8 +10,7 @@ from drift_messages import arrival_stream_dot_count
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    ACCELERATED_SEVERITY_MULTIPLIER, ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CRISIS_START_FUNDS, STARTING_FUNDS, _is_number,
-    _small_int,
+    ACCELERATED_SEVERITY_MULTIPLIER, ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CRISIS_START_FUNDS, STARTING_FUNDS, _is_number, _small_int, is_week_id, start_profile,
 )
 from drift_trendgraph import wellbeing_band
 from drift_undo import _take_round_start_snapshot
@@ -220,6 +219,8 @@ def tier_best_table_html():
 
 def tier_best_note():
     """The line under the tier-best table."""
+    if is_week_id(region.atlas_region):
+        return "A Region of the Week run keeps its own weekly best and does not update these bests."
     if region.atlas_region:
         return "A Region Atlas start has its own numbers, so it does not update the tier bests."
     if region.mentor:
@@ -269,6 +270,8 @@ def choose_atlas(level_id):
 
 
 def atlas_status_text():
+    if is_week_id(region.atlas_region):
+        return f"{start_profile(region.atlas_region)['name']}."  # GI-12: render_region_week() writes the detail
     profile = ATLAS_BY_ID.get(region.atlas_region)
     if profile is None:
         return f"Home region. Reach Thriving by round {ATLAS_CLEAR_ROUND} to open the first Region Atlas start."

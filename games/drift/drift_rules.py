@@ -1,5 +1,8 @@
 """Fixed numbers and content tables: costs, capacity and policy definitions, strain levels, the Crisis Calendar and Council tables, autopilot choices, star goals, plus the small pure helpers (trend arrows, sparklines, number checks). No state."""
 
+import re
+
+import seed as seed_lib  # shared/seed.py, written next to this file by boot.js
 
 STARTING_FUNDS = 300.0
 
@@ -690,3 +693,60 @@ DECISION_LOG_MAX = 2000
 SCRUBBER_MIN_ROUND = 3
 
 MENTOR_BONUS_POINTS = 1  # GI-28: for reaching Thriving no later than the mentor run did
+
+# GI-12: Region of the Week. Everything below comes from the ISO week's number through shared/seed.py, so it is the
+# same for everyone and needs no server. Tested over two years of weeks: a simple balanced plan is Thriving in every one.
+WEEK_PREFIX = "week:"
+WEEK_ROUNDS = 30
+WEEK_FUNDS = (260.0, 300.0, 340.0, 380.0)
+WEEK_INCOME = (45.0, 50.0, 55.0, 60.0)
+WEEK_CAPACITY = (0.0, 10.0, 20.0)
+WEEK_SEVERITY = (0.0, 1.0, 2.0, 3.0)
+WEEK_ARRIVALS = (0.0, 10.0, 20.0, 30.0)
+WEEK_EVENT_ROUNDS = (4, 8, 12, 16, 20, 24)
+WEEK_EVENT_POOL = ("bumper_harvest", "bumper_harvest", "surge", "surge", "budget_cut", "flood")
+WEEK_BOSS_ROUND = 28
+WEEK_BOSS_NAME = "The Week's Test"
+WEEK_BESTS_MAX = 60
+_WEEK_ID = re.compile(r"^week:(\d{4})-W(\d{2})$")
+_week_profiles = {}
+
+
+def week_key(day):
+    year, week, _weekday = day.isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+def is_week_id(value):
+    match = _WEEK_ID.match(value) if isinstance(value, str) else None
+    return bool(match) and 1 <= int(match.group(2)) <= 53
+
+
+def week_profile(start_id):
+    if start_id not in _week_profiles:
+        key = start_id[len(WEEK_PREFIX):]
+        rng = seed_lib.Rng(f"noyvj-drift-region-week|{key}")
+        kinds = rng.shuffled(WEEK_EVENT_POOL)
+        _week_profiles[start_id] = {
+            "id": start_id, "name": f"Region of the Week {key}",
+            "funds": rng.choice(WEEK_FUNDS), "income": rng.choice(WEEK_INCOME),
+            "capacity": {t: rng.choice(WEEK_CAPACITY) for t in CAPACITY_TYPES},
+            "arrivals": rng.choice(WEEK_ARRIVALS), "severity": rng.choice(WEEK_SEVERITY),
+            "events": dict(zip(WEEK_EVENT_ROUNDS, kinds)),
+        }
+    return _week_profiles[start_id]
+
+
+def start_profile(start_id):
+    """The starting numbers of an Atlas or Region-of-the-Week start, or None for the home region."""
+    return week_profile(start_id) if is_week_id(start_id) else ATLAS_BY_ID.get(start_id)
+
+
+def scheduled_event(start_id, round_number):
+    """calendar_event_for_round, except that a week region has its own fixed schedule."""
+    if not is_week_id(start_id):
+        return calendar_event_for_round(round_number)
+    if round_number == WEEK_BOSS_ROUND:
+        return {"round": round_number, "kind": "boss", "name": WEEK_BOSS_NAME}
+    kind = week_profile(start_id)["events"].get(round_number)
+    return {"round": round_number, "kind": kind, "name": CALENDAR_KINDS[kind]["label"]} if kind else None
