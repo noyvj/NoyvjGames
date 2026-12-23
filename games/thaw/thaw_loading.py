@@ -13,6 +13,7 @@ from thaw_presets import _clean_custom_preset
 from thaw_renderer import render
 from thaw_saveparts import _apply_region_state, load_problems, render_load_notice, sanitize_save
 from thaw_sciencelog import MAX_PINNED, _cap_science_log, science_log
+from thaw_setup import import_setup_state
 
 
 def load_state(data):
@@ -33,6 +34,7 @@ def load_state(data):
         return False
     data, found = sanitize_save(data)
     load_problems[:] = found
+    import_setup_state(data, load_problems)
     runstate.undo_used = data.get("undo_used") is True
     runstate._undo_snapshot = None
     runstate.long_game = data.get("long_game") is True

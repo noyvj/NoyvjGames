@@ -7,10 +7,10 @@ from thaw_bridge import _escape
 from thaw_graphs import (
     _graph_end_marker, _melt_status_label, _rescue_status_text, graph_indexes, graph_summary_text,
 )
-from thaw_model import REGION_FLAVOR, deg, region, region_b, region_c, region_d
+from thaw_model import REGION_FLAVOR, deg, invest_cost, region, region_b, region_c, region_d
 from thaw_records import climate_archive
 from thaw_rules import (
-    CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, INVEST_COST, MELT_THRESHOLD, RESCUE_COST,
+    CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, MELT_THRESHOLD, RESCUE_COST,
     SECOND_WARMING_MILESTONE,
 )
 
@@ -232,8 +232,8 @@ def render_focus():
     )
     for category in CATEGORIES:
         button = document.getElementById(f"focus-invest-{category}")
-        button.innerText = f"{CATEGORY_ICON[category]} {CATEGORY_LABEL[category]} ({INVEST_COST[category]})"
-        button.disabled = r.funds < INVEST_COST[category] or runstate.run_over
+        button.innerText = f"{CATEGORY_ICON[category]} {CATEGORY_LABEL[category]} ({invest_cost(category)})"
+        button.disabled = r.funds < invest_cost(category) or runstate.run_over
     rescue = document.getElementById("focus-rescue-button")
     rescue.hidden = not (r.is_critical() and not r.rescue_used)
     rescue.disabled = not r.can_rescue()

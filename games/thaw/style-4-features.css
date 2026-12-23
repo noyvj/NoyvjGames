@@ -299,3 +299,9 @@ html[data-lite="true"] .mascot .mascot-face { animation: none; }
 .settings-code-row > .settings-label, .settings-code-row > .settings-note, .settings-code-row > .settings-code-input { flex: 1 1 100%; }
 .settings-code-row button { margin-right: 0.35rem; }
 #confirm-threshold-select { margin-left: 0.4rem; }
+
+/* G-6 / GG-29 / GG-30 / GG-16 / GG-4: the Run setup panel and the station desk (buttons are built by thaw_setup.py). */
+#run-setup-body .setup-block { margin-bottom: 0.9rem; }
+#run-setup-body .policy-stance-buttons button.secondary[aria-pressed="true"],
+#station-desk button.secondary[aria-pressed="true"] { outline: 2px solid #8fb4ff; outline-offset: 1px; }
+#run-setup-body .comparison-message { margin: 0.2rem 0 0; }

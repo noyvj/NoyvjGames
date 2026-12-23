@@ -3,7 +3,7 @@
 import thaw_runstate as runstate
 from thaw_rules import (
     ACCEL_HISTORY_MAX, BASE_TEMP_RISE_PER_ROUND, CATEGORIES, CRITICAL_ACCELERATION_FACTOR,
-    DAMPENING_PER_MONITOR_UNIT, DAMPENING_PER_PRESERVE_UNIT, FEEDBACK_RATE_PER_DEGREE_OVER,
+    DAMPENING_PER_MONITOR_UNIT, DIFFICULTIES, DAMPENING_PER_PRESERVE_UNIT, FEEDBACK_RATE_PER_DEGREE_OVER,
     HOLD_LINE_CAP_EROSION, HOLD_LINE_ESCALATION_EVERY, HOLD_LINE_ESCALATION_STEP, HOLD_LINE_EVENTS,
     HOLD_LINE_MIN_CAP, HOLD_LINE_MIN_UNTIPPED, INVEST_COST, LONG_GAME_INCOME_SCALE, LONG_GAME_WARMING_SCALE,
     MAX_FEEDBACK_DAMPENING, MELT_THRESHOLD, OUTPUT_INCOME_PER_UNIT, POLICY_STANCES, RESCUE_COST,
@@ -26,6 +26,24 @@ def deg(value, digits=1, plus=False):
 
 def warming_scale():
     return LONG_GAME_WARMING_SCALE if runstate.long_game else 1.0
+
+
+def difficulty_setting(name):
+    """G-6: one number of the chosen difficulty ('rise', 'feedback', 'funds' or 'monitor_cost')."""
+    return DIFFICULTIES.get(runstate.difficulty, DIFFICULTIES["standard"])[name]
+
+
+def feedback_rate():
+    """The methane feedback per degree over the melt threshold, scaled by the difficulty (G-6)."""
+    return FEEDBACK_RATE_PER_DEGREE_OVER * difficulty_setting("feedback")
+
+
+def invest_cost(category):
+    """What one unit of `category` costs now: the table price, with the difficulty's Monitoring
+    price and the daily boon's discount (GG-30) applied."""
+    if category == "monitor":
+        return max(5, difficulty_setting("monitor_cost") - runstate.boon_monitor_discount)
+    return INVEST_COST[category]
 
 
 def output_income_per_unit():
@@ -59,7 +77,7 @@ def base_rise_per_round(round_number=None):
     if round_number is None:
         round_number = region.round_number
     return (
-        BASE_TEMP_RISE_PER_ROUND * warming_scale()
+        BASE_TEMP_RISE_PER_ROUND * warming_scale() * difficulty_setting("rise")
         + HOLD_LINE_ESCALATION_STEP * escalation_level(round_number)
     )
 
@@ -173,7 +191,7 @@ class RegionState:
         actually change: whether next round tips into the critical tier."""
         next_temperature = self.temperature + self.current_rise_rate()
         excess = max(0.0, next_temperature - MELT_THRESHOLD)
-        bonus = excess * FEEDBACK_RATE_PER_DEGREE_OVER * warming_scale() * (1 - self.effective_dampening_fraction())
+        bonus = excess * feedback_rate() * warming_scale() * (1 - self.effective_dampening_fraction())
         return (self.base_rise() + bonus) / self.base_rise()
 
     def restoration_active(self):
@@ -183,7 +201,7 @@ class RegionState:
         """acceleration_factor() as it would read on investment dampening
         alone, so a temporary rescue can't count toward stabilization."""
         excess = max(0.0, self.temperature - MELT_THRESHOLD)
-        bonus = excess * FEEDBACK_RATE_PER_DEGREE_OVER * warming_scale() * (1 - self.feedback_dampening_fraction())
+        bonus = excess * feedback_rate() * warming_scale() * (1 - self.feedback_dampening_fraction())
         return (self.base_rise() + bonus) / self.base_rise()
 
     def _apply_restoration(self):
@@ -244,7 +262,7 @@ class RegionState:
         return "flat"
 
     def invest(self, category):
-        cost = INVEST_COST[category]
+        cost = invest_cost(category)
         if self.funds < cost:
             return False
         intervention = category in ("preserve", "monitor")
@@ -340,7 +358,7 @@ class RegionState:
         how far past it the temperature has climbed. Intervention
         investment dampens this, never the background rise itself."""
         excess = max(0.0, self.temperature - MELT_THRESHOLD)
-        raw_bonus = excess * FEEDBACK_RATE_PER_DEGREE_OVER * warming_scale()
+        raw_bonus = excess * feedback_rate() * warming_scale()
         return raw_bonus * (1 - self.effective_dampening_fraction())
 
     def current_rise_rate(self):
@@ -396,7 +414,7 @@ class RegionState:
 
         counterfactual_excess = max(0.0, self.counterfactual_temperature - MELT_THRESHOLD)
         counterfactual_rate = base_rise_at_start + (
-            counterfactual_excess * FEEDBACK_RATE_PER_DEGREE_OVER * warming_scale()
+            counterfactual_excess * feedback_rate() * warming_scale()
         )
         self.counterfactual_temperature += counterfactual_rate
 

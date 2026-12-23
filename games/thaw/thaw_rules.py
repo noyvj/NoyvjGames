@@ -196,3 +196,15 @@ PLANNER_MAX_UNITS = 99
 PLANNER_W = 320
 PLANNER_H = 110
 PLAN_ORDER = ("preserve", "monitor", "output")  # what gets bought first when funds run short
+
+
+# G-6: three named difficulty presets (Th2: no free sliders), chosen once before round 1 like the long game. Each
+# scales the background rise and the methane feedback, shifts every region's starting funds and sets the Monitoring
+# cost. Standard is the game as it always was; a Gentle or Severe run is tagged unranked and stays out of the
+# community comparison.
+DIFFICULTY_KEYS = ("gentle", "standard", "severe")
+DIFFICULTIES = {
+    "gentle": {"label": "Gentle", "rise": 0.8, "feedback": 0.75, "funds": 100.0, "monitor_cost": 15},
+    "standard": {"label": "Standard", "rise": 1.0, "feedback": 1.0, "funds": 0.0, "monitor_cost": 20},
+    "severe": {"label": "Severe", "rise": 1.2, "feedback": 1.25, "funds": -60.0, "monitor_cost": 25},
+}

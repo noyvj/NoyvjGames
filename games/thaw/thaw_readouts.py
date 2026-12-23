@@ -8,10 +8,10 @@ import thaw_runstate as runstate
 from thaw_bridge import _escape, _read_local_storage_item, _write_local_storage_item
 from thaw_graphs import _melt_status_label
 from thaw_mechanics import CRATE_EVERY, crates_ready
-from thaw_model import deg, escalation_event_name, region, region_b, region_c, warming_scale
+from thaw_model import deg, escalation_event_name, feedback_rate, region, region_b, region_c, warming_scale
 from thaw_presets import best_region_message, hard_mode_reveal_lines
 from thaw_rules import (
-    DAMPENING_PER_MONITOR_UNIT, DAMPENING_PER_PRESERVE_UNIT, FEEDBACK_RATE_PER_DEGREE_OVER, ICE_AGE_TIERS,
+    DAMPENING_PER_MONITOR_UNIT, DAMPENING_PER_PRESERVE_UNIT, ICE_AGE_TIERS,
     LONG_GAME_WARMING_SCALE, MELT_THRESHOLD, TEMP_UNITS, TEMP_UNIT_STORAGE_KEY,
 )
 from thaw_sciencelog import _log_action, pinned_highlight_lines, science_log
@@ -259,7 +259,7 @@ def rate_breakdown(r):
     uncapped contributions (the 85% cap is applied to the total)."""
     base = r.base_rise()
     excess = max(0.0, r.temperature - MELT_THRESHOLD)
-    raw = excess * FEEDBACK_RATE_PER_DEGREE_OVER * warming_scale()
+    raw = excess * feedback_rate() * warming_scale()
     invest_fraction = r.feedback_dampening_fraction()
     uncapped = {
         "preserve": r.capacity["preserve"] * DAMPENING_PER_PRESERVE_UNIT,

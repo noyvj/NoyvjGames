@@ -5,6 +5,8 @@ Other modules read and write them as `runstate.x`, never as a copied name."""
 
 long_game = False
 hold_the_line = False
+boon_monitor_discount = 0  # GG-30: how much cheaper Monitoring is today (0 unless today's daily boon chose it)
+difficulty = "standard"  # G-6: "gentle" | "standard" | "severe" (thaw_rules.DIFFICULTIES)
 temp_unit = "c"
 
 worst_case_region_revealed = False
@@ -92,6 +94,8 @@ pace_best = None  # thaw_pace sets the stored best pace here when it is imported
 LIVE_NAMES = (
     "long_game",
     "hold_the_line",
+    "difficulty",
+    "boon_monitor_discount",
     "temp_unit",
     "worst_case_region_revealed",
     "worst_case_intro_seen",

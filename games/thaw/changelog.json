@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-23",
+    "entry": "New: Run setup > Difficulty. Pick Gentle, Standard or Severe before the first round. Gentle slows the background rise (x0.8) and the methane feedback (x0.75), adds 100 starting funds and makes Monitoring cost 15; Severe does the opposite (x1.2, x1.25, 60 fewer funds, Monitoring 25). Standard is the game as it always was. A non-Standard run is marked unranked and kept out of the community comparison, and the choice is saved with the game."
+  },
+  {
     "date": "2026-10-12",
     "entry": "Changed: the best-run pace line now runs through the site's shared ghost. Region A's graph labels the dashed line Ghost: best run (dashed), and a screen reader gets one plain sentence about it (for example: Ghost: you are 0.4 degrees ahead of your best run at round 7; lower temperature is ahead). A best run longer than 120 rounds is now thinned evenly instead of cut off, so the line can cover the whole run. Your stored best run, your save and every number in the game are unchanged, and Hide the best-run pace line in Settings still switches the whole thing off."
   },

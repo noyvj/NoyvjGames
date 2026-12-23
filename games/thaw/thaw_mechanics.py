@@ -329,6 +329,8 @@ def unranked_reasons():
         reasons.append("the long game")
     if runstate.hold_the_line:
         reasons.append("Hold the Line")
+    if runstate.difficulty != "standard":
+        reasons.append("a custom difficulty")  # G-6
     return reasons
 
 

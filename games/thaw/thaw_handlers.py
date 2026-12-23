@@ -33,6 +33,7 @@ from thaw_rules import CATEGORIES, RESCUE_COST
 from thaw_runs import _announce_escalation, check_run_end, render_compare
 from thaw_saveparts import load_problems, render_load_notice
 from thaw_savestate import get_state
+from thaw_setup import handle_setup_action
 from thaw_sciencelog import (
     MAX_PINNED, _auto_play_worst_case_region, _log_action, _record_round_events, render_science_log,
     science_log, science_log_text, set_log_filter, set_log_pinned, set_log_query,
@@ -120,6 +121,30 @@ def _make_save_preset_handler(prefix):
 def on_confirm_threshold_change(event=None):
     set_confirm_threshold(document.getElementById("confirm-threshold-select").value)
     render_confirm_threshold()
+
+
+def on_run_setup_click(event=None):
+    """One delegated listener for every button in the Run setup panel and the station desk (their buttons are
+    rebuilt when the game changes, so they cannot carry their own listeners)."""
+    target = getattr(event, "target", None)
+    closest = getattr(target, "closest", None)
+    button = closest("[data-action]") if closest is not None else None
+    if button is None:
+        return
+    action = button.getAttribute("data-action")
+    if handle_setup_action(action):
+        render()
+        _check_new_achievements_for_toast()
+        _refocus_action(action)
+
+
+def _refocus_action(action):
+    """A rebuilt button loses keyboard focus, so it goes back to the same action (or the desk when it is gone)."""
+    try:
+        again = document.querySelector(f'[data-action="{action}"]') or document.getElementById("station-desk")
+        again.focus()
+    except Exception:  # noqa: BLE001 -- no focus support (tests)
+        pass
 
 
 def on_toggle_hard_mode(event=None):
