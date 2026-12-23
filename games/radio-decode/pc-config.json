@@ -1,0 +1,42 @@
+{
+  "windows": [
+    ["logbook-panel", "logbook-toggle-button", "Logbook"],
+    ["toolkit-panel", "toolkit-toggle-button", "Toolkit"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Radio Decode"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["logbook-toggle-button", "📓"],
+      ["toolkit-toggle-button", "🧰"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#goals"],
+    "stage": ["#bench-panel"],
+    "side": ["#receiver-panel", "#hint-box", ".legend", "#difficulty-panel", "#tally"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Receiver and hints",
+  "hints": [
+    [", .", "Turn the knob"],
+    ["A to Z", "Read a symbol"],
+    ["Backspace", "Rub out"],
+    ["Arrows", "Next symbol"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

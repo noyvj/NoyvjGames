@@ -1,0 +1,24 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "Radio Decode is complete for now: fourteen achievements that each show how close you are, and a Desktop layout with the decoder bench as the stage, the receiver and hints beside it and everything else in icons and a Menu. Starting a New Game now asks before it empties the Logbook kept in your browser."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Radio Decode now has a front door and a manual: an opening screen with a short tutorial you can skip, an About page with the real codes and where they were read, this What's New list, a keyboard help card (press ?), optional soft sounds, and a light theme."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Cross Wires and The Long Call are on the air, which brings the band to fifty messages. A hint ladder waits on every message (a nudge, then the right decoders, then the settings and the first word), three goals stay in view, and Easy, Normal or Hard sets how much help the ladder gives."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Dots and Dashes and Shifted Voices have arrived with Morse, the shift wheel and the mirror alphabet, and a Toolkit shelf that fills in a card for each decoder you have used."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "First signals from Cold Harbour Post: turn the knob until a station comes clean, read bits and hex with the letter table, and file each message in your Logbook. Nothing is timed and a wrong try costs nothing."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+"""Radio Decode, band 2: Dots and Dashes (Morse). A storm comes over Wren's ridge and the mast has to be mended. Original fiction written for this game."""
+
+_MORSE = (("morse", {}),)
+
+BAND = {
+    "name": "Dots and Dashes",
+    "blurb": "Weather on the ridge. When the voice breaks up, Wren taps it out instead.",
+    "positions": (12, 30, 49, 66, 83, 101, 125, 143, 165, 188),
+    "messages": (
+        {"id": "d01", "title": "Weather", "layers": _MORSE,
+         "plain": "A storm is coming over the ridge.",
+         "after": "Wren sends it slowly, one mark at a time."},
+        {"id": "d02", "title": "The choir", "layers": _MORSE,
+         "plain": "The mast is humming like a choir.",
+         "after": "You can almost hear it under the static."},
+        {"id": "d03", "title": "Loose wire", "layers": _MORSE,
+         "plain": "One wire came loose. I will tie it down.",
+         "after": "Please be careful up there, you think, to nobody."},
+        {"id": "d04", "title": "Correction", "layers": _MORSE,
+         "plain": "I was wrong, the wind is from the north.",
+         "after": "Wren corrects themselves as if somebody were keeping score."},
+        {"id": "d05", "title": "Battery room", "layers": _MORSE,
+         "plain": "Rain in the battery room. Mop found.",
+         "after": "Short, practical, and very pleased about the mop."},
+        {"id": "d06", "title": "Still here", "layers": _MORSE,
+         "plain": "Still on air. Tea would help.",
+         "after": "The kettle, you remember, does not work."},
+        {"id": "d07", "title": "Small victory", "layers": _MORSE,
+         "plain": "The kettle works again. Small victory.",
+         "after": "You find that you are smiling at the radio."},
+        {"id": "d08", "title": "Visitor", "layers": _MORSE,
+         "plain": "A gull sat on the mast and would not move.",
+         "after": "Wren sounds glad of the company."},
+        {"id": "d09", "title": "Clear sky", "layers": _MORSE,
+         "plain": "The storm has passed. The sky is clean.",
+         "after": "The signal is the clearest it has been."},
+        {"id": "d10", "title": "Rest now", "layers": _MORSE,
+         "plain": "You are still there. I can tell. Rest now.",
+         "after": "You did not say anything. Somehow Wren knows anyway."},
+    ),
+}

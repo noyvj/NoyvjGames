@@ -1,0 +1,216 @@
+{
+  "name": "Radio Decode",
+  "working_title": true,
+  "blurb": "A quiet radio puzzle: turn the dial, catch strange transmissions in bits, hex, Morse and ciphers, and decode each into a short log entry from a lone relay operator. Fifty messages, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#6ff0c2",
+  "bg": [
+    "#11242a",
+    "#070c0d"
+  ],
+  "status": "All 7 folder milestones complete: you are the night listener at Cold Harbour Post; turn the dial to a station, decode it with a small toolkit (bits, hex, Morse, shift wheel, mirror alphabet, word reverse, rail fence, keyword shift and two-step chains) and file each short log entry from Wren in the Logbook (50 messages in five bands, each proved to decode, a hint ladder, three goals, a Toolkit shelf, 14 achievements, Easy/Normal/Hard, live Wikipedia facts, Desktop boot). Nothing is timed or lost and there is no luck. Hub registration (QI-11-R) is still to do.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "jump",
+      "id": "n01"
+    },
+    {
+      "action": "jump",
+      "id": "n03"
+    },
+    {
+      "action": "tune",
+      "pos": 20,
+      "live": true
+    },
+    {
+      "action": "tune",
+      "pos": 37
+    },
+    {
+      "action": "turn",
+      "by": 1
+    },
+    {
+      "action": "turn",
+      "by": -10
+    },
+    {
+      "action": "band",
+      "band": 1
+    },
+    {
+      "action": "band",
+      "band": 2
+    },
+    {
+      "action": "decoder",
+      "slot": 1,
+      "name": "bits"
+    },
+    {
+      "action": "decoder",
+      "slot": 1,
+      "name": "hex"
+    },
+    {
+      "action": "decoder",
+      "slot": 1,
+      "name": "shift"
+    },
+    {
+      "action": "decoder",
+      "slot": 2,
+      "name": "mirror"
+    },
+    {
+      "action": "decoder",
+      "slot": 1,
+      "name": ""
+    },
+    {
+      "action": "setting",
+      "slot": 1,
+      "shift": 3
+    },
+    {
+      "action": "setting",
+      "slot": 1,
+      "key": "TEA"
+    },
+    {
+      "action": "read",
+      "i": 0,
+      "letter": "I",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 1,
+      "letter": "S",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 3,
+      "letter": "A",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 4,
+      "letter": "N",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 5,
+      "letter": "Y",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 6,
+      "letter": "O",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 8,
+      "letter": "E",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 13,
+      "letter": "T",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 14,
+      "letter": "H",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 18,
+      "letter": "B",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 21,
+      "letter": "D",
+      "all": true
+    },
+    {
+      "action": "read",
+      "i": 0,
+      "letter": "",
+      "all": false
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "file"
+    },
+    {
+      "action": "file"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "file"
+    },
+    {
+      "action": "jump",
+      "id": "n05"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    }
+  ],
+  "smoke_steps": 400
+}
