@@ -40,6 +40,7 @@ from grid_replay_ui import render_replay
 from grid_compare import render_compare
 from grid_newplants_ui import render_newplants
 from grid_neighbours_ui import render_neighbours
+from grid_dispatch_ui import render_dispatch
 from grid_challenge_ui import render_challenges
 from grid_features_ui import render_autopilot, render_market, render_rnd, render_storm, render_town
 from grid_achievement_cards import update_achievements_display
@@ -151,6 +152,7 @@ def render():
     render_compare()
     render_newplants()
     render_neighbours()
+    render_dispatch()
     render_town()
     render_storm()
     render_rnd()

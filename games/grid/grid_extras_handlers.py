@@ -18,6 +18,7 @@ from grid_replay_ui import copy_code, make_code, show_replay
 from grid_compare import on_compare_click, render_compare
 from grid_newplants_ui import apply_newplants_action, render_newplants
 from grid_neighbours_ui import apply_neighbours_action, render_neighbours
+from grid_dispatch_ui import apply_dispatch_action, render_dispatch
 from grid_features_ui import apply_storm_prep_action
 from grid_after_action import after_action
 from grid_announce import _check_new_achievements_for_toast
@@ -236,6 +237,13 @@ def on_neighbours_click(event=None):
         render()
 
 
+def on_dispatch_click(event=None):
+    """GC-3: the daily dispatch puzzle's buttons."""
+    if apply_dispatch_action(event):
+        after_action()
+        render()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
@@ -272,5 +280,7 @@ def wire_extras_listeners():
     document.getElementById("newplants-panel").addEventListener("toggle", create_proxy(lambda event=None: render_newplants()))
     document.getElementById("neighbours-body").addEventListener("click", create_proxy(on_neighbours_click))
     document.getElementById("neighbours-panel").addEventListener("toggle", create_proxy(lambda event=None: render_neighbours()))
+    document.getElementById("dispatch-body").addEventListener("click", create_proxy(on_dispatch_click))
+    document.getElementById("dispatch-panel").addEventListener("toggle", create_proxy(lambda event=None: render_dispatch()))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

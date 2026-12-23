@@ -220,6 +220,7 @@ ELEMENT_IDS += ['replay-panel', 'replay-summary', 'replay-note', 'replay-code', 
 ELEMENT_IDS += ["compare-panel", "compare-summary", "compare-body"]
 ELEMENT_IDS += ["newplants-panel", "newplants-summary", "newplants-body"]
 ELEMENT_IDS += ["neighbours-panel", "neighbours-summary", "neighbours-body", "storm-prep"]
+ELEMENT_IDS += ["dispatch-panel", "dispatch-summary", "dispatch-body"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

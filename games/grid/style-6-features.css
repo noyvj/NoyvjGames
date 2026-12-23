@@ -48,3 +48,7 @@ html[data-reduced-motion="true"] .skyline-graphic.ribbon-a, html[data-reduced-mo
 /* GC-5: one block per new plant type. */
 .panel-row { margin-top: 0.6rem; border-top: 1px solid rgba(140, 160, 255, 0.25); padding-top: 0.4rem; }
 .panel-row h4 { margin: 0 0 0.2rem; font-size: 0.95rem; }
+
+/* GC-3: the 24-hour stack; the demand line is dashed so it is not told apart by colour alone. */
+.dispatch-svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; }
+.dispatch-demand { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-dasharray: 4 2; }

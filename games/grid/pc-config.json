@@ -252,6 +252,15 @@
       ],
       "group": "Game",
       "label": "🤝 Neighbour trading"
+    },
+    {
+      "id": "pc-dispatch-panel",
+      "title": "Daily dispatch puzzle",
+      "members": [
+        "#dispatch-panel"
+      ],
+      "group": "Game",
+      "label": "🕒 Daily dispatch"
     }
   ],
   "readouts": [
