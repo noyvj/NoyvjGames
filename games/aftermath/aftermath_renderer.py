@@ -8,6 +8,7 @@ from aftermath_achievements import (
     update_achievements_display,
 )
 from aftermath_bonuses import entry_aid, render_neighbour_aid
+from aftermath_boss import boss_phase_text
 from aftermath_challenges import challenge_result_text, render_builder, render_challenge, render_ghost
 from aftermath_chronicle import render_chronicle, render_founding
 from aftermath_codex import (
@@ -212,7 +213,8 @@ def render():
         next_type = runstate.run.next_event_type()
         next_event_el = document.getElementById("next-event-display")
         next_omen = omen_text(runstate.run.omen_at(runstate.run.event_index))  # GE-27: shown before the event
-        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}" + (f" \u2014 {next_omen}" if next_omen else "")
+        boss_phase = runstate.run.boss_phase_at(runstate.run.event_index)  # GE-4
+        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}" + (f" \u2014 {next_omen}" if next_omen else "") + (f" \u2014 {boss_phase_text(boss_phase)}" if boss_phase else "")
         next_event_el.className = f"status-line event-category--{EVENT_CATEGORY[next_type]}"
 
         # E8/E16: expected-damage-this-event preview, numeric severity band.

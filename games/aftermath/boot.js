@@ -6,6 +6,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_runstate.py",
   "aftermath_rules.py",
   "aftermath_variants.py",
+  "aftermath_boss.py",
   "aftermath_persist.py",
   "aftermath_skilltree.py",
   "aftermath_bonuses.py",

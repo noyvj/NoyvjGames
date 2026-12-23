@@ -82,6 +82,8 @@ def get_state():
         **({"omens": True} if runstate.run.omens else {}),
         # GE-28: critical insights, only when switched on.
         **({"insight": True} if runstate.run.insight else {}),
+        # GE-4: the Compound Disaster boss (two more events at the end of the schedule), only when switched on.
+        **({"boss": True} if runstate.run.boss else {}),
         # GE-7: the curses taken, only when there are any.
         **({"curses": list(runstate.run.curses)} if runstate.run.curses else {}),
         # GE-6 / GE-12: emergency actions spent, the one armed for the next event and the cover held for it (resources
@@ -140,6 +142,8 @@ def load_state(data):
             custom_name=data.get("custom_name") if isinstance(data.get("custom_name"), str) else None,
         )
     runstate.run = restored
+    if data.get("boss") is True:  # GE-4: absent from older saves; a challenge or built schedule has no boss
+        runstate.run.set_boss(True, force=True)
     runstate.run.event_index = data["event_index"]
     runstate.run.resources = data["resources"]
     runstate.run.resilience_capacity = data["resilience_capacity"]

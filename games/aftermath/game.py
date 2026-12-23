@@ -52,6 +52,7 @@ _PART_NAMES = (
     "aftermath_runstate",
     "aftermath_rules",
     "aftermath_variants",
+    "aftermath_boss",
     "aftermath_persist",
     "aftermath_skilltree",
     "aftermath_bonuses",

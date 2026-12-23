@@ -5,6 +5,7 @@ from pyodide.ffi import create_proxy
 
 import aftermath_runstate as runstate
 from aftermath_bonuses import format_duration, founding_silenced, run_timer_enabled
+from aftermath_boss import BOSS_NAME, boss_phase_of
 from aftermath_pastruns import expected_next_event_damage
 from aftermath_persist import VERY_BAD_RUN_SCORE, _el, _now
 from aftermath_rules import (
@@ -47,6 +48,8 @@ def event_announcement(entry):
     text = (
         f"{EVENT_LABEL[entry['type']]} hit, {entry['damage']:.0f} damage, {prevented:.0f} prevented."
     )
+    if boss_phase_of(entry):  # GE-4
+        text = f"{BOSS_NAME}, phase {boss_phase_of(entry)} of 2. " + text
     if entry.get("omen"):  # GE-27
         text += f" {omen_text(entry['omen'])}."
     if entry.get("emergency") in EMERGENCY_ACTIONS:  # GE-6
@@ -128,6 +131,8 @@ def knowledge_breakdown_lines(run_state):
         )
     if info["insights"]:  # GE-28
         lines.append(f"{INSIGHT_SPARKLE} x{info['insights']}: +{info['insight_bonus']} knowledge (a flawless defence at an insight event is worth double)")
+    if info["boss_bonus"]:  # GE-4
+        lines.append(f"{BOSS_NAME} faced" + (" and both phases held" if info["boss_held"] else "") + f": +{info['boss_bonus']} knowledge")
     if info["curse_bonus"]:  # GE-7
         lines.append(f"{curse_text(run_state.curses)}: +{info['curse_bonus']} knowledge")
     lines.append(f"Total: {info['total']} knowledge point{'s' if info['total'] != 1 else ''}")
@@ -141,6 +146,8 @@ def knowledge_preview_detail(run_state):
         detail += f", +{info['flawless_bonus']} Flawless Defense"
     if info["insights"]:  # GE-28
         detail += f", +{info['insight_bonus']} critical insight"
+    if info["boss_bonus"]:  # GE-4
+        detail += f", +{info['boss_bonus']} {BOSS_NAME}"
     if info["curse_bonus"]:  # GE-7
         detail += f", +{info['curse_bonus']} cursed season"
     return f" ({detail})"

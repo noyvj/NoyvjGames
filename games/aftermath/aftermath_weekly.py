@@ -21,7 +21,7 @@ NOT_PLAIN = "This challenge needs a plain classic run (not extended, a built sch
 
 def _plain(run):
     """A classic run of the player's own: not a friend's challenge, not a built schedule, not extended."""
-    return run.scenario == DEFAULT_SCENARIO and not run.extended and not run.normalised and not run.custom_events
+    return run.scenario == DEFAULT_SCENARIO and not run.extended and not run.normalised and not run.custom_events and not run.boss
 
 
 def _result(run, target):

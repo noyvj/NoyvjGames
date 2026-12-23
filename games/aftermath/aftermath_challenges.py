@@ -32,7 +32,7 @@ render = None
 def ghost_run_eligible(run_state):
     """Can this run be compared with a ghost (and become one)? Not a friend's challenge, a built schedule
     or a run with neighbour aid planned or received."""
-    return not (run_state.normalised or run_state.custom_events or run_state.aid_given or neighbour_aid_plan(run_state))
+    return not (run_state.normalised or run_state.custom_events or run_state.aid_given or run_state.boss or neighbour_aid_plan(run_state))
 
 
 def _load_resources_log(raw, event_index):
@@ -219,7 +219,7 @@ def run_code_fields(run_state=None):
     run_state = run_state or runstate.run
     if not run_state.is_complete():
         return None
-    if run_state.aid_given:  # R-31: a run with neighbour aid is not on equal terms, so it has no code
+    if run_state.aid_given or run_state.boss:  # R-31 / GE-4: a run with neighbour aid or a boss is not on equal terms, so it has no code
         return None
     seed_text = seed_text_for_int(run_code_seed_number(run_state))
     if seed_text is None:

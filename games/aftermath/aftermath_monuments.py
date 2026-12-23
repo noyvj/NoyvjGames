@@ -28,7 +28,7 @@ def earn_monument(run):
     three of at least MONUMENT_MIN_RUNS, was not helped by neighbour aid and was not a hand-built schedule (the same runs
     that never count as records). Returns the monument or None."""
     history = runstate.run_history
-    if len(history) < MONUMENT_MIN_RUNS or run.custom_events or run.aid_given:
+    if len(history) < MONUMENT_MIN_RUNS or run.custom_events or run.aid_given or run.boss:  # GE-4: a boss run is kept off records
         return None
     rank = score_rank(run.run_score(), history[:-1])
     if rank > 3:

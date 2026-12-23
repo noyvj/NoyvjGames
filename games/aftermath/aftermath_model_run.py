@@ -5,6 +5,9 @@ import math
 
 import aftermath_runstate as runstate
 from aftermath_achievements import _note_achievement_progress, _season_run_finished
+from aftermath_boss import (
+    BOSS_PHASES, BOSS_REUSES_EMERGENCY_ACTIONS, BOSS_SEVERITY_FACTOR, boss_knowledge,
+)
 from aftermath_bonuses import (
     DEFAULT_LOOK, TIMER_MAX_STEP, adaptive_growth_bonus, category_memory_bonus, category_mitigation_bonus,
     category_skill_bonus, early_warning_mitigation_bonus, entry_aid, founding_owned,
@@ -113,6 +116,8 @@ class RunState:
         self.omens = False
         # GE-28: opt-in critical insights (saved only when on).
         self.insight = False
+        # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
+        self.boss = False
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
@@ -142,6 +147,8 @@ class RunState:
         action = EMERGENCY_ACTIONS[key]
         if self.is_complete() or self.normalised:
             return "closed", "Emergency actions are not available here."
+        if self.boss_phase_at(self.event_index) and not BOSS_REUSES_EMERGENCY_ACTIONS:  # GE-4 / Af3
+            return "closed", "Emergency actions are closed for the Compound Disaster."
         if self.emergency_armed == key:
             return "armed", ""
         if key in self.emergency_used:
@@ -219,6 +226,25 @@ class RunState:
             self.emergency_armed = None
         return extras
 
+    # ---- GE-4: the Compound Disaster boss --------------------------------------------------------
+    def set_boss(self, flag, force=False):
+        """Adds (or removes) the two boss phases at the end of the schedule. Same rules as set_omens, and a built schedule
+        has no boss. `force` is for load_state, which rebuilds a saved run that is already under way."""
+        if self.normalised or self.custom_events or not (force or self.can_change_options()):
+            return False
+        flag = bool(flag)
+        if flag and not self.boss:
+            self.schedule = list(self.schedule) + list(BOSS_PHASES)  # a copy: the scenario's own list is never changed
+        elif self.boss and not flag:
+            self.schedule = list(self.schedule[:-len(BOSS_PHASES)])
+        self.boss = flag
+        return True
+
+    def boss_phase_at(self, index):
+        """0 for an ordinary event, 1 or 2 for the first or second phase of the boss."""
+        start = len(self.schedule) - len(BOSS_PHASES)
+        return index - start + 1 if self.boss and index >= start else 0
+
     def set_curses(self, keys):
         """GE-7: takes up to three curses for the run (unknown keys are dropped). Same rules as set_omens."""
         if not self.can_change_options() or self.normalised:
@@ -261,6 +287,8 @@ class RunState:
         factor = OMENS[omen]["factor"] if omen else 1.0
         if "deluge" in self.curses and self.schedule[index] == "flood":  # GE-7
             factor *= CURSE_FLOOD_FACTOR
+        if self.boss_phase_at(index):  # GE-4
+            factor *= BOSS_SEVERITY_FACTOR
         return factor
 
     def growth_locked(self):
@@ -518,6 +546,9 @@ class RunState:
         self.resources = max(0.0, self.resources - damage)
         self.damage_taken += damage
         extras = self._settle_cover_and_emergency(damage)  # GE-6 / GE-12
+        phase = self.boss_phase_at(self.event_index)
+        if phase:
+            extras["boss"] = phase  # GE-4: the saved log says which entries were the boss
         omen = self.omen_at(self.event_index)  # GE-27
         insight = self.insight_at(self.event_index)  # GE-28
         self.event_log.append({
@@ -584,6 +615,7 @@ class RunState:
                         **({"omens": True} if self.omens else {}),
                         **({"insight": True} if self.insight else {}),
                         **({"curses": list(self.curses)} if self.curses else {}),
+                        **({"boss": True} if self.boss else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -596,7 +628,7 @@ class RunState:
                 earn_monument(self)  # GE-30: a top-three score leaves a monument
                 record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
                 _season_run_finished(self.resources)
-                if not self.custom_events:  # E-13: a hand-built schedule never competes on the board
+                if not self.custom_events and not self.boss:  # E-13 / GE-4: a hand-built or boss schedule never competes on the board
                     _report_hardest_schedule(self)  # E23
 
                 # Playstyle achievements -- only recorded the first time a
@@ -645,7 +677,8 @@ class RunState:
             base = max(1, round(base * factor))
         flawless = flawless_count(self.event_log)
         insights = self.insight_count()  # GE-28
-        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE
+        _faced, boss_held, boss_bonus = boss_knowledge(self.event_log)  # GE-4
+        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE + boss_bonus
         before_curses = base + bonus
         multiplier = curse_multiplier(self.curses)  # GE-7: never below 1, so a curse can only add
         total = max(before_curses, int(before_curses * multiplier + 0.5))
@@ -658,7 +691,9 @@ class RunState:
             "base": base,
             "floor_applied": raw < 1,
             "flawless": flawless,
-            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE,
+            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE - boss_bonus,
+            "boss_bonus": boss_bonus,
+            "boss_held": boss_held,
             "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
             "total": total,
             "schedule_factor": factor,

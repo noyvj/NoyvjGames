@@ -193,7 +193,7 @@ def new_record_run_indexes():
     for index, entry in enumerate(run_log_history):
         if not isinstance(entry, dict):
             continue  # a damaged stored entry never breaks the list
-        if entry.get("neighbour_aid"):  # R-31: a run helped by neighbour aid is never a record and sets no bar
+        if entry.get("neighbour_aid") or entry.get("boss"):  # R-31 / GE-4: a run helped by neighbour aid, or with the boss, is never a record and sets no bar
             continue
         score = entry.get("score", 0)
         if best is not None and score > best:
@@ -217,6 +217,8 @@ def run_mode(entry):
     custom = entry.get("custom_schedule")  # E-13: runs on a built schedule are tagged when logged
     if isinstance(custom, str) and custom:
         return {"scenario": None, "extended": False, "custom": custom}
+    if entry.get("boss"):  # GE-4: the last two events are the boss's phases, not part of the scenario's schedule
+        types = types[:-2]
     length = len(SCENARIOS[DEFAULT_SCENARIO]["schedule"])
     extended = len(types) == 2 * length and types[:length] == types[length:]
     base = types[:length] if extended else types
@@ -229,7 +231,7 @@ def run_mode_label(entry):
     if mode.get("custom"):
         return f"Custom schedule: {mode['custom']}"
     label = SCENARIOS[mode["scenario"]]["label"] if mode["scenario"] else "Custom schedule"
-    return label + (", extended" if mode["extended"] else "")
+    return label + (", extended" if mode["extended"] else "") + (", Compound Disaster" if entry.get("boss") else "")
 
 
 def run_note(run_number):
@@ -661,7 +663,7 @@ def toughest_survived_run_badge_earned():
     resources -- a personal-best-style marker for surviving a genuinely
     tough schedule, separate from the per-skill badges."""
     for entry in run_log_history:
-        if entry.get("neighbour_aid"):  # R-31: a run helped by neighbour aid does not count
+        if entry.get("neighbour_aid") or entry.get("boss"):  # R-31 / GE-4: a run helped by neighbour aid, or with the boss, does not count
             continue
         if entry.get("score", 0) > 0 and severity_label(average_severity(entry.get("event_log", []))) == "severe":
             return True
@@ -672,7 +674,7 @@ def toughest_badge_title():
     """E-9: the badge's tooltip. Earned: names the run and shows the raw and adjusted score;
     not yet: says what earns it."""
     for entry in run_log_history:
-        if entry.get("neighbour_aid"):  # R-31
+        if entry.get("neighbour_aid") or entry.get("boss"):  # R-31 / GE-4
             continue
         if entry.get("score", 0) > 0 and severity_label(average_severity(entry.get("event_log", []))) == "severe":
             return (
