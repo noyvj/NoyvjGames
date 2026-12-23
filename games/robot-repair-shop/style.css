@@ -180,3 +180,10 @@ html[data-animate="on"]:not([data-reduced-motion="true"]) .rr-body.moved { anima
 .changelog-date { font-weight: 700; color: var(--accent); }
 .changelog-text { margin: 0.1rem 0 0.6rem; }
 #difficulty-panel { padding: 0.3rem 0.8rem; }
+
+.ach-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border-color: var(--ok); border-width: 2px; }
+.ach-list .tick { display: inline-block; min-width: 4rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
+.ach-list li.earned .tick { border-style: double; border-width: 3px; }
+.achievements-count { font-weight: 700; }

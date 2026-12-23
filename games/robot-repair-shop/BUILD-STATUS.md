@@ -9,9 +9,10 @@ Updated after every milestone. Read `planning/robot-repair-shop-plan.md`, `CLAUD
 - M3 Shelves 2-4 (2026-12-24): `robots_2.py` to `robots_4.py` (24 robots), `gifts.py` (24 gifts so far; Chalk Notes, Stethoscope, Twin Probe are tools), `friends.py` (visit queue, door, collect), Friends panel, door card, Twin Probe and Chalk Notes. Shelf n+1 opens at 4 of 6. The Stethoscope button comes with the hint ladder (M4).
 - M4 Shelves 5-6 (2026-12-24): `robots_5.py` (chains), `robots_6.py` (six wires, all parts): 36 robots, 36 gifts, `hints.py` (nudge, hint, answer with faint ghost cables and "Wire it for me"; Stethoscope), `goals.py` (three goals). Difficulty is in the engine; the picker is mounted in M5. First complete game.
 - M5 Standard kit (2026-12-24): opening screen, tutorial, About (`info.py`, `sources.json`: three Wikipedia pages read 2026-12-24), What's New (`changelog.json`), keyboard help, confirm dialogs, difficulty picker, light theme, accessibility.
+- M6 Achievements (2026-12-24): `achievements.py`, `achievements.json` (14), panel, count on the button, toast, share hooks, `achievements_earned` written only. Reachability test plays all 36 robots on Easy, Normal and Hard.
 
 ## Next
-- M6 Achievements.
+- M7 Desktop boot and wrap-up.
 
 ## Open problems / notes
 - (none yet)

@@ -20,7 +20,7 @@ Source: the Quick ideas round (B2), owner-approved: "fix quirky robots by solvin
 | 3 | Shelves 2-4 | 18 more robots, inverters and stuck wires, Friends shelf and visit queue | Done |
 | 4 | Shelves 5-6, gifts, hints, goals | 12 more robots (36), 36 gifts, hint ladder, three-goals strip. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, About with Sources, What's New, keyboard help, confirm dialogs, light theme, accessibility | Done |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 
 ## Working conventions
@@ -31,5 +31,5 @@ Source: the Quick ideas round (B2), owner-approved: "fix quirky robots by solvin
 ## For the local AI (exact names; checked against the code)
 - Entry: `game.py` `handle(json) -> json`, `get_state()`, `load_state(d)`. Engine modules are listed in `ENGINE_MODULES` (top of `app-1-core.js`, dependencies first). Page scripts are glue only: `app-1-core.js`, `app-2-bench.js`, `app-3-panels.js`, `app-4-kit.js`, `app.js`.
 - Actions of `handle()`: `open`, `pick {robot}`, `next`, `press {cmd, also?}` (also = Twin Probe tool), `plug {bay, socket, port}`, `part {bay, port, part}` (part: inverter bypass buffer, or "" to take out), `test`, `restart`, `visit {robot}`, `hint`, `apply_fix`, `listen {port}`, `difficulty {level}`, `reset`. A refused request is a normal view with `"ok": false` and a `message`; an unknown action returns `{"error": ...}`.
-- Rules live in `rules.py` (bays, parts, faults, chains), the probe reasoning and par in `solver.py`, robot data in `robots_*.py`, gifts and tools in `gifts.py`, the visit queue in `friends.py`, the hint ladder in `hints.py`, the three goals in `goals.py`, save checks in `state.py`, the view in `view.py`, drawings in `render.py` / `render_bay.py`.
+- Rules live in `rules.py` (bays, parts, faults, chains), the probe reasoning and par in `solver.py`, robot data in `robots_*.py`, gifts and tools in `gifts.py`, the visit queue in `friends.py`, achievements in `achievements.py` (manifest `achievements.json`, a test keeps them equal), the hint ladder in `hints.py`, the three goals in `goals.py`, save checks in `state.py`, the view in `view.py`, drawings in `render.py` / `render_bay.py`.
 - Do not: decide in JavaScript what a command does, add a clock, randomness or timer, or tell anything by colour alone.

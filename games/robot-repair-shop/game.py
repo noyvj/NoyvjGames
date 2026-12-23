@@ -23,6 +23,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 import friends
 import gifts
 import hints
@@ -300,7 +301,11 @@ def handle(request_json):
 
 
 def get_state():
-    return shop.to_dict()
+    data = shop.to_dict()
+    earned = achievements.earned(achievements.facts(shop))
+    if earned:
+        data["achievements_earned"] = earned                     # written for the hub's dashboard, never read back (load() has no line for it)
+    return data
 
 
 def load_state(data):

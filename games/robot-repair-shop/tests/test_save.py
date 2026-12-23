@@ -49,6 +49,13 @@ def walk(value):
         yield value
 
 
+def test_achievements_are_written_to_the_save_and_never_read_back():
+    fix_current()
+    assert "first_repair" in game.get_state()["achievements_earned"]
+    game.load_state({"achievements_earned": ["all_gifts"]})
+    assert game.get_state() == {}
+
+
 def test_the_state_is_json_clean_and_never_negative():
     fix_current()
     ask(action="press", cmd=0)

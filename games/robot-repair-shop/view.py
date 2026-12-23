@@ -1,5 +1,6 @@
 """Turns the shop into the one dict the page draws. Every word on screen that describes a motion comes from here."""
 
+import achievements
 import friends
 import gifts
 import goals
@@ -185,6 +186,7 @@ def build(shop, message, ok, extra, difficulty="normal"):
     robot["mood"] = mood
     return {"ok": ok, "message": message, "robot": robot, "shelves": shelves_view(shop), "totals": totals(shop), "tally": dict(shop.tally),
             "goals": goals.next_goals(shop), "difficulty": difficulty, "info": info.view(),
+            "achievements": achievements.view(achievements.facts(shop)), "achievements_summary": achievements.summary(achievements.facts(shop)),
             "door": door_view(shop), "friends": friends_view(shop),
             "tools": {t: friends.has_tool(shop, t) for t in gifts.TOOLS},
             "last": lines, "test": extra.get("test"), "verdict": extra.get("verdict")}
