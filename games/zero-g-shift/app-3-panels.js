@@ -1,4 +1,4 @@
-/* Zero-G Shift, part 3 of 4: the stats strip, the Bays panel (every deck, every bay open) and the tally. Glue only. */
+/* Zero-G Shift, part 3 of 4: the stats strip, the Bays panel with the Cargo Manifest (every deck, every bay open) and the tally. Glue only. */
 (function () {
   "use strict";
 
@@ -15,6 +15,16 @@
     bumpStat("stat-back", v.tally.back);
     bumpStat("stat-restarts", v.tally.restarts);
     bumpStat("stat-checks", v.tally.checks);
+  }
+
+  function renderManifest() {
+    var m = A.view.manifest;
+    A.setText($("manifest-summary"), m.text);
+    var holder = $("manifest-holder");
+    if (holder.dataset.svg !== m.svg) {
+      holder.innerHTML = m.svg;
+      holder.dataset.svg = m.svg;
+    }
   }
 
   function renderDecks() {
@@ -56,6 +66,10 @@
   A.wirePanels = function () {
     A.wirePanelToggle("bays-toggle-button", "bays-panel");
     $("bays-body").addEventListener("click", onPick);
+    $("manifest-holder").addEventListener("click", onPick);
+    $("manifest-holder").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(e); }
+    });
   };
-  A.renderers.push(renderStats, renderDecks);
+  A.renderers.push(renderStats, renderManifest, renderDecks);
 })();

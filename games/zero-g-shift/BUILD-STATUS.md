@@ -6,8 +6,10 @@ Updated after every milestone. Read `planning/zero-g-shift-plan.md`, `CLAUDE.md`
 - M1 Engine and solver: rules.py, solver.py, tools/gen.py + build_bays.py + texts.py, deck 1 (8 bays) with proofs.
 - M2 Bay UI: game.py, render.py, progress.py, index.html, style.css, settings.js, app-1..3 + app.js, favicon, save contract, tests (engine, save, render, shell, pledge, one browser test).
 
+- M3 Decks 2-4 (24 bays, posts, pads, hatches), manifest.py + Cargo Manifest panel, tests/test_decks.py, test_manifest*.py, test_play_all.py.
+
 ## Next
-- M3 Decks 2-4 (24 bays: `python3 tools/build_bays.py 2 3 4`), manifest panel.
+- M4 Decks 5-6 (bays_doors.py, bays_hold.py, the frozen search output is already known), hint ladder, goals strip, par medals in the UI, loadmaster notes.
 
 ## Open problems / notes
 - Local Python is 3.9: engine code avoids 3.10+ syntax.

@@ -29,10 +29,10 @@ DECKS = [
     {
         "name": "Posts and Pads", "module": "posts", "pars": [8, 9, 10, 11, 12, 13, 14, 16],
         "profiles": [
-            {"params": dict(w=7, h=7, kinds=[0, 1], segs=1, posts=5), "seeds": 20000, "feature": "pads"},
-            {"params": dict(w=8, h=7, kinds=[0, 1], segs=1, posts=6), "seeds": 20000, "feature": "pads"},
-            {"params": dict(w=8, h=8, kinds=[0, 1, 2], segs=1, posts=6), "seeds": 40000, "feature": "pads"},
-            {"params": dict(w=7, h=7, kinds=[0, 0, 1], segs=1, posts=5), "seeds": 40000, "feature": "pads"},
+            {"params": dict(w=7, h=7, kinds=[0, 1], segs=1, posts=5), "seeds": 20000, "feature": "post+pads"},
+            {"params": dict(w=8, h=7, kinds=[0, 1], segs=1, posts=6), "seeds": 20000, "feature": "post+pads"},
+            {"params": dict(w=8, h=8, kinds=[0, 1, 2], segs=1, posts=6), "seeds": 40000, "feature": "post+pads"},
+            {"params": dict(w=7, h=7, kinds=[0, 0, 1], segs=1, posts=5), "seeds": 40000, "feature": "post+pads"},
         ],
         "bays": [("pillar-row", "Pillar Row"), ("stanchion-alley", "Stanchion Alley"), ("pad-garden", "Pad Garden"),
                  ("three-tags", "Three Tags"), ("twin-pads", "Twin Pads"), ("pad-matters", "The Pad Matters"),

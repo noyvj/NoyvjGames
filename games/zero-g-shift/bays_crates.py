@@ -1,0 +1,108 @@
+"""Zero-G Shift -- deck 2, Crates: 8 bays found and frozen by tools/build_bays.py (do not edit by hand)."""
+
+BAYS = [
+    {
+        "id": 'matched-pair', "name": 'Matched Pair',
+        "rows": [
+            '..A....',
+            '.......',
+            '###....',
+            '.....1.',
+            '..B.2..',
+            '...@..#',
+            '.#...##',
+        ],
+        "par": 6, "line": 'RULRUL',
+    },
+    {
+        "id": 'two-tags', "name": 'Two Tags',
+        "rows": [
+            '.......',
+            '##.....',
+            '.....1A',
+            '.@2....',
+            '.#B....',
+            '....###',
+            '##....#',
+        ],
+        "par": 7, "line": 'URURDLD',
+    },
+    {
+        "id": 'sorting-floor', "name": 'Sorting Floor',
+        "rows": [
+            '....A..',
+            '....1.2',
+            '.......',
+            '##.....',
+            '.....3B',
+            '#....C.',
+            '#..@.##',
+        ],
+        "par": 8, "line": 'RUURDURD',
+    },
+    {
+        "id": 'manifest-mixup', "name": 'Manifest Mix-up',
+        "rows": [
+            '......#',
+            '.#...1#',
+            '##.....',
+            '...C...',
+            '@B2....',
+            '...3#A.',
+            '....##.',
+        ],
+        "par": 9, "line": 'DRUULLURD',
+    },
+    {
+        "id": 'ricochet', "name": 'Ricochet',
+        "rows": [
+            '......C',
+            '...3...',
+            '..#....',
+            '@.#..##',
+            '.1.2B..',
+            '.A....#',
+            '#.....#',
+        ],
+        "par": 10, "line": 'RDDRRUULUR',
+    },
+    {
+        "id": 'crossing-lanes', "name": 'Crossing Lanes',
+        "rows": [
+            '...#...',
+            '...###.',
+            '...##..',
+            '.3....A',
+            'C.B21.#',
+            '..@..#.',
+            '.....#.',
+        ],
+        "par": 11, "line": 'RUULLURLULD',
+    },
+    {
+        "id": 'cross-dock', "name": 'Cross-Dock',
+        "rows": [
+            '.....A.',
+            '..2B.#.',
+            '@....#.',
+            '#..1...',
+            '...##..',
+            '.......',
+            '#....##',
+        ],
+        "par": 12, "line": 'RDLLDLUURLUR',
+    },
+    {
+        "id": 'tag-team', "name": 'Tag Team',
+        "rows": [
+            '##.B2..',
+            '......#',
+            '.....#.',
+            '..#..#.',
+            '1@.###.',
+            'A.3....',
+            'C......',
+        ],
+        "par": 14, "line": 'URULDLDDRDDRDL',
+    },
+]

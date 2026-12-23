@@ -27,7 +27,7 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 |---|-----------|---------|--------|
 | 1 | Engine and solver | `rules.py`, `solver.py` (full-graph BFS: par, shortest lines, dead states), `tools/gen.py` + `tools/build_bays.py`, deck 1 (8 bays) with proofs | Done |
 | 2 | Bay UI | SVG bay, swipe/keys/buttons, slide animation (toggleable), step back and restart, Can I still win?, save contract. Playable slice | Done |
-| 3 | Decks 2-4 | 24 more bays, posts, pads, hatches, manifest panel | Pending |
+| 3 | Decks 2-4 | 24 more bays, posts, pads, hatches, manifest panel; every bay open from the start | Done |
 | 4 | Decks 5-6, hints, goals | 16 more bays (48), bumpers and doors, hint ladder, three-goals strip, par medals. First complete game | Pending |
 | 5 | Standard kit | Opening screen, tutorial, About, What's New, keyboard help, confirm dialogs, light theme, accessibility | Pending |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Pending |
@@ -49,3 +49,9 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 - Save (`get_state`, only non-default keys, a fresh game is `{}`): `schema cur cleared lines aside tally rungs facts`. `facts` = `long` (longest slide seen, cells), `hatch`, `back_out` (a Step back from a position that could no longer be cleared) and `pure` (bays cleared in exactly par with no hint). `load` validates each field: cleared values must be whole numbers from the bay's par to 400, lines are cut back to the moves that really play.
 - Page: swipe on the bay, arrow keys or WASD, the four thrust buttons, Z/B/Backspace step back, R restart, C check. Slide animation is a CSS transition of the player and pushed crate (`glide()` in `app-2-bay.js`), switchable in Settings (`zero-g-shift-animate`) and off when reduced motion is on.
 - Files the page fetches at load (for the later service-worker precache): `index.html`, `style.css`, `settings.js`, `app-1-core.js`, `app-2-bay.js`, `app-3-panels.js`, `app.js`, `icons/favicon-zero-g-shift.svg`, `game.py` and the engine modules `rules.py solver.py bays_cargo.py bays.py progress.py render.py`. `tools/` is never loaded.
+
+## Milestone 3 notes (decks 2-4, manifest)
+- Decks 2 Crates (`bays_crates.py`), 3 Posts and Pads (`bays_posts.py`), 4 Hatches (`bays_hatches.py`), 8 bays each, found by `tools/build_bays.py` (deterministic seeds, frozen files, never edited by hand). Deck 3's search keeps only bays where taking the posts away changes the par AND swapping two pad letters does (`feature: "post+pads"`); deck 4's keeps bays where removing the hatches changes the par. `tests/test_decks.py` re-proves those facts for every bay of decks 2-4 (deck 2: at least two kinds and the pad letters really matter; deck 3: posts needed; deck 4: hatches needed; deck 3 has a bay with two crates of one kind).
+- Plan deviation (owner's profile): no deck gating, every deck and bay is open from the start, in any order; the Bays panel is the Cargo Manifest.
+- `manifest.py`: a ship cutaway SVG (hull, one row per deck, one cell per bay: a tick when delivered, a gold ring and the letter P at par, a `+` stamp for the Par + 3 medal, a heavy outline for the bay you are in), plus a words label on every cell ("Deck 2, bay 3, Sorting Floor: delivered in 8 moves, Par medal") and the line "N of 48 bays delivered, M par medals." Cells are real buttons (`tabindex`, Enter or Space picks the bay). The view carries `manifest {svg rows delivered par of text}`.
+- Typical bay sizes: 400 to 6,000 positions, so the full-graph solver answers "Can I still win?" at once even in Pyodide.

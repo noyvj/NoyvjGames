@@ -18,6 +18,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 import json
 
 import bays
+import manifest
 import progress
 import render
 import rules
@@ -162,7 +163,7 @@ class Game:
 
     def view(self, message="", ok=True):
         state = self._state()
-        return {"ok": ok, "message": message, "bay": self._bay_view(state), "verdict": self.verdict, "move": self.last, "decks": self._decks_view(),
+        return {"ok": ok, "message": message, "bay": self._bay_view(state), "verdict": self.verdict, "move": self.last, "decks": self._decks_view(), "manifest": manifest.view(self.cleared, self.current),
                 "totals": progress.totals(self.cleared), "tally": dict(self.tally)}
 
     # ---- actions ---------------------------------------------------------------------------------------------------

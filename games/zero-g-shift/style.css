@@ -126,7 +126,22 @@ html[data-reduced-motion="true"] .stat-value.bump { animation: none; }
 .legend { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .legend summary { cursor: pointer; }
 
-/* The Bays panel. */
+/* The Bays panel and the Cargo Manifest. */
+.manifest-summary { font-weight: 700; }
+.manifest-holder { max-width: 34rem; margin: 0.4rem auto; }
+.zg-ship { display: block; width: 100%; height: auto; }
+.zg-hull { fill: var(--surface); stroke: var(--wall-line); stroke-width: 2; }
+.zg-deck-label { font: 700 11px system-ui, sans-serif; fill: var(--muted); }
+.zg-node { cursor: pointer; }
+.zg-node-box { fill: var(--cell); stroke: var(--edge); stroke-width: 2; stroke-dasharray: 4 3; }
+.zg-node.delivered .zg-node-box { fill: var(--ok); stroke: var(--text); stroke-dasharray: none; }
+.zg-node-tick { fill: none; stroke: var(--cell); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.zg-node-ring { fill: none; stroke: var(--gold); stroke-width: 3; }
+.zg-node-num { font: 700 13px system-ui, sans-serif; fill: var(--text); }
+.zg-node-stamp { font: 800 11px system-ui, sans-serif; fill: var(--cell); }
+.zg-node.current .zg-node-box { stroke: var(--focus); stroke-width: 4; stroke-dasharray: none; }
+.zg-node:focus-visible { outline: none; }
+.zg-node:focus-visible .zg-node-box { stroke: var(--focus); stroke-width: 4; }
 .deck { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
 .deck:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
 .deck h3 { margin: 0; font-size: 1rem; }
