@@ -17,6 +17,7 @@ from aftermath_rules import (
     SEVERITY_VARIATION_RANGE_PER_SKILL, SKILLS, adjusted_score, adjusted_text, severity_bounds,
     severity_label,
 )
+from aftermath_variants import omen_text
 
 
 # ===========================================================================
@@ -176,6 +177,7 @@ def _render_event_breakdown_lines(container, event_log, show_category=False):
         line.innerText = (
             f"{category_prefix}{EVENT_ICON[entry['type']]} {EVENT_LABEL[entry['type']]} — "
             f"{entry['damage']:.0f} damage ({severity_label(entry['severity'])} intensity)"
+            + (f" \u00b7 {omen_text(entry['omen'])}" if entry.get("omen") else "")  # GE-27
         )
         container.appendChild(line)
 
@@ -558,7 +560,8 @@ def expected_damage_range(run_state):
         return exact, exact
     low_sev, high_sev = severity_bounds(skill_tree_strength())
     base = EVENT_BASE_DAMAGE[event_type] * (1 - run_state.mitigation_for(event_type))
-    return base * low_sev, base * high_sev
+    modifier = run_state.severity_modifier(run_state.event_index)  # GE-27: a lucky break or dark omen moves the whole band
+    return base * low_sev * modifier, base * high_sev * modifier
 
 
 def severity_tooltip_text(run_number):

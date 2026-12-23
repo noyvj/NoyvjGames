@@ -45,6 +45,7 @@ from aftermath_skillmap import (
 from aftermath_tools import (
     render_presets, render_route_planner, render_save_health, render_schedule_text, render_skill_filters,
 )
+from aftermath_variants import omen_text
 
 
 # ---- GE-18 / E-15 handlers ---------------------------------------------
@@ -202,7 +203,8 @@ def render():
         )
         next_type = runstate.run.next_event_type()
         next_event_el = document.getElementById("next-event-display")
-        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}"
+        next_omen = omen_text(runstate.run.omen_at(runstate.run.event_index))  # GE-27: shown before the event
+        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}" + (f" \u2014 {next_omen}" if next_omen else "")
         next_event_el.className = f"status-line event-category--{EVENT_CATEGORY[next_type]}"
 
         # E8/E16: expected-damage-this-event preview, numeric severity band.
@@ -241,6 +243,7 @@ def render():
             f"Last: {EVENT_ICON[last['type']]} {EVENT_LABEL[last['type']]} "
             f"— {last['damage']:.0f} damage ({severity_label(last['severity'])} intensity)"
             + (f" · neighbours sent +{entry_aid(last):.0f}" if entry_aid(last) else "")  # R-31
+            + (f" \u00b7 {omen_text(last.get('omen'))}" if last.get("omen") else "")  # GE-27
         )
         # E19: distinct visual intensity per event severity, alongside the
         # pre-existing weather/non-weather/social category class.

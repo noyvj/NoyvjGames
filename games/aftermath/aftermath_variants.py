@@ -1,4 +1,4 @@
-"""Optional run variants: starting twists (GE-24). Fixed tables and pure helpers; no browser calls, no state.
+"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27). Fixed tables and pure helpers; no browser calls, no state.
 
 Every variant is opt-in, chosen before a run's first event and shown beforehand, and none of them is decided by luck
 (a "surprise" is a fixed function of the run number, so the same run number always gets the same one)."""
@@ -49,3 +49,50 @@ def resolve_twist_choice(choice, run_number):
 def twist_text(key):
     twist = TWISTS[clean_twist(key)]
     return f"{twist['label']}: {twist['blurb']}"
+
+
+# GE-27: lucky breaks and dark omens. Opt-in per run. About 1 event in 20 carries one, and WHICH events is a fixed function
+# of the run number and the event's place in the run (never a roll), so the whole run's omens can be read before it starts
+# and the banner for the next event is shown before it is faced. A lucky break eases the event (x0.7 severity); a dark omen
+# sharpens it (x1.3). Run 1 never has one (its severity is the fixed baseline every comparison is built on).
+OMENS = {
+    "lucky": {"factor": 0.7, "icon": "\U0001F340", "label": "Lucky break"},
+    "dark": {"factor": 1.3, "icon": "\U0001F311", "label": "Dark omen"},
+}
+OMEN_LUCKY_BELOW = 3  # of 100: seeds 0-2 are lucky (3%), 3-4 are dark (2%): 5% of events in all
+OMEN_DARK_BELOW = 5
+
+
+def omen_for(run_number, event_index):
+    """"lucky", "dark" or None for event `event_index` of run `run_number` (run 1 never has one)."""
+    if run_number <= 1:
+        return None
+    seed = (int(run_number) * 41 + int(event_index) * 29 + 11) % 100
+    if seed < OMEN_LUCKY_BELOW:
+        return "lucky"
+    if seed < OMEN_DARK_BELOW:
+        return "dark"
+    return None
+
+
+def clean_omen(value):
+    return value if isinstance(value, str) and value in OMENS else None
+
+
+def omen_text(omen):
+    """'\U0001F340 Lucky break (x0.7 severity)' for a stored or computed omen, '' for none."""
+    omen = clean_omen(omen)
+    if omen is None:
+        return ""
+    spec = OMENS[omen]
+    return f"{spec['icon']} {spec['label']} (\u00d7{spec['factor']:g} severity)"
+
+
+def omens_in_run(run_number, event_count):
+    """[(1-based event number, omen)] for every event of a run that has one."""
+    found = []
+    for index in range(event_count):
+        omen = omen_for(run_number, index)
+        if omen:
+            found.append((index + 1, omen))
+    return found

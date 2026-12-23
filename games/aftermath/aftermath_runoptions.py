@@ -4,11 +4,14 @@ from js import document
 
 import aftermath_runstate as runstate
 from aftermath_persist import _el
-from aftermath_variants import DEFAULT_TWIST, SURPRISE_TWIST, TWISTS, resolve_twist_choice, twist_for_run_number, twist_text
+from aftermath_variants import (
+    DEFAULT_TWIST, OMENS, SURPRISE_TWIST, TWISTS, omens_in_run, resolve_twist_choice, twist_for_run_number,
+    twist_text,
+)
 
 
 TWIST_CHOICES = [(key, twist["label"]) for key, twist in TWISTS.items()] + [(SURPRISE_TWIST, "Surprise me (fixed by the run number)")]
-RUN_OPTION_IDS = ("twist-select",)  # the controls whose change event applies the options (game.py wires them)
+RUN_OPTION_IDS = ("twist-select", "omens-toggle")  # the controls whose change event applies the options (game.py wires them)
 INTRO = (
     "Optional ways to start a run. Pick them before your first event; a run under way keeps what it began with. "
     "Nothing here is required for anything in the game, and none of it is left to chance."
@@ -24,6 +27,16 @@ def _make(tag, element_id=None, class_name="", text=""):
     if text:
         element.innerText = text
     return element
+
+
+def _check_row(body, element_id, text):
+    row = _make("label", None, "run-option-check")
+    box = _make("input", element_id)
+    box.setAttribute("type", "checkbox")
+    row.appendChild(box)
+    row.appendChild(_make("span", None, "", text))
+    body.appendChild(row)
+    return box
 
 
 def _select_row(body, element_id, label, choices):
@@ -52,6 +65,8 @@ def build_run_options():
     blurb = _make("p", "twist-blurb", "comparison-message")
     blurb.setAttribute("aria-live", "polite")
     body.appendChild(blurb)
+    _check_row(body, "omens-toggle", "Lucky breaks and dark omens (about 1 event in 20 is eased or sharpened)")
+    body.appendChild(_make("p", "omens-blurb", "comparison-message"))
     status = _make("p", "run-options-status", "comparison-message")
     status.setAttribute("role", "status")
     body.appendChild(status)
@@ -61,6 +76,11 @@ def _value(element_id, default=""):
     element = _el(element_id)
     value = getattr(element, "value", "") if element is not None else ""
     return value if isinstance(value, str) and value else default
+
+
+def _checked(element_id):
+    element = _el(element_id)
+    return bool(getattr(element, "checked", False)) if element is not None else False
 
 
 def next_run_number():
@@ -77,6 +97,7 @@ def apply_run_options(run):
     if run.normalised:
         return
     run.set_twist(resolve_twist_choice(_value("twist-select", DEFAULT_TWIST), run.run_number))
+    run.set_omens(_checked("omens-toggle"))  # GE-27
 
 
 def options_editable():
@@ -96,6 +117,19 @@ def _twist_line():
     return f"This run began with {twist_text(run.twist)}" if run.twist != DEFAULT_TWIST else "This run began with no twist."
 
 
+def omens_line(run_number, event_count, on):
+    """GE-27: what the omens option means for a run: the exact events that carry one, readable beforehand."""
+    if not on:
+        return ("Off. When on, a fixed 1 event in 20 or so is eased (lucky break, \u00d70.7 severity) or sharpened "
+                "(dark omen, \u00d71.3), decided by the run number alone and shown before it comes.")
+    found = omens_in_run(run_number, event_count)
+    if run_number <= 1:
+        return "On, but run 1 is the fixed baseline and never has an omen."
+    if not found:
+        return f"On. Run {run_number} has no lucky break or dark omen."
+    return f"On. Run {run_number}: " + "; ".join(f"event {n} is a {OMENS[o]['label'].lower()} (\u00d7{OMENS[o]['factor']:g})" for n, o in found) + "."
+
+
 def render_run_options():
     """Keeps the Run options controls in step with the live run: locked once the run is under way."""
     run = runstate.run
@@ -105,14 +139,26 @@ def render_run_options():
     if run.can_change_options() and not run.normalised:
         if not (select.value == SURPRISE_TWIST and run.twist == twist_for_run_number(run.run_number)):
             select.value = run.twist
+    omens_box = _el("omens-toggle")
+    if omens_box is not None and run.can_change_options() and not run.normalised:
+        omens_box.checked = run.omens
     editable = options_editable()
     select.disabled = not editable
+    if omens_box is not None:
+        omens_box.disabled = not editable
+    omens_blurb = _el("omens-blurb")
+    if omens_blurb is not None:
+        number = next_run_number()
+        on = run.omens if not editable else _checked("omens-toggle")
+        if not editable:
+            number = run.run_number
+        omens_blurb.innerText = omens_line(number, len(run.schedule), on)
     blurb = _el("twist-blurb")
     if blurb is not None:
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = [TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []
+        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else [])
         status.innerText = (
             "Active in this run: " + ", ".join(parts) + "." if parts else "No run options are active in this run."
         )

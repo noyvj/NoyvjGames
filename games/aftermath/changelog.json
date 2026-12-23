@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: lucky breaks and dark omens, an opt-in checkbox in the Run options panel. With it on, about 1 event in 20 is eased (a lucky break, 0.7 times severity) or sharpened (a dark omen, 1.3 times). Which events is fixed by the run number alone, so the panel lists them before the run starts, the Next line and the schedule strip name the banner before the event is faced, and the damage preview already includes it. Run 1 never has one, a friend's challenge run ignores it, and nothing in the game depends on it."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Run options (a Run options panel, or Menu > Game on the Desktop layout) with starting twists. Before your first event, pick Rich Start (+60 resources, growth locked), Fortified Slum (+2 resilience, your first growth unit pays nothing), Steady Hands (+1 growth unit, -30 resources) or \"Surprise me\", which is fixed by the run number so you can read what it will be beforehand. Choosing again never stacks, the panel locks once the run is under way and says what is active, a friend's challenge run ignores it, and every other run plays exactly as before."
   },
   {

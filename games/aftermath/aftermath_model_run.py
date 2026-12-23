@@ -24,7 +24,7 @@ from aftermath_rules import (
     STARTING_RESOURCES, entry_is_flawless, event_severity, flawless_count, severity_label,
 )
 from aftermath_skillmap import record_skill_progress
-from aftermath_variants import DEFAULT_TWIST, TWISTS, clean_twist
+from aftermath_variants import DEFAULT_TWIST, OMENS, TWISTS, clean_twist, omen_for
 
 
 class RunState:
@@ -98,6 +98,8 @@ class RunState:
         self.last_breakdown = None
         # GE-24: the starting twist this run began with (a key of TWISTS). Saved only when it is not "none".
         self.twist = DEFAULT_TWIST
+        # GE-27: opt-in lucky breaks and dark omens (saved only when on).
+        self.omens = False
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
@@ -116,6 +118,25 @@ class RunState:
         self.starting_resources = self.resources
         self.twist = key
         return True
+
+    def set_omens(self, flag):
+        """GE-27: switches the run's lucky breaks and dark omens on or off. Returns False once the run is under way,
+        and for a friend's challenge run (it has the same numbers for everyone)."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        self.omens = bool(flag)
+        return True
+
+    def omen_at(self, index):
+        """GE-27: "lucky", "dark" or None for event `index` of this run (always None with the option off)."""
+        if not self.omens or self.normalised:
+            return None
+        return omen_for(self.run_number, index)
+
+    def severity_modifier(self, index):
+        """Everything an option multiplies into an event's severity (1.0 for a plain run)."""
+        omen = self.omen_at(index)
+        return OMENS[omen]["factor"] if omen else 1.0
 
     def growth_locked(self):
         """GE-24: Rich Start cannot buy growth this run."""
@@ -149,7 +170,7 @@ class RunState:
         plain band so both players face the same numbers."""
         if self.normalised:
             return event_severity(self.draw, index, 0, 0)
-        return event_severity(self.run_number, index, skill_tree_strength())
+        return event_severity(self.run_number, index, skill_tree_strength()) * self.severity_modifier(index)
 
     def is_complete(self):
         return self.event_index >= len(self.schedule)
@@ -363,7 +384,11 @@ class RunState:
         self.last_breakdown = self.damage_breakdown(event_type, severity)  # E-18
         self.resources = max(0.0, self.resources - damage)
         self.damage_taken += damage
-        self.event_log.append({"type": event_type, "damage": damage, "severity": severity, **({"aid": aid} if aid else {})})
+        omen = self.omen_at(self.event_index)  # GE-27
+        self.event_log.append({
+            "type": event_type, "damage": damage, "severity": severity,
+            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}),
+        })
         self.event_index += 1
         self.resources_log.append(self.resources)  # Z-3d
         self.allocation_history = []  # GE-18: nothing to undo after Resolve
@@ -417,6 +442,9 @@ class RunState:
                         **({"neighbour_aid": self.aid_given} if self.aid_given else {}),
                         # GE-25: the settlement's look this run, only written when it is not the default.
                         **({"look": self.look} if self.look != DEFAULT_LOOK else {}),
+                        # GE-24 / GE-27: the options this run was played with, only when they were on.
+                        **({"twist": self.twist} if self.twist != DEFAULT_TWIST else {}),
+                        **({"omens": True} if self.omens else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }

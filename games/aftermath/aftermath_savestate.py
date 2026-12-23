@@ -76,6 +76,8 @@ def get_state():
            if runstate.run.custom_events and not runstate.run.normalised else {}),
         # GE-24: the starting twist, only when the run has one.
         **({"twist": runstate.run.twist} if runstate.run.twist != DEFAULT_TWIST else {}),
+        # GE-27: lucky breaks and dark omens, only when switched on.
+        **({"omens": True} if runstate.run.omens else {}),
         # GE-23: the run timer's seconds so far, only for a run that is being timed.
         **({"timer_seconds": int(runstate.run.elapsed)} if runstate.run.timed and runstate.run.elapsed >= 1 else {}),
         # Z-3d: the resources after each event, only while the run can be compared with a ghost.
@@ -144,6 +146,7 @@ def load_state(data):
     if saved_twist != DEFAULT_TWIST and not runstate.run.normalised:
         runstate.run.twist = saved_twist  # the saved resources, resilience and growth already contain its changes
         runstate.run.starting_resources += TWISTS[saved_twist]["resources"]
+    runstate.run.omens = data.get("omens") is True and not runstate.run.normalised  # GE-27
     runstate.event_badges = _clean_event_badges(data.get("event_badges"))
     if runstate.event_badges:
         _season_hook("aftermathAdoptBadges", json.dumps(runstate.event_badges))

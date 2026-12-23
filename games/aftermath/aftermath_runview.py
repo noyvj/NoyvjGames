@@ -13,6 +13,7 @@ from aftermath_rules import (
     SCENARIOS, adjusted_text, entry_is_flawless, entry_mitigation, entry_prevented, flawless_count,
     held_streak, severity_label,
 )
+from aftermath_variants import omen_text
 
 
 # ---- GE-15 hint, GE-13 popup, E-5 announcements -------------------------
@@ -40,6 +41,8 @@ def event_announcement(entry):
     text = (
         f"{EVENT_LABEL[entry['type']]} hit, {entry['damage']:.0f} damage, {prevented:.0f} prevented."
     )
+    if entry.get("omen"):  # GE-27
+        text += f" {omen_text(entry['omen'])}."
     if entry_is_flawless(entry):
         text += " Flawless Defense."
     return text
@@ -453,6 +456,7 @@ def schedule_strip_entries(run_state):
                 damage=logged["damage"],
                 severity=logged.get("severity", 1.0),
                 mitigation=entry_mitigation(logged),
+                omen=logged.get("omen"),  # GE-27
             )
         else:
             severity = run_state.severity_at(index)
@@ -462,6 +466,7 @@ def schedule_strip_entries(run_state):
                 damage=EVENT_BASE_DAMAGE[event_type] * severity * (1 - mitigation),
                 severity=severity,
                 mitigation=mitigation,
+                omen=run_state.omen_at(index),  # GE-27
             )
         entries.append(entry)
     return entries
@@ -471,6 +476,8 @@ def schedule_entry_text(entry):
     """The plain-text detail for one strip entry (hover, focus and screen readers)."""
     head = f"Event {entry['number']}: {entry['label']} ({entry['category']} shock)."
     severity = f"{entry['severity']:.2f}\u00d7 severity, {severity_label(entry['severity'])}"
+    if entry.get("omen"):  # GE-27
+        head += f" {omen_text(entry['omen'])}."
     if entry["state"] == "done":
         mitigation = entry["mitigation"]
         held = f", {mitigation * 100:.0f}% prevented" if mitigation is not None else ""
