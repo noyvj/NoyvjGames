@@ -722,3 +722,6 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 - The sentence and the "Show the ghost of my best chain" checkbox are built from Python (`build_best_ghost_controls`, inserted with `Element.after` below the chart) because `index.html` is near its cap; `tests/fakes.py` `FakeElement.after` records the nodes. The switch is a real checkbox in a 44px label; the pref is `loop-best-ghost-on` ("0" = off); with no ghost it is hidden.
 - Assisted (`assist_used`) and custom-rules (`tuning`) chains neither record nor race (the sentence slot says so). The GH-28 friend ghost (pasted run codes) is a separate feature and unchanged.
 - Tests: `tests/test_shared_ghost.py` (13).
+
+## FY-7 shared run code (2026-12-24)
+Ghost codes are now the shared run code (`RUN-LOOP-`, mode `ghost`, score, stats = [cycles, closing cycle], data = zlib JSON `[1, goods, extracted, circular shares, purchases]`); purchases are dropped if the whole run would pass 720 bytes. `LOOPRUN1-` codes still load. `boot.js` now writes `seed.py` and `run_code.py`.

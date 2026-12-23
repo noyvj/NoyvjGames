@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "Run codes now use the hub's shared format (they start RUN-LOOP-). Old LOOPRUN1- codes still load."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "A ghost of your best chain. The chain with the best score on this device is kept (just its circular share, one number per cycle) and drawn as a faint dashed line labelled Ghost: best chain on the Past chains graph, with a sentence saying whether you are ahead of it. Show the ghost of my best chain switches the line and the sentence off. Assisted and custom-rules chains never become a ghost and never race one, and your saves are not changed."
   },
   {
