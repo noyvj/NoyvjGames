@@ -272,6 +272,7 @@ AFTER_ROUND_HOOKS_FIRST = (_note_atlas_clear,)
 def _collect_after_round(completed_round):
     """Record any civic milestone newly met and the personality title once the
     region has played TITLE_MIN_ROUND rounds. Returns the list of new names."""
+    runstate.whatif = None  # GI-10: a what-if belongs to the round it was made in
     found = []
     for entry in CIVIC_MILESTONES:
         if entry["id"] in collection["civic"]:

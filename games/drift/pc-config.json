@@ -4,6 +4,7 @@
     ["achievements-panel", "achievements-toggle-button", "Achievements"],
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["ledger-panel", "ledger-toggle-button", "Round Ledger"],
+    ["scrubber-panel", "scrubber-toggle-button", "What-if replay"],
     ["collection-panel", "collection-toggle-button", "Region Collection"],
     ["report-panel", "report-toggle-button", "Region Report"],
     ["dual-panel", "dual-toggle-button", "Side by side"],
@@ -20,7 +21,7 @@
     "menu": [
       {"heading": "Game", "ids": ["accelerated-severity-toggle-button", "crisis-start-toggle-button", "atlas-open-button", "non-visual-toggle-button"]},
       {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["ledger-toggle-button", "collection-toggle-button", "report-toggle-button", "dual-toggle-button", "changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["ledger-toggle-button", "scrubber-toggle-button", "collection-toggle-button", "report-toggle-button", "dual-toggle-button", "changelog-toggle-button"]}
     ]
   },
   "composites": [

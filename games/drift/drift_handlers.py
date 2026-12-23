@@ -45,8 +45,8 @@ from drift_settings import (
 from drift_tiers import TIERS, _set_accelerated_severity, apply_tier, choose_atlas
 from drift_trendgraph import TREND_LAYER_LABEL, TREND_RANGES, wellbeing_band
 from drift_undo import (
-    _take_full_snapshot, _take_round_start_snapshot, play_rounds, render_round_tools, reset_round,
-    rewind_available, use_rewind_token,
+    _take_full_snapshot, _take_round_start_snapshot, play_rounds, render_round_tools, render_scrubber, reset_round,
+    rewind_available, run_whatif, use_rewind_token,
 )
 from drift_visuals import _pop_building, region_visual_building_count
 
@@ -651,3 +651,28 @@ def on_atlas_start(level_id):
     render()
     announce(message)
     return ok
+
+
+def on_toggle_scrubber(event=None):
+    """GI-10: open or close the What-if replay."""
+    runstate.scrubber_open = not runstate.scrubber_open
+    render_scrubber()
+
+
+def on_scrubber_change(event=None):
+    render_scrubber()
+
+
+def on_scrubber_run(event=None):
+    decision = str(getattr(document.getElementById("scrubber-decision-select"), "value", ""))
+    swap = str(getattr(document.getElementById("scrubber-swap-select"), "value", ""))
+    text = run_whatif(int(decision) if decision.isdigit() else -1, swap)
+    render_trend_graph()
+    render_scrubber()
+    announce(text)
+
+
+def on_scrubber_clear(event=None):
+    runstate.whatif = None
+    render_trend_graph()
+    render_scrubber()

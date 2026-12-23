@@ -9,7 +9,9 @@ from drift_collection import _collect_after_round
 from drift_ledger import latest_recap
 from drift_model_region import RegionState, region
 from drift_regional import _sync_spillover, neighbor_spillover
-from drift_rules import CALENDAR_KINDS, STRAIN_LEVEL_THRESHOLDS
+from drift_rules import (
+    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, SCRUBBER_MIN_ROUND, STRAIN_LEVEL_THRESHOLDS,
+)
 
 
 # ---- I-15 / GI-18: undo family ---------------------------------------------
@@ -62,6 +64,7 @@ def reset_round():
     region.round_spend = dict(snap["round_spend"])
     region.braced_rounds = list(snap.get("braced_rounds", region.braced_rounds))
     region.round_buys = 0
+    region.decision_log = [e for e in region.decision_log if e[0] != region.round_number]  # GI-10
     if "scoped" in snap:  # GI-23: this round's votes and rebates go back too
         region.restore_round_scoped(snap["scoped"])
     runstate.neighbor = _clone_region(snap["neighbor"]) if snap["neighbor"] is not None else None
@@ -208,3 +211,164 @@ def render_round_tools():
     details = document.getElementById("round-recap-details")
     details.hidden = recap is None
     document.getElementById("round-recap-display").innerText = recap or ""
+
+
+# ---- GI-10: the What-if replay ----
+def _apply_decision(sim, verb, arg):
+    if verb == "invest":
+        return arg in CAPACITY_TYPES and sim.invest(arg)
+    if verb == "policy":
+        return sim.invest_policy(arg)
+    if verb == "realloc":
+        from_type, _, to_type = (arg or "").partition(">")
+        return sim.reallocate(from_type, to_type)
+    if verb == "brace":
+        return sim.brace()
+    if verb == "community":
+        return sim.invest_community()
+    if verb == "council":
+        sim.council_picks.append(arg)
+        sim._log_decision("council", arg)
+        return True
+    return False
+
+
+def replay_region(source, log=None):
+    """A fresh region with source's start that makes the logged decisions round by round up to source's current
+    round (including the decisions already made this round). Returns (region, skipped): skipped counts decisions the
+    replay could not afford."""
+    sim = RegionState()
+    sim.learning_active = source.learning_active
+    sim.accelerated_severity_enabled = source.accelerated_severity_enabled
+    sim.calendar_enabled = source.calendar_enabled
+    sim.seasons_enabled = source.seasons_enabled
+    sim.apply_legacy(source.legacy_perks, source.hard_mode)
+    if source.crisis_start_enabled:
+        sim.set_crisis_start(True)
+    if source.atlas_region:
+        sim.apply_atlas(source.atlas_region)
+    entries = source.decision_log if log is None else log
+    skipped = pos = 0
+    while True:
+        while pos < len(entries) and entries[pos][0] <= sim.round_number:
+            _round, verb, arg, count = entries[pos]
+            for _ in range(count):
+                if not _apply_decision(sim, verb, arg):
+                    skipped += 1
+            pos += 1
+        if sim.round_number >= source.round_number:
+            return sim, skipped
+        sim.advance_round()
+
+
+def replay_matches(source):
+    """True when replaying the unchanged log gives exactly the real run (so a what-if is honest)."""
+    if runstate.neighbor is not None or (not source.decision_log and source.round_number > 1):
+        return False
+    sim, skipped = replay_region(source)
+    same = len(sim.wellbeing_log) == len(source.wellbeing_log) and all(
+        abs(a - b) < 1e-6 for a, b in zip(sim.wellbeing_log, source.wellbeing_log)
+    )
+    return skipped == 0 and same and abs(sim.funds - source.funds) < 1e-6
+
+
+def whatif_log(log, index, swap):
+    """A copy of the log with ONE decision changed: entry `index` loses one of its count; `swap` (a capacity type, for
+    an invest entry) adds one of that instead, or None for "one fewer"."""
+    out = [list(e) for e in log]
+    entry = out[index]
+    entry[3] -= 1
+    new = [[entry[0], "invest", swap, 1]] if swap else []
+    out[index:index + 1] = ([entry] if entry[3] > 0 else []) + new
+    return out
+
+
+def scrubber_note():
+    """Why the What-if replay is not offered, or "" when it is."""
+    if region.round_number < SCRUBBER_MIN_ROUND:
+        return f"Play to round {SCRUBBER_MIN_ROUND} to try a what-if."
+    if not replay_matches(region):
+        return ("This run cannot be replayed exactly: it began before decisions were recorded, used the neighbouring "
+                "district or a system with its own choices (advisors, votes, emergency response, grants), or switched "
+                "Accelerated Severity, the Crisis Calendar or Seasons after round 1.")
+    return ""
+
+
+def _decision_label(verb, arg):
+    if verb == "invest":
+        return CAPACITY_LABEL.get(arg, arg)
+    if verb == "policy":
+        return f"policy: {(arg or '').replace('_', ' ')}"
+    if verb == "realloc":
+        return "move capacity " + (arg or "").replace(">", " to ")
+    if verb == "council":
+        return f"council: {(arg or '').replace('_', ' ')}"
+    return "Community Spaces" if verb == "community" else "brace"
+
+
+def scrubber_choices(round_number):
+    """[(log index, text)] for the decisions made in one round."""
+    return [(i, f"{_decision_label(e[1], e[2])} x{e[3]}") for i, e in enumerate(region.decision_log) if e[0] == round_number]
+
+
+def scrubber_swaps(index):
+    """[(value, text)] for the ways one decision may be changed ("" = one fewer)."""
+    entry = region.decision_log[index]
+    swaps = [("", "One fewer")]
+    if entry[1] == "invest":
+        swaps += [(t, f"One {CAPACITY_LABEL[t]} instead") for t in CAPACITY_TYPES if t != entry[2]]
+    return swaps
+
+
+def run_whatif(index, swap):
+    """Replays the run with one change. Returns the sentence; keeps the curve in runstate.whatif for the graph."""
+    note = scrubber_note()
+    if note or not 0 <= index < len(region.decision_log):
+        runstate.whatif = None
+        return note or "Pick a decision first."
+    sim, skipped = replay_region(region, whatif_log(region.decision_log, index, swap or None))
+
+    def thriving(value):
+        return f"round {value}" if value is not None else "not yet"
+
+    text = (f"What-if: wellbeing now {sim.wellbeing_score():.0f} instead of {region.wellbeing_score():.0f}; "
+            f"Thriving from {thriving(sim.thriving_round)} instead of {thriving(region.thriving_round)}")
+    if skipped:
+        text += (f"; {skipped} later decision{'s' if skipped != 1 else ''} could not be afforded and "
+                 f"{'were' if skipped != 1 else 'was'} skipped")
+    runstate.whatif = {"wellbeing": list(sim.wellbeing_log), "text": text + "."}
+    return runstate.whatif["text"]
+
+
+def _options(pairs, chosen):
+    return "".join(
+        f'<option value="{value}"{" selected" if str(value) == chosen else ""}>{text}</option>' for value, text in pairs
+    )
+
+
+def _pick(element_id, pairs):
+    """Fill a select, keeping its current choice when it is still offered. Returns the value chosen."""
+    select = document.getElementById(element_id)
+    values = [str(value) for value, _text in pairs]
+    current = str(getattr(select, "value", ""))
+    chosen = current if current in values else (values[0] if values else "")
+    select.innerHTML = _options(pairs, chosen)
+    select.value = chosen
+    return chosen
+
+
+def render_scrubber():
+    open_now = runstate.scrubber_open
+    document.getElementById("scrubber-toggle-button").innerText = "Hide What-if" if open_now else "\u23ea What-if"
+    document.getElementById("scrubber-panel").hidden = not open_now
+    if not open_now:
+        return
+    note = scrubber_note()
+    document.getElementById("scrubber-note").innerText = note or "Pick a round, change one decision, replay to now."
+    rounds = [] if note else sorted({e[0] for e in region.decision_log})
+    chosen_round = _pick("scrubber-round-select", [(r, f"Round {r}") for r in rounds])
+    choices = scrubber_choices(int(chosen_round)) if chosen_round else []
+    chosen = _pick("scrubber-decision-select", choices)
+    _pick("scrubber-swap-select", scrubber_swaps(int(chosen)) if chosen else [])
+    document.getElementById("scrubber-run-button").disabled = not chosen
+    document.getElementById("scrubber-result").innerText = runstate.whatif["text"] if runstate.whatif else ""

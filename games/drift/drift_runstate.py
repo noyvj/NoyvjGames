@@ -91,6 +91,10 @@ skin_choice = None  # drift_collection loads the saved skin choice into this whe
 
 _last_seen_saved_at = None  # drift_settings reads the last save time into this when it is imported
 
+# GI-10: the What-if replay (never saved): the curve and sentence of the last what-if, and whether its panel is open.
+whatif = None
+scrubber_open = False
+
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
     "cross_region_learning",
@@ -137,4 +141,6 @@ LIVE_NAMES = (
     "band_note_text",
     "ghost_best",
     "ghost_baseline",
+    "whatif",
+    "scrubber_open",
 )

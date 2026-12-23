@@ -13,6 +13,7 @@ window.KeyboardShortcuts.init({
     { toggle: "achievements-toggle-button", panel: "achievements-panel" },
     { toggle: "changelog-toggle-button", panel: "changelog-panel" },
     { toggle: "ledger-toggle-button", panel: "ledger-panel" },
+    { toggle: "scrubber-toggle-button", panel: "scrubber-panel" },
     { toggle: "collection-toggle-button", panel: "collection-panel" },
     { toggle: "report-toggle-button", panel: "report-panel" },
     { toggle: "dual-toggle-button", panel: "dual-panel" },

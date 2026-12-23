@@ -107,6 +107,7 @@ def render_trend_graph():
         rival_histories=rivals,
         ghost_values=ghost_values(len(region.wellbeing_log)),
         ghost_note=_escape_text(ghost_note_text()),
+        whatif_history=runstate.whatif["wellbeing"] if runstate.whatif else None,
     )
     document.getElementById("trend-graph").innerHTML = trend_svg
     document.getElementById("trend-graph-message").innerText = (

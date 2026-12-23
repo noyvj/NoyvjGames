@@ -21,7 +21,7 @@ from drift_plans import autopilot_log
 from drift_renderer import render
 from drift_report import _after_load_batch3
 from drift_rules import (
-    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND,
+    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND, DECISION_LOG_MAX, DECISION_VERBS,
     CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS,
     STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int,
 )
@@ -63,6 +63,7 @@ def get_state():
         "crisis_start_enabled": region.crisis_start_enabled,
         **({"atlas_region": region.atlas_region} if region.atlas_region else {}),  # GI-4
         **({"policy_level": dict(region.policy_level)} if any(region.policy_level.values()) else {}),
+        **({"decision_log": copy.deepcopy(region.decision_log)} if region.decision_log else {}),  # GI-10
         **({"learning_active": True} if region.learning_active else {}),
         **(
             {"second_wave": {
@@ -97,6 +98,24 @@ def steward_summary():
         {"label": "Wellbeing score", "value": round(region.wellbeing_score()), "unit": "of 100"},
         {"label": "Rounds played", "value": max(0, int(region.round_number) - 1), "unit": ""},
     ]
+
+
+def clean_decision_log(raw):
+    """GI-10: the saved decision log, or [] when anything in it is not well formed (that run just cannot be replayed)."""
+    if not isinstance(raw, list) or len(raw) > DECISION_LOG_MAX:
+        return []
+    out, last_round = [], 1
+    for entry in raw:
+        if not (isinstance(entry, list) and len(entry) == 4):
+            return []
+        rnd, verb, arg, count = entry
+        if not (_small_int(rnd, 1) and rnd >= last_round and verb in DECISION_VERBS and _small_int(count, 1)):
+            return []
+        if arg is not None and not isinstance(arg, str):
+            return []
+        out.append([rnd, verb, arg, count])
+        last_round = rnd
+    return out
 
 
 def load_state(data):
@@ -181,6 +200,8 @@ def load_state(data):
     saved_atlas = data.get("atlas_region")  # GI-4: absent for the home region and in older saves
     region.atlas_region = saved_atlas if isinstance(saved_atlas, str) and saved_atlas in ATLAS_BY_ID else None
     region.base_income = ATLAS_BY_ID[region.atlas_region]["income"] if region.atlas_region else BASE_REGIONAL_INCOME_PER_ROUND
+    region.decision_log = clean_decision_log(data.get("decision_log"))  # GI-10
+    runstate.whatif = None
     # I29: a loaded region keeps whatever it began with; a save without the key began without it.
     region.learning_active = data.get("learning_active") is True
     region.second_wave_status = None

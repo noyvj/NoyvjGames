@@ -7,7 +7,7 @@ from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
     COMMUNITY_CAPACITY, COMMUNITY_COST, COMMUNITY_THROUGHPUT, COMMUNITY_THROUGHPUT_OPEN, LEGACY_FUND_PERKS,
-    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, ATLAS_BY_ID, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
+    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, ATLAS_BY_ID, DECISION_LOG_MAX, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
     CRISIS_START_ARRIVALS, CRISIS_START_FUNDS, CRISIS_START_SEVERITY, DRIFT_LOG_MAX_ENTRIES,
     GRANT_BY_ID, GRANT_FIRST_ROUND, GRANT_GAP, GRANT_ROUNDS, GRANT_TEMPLATES,
     GENERATIONAL_FUNDS_ROUNDS_EQUIVALENT, GENERATIONAL_GAP_CLOSURE, GENERATIONS_PROJECTED,
@@ -139,6 +139,7 @@ class RegionState:
         # GI-4: the Region Atlas start (None = the home region) and the income per round that start earns.
         self.atlas_region = None
         self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.decision_log = []  # GI-10: [round, verb, argument, count] per decision, for the What-if replay
         # I1/I7: people pushed on from a neighbouring region in critical
         # strain. Derived each round from the neighbour's state (see
         # _sync_spillover), never saved.
@@ -234,6 +235,7 @@ class RegionState:
         self.funds -= COMMUNITY_COST
         self.community_spaces += COMMUNITY_CAPACITY
         self._record_spend("community", COMMUNITY_COST)
+        self._log_decision("community")
         return True
 
     def policy_effect(self, policy):
@@ -286,6 +288,7 @@ class RegionState:
         self.funds -= cost
         self.braced_rounds.append(event["round"])
         self.round_buys += 1
+        self._log_decision("brace")
         return True
 
     def _event_arrivals_multiplier(self):
@@ -471,6 +474,7 @@ class RegionState:
         self.funds -= cost
         self.policy_level[policy] += 1
         self._record_spend("policy", cost)
+        self._log_decision("policy", policy)
         return True
 
     def invest(self, capacity_type):
@@ -485,7 +489,16 @@ class RegionState:
         refund = cost * max(self.rebate.pop(capacity_type, 0.0), self.round_discount.get(capacity_type, 0.0))
         self.funds += refund
         self._record_spend(capacity_type, cost - refund)
+        self._log_decision("invest", capacity_type)
         return True
+
+    def _log_decision(self, verb, arg=None):
+        """GI-10: one decision for the What-if replay; repeats of the same decision in a round add to its count."""
+        log = self.decision_log
+        if log and log[-1][0] == self.round_number and log[-1][1] == verb and log[-1][2] == arg:
+            log[-1][3] += 1
+        elif len(log) < DECISION_LOG_MAX:
+            log.append([self.round_number, verb, arg, 1])
 
     def _record_spend(self, key, amount):
         self.spend_by_type[key] += amount
@@ -913,6 +926,7 @@ class RegionState:
         self.capacity[from_type] -= REALLOCATION_UNITS
         self.capacity[to_type] += REALLOCATION_UNITS * (1 - REALLOCATION_LOSS_FRACTION)
         self._record_spend("realloc", REALLOCATION_FUNDS_COST)
+        self._log_decision("realloc", f"{from_type}>{to_type}")
         return True
 
 

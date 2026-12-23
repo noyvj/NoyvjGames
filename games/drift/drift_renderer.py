@@ -35,7 +35,7 @@ from drift_rules import (
 )
 from drift_tiers import _maybe_update_tier_best, render_atlas_status
 from drift_trendgraph import wellbeing_band
-from drift_undo import render_round_tools
+from drift_undo import render_round_tools, render_scrubber
 from drift_weekly import sync_weekly
 from drift_visuals import (
     REGION_VISUAL_BUILDING_IDS, _pulse, region_visual_building_count, region_visual_height_scale,
@@ -396,6 +396,7 @@ def render():
     render_civic_tools()
     render_extras()
     render_ledger()
+    render_scrubber()
     render_collection_summary()
     render_batch3()
     render_non_visual_tables()

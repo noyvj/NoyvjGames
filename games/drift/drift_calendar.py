@@ -196,6 +196,7 @@ def council_pick(branch):
     if program is None:
         return False
     region.council_picks.append(program["id"])
+    region._log_decision("council", program["id"])  # GI-10
     return True
 
 
