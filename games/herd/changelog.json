@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: the policy advisor now has a line for you after every round, a short speech bubble about where the farm stands (pressure eating income, behind or ahead of the pure-growth farm, or down in the clean band). It is the same line for the same farm, and the story-text switch hides it with the other flavour text. Rival ranches are not in yet."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: farm snapshots. Make a challenge code of your farm mid-run, with your best score attached as the score to beat, and send it to a friend. Loading a code (it asks first, because it replaces the farm you are playing) shows the score to beat and how far ahead or behind you are. The score to beat also travels inside a normal save-widget code of that farm."
   },
   {

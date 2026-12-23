@@ -211,6 +211,7 @@ html[data-reduced-motion="true"] .golden-cow-glider, html[data-lite="true"] .gol
 html[data-reduced-motion="true"] .mobile-strip-label, html[data-reduced-motion="true"] .methane-thermo-fill { transition: none; }
 
 /* ---- Round 5 batch: the modes panel (daily perk, crate, challenge ladder, commodities, disasters, snapshot) ---- */
+.advisor-bubble { margin: 0.4rem 0; padding: 0.5rem 0.8rem; border-radius: 12px 12px 12px 2px; background: rgba(127, 127, 127, 0.14); font-size: 0.9rem; }
 .modes-panel > div, .modes-panel > details { margin-top: 0.6rem; }
 .modes-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .modes-panel button { min-height: 44px; }
