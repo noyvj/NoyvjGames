@@ -82,6 +82,8 @@ def load_state(data):
     _load_round_snapshots(data)
     _load_career(data)
     _load_round6_fields(data)
+    runstate.state.features_load(data)
+    runstate.state.sync_custom_growth()
     # "achievements_earned" is intentionally never read back here — see
     # get_state()'s comment and ACHIEVEMENTS-SYSTEM-DESIGN.md §1.
 

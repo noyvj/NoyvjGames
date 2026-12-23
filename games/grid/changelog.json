@@ -1,6 +1,54 @@
 {
   "changelog": [
     {
+      "date": "2026-12-23",
+      "entry": "New: Replay codes. A new Replay code panel turns your run into a short checked code (GRIDRP1:...) from its seed, its scenario and the builds, retires and maintenance you did each round. Paste a code, and a read-only viewer replays it on a grid of its own, one round at a time, ending with the grade and clean score. The viewer never touches your game, and says so when a replay differs from what the code claims (policies, demand response, grants and career perks are not in the code)."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Custom scenario builder. A new Custom scenario panel lets you build your own start with sliders: funds, starting demand, how fast demand grows, the coal, gas, solar and wind plants already standing, and weather variability. Start a run from it before your first build, save it by name in this browser (up to eight), and copy a short checked code (GRIDSC1.500.100.10...) that anyone can paste to use the same start. Only the start changes: costs, rules and the grade stay normal."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Campaign. A new Campaign panel offers twelve short puzzle levels with a fixed start and a goal (cover the demand, reach a clean or renewable share), some with plant types that are not allowed on that site. Reach the goal for one star, by par rounds for two, and within par spending for three. Levels are calm planning puzzles with no random disruptions, missing a goal costs nothing, your best stars are kept in your career, and a finished level gives you a line to copy and share. Levels can only be chosen before your first build; Leave the level starts a fresh ordinary run."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Autopilot manager. A new Automation branch in the Career upgrade tree sells a manager (Autopilot manager, then Smarter manager) that builds for you from a priority list you set in the new Autopilot panel: pick what to build (or the cheapest renewable) and how many funds to keep in reserve. The Autopilot button plays up to five rounds and stops at the first disruption, breakdown, policy offer or grant, like Auto-advance. The manager only builds, never goes under your reserve and never retires anything. The practice sandbox has every manager so you can try it."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Energy market. A new panel switches on a spot price for your electricity: a multiplier that drifts a little each round (from your run's seed, so the same seed gives the same market). Ride the spot price, or sign a four-round contract that locks today's price and adds a 10% bonus whenever you meet all of the demand; the panel keeps a running tally of what contracts have earned or cost compared with the spot price. Off by default, and off changes nothing."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: R&D lab. A new panel lets you put funds into solar, wind or hydro research. Each try has odds of a breakthrough (25% to start, 20% better after every dead end) and after four dead ends in a row the next try is certain, so no luck is needed. A dead end refunds half the spend; a breakthrough makes that plant's price fall faster with every build, for good (up to three levels each). Nothing changes until you research."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Storm season. Switch it on in the new Storm season panel and a named storm is forecast three rounds ahead with its track (which plant types lie in its path) and a damage radius (how many units of each could be hit). Insulate the grid for a fee to halve the hits, service the plants in its path (Maintain) to trim them, and batteries cover the lost output. A storm only cuts one round's output and adds a repair bill; no plant is ever destroyed, and it is off by default."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Town support. Retiring a coal or gas plant now tests a Town Support meter (a new panel): workers lose jobs, so support dips. Fund retraining to win it back, or switch on Phased closures to halve the hit for a small fee. If support crashes, the town protests for one round and building is paused (retraining ends it at once, and it never repeats by itself). The meter nudges the resilience score by up to 5 points. It only starts once you retire a fossil plant, so older runs are unchanged."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: opt-in challenges. A Challenges panel offers four goals to pick before your first build: Net-Zero Sprint (90% of capacity from solar, wind and hydro, in as few rounds as you can), Coal Forever (grade B or better after 20 rounds with at least two coal plants still standing), Frugal (never more than 300 funds spent on building and maintenance between two rounds, grade C or better) and Nuclear Renaissance (grade B or better with no wind or solar ever built). Each has its own badge and saved best. Missing one costs nothing: the run carries on as a normal run."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: ribbon-cutting. Building a plant now gives its row a quick pop and flash, a bigger one for the first plant of each type, with a line in words (\"Ribbon cut: your first Solar plant is up!\"). When your grid first passes 25, 50 and 75% clean the skyline brightens once. Settings has a checkbox to turn the effects off, Reduce motion turns them off too, and the words always stay. Nothing about the game changes."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: opt-in boss rounds. Switch on Boss rounds in the toolbar and every 8th round becomes a named boss (Heatwave, Polar Vortex, Dry Summer), announced one round ahead with what it does: a demand spike or a cut to Hydro output for that one round. Meet all of the demand and you win 150 funds; fall short and nothing is lost, you just get no bonus. It is off by default and saved with your run."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Look back at past rounds. A slider under the round recap lets you slide through the rounds you have played and read, for each one, the demand, your funds after it, the fleet you had, whether there was a disruption or an aging breakdown and how the weather changed renewable output. It only reads: moving the slider never changes the game. The last 100 rounds are kept and saved with your run; older saves load unchanged."
+    },
+    {
       "date": "2026-10-12",
       "entry": "New: a Today's run button above Run setup. It puts the UTC date's seed on a fresh run, so everyone who plays it that day faces the same weather, disruptions and breakdowns. It only works on a run you have not started (a run under way is never replaced, and the button tells you how to start a fresh one), and finishing a run on today's seed counts once for the day in the hub's Today strip. A day you skip costs nothing."
     },

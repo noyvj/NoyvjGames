@@ -110,6 +110,17 @@ _round_animation_token = 0
 difficulty_note = ""
 
 
+custom_draft = None   # C-9: the builder's sliders (never saved; read through draft() in grid_custom_ui.py)
+custom_message = ""
+custom_selected = ""
+replay_frames = None   # C-29: the viewer's replayed rounds (never saved)
+replay_message = ""   # the saved scenario picked in the list
+
+
+ribbon_event = None   # GC-6: what the next redraw should celebrate (never saved)
+ribbon_flip = 0
+
+
 sandbox_active = False
 _sandbox_real = None
 
@@ -147,6 +158,13 @@ LIVE_NAMES = (
     "auto_advance_message",
     "_round_animation_token",
     "difficulty_note",
+    "custom_draft",
+    "custom_message",
+    "custom_selected",
+    "replay_frames",
+    "replay_message",
+    "ribbon_event",
+    "ribbon_flip",
     "sandbox_active",
     "_sandbox_real",
 )

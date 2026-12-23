@@ -138,6 +138,7 @@ def get_state():
         "grant_offer": copy.deepcopy(runstate.state.grant_offer),
         "grant_effects": dict(runstate.state.grant_effects),
         "last_grant_message": runstate.state.last_grant_message,
+        **runstate.state.features_save(),
         # Write-only projection (ACHIEVEMENTS-SYSTEM-DESIGN.md §1) — always
         # freshly recomputed, never read back in load_state() below.
         "summary": steward_summary(),  # B-23: write-only, never read back

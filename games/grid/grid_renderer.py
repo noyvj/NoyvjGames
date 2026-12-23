@@ -32,6 +32,12 @@ from grid_messages import event_message, event_severity_class
 from grid_difficulty import render_difficulty_preset
 from grid_summary import update_summary_panel
 from grid_skyline import render_skyline
+from grid_ribbon import render_ribbon
+from grid_campaign_ui import render_campaign
+from grid_custom_ui import render_custom
+from grid_replay_ui import render_replay
+from grid_challenge_ui import render_challenges
+from grid_features_ui import render_autopilot, render_market, render_rnd, render_storm, render_town
 from grid_achievement_cards import update_achievements_display
 from grid_sandbox import render_sandbox_balance
 from grid_fleet import render_fleet_overview, render_plan_table
@@ -42,7 +48,7 @@ from grid_schematic import render_schematic
 from grid_realgrid import render_capacity_factors, render_real_grid, render_regional_grid
 from grid_slots import render_slots
 from grid_gridley import render_gridley, render_needle_gauge, render_rank
-from grid_advance import render_auto_advance, render_round_animation_setting, render_round_recap, render_scrubber
+from grid_advance import render_auto_advance, render_boss, render_round_animation_setting, render_round_recap, render_scrubber
 from grid_careerpanel import (
     _career_proxies, _js_window, _to_js, career_heatmap_html, career_history_charts_html, career_history_rows,
     career_lifetime_lines, career_next_perk_text, career_panel_lines, career_records_text,
@@ -126,12 +132,23 @@ def render():
     render_plan_table()
     render_fleet_overview()
     render_scrubber()
+    render_boss()
     render_coach()
     render_autoplan()
     render_rank()
     render_needle_gauge()
     render_gridley()
     render_skyline()
+    render_ribbon()
+    render_challenges()
+    render_campaign()
+    render_custom()
+    render_replay()
+    render_town()
+    render_storm()
+    render_rnd()
+    render_market()
+    render_autopilot()
     render_number_settings()
     render_confirmation_settings()
     document.getElementById("global-comparison-message").innerText = global_comparison_message(
@@ -264,7 +281,9 @@ def render():
 
         build_button = document.getElementById(f"{plant_type}-build-button")
         build_button.innerText = f"Build ({cost:.0f})"
-        build_button.disabled = runstate.state.funds < cost
+        blocked = runstate.state.build_block_reason(plant_type)  # a paused build (protest, storm ...) says why
+        build_button.disabled = runstate.state.funds < cost or bool(blocked)
+        build_button.title = blocked
 
         retire_button = document.getElementById(f"{plant_type}-retire-button")
         retire_button.disabled = count <= 0

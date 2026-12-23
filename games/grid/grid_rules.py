@@ -321,6 +321,7 @@ CAREER_BRANCHES = [
     {"id": "projects", "title": "Projects", "blurb": "Named permanent modifiers you buy on purpose. They cheapen builds, speed the cost curve and stretch policy offers."},
     {"id": "loadout", "title": "Starting loadout", "blurb": "Buying a loadout makes it a choice for the start of a run. Pick one at the run setup (Difficulty window on Desktop)."},
     {"id": "meteorology", "title": "Meteorology", "blurb": "Pay a small fee to read next round's weather and disruption roll before you commit a build."},
+    {"id": "automation", "title": "Automation", "blurb": "Managers that build for you from a priority list you set. They stop at the first disruption, breakdown or offer."},
 ]
 _CAREER_NODES = [
     # (id, branch, cost, label, effect text, description, requires)
@@ -353,6 +354,11 @@ _CAREER_NODES = [
      "Pay 20 funds to read next round's weather roll and whether a disruption will hit, before you build.", []),
     ("long_range_outlook", "meteorology", 4, "Long-range outlook", "peek also shows the round after next",
      "Peek forecast also reports the weather roll for the round after next.", ["weather_station"]),
+    ("autopilot_basic", "automation", 4, "Autopilot manager", "2 priority rules, one build per rule per round",
+     "A manager that follows up to 2 rules you set (a plant type and the funds to keep in reserve) and builds one unit per rule each round.", []),
+    ("autopilot_smart", "automation", 5, "Smarter manager", "3 rules, builds only what demand needs, can pick the cheapest renewable",
+     "Up to 3 rules; builds as many units as the coming round needs (never more than 3) and can aim at whichever renewable is cheapest right now.",
+     ["autopilot_basic"]),
 ]
 CAREER_UNLOCKS = {
     nid: {"label": label, "cost": cost, "effect": effect, "description": desc, "branch": branch, "requires": list(req)}
@@ -445,6 +451,32 @@ GRANT_FINE = 70
 GRANT_REPAIR_AGE = 3.0
 GRANT_CONTEST_ROUNDS = 2
 
+# GC-27 opt-in challenges: chosen before the first build, judged after CHALLENGE_ROUNDS rounds (Net-Zero Sprint can be won
+# earlier). Nothing is lost by missing one: the run carries on as a normal run. "best" says what the saved best means.
+CHALLENGE_ROUNDS = 20
+CHALLENGE_RENEWABLE_GOAL = 0.9
+CHALLENGE_FRUGAL_LIMIT = 300
+CHALLENGE_MIN_COAL = 2
+CHALLENGE_ORDER = ("net_zero_sprint", "coal_forever", "frugal", "nuclear_renaissance")
+CHALLENGES = {
+    "net_zero_sprint": {
+        "name": "Net-Zero Sprint", "badge": "Sprinter", "best": "rounds",
+        "goal": f"Get 90% of your capacity from solar, wind and hydro within {CHALLENGE_ROUNDS} rounds. The fewer rounds, the better.",
+    },
+    "coal_forever": {
+        "name": "Coal Forever", "badge": "Coal Keeper", "best": "score",
+        "goal": f"After {CHALLENGE_ROUNDS} rounds, hold grade B or better while at least {CHALLENGE_MIN_COAL} coal plants are still standing.",
+    },
+    "frugal": {
+        "name": "Frugal", "badge": "Penny Planner", "best": "score",
+        "goal": f"Never spend more than {CHALLENGE_FRUGAL_LIMIT} funds on building and maintenance between two rounds, and hold grade C or better after {CHALLENGE_ROUNDS} rounds.",
+    },
+    "nuclear_renaissance": {
+        "name": "Nuclear Renaissance", "badge": "Atom Smith", "best": "score",
+        "goal": f"Hold grade B or better after {CHALLENGE_ROUNDS} rounds without ever building a wind or solar plant.",
+    },
+}
+
 BOSS_ROUND_INTERVAL = 8
 BOSS_REWARD_FUNDS = 150
 
@@ -521,6 +553,7 @@ PREF_DEFAULTS = {
     "chart_theme": "default",
     "unlock_flash": True,
     "round_animation": True,
+    "ribbon_juice": True,
 }
 RANK_THEMES = ("default", "teal", "amber", "violet", "rose", "gold")
 # C-28: how the trend graph and the plant-mix bars are coloured. "contrast" uses brighter, thicker lines and bars;
