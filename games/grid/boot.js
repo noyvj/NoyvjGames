@@ -9,6 +9,7 @@ const GRID_PY_MODULES = [
   "grid_challenges.py",
   "grid_town.py",
   "grid_storm.py",
+  "grid_rnd.py",
   "grid_state_round.py",
   "grid_state_extras.py",
   "grid_state.py",

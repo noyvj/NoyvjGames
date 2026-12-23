@@ -24,9 +24,10 @@ from grid_state_features import GridStateFeatures
 from grid_challenges import GridStateChallenges
 from grid_town import GridStateTown
 from grid_storm import GridStateStorm
+from grid_rnd import GridStateRnd
 
 
-class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm):
+class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -307,6 +308,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         decay = RD_GRANT_DECAY if "rd_grant" in self.perks else RENEWABLE_COST_DECAY
         if self.cost_decay_override is not None:
             decay = self.cost_decay_override
+        decay -= self.rnd_decay_bonus(plant_type)  # GC-20: permanent R&D breakthroughs (0 until one lands)
         multiplier = max(MIN_COST_MULTIPLIER, decay ** self.cumulative_built[plant_type])
         return base * multiplier
 

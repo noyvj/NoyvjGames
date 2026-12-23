@@ -7,6 +7,7 @@ from js import document
 
 import grid_runstate as runstate
 from grid_rules import PLANT_LABEL
+from grid_rnd import RND_MAX_LEVEL, RND_TYPES
 from grid_storm import STORM_NOTICE_ROUNDS, STORM_TRACKS
 from grid_town import TOWN_PHASED_FEE, TOWN_RETRAIN_GAIN, town_text
 
@@ -73,3 +74,39 @@ def render_storm():
     insulate.innerText = f"Insulate the grid ({cost:.0f})" if cost else "Insulate the grid"
     insulate.disabled = not state.can_insulate()
     insulate.title = "Available once a storm is forecast and you can afford it."
+
+
+def rnd_text(state):
+    parts = []
+    for plant_type in RND_TYPES:
+        level = state.rnd_levels[plant_type]
+        label = PLANT_LABEL[plant_type]
+        if level >= RND_MAX_LEVEL:
+            parts.append(f"{label}: fully researched (level {level} of {RND_MAX_LEVEL}).")
+            continue
+        guarantee = state.rnd_tries_to_guarantee(plant_type)
+        sure = "the next try is certain" if guarantee == 0 else f"certain after {guarantee} more dead end(s) in a row"
+        parts.append(
+            f"{label}: level {level} of {RND_MAX_LEVEL}, a try costs {state.rnd_cost(plant_type):.0f}, odds "
+            f"{state.rnd_odds(plant_type) * 100:.0f}% ({sure})."
+        )
+    text = " ".join(parts)
+    if state.rnd_message:
+        text += " " + state.rnd_message
+    return text
+
+
+def render_rnd():
+    state = runstate.state
+    document.getElementById("rnd-text").innerText = rnd_text(state)
+    total = sum(state.rnd_levels.values())
+    document.getElementById("rnd-summary").innerText = f"R&D lab: {total} breakthrough(s)" if total else "R&D lab"
+    for plant_type in RND_TYPES:
+        button = document.getElementById(f"rnd-{plant_type}-button")
+        full = state.rnd_levels[plant_type] >= RND_MAX_LEVEL
+        button.innerText = (
+            f"{PLANT_LABEL[plant_type]}: done" if full
+            else f"Research {PLANT_LABEL[plant_type]} ({state.rnd_cost(plant_type):.0f}, {state.rnd_odds(plant_type) * 100:.0f}%)"
+        )
+        button.disabled = not state.can_invest_rnd(plant_type)
+        button.title = "A dead end refunds half the spend and raises the next try's odds."

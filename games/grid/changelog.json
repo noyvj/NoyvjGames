@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: R&D lab. A new panel lets you put funds into solar, wind or hydro research. Each try has odds of a breakthrough (25% to start, 20% better after every dead end) and after four dead ends in a row the next try is certain, so no luck is needed. A dead end refunds half the spend; a breakthrough makes that plant's price fall faster with every build, for good (up to three levels each). Nothing changes until you research."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: Storm season. Switch it on in the new Storm season panel and a named storm is forecast three rounds ahead with its track (which plant types lie in its path) and a damage radius (how many units of each could be hit). Insulate the grid for a fee to halve the hits, service the plants in its path (Maintain) to trim them, and batteries cover the lost output. A storm only cuts one round's output and adds a repair bill; no plant is ever destroyed, and it is off by default."
     },
     {

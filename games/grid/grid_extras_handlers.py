@@ -40,10 +40,20 @@ def on_insulate_for_storm(event=None):
     render()
 
 
+def _make_rnd_handler(plant_type):
+    def handler(event=None):
+        """GC-20: one research try on this plant type."""
+        runstate.state.invest_rnd(plant_type)
+        render()
+    return handler
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
     document.getElementById("storm-toggle-button").addEventListener("click", create_proxy(on_toggle_storm_season))
     document.getElementById("storm-insulate-button").addEventListener("click", create_proxy(on_insulate_for_storm))
+    for plant_type in ("solar", "wind", "hydro"):
+        document.getElementById(f"rnd-{plant_type}-button").addEventListener("click", create_proxy(_make_rnd_handler(plant_type)))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

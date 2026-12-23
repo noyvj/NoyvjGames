@@ -171,6 +171,15 @@
       ],
       "group": "Game",
       "label": "⛈️ Storm season"
+    },
+    {
+      "id": "pc-rnd-panel",
+      "title": "R&D lab",
+      "members": [
+        "#rnd-panel"
+      ],
+      "group": "Game",
+      "label": "🔬 R&D lab"
     }
   ],
   "readouts": [
