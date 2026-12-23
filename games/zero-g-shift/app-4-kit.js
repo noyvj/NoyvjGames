@@ -1,4 +1,4 @@
-/* Zero-G Shift, part 4 of 5: the standard kit pieces of the page: the About panel, What's New, the difficulty picker and the tutorial steps. Glue only. */
+/* Zero-G Shift, part 4 of 5: the standard kit pieces of the page: the About panel, What's New, achievements, the difficulty picker and the tutorial steps. Glue only. */
 (function () {
   "use strict";
 
@@ -35,6 +35,38 @@
       if (item.by) li.appendChild(el("p", "info-page-source-note", "By " + item.by + ". Named as inspiration only."));
       list.appendChild(li);
     });
+  }
+
+  function renderAchievements() {
+    var v = A.view;
+    var list = $("achievements-list");
+    var earnedNow = [];
+    var sig = v.achievements.map(function (a) { return a.id + a.have; }).join(",");
+    if (list.dataset.sig !== sig) {
+      list.dataset.sig = sig;
+      list.textContent = "";
+      v.achievements.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "Earned" : a.have + "/" + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    }
+    v.achievements.forEach(function (a) { if (a.earned) earnedNow.push(a.id); });
+    setText($("achievements-count"), v.achievements_summary.text);
+    setText($("achievements-toggle-button"), "Achievements (" + earnedNow.length + "/" + v.achievements.length + ")");
+    if (A.knownEarned !== null) {
+      earnedNow.filter(function (id) { return A.knownEarned.indexOf(id) === -1; }).forEach(function (id) {
+        var a = v.achievements.filter(function (x) { return x.id === id; })[0];
+        A.showToast("Achievement unlocked: " + a.label + ".");
+        A.announce("Achievement unlocked: " + a.label + ".");
+      });
+    }
+    A.knownEarned = earnedNow;
   }
 
   // ---- what's new: the page sets window.CHANGELOG_JSON (the raw text of changelog.json) for shared/whats-new-banner.js ----
@@ -87,8 +119,8 @@
     if (window.GameTutorial) window.GameTutorial.init(window.zeroGShiftTutorialSteps ? window.zeroGShiftTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "zero-g-shift" });
   };
   A.wireKit = function () {
-    ["changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+    ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
     A.wireDifficulty();
   };
-  A.renderers.push(renderInfo);
+  A.renderers.push(renderInfo, renderAchievements);
 })();

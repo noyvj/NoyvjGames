@@ -52,7 +52,7 @@ def test_whats_new_has_a_panel_a_changelog_and_the_shared_banner():
 def test_the_keyboard_help_lists_every_panel_toggle_and_the_bay_keys():
     block = HTML.split("KeyboardShortcuts.init(")[1].split("</script>")[0]
     pairs = re.findall(r'toggle: "([^"]+)", panel: "([^"]+)"', block)
-    assert len(pairs) == 4
+    assert len(pairs) == 5
     for toggle, panel in pairs:
         assert toggle in IDS and panel in IDS
         assert re.search(r'id="%s"[^>]*aria-controls="%s"' % (toggle, panel), HTML)

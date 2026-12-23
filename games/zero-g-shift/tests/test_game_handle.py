@@ -31,7 +31,7 @@ def play(line, bay_id=None):
 
 def test_the_view_has_exactly_these_keys_and_a_fresh_bay():
     v = call(action="open")
-    assert set(v) == {"ok", "message", "bay", "verdict", "move", "decks", "manifest", "totals", "tally", "goals", "goals_summary", "info", "difficulty"}
+    assert set(v) == {"ok", "message", "bay", "verdict", "move", "decks", "manifest", "totals", "tally", "goals", "goals_summary", "info", "difficulty", "achievements", "achievements_summary"}
     b = v["bay"]
     assert b["id"] == "first-pallet" and b["par"] == 4 and b["moves"] == 0 and b["status"] == "open" and b["best"] is None
     assert b["can_back"] is False and b["can_restart"] is False and b["svg"].startswith("<svg") and b["words"][0].startswith("You are at")

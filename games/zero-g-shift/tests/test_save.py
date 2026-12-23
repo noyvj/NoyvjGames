@@ -36,11 +36,11 @@ def test_a_fresh_game_saves_as_nothing():
 def test_only_changed_keys_are_written_and_the_state_is_json_safe():
     play_a_little()
     state = game.get_state()
-    assert set(state) == {"schema", "cur", "cleared", "lines", "aside", "tally", "facts"} and state["schema"] == 1
+    assert set(state) == {"schema", "cur", "cleared", "lines", "aside", "tally", "facts", "achievements_earned"} and state["schema"] == 1
     assert state["cur"] == "corner-stack" and state["cleared"] == {"first-pallet": 4}
     assert state["lines"] == {"first-pallet": "DRDL", "corner-stack": "D"} and state["aside"] == {"dock-lane": "D"}
     assert state["tally"] == {"moves": 7, "back": 1, "restarts": 1} and state["facts"]["pure"] == ["first-pallet"] and state["facts"]["long"] >= 4
-    assert json.loads(json.dumps(state)) == state
+    assert state["achievements_earned"] == ["first_delivery", "nothing_wasted"] and json.loads(json.dumps(state)) == state
     fresh()
     call(action="thrust", d="D")
     call(action="back")

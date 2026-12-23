@@ -20,6 +20,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 import bays
 import goals
 import hints
@@ -94,6 +95,9 @@ class Game:
         self.last = None
 
     # ---- save ------------------------------------------------------------------------------------------------------
+    def _facts(self):
+        return achievements.facts(self.cleared, self.facts, self.pure)
+
     def to_dict(self):
         """Only what differs from a fresh game is written, so old and new saves stay compatible. A fresh game saves as {}."""
         data = {}
@@ -118,6 +122,9 @@ class Game:
             facts["pure"] = [bid for bid in bays.ORDER if bid in self.pure]
         if facts:
             data["facts"] = facts
+        earned = achievements.earned(self._facts())
+        if earned:
+            data["achievements_earned"] = earned       # written for the hub's dashboard, never read back (load() has no line for it)
         if data:
             data["schema"] = SCHEMA
         return data
@@ -177,7 +184,8 @@ class Game:
         state = self._state()
         return {"ok": ok, "message": message, "bay": self._bay_view(state), "verdict": self.verdict, "move": self.last, "decks": self._decks_view(), "manifest": manifest.view(self.cleared, self.current),
                 "totals": progress.totals(self.cleared), "tally": dict(self.tally), "goals": goals.next_goals(self.cleared),
-                "goals_summary": goals.summary(self.cleared), "info": info.view(), "difficulty": difficulty}
+                "goals_summary": goals.summary(self.cleared), "info": info.view(), "difficulty": difficulty,
+                "achievements": achievements.view(self._facts()), "achievements_summary": achievements.summary(self._facts())}
 
     # ---- actions ---------------------------------------------------------------------------------------------------
     def _judge(self, state):

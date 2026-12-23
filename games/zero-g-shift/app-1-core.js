@@ -11,7 +11,7 @@
     lastAction: "open",
     STORE_KEY: "zero-g-shift:state",
     BACKUP_KEY: "zero-g-shift:state-backup",
-    ENGINE_MODULES: ["rules.py", "solver.py", "bays_cargo.py", "bays_crates.py", "bays_posts.py", "bays_hatches.py", "bays_doors.py", "bays_hold.py", "bays.py", "progress.py", "render.py", "manifest.py", "notes.py", "hints.py", "goals.py", "info.py"]
+    ENGINE_MODULES: ["rules.py", "solver.py", "bays_cargo.py", "bays_crates.py", "bays_posts.py", "bays_hatches.py", "bays_doors.py", "bays_hold.py", "bays.py", "progress.py", "render.py", "manifest.py", "notes.py", "hints.py", "goals.py", "info.py", "achievements.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

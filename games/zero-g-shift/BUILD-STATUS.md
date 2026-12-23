@@ -12,8 +12,10 @@ Updated after every milestone. Read `planning/zero-g-shift-plan.md`, `CLAUDE.md`
 
 - M5 Standard kit: opening screen, tutorial, difficulty picker, About (info.py) + sources.json, What's New + changelog.json, keyboard help, app-4-kit.js.
 
+- M6 14 achievements: achievements.py, achievements.json, panel + toast + share, reachability tests.
+
 ## Next
-- M6 14 achievements (achievements.py, achievements.json, panel and toast, reachability test).
+- M7 Desktop boot (pc-config.json, pc.css, pc.js, generated pc.html), register.json, wrap-up docs, final Playwright pass.
 
 ## Open problems / notes
 - Local Python is 3.9: engine code avoids 3.10+ syntax.
