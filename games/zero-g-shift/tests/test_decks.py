@@ -36,7 +36,7 @@ def par_swapped(b):
 
 
 def test_the_first_four_decks_have_eight_bays_each_and_distinct_names_and_blurbs():
-    assert len(DECKS) >= 4
+    assert len(DECKS) == 6
     for deck in DECKS:
         assert len(deck["bays"]) == 8 and deck["name"] and deck["blurb"] and deck["new"]
     assert len({d["name"] for d in DECKS}) == len(DECKS) and len({b.name for b in bays.ALL_BAYS}) == len(bays.ALL_BAYS)
@@ -75,6 +75,38 @@ def test_deck_four_bays_have_hatches_and_the_hatches_are_needed(bid):
     b = bays.BY_ID[bid]
     assert "h" in cells(b) and not any(ch in cells(b) for ch in "b=")
     assert par_without(b, "h") != b.par
+
+
+@pytest.mark.parametrize("bid", [b.id for b in deck_bays(4)])
+def test_deck_five_bays_have_bumpers_and_either_the_bumpers_or_the_door_are_needed(bid):
+    b = bays.BY_ID[bid]
+    assert "b" in cells(b) and "h" not in cells(b)
+    bumper_needed = par_without(b, "b") != b.par
+    door_needed = bool(b.door) and par_without(b, "=", door=True) != b.par
+    assert bumper_needed or door_needed
+
+
+def test_deck_five_teaches_bumpers_first_and_then_doors():
+    first_door = min(i for i, b in enumerate(deck_bays(4)) if b.door)
+    assert first_door >= 2 and sum(1 for b in deck_bays(4) if b.door) >= 4
+    assert all(not b.door for b in deck_bays(4)[:2])
+
+
+@pytest.mark.parametrize("bid", [b.id for b in deck_bays(5)])
+def test_deck_six_bays_are_big_and_use_the_other_parts_together(bid):
+    b = bays.BY_ID[bid]
+    assert b.w >= 9 and b.h >= 9 and b.par >= 12 and len(b.start[1]) >= 2
+    parts = sum(1 for ch in "ohb=" if ch in cells(b))
+    assert parts >= 3
+
+
+def test_deck_six_has_a_door_bay_and_slides_long_enough_for_the_long_slide_achievement():
+    assert any(b.door for b in deck_bays(5))
+    assert any(solver.analysis(b).longest_slide_available() >= 8 for b in deck_bays(5))
+
+
+def test_there_are_six_decks_and_forty_eight_bays():
+    assert len(DECKS) == 6 and len(bays.ALL_BAYS) == 48 and [d["name"] for d in DECKS][-1] == "The Long Hold"
 
 
 def test_each_deck_is_a_little_harder_than_the_one_before_by_its_median_par():

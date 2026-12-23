@@ -73,6 +73,9 @@
     <div class="stat"><span class="stat-label">Decks done</span><span id="stat-decks" class="stat-value">0</span></div>
   </section>
 
+  <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
+
   <section id="bay-panel" class="panel" aria-labelledby="bay-heading">
     <p id="bay-deck" class="note bay-deck"></p>
     <h2 id="bay-heading">First Pallet</h2>
@@ -96,6 +99,22 @@
     <div id="verdict-card" class="verdict-card" hidden>
       <p id="verdict-title" class="verdict-title"></p>
       <p id="verdict-text" class="note"></p>
+      <p id="verdict-line" class="verdict-line story-text note"></p>
+    </div>
+    <div id="hint-box" class="hint-box" tabindex="-1">
+      <h3 id="hints-heading">Stuck?</h3>
+      <p class="note">Three small steps, one press each, only when you ask. Hints are free and take nothing away; they are worked out from where you are now.</p>
+      <div class="hint-buttons">
+        <button id="hint-button" type="button" data-testid="zero-g-shift-hint">Would you like a suggestion?</button>
+        <button id="play-answer-button" type="button" data-testid="zero-g-shift-play-answer" hidden>Play it</button>
+      </div>
+      <p id="hint-nudge" class="note hint-line" hidden></p>
+      <p id="hint-hint" class="note hint-line" hidden></p>
+      <div id="hint-answer" class="hint-answer" hidden>
+        <p class="note hint-line">The whole way from here is drawn on the bay as a dotted path with numbered stops:</p>
+        <ol id="hint-answer-list" class="hint-answer-list"></ol>
+      </div>
+      <p id="hint-limit" class="note hint-line" hidden>Hard has no answer step: the nudge and the hint are every hint there is.</p>
     </div>
     <details class="legend">
       <summary>How to read the bay</summary>
@@ -103,7 +122,9 @@
         <li>You are the round suit with a visor. A thrust sends you gliding until the next cell is blocked. The suit does not recoil.</li>
         <li>A crate has a shape and a letter: circle A, square B, triangle C, diamond D. Its dock pad is a dashed outline of the same shape and letter. A docked crate carries a tick and never moves again.</li>
         <li>If a loose crate is in your way you stop beside it and it glides on until something blocks it. A crate never pushes another crate. A crate slides over a pad that is not its own.</li>
-        <li>Grey blocks are walls. The pages below the bay list every piece in words.</li>
+        <li>Grey blocks are walls. A round pillar is a post and acts like a wall. A slatted square with a dashed edge is a hatch: a crate slides through it, you cannot. A green spring square is a bumper: it stops you, crates roll over it. A striped bar is an airlock door, shut until every pad with the same letter holds a crate; then it shows as a dashed gap.</li>
+        <li>A dotted frame and an arrow on you is a hint. A dotted path with numbered stops is the whole answer. They are only suggestions.</li>
+        <li>Medals: Par means you cleared the bay in the fewest moves it takes. Par + 3 means within three moves of that. Done means cleared. Your best is kept and nothing is ever lost.</li>
       </ul>
     </details>
     <details class="legend">

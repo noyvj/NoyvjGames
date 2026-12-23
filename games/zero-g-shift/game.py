@@ -12,13 +12,19 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   back                    step back one move (straight after a restart it brings the set-aside attempt back)
   restart                 put the bay back to its start (the attempt is set aside, not lost)
   check                   "Can I still win?": says yes or no, and for no which move broke it; never changes the position
+  hint                    open the next rung of this bay's hint ladder (nudge, hint, answer); free, counted in the tally
+  play_answer             play the shortest way from here (only once the answer rung is open; Hard has none)
+  difficulty {level}      easy | normal | hard, told to the engine by the page (a per-browser choice, never saved)
   reset                   start over (everything)
 """
 
 import json
 
 import bays
+import goals
+import hints
 import manifest
+import notes
 import progress
 import render
 import rules
@@ -29,6 +35,10 @@ MAX_COUNT = 10 ** 9
 MAX_LINE = 400
 SCHEMA = 1
 FACT_KEYS = ("long", "hatch", "back_out")
+# easy | normal | hard, told to the engine by the page and never saved. Normal is the game as designed; the level only changes the hint ladder
+# (see hints.py), never a bay, a rule, a record or a medal.
+difficulty = "normal"
+DIFFICULTIES = ("easy", "normal", "hard")
 
 
 def _int(value, low=0, high=MAX_COUNT, default=None):
@@ -150,11 +160,12 @@ class Game:
         best = self.cleared.get(b.id)
         line = self.line
         done = b.cleared(state)
+        hint = hints.view(b, state, self.rungs.get(b.id, 0), difficulty)
         label = "Bay %s, %d columns by %d rows. %d of %d crates docked. %s" % (b.name, b.w, b.h, b.docked_count(state), len(state[1]), " ".join(rules.describe(b, state)))
         return {
             "id": b.id, "name": b.name, "number": b.number, "of": len(bays.DECK_LIST[b.deck]["bays"]), "deck": b.deck + 1,
             "deck_name": bays.DECK_LIST[b.deck]["name"], "deck_new": bays.DECK_LIST[b.deck]["new"] if b.number == 1 else "",
-            "rows": list(b.rows), "w": b.w, "h": b.h, "cell": render.U, "pad": render.PAD, "svg": render.bay_svg(b, state, label), "label": label,
+            "rows": list(b.rows), "w": b.w, "h": b.h, "cell": render.U, "pad": render.PAD, "svg": render.bay_svg(b, state, label, hint["ghost"]), "label": label, "hint": hint,
             "words": rules.describe(b, state), "moves": len(line), "line": line, "par": b.par, "best": best, "medal": progress.medal(b, best),
             "docked": b.docked_count(state), "crates": len(state[1]), "clear_now": done, "status": "cleared" if best is not None else "open",
             "can_back": bool(line) or bool(self.aside.get(b.id)), "can_restart": bool(line), "undo_restart": not line and bool(self.aside.get(b.id)),
@@ -164,7 +175,8 @@ class Game:
     def view(self, message="", ok=True):
         state = self._state()
         return {"ok": ok, "message": message, "bay": self._bay_view(state), "verdict": self.verdict, "move": self.last, "decks": self._decks_view(), "manifest": manifest.view(self.cleared, self.current),
-                "totals": progress.totals(self.cleared), "tally": dict(self.tally)}
+                "totals": progress.totals(self.cleared), "tally": dict(self.tally), "goals": goals.next_goals(self.cleared),
+                "goals_summary": goals.summary(self.cleared), "difficulty": difficulty}
 
     # ---- actions ---------------------------------------------------------------------------------------------------
     def _judge(self, state):
@@ -184,7 +196,7 @@ class Game:
             kind = "again"
         best = self.cleared[b.id]
         self.verdict = {"kind": kind, "moves": n, "par": b.par, "best": best, "previous": prior, "medal": progress.medal(b, best),
-                        "medal_now": progress.medal(b, n), "next": progress.next_bay(self.cleared, b.id)}
+                        "medal_now": progress.medal(b, n), "next": progress.next_bay(self.cleared, b.id), "line": notes.NOTES.get(b.id, "")}
 
     def thrust(self, d):
         b = self.bay
@@ -264,6 +276,39 @@ class Game:
         return self.view("No: move %d (%s) made the bay impossible to clear. Step back %d time%s to undo it, or Restart." % (
             k, rules.DIR_NAMES[self.line[k - 1]], back, "" if back == 1 else "s"))
 
+    def hint(self):
+        """Open the next rung of this bay's ladder. Free, never touches a record or a medal, counted once per press."""
+        b = self.bay
+        if b.cleared(self._state()):
+            return self.view("The bay is clear: there is nothing left to hint at. Step back or Restart to try for fewer moves.", ok=False)
+        rung = min(self.rungs.get(b.id, 0), hints.rung_cap(difficulty))
+        new = hints.next_rung(rung, difficulty)
+        if new is None:
+            if difficulty == "hard":
+                return self.view("Hard has no answer step: the nudge and the hint are every hint there is. Switch to Normal or Easy in the Difficulty panel if you want it.", ok=False)
+            return self.view("That is every hint there is for this bay.", ok=False)
+        self.rungs[b.id] = new
+        self.tally["hints"] += 1
+        self.last = None
+        words = {1: "Nudge opened.", 2: "Hint opened: an arrow on you shows the first thrust.", 3: "The answer is drawn as a dotted path on the bay."}[new]
+        if new == 2 and rung == 0:
+            words = "Nudge and hint opened: an arrow on you shows the first thrust."
+        return self.view(words)
+
+    def play_answer(self):
+        """Play the shortest way from here, move by move, as real thrusts (counted like any move). Only once the answer rung is open."""
+        b = self.bay
+        if difficulty == "hard" or self.rungs.get(b.id, 0) < 3:
+            return self.view("The answer step is not open." if difficulty != "hard" else "Hard has no answer step.", ok=False)
+        line = hints.play_line(b, self._state())
+        if not line:
+            return self.view("From here the bay cannot be cleared, so there is no answer to play. Step back or Restart.", ok=False)
+        if len(self.line) + len(line) > MAX_LINE:
+            return self.view("That would make the attempt too long. Restart first.", ok=False)
+        for d in line:
+            self.thrust(d)
+        return self.view("The answer is played: %d moves. %s" % (len(line), "Bay clear in %d moves." % len(self.line) if self.verdict else ""))
+
 
 game = Game()
 
@@ -300,6 +345,17 @@ def handle(request_json):
         return json.dumps(g.restart())
     if action == "check":
         return json.dumps(g.check())
+    if action == "hint":
+        return json.dumps(g.hint())
+    if action == "play_answer":
+        return json.dumps(g.play_answer())
+    if action == "difficulty":
+        global difficulty
+        level = request.get("level")
+        if level not in DIFFICULTIES:
+            return json.dumps(g.view("That is not a difficulty.", ok=False))
+        difficulty = level
+        return json.dumps(g.view())
     return json.dumps({"error": "unknown action " + repr(action)})
 
 

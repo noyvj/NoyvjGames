@@ -8,8 +8,10 @@ Updated after every milestone. Read `planning/zero-g-shift-plan.md`, `CLAUDE.md`
 
 - M3 Decks 2-4 (24 bays, posts, pads, hatches), manifest.py + Cargo Manifest panel, tests/test_decks.py, test_manifest*.py, test_play_all.py.
 
+- M4 Decks 5-6 (48 bays), hints.py (ladder + Easy/Normal/Hard in the engine), goals.py, notes.py, medals in the UI. First complete game.
+
 ## Next
-- M4 Decks 5-6 (bays_doors.py, bays_hold.py, the frozen search output is already known), hint ladder, goals strip, par medals in the UI, loadmaster notes.
+- M5 Standard kit: opening screen, tutorial, difficulty picker, About + sources.json, What's New + changelog.json, keyboard help, light theme and accessibility pass.
 
 ## Open problems / notes
 - Local Python is 3.9: engine code avoids 3.10+ syntax.

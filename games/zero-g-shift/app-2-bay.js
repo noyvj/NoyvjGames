@@ -84,9 +84,11 @@
     card.className = "verdict-card " + (v.kind === "again" ? "again" : "cleared");
     var title = v.kind === "cleared" ? "Bay clear" : v.kind === "improved" ? "Cleared in fewer moves" : "Clear again";
     setText($("verdict-title"), title + " - " + plural(v.moves, "move", "moves"));
-    var tail = v.moves <= v.par ? "That is par, the fewest this bay takes." : "Par is " + v.par + ". Try again for fewer if you like; nothing is lost.";
+    var words = { par: "Par medal", close: "Par + 3 medal", done: "Done medal" };
+    var tail = v.moves <= v.par ? "That is par, the fewest this bay takes: Par medal." : "This clear: " + words[v.medal_now] + ". Par is " + v.par + ". Try again for fewer if you like; nothing is lost.";
     if (v.kind === "again") tail = "Your best so far is " + v.best + ". " + tail;
     setText($("verdict-text"), tail);
+    setText($("verdict-line"), v.line || "");
   }
 
   function thrust(d) {
