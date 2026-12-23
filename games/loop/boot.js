@@ -63,6 +63,11 @@ function wireMaterialCards(pyodide) {
   });
 }
 
+// H-24: the "next up" chip under the toolbar. loop_achievements.py sends the list on every redraw.
+window.loopNextUp = function (text) {
+  if (window.NoyvjNextUp) window.NoyvjNextUp.show("#next-up-chip", JSON.parse(text), { opens: "#achievements-toggle-button" });
+};
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below

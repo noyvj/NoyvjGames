@@ -210,6 +210,27 @@ def achievements_summary():
     return summary
 
 
+def next_up_list():
+    """H-24: the list the shared "next up" chip picks from. The silent speed achievements (GH-20) are marked hidden, so the
+    chip never points at them."""
+    rows = []
+    for entry in achievements_summary():
+        have, need = entry["progress"] or (0, 1)
+        rows.append({
+            "id": entry["id"], "label": entry["label"], "description": entry["description"], "earned": entry["earned"],
+            "have": have, "need": need, "hidden": entry["id"] in SILENT_ACHIEVEMENTS,
+        })
+    return rows
+
+
+def _push_next_up():
+    try:
+        from js import window  # noqa: PLC0415 -- the page only
+        window.loopNextUp(json.dumps(next_up_list()))
+    except (ImportError, AttributeError):
+        pass
+
+
 # H-31: achievements earned since the panel was last opened (they make the button glow), and those whose
 # unlock flourish has already played (so a re-render of the open panel does not replay it).
 _unseen_achievements = set()
@@ -224,6 +245,7 @@ def on_toggle_achievements(event=None):
 def update_achievements_display():
     with runstate.real_chain():  # GH-6: a puzzle's chain never shows as earned
         _update_achievements_display()
+        _push_next_up()
 
 
 def _update_achievements_display():
