@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: survey mode, an optional setting in Run setup (off by default, chosen before round 1). Each region sits on hidden permafrost: one lean, one middling, one rich. Rich ground makes methane feedback hit harder but pays more Output income; lean ground is the reverse. A free hint names a region that is not the richest, and a survey (30 funds from that region) shows its ground for good. The ground is fixed by a map number, never random, and Region D mirrors Region A so the no-action comparison stays fair. A run that uses it is unranked, and with the setting off nothing in the game changes."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: the challenge ladder. Open it from Run setup (before round 1 on a fresh game) to pick one of ten named runs, such as Minimalist (a unit cap), All-in Output then pivot, Old Ways (no Monitoring), Severe Season, Shoestring or Blind Until Round 10 (no previews or graphs for ten rounds). Each is a fixed number of rounds scored in average degrees saved, with bronze, silver and gold bands and a trophy shelf on this device. Every fifth rung is a mode or a new mechanic. Nothing is timed, a ladder run is unranked, and you can drop a pick before round 1 with nothing lost."
   },
   {

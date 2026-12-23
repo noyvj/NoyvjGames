@@ -259,7 +259,7 @@ def rate_breakdown(r):
     uncapped contributions (the 85% cap is applied to the total)."""
     base = r.base_rise()
     excess = max(0.0, r.temperature - MELT_THRESHOLD)
-    raw = excess * feedback_rate() * warming_scale()
+    raw = excess * feedback_rate() * r.carbon_density * warming_scale()
     invest_fraction = r.feedback_dampening_fraction()
     uncapped = {
         "preserve": r.capacity["preserve"] * DAMPENING_PER_PRESERVE_UNIT,

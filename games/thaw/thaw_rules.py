@@ -302,3 +302,18 @@ CHALLENGES = (
      "blurb": "A new rule: previews, dampening forecasts and graphs stay hidden for the first ten rounds.", "medals": (3.6, 8.7, 13.8)},
 )
 CHALLENGE_BY_KEY = {c["id"]: c for c in CHALLENGES}
+
+
+# GG-6: survey mode (optional, off by default, chosen before round 1). Each managed region sits on hidden permafrost of a
+# fixed carbon density: lean, middling or rich. A richer region tips harder (its methane feedback is multiplied by the density)
+# but pays more (its Output income is multiplied by the income factor). The three regions hold the three tiers once each, in
+# an order fixed by the map number (0 to 5, never random); Region D mirrors Region A's ground. Paying SURVEY_COST funds
+# from a region's own funds reveals its tier, and a free hint names one region that is NOT the richest.
+# (key, label, carbon density multiplier on the methane feedback, income multiplier on Output)
+SURVEY_TIERS = (
+    ("lean", "Lean", 0.8, 0.9),
+    ("middling", "Middling", 1.0, 1.0),
+    ("rich", "Rich", 1.3, 1.25),
+)
+SURVEY_MAPS = ((1, 0, 2), (1, 2, 0), (0, 2, 1), (2, 1, 0), (0, 1, 2), (2, 0, 1))  # tier index of Regions A, B, C per map
+SURVEY_COST = 30.0

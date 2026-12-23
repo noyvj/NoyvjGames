@@ -216,6 +216,9 @@ class RegionState:
         self.dampening_history = []
         # GG-10: rounds left of the sensor-routing dampening bonus (0 unless that optional mode gave one).
         self.stabilise_rounds_left = 0
+        # GG-6: this region's hidden ground (survey mode). 1.0 and 1.0 outside that mode, which changes no number.
+        self.carbon_density = 1.0
+        self.income_factor = 1.0
 
     def base_rise(self):
         """The background rise for this region's current round."""
@@ -229,7 +232,7 @@ class RegionState:
         actually change: whether next round tips into the critical tier."""
         next_temperature = self.temperature + self.current_rise_rate()
         excess = max(0.0, next_temperature - MELT_THRESHOLD)
-        bonus = excess * feedback_rate() * warming_scale() * (1 - self.effective_dampening_fraction())
+        bonus = excess * feedback_rate() * self.carbon_density * warming_scale() * (1 - self.effective_dampening_fraction())
         return (self.base_rise() + bonus) / self.base_rise()
 
     def restoration_active(self):
@@ -239,7 +242,7 @@ class RegionState:
         """acceleration_factor() as it would read on investment dampening
         alone, so a temporary rescue can't count toward stabilization."""
         excess = max(0.0, self.temperature - MELT_THRESHOLD)
-        bonus = excess * feedback_rate() * warming_scale() * (1 - self.feedback_dampening_fraction())
+        bonus = excess * feedback_rate() * self.carbon_density * warming_scale() * (1 - self.feedback_dampening_fraction())
         return (self.base_rise() + bonus) / self.base_rise()
 
     def _apply_restoration(self):
@@ -400,7 +403,7 @@ class RegionState:
         how far past it the temperature has climbed. Intervention
         investment dampens this, never the background rise itself."""
         excess = max(0.0, self.temperature - MELT_THRESHOLD)
-        raw_bonus = excess * feedback_rate() * warming_scale()
+        raw_bonus = excess * feedback_rate() * self.carbon_density * warming_scale()
         return raw_bonus * (1 - self.effective_dampening_fraction())
 
     def current_rise_rate(self):
@@ -421,7 +424,7 @@ class RegionState:
         ) / self.acceleration_samples
 
     def advance_round(self):
-        self.funds += self.capacity["output"] * output_income_per_unit()
+        self.funds += self.capacity["output"] * output_income_per_unit() * self.income_factor
         current_round = self.round_number
         self.round_events = []
         base_rise_at_start = self.base_rise()
@@ -458,7 +461,7 @@ class RegionState:
 
         counterfactual_excess = max(0.0, self.counterfactual_temperature - MELT_THRESHOLD)
         counterfactual_rate = base_rise_at_start + (
-            counterfactual_excess * feedback_rate() * warming_scale()
+            counterfactual_excess * feedback_rate() * self.carbon_density * warming_scale()
         )
         self.counterfactual_temperature += counterfactual_rate
 

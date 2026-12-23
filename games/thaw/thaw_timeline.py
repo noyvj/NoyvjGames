@@ -36,6 +36,7 @@ def _plan_int(raw):
 def _scratch_copy(r):
     scratch = RegionState()
     _apply_region_state(scratch, _region_state_dict(r))
+    scratch.carbon_density, scratch.income_factor = r.carbon_density, r.income_factor  # GG-6: derived, never saved
     return scratch
 
 

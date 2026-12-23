@@ -66,6 +66,7 @@ _PART_NAMES = (
     "thaw_events",
     "thaw_stabilise",
     "thaw_challenge",
+    "thaw_survey",
     "thaw_story",
     "thaw_setup",
     "thaw_report",

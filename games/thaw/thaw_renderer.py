@@ -226,7 +226,7 @@ def render():
     # inferring it from the constants tables in How to Play.
     # GG-23: hard mode hides these previews.
     document.getElementById("output-forecast").innerText = (
-        "" if previews_hidden() else f"+{output_income_per_unit():g} funds/round"
+        "" if previews_hidden() else f"+{output_income_per_unit() * region.income_factor:g} funds/round"
     )
     document.getElementById("preserve-forecast").innerText = (
         "" if previews_hidden() else f"+{DAMPENING_PER_PRESERVE_UNIT * 100:.0f}% dampening"

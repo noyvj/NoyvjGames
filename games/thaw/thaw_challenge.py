@@ -95,9 +95,9 @@ def start_problem():
         return "A ladder challenge is already chosen for this game. Drop it first to pick another."
     if (
         runstate.hold_the_line or runstate.long_game or runstate.difficulty != "standard" or runstate.crises["on"]
-        or runstate.grants["on"] or runstate.stabilise["on"] or runstate.boon_in_run or runstate.boon_monitor_discount
+        or runstate.grants["on"] or runstate.stabilise["on"] or runstate.survey["on"] or runstate.boon_in_run or runstate.boon_monitor_discount
     ):
-        return "Switch off Hold the Line, the long game, crisis events, research grants, sensor routing, the daily boon and any difficulty but Standard first: a ladder run starts plain."
+        return "Switch off Hold the Line, the long game, crisis events, research grants, sensor routing, survey mode, the daily boon and any difficulty but Standard first: a ladder run starts plain."
     return ""
 
 
