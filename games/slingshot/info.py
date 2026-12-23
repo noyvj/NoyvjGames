@@ -19,6 +19,8 @@ PLEDGE = (
     "every flight starts with the whole budget again.",
     "No luck. The same plan always flies the same path, to the last digit, on any device. Every mission was checked by a program that flew a stored plan "
     "and reached the goal with fuel to spare.",
+    "Nothing is locked. All 36 missions are open from the start, in any order. The chapters are only a suggested order.",
+    "Help is free and only on request. The suggestion button asks first, opens one step at a time, and never touches an achievement.",
     "No sound and no pictures from anywhere else: every planet, path and chart is drawn by the page. No purchases, no leaderboards, no accounts needed.",
 )
 
@@ -32,7 +34,10 @@ HOW = (
     "happens at the nearest point of that pass: slow down there to be captured, or leave it at zero to fly by and keep the bend.",
     "A burn at the nearest point of an orbit (periapsis) or the farthest point (apoapsis) can be set to follow that point, so you do not have to find the "
     "exact moment.",
-    "A mission is done when the flight meets its goal inside the fuel budget. Five missions in a chapter open the next chapter. Inside a chapter, any order.",
+    "A mission is done when the flight meets its goal inside the fuel budget. The chapters run from the Moon outwards to Jupiter's four big moons and the far shore at "
+    "Saturn, Uranus and Neptune; five missions in a chapter is a good sign you are ready for the next, but any mission can be flown at any time.",
+    "Stuck? The suggestion button gives a nudge (whose pull matters and about when), then a hint (the first burn as a ghost on the chart), then the whole suggested "
+    "plan, one rung at a time. The time slider and the \"Chart as text\" box show the same flight in other ways.",
 )
 
 MODEL = (
@@ -41,9 +46,24 @@ MODEL = (
     "Burns are instant and the fuel counts only from the starting orbit: launch from the ground is not simulated. Each flight is solved with a fixed time step, "
     "so the same plan always gives the same answer.",
     "Phobos and Deimos are too small for a real sphere of influence, so you reach them by rendezvous: come close, at nearly their own speed.",
+    "Trips to the outer planets use one-day steps, so a flight to Uranus is about six thousand of them. Jupiter's, Saturn's and Neptune's moons are reached from a "
+    "circular orbit round their planet, as if Wren had already arrived; the trip there is the mission before it.",
 )
 
 FACTS = (
+    {
+        "id": "galilean", "heading": "Four moons seen in 1610",
+        "fact": "Jupiter's four largest moons, Io, Europa, Ganymede and Callisto, were first seen by Galileo in 1610 and are called the Galilean moons. "
+                "Ganymede is the largest moon in the Solar System.",
+        "tie_in": "Chapter 4 visits all four, from the innermost and fastest (Io) to the outermost (Callisto).",
+        "source": {"title": "Galilean moons", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Galilean_moons"},
+    },
+    {
+        "id": "triton", "heading": "The moon that goes backwards",
+        "fact": "Triton, Neptune's largest moon, goes round its planet in the opposite direction to the planet's spin, which suggests it was captured rather than formed there.",
+        "tie_in": "The last two missions are about it: one going the same way as Triton (cheap), one meeting it head on (the biggest brake in the game).",
+        "source": {"title": "Triton (moon)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Triton_(moon)"},
+    },
     {
         "id": "patched", "heading": "One pull at a time",
         "fact": "Mission designers often simplify a trip through the pull of several bodies by treating one body at a time and joining the pieces. "
@@ -74,8 +94,21 @@ FACTS = (
 )
 
 
+LIVE_SOURCES = ("NASA's Planetary Fact Sheet", "JPL Solar System Dynamics (Planetary Satellite Physical Parameters, Planetary Physical Parameters)")
+LIVE_BODIES = ("moon", "io", "europa", "ganymede", "callisto", "titan", "triton", "mars", "venus", "jupiter", "saturn", "uranus")
+
+
+def live_checks():
+    """The radii (km, as the JPL pages write them) that the About page looks for on the live pages: the sizes of the bodies the missions go to."""
+    out = []
+    for name in LIVE_BODIES:
+        r = D.MOONS[name][2] if name in D.MOONS else D.PLANETS[name][1]
+        out.append("%g" % r)
+    return out
+
+
 def view():
-    return {"framing": FRAMING, "date_read": DATE_READ, "pledge_heading": "What this game will never do", "pledge": list(PLEDGE),
+    return {"live": {"sources": list(LIVE_SOURCES), "checks": live_checks()}, "framing": FRAMING, "date_read": DATE_READ, "pledge_heading": "What this game will never do", "pledge": list(PLEDGE),
             "how_heading": "How it works", "how": list(HOW), "model_heading": "What is simplified", "model": list(MODEL),
             "facts_heading": "The real Solar System",
             "facts": [dict(f, source=dict(f["source"], date_read=DATE_READ)) for f in FACTS]}

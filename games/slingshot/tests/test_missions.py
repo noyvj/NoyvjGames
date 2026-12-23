@@ -2,7 +2,6 @@
 region and not a needle, and the assist missions really need the assist."""
 
 import json
-import math
 
 import bodies
 import bodies_data as D
@@ -22,9 +21,9 @@ def fly(mid, plan, record=False):
     return m, sc, orbit.fly(sc, plan, m["goal"], record=record)
 
 
-def test_there_are_twenty_two_missions_in_three_chapters_of_7_8_and_7():
-    assert len(IDS) == 22 and [len(c["missions"]) for c in missions.CHAPTERS] == [7, 8, 7]
-    assert len(set(IDS)) == 22 and all(m["number"] == i + 1 for c in missions.CHAPTERS for i, m in enumerate(c["missions"]))
+def test_there_are_thirty_six_missions_in_five_chapters_of_7_8_7_7_and_7():
+    assert len(IDS) == 36 and [len(c["missions"]) for c in missions.CHAPTERS] == [7, 8, 7, 7, 7]
+    assert len(set(IDS)) == 36 and all(m["number"] == i + 1 for c in missions.CHAPTERS for i, m in enumerate(c["missions"]))
 
 
 def test_every_mission_has_a_stored_plan_cost_and_budget():

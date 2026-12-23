@@ -17,7 +17,21 @@ DESTS = {
     "mars": ("Mars", "planet", None, 4),
     "phobos": ("Phobos", "moon", "mars", 5),
     "deimos": ("Deimos", "moon", "mars", 6),
+    "jupiter": ("Jupiter", "planet", None, 7),
+    "io": ("Io", "moon", "jupiter", 8),
+    "europa": ("Europa", "moon", "jupiter", 9),
+    "ganymede": ("Ganymede", "moon", "jupiter", 10),
+    "callisto": ("Callisto", "moon", "jupiter", 11),
+    "saturn": ("Saturn", "planet", None, 12),
+    "titan": ("Titan", "moon", "saturn", 13),
+    "uranus": ("Uranus", "planet", None, 14),
+    "triton": ("Triton", "moon", "neptune", 15),
 }
+
+# destination id -> the Wikipedia article the live note reads (CORS lets the page read it; the NASA and JPL pages do not)
+WIKI = {"sun": "Sun", "mercury": "Mercury_(planet)", "venus": "Venus", "moon": "Moon", "mars": "Mars", "phobos": "Phobos_(moon)", "deimos": "Deimos_(moon)",
+        "jupiter": "Jupiter", "io": "Io_(moon)", "europa": "Europa_(moon)", "ganymede": "Ganymede_(moon)", "callisto": "Callisto_(moon)", "saturn": "Saturn",
+        "titan": "Titan_(moon)", "uranus": "Uranus", "triton": "Triton_(moon)"}
 
 
 def label(dest):
@@ -32,6 +46,10 @@ def _grouped(x, digits=0):
     return "{:,.{d}f}".format(x, d=digits)
 
 
+def wiki_title(dest):
+    return WIKI[dest]
+
+
 def card(dest):
     """Lines of real numbers for a destination: [(title, text), ...], and the source line."""
     if dest in D.MOONS:
@@ -41,7 +59,9 @@ def card(dest):
         lines = [("Size", "Mean radius %s km." % _grouped(radius, 1 if radius < 100 else 0)),
                  ("Orbit", "Goes round %s every %s at %s km from its centre." % (parent.capitalize(), _days(period_d), _grouped(a))),
                  ("Pull", "Its pull (GM) is %s km^3/s^2, about 1/%s of %s's." % (_sig(gm), _grouped(parent_gm / gm), parent.capitalize())),
-                 ("In the game", "A sphere of influence of %s km." % _grouped(b["soi"]) if dest == "moon" else "Too small to have a real sphere of influence: you meet it by rendezvous.")]
+                 ("In the game", "A sphere of influence of %s km." % _grouped(b["soi"]) if dest not in ("phobos", "deimos") else "Too small to have a real sphere of influence: you meet it by rendezvous.")]
+        if dest == "triton":
+            lines.insert(2, ("Direction", "Triton goes round Neptune the wrong way, clockwise seen from above, against the planet's own spin."))
         source = "JPL Planetary Satellite Physical Parameters (radius, GM) and Mean Elements (orbit), read %s." % D.READ
         return lines, source
     if dest in D.PLANETS:

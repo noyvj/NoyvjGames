@@ -1,11 +1,8 @@
 """The thin state layer: the view carries everything the page draws, plans are edited and flown through handle(), and the save round-trips."""
 
 import json
-import math
-
 import game as game_module
 import missions
-import plan as planlib
 import pytest
 
 
@@ -46,8 +43,9 @@ def test_the_first_view_is_the_first_mission_with_an_empty_plan_and_a_flight_to_
 def test_the_view_is_plain_json_and_carries_the_chapters_atlas_and_about():
     v = do(action="open")
     assert json.loads(json.dumps(v)) == v
-    assert [c["open"] for c in v["chapters"]] == [True, False, False]
-    assert v["totals"]["missions"] == 22 and v["info"]["facts"] and v["atlas"]["columns"]
+    assert [c["open"] for c in v["chapters"]] == [True] * 5
+    assert [c["suggested"] for c in v["chapters"]] == [True, False, False, False, False]
+    assert v["totals"]["missions"] == 36 and v["info"]["facts"] and v["atlas"]["columns"]
 
 
 def test_adding_setting_and_removing_a_burn_changes_the_flight_and_counts_edits():
@@ -88,7 +86,8 @@ def test_undo_and_redo_walk_through_plan_changes_and_stop_at_the_ends():
     assert len(v["plan"]["burns"]) == 1 and v["can_redo"]
     v = do(action="redo")
     assert len(v["plan"]["burns"]) == 2
-    do(action="undo"); do(action="undo")
+    do(action="undo")
+    do(action="undo")
     v = do(action="undo")
     assert v["ok"] is False
 
@@ -116,7 +115,7 @@ def test_flying_with_no_burns_is_refused_and_not_counted():
 
 def test_a_cheaper_plan_improves_the_best_fuel_and_a_dearer_one_does_not():
     play_ref("c1m1")
-    v = do(action="burn_set", i=0, dv=missions.BY_ID["c1m1"]["cost"] + 0.01)
+    do(action="burn_set", i=0, dv=missions.BY_ID["c1m1"]["cost"] + 0.01)
     do(action="fly")
     state = game_module.get_state()
     assert abs(state["reached"]["c1m1"]["fuel"] - missions.BY_ID["c1m1"]["cost"]) < 1e-6
@@ -133,42 +132,31 @@ def test_a_plan_over_the_budget_is_not_recorded_and_says_so():
     assert v["flight"]["outcome"] == "over_budget" and v["totals"]["done"] == 0 and "budget" in v["flight"]["verdict"]
 
 
-def test_chapter_two_opens_after_five_missions_of_chapter_one_in_any_order():
+def test_every_mission_is_open_from_the_start_and_chapters_are_only_a_suggested_order():
+    v = do(action="pick", mission="c5m7")
+    assert v["ok"] is True and v["mission"]["id"] == "c5m7" and all(c["open"] for c in v["chapters"])
     for mid in ("c1m7", "c1m3", "c1m1", "c1m5"):
         play_ref(mid)
-    v = do(action="pick", mission="c2m1")
-    assert v["ok"] is False and v["mission"]["id"] != "c2m1"
+    assert [c["suggested"] for c in do(action="open")["chapters"]][:2] == [True, False]
     play_ref("c1m2")
-    v = do(action="pick", mission="c2m1")
-    assert v["mission"]["id"] == "c2m1" and [c["open"] for c in v["chapters"]] == [True, True, False]
+    assert [c["suggested"] for c in do(action="open")["chapters"]][:3] == [True, True, False]
 
 
-def test_next_goes_to_the_next_open_mission_not_done_and_wraps():
+def test_next_goes_to_the_next_mission_not_done_and_wraps_round_to_the_first():
     play_ref("c1m1")
     v = do(action="next")
     assert v["mission"]["id"] == "c1m2"
     do(action="pick", mission="c1m7")
+    assert do(action="next")["mission"]["id"] == "c2m1"
+    do(action="pick", mission="c5m7")
     assert do(action="next")["mission"]["id"] == "c1m2"
 
 
 def test_every_mission_can_be_played_through_to_the_end_by_its_reference_plan():
-    for chapter in range(1, 4):
-        pass
-    order = missions.ORDER
-    done = 0
-    for mid in order:
-        i = missions.BY_ID[mid]["chapter"] - 1
-        if not missions.mission_open(game_module.game.reached, mid):
-            continue
+    for mid in missions.ORDER:
         v = play_ref(mid)
         assert v["just"] is not None, mid
-        done += 1
-    # chapters open as five are done, so everything is reachable in order
-    for mid in order:
-        if mid not in game_module.game.reached:
-            v = play_ref(mid)
-            assert v["just"] is not None, mid
-    assert len(game_module.game.reached) == 22
+    assert len(game_module.game.reached) == 36
 
 
 def test_the_time_slider_counts_but_only_in_the_tally():
@@ -180,9 +168,8 @@ def test_the_time_slider_counts_but_only_in_the_tally():
 def test_the_view_never_gives_the_player_the_reference_plan():
     v = do(action="open")
     text = json.dumps(v)
-    ref = missions.BY_ID["c1m1"]["ref"]["burns"][0]
     assert "\"ref\"" not in text and "alt" not in v["mission"]
-    assert "reference" not in text.lower()
+    assert "reference" not in text.lower() and v["hint"] is None
 
 
 def test_reset_starts_over():

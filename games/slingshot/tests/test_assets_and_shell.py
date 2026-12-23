@@ -7,7 +7,9 @@ from pathlib import Path
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 HTML = (GAME_DIR / "index.html").read_text(encoding="utf-8")
-APP = (GAME_DIR / "app.js").read_text(encoding="utf-8")
+from .pagefiles import app_text  # noqa: E402
+
+APP = app_text()
 CSS = (GAME_DIR / "style.css").read_text(encoding="utf-8")
 LOCAL = {p.stem for p in GAME_DIR.glob("*.py") if p.stem != "game"}      # the entry point is run last
 
@@ -177,4 +179,4 @@ def test_the_claude_md_milestone_table_is_accurate_about_what_is_built():
     text = (GAME_DIR / "CLAUDE.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\| (\d|R) \|.*\| (Done|Not started) \|$", text, flags=re.M)
     status = dict(rows)
-    assert [status[k] for k in "123"] == ["Done"] * 3 and [status[k] for k in "4567R"] == ["Not started"] * 5
+    assert [status[k] for k in "1234"] == ["Done"] * 4 and [status[k] for k in "567R"] == ["Not started"] * 4

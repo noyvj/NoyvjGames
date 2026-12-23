@@ -1,12 +1,14 @@
 """Slingshot -- the missions in order, the chapters, the gates and the stored reference plans.
 
-Chapter n+1 opens when OPEN_AT (5) missions of chapter n are done (any five); inside a chapter every mission is open in any order. The
+Every mission is open from the start, in any order. The chapters are a SUGGESTED order: after OPEN_AT (5) finished missions of chapter n, chapter n+1 is the next one to try. The
 reference plans, their fuel costs and the budgets are written by tools/solve.py into refplans.py.
 """
 
 import missions_c1
 import missions_c2
 import missions_c3
+import missions_c4
+import missions_c5
 
 try:
     import refplans
@@ -17,7 +19,7 @@ except ImportError:                                  # before the solver has run
 OPEN_AT = 5
 CHAPTERS = []
 ALL = []
-for _mod in (missions_c1, missions_c2, missions_c3):
+for _mod in (missions_c1, missions_c2, missions_c3, missions_c4, missions_c5):
     ch = dict(_mod.CHAPTER)
     ch["missions"] = _mod.MISSIONS
     CHAPTERS.append(ch)
@@ -51,4 +53,6 @@ def chapter_open(reached, index):
 
 
 def mission_open(reached, mid):
-    return chapter_open(reached, BY_ID[mid]["chapter"] - 1)
+    """Every mission is open from the start. The five-per-chapter rule (chapter_open) is only a SUGGESTED order that the missions panel and the goals strip
+    show; nothing is ever locked."""
+    return mid in BY_ID
