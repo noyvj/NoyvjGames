@@ -11,7 +11,7 @@
     STORE_KEY: "radio-decode:state",
     BACKUP_KEY: "radio-decode:state-backup",
     MATCH_KEY: "radio-decode:match",
-    ENGINE_MODULES: ["ciphers.py", "dial.py", "msgs_b1.py", "msgs_b2.py", "msgs_b3.py", "msgs_b4.py", "msgs_b5.py", "messages.py", "toolkit.py", "bench.py", "render.py", "bench_view.py", "hints.py", "goals.py"]
+    ENGINE_MODULES: ["ciphers.py", "dial.py", "msgs_b1.py", "msgs_b2.py", "msgs_b3.py", "msgs_b4.py", "msgs_b5.py", "messages.py", "toolkit.py", "bench.py", "render.py", "bench_view.py", "hints.py", "goals.py", "info.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

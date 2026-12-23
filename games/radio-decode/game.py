@@ -29,6 +29,7 @@ import ciphers
 import dial
 import goals
 import hints
+import info
 import messages
 import render
 import toolkit
@@ -369,7 +370,7 @@ class Game:
         return {"ok": ok, "message": message, "receiver": self._receiver(),
                 "bench": bench_view.view(msg, self.bench_of(msg), msg["id"] in self.filed) if msg else None,
                 "verdict": self.verdict, "totals": self._totals(), "tally": dict(self.tally), "logbook": self._logbook(),
-                "toolkit": toolkit.shelf(self.decoders_used()), "goals": goals.next_goals(self._facts()), "difficulty": difficulty,
+                "toolkit": toolkit.shelf(self.decoders_used()), "goals": goals.next_goals(self._facts()), "difficulty": difficulty, "info": info.view(),
                 "hint": hints.view(msg, self.filed, self.rungs.get(msg["id"], 0) if msg else 0, difficulty)}
 
 

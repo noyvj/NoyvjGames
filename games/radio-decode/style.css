@@ -180,6 +180,18 @@ html[data-glow="on"] .light.lit { box-shadow: 0 0 8px var(--ok); }
 .legend ul { padding-left: 1.2rem; font-size: 0.9rem; }
 .tally-strip { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
 
+/* What's New, About. */
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pledge-list, .how-list { padding-left: 1.2rem; margin: 0.3rem 0 0.8rem; }
+.pledge-list li, .how-list li { margin: 0.3rem 0; }
+.info-page-sources { list-style: none; padding: 0; }
+.tables summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.code-tables { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.code-table { border-collapse: collapse; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.75rem; }
+.code-table th, .code-table td { border: 1px solid var(--line); padding: 0.05rem 0.45rem; text-align: left; }
+
 /* The Toolkit shelf. */
 .toolkit-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
 .card { border: 1px dashed var(--edge); border-radius: 10px; padding: 0.4rem 0.6rem; background: var(--surface); }

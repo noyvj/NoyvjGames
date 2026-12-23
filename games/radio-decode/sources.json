@@ -1,0 +1,68 @@
+{
+  "game": "radio-decode",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "ASCII",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ASCII",
+      "read": "2026-12-24",
+      "note": "What ASCII is and how many characters it covers, for the About page. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "Morse code",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Morse_code",
+      "read": "2026-12-24",
+      "note": "What Morse code is and who shaped it, for the About page. Also read live when the About panel is opened."
+    },
+    {
+      "title": "Caesar cipher",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Caesar_cipher",
+      "read": "2026-12-24",
+      "note": "The shift cipher and where its name comes from."
+    },
+    {
+      "title": "Atbash",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atbash",
+      "read": "2026-12-24",
+      "note": "The mirror alphabet and its first use."
+    },
+    {
+      "title": "Rail fence cipher",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rail_fence_cipher",
+      "read": "2026-12-24",
+      "note": "The zigzag cipher and its name."
+    },
+    {
+      "title": "Vigenere cipher",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher",
+      "read": "2026-12-24",
+      "note": "The keyword shift."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Numbers stations",
+      "kind": "other",
+      "note": "Shortwave stations that read out groups of numbers. The idea of an unexplained voice on a quiet band comes from them; nothing else does."
+    },
+    {
+      "title": "Puzzle cryptograms",
+      "kind": "other",
+      "note": "The newspaper habit of working out a coded sentence letter by letter."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}

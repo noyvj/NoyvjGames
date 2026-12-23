@@ -282,7 +282,11 @@
       if (e.target.classList.contains("shift-range")) send({ action: "setting", slot: slotOf(e.target), shift: Number(e.target.value) });
       else if (e.target.classList.contains("key-input")) send({ action: "setting", slot: slotOf(e.target), key: e.target.value });
     });
-    $("clear-button").addEventListener("click", function () { send({ action: "clear" }); });
+    $("clear-button").addEventListener("click", function () {
+      if (window.ConfirmDialog) {
+        window.ConfirmDialog.ask({ id: "radio-decode-rub-out", message: "Rub out everything you have read in this message?", confirmLabel: "Rub it out", onConfirm: function () { send({ action: "clear" }); } });
+      } else send({ action: "clear" });
+    });
     $("file-button").addEventListener("click", function () {
       var result = send({ action: "file" });
       if (result && result.verdict) A.sound(result.verdict.kind === "filed" ? "success" : "soft_error");
