@@ -19,7 +19,7 @@ FRAMING = ("Evidence Hunt is a quiet investigator's notebook. Each case is a hou
 
 HOW = (
     "Read the sheet. Each kind lists its three pieces of evidence and its two habits. Overlaps are on purpose: one reading never decides alone.",
-    "Pack a bag before your first reading. It holds only a few pieces, so choose the ones that tell the suspects apart. A different bag later is a second trip and costs 1.",
+    "Pack a bag before your first reading. It holds only a few pieces, so choose the ones that tell the suspects apart. A different bag later means a trip back to the van: the first is free and each one after it costs 1.",
     "Walk into a room by tapping it. Walking is free. A restless room has a spirit in it, and a still room does not.",
     "A reading is yes, no or doubtful. Doubtful means the house fooled it (a draught, old wiring, a keepsake) and it tells you nothing about the spirit.",
     "The client's account and a keepsake's line are true. A kind that keeps to one room is restless in exactly one; a kind that roams is restless in two or more.",

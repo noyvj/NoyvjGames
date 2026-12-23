@@ -34,7 +34,7 @@ window.RULE_FINDER_PC_TUTORIAL_STEPS = [
   {
     selector: "#hint-button",
     title: "Hints are free",
-    text: "A nudge says what kind of property to look at, a hint suggests a good item to send, and the answer writes the rule out. They open one at a time, only when you press.",
+    text: "A nudge says what kind of property to look at, a hint suggests a good item to send, and the answer writes the rule out. They open one at a time, only when you press. A case named with the answer showing holds at bronze.",
   },
   {
     selector: "#goals",

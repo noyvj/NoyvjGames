@@ -74,6 +74,12 @@ def test_files_are_precached_and_the_worker_version_moved():
     assert int(re.search(r"SW_VERSION = (\d+)", sw).group(1)) >= 55
 
 
+def test_le_champ_de_mots_keeps_english_controls_in_both_layouts():
+    for page in ("index.html", "pc.html"):
+        html = (ROOT / "games" / "champ-de-mots" / page).read_text(encoding="utf-8")
+        assert '<meta name="noyvj-controls-lang" content="en">' in html, page
+
+
 def test_settings_page_has_the_language_chooser():
     html = (ROOT / "settings.html").read_text(encoding="utf-8")
     js = (ROOT / "settings.js").read_text(encoding="utf-8")

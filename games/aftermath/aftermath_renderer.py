@@ -44,7 +44,7 @@ from aftermath_rules import (
 from aftermath_runoptions import render_run_options
 from aftermath_runview import (
     epitaph_hidden, epitaph_text, flawless_hint_text, knowledge_breakdown_lines, knowledge_preview_detail,
-    render_damage_popup, render_damage_waterfall, render_run_timer, render_schedule_strip, skill_helps_text,
+    FOG_DAMAGE_TEXT, FOG_NEXT_TEXT, render_damage_popup, render_damage_waterfall, render_run_timer, render_schedule_strip, skill_helps_text,
     update_tab_title,
 )
 from aftermath_skillmap import (
@@ -214,12 +214,16 @@ def render():
         document.getElementById("progress-display").innerText = (
             f"Event {runstate.run.event_index + 1} of {len(runstate.run.schedule)}"
         )
+        fogged = runstate.run.fogged()  # FY-34: nothing about the coming event is shown
         next_type = runstate.run.next_event_type()
         next_event_el = document.getElementById("next-event-display")
         next_omen = omen_text(runstate.run.omen_at(runstate.run.event_index))  # GE-27: shown before the event
         boss_phase = runstate.run.boss_phase_at(runstate.run.event_index)  # GE-4
         next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}" + (f" \u2014 {next_omen}" if next_omen else "") + (f" \u2014 {boss_phase_text(boss_phase)}" if boss_phase else "") + "".join(f" \u2014 {mystery_event_text(node)}" for node in runstate.run.mystery_hits(runstate.run.event_index)) + (f" \u2014 {hit_text(next_type)}" if runstate.run.layout is not None else "")
         next_event_el.className = f"status-line event-category--{EVENT_CATEGORY[next_type]}"
+        if fogged:
+            next_event_el.innerText = FOG_NEXT_TEXT
+            next_event_el.className = "status-line"
 
         # E8/E16: expected-damage-this-event preview, numeric severity band.
         damage, severity = expected_next_event_damage(runstate.run)
@@ -234,6 +238,10 @@ def render():
             "Challenge runs use a fixed severity pattern shared with the friend who made the code."
             if runstate.run.normalised else severity_tooltip_text(runstate.run.run_number)
         )
+        if fogged:
+            expected_el.innerText = FOG_DAMAGE_TEXT
+            expected_el.className = "status-line"
+            expected_el.title = ""
         document.getElementById("flawless-hint-display").innerText = flawless_hint_text(runstate.run)  # GE-15
 
         # E20: a live preview of the knowledge points a run would award

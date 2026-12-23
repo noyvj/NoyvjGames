@@ -458,7 +458,9 @@ def schedule_plain_text(run_state=None):
     run_state = run_state or runstate.run
     parts = []
     for entry in schedule_strip_entries(run_state):
-        if entry["state"] == "done":
+        if entry["type"] is None:  # FY-34
+            note = "hidden by the fog"
+        elif entry["state"] == "done":
             note = f"faced, {entry['damage']:.0f} damage"
         elif entry["state"] == "next":
             note = f"next, about {entry['damage']:.0f} damage"

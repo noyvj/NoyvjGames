@@ -272,7 +272,8 @@ def neighbour_aid_message(run_state=None):
     if plan is None:
         return "Mutual aid is on, but this run's help point has passed, so no help comes this run."
     return (
-        f"Neighbouring towns will send help before event {plan['index'] + 1} ({EVENT_LABEL[plan['event']]}): "
+        f"Neighbouring towns will send help before event {plan['index'] + 1}"
+        + ("" if run_state.fogged(plan["index"]) else f" ({EVENT_LABEL[plan['event']]})") + ": "  # FY-34
         f"+{plan['amount']} resources. Fixed by this run's number, never luck. "
         "It marks the run: off the boards, no run code."
     )

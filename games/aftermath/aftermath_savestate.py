@@ -86,6 +86,8 @@ def get_state():
         **({"omens": True} if runstate.run.omens else {}),
         # GE-28: critical insights, only when switched on.
         **({"insight": True} if runstate.run.insight else {}),
+        # FY-34: fog of war, only when switched on.
+        **({"fog": True} if runstate.run.fog else {}),
         # GE-4: the Compound Disaster boss (two more events at the end of the schedule), only when switched on.
         **({"boss": True} if runstate.run.boss else {}),
         # GE-8: the districts mode and where every unit is placed, only when switched on.
@@ -173,6 +175,7 @@ def load_state(data):
         runstate.run.starting_resources += TWISTS[saved_twist]["resources"]
     runstate.run.omens = data.get("omens") is True and not runstate.run.normalised  # GE-27
     runstate.run.insight = data.get("insight") is True and not runstate.run.normalised  # GE-28
+    runstate.run.fog = data.get("fog") is True and not runstate.run.normalised  # FY-34: absent from older saves
     runstate.run.curses = () if runstate.run.normalised else clean_curses(data.get("curses"))  # GE-7: bad values drop out
     if not runstate.run.normalised and not runstate.run.is_complete():  # GE-6 / GE-12: absent from older saves
         runstate.run.emergency_used = clean_emergency_used(data.get("emergency_used"))

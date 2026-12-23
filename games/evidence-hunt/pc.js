@@ -14,7 +14,7 @@ window.EVIDENCE_HUNT_PC_TUTORIAL_STEPS = [
   {
     selector: "#gear-row",
     title: "Your bag",
-    text: "Pack a few pieces of equipment before your first reading. The bag holds only a few, so pick the ones that tell the suspects apart. After your first reading the bag is locked, and a different bag is a second trip that costs 1.",
+    text: "Pack a few pieces of equipment before your first reading. The bag holds only a few, so pick the ones that tell the suspects apart. After your first reading the bag is locked. Your first trip back for a different bag is free; after that each trip costs 1.",
   },
   {
     selector: "#pc-side",

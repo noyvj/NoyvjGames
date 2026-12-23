@@ -400,7 +400,7 @@ def unspent_confirm_message(run_state):
         options.append(f"up to {growth} growth")
     return (
         f"Keep {run_state.resources:.0f} resources unspent? You could still buy {' or '.join(options)} "
-        f"before {EVENT_LABEL[run_state.next_event_type()]} hits."
+        f"before {'the next event' if run_state.fogged() else EVENT_LABEL[run_state.next_event_type()]} hits."  # FY-34
     )
 
 

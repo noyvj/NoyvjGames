@@ -106,9 +106,10 @@ def event_actions_status(run):
         parts.append(EMERGENCY_ACTIONS[run.emergency_armed]["label"])
     if run.cover:
         parts.append("insurance" if run.cover["kind"] == "insurance" else "a bet")
+    fog = " Insurance and bets are off in fog: they are priced from the forecast." if run.fogged() else ""  # FY-34
     if not parts:
-        return "Nothing armed for the next event."
-    return "Armed for the next event: " + " and ".join(parts) + "."
+        return "Nothing armed for the next event." + fog
+    return "Armed for the next event: " + " and ".join(parts) + "." + fog
 
 
 def render_event_actions():
@@ -123,6 +124,9 @@ def render_event_actions():
     for button_id, (kind, key) in EVENT_ACTION_BUTTON_IDS.items():
         button = _el(button_id)
         if button is None:
+            continue
+        if kind == "cover" and key not in covers:  # FY-34: no insurance or bets in fog
+            button.hidden = True
             continue
         text, disabled, pressed = emergency_label(run, key) if kind == "emergency" else covers[key]
         button.innerText = text

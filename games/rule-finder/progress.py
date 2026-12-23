@@ -1,6 +1,7 @@
 """Rule Finder -- progress is a function of the named cases; nothing here counts time.
 
-`named` is a dict case id -> {"t": best test count, "r": the rule that named it, "m": 1 if a near miss came before}."""
+`named` is a dict case id -> {"t": best test count, "r": the rule that named it, "m": 1 if a near miss came before, and "a": 1
+(only then present) if the Answer hint rung was showing when it was named, which keeps it at bronze (FY-63)}."""
 
 import cases
 
@@ -15,7 +16,7 @@ def drawer_named_by_id(named, key):
 
 
 def drawer_clean(named, drawer):
-    return sum(1 for c in drawer["cases"] if c.id in named and named[c.id]["t"] <= c.par)
+    return sum(1 for c in drawer["cases"] if c.id in named and cases.within_par(c, named[c.id]))
 
 
 def drawer_open(index):
@@ -30,7 +31,7 @@ def case_open(cid):
 def totals(named):
     done = [c for c in cases.ALL_CASES if c.id in named]
     drawers_closed = sum(1 for d in cases.DRAWER_LIST if d["cases"] and drawer_named(named, d) == len(d["cases"]))
-    return {"cases": len(cases.ALL_CASES), "named": len(done), "clean": sum(1 for c in done if named[c.id]["t"] <= c.par),
+    return {"cases": len(cases.ALL_CASES), "named": len(done), "clean": sum(1 for c in done if cases.within_par(c, named[c.id])),
             "drawers": len(cases.DRAWER_LIST), "drawers_closed": drawers_closed}
 
 

@@ -22,6 +22,10 @@
  * components listen and relabel what is already on screen. Nothing here ever throws or blocks: a
  * blocked localStorage, a failed fetch or a bad file leaves the English text.
  *
+ * A page that must keep English controls says so with <meta name="noyvj-controls-lang" content="en">
+ * (FY-62: Le Champ de Mots is a French study tool). The stored choice is left alone for other pages.
+ * The translations are labelled "(beta)" until a person has proof-read them (FY-62).
+ *
  *   NoyvjI18n.LANGS            [{code, name}] the languages offered (names are written in that language)
  *   NoyvjI18n.lang()           the current code ("en" unless another one is stored and supported)
  *   NoyvjI18n.setLang(code)    store + load + announce; false for an unsupported code
@@ -34,8 +38,8 @@
   const KEY = "hub_lang";
   const LANGS = [
     { code: "en", name: "English" },
-    { code: "es", name: "Español" },
-    { code: "fr", name: "Français" },
+    { code: "es", name: "Español (beta)" },
+    { code: "fr", name: "Français (beta)" },
   ];
   const SCRIPT = document.currentScript;
   const BASE = SCRIPT && SCRIPT.src ? new URL("strings/", SCRIPT.src).href : "shared/strings/";
@@ -44,7 +48,8 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function supported(code) { return LANGS.some((l) => l.code === code); }
 
-  let current = (() => { const v = lsGet(KEY); return supported(v) ? v : "en"; })();
+  const ENGLISH_ONLY = Boolean(document.querySelector('meta[name="noyvj-controls-lang"][content="en"]'));
+  let current = (() => { const v = lsGet(KEY); return !ENGLISH_ONLY && supported(v) ? v : "en"; })();
   const dicts = {};           // code -> {key: text}, only for languages that loaded
   const loading = {};         // code -> promise
 
@@ -89,7 +94,7 @@
     setLang(code) {
       if (!supported(code)) return false;
       lsSet(KEY, code);
-      current = code;
+      current = ENGLISH_ONLY ? "en" : code;
       api.ready = load(code).then(() => { announce(); return true; });
       if (code === "en") announce();
       return true;

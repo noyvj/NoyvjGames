@@ -98,12 +98,12 @@
     },
     {
       "id": "pc-run-options-panel",
-      "title": "Run options",
+      "title": "Modifiers",
       "members": [
         "#run-options-panel"
       ],
       "group": "Game",
-      "label": "🎲 Run options"
+      "label": "🎲 Modifiers"
     },
     {
       "id": "pc-presets-panel",

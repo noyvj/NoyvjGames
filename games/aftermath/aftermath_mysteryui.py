@@ -79,7 +79,7 @@ def mystery_text(key, state):
     if state == "hidden":
         return f"Something is hidden here. It wakes when you own {needs}."
     run = runstate.run
-    odds = mystery_odds_text(key, run.run_number, len(run.schedule))
+    odds = mystery_odds_text(key, run.run_number, len(run.schedule), hidden=run.fogged())
     if state == "dormant":
         return f"{node['blurb']} It is yours and rests until you own {needs} again. {odds}"
     return f"{node['blurb']} {odds} {node['real_practice']}"

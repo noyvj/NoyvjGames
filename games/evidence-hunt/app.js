@@ -11,6 +11,7 @@
     hard: "No answer step (nudge and hint only), and the seals are tighter (Steady allows only 1). Hard seals are kept on their own record, so your Normal seals never change.",
   };
   var BACKUP_KEY = "evidence-hunt:state-backup";
+  var SIGNS_KEY = "evidence-hunt:signs";   // FY-61: per device, like difficulty; never in the save
   var SHORT = ["Cold", "Charge", "Writing", "Lights", "Prints", "Glow"];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -137,9 +138,13 @@
     setText($("case-code-text"), c.code);
     var acc = view.accounts;
     $("accounts").hidden = !acc.length;
+    setText($("accounts-heading"), view.signs ? "Signs you have noticed" : "What the client says");
     var list = $("accounts-list");
     list.textContent = "";
     acc.forEach(function (a) { list.appendChild(el("li", null, (a.room ? "In the " + a.room + ": " : "") + a.line)); });
+    $("signs-checkbox").checked = Boolean(view.signs);
+    $("signs-note").hidden = !view.signs_note;
+    setText($("signs-note"), view.signs_note);
     var entered = 0, total = 0;
     view.house.forEach(function (f) { f.rooms.forEach(function (r) { total += 1; if (r.entered) entered += 1; }); });
     setText($("house-count"), "(" + entered + " of " + total + " rooms entered)");
@@ -218,7 +223,9 @@
       setText(b.querySelector(".gev"), g.ev + " · " + (g.packed ? "In the bag" : "Not packed"));
       b.setAttribute("aria-label", g.name + ", reads " + g.ev.toLowerCase() + ". " + (g.packed ? "In the bag" : "Not packed") + (g.ok ? "" : ". Not available: " + g.why));
     });
-    setText($("van-note"), bag.van_cost ? "Readings are taken, so a different bag is a second trip (cost 1). Your notebook keeps every reading." : (bag.at_van ? "You are at the van." : "Nothing is read yet, so this costs nothing."));
+    setText($("van-note"), bag.van_cost ? "Readings are taken and the free trip is used, so a different bag is another trip (cost 1). Your notebook keeps every reading." :
+      bag.van_free ? "Readings are taken. Your first trip back for a different bag is free, and your notebook keeps every reading." :
+        (bag.at_van ? "You are at the van." : "Nothing is read yet, so this costs nothing."));
   }
   function renderRoom() {
     var room = view.room;
@@ -626,6 +633,11 @@
     if (!window.NoyvjDifficulty) return send({ action: "open" });
     return send({ action: "difficulty", level: window.NoyvjDifficulty.get(DIFF_GAME) });
   }
+  // ---- reading the signs (FY-61): the same kind of per-device choice; the engine is told and never saves it ----
+  function sendSigns(on) {
+    if (!engine) return null;
+    return send({ action: "signs", on: on });
+  }
   function wireDifficulty() {
     if (!window.NoyvjDifficulty) return;
     window.NoyvjDifficulty.mount("#difficulty-slot", { game: DIFF_GAME, collapsible: true, descriptions: DIFF_TEXT });
@@ -634,6 +646,10 @@
 
   function wire() {
     wireDifficulty();
+    $("signs-checkbox").addEventListener("change", function () {
+      lsSet(SIGNS_KEY, $("signs-checkbox").checked ? "1" : "0");
+      sendSigns($("signs-checkbox").checked);
+    });
     $("toast").addEventListener("click", function () { showToast(""); });
     wirePanelToggle("cases-toggle-button", "cases-panel");
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
@@ -695,7 +711,7 @@
   var TUTORIAL_STEPS = [
     { title: "Welcome to the notebook", text: "You are the quiet investigator a client calls when a house feels wrong. Each case is a house drawn as a floor plan, and you work out which kind of spirit is in it. Nothing is timed, nobody is harmed, and a wrong name only costs a point. The spirits and rules are invented. Skip any time and reopen this from the Tutorial button." },
     { selector: "#house-plan", title: "The house", text: "Tap a room to walk in. Walking is free. The moment you step in, the room tells you whether it is restless (a spirit is there) or still. Walk every room first." },
-    { selector: "#gear-row", title: "Your bag", text: "Pack a few pieces of equipment before your first reading. The bag holds only a few, so pick the ones that tell the suspects apart. Once you take a reading the bag is locked, and a different bag is a second trip that costs 1." },
+    { selector: "#gear-row", title: "Your bag", text: "Pack a few pieces of equipment before your first reading. The bag holds only a few, so pick the ones that tell the suspects apart. Once you take a reading the bag is locked. Your first trip back for a different bag is free; after that each trip costs 1." },
     { selector: "#room-box", title: "A reading", text: "In a restless room, use a piece of equipment from your bag. A reading is yes, no, or doubtful. Doubtful means the house fooled it (a draught, old wiring, a keepsake), so it tells you nothing about the spirit." },
     { selector: "#notebook-panel", title: "The notebook", text: "Every reading is written here, room by room. A restless room is marked with a thick border and the word Restless." },
     { selector: "#sheet-panel", title: "The book of visitors", text: "These are the kinds that might be in this house, each with three pieces of evidence and two habits. Kinds your notebook rules out are struck through. The client's account and any keepsake line are true." },
@@ -725,6 +741,7 @@
     }
     $("engine-status").textContent = "";
     sendDifficulty();
+    if (lsGet(SIGNS_KEY) === "1") sendSigns(true);
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.evidenceHuntTutorialSteps ? window.evidenceHuntTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "evidence-hunt" });
   }

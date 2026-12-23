@@ -1,6 +1,14 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "An optional harder way, Read the signs: the client says nothing about a spirit's habits and the restless rooms show signs instead, for you to work out. The client's account stays the normal way. It changes no seal or save."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "The first trip back to the van for a different bag is now free. Each trip after it still costs 1 on the case's seal."
+    },
+    {
       "date": "2026-10-12",
       "entry": "Practice has a new Today's run button. It opens the one practice house everybody gets that UTC day, made from the date's seed, so you can compare notes with anyone who played it. Solving it adds a tick to the hub's Today strip. It changes no seal, hints stay free, and a day you skip costs nothing."
     },

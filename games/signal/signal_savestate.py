@@ -3,11 +3,14 @@
 import json
 
 import signal_runstate as runstate
+from signal_puzzle import daily_puzzle, practice_seed, puzzle_for_seed
 from signal_records import (
-    _DEFAULT_SETTINGS, _clean_record, _finished, _parse_day_key, achievement_ids_earned, compute_stats,
-    evaluate_achievements,
+    _DEFAULT_SETTINGS, _clean_record, _day_key, _finished, _parse_day_key, _verify_against_puzzle,
+    achievement_ids_earned, compute_stats, evaluate_achievements,
 )
-from signal_rules import ACHIEVEMENT_IDS, DAILY_MODES, PRESETS, PRESET_ORDER, SCHEMA, _is_int, parse_date
+from signal_rules import (
+    ACHIEVEMENT_IDS, DAILY_MODES, EPOCH, PRESETS, PRESET_ORDER, SCHEMA, _is_int, parse_date,
+)
 from signal_session import _prune_days, _today
 
 
@@ -123,6 +126,32 @@ def _clean_days(raw):
     return out
 
 
+def _open_day_keys(session):
+    """Day keys of the puzzle that was open: here and now, and in the save's own `session`."""
+    keys = set()
+    cur = runstate._cur
+    if cur is not None and cur["type"] != "practice":
+        keys.add(_day_key(cur["date"], cur["mode"]))
+    if isinstance(session, dict):
+        date, mode = session.get("date"), session.get("mode")
+        if isinstance(date, str) and isinstance(mode, str) and _parse_day_key(_day_key(date, mode)):
+            if EPOCH <= date <= (runstate._last_today or _today()):
+                keys.add(_day_key(date, mode))
+    return keys
+
+
+def _recheck_days(days, keys):
+    """Recompute the stored readings (and a claimed win) of these puzzles from the real transmitters."""
+    for key in keys:
+        if key in days:
+            _verify_against_puzzle(days[key], daily_puzzle(*_parse_day_key(key)))
+
+
+def _recheck_practice(rec):
+    if rec is not None:
+        _verify_against_puzzle(rec, puzzle_for_seed(rec["mode"], practice_seed(rec["mode"], rec["code"])))
+
+
 def _notify_ui():
     """Tell app.js the state changed under it (a save was just loaded)."""
     try:
@@ -150,7 +179,13 @@ def load_state(data):
     schema = data.get("schema", SCHEMA)
     if not _is_int(schema) or schema < 1 or schema > SCHEMA:
         return False
-    runstate.S["days"] = _merge_days(runstate.S["days"], _clean_days(data.get("days")))
+    # FY-65: the open puzzle's readings are re-checked on both sides BEFORE the merge ranks them, so a hand-edited record
+    # can neither keep fake readings nor push out a real one with a fake win.
+    incoming_days = _clean_days(data.get("days"))
+    open_keys = _open_day_keys(data.get("session"))
+    _recheck_days(runstate.S["days"], open_keys)
+    _recheck_days(incoming_days, open_keys)
+    runstate.S["days"] = _merge_days(runstate.S["days"], incoming_days)
     incoming_stats = _clean_practice_stats(data.get("practice_stats"))
     for key in PRESET_ORDER:
         mine, theirs = runstate.S["practice_stats"][key], incoming_stats[key]
@@ -159,6 +194,7 @@ def load_state(data):
         mine["pings_hist"] = [max(a, b) for a, b in zip(mine["pings_hist"], theirs["pings_hist"])]
     if runstate.S["practice"] is None:
         runstate.S["practice"] = _clean_record(data.get("practice"), ("practice",))
+    _recheck_practice(runstate.S["practice"])
     for key, value in _clean_earned(data.get("earned")).items():
         if key not in runstate.S["earned"] or value < runstate.S["earned"][key]:
             runstate.S["earned"][key] = value

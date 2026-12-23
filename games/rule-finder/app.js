@@ -414,6 +414,8 @@
     text.appendChild(document.createTextNode(c.words + " "));
     text.appendChild(document.createTextNode("Tests used here: " + (v ? v.tests : c.tests) + ". Best: " + best + ". Par: " + c.par + ". "));
     text.appendChild(medalNode(medal));
+    if (v && v.kept) text.appendChild(document.createTextNode(" The answer was showing, so this run does not change your record."));
+    else if (c.helped) text.appendChild(document.createTextNode(" The answer was used, so this case holds at bronze and does not count for Quick Eye or At Par."));
     if (c.line) { line.hidden = false; setText(line, "Log: " + c.line); }
     var nextCase = v ? v.next : null;
     if (!v) {
@@ -533,7 +535,8 @@
     var h = view.hint;
     var btn = $("hint-button");
     btn.hidden = h.rung >= 3;
-    setText(btn, h.rung === 0 ? "Would you like a suggestion?" : (h.rung === 1 ? "Another hint" : "Another hint: the answer"));
+    var warn = view.case.status === "named" ? "your record is kept" : "this case then holds at bronze";
+    setText(btn, h.rung === 0 ? "Would you like a suggestion?" : (h.rung === 1 ? "Another hint" : "Show the answer (" + warn + ")"));
     $("hint-nudge").hidden = !h.nudge;
     setText($("hint-nudge"), h.nudge ? "Nudge: " + h.nudge : "");
     $("hint-hint").hidden = !h.hint;
@@ -728,7 +731,7 @@
     { selector: "#builder", title: "Build an item", text: "Build your own test item and press Send it. Numbers, strings of shapes and little patterns each have their own builder. Sending an item you have already seen is free, and so is every other test." },
     { selector: "#rule-rows", title: "The Rule Builder", text: "When you think you know the rule, pick the property the gate looks at. Tick Not to turn it around, and in later drawers add a clause to join two or three with and or or." },
     { selector: "#name-button", title: "Name it", text: "Your rule is right when it agrees with the hidden one on every possible item. If it is not, you see one item it gets wrong, free, and you try again. The hidden rule is never shown unless you ask for the answer." },
-    { selector: "#hint-button", title: "Hints are free", text: "A nudge says what kind of property to look at, a hint suggests a good item to send, and the answer writes the rule out. They open one at a time, only when you press, and they never cost you anything." },
+    { selector: "#hint-button", title: "Hints are free", text: "A nudge says what kind of property to look at, a hint suggests a good item to send, and the answer writes the rule out. They open one at a time, only when you press. A nudge or hint never touches a medal; a case named with the answer showing holds at bronze." },
     { selector: "#goals", title: "Your goals", text: "Three goals stay in view, in any order. Every test you send, hint you ask for and case you name counts toward something on the screen." },
     { selector: "#cases-toggle-button", title: "Drawers and the Codex", text: "Drawers opens the wall of 48 cases. Every drawer and case is open from the start, so pick any. Each case you name fills a page of the Codex with the shortest path of tests that would have proved it." },
     { title: "You are ready", text: "Take your time. Your progress is saved as you go." }

@@ -13,8 +13,9 @@ def next_action(case, st):
     return sv.next_action(case, st)
 
 
-def describe(case, st, act):
-    """{kind, nudge, hint, answer, label} for an action (or the restore advice when no clean finish is left)."""
+def describe(case, st, act, signs=False):
+    """{kind, nudge, hint, answer, label} for an action (or the restore advice when no clean finish is left). `signs` is the
+    harder way (FY-61), where the 'Could be' list leaves the habits to the player."""
     if act is None:
         return {"kind": "restore", "label": "Restore the case",
                 "nudge": "A clean finish is no longer possible from here: something was spent that the rest of the case needed.",
@@ -61,7 +62,8 @@ def describe(case, st, act):
     if kind == "accuse":
         names = " and ".join(lx.KIND_NAME[lx.KIND_IDS[k]] for k in act[1:])
         return {"kind": kind, "label": "Name %s" % names,
-                "nudge": "Only one kind on the sheet fits everything in your notebook.",
-                "hint": "Look at the 'Could be' list: it has one name for each presence.",
+                "nudge": "Only one kind on the sheet fits everything in your notebook%s." % (" and the signs you saw" if signs else ""),
+                "hint": ("Compare the signs with the habit lines on the sheet: only one name fits each presence." if signs
+                         else "Look at the 'Could be' list: it has one name for each presence."),
                 "answer": "Name %s." % names}
     return {"kind": "restore", "label": "Restore the case", "nudge": "", "hint": "", "answer": "Restore the case."}

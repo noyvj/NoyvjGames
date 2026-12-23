@@ -1,4 +1,5 @@
-"""The hint ladder (each rung opens only on a press, free, never touching a medal), the three goals, and the last two drawers."""
+"""The hint ladder (each rung opens only on a press and is free; only the answer caps the medal, FY-63), the three goals, and the
+last two drawers."""
 
 import json
 
@@ -33,14 +34,63 @@ def test_the_ladder_starts_closed_and_each_press_opens_exactly_one_rung():
     assert v["ok"] is False and v["tally"]["hints"] == 3
 
 
-def test_hints_never_touch_a_medal_a_name_or_a_test_and_do_not_name_the_case():
+def test_hints_never_touch_a_name_or_a_test_and_do_not_name_the_case():
     fresh()
     for _ in range(3):
         call(action="hint")
     v = call(action="open")
     assert v["tally"]["tests"] == 0 and v["totals"]["named"] == 0 and v["case"]["tests"] == 0 and v["case"]["status"] == "open"
     named = call(action="name", rule=v["hint"]["answer"]["rule"])
-    assert named["verdict"]["kind"] == "named" and named["verdict"]["medal"] == "gold"      # the player still presses Name it
+    assert named["verdict"]["kind"] == "named" and named["verdict"]["medal"] == "bronze"    # the player still presses Name it
+
+
+def test_the_nudge_and_hint_rungs_leave_the_medal_alone():
+    fresh()
+    call(action="hint")
+    call(action="hint")
+    named = call(action="name", rule=lang.rule_json(cases.BY_ID["latch"].rule))
+    assert named["verdict"]["medal"] == "gold" and "a" not in game.game.named["latch"]
+
+
+def test_the_answer_rung_caps_at_bronze_and_never_earns_quick_eye_or_at_par():
+    fresh()
+    for _ in range(3):
+        v = call(action="hint")
+    assert v["case"]["answer_shown"]
+    v = call(action="name", rule=v["hint"]["answer"]["rule"])
+    assert v["verdict"]["medal"] == "bronze" and v["case"]["helped"] and v["case"]["medal"] == "bronze"
+    facts = game.game.facts()
+    assert facts["quick"] == 0 and facts["clean"] == 0 and facts["named"] == 1
+    assert "quick_eye" not in game.get_state().get("achievements_earned", [])
+    state = json.loads(json.dumps(game.get_state()))
+    assert state["named"]["latch"]["a"] == 1
+    fresh()
+    game.load_state(state)
+    assert game.game.named["latch"]["a"] == 1 and call(action="open")["case"]["medal"] == "bronze"
+    call(action="restart")                               # the answer was seen, so a second go cannot turn it gold
+    v = call(action="name", rule=lang.rule_json(cases.BY_ID["latch"].rule))
+    assert v["verdict"]["medal"] == "bronze"
+
+
+def test_an_earned_medal_is_never_lowered_or_improved_by_a_run_with_the_answer():
+    fresh()
+    rule = lang.rule_json(cases.BY_ID["latch"].rule)
+    for item in list(range(10, 22)):
+        call(action="test", item=item)
+    first = call(action="name", rule=rule)
+    before = dict(game.game.named["latch"])
+    for _ in range(3):
+        call(action="hint")
+    call(action="restart")
+    v = call(action="name", rule=rule)
+    assert game.game.named["latch"] == before and v["verdict"]["kept"] and v["verdict"]["medal"] == first["verdict"]["medal"]
+    assert game.game.facts()["quick"] == 0
+
+
+def test_an_older_save_keeps_its_medal_even_with_the_answer_rung_on_record():
+    fresh()
+    game.load_state({"named": {"latch": {"t": 0, "r": lang.encode_rule(cases.BY_ID["latch"].rule)}}, "rungs": {"latch": 3}})
+    assert call(action="open")["case"]["medal"] == "gold" and game.game.facts()["quick"] == 1
 
 
 def test_the_hint_item_moves_on_when_it_has_been_sent_and_says_when_nothing_is_left():

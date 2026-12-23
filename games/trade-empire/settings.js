@@ -245,3 +245,84 @@
     MAX_SCALE: MAX_SCALE,
   };
 })();
+
+/*
+ * FY-42 / J-30: a Blackout badge on the shared opening screen, added from this game's side (shared/opening-screen.js
+ * is not edited). The screen appears before the Python engine has loaded a save, so what the badge says is remembered
+ * in this browser from the live page: the Blackout button and the ledger's dark run stamp. Nothing is written until
+ * the player has answered the opening screen, so the brand-new state drawn while it is still up cannot wipe the badge.
+ */
+(function () {
+  "use strict";
+
+  var KEY = "trade-empire:blackout";
+
+  function read() {
+    try {
+      return JSON.parse(window.localStorage.getItem(KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function remember() {
+    var button = document.getElementById("blackout-toggle-button");
+    var stamp = document.getElementById("ledger-dark-display");
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({
+        on: !!button && button.getAttribute("aria-pressed") === "true",
+        stamp: !!stamp && stamp.textContent.indexOf("\u25d0") !== -1,
+      }));
+    } catch (e) {
+      // No storage: there is simply no badge next time.
+    }
+    refresh();
+  }
+
+  function refresh() {
+    var screen = document.getElementById("opening-screen");
+    if (!screen) return;
+    var state = read();
+    var play = screen.querySelector('[data-action="continue"]');
+    var words = [];
+    // "Mode on" describes the game Continue or Resume goes back to, so it needs one of those buttons.
+    if (state.on === true && play && !play.hidden) words.push("\u25d0 Blackout mode on");
+    if (state.stamp === true) words.push("\u25d0 Dark run stamp earned");
+    var badge = screen.querySelector(".trade-opening-badge");
+    var text = words.join(" \u00b7 ");
+    if (!text) {
+      if (badge) badge.remove();
+      return;
+    }
+    if (!badge) {
+      var tagline = screen.querySelector(".opening-tagline");
+      if (!tagline) return;
+      badge = document.createElement("p");
+      badge.className = "opening-sub trade-opening-badge";
+      tagline.insertAdjacentElement("afterend", badge);
+    }
+    if (badge.textContent !== text) badge.textContent = text;
+  }
+
+  function init() {
+    new MutationObserver(refresh).observe(document.body, { childList: true });
+    refresh();
+    var opening = window.NoyvjOpeningScreen;
+    var answered = !opening;
+    if (opening) opening.choice.then(function () { answered = true; });
+    var observer = new MutationObserver(function () {
+      if (answered) remember();
+    });
+    var button = document.getElementById("blackout-toggle-button");
+    var stamp = document.getElementById("ledger-dark-display");
+    if (button) observer.observe(button, { attributes: true, attributeFilter: ["aria-pressed"] });
+    if (stamp) observer.observe(stamp, { childList: true, characterData: true, subtree: true });
+  }
+
+  // The opening screen script sits after this one, so wait for it to have run.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { window.setTimeout(init, 0); });
+  } else {
+    init();
+  }
+})();

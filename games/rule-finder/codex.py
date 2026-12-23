@@ -32,7 +32,7 @@ def page(case, named, read):
         "id": case.id, "name": case.name, "drawer": cases.DRAWER_LIST[case.drawer]["name"], "number": case.number, "kind": kind,
         "words": case.words, "families": [lang.FAMILIES[f][0] for f in case.families], "clauses": case.size,
         "shortest": [{"item": k, "yes": case.accepts(k), "label": lang.item_words(kind, k)} for k in case.shortest],
-        "par": case.par, "best": rec["t"], "medal": cases.medal_for(case, rec["t"]), "line": case.line, "read": case.id in read,
+        "par": case.par, "best": rec["t"], "medal": cases.record_medal(case, rec), "helped": bool(rec.get("a")), "line": case.line, "read": case.id in read,
         "rule_used": lang.rule_words(kind, lang.parse_rule(kind, rec["r"])),
     }
 

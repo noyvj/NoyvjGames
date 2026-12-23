@@ -5,7 +5,7 @@ State is a tuple: (kit, room, read, trips, wrong, solved, covered, looked, retur
   kit      bitmask of the equipment in the bag (bit e = evidence e)
   room     the room the investigator stands in, or -1 at the van
   read     1 once a reading has been taken on this trip (the bag is then locked until the van)
-  trips    1 or more
+  trips    1 or more (the first trip back to the van is free, FY-59; each one after it costs 1)
   wrong    wrong accusations so far
   solved   1 once the spirit is named
   covered  1 if the sheet is covered ("from memory")
@@ -24,6 +24,7 @@ KIT, ROOM, READ, TRIPS, WRONG, SOLVED, COVERED, LOOKED, RETURNED, ENTERED, NOTES
 UNKNOWN, CLEAR, POSITIVE, DOUBTFUL = 0, 1, 2, 3
 NOTE_WORD = {UNKNOWN: "not read", CLEAR: "clear", POSITIVE: "positive", DOUBTFUL: "doubtful"}
 MAX_ROOMS = 16
+FREE_TRIPS_BACK = 1   # FY-59: how many trips back to the van (after a reading) cost nothing
 
 
 def popcount(x):
@@ -32,6 +33,11 @@ def popcount(x):
 
 def grade_of(cost):
     return 3 if cost == 0 else (2 if cost <= 2 else 1)
+
+
+def van_price(trips):
+    """What going back to the van would cost now, as a clause (FY-59: the first trip back is free)."""
+    return "the first trip back is free" if trips <= FREE_TRIPS_BACK else "another trip back costs 1"
 
 
 # AN-17 difficulty. Normal is `grade_of`, unchanged. The cost of a case is the same fact on every difficulty; Easy and Hard only change how
@@ -118,7 +124,7 @@ class Case:
         return bool(st[SOLVED])
 
     def total_cost(self, st):
-        return st[WRONG] + st[TRIPS] - 1
+        return st[WRONG] + max(0, st[TRIPS] - 1 - FREE_TRIPS_BACK)
 
     def all_entered(self, st):
         return st[ENTERED] == (1 << len(self.rooms)) - 1
@@ -143,7 +149,7 @@ class Case:
             if not 0 <= e < 6:
                 return None, {"msg": "That is not equipment you own.", "kind": "refused"}
             if st[READ]:
-                return None, {"msg": "The bag is locked once a reading is taken. Go back to the van for a different bag (a second trip costs 1).", "kind": "refused"}
+                return None, {"msg": "The bag is locked once a reading is taken. Go back to the van for a different bag (%s)." % van_price(st[TRIPS]), "kind": "refused"}
             if st[KIT] >> e & 1:
                 return self._replace(st, kit=st[KIT] & ~(1 << e)), {"msg": "You take the %s out of the bag." % lx.GEAR_NAME[e], "kind": "pack"}
             if popcount(st[KIT]) >= self.kit_size:
@@ -151,8 +157,9 @@ class Case:
             return self._replace(st, kit=st[KIT] | (1 << e)), {"msg": "You pack the %s." % lx.GEAR_NAME[e], "kind": "pack"}
         if kind == "van":
             if st[READ]:
+                price = "free" if st[TRIPS] <= FREE_TRIPS_BACK else "cost 1"
                 return self._replace(st, kit=0, room=-1, read=0, trips=st[TRIPS] + 1), \
-                    {"msg": "Back to the van for a different bag. That is trip %d (cost 1). Your notebook keeps every reading." % (st[TRIPS] + 1), "kind": "van"}
+                    {"msg": "Back to the van for a different bag. That is trip %d (%s). Your notebook keeps every reading." % (st[TRIPS] + 1, price), "kind": "van"}
             return self._replace(st, kit=0, room=-1), {"msg": "You are at the van with an empty bag. Nothing has been read yet, so this costs nothing.", "kind": "van"}
         if kind == "go":
             r = act[1]
@@ -227,13 +234,23 @@ class Case:
             out.append(self.keep_bh)
         return out
 
-    def candidates(self, st, slot):
+    def signs(self):
+        """FY-61: (room index, sign text) for every habit the client's account would tell. With no room named the habit's sign is
+        in the first restless room."""
+        out = []
+        for b, r in self.accounts:
+            room = self.slots[0][0] if r is None else r
+            out.append((room, lx.sign_line(b, self.id, room)))
+        return out
+
+    def candidates(self, st, slot, heard=True):
         """The kinds on the sheet that still fit this slot, from what the player holds: the testimony so far, how many restless
-        rooms have turned up, and every clean reading in the notebook."""
+        rooms have turned up, and every clean reading in the notebook. `heard=False` (reading the signs, FY-61) leaves the
+        testimony to the player."""
         rooms = self.slots[slot]
         found = [r for r in rooms if st[ENTERED] >> r & 1]
         all_in = self.all_entered(st)
-        said = self.testimony(st, slot)
+        said = self.testimony(st, slot) if heard else []
         out = []
         for k in self.pool:
             bh = lx.KIND_BEHAVIOURS[k]

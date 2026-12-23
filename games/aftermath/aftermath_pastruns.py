@@ -115,6 +115,8 @@ def mentor_suggestion(run_state):
             "The run is over. Spend the knowledge you earned in the skill tree: even a rough run "
             "always leaves the next one a little stronger."
         )
+    if run_state.fogged():  # FY-34
+        return _fog_mentor_suggestion(run_state)
     event_type = run_state.next_event_type()
     label = EVENT_LABEL[event_type]
     expected, _severity = expected_next_event_damage(run_state)
@@ -150,6 +152,19 @@ def mentor_suggestion(run_state):
         f"You're in a steady position. The {label} should cost about {expected:.0f}; "
         f"{events_left} event(s) remain, so keep some resources in reserve."
     )
+
+
+def _fog_mentor_suggestion(run_state):
+    """FY-34: the mentor's advice without naming the coming event or what it would cost."""
+    events_left = len(run_state.schedule) - run_state.event_index
+    if run_state.resilience_capacity == 0:
+        return (
+            f"The fog hides what is coming. A unit of resilience ({RESILIENCE_COST} resources) softens every kind of "
+            "shock, so it is never wasted."
+        )
+    if run_state.growth_capacity == 0 and run_state.resources >= GROWTH_COST:
+        return f"The fog hides what is coming. One growth unit pays back {GROWTH_INCOME_PER_UNIT} each round if you can spare it."
+    return f"The fog hides what is coming; {events_left} event(s) remain, so keep some resources in reserve."
 
 
 def render_mentor():
@@ -419,6 +434,7 @@ def _past_run_card(index, entry, is_record):
         f" · {run_mode_label(entry)}"
         + (f" · neighbour aid +{entry['neighbour_aid']:.0f}" if entry.get("neighbour_aid") else "")  # R-31
         + (f" · {look_label(entry_look(entry))}" if entry_look(entry) != DEFAULT_LOOK else "")  # GE-25
+        + (" · fog of war" if entry.get("fog") else "")  # FY-34
         + (f" · \U0001F525 {curse_text(entry['curses'])}" if curse_text(entry.get("curses")) else "")  # GE-7: bragging rights
         + (f" · \u23f1 {format_duration(entry_seconds(entry))}{' (fastest)' if run_number == fastest_run_number() else ''}" if entry_seconds(entry) is not None else "")  # GE-23
         + (" · archived" if run_number in runstate.meta["archived_runs"] else "")

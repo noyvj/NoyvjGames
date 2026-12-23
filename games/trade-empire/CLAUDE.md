@@ -119,6 +119,7 @@ The old 402 KB `game.py`, the 118 KB `index.html` and `style.css` were cut into 
 | `summary-copy.js` | Mounts the copy-result button in the Summary panel. |
 | `crisis-key.js` | The R key that restarts a Trade Crisis. |
 | `shortcuts.js` | Keyboard-shortcut help panels list. |
+| `settings.js` | Text size, motion and effects settings (no Python), and the Blackout badge added to the shared opening screen (FY-42; `shared/` untouched). |
 | `style-1-base.css` | Styles part 1: text scale, page shell, map, ships, colonies, market, research, base panels. |
 | `style-2-visuals.css` | Styles part 2: the visual pass (section cards, gauges, colony and ship art, good icons) and the console look. |
 | `style.css` | Last stylesheet: toasts, summary, sparklines, the later feature panels, settings, light-theme polish and the site-wide `[hidden]` rule (a shared test looks for it here). |
