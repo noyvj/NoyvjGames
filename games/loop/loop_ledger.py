@@ -8,7 +8,7 @@ from js import document
 import loop_runstate as runstate
 from loop_best_ghost import best_ghost_curve, best_ghost_note_text
 from loop_bridge import _copy_to_clipboard
-from loop_career import career_counts
+from loop_career import award_patents, career_counts
 from loop_rules import ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LEDGER_COLUMNS, LEDGER_MAX, PAST_CHAINS_MAX, PAST_CURVE_POINTS, clean_note
 
 
@@ -177,6 +177,7 @@ def archive_chain():
         career_counts["cycles"] += record["cycles"]  # H-12: the finished chain joins the career totals
         if record["closed"] is not None:
             career_counts["chains_closed"] += 1
+    award_patents(runstate.chain)  # GH-4
     past_chains.append(record)
     del past_chains[:-PAST_CHAINS_MAX]
     return True

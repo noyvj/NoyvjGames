@@ -725,3 +725,6 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 
 ## FY-7 shared run code (2026-12-24)
 Ghost codes are now the shared run code (`RUN-LOOP-`, mode `ghost`, score, stats = [cycles, closing cycle], data = zlib JSON `[1, goods, extracted, circular shares, purchases]`); purchases are dropped if the whole run would pass 720 bytes. `LOOPRUN1-` codes still load. `boot.js` now writes `seed.py` and `run_code.py`.
+
+## GH-4 Loop Lab (2026-12-24)
+Patents are paid when a chain is filed (Start New Chain or Franchise): closed loop 2 (3 for a standard, plain chain closed by the speed cycle), else 1 for five or more cycles reaching 50% circular; assisted 1 at most, custom 0. Tree of six nodes costing 16. Options are per chain and opt-in (funds +50/100/150 and the variants before the first purchase; the Remanufacturing Bay, 55 funds for 10 units, three at most, any time, counted with reuse). A chain using any of them files records as `goods:lab` and earns no speed flags or best-chain ghost. Bay purchases are not in the planner or the ghost-code purchase log. Old finished chains do not pay retroactively.

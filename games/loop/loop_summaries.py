@@ -127,6 +127,8 @@ def career_record_line(category, size, record):
     name = ALL_GOODS[category].get("name") or ALL_GOODS[category]["label"].capitalize()
     if size == "franchise":
         name += " (franchise chain)"
+    elif size == "lab":
+        name += " (Loop Lab chain)"
     elif size != DEFAULT_CHAIN_SIZE:
         name += f" ({CHAIN_SIZES[size]['label'].lower()} chain)"
     parts = []
@@ -148,7 +150,7 @@ def career_record_lines():
     """H-9: one line per goods category (and chain size) with any record."""
     lines = []
     for category in ALL_GOODS:
-        for size in (*CHAIN_SIZES, "franchise"):  # Standard first (the plain key), then Short and Long, then franchise chains
+        for size in (*CHAIN_SIZES, "franchise", "lab"):  # Standard first (the plain key), then Short and Long, then franchise chains
             record = career_best.get(best_key(category, size))
             if record:
                 lines.append(career_record_line(category, size, record))

@@ -21,9 +21,10 @@ from loop_readouts import (
 )
 from loop_renderer import render
 from loop_rules import (
-    BUY_KINDS, CIRCULARITY_INVESTMENTS, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, GAME_ID, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, TUNER_FIELDS, clean_note,
+    BUY_KINDS, CIRCULARITY_INVESTMENTS, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, GAME_ID, LAB_BAY, LAB_VARIANTS, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, TUNER_FIELDS, clean_note,
 )
 from loop_franchise import franchise_message
+from loop_lab import lab_buy, lab_fund_bonus, lab_has
 from loop_runoptions import tuner_slider_values, show_tuner_values, tuner_status_text
 from loop_savegame import load_report
 
@@ -290,6 +291,30 @@ def on_franchise(event=None):
         confirm_label="Franchise",
         on_confirm=_confirmed,
     )
+
+
+def on_lab_buy(node_id):
+    """GH-4: a node bought on the Loop Lab's tree."""
+    if lab_buy(node_id):
+        render()
+
+
+def on_lab_funds(event=None):
+    _run_action(lambda: runstate.chain.set_lab_funds(0 if runstate.chain.lab_funds else lab_fund_bonus()))
+
+
+def _make_lab_variant_handler(measure):
+    def handler(event=None):
+        on = measure not in runstate.chain.lab_variants
+        if on and not lab_has(LAB_VARIANTS[measure]["node"]):
+            return
+        _run_action(lambda: runstate.chain.set_lab_variant(measure, on))
+    return handler
+
+
+def on_lab_bay(event=None):
+    if lab_has(LAB_BAY["node"]):
+        _run_action(runstate.chain.invest_bay)
 
 
 def on_invest_culture(event=None):

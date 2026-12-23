@@ -93,6 +93,9 @@
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="settings.js"></script>
 <script src="rich-maps.js"></script>
+<link rel="stylesheet" href="../../shared/skill-tree.css">
+<script src="../../shared/skill-tree.js"></script>
+<script src="loop-lab.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
@@ -602,6 +605,8 @@
         </div>
       </details>
       <!-- GH-15, H-9, H-23: name plates, the secret category, per-category records and a copyable summary. -->
+      <details id="lab-panel" class="stats-detail-toggle"><summary id="lab-summary">🧪 Loop Lab</summary><div class="stats-detail-body"><div id="lab-body"></div><div id="lab-tree"></div></div></details>
+
       <details id="franchise-panel" class="stats-detail-toggle"><summary id="franchise-summary">🏢 Franchise</summary><div id="franchise-body" class="stats-detail-body"></div></details>
       <details id="cards-panel" class="stats-detail-toggle"><summary id="cards-summary">🃏 Material cards</summary><div class="stats-detail-body"><ul id="cards-list" class="passport-list"></ul><p id="cards-source" class="comparison-message"></p></div></details>
       <details id="career-panel" class="stats-detail-toggle">

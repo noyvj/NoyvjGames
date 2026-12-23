@@ -26,7 +26,7 @@ def assist_options():
     out = []
     for kind in BUY_KINDS:
         if kind in CIRCULARITY_INVESTMENTS:
-            units = CIRCULARITY_INVESTMENTS[kind]["supply_per_unit"] * runstate.chain.measure_multiplier(kind) * mult
+            units = runstate.chain.supply_per_unit(kind) * runstate.chain.measure_multiplier(kind) * mult
         else:
             per_unit = {"trade": IMPORT_SUPPLY_PER_UNIT, "regional": REGIONAL_IMPORT_SUPPLY_PER_UNIT,
                         "overseas": OVERSEAS_IMPORT_SUPPLY_PER_UNIT}[kind]

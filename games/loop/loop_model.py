@@ -7,7 +7,7 @@ from loop_rules import (
     CHAIN_SIZES, CIRCULARITY_INVESTMENTS, COMBO_BONUS_PER_LEVEL, COMBO_CAP, CULTURE_BASE_COST, CULTURE_DEMAND_REDUCTION,
     CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
     EXTRACTION_COST_PER_UNIT, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, FRANCHISE_SCORE_BARS, GOODS_TIERS,
-    IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LEDGER_MAX, MAX_COST_MULTIPLIER,
+    IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS, LEDGER_MAX, MAX_COST_MULTIPLIER,
     OVERSEAS_IMPORT_SUPPLY_PER_UNIT, PARTNER_COSTS, PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, PRODUCTION_TARGET, REDESIGN_BASE_COST, REDESIGN_MAX_LEVEL, REDESIGN_SUPPLY_BONUS,
     REGIONAL_IMPORT_SUPPLY_PER_UNIT, SALE_PRICE_PER_UNIT, SHOCK_DEMAND_MULTIPLIER,
@@ -103,6 +103,45 @@ class ChainState:
         # GH-10: the franchise level this chain started with (the career's, set by loop_career.new_chain) and the goods tier.
         self.franchise = 0
         self.tier = DEFAULT_GOODS_TIER
+        # GH-4: the Loop Lab options this chain opted into: extra starting funds, variant measures, bay units.
+        self.lab_funds = 0
+        self.lab_variants = []
+        self.lab_bay = 0
+
+    def lab_used(self):
+        return bool(self.lab_funds or self.lab_variants or self.lab_bay)
+
+    def set_lab_funds(self, bonus):
+        """GH-4: 0 or one of the Lab's steps, only before the chain starts (never on a custom chain)."""
+        if self.tuning or not self.can_tune() or (bonus and bonus not in LAB_FUND_STEPS.values()):
+            return False
+        self.funds += bonus - self.lab_funds
+        self.lab_funds = bonus
+        return True
+
+    def set_lab_variant(self, measure, on):
+        """GH-4: swaps a measure for its variant before anything is bought."""
+        if measure not in LAB_VARIANTS or not self.can_tune():
+            return False
+        self.lab_variants = [m for m in LAB_VARIANTS if (m == measure and on) or (m != measure and m in self.lab_variants)]
+        return True
+
+    def bay_cost(self):
+        return self._scaled(LAB_BAY["cost"])
+
+    def invest_bay(self):
+        """GH-4: the fourth slot. The caller checks that the Lab has unlocked it."""
+        cost = self.bay_cost()
+        if self.lab_bay >= LAB_BAY["max"] or self.funds < cost:
+            return False
+        self.funds -= cost
+        self.lab_bay += 1
+        self.lifetime_investment_spend += cost
+        return True
+
+    def supply_per_unit(self, measure):
+        source = LAB_VARIANTS if measure in self.lab_variants else None
+        return source[measure]["supply"] if source else CIRCULARITY_INVESTMENTS[measure]["supply_per_unit"]
 
     def revenue_multiplier(self):
         """GH-10: +15% on everything sold per franchise level."""
@@ -148,6 +187,7 @@ class ChainState:
         if clean is None:  # the normal rules: nothing custom about it
             return self.clear_tuning()
         self.tuning = clean
+        self.lab_funds = 0  # a custom chain sets its own funds
         self.funds = clean["funds"]
         self.target = clean["target"]
         return True
@@ -157,7 +197,7 @@ class ChainState:
         if not self.can_tune():
             return False
         self.tuning = None
-        self.funds = STARTING_FUNDS
+        self.funds = STARTING_FUNDS + self.lab_funds
         self.target = CHAIN_SIZES[self.size]["target"]
         return True
 
@@ -345,10 +385,9 @@ class ChainState:
         """Units one measure supplies per cycle, after every multiplier. The secret
         yard's built-in scrap line (GH-14) counts as recycling, so every view of the
         supply (maps, passport, contribution lines) keeps summing to the same total."""
-        base = (
-            self.circularity_investment[measure] * CIRCULARITY_INVESTMENTS[measure]["supply_per_unit"]
-            * self.measure_multiplier(measure)
-        )
+        base = self.circularity_investment[measure] * self.supply_per_unit(measure) * self.measure_multiplier(measure)
+        if measure == "reuse":
+            base += self.lab_bay * LAB_BAY["supply"]  # GH-4: the fourth slot counts with reuse in every view
         if measure == "recycle":
             base += self.head_start
         return self.supply_multiplier() * base
@@ -473,7 +512,7 @@ class ChainState:
     def unit_cost(self, kind):
         """H-14: the price of ONE purchase of `kind` (a circularity measure or a trade partner)."""
         if kind in CIRCULARITY_INVESTMENTS:
-            return self._scaled(CIRCULARITY_INVESTMENTS[kind]["cost"])
+            return self._scaled((LAB_VARIANTS if kind in self.lab_variants else CIRCULARITY_INVESTMENTS)[kind]["cost"])
         return self._scaled(PARTNER_COSTS[kind])
 
     def affordable_count(self, kind, wanted):

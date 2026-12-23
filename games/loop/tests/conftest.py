@@ -162,6 +162,8 @@ ELEMENT_IDS = [
     "run-options-body",
     "slot-switcher",
     "franchise-panel",
+    "lab-body",
+    "lab-summary",
     "franchise-summary",
     "franchise-body",
     "cards-panel",

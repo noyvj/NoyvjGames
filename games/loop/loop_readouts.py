@@ -58,7 +58,7 @@ def top_investment_measure():
 def _partner_options():
     """(label, cost, supply_per_unit) for every purchasable supply source."""
     options = [
-        (spec["label"], runstate.chain.unit_cost(m), spec["supply_per_unit"]) for m, spec in CIRCULARITY_INVESTMENTS.items()
+        (spec["label"], runstate.chain.unit_cost(m), runstate.chain.supply_per_unit(m)) for m, spec in CIRCULARITY_INVESTMENTS.items()
     ]
     options.append(("Trade Link", runstate.chain.unit_cost("trade"), IMPORT_SUPPLY_PER_UNIT))
     options.append(("Regional Partner", runstate.chain.unit_cost("regional"), REGIONAL_IMPORT_SUPPLY_PER_UNIT))
@@ -109,7 +109,7 @@ def network_map_text():
     internal recovery loop, and every trade partner's flow."""
     internal = runstate.chain.internal_circular_supply()
     parts = " / ".join(
-        f"{CIRCULARITY_INVESTMENTS[m]['icon']} {runstate.chain.circularity_investment[m] * CIRCULARITY_INVESTMENTS[m]['supply_per_unit']:.0f}"
+        f"{CIRCULARITY_INVESTMENTS[m]['icon']} {runstate.chain.circularity_investment[m] * runstate.chain.supply_per_unit(m):.0f}"
         for m in CIRCULARITY_INVESTMENTS
     )
     lines = [
@@ -155,7 +155,7 @@ def _supply_options():
     supply right now, with every multiplier applied."""
     mult = runstate.chain.supply_multiplier()
     options = [
-        (spec["label"], runstate.chain.unit_cost(m), spec["supply_per_unit"] * runstate.chain.measure_multiplier(m) * mult)
+        (spec["label"], runstate.chain.unit_cost(m), runstate.chain.supply_per_unit(m) * runstate.chain.measure_multiplier(m) * mult)
         for m, spec in CIRCULARITY_INVESTMENTS.items()
     ]
     options.append(("Trade Link", runstate.chain.unit_cost("trade"), IMPORT_SUPPLY_PER_UNIT * mult))

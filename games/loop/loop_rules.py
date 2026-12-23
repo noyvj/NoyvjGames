@@ -59,6 +59,35 @@ def tuning_in_range(raw):
     return clean
 
 
+# GH-4 Loop Lab: the skill tree that spends Patents (rules in shared/skill_tree.py), and what its nodes unlock.
+LAB_TREE = {
+    "id": "loop_lab", "title": "Loop Lab", "currency": "Patents",
+    "branches": [{"id": "capital", "title": "Starting capital"}, {"id": "design", "title": "Design"}],
+    "nodes": [
+        {"id": "seed_1", "branch": "capital", "cost": 1, "label": "Seed funds I",
+         "description": "A chain may start with 50 extra funds."},
+        {"id": "seed_2", "branch": "capital", "cost": 2, "label": "Seed funds II",
+         "description": "Raises the extra starting funds to 100.", "requires": ["seed_1"]},
+        {"id": "seed_3", "branch": "capital", "cost": 3, "label": "Seed funds III",
+         "description": "Raises the extra starting funds to 150.", "requires": ["seed_2"]},
+        {"id": "modular", "branch": "design", "cost": 2, "label": "Modular Design",
+         "description": "Repair Networks may be built modular: 30 funds for 5.5 units."},
+        {"id": "depot", "branch": "design", "cost": 3, "label": "Take-Back Depot",
+         "description": "Recycling Loops may be built as depots: 45 funds for 8.5 units.", "requires": ["modular"]},
+        {"id": "bay", "branch": "design", "cost": 5, "label": "Fourth slot",
+         "description": "A Remanufacturing Bay: up to three, 55 funds for 10 units each.", "requires": ["depot"]},
+    ],
+}
+LAB_FUND_STEPS = {"seed_1": 50, "seed_2": 100, "seed_3": 150}
+# Investment variants: dearer per purchase, a little cheaper per unit than the base investment they replace.
+LAB_VARIANTS = {
+    "repair": {"node": "modular", "label": "Modular Design", "cost": 30, "supply": 5.5},
+    "recycle": {"node": "depot", "label": "Take-Back Depot", "cost": 45, "supply": 8.5},
+}
+LAB_BAY = {"node": "bay", "label": "Remanufacturing Bay", "cost": 55, "supply": 10.0, "max": 3}
+PATENT_CAP = 999
+
+
 def clean_tuning(raw):
     """H-2: a tuning that really changes the rules (all fields in range), else None: bad values and the normal rules
     both give None, because a chain with the normal rules is not custom."""

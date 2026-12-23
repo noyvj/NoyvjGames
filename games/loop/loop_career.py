@@ -3,13 +3,14 @@
 import json
 import os
 
+import skill_tree
 from js import document
 
 import loop_runstate as runstate
 from loop_bridge import _window
 from loop_model import ChainState
 from loop_rules import (
-    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_CATEGORIES, LEAN_CLOSE_EXTRACTION, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
+    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_CATEGORIES, LAB_TREE, LEAN_CLOSE_EXTRACTION, PATENT_CAP, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
     RING_THEME_UNLOCKS, SPEED_CLOSE_CYCLE,
 )
 
@@ -25,6 +26,7 @@ career_best = {}  # picked category -> {"fastest_close", "lowest_extraction", "b
 # double count). Part of the career: survives Start New Chain, saved with it.
 career_counts = {"cycles": 0, "chains_closed": 0}
 career_franchise = {"level": 0}  # GH-10: franchise level earned (0..FRANCHISE_MAX_LEVEL); survives Start New Chain, saved in the career
+career_lab = {"patents": 0, "owned": []}  # GH-4: Patents earned in all, and the Loop Lab nodes bought with them
 FOUNDER_POINTS_PER_CLOSED_CHAIN = 15
 FOUNDER_POINTS_PER_CATEGORY = 30
 FOUNDER_RANKS = (
@@ -33,6 +35,27 @@ FOUNDER_RANKS = (
 )
 CAREER_SPEED_FLAGS = ("cycle12", "lean", "no_trade")
 CAREER_BEST_FIELDS = ("fastest_close", "lowest_extraction", "best_score", "best_streak", "best_circular")
+
+
+def patents_for(chain):
+    """GH-4: what a chain earns when it is finished. A closed loop: 2 (3 when a standard chain closed early); five or more
+    cycles reaching half circular: 1; an assisted chain 1 at most; a custom chain none."""
+    if chain.tuning:
+        return 0
+    closed = chain.first_loop_closed_cycle
+    if closed is not None:
+        early = closed <= SPEED_CLOSE_CYCLE and chain.size == DEFAULT_CHAIN_SIZE and not franchised(chain) and not chain.lab_used()
+        earned = 3 if early else 2
+    else:
+        log = chain.circular_fraction_log
+        earned = 1 if len(log) >= 5 and max(log) >= 0.5 else 0
+    return min(earned, 1) if chain.assist_used else earned
+
+
+def award_patents(chain):
+    earned = patents_for(chain)
+    career_lab["patents"] = min(PATENT_CAP, career_lab["patents"] + earned)
+    return earned
 
 
 def founder_stats():
@@ -128,7 +151,10 @@ def franchised(chain=None):
 def best_key(category, size=None):
     """H-25 / GH-10: the career_best key of a goods category: the plain category for a Standard everyday chain (so old
     saves keep their records), 'category:size' for Short and Long, 'category:franchise' for a franchised chain
-    (size is then ignored), so every record is labelled by what kind of chain set it."""
+    (size is then ignored), so every record is labelled by what kind of chain set it. A chain using Loop Lab options
+    (GH-4) is filed as 'category:lab'."""
+    if size == "lab" or (size is None and runstate.chain.lab_used()):
+        return f"{category}:lab"
     if size == "franchise" or (size is None and franchised()):
         return f"{category}:franchise"
     size = runstate.chain.size if size is None else size
@@ -142,7 +168,7 @@ def split_best_key(key):
         return None
     if size == "":
         return category, DEFAULT_CHAIN_SIZE
-    if size == "franchise" or (size in CHAIN_SIZES and size != DEFAULT_CHAIN_SIZE):
+    if size in ("franchise", "lab") or (size in CHAIN_SIZES and size != DEFAULT_CHAIN_SIZE):
         return category, size
     return None
 
@@ -160,7 +186,7 @@ def _update_career():
             career_plates.add(plate)
     if runstate.chain.assist_used:
         return  # H-8: an assisted chain adds to what you have tried, never to speed flags or mastery records
-    standard = runstate.chain.size == DEFAULT_CHAIN_SIZE and not franchised()  # the speed flags are tuned for the standard size and plain goods
+    standard = runstate.chain.size == DEFAULT_CHAIN_SIZE and not franchised() and not runstate.chain.lab_used()  # speed flags are tuned for the plain start
     if runstate.chain.first_loop_closed_cycle is not None and standard:
         if runstate.chain.first_loop_closed_cycle <= SPEED_CLOSE_CYCLE:
             career_speed.add("cycle12")
@@ -192,7 +218,7 @@ def _update_career():
 def career_state():
     """JSON-safe copy of the career (empty dict when there is nothing to save)."""
     if not (career_closed_categories or career_plates or career_speed or career_best or any(career_counts.values())
-            or career_franchise["level"]):
+            or career_franchise["level"] or career_lab["patents"] or career_lab["owned"]):
         return {}
     state = {
         "closed": sorted(career_closed_categories),
@@ -204,6 +230,8 @@ def career_state():
         state["counts"] = dict(career_counts)
     if career_franchise["level"]:
         state["franchise"] = career_franchise["level"]
+    if career_lab["patents"] or career_lab["owned"]:
+        state["lab"] = {"patents": career_lab["patents"], "owned": list(career_lab["owned"])}
     return state
 
 
@@ -222,8 +250,15 @@ def load_career(data):
     career_best.clear()
     career_counts.update({"cycles": 0, "chains_closed": 0})
     career_franchise["level"] = 0
+    career_lab.update({"patents": 0, "owned": []})
     if not isinstance(data, dict):
         return
+    lab = data.get("lab")
+    if isinstance(lab, dict):
+        earned = lab.get("patents")
+        if isinstance(earned, int) and not isinstance(earned, bool) and 0 <= earned <= PATENT_CAP:
+            career_lab["patents"] = earned
+            career_lab["owned"] = skill_tree.sanitize_owned(LAB_TREE, lab.get("owned"), earned)
     level = data.get("franchise")
     if isinstance(level, int) and not isinstance(level, bool) and 0 <= level <= FRANCHISE_MAX_LEVEL:
         career_franchise["level"] = level

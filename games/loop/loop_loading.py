@@ -8,7 +8,8 @@ from loop_planner import plan_clear
 from loop_renderer import render
 from loop_rules import (
     ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
-    DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, PASSPORT_MAX_ENTRIES,
+    DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS,
+    PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, REDESIGN_MAX_LEVEL, clean_tuning,
 )
 from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_report, load_report
@@ -139,6 +140,13 @@ def load_state(data):
     runstate.chain.tuning = clean_tuning(data.get("tuning"))
     if runstate.chain.tuning:
         runstate.chain.target = runstate.chain.tuning["target"]
+    # GH-4: the Loop Lab options of this chain (anything odd loads as none).
+    bonus = data.get("lab_funds")
+    runstate.chain.lab_funds = bonus if type(bonus) is int and bonus in LAB_FUND_STEPS.values() else 0
+    variants = data.get("lab_variants")
+    runstate.chain.lab_variants = [m for m in LAB_VARIANTS if isinstance(variants, list) and m in variants]
+    bay = data.get("lab_bay")
+    runstate.chain.lab_bay = bay if type(bay) is int and 0 <= bay <= LAB_BAY["max"] else 0
     plan_clear()
     load_career(data.get("career"))
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
