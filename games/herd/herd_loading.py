@@ -17,6 +17,7 @@ from herd_savegame import (
     _load_policy_fields, _load_progress_fields, _offer_recovery, check_save, get_state, render_save_recovery,
 )
 from herd_renderer import render
+from herd_modes_state import modes_load
 
 
 def load_state(data):
@@ -89,6 +90,8 @@ def _apply_state(data):
     )
     runstate.farm.certification_streak = data.get("certification_streak", 0)
     runstate.farm.certified = bool(data.get("certified", False))
+    saved_cert_round = _safe_int(data.get("certified_round"), 0)
+    runstate.farm.certified_round = saved_cert_round if runstate.farm.certified and saved_cert_round >= 1 else None  # GF-2
     # F25: succession state, validated (ints only; perk names must exist and
     # levels are clamped to each perk's own maximum).
     runstate.generation = max(1, _safe_int(data.get("generation"), 1))
@@ -120,9 +123,12 @@ def _apply_state(data):
     )
     runstate.farm.supply_chain_investment = min(SUPPLY_CHAIN_MAX_UNITS, _safe_int(data.get("supply_chain_investment"), 0))
     _load_progress_fields(data)
+    runstate.replay_index = None  # F-3
+    modes_load(data)  # GF-30, GF-27, GF-11, GF-8, GF-7, F-5
     runstate.farm.variation_enabled = data.get("variation_enabled") is True
     runstate.farm.regional_cap_enabled = data.get("regional_cap_enabled") is True
     runstate.farm.policy_offer_pending = data.get("policy_offer_pending") is True
+    runstate.farm.second_opinion_used = data.get("second_opinion_used") is True  # GF-2
     runstate.farm.subsidy_rounds_left = _safe_int(data.get("subsidy_rounds_left"), 0)
     _load_policy_fields(data)
     # achievements_earned is deliberately never read back here -- it's a

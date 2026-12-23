@@ -26,7 +26,7 @@ from herd_sandbox import SANDBOX_CONTROLS, sandbox_control_id
 from herd_barns import BARN_SKINS, DEFAULT_BARN
 from herd_rules_ui import _load_stored_rules, rule_id
 from herd_ledger import _ghost_el, on_ledger_clear, on_ledger_filter
-from herd_collection import on_lever_history_filter
+from herd_collection import on_lever_history_filter, on_replay_slide
 from herd_round import BULK_BUTTON_IDS, _make_delta_pin_handler, on_herd_slider_input
 from herd_explain import EXPLAIN_KINDS, _make_explain_handler
 from herd_planner import (
@@ -37,10 +37,11 @@ from herd_savegame import on_recovery_dismiss
 from herd_settings_code import on_settings_export
 from herd_summary import on_toggle_report_card
 from herd_renderer import render
+from herd_handlers_modes import on_modes_click, on_snapshot_load, on_snapshot_make
 from herd_handlers_play import (
     _make_bulk_handler, _make_decoupling_handler, _make_perk_handler, _make_policy_handler,
     _make_poultry_handler, _make_satellite_handler, on_advance_round, on_event_choice, on_grow_herd, on_grow_poultry,
-    on_hand_over_farm, on_herd_slider_buy, on_invest_genetics, on_invest_plant_pivot, on_invest_supply_chain,
+    on_hand_over_farm, on_herd_slider_buy, on_second_opinion, on_invest_genetics, on_invest_plant_pivot, on_invest_supply_chain,
     on_toggle_cap, on_toggle_variation, on_undo_round,
 )
 from herd_handlers_panels import (
@@ -59,6 +60,8 @@ _PART_NAMES = (
     "herd_rules",
     "herd_runstate",
     "herd_util",
+    "herd_modifiers",
+    "herd_paddocks",
     "herd_model",
     "herd_purchases",
     "herd_blind",
@@ -73,6 +76,10 @@ _PART_NAMES = (
     "herd_rules_ui",
     "herd_ledger",
     "herd_succession",
+    "herd_crate",
+    "herd_ladder",
+    "herd_snapshot",
+    "herd_modes_state",
     "herd_extras",
     "herd_collection",
     "herd_round",
@@ -85,10 +92,12 @@ _PART_NAMES = (
     "herd_savegame",
     "herd_settings_code",
     "herd_summary",
+    "herd_modes",
     "herd_renderer",
     "herd_loading",
     "herd_handlers_play",
     "herd_handlers_panels",
+    "herd_handlers_modes",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -192,6 +201,11 @@ def setup():
         ("perk-family-savings-button", _make_perk_handler("family_savings")),
         ("perk-heritage-flock-button", _make_perk_handler("heritage_flock")),
         ("perk-mentor-methods-button", _make_perk_handler("mentor_methods")),
+        ("perk-capture-start-button", _make_perk_handler("capture_start")),
+        ("perk-heritage-line-button", _make_perk_handler("heritage_line")),
+        ("perk-second-opinion-button", _make_perk_handler("second_opinion")),
+        ("perk-heritage-farmhouse-button", _make_perk_handler("heritage_farmhouse")),
+        ("policy-second-opinion-button", on_second_opinion),
         ("genetics-invest-button", on_invest_genetics),
         ("supply-chain-invest-button", on_invest_supply_chain),
         ("variation-checkbox", on_toggle_variation),
@@ -215,6 +229,10 @@ def setup():
     document.getElementById("lever-history-filter").addEventListener(
         "change", create_proxy(on_lever_history_filter)
     )
+    document.getElementById("round-replay-slider").addEventListener("input", create_proxy(on_replay_slide))
+    document.getElementById("modes-panel").addEventListener("click", create_proxy(on_modes_click))
+    document.getElementById("snapshot-make-button").addEventListener("click", create_proxy(on_snapshot_make))
+    document.getElementById("snapshot-load-button").addEventListener("click", create_proxy(on_snapshot_load))
     for mode, element_id in BULK_BUTTON_IDS.items():
         document.getElementById(element_id).addEventListener("click", create_proxy(_make_bulk_handler(mode)))
     document.getElementById("herd-size-slider").addEventListener("input", create_proxy(on_herd_slider_input))

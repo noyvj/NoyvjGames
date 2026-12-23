@@ -24,6 +24,7 @@ html[data-lite="true"] #game, html[data-lite="true"] .pinned-strip { backdrop-fi
 .pasture-visual[data-barn="sunflower"] { --barn-wall: #e2b934; --barn-roof: #8a5a14; --barn-trim: #fff7d6; --fence: #f3e0a0; --barn-mark: "\1F33B"; --tractor-filter: hue-rotate(25deg) saturate(1.3); }
 .pasture-visual[data-barn="moonlit"] { --barn-wall: #3b4a7a; --barn-roof: #232b4d; --barn-trim: #cfd8ff; --fence: #6f7aa8; --barn-mark: "\1F319"; --tractor-filter: hue-rotate(200deg); }
 .pasture-visual[data-barn="gold"] { --barn-wall: #d6a92f; --barn-roof: #f0d36a; --barn-trim: #fff3b0; --fence: #f0d36a; --barn-mark: "\2B50"; --tractor-filter: sepia(1) saturate(3); }
+.pasture-visual[data-barn="farmhouse"] { --barn-wall: #f1e3c6; --barn-roof: #7a4b2a; --barn-trim: #ffffff; --fence: #b88a5a; --barn-mark: "\1F3E1"; --tractor-filter: sepia(0.4); }
 .pasture-barn { position: absolute; right: 10px; bottom: 30px; width: 46px; height: 32px; background: var(--barn-wall); border: 2px solid var(--barn-trim); border-radius: 2px 2px 0 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); z-index: 1; }
 .pasture-barn-roof { position: absolute; left: -7px; right: -7px; top: -13px; height: 12px; background: var(--barn-roof); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
 .pasture-barn-door { position: absolute; left: 50%; bottom: -2px; width: 20px; height: 20px; margin-left: -10px; background: var(--barn-roof); border: 2px solid var(--barn-trim); border-bottom: 0; text-align: center; font-size: 11px; line-height: 17px; overflow: hidden; }
@@ -43,6 +44,8 @@ html[data-lite="true"] #game, html[data-lite="true"] .pinned-strip { backdrop-fi
 .barn-swatch--sunflower { --swatch-wall: #e2b934; --swatch-roof: #8a5a14; }
 .barn-swatch--moonlit { --swatch-wall: #3b4a7a; --swatch-roof: #232b4d; }
 .barn-swatch--gold { --swatch-wall: #d6a92f; --swatch-roof: #f0d36a; }
+.barn-swatch--farmhouse { --swatch-wall: #f1e3c6; --swatch-roof: #7a4b2a; }
+.succession-goals { list-style: none; padding: 0; margin: 0.3rem 0; }
 
 /* ---- Round 7: GF-21 golden cow ---- */
 .golden-cow-glider {
@@ -206,3 +209,21 @@ html[data-reduced-motion="true"] .golden-cow-glider, html[data-lite="true"] .gol
   }
 }
 html[data-reduced-motion="true"] .mobile-strip-label, html[data-reduced-motion="true"] .methane-thermo-fill { transition: none; }
+
+/* ---- Round 5 batch: the modes panel (daily perk, crate, challenge ladder, commodities, disasters, snapshot) ---- */
+.advisor-bubble { margin: 0.4rem 0; padding: 0.5rem 0.8rem; border-radius: 12px 12px 12px 2px; background: rgba(127, 127, 127, 0.14); font-size: 0.9rem; }
+.modes-panel > div, .modes-panel > details { margin-top: 0.6rem; }
+.modes-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.modes-panel button { min-height: 44px; }
+.modes-row button[aria-pressed="true"] { outline: 2px solid currentColor; font-weight: 700; }
+.modes-list { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.5rem; }
+.modes-list li { padding: 0.4rem 0.5rem; border: 1px solid rgba(127, 127, 127, 0.35); border-radius: 8px; font-size: 0.85rem; }
+.modes-panel textarea { width: 100%; box-sizing: border-box; font-family: monospace; }
+.map-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; margin: 0.4rem 0; }
+.map-plot { min-height: 44px; font-size: 1.3rem; padding: 0; border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 6px; background: rgba(127, 127, 127, 0.1); cursor: pointer; }
+.crate-shelf { font-size: 1.6rem; margin: 0.2rem 0; }
+.crate-shelf-item { display: inline-block; margin-right: 0.4rem; }
+.crate-pop { animation: crate-pop 0.9s ease-out 1; }
+@keyframes crate-pop { 0% { transform: scale(0.3) rotate(-20deg); opacity: 0; } 60% { transform: scale(1.4) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .crate-pop { animation: none; } }
+html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop { animation: none; }

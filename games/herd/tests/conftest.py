@@ -101,11 +101,15 @@ ELEMENT_IDS = [
     "satellite-panel", "satellite-display", "satellite-open-button",
     "satellite-grow-button", "satellite-retrofit-button",
     "succession-panel", "succession-display", "succession-button",
-    "perk-family-savings-button", "perk-heritage-flock-button", "perk-mentor-methods-button",
+    "succession-goals", "legacy-tree", "policy-second-opinion-button", "perk-capture-start-button", "perk-heritage-line-button",
+    "perk-second-opinion-button", "perk-heritage-farmhouse-button", "perk-family-savings-button", "perk-heritage-flock-button", "perk-mentor-methods-button",
     "litter-count", "litter-invest-button", "biofilter-count", "biofilter-invest-button",
     # Round-3 Herd batch: ratings, streak, collection, lever history, efficiency, cap headroom.
     "rating-display", "streak-display", "collection-summary", "breed-shelf-grid",
     "combo-book-list", "lever-history-list", "lever-history-filter", "round-announcer",
+    "advisor-bubble", "modes-panel", "daily-box", "crate-box", "ladder-box", "market-box", "disaster-box", "map-box", "snapshot-box", "challenge-line",
+    "snapshot-code-box", "snapshot-make-button", "snapshot-load-button", "snapshot-status",
+    "round-replay-slider", "round-replay-readout", "round-replay-gauge", "round-replay-markers",
     "cap-headroom-meter", "cap-headroom-display", "cap-headroom-bar",
     "feed-efficiency", "caps-efficiency", "capture-efficiency", "pivot-efficiency",
     "litter-efficiency", "biofilter-efficiency",
@@ -162,7 +166,7 @@ ELEMENT_IDS = [
     # GF-21 golden cow.
     "golden-cow-panel", "golden-cow-summary", "golden-cow-claim-button", "golden-cow-status", "golden-cow-glider",
     # GF-17 barns.
-    "pasture-visual", "barn-summary", "barn-status", "barn-panel", "barn-use-red", "barn-note-red", "barn-use-stone", "barn-note-stone", "barn-use-green", "barn-note-green", "barn-use-sunflower", "barn-note-sunflower", "barn-use-moonlit", "barn-note-moonlit", "barn-use-gold", "barn-note-gold",
+    "pasture-visual", "barn-summary", "barn-status", "barn-panel", "barn-use-red", "barn-note-red", "barn-use-stone", "barn-note-stone", "barn-use-green", "barn-note-green", "barn-use-sunflower", "barn-note-sunflower", "barn-use-moonlit", "barn-note-moonlit", "barn-use-gold", "barn-note-gold", "barn-use-farmhouse", "barn-note-farmhouse",
     # F-25 settings code.
     "settings-code-box", "settings-export-button", "settings-import-button", "settings-code-status",
 ]

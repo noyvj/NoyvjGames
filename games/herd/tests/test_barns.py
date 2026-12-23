@@ -25,7 +25,9 @@ def test_every_barn_names_a_real_achievement(game_env):
     g = game_env.module
     known = {entry["id"] for entry in g.ACHIEVEMENTS}
     for skin in g.BARN_SKINS:
-        assert skin["unlock"] is None or skin["unlock"] in known
+        # GF-2: one barn (the farmhouse) is bought with a legacy perk instead, named "legacy:<perk>"
+        legacy = skin["unlock"] is not None and skin["unlock"].startswith("legacy:")
+        assert skin["unlock"] is None or skin["unlock"] in known or (legacy and skin["unlock"][7:] in g.LEGACY_PERKS)
     assert sum(1 for skin in g.BARN_SKINS if skin["unlock"] is None) == 1
 
 

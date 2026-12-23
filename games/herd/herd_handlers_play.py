@@ -232,6 +232,11 @@ def _make_perk_handler(name):
     return handler
 
 
+def on_second_opinion(event=None):
+    runstate.farm.ask_second_opinion()  # GF-2
+    render()
+
+
 def on_invest_plant_pivot(event=None):
     # F16 (planning/TODO.md's shared confirmation-dialog goal) -- this is
     # the pricier of the two decoupling investments (25, vs. 15/20/20 for
@@ -273,6 +278,7 @@ def on_advance_round(event=None):
     welfare_before, pressure_before = runstate.farm.welfare(), runstate.farm.pressure_fraction()
     runstate.farm.undo_snapshot = None if runstate.sandbox_active else get_state()  # GF-18: the state to rewind to
     runstate.farm.advance_round()
+    runstate.replay_index = None  # F-3: the replay follows the newest round again
     if runstate.sandbox_active:
         runstate.farm.event_active = False
     else:

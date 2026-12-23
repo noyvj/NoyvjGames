@@ -6,11 +6,13 @@ from js import document
 
 import herd_runstate as runstate
 from herd_rules import (
-    DECOUPLING_MEASURES, LEVER_LABELS, PERFECT_STREAK_BONUSES, PLANT_PIVOT_COST, POULTRY_MEASURES,
+    BASE_COUPLING_RATIO, DECOUPLING_MEASURES, POLICY_OPTIONS, LEVER_LABELS, PERFECT_STREAK_BONUSES, PLANT_PIVOT_COST, POULTRY_MEASURES,
     REGIONAL_CAP,
 )
 from herd_achievements import _display_milestone_toast
 from herd_barns import _sync_barns
+from herd_pasture import PASTURE_COW_THRESHOLDS
+from herd_visuals import coupling_gauge_svg
 from herd_loadouts import _sync_loadouts
 
 
@@ -307,6 +309,71 @@ def lever_history_html():
     return rows
 
 
+def replay_frame(index):
+    """F-3: one frame of the round replay, or None. Frame N is the start of round N + 1, with round N's purchases.
+    Herd, coupling and pressure come from the per-round record and are None for rounds an old save never recorded."""
+    farm = runstate.farm
+    if not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < len(farm.methane_history):
+        return None
+    rec = farm.round_records[index] if index < len(farm.round_records) else None
+    rec = rec if isinstance(rec, list) and len(rec) == 3 else None
+    herd, coupling, pressure = rec if rec else (None, None, None)
+
+    def lab(option):
+        return POLICY_OPTIONS[option]["label"] if option in POLICY_OPTIONS else option
+
+    return {
+        "round": index + 1,
+        "funds": farm.funds_history[index] if index < len(farm.funds_history) else None,
+        "methane": farm.methane_history[index],
+        "herd": herd, "coupling": coupling, "pressure": pressure,
+        "cows": None if herd is None else sum(1 for _cow, threshold in PASTURE_COW_THRESHOLDS if herd >= threshold),
+        "wisps": None if coupling is None else max(0.0, min(1.0, coupling / BASE_COUPLING_RATIO)),
+        "levers": [LEVER_LABELS.get(k, k) for r, k, _c in farm.lever_log if r == index],
+        "advisor": [f"Chose {lab(t)} over {lab(o)}" for r, t, o in farm.policy_history if r == index],
+    }
+
+
+def replay_text(f):
+    """The replay frame in words (the readout says everything; the gauge is decoration)."""
+    def num(value, fmt):
+        return "not recorded" if value is None else format(value, fmt)
+
+    haze = "not recorded" if f["pressure"] is None else f"{f['pressure'] * 100:.0f}% income loss"
+    wisps = "not recorded" if f["wisps"] is None else f"{f['wisps'] * 100:.0f}%"
+    herd = "not recorded" if f["herd"] is None else str(int(f["herd"]))
+    return (
+        f"Round {f['round']}: herd {herd}, funds {num(f['funds'], '.0f')}, methane {num(f['methane'], '.0f')}, "
+        f"coupling {num(f['coupling'], '.2f')}, pressure haze {haze}, wisps {wisps}, "
+        f"cows shown {'not recorded' if f['cows'] is None else f['cows']} of {len(PASTURE_COW_THRESHOLDS)}"
+    )
+
+
+def replay_marker_items(f):
+    items = ["Bought " + label for label in f["levers"]] + list(f["advisor"])
+    return items or ["Nothing bought this round."]
+
+
+def on_replay_slide(event=None):
+    try:
+        runstate.replay_index = int(document.getElementById("round-replay-slider").value)
+    except (TypeError, ValueError):
+        runstate.replay_index = None
+    render_progress_extras()
+
+
+def render_replay():
+    last = len(runstate.farm.methane_history) - 1
+    index = last if runstate.replay_index is None else min(max(runstate.replay_index, 0), last)
+    slider = document.getElementById("round-replay-slider")
+    slider.setAttribute("max", str(last))
+    slider.value = str(index)
+    frame = replay_frame(index)
+    document.getElementById("round-replay-readout").innerText = replay_text(frame)
+    document.getElementById("round-replay-gauge").innerHTML = coupling_gauge_svg(frame["wisps"]) if frame["wisps"] is not None else ""
+    document.getElementById("round-replay-markers").innerHTML = "".join(f"<li>{t}</li>" for t in replay_marker_items(frame))
+
+
 def on_lever_history_filter(event=None):
     value = getattr(document.getElementById("lever-history-filter"), "value", "all")
     runstate.lever_history_filter = value if value == "all" or value in LEVER_LABELS else "all"
@@ -323,6 +390,7 @@ def render_progress_extras():
     document.getElementById("breed-shelf-grid").innerHTML = breed_shelf_html()
     document.getElementById("combo-book-list").innerHTML = combo_book_html()
     document.getElementById("lever-history-list").innerHTML = lever_history_html()
+    render_replay()
     cap_text = cap_headroom_message()
     meter = document.getElementById("cap-headroom-meter")
     meter.hidden = not cap_text

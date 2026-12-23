@@ -44,6 +44,45 @@ def farm_vignette():
     return "\U0001F69C " + options[runstate.farm.round_number % len(options)]
 
 
+# GF-26 (the advisor half; the rival ranches wait for GF-4): after every round the policy advisor says one line about
+# where the farm stands. A pure function of the standing and the round, so the same farm always hears the same line.
+ADVISOR_LINES = {
+    "pressure": [
+        "Methane pressure is eating your income. A lever now pays back faster than another cow.",
+        "The market is marking you down for the haze. Cutting the ratio buys that income back.",
+    ],
+    "behind": [
+        "The grow-at-all-costs farm is still ahead of you on score. Decoupling takes a few rounds to pay.",
+        "Your baseline twin is out in front for now. Keep the levers coming and watch the gap close.",
+    ],
+    "ahead": [
+        "You are ahead of the pure-growth farm. This is what decoupling is for.",
+        "Better score than the farm that never held back, with less methane to show for it. Keep going.",
+    ],
+    "clean": [
+        "Your ratio is down in the clean band. The only question left is how far to grow.",
+        "Certification is within reach at this ratio. Hold it a few rounds and the premium follows.",
+    ],
+}
+
+
+def advisor_quip():
+    """One line from the policy advisor about the farm's standing, or '' before the first round is played."""
+    farm = runstate.farm
+    if farm.round_number <= 1:
+        return ""
+    if farm.pressure_fraction() >= 0.15:
+        band = "pressure"
+    elif farm.coupling_ratio() <= 0.5:
+        band = "clean"
+    elif farm.score() >= farm.counterfactual_score():
+        band = "ahead"
+    else:
+        band = "behind"
+    lines = ADVISOR_LINES[band]
+    return "\U0001F9D1\u200D\U0001F4BC Advisor: " + lines[farm.round_number % len(lines)]
+
+
 def season_message():
     if not runstate.farm.variation_enabled:
         return "Market & weather variation is off (turn it on under Scenario options)."
@@ -138,6 +177,10 @@ def policy_report_line():
 
 def render_extras():
     document.getElementById("vignette-display").innerText = farm_vignette()
+    quip = advisor_quip()
+    bubble = document.getElementById("advisor-bubble")
+    bubble.innerText = quip
+    bubble.hidden = not quip
     document.getElementById("season-display").innerText = season_message()
     document.getElementById("welfare-display").innerText = welfare_message()
     document.getElementById("genetics-display").innerText = genetics_message()

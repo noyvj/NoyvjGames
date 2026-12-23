@@ -429,6 +429,7 @@
       <button id="delta-chip-welfare" class="delta-chip" type="button" aria-pressed="false" hidden></button>
       <button id="delta-chip-pressure" class="delta-chip" type="button" aria-pressed="false" hidden></button>
     </div>
+    <p id="advisor-bubble" class="advisor-bubble" role="status" hidden></p>
 
     <details id="explain-panel" class="section farm-extras explain-panel">
       <summary>Why this number?</summary>
@@ -580,15 +581,21 @@
       <p id="policy-real-display" class="comparison-message policy-real"></p>
       <button id="policy-subsidy-button" class="secondary">Take the decoupling subsidy</button>
       <button id="policy-cash-button" class="secondary">Take the cash bonus</button>
+      <button id="policy-second-opinion-button" class="secondary" hidden>Ask for a second opinion</button>
     </div>
 
     <div id="succession-panel" class="section" hidden>
       <p class="meter-label">Farm succession<details class="info-toggle"><summary>i</summary><p>A certified farm can be handed to the next generation. The farm restarts from scratch, and the outgoing farm earns legacy points (a bonus if it raised a poultry flock) that buy permanent perks for every generation to come, such as keeping the poultry flock available from round 1.</p></details></p>
       <p id="succession-display" class="comparison-message"></p>
+      <ul id="succession-goals" class="succession-goals"></ul><div id="legacy-tree" class="legacy-tree"></div>
       <button id="succession-button" class="secondary" disabled>Hand the farm to the next generation</button>
       <div class="invest-row"><button id="perk-family-savings-button" class="secondary">Family Savings</button></div>
       <div class="invest-row"><button id="perk-heritage-flock-button" class="secondary">Heritage Flock</button></div>
       <div class="invest-row"><button id="perk-mentor-methods-button" class="secondary">Mentor's Methods</button></div>
+      <div class="invest-row"><button id="perk-capture-start-button" class="secondary">Biogas Inheritance</button></div>
+      <div class="invest-row"><button id="perk-heritage-line-button" class="secondary">Heritage Breeding Line</button></div>
+      <div class="invest-row"><button id="perk-second-opinion-button" class="secondary">Second Opinion</button></div>
+      <div class="invest-row"><button id="perk-heritage-farmhouse-button" class="secondary">Heritage Farmhouse</button></div>
     </div>
 
     <div id="poultry-panel" class="section" hidden>
@@ -635,6 +642,7 @@
         <li class="barn-row barn-row--sunflower"><span class="barn-swatch barn-swatch--sunflower" aria-hidden="true"></span><span class="barn-name">Sunflower Barn</span><span id="barn-note-sunflower" class="barn-note"></span><button id="barn-use-sunflower" class="secondary" type="button">Use this barn</button></li>
         <li class="barn-row barn-row--moonlit"><span class="barn-swatch barn-swatch--moonlit" aria-hidden="true"></span><span class="barn-name">Moonlit Barn</span><span id="barn-note-moonlit" class="barn-note"></span><button id="barn-use-moonlit" class="secondary" type="button">Use this barn</button></li>
         <li class="barn-row barn-row--gold"><span class="barn-swatch barn-swatch--gold" aria-hidden="true"></span><span class="barn-name">Golden Barn</span><span id="barn-note-gold" class="barn-note"></span><button id="barn-use-gold" class="secondary" type="button">Use this barn</button></li>
+        <li class="barn-row barn-row--farmhouse"><span class="barn-swatch barn-swatch--farmhouse" aria-hidden="true"></span><span class="barn-name">Heritage Farmhouse</span><span id="barn-note-farmhouse" class="barn-note"></span><button id="barn-use-farmhouse" class="secondary" type="button">Use this barn</button></li>
       </ul>
       <p id="barn-status" class="comparison-message" role="status" aria-live="polite"></p>
     </details>
@@ -680,7 +688,10 @@
         </label>
         <ol id="lever-history-list" class="lever-history-list"></ol>
       </div>
+      <div id="round-replay" class="collection-block"><p class="meter-label">Round replay</p><label class="settings-checkbox-label" for="round-replay-slider">Round <input type="range" id="round-replay-slider" min="0" max="0" step="1" value="0"></label><p id="round-replay-readout" class="comparison-message" role="status"></p><div id="round-replay-gauge" aria-hidden="true"></div><ul id="round-replay-markers" class="lever-history-list"></ul></div>
     </details>
+
+    <details id="modes-panel" class="section farm-extras modes-panel"><summary>Daily perk, crate, challenges and modes</summary><div id="daily-box"></div><div id="crate-box"></div><div id="ladder-box"></div><div id="market-box"></div><div id="disaster-box"></div><div id="map-box"></div><div id="snapshot-box"><p class="meter-label">Farm snapshot</p><p id="challenge-line" class="comparison-message"></p><textarea id="snapshot-code-box" rows="2" aria-label="Snapshot code"></textarea><button id="snapshot-make-button" class="secondary" type="button">Make a challenge code</button><button id="snapshot-load-button" class="secondary" type="button">Load a code</button><p id="snapshot-status" class="comparison-message" role="status"></p></div></details>
 
     <div id="sandbox-panel" class="section sandbox-panel" hidden>
       <p class="meter-label">Practice sandbox</p>
@@ -760,7 +771,7 @@
   <script src="../../shared/save-widget.js" data-game-id="herd"></script>
   <script src="../../shared/sandbox-mode.js" data-game-id="herd"></script>
   <script src="../../shared/opening-screen.js" data-game-id="herd" data-tagline="Grow a farm and decouple herd size from methane." data-game-name="Herd"></script>
-  <script src="../../shared/story-toggle.js" data-game-id="herd" data-story-selectors="#vignette-display, #story-chapters, #family-story"></script>
+  <script src="../../shared/story-toggle.js" data-game-id="herd" data-story-selectors="#vignette-display, #story-chapters, #family-story, #advisor-bubble"></script>
   <script src="../../shared/story-chapters.js" data-game-id="herd" data-story="story.json"></script>
   <script src="../../shared/last-played.js" data-game-id="herd"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="herd"></script>
@@ -780,6 +791,8 @@
     }
   </script>
 <script src="feedback.js"></script>
+<script src="../../shared/skill-tree.js"></script>
+<script src="legacy-tree.js"></script>
 <script src="community-stat.js"></script>
 <script src="community-compare.js"></script>
 </body>

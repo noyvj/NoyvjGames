@@ -20,6 +20,7 @@ BARN_SKINS = [
     {"id": "sunflower", "label": "Sunflower Barn", "glyph": "\U0001F33B", "unlock": "plant_pioneer"},
     {"id": "moonlit", "label": "Moonlit Barn", "glyph": "\U0001F319", "unlock": "long_haul"},
     {"id": "gold", "label": "Golden Barn", "glyph": "⭐", "unlock": "decoupling_dividend"},
+    {"id": "farmhouse", "label": "Heritage Farmhouse", "glyph": "\U0001F3E1", "unlock": "legacy:heritage_farmhouse"},
 ]
 BARN_IDS = [skin["id"] for skin in BARN_SKINS]
 
@@ -87,6 +88,8 @@ def barn_card_state(skin):
         return "In use", True, "Your barn right now."
     if barn_is_unlocked(skin["id"]):
         return "Use this barn", False, "Unlocked." if skin["unlock"] else "The one every farm starts with."
+    if skin["unlock"] == "legacy:heritage_farmhouse":
+        return "Locked", True, "Buy the Heritage Farmhouse legacy perk."
     return "Locked", True, f"Earn the achievement {_achievement_label(skin['unlock'])}."
 
 

@@ -38,7 +38,7 @@
     {
       "id": "pc-collection-panel",
       "title": "Collection and lever history",
-      "members": ["#collection-summary", "#breed-shelf", "#combo-book", "#hall-of-fame", "#policy-history", "#lever-history"],
+      "members": ["#collection-summary", "#breed-shelf", "#combo-book", "#hall-of-fame", "#policy-history", "#lever-history", "#round-replay"],
       "group": "Records",
       "label": "📖 Breeds, combos and history"
     },
@@ -75,6 +75,7 @@
       "#sandbox-panel",
       "#advance-round-button",
       "#round-delta-strip",
+      "#advisor-bubble",
       "#actions",
       "#decoupling",
       "#plant-pivot",
@@ -90,6 +91,7 @@
       "#barn-panel",
       "#policy-panel",
       "#succession-panel",
+      "#modes-panel",
       "#poultry-panel",
       "#satellite-panel"
     ],
