@@ -5,13 +5,15 @@ Part of the split of the old single-file game.py: see "File map" in games/grid/C
 A custom start only changes where a run BEGINS: the rules, the costs and the scoring are the normal ones (the grade compares
 emissions with the real-world benchmark, not with the start), so no start is easier to "win" than it looks. It can only be
 applied before the first build, like the scenario button, and it is saved with the run (`custom_scenario`, only when one is
-in use). The code looks like GRIDSC1.500.100.10.0.2.0.0.0.AB: the nine numbers are funds, demand, growth, weather (0 or 1)
-and the standing coal, gas, solar and wind plants, then a 2-letter check that catches typing mistakes. A code is data to read:
-every number is range-checked and nothing in it is ever run.
+in use). The share code (FY-25) is the site's shared run code (shared/run_code.py): RUN-GRID-...-CCC with mode "scen" and the eight
+settings packed into one whole number. The first codes looked like GRIDSC1.500.100.10.0.2.0.0.0.AB (the settings written out,
+then a 2-letter check); those still load. A code is data to read: every number is range-checked and nothing in it is ever run.
 No page code here (see grid_custom_ui.py).
 """
 
 import re
+
+import run_code
 
 from grid_state_features import feature_field
 
@@ -24,6 +26,7 @@ CUSTOM_DEFAULT = {"funds": 500, "demand": 100, "growth": 10, "weather": 0, "coal
 CUSTOM_PLANT_AGE = 2.0
 CUSTOM_LIBRARY_MAX = 8
 CUSTOM_NAME_MAX = 24
+SCENARIO_MODE = "scen"
 _CODE = re.compile(r"^GRIDSC1\.(\d{1,4})\.(\d{1,3})\.(\d{1,2})\.([01])\.(\d)\.(\d)\.(\d)\.(\d)\.([A-Z]{2})$")
 
 
@@ -65,6 +68,50 @@ def parse_custom_code(text):
     if _check_letters(numbers) != match.group(len(CUSTOM_FIELDS) + 1):
         return None, "That code has a typing mistake: its check letters do not match."
     spec = clean_custom_spec(dict(zip(CUSTOM_FIELDS, numbers)))
+    if spec is None:
+        return None, "That code has a number outside the allowed range."
+    return spec, ""
+
+
+def _choices(key):
+    low, high, step = CUSTOM_LIMITS[key]
+    return (high - low) // step + 1
+
+
+def pack_custom(spec):
+    """A valid spec as one whole number (mixed radix over CUSTOM_FIELDS, far below the run code's limit)."""
+    number = 0
+    for key in CUSTOM_FIELDS:
+        low, _high, step = CUSTOM_LIMITS[key]
+        number = number * _choices(key) + (spec[key] - low) // step
+    return number
+
+
+def unpack_custom(number):
+    """The spec a packed number stands for, or None when the number is out of range."""
+    spec = {}
+    for key in reversed(CUSTOM_FIELDS):
+        low, _high, step = CUSTOM_LIMITS[key]
+        number, index = divmod(number, _choices(key))
+        spec[key] = low + index * step
+    return clean_custom_spec(spec) if number == 0 else None
+
+
+def custom_share_code(spec):
+    """FY-25: the code a player shares, in the site's shared run-code format."""
+    return run_code.encode({"game": "grid", "mode": SCENARIO_MODE, "score": pack_custom(spec)})
+
+
+def read_share_code(text):
+    """(spec, "") for a good scenario code of either kind, else (None, a plain reason)."""
+    if not isinstance(text, str) or not text.strip() or not text.strip().upper().startswith(run_code.HEADER):
+        return parse_custom_code(text)
+    result = run_code.decode(text, game="grid")
+    if not result["ok"]:
+        return None, result["message"]
+    if result["mode"] != SCENARIO_MODE or result["score"] is None:
+        return None, "That run code is not a Grid scenario."
+    spec = unpack_custom(result["score"])
     if spec is None:
         return None, "That code has a number outside the allowed range."
     return spec, ""

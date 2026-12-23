@@ -9,9 +9,10 @@ import grid_runstate as runstate
 from grid_rules import PLANT_LABEL
 from grid_autopilot import AUTOPILOT_MAX_RULES, AUTOPILOT_RUN_ROUNDS
 from grid_market import CONTRACT_ROUNDS
-from grid_rnd import RND_MAX_LEVEL, RND_TYPES
-from grid_storm import STORM_NOTICE_ROUNDS, STORM_TRACKS
+from grid_rnd import LAB_PERKS, RND_MAX_LEVEL, RND_TYPES
+from grid_storm import STORM_NOTICE_ROUNDS, STORM_PREP, STORM_TRACKS
 from grid_town import TOWN_PHASED_FEE, TOWN_RETRAIN_GAIN, town_text
+from grid_ui import action_of, button, set_html
 
 
 def render_town():
@@ -63,12 +64,42 @@ def storm_text(state):
     return text
 
 
+def storm_prep_html(state):
+    """FY-28: the preparation step's buttons, or nothing while no storm is close."""
+    storm = state.prep_open()
+    if storm is None:
+        return ""
+    bought = state.prep_items(storm)
+    buttons = [
+        button(
+            f"prep-{key}", f"{label}: bought" if key in bought else f"{label} ({cost}): {effect}",
+            key in bought or state.funds < cost,
+        )
+        for key, (cost, label, effect) in STORM_PREP.items()
+    ]
+    if state.prep_pending():
+        buttons.append(button("prep-skip", "Skip preparation"))
+    return (
+        f'<p class="comparison-message">Get ready for Storm {storm["name"]}: buy any of these, or skip.</p>'
+        f'<div class="panel-buttons">{"".join(buttons)}</div>'
+    )
+
+
+def apply_storm_prep_action(event):
+    """Buy one preparation or skip the step, from a delegated click. Returns True when something changed."""
+    action = action_of(event) or ""
+    verb, _, item = action.partition("-")
+    if verb != "prep":
+        return False
+    return runstate.state.skip_prep() if item == "skip" else runstate.state.buy_prep(item)
+
+
 def render_storm():
     state = runstate.state
     document.getElementById("storm-text").innerText = storm_text(state)
-    document.getElementById("storm-summary").innerText = (
-        "Storm season: ON" + (" (storm forecast)" if state.storm_ahead() else "") if state.storm_enabled else "Storm season"
-    )
+    forecast = " (prepare now)" if state.prep_pending() else " (storm forecast)" if state.storm_ahead() else ""
+    document.getElementById("storm-summary").innerText = "Storm season: ON" + forecast if state.storm_enabled else "Storm season"
+    set_html("storm-prep", storm_prep_html(state))
     toggle = document.getElementById("storm-toggle-button")
     toggle.innerText = f"Storm season: {'ON' if state.storm_enabled else 'OFF'}"
     insulate = document.getElementById("storm-insulate-button")
@@ -93,6 +124,8 @@ def rnd_text(state):
             f"{state.rnd_odds(plant_type) * 100:.0f}% ({sure})."
         )
     text = " ".join(parts)
+    owned = " then ".join(f"{name} ({'owned' if perk in state.perks else 'not yet'})" for perk, name in LAB_PERKS)
+    text += f" Lab upgrades, in the Career upgrade tree's R&D lab branch: {owned}."
     if state.rnd_message:
         text += " " + state.rnd_message
     return text
@@ -111,7 +144,10 @@ def render_rnd():
             else f"Research {PLANT_LABEL[plant_type]} ({state.rnd_cost(plant_type):.0f}, {state.rnd_odds(plant_type) * 100:.0f}%)"
         )
         button.disabled = not state.can_invest_rnd(plant_type)
-        button.title = "A dead end refunds half the spend and raises the next try's odds."
+        button.title = (
+            "Proven methods: every try is a breakthrough." if "lab_methods" in state.perks
+            else f"A dead end refunds {state.rnd_refund_fraction() * 100:.0f}% of the spend and raises the next try's odds."
+        )
 
 
 def market_text(state):

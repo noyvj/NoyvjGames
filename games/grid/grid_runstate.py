@@ -117,6 +117,10 @@ replay_frames = None   # C-29: the viewer's replayed rounds (never saved)
 replay_message = ""   # the saved scenario picked in the list
 
 
+compare_metric = "clean"   # FY-1: which measure the compare panel draws
+compare_message = ""
+
+
 ribbon_event = None   # GC-6: what the next redraw should celebrate (never saved)
 ribbon_flip = 0
 
@@ -163,6 +167,8 @@ LIVE_NAMES = (
     "custom_selected",
     "replay_frames",
     "replay_message",
+    "compare_metric",
+    "compare_message",
     "ribbon_event",
     "ribbon_flip",
     "sandbox_active",

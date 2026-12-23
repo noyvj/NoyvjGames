@@ -100,6 +100,7 @@ def render_round_animation_setting():
 # No builds, retires or maintenance happen in between (that is the point:
 # "let it run"), and an open policy offer must be answered first.
 AUTO_ADVANCE_ROUNDS = 5
+STORM_PREP_WAITING = "A storm is close: prepare for it (or press Skip) in the Storm season panel first."
 
 
 def auto_advance(max_rounds=AUTO_ADVANCE_ROUNDS, before_round=None, **rngs):
@@ -110,6 +111,8 @@ def auto_advance(max_rounds=AUTO_ADVANCE_ROUNDS, before_round=None, **rngs):
         return 0, "A policy lever is waiting for your decision first."
     if runstate.state.grant_offer is not None:
         return 0, "A grant offer is waiting for your decision first."
+    if runstate.state.prep_pending():
+        return 0, STORM_PREP_WAITING
     played = 0
     reason = f"Played all {max_rounds} rounds with nothing needing a decision."
     for _ in range(max_rounds):
@@ -130,16 +133,21 @@ def auto_advance(max_rounds=AUTO_ADVANCE_ROUNDS, before_round=None, **rngs):
         if runstate.state.grant_offer is not None:
             reason = "Stopped: a grant offer is waiting."
             break
+        if runstate.state.prep_pending():
+            reason = "Stopped: a storm is close. Prepare for it or skip."
+            break
     return played, f"Auto-advanced {played} round(s). {reason}"
 
 
 def render_auto_advance():
     button = document.getElementById("auto-advance-button")
     button.innerText = f"Auto-advance up to {AUTO_ADVANCE_ROUNDS} rounds"
-    button.disabled = runstate.state.policy_lever_available or runstate.state.grant_offer is not None
+    waiting = runstate.state.policy_lever_available or runstate.state.grant_offer is not None
+    button.disabled = waiting or runstate.state.prep_pending()
     button.title = (
         "Answer the policy lever or grant on offer first."
-        if runstate.state.policy_lever_available or runstate.state.grant_offer is not None
+        if waiting
+        else STORM_PREP_WAITING if runstate.state.prep_pending()
         else "Plays rounds back to back with no building in between. Stops at the first disruption, "
         "aging breakdown or policy offer."
     )

@@ -15,6 +15,9 @@ const GRID_PY_MODULES = [
   "grid_campaign.py",
   "grid_custom.py",
   "grid_replay.py",
+  "grid_newplants.py",
+  "grid_neighbours.py",
+  "grid_dispatch.py",
   "grid_state_round.py",
   "grid_state_extras.py",
   "grid_state.py",
@@ -39,6 +42,7 @@ const GRID_PY_MODULES = [
   "grid_campaign_ui.py",
   "grid_custom_ui.py",
   "grid_after_action.py",
+  "grid_ui.py",
   "grid_features_ui.py",
   "grid_achievement_cards.py",
   "grid_runs.py",
@@ -55,6 +59,10 @@ const GRID_PY_MODULES = [
   "grid_advance.py",
   "grid_careerpanel.py",
   "grid_replay_ui.py",
+  "grid_compare.py",
+  "grid_newplants_ui.py",
+  "grid_neighbours_ui.py",
+  "grid_dispatch_ui.py",
   "grid_weekly.py",
   "grid_renderer.py",
   "grid_loading.py",
@@ -72,7 +80,44 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// C-30: the one slow moment is the engine starting. Until then Advance Round says so and cannot be pressed (rounds
+// themselves take a few hundredths of a second, so they get no spinner).
+function showEngineLoading() {
+  const button = document.getElementById("advance-round-button");
+  const note = document.createElement("p");
+  const label = button.textContent;
+  note.id = "grid-loading-note";
+  note.className = "comparison-message";
+  note.setAttribute("role", "status");
+  note.textContent = "Loading the game engine… this can take a few seconds the first time.";
+  button.before(note);
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  button.textContent = "⏳ Loading…";
+  return {
+    done() {
+      note.remove();
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.textContent = label;
+    },
+    failed() {
+      note.textContent = "The game engine did not load. Check your connection and reload the page.";
+    },
+  };
+}
+
 async function main() {
+  const loading = showEngineLoading();
+  try {
+    await startEngine(loading);
+  } catch (error) {
+    loading.failed();
+    throw error;
+  }
+}
+
+async function startEngine(loading) {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
   // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
@@ -104,6 +149,9 @@ async function main() {
   // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded below): this game's modifiers are campaign levels.
   const weeklySource = await (await fetch("../../shared/weekly.py")).text();
   pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
+  // FY-25: the site's shared run code (shared/run_code.py) carries a custom scenario to a friend.
+  const runCodeSource = await (await fetch("../../shared/run_code.py")).text();
+  pyodide.FS.writeFile("run_code.py", runCodeSource, { encoding: "utf8" });
   const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
   pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
   const [achievementsJson, changelogJson, code] = await Promise.all([
@@ -115,6 +163,7 @@ async function main() {
   window.CHANGELOG_JSON = changelogJson;
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
+  loading.done(); // game.py sets its own button states as it starts
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

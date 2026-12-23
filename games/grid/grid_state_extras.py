@@ -11,6 +11,7 @@ from grid_rules import (
     GRANT_SPONSOR_FUNDS, PEEK_FEE, PERFECT_ROUND_MAX_STEPS, PERFECT_ROUND_STEP, PLANT_TYPES,
     POLICY_LEVER_DURATION, POLICY_LIAISON_EXTRA_ROUNDS, PROJECTION_ROUNDS, STEEP_DEMAND_GROWTH_MULTIPLIER,
 )
+from grid_newplants import NEW_PLANT_ORDER
 
 
 class GridStateExtras:
@@ -149,6 +150,10 @@ class GridStateExtras:
         import math  # noqa: PLC0415
 
         shares = [self.capacity_share(t) for t in GENERATION_TYPES]
+        total = self.total_capacity()  # GC-5: new technology is one more kind of source each
+        if total:
+            shares += [self.new_nameplate(t) / total for t in NEW_PLANT_ORDER if t != "green_hydrogen"]
+            shares.append(self.hydrogen_output() / total)
         entropy = -sum(x * math.log(x) for x in shares if x > 0)
         score = entropy / math.log(len(GENERATION_TYPES)) * 100
         # GC-14: once the coal town has been tested, its support moves the score by up to 5 points either way.

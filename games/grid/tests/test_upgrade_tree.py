@@ -23,7 +23,9 @@ def test_the_tree_is_valid_and_keeps_the_four_original_perks_as_first_nodes(game
     for old in ("seed_capital", "crew_training", "storage_partners", "demand_analytics"):
         node = g.CAREER_UNLOCKS[old]
         assert node["branch"] == "operations" and node["requires"] == []
-    assert {n["branch"] for n in g.CAREER_TREE["nodes"]} == {"operations", "projects", "loadout", "meteorology", "automation"}  # GC-16 added the Automation branch
+    assert {n["branch"] for n in g.CAREER_TREE["nodes"]} == {
+        "operations", "projects", "loadout", "meteorology", "automation", "research", "technology",  # GC-16, FY-26, GC-5
+    }
     assert g.CAREER_UNLOCK_ORDER[:4] == ["seed_capital", "crew_training", "storage_partners", "demand_analytics"]
     assert set(g.LOADOUT_NODES) == {"old_coal_contract", "storage_startup", "diplomatic_immunity"}
 
@@ -72,7 +74,7 @@ def test_career_panel_text_summarises_the_tree(game_env):
     g.unlock_career_perk("wind_sites")
     game_env.toggle_career()
     text = game_env.elements["career-tree-summary"].innerText
-    assert "2 career points to spend (5 earned in all)" in text and "1 of 16 upgrades owned" in text
+    assert "2 career points to spend (5 earned in all)" in text and f"1 of {len(g.CAREER_UNLOCK_ORDER)} upgrades owned" in text
 
 
 # --- GC-1 projects -------------------------------------------------------------------------------

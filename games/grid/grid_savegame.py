@@ -282,6 +282,9 @@ def _number_list(raw, fallback):
     return list(raw)
 
 
+RECAP_EXTRA_KEYS = ("upkeep", "neighbour_earned", "neighbour_paid")
+
+
 def _load_round_recap(raw):
     """C-8: adopt a saved recap only as a fully validated dict; anything
     else (missing, wrong shape) leaves no recap rather than crashing render()."""
@@ -294,7 +297,11 @@ def _load_round_recap(raw):
     weather = raw.get("weather_pct")
     plant = raw.get("aging_plant")
     kind = raw.get("disruption_type")
+    extras = {  # money booked by round-end hooks: kept only when there is some
+        key: _finite_number(raw.get(key)) for key in RECAP_EXTRA_KEYS if _finite_number(raw.get(key)) > 0
+    }
     return {
+        **extras,
         "round": _as_int(raw.get("round"), 1, 1),
         "net": _finite_number(raw.get("net")),
         "base_revenue": max(0.0, _finite_number(raw.get("base_revenue"))),

@@ -18,7 +18,9 @@ SCHEMATIC_WIDTH = 300
 SCHEMATIC_HEIGHT = 150
 SCHEMATIC_COLOR = {
     "coal": "#a3a8bb", "gas": "#e0a24c", "nuclear": "#d6e04e", "solar": "#ffd95e", "wind": "#cfe0ff", "hydro": "#4fa8dd",
+    "newtech": "#5fd0b0",
 }
+SCHEMATIC_LABEL = {**PLANT_LABEL, "newtech": "New tech"}
 SCHEMATIC_MIN_FLOW = 1.5
 SCHEMATIC_MAX_FLOW = 10.5
 
@@ -27,10 +29,15 @@ def schematic_rows():
     """(plant type, units, delivered) for every generation type standing, in the usual order. 'Delivered' is the type's share
     of what the grid can actually sell (capacity up to demand), the same split the fleet table uses for revenue."""
     paid = min(runstate.state.total_capacity(), runstate.state.demand)
-    return [
+    rows = [
         (t, runstate.state.plant_counts[t], runstate.state.capacity_share(t) * paid)
         for t in GENERATION_TYPES if runstate.state.plant_counts[t] > 0
     ]
+    new_units = sum(runstate.state.new_plants.values())
+    if new_units:  # GC-5: all the new technology is one box, "New tech"
+        share = runstate.state.new_capacity() / max(runstate.state.total_capacity(), 1)
+        rows.append(("newtech", new_units, share * paid))
+    return rows
 
 
 def schematic_flow_width(delivered):
@@ -44,7 +51,7 @@ def schematic_caption():
     if not rows:
         parts = ["Nothing is generating yet, so no power reaches the demand block."]
     else:
-        gens = ", ".join(f"{PLANT_LABEL[t]} {n} unit{'s' if n != 1 else ''} delivering {d:.0f}" for t, n, d in rows)
+        gens = ", ".join(f"{SCHEMATIC_LABEL[t]} {n} unit{'s' if n != 1 else ''} delivering {d:.0f}" for t, n, d in rows)
         parts = [f"{gens}, all feeding one bus."]
     if capacity >= runstate.state.demand:
         parts.append(f"Demand {runstate.state.demand:.0f} is fully supplied.")
@@ -58,8 +65,8 @@ def schematic_caption():
 
 
 def schematic_svg():
-    w, h = SCHEMATIC_WIDTH, SCHEMATIC_HEIGHT
     rows = schematic_rows()
+    w, h = SCHEMATIC_WIDTH, max(SCHEMATIC_HEIGHT, 24 + len(rows) * 20)
     capacity = runstate.state.total_capacity()
     bus_x, demand_x = 128, 196
     out = [f'<rect x="0" y="0" width="{w}" height="{h}" rx="6" fill="#14182b" />']
@@ -72,7 +79,7 @@ def schematic_svg():
         color = SCHEMATIC_COLOR[plant_type]
         out.append(f'<rect x="8" y="{y - 8}" width="74" height="16" rx="3" fill="#1f2547" stroke="{color}" stroke-width="1.2" />')
         out.append(
-            f'<text x="12" y="{y + 3}" font-size="9" fill="#e8ecff" font-family="sans-serif">{PLANT_LABEL[plant_type]} x{units}</text>'
+            f'<text x="12" y="{y + 3}" font-size="9" fill="#e8ecff" font-family="sans-serif">{SCHEMATIC_LABEL[plant_type]} x{units}</text>'
         )
         out.append(
             f'<line x1="82" y1="{y}" x2="{bus_x}" y2="{y}" stroke="{color}" stroke-width="{schematic_flow_width(delivered):.1f}" '

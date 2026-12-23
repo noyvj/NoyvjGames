@@ -152,3 +152,15 @@ class GridStateFeatures:
 feature_field("boss_rounds_enabled", lambda: False, clean_bool)
 feature_field("bosses_beaten", lambda: 0, clean_int(0, 10 ** 6))
 feature_field("last_boss_message", lambda: "", clean_text(200))
+
+
+def note_money(state, key, amount, sign):
+    """Book money a round-end hook moved after the round's books were written: the recap line `key` (kept positive), the
+    recap's net (sign says which way) and the funds figure already in the round's history."""
+    if state.last_round_recap:
+        state.last_round_recap[key] = state.last_round_recap.get(key, 0.0) + amount
+        state.last_round_recap["net"] += sign * amount
+    if state.funds_history:
+        state.funds_history[-1] = state.funds
+    if state.round_snapshots:
+        state.round_snapshots[-1]["funds"] = state.funds

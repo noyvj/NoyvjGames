@@ -8,15 +8,22 @@ from pyodide.ffi import create_proxy
 import grid_runstate as runstate
 from grid_autopilot import AUTOPILOT_CHOICES, AUTOPILOT_RESERVES, AUTOPILOT_RUN_ROUNDS
 from grid_callouts import _confirm_dialog_ask
-from grid_custom import custom_code, parse_custom_code
+from grid_custom import custom_share_code, read_share_code
 from grid_custom_ui import SLIDER_IDS, delete_saved, draft, load_library, save_draft_as, set_draft_value
 from grid_campaign import CAMPAIGN_ORDER
 from grid_campaign_ui import share_text
 from grid_careerpanel import _copy_to_clipboard
 from grid_rules import CHALLENGE_ORDER
 from grid_replay_ui import copy_code, make_code, show_replay
+from grid_compare import on_compare_click, render_compare
+from grid_newplants_ui import apply_newplants_action, render_newplants
+from grid_neighbours_ui import apply_neighbours_action, render_neighbours
+from grid_dispatch_ui import apply_dispatch_action, render_dispatch
+from grid_features_ui import apply_storm_prep_action
+from grid_after_action import after_action
+from grid_announce import _check_new_achievements_for_toast
 from grid_runs import _start_new_run
-from grid_renderer import render
+from grid_renderer import render, wire_lazy_panels
 from grid_handlers_play import on_auto_advance
 
 
@@ -37,6 +44,13 @@ def on_fund_retraining(event=None):
 def on_toggle_town_phased(event=None):
     runstate.state.toggle_town_phased()
     render()
+
+
+def on_storm_prep_click(event=None):
+    """FY-28: buy a storm preparation, or skip the step."""
+    if apply_storm_prep_action(event):
+        after_action()
+        render()
 
 
 def on_toggle_storm_season(event=None):
@@ -172,12 +186,12 @@ def on_custom_delete(event=None):
 
 
 def on_custom_copy(event=None):
-    runstate.custom_message = "Code copied." if _copy_to_clipboard(custom_code(draft())) else "Your browser would not copy it: select the code and copy it by hand."
+    runstate.custom_message = "Code copied." if _copy_to_clipboard(custom_share_code(draft())) else "Your browser would not copy it: select the code and copy it by hand."
     render()
 
 
 def on_custom_load_code(event=None):
-    spec, reason = parse_custom_code(document.getElementById("custom-code").value)
+    spec, reason = read_share_code(document.getElementById("custom-code").value)
     if spec is None:
         runstate.custom_message = reason
     else:
@@ -208,11 +222,34 @@ def on_replay_scrub(event=None):
     render()
 
 
+def on_newplants_click(event=None):
+    """GC-5: build or retire a new-technology plant."""
+    if apply_newplants_action(event):
+        after_action()
+        render()
+        _check_new_achievements_for_toast()
+
+
+def on_neighbours_click(event=None):
+    """FY-27: turn neighbour trading on or off, or accept this round's offer."""
+    if apply_neighbours_action(event):
+        after_action()
+        render()
+
+
+def on_dispatch_click(event=None):
+    """GC-3: the daily dispatch puzzle's buttons."""
+    if apply_dispatch_action(event):
+        after_action()
+        render()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
     document.getElementById("storm-toggle-button").addEventListener("click", create_proxy(on_toggle_storm_season))
     document.getElementById("storm-insulate-button").addEventListener("click", create_proxy(on_insulate_for_storm))
+    document.getElementById("storm-prep").addEventListener("click", create_proxy(on_storm_prep_click))
     for plant_type in ("solar", "wind", "hydro"):
         document.getElementById(f"rnd-{plant_type}-button").addEventListener("click", create_proxy(_make_rnd_handler(plant_type)))
     document.getElementById("market-toggle-button").addEventListener("click", create_proxy(on_toggle_market))
@@ -237,5 +274,14 @@ def wire_extras_listeners():
     document.getElementById("replay-copy-button").addEventListener("click", create_proxy(on_replay_copy))
     document.getElementById("replay-watch-button").addEventListener("click", create_proxy(on_replay_watch))
     document.getElementById("replay-slider").addEventListener("input", create_proxy(on_replay_scrub))
+    wire_lazy_panels()
+    document.getElementById("compare-body").addEventListener("click", create_proxy(on_compare_click))
+    document.getElementById("compare-panel").addEventListener("toggle", create_proxy(lambda event=None: render_compare()))
+    document.getElementById("newplants-body").addEventListener("click", create_proxy(on_newplants_click))
+    document.getElementById("newplants-panel").addEventListener("toggle", create_proxy(lambda event=None: render_newplants()))
+    document.getElementById("neighbours-body").addEventListener("click", create_proxy(on_neighbours_click))
+    document.getElementById("neighbours-panel").addEventListener("toggle", create_proxy(lambda event=None: render_neighbours()))
+    document.getElementById("dispatch-body").addEventListener("click", create_proxy(on_dispatch_click))
+    document.getElementById("dispatch-panel").addEventListener("toggle", create_proxy(lambda event=None: render_dispatch()))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

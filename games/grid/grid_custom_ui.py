@@ -14,7 +14,8 @@ from js import document
 import grid_runstate as runstate
 from grid_career_data import _career_storage
 from grid_custom import (
-    CUSTOM_DEFAULT, CUSTOM_FIELDS, CUSTOM_LIBRARY_MAX, CUSTOM_LIMITS, CUSTOM_NAME_MAX, clean_custom_spec, custom_code,
+    CUSTOM_DEFAULT, CUSTOM_FIELDS, CUSTOM_LIBRARY_MAX, CUSTOM_LIMITS, CUSTOM_NAME_MAX, clean_custom_spec,
+    custom_share_code,
 )
 
 CUSTOM_STORAGE_KEY = "grid_custom_scenarios_v1"
@@ -110,7 +111,7 @@ def render_custom():
         slider.value = str(values[key])
         document.getElementById(f"{element_id}-out").innerText = f"{SLIDER_LABELS[key]}: {values[key]}"
     document.getElementById("custom-weather").checked = bool(values["weather"])
-    document.getElementById("custom-code").value = custom_code(values)
+    document.getElementById("custom-code").value = custom_share_code(values)
     locked = not state.unstarted() or bool(state.campaign_level)
     apply_button = document.getElementById("custom-apply-button")
     apply_button.disabled = locked

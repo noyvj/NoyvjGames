@@ -12,6 +12,7 @@ from grid_rules import (
     SNAPSHOT_MAX, WEATHER_LOG_MAX_ENTRIES, WEATHER_VARIANCE_FRACTION, SCENARIOS, ELECTRIFICATION_EVENTS,
     ELECTRIFICATION_NOTICE_ROUNDS, incident_ids, BOSS_REWARD_FUNDS, boss_for_round,
 )
+from grid_newplants import OFFSHORE_WEATHER_SWING
 
 
 class GridStateRound:
@@ -144,6 +145,12 @@ class GridStateRound:
                 renewable_actual += capacity * max(0.0, factor)
             else:
                 dispatchable_total += capacity
+        offshore = self.new_nameplate("offshore_wind")  # GC-5: its own stream, so the other draws are unchanged
+        if offshore:
+            swing = (self.stream("offshore").random() * 2 - 1) * OFFSHORE_WEATHER_SWING
+            renewable_nameplate += offshore
+            renewable_actual += offshore * max(0.0, 1 + swing)
+        dispatchable_total += self.new_capacity() - offshore
 
         # TODO-C17: stash this round's nameplate/actual renewable output so
         # advance_round() can narrate it into weather_log without spending
@@ -165,7 +172,7 @@ class GridStateRound:
         event_message()'s fallback for that case)."""
         candidates = [t for t in FOSSIL_TYPES if self.plant_counts[t] > 0]
         if not candidates:
-            return None
+            return "gas" if self.new_fossil_capacity() else None  # GC-5: gas with capture still burns gas
         return max(candidates, key=lambda t: self.plant_counts[t] * PLANT_CAPACITY[t] * EMISSIONS_FACTOR[t])
 
     def advance_round(self, rng=None, age_rng=None, weather_rng=None):

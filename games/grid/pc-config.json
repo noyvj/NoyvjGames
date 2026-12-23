@@ -225,6 +225,42 @@
       ],
       "group": "Game",
       "label": "🎞️ Replay code"
+    },
+    {
+      "id": "pc-runs-panel",
+      "title": "Compare two runs",
+      "members": [
+        "#compare-panel"
+      ],
+      "group": "Game",
+      "label": "⚖️ Compare two runs"
+    },
+    {
+      "id": "pc-newplants-panel",
+      "title": "New technology",
+      "members": [
+        "#newplants-panel"
+      ],
+      "group": "Game",
+      "label": "🧪 New technology"
+    },
+    {
+      "id": "pc-neighbours-panel",
+      "title": "Neighbour trading",
+      "members": [
+        "#neighbours-panel"
+      ],
+      "group": "Game",
+      "label": "🤝 Neighbour trading"
+    },
+    {
+      "id": "pc-dispatch-panel",
+      "title": "Daily dispatch puzzle",
+      "members": [
+        "#dispatch-panel"
+      ],
+      "group": "Game",
+      "label": "🕒 Daily dispatch"
     }
   ],
   "readouts": [

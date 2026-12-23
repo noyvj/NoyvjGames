@@ -178,6 +178,11 @@ def round_recap_text():
         lines.append("Disruption: no revenue lost")
     if r["aging_plant"] in PLANT_LABEL:
         lines.append(f"Aging breakdown: {PLANT_LABEL[r['aging_plant']]} unit lost, repair -{r['repair_cost']:.0f}")
+    if r.get("neighbour_earned"):
+        paid = r.get("neighbour_paid", 0)
+        lines.append(f"Neighbour trading: +{r['neighbour_earned']:.0f}" + (f", -{paid:.0f} paid" if paid else ""))
+    if r.get("upkeep"):
+        lines.append(f"New technology running costs: -{r['upkeep']:.0f}")
     growth_note = f"Demand grew by {r['demand_growth']:g}"
     if runstate.state.demand_response_level > 0:
         growth_note += f" (demand response level {runstate.state.demand_response_level})"
