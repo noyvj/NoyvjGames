@@ -57,11 +57,11 @@ def test_walking_packing_reading_and_naming_through_the_handle():
     assert v["tally"]["readings"] == 1 and v["notebook"]["rows"][0]["cells"][1]["state"] == cw.POSITIVE
     assert v["bag"]["locked"] and not call(action="pack", e=0)["ok"]
     v = call(action="van")
-    assert v["case"]["cost"] == 1 and v["tally"]["trips"] == 1 and v["notebook"]["rows"][0]["cells"][1]["state"] == cw.POSITIVE
+    assert v["case"]["cost"] == 0 and v["tally"]["trips"] == 1 and v["notebook"]["rows"][0]["cells"][1]["state"] == cw.POSITIVE  # FY-59: free
     assert not call(action="accuse", kinds=[lx.KIND_INDEX["hushling"]])["ok"], "not on the sheet"
     assert game.game.tally["accusations"] == 0, "a refused name is not an accusation"
     v = call(action="accuse", kinds=[lx.KIND_INDEX["pacer"]])
-    assert v["tally"]["wrong"] == 1 and v["case"]["cost"] == 2 and v["case"]["grade_now_name"] == "Steady"
+    assert v["tally"]["wrong"] == 1 and v["case"]["cost"] == 1 and v["case"]["grade_now_name"] == "Steady"
     v = call(action="accuse", kinds=[lx.KIND_INDEX["hearthkeeper"]])
     assert v["result"]["grade_name"] == "Steady" and v["result"]["ending"] and v["totals"]["done"] == 1 and v["case"]["done"]
 

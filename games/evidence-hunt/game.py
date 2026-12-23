@@ -261,14 +261,15 @@ class Game:
             if st[cw.SOLVED]:
                 ok, why = False, "The case is solved."
             elif st[cw.READ]:
-                ok, why = False, "The bag is locked once a reading is taken. Go back to the van for a different bag (a second trip costs 1)."
+                ok, why = False, "The bag is locked once a reading is taken. Go back to the van for a different bag (%s)." % cw.van_price(st[cw.TRIPS])
             elif not packed and full:
                 ok, why = False, "The bag holds %d pieces. Take one out first." % case.kit_size
             else:
                 ok, why = True, ""
             gear.append({"e": e, "name": lx.GEAR_NAME[e], "letter": lx.GEAR_LETTER[e], "ev": lx.EV_NAME[e], "how": lx.GEAR_HOW[e], "packed": packed, "ok": ok, "why": why})
         return {"size": case.kit_size, "count": cw.popcount(st[cw.KIT]), "locked": bool(st[cw.READ]), "gear": gear,
-                "van_cost": bool(st[cw.READ]), "at_van": st[cw.ROOM] < 0}
+                "van_cost": bool(st[cw.READ]) and st[cw.TRIPS] > cw.FREE_TRIPS_BACK,
+                "van_free": bool(st[cw.READ]) and st[cw.TRIPS] <= cw.FREE_TRIPS_BACK, "at_van": st[cw.ROOM] < 0}
 
     def _room(self):
         case, st = self.case, self.st
@@ -484,7 +485,7 @@ class Game:
         self.runs.pop(self.cur, None)
         nxt = progress.next_case(self.best, self.cur)
         shown = progress.effective(self.best, self.tiers, self.cur, difficulty) if authored else grade
-        line = {3: "A clean case: no wrong name and no second trip.", 2: "Steady. The spirit is named, with a small cost on the case.",
+        line = {3: "A clean case: no wrong name, and no more than the free trip back to the van.", 2: "Steady. The spirit is named, with a small cost on the case.",
                 1: "Rough, but the spirit is named. Restore the case to try for a cleaner one."}[grade]
         self.result = {"cost": cost, "grade": grade, "grade_name": GRADE_LABEL[grade], "new_best": new_best,
                        "best_name": GRADE_LABEL[max(shown, before) if difficulty == "normal" else shown] if not case.practice else GRADE_LABEL[grade],

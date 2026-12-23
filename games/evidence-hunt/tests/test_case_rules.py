@@ -66,14 +66,22 @@ def test_the_keepsake_room_makes_every_reading_doubtful_and_looking_adds_testimo
     assert refused(st, ("look",))
 
 
-def test_the_bag_locks_after_a_reading_and_the_van_costs_a_trip():
+def test_the_bag_locks_after_a_reading_and_the_first_van_trip_is_free():
     st, _ = run(("pack", 3), ("go", ROOM["conservatory"]), ("use", 3))
     assert "locked" in refused(st, ("pack", 4))
     st2, info = CASE.apply(st, ("van",))
-    assert st2[cw.TRIPS] == 2 and CASE.total_cost(st2) == 1 and st2[cw.KIT] == 0 and st2[cw.ROOM] == -1
+    assert st2[cw.TRIPS] == 2 and CASE.total_cost(st2) == 0 and st2[cw.KIT] == 0 and st2[cw.ROOM] == -1
+    assert "free" in info["msg"]
     assert st2[cw.NOTES] == st[cw.NOTES], "the notebook keeps every reading"
     free, _ = CASE.apply(run(("pack", 3))[0], ("van",))
     assert free[cw.TRIPS] == 1, "emptying the bag before any reading is free"
+
+
+def test_only_the_first_trip_back_is_free():
+    st, _ = run(("pack", 3), ("go", ROOM["conservatory"]), ("use", 3), ("van",), ("pack", 4), ("go", ROOM["conservatory"]), ("use", 4))
+    assert CASE.total_cost(st) == 0 and "another trip back costs 1" in refused(st, ("pack", 3))
+    st3, info = CASE.apply(st, ("van",))
+    assert st3[cw.TRIPS] == 3 and CASE.total_cost(st3) == 1 and "cost 1" in info["msg"]
 
 
 def test_candidates_follow_the_notebook():

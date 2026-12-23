@@ -218,7 +218,9 @@
       setText(b.querySelector(".gev"), g.ev + " · " + (g.packed ? "In the bag" : "Not packed"));
       b.setAttribute("aria-label", g.name + ", reads " + g.ev.toLowerCase() + ". " + (g.packed ? "In the bag" : "Not packed") + (g.ok ? "" : ". Not available: " + g.why));
     });
-    setText($("van-note"), bag.van_cost ? "Readings are taken, so a different bag is a second trip (cost 1). Your notebook keeps every reading." : (bag.at_van ? "You are at the van." : "Nothing is read yet, so this costs nothing."));
+    setText($("van-note"), bag.van_cost ? "Readings are taken and the free trip is used, so a different bag is another trip (cost 1). Your notebook keeps every reading." :
+      bag.van_free ? "Readings are taken. Your first trip back for a different bag is free, and your notebook keeps every reading." :
+        (bag.at_van ? "You are at the van." : "Nothing is read yet, so this costs nothing."));
   }
   function renderRoom() {
     var room = view.room;
@@ -695,7 +697,7 @@
   var TUTORIAL_STEPS = [
     { title: "Welcome to the notebook", text: "You are the quiet investigator a client calls when a house feels wrong. Each case is a house drawn as a floor plan, and you work out which kind of spirit is in it. Nothing is timed, nobody is harmed, and a wrong name only costs a point. The spirits and rules are invented. Skip any time and reopen this from the Tutorial button." },
     { selector: "#house-plan", title: "The house", text: "Tap a room to walk in. Walking is free. The moment you step in, the room tells you whether it is restless (a spirit is there) or still. Walk every room first." },
-    { selector: "#gear-row", title: "Your bag", text: "Pack a few pieces of equipment before your first reading. The bag holds only a few, so pick the ones that tell the suspects apart. Once you take a reading the bag is locked, and a different bag is a second trip that costs 1." },
+    { selector: "#gear-row", title: "Your bag", text: "Pack a few pieces of equipment before your first reading. The bag holds only a few, so pick the ones that tell the suspects apart. Once you take a reading the bag is locked. Your first trip back for a different bag is free; after that each trip costs 1." },
     { selector: "#room-box", title: "A reading", text: "In a restless room, use a piece of equipment from your bag. A reading is yes, no, or doubtful. Doubtful means the house fooled it (a draught, old wiring, a keepsake), so it tells you nothing about the spirit." },
     { selector: "#notebook-panel", title: "The notebook", text: "Every reading is written here, room by room. A restless room is marked with a thick border and the word Restless." },
     { selector: "#sheet-panel", title: "The book of visitors", text: "These are the kinds that might be in this house, each with three pieces of evidence and two habits. Kinds your notebook rules out are struck through. The client's account and any keepsake line are true." },
