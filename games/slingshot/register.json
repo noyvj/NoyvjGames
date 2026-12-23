@@ -6,12 +6,13 @@
   "tag_labels": ["Space", "Deep Systems"],
   "glow": "#f1d58a",
   "bg": ["#121a30", "#070b16"],
-  "status": "Milestone 4 of 7 built (not finished: the standard kit, achievements and the Desktop boot are still to come): plan a probe's burns on a chart, watch the flight play out exactly as planned and use gravity assists to reach the Moon, Mars, Jupiter's four big moons, Saturn and Titan, Uranus and Triton on a fuel budget (36 missions in five chapters, every mission proved solvable by a stored reference plan and open from the start, a suggestion ladder, real NASA/JPL numbers, a Moon Atlas). Nothing is timed or lost. Hub-linked, no BCM tag",
+  "status": "All 7 folder milestones complete: plan a probe's burns on a chart, watch the flight play out exactly as planned and use gravity assists to reach the Moon, Mars, Jupiter's four big moons, Saturn and Titan, Uranus and Triton on a fuel budget (36 missions in five chapters, every mission proved solvable by a stored reference plan and open from the start, a suggestion ladder, three goals, 14 achievements, Easy/Normal/Hard, real NASA/JPL numbers, a Moon Atlas, Desktop boot). Nothing is timed or lost. Hub-linked, no BCM tag",
   "smoke_actions": [
     {"action": "reset"}, {"action": "open"}, {"action": "next"}, {"action": "pick", "mission": "c1m1"}, {"action": "pick", "mission": "c1m2"},
     {"action": "burn_add", "t": 10, "head": 0, "dv": 3.2, "at": "time"}, {"action": "burn_add", "t": 40, "head": 90, "dv": 0.5, "at": "peri"},
     {"action": "burn_set", "i": 0, "dv": 2.9}, {"action": "burn_del", "i": 0}, {"action": "pass_set", "body": "moon", "dv": -0.3},
-    {"action": "plan_clear"}, {"action": "undo"}, {"action": "redo"}, {"action": "fly"}, {"action": "scrub", "n": 5}
+    {"action": "plan_clear"}, {"action": "undo"}, {"action": "redo"}, {"action": "fly"}, {"action": "scrub", "n": 5},
+    {"action": "hint"}, {"action": "hint"}, {"action": "hint", "confirm": true}, {"action": "hint_use"}, {"action": "difficulty", "level": "easy"}, {"action": "difficulty", "level": "normal"}
   ],
   "smoke_steps": 200
 }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="slingshot" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Slingshot - NoyvjGames</title>
 <meta name="description" content="Plan a probe's burns on a quiet chart, watch the flight play out exactly as planned, and use gravity assists to reach the Moon, Mars, Jupiter, Saturn and their moons on a fuel budget. Real planet and moon data. Nothing is timed. Working title.">
 <link rel="icon" type="image/svg+xml" href="icons/favicon-slingshot.svg">
@@ -242,6 +243,11 @@
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/difficulty.js"></script>
 <script src="../../shared/goals-panel.js"></script>
+<script>
+  // pc.js (the Desktop boot only) defines window.SLINGSHOT_PC_TUTORIAL_STEPS, because the Classic walkthrough points at buttons the Desktop layout
+  // turns into icons and windows. app.js (boot) asks this function which steps to run.
+  window.slingshotTutorialSteps = function (classicSteps) { return window.SLINGSHOT_PC_TUTORIAL_STEPS || classicSteps; };
+</script>
 <script src="app-1-core.js"></script>
 <script src="app-2-chart.js"></script>
 <script src="app-3-panels.js"></script>
