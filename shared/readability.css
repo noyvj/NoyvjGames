@@ -1,0 +1,123 @@
+/*
+ * D-16: high contrast and easy-read text, switched on from the Settings page (shared/site-settings.js sets the two
+ * attributes on <html> and only then loads this file, so with both off it costs nothing).
+ *
+ * Easy-read: no font is downloaded. It uses OpenDyslexic or Atkinson Hyperlegible when the player already has one
+ * installed, and otherwise the widely available Verdana / Tahoma family, with looser letter, word and line spacing
+ * on running text.
+ *
+ * High contrast: black and white page text, a solid edge on panels and controls, underlined links, full-strength
+ * secondary text, no decorative backgrounds. It does not repaint a game's own state colours, except Tide's coastline
+ * tiles and meter bars, the first high-contrast palette (patterns as well as colours, so nothing is colour-only).
+ */
+
+/* ---- easy-read text ------------------------------------------------------------------------- */
+html[data-easy-read="true"] body,
+html[data-easy-read="true"] body *:not(code):not(pre):not(kbd):not(samp):not(svg):not(svg *) {
+  font-family: "OpenDyslexic", "Atkinson Hyperlegible", Verdana, Tahoma, "DejaVu Sans", Arial, sans-serif !important;
+  font-style: normal;
+}
+html[data-easy-read="true"] h1 { letter-spacing: 0.02em !important; overflow-wrap: normal; }
+html[data-easy-read="true"] :is(p, li, dd, dt, figcaption, blockquote, label, summary, legend, h2, h3, h4) {
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  overflow-wrap: break-word;
+}
+html[data-easy-read="true"] :is(p, li, dd, figcaption, blockquote) {
+  line-height: 1.65 !important;
+  text-align: left;
+}
+
+/* The wider font must not push a phone page sideways: lines that were held on one line may wrap, and controls never
+   grow past their box. */
+html[data-easy-read="true"] :is(select, input, button) { max-width: 100%; }
+html[data-easy-read="true"] label:has(> select) { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+html[data-easy-read="true"] label > select { min-width: 0; }
+@media (max-width: 480px) {
+  html[data-easy-read="true"] :is(button, [class*="chip"], [class*="skill-map"]) {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+}
+
+/* ---- high contrast -------------------------------------------------------------------------- */
+html[data-contrast="high"] {
+  --hc-bg: #000000;
+  --hc-fg: #ffffff;
+  --hc-link: #ffe45c;
+  --hc-focus: #ffe45c;
+}
+html[data-contrast="high"][data-theme="light"] {
+  --hc-bg: #ffffff;
+  --hc-fg: #000000;
+  --hc-link: #0a2a8a;
+  --hc-focus: #0a2a8a;
+}
+html[data-contrast="high"],
+html[data-contrast="high"] body {
+  background: var(--hc-bg) !important;
+  color: var(--hc-fg) !important;
+}
+html[data-contrast="high"] :is([class*="space-bg"], [class*="ambient-bg"]) { display: none !important; }
+html[data-contrast="high"] :is(.section, .panel, .hub-card, .title-card, [role="dialog"], .pc-window-frame) {
+  background: var(--hc-bg) !important;
+  color: var(--hc-fg) !important;
+  border: 2px solid var(--hc-fg) !important;
+}
+html[data-contrast="high"] :is(p, li, dd, dt, td, th, h1, h2, h3, h4, label, legend, summary, figcaption, small,
+  [class*="muted"], [class*="hint"], [class*="subtle"], [class*="blurb"], [class*="label"], [class*="desc"], [class*="note"]) {
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html[data-contrast="high"] :is(button, select, textarea, summary, [role="button"],
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"])) {
+  border: 2px solid var(--hc-fg) !important;
+}
+html[data-contrast="high"] :is(button, [role="button"]):disabled { border-style: dashed !important; }
+html[data-contrast="high"] a:not([class*="button"]):not([role="button"]) {
+  color: var(--hc-link) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+}
+html[data-contrast="high"] :focus-visible {
+  outline: 3px solid var(--hc-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---- high contrast: Tide's coastline tiles and meter bars ------------------------------------ */
+html[data-contrast="high"] .coastline-tile {
+  border: 1px solid var(--hc-fg);
+  box-sizing: border-box;
+}
+html[data-contrast="high"] .coastline-land:not(.coastline-retreated) { background: #3fbf3f; }
+html[data-contrast="high"] .coastline-flooded:not(.coastline-retreated) {
+  background: repeating-linear-gradient(135deg, #ffffff 0, #ffffff 2px, #00247a 2px, #00247a 9px);
+}
+html[data-contrast="high"] .coastline-retreated {
+  background: repeating-linear-gradient(45deg, #ffd500 0, #ffd500 3px, #000000 3px, #000000 8px);
+}
+html[data-contrast="high"] .coastline-seawall { box-shadow: inset 0 4px 0 0 #ffd500, inset 0 5px 0 0 #000000; }
+html[data-contrast="high"] .coastline-tile.coastline-tidal { outline: 2px dashed #ffffff; outline-offset: -3px; }
+html[data-contrast="high"] .coastline-heritage { background: #000000 !important; color: #ffffff; }
+html[data-contrast="high"] .coastline-heritage--protected { box-shadow: inset 0 0 0 3px #ffd500; }
+html[data-contrast="high"] .coastline-heritage--lost { opacity: 1; border-style: dashed; border-width: 3px; }
+
+html[data-contrast="high"] .meter {
+  background: var(--hc-bg);
+  border: 2px solid var(--hc-fg);
+}
+html[data-contrast="high"] :is(.meter-fill--acidity, .meter-fill--fish, .meter-fill--sea-level, .meter-fill--goal) {
+  box-shadow: none;
+}
+html[data-contrast="high"] :is(.meter-fill--acidity, .meter-fill--fish, .meter-fill--sea-level, .meter-fill--goal)::after {
+  display: none;
+}
+html[data-contrast="high"] .meter-fill--acidity { background: #ff7bff; }
+html[data-contrast="high"] .meter-fill--fish { background: #35e07a; }
+html[data-contrast="high"] .meter-fill--sea-level { background: #4cc8ff; }
+html[data-contrast="high"] .meter-fill--goal { background: #ffd500; }
+html[data-contrast="high"][data-theme="light"] .meter-fill--acidity { background: #7a007a; }
+html[data-contrast="high"][data-theme="light"] .meter-fill--fish { background: #00612a; }
+html[data-contrast="high"][data-theme="light"] .meter-fill--sea-level { background: #004a8f; }
+html[data-contrast="high"][data-theme="light"] .meter-fill--goal { background: #6b4e00; }
