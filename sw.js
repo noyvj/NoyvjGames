@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 85;
+const SW_VERSION = 86;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1143,6 +1143,33 @@ const PRECACHE_URLS = [
   "games/constellations/pc.html",
   "games/constellations/pc.css",
   "games/constellations/pc.js",
+  "games/mirror-lab/index.html",
+  "games/mirror-lab/style.css",
+  "games/mirror-lab/game.py",
+  "games/mirror-lab/app.js",
+  "games/mirror-lab/settings.js",
+  "games/mirror-lab/changelog.json",
+  "games/mirror-lab/achievements.json",
+  "games/mirror-lab/achievements.py",
+  "games/mirror-lab/bench.py",
+  "games/mirror-lab/benches.py",
+  "games/mirror-lab/benches_ch1.py",
+  "games/mirror-lab/benches_ch2.py",
+  "games/mirror-lab/benches_ch3.py",
+  "games/mirror-lab/benches_ch4.py",
+  "games/mirror-lab/benches_ch5.py",
+  "games/mirror-lab/goals.py",
+  "games/mirror-lab/hints.py",
+  "games/mirror-lab/info.py",
+  "games/mirror-lab/logbook.py",
+  "games/mirror-lab/optics.py",
+  "games/mirror-lab/progress.py",
+  "games/mirror-lab/render.py",
+  "games/mirror-lab/trace_text.py",
+  "games/mirror-lab/sources.json",
+  "games/mirror-lab/pc.html",
+  "games/mirror-lab/pc.css",
+  "games/mirror-lab/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

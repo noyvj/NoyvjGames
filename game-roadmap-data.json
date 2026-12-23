@@ -65,12 +65,12 @@
       ]
     },
     "constellations": {
-      "commit_count": 11,
-      "last_updated": "2026-10-22",
+      "commit_count": 12,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Constellations: registered on the hub (QI-8-R)",
         "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "constellations: 9 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "22 test files from the 2026-10-12 local-AI review branch"
       ]
     },
     "continuum": {
@@ -518,5 +518,5 @@
     }
   },
   "generated_at": "2026-12-23",
-  "total_commits": 2509
+  "total_commits": 2510
 }

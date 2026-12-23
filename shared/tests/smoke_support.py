@@ -669,6 +669,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, constellations_request
+        elif slug == "mirror-lab":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, mirror_lab_request
         else:
             raise KeyError(slug)
 
@@ -688,9 +693,14 @@ def constellations_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'chart': 'auriga'}, {'action': 'pick', 'chart': 'columba'}, {'action': 'toggle', 'a': 0, 'b': 1}, {'action': 'toggle', 'a': 0, 'b': 2}, {'action': 'toggle', 'a': 0, 'b': 3}, {'action': 'toggle', 'a': 0, 'b': 4}, {'action': 'toggle', 'a': 1, 'b': 3}, {'action': 'undo'}, {'action': 'redo'}, {'action': 'clear'}, {'action': 'finish'}, {'action': 'hint'}, {'action': 'hint', 'confirm': True}, {'action': 'hint_draw'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
 
 
+def mirror_lab_request(rng, last):
+    """Mirror Lab: one of the requests listed in games/mirror-lab/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'bench': 'c1-1'}, {'action': 'pick', 'bench': 'c1-2'}, {'action': 'place', 'r': 3, 'c': 4, 'piece': 'mirror'}, {'action': 'place', 'r': 3, 'c': 2, 'piece': 'mirror'}, {'action': 'flip', 'r': 3, 'c': 4}, {'action': 'pickup', 'r': 3, 'c': 4}, {'action': 'move', 'r': 3, 'c': 4, 'to_r': 3, 'to_c': 2}, {'action': 'clear_bench'}, {'action': 'hint'}, {'action': 'place_answer'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

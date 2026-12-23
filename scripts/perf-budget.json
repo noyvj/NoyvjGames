@@ -103,6 +103,12 @@
    "pyodide_ms": 1209,
    "total_kb": 5797.5
   },
+  "mirror-lab": {
+   "first_interactive_ms": 3684,
+   "own_kb": 495.3,
+   "pyodide_ms": 3676,
+   "total_kb": 5935.7
+  },
   "pocket-bazaar": {
    "first_interactive_ms": 3573,
    "own_kb": 348.5,

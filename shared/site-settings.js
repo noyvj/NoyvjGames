@@ -29,6 +29,7 @@
     "reaction-bench": { scale: "reaction-bench-text-scale", motion: "reaction-bench-reduced-motion" },
     "rule-finder": { scale: "rule-finder-text-scale", motion: "rule-finder-reduced-motion" },
     "constellations": { scale: "constellations-text-scale", motion: "constellations-reduced-motion" },
+    "mirror-lab": { scale: "mirror-lab-text-scale", motion: "mirror-lab-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },
