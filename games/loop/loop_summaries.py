@@ -48,6 +48,8 @@ def shock_banner_text():
 
 def shock_status_text():
     """GH-3: the always-visible explanation under the Market shocks switch."""
+    if runstate.chain.shock_plan is not None:  # GH-7: the daily chain brings its own calendar
+        return "On, on the day's own calendar (listed above the Retry button). Every shock is shown one cycle early."
     if not runstate.chain.market_shocks:
         return (
             "Off. Turn it on for a fixed, announced schedule of price spikes, port strikes and demand surges. "

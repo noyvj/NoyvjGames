@@ -118,6 +118,16 @@ PUZZLES = (
 )
 
 
+# GH-7 Daily Seed chain: everybody gets the same scenario for one UTC date, worked out from shared/seed.py's daily seed.
+# It runs DAILY_CYCLES cycles; the result is the ordinary score. One price spike, one demand surge and one port strike
+# (SHOCK_STRIKE_CYCLES long, starting between DAILY_STRIKE_FIRST and DAILY_STRIKE_LAST) are spread over the run.
+DAILY_CYCLES = 12
+DAILY_DAMAGE_PCTS = (0, 10, 20, 30)  # environmental damage already done when the day's chain starts
+DAILY_STRIKE_FIRST = 3
+DAILY_STRIKE_LAST = 8
+DAILY_KEEP = 30  # how many dates of personal bests this browser keeps
+
+
 # GH-9 Autopilot: seconds per cycle and the funds price of each tier, the most cycles one catch-up runs, and the cycle
 # number it stops at (the cycle log is saved, so it must not grow without end).
 AUTOPILOT_TIERS = {1: {"seconds": 60, "cost": 0}, 2: {"seconds": 30, "cost": 500}, 3: {"seconds": 15, "cost": 1500}}

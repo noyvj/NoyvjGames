@@ -28,6 +28,7 @@ from loop_autopilot import (
 )
 from loop_franchise import franchise_message
 from loop_lab import lab_buy, lab_fund_bonus, lab_has
+from loop_daily import enter_daily, note_daily_result
 from loop_puzzles import enter_puzzle, leave_puzzle, note_puzzle_result
 from loop_runoptions import tuner_slider_values, show_tuner_values, tuner_status_text
 from loop_savegame import load_report
@@ -96,8 +97,9 @@ def on_advance_cycle(event=None):
         plan_shift()  # H-3: the next cycle's plan is now this cycle's
 
     _run_action(_advance)
-    if note_puzzle_result():
-        render()  # the level select picks up the new stars
+    stars = note_puzzle_result()
+    if note_daily_result() or stars:
+        render()  # the level select picks up the new stars; a finished day shows its best
     note_box.value = ""
     _report_pool_donation()
     # H-4: announce the finished cycle in the polite live region.
@@ -341,9 +343,21 @@ def on_puzzle_start(level_id):
         _seed_achievement_toast_baseline()
 
 
+def on_daily_start(date_text):
+    """GH-7: "Today's run" pressed (loop-daily.js passes the UTC date)."""
+    if enter_daily(str(date_text)):
+        render()
+        _seed_achievement_toast_baseline()
+
+
 def on_puzzle_retry(event=None):
-    if runstate.chain.puzzle:
-        on_puzzle_start(runstate.chain.puzzle["id"])
+    level = runstate.chain.puzzle
+    if not level:
+        return
+    if level.get("daily"):
+        on_daily_start(level["daily"])
+    else:
+        on_puzzle_start(level["id"])
 
 
 def on_puzzle_leave(event=None):

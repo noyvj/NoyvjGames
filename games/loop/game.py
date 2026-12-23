@@ -37,7 +37,7 @@ from loop_puzzles import build_puzzle_bar
 from loop_autopilot import build_autopilot
 from loop_ghost_codes import restore_ghost
 from loop_handlers import (
-    _make_lab_variant_handler, on_lab_bay, on_lab_funds, on_puzzle_leave, on_puzzle_retry, _make_widen_handler,
+    on_daily_start, _make_lab_variant_handler, on_lab_bay, on_lab_funds, on_puzzle_leave, on_puzzle_retry, _make_widen_handler,
     autopilot_tick, on_autopilot_toggle, on_autopilot_upgrade,
     _make_buy_multiple_handler, _make_circularity_handler, _make_size_handler, _make_focus_handler,
     _make_goods_category_handler, _make_mode_handler, _make_tier_handler, on_franchise, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
@@ -89,6 +89,7 @@ _PART_NAMES = (
     "loop_cards",
     "loop_franchise",
     "loop_franchise",
+    "loop_daily",
     "loop_puzzles",
     "loop_autopilot",
     "loop_runoptions",

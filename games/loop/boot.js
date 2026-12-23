@@ -25,6 +25,7 @@ const LOOP_PY_MODULES = [
   "loop_narrator.py",
   "loop_cards.py",
   "loop_franchise.py",
+  "loop_daily.py",
   "loop_puzzles.py",
   "loop_autopilot.py",
   "loop_runoptions.py",
@@ -95,6 +96,7 @@ async function main() {
   window.MATERIALS_JSON = await fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
   wireMaterialCards(pyodide);
+  if (window.LoopDaily) window.LoopDaily.mount(pyodide); // GH-7: the "Today's run" button
 
   if (window.GameTutorial) {
     GameTutorial.init(loopTutorialSteps(), { gameId: "loop" });

@@ -113,6 +113,10 @@ class ChainState:
         self.auto_last = 0
         # GH-6: the puzzle this chain is playing (a PUZZLES entry), or None for an ordinary chain. Never saved.
         self.puzzle = None
+        # GH-7: a side scenario's own starting damage (units of extraction that happened before it began; it counts for the
+        # damage meter only, never for the circular shares) and its own shock calendar (cycle -> shock). Never saved.
+        self.legacy_damage = 0.0
+        self.shock_plan = None
         self.widen = {m: 0 for m in CIRCULARITY_INVESTMENTS}  # GH-8: widenings per measure (a bottleneck level only)
 
     def throughput_cap(self, measure):
@@ -145,10 +149,13 @@ class ChainState:
         return self.puzzle is None or kind in self.puzzle["allowed"]
 
     def puzzle_outcome(self):
-        """GH-6: "won" or "failed" once the puzzle is decided, else "" (also "" for an ordinary chain)."""
+        """GH-6: "won" or "failed" once the puzzle is decided, else "" (also "" for an ordinary chain). A GH-7 daily
+        chain has no goal: it is "done" after its last cycle."""
         level = self.puzzle
         if level is None or not self.circular_fraction_log:
             return ""
+        if level["goal"] is None:
+            return "done" if len(self.circular_fraction_log) >= level["limit"] else ""
         budget = level.get("max_extracted")
         if budget is not None and self.total_extracted > budget:
             return "failed"
@@ -354,13 +361,16 @@ class ChainState:
 
     def active_shock(self):
         """GH-3: this cycle's shock, or None (always None with the mode off)."""
-        return shock_for_cycle(self.cycle_number) if self.market_shocks else None
+        return self._shock_at(self.cycle_number) if self.market_shocks else None
+
+    def _shock_at(self, cycle):
+        return shock_for_cycle(cycle) if self.shock_plan is None else self.shock_plan.get(cycle)
 
     def next_shock(self):
         """GH-3: a NEW shock that starts next cycle (the early warning), else None."""
         if not self.market_shocks:
             return None
-        coming = shock_for_cycle(self.cycle_number + 1)
+        coming = self._shock_at(self.cycle_number + 1)
         return coming if coming is not None and coming["step"] == 1 else None
 
     def blocked_partner(self):
@@ -600,7 +610,7 @@ class ChainState:
         if not self.circular_fraction_log:
             return "steady"
         last_extraction = self.target * (1.0 - self.circular_fraction_log[-1])
-        prev_damage = min(1.0, max(0.0, self.total_extracted - last_extraction) / ENVIRONMENTAL_DAMAGE_SCALE)
+        prev_damage = min(1.0, (max(0.0, self.total_extracted - last_extraction) + self.legacy_damage) / ENVIRONMENTAL_DAMAGE_SCALE)
         prev_mult = 1.0 + prev_damage * (self.cost_cap() - 1.0)
         return "rising" if self.extraction_cost_multiplier() > prev_mult + 1e-9 else "steady"
 
@@ -635,7 +645,7 @@ class ChainState:
         """0..1 — cumulative land/emissions damage from lifetime new
         extraction, capped so extraction never becomes literally
         impossible, just steadily more expensive."""
-        return min(1.0, self.total_extracted / ENVIRONMENTAL_DAMAGE_SCALE)
+        return min(1.0, (self.total_extracted + self.legacy_damage) / ENVIRONMENTAL_DAMAGE_SCALE)
 
     def extraction_cost_multiplier(self):
         return 1.0 + self.damage_fraction() * (self.cost_cap() - 1.0)
