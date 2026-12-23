@@ -383,7 +383,6 @@ def test_a_disaster_never_pushes_funds_below_zero(game_env):
 
 def test_disaster_box_telegraphs_two_rounds_ahead(game_env):
     m = game_env.module
-    farm = game_env.farm
     m.render()
     assert 'data-act="toggle:disasters"' in game_env.elements["disaster-box"].innerHTML
     click(m, "toggle:disasters", checked=True)
@@ -521,6 +520,18 @@ def test_a_snapshot_code_carries_the_state_and_the_score_to_beat(game_env):
     ok, payload = m.read_snapshot(code)
     assert ok and payload["round"] == 1 and payload["beat"] == m.best_score()
     assert payload["state"]["herd_size"] == 1 and payload["state"]["challenge_beat"] == [payload["beat"], 1]
+
+
+def test_the_score_to_beat_is_never_negative(game_env):
+    m = game_env.module
+    game_env.farm.funds = 0.0
+    game_env.farm.methane = 500.0
+    assert game_env.farm.score() < 0 and m.best_score() == 0.0
+    game_env.farm.challenge_beat = None
+    state = m.get_state()
+    state["challenge_beat"] = [-5.0, 3]
+    m.load_state(state)
+    assert game_env.farm.challenge_beat == [0.0, 3]
 
 
 def test_the_best_score_counts_the_ledger_too(game_env):

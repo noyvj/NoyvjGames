@@ -20,7 +20,7 @@ def best_score():
     scores = [runstate.farm.score()]
     if not runstate.sandbox_active:
         scores += [e["score"] for e in read_ledger() if not e["custom"]]
-    return round(max(scores), 1)
+    return round(max(0.0, max(scores)), 1)  # a score to beat is never negative (saves hold no negative numbers)
 
 
 def make_snapshot(state):
@@ -46,7 +46,7 @@ def read_snapshot(code):
 def clean_challenge_beat(raw):
     """[score to beat, rounds the sender had played] from a save, or None."""
     if isinstance(raw, (list, tuple)) and len(raw) == 2 and all(_is_finite_number(v) for v in raw) and raw[1] >= 0:
-        return [round(float(raw[0]), 1), int(raw[1])]
+        return [round(max(0.0, float(raw[0])), 1), int(raw[1])]
     return None
 
 
