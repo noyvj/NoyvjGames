@@ -215,6 +215,8 @@ ELEMENT_IDS += ["rnd-panel", "rnd-summary", "rnd-text", "rnd-solar-button", "rnd
 ELEMENT_IDS += ["market-panel", "market-summary", "market-text", "market-toggle-button", "market-contract-button"]
 ELEMENT_IDS += ["autopilot-panel", "autopilot-summary", "autopilot-text", "autopilot-run-button"] + [f"autopilot-rule-{i}-{k}" for i in (1, 2, 3) for k in ("plant", "reserve")]
 ELEMENT_IDS += ["campaign-panel", "campaign-summary", "campaign-text", "campaign-level-button", "campaign-leave-button", "campaign-share-text", "campaign-copy-button"]
+ELEMENT_IDS += ['custom-panel', 'custom-summary', 'custom-note', 'custom-weather', 'custom-apply-button', 'custom-name', 'custom-save-button', 'custom-saved', 'custom-delete-button', 'custom-code', 'custom-copy-button', 'custom-load-button', 'custom-funds', 'custom-demand', 'custom-growth', 'custom-coal', 'custom-gas', 'custom-solar', 'custom-wind', 'custom-funds-out', 'custom-demand-out', 'custom-growth-out', 'custom-coal-out', 'custom-gas-out', 'custom-solar-out', 'custom-wind-out']
+ELEMENT_IDS += ['replay-panel', 'replay-summary', 'replay-note', 'replay-code', 'replay-make-button', 'replay-copy-button', 'replay-watch-button', 'replay-slider', 'replay-readout', 'replay-result']
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

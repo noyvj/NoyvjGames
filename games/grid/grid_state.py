@@ -28,9 +28,11 @@ from grid_rnd import GridStateRnd
 from grid_market import GridStateMarket
 from grid_autopilot import GridStateAutopilot
 from grid_campaign import GridStateCampaign
+from grid_custom import GridStateCustom
+from grid_replay import GridStateReplay
 
 
-class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign):
+class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign, GridStateCustom, GridStateReplay):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -426,6 +428,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         self.plant_name_list(plant_type)
         # GC-21: remember this build so it can be taken back free this round (not in Ironman).
         self.undo_record = None if self.ironman else previous
+        self.replay_note("B", plant_type)
         return True
 
     # ---- GC-21 undo last build ---------------------------------------------------------
@@ -453,6 +456,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         self.plant_age[plant_type] = record["age"]
         self.renewable_unlocked = record["unlocked"]
         self.undo_record = None
+        self.replay_forget_build(plant_type)
         return True
 
     # ---- GC-4 nicknames ----------------------------------------------------------------
@@ -499,6 +503,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         # money exploit. plant_cost() already equals the base cost for
         # non-renewables, so this changes nothing for fossil/nuclear.
         self.funds += self._learning_curve_cost(plant_type) * REFUND_FRACTION
+        self.replay_note("R", plant_type)
         self.features_after_retire(plant_type)
         return True
 
@@ -522,6 +527,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         self.lifetime_maintenance_spend += cost
         self.plant_age[plant_type] = max(0.0, self.plant_age[plant_type] - MAINTENANCE_AGE_REDUCTION)
         self.maintenance_actions_count += 1
+        self.replay_note("M", plant_type)
         return True
 
     def oldest_vulnerable_plant(self):

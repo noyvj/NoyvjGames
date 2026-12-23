@@ -2,6 +2,18 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: Replay codes. A new Replay code panel turns your run into a short checked code (GRIDRP1:...) from its seed, its scenario and the builds, retires and maintenance you did each round. Paste a code, and a read-only viewer replays it on a grid of its own, one round at a time, ending with the grade and clean score. The viewer never touches your game, and says so when a replay differs from what the code claims (policies, demand response, grants and career perks are not in the code)."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Custom scenario builder. A new Custom scenario panel lets you build your own start with sliders: funds, starting demand, how fast demand grows, the coal, gas, solar and wind plants already standing, and weather variability. Start a run from it before your first build, save it by name in this browser (up to eight), and copy a short checked code (GRIDSC1.500.100.10...) that anyone can paste to use the same start. Only the start changes: costs, rules and the grade stay normal."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Campaign. A new Campaign panel offers twelve short puzzle levels with a fixed start and a goal (cover the demand, reach a clean or renewable share), some with plant types that are not allowed on that site. Reach the goal for one star, by par rounds for two, and within par spending for three. Levels are calm planning puzzles with no random disruptions, missing a goal costs nothing, your best stars are kept in your career, and a finished level gives you a line to copy and share. Levels can only be chosen before your first build; Leave the level starts a fresh ordinary run."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: Autopilot manager. A new Automation branch in the Career upgrade tree sells a manager (Autopilot manager, then Smarter manager) that builds for you from a priority list you set in the new Autopilot panel: pick what to build (or the cheapest renewable) and how many funds to keep in reserve. The Autopilot button plays up to five rounds and stops at the first disruption, breakdown, policy offer or grant, like Auto-advance. The manager only builds, never goes under your reserve and never retires anything. The practice sandbox has every manager so you can try it."
     },
     {

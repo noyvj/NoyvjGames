@@ -207,6 +207,24 @@
       ],
       "group": "Game",
       "label": "🗺️ Campaign"
+    },
+    {
+      "id": "pc-custom-panel",
+      "title": "Custom scenario",
+      "members": [
+        "#custom-panel"
+      ],
+      "group": "Game",
+      "label": "🛠️ Custom scenario"
+    },
+    {
+      "id": "pc-replay-panel",
+      "title": "Replay code",
+      "members": [
+        "#replay-panel"
+      ],
+      "group": "Game",
+      "label": "🎞️ Replay code"
     }
   ],
   "readouts": [
