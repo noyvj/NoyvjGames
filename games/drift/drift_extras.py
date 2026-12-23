@@ -10,6 +10,7 @@ from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
     render_decision_card, votes_state_fields, votes_status_text,
 )
+from drift_dual import dual_action, render_dual
 from drift_grants import grants_state_fields, grants_status_text, load_grants
 from drift_seasons import render_seasons, seasons_status_text
 
@@ -65,6 +66,7 @@ def render_extras():
     render_seasons()
     render_decision_card()
     render_advisors()
+    render_dual()
 
 
 def action_from_event(event):
@@ -84,6 +86,8 @@ def handle_action(action):
         return SYSTEMS[arg][3]()
     if kind == "vote":
         return cast_vote_action(arg)
+    if kind == "dual":
+        return dual_action(arg)
     if kind == "archive":
         return archive_action(arg)
     if kind == "advisor":

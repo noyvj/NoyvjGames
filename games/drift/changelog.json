@@ -29,6 +29,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: Side by side. A new ↔️ Side by side window puts your region and the neighbouring district next to each other, one column each, with funds, capacity by type, strain, integrated people and wellbeing for both; the better value of each pair is marked 'ahead' in words, and hovering or focusing a line in one column lights the same measure in the other. On a phone it shows one column at a time with two tabs. It is available once the neighbouring district is open (from round 3)."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Region Archive. Every region that finishes round 50 is now kept in this browser (separately from your save) with its name, difficulty, final band, the round it turned net-positive, its return per fund invested, where the money went and its wellbeing curve. Open Collection to browse them and press Compare on chart to lay up to three wellbeing curves over each other; each line has its own style and letter, and the legend gives each final score."
   },
   {

@@ -15,6 +15,7 @@ from drift_collection import (
     choose_skin, render_collection_summary, render_skins,
 )
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
+from drift_dual import render_dual
 from drift_extras import action_from_event, handle_action
 from drift_loading import render_load_note
 from drift_model_region import region
@@ -149,6 +150,11 @@ def on_play_rounds(event=None):
         band_up = _celebrate_band_rise(band_before)  # GI-29
         announce(round_announcement_text(marks_before) + (f" {runstate.band_note_text}" if band_up else ""))
     _check_new_achievements_for_toast()
+
+
+def on_toggle_dual(event=None):
+    runstate.dual_open = not runstate.dual_open
+    render_dual()
 
 
 def on_toggle_collection(event=None):

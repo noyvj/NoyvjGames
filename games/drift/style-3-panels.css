@@ -299,3 +299,38 @@ html[data-theme="light"] .archive-key--2 { border-top-color: #1d6b3d; }
 @media (max-width: 600px) {
   .collection-list button { min-height: 44px; }
 }
+
+/* I-10: Side by side. Two columns on a wide screen, one at a time (tabs) on a phone. The linked highlight is a hover or
+   focus on a line lighting the same measure in both columns; it needs no script and is a bold outline, not a colour alone. */
+.dual-tabs { display: none; gap: 0.4rem; margin: 0 0 0.6rem; }
+.dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.dual-col h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.dual-row { padding: 0.3rem 0.5rem; border-left: 3px solid transparent; border-radius: 4px; font-size: 0.9rem; }
+.dual-row:focus-visible { outline: 2px solid #8fa8ff; outline-offset: 1px; }
+.dual-grid:has(.dual-row[data-metric="funds"]:hover) .dual-row[data-metric="funds"],
+.dual-grid:has(.dual-row[data-metric="funds"]:focus) .dual-row[data-metric="funds"],
+.dual-grid:has(.dual-row[data-metric="capacity"]:hover) .dual-row[data-metric="capacity"],
+.dual-grid:has(.dual-row[data-metric="capacity"]:focus) .dual-row[data-metric="capacity"],
+.dual-grid:has(.dual-row[data-metric="housing"]:hover) .dual-row[data-metric="housing"],
+.dual-grid:has(.dual-row[data-metric="housing"]:focus) .dual-row[data-metric="housing"],
+.dual-grid:has(.dual-row[data-metric="services"]:hover) .dual-row[data-metric="services"],
+.dual-grid:has(.dual-row[data-metric="services"]:focus) .dual-row[data-metric="services"],
+.dual-grid:has(.dual-row[data-metric="infrastructure"]:hover) .dual-row[data-metric="infrastructure"],
+.dual-grid:has(.dual-row[data-metric="infrastructure"]:focus) .dual-row[data-metric="infrastructure"],
+.dual-grid:has(.dual-row[data-metric="strain"]:hover) .dual-row[data-metric="strain"],
+.dual-grid:has(.dual-row[data-metric="strain"]:focus) .dual-row[data-metric="strain"],
+.dual-grid:has(.dual-row[data-metric="integrated"]:hover) .dual-row[data-metric="integrated"],
+.dual-grid:has(.dual-row[data-metric="integrated"]:focus) .dual-row[data-metric="integrated"],
+.dual-grid:has(.dual-row[data-metric="wellbeing"]:hover) .dual-row[data-metric="wellbeing"],
+.dual-grid:has(.dual-row[data-metric="wellbeing"]:focus) .dual-row[data-metric="wellbeing"] {
+  border-left-color: #c9a13c; background: rgba(201, 161, 60, 0.16); font-weight: 700;
+}
+@media (max-width: 600px) {
+  .dual-tabs { display: flex; }
+  .dual-tab { flex: 1; min-height: 44px; }
+  .dual-grid { grid-template-columns: 1fr; }
+  .dual-grid[data-dual-tab="region"] .dual-col--neighbor, .dual-grid[data-dual-tab="neighbor"] .dual-col--region { display: none; }
+  .dual-row { min-height: 44px; display: flex; align-items: center; }
+}
+html.high-contrast .dual-row:hover, html.high-contrast .dual-row:focus { border-left-color: #ffffff; }
+#dual-toggle-button[aria-expanded="true"] { border-color: rgba(76, 156, 110, 0.6); }

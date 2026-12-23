@@ -114,6 +114,7 @@
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
       <button id="ledger-toggle-button" class="secondary" type="button">📒 Round Ledger (0)</button>
       <button id="collection-toggle-button" class="secondary" type="button">🗂️ Collection</button>
+      <button id="dual-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="dual-panel">↔️ Side by side</button>
       <button id="report-toggle-button" class="secondary" type="button">📄 Region Report</button>
       <button id="accelerated-severity-toggle-button" class="secondary difficulty-toggle" type="button">Loading...</button>
       <button id="crisis-start-toggle-button" class="secondary difficulty-toggle" type="button">Crisis Start: OFF</button>
@@ -165,6 +166,10 @@
       <p id="report-copy-status" class="comparison-message" role="status" aria-live="polite"></p>
       <textarea id="report-copy-area" class="ledger-copy-area" readonly hidden aria-label="Region Report as text"></textarea>
       <div id="report-card" class="report-card"></div>
+    </div>
+    <div id="dual-panel" class="section dual-panel" hidden>
+      <p class="meter-label">Side by side: your region and the neighbouring district</p>
+      <div id="dual-body"></div>
     </div>
     <div id="settings-panel" class="section settings-panel" hidden>
       <div class="settings-row">
