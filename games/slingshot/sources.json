@@ -1,6 +1,6 @@
 {
   "game": "slingshot",
-  "updated": "2026-10-12",
+  "updated": "2026-12-23",
   "research": [
     {
       "title": "JPL Solar System Dynamics: Astrodynamic Parameters",
@@ -50,6 +50,27 @@
       "url": "https://en.wikipedia.org/wiki/Patched_conic_approximation",
       "read": "2026-10-12",
       "note": "Supply the four About page facts, reworded; each is linked from the About page with the day it was read."
+    },
+    {
+      "title": "Wikipedia: Galilean moons",
+      "by": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Galilean_moons",
+      "read": "2026-12-23",
+      "note": "The reworded fact on the About page about Jupiter's four big moons (Chapter 4)."
+    },
+    {
+      "title": "Wikipedia: Triton (moon)",
+      "by": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
+      "read": "2026-12-23",
+      "note": "The reworded fact on the About page about Triton going round Neptune the wrong way (Chapter 5), and the Direction line on its atlas card."
+    },
+    {
+      "title": "Wikipedia article summaries (read live on each atlas card)",
+      "by": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/api/rest_v1/",
+      "read": "read live, dated on screen each time",
+      "note": "When an atlas card is opened the page reads the summary of that destination's article and shows it with the day it was read (text under CC BY-SA). If the read fails the card says so and the dated bundled numbers stand. NASA and JPL pages cannot be read live by a web page (they send no cross-origin header), so About tries them and says plainly what happened."
     }
   ],
   "inspiration": [

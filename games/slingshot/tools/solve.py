@@ -15,7 +15,6 @@ use to show that the answer is a region and not a needle.
 """
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -73,8 +72,6 @@ def robust_fraction(scene, goal, plan, budget=1e9):
         good, _ = ok(scene, goal, v, budget)
         wins += 1 if good else 0
     return wins, tries
-
-
 
 
 # ---- building blocks -----------------------------------------------------------------------------------------------------------
@@ -182,7 +179,9 @@ def solve_c1(mid, window=(0, 480), stride=6, limit=12, max_k_in=1800):
     out = []
     for t0 in range(window[0], window[1], stride):
         t_aim = aim_first if aim_first is not None else target
-        fun = lambda dv, t0=t0: _first_rp(scene, t0, dv, t_aim)
+
+        def fun(dv, t0=t0, t_aim=t_aim):
+            return _first_rp(scene, t0, dv, t_aim)
         for dv0 in bracket_roots(fun, dv_lo, dv_hi, 40):
             base = {"burns": [S.burn(t0, 0.0, dv0)], "pass": {}}
             options = [(None, None)]
@@ -278,7 +277,9 @@ def solve_sun(mid, t_hi=None, tcm_lead=48, max_windows=6):
             t = t0 + fine
             if t < 0:
                 continue
-            fun = lambda dv, t=t: _sun_rp(scene, body, head0, t, dv, aim0)
+
+            def fun(dv, t=t):
+                return _sun_rp(scene, body, head0, t, dv, aim0)
             for dv0 in bracket_roots(fun, dlo, dhi, 260 if "by" not in goal else 900):
                 base = {"burns": [S.burn(t, head0, dv0)], "pass": {}}
                 p, r = first_pass(scene, base, body)
@@ -324,7 +325,8 @@ def solve_reach(mid, margin=0.96):
     cands.sort()
     out = []
     for _, t0 in cands[:8]:
-        fun = lambda dv, t=t0: _sun_rp(scene, "venus", head0, t, dv, 40000.0)
+        def fun(dv, t=t0):
+            return _sun_rp(scene, "venus", head0, t, dv, 40000.0)
         for dv0 in bracket_roots(fun, dlo, dhi, 300)[:2]:
             base = {"burns": [S.burn(t0, head0, dv0)], "pass": {}}
             p0, _ = first_pass(scene, base, "venus")

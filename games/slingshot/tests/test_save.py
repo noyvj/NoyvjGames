@@ -75,15 +75,15 @@ def test_every_field_is_checked_on_its_own_and_junk_never_raises(junk):
     assert do(action="open")["mission"]["id"] == "c1m1"
 
 
-def test_a_hand_edited_save_cannot_skip_a_closed_chapter():
+def test_a_save_made_under_the_old_five_per_chapter_rule_loads_whole_because_every_mission_is_open():
     game_module.load_state({"reached": {"c2m1": {"fuel": 3.0, "flights": 1}, "c3m1": {"fuel": 3.0, "flights": 1}}, "cur": "c2m1", "work": {"c2m2": {"burns": [{"t": 1, "dv": 1.0}]}}})
     state = game_module.get_state()
-    assert "reached" not in state and "work" not in state and "cur" not in state
+    assert sorted(state["reached"]) == ["c2m1", "c3m1"] and state["cur"] == "c2m1" and list(state["work"]) == ["c2m2"]
 
 
 def test_saved_plans_are_cleaned_numbers_clamped_unknown_bodies_dropped():
     game_module.load_state({"work": {"c1m1": {"burns": [{"t": 10, "at": "peri", "head": 400, "dv": 1.0}, {"t": 10, "at": "zzz", "head": 1.23456, "dv": 0.12345},
-                                                         {"t": -4, "dv": 1}, "x", {"t": 5, "dv": 99}], "pass": {"moon": -0.1234, "pluto": 3, "earth": 1}}}})
+                                                        {"t": -4, "dv": 1}, "x", {"t": 5, "dv": 99}], "pass": {"moon": -0.1234, "pluto": 3, "earth": 1}}}})
     plan = game_module.get_state()["work"]["c1m1"]
     assert plan["burns"] == [{"t": 10, "at": "time", "head": 1.2, "dv": 0.123}]
     assert plan["pass"] == {"moon": -0.123}

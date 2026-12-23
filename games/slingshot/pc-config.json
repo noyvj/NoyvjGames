@@ -1,0 +1,43 @@
+{
+  "windows": [
+    ["missions-panel", "missions-toggle-button", "Missions"],
+    ["atlas-panel", "atlas-toggle-button", "Moon Atlas"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Slingshot"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["missions-toggle-button", "🗂️"],
+      ["atlas-toggle-button", "🌕"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", "#stats", ".game-toolbar"],
+    "stagebar": [],
+    "stage": ["#flight-panel"],
+    "side": ["#goals", "#mission-panel", "#plan-panel", "#result-card", "#done-card", "#closeup-box", "#chart-text", "#difficulty-panel"],
+    "hidden": [".tagline", ".keys-note"]
+  },
+  "readouts": [],
+  "side_label": "Mission, plan, results and goals",
+  "hints": [
+    ["Left / Right", "Move the time on the chart (Page Up / Down by ten)"],
+    ["B", "Add a burn at the slider's time"],
+    ["F", "Fly the plan"],
+    ["Ctrl+Z", "Undo"],
+    ["Alt+H", "Ask for a suggestion"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

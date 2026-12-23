@@ -16,7 +16,14 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   undo / redo                  step back / forward through plan changes on this mission (this session only)
   fly                          fly the plan: counts as a flight, and records the mission if it reaches the goal within the budget
   scrub                        the player used the time slider (counted in the tally)
+  hint {confirm}               press the suggestion ladder once (only ever on a press): 1 nudge, 2 hint (the first burn as a ghost), 3 answer (see hints.py)
+  hint_use                     after rung 3: put the reference plan in the plan (one undo step); flying it is still the player's to press
+  difficulty {level}           easy | normal | hard (told by the page, never saved; only changes how the suggestion ladder opens)
   reset                        start over (everything)
+
+Every mission is open from the start (the chapters are a suggested order, 5 finished missions in a chapter and then the next). The view also carries
+`hint`, `hint_ui`, `goals`, `difficulty` and `achievements`; the save writes `hints` (the highest rung asked while a mission was first being solved) and
+`achievements_earned` (a projection that load never reads back).
 
 The view always carries the flight the current plan makes (the "predicted path"), so Fly is the commit and not the first look.
 """
@@ -24,20 +31,25 @@ The view always carries the flight the current plan makes (the "predicted path")
 import json
 import math
 
+import achievements
 import atlas
 import bodies
 import bodies_data as D
+import goals
+import hints
 import info
 import missions
 import orbit
 import plan as planlib
 
-TALLY_KEYS = ("flights", "edits", "scrubs")
+TALLY_KEYS = ("flights", "edits", "scrubs", "hints")
 MAX_COUNT = 10 ** 9
 MAX_UNDO = 100
 SCHEMA = 1
 PROBE = "Wren"
-UNITS = {"h": ("hour", 0.1, 1), "min": ("minute", 1.0, 0), "d": ("day", 0.25, 2)}
+UNITS = {"h": ("hour", 0.1, 1), "min": ("minute", 1.0, 0), "d": ("day", 0.25, 2), "d1": ("day", 1.0, 0)}
+LEVELS = ("easy", "normal", "hard")
+difficulty = "normal"            # told by the page ({"action": "difficulty"}), a per-browser choice that is never saved; reset and load leave it alone
 _flight_cache = {}
 
 
@@ -246,7 +258,6 @@ def _flight(m, plan_):
     outcome = orbit.judge(res, m["budget"])
     unit = m["scene"]["unit"]
     name, per, digits = UNITS[unit]
-    dt = sc["dt"]
     target = sc["by_id"].get(goal.get("body")) if goal.get("body") else None
     samples = res["samples"]
     xs = [int(round(s[1])) for s in samples]
@@ -363,6 +374,8 @@ class Game:
         self.say = ""
         self.just = None             # the mission recorded by the last action (not saved)
         self.added = None            # the index of the burn the last action added (not saved)
+        self.hint = None             # the suggestion ladder on this mission: {"mid", "rung"} (not saved)
+        self.hinted = {}             # mission id -> highest rung asked while it was first being solved (1 nudge, 2 hint, 3 answer)
 
     # ---- the plan
     @property
@@ -393,6 +406,7 @@ class Game:
     def _enter(self, mid):
         self.current = mid
         self.just = None
+        self.hint = None
         self.undo = []
         self.redo = []
 
@@ -410,11 +424,21 @@ class Game:
         tally = {k: v for k, v in self.tally.items() if v}
         if tally:
             data["tally"] = tally
+        asked = {mid: self.hinted[mid] for mid in missions.ORDER if self.hinted.get(mid)}
+        if asked:
+            data["hints"] = asked
+        earned = achievements.earned(self.facts())
+        if earned:
+            data["achievements_earned"] = earned       # written for the hub's dashboard; load never reads it back (the ids are derived from the rest)
         return data
 
+    def facts(self):
+        """What the achievements are computed from: the reached set, the flights flown and the time-slider uses."""
+        return achievements.facts_of(self.reached, self.tally["flights"], self.tally["scrubs"])
+
     def load(self, data):
-        """Take a saved dict, checking every field on its own; a bad field falls back to its default. A mission only counts as reached if its chapter
-        was open by the missions reached before it."""
+        """Take a saved dict, checking every field on its own; a bad field falls back to its default. Every mission is open from the start, so an old save
+        that was made under the five-per-chapter rule loads whole."""
         data = data if isinstance(data, dict) else {}
         schema = data.get("schema", SCHEMA)
         if isinstance(schema, bool) or not isinstance(schema, int) or not 1 <= schema <= SCHEMA:
@@ -423,7 +447,7 @@ class Game:
         raw = data.get("reached") if isinstance(data.get("reached"), dict) else {}
         for m in missions.ALL:                                     # chapter order, so each chapter is judged on those before it
             entry = raw.get(m["id"])
-            if not isinstance(entry, dict) or not missions.mission_open(self.reached, m["id"]):
+            if not isinstance(entry, dict):
                 continue
             fuel = _float(entry.get("fuel"), 0.001, 100.0)
             if fuel is None:
@@ -431,21 +455,23 @@ class Game:
             self.reached[m["id"]] = {"fuel": round(fuel, 3), "flights": _int(entry.get("flights"), 1, MAX_COUNT, 1)}
         raw_work = data.get("work") if isinstance(data.get("work"), dict) else {}
         for m in missions.ALL:
-            if m["id"] in raw_work and missions.mission_open(self.reached, m["id"]):
+            if m["id"] in raw_work:
                 plan_ = _sanitise(raw_work[m["id"]], m)
                 if not planlib.is_empty(plan_):
                     self.work[m["id"]] = plan_
         tally = data.get("tally") if isinstance(data.get("tally"), dict) else {}
         self.tally = {key: _int(tally.get(key)) for key in TALLY_KEYS}
+        raw_hints = data.get("hints") if isinstance(data.get("hints"), dict) else {}
+        self.hinted = {m["id"]: raw_hints[m["id"]] for m in missions.ALL if m["id"] in raw_hints and _int(raw_hints[m["id"]], 1, 3, 0)}
         cur = data.get("cur")
-        self._enter(cur if isinstance(cur, str) and cur in missions.BY_ID and missions.mission_open(self.reached, cur) else missions.ORDER[0])
+        self._enter(cur if isinstance(cur, str) and cur in missions.BY_ID else missions.ORDER[0])
         self.message = self.say = ""
 
     # ---- the view
     def _chapters(self):
         out = []
         for i, ch in enumerate(missions.CHAPTERS):
-            open_ = missions.chapter_open(self.reached, i)
+            suggested = missions.chapter_open(self.reached, i)           # the old five-per-chapter rule, now only a suggested order
             items = []
             for m in ch["missions"]:
                 done = self.reached.get(m["id"])
@@ -457,7 +483,7 @@ class Game:
                 items.append(item)
             need = 0 if i == 0 else missions.chapter_need(i)
             prev_done = missions.chapter_done(self.reached, i - 1) if i else 0
-            out.append({"id": ch["id"], "name": ch["name"], "blurb": ch["blurb"], "open": open_, "done": missions.chapter_done(self.reached, i), "total": len(ch["missions"]),
+            out.append({"id": ch["id"], "name": ch["name"], "blurb": ch["blurb"], "open": True, "suggested": suggested, "done": missions.chapter_done(self.reached, i), "total": len(ch["missions"]),
                         "need": max(0, need - prev_done), "need_total": need, "after": missions.CHAPTERS[i - 1]["name"] if i else "", "missions": items})
         return out
 
@@ -470,7 +496,7 @@ class Game:
                 if m["dest"] != dest:
                     continue
                 done = self.reached.get(m["id"])
-                open_ = missions.mission_open(self.reached, m["id"])
+                open_ = True
                 mark = {"id": m["id"], "chapter": m["chapter"], "number": m["number"], "name": m["name"], "done": bool(done), "open": open_, "current": m["id"] == self.current}
                 if done:
                     mark["fuel"] = done["fuel"]
@@ -497,7 +523,7 @@ class Game:
                     continue
                 seen.add(dest)
                 lines, source = atlas.card(dest)
-                out.append({"id": dest, "label": atlas.label(dest), "lines": [{"title": t, "text": x} for t, x in lines], "source": source,
+                out.append({"id": dest, "label": atlas.label(dest), "lines": [{"title": t, "text": x} for t, x in lines], "source": source, "wiki": atlas.wiki_title(dest),
                             "best": min(self.reached[k]["fuel"] for k in self.reached if missions.BY_ID[k]["dest"] == dest),
                             "missions": sum(1 for k in self.reached if missions.BY_ID[k]["dest"] == dest)})
         return out
@@ -505,7 +531,8 @@ class Game:
     def _totals(self):
         saved = sum(max(0.0, missions.BY_ID[k]["budget"] - v["fuel"]) for k, v in self.reached.items())
         return {"missions": len(missions.ORDER), "done": len(self.reached), "saved": round(saved, 2), "flights": self.tally["flights"], "edits": self.tally["edits"],
-                "scrubs": self.tally["scrubs"], "chapters_open": sum(1 for i in range(len(missions.CHAPTERS)) if missions.chapter_open(self.reached, i)),
+                "scrubs": self.tally["scrubs"], "hints": self.tally["hints"],
+                "chapters_done": sum(1 for i, ch in enumerate(missions.CHAPTERS) if missions.chapter_done(self.reached, i) == len(ch["missions"])),
                 "chapters": len(missions.CHAPTERS), "destinations": len({missions.BY_ID[k]["dest"] for k in self.reached})}
 
     def view(self, message=None, ok=True, say=None):
@@ -515,13 +542,12 @@ class Game:
         m = self.m
         plan_ = self.plan()
         flight = _flight(m, plan_)
-        unit = flight["unit"]
         name, per, digits = UNITS[m["scene"]["unit"]]
         done = self.reached.get(m["id"])
         burns = []
         for i, b in enumerate(plan_["burns"]):
             burns.append({"i": i, "t": b["t"], "t_value": round(b["t"] * per, 3), "at": b["at"], "head": b["head"], "dv": b["dv"], "words": _heading_words(b["head"])})
-        children = [c for c in m["scene"]["children"] if not c in m["scene"].get("rendezvous", ())]
+        children = [c for c in m["scene"]["children"] if c not in m["scene"].get("rendezvous", ())]
         sc = orbit.make_scene(m["scene"])
         goal = m["goal"]
         pass_slots = [{"body": c, "label": bodies.label_plain(c), "dv": plan_["pass"].get(c, 0.0), "primary": c in (goal.get("body"), goal.get("after")) or bool(plan_["pass"].get(c))}
@@ -537,6 +563,8 @@ class Game:
             "flight": flight,
             "added": self.added, "editable": True, "can_undo": bool(self.undo), "can_redo": bool(self.redo), "can_clear": not planlib.is_empty(plan_), "just": self.just,
             "chapters": self._chapters(), "atlas": self._atlas(), "cards": self._cards(), "tally": dict(self.tally), "totals": self._totals(),
+            "hint": self._hint_view(), "hint_ui": self._hint_ui(), "goals": goals.queue(self.reached, self.tally), "difficulty": difficulty,
+            "achievements": achievements.view(self.facts()),
             "info": info.view(),
         }
         return view
@@ -660,13 +688,97 @@ class Game:
         self.tally["scrubs"] += _int(n, 1, 50, 1)
         return self.view("")
 
+    # ---- the suggestion ladder (hints.py): every rung opens only on a press
+    def _unit_info(self):
+        return UNITS[self.m["scene"]["unit"]]
+
+    def _ghost_first(self):
+        """Where Wren is when the reference plan's first burn happens (km, chart coordinates), for the ghost diamond."""
+        m = self.m
+        b = hints.first_burn(m["ref"])
+        res = orbit.fly(orbit.make_scene(m["scene"]), {"burns": [b], "pass": {}}, m["goal"], record=False)
+        done = res["burns_done"]
+        x, y = (done[0]["x"], done[0]["y"]) if done else (0.0, 0.0)
+        return {"t": b["t"], "t_value": round(b["t"] * self._unit_info()[1], 3), "at": b.get("at", "time"), "head": b["head"], "dv": b["dv"], "x": int(round(x)), "y": int(round(y))}
+
+    def _hint_view(self):
+        """What the ladder has shown so far on this mission: only the rungs the player pressed for (never a burn before rung 2, never the plan before rung 3)."""
+        h = self.hint
+        if not h or h["mid"] != self.current:
+            return None
+        m = self.m
+        info_ = self._unit_info()
+        out = {"rung": h["rung"], "nudge": hints.nudge(m, info_), "detail": "", "ghost": None, "answer": "", "plan": None, "can_use": False}
+        if h["rung"] >= 2:
+            ghost = self._ghost_first()
+            out["ghost"] = ghost
+            out["detail"] = hints.detail(m, info_, ghost["x"], ghost["y"])
+        if h["rung"] >= 3:
+            ref = m["ref"]
+            flight = _flight(m, ref)
+            path = flight["path"]
+            out["answer"] = hints.answer_text(m, info_, bodies.label)
+            out["plan"] = {"burns": [{"t": b["t"], "at": b["at"], "head": b["head"], "dv": b["dv"]} for b in sorted(ref["burns"], key=lambda b: b["t"])],
+                           "pass": [{"body": k, "dv": v} for k, v in sorted(ref.get("pass", {}).items())], "fuel": flight["fuel"], "x": path["x"], "y": path["y"]}
+            out["can_use"] = True
+        return out
+
+    def _hint_ui(self):
+        """What the suggestion button offers next: which rung, its words, whether it needs a confirm, whether the level stops it."""
+        h = self.hint if self.hint and self.hint["mid"] == self.current else None
+        rung = h["rung"] if h else 0
+        limit = 2 if difficulty == "hard" else 3
+        nxt = 0 if rung >= limit else rung + 1
+        labels = {1: "Would you like a suggestion?", 2: "Another hint", 3: "Another hint: show the whole plan"}
+        return {"available": True, "next": nxt, "label": labels.get(nxt, ""), "limit": rung >= limit and difficulty == "hard",
+                "confirm": nxt == 3 and difficulty != "easy", "opens_two": nxt == 1 and difficulty == "easy",
+                "can_use": bool(h and rung >= 3), "here": self.hinted.get(self.current, 0)}
+
+    def _note_hint(self, rung):
+        """Count one press of the ladder and keep the mission's highest rung (only while it is being solved the first time)."""
+        self.tally["hints"] += 1
+        if self.current not in self.reached:
+            self.hinted[self.current] = max(self.hinted.get(self.current, 0), rung)
+
+    def ask_hint(self, confirm=False):
+        h = self.hint if self.hint and self.hint["mid"] == self.current else None
+        limit = 2 if difficulty == "hard" else 3
+        if h is None:
+            self.hint = {"mid": self.current, "rung": 2 if difficulty == "easy" else 1}
+            self._note_hint(self.hint["rung"])
+            v = self._hint_view()
+            return self.view(v["nudge"] if v["rung"] == 1 else v["nudge"] + " " + v["detail"])
+        if h["rung"] >= limit:
+            return self.view("Hard has no answer step: the nudge and the hint are all the help there is." if difficulty == "hard" else "The whole plan is already shown.", ok=False)
+        if h["rung"] == 1:
+            h["rung"] = 2
+            self._note_hint(2)
+            return self.view(self._hint_view()["detail"])
+        if difficulty != "easy" and not confirm:
+            return self.view("Showing the whole plan takes the puzzle out of it. Press again to confirm.", ok=False)
+        h["rung"] = 3
+        self._note_hint(3)
+        return self.view(self._hint_view()["answer"])
+
+    def use_hint(self):
+        """Put the reference plan the third rung showed into the plan, as one undo step. Flying it is still the player's to press."""
+        h = self.hint if self.hint and self.hint["mid"] == self.current else None
+        if h is None or h["rung"] < 3:
+            return self.view("Ask for the whole plan first.", ok=False)
+        ref = json.loads(json.dumps(self.m["ref"]))
+        before = json.dumps(self.plan(), sort_keys=True)
+        if json.dumps(ref, sort_keys=True) != before:
+            self.undo.append((self.current, before))
+            del self.undo[:-MAX_UNDO]
+            self.redo = []
+            self._store(_sanitise(ref, self.m))
+            self._changed()
+        return self.view("The plan is now the suggested one. Press Fly to make it count.")
+
     # ---- navigation
     def pick(self, mid):
         if not isinstance(mid, str) or mid not in missions.BY_ID:
             return self.view("There is no such mission.", ok=False)
-        if not missions.mission_open(self.reached, mid):
-            i = missions.BY_ID[mid]["chapter"] - 1
-            return self.view("That chapter opens when %d missions in %s are done." % (missions.chapter_need(i), missions.CHAPTERS[i - 1]["name"]), ok=False)
         if mid != self.current:
             self._enter(mid)
         return self.view("")
@@ -676,13 +788,23 @@ class Game:
         start = order.index(self.current)
         for step in range(1, len(order) + 1):
             mid = order[(start + step) % len(order)]
-            if mid not in self.reached and missions.mission_open(self.reached, mid):
+            if mid not in self.reached:
                 self._enter(mid)
                 return self.view("")
-        return self.view("Every open mission is done." if len(self.reached) < len(order) else "Every mission is done.", ok=False)
+        return self.view("Every mission is done.", ok=False)
 
 
 game = Game()
+
+
+def set_difficulty(level):
+    """Easy / Normal / Hard only change how the suggestion ladder opens; the missions, the budgets, the rules and every record stay the same."""
+    global difficulty
+    if level not in LEVELS:
+        return game.view("That is not a difficulty.", ok=False)
+    difficulty = level
+    game.hint = None                                         # a ladder in progress was opened under the old level
+    return game.view("")
 
 
 def handle(request_json):
@@ -720,6 +842,12 @@ def handle(request_json):
             return json.dumps(g.fly())
         if action == "scrub":
             return json.dumps(g.scrub(request.get("n", 1)))
+        if action == "hint":
+            return json.dumps(g.ask_hint(request.get("confirm") is True))
+        if action == "hint_use":
+            return json.dumps(g.use_hint())
+        if action == "difficulty":
+            return json.dumps(set_difficulty(request.get("level")))
     except (TypeError, ValueError, KeyError, AttributeError):
         return json.dumps({"error": "bad request"})
     return json.dumps({"error": "unknown action " + repr(action)})

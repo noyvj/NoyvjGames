@@ -26,6 +26,7 @@ def test_a_free_flying_probe_loses_less_than_five_in_a_hundred_thousand_of_its_e
     plan = {"burns": [{"t": 0, "at": "time", "head": 90.0, "dv": 5.0}], "pass": {}}      # an oval path round the Sun that stays clear of every planet's sphere
     r = orbit.fly(sc, plan, NEVER, record=True)
     mu = D.GM_SUN
+
     def energy(x, y, vx, vy):
         return 0.5 * (vx * vx + vy * vy) - mu / math.hypot(x, y)
     x0, y0, vx0, vy0 = sc["start"]
@@ -131,7 +132,6 @@ def test_a_gravity_assist_changes_the_probes_speed_round_the_sun_by_about_the_pl
     assert p["turn_deg"] > 0
     assert abs(p["v_inf_after"] - p["v_inf"]) < 1e-6                 # the pass keeps the speed relative to the planet
     # but the speed round the Sun changes: compare before and after the pass
-    mars = sc["by_id"]["mars"]
     k_out = p["k_out"]
     assert k_out > p["k_in"]
 

@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="slingshot" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Slingshot - NoyvjGames</title>
-<meta name="description" content="Plan a probe's burns on a quiet chart, watch the flight play out exactly as planned, and use gravity assists to reach the Moon, Mars and its moons on a fuel budget. Real planet and moon data. Nothing is timed. Working title.">
+<meta name="description" content="Plan a probe's burns on a quiet chart, watch the flight play out exactly as planned, and use gravity assists to reach the Moon, Mars, Jupiter, Saturn and their moons on a fuel budget. Real planet and moon data. Nothing is timed. Working title.">
 <link rel="icon" type="image/svg+xml" href="icons/favicon-slingshot.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
+<link rel="stylesheet" href="../../shared/goals-panel.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
 <script src="../../shared/error-boundary.js" data-game-id="slingshot"></script>
@@ -24,6 +27,7 @@
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
 <!-- Pyodide is loaded by app.js after first paint, so this shell is readable before the engine is warm. -->
+<script src="../../shared/achievement-share.js" data-game-id="slingshot" data-game-name="Slingshot"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -36,17 +40,19 @@
     <h1>Slingshot</h1>
   </div>
   <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button" aria-label="Tutorial"><span class="btn-long">Tutorial</span><span class="btn-short" aria-hidden="true">Tour</span></button>
     <button id="missions-toggle-button" type="button" aria-expanded="false" aria-controls="missions-panel" data-testid="slingshot-missions-toggle">Missions</button>
     <button id="atlas-toggle-button" type="button" aria-expanded="false" aria-controls="atlas-panel" data-testid="slingshot-atlas-toggle">Moon Atlas</button>
+    <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel" data-testid="slingshot-achievements-toggle"><span class="btn-long">Achievements</span><span class="btn-short" aria-hidden="true">Trophies</span></button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel"><span class="btn-long">What's New</span><span class="btn-short" aria-hidden="true">News</span></button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
-  <p class="tagline">Kestrel Desk plans the burns; a probe called Wren flies them. Choose when, which way and how hard, watch the whole flight appear on the chart, and reach the Moon, Mars and its moons on a fuel budget. Nothing is timed and a miss costs nothing.</p>
+  <p class="tagline">Kestrel Desk plans the burns; a probe called Wren flies them. Choose when, which way and how hard, watch the whole flight appear on the chart, and reach the Moon, Mars, Jupiter and its four big moons, Saturn and Titan, Uranus and Triton on a fuel budget. Nothing is timed and a miss costs nothing.</p>
 
   <section id="missions-panel" class="panel" hidden aria-labelledby="missions-heading">
     <h2 id="missions-heading">Missions</h2>
-    <p class="note">Five finished missions in a chapter open the next chapter; inside a chapter, pick any mission in any order.</p>
+    <p class="note">Every mission is open from the start. The chapters are a suggested order: five finished missions in one is a good sign you are ready for the next. Pick any mission in any order.</p>
     <div id="chapter-list" class="chapters"></div>
   </section>
 
@@ -65,6 +71,11 @@
     <div id="atlas-cards" class="cards"></div>
   </section>
 
+  <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
+    <h2 id="ach-heading">Achievements</h2>
+    <p id="achievements-count" class="note" data-testid="slingshot-achievements-count"></p>
+    <ul id="achievements-list" class="ach-list"></ul>
+  </section>
   <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
     <h2 id="changelog-heading">What's New</h2>
     <div id="changelog-entries"></div>
@@ -80,6 +91,8 @@
     <ul id="model-list"></ul>
     <h3 id="facts-heading"></h3>
     <ul id="info-page-sources" class="info-page-sources"></ul>
+    <h3>Live reads</h3>
+    <div id="info-live" class="info-live" aria-live="polite"><p class="note">Opens with this panel.</p></div>
     <p class="note"><a id="sources-link" href="../../sources.html?game=slingshot">All sources for this game</a></p>
   </section>
 
@@ -87,6 +100,8 @@
     <h2 id="settings-heading">Settings</h2>
     <h3>The chart</h3>
     <div class="settings-row"><label><input type="checkbox" id="labels-checkbox" checked data-testid="slingshot-labels"> Show body names on the chart</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="goals-checkbox" checked> Show the three goals under the stats</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="hints-checkbox" checked> Show the suggestion button under the plan</label></div>
     <h3>Display (stays on this device)</h3>
     <div class="settings-row">
       <span id="text-size-label">Text size</span>
@@ -105,13 +120,19 @@
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty">
+    <div id="difficulty-slot"></div>
+  </section>
+
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Missions</span><span id="stat-done" class="stat-value" data-testid="slingshot-stat-done">0</span></div>
     <div class="stat"><span class="stat-label">Fuel saved</span><span id="stat-saved" class="stat-value" data-testid="slingshot-stat-saved">0</span></div>
     <div class="stat"><span class="stat-label">Flights</span><span id="stat-flights" class="stat-value" data-testid="slingshot-stat-flights">0</span></div>
-    <div class="stat"><span class="stat-label">Chapters open</span><span id="stat-chapters" class="stat-value">1</span></div>
+    <div class="stat"><span class="stat-label">Chapters done</span><span id="stat-chapters" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Burns set</span><span id="stat-edits" class="stat-value" data-testid="slingshot-stat-edits">0</span></div>
+    <div class="stat"><span class="stat-label">Hints asked</span><span id="stat-hints" class="stat-value" data-testid="slingshot-stat-hints">0</span></div>
   </section>
+  <div id="goals" class="goals-slot"></div>
 
   <section id="mission-panel" class="panel" aria-labelledby="mission-heading-main">
     <p id="mission-kicker" class="note kicker"></p>
@@ -168,6 +189,12 @@
       <summary>Closest-approach burns at other bodies</summary>
       <div id="pass-list-more" class="pass-list"></div>
     </details>
+    <div id="hint-box" class="hint-box">
+      <button id="hint-button" type="button" data-testid="slingshot-hint">Would you like a suggestion?</button>
+      <button id="hint-use-button" type="button" hidden data-testid="slingshot-hint-use">Use it</button>
+      <p id="hint-note" class="note"></p>
+      <ol id="hint-list" class="hint-list" hidden aria-label="Suggestions so far"></ol>
+    </div>
     <div class="tools button-row" role="toolbar" aria-label="Plan tools">
       <button id="undo-button" type="button" data-testid="slingshot-undo">Undo</button>
       <button id="redo-button" type="button" data-testid="slingshot-redo">Redo</button>
@@ -210,11 +237,43 @@
 </div>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/tutorial.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="slingshot"></script>
+<script src="../../shared/opening-screen.js" data-game-id="slingshot" data-game-name="Slingshot" data-tagline="Plan the burns, watch the flight, reach the moons. Nothing is timed."></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/difficulty.js"></script>
+<script src="../../shared/goals-panel.js"></script>
+<script>
+  // pc.js (the Desktop boot only) defines window.SLINGSHOT_PC_TUTORIAL_STEPS, because the Classic walkthrough points at buttons the Desktop layout
+  // turns into icons and windows. app.js (boot) asks this function which steps to run.
+  window.slingshotTutorialSteps = function (classicSteps) { return window.SLINGSHOT_PC_TUTORIAL_STEPS || classicSteps; };
+</script>
+<script src="app-1-core.js"></script>
+<script src="app-2-chart.js"></script>
+<script src="app-3-panels.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="slingshot"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="slingshot"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "missions-toggle-button", panel: "missions-panel" },
+      { toggle: "atlas-toggle-button", panel: "atlas-panel" },
+      { toggle: "achievements-toggle-button", panel: "achievements-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "Chart: Left and Right move the time by one step, Page Up and Page Down by ten, Home and End jump to the start and end of the flight",
+      "Chart: B adds a burn at the time the slider is at; F flies the plan",
+      "Ctrl or Cmd with Z undoes a plan change, with Shift (or Y) redoes",
+      "Alt with H asks for a suggestion (each rung opens only on a press)",
+      "Esc: close the open panel",
+    ],
+  });
+</script>
 <script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("../../sw.js").catch(function () { /* offline support is optional */ });
