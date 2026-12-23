@@ -349,6 +349,7 @@
     } else if (key === "t") send({ action: "test" });
     else if (key === "n" && !$("next-button").disabled) $("next-button").click();
     else if (key === "r" && !$("restart-button").disabled) $("restart-button").click();
+    else if (key === "h" && !$("hint-button").hidden) $("hint-button").click();
     else if (key === "escape" && picked) A.clearPicked();
   }
 

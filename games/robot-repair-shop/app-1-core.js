@@ -11,7 +11,7 @@
     lastAction: "open",
     STORE_KEY: "robot-repair-shop:state",
     BACKUP_KEY: "robot-repair-shop:state-backup",
-    ENGINE_MODULES: ["rules.py", "solver.py", "robot_kit.py", "robots_1.py", "robots_2.py", "robots_3.py", "robots_4.py", "robots.py", "gifts.py", "friends.py", "render.py", "render_bay.py", "state.py", "view.py"]
+    ENGINE_MODULES: ["rules.py", "solver.py", "robot_kit.py", "robots_1.py", "robots_2.py", "robots_3.py", "robots_4.py", "robots_5.py", "robots_6.py", "robots.py", "gifts.py", "friends.py", "goals.py", "hints.py", "render.py", "render_bay.py", "state.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

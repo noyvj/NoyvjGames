@@ -41,7 +41,7 @@ def right_settings(robot):
     return out
 
 
-@pytest.mark.parametrize("robot", [r for r in robots.ALL_ROBOTS if r.n < 6], ids=lambda r: r.id)
+@pytest.mark.parametrize("robot", robots.ALL_ROBOTS, ids=lambda r: r.id)
 def test_the_stored_fix_is_the_one_and_only_right_setting(robot):
     fix_cables, fix_parts = robot.fix()
     assert robot.is_fixed(fix_cables, fix_parts)

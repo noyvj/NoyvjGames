@@ -113,3 +113,11 @@ def test_every_robot_can_be_fixed_through_the_real_actions_in_shop_order():
     for rid in list(game.shop.door):
         ask(action="visit", robot=rid)
     assert ask(action="open")["totals"]["gifts"] == len(robots.ALL_ROBOTS) - len(game.shop.queue)
+
+
+def test_there_are_thirty_six_robots_on_six_shelves_and_thirty_six_gifts():
+    assert len(robots.ALL_ROBOTS) == 36 == len(gifts.GIFTS) == len(set(robots.ORDER))
+    assert [len(s["robots"]) for s in robots.SHELVES] == [6] * 6
+    assert len({r.name for r in robots.ALL_ROBOTS}) == 36 and len({r.story for r in robots.ALL_ROBOTS}) == 36
+    assert [r.n for r in robots.SHELVES[0]["robots"]] == [3] * 6 and [r.n for r in robots.SHELVES[5]["robots"]] == [6] * 6
+    assert all(r.chain for r in robots.SHELVES[4]["robots"]) and all({"mirror", "stuck", "twice"} == set(r.bays[0].faults) for r in robots.SHELVES[5]["robots"])

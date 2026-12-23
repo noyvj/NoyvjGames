@@ -2,6 +2,8 @@
 
 import friends
 import gifts
+import goals
+import hints
 import render
 import render_bay
 import robots
@@ -88,17 +90,37 @@ def notes_view(shop):
     return out
 
 
-def robot_view(shop):
+def heard_text(shop):
+    """What the Stethoscope said, for the port listened to."""
+    robot, port = shop.robot, shop.attempt.listened
+    if port is None:
+        return ""
+    lines = []
+    for k, bay in enumerate(robot.bays):
+        lines.append("port %d%s drives %s" % (port + 1, "" if len(robot.bays) == 1 else " of patch bay %s" % rules.BAY_NAMES[k],
+                                              rules.motion_words(bay.drives(port))))
+    return "You listen: " + "; ".join(lines) + "."
+
+
+def ghost_parts(shop):
+    """The right cables per bay, drawn faint once the answer rung is open."""
+    return shop.robot.fix()
+
+
+def robot_view(shop, difficulty):
     robot, attempt = shop.robot, shop.attempt
     k = robots.SHELF_OF[robot.id]
     shelf = robots.SHELVES[k]
+    labels_all = [socket_labels(robot, i) for i in range(len(robot.bays))]
+    hint = hints.view(robot, attempt, robot.is_fixed(attempt.cables, attempt.parts), difficulty, labels_all)
+    ghosts = ghost_parts(shop)[0] if hint["answer"] else None
     bays = []
     for i, _bay in enumerate(robot.bays):
         labels = socket_labels(robot, i)
         title = "%s patch bay" % robot.name if len(robot.bays) == 1 else "%s patch bay %s (%s half)" % (robot.name, rules.BAY_NAMES[i], "front" if i == 0 else "back")
         bays.append({"name": "Patch bay" if len(robot.bays) == 1 else "Patch bay %s: %s half" % (rules.BAY_NAMES[i], "front" if i == 0 else "back"),
                      "labels": labels, "cables": list(attempt.cables[i]), "parts": [attempt.parts[i].get(p, "") for p in range(robot.n)],
-                     "svg": render_bay.bay_svg(i, labels, attempt.cables[i], attempt.parts[i], title)})
+                     "svg": render_bay.bay_svg(i, labels, attempt.cables[i], attempt.parts[i], title, ghosts[i] if ghosts else None)})
     number = [r.id for r in shelf["robots"]].index(robot.id) + 1
     return {
         "id": robot.id, "name": robot.name, "shelf": k + 1, "shelf_name": shelf["name"], "shelf_new": shelf["new"], "number": number,
@@ -108,6 +130,7 @@ def robot_view(shop):
         "probes": attempt.probes, "rewires": attempt.rewires, "fails": attempt.fails, "helped": attempt.helped, "can_restart": not attempt.pristine(),
         "log": [entry_text(robot, e) for e in attempt.log], "next": robots.next_robot(shop.fixed, robot.id),
         "notes": notes_view(shop) if friends.has_tool(shop, "chalk") else [],
+        "hint": hint, "heard": heard_text(shop), "can_listen": friends.has_tool(shop, "stethoscope") and attempt.listened is None,
     }
 
 
@@ -149,8 +172,8 @@ def totals(shop):
             "tags": len(shop.tags), "clean": len(shop.clean)}
 
 
-def build(shop, message, ok, extra):
-    robot = robot_view(shop)
+def build(shop, message, ok, extra, difficulty="normal"):
+    robot = robot_view(shop, difficulty)
     last = extra.get("last")
     if last:
         poses, mood, lines = last["poses"], last["mood"], last["lines"]
@@ -160,6 +183,7 @@ def build(shop, message, ok, extra):
     robot["figures"] = figures(shop, poses, mood)
     robot["mood"] = mood
     return {"ok": ok, "message": message, "robot": robot, "shelves": shelves_view(shop), "totals": totals(shop), "tally": dict(shop.tally),
+            "goals": goals.next_goals(shop), "difficulty": difficulty,
             "door": door_view(shop), "friends": friends_view(shop),
             "tools": {t: friends.has_tool(shop, t) for t in gifts.TOOLS},
             "last": lines, "test": extra.get("test"), "verdict": extra.get("verdict")}

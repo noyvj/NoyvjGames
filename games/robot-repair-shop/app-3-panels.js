@@ -15,6 +15,7 @@
     bumpStat("stat-rewires", tally.rewires || 0);
     bumpStat("stat-tests", tally.tests || 0);
     bumpStat("stat-restarts", tally.restarts || 0);
+    bumpStat("stat-hints", tally.hints || 0);
   }
 
   function renderShelves() {
@@ -86,6 +87,58 @@
     });
   }
 
+  function renderGoals() {
+    var list = $("goals-list");
+    var sig = A.view.goals.map(function (g) { return g.id + g.have; }).join(",");
+    if (list.dataset.sig === sig) return;
+    list.dataset.sig = sig;
+    list.textContent = "";
+    if (!A.view.goals.length) { list.appendChild(el("li", null, "Every goal is done. Sparrow Row is full of friends.")); return; }
+    A.view.goals.forEach(function (g) {
+      var li = el("li");
+      li.appendChild(el("strong", null, g.label + ": "));
+      li.appendChild(document.createTextNode(g.description + " "));
+      var bar = el("span", "bar");
+      bar.setAttribute("aria-hidden", "true");
+      var fill = el("span", "bar-fill");
+      fill.style.width = Math.round(100 * g.have / g.need) + "%";
+      bar.appendChild(fill);
+      li.appendChild(bar);
+      li.appendChild(el("span", "goal-count", " " + g.have + "/" + g.need));
+      list.appendChild(li);
+    });
+  }
+
+  function renderHints() {
+    var r = A.view.robot, h = r.hint;
+    var btn = $("hint-button");
+    btn.hidden = !h.can_ask;
+    A.setText(btn, h.rung === 0 ? "Would you like a suggestion?" : (h.rung === 1 ? "Another hint" : "Another hint: the answer"));
+    $("hint-limit").hidden = !(h.max < 3 && h.rung >= h.max);
+    $("hint-nudge").hidden = !h.nudge;
+    A.setText($("hint-nudge"), h.nudge ? "Nudge: " + h.nudge : "");
+    $("hint-hint").hidden = !h.hint;
+    A.setText($("hint-hint"), h.hint ? "Hint: " + h.hint : "");
+    $("hint-answer").hidden = !h.answer;
+    $("apply-button").hidden = !h.answer;
+    var list = $("hint-answer-list");
+    list.textContent = "";
+    h.answer_lines.forEach(function (t) { list.appendChild(el("li", null, t)); });
+    var listen = $("listen-row");
+    listen.hidden = !(r.can_listen || r.heard);
+    $("listen-controls").hidden = !r.can_listen;
+    A.setText($("heard-text"), r.heard);
+    var select = $("listen-port");
+    if (select.options.length !== r.n) {
+      select.textContent = "";
+      for (var p = 0; p < r.n; p++) {
+        var opt = el("option", null, "port " + (p + 1));
+        opt.value = String(p);
+        select.appendChild(opt);
+      }
+    }
+  }
+
   function onVisit(e) {
     var node = e.target.closest ? e.target.closest("[data-visit]") : null;
     if (!node) return;
@@ -107,6 +160,17 @@
     $("shelves-body").addEventListener("click", onPick);
     A.wirePanelToggle("friends-toggle-button", "friends-panel");
     $("door-list").addEventListener("click", onVisit);
+    $("hint-button").addEventListener("click", function () {
+      var btn = $("hint-button");
+      send({ action: "hint" });
+      if (btn.hidden && document.activeElement === document.body) ($("apply-button").hidden ? $("hint-box") : $("apply-button")).focus();
+    });
+    $("apply-button").addEventListener("click", function () {
+      var go = function () { A.clearPicked(); send({ action: "apply_fix" }); };
+      if (A.view.difficulty !== "easy") A.askThen("robot-repair-shop-apply-fix", "Wire it for me? The right cables and parts go in; you still run the Test Rig, and this go earns no few-probes tag.", "Wire it", go);
+      else go();
+    });
+    $("listen-button").addEventListener("click", function () { send({ action: "listen", port: Number($("listen-port").value) }); });
   };
-  A.renderers.push(renderStats, renderShelves, renderDoor, renderFriends);
+  A.renderers.push(renderStats, renderShelves, renderDoor, renderFriends, renderGoals, renderHints);
 })();

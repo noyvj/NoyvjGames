@@ -14,6 +14,10 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   test                          the Test Rig: every command in order, Right or Wrong; all right means fixed
   restart                       put this robot's cables and parts back as it arrived and start a fresh attempt (a fix is never lost)
   visit {robot}                 let a visitor in at the door and take their gift
+  hint                          open the next rung of the ladder (nudge, hint, answer); free
+  apply_fix                     "Wire it for me": the right cables and parts (only once the answer rung is open; Hard has none)
+  listen {port}                 the Stethoscope (a gift): hear which movement a port drives, once per robot and attempt
+  difficulty {level}            easy | normal | hard, told to the engine by the page (a per-browser choice, never saved)
   reset                         start the whole shop over
 """
 
@@ -21,11 +25,14 @@ import json
 
 import friends
 import gifts
+import hints
 import robots
 import rules
 import state
 import view
 
+DIFFICULTIES = ("easy", "normal", "hard")
+difficulty = "normal"                                           # told to the engine by the page and never saved
 shop = state.Shop()
 _transient = {"last": None, "test": None, "verdict": None}
 
@@ -35,7 +42,7 @@ def _forget():
 
 
 def _view(message="", ok=True):
-    return view.build(shop, message, ok, _transient)
+    return view.build(shop, message, ok, _transient, difficulty)
 
 
 def _no(message):
@@ -215,6 +222,60 @@ def visit(request):
     return _view("%s comes in and gives you: %s. %s" % (robots.BY_ID[rid].name, gift["name"], gift["text"]))
 
 
+def hint(_request):
+    robot, attempt = shop.robot, shop.attempt
+    if robot.is_fixed(attempt.cables, attempt.parts):
+        return _no("This robot is wired correctly: there is nothing left to hint at.")
+    new = hints.next_rung(min(attempt.rung, hints.rung_cap(difficulty)), difficulty)
+    if new is None:
+        if difficulty == "hard":
+            return _no("Hard has no answer step: the nudge and the hint are every hint there is. Switch to Normal or Easy if you want it.")
+        return _no("That is every hint there is for this robot.")
+    attempt.rung = new
+    if new >= 2:
+        attempt.helped = True
+    shop.tally["hints"] += 1
+    words = {1: "Nudge opened.", 2: "Hint opened.", 3: "The answer is drawn faint on the patch bay and listed."}[new]
+    return _view(words)
+
+
+def apply_fix(_request):
+    robot, attempt = shop.robot, shop.attempt
+    if difficulty == "hard" or attempt.rung < 3:
+        return _no("Hard has no answer step." if difficulty == "hard" else "The answer step is not open.")
+    cables, parts = robot.fix()
+    attempt.cables, attempt.parts = cables, parts
+    attempt.helped = True
+    attempt.rewires += 1
+    shop.tally["rewires"] += 1
+    _forget()
+    return _view("The cables and parts are in place. Run the Test Rig.")
+
+
+def listen(request):
+    robot, attempt = shop.robot, shop.attempt
+    port = _index(request.get("port"), robot.n)
+    if not friends.has_tool(shop, "stethoscope"):
+        return _no("You do not have the Stethoscope yet.")
+    if port is None:
+        return _no("That port does not exist.")
+    if attempt.listened is not None:
+        return _no("The Stethoscope has been used once on this robot. Take it apart again to use it once more.")
+    attempt.listened = port
+    attempt.helped = True
+    shop.tally["hints"] += 1
+    return _view(view.heard_text(shop))
+
+
+def set_difficulty(request):
+    global difficulty
+    level = request.get("level")
+    if level not in DIFFICULTIES:
+        return _no("That is not a difficulty.")
+    difficulty = level
+    return _view()
+
+
 def reset(_request):
     shop.__init__()
     _forget()
@@ -222,7 +283,8 @@ def reset(_request):
 
 
 ACTIONS = {"open": lambda _r: _view(), "pick": pick, "next": next_one, "press": press, "plug": plug, "part": fit, "test": test_rig,
-           "restart": restart, "visit": visit, "reset": reset}
+           "restart": restart, "visit": visit, "hint": hint, "apply_fix": apply_fix,
+           "listen": listen, "difficulty": set_difficulty, "reset": reset}
 
 
 def handle(request_json):

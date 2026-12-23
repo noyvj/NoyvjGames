@@ -27,10 +27,13 @@ def _attr(text):
     return text.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
-def bay_svg(k, labels, cables, parts, title):
-    """labels: a word per socket; cables: socket -> port; parts: port -> part name."""
+def bay_svg(k, labels, cables, parts, title, ghost=None):
+    """labels: a word per socket; cables: socket -> port; parts: port -> part name; ghost: the right cables, drawn faint and thin."""
     n = len(labels)
     out = ['<svg class="rr-bay" viewBox="0 0 %d %d" role="group" aria-label="%s" xmlns="http://www.w3.org/2000/svg">' % (WIDTH, height(n), _attr(title))]
+    for socket, port in enumerate(ghost or ()):
+        y1, y2 = _y(socket) + 24, _y(port) + 24
+        out.append('<path class="rr-ghost rr-c%d" d="M%d %d C %d %d, %d %d, %d %d"/>' % (socket, JACK_W + 4, y1, 180, y1, 184, y2, PORT_X, y2))
     for socket, port in enumerate(cables):
         y1, y2 = _y(socket) + 24, _y(port) + 24
         out.append('<path class="rr-cable rr-c%d" stroke-dasharray="%s" d="M%d %d C %d %d, %d %d, %d %d"/>'

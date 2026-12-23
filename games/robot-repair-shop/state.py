@@ -8,7 +8,7 @@ import rules
 SCHEMA = 1
 MAX_COUNT = 10 ** 9
 MAX_LOG = 120
-TALLY_KEYS = ("probes", "rewires", "tests", "restarts")
+TALLY_KEYS = ("probes", "rewires", "tests", "restarts", "hints")
 
 
 def whole(value, low=0, high=MAX_COUNT, default=None):
@@ -27,10 +27,13 @@ class Attempt:
         self.rewires = 0
         self.fails = 0
         self.helped = False                                     # a hint that shows wiring was opened on this attempt
+        self.rung = 0                                           # hint rungs opened (0 to 3)
+        self.listened = None                                    # the port heard with the Stethoscope
         self.arrival_cables = robot.arrival()[0]
 
     def pristine(self):
-        return not (self.log or self.probes or self.rewires or self.fails or self.helped or any(self.parts) or self.cables != self.arrival_cables)
+        return not (self.log or self.probes or self.rewires or self.fails or self.helped or self.rung or self.listened is not None
+                    or any(self.parts) or self.cables != self.arrival_cables)
 
     def to_dict(self):
         data = {}
@@ -45,6 +48,10 @@ class Attempt:
                 data[key] = value
         if self.helped:
             data["h"] = 1
+        if self.rung:
+            data["r"] = self.rung
+        if self.listened is not None:
+            data["l"] = self.listened
         return data
 
 
@@ -102,6 +109,8 @@ def clean_attempt(raw, robot):
     attempt.rewires = whole(raw.get("w"), default=0)
     attempt.fails = whole(raw.get("x"), default=0)
     attempt.helped = raw.get("h") == 1
+    attempt.rung = whole(raw.get("r"), 1, 3, 0)
+    attempt.listened = whole(raw.get("l"), 0, robot.n - 1)
     return attempt
 
 

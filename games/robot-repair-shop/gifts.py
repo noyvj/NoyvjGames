@@ -51,6 +51,18 @@ GIFTS = {
     "lumen": _shelf("Glass lens", "A spare eye. Lumen says it has seen enough with it."),
     "barnaby": _note("A luggage tag", "'No one came for it. You can have it, and I will carry other things.'"),
     "sorrel": _note("A forecast", "'Fair, with a chance of company.'"),
+    "ink-and-quill": _note("A two-handed letter", "Half in neat script, half in blots. Both halves say thank you."),
+    "salt-and-pepper": _shelf("Matching shakers", "Neither one is empty, which is a first."),
+    "dot-and-dash": _note("A signal flag message", "'All well. No ship needed.'"),
+    "rain-and-shine": _shelf("Paper umbrella", "Open, indoors, on purpose."),
+    "nut-and-bolt": _shelf("Matching washers", "One each, so neither of them has to share."),
+    "echo-and-pebble": _shelf("Smooth grey pebble", "Echo found it. Pebble is pretending not to mind."),
+    "atlas": _shelf("A single roof tile", "Atlas says the warehouse can manage without it."),
+    "marigold": _shelf("Packet of marigold seeds", "Marigold promises to water only once."),
+    "old-gus": _note("A very short memoir", "'I was listening the whole time.' The second page is blank."),
+    "vesper": _shelf("Theatre ticket stub", "Row A, seat 1. Vesper kept it for you."),
+    "hollow": _shelf("Borrowed hat", "Returned at last, to someone."),
+    "lantern": _note("A note under the lamp", "'I do not need to keep watch tonight. Thank you for coming.'"),
 }
 
 

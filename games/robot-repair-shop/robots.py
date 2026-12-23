@@ -5,6 +5,8 @@ import robots_1
 import robots_2
 import robots_3
 import robots_4
+import robots_5
+import robots_6
 
 SHELVES = (
     {"id": "helpers", "name": "Little Helpers", "blurb": "Three wires each. Press a command, see what moves, then put the cables right.",
@@ -15,6 +17,10 @@ SHELVES = (
      "new": "A port here swaps left and right. Fit the inverter into that port.", "robots": robots_3.ROBOTS},
     {"id": "stuck", "name": "Stuck Wires", "blurb": "One port never fires until the bypass is in it. Some also swap sides.",
      "new": "A dead port: fit the bypass to make it speak. Its movement stays secret until you do.", "robots": robots_4.ROBOTS},
+    {"id": "chains", "name": "Chains", "blurb": "Two robots wired in series. One press shows the front half and the back half.",
+     "new": "A chain: the front half's movement feeds the back half. Move cables in both patch bays.", "robots": robots_5.ROBOTS},
+    {"id": "big", "name": "The Big Ones", "blurb": "Six wires and every part: one port swaps sides, one is dead, one fires twice.",
+     "new": "Six ports and three faults. The delay buffer stops a port that fires twice.", "robots": robots_6.ROBOTS},
 )
 
 ALL_ROBOTS = tuple(r for shelf in SHELVES for r in shelf["robots"])
