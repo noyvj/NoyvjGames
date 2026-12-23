@@ -240,3 +240,6 @@ html[data-theme="light"] .perf-offer { background: #fbf6ec; color: #1b1710; bord
 .slot-name-input { width: 100%; min-height: 44px; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid rgba(140, 160, 255, 0.3); background: rgba(20, 24, 44, 0.6); color: inherit; font-size: 0.9rem; }
 html[data-theme="light"] .slot-button.selected { outline-color: #2f7a52; }
 html[data-theme="light"] .slot-name-input { background: rgba(255, 255, 255, 0.85); }
+#settings-panel select { max-width: 100%; }
+/* Phones: the Credits link is a second flex item of the page body, so it pushed the page wider than the screen. */
+@media (max-width: 560px) { html:not([data-layout="pc"]) body { flex-wrap: wrap; } html:not([data-layout="pc"]) .credits-link { flex: 1 0 100%; } }
