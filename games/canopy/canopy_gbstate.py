@@ -87,7 +87,7 @@ def _load_season_frames(data):
             continue
         if not isinstance(cells, str) or len(cells) == 0 or len(cells) > 1600:
             continue
-        if not all(c in "PBR CX" for c in cells):
+        if not set(cells) <= set("PBRCX"):
             continue
         if len(cells) % cols != 0:
             continue
