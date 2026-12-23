@@ -179,3 +179,15 @@ Recommended: yes.
 ### Rp4. Dead Reckoning replay: watch-by-watch resumes, two-ship plans, par-plan runs and runs over 120 moves are not recorded, and the panel says so. Is that acceptable?
 
 Recommended: yes.
+
+### Th5. Thaw survey mode: each region sits on lean, middling or rich ground (feedback x0.8 / x1.0 / x1.3, income x0.9 / x1.0 / x1.25) and a survey costs 30 funds. Are those values right?
+
+Recommended: yes, keep them.
+
+### Th6. Thaw Director sandbox: you start with 4 points and gain 2 a round (cap 10); a volcano costs 3, soot 1, a heat dome 2. Is that allowance right?
+
+Recommended: yes.
+
+### Th7. Thaw challenge ladder: several rungs end up with the same medal bands (about 5.2 degrees over 16 rounds) because dampening hits its 85% cap. Should those rungs be redesigned?
+
+Recommended: yes, redesign the duplicates so each rung plays differently.

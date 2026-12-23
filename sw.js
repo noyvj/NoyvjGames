@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 109;
+const SW_VERSION = 110;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -495,6 +495,10 @@ const PRECACHE_URLS = [
   "games/thaw/settings.js",
   "games/thaw/style.css",
   "games/thaw/game.py",
+  "games/thaw/thaw_challenge.py",
+  "games/thaw/thaw_director.py",
+  "games/thaw/thaw_stabilise.py",
+  "games/thaw/thaw_survey.py",
   "games/thaw/thaw_weekly.py",
   "games/thaw/run-report.js",
   "games/thaw/thaw_events.py",

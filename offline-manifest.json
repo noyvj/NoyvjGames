@@ -3677,12 +3677,12 @@
     },
     {
      "path": "games/thaw/boot.js",
-     "bytes": 4234,
+     "bytes": 4322,
      "precached": true
     },
     {
      "path": "games/thaw/changelog.json",
-     "bytes": 22097,
+     "bytes": 24447,
      "precached": false
     },
     {
@@ -3707,7 +3707,7 @@
     },
     {
      "path": "games/thaw/game.py",
-     "bytes": 13139,
+     "bytes": 13478,
      "precached": true
     },
     {
@@ -3722,7 +3722,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 58084,
+     "bytes": 58514,
      "precached": true
     },
     {
@@ -3742,7 +3742,7 @@
     },
     {
      "path": "games/thaw/pc-config.json",
-     "bytes": 3982,
+     "bytes": 4005,
      "precached": false
     },
     {
@@ -3752,7 +3752,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 62358,
+     "bytes": 62811,
      "precached": true
     },
     {
@@ -3797,7 +3797,7 @@
     },
     {
      "path": "games/thaw/style-4-features.css",
-     "bytes": 16930,
+     "bytes": 18064,
      "precached": true
     },
     {
@@ -3807,17 +3807,27 @@
     },
     {
      "path": "games/thaw/thaw_achievements.py",
-     "bytes": 20871,
+     "bytes": 21205,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_bridge.py",
-     "bytes": 2077,
+     "bytes": 2226,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_challenge.py",
+     "bytes": 16562,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_director.py",
+     "bytes": 10009,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_events.py",
-     "bytes": 14886,
+     "bytes": 15027,
      "precached": true
     },
     {
@@ -3827,57 +3837,57 @@
     },
     {
      "path": "games/thaw/thaw_graphs.py",
-     "bytes": 17181,
+     "bytes": 17260,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_handlers.py",
-     "bytes": 17311,
+     "bytes": 20070,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_loading.py",
-     "bytes": 7694,
+     "bytes": 8057,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_mechanics.py",
-     "bytes": 19595,
+     "bytes": 19846,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_model.py",
-     "bytes": 25995,
+     "bytes": 28217,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_pace.py",
-     "bytes": 7870,
+     "bytes": 7973,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_panels.py",
-     "bytes": 17436,
+     "bytes": 17553,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_presets.py",
-     "bytes": 14890,
+     "bytes": 14906,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_readouts.py",
-     "bytes": 20125,
+     "bytes": 20144,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_records.py",
-     "bytes": 7401,
+     "bytes": 7564,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_renderer.py",
-     "bytes": 13918,
+     "bytes": 14166,
      "precached": true
     },
     {
@@ -3887,27 +3897,27 @@
     },
     {
      "path": "games/thaw/thaw_rules.py",
-     "bytes": 11276,
+     "bytes": 17920,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_runs.py",
-     "bytes": 20525,
+     "bytes": 20805,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_runstate.py",
-     "bytes": 4244,
+     "bytes": 4812,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_saveparts.py",
-     "bytes": 17350,
+     "bytes": 17893,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_savestate.py",
-     "bytes": 5205,
+     "bytes": 5534,
      "precached": true
     },
     {
@@ -3922,7 +3932,12 @@
     },
     {
      "path": "games/thaw/thaw_setup.py",
-     "bytes": 15835,
+     "bytes": 17611,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_stabilise.py",
+     "bytes": 17374,
      "precached": true
     },
     {
@@ -3931,18 +3946,23 @@
      "precached": true
     },
     {
+     "path": "games/thaw/thaw_survey.py",
+     "bytes": 7713,
+     "precached": true
+    },
+    {
      "path": "games/thaw/thaw_timeline.py",
-     "bytes": 14058,
+     "bytes": 14190,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_views.py",
-     "bytes": 11024,
+     "bytes": 11087,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_weekly.py",
-     "bytes": 3702,
+     "bytes": 3816,
      "precached": true
     },
     {
@@ -4043,6 +4063,11 @@
      "precached": true
     },
     {
+     "path": "shared/level-select.js",
+     "bytes": 28868,
+     "precached": true
+    },
+    {
      "path": "shared/lite-mode.css",
      "bytes": 3644,
      "precached": true
@@ -4106,6 +4131,16 @@
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
+    },
+    {
+     "path": "shared/sandbox-mode.css",
+     "bytes": 3817,
+     "precached": false
+    },
+    {
+     "path": "shared/sandbox-mode.js",
+     "bytes": 9559,
+     "precached": false
     },
     {
      "path": "shared/save-widget.js",
@@ -4175,7 +4210,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14880401,
+   "bytes": 14996533,
    "bytes_complete": true
   },
   "loop": {
