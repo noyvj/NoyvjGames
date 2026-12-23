@@ -155,3 +155,15 @@ Recommended: yes, add one twist to two of the four gauntlets and re-prove their 
 ### Af6. Aftermath: the mystery nodes sit beside the skill tree and do not appear on the skill map, so skill counts and achievements are unchanged. Is that right?
 
 Recommended: yes, keep them off the map.
+
+### Ti6. Tide: the Harbor Charter gives up to 17 marks (1 per finished run, up to 5; 1 per 3 achievements in a run, up to 6; 1 per 3 Harbor Trial stars, up to 6) and the whole tree costs 8. Are those rates right?
+
+Recommended: yes, keep them.
+
+### Ti7. Tide: a run that uses Charter perks (such as starting with sandbags) stays out of the Almanac, best score and library, like custom rules. Is that right?
+
+Recommended: yes.
+
+### Ti8. Tide: in the Harbor Trials the best plans buy defences straight away and then mostly wait, because Output pays back too slowly. Should some trials have a start where Output does pay back?
+
+Recommended: yes, change two of the ten trials and re-prove their pars.
