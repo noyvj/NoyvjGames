@@ -38,7 +38,8 @@ def _load_module():
     # game.py optionally does `import js`; under CPython that must fail cleanly.
     sys.modules.pop("js", None)
     # a fresh load also gets fresh copies of the split modules
-    for name in [n for n in sys.modules if n.startswith("signal_")]:
+    # only this folder's own modules: the shared smoke harness loads these tests as a package named `signal_gametests`
+    for name in [n for n in sys.modules if n.startswith("signal_") and (GAME_DIR / (n + ".py")).is_file()]:
         sys.modules.pop(name, None)
     spec = importlib.util.spec_from_file_location("signal_game", GAME_PY)
     module = importlib.util.module_from_spec(spec)
