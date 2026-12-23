@@ -72,6 +72,7 @@ def test_a_link_opens_that_puzzle_and_the_result_goes_back_only_when_pressed(bas
         win(page)
         assert "You beat it: 1 ping to alice's 5 pings." in page.inner_text("#challenge-slot")
         assert posts(calls) == []
+        assert "They will see your username and this score." in page.inner_text("#challenge-slot")
         page.click("#challenge-slot button:has-text('Send my result to alice')")
         page.wait_for_function("document.querySelector('#challenge-slot').textContent.includes('Sent.')")
         assert posts(calls) == [("POST", f"/challenges/{CODE}/results", {"score": 1, "opt_in": True})]

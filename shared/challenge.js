@@ -176,7 +176,7 @@
               : "Could not send it just now.";
         send.disabled = res.ok;
       });
-      box.append(send, status);
+      box.append(el("p", "nc-hint", "They will see your username and this score. Nothing is sent unless you press the button."), send, status);
     }
 
     function drawOffer(box, run) {
