@@ -71,3 +71,22 @@ def test_an_oversized_note_is_refused():
     headers = _bearer("noyvj")
     big = {"blob": "x" * 1_100_000}
     assert client.put(KEY, headers=headers, json={"value": big}).status_code == 413
+
+
+def test_the_ai_admin_token_may_write_resident_notes_only():
+    owner = _bearer("noyvj")
+    ai = {"X-Admin-Token": "test-ai-token"}
+    ok = client.put("/owner/notes/resident-state", headers=ai, json={"value": {"mood": 1}})
+    assert ok.status_code == 200 and ok.json()["key"] == "resident-state"
+    assert client.get("/owner/notes/resident-state", headers=ai).json()["value"] == {"mood": 1}
+    # every other note stays owner-only for the AI token, with or without the prefix trick
+    assert client.put(KEY, headers=ai, json={"value": {"a": 3}}).status_code == 401
+    assert client.put("/owner/notes/resident", headers=ai, json={"value": {}}).status_code == 401
+    assert client.put("/owner/notes/xresident-state", headers=ai, json={"value": {}}).status_code == 401
+    # a wrong or missing token cannot write resident notes either
+    assert client.put("/owner/notes/resident-state", headers={"X-Admin-Token": "nope"}, json={"value": {}}).status_code == 401
+    assert client.put("/owner/notes/resident-state", json={"value": {}}).status_code == 401
+    # the owner still writes everything, and other accounts are still refused
+    assert client.put("/owner/notes/resident-diary", headers=owner, json={"value": []}).status_code == 200
+    other = _bearer("notowner3")
+    assert client.put("/owner/notes/resident-state", headers=other, json={"value": {}}).status_code == 403
