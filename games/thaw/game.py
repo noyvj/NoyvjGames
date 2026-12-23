@@ -65,6 +65,7 @@ _PART_NAMES = (
     "thaw_events",
     "thaw_story",
     "thaw_setup",
+    "thaw_report",
     "thaw_savestate",
     "thaw_renderer",
     "thaw_loading",

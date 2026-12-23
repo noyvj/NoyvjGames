@@ -25,7 +25,7 @@
     {
       "id": "pc-archive-panel",
       "title": "Climate archive and scientist's log",
-      "members": ["#personal-best-display", "#archive-toggle-button", "#archive-panel", "#science-log-details", "#field-notes-details", "#highlights-details"],
+      "members": ["#personal-best-display", "#archive-toggle-button", "#archive-panel", "#science-log-details", "#field-notes-details", "#highlights-details", "#run-report"],
       "group": "Records",
       "label": "📓 Archive and scientist's log"
     },
@@ -98,7 +98,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": [],
     "stage": [".permafrost-scene", "#status", "#region-comparison"],
-    "side": ["#advance-round-button", "#undo", "#load-notice", "#investments", "#carbon-bank", "#supply-crate", "#routing", "#forecast", "#policy-stance", "#station-desk"],
+    "side": ["#advance-round-button", "#undo", "#load-notice", "#station-desk", "#investments", "#carbon-bank", "#supply-crate", "#routing", "#forecast", "#policy-stance"],
     "hidden": ["#round-display", "#funds-display"]
   },
   "readouts": [

@@ -96,6 +96,7 @@
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script src="../../shared/copy-result.js" data-game-id="thaw"></script>
 <script src="../../shared/achievement-share.js" data-game-id="thaw" data-game-name="Thaw"></script>
+<link rel="stylesheet" href="../../shared/print-summary.css" media="print">
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -542,9 +543,9 @@
       <p id="policy-stance-display" class="comparison-message"></p>
     </div>
 
-    <div id="station-desk" class="section station-desk" role="region" aria-label="Station desk" tabindex="-1" hidden></div>
-
     <div id="station-crew" class="section station-crew" hidden></div>
+
+    <div id="run-report" class="section run-report"></div>
 
     <details id="run-setup" class="section tool-section"><summary>Run setup: difficulty and extras</summary><div id="run-setup-body"></div></details>
 
@@ -558,6 +559,8 @@
       <summary>📖 Key terms: the full glossary</summary>
       <dl id="glossary-list" class="glossary-list"></dl>
     </details>
+
+    <div id="station-desk" class="section station-desk" role="region" aria-label="Station desk" tabindex="-1" hidden></div>
 
     <div id="investments" class="section">
       <div class="invest-row" data-category="output">
@@ -871,6 +874,7 @@
   <script src="feedback.js"></script>
   <script src="community-compare.js"></script>
   <script src="graph-crosshair.js"></script>
+  <script src="run-report.js"></script>
   <script>
     /* G-11: with ?debug=1 the Settings panel also shows how long the histories are and what the graphs draw. */
     try {

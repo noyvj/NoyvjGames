@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: a run report poster (Run report button, next to the scientist's log on Desktop). It shows the three region graphs, the temperature saved against no action, the best region and the top lines of the scientist's log (pinned lines first) on one light poster. Print it or save it as PDF with your browser's print dialog, or save it as a PNG; nothing leaves your device. The same facts are read out for a screen reader. Also moved: the station desk (boon, grant and crisis cards) now sits right above the Invest buttons, and in the Desktop side column right below Advance Round."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: story mode, The Station Crew. Three crew members (a field ecologist, a sensor technician and a climate modeller) comment on their own region each round, with a different mood for calm, melting, critical and recovering regions, and from round 4 the page names the ending the spread of outcomes points to: The Network Holds, Uneven Ground or Thin Ice, each with a hopeful closing note. It changes no number and adds nothing to your save, and the Story switch (bottom left) hides it with the other story text."
   },
   {

@@ -311,3 +311,7 @@ html[data-lite="true"] .mascot .mascot-face { animation: none; }
 .crew-list li { margin: 0 0 0.45rem; font-size: 0.9rem; }
 .crew-role, .crew-spread { opacity: 0.7; font-size: 0.8rem; }
 .crew-ending { margin: 0; font-size: 0.9rem; }
+
+/* G-7: the run report poster (printed through shared/print-summary.css, which prints only .print-summary). */
+.run-report-poster { margin-top: 0.6rem; }
+.run-report-poster svg { display: block; border-radius: 6px; }
