@@ -15,6 +15,11 @@ of a-z and 0-9, for example "hard"), and an optional result: a score and up to t
 so a code never contains a name, an account, an address or any text a player typed. Whole numbers are
 limited to 0 .. MAX_VALUE (2**48 - 1); a game with decimals scales them (store tenths as integers).
 
+A code may also carry an opaque DATA payload of at most MAX_DATA bytes (flag bit 0; codes without one are
+byte for byte what they always were). It lets a game send a replay, a ghost line or a mid-run position. The
+game packs and unpacks it, must validate every value on the way in, bound any decompression, and may only put
+numbers in it: never a name or typed text.
+
 A decoded code is DATA TO DISPLAY. It is never executed, never saved as the viewer's own progress and
 never a verified score: the checksum only catches typing mistakes (anyone can make a code with any
 score), so every result carries ``verified: False`` and the UI says so. A friend may show a "ghost
@@ -45,6 +50,9 @@ MAX_STATS = 2
 MAX_MODE = 8
 MAX_COMPACT_LEN = 80                        # longest valid code with no dashes: RUN + 12 + body + 3
 MAX_INPUT_LEN = 400                         # longer pasted text is refused without reading it
+MAX_DATA = 720                              # bytes of payload a code may carry
+MAX_DATA_COMPACT_LEN = 1230                 # longest valid code with a payload and no dashes
+MAX_DATA_INPUT_LEN = 2000                   # longer pasted text is refused without reading it
 SEED_CODE_LEN = _seed.CODE_LEN
 SEED_BASE = len(_seed.ALPHABET)             # 31
 SEED_LIMIT = SEED_BASE ** SEED_CODE_LEN     # 28,629,151, fits in 4 bytes
@@ -66,7 +74,7 @@ MESSAGES = {
 
 
 class RunCodeError(ValueError):
-    """Raised by ``encode``. ``reason`` is one of game, seed, wrong-game, mode, score, stats."""
+    """Raised by ``encode``. ``reason`` is one of game, seed, wrong-game, mode, score, stats, data."""
 
     def __init__(self, reason, message):
         super().__init__(message)
@@ -149,13 +157,14 @@ def _group(body):
 
 # -- encode ----------------------------------------------------------------------------------------
 def encode(fields):
-    """Make a run code from ``{"game", "seed", "mode", "score", "stats"}``; raises ``RunCodeError``.
+    """Make a run code from ``{"game", "seed", "mode", "score", "stats", "data"}``; raises ``RunCodeError``.
 
     game   the game slug (required), for example "tide"
     seed   optional: that game's seed ("TIDE-K7F2Q"; loose typing is fine)
     mode   optional: a-z and 0-9, up to 8 characters ("hard"); stored in lower case
     score  optional whole number 0 .. MAX_VALUE; needed when ``stats`` is given
     stats  optional list of up to two whole numbers, in a fixed order the game defines
+    data   optional bytes (or a list of 0 .. 255), at most MAX_DATA of them; empty means none
     """
     f = fields if isinstance(fields, dict) else {}
     game = f.get("game")
@@ -203,6 +212,14 @@ def encode(fields):
                 raise RunCodeError("stats", "Each stat must be a whole number from 0 to %d." % MAX_VALUE)
         flags |= 0x08 | (len(stats) << 1)
 
+    data = f.get("data")
+    data = [] if data is None else data
+    if not isinstance(data, (bytes, bytearray, list, tuple)) or len(data) > MAX_DATA \
+            or not all(_is_int(b) and 0 <= b <= 255 for b in data):
+        raise RunCodeError("data", "A run code's data must be at most %d bytes." % MAX_DATA)
+    if len(data):
+        flags |= 0x01
+
     out.append(flags)
     if seed_int is not None:
         out.extend(seed_int.to_bytes(4, "big"))
@@ -212,6 +229,9 @@ def encode(fields):
         out.extend(_varint(score))
         for s in stats:
             out.extend(_varint(s))
+    if len(data):
+        out.extend(_varint(len(data)))
+        out.extend(data)
 
     body = _to_b32(out)
     return "%s-%s-%s-%s" % (HEADER, prefix, _group(body), _checksum(prefix, body))
@@ -242,26 +262,40 @@ def _split(s, game):
     return None, "format"
 
 
+def _has_data_bit(prefix, rest):
+    """True when a cleaned code's first body byte says it carries a payload (so it may be a long one)."""
+    if prefix is None or len(rest) < 2:
+        return False
+    head = [_ALIASES.get(c, c) for c in rest[:2]]
+    if any(c not in B32 for c in head):
+        return False
+    return bool(((B32.index(head[0]) << 5 | B32.index(head[1])) >> 2) & 1)
+
+
 def decode(text, game=None):
     """Read a pasted run code. Never raises. Returns a dict:
 
     ok, error ("" or empty / too-long / format / version / checksum / wrong-game), message,
     code (canonical text), game (the seed prefix, "TIDE"), seed ("TIDE-K7F2Q" or ""), mode ("" or "hard"),
-    score (int or None), stats (list of ints), has_result, verified (always False).
+    score (int or None), stats (list of ints), has_result, verified (always False), and ``data`` (a list of byte
+    values) only when the code carries a payload.
 
     Forgives case, spaces, odd dashes, missing dashes (when ``game`` is given) and the look-alikes
     O (for 0), I and L (for 1). Pass ``game`` to also refuse a code made for another game.
     """
     if not isinstance(text, str):
         return _fail("empty")
-    if len(text) > MAX_INPUT_LEN:
+    if len(text) > MAX_DATA_INPUT_LEN:
         return _fail("too-long")
     s = _clean(text)
     if not s:
-        return _fail("empty")
-    if len(s.replace("-", "")) > MAX_COMPACT_LEN:
+        return _fail("too-long" if len(text) > MAX_INPUT_LEN else "empty")
+    compact = len(s.replace("-", ""))
+    if compact > MAX_DATA_COMPACT_LEN:
         return _fail("too-long")
     prefix, rest = _split(s, game)
+    if (compact > MAX_COMPACT_LEN or len(text) > MAX_INPUT_LEN) and not _has_data_bit(prefix, rest):
+        return _fail("too-long")
     if prefix is None:
         return _fail(rest)
     if not _PREFIX_OK.match(prefix):
@@ -281,8 +315,8 @@ def decode(text, game=None):
     flags = data[0]
     if flags >> 5 != FORMAT_VERSION:
         return _fail("version")
-    has_seed, has_result, n_stats, reserved = bool(flags & 0x10), bool(flags & 0x08), (flags >> 1) & 3, flags & 1
-    if reserved or n_stats > MAX_STATS or (n_stats and not has_result):
+    has_seed, has_result, n_stats, has_data = bool(flags & 0x10), bool(flags & 0x08), (flags >> 1) & 3, flags & 1
+    if n_stats > MAX_STATS or (n_stats and not has_result):
         return _fail("format")
     pos = 1
     seed_text = ""
@@ -316,11 +350,21 @@ def decode(text, game=None):
                 return _fail("format")
             stats.append(r[0])
             pos = r[1]
+    payload = None
+    if has_data:
+        r = _read_varint(data, pos)
+        if r is None or not 1 <= r[0] <= MAX_DATA or r[1] + r[0] > len(data):
+            return _fail("format")
+        payload = list(data[r[1]:r[1] + r[0]])
+        pos = r[1] + r[0]
     if pos != len(data):
         return _fail("format")
-    return {"ok": True, "error": "", "message": "", "code": "%s-%s-%s-%s" % (HEADER, prefix, _group(body), check),
+    out = {"ok": True, "error": "", "message": "", "code": "%s-%s-%s-%s" % (HEADER, prefix, _group(body), check),
             "game": prefix, "seed": seed_text, "mode": mode, "score": score, "stats": stats,
             "has_result": has_result, "verified": False}
+    if payload is not None:
+        out["data"] = payload
+    return out
 
 
 def validate(text, game=None):

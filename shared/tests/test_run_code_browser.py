@@ -85,6 +85,24 @@ JS_ENCODE = """(list) => list.map((f) => {
 })"""
 
 
+def test_data_payloads_agree(harness):
+    h = open_page(harness)
+    r = sd.Rng("run-code-data")
+    fields = [{"game": r.choice(["loop", "thaw", "grid"]), "mode": "ghost", "data": [r.below(256) for _ in range(n)]}
+              for n in [1, 2, 7, 40, 200, rc.MAX_DATA]]
+    fields += [{"game": "loop", "data": [0] * (rc.MAX_DATA + 1)}, {"game": "loop", "data": [256]}, {"game": "loop", "data": "x"}]
+    js = h.page.evaluate(JS_ENCODE, fields)
+    for f, got in zip(fields, js):
+        assert got == py_encode(f), len(f["data"])
+    texts = [g["code"] for g in js if "code" in g]
+    texts += [t.lower().replace("-", " ") for t in texts] + [t[:-1] for t in texts] + [t + "0" * 900 for t in texts]
+    texts += [t.replace("-", "") for t in texts[:6]]
+    decoded = h.page.evaluate("(list) => list.map((t) => NoyvjRunCode.decode(t, 'loop'))", texts)
+    for text, d in zip(texts, decoded):
+        assert d == py_shape(rc.decode(text, "loop")), text[:40]
+    assert not h.errors
+
+
 def py_encode(f):
     try:
         return {"code": rc.encode(f)}
