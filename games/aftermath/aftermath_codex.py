@@ -75,12 +75,12 @@ def lifetime_event_records():
     run_log_history once it pays out)."""
     records = []
     for entry in run_log_history:
-        if not isinstance(entry, dict):
+        if not isinstance(entry, dict) or entry.get("tuning"):  # E-6: scaled damage would skew the averages
             continue
         for event in entry.get("event_log", []) or []:
             if isinstance(event, dict) and event.get("type") in EVENT_LABEL:
                 records.append(event)
-    if not runstate.run.is_complete():
+    if not runstate.run.is_complete() and not runstate.run.tuning:
         records.extend(e for e in runstate.run.event_log if e.get("type") in EVENT_LABEL)
     return records
 
@@ -216,7 +216,8 @@ def lifetime_stats():
     logs = [entry for entry in run_log_history if isinstance(entry, dict)]
     category_damage = {c: 0.0 for c in ("weather", "non-weather", "social", "health")}
     per_type = {}
-    for entry in logs:
+    standard = [entry for entry in logs if not entry.get("tuning")]  # E-6: averages use standard rules only
+    for entry in standard:
         for event in entry.get("event_log", []) or []:
             if not isinstance(event, dict) or event.get("type") not in EVENT_LABEL:
                 continue
@@ -245,7 +246,7 @@ def lifetime_stats():
     for label, low, high in STAT_BANDS:
         scores = [
             entry.get("score", 0.0)
-            for entry in logs
+            for entry in standard
             if isinstance(entry.get("skill_strength"), int) and low <= entry["skill_strength"] <= high
         ]
         bands.append({"label": label, "runs": len(scores), "avg_score": (sum(scores) / len(scores)) if scores else None})

@@ -16,6 +16,7 @@ from aftermath_bonuses import (
 )
 from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
 from aftermath_chronicle import _chronicle_payout_notes
+from aftermath_custom import clean_tuning, cycled, knowledge_multiplier
 from aftermath_districts import (
     DEFAULT_DISTRICT, DISTRICT_HITS, DISTRICT_MITIGATION_PER_UNIT, DISTRICT_ORDER, auto_layout, income_units, placed, resilience_part,
 )
@@ -59,8 +60,7 @@ class RunState:
         # E17a: which scenario's schedule this run follows (unknown names
         # fall back to the classic mix).
         self.scenario = scenario if isinstance(scenario, str) and scenario in SCENARIOS else DEFAULT_SCENARIO
-        base_schedule = SCENARIOS[self.scenario]["schedule"]
-        self.schedule = base_schedule * 2 if extended else base_schedule
+        self.schedule = self._scenario_schedule()
         # E-13: a player-built schedule replaces the scenario's (never extended).
         self.custom_events = None
         self.custom_name = None
@@ -128,6 +128,8 @@ class RunState:
         self.omens = False
         # GE-28: opt-in critical insights (saved only when on).
         self.insight = False
+        # E-6: opt-in custom rules ({"events", "resources", "damage", "income"}); None is a standard run (saved only when set).
+        self.tuning = None
         # FY-34 / GE-3: opt-in fog of war: events out of sight are hidden until they arrive (saved only when on).
         self.fog = False
         # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
@@ -140,8 +142,50 @@ class RunState:
 
     @property
     def off_records(self):
-        """A boss run (GE-4) or a districts run (GE-8) plays by different numbers, so it is kept off records, ghosts and codes."""
-        return bool(self.boss or self.layout is not None)
+        """A boss (GE-4), districts (GE-8) or custom-rules (E-6) run plays by different numbers, so it is kept off records,
+        ghosts, codes and the leaderboard."""
+        return bool(self.boss or self.layout is not None or self.tuning)
+
+    def _scenario_schedule(self):
+        """The scenario's own list of events (twice over for an Extended Run)."""
+        base = SCENARIOS[self.scenario]["schedule"]
+        return base * 2 if self.extended else base
+
+    # ---- E-6: custom rules -----------------------------------------------------------------------
+    def set_tuning(self, value, force=False):
+        """Applies (or with None removes) the custom sliders, taking the previous settings back first. Same rules as
+        set_omens, and a built schedule or a friend's challenge has none. `force` is for load_state, whose saved
+        resources already include the starting-resources change."""
+        if self.normalised or self.custom_events or not (force or self.can_change_options()):
+            return False
+        tuning = clean_tuning(value, len(self._scenario_schedule()))
+        had_boss = self.boss
+        if had_boss:
+            self.set_boss(False, force=True)
+        before = self.tuning["resources"] - STARTING_RESOURCES if self.tuning else 0
+        after = tuning["resources"] - STARTING_RESOURCES if tuning else 0
+        self.tuning = tuning
+        schedule = self._scenario_schedule()
+        self.schedule = cycled(schedule, tuning["events"]) if tuning else schedule
+        if force:
+            self.starting_resources += after - before
+        else:
+            self.resources += after - before
+            self.starting_resources = self.resources
+        if had_boss:
+            self.set_boss(True, force=True)
+        return True
+
+    def tuning_multiplier(self):
+        """E-6: the difficulty multiplier on knowledge (1.0 for a standard run). Boss phases are not part of it."""
+        if not self.tuning:
+            return 1.0
+        events = self.schedule[:-len(BOSS_PHASES)] if self.boss else self.schedule
+        return knowledge_multiplier(events, self.tuning)
+
+    def easier_than_standard(self):
+        """E-6: True when the custom rules pay less than standard: such a run earns no playstyle achievement or skill rank."""
+        return self.tuning_multiplier() < 1.0
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
@@ -401,9 +445,15 @@ class RunState:
             factor *= CURSE_FLOOD_FACTOR
         if self.boss_phase_at(index):  # GE-4
             factor *= BOSS_SEVERITY_FACTOR
+        if self.tuning:  # E-6
+            factor *= self.tuning["damage"] / 100.0
         if "lucky_break" in self.mystery_hits(index):  # GE-17: a fixed one event in ten has its damage halved
             factor *= MYSTERY_NODES["lucky_break"]["damage_factor"]
         return factor
+
+    def growth_income_per_unit(self):
+        """What one growth unit pays at each event in this run, for sentences."""
+        return f"{GROWTH_INCOME_PER_UNIT * self.growth_scale():g}"
 
     def growth_locked(self):
         """GE-24: Rich Start cannot buy growth this run."""
@@ -419,8 +469,9 @@ class RunState:
         return int(max(0, units - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
 
     def growth_scale(self):
-        """GE-7: 0.5 under the Famine curse, else 1."""
-        return CURSE_GROWTH_FACTOR if "famine" in self.curses else 1.0
+        """What a growth unit pays compared with the standard: GE-7's Famine curse halves it, E-6 can set it."""
+        curse = CURSE_GROWTH_FACTOR if "famine" in self.curses else 1.0
+        return curse * (self.tuning["income"] / GROWTH_INCOME_PER_UNIT) if self.tuning else curse
 
     @property
     def aid_given(self):
@@ -693,17 +744,20 @@ class RunState:
             **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}),
             **({"hit": list(DISTRICT_HITS[event_type])} if self.layout is not None else {}), **extras,
         })
+        if self.tuning and self.tuning["damage"] < 100:
+            self.event_log[-1]["scale"] = self.tuning["damage"] / 100.0  # E-6: flawless is judged against the scaled base
         if insight and entry_is_flawless(self.event_log[-1]):
             self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double
         self.event_index += 1
         self.resources_log.append(self.resources)  # Z-3d
         self.allocation_history = []  # GE-18: nothing to undo after Resolve
         self._alloc_districts = []
-        if entry_is_flawless(self.event_log[-1]):
+        easier = self.easier_than_standard()  # E-6
+        if entry_is_flawless(self.event_log[-1]) and not easier:
             _note_achievement_progress(ever_flawless_defense=True)  # GE-15
 
         _note_achievement_progress(ever_faced_event=True)
-        if severity_label(severity) == "severe" and self.resources > 0:
+        if severity_label(severity) == "severe" and self.resources > 0 and not easier:
             _note_achievement_progress(ever_survived_severe_event=True)
 
         if self.is_complete() and self.gauntlet:
@@ -715,10 +769,12 @@ class RunState:
             if self.run_number > runstate.highest_awarded_run:
                 runstate.skill_tree.add_knowledge(self.knowledge_points_earned())
                 runstate.skill_tree.save()
-                runstate.run_history.append(self.run_score())
+                multiplier = self.tuning_multiplier()  # E-6: history compares runs on the Classic scale
+                comparable = self.run_score() * multiplier if self.tuning else self.run_score()
+                runstate.run_history.append(comparable)
                 save_run_history(runstate.run_history)
                 runstate.memory_just_formed = record_societal_memory(self.event_log, self.run_score())  # E29
-                runstate.curriculum_just_completed = None if self.custom_events else note_curriculum_run(self)  # E19
+                runstate.curriculum_just_completed = None if self.custom_events or self.tuning else note_curriculum_run(self)  # E19
                 runstate.legacy_events.update(entry["type"] for entry in self.event_log)
                 save_legacy_events(runstate.legacy_events)
                 # E4: build out the legacy system beyond its original
@@ -759,6 +815,8 @@ class RunState:
                         **({"curses": list(self.curses)} if self.curses else {}),
                         **({"boss": True} if self.boss else {}),
                         **({"districts": True} if self.layout is not None else {}),
+                        # E-6: a custom-rules run keeps its settings and its score on the Classic scale.
+                        **({"tuning": dict(self.tuning), "comparable": comparable} if self.tuning else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -769,9 +827,10 @@ class RunState:
                 file_run_ghost(self)  # Z-3d
                 _chronicle_payout_notes(self)  # E-7: a memory that formed and a lesson that was finished
                 earn_monument(self)  # GE-30: a top-three score leaves a monument
-                record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
+                if not easier:
+                    record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
                 _season_run_finished(self.resources)
-                if not self.custom_events and not self.off_records:  # E-13 / GE-4 / GE-8: a hand-built or boss schedule never competes on the board
+                if not self.custom_events and not self.off_records:  # E-13 / GE-4 / GE-8 / E-6: a changed run never competes on the board
                     _report_hardest_schedule(self)  # E23
 
                 # Playstyle achievements -- only recorded the first time a
@@ -779,6 +838,8 @@ class RunState:
                 # knowledge/history/legacy payout above), so reloading a
                 # stale pre-completion save and re-resolving it can't
                 # re-trigger these either.
+                if easier:  # E-6: an easier-than-standard run earns no achievement from its numbers
+                    return True
                 if self.resources > self.starting_resources:
                     _note_achievement_progress(ever_profitable_run=True)
                 if self.growth_capacity >= 3 and self.growth_capacity > self.resilience_capacity:
@@ -818,10 +879,17 @@ class RunState:
         factor = self.custom_knowledge_factor()
         if factor < 1.0:
             base = max(1, round(base * factor))
+        multiplier_rules = self.tuning_multiplier()  # E-6
+        if self.tuning:
+            base = max(1, round(max(0, raw) * multiplier_rules))
         flawless = flawless_count(self.event_log)
         insights = self.insight_count()  # GE-28
         _faced, boss_held, boss_bonus = boss_knowledge(self.event_log)  # GE-4
         bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE + boss_bonus
+        flawless_bonus = bonus - insights * INSIGHT_BONUS_KNOWLEDGE - boss_bonus
+        if multiplier_rules < 1.0:  # E-6: easier rules scale the flawless points too (a soft damage scale makes them easy)
+            scaled = round(flawless_bonus * multiplier_rules)
+            bonus, flawless_bonus = bonus - flawless_bonus + scaled, scaled
         before_curses = base + bonus
         multiplier = curse_multiplier(self.curses)  # GE-7: never below 1, so a curse can only add
         total = max(before_curses, int(before_curses * multiplier + 0.5))
@@ -834,7 +902,8 @@ class RunState:
             "base": base,
             "floor_applied": raw < 1,
             "flawless": flawless,
-            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE - boss_bonus,
+            "flawless_bonus": flawless_bonus,
+            "rules_multiplier": multiplier_rules,
             "boss_bonus": boss_bonus,
             "boss_held": boss_held,
             "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,

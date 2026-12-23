@@ -4,6 +4,7 @@ from js import document
 
 import aftermath_runstate as runstate
 from aftermath_boss import BOSS_NAME, boss_intro_text
+from aftermath_custom import CUSTOM_SLIDERS, clean_tuning, cycled, knowledge_multiplier, standard_tuning, tuning_text
 from aftermath_gauntletui import build_gauntlet_list, render_gauntlet_list
 from aftermath_persist import _el, run_log_history
 from aftermath_rules import DEFAULT_SCENARIO, SCENARIOS
@@ -15,7 +16,11 @@ from aftermath_variants import (
 
 TWIST_CHOICES = [(key, twist["label"]) for key, twist in TWISTS.items()] + [(SURPRISE_TWIST, "Surprise me (fixed by the run number)")]
 CURSE_IDS = {key: f"curse-{key}-toggle" for key in CURSES}
-RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle", "boss-toggle", "districts-toggle", "fog-toggle") + tuple(CURSE_IDS.values())  # the controls whose change event applies the options (game.py wires them)
+SLIDER_IDS = {key: f"custom-{key}-slider" for key in CUSTOM_SLIDERS}
+RUN_OPTION_IDS = (
+    ("twist-select", "omens-toggle", "insight-toggle", "boss-toggle", "districts-toggle", "fog-toggle", "custom-toggle")
+    + tuple(SLIDER_IDS.values()) + tuple(CURSE_IDS.values())
+)  # the controls whose change event applies the options (game.py wires them)
 INTRO = (
     "Optional ways to start a run. Pick them before your first event; a run under way keeps what it began with. "
     "Nothing here is required for anything in the game, and none of it is left to chance."
@@ -79,6 +84,7 @@ def build_run_options():
     body.appendChild(_make("p", "districts-blurb", "comparison-message"))
     _check_row(body, "fog-toggle", "Fog of war, hard mode (events stay hidden until they arrive, or until your skills see them)")  # FY-34
     body.appendChild(_make("p", "fog-blurb", "comparison-message"))
+    _build_custom_rules(body)  # E-6
     group = _make("fieldset", "curses-group", "run-option-group")
     group.appendChild(_make("legend", None, "", "Cursed seasons (optional, up to three)"))
     for key, curse in CURSES.items():
@@ -89,6 +95,96 @@ def build_run_options():
     status.setAttribute("role", "status")
     body.appendChild(status)
     build_gauntlet_list(body)  # GE-11
+
+
+def _build_custom_rules(body):
+    """E-6: the opt-in sliders, their readouts and the difficulty line."""
+    group = _make("fieldset", "custom-group", "run-option-group")
+    group.appendChild(_make("legend", None, "", "Custom rules (optional)"))
+    _check_row(group, "custom-toggle", "Set my own event count, starting resources, damage and growth income")
+    for key, (label, low, high, step, standard) in CUSTOM_SLIDERS.items():
+        row = _make("label", None, "custom-rules-row")
+        row.setAttribute("for", SLIDER_IDS[key])
+        row.appendChild(_make("span", None, "custom-rules-name", label))
+        slider = _make("input", SLIDER_IDS[key])
+        for name, value in (("type", "range"), ("min", low), ("max", high), ("step", step), ("aria-label", label)):
+            slider.setAttribute(name, str(value))
+        slider.value = str(standard if standard is not None else len(SCENARIOS[DEFAULT_SCENARIO]["schedule"]))
+        row.appendChild(slider)
+        row.appendChild(_make("span", f"custom-{key}-value", "custom-rules-value", slider.value))
+        group.appendChild(row)
+    blurb = _make("p", "custom-blurb", "comparison-message")
+    blurb.setAttribute("aria-live", "polite")
+    group.appendChild(blurb)
+    body.appendChild(group)
+
+
+def _scenario_length():
+    run = runstate.run
+    return len(SCENARIOS[run.scenario]["schedule"]) * (2 if run.extended else 1)
+
+
+def _slider_values():
+    """What the sliders say, as whole numbers (the standard value for anything unreadable)."""
+    standard = standard_tuning(_scenario_length())
+    out = {}
+    for key, element_id in SLIDER_IDS.items():
+        try:
+            out[key] = int(float(_value(element_id)))
+        except ValueError:
+            out[key] = standard[key]
+    return out
+
+
+def chosen_tuning():
+    """The custom settings the controls ask for, or None (box off, or nothing changed)."""
+    return clean_tuning(_slider_values(), _scenario_length()) if _checked("custom-toggle") else None
+
+
+CUSTOM_OFF_TEXT = "Off. The run uses the standard numbers."
+CUSTOM_SAME_TEXT = "Standard settings: nothing changes until a slider moves."
+
+
+def custom_line(tuning, events):
+    """E-6: the settings, the difficulty multiplier and what being custom costs, in words."""
+    return (
+        f"Custom run: {tuning_text(tuning)}. Difficulty \u00d7{knowledge_multiplier(events, tuning):g} on knowledge "
+        "(a standard run is \u00d71; it compares what a plain growth-first line ends with). Tagged custom in Past Runs and "
+        "kept off records, ghosts, run codes and the leaderboard."
+        + (" Easier than standard, so it earns no achievement from its numbers." if knowledge_multiplier(events, tuning) < 1 else "")
+    )
+
+
+def _render_custom_rules(editable):
+    run = runstate.run
+    box = _el("custom-toggle")
+    if box is None:
+        return
+    free = run.can_change_options() and not run.normalised
+    if free and run.tuning:
+        box.checked = True
+    elif free and box.checked and chosen_tuning() is not None:  # e.g. a standard save was loaded over the sliders
+        box.checked = False
+    box.disabled = not editable or bool(run.custom_events)
+    shown = run.tuning if (run.tuning and (free or not editable)) else None
+    standard = standard_tuning(_scenario_length())
+    for key, element_id in SLIDER_IDS.items():
+        slider = _el(element_id)
+        if shown:
+            slider.value = str(shown[key])
+        elif not box.checked:
+            slider.value = str(standard[key])
+        slider.disabled = not (editable and box.checked) or bool(run.custom_events)
+        _el(f"custom-{key}-value").innerText = str(slider.value)
+    tuning = run.tuning if not editable else chosen_tuning()
+    blurb = _el("custom-blurb")
+    if run.custom_events:
+        blurb.innerText = "A built schedule keeps the standard numbers."
+    elif tuning:
+        schedule = SCENARIOS[run.scenario]["schedule"] * (2 if run.extended else 1)
+        blurb.innerText = custom_line(tuning, cycled(schedule, tuning["events"]))
+    else:
+        blurb.innerText = CUSTOM_SAME_TEXT if editable and box.checked else CUSTOM_OFF_TEXT
 
 
 def _value(element_id, default=""):
@@ -118,6 +214,7 @@ def apply_run_options(run):
     run.set_twist(resolve_twist_choice(_value("twist-select", DEFAULT_TWIST), run.run_number))
     run.set_omens(_checked("omens-toggle"))  # GE-27
     run.set_insight(_checked("insight-toggle"))  # GE-28
+    run.set_tuning(chosen_tuning())  # E-6: before the boss, whose phases go after the schedule this builds
     run.set_boss(_checked("boss-toggle"))  # GE-4
     run.set_fog(_checked("fog-toggle"))  # FY-34
     run.set_districts(_checked("districts-toggle"))  # GE-8: last, so the starting units a twist adds are laid out too
@@ -219,6 +316,7 @@ def render_run_options():
     if insight_blurb is not None:
         insight_number = run.run_number if not editable else next_run_number()
         insight_blurb.innerText = insight_line(insight_number, len(run.schedule), run.insight if not editable else _checked("insight-toggle"))
+    _render_custom_rules(editable)  # E-6
     boss_box = _el("boss-toggle")  # GE-4
     if boss_box is not None:
         if run.can_change_options() and not run.normalised:
@@ -277,7 +375,7 @@ def render_run_options():
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = ([SCENARIOS[run.scenario]["label"] + " scenario"] if run.scenario != DEFAULT_SCENARIO and not run.custom_events else []) + (["Extended run"] if run.extended else []) + ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Fog of war"] if run.fog else []) + (["Settlement districts"] if run.layout is not None else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
+        parts = ([SCENARIOS[run.scenario]["label"] + " scenario"] if run.scenario != DEFAULT_SCENARIO and not run.custom_events else []) + (["Extended run"] if run.extended else []) + ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Fog of war"] if run.fog else []) + (["Settlement districts"] if run.layout is not None else []) + (["Custom rules"] if run.tuning else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
         status.innerText = (
             "Active in this run: " + ", ".join(parts) + "." if parts else "No modifiers are active in this run."
         )

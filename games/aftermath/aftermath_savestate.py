@@ -86,6 +86,8 @@ def get_state():
         **({"omens": True} if runstate.run.omens else {}),
         # GE-28: critical insights, only when switched on.
         **({"insight": True} if runstate.run.insight else {}),
+        # E-6: the custom sliders, only for a custom-rules run.
+        **({"tuning": dict(runstate.run.tuning)} if runstate.run.tuning else {}),
         # FY-34: fog of war, only when switched on.
         **({"fog": True} if runstate.run.fog else {}),
         # GE-4: the Compound Disaster boss (two more events at the end of the schedule), only when switched on.
@@ -152,6 +154,8 @@ def load_state(data):
             custom_name=data.get("custom_name") if isinstance(data.get("custom_name"), str) else None,
         )
     runstate.run = restored
+    if data.get("tuning") is not None:  # E-6: absent from older saves; anything out of range is a standard run
+        runstate.run.set_tuning(data["tuning"], force=True)
     if data.get("boss") is True:  # GE-4: absent from older saves; a challenge or built schedule has no boss
         runstate.run.set_boss(True, force=True)
     runstate.run.event_index = data["event_index"]

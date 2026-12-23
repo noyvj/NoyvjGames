@@ -6,6 +6,7 @@ from pyodide.ffi import create_proxy
 import aftermath_runstate as runstate
 from aftermath_bonuses import format_duration, founding_silenced, run_timer_enabled
 from aftermath_boss import BOSS_NAME, boss_phase_of
+from aftermath_custom import tuning_text
 from aftermath_districts import DISTRICTS
 from aftermath_mystery import MYSTERY_NODES, mystery_event_text
 from aftermath_pastruns import expected_next_event_damage
@@ -133,6 +134,8 @@ def knowledge_breakdown_lines(run_state):
             f"Custom schedule: {info['schedule_factor'] * 100:.0f}% of the Classic mix's damage, "
             "so the base knowledge is scaled to match"
         )
+    if run_state.tuning:  # E-6
+        lines.append(f"Custom rules: difficulty \u00d7{info['rules_multiplier']:g} on the base knowledge = {info['base']}")
     if info["floor_applied"]:
         lines.append("Minimum of 1 applied: no run ever earns nothing")
     if info["flawless"]:
@@ -152,6 +155,8 @@ def knowledge_breakdown_lines(run_state):
 def knowledge_preview_detail(run_state):
     info = run_state.knowledge_breakdown()
     detail = f"{info['base']} from {info['resources']:.0f} resources"
+    if run_state.tuning:  # E-6
+        detail += f" \u00d7{info['rules_multiplier']:g} custom rules"
     if info["flawless"]:
         detail += f", +{info['flawless_bonus']} Flawless Defense"
     if info["insights"]:  # GE-28
@@ -174,7 +179,8 @@ def run_summary_text(run_state=None):
         + ("" if done else " - in progress")
         + (f" - with neighbour aid +{run_state.aid_given:.0f}" if run_state.aid_given else "")  # R-31
         + (f" - {curse_text(run_state.curses)}" if run_state.curses else "")  # GE-7
-        + (" - fog of war" if run_state.fog else ""),  # FY-34
+        + (" - fog of war" if run_state.fog else "")  # FY-34
+        + (f" - custom rules ({tuning_text(run_state.tuning)}; difficulty \u00d7{run_state.tuning_multiplier():g})" if run_state.tuning else ""),  # E-6
         f"{'Score' if done else 'Resources so far'}: {run_state.run_score():.0f}"
         + (f" ({adjusted_text(run_state.run_score(), run_state.event_log)})" if done else "")
         + (f" | Knowledge earned: {run_state.knowledge_points_earned()}" if done else ""),

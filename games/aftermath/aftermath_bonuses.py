@@ -375,6 +375,8 @@ def fastest_run_number():
     """The run number with the shortest timed finish (the earliest one on a tie), or None when no run was timed."""
     best, best_number = None, None
     for entry in run_log_history:
+        if isinstance(entry, dict) and entry.get("tuning"):  # E-6: a shorter custom run is not a faster one
+            continue
         seconds = entry_seconds(entry)
         if seconds is not None and isinstance(entry, dict) and (best is None or seconds < best):
             best, best_number = seconds, entry.get("run_number")

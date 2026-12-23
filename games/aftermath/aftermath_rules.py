@@ -273,7 +273,16 @@ def entry_is_flawless(entry):
     base = EVENT_BASE_DAMAGE.get(entry.get("type"))
     if base is None:
         return False
+    scale = entry.get("scale", 1.0)  # E-6: a damage scale under 100% lowers the bar with it
+    if isinstance(scale, (int, float)) and 0 < scale < 1:
+        base *= scale
     return entry.get("damage", base) <= base * FLAWLESS_DAMAGE_FRACTION + 1e-9
+
+
+def comparable_score(entry):
+    """E-6: a logged run's score on the Classic scale (a custom-rules run stores it; every other run's is its score)."""
+    value = entry.get("comparable", entry.get("score", 0))
+    return value if isinstance(value, (int, float)) else 0
 
 
 def flawless_count(event_log):

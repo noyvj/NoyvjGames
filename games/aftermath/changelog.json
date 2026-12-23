@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: custom rules in the Modifiers menu. Tick the box and set your own number of events (3 to 14), starting resources, damage scale and growth income. The difficulty multiplier on knowledge is shown as you move the sliders: it compares what a plain growth-first line ends with under your settings and on a standard run, so a custom run played well pays about what a standard one does. Custom runs are tagged in Past Runs and kept off records, ghosts, run codes and the leaderboard; easier-than-standard ones earn no achievement from their numbers."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: the fog of war now lets your skills see into it. Early Warning Systems shows the next event and Mutual Aid Network two more (three with both), and the fogged forecast line says which skill would show more. Their damage reduction is unchanged, and hidden events stay hidden everywhere else."
   },
   {
