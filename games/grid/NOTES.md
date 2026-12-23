@@ -856,3 +856,10 @@ standard start, weather variability on, every optional mode off, career perks of
 switched on during the run marks the score "with extras", which never replaces an unmarked one. Without a date (an old
 page) the button still only sets the seed. Friend comparison is not built: there is no friend system, and an opt-in
 leaderboard would need a board in `app/boards.py`.
+
+## GC-7 the siting map (2026-12-24)
+Owner decision La39: one small map serves GC-7 and the transmission lines of R4-GR-3 (both built here). Off by default,
+switched on before the first build (`set_map`). Plants (not batteries) need a picked tile (a build blocker says so), three
+to a tile. The effect is on the round's delivered output (a `capacity_adjuster`), not on installed capacity, emissions or
+the clean score. Units lost to damage, breakdown, retire or undo drop the newest site of their type (`map_sync`).
+The daily grid and campaign levels leave the map off; the what-if replay and the replay code do not model it.

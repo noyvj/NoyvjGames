@@ -73,6 +73,12 @@ class FakeElement:
         self._innerHTML = value
         self.children = []
 
+    def setAttribute(self, name, value):
+        self.__dict__.setdefault("attributes", {})[name] = str(value)
+
+    def getAttribute(self, name):
+        return self.__dict__.get("attributes", {}).get(name)
+
     def appendChild(self, child):
         self.children.append(child)
         return child

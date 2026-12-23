@@ -44,6 +44,7 @@ from grid_neighbours_ui import render_neighbours
 from grid_dispatch_ui import render_dispatch
 from grid_challenge_ui import render_challenges
 from grid_daily_ui import render_daily
+from grid_siting_ui import render_map
 from grid_features_ui import render_autopilot, render_market, render_rnd, render_storm, render_town
 from grid_achievement_cards import update_achievements_display
 from grid_sandbox import render_sandbox_balance
@@ -175,6 +176,7 @@ def render():
     render_neighbours()
     render_dispatch()
     render_daily()
+    render_map()
     render_town()
     render_storm()
     render_rnd()

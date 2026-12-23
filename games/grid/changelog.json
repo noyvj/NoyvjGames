@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Siting map (optional): turn it on before your first build and every power plant goes on a tile of a small regional map. Ridges suit wind, deserts solar, rivers hydro; far tiles need a power line; coal or nuclear next to the city costs a little each round."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Daily grid: Play today's run now sets up the same grid for everyone on that date, with its own demand pace and surges, weather on and career perks off. After 20 rounds your score (the share of demand met with clean power) is fixed and listed next to your earlier days."
     },
     {

@@ -71,7 +71,7 @@ class GridStateDaily:
         self.steeper_demand_growth_enabled = False
         self.weather_variability_enabled = True
         self.boss_rounds_enabled = self.storm_enabled = self.market_enabled = False
-        self.neighbours_on = self.dispatch_on = False
+        self.neighbours_on = self.dispatch_on = self.map_on = False
         self.rnd_levels = {t: 0 for t in self.rnd_levels}
         self.rnd_dead_ends = {t: 0 for t in self.rnd_dead_ends}
         self.rnd_attempts = 0
@@ -105,6 +105,7 @@ class GridStateDaily:
             ("neighbour trading", self.neighbours_on),
             ("the regional grid", self.regional_grid_connected),
             ("the dispatch puzzle", self.dispatch_on),
+            ("the siting map", self.map_on),
             ("the R&D lab", self.rnd_attempts > 0),
             ("new technology", any(self.new_built.values())),
         )
