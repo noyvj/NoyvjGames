@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-23",
+      "entry": "New: Look back at past rounds. A slider under the round recap lets you slide through the rounds you have played and read, for each one, the demand, your funds after it, the fleet you had, whether there was a disruption or an aging breakdown and how the weather changed renewable output. It only reads: moving the slider never changes the game. The last 100 rounds are kept and saved with your run; older saves load unchanged."
+    },
+    {
       "date": "2026-10-12",
       "entry": "New: a Today's run button above Run setup. It puts the UTC date's seed on a fresh run, so everyone who plays it that day faces the same weather, disruptions and breakdowns. It only works on a run you have not started (a run under way is never replaced, and the button tells you how to start a fresh one), and finishing a run on today's seed counts once for the day in the hub's Today strip. A day you skip costs nothing."
     },
