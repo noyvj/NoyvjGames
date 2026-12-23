@@ -20,6 +20,7 @@ const CHAMP_PY_MODULES = [
   "champ_practice_base.py",
   "champ_reports.py",
   "champ_leech.py",
+  "champ_mnemonic.py",
   "champ_semesters.py",
   "champ_arrange.py",
   "champ_legend.py",
@@ -41,6 +42,18 @@ const CHAMP_PY_MODULES = [
   "champ_accent.py",
   "champ_prefs.py",
   "champ_shop.py",
+  "champ_extras.py",
+  "champ_focus.py",
+  "champ_stickers.py",
+  "champ_mascot.py",
+  "champ_recap.py",
+  "champ_hardcore.py",
+  "champ_seasons.py",
+  "champ_mockexam.py",
+  "champ_detective.py",
+  "champ_cloze_data.py",
+  "champ_cloze.py",
+  "champ_matrix.py",
   "champ_practice.py",
   "champ_wateropts.py",
   "champ_farm.py",
@@ -58,6 +71,7 @@ const CHAMP_PY_MODULES = [
   "champ_minigames_arcade.py",
   "champ_minigames_games.py",
   "champ_minigames_amis.py",
+  "champ_minigames_clock.py",
   "champ_minigames_registry.py",
   "minigames.py",
   "formats.py",
@@ -136,7 +150,7 @@ async function main() {
     if (boutiqueTick) boutiqueTick();
     const cafeTick = pyodide.globals.get("cafe_tick");
     if (cafeTick) cafeTick();
-    for (const name of ["pairs_tick", "gaps_tick", "listenpick_tick", "wordorder_tick", "amis_tick"]) {
+    for (const name of ["pairs_tick", "gaps_tick", "listenpick_tick", "wordorder_tick", "amis_tick", "clock_tick"]) {
       const tick = pyodide.globals.get(name);
       if (tick) tick();
     }

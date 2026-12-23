@@ -73,6 +73,7 @@ _PART_NAMES = (
     "champ_minigames_arcade",
     "champ_minigames_games",
     "champ_minigames_amis",
+    "champ_minigames_clock",
     "champ_minigames_registry",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]

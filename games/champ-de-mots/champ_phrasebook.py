@@ -10,6 +10,7 @@ from champ_model import state
 from champ_util import _element
 from champ_review_base import PHRASEBOOK_EMPTY_MESSAGE, PHRASEBOOK_LIMIT, PHRASEBOOK_MODE
 from champ_review import start_review
+from champ_mnemonic import get_sticker
 
 
 # render() is defined in champ_renderer, which comes later in the module list; champ_renderer puts it here when it
@@ -137,5 +138,11 @@ def render_phrasebook():
         phrasebook_proxies.append(proxy)
         remove.addEventListener("click", proxy)
         row.appendChild(text)
+        sticker = get_sticker(plot_id)
+        if sticker:
+            note = document.createElement("span")
+            note.className = "phrasebook-sticker"
+            note.innerText = f"Sticker: {sticker}"
+            row.appendChild(note)
         row.appendChild(remove)
         listing.appendChild(row)

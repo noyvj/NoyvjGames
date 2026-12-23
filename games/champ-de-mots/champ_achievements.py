@@ -9,6 +9,7 @@ from js import document
 import champ_runstate as runstate
 from champ_catalog import _read_json_asset
 from champ_util import _element
+from champ_model import state
 from champ_stats import automated_plot_count, fully_automated_row_count
 
 
@@ -69,7 +70,43 @@ def row_achievement_id(threshold):
     return f"row_{threshold}"
 
 
+# L-25: plot ids answered correctly in the practice panel or the Review tab while Hardcore mode was on (changed in place).
+hardcore_done = set()
+HARDCORE_ACHIEVEMENT_ID = "hardcore_week"
+
+
+def hardcore_week_progress():
+    """(done, total) for the week closest to complete under Hardcore (a finished week first, then the fullest)."""
+    best = (0, 1)
+    for row in state.rows:
+        plots = state.row_plots(row.sequence)
+        if not plots:
+            continue
+        done = sum(1 for plot in plots if plot.plot_id in hardcore_done)
+        if done * best[1] > best[0] * len(plots):
+            best = (done, len(plots))
+    return best
+
+
+def hardcore_week_complete():
+    done, total = hardcore_week_progress()
+    return total > 0 and done == total
+
+
+def _validated_hardcore_done(raw):
+    if not isinstance(raw, list):
+        return set()
+    return {pid for pid in raw if isinstance(pid, str) and pid in state.plots_by_id}
+
+
+def load_hardcore_done(raw):
+    value = _validated_hardcore_done(raw)
+    hardcore_done.clear()
+    hardcore_done.update(value)
+
+
 ACHIEVEMENT_CHECKS = {
+    HARDCORE_ACHIEVEMENT_ID: hardcore_week_complete,
     **{
         automated_achievement_id(t): (lambda t=t: automated_plot_count() >= t)
         for t in ACHIEVEMENT_AUTOMATED_THRESHOLDS
@@ -85,6 +122,7 @@ ACHIEVEMENT_CHECKS = {
 # a progress readout -- unlike SOL's mix of one-shot milestones and
 # numeric ones (ACHIEVEMENTS-SYSTEM-DESIGN.md §3).
 ACHIEVEMENT_PROGRESS = {
+    HARDCORE_ACHIEVEMENT_ID: hardcore_week_progress,
     **{
         automated_achievement_id(t): (lambda t=t: (automated_plot_count(), t))
         for t in ACHIEVEMENT_AUTOMATED_THRESHOLDS
@@ -129,6 +167,14 @@ def _tier_progress(thresholds, id_for):
     }
 
 
+def _hardcore_group():
+    entry = ACHIEVEMENTS_BY_ID[HARDCORE_ACHIEVEMENT_ID]
+    if hardcore_week_complete():
+        return {"earned": [{"id": entry["id"], "label": entry["label"]}], "next": None}
+    done, total = hardcore_week_progress()
+    return {"earned": [], "next": {"id": entry["id"], "label": entry["label"], "current": done, "target": total}}
+
+
 def achievements_summary():
     """Game-facing tiered view for the in-game panel -- kept as its own
     shape per ACHIEVEMENTS-SYSTEM-DESIGN.md §3's documented judgment call:
@@ -140,6 +186,7 @@ def achievements_summary():
     return {
         "automated": _tier_progress(ACHIEVEMENT_AUTOMATED_THRESHOLDS, automated_achievement_id),
         "rows": _tier_progress(ACHIEVEMENT_ROW_THRESHOLDS, row_achievement_id),
+        "hardcore": _hardcore_group(),
     }
 
 
@@ -232,6 +279,7 @@ ACHIEVEMENT_GLYPHS = {
     'row_5': ('🧺', 'basket'),
     'row_11': ('🍎', 'apple'),
     'row_23': ('🥖', 'baguette'),
+    'hardcore_week': ('🌶️', 'chili'),
 }
 
 
@@ -301,6 +349,12 @@ def render_achievements():
     rows_heading.innerText = "Full weeks automated"
     panel.appendChild(rows_heading)
     _render_achievement_group(panel, summary["rows"])
+
+    hardcore_heading = document.createElement("p")
+    hardcore_heading.className = "achievement-heading"
+    hardcore_heading.innerText = "Hardcore mode"
+    panel.appendChild(hardcore_heading)
+    _render_achievement_group(panel, summary["hardcore"])
 
     # A link out to the hub-wide achievements dashboard (planning/
     # ACHIEVEMENTS-SYSTEM-DESIGN.md §5, and the "roll achievements out

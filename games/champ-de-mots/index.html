@@ -86,6 +86,7 @@
   <script src="../../shared/calm-mode.js"></script>
 <link rel="stylesheet" href="minigames.css">
 <link rel="stylesheet" href="visual-styles.css">
+<link rel="stylesheet" href="seasons.css">
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
 <script src="../../shared/tutorial.js"></script>
@@ -116,6 +117,16 @@
       <button id="planner-toggle-button" class="secondary" type="button">📅 Exam planner</button>
       <button id="phrasebook-toggle-button" class="secondary" type="button">📒 My phrasebook (0)</button>
       <button id="liaison-toggle-button" class="secondary" type="button">🗣️ Liaison practice</button>
+      <button id="focus-toggle-button" class="secondary" type="button">⏱️ Study timer</button>
+      <button id="stickers-toggle-button" class="secondary" type="button">🏷️ My stickers</button>
+      <button id="mascot-toggle-button" class="secondary" type="button">🧑‍🌾 Scarecrow</button>
+      <button id="recap-toggle-button" class="secondary" type="button">🗓️ Weekly recap</button>
+      <button id="hardcore-toggle-button" class="secondary" type="button">🌶️ Hardcore mode</button>
+      <button id="seasons-toggle-button" class="secondary" type="button">🍂 Farm seasons</button>
+      <button id="mockexam-toggle-button" class="secondary" type="button">📝 Mock exam</button>
+      <button id="detective-toggle-button" class="secondary" type="button">🕵️ Error detective</button>
+      <button id="cloze-toggle-button" class="secondary" type="button">📖 Cloze stories</button>
+      <button id="matrix-toggle-button" class="secondary" type="button">🧮 Conjugation matrix</button>
       <button id="achievements-toggle-button" class="secondary" type="button">🏆 Achievements</button>
       <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md,
            origin K16): same hidden-until-opened idiom as Achievements
@@ -657,6 +668,7 @@
         <p id="practice-prompt" class="practice-prompt"></p>
         <p id="practice-note" class="practice-note" hidden></p>
       </div>
+      <div id="practice-sticker" class="practice-blurb practice-sticker" hidden></div>
       <div id="practice-leech" class="practice-blurb practice-leech" hidden>
         <p id="practice-leech-what" class="practice-blurb-line"></p>
         <p id="practice-leech-pieces" class="practice-blurb-line"></p>
@@ -791,6 +803,16 @@
       <button id="proficiency-close-button" class="secondary practice-close">Close test</button>
     </div>
 
+    <section id="focus-panel" hidden></section>
+    <section id="stickers-panel" hidden></section>
+    <section id="mascot-panel" hidden></section>
+    <section id="recap-panel" hidden></section>
+    <section id="hardcore-panel" hidden></section>
+    <section id="seasons-panel" hidden></section>
+    <section id="mockexam-panel" hidden></section>
+    <section id="detective-panel" hidden></section>
+    <section id="cloze-panel" hidden></section>
+    <section id="matrix-panel" hidden></section>
     <div id="liaison-panel" class="section practice" hidden>
       <p id="growth-marker-liaison" class="growth-marker"></p>
       <div class="panel-hero panel-hero--liaison" aria-hidden="true">🗣️</div>
@@ -990,6 +1012,8 @@
     </div>
     <!-- LM-1: a one-line summary per semester (built by game.py's render_semesters()); the bands themselves are inside #farm. -->
     <div id="semester-summary" class="semester-summary" role="group" aria-label="Semester summary"></div>
+    <div id="season-strip" class="season-strip" hidden></div>
+    <div id="mascot" class="mascot" hidden></div>
     <div id="farm" class="farm"></div>
   </div>
 

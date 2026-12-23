@@ -116,6 +116,56 @@
       "Liaison practice"
     ],
     [
+      "focus-panel",
+      "focus-toggle-button",
+      "Study timer"
+    ],
+    [
+      "stickers-panel",
+      "stickers-toggle-button",
+      "My stickers"
+    ],
+    [
+      "mascot-panel",
+      "mascot-toggle-button",
+      "Scarecrow"
+    ],
+    [
+      "recap-panel",
+      "recap-toggle-button",
+      "Weekly recap"
+    ],
+    [
+      "hardcore-panel",
+      "hardcore-toggle-button",
+      "Hardcore mode"
+    ],
+    [
+      "seasons-panel",
+      "seasons-toggle-button",
+      "Farm seasons"
+    ],
+    [
+      "mockexam-panel",
+      "mockexam-toggle-button",
+      "Mock exam"
+    ],
+    [
+      "detective-panel",
+      "detective-toggle-button",
+      "Error detective"
+    ],
+    [
+      "cloze-panel",
+      "cloze-toggle-button",
+      "Cloze stories"
+    ],
+    [
+      "matrix-panel",
+      "matrix-toggle-button",
+      "Conjugation matrix"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -250,11 +300,23 @@
       "#legend"
     ],
     "side": [
+      "#season-strip",
+      "#mascot",
       "#status > .controls",
       "#placement-hint",
       "#combo-display",
       "#review-section",
       "#liaison-toggle-button",
+      "#focus-toggle-button",
+      "#stickers-toggle-button",
+      "#mascot-toggle-button",
+      "#recap-toggle-button",
+      "#hardcore-toggle-button",
+      "#seasons-toggle-button",
+      "#mockexam-toggle-button",
+      "#detective-toggle-button",
+      "#cloze-toggle-button",
+      "#matrix-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

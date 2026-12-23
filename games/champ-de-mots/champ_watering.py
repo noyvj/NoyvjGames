@@ -8,6 +8,7 @@ from champ_util import _element
 
 
 REVIEW_NUDGE_DAYS = 1
+water_listeners = []  # each called as listener(plot, kind) after a correct answer waters or nudges a plot
 
 
 def nudge_review_correct(plot, day):
@@ -214,11 +215,15 @@ def water_plot(plot, combo=0, confidence=None):
         plot.nudged_day = None
         tally["watered"].add(plot.plot_id)
         earn_coins()
+        for listener in water_listeners:
+            listener(plot, WATER_FULL)
         return WATER_FULL
     if plot.nudged_day != day:
         nudge_review_correct(plot, day)
         plot.nudged_day = day
         tally["nudged"].add(plot.plot_id)
+        for listener in water_listeners:
+            listener(plot, WATER_NUDGE)
         return WATER_NUDGE
     return None
 

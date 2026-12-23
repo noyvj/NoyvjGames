@@ -377,3 +377,48 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .formats-clock-box { max-width: 160px; margin: 0.3rem 0; }
 .formats-clock { width: 100%; height: auto; display: block; }
 .practice-typed-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+/* L-22 and the small-panel kit (champ_extras.py): panels built in Python. Static; discrete changes only. */
+.extras-panel { margin: 0.6rem 0; }
+.extras-heading { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.extras-body { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; max-width: 100%; }
+.extras-body > * { max-width: 100%; }
+.focus-lengths { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.focus-lengths button[aria-pressed="true"] { border-width: 3px; font-weight: 700; }
+.focus-crops { font-size: 2rem; line-height: 1.2; margin: 0; letter-spacing: 0.15em; }
+
+/* L-13: memory stickers (practice panel box, My stickers panel, phrasebook rows). Static. */
+.sticker-title { font-weight: 700; }
+.sticker-text { font-style: italic; }
+#practice-sticker input { width: 100%; max-width: 32rem; margin: 0.3rem 0; }
+.phrasebook-sticker { display: block; flex-basis: 100%; font-style: italic; font-size: 0.88rem; }
+.phrasebook-row { flex-wrap: wrap; }
+
+/* L-23: the scarecrow. Poses are swapped in one step; nothing moves. */
+.mascot { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; }
+.mascot svg { flex: 0 0 auto; }
+.mascot-caption { margin: 0; font-size: 0.9rem; line-height: 1.3; }
+
+/* L-21: the weekly recap card. Static. */
+.recap-title { margin: 0; }
+
+/* L-4: the error detective. The sentence is a row of tappable words (44px targets come from the shared touch-target sheet). */
+.detective-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; font-size: 1.15rem; }
+.detective-gap { white-space: pre-wrap; }
+.detective-word--picked { font-weight: 700; text-decoration: underline; }
+.detective-word--fixed { font-weight: 700; border-bottom: 3px solid currentColor; }
+
+/* L-7: cloze stories. The story is plain running text with the gap shown as a line. */
+.cloze-text { font-size: 1.1rem; line-height: 1.6; }
+.cloze-now { font-weight: 700; border-bottom: 3px solid currentColor; }
+.cloze-done { font-weight: 700; }
+
+/* L-10: the conjugation matrix grid (a label column and three verb columns). */
+.matrix-grid { display: grid; grid-template-columns: minmax(4.5rem, auto) repeat(3, minmax(0, 1fr)); gap: 0.35rem; align-items: center; width: 100%; max-width: 32rem; }
+.matrix-head { font-weight: 700; font-size: 0.9rem; }
+.matrix-cell { padding: 0.35rem 0.4rem; border: 1px solid rgba(128, 128, 128, 0.4); border-radius: 6px; text-align: center; }
+.matrix-cell--solved { font-weight: 700; border-width: 2px; }
+.matrix-input { width: 100%; min-width: 0; box-sizing: border-box; text-align: center; }
+.matrix-input--again { border-style: dashed; border-width: 2px; }
+.extras-body label { display: block; max-width: 100%; }
+.extras-body select, .extras-body input[type="text"] { max-width: 100%; box-sizing: border-box; }

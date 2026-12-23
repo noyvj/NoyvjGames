@@ -36,6 +36,7 @@ from champ_leech import (
     is_leech, leech_reteach_lines,
 )
 from champ_arrange import apply_farm_arrangement
+from champ_mnemonic import render_sticker_box
 
 
 # render() is defined in champ_renderer, which comes later in the module list; champ_renderer puts it here when it
@@ -73,7 +74,8 @@ def _restore_plot(plot, record):
 
 def can_forgive_slip():
     return (
-        not runstate.slip_used
+        not runstate.HARDCORE  # L-25: no 'that was a slip' undo under Hardcore
+        and not runstate.slip_used
         and runstate._slip_snapshot is not None
         and runstate.current_question is not None
         and runstate.current_result is False
@@ -147,6 +149,7 @@ def render_practice():
         _element("practice-slip-button").hidden = True
         _element("practice-slip-note").hidden = True
         _element("practice-leech").hidden = True
+        render_sticker_box(None, False)
         return
 
     panel.hidden = False
@@ -262,9 +265,12 @@ def render_practice():
     slip_note_line.innerText = runstate.slip_note
     slip_note_line.hidden = not runstate.slip_note
 
+    # L-13: after a miss, the player's own memory sticker (or a way to write one).
+    render_sticker_box(plot, show_blurb)
+
     # L-18: a stubborn weed shows its re-teach card until it is answered.
     leech_box = _element("practice-leech")
-    show_leech = (not answered) and plot is not None and is_leech(plot)
+    show_leech = (not answered) and plot is not None and is_leech(plot) and not runstate.HARDCORE  # L-25: no hint cards
     leech_box.hidden = not show_leech
     if show_leech:
         what_line, pieces_line, hook_line = leech_reteach_lines(plot)

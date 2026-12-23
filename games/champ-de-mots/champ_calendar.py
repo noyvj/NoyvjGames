@@ -8,6 +8,8 @@ import re
 from js import document
 
 import champ_runstate as runstate
+from champ_model import state
+from champ_stats import automated_plot_count
 from champ_util import _element
 
 
@@ -61,8 +63,122 @@ def study_today():
     return value if _parse_iso_date(value) else None
 
 
+# ===========================================================================
+# L-21: the weekly recap's tallies. A real calendar week (Monday to Sunday, from the page's date, like the study days
+# above) keeps four counts: waterings, the best run of correct answers, newly automated plots and the most-missed plot.
+# When a new week starts, the finished week is frozen into "prev" (what the recap card shows) and the tallies restart.
+# Counts only ever go up within a week; nothing here scores, schedules or punishes anything.
+# ===========================================================================
+WEEK_MISS_LIMIT = 200
+week_stats = {"week": -1, "watered": 0, "best_combo": 0, "new_auto": 0, "last_auto": None, "misses": {}, "prev": None, "seen": -1}
+
+
+def week_index(day_text):
+    """Whole weeks since the Monday before 1970-01-05 for a 'YYYY-MM-DD' date (the number changes on Mondays)."""
+    parts = _parse_iso_date(day_text)
+    if parts is None:
+        return -1
+    return (_calendar.timegm((parts[0], parts[1], parts[2], 0, 0, 0)) // 86400 + 3) // 7
+
+
+def _week_summary():
+    misses = week_stats["misses"]
+    hardest = max(sorted(misses), key=lambda pid: misses[pid]) if misses else ""
+    return {
+        "week": week_stats["week"], "watered": week_stats["watered"], "best_combo": week_stats["best_combo"],
+        "new_auto": week_stats["new_auto"], "hardest": hardest, "hardest_misses": misses.get(hardest, 0),
+    }
+
+
+def _roll_week(current):
+    if week_stats["week"] >= 0 and week_stats["week"] != current:
+        if week_stats["watered"] or week_stats["best_combo"] or week_stats["new_auto"] or week_stats["misses"]:
+            week_stats["prev"] = _week_summary()
+        week_stats.update({"watered": 0, "best_combo": 0, "new_auto": 0, "misses": {}})
+    week_stats["week"] = current
+
+
+def _this_week():
+    day = study_today()
+    current = week_index(day) if day else -1
+    if current < 0:
+        return False
+    _roll_week(current)
+    return True
+
+
+def note_week_review(plot_id, correct):
+    """state.on_review_listeners: a correct review is a watering, a miss counts toward the week's hardest word."""
+    if not _this_week():
+        return
+    if correct:
+        week_stats["watered"] += 1
+    elif plot_id in week_stats["misses"] or len(week_stats["misses"]) < WEEK_MISS_LIMIT:
+        week_stats["misses"][plot_id] = week_stats["misses"].get(plot_id, 0) + 1
+
+
+def note_week_answer():
+    """After any counted study answer: the best run so far and any plots that became automated."""
+    if not _this_week():
+        return
+    week_stats["best_combo"] = max(week_stats["best_combo"], min(runstate.combo_count, STUDY_COUNT_LIMIT))
+    now = automated_plot_count()
+    last = week_stats["last_auto"]
+    if last is not None and now > last:
+        week_stats["new_auto"] += now - last
+    week_stats["last_auto"] = now
+
+
+state.on_review_listeners.append(note_week_review)
+
+
+def week_stats_state():
+    """What get_state() writes (only once a week has been seen): the saved shape of week_stats."""
+    return {key: (dict(value) if isinstance(value, dict) else value) for key, value in week_stats.items()}
+
+
+def _clean_int(value, high=STUDY_COUNT_LIMIT):
+    if isinstance(value, bool) or not isinstance(value, int):
+        return 0
+    return max(0, min(value, high))
+
+
+def _clean_summary(raw):
+    if not isinstance(raw, dict):
+        return None
+    hardest = raw.get("hardest")
+    return {
+        "week": _clean_int(raw.get("week")), "watered": _clean_int(raw.get("watered")),
+        "best_combo": _clean_int(raw.get("best_combo")), "new_auto": _clean_int(raw.get("new_auto")),
+        "hardest": hardest if isinstance(hardest, str) and hardest in state.plots_by_id else "",
+        "hardest_misses": _clean_int(raw.get("hardest_misses")),
+    }
+
+
+def load_week_stats(raw):
+    """Replace week_stats from an untrusted save value (a save without it gives the defaults)."""
+    fresh = {"week": -1, "watered": 0, "best_combo": 0, "new_auto": 0, "last_auto": None, "misses": {}, "prev": None, "seen": -1}
+    if isinstance(raw, dict):
+        misses = raw.get("misses")
+        fresh.update({
+            "week": _clean_int(raw.get("week", -1), 1_000_000) if raw.get("week", -1) != -1 else -1,
+            "watered": _clean_int(raw.get("watered")), "best_combo": _clean_int(raw.get("best_combo")),
+            "new_auto": _clean_int(raw.get("new_auto")),
+            "last_auto": _clean_int(raw.get("last_auto")) if raw.get("last_auto") is not None else None,
+            "misses": {
+                pid: _clean_int(n) for pid, n in list(misses.items())[:WEEK_MISS_LIMIT]
+                if isinstance(pid, str) and pid in state.plots_by_id and _clean_int(n)
+            } if isinstance(misses, dict) else {},
+            "prev": _clean_summary(raw.get("prev")),
+            "seen": _clean_int(raw.get("seen", -1), 1_000_000) if raw.get("seen", -1) != -1 else -1,
+        })
+    week_stats.clear()
+    week_stats.update(fresh)
+
+
 def note_study_answer():
     """Count one answered question against today's real date."""
+    note_week_answer()
     day = study_today()
     if day is None:
         return

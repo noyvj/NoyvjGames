@@ -1,0 +1,32 @@
+/* L-30: seasonal farm decoration. Loaded after the farm stylesheets. The sprites are static; only the falling particles
+   animate, and only inside prefers-reduced-motion: no-preference, so reduced motion and Lite mode (shared/lite-mode.css)
+   freeze them. They have their own switch (data-weather="off", set from Python) and the Text-based style hides the strip. */
+.season-strip { position: relative; display: flex; align-items: center; gap: 0.7rem; min-height: 2.6rem; margin: 0.4rem 0; padding: 0.3rem 0.7rem; overflow: hidden; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.35); }
+.season-strip[data-season="spring"] { background: rgba(244, 190, 210, 0.22); }
+.season-strip[data-season="summer"] { background: rgba(250, 220, 110, 0.22); }
+.season-strip[data-season="autumn"] { background: rgba(214, 140, 60, 0.22); }
+.season-strip[data-season="winter"] { background: rgba(170, 205, 240, 0.25); }
+.season-sprites { font-size: 1.4rem; letter-spacing: 0.15em; flex: 0 0 auto; }
+.season-caption { font-size: 0.9rem; line-height: 1.3; position: relative; z-index: 1; }
+.season-weather { position: absolute; inset: 0; pointer-events: none; }
+.season-particle { position: absolute; top: -1.6rem; font-size: 1rem; opacity: 0.85; }
+.season-particle:nth-child(1) { left: 6%; }
+.season-particle:nth-child(2) { left: 18%; }
+.season-particle:nth-child(3) { left: 31%; }
+.season-particle:nth-child(4) { left: 44%; }
+.season-particle:nth-child(5) { left: 57%; }
+.season-particle:nth-child(6) { left: 69%; }
+.season-particle:nth-child(7) { left: 82%; }
+.season-particle:nth-child(8) { left: 93%; }
+/* Without motion the particles rest at the top edge as a few static specks. */
+.season-strip[data-weather="off"] .season-weather { display: none; }
+html[data-visual-style="textbased"] .season-strip { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .season-particle { animation: season-fall 7s linear infinite; }
+  .season-particle:nth-child(2n) { animation-duration: 9s; animation-delay: -3s; }
+  .season-particle:nth-child(3n) { animation-duration: 8s; animation-delay: -5s; }
+  @keyframes season-fall {
+    from { transform: translateY(0) rotate(0deg); }
+    to { transform: translateY(4.5rem) rotate(200deg); }
+  }
+}
