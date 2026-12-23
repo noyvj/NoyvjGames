@@ -10,7 +10,7 @@ from drift_messages import arrival_stream_dot_count
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    ACCELERATED_SEVERITY_MULTIPLIER, CRISIS_START_FUNDS, STARTING_FUNDS, _is_number, _small_int,
+    ACCELERATED_SEVERITY_MULTIPLIER, ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CRISIS_START_FUNDS, STARTING_FUNDS, _is_number, _small_int, is_week_id, start_profile, is_custom_id,
 )
 from drift_trendgraph import wellbeing_band
 from drift_undo import _take_round_start_snapshot
@@ -174,7 +174,7 @@ tier_bests = _load_tier_bests()
 def _maybe_update_tier_best():
     """Called every render. A named tier's best moves up when a round has been played, the run is not assisted
     and the wellbeing score or the net-positive round beats what that tier holds."""
-    if runstate.assisted_run or region.round_number <= 1:
+    if runstate.assisted_run or region.round_number <= 1 or region.atlas_region:  # GI-4: an Atlas start has its own numbers
         return
     tier_id = current_tier_id()
     if tier_id == "custom":
@@ -219,6 +219,14 @@ def tier_best_table_html():
 
 def tier_best_note():
     """The line under the tier-best table."""
+    if is_week_id(region.atlas_region):
+        return "A Region of the Week run keeps its own weekly best and does not update these bests."
+    if region.atlas_region:
+        return "A Region Atlas start has its own numbers, so it does not update the tier bests."
+    if region.mentor:
+        return "This run follows a mentor guide, so it does not update any bests."
+    if region.legacy_perks or region.hard_mode:
+        return "This run uses Legacy perks or Hard Mode, so it does not update any bests."
     if runstate.opt_in_run:
         return ("This run uses an optional system (seasons, votes, emergency response, grants or advisors), "
                 "so it does not update any bests.")
@@ -244,3 +252,39 @@ def render_tier_panel():
     document.getElementById("tier-note").innerText = runstate.tier_note_text
     document.getElementById("tier-best-table").innerHTML = tier_best_table_html()
     document.getElementById("tier-best-note").innerText = tier_best_note()
+
+
+# ---- GI-4: the Region Atlas (the shared level select shows the cards and keeps which ones are cleared) ----
+def choose_atlas(level_id):
+    """Play on an Atlas card ("home" = the ordinary start). Returns (ok, message); nothing changes when it fails."""
+    atlas_id = None if level_id == "home" else level_id
+    if atlas_id is not None and atlas_id not in ATLAS_BY_ID:
+        return False, "That region is not in the Atlas."
+    if not region.apply_atlas(atlas_id):
+        return False, (
+            "An Atlas region is chosen when a new region starts: before round 1 and before anything is bought. "
+            "Use New Game on the opening screen to start one."
+        )
+    runstate.round_start_snapshot = _take_round_start_snapshot()
+    return True, atlas_status_text()
+
+
+def atlas_status_text():
+    if is_custom_id(region.atlas_region):
+        return f"{start_profile(region.atlas_region)['name']}."  # I-2: render_scenario() writes the detail
+    if is_week_id(region.atlas_region):
+        return f"{start_profile(region.atlas_region)['name']}."  # GI-12: render_region_week() writes the detail
+    profile = ATLAS_BY_ID.get(region.atlas_region)
+    if profile is None:
+        return f"Home region. Reach Thriving by round {ATLAS_CLEAR_ROUND} to open the first Region Atlas start."
+    return (
+        f"{profile['name']}: {profile['blurb']} Started with {profile['funds']:.0f} funds; "
+        f"{profile['income']:.0f} income a round. Reach Thriving by round {ATLAS_CLEAR_ROUND} to clear it."
+    )
+
+
+def render_atlas_status():
+    """The line under the toolbar: what the chosen start is. The home region only mentions the Atlas before round 1."""
+    line = document.getElementById("atlas-status")
+    line.innerText = atlas_status_text() if region.atlas_region or region.can_set_start() else ""
+    line.hidden = not line.innerText

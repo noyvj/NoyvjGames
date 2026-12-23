@@ -106,6 +106,7 @@
     <div id="game">
     <a href="../../index.html" class="hub-back-link">&larr; All games</a>
     <h1>Drift</h1>
+    <div id="slot-bar" class="slot-bar" role="group" aria-label="Region slots"></div>
     <button id="swipe-to-neighbor" class="secondary swipe-nav" type="button" hidden>Neighbouring district &rarr; (or swipe left)</button>
 
     <div class="game-toolbar">
@@ -114,17 +115,26 @@
       <button id="achievements-toggle-button" class="secondary" type="button">Loading...</button>
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
       <button id="ledger-toggle-button" class="secondary" type="button">📒 Round Ledger (0)</button>
+      <button id="scrubber-toggle-button" class="secondary" type="button">⏪ What-if</button>
       <button id="collection-toggle-button" class="secondary" type="button">🗂️ Collection</button>
       <button id="dual-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="dual-panel">↔️ Side by side</button>
       <button id="report-toggle-button" class="secondary" type="button">📄 Region Report</button>
       <button id="accelerated-severity-toggle-button" class="secondary difficulty-toggle" type="button">Loading...</button>
       <button id="crisis-start-toggle-button" class="secondary difficulty-toggle" type="button">Crisis Start: OFF</button>
+      <button id="atlas-open-button" class="secondary" type="button">🗺️ Region Atlas</button>
+      <button id="region-week-button" class="secondary" type="button">📅 Region of the Week</button>
+      <button id="scenario-toggle-button" class="secondary" type="button">🧪 Scenario Builder</button>
+      <button id="district-toggle-button" class="secondary" type="button">🏘️ District Planner</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
       <button id="non-visual-toggle-button" class="secondary" type="button">Non-Visual Mode: Off</button>
     </div>
+    <p id="atlas-status" class="panel-note" role="status"></p>
     <div id="howto-panel" class="section" hidden></div>
     <div id="achievements-panel" class="section achievements-panel" hidden></div>
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
+    <div id="scenario-panel" class="section" hidden></div>
+    <div id="district-panel" class="section" hidden><h2>District Planner</h2><div id="district-body"></div></div>
+    <div id="scrubber-panel" class="section" hidden><h2>What-if replay</h2><p id="scrubber-note" class="panel-note"></p><select id="scrubber-round-select" aria-label="Round"></select> <select id="scrubber-decision-select" aria-label="Decision"></select> <select id="scrubber-swap-select" aria-label="Change"></select> <button id="scrubber-run-button" type="button">Replay</button> <button id="scrubber-clear-button" class="secondary" type="button">Clear</button><p id="scrubber-result" role="status"></p></div>
     <div id="ledger-panel" class="section ledger-panel" hidden>
       <p class="meter-label">Round Ledger: every resolved round, newest first by default</p>
       <p id="ledger-summary" class="comparison-message"></p>
@@ -533,6 +543,7 @@
           <p id="infrastructure-effect-display" class="invest-effect">Reduces strain. Doesn't speed up integration.</p>
         </div>
       </div>
+      <div id="legacy-capacity"></div>
       <p class="meter-label">Policy toolkit</p>
       <p class="comparison-message">Real-world institutional levers, funded separately from capacity. Each can be strengthened up to three times.</p>
       <div class="invest-row" role="group" aria-labelledby="policy-credentialing-name">
@@ -674,6 +685,11 @@
         <div id="advisors-body"></div>
       </details>
       <details class="context-toggle">
+        <summary>Legacy</summary>
+        <div id="legacy-body"></div>
+        <div id="legacy-tree"></div>
+      </details>
+      <details class="context-toggle">
         <summary>Optional systems</summary>
         <div id="extras-body"></div>
       </details>
@@ -768,6 +784,11 @@
   <script src="../../shared/story-chapters.js" data-game-id="drift" data-story="story.json"></script>
   <script src="../../shared/announcer.js"></script>
   <script src="../../shared/last-played.js" data-game-id="drift"></script>
+  <script src="../../shared/skill-tree.js"></script>
+  <script src="legacy.js"></script>
+  <script src="atlas.js"></script>
+  <script src="scenario.js"></script>
+  <script src="../../shared/level-select.js" data-game-id="drift" data-levels="atlas-levels.json" data-open="#atlas-open-button"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="drift"></script>
   <script src="../../shared/achievement-stats.js" data-game-id="drift"></script>
   <script src="../../shared/community-index.js" data-game-id="drift" data-target="#community-index" data-template="Community capacity index: across {count} regions, average wellbeing is {wellbeing_score:mean} out of 100 (median {wellbeing_score:p50})."></script>

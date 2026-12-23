@@ -1,0 +1,16 @@
+{
+  "title": "Region Atlas",
+  "levels": [
+    { "id": "home", "title": "Home region", "kind": "level", "better": "lower", "unit": "rounds to Thriving",
+      "blurb": "The ordinary start: 300 funds, 50 income a round. Reach Thriving by round 15 to open the Atlas." },
+    { "id": "coastal_port", "title": "Coastal Port", "kind": "level", "better": "lower", "unit": "rounds to Thriving",
+      "blurb": "300 funds, 65 income a round, 12 infrastructure built; more people arrive from the start.", "requires": ["home"] },
+    { "id": "mountain_valley", "title": "Mountain Valley", "kind": "level", "better": "lower", "unit": "rounds to Thriving",
+      "blurb": "360 funds and 20 spare housing, but only 40 income a round.", "requires": ["coastal_port"] },
+    { "id": "border_junction", "title": "Border Junction", "kind": "level", "better": "lower", "unit": "rounds to Thriving",
+      "blurb": "250 funds; 30 people already arrived and high pressure from round 1.", "requires": ["mountain_valley"] },
+    { "id": "post_industrial", "title": "Post-Industrial Town", "kind": "mode", "better": "lower", "unit": "rounds to Thriving",
+      "blurb": "The Crisis Start numbers (150 funds, 60 people arrived) with 18 old infrastructure and 45 income a round.",
+      "requires": ["border_junction"] }
+  ]
+}

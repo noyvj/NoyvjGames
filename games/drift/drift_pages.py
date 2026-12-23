@@ -7,7 +7,9 @@ from js import document
 
 import drift_runstate as runstate
 from drift_model_region import region
-from drift_rules import LEARNING_INTEGRATION_BONUS, LEARNING_STORAGE_KEY, STRAIN_LEVEL_THRESHOLDS
+from drift_rules import (
+    LEARNING_INTEGRATION_BONUS, LEARNING_STORAGE_KEY, STRAIN_LEVEL_THRESHOLDS, is_custom_id,
+)
 
 
 # ===========================================================================
@@ -205,7 +207,7 @@ personal_best = load_personal_best()
 def _maybe_update_personal_best():
     """Called every render(); bumps + persists personal_best whenever the
     live session exceeds it."""
-    if runstate.assisted_run:  # I-3: an assisted run never moves a personal best
+    if runstate.assisted_run or region.atlas_region:  # I-3: an assisted or Atlas run never moves a personal best
         return
     score = region.wellbeing_score()
     if score > personal_best["wellbeing_score"]:
@@ -216,7 +218,7 @@ def _maybe_update_personal_best():
 def _maybe_record_learning():
     """I29: once any region has reached Thriving, remember it for every
     region that begins afterwards."""
-    if runstate.cross_region_learning or region.thriving_round is None:
+    if runstate.cross_region_learning or region.thriving_round is None or is_custom_id(region.atlas_region):  # I-2
         return
     runstate.cross_region_learning = True
     _write_local_storage_item(LEARNING_STORAGE_KEY, "1")

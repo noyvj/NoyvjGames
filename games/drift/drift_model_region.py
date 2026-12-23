@@ -6,7 +6,8 @@ import drift_runstate as runstate
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
-    CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
+    COMMUNITY_CAPACITY, COMMUNITY_COST, COMMUNITY_THROUGHPUT, COMMUNITY_THROUGHPUT_OPEN, LEGACY_FUND_PERKS,
+    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_HARD_THROUGHPUT, LEGACY_PERK_IDS, DECISION_LOG_MAX, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
     CRISIS_START_ARRIVALS, CRISIS_START_FUNDS, CRISIS_START_SEVERITY, DRIFT_LOG_MAX_ENTRIES,
     GRANT_BY_ID, GRANT_FIRST_ROUND, GRANT_GAP, GRANT_ROUNDS, GRANT_TEMPLATES,
     GENERATIONAL_FUNDS_ROUNDS_EQUIVALENT, GENERATIONAL_GAP_CLOSURE, GENERATIONS_PROJECTED,
@@ -17,7 +18,7 @@ from drift_rules import (
     ADVISOR_BY_ID, ADVISOR_CRASH_COURSE_PEOPLE, ADVISOR_MAX, ADVISOR_SALARY, ADVISOR_SUPPLY_RUN_FUNDS,
     ADVISOR_SURGE_BUILD_REBATE, EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
     SECOND_WAVE_TRIGGER_INTEGRATION, SESSION_MILESTONE_INTERVAL, SPEND_KEYS, STARTING_FUNDS,
-    STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, calendar_event_for_round,
+    STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, LUCKY_FUNDS, is_week_id, lucky_break_for, scheduled_event, start_profile,
     season_for_round, trend_indicator,
 )
 
@@ -135,6 +136,14 @@ class RegionState:
         # I15: opt-in already-strained starting state; only togglable
         # before any round is played.
         self.crisis_start_enabled = False
+        # GI-4: the Region Atlas start (None = the home region) and the income per round that start earns.
+        self.atlas_region = None
+        self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.lucky_enabled = False  # GI-16
+        self.lucky_homes = 0  # free Housing builds received (not counted as invested)
+        self.lucky_last = None  # [round, kind] of the latest windfall, for the message (not saved)
+        self.mentor = None  # GI-28: the past run being followed ({"name", "thriving", "build", "curve"}) or None
+        self.decision_log = []  # GI-10: [round, verb, argument, count] per decision, for the What-if replay
         # I1/I7: people pushed on from a neighbouring region in critical
         # strain. Derived each round from the neighbour's state (see
         # _sync_spillover), never saved.
@@ -187,9 +196,51 @@ class RegionState:
         self.emergency = None
         self.vote = None
         self.rebate = {}
+        # GI-9: the Legacy perks and Hard Mode level this region asked for before round 1, the Community Spaces it has
+        # built, the round its Legacy Points were banked, and an id that keeps one region from banking twice.
+        self.legacy_perks = []
+        self.hard_mode = 0
+        self.community_spaces = 0.0
+        self.legacy_banked = None
+        self.run_id = None
 
     def total_capacity(self):
-        return sum(self.capacity[t] for t in CAPACITY_TYPES)
+        return sum(self.capacity[t] for t in CAPACITY_TYPES) + self.community_spaces
+
+    # ---- GI-9: Legacy perks ----
+    def can_set_start(self):
+        """A new region's start may still be changed: round 1 and nothing bought."""
+        return self.round_number == 1 and not self.strain_log and not any(self.spend_by_type.values())
+
+    def legacy_funds_bonus(self):
+        return LEGACY_FUNDS_BONUS * sum(1 for p in self.legacy_perks if p in LEGACY_FUND_PERKS)
+
+    def apply_legacy(self, perks, hard_mode):
+        """Use these Legacy perks and this Hard Mode level for the region. Returns False, changing nothing, once it is
+        too late."""
+        if not self.can_set_start() or hard_mode not in LEGACY_HARD_ARRIVALS:
+            return False
+        self.funds -= self.legacy_funds_bonus()
+        self.legacy_perks = [p for p in LEGACY_PERK_IDS if p in perks]
+        self.hard_mode = hard_mode
+        self.funds += self.legacy_funds_bonus()
+        return True
+
+    def has_community_spaces(self):
+        return "community_spaces" in self.legacy_perks
+
+    def community_throughput(self):
+        per_unit = COMMUNITY_THROUGHPUT_OPEN if "open_commons" in self.legacy_perks else COMMUNITY_THROUGHPUT
+        return self.community_spaces * per_unit
+
+    def invest_community(self):
+        if not self.has_community_spaces() or self.funds < COMMUNITY_COST:
+            return False
+        self.funds -= COMMUNITY_COST
+        self.community_spaces += COMMUNITY_CAPACITY
+        self._record_spend("community", COMMUNITY_COST)
+        self._log_decision("community")
+        return True
 
     def policy_effect(self, policy):
         """The summed effect of a policy at its current level (a fraction for
@@ -217,10 +268,11 @@ class RegionState:
 
     # ---- GI-2 / GI-11: the Crisis Calendar ----
     def calendar_event(self, round_number=None):
-        """The event on a round (default: the current one), or None when the calendar is off."""
-        if not self.calendar_enabled:
+        """The event on a round (default: the current one), or None when the calendar is off. A Region of the Week
+        always has its own schedule on (GI-12)."""
+        if not self.calendar_enabled and not is_week_id(self.atlas_region):
             return None
-        return calendar_event_for_round(self.round_number if round_number is None else round_number)
+        return scheduled_event(self.atlas_region, self.round_number if round_number is None else round_number)
 
     def brace_target(self):
         """The braceable, unbraced event the player can still pay to soften: the current
@@ -241,6 +293,7 @@ class RegionState:
         self.funds -= cost
         self.braced_rounds.append(event["round"])
         self.round_buys += 1
+        self._log_decision("brace")
         return True
 
     def _event_arrivals_multiplier(self):
@@ -426,6 +479,7 @@ class RegionState:
         self.funds -= cost
         self.policy_level[policy] += 1
         self._record_spend("policy", cost)
+        self._log_decision("policy", policy)
         return True
 
     def invest(self, capacity_type):
@@ -440,7 +494,32 @@ class RegionState:
         refund = cost * max(self.rebate.pop(capacity_type, 0.0), self.round_discount.get(capacity_type, 0.0))
         self.funds += refund
         self._record_spend(capacity_type, cost - refund)
+        self._log_decision("invest", capacity_type)
         return True
+
+    def _log_decision(self, verb, arg=None):
+        """GI-10: one decision for the What-if replay; repeats of the same decision in a round add to its count."""
+        log = self.decision_log
+        if log and log[-1][0] == self.round_number and log[-1][1] == verb and log[-1][2] == arg:
+            log[-1][3] += 1
+        elif len(log) < DECISION_LOG_MAX:
+            log.append([self.round_number, verb, arg, 1])
+
+    def severity_rate(self):
+        """I-2: how fast this start's background pressure grows (1 for every start but a custom one)."""
+        return start_profile(self.atlas_region).get("severity_rate", 1.0) if self.atlas_region else 1.0
+
+    def _grant_lucky_break(self):
+        """GI-16: the windfall of the round that is starting, when the seeded schedule has one."""
+        kind = lucky_break_for(self.atlas_region, self.round_number) if self.lucky_enabled else None
+        if kind is None:
+            return
+        if kind == "donation":
+            self.funds += LUCKY_FUNDS
+        else:
+            self.capacity["housing"] += CAPACITY_PER_INVESTMENT["housing"]
+            self.lucky_homes += 1
+        self.lucky_last = [self.round_number, kind]
 
     def _record_spend(self, key, amount):
         self.spend_by_type[key] += amount
@@ -456,6 +535,7 @@ class RegionState:
             base *= SECOND_WAVE_ARRIVALS_MULTIPLIER
         base *= self._event_arrivals_multiplier()
         base *= self._season_arrivals_multiplier()  # GI-24
+        base *= LEGACY_HARD_ARRIVALS[self.hard_mode]  # GI-9
         return base + self.spillover_arrivals
 
     def strain_fraction(self):
@@ -486,14 +566,15 @@ class RegionState:
         waiting — this cap is the lag: a region can only integrate as
         fast as its services capacity allows, regardless of funds."""
         throughput = (
-            self.capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT
+            (self.capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT + self.community_throughput())
             * max(0.1, 1.0 + self.policy_effect("language_access") + (LEARNING_INTEGRATION_BONUS if self.learning_active else 0.0)
                   + self.program_effect("throughput") + self.advisor_effect("throughput"))
         )
         option = self.emergency_active()  # GI-26: rationing slows integration while it is in force
         if option is not None:
             throughput *= option["throughput_mult"]
-        return min(self.pending_population(), throughput)
+        # GI-9: in Hard Mode only a share of those who could integrate this round do, however much capacity there is.
+        return min(self.pending_population(), throughput) * LEGACY_HARD_THROUGHPUT[self.hard_mode]
 
     def integration_contribution(self):
         """Funds integrated people contribute back each round — the
@@ -616,7 +697,7 @@ class RegionState:
             self.perfect_fit_streak = 0
 
         contribution = self.integration_contribution()
-        income = BASE_REGIONAL_INCOME_PER_ROUND * (1 - strain)
+        income = self.base_income * (1 - strain)  # GI-4
         income += contribution
         self.cumulative_integration_contribution += contribution
         income += self.program_effect("income")  # GI-1: council programs and their trade-offs
@@ -650,6 +731,7 @@ class RegionState:
         severity_rise = BACKGROUND_SEVERITY_RISE_PER_ROUND
         if self.accelerated_severity_enabled:
             severity_rise *= ACCELERATED_SEVERITY_MULTIPLIER
+        severity_rise *= self.severity_rate()  # I-2
         self.background_severity += severity_rise
         self.funds += income
         if event is not None:
@@ -658,6 +740,7 @@ class RegionState:
         self.rebate = {}  # GI-23: a rebate never carries into the next round
         self.round_discount = {}
         self._update_grants(completed_round)  # GI-7
+        self._grant_lucky_break()  # GI-16
 
         # Iteration Pass 3 — turning-point detection: the first round
         # cumulative integration contribution catches up to what was
@@ -803,9 +886,12 @@ class RegionState:
     # bought at a fixed cost per fixed capacity step, so spend is exactly
     # recoverable from standing capacity -- no separate counter needed.
     def total_invested(self):
+        given = dict(start_profile(self.atlas_region)["capacity"]) if self.atlas_region else {}  # GI-4: not bought
+        given["housing"] = given.get("housing", 0.0) + self.lucky_homes * CAPACITY_PER_INVESTMENT["housing"]  # GI-16
         return sum(
-            self.capacity[t] / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t] for t in CAPACITY_TYPES
-        )
+            max(0.0, self.capacity[t] - given.get(t, 0.0)) / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t]
+            for t in CAPACITY_TYPES
+        ) + self.community_spaces / COMMUNITY_CAPACITY * COMMUNITY_COST
 
     def investment_roi(self):
         """Integration contribution returned per fund invested (all
@@ -817,12 +903,17 @@ class RegionState:
 
     # I15: an already-strained start, applied only before round 1 resolves.
     def can_toggle_crisis_start(self):
+        if self.atlas_region is not None:  # GI-4: an Atlas start's own buildings do not count as a purchase
+            return self.can_set_start()
         return self.round_number == 1 and self.total_capacity() == 0 and not self.strain_log
 
     def set_crisis_start(self, enabled):
         if not self.can_toggle_crisis_start():
             return False
         self.crisis_start_enabled = bool(enabled)
+        self.atlas_region = None  # GI-4: Crisis Start replaces an Atlas start
+        self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.capacity = {t: 0.0 for t in CAPACITY_TYPES}
         if enabled:
             self.funds = CRISIS_START_FUNDS
             self.total_arrivals = CRISIS_START_ARRIVALS
@@ -831,6 +922,27 @@ class RegionState:
             self.funds = STARTING_FUNDS
             self.total_arrivals = 0.0
             self.background_severity = 0.0
+        self.funds += self.legacy_funds_bonus()  # GI-9
+        return True
+
+    # GI-4: the Region Atlas, chosen before round 1 and before anything is bought.
+    def apply_atlas(self, atlas_id):
+        """Start this region as an Atlas region (None = the home region); turns Crisis Start off. Returns False and
+        changes nothing when it is too late or the id is unknown."""
+        profile = start_profile(atlas_id)
+        if not self.can_set_start() or (atlas_id is not None and profile is None):
+            return False
+        if is_week_id(self.atlas_region) and not is_week_id(atlas_id):
+            self.calendar_enabled = False  # GI-12: the week switched it on
+        self.crisis_start_enabled = False
+        self.atlas_region = atlas_id
+        if is_week_id(atlas_id):
+            self.calendar_enabled = True
+        self.base_income = profile["income"] if profile else BASE_REGIONAL_INCOME_PER_ROUND
+        self.funds = (profile["funds"] if profile else STARTING_FUNDS) + self.legacy_funds_bonus()
+        self.total_arrivals = profile["arrivals"] if profile else 0.0
+        self.background_severity = profile["severity"] if profile else 0.0
+        self.capacity = {t: (profile["capacity"].get(t, 0.0) if profile else 0.0) for t in CAPACITY_TYPES}
         return True
 
     # I19: shift already-committed capacity between types at a small cost.
@@ -843,6 +955,7 @@ class RegionState:
         self.capacity[from_type] -= REALLOCATION_UNITS
         self.capacity[to_type] += REALLOCATION_UNITS * (1 - REALLOCATION_LOSS_FRACTION)
         self._record_spend("realloc", REALLOCATION_FUNDS_COST)
+        self._log_decision("realloc", f"{from_type}>{to_type}")
         return True
 
 

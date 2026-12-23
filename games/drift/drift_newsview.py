@@ -86,14 +86,15 @@ def render_trend_graph():
     control_wellbeing = None
     if region.round_number > 2:
         control_wellbeing = _simulate_control_region(
-            region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled
+            region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled,
+            region.hard_mode, region.atlas_region
         ).wellbeing_log
     rivals = None  # GI-6: the three rival regions' wellbeing, only while the Rival regions layer is on
     if trend_layers.get("rivals") and region.round_number > 2:
         rivals = [
             (r["id"], r["name"], simulate_rival(
                 r["id"], region.round_number, region.accelerated_severity_enabled, region.calendar_enabled,
-                region.seasons_enabled).wellbeing_log)
+                region.seasons_enabled, region.hard_mode).wellbeing_log)
             for r in RIVALS
         ]
     trend_svg = trend_graph_svg(
@@ -106,6 +107,7 @@ def render_trend_graph():
         rival_histories=rivals,
         ghost_values=ghost_values(len(region.wellbeing_log)),
         ghost_note=_escape_text(ghost_note_text()),
+        whatif_history=runstate.whatif["wellbeing"] if runstate.whatif else None,
     )
     document.getElementById("trend-graph").innerHTML = trend_svg
     document.getElementById("trend-graph-message").innerText = (

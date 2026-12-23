@@ -25,7 +25,7 @@ def plan_suggestion(rs=None):
     funds = r.funds
     capacity = dict(r.capacity)
     items = []
-    need = r.total_arrivals + r.arrivals_this_round() - r.coverage_bonus()
+    need = r.total_arrivals + r.arrivals_this_round() - r.coverage_bonus() - r.community_spaces
     have = sum(capacity.values())
     gap_start = max(0.0, need - have)
     bought = {"housing": 0, "services": 0}
@@ -143,11 +143,16 @@ def tag_opt_in_run():
     runstate.assisted_run = True
 
 
+def tag_legacy_run():
+    """GI-9: a region using Legacy perks or Hard Mode is tagged the same way, so bests stay clean."""
+    runstate.assisted_run = True
+
+
 def tag_loaded_systems():
     """A loaded save that has an optional system on or an advisor hired is tagged too (the tag is saved, but a save made
     before FY-D3 has no tag to read)."""
     if (region.seasons_enabled or region.votes_enabled or region.emergency_enabled or region.grants_enabled
-            or region.advisors):
+            or region.lucky_enabled or region.advisors):
         tag_opt_in_run()
 
 
@@ -162,7 +167,9 @@ def render_assist():
     note = document.getElementById("assist-note")
     if runstate.assisted_run:
         note.innerText = (
-            "This run is tagged assisted" + (" (it also uses an optional system)" if runstate.opt_in_run else "") + ": personal bests and tier bests will not update for it, "
+            "This run is tagged assisted" + (" (it also uses an optional system)" if runstate.opt_in_run else "")
+            + (" (it uses Legacy perks or Hard Mode)" if region.legacy_perks or region.hard_mode else "")
+            + ": personal bests and tier bests will not update for it, "
             "and the tag stays even if you switch assist off. Achievements still count."
         )
     else:

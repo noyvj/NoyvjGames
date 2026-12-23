@@ -33,9 +33,12 @@ from drift_rules import (
     INVEST_COST, REALLOCATION_FUNDS_COST, REALLOCATION_LOSS_FRACTION, REALLOCATION_UNITS,
     THRIVING_WELLBEING_SCORE, subscore_arrow, subscore_sparkline, trend_indicator,
 )
-from drift_tiers import _maybe_update_tier_best
+from drift_tiers import _maybe_update_tier_best, render_atlas_status
+from drift_regionweek import render_region_week
+from drift_scenario import render_scenario
+from drift_slots import render_slots
 from drift_trendgraph import wellbeing_band
-from drift_undo import render_round_tools
+from drift_undo import render_round_tools, render_scrubber
 from drift_weekly import sync_weekly
 from drift_visuals import (
     REGION_VISUAL_BUILDING_IDS, _pulse, region_visual_building_count, region_visual_height_scale,
@@ -59,6 +62,8 @@ def render_non_visual_tables():
     rows = [("Round", f"{region.round_number}"), ("Funds", f"{region.funds:.0f}")]
     for capacity_type in CAPACITY_TYPES:
         rows.append((CAPACITY_LABEL[capacity_type] + " capacity", f"{region.capacity[capacity_type]:.0f}"))
+    if region.community_spaces:
+        rows.append(("Community Spaces capacity", f"{region.community_spaces:.0f}"))
     rows += [
         ("Total capacity", f"{region.total_capacity():.0f}"),
         ("Strain", f"{region.strain_fraction() * 100:.0f}% ({region.strain_level()})"),
@@ -232,7 +237,7 @@ def render():
     # completed.
     control_display = document.getElementById("control-region-contrast-display")
     if region.round_number > 1:
-        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled)
+        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region)
         control_display.hidden = False
         control_display.innerText = control_region_contrast_message(control_region)
     else:
@@ -289,6 +294,10 @@ def render():
         crisis_button.classList.add("active")
     else:
         crisis_button.classList.remove("active")
+    render_atlas_status()  # GI-4
+    render_region_week()  # GI-12
+    render_scenario()  # I-2
+    render_slots()  # I-6
     document.getElementById("realloc-button").disabled = not (
         region.funds >= REALLOCATION_FUNDS_COST
         and any(region.capacity[t] >= REALLOCATION_UNITS for t in CAPACITY_TYPES)
@@ -303,7 +312,7 @@ def render():
     )
     if runstate.coda_visible and region.has_long_horizon_story():
         document.getElementById("coda-control-display").innerText = coda_control_message(
-            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled)
+            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region)
         )
 
     # I2: skyline building count/height tracking real capacity.
@@ -393,6 +402,7 @@ def render():
     render_civic_tools()
     render_extras()
     render_ledger()
+    render_scrubber()
     render_collection_summary()
     render_batch3()
     render_non_visual_tables()

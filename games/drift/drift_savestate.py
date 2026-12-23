@@ -9,6 +9,9 @@ from drift_achievements import achievement_ids_earned, announce
 from drift_assist import _assist_state_fields, _load_assist_state
 from drift_calendar import _reset_civic_notes
 from drift_extras import load_systems, systems_state_fields
+from drift_legacy import legacy_state_fields, load_legacy
+from drift_mentor import load_mentor, mentor_state_fields
+from drift_slots import load_slots, slots_state_fields
 from drift_collection import _seed_achievement_toast_baseline, merge_collection
 from drift_loading import (
     _ledger_state_fields, _load_civic_state, _load_ledger, _load_neighbor, _load_roi_log, _load_spend_dict,
@@ -20,8 +23,7 @@ from drift_plans import autopilot_log
 from drift_renderer import render
 from drift_report import _after_load_batch3
 from drift_rules import (
-    CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS,
-    STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int,
+    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND, DECISION_LOG_MAX, DECISION_VERBS, is_week_id, start_profile, CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS, STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int, is_custom_id,
 )
 from drift_undo import _reset_undo_state
 
@@ -59,7 +61,9 @@ def get_state():
         "region_name": region.region_name,
         "coda_legacy_choice": region.coda_legacy_choice,
         "crisis_start_enabled": region.crisis_start_enabled,
+        **({"atlas_region": region.atlas_region} if region.atlas_region else {}),  # GI-4
         **({"policy_level": dict(region.policy_level)} if any(region.policy_level.values()) else {}),
+        **({"decision_log": copy.deepcopy(region.decision_log)} if region.decision_log else {}),  # GI-10
         **({"learning_active": True} if region.learning_active else {}),
         **(
             {"second_wave": {
@@ -74,6 +78,9 @@ def get_state():
         **_ledger_state_fields(),
         **_assist_state_fields(),
         **systems_state_fields(),
+        **legacy_state_fields(),
+        **mentor_state_fields(),
+        **slots_state_fields(),  # I-6
         "coda_visible": runstate.coda_visible,
         "info_page_open": runstate.info_page_open,
         # I17: a write-only number for the community capacity index; never read back.
@@ -93,6 +100,24 @@ def steward_summary():
         {"label": "Wellbeing score", "value": round(region.wellbeing_score()), "unit": "of 100"},
         {"label": "Rounds played", "value": max(0, int(region.round_number) - 1), "unit": ""},
     ]
+
+
+def clean_decision_log(raw):
+    """GI-10: the saved decision log, or [] when anything in it is not well formed (that run just cannot be replayed)."""
+    if not isinstance(raw, list) or len(raw) > DECISION_LOG_MAX:
+        return []
+    out, last_round = [], 1
+    for entry in raw:
+        if not (isinstance(entry, list) and len(entry) == 4):
+            return []
+        rnd, verb, arg, count = entry
+        if not (_small_int(rnd, 1) and rnd >= last_round and verb in DECISION_VERBS and _small_int(count, 1)):
+            return []
+        if arg is not None and not isinstance(arg, str):
+            return []
+        out.append([rnd, verb, arg, count])
+        last_round = rnd
+    return out
 
 
 def load_state(data):
@@ -174,6 +199,12 @@ def load_state(data):
     if saved_choice in CODA_LEGACY_CHOICES or saved_choice is None:
         region.coda_legacy_choice = saved_choice
     region.crisis_start_enabled = bool(data.get("crisis_start_enabled", region.crisis_start_enabled))
+    saved_atlas = data.get("atlas_region")  # GI-4: absent for the home region and in older saves
+    known = isinstance(saved_atlas, str) and (saved_atlas in ATLAS_BY_ID or is_week_id(saved_atlas) or is_custom_id(saved_atlas))
+    region.atlas_region = saved_atlas if known else None
+    region.base_income = start_profile(region.atlas_region)["income"] if region.atlas_region else BASE_REGIONAL_INCOME_PER_ROUND
+    region.decision_log = clean_decision_log(data.get("decision_log"))  # GI-10
+    runstate.whatif = None
     # I29: a loaded region keeps whatever it began with; a save without the key began without it.
     region.learning_active = data.get("learning_active") is True
     region.second_wave_status = None
@@ -220,6 +251,9 @@ def load_state(data):
     _load_civic_state(data)
     _load_assist_state(data)
     load_systems(data)
+    load_legacy(data)
+    load_mentor(data)
+    load_slots(data)  # I-6
     _after_load_batch3()
     autopilot_log.clear()
     _reset_civic_notes()

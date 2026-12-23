@@ -16,8 +16,11 @@ from drift_collection import (
 )
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
 from drift_dual import render_dual
+from drift_district import render_district
+from drift_slots import switcher
 from drift_extras import action_from_event, handle_action
 from drift_ghost import GHOST_PREF_KEY, _ghost_el
+from drift_legacy import buy_perk, refund_perks
 from drift_loading import render_load_note
 from drift_model_region import region
 from drift_newsview import render_trend_graph, trend_layers
@@ -32,20 +35,20 @@ from drift_report import (
     _celebrate_band_rise, _clear_band_note, region_report_html, region_report_text, render_report,
 )
 from drift_rules import (
-    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, INVEST_COST, NEIGHBOR_SUPPORT_AMOUNT, POLICIES,
-    POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float,
-    _to_int,
+    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, INVEST_COST, NEIGHBOR_SUPPORT_AMOUNT, POLICIES, POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float, _to_int, is_week_id,
 )
 from drift_settings import (
     CONFIRM_CHOICES, CONFIRM_STORAGE_KEY, GLOSSARY_ORDER, _guard_large_move, _note_save_activity,
     policy_confirm_message, policy_move_share, realloc_confirm_message, realloc_move_share,
     render_confirm_threshold, render_glossary, render_save_nudge,
 )
-from drift_tiers import TIERS, _set_accelerated_severity, apply_tier
+from drift_tiers import TIERS, _set_accelerated_severity, apply_tier, choose_atlas
 from drift_trendgraph import TREND_LAYER_LABEL, TREND_RANGES, wellbeing_band
+from drift_regionweek import toggle_region_week
+from drift_scenario import build_scenario, start_scenario
 from drift_undo import (
-    _take_full_snapshot, _take_round_start_snapshot, play_rounds, render_round_tools, reset_round,
-    rewind_available, use_rewind_token,
+    _take_full_snapshot, _take_round_start_snapshot, play_rounds, render_round_tools, render_scrubber, reset_round,
+    rewind_available, run_whatif, use_rewind_token,
 )
 from drift_visuals import _pop_building, region_visual_building_count
 
@@ -53,10 +56,36 @@ from drift_visuals import _pop_building, region_visual_building_count
 def on_systems_click(event=None):
     """One listener for every button the optional systems render (seasons and the rest): see drift_extras."""
     action = action_from_event(event)
-    message = handle_action(action) if action else ""
+    if action and action.startswith("slot:"):
+        message = switcher["run"](action.partition(":")[2])
+    else:
+        message = handle_action(action) if action else ""
     if message:
         render()
         announce(message)
+        if action.startswith("district:"):
+            _refocus(action)
+
+
+def _refocus(action):
+    """Redrawing replaces the District Planner's buttons; keep the keyboard where it was."""
+    try:
+        document.querySelector(f'[data-act="{action}"]').focus()
+    except Exception:  # noqa: BLE001 -- no such button now (or no DOM): leave focus alone
+        pass
+
+
+def on_legacy_buy(node_id):
+    """GI-9: the Legacy tree (legacy.js) forwards a perk purchase here."""
+    if buy_perk(str(node_id)):
+        render()
+        announce("Perk unlocked. Switch it on for a new region before round 1.")
+
+
+def on_legacy_refund():
+    if refund_perks():
+        render()
+        announce("All Legacy Points refunded.")
 
 
 def on_toggle_changelog(event=None):
@@ -172,6 +201,9 @@ def _make_skin_handler(skin_id):
 
 
 def on_toggle_calendar(event=None):
+    if is_week_id(region.atlas_region):  # GI-12: the week's schedule stays on
+        announce("The Region of the Week keeps its event schedule on.")
+        return
     region.calendar_enabled = not region.calendar_enabled
     runstate.calendar_note_text = ""
     render()
@@ -628,3 +660,68 @@ def setup_batch3():
     document.getElementById("report-print-button").addEventListener("click", create_proxy(on_print_report))
     document.getElementById("report-copy-area").hidden = True
     document.getElementById("band-change-note").hidden = True
+
+
+def on_atlas_start(level_id):
+    """GI-4: Play on a Region Atlas card (atlas.js forwards window.NoyvjLevelStart here)."""
+    ok, message = choose_atlas(str(level_id))
+    runstate.round_tools_message = message
+    render()
+    announce(message)
+    return ok
+
+
+def on_toggle_region_week(event=None):
+    """GI-12: start this week's region, or go back to the home region."""
+    _ok, message = toggle_region_week()
+    runstate.round_tools_message = message
+    render()
+    announce(message)
+
+
+def _after_scenario(result):
+    ok, message = result
+    if ok:
+        render()
+        announce(message)
+    return message
+
+
+def on_scenario_build(indexes_json):
+    """I-2: scenario.js hands over the sliders' choice numbers; returns the sentence it shows."""
+    return _after_scenario(build_scenario(str(indexes_json)))
+
+
+def on_scenario_load(code):
+    return _after_scenario(start_scenario(str(code)))
+
+
+def on_toggle_district(event=None):
+    """GI-8: open or close the District Planner."""
+    runstate.district_open = not runstate.district_open
+    render_district()
+
+
+def on_toggle_scrubber(event=None):
+    """GI-10: open or close the What-if replay."""
+    runstate.scrubber_open = not runstate.scrubber_open
+    render_scrubber()
+
+
+def on_scrubber_change(event=None):
+    render_scrubber()
+
+
+def on_scrubber_run(event=None):
+    decision = str(getattr(document.getElementById("scrubber-decision-select"), "value", ""))
+    swap = str(getattr(document.getElementById("scrubber-swap-select"), "value", ""))
+    text = run_whatif(int(decision) if decision.isdigit() else -1, swap)
+    render_trend_graph()
+    render_scrubber()
+    announce(text)
+
+
+def on_scrubber_clear(event=None):
+    runstate.whatif = None
+    render_trend_graph()
+    render_scrubber()

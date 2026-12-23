@@ -114,7 +114,7 @@ def trend_legend_text(layers):
 def trend_graph_svg(
     strain_history, wellbeing_history, control_wellbeing_history=None,
     first_round=1, layers=None, events=None, roi_history=None, view_rounds=None, rival_histories=None,
-    ghost_values=None, ghost_note=None,
+    ghost_values=None, ghost_note=None, whatif_history=None,
 ):
     """Trend graph: strain (0-100%, rising is worse) vs. composite wellbeing (0-100, rising is better) —
     both already on a 0-100 scale, so they're normalized against that fixed range rather than each other's
@@ -194,6 +194,17 @@ def trend_graph_svg(
                 )
                 rival_series.append((name.split()[0], series))
 
+    # GI-10: the What-if curve, its own dash pattern, aligned from round 1.
+    whatif_series = []
+    if whatif_history and len(whatif_history) >= 2:
+        whatif_series = list(whatif_history[start:start + n])
+        if len(whatif_series) >= 2:
+            ys = _normalize_series(whatif_series, TREND_GRAPH_HEIGHT, 0, 100)
+            drawn.append(
+                f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))}" '
+                f'class="trend-line trend-line--whatif" />'
+            )
+
     # I-12: the ROI layer, right-aligned when an older save has fewer entries than rounds.
     roi_series = [None] * n
     if layers["roi"] and roi_history:
@@ -241,6 +252,8 @@ def trend_graph_svg(
         for short, series in rival_series:  # GI-6
             if i < len(series):
                 parts.append(f"{short} {series[i]:.0f}")
+        if i < len(whatif_series):
+            parts.append(f"what-if {whatif_series[i]:.0f}")
         if roi_series[i] is not None:
             parts.append(f"ROI {roi_series[i]:.1f}")
         for event in events_by_round.get(i, []):

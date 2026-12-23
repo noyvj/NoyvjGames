@@ -12,7 +12,7 @@ from drift_regional import _new_neighbor_region
 from drift_rules import (
     AUTOPILOT_DEFAULT_RULES, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_TYPES, COUNCIL_BY_ID,
     DRIFT_LOG_MAX_ENTRIES, LEDGER_FIELDS, LEDGER_MAX_ENTRIES, SPEND_KEYS, _finite_number, _is_number,
-    _number_list, _small_int, calendar_event_for_round, council_next_program,
+    _number_list, _small_int, council_next_program, scheduled_event,
 )
 
 
@@ -182,7 +182,7 @@ def _load_civic_state(data):
         region.calendar_enabled = cal.get("enabled") is True
         braced = cal.get("braced")
         if isinstance(braced, list):
-            region.braced_rounds = sorted({r for r in braced if _small_int(r, 1) and calendar_event_for_round(r) is not None})
+            region.braced_rounds = sorted({r for r in braced if _small_int(r, 1) and scheduled_event(region.atlas_region, r) is not None})
         log = cal.get("log")
         if isinstance(log, list):
             for entry in log:

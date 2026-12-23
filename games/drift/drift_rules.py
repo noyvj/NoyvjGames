@@ -1,5 +1,8 @@
 """Fixed numbers and content tables: costs, capacity and policy definitions, strain levels, the Crisis Calendar and Council tables, autopilot choices, star goals, plus the small pure helpers (trend arrows, sparklines, number checks). No state."""
 
+import re
+
+import seed as seed_lib  # shared/seed.py, written next to this file by boot.js
 
 STARTING_FUNDS = 300.0
 
@@ -306,7 +309,7 @@ def pending_pipeline_text(bands):
 
 # I-8: spend categories (the lifetime split feeds the region-personality
 # titles) and the capped per-round ledger.
-SPEND_KEYS = ["housing", "services", "infrastructure", "policy", "realloc"]
+SPEND_KEYS = ["housing", "services", "infrastructure", "policy", "realloc", "community"]
 LEDGER_MAX_ENTRIES = 120
 LEDGER_FIELDS = [
     "round", "income", "spent", "housing", "services", "infrastructure", "policy", "realloc",
@@ -617,3 +620,219 @@ ADVISOR_BY_ID = {a["id"]: a for a in ADVISORS}
 ADVISOR_SURGE_BUILD_REBATE = 0.5
 ADVISOR_CRASH_COURSE_PEOPLE = 10.0
 ADVISOR_SUPPLY_RUN_FUNDS = 25.0
+
+
+# GI-9: Legacy Points and the permanent perk tree (rules mirrored by shared/skill_tree.py). A region that has finished
+# round LEGACY_RUN_ROUND and stands at Model Region banks points once; perks apply only to a region that asks for them
+# before round 1.
+LEGACY_STORAGE_KEY = "drift-legacy-v1"
+LEGACY_RUN_ROUND = 50
+LEGACY_BASE_POINTS = 2
+LEGACY_TIER_BONUS = {"standard": 1, "rigorous": 2, "demanding": 3}
+LEGACY_MAX_RUNS = 100
+LEGACY_FUNDS_BONUS = 20.0
+LEGACY_HARD_ARRIVALS = {0: 1.0, 1: 1.2, 2: 1.4, 3: 1.6}
+# Arrivals alone made Hard Mode no harder (more integrated people pay more back), so integration also slows: only this
+# share of those who could integrate in a round do. A balanced plan still finishes a Model Region at every level; a slow
+# one loses about 9, 16 and 22 wellbeing and cannot reach Thriving on III.
+LEGACY_HARD_THROUGHPUT = {0: 1.0, 1: 0.8, 2: 0.65, 3: 0.5}
+COMMUNITY_COST = 20.0
+COMMUNITY_CAPACITY = 6.0
+COMMUNITY_THROUGHPUT = 0.1  # people integrated a round per unit (Integration Services: 0.3)
+COMMUNITY_THROUGHPUT_OPEN = 0.15
+LEGACY_TREE = {
+    "id": "drift_legacy", "title": "Legacy tree", "currency": "points",
+    "branches": [
+        {"id": "start", "title": "Head start"}, {"id": "commons", "title": "Community Spaces"},
+        {"id": "hard", "title": "Hard Mode"},
+    ],
+    "nodes": [
+        {"id": "seed_fund", "branch": "start", "cost": 2, "label": "Seed Fund",
+         "description": "A new region starts with 20 extra funds."},
+        {"id": "welcome_reserve", "branch": "start", "cost": 3, "label": "Welcome Reserve", "requires": ["seed_fund"],
+         "description": "Another 20 extra funds at the start (40 in all)."},
+        {"id": "community_spaces", "branch": "commons", "cost": 3, "label": "Community Spaces",
+         "description": "A fourth capacity type: 6 capacity for 20 funds, and a little integration speed."},
+        {"id": "open_commons", "branch": "commons", "cost": 3, "label": "Open Commons", "requires": ["community_spaces"],
+         "description": "Community Spaces integrate people half again as fast."},
+        {"id": "hard_1", "branch": "hard", "cost": 2, "label": "Hard Mode I",
+         "description": "Unlocks: 20% more arrivals and 20% slower integration. A finished run banks 1 extra point."},
+        {"id": "hard_2", "branch": "hard", "cost": 3, "label": "Hard Mode II", "requires": ["hard_1"],
+         "description": "Unlocks: 40% more arrivals and 35% slower integration. A finished run banks 2 extra points."},
+        {"id": "hard_3", "branch": "hard", "cost": 4, "label": "Hard Mode III", "requires": ["hard_2"],
+         "description": "Unlocks: 60% more arrivals and integration at half speed. A finished run banks 3 extra points."},
+    ],
+}
+LEGACY_PERK_IDS = ("seed_fund", "welcome_reserve", "community_spaces", "open_commons")
+LEGACY_FUND_PERKS = ("seed_fund", "welcome_reserve")
+HARD_NODES = ("hard_1", "hard_2", "hard_3")
+HARD_NAMES = {0: "off", 1: "I", 2: "II", 3: "III"}
+
+
+# GI-4: the Region Atlas. Four starting regions; each opens when the one before it is cleared (the ordinary home
+# region opens the first). Cleared = the region reached Thriving by ATLAS_CLEAR_ROUND. Checked against the real
+# engine: the default Budget Autopilot clears every region (rounds 7 to 13), a region without integration services
+# never does, and hoarding funds clears the calm regions fast but not the pressured ones.
+ATLAS_CLEAR_ROUND = 15
+ATLAS_REGIONS = [
+    {"id": "coastal_port", "name": "Coastal Port", "funds": 300.0, "income": 65.0,
+     "capacity": {"infrastructure": 12.0}, "arrivals": 0.0, "severity": 2.0,
+     "blurb": "A busy harbour: more trade income and docks already built, but more people arrive from the start."},
+    {"id": "mountain_valley", "name": "Mountain Valley", "funds": 360.0, "income": 40.0,
+     "capacity": {"housing": 20.0}, "arrivals": 0.0, "severity": 0.0,
+     "blurb": "A small, steady economy with savings and spare housing, but less income each round."},
+    {"id": "border_junction", "name": "Border Junction", "funds": 250.0, "income": 50.0,
+     "capacity": {}, "arrivals": 30.0, "severity": 3.0,
+     "blurb": "A crossing point: people are already arriving and pressure is high from round 1."},
+    {"id": "post_industrial", "name": "Post-Industrial Town", "funds": CRISIS_START_FUNDS, "income": 45.0,
+     "capacity": {"infrastructure": 18.0}, "arrivals": CRISIS_START_ARRIVALS, "severity": CRISIS_START_SEVERITY,
+     "blurb": "The Crisis Start numbers in an old mill town: little money and a backlog, but sturdy old infrastructure."},
+]
+ATLAS_BY_ID = {a["id"]: a for a in ATLAS_REGIONS}
+
+
+# GI-10: the decision log behind the What-if replay.
+DECISION_VERBS = ("invest", "policy", "realloc", "brace", "council", "community")
+DECISION_LOG_MAX = 2000
+SCRUBBER_MIN_ROUND = 3
+
+MENTOR_BONUS_POINTS = 1  # GI-28: for reaching Thriving no later than the mentor run did
+
+# GI-12: Region of the Week. Everything below comes from the ISO week's number through shared/seed.py, so it is the
+# same for everyone and needs no server. Tested over two years of weeks: a simple balanced plan is Thriving in every one.
+WEEK_PREFIX = "week:"
+WEEK_ROUNDS = 30
+WEEK_FUNDS = (260.0, 300.0, 340.0, 380.0)
+WEEK_INCOME = (45.0, 50.0, 55.0, 60.0)
+WEEK_CAPACITY = (0.0, 10.0, 20.0)
+WEEK_SEVERITY = (0.0, 1.0, 2.0, 3.0)
+WEEK_ARRIVALS = (0.0, 10.0, 20.0, 30.0)
+WEEK_EVENT_ROUNDS = (4, 8, 12, 16, 20, 24)
+WEEK_EVENT_POOL = ("bumper_harvest", "bumper_harvest", "surge", "surge", "budget_cut", "flood")
+WEEK_BOSS_ROUND = 28
+WEEK_BOSS_NAME = "The Week's Test"
+WEEK_BESTS_MAX = 60
+_WEEK_ID = re.compile(r"^week:(\d{4})-W(\d{2})$")
+_week_profiles = {}
+
+
+def week_key(day):
+    year, week, _weekday = day.isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+def is_week_id(value):
+    match = _WEEK_ID.match(value) if isinstance(value, str) else None
+    return bool(match) and 1 <= int(match.group(2)) <= 53
+
+
+def week_profile(start_id):
+    if start_id not in _week_profiles:
+        key = start_id[len(WEEK_PREFIX):]
+        rng = seed_lib.Rng(f"noyvj-drift-region-week|{key}")
+        kinds = rng.shuffled(WEEK_EVENT_POOL)
+        _week_profiles[start_id] = {
+            "id": start_id, "name": f"Region of the Week {key}",
+            "funds": rng.choice(WEEK_FUNDS), "income": rng.choice(WEEK_INCOME),
+            "capacity": {t: rng.choice(WEEK_CAPACITY) for t in CAPACITY_TYPES},
+            "arrivals": rng.choice(WEEK_ARRIVALS), "severity": rng.choice(WEEK_SEVERITY),
+            "events": dict(zip(WEEK_EVENT_ROUNDS, kinds)),
+        }
+    return _week_profiles[start_id]
+
+
+def start_profile(start_id):
+    """The starting numbers of an Atlas or Region-of-the-Week start, or None for the home region."""
+    if is_custom_id(start_id):  # I-2
+        return _scenario_profile(start_id)
+    return week_profile(start_id) if is_week_id(start_id) else ATLAS_BY_ID.get(start_id)
+
+
+def scheduled_event(start_id, round_number):
+    """calendar_event_for_round, except that a week region has its own fixed schedule."""
+    if not is_week_id(start_id):
+        return calendar_event_for_round(round_number)
+    if round_number == WEEK_BOSS_ROUND:
+        return {"round": round_number, "kind": "boss", "name": WEEK_BOSS_NAME}
+    kind = week_profile(start_id)["events"].get(round_number)
+    return {"round": round_number, "kind": kind, "name": CALENDAR_KINDS[kind]["label"]} if kind else None
+
+
+# GI-16: Lucky Break (opt-in). One windfall in each block of LUCKY_SPACING rounds, on a round and of a kind taken from
+# a seeded schedule (the same for every region with the same start), so nothing is random while you play.
+LUCKY_SPACING = 10
+LUCKY_FUNDS = 15.0
+LUCKY_KINDS = ("donation", "volunteers")
+LUCKY_TEXT = {
+    "donation": f"a community donation added {LUCKY_FUNDS:.0f} funds",
+    "volunteers": "a volunteer wave built one Housing for free",
+}
+
+
+def lucky_break_for(start_id, round_number):
+    """"donation", "volunteers" or None for the round about to be played (never round 1)."""
+    if round_number < 2:
+        return None
+    block = (round_number - 1) // LUCKY_SPACING
+    rng = seed_lib.Rng(f"noyvj-drift-lucky|{start_id or 'home'}|{block}")
+    if round_number != block * LUCKY_SPACING + 2 + rng.below(LUCKY_SPACING - 1):
+        return None
+    return rng.choice(LUCKY_KINDS)
+
+
+# I-2: Scenario Builder. A code is "SC-" plus one seed-alphabet character per field (its choice number) and a check
+# character. Fields: key, label, values, label format, starting choice.
+CUSTOM_PREFIX = "custom:"
+SCENARIO_FIELDS = (
+    ("housing", "Starting Housing", (0.0, 10.0, 20.0, 30.0, 40.0), "{:.0f}", 0),
+    ("services", "Starting Integration Services", (0.0, 10.0, 20.0, 30.0, 40.0), "{:.0f}", 0),
+    ("infrastructure", "Starting Infrastructure", (0.0, 10.0, 20.0, 30.0, 40.0), "{:.0f}", 0),
+    ("income", "Income a round", (30.0, 40.0, 50.0, 60.0, 70.0, 80.0), "{:.0f}", 2),
+    ("severity_rate", "Pressure growth", (0.5, 1.0, 1.5, 2.0, 3.0), "{:g}x", 1),
+    ("horizon", "Horizon (rounds)", (50, 100, 150), "{}", 0),
+)
+_SCENARIO_CODE = re.compile(r"^SC-([2-9A-HJKMNP-Z]{6})-([2-9A-HJKMNP-Z])$")
+
+
+def _scenario_check(body):
+    return seed_lib.ALPHABET[seed_lib.fnv1a64(f"drift-scenario|{body}") % len(seed_lib.ALPHABET)]
+
+
+def encode_scenario(indexes):
+    """The code for a list of choice numbers, or None when one is out of range."""
+    if not isinstance(indexes, list) or len(indexes) != len(SCENARIO_FIELDS):
+        return None
+    if not all(_small_int(i, 0) and i < len(field[2]) for i, field in zip(indexes, SCENARIO_FIELDS)):
+        return None
+    body = "".join(seed_lib.ALPHABET[i] for i in indexes)
+    return f"SC-{body}-{_scenario_check(body)}"
+
+
+def decode_scenario(code):
+    """{field key: value} for a good code, else None."""
+    match = _SCENARIO_CODE.match(code) if isinstance(code, str) else None
+    if not match or _scenario_check(match.group(1)) != match.group(2):
+        return None
+    indexes = [seed_lib.ALPHABET.index(c) for c in match.group(1)]
+    if any(i >= len(field[2]) for i, field in zip(indexes, SCENARIO_FIELDS)):
+        return None
+    return {field[0]: field[2][i] for i, field in zip(indexes, SCENARIO_FIELDS)}
+
+
+def scenario_code(text):
+    """A typed code in its standard form, or None."""
+    code = "".join(text.split()).upper() if isinstance(text, str) else ""
+    return code if decode_scenario(code) else None
+
+
+def is_custom_id(value):
+    return isinstance(value, str) and value.startswith(CUSTOM_PREFIX) and decode_scenario(value[len(CUSTOM_PREFIX):]) is not None
+
+
+def _scenario_profile(start_id):
+    fields = decode_scenario(start_id[len(CUSTOM_PREFIX):])
+    return {
+        "id": start_id, "name": f"Custom scenario {start_id[len(CUSTOM_PREFIX):]}", "funds": STARTING_FUNDS,
+        "income": fields["income"], "capacity": {t: fields[t] for t in CAPACITY_TYPES}, "arrivals": 0.0, "severity": 0.0,
+        "severity_rate": fields["severity_rate"], "horizon": fields["horizon"],
+    }

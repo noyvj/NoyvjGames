@@ -25,7 +25,8 @@ from drift_handlers import (
     on_dismiss_load_note, on_toggle_ghost, on_ledger_filter, on_ledger_sort, on_open_neighbor, on_play_rounds, on_reallocate,
     on_region_name_input, on_reset_round, on_rewind, on_support_neighbor, on_toggle_accelerated_severity,
     on_toggle_achievements, on_toggle_calendar, on_toggle_changelog, on_toggle_coda, on_toggle_collection,
-    on_systems_click, on_toggle_crisis_start, on_toggle_dual, on_toggle_info_page, on_toggle_ledger, setup_batch3,
+    on_scrubber_change, on_scrubber_clear, on_scrubber_run, on_systems_click, on_toggle_crisis_start, on_toggle_district, on_toggle_dual,
+    on_toggle_info_page, on_toggle_ledger, on_toggle_region_week, on_toggle_scrubber, setup_batch3,
 )
 from drift_ghost import _ghost_el
 from drift_messages import CODA_LEGACY_CHOICES
@@ -55,10 +56,12 @@ _PART_NAMES = (
     "drift_calendar",
     "drift_collection",
     "drift_undo",
+    "drift_regionweek",
     "drift_tiers",
     "drift_archive",
     "drift_plans",
     "drift_assist",
+    "drift_scenario",
     "drift_settings",
     "drift_loading",
     "drift_report",
@@ -68,12 +71,17 @@ _PART_NAMES = (
     "drift_grants",
     "drift_advisors",
     "drift_decisions",
+    "drift_legacy",
+    "drift_mentor",
     "drift_dual",
+    "drift_district",
     "drift_extras",
     "drift_weekly",
+    "drift_slots",
     "drift_renderer",
     "drift_handlers",
     "drift_savestate",
+    "drift_slotswitch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -170,6 +178,11 @@ def setup():
         ("rewind-button", on_rewind),
         ("play-rounds-button", on_play_rounds),
         ("ledger-toggle-button", on_toggle_ledger),
+        ("scrubber-toggle-button", on_toggle_scrubber),
+        ("district-toggle-button", on_toggle_district),
+        ("region-week-button", on_toggle_region_week),
+        ("scrubber-run-button", on_scrubber_run),
+        ("scrubber-clear-button", on_scrubber_clear),
         ("collection-toggle-button", on_toggle_collection),
         ("dual-toggle-button", on_toggle_dual),
         ("copy-ledger-csv-button", on_copy_ledger_csv),
@@ -210,9 +223,12 @@ def setup():
         document.getElementById(f"trend-layer-{layer_key}-button").addEventListener(
             "click", create_proxy(_make_trend_layer_handler(layer_key))
         )
-    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body"):
+    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body", "slot-bar", "district-body",
+                    "legacy-capacity"):
         document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
     document.getElementById("summary-copy-area").hidden = True
+    for select_id in ("scrubber-round-select", "scrubber-decision-select"):  # GI-10
+        document.getElementById(select_id).addEventListener("change", create_proxy(on_scrubber_change))
     document.getElementById("ledger-sort-select").addEventListener("change", create_proxy(on_ledger_sort))
     document.getElementById("ledger-filter-select").addEventListener("change", create_proxy(on_ledger_filter))
     document.getElementById("ledger-copy-area").hidden = True

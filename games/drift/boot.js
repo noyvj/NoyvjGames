@@ -16,10 +16,12 @@ const DRIFT_PY_MODULES = [
   "drift_calendar.py",
   "drift_collection.py",
   "drift_undo.py",
+  "drift_regionweek.py",
   "drift_tiers.py",
   "drift_archive.py",
   "drift_plans.py",
   "drift_assist.py",
+  "drift_scenario.py",
   "drift_settings.py",
   "drift_loading.py",
   "drift_report.py",
@@ -29,12 +31,17 @@ const DRIFT_PY_MODULES = [
   "drift_grants.py",
   "drift_advisors.py",
   "drift_decisions.py",
+  "drift_legacy.py",
+  "drift_mentor.py",
   "drift_dual.py",
+  "drift_district.py",
   "drift_extras.py",
   "drift_weekly.py",
+  "drift_slots.py",
   "drift_renderer.py",
   "drift_handlers.py",
   "drift_savestate.py",
+  "drift_slotswitch.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -61,6 +68,12 @@ async function main() {
   // Z-3e4: the shared best-run ghost (shared/ghost.py): the trend graph's faint dashed best-region line is built through it.
   const ghostSource = await (await fetch("../../shared/ghost.py")).text();
   pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
+  // GI-9: the shared skill-tree rules (the Legacy tree); the tree itself is drawn by shared/skill-tree.js via legacy.js.
+  const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
+  pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
+  // GI-12: the shared seeded generator the Region of the Week is made from.
+  const seedSource = await (await fetch("../../shared/seed.py")).text();
+  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
   // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
   await Promise.all(DRIFT_PY_MODULES.map(async (name) => {
     const moduleSource = await (await fetch(name)).text();

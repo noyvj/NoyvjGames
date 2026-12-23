@@ -9,6 +9,7 @@ import weekly as weekly_lib
 
 import drift_runstate as runstate
 from drift_model_region import region
+from drift_rules import is_custom_id
 from drift_tiers import apply_tier, current_tier_id, tier_available, tier_name
 
 # modifier id -> (tier, the milestone, round limit)
@@ -28,6 +29,8 @@ def _make_check(tier, milestone, limit):
     label, word = tier_name(tier), MILESTONE_WORDS[milestone]
 
     def check(ctx=None):
+        if is_custom_id(region.atlas_region):
+            return False, "A custom scenario does not count for the weekly challenge.", ""
         if current_tier_id() != tier:
             return False, f"This challenge needs the {label} tier: choose it under Difficulty.", ""
         reached = _reached_round(milestone)

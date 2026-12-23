@@ -334,3 +334,34 @@ html[data-theme="light"] .archive-key--2 { border-top-color: #1d6b3d; }
 }
 html.high-contrast .dual-row:hover, html.high-contrast .dual-row:focus { border-left-color: #ffffff; }
 #dual-toggle-button[aria-expanded="true"] { border-color: rgba(76, 156, 110, 0.6); }
+
+/* GI-28: the mentor guide reads faintly, so it never competes with the real numbers. */
+.mentor-guide { opacity: 0.75; font-style: italic; }
+
+/* GI-16: the Lucky Break line twinkles once; still under Reduce Motion (the sentence says everything). */
+.lucky-break { font-weight: 600; animation: lucky-twinkle 1.2s ease-in-out 2; }
+@keyframes lucky-twinkle { 50% { text-shadow: 0 0 8px var(--accent, #7fb8ff); } }
+html.reduce-motion .lucky-break { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lucky-break { animation: none; } }
+
+/* I-2: Scenario Builder rows. */
+.scenario-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; min-height: 44px; }
+.scenario-row input[type="range"] { flex: 1 1 160px; min-height: 44px; }
+.scenario-row input[type="text"] { min-height: 44px; flex: 1 1 140px; }
+
+/* I-6: the three region slots under the title. */
+.slot-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; width: 100%; }
+.slot-bar .slot-button { flex: 1 1 140px; min-height: 44px; margin: 0; }
+.slot-bar .slot-button[disabled] { opacity: 1; border-color: var(--accent, #7fb8ff); }
+.slot-bar small { display: block; font-weight: 400; }
+
+/* GI-8: the District Planner lot. Each kind has its letter as well as its pattern, never colour alone. */
+.district-grid { display: grid; grid-template-columns: repeat(6, minmax(44px, 56px)); gap: 4px; justify-content: center; margin: 10px 0; }
+.district-cell { min-height: 48px; min-width: 44px; margin: 0; padding: 0; border: 1px solid var(--text-muted, #9aa3b5); border-radius: 4px; background: transparent; color: inherit; font-weight: 700; text-align: center; line-height: 48px; }
+.district-homes { border-width: 3px; }
+.district-school { border-style: double; border-width: 5px; }
+.district-clinic { border-style: dashed; border-width: 3px; }
+.district-blocked { border-style: dotted; opacity: 0.6; }
+
+/* GI-10: the What-if controls are full-size targets. */
+#scrubber-panel select, #scrubber-panel button { min-height: 44px; margin: 4px 0; }

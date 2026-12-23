@@ -396,6 +396,7 @@ html[data-theme="light"] .trend-ghost-label { fill: #4a5268; }
 .trend-line--rival-frugal { stroke-dasharray: 8 3; }
 .trend-line--rival-builder { stroke-dasharray: 6 2 1 2; }
 .trend-line--rival-reactive { stroke-dasharray: 2 2; }
+.trend-line--whatif { stroke: var(--accent, #7fb8ff); stroke-width: 2; stroke-dasharray: 4 2; fill: none; }
 
 .trend-legend {
   font-size: 0.7rem;
