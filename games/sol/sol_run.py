@@ -36,6 +36,7 @@ from sol_sim import _incoming_trade_restore, _simulate_planet, governor_step
 from sol_statsview import update_all_cross_summaries, update_away_summary, update_stats_panel_display
 from sol_story import ACHIEVEMENTS, render_story_log, story_note
 from sol_util import _display_toast, _hide_all_views, _terraformed_planet_count
+from sol_weekly import sync_weekly
 
 
 def _seed_achievement_toast_baseline():
@@ -185,6 +186,7 @@ def tick(*args):
     _check_new_achievements_for_toast()
     if runstate.total_ticks % 10 == 0:
         _refresh_goals_panel()  # FY-53: once a second is plenty for a progress bar
+        sync_weekly()  # Z-6: the weekly challenge card, when this is SOL's week
 
 
 def _full_render():

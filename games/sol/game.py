@@ -83,6 +83,7 @@ _PART_NAMES = (
     "sol_ghost",
     "sol_scarcity_panel",
     "sol_charter_panel",
+    "sol_weekly",
     "sol_run",
     "sol_session",
     "sol_handlers",

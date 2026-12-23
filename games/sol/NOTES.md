@@ -954,3 +954,7 @@ def update_research_fork_list():
   NEW `tests/test_research_forks_browser.py`: research the Automation Basics path through
   `window.pyodide.globals.get("research_node_action")` with Iron set by `load_state` (or by clicking), open the research
   panel, `#research-fork-list` is visible and has a button "Choose (120 Iron)"; `page.errors == []`.
+
+## Z-6 Weekly challenge (2026-12-23)
+
+- **Z-6 Weekly challenge.** `sol_weekly.py` (before `sol_run` in `_PART_NAMES` and in `boot.js`; the page also loads `shared/weekly.js` and writes `shared/weekly.py` into Pyodide): the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`; this game implements its own ones: its modifiers are two snapshot goals read from Earth's `planet_state` (`sol_lean_earth`, `sol_green_economy`): every condition must hold at the same moment, checked from `tick()` once a second while the challenge is taken on; a Scarcity Run is never judged; nothing in the game changes. Tests: `tests/test_weekly.py`. A `weekly_lib.Adapter` shows the corner card only in that game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device), and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal that cannot be met on this run says nothing is lost.
