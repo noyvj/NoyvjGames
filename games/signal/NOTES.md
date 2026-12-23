@@ -167,3 +167,7 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: yes, every solve counts (it is not a streak), and plain sector numbers, no names.
 - **Si1** Signal: the hold-to-aim bubble (R4-SIMO-1) shows the tile name and what is already known there; a real "ping preview" would be a free ping, which Signal never allows. Is the bubble enough?
   Decision: yes. Say "no" if you want a different kind of preview.
+
+## Challenge links (Z-2, 2026-12-24)
+
+`shared/challenge.js` (the pilot use of it). The link is `index.html?challenge=<seed>&beat=<pings>[&c=<code>]#play`; the seed is a practice code or `YYYY-MM-DD:easy|hard` (the server pattern is `register_game("signal", ...)` in `app/challenges.py`, lower is better). `app.js` exports `A.challengeNote`, which `applyResponse` calls: after every `boot` it re-opens the challenged puzzle (asking first if an unfinished practice puzzle would be dropped), and it hands each finished result to `dare.result()`. The banner is `#challenge-banner`, the offer and outcome live in `#challenge-slot` inside the result card. Only winning runs can be sent. Nothing is stored or sent unless the player ticks the box or presses "Send my result". Tests: `tests/test_challenge_browser.py`.
