@@ -283,3 +283,15 @@ Recommended: yes, nobody is identified.
 ### So4. Please read the new terms-page lines about shared run codes, claim reports and the activity feed before you push.
 
 Recommended: read, then push.
+
+### Dr6. Drift: runs that use Planner assist or perks still earn Legacy Points. Keep it that way?
+
+Recommended: yes, perk runs are tagged as assisted and would otherwise earn nothing.
+
+### Dr7. Drift Hard Mode (only 80/65/50% of newcomers who could integrate in a round do) barely troubles a strong balanced plan. Leave the numbers until you have played it?
+
+Recommended: yes, adjust after playtesting.
+
+### Dr8. GI-27 is on hold because it overlaps the new Legacy Points. Drop it?
+
+Recommended: yes, unless you can say what it should add.

@@ -4986,18 +4986,28 @@
      "precached": false
     },
     {
+     "path": "games/drift/atlas-levels.json",
+     "bytes": 1301,
+     "precached": true
+    },
+    {
+     "path": "games/drift/atlas.js",
+     "bytes": 377,
+     "precached": true
+    },
+    {
      "path": "games/drift/boot.js",
-     "bytes": 3806,
+     "bytes": 4469,
      "precached": true
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 21203,
+     "bytes": 23188,
      "precached": false
     },
     {
      "path": "games/drift/drift_achievements.py",
-     "bytes": 19143,
+     "bytes": 19238,
      "precached": true
     },
     {
@@ -5007,27 +5017,32 @@
     },
     {
      "path": "games/drift/drift_archive.py",
-     "bytes": 8807,
+     "bytes": 9987,
      "precached": true
     },
     {
      "path": "games/drift/drift_assist.py",
-     "bytes": 9852,
+     "bytes": 10174,
      "precached": true
     },
     {
      "path": "games/drift/drift_calendar.py",
-     "bytes": 10789,
+     "bytes": 10852,
      "precached": true
     },
     {
      "path": "games/drift/drift_collection.py",
-     "bytes": 23398,
+     "bytes": 25443,
      "precached": true
     },
     {
      "path": "games/drift/drift_decisions.py",
      "bytes": 7906,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_district.py",
+     "bytes": 9699,
      "precached": true
     },
     {
@@ -5037,12 +5052,12 @@
     },
     {
      "path": "games/drift/drift_extras.py",
-     "bytes": 5470,
+     "bytes": 7304,
      "precached": true
     },
     {
      "path": "games/drift/drift_ghost.py",
-     "bytes": 5427,
+     "bytes": 5455,
      "precached": true
     },
     {
@@ -5052,7 +5067,7 @@
     },
     {
      "path": "games/drift/drift_handlers.py",
-     "bytes": 24755,
+     "bytes": 27801,
      "precached": true
     },
     {
@@ -5061,28 +5076,38 @@
      "precached": true
     },
     {
+     "path": "games/drift/drift_legacy.py",
+     "bytes": 11136,
+     "precached": true
+    },
+    {
      "path": "games/drift/drift_loading.py",
-     "bytes": 13601,
+     "bytes": 13604,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_mentor.py",
+     "bytes": 5306,
      "precached": true
     },
     {
      "path": "games/drift/drift_messages.py",
-     "bytes": 25569,
+     "bytes": 26054,
      "precached": true
     },
     {
      "path": "games/drift/drift_model_region.py",
-     "bytes": 43186,
+     "bytes": 49817,
      "precached": true
     },
     {
      "path": "games/drift/drift_newsview.py",
-     "bytes": 8115,
+     "bytes": 8266,
      "precached": true
     },
     {
      "path": "games/drift/drift_pages.py",
-     "bytes": 16121,
+     "bytes": 16220,
      "precached": true
     },
     {
@@ -5096,8 +5121,13 @@
      "precached": true
     },
     {
+     "path": "games/drift/drift_regionweek.py",
+     "bytes": 4790,
+     "precached": true
+    },
+    {
      "path": "games/drift/drift_renderer.py",
-     "bytes": 21183,
+     "bytes": 21689,
      "precached": true
     },
     {
@@ -5107,17 +5137,22 @@
     },
     {
      "path": "games/drift/drift_rules.py",
-     "bytes": 29457,
+     "bytes": 40522,
      "precached": true
     },
     {
      "path": "games/drift/drift_runstate.py",
-     "bytes": 4055,
+     "bytes": 4296,
      "precached": true
     },
     {
      "path": "games/drift/drift_savestate.py",
-     "bytes": 12584,
+     "bytes": 14469,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_scenario.py",
+     "bytes": 3517,
      "precached": true
     },
     {
@@ -5131,18 +5166,28 @@
      "precached": true
     },
     {
+     "path": "games/drift/drift_slots.py",
+     "bytes": 3712,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_slotswitch.py",
+     "bytes": 2268,
+     "precached": true
+    },
+    {
      "path": "games/drift/drift_tiers.py",
-     "bytes": 10162,
+     "bytes": 12669,
      "precached": true
     },
     {
      "path": "games/drift/drift_trendgraph.py",
-     "bytes": 14416,
+     "bytes": 15054,
      "precached": true
     },
     {
      "path": "games/drift/drift_undo.py",
-     "bytes": 8761,
+     "bytes": 16131,
      "precached": true
     },
     {
@@ -5152,7 +5197,7 @@
     },
     {
      "path": "games/drift/drift_weekly.py",
-     "bytes": 3227,
+     "bytes": 3401,
      "precached": true
     },
     {
@@ -5162,17 +5207,22 @@
     },
     {
      "path": "games/drift/game.py",
-     "bytes": 10249,
+     "bytes": 11066,
      "precached": true
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 54020,
+     "bytes": 55867,
+     "precached": true
+    },
+    {
+     "path": "games/drift/legacy.js",
+     "bytes": 979,
      "precached": true
     },
     {
      "path": "games/drift/pc-config.json",
-     "bytes": 2684,
+     "bytes": 3043,
      "precached": false
     },
     {
@@ -5182,7 +5232,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 57366,
+     "bytes": 59644,
      "precached": true
     },
     {
@@ -5196,13 +5246,18 @@
      "precached": true
     },
     {
+     "path": "games/drift/scenario.js",
+     "bytes": 2810,
+     "precached": true
+    },
+    {
      "path": "games/drift/settings.js",
      "bytes": 12530,
      "precached": true
     },
     {
      "path": "games/drift/shortcuts.js",
-     "bytes": 1139,
+     "bytes": 1340,
      "precached": true
     },
     {
@@ -5222,12 +5277,12 @@
     },
     {
      "path": "games/drift/style-2-console.css",
-     "bytes": 19958,
+     "bytes": 20066,
      "precached": true
     },
     {
      "path": "games/drift/style-3-panels.css",
-     "bytes": 21208,
+     "bytes": 23275,
      "precached": true
     },
     {
@@ -5348,6 +5403,11 @@
      "precached": true
     },
     {
+     "path": "shared/level-select.js",
+     "bytes": 28868,
+     "precached": true
+    },
+    {
      "path": "shared/lite-mode.css",
      "bytes": 3644,
      "precached": true
@@ -5423,6 +5483,16 @@
      "precached": false
     },
     {
+     "path": "shared/skill-tree.css",
+     "bytes": 5340,
+     "precached": true
+    },
+    {
+     "path": "shared/skill-tree.js",
+     "bytes": 23289,
+     "precached": true
+    },
+    {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
      "precached": false
@@ -5485,7 +5555,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14895360,
+   "bytes": 15049445,
    "bytes_complete": true
   },
   "champ-de-mots": {
