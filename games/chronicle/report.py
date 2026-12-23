@@ -1,8 +1,7 @@
-"""Chronicle -- the report-a-problem payload. UI only in this pass: nothing here touches a network.
+"""Chronicle -- the report-a-problem payload. Nothing here touches a network.
 
-A player who thinks a claim is wrong builds a report; the page shows it, saves a draft on this device and
-says "reporting opens soon". When the backend table exists (planning/TODO.md CH-6, the same pattern as Le
-Champ de Mots' answer reports), the page can post exactly this payload. Nothing is ever posted from here.
+A player who thinks a claim is wrong builds a report; the page shows it and saves a draft on this device. Only
+the player's own "Send report" press then posts exactly this payload (shared/claim-report.js, CH-6).
 """
 
 REASONS = (

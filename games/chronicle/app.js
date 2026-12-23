@@ -5,7 +5,7 @@
   var A = window.ChronicleApp;
   var $ = A.$, LS_STATE = A.LS_STATE, LS_VIEW = A.LS_VIEW, MODE_IDS = A.MODE_IDS, MODE_KEYS = A.MODE_KEYS,
       act = A.act, announce = A.announce, answerAccount = A.answerAccount, answerReview = A.answerReview,
-      applyResponse = A.applyResponse, buildReport = A.buildReport, catalog = A.catalog,
+      applyResponse = A.applyResponse, buildReport = A.buildReport, sendReport = A.sendReport, catalog = A.catalog,
       currentMode = A.currentMode, jsonParse = A.jsonParse, lsGet = A.lsGet, lsRemove = A.lsRemove,
       onCard = A.onCard, onSlot = A.onSlot, onWebCard = A.onWebCard, openArchive = A.openArchive,
       openInfo = A.openInfo, persistState = A.persistState, pickDecision = A.pickDecision,
@@ -187,6 +187,9 @@
     $("set-select").addEventListener("change", function (ev) { A.selected = null; act({ action: "choose_set", set: ev.target.value }); });
 
     $("report-build-button").addEventListener("click", buildReport);
+    $("report-send-button").addEventListener("click", sendReport);
+    $("report-reason").addEventListener("change", A.clearPrepared);
+    $("report-note").addEventListener("input", A.clearPrepared);
     $("report-copy-button").addEventListener("click", function () {
       var text = $("report-payload").textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { $("report-notice").textContent = "Report text copied."; }, function () { $("report-notice").textContent = "Select the text above and copy it by hand."; });

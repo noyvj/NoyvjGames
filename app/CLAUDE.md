@@ -36,6 +36,7 @@ compared byte for byte before and after).
 | `routes_friends.py` | the friends list `/users/me/friends...` (Y-4; off until switched on, mutual accept, no messages) | 3 |
 | `friends.py` | the friends rules: switches, pairs, the last-played record (only while sharing is on) | 1 |
 | `routes_challenges.py` | challenge links `POST/GET /challenges` (Z-2) | 3 |
+| `routes_claim_reports.py` | Chronicle claim reports `/claim-reports` and their triage (CH-6) | 3 |
 | `routes_friend_runs.py` | run codes shared with friends `/users/me/friend-runs` (FY-55) | 3 |
 | `friend_runs.py` | the run-code check (a strict port of `shared/run_code.py` decode) and the friend-run queries | 1 |
 | `challenges.py` | which games can be challenged (`register_game`), seed and score rules | 1 |
@@ -180,13 +181,15 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_challenges.py**: POST /challenges: `game`, `seed`, `score`, `opt_in`, `audience?` ("friends" default, or "link") -> the challenge with its `code`; session. GET /challenges -> `created` (with results), `notes` (unread "beat you"); session. POST /challenges/seen: `ids` -> `seen`; session. GET /challenges/{code} -> game, seed, score, `from` (friends only unless audience is link), `can_answer`; session?. POST /challenges/{code}/results: `score`, `opt_in` -> `recorded`, `beat`; session (friends only unless "link"). DELETE /challenges/{code}; session
 
+**routes_claim_reports.py**: POST /claim-reports (public, 30 an hour per address, anonymous); GET /claim-reports?resolved, PATCH /claim-reports/{id} {resolved}, PATCH /claim-reports/{id}/fixed {fixed, note} (admin)
+
 **routes_friend_runs.py** (session): GET /users/me/friend-runs?game -> `mine`, `friends` ({username, game, code, date}, accepted friends only, never ordered by score); PUT /users/me/friend-runs: `code` (a checked run code of aftermath, grid, loop, thaw or tide; one per game) -> `game`, `code`; DELETE /users/me/friend-runs/{game_id}
 
 **routes_profiles.py**: GET /users/me/profile; PUT /users/me/profile: `ProfilePut` (`is_public?`, `favourite_game?`, `progress?`, `event_badges?`); POST /users/me/profile/backfill -> `updated`, `profile`; all session (update brake per account). GET /profiles/{username} session? (404 for both "no such account" and "not public"; a friends-only profile answers accepted friends)
 
 ### Models and tables (`models.py`)
 
-`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins, `FriendRun`=friend_runs. Passwords are never stored: only `password_hash` (`salt$digest`).
+`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins, `FriendRun`=friend_runs, `ClaimReport`=claim_reports. Passwords are never stored: only `password_hash` (`salt$digest`).
 
 ### Test conventions (`tests/`)
 

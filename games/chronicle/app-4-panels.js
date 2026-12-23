@@ -59,7 +59,7 @@
     if (A.selected) announce("Picked up " + A.view.puzzle.cards[id].title + ". Choose a slot, or press Escape.");
   }
 
-  // ---- report a problem (UI only) ----------------------------------------------------------------------------------
+  // ---- report a problem ----------------------------------------------------------------------------------
   function openReport(claim, opener) {
     A.currentReport = { claim: claim, opener: opener };
     $("report-claim").textContent = claim.text;
@@ -71,12 +71,36 @@
     ];
     reasons.forEach(function (r) { var o = el("option", null, r[1]); o.value = r[0]; reasonSel.appendChild(o); });
     $("report-note").value = "";
-    $("report-notice").textContent = "Reporting opens soon. Until then you can prepare a report here; it is saved on this device only and nothing is sent.";
-    $("report-payload").hidden = true;
-    $("report-copy-button").hidden = true;
+    clearPrepared();
+    $("report-notice").textContent = "Prepare report shows exactly what would be sent. Nothing leaves this device until you press Send report.";
     var dlg = $("report-dialog");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     reasonSel.focus();
+  }
+
+  // A prepared report goes stale as soon as the reason or note changes, so Send only ever sends what is on screen.
+  function clearPrepared() {
+    A.preparedReport = null;
+    $("report-payload").hidden = true;
+    $("report-copy-button").hidden = true;
+    $("report-send-button").hidden = true;
+    $("report-send-button").disabled = false;
+  }
+
+  function sendReport() {
+    var payload = A.preparedReport;
+    if (!payload) return;
+    var button = $("report-send-button");
+    button.disabled = true;
+    $("report-notice").textContent = "Sending...";
+    var sending = window.NoyvjClaimReport ? window.NoyvjClaimReport.send(payload) : Promise.resolve({ ok: false, status: 0 });
+    sending.then(function (res) {
+      if (A.preparedReport !== payload) return;
+      if (res.ok) { $("report-notice").textContent = "Report sent. Thank you."; return; }
+      button.disabled = false;
+      $("report-notice").textContent = res.status === 429 ? "Too many reports just now. Your draft is saved here; try again later."
+        : "The report could not be sent just now. Your draft is saved on this device, and Copy report text still works.";
+    });
   }
 
   function buildReport() {
@@ -91,6 +115,9 @@
     pre.textContent = JSON.stringify(resp.report, null, 2);
     pre.hidden = false;
     $("report-copy-button").hidden = false;
+    A.preparedReport = resp.report;
+    $("report-send-button").hidden = false;
+    $("report-send-button").disabled = false;
     $("report-notice").textContent = resp.notice + " (" + Math.min(drafts.length, 50) + " saved draft" + (drafts.length === 1 ? "" : "s") + " on this device.)";
   }
 
@@ -265,7 +292,7 @@
   }
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.buildReport = buildReport; A.onCard = onCard; A.onSlot = onSlot; A.openArchive = openArchive;
+  A.buildReport = buildReport; A.sendReport = sendReport; A.clearPrepared = clearPrepared; A.onCard = onCard; A.onSlot = onSlot; A.openArchive = openArchive;
   A.openInfo = openInfo; A.openReport = openReport; A.placeCard = placeCard; A.startDrag = startDrag;
   A.switchMode = switchMode; A.unplaceSlot = unplaceSlot;
 })();

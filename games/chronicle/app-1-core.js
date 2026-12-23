@@ -11,7 +11,7 @@
  * The only logic here is presentation: which card is picked up, where things are drawn, the nuance strip, the
  * cause web's arcs, the myth-or-record bins, the whose-account questions, the decision options and the review card.
  * Nothing in this file posts to a backend. "Report a problem" builds a payload with the engine, saves a draft
- * on this device and says reporting opens soon.
+ * on this device and sends only on the player's own Send report press.
  *
  * The page script is cut into five classic scripts that share ONE object, window.ChronicleApp (see the File map in
  * CLAUDE.md). They load in this order and each is wrapped in its own function, so no new global names exist:
@@ -21,7 +21,7 @@
  *   app-4-panels.js  mode switch, card placing, report a problem, archive, Info page
  *   app.js           wiring (clicks, keys), save-loaded hook, copy result, init (loads last)
  * State that more than one part reads or writes lives on the object: A.view, A.selected, A.webPick, A.engineReady,
- * A.currentReport. Functions another part calls are exported as A.name at the end of their own part.
+ * A.currentReport and A.preparedReport. Functions another part calls are exported as A.name at the end of their own part.
  */
 (function () {
   "use strict";
@@ -32,7 +32,7 @@
   A.view = null;
   A.selected = null;               // { id, slot } : the card picked up (slot is null when it is in the tray)
   A.webPick = null;                // the cause-web card picked up as the cause (the next card is the effect)
-  A.currentReport = null;
+  A.currentReport = null; A.preparedReport = null;
 
   var GAME = "chronicle";
   var PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";

@@ -37,6 +37,7 @@ from routes_profiles import router as routes_profiles_router
 from routes_friends import router as routes_friends_router
 from routes_challenges import router as routes_challenges_router
 from routes_friend_runs import router as routes_friend_runs_router
+from routes_claim_reports import router as routes_claim_reports_router
 
 
 logger = logging.getLogger(__name__)
@@ -122,6 +123,7 @@ app.include_router(routes_profiles_router)
 app.include_router(routes_friends_router)
 app.include_router(routes_challenges_router)
 app.include_router(routes_friend_runs_router)
+app.include_router(routes_claim_reports_router)
 
 
 # --- Compatibility names. The old single-file main.py exposed all of these, and tests and scripts use

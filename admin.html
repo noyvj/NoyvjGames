@@ -278,6 +278,24 @@
     </table>
   </details>
 
+  <details class="panel" id="panel-claims" open>
+    <summary><h2>Claim reports <span style="opacity:0.5; font-weight:400;">(Chronicle)</span></h2></summary>
+    <p class="status-line">"This looks wrong" reports on a single claim. Check the claim's three sources in the set file, then press <strong>Mark done</strong>; tick Fixed when the set was changed because of it.</p>
+    <div class="filter-row">
+      <select id="claims-state" aria-label="Show open or done claim reports">
+        <option value="open">Open</option>
+        <option value="done">Done</option>
+        <option value="all">All</option>
+      </select>
+      <button type="button" class="refresh-button" id="claims-refresh">Refresh</button>
+    </div>
+    <p class="status-line" id="claims-status" role="status">Loading…</p>
+    <table id="claims-table">
+      <thead><tr><th>Claim</th><th>What looks wrong</th><th>When</th><th>Status</th><th>Fixed</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+
   <details class="panel" id="panel-bugs" open>
     <summary><h2>Problem reports <span style="opacity:0.5; font-weight:400;">(in-game "Report a problem")</span></h2></summary>
     <p class="status-line">Reports players sent from a game's "Report a problem" button. Everything except the note is something the player chose to attach, so an empty extra means they left it off. A save code lets you open their save from the game's own Load box. Mark done when you have dealt with one; tick Fixed when a change was made because of it.</p>
@@ -553,6 +571,56 @@ async function loadReports() {
 }
 
 
+// CH-6: Chronicle claim reports.
+let allClaims = [];
+const CLAIM_REASONS = { wrong_fact: "The fact looks wrong", wrong_date: "The date looks wrong", source_mismatch: "A source does not support it", broken_link: "A source link is broken", unbalanced: "Unbalanced or unfair wording", other: "Something else" };
+
+function renderClaims() {
+  const tbody = document.querySelector("#claims-table tbody");
+  const state = document.getElementById("claims-state").value;
+  const rows = allClaims.filter((r) => state === "all" ? true : state === "done" ? r.is_resolved : !r.is_resolved);
+  if (!rows.length) {
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">${allClaims.length ? "No reports here." : "No claim reports sent yet."}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map((r) => `<tr>
+    <td>${escapeHtml(r.claim_text)}<br><code>${escapeHtml(r.set_id)} v${escapeHtml(String(r.set_version))} / ${escapeHtml(r.claim_id)}</code> (${escapeHtml(r.confidence)})</td>
+    <td>${escapeHtml(CLAIM_REASONS[r.reason] || r.reason)}${r.note ? "<br>" + escapeHtml(r.note) : ""}</td>
+    <td>${escapeHtml(formatWhen(r.created_at))}</td>
+    <td><button type="button" data-id="${escapeHtml(r.id)}" data-resolved="${r.is_resolved ? "false" : "true"}">${r.is_resolved ? "Reopen" : "Mark done"}</button></td>
+    <td><label><input type="checkbox" data-id="${escapeHtml(r.id)}" ${r.is_fixed ? "checked" : ""}> Fixed</label>${r.fixed_note ? "<br>" + escapeHtml(r.fixed_note) : ""}</td>
+  </tr>`).join("");
+}
+
+async function patchClaim(path, body) {
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/claim-reports/${path}`, { method: "PATCH", headers: { ...adminHeaders(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch (err) {
+    res = { ok: false };
+  }
+  if (!res.ok) { document.getElementById("claims-status").textContent = "Couldn't update that report."; renderClaims(); return; }
+  const changed = await res.json();
+  allClaims = allClaims.map((r) => r.id === changed.id ? changed : r);
+  document.getElementById("claims-status").textContent = `${allClaims.length} claim reports, ${allClaims.filter((r) => !r.is_resolved).length} open.`;
+  renderClaims();
+}
+
+async function loadClaims() {
+  const status = document.getElementById("claims-status");
+  try {
+    allClaims = await adminFetchJson(`${API_BASE}/claim-reports`);
+  } catch (err) {
+    if (err instanceof AdminAuthError) { showLogin(err.message); return 0; }
+    status.textContent = "Claim reports are not available yet (the server may still need deploying).";
+    return 0;
+  }
+  status.textContent = `${allClaims.length} claim reports, ${allClaims.filter((r) => !r.is_resolved).length} open.`;
+  renderClaims();
+  return allClaims.length;
+}
+
+
 // Z-17: problem reports sent from the shared "Report a problem" button (shared/report-problem.js).
 let allBugs = [];
 
@@ -756,6 +824,7 @@ async function loadAll() {
     loadFeedback(),
     loadReports(),
     loadAdminStats(),
+    loadClaims(),   // shows its own count; last so the positions above keep their meaning
   ]);
 
   const overviewStats = document.getElementById("overview-stats");
@@ -812,6 +881,16 @@ document.addEventListener("change", (event) => {
   if (box) setReportFixed(box.dataset.id, box.checked);
 });
 document.getElementById("reports-refresh").addEventListener("click", loadAll);
+document.getElementById("claims-state").addEventListener("change", renderClaims);
+document.getElementById("claims-refresh").addEventListener("click", loadClaims);
+document.querySelector("#claims-table tbody").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-id]");
+  if (button) patchClaim(encodeURIComponent(button.dataset.id), { resolved: button.dataset.resolved === "true" });
+});
+document.querySelector("#claims-table tbody").addEventListener("change", (event) => {
+  const box = event.target.closest("input[type=checkbox][data-id]");
+  if (box) patchClaim(encodeURIComponent(box.dataset.id) + "/fixed", { fixed: box.checked });
+});
 document.getElementById("bugs-filter").addEventListener("input", renderBugs);
 document.getElementById("bugs-state").addEventListener("change", renderBugs);
 document.getElementById("bugs-refresh").addEventListener("click", loadAll);

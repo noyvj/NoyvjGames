@@ -91,9 +91,12 @@ def test_nothing_in_the_page_posts_to_a_backend():
         assert "http" not in url, url          # every fetch is a relative file of this game
 
 
-def test_the_report_button_never_sends_anything():
-    assert "Reporting opens soon" in HTML or "Reporting opens soon" in APP
+def test_a_report_is_sent_only_from_its_own_send_press():
+    """CH-6: Prepare shows and saves the report; only the Send report button hands it to shared/claim-report.js."""
     assert "report-build-button" in HTML and "chronicle:report-drafts" in APP
+    assert 'id="report-send-button" type="button" class="primary" hidden' in HTML and "shared/claim-report.js" in HTML
+    assert APP.count("NoyvjClaimReport.send(") == 1 and '$("report-send-button").addEventListener("click", sendReport)' in APP
+    assert "sendReport()" not in APP.replace("function sendReport()", "")
 
 
 def test_engine_has_no_dom_dependency():

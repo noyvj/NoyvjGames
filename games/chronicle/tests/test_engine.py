@@ -206,7 +206,7 @@ def test_info_lists_found_claims_with_sources_and_the_legend(p):
 
 def test_report_builds_a_payload_and_sends_nothing(p):
     r = p.call("report", claim="c-e-washington-oath-date", reason="wrong_date", note="  Looks off to me.  ")
-    assert r["ok"] and r["sent"] is False and "opens soon" in r["notice"]
+    assert r["ok"] and r["sent"] is False and "Nothing has been sent" in r["notice"]
     pay = r["report"]
     assert pay["kind"] == "chronicle-claim-report" and pay["note"] == "Looks off to me."
     assert pay["claim_id"] == "c-e-washington-oath-date" and pay["set_version"] == 1 and pay["set_status"] == "sample-draft"
