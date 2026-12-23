@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 95;
+const SW_VERSION = 100;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -55,6 +55,7 @@ const PRECACHE_URLS = [
   "./profile.js",
   "./profile.html",
   "./hub-today.js",
+  "./hub-weekly.js",
   "./hub-foryou.js",
   "./hub-collections.js",
   "./hub-offline.js",
@@ -104,6 +105,9 @@ const PRECACHE_URLS = [
   "shared/report-problem.js",
   "shared/seed.js",
   "shared/seed.py",
+  "shared/weekly-schedule.json",
+  "shared/weekly.py",
+  "shared/weekly.js",
   "shared/replay.js",
   "shared/replay.py",
   "shared/ghost.js",
@@ -130,6 +134,7 @@ const PRECACHE_URLS = [
   "games/sol/index.html",
   "games/sol/style.css",
   "games/sol/game.py",
+  "games/sol/sol_weekly.py",
   "games/sol/boot.js",
   "games/sol/compare.js",
   "games/sol/copy-wiring.js",
@@ -242,6 +247,7 @@ const PRECACHE_URLS = [
   "games/grid/index.html",
   "games/grid/style.css",
   "games/grid/game.py",
+  "games/grid/grid_weekly.py",
   "games/grid/grid_after_action.py",
   "games/grid/grid_autopilot.py",
   "games/grid/grid_campaign.py",
@@ -368,6 +374,7 @@ const PRECACHE_URLS = [
   "games/aftermath/index.html",
   "games/aftermath/style.css",
   "games/aftermath/game.py",
+  "games/aftermath/aftermath_weekly.py",
   "games/aftermath/aftermath_eventactions.py",
   "games/aftermath/aftermath_monuments.py",
   "games/aftermath/aftermath_reel.py",
@@ -468,6 +475,7 @@ const PRECACHE_URLS = [
   "games/thaw/settings.js",
   "games/thaw/style.css",
   "games/thaw/game.py",
+  "games/thaw/thaw_weekly.py",
   "games/thaw/run-report.js",
   "games/thaw/thaw_events.py",
   "games/thaw/thaw_report.py",
@@ -555,6 +563,8 @@ const PRECACHE_URLS = [
   "games/drift/settings.js",
   "games/drift/style.css",
   "games/drift/game.py",
+  "games/drift/drift_ghost.py",
+  "games/drift/drift_weekly.py",
   "games/drift/drift_advisors.py",
   "games/drift/drift_archive.py",
   "games/drift/drift_decisions.py",

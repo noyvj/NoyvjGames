@@ -12,7 +12,7 @@
     },
     {
      "path": "games/sol/boot.js",
-     "bytes": 3781,
+     "bytes": 4562,
      "precached": true
     },
     {
@@ -22,7 +22,7 @@
     },
     {
      "path": "games/sol/changelog.json",
-     "bytes": 14851,
+     "bytes": 15288,
      "precached": false
     },
     {
@@ -47,7 +47,7 @@
     },
     {
      "path": "games/sol/game.py",
-     "bytes": 26328,
+     "bytes": 26346,
      "precached": true
     },
     {
@@ -182,7 +182,7 @@
     },
     {
      "path": "games/sol/sol_run.py",
-     "bytes": 10412,
+     "bytes": 10528,
      "precached": true
     },
     {
@@ -238,6 +238,11 @@
     {
      "path": "games/sol/sol_util.py",
      "bytes": 9988,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_weekly.py",
+     "bytes": 3200,
      "precached": true
     },
     {
@@ -515,7 +520,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15032160,
+   "bytes": 15036712,
    "bytes_complete": true
   },
   "canopy": {
@@ -1207,12 +1212,12 @@
     },
     {
      "path": "games/grid/boot.js",
-     "bytes": 5354,
+     "bytes": 6535,
      "precached": true
     },
     {
      "path": "games/grid/changelog.json",
-     "bytes": 15797,
+     "bytes": 22751,
      "precached": false
     },
     {
@@ -1228,7 +1233,7 @@
     {
      "path": "games/grid/data/capacity_factors.json",
      "bytes": 19792,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/grid/data/moon_facts.json",
@@ -1252,7 +1257,7 @@
     },
     {
      "path": "games/grid/game.py",
-     "bytes": 15361,
+     "bytes": 16199,
      "precached": true
     },
     {
@@ -1267,7 +1272,12 @@
     },
     {
      "path": "games/grid/grid_advance.py",
-     "bytes": 8165,
+     "bytes": 10290,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_after_action.py",
+     "bytes": 534,
      "precached": true
     },
     {
@@ -1281,8 +1291,23 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_autopilot.py",
+     "bytes": 4305,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_callouts.py",
      "bytes": 9340,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_campaign.py",
+     "bytes": 7866,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_campaign_ui.py",
+     "bytes": 4165,
      "precached": true
     },
     {
@@ -1292,7 +1317,7 @@
     },
     {
      "path": "games/grid/grid_career_data.py",
-     "bytes": 12453,
+     "bytes": 13929,
      "precached": true
     },
     {
@@ -1301,13 +1326,43 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_challenge_ui.py",
+     "bytes": 3794,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_challenges.py",
+     "bytes": 4472,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_coach.py",
      "bytes": 6286,
      "precached": true
     },
     {
+     "path": "games/grid/grid_custom.py",
+     "bytes": 5157,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_custom_ui.py",
+     "bytes": 5461,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_difficulty.py",
      "bytes": 2947,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_extras_handlers.py",
+     "bytes": 10388,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_features_ui.py",
+     "bytes": 10137,
      "precached": true
     },
     {
@@ -1322,17 +1377,22 @@
     },
     {
      "path": "games/grid/grid_handlers_panels.py",
-     "bytes": 13994,
+     "bytes": 14027,
      "precached": true
     },
     {
      "path": "games/grid/grid_handlers_play.py",
-     "bytes": 14324,
+     "bytes": 15086,
      "precached": true
     },
     {
      "path": "games/grid/grid_loading.py",
-     "bytes": 5569,
+     "bytes": 5648,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_market.py",
+     "bytes": 4643,
      "precached": true
     },
     {
@@ -1357,17 +1417,37 @@
     },
     {
      "path": "games/grid/grid_renderer.py",
-     "bytes": 18396,
+     "bytes": 19229,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_replay.py",
+     "bytes": 1863,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_replay_ui.py",
+     "bytes": 7531,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_ribbon.py",
+     "bytes": 3898,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_rnd.py",
+     "bytes": 4003,
      "precached": true
     },
     {
      "path": "games/grid/grid_rules.py",
-     "bytes": 27458,
+     "bytes": 29675,
      "precached": true
     },
     {
      "path": "games/grid/grid_runs.py",
-     "bytes": 7666,
+     "bytes": 7700,
      "precached": true
     },
     {
@@ -1377,7 +1457,7 @@
     },
     {
      "path": "games/grid/grid_runstate.py",
-     "bytes": 4514,
+     "bytes": 5048,
      "precached": true
     },
     {
@@ -1392,7 +1472,7 @@
     },
     {
      "path": "games/grid/grid_savegame.py",
-     "bytes": 23963,
+     "bytes": 24005,
      "precached": true
     },
     {
@@ -1417,22 +1497,37 @@
     },
     {
      "path": "games/grid/grid_state.py",
-     "bytes": 28425,
+     "bytes": 29628,
      "precached": true
     },
     {
      "path": "games/grid/grid_state_extras.py",
-     "bytes": 11878,
+     "bytes": 12084,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_state_features.py",
+     "bytes": 5838,
      "precached": true
     },
     {
      "path": "games/grid/grid_state_round.py",
-     "bytes": 22608,
+     "bytes": 24964,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_storm.py",
+     "bytes": 6214,
      "precached": true
     },
     {
      "path": "games/grid/grid_summary.py",
      "bytes": 6661,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_town.py",
+     "bytes": 4671,
      "precached": true
     },
     {
@@ -1446,18 +1541,23 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_weekly.py",
+     "bytes": 2714,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_whatif.py",
      "bytes": 6336,
      "precached": true
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 63513,
+     "bytes": 70000,
      "precached": true
     },
     {
      "path": "games/grid/pc-config.json",
-     "bytes": 5663,
+     "bytes": 7401,
      "precached": false
     },
     {
@@ -1467,7 +1567,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 68459,
+     "bytes": 76158,
      "precached": true
     },
     {
@@ -1518,6 +1618,11 @@
     {
      "path": "games/grid/style-5-extras.css",
      "bytes": 13248,
+     "precached": true
+    },
+    {
+     "path": "games/grid/style-6-features.css",
+     "bytes": 3155,
      "precached": true
     },
     {
@@ -1815,7 +1920,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14995506,
+   "bytes": 15133112,
    "bytes_complete": true
   },
   "tide": {
@@ -1827,12 +1932,12 @@
     },
     {
      "path": "games/tide/boot.js",
-     "bytes": 3455,
+     "bytes": 3596,
      "precached": true
     },
     {
      "path": "games/tide/changelog.json",
-     "bytes": 17154,
+     "bytes": 19790,
      "precached": false
     },
     {
@@ -1862,17 +1967,17 @@
     },
     {
      "path": "games/tide/game.py",
-     "bytes": 16152,
+     "bytes": 16978,
      "precached": true
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 62964,
+     "bytes": 63075,
      "precached": true
     },
     {
      "path": "games/tide/pc-config.json",
-     "bytes": 4961,
+     "bytes": 5176,
      "precached": false
     },
     {
@@ -1882,7 +1987,7 @@
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 67290,
+     "bytes": 67560,
      "precached": true
     },
     {
@@ -1892,7 +1997,7 @@
     },
     {
      "path": "games/tide/settings.js",
-     "bytes": 7936,
+     "bytes": 8207,
      "precached": true
     },
     {
@@ -1912,12 +2017,12 @@
     },
     {
      "path": "games/tide/style-2-visuals.css",
-     "bytes": 19002,
+     "bytes": 23023,
      "precached": true
     },
     {
      "path": "games/tide/style-3-panels.css",
-     "bytes": 13472,
+     "bytes": 18168,
      "precached": true
     },
     {
@@ -1932,7 +2037,7 @@
     },
     {
      "path": "games/tide/tide_actions.py",
-     "bytes": 4000,
+     "bytes": 4588,
      "precached": true
     },
     {
@@ -1941,8 +2046,18 @@
      "precached": true
     },
     {
+     "path": "games/tide/tide_boards.py",
+     "bytes": 4384,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_bridge.py",
      "bytes": 3174,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_catch.py",
+     "bytes": 5752,
      "precached": true
     },
     {
@@ -1952,7 +2067,7 @@
     },
     {
      "path": "games/tide/tide_coastline.py",
-     "bytes": 12669,
+     "bytes": 13924,
      "precached": true
     },
     {
@@ -1987,7 +2102,7 @@
     },
     {
      "path": "games/tide/tide_handlers.py",
-     "bytes": 15704,
+     "bytes": 16658,
      "precached": true
     },
     {
@@ -2002,22 +2117,27 @@
     },
     {
      "path": "games/tide/tide_loading.py",
-     "bytes": 20957,
+     "bytes": 21921,
      "precached": true
     },
     {
      "path": "games/tide/tide_model_economy.py",
-     "bytes": 22325,
+     "bytes": 22359,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_model_extras.py",
+     "bytes": 8078,
      "precached": true
     },
     {
      "path": "games/tide/tide_model_season.py",
-     "bytes": 25942,
+     "bytes": 26080,
      "precached": true
     },
     {
      "path": "games/tide/tide_model_town.py",
-     "bytes": 28936,
+     "bytes": 29155,
      "precached": true
     },
     {
@@ -2026,13 +2146,28 @@
      "precached": true
     },
     {
+     "path": "games/tide/tide_prefs.py",
+     "bytes": 1841,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_readouts.py",
      "bytes": 17336,
      "precached": true
     },
     {
+     "path": "games/tide/tide_reef.py",
+     "bytes": 2224,
+     "precached": true
+    },
+    {
      "path": "games/tide/tide_renderer.py",
-     "bytes": 8528,
+     "bytes": 8745,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_rivals.py",
+     "bytes": 7408,
      "precached": true
     },
     {
@@ -2052,7 +2187,12 @@
     },
     {
      "path": "games/tide/tide_savestate.py",
-     "bytes": 12510,
+     "bytes": 12780,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_scene.py",
+     "bytes": 5064,
      "precached": true
     },
     {
@@ -2087,7 +2227,7 @@
     },
     {
      "path": "games/tide/ui.js",
-     "bytes": 30529,
+     "bytes": 30545,
      "precached": true
     }
    ],
@@ -2340,7 +2480,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14965813,
+   "bytes": 15018406,
    "bytes_complete": true
   },
   "aftermath": {
@@ -2357,12 +2497,12 @@
     },
     {
      "path": "games/aftermath/aftermath_actions.py",
-     "bytes": 9665,
+     "bytes": 9884,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_bonuses.py",
-     "bytes": 17141,
+     "bytes": 17282,
      "precached": true
     },
     {
@@ -2377,22 +2517,32 @@
     },
     {
      "path": "games/aftermath/aftermath_codex.py",
-     "bytes": 15559,
+     "bytes": 15763,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_eventactions.py",
+     "bytes": 5871,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_flourish.py",
-     "bytes": 12790,
+     "bytes": 14720,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_handlers.py",
-     "bytes": 20950,
+     "bytes": 23127,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_model_run.py",
-     "bytes": 24439,
+     "bytes": 35604,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_monuments.py",
+     "bytes": 4112,
      "precached": true
     },
     {
@@ -2402,17 +2552,22 @@
     },
     {
      "path": "games/aftermath/aftermath_pastruns.py",
-     "bytes": 32874,
+     "bytes": 33579,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_persist.py",
-     "bytes": 25749,
+     "bytes": 26761,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_reel.py",
+     "bytes": 4276,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_renderer.py",
-     "bytes": 19826,
+     "bytes": 20879,
      "precached": true
     },
     {
@@ -2421,18 +2576,23 @@
      "precached": true
     },
     {
+     "path": "games/aftermath/aftermath_runoptions.py",
+     "bytes": 10625,
+     "precached": true
+    },
+    {
      "path": "games/aftermath/aftermath_runstate.py",
-     "bytes": 4212,
+     "bytes": 4444,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_runview.py",
-     "bytes": 26259,
+     "bytes": 27880,
      "precached": true
     },
     {
      "path": "games/aftermath/aftermath_savestate.py",
-     "bytes": 9323,
+     "bytes": 11615,
      "precached": true
     },
     {
@@ -2451,13 +2611,23 @@
      "precached": true
     },
     {
+     "path": "games/aftermath/aftermath_variants.py",
+     "bytes": 11616,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/aftermath_weekly.py",
+     "bytes": 3914,
+     "precached": true
+    },
+    {
      "path": "games/aftermath/boot.js",
-     "bytes": 4197,
+     "bytes": 5117,
      "precached": true
     },
     {
      "path": "games/aftermath/changelog.json",
-     "bytes": 22661,
+     "bytes": 28468,
      "precached": false
     },
     {
@@ -2477,17 +2647,17 @@
     },
     {
      "path": "games/aftermath/game.py",
-     "bytes": 10927,
+     "bytes": 11874,
      "precached": true
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 57254,
+     "bytes": 57886,
      "precached": true
     },
     {
      "path": "games/aftermath/pc-config.json",
-     "bytes": 4892,
+     "bytes": 5085,
      "precached": false
     },
     {
@@ -2497,12 +2667,12 @@
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 61486,
+     "bytes": 62255,
      "precached": true
     },
     {
      "path": "games/aftermath/pc.js",
-     "bytes": 6453,
+     "bytes": 6474,
      "precached": true
     },
     {
@@ -2537,22 +2707,22 @@
     },
     {
      "path": "games/aftermath/style-2-console.css",
-     "bytes": 19128,
+     "bytes": 19721,
      "precached": true
     },
     {
      "path": "games/aftermath/style-3-panels.css",
-     "bytes": 19474,
+     "bytes": 20753,
      "precached": true
     },
     {
      "path": "games/aftermath/style-4-tools.css",
-     "bytes": 18680,
+     "bytes": 19998,
      "precached": true
     },
     {
      "path": "games/aftermath/style.css",
-     "bytes": 13910,
+     "bytes": 17633,
      "precached": true
     },
     {
@@ -2830,7 +3000,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15009764,
+   "bytes": 15089131,
    "bytes_complete": true
   },
   "herd": {
@@ -3382,12 +3552,12 @@
     },
     {
      "path": "games/thaw/boot.js",
-     "bytes": 3380,
+     "bytes": 4234,
      "precached": true
     },
     {
      "path": "games/thaw/changelog.json",
-     "bytes": 17814,
+     "bytes": 22097,
      "precached": false
     },
     {
@@ -3412,7 +3582,7 @@
     },
     {
      "path": "games/thaw/game.py",
-     "bytes": 12862,
+     "bytes": 13139,
      "precached": true
     },
     {
@@ -3427,7 +3597,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 57546,
+     "bytes": 58084,
      "precached": true
     },
     {
@@ -3447,7 +3617,7 @@
     },
     {
      "path": "games/thaw/pc-config.json",
-     "bytes": 3908,
+     "bytes": 3982,
      "precached": false
     },
     {
@@ -3457,12 +3627,17 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 61746,
+     "bytes": 62358,
      "precached": true
     },
     {
      "path": "games/thaw/pc.js",
      "bytes": 6099,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/run-report.js",
+     "bytes": 4196,
      "precached": true
     },
     {
@@ -3497,7 +3672,7 @@
     },
     {
      "path": "games/thaw/style-4-features.css",
-     "bytes": 15996,
+     "bytes": 16930,
      "precached": true
     },
     {
@@ -3516,6 +3691,11 @@
      "precached": true
     },
     {
+     "path": "games/thaw/thaw_events.py",
+     "bytes": 14886,
+     "precached": true
+    },
+    {
      "path": "games/thaw/thaw_flavour.py",
      "bytes": 13222,
      "precached": true
@@ -3527,22 +3707,22 @@
     },
     {
      "path": "games/thaw/thaw_handlers.py",
-     "bytes": 16061,
+     "bytes": 17311,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_loading.py",
-     "bytes": 7519,
+     "bytes": 7694,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_mechanics.py",
-     "bytes": 19226,
+     "bytes": 19595,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_model.py",
-     "bytes": 25076,
+     "bytes": 25995,
      "precached": true
     },
     {
@@ -3562,7 +3742,7 @@
     },
     {
      "path": "games/thaw/thaw_readouts.py",
-     "bytes": 20133,
+     "bytes": 20125,
      "precached": true
     },
     {
@@ -3572,22 +3752,27 @@
     },
     {
      "path": "games/thaw/thaw_renderer.py",
-     "bytes": 13657,
+     "bytes": 13918,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_report.py",
+     "bytes": 5516,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_rules.py",
-     "bytes": 8305,
+     "bytes": 11276,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_runs.py",
-     "bytes": 20351,
+     "bytes": 20525,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_runstate.py",
-     "bytes": 3532,
+     "bytes": 4244,
      "precached": true
     },
     {
@@ -3597,17 +3782,27 @@
     },
     {
      "path": "games/thaw/thaw_savestate.py",
-     "bytes": 4929,
+     "bytes": 5205,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_sciencelog.py",
-     "bytes": 9880,
+     "bytes": 9890,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_settingscode.py",
      "bytes": 7287,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_setup.py",
+     "bytes": 15835,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_story.py",
+     "bytes": 6757,
      "precached": true
     },
     {
@@ -3618,6 +3813,11 @@
     {
      "path": "games/thaw/thaw_views.py",
      "bytes": 11024,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_weekly.py",
+     "bytes": 3702,
      "precached": true
     },
     {
@@ -3768,6 +3968,11 @@
      "precached": false
     },
     {
+     "path": "shared/print-summary.css",
+     "bytes": 5853,
+     "precached": false
+    },
+    {
      "path": "shared/profile.js",
      "bytes": 9880,
      "precached": true
@@ -3845,7 +4050,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14808678,
+   "bytes": 14880104,
    "bytes_complete": true
   },
   "loop": {
@@ -3857,12 +4062,12 @@
     },
     {
      "path": "games/loop/boot.js",
-     "bytes": 2494,
+     "bytes": 3998,
      "precached": true
     },
     {
      "path": "games/loop/changelog.json",
-     "bytes": 15562,
+     "bytes": 18435,
      "precached": false
     },
     {
@@ -3873,7 +4078,7 @@
     {
      "path": "games/loop/data/materials.json",
      "bytes": 12404,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/loop/feedback.js",
@@ -3882,17 +4087,17 @@
     },
     {
      "path": "games/loop/game.py",
-     "bytes": 11372,
+     "bytes": 12750,
      "precached": true
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 52115,
+     "bytes": 53428,
      "precached": true
     },
     {
      "path": "games/loop/loop_achievements.py",
-     "bytes": 18385,
+     "bytes": 18873,
      "precached": true
     },
     {
@@ -3906,8 +4111,13 @@
      "precached": true
     },
     {
+     "path": "games/loop/loop_cards.py",
+     "bytes": 2210,
+     "precached": true
+    },
+    {
      "path": "games/loop/loop_career.py",
-     "bytes": 10277,
+     "bytes": 15529,
      "precached": true
     },
     {
@@ -3921,13 +4131,18 @@
      "precached": true
     },
     {
+     "path": "games/loop/loop_franchise.py",
+     "bytes": 3305,
+     "precached": true
+    },
+    {
      "path": "games/loop/loop_ghost_codes.py",
      "bytes": 10046,
      "precached": true
     },
     {
      "path": "games/loop/loop_handlers.py",
-     "bytes": 15789,
+     "bytes": 18313,
      "precached": true
     },
     {
@@ -3937,12 +4152,12 @@
     },
     {
      "path": "games/loop/loop_ledger.py",
-     "bytes": 13146,
+     "bytes": 14720,
      "precached": true
     },
     {
      "path": "games/loop/loop_loading.py",
-     "bytes": 8476,
+     "bytes": 9865,
      "precached": true
     },
     {
@@ -3952,12 +4167,12 @@
     },
     {
      "path": "games/loop/loop_model.py",
-     "bytes": 28004,
+     "bytes": 32172,
      "precached": true
     },
     {
      "path": "games/loop/loop_narrator.py",
-     "bytes": 6188,
+     "bytes": 6211,
      "precached": true
     },
     {
@@ -3967,57 +4182,72 @@
     },
     {
      "path": "games/loop/loop_readouts.py",
-     "bytes": 18922,
+     "bytes": 19242,
      "precached": true
     },
     {
      "path": "games/loop/loop_renderer.py",
-     "bytes": 21954,
+     "bytes": 22533,
      "precached": true
     },
     {
      "path": "games/loop/loop_rules.py",
-     "bytes": 26671,
+     "bytes": 29574,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_runoptions.py",
+     "bytes": 10635,
      "precached": true
     },
     {
      "path": "games/loop/loop_runstate.py",
-     "bytes": 3330,
+     "bytes": 3466,
      "precached": true
     },
     {
      "path": "games/loop/loop_savegame.py",
-     "bytes": 10749,
+     "bytes": 11597,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_slotactions.py",
+     "bytes": 2225,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_slots.py",
+     "bytes": 8343,
      "precached": true
     },
     {
      "path": "games/loop/loop_sparklines.py",
-     "bytes": 2254,
+     "bytes": 2247,
      "precached": true
     },
     {
      "path": "games/loop/loop_summaries.py",
-     "bytes": 12334,
+     "bytes": 13182,
      "precached": true
     },
     {
      "path": "games/loop/loop_visual_maps.py",
-     "bytes": 21495,
+     "bytes": 21488,
      "precached": true
     },
     {
      "path": "games/loop/pc-config.json",
-     "bytes": 3525,
+     "bytes": 3549,
      "precached": false
     },
     {
      "path": "games/loop/pc.css",
-     "bytes": 9025,
+     "bytes": 9809,
      "precached": true
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 55274,
+     "bytes": 56605,
      "precached": true
     },
     {
@@ -4032,7 +4262,7 @@
     },
     {
      "path": "games/loop/settings.js",
-     "bytes": 15499,
+     "bytes": 22202,
      "precached": true
     },
     {
@@ -4077,7 +4307,7 @@
     },
     {
      "path": "games/loop/style-6-features.css",
-     "bytes": 7751,
+     "bytes": 16594,
      "precached": true
     },
     {
@@ -4315,7 +4545,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14748729,
+   "bytes": 14821238,
    "bytes_complete": true
   },
   "drift": {
@@ -4327,17 +4557,27 @@
     },
     {
      "path": "games/drift/boot.js",
-     "bytes": 2587,
+     "bytes": 3806,
      "precached": true
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 14757,
+     "bytes": 20751,
      "precached": false
     },
     {
      "path": "games/drift/drift_achievements.py",
      "bytes": 19143,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_advisors.py",
+     "bytes": 4056,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_archive.py",
+     "bytes": 8807,
      "precached": true
     },
     {
@@ -4352,12 +4592,37 @@
     },
     {
      "path": "games/drift/drift_collection.py",
-     "bytes": 22918,
+     "bytes": 23398,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_decisions.py",
+     "bytes": 7906,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_dual.py",
+     "bytes": 3899,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_extras.py",
+     "bytes": 4886,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_ghost.py",
+     "bytes": 5427,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_grants.py",
+     "bytes": 4581,
      "precached": true
     },
     {
      "path": "games/drift/drift_handlers.py",
-     "bytes": 23894,
+     "bytes": 24755,
      "precached": true
     },
     {
@@ -4372,17 +4637,17 @@
     },
     {
      "path": "games/drift/drift_messages.py",
-     "bytes": 20868,
+     "bytes": 25569,
      "precached": true
     },
     {
      "path": "games/drift/drift_model_region.py",
-     "bytes": 32996,
+     "bytes": 43186,
      "precached": true
     },
     {
      "path": "games/drift/drift_newsview.py",
-     "bytes": 6470,
+     "bytes": 8115,
      "precached": true
     },
     {
@@ -4402,7 +4667,7 @@
     },
     {
      "path": "games/drift/drift_renderer.py",
-     "bytes": 20877,
+     "bytes": 21183,
      "precached": true
     },
     {
@@ -4412,17 +4677,22 @@
     },
     {
      "path": "games/drift/drift_rules.py",
-     "bytes": 23698,
+     "bytes": 29457,
      "precached": true
     },
     {
      "path": "games/drift/drift_runstate.py",
-     "bytes": 3400,
+     "bytes": 3912,
      "precached": true
     },
     {
      "path": "games/drift/drift_savestate.py",
-     "bytes": 12467,
+     "bytes": 12584,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_seasons.py",
+     "bytes": 1910,
      "precached": true
     },
     {
@@ -4437,17 +4707,22 @@
     },
     {
      "path": "games/drift/drift_trendgraph.py",
-     "bytes": 12242,
+     "bytes": 14416,
      "precached": true
     },
     {
      "path": "games/drift/drift_undo.py",
-     "bytes": 8365,
+     "bytes": 8761,
      "precached": true
     },
     {
      "path": "games/drift/drift_visuals.py",
      "bytes": 6251,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_weekly.py",
+     "bytes": 3227,
      "precached": true
     },
     {
@@ -4457,17 +4732,17 @@
     },
     {
      "path": "games/drift/game.py",
-     "bytes": 9565,
+     "bytes": 10249,
      "precached": true
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 57789,
+     "bytes": 53950,
      "precached": true
     },
     {
      "path": "games/drift/pc-config.json",
-     "bytes": 2586,
+     "bytes": 2684,
      "precached": false
     },
     {
@@ -4477,7 +4752,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 61013,
+     "bytes": 57296,
      "precached": true
     },
     {
@@ -4497,7 +4772,7 @@
     },
     {
      "path": "games/drift/shortcuts.js",
-     "bytes": 1080,
+     "bytes": 1139,
      "precached": true
     },
     {
@@ -4517,17 +4792,22 @@
     },
     {
      "path": "games/drift/style-2-console.css",
-     "bytes": 19058,
+     "bytes": 19958,
      "precached": true
     },
     {
      "path": "games/drift/style-3-panels.css",
-     "bytes": 14621,
+     "bytes": 21208,
      "precached": true
     },
     {
      "path": "games/drift/style.css",
      "bytes": 13515,
+     "precached": true
+    },
+    {
+     "path": "games/drift/terms.js",
+     "bytes": 6251,
      "precached": true
     },
     {
@@ -4765,7 +5045,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14786421,
+   "bytes": 14872497,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -6207,42 +6487,47 @@
     },
     {
      "path": "games/signal/app-1-core.js",
-     "bytes": 8044,
+     "bytes": 8064,
      "precached": true
     },
     {
      "path": "games/signal/app-2-render.js",
-     "bytes": 18703,
+     "bytes": 19345,
      "precached": true
     },
     {
      "path": "games/signal/app-3-engine.js",
-     "bytes": 9222,
+     "bytes": 9572,
+     "precached": true
+    },
+    {
+     "path": "games/signal/app-4-replay.js",
+     "bytes": 14277,
      "precached": true
     },
     {
      "path": "games/signal/app.js",
-     "bytes": 21829,
+     "bytes": 21849,
      "precached": true
     },
     {
      "path": "games/signal/changelog.json",
-     "bytes": 1545,
+     "bytes": 2024,
      "precached": false
     },
     {
      "path": "games/signal/game.py",
-     "bytes": 6286,
+     "bytes": 6307,
      "precached": true
     },
     {
      "path": "games/signal/index.html",
-     "bytes": 20596,
+     "bytes": 20836,
      "precached": true
     },
     {
      "path": "games/signal/pc-config.json",
-     "bytes": 2240,
+     "bytes": 2320,
      "precached": false
     },
     {
@@ -6252,7 +6537,7 @@
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 23436,
+     "bytes": 23780,
      "precached": true
     },
     {
@@ -6278,6 +6563,11 @@
     {
      "path": "games/signal/signal_records.py",
      "bytes": 12182,
+     "precached": true
+    },
+    {
+     "path": "games/signal/signal_replay.py",
+     "bytes": 5623,
      "precached": true
     },
     {
@@ -6312,7 +6602,7 @@
     },
     {
      "path": "games/signal/style.css",
-     "bytes": 17643,
+     "bytes": 19322,
      "precached": true
     }
    ],
@@ -6458,6 +6748,11 @@
      "precached": true
     },
     {
+     "path": "shared/replay.js",
+     "bytes": 17626,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -6499,7 +6794,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 640337,
+   "bytes": 681738,
    "bytes_complete": true
   },
   "lexis": {

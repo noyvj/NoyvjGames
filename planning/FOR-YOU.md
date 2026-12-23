@@ -547,3 +547,19 @@ Recommended: yes, later, with the backend items.
 ### Rp3. Replay: should other games adopt the replay format next? Each needs a small schema, a sandboxed handler and a recorder hook. Which first?
 
 Recommended: Dead Reckoning or Station Medic.
+
+### Wk1. Weekly challenge: the hub Today strip already has a sample "Weekly challenge" item from `today.json`; should I retire it now that the real weekly card exists?
+
+Recommended: yes, retire it.
+
+### Wk2. Weekly challenge: the thresholds were set against simple bots, not a person (Grid, Drift, Thaw are comfortable; Aftermath needs 25 resources with both curses and 120 with the twist; SOL's Earth goals are estimates). Do you want to try a week and tell me if any is too hard or too easy?
+
+Recommended: yes, try them and tell me.
+
+### Wk3. Weekly challenge: extend the pilot to the games that were left out (Loop, Herd, Tide, Champ, Canopy, Continuum, Trade Empire)?
+
+Recommended: yes, after you have tried the first five.
+
+### Wk4. Weekly challenge: the Drift "Standard" tier challenge assumes the Crisis Calendar stays on. Is that what you want?
+
+Recommended: yes.
