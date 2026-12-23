@@ -89,9 +89,17 @@ PATENT_CAP = 999
 
 
 def _puzzle(level_id, title, funds, goal, limit, par, kind="level", allowed=("repair", "reuse", "recycle"),
-            target=PRODUCTION_TARGET, tier="everyday", max_extracted=None):
+            target=PRODUCTION_TARGET, tier="everyday", max_extracted=None, bottleneck=False, open_now=False):
     return {"id": level_id, "title": title, "kind": kind, "funds": funds, "goal": goal, "limit": limit, "par": par,
-            "allowed": allowed, "target": target, "tier": tier, "max_extracted": max_extracted}
+            "allowed": allowed, "target": target, "tier": tier, "max_extracted": max_extracted,
+            "bottleneck": bottleneck, "open_now": open_now}
+
+
+# GH-8 Bottleneck mode: each internal measure passes only so many units a cycle until it is widened.
+BOTTLENECK_CAP = 12.0
+WIDEN_UNITS = 6.0
+WIDEN_COST = 40
+WIDEN_MAX = 4
 
 
 # GH-6 Chain Puzzle Mode: every fifth level adds a rule or a mode. `par` cycles earn three stars.
@@ -105,6 +113,8 @@ PUZZLES = (
     _puzzle("far_and_near", "Far and near", 0, 1.0, 9, 3, allowed=("recycle", "overseas")),
     _puzzle("from_nothing", "From nothing", 0, 1.0, 10, 3, allowed=("repair", "reuse"), target=70.0),
     _puzzle("tight_yard", "Tight yard", 0, 1.0, 10, 4, tier="vehicles", max_extracted=160),
+    _puzzle("factory_floor", "Factory floor (Bottleneck mode)", 100, 1.0, 20, 4, kind="mode", target=70.0,
+            bottleneck=True, open_now=True),
 )
 
 

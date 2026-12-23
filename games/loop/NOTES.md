@@ -731,3 +731,6 @@ Patents are paid when a chain is filed (Start New Chain or Franchise): closed lo
 
 ## GH-6 Chain Puzzle Mode (2026-12-24)
 Nine levels, every fifth adds a rule (level 5: extraction budget). 3 stars at par, 2 at par+1, 1 within the limit; levels 1-3 are open, each later one needs one more level finished. Pars 1,3,3,2,3,3,3,3,4 are the best greedy strategy (`tests/test_puzzles.py` replays them). No culture, redesign, focus, bay, shocks, rival or pool inside a puzzle. Only the stars are saved (`career.puzzles`).
+
+## GH-8 Bottleneck mode (2026-12-24)
+A level flag (`bottleneck`), never a save field: cap 12 units a cycle per internal measure, widen +6 for 40 funds, four at most; level 10 (mode, always open) has target 70, 100 funds, 20 cycles, par 4. Supply over a cap is wasted (not exported). It is offered only through the level select, so progress inside it is not saved.

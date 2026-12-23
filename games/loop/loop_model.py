@@ -12,7 +12,7 @@ from loop_rules import (
     PASSPORT_SOURCES, PRODUCTION_TARGET, REDESIGN_BASE_COST, REDESIGN_MAX_LEVEL, REDESIGN_SUPPLY_BONUS,
     REGIONAL_IMPORT_SUPPLY_PER_UNIT, SALE_PRICE_PER_UNIT, SHOCK_DEMAND_MULTIPLIER,
     SHOCK_PRICE_MULTIPLIER, STARTING_FUNDS, WASTE_STREAM_SPECIALIZATION_BONUS,
-    ZERO_WASTE_EXTRACTION_CAP, _GOLDEN, clean_note, clean_tuning, tuning_in_range, rival_funds_after, shock_for_cycle,
+    ZERO_WASTE_EXTRACTION_CAP, _GOLDEN, BOTTLENECK_CAP, WIDEN_COST, WIDEN_MAX, WIDEN_UNITS, clean_note, clean_tuning, tuning_in_range, rival_funds_after, shock_for_cycle,
 )
 
 
@@ -109,6 +109,32 @@ class ChainState:
         self.lab_bay = 0
         # GH-6: the puzzle this chain is playing (a PUZZLES entry), or None for an ordinary chain. Never saved.
         self.puzzle = None
+        self.widen = {m: 0 for m in CIRCULARITY_INVESTMENTS}  # GH-8: widenings per measure (a bottleneck level only)
+
+    def throughput_cap(self, measure):
+        """GH-8: units a cycle the measure can pass in Bottleneck mode, or None for no limit."""
+        if self.puzzle is None or not self.puzzle.get("bottleneck"):
+            return None
+        return BOTTLENECK_CAP + WIDEN_UNITS * self.widen[measure]
+
+    def measure_overflow(self, measure):
+        """GH-8: units a cycle queued behind the measure's cap (0 without one)."""
+        cap = self.throughput_cap(measure)
+        return 0.0 if cap is None else max(0.0, self._uncapped_supply(measure) - cap)
+
+    def can_widen(self, measure):
+        return (
+            measure in self.widen and self.throughput_cap(measure) is not None and not self.puzzle_outcome()
+            and self.widen[measure] < WIDEN_MAX and self.funds >= WIDEN_COST
+        )
+
+    def invest_widen(self, measure):
+        if not self.can_widen(measure):
+            return False
+        self.funds -= WIDEN_COST
+        self.widen[measure] += 1
+        self.lifetime_investment_spend += WIDEN_COST
+        return True
 
     def allows(self, kind):
         """GH-6: a puzzle may rule some purchases out."""
@@ -399,7 +425,7 @@ class ChainState:
         self.waste_focus = measure
         return True
 
-    def measure_supply(self, measure):
+    def _uncapped_supply(self, measure):
         """Units one measure supplies per cycle, after every multiplier. The secret
         yard's built-in scrap line (GH-14) counts as recycling, so every view of the
         supply (maps, passport, contribution lines) keeps summing to the same total."""
@@ -409,6 +435,12 @@ class ChainState:
         if measure == "recycle":
             base += self.head_start
         return self.supply_multiplier() * base
+
+    def measure_supply(self, measure):
+        """Units one measure delivers per cycle: what it recovers, held to its throughput cap in Bottleneck mode."""
+        supply = self._uncapped_supply(measure)
+        cap = self.throughput_cap(measure)
+        return supply if cap is None else min(supply, cap)
 
     def internal_circular_supply(self):
         """Units of this cycle's production target met by repair/reuse/

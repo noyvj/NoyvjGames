@@ -36,7 +36,7 @@ from loop_lab import build_lab
 from loop_puzzles import build_puzzle_bar
 from loop_ghost_codes import restore_ghost
 from loop_handlers import (
-    _make_lab_variant_handler, on_lab_bay, on_lab_funds, on_puzzle_leave, on_puzzle_retry,
+    _make_lab_variant_handler, on_lab_bay, on_lab_funds, on_puzzle_leave, on_puzzle_retry, _make_widen_handler,
     _make_buy_multiple_handler, _make_circularity_handler, _make_size_handler, _make_focus_handler,
     _make_goods_category_handler, _make_mode_handler, _make_tier_handler, on_franchise, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
     _make_relabel_handler, on_advance_cycle, on_assist_change, on_buy_insurance, on_dismiss_load_note,
@@ -153,7 +153,7 @@ def setup():
         document.getElementById(f"tier-{tier}-button").addEventListener("click", create_proxy(_make_tier_handler(tier)))
     build_franchise(on_franchise)
     build_lab(on_lab_funds, _make_lab_variant_handler, on_lab_bay)  # GH-4
-    build_puzzle_bar(on_puzzle_retry, on_puzzle_leave)  # GH-6
+    build_puzzle_bar(on_puzzle_retry, on_puzzle_leave, _make_widen_handler)  # GH-6 / GH-8
     build_slots()  # H-5: the three chain-slot buttons and the rename boxes
     for slot in range(SLOT_COUNT):
         document.getElementById(f"slot-{slot}-button").addEventListener("click", create_proxy(_make_slot_handler(slot)))

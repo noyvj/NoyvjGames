@@ -34,6 +34,8 @@ def best_greedy(env, level):
 
 def test_every_level_can_be_solved_at_par(game_env):
     for level in game_env.module.PUZZLES:
+        if level["bottleneck"]:
+            continue  # widening is part of the answer: tests/test_bottleneck.py plays those
         best = best_greedy(game_env, level)
         assert best is not None and best[0] == level["par"] <= level["limit"], (level["id"], best)
 

@@ -349,6 +349,13 @@ def on_puzzle_leave(event=None):
         _seed_achievement_toast_baseline()
 
 
+def _make_widen_handler(measure):
+    """GH-8: one more step of throughput."""
+    def handler(event=None):
+        _run_action(lambda: runstate.chain.invest_widen(measure))
+    return handler
+
+
 def on_invest_culture(event=None):
     _run_action(runstate.chain.invest_culture)
 

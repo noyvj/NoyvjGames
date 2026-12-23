@@ -11,7 +11,7 @@ import loop_runstate as runstate
 from loop_career import career_puzzles
 from loop_model import ChainState
 from loop_planner import plan_clear
-from loop_rules import BUY_KINDS, CIRCULARITY_INVESTMENTS, PUZZLES
+from loop_rules import BOTTLENECK_CAP, BUY_KINDS, CIRCULARITY_INVESTMENTS, PUZZLES, WIDEN_COST, WIDEN_MAX, WIDEN_UNITS
 
 PUZZLE_BY_ID = {level["id"]: level for level in PUZZLES}
 KIND_NAMES = {"trade": "Trade Link", "regional": "Regional Partner", "overseas": "Overseas Consortium"}
@@ -38,6 +38,8 @@ def puzzle_unlocked(level_id):
     ids = [level["id"] for level in PUZZLES]
     if level_id not in ids:
         return False
+    if PUZZLE_BY_ID[level_id]["open_now"]:
+        return True
     return len([i for i in career_puzzles if i != level_id]) >= requires_count(ids.index(level_id))
 
 
@@ -94,6 +96,11 @@ def goal_text(level):
     text = f"Reach {level['goal'] * 100:.0f}% circular in one cycle within {level['limit']} cycles (3 stars by cycle {level['par']})."
     if level["max_extracted"] is not None:
         text += f" Extract no more than {level['max_extracted']:.0f} units in all."
+    if level["bottleneck"]:
+        text += (
+            f" Bottleneck: each of Repair, Reuse and Recycling passes only {BOTTLENECK_CAP:.0f} units a cycle; widening one "
+            f"costs {WIDEN_COST} and adds {WIDEN_UNITS:.0f} (up to {WIDEN_MAX} times)."
+        )
     if len(level["allowed"]) < len(BUY_KINDS):
         text += " You can only buy: " + ", ".join(KIND_NAMES[k] for k in level["allowed"]) + "."
     return text
@@ -118,7 +125,7 @@ def levels_view():
     """What the level select needs: the level cards and the player's progress."""
     levels = [{
         "id": level["id"], "title": level["title"], "kind": level["kind"], "blurb": goal_text(level),
-        "requires_count": requires_count(i), "better": "higher",
+        "requires_count": 0 if level["open_now"] else requires_count(i), "better": "higher",
     } for i, level in enumerate(PUZZLES)]
     done = [i for i in PUZZLE_BY_ID if i in career_puzzles]
     best = {
@@ -138,13 +145,60 @@ def _element(tag, class_name, element_id, text=""):
     return item
 
 
-def build_puzzle_bar(on_retry, on_leave):
+def queue_text(overflow):
+    """GH-8: one dot for every two units waiting behind a cap, twelve at most."""
+    return "\u25cf" * min(12, int((overflow + 1) // 2))
+
+
+def factory_line(measure):
+    chain = runstate.chain
+    text = f"{CIRCULARITY_INVESTMENTS[measure]['label']}: {chain.measure_supply(measure):.0f} of {chain.throughput_cap(measure):.0f} units pass"
+    waiting = chain.measure_overflow(measure)
+    return text + (f", {waiting:.0f} backed up." if waiting > 0 else ".")
+
+
+def render_factory():
+    """GH-8: the throughput rows, and the matching loop-ring nodes marked while something is backed up."""
+    chain = runstate.chain
+    active = chain.puzzle is not None and bool(chain.puzzle.get("bottleneck"))
+    document.getElementById("puzzle-factory").hidden = not active
+    for measure in CIRCULARITY_INVESTMENTS:
+        node = document.getElementById(f"loop-ring-node-{measure}")
+        if active and chain.measure_overflow(measure) > 0:
+            node.classList.add("backed-up")
+        else:
+            node.classList.remove("backed-up")
+        if not active:
+            continue
+        document.getElementById(f"factory-{measure}-text").innerText = factory_line(measure)
+        document.getElementById(f"factory-{measure}-queue").innerText = queue_text(chain.measure_overflow(measure))
+        button = document.getElementById(f"factory-{measure}-widen")
+        full = chain.widen[measure] >= WIDEN_MAX
+        button.innerText = "Widest" if full else f"Widen (+{WIDEN_UNITS:.0f}, {WIDEN_COST})"
+        button.setAttribute("aria-label", f"Widen {CIRCULARITY_INVESTMENTS[measure]['label']}")
+        button.disabled = not chain.can_widen(measure)
+
+
+def build_puzzle_bar(on_retry, on_leave, on_widen):
     bar = document.getElementById("puzzle-bar")
     bar.innerHTML = ""
     bar.appendChild(_element("p", "comparison-message", "puzzle-goal"))
     progress = _element("p", "comparison-message", "puzzle-progress")
     progress.setAttribute("role", "status")
     bar.appendChild(progress)
+    factory = _element("div", "factory-floor", "puzzle-factory")
+    for measure in CIRCULARITY_INVESTMENTS:
+        row = _element("div", "factory-row", f"factory-{measure}-row")
+        row.appendChild(_element("span", "factory-text", f"factory-{measure}-text"))
+        queue = _element("span", "factory-queue", f"factory-{measure}-queue")
+        queue.setAttribute("aria-hidden", "true")
+        row.appendChild(queue)
+        widen = _element("button", "secondary goods-category-button", f"factory-{measure}-widen")
+        widen.setAttribute("type", "button")
+        widen.addEventListener("click", create_proxy(on_widen(measure)))
+        row.appendChild(widen)
+        factory.appendChild(row)
+    bar.appendChild(factory)
     for element_id, text, handler in (("puzzle-retry-button", "Retry", on_retry), ("puzzle-leave-button", "Back to my chain", on_leave)):
         button = _element("button", "secondary goods-category-button", element_id, text)
         button.setAttribute("type", "button")
@@ -171,6 +225,7 @@ def render_puzzle():
     bar = document.getElementById("puzzle-bar")
     bar.hidden = level is None
     _push_levels()
+    render_factory()
     if level is None:
         return
     document.getElementById("puzzle-goal").innerText = (
