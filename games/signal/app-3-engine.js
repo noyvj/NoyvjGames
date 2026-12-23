@@ -76,6 +76,7 @@
     (resp.events || []).forEach(function (ev) {
       if (ev.type === "leaderboard" && window.NoyvjLeaderboard) window.NoyvjLeaderboard.report(ev.game, ev.board, ev.score, ev.detail);
     });
+    if (A.replayNote) A.replayNote(resp, req);   // the run recorder (app-4-replay.js): only accepted requests are kept
     if (resp.dirty) persistState();
     if (A.view) { render(); cacheView(); }
     if (req.action === "ping" && A.view.pings && A.view.pings.length > 0) {

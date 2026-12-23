@@ -351,6 +351,7 @@
     }
     A.cursor = { r: Math.floor(A.view.board.n / 2), c: Math.floor(A.view.board.n / 2) };
     restoreResumeState();
+    A.replayInit();
     wire();
     render();
     renderAchievements();

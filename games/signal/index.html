@@ -88,6 +88,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <!-- Pyodide is deliberately NOT loaded here: app-3-engine.js injects it after first paint (or on the first tap/key),
      so this static shell is readable and tappable long before the engine (game.py) is warm. -->
+<script src="../../shared/replay.js"></script>
 <script src="../../shared/copy-result.js" data-game-id="signal"></script>
 <script src="../../shared/achievement-share.js" data-game-id="signal" data-game-name="Signal"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
@@ -109,6 +110,7 @@
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
       <button id="info-page-toggle-button" class="secondary" type="button">ℹ️ About Signal</button>
+      <button id="replay-toggle-button" class="secondary" type="button">📼 Replay</button>
     </div>
 
     <div id="howto-panel" class="section" hidden></div>
@@ -166,6 +168,8 @@
         <li>Puzzles are generated in your browser by Python running in WebAssembly (Pyodide). The board draws instantly; the first ping of a cold visit waits for that engine to finish loading.</li>
       </ul>
     </div>
+
+    <div id="replay-panel" class="section" hidden></div>
 
     <div id="achievement-toast" class="achievement-toast" hidden role="status"><p id="achievement-toast-text"></p></div>
 
@@ -293,6 +297,7 @@
   <script src="app-1-core.js"></script>
   <script src="app-2-render.js"></script>
   <script src="app-3-engine.js"></script>
+  <script src="app-4-replay.js"></script>
   <script src="app.js"></script>
   <script src="../../shared/last-played.js" data-game-id="signal"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="signal"></script>
