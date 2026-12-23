@@ -4,7 +4,7 @@ Part of the split of the old single-file game.py: see "File map" in games/herd/C
 """
 
 import copy
-import random
+import zlib
 
 import herd_runstate as runstate
 import herd_modifiers as mods
@@ -64,6 +64,13 @@ def rules_unranked():
 def pressure_scale():
     """Methane at which pressure would reach 100% income loss; the strength rule shrinks or stretches it."""
     return PRESSURE_SCALE * 100.0 / runstate.ranch_rules["pressure_strength"]
+
+
+def event_roll(round_number, generation):
+    """GF-20: (a roll in [0, 1), a pick number) for the farm-event card of a round. A pure function of the generation and
+    the round, so a farm always meets the same card in the same round (no runtime randomness; same idea as the seasons)."""
+    h = zlib.crc32(f"herd-event:{generation}:{round_number}".encode("ascii"))
+    return (h % 10000) / 10000.0, h // 10000
 
 
 def season_for_round(round_number):
@@ -240,11 +247,12 @@ class FarmState:
         return True
 
     def draw_event(self):
-        """GF-20: 20% chance of an event this round, picked from the ones the farm can take."""
+        """GF-20: a 20% chance of an event this round (a fixed roll for the generation and round), picked from the ones the farm can take."""
         eligible = [e for e in FARM_EVENTS if self.event_effect_possible(e["choice_a"]["effect"])]
-        if eligible and random.random() < FARM_EVENT_CHANCE:
+        roll, pick = event_roll(self.round_number, runstate.generation)
+        if eligible and roll < FARM_EVENT_CHANCE:
             self.event_active = True
-            self.event_data = random.choice(eligible)
+            self.event_data = eligible[pick % len(eligible)]
         else:
             self.event_active = False
             self.event_data = None
