@@ -270,6 +270,12 @@ def _collect_after_round(completed_round):
     return found
 
 
+# I-1: later modules (the Region Archive) hook in here without this file having to import them: functions called with the
+# round just finished when a run is banked, and functions returning extra HTML for the end of the Collection panel.
+RUN_BANKED_HOOKS = []
+COLLECTION_EXTRA_HTML = []
+
+
 def collection_counts():
     return len(collection["civic"]), len(CIVIC_MILESTONES), len(collection["titles"]), len(REGION_TITLES)
 
@@ -331,6 +337,7 @@ def render_collection_summary():
             lines.append(f"<li class=\"collection-locked\"><strong>🔒 Locked</strong>. Hint: {info['hint']}</li>")
     lines.append("</ul>")
     lines.append(run_history_html())
+    lines.extend(extra() for extra in COLLECTION_EXTRA_HTML)
     document.getElementById("collection-list").innerHTML = "".join(lines)
 
 
@@ -498,6 +505,8 @@ def _bank_run_stars(completed_round):
     if completed_round < RUN_STARS_ROUND or region.stars_banked is not None:
         return None
     region.stars_banked = completed_round
+    for hook in RUN_BANKED_HOOKS:  # I-1: the Region Archive keeps its own copy of the finished run
+        hook(completed_round)
     goals = star_goals()
     token = _run_token()
     if any(entry["token"] == token for entry in run_history):

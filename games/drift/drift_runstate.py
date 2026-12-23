@@ -51,6 +51,8 @@ summary_note_text = ""
 
 skin_note = ""
 
+archive_selected = []  # I-1: tokens of the archived runs chosen for the comparison chart (display only, never saved)
+
 template_note = ""
 
 # I-12 / I-16: what the trend graph shows. Display choices only: never saved, back to the defaults on reload.
@@ -107,6 +109,7 @@ LIVE_NAMES = (
     "summary_note_text",
     "skin_choice",
     "skin_note",
+    "archive_selected",
     "template_note",
     "trend_range",
     "load_note_text",

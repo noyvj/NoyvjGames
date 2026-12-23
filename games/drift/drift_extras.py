@@ -4,6 +4,7 @@ button and a status line, plus the one click handler that serves every button th
 from js import document
 
 from drift_model_region import region
+from drift_archive import archive_action
 from drift_advisors import advisor_action, advisors_state_fields, load_advisors, render_advisors
 from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
@@ -83,6 +84,8 @@ def handle_action(action):
         return SYSTEMS[arg][3]()
     if kind == "vote":
         return cast_vote_action(arg)
+    if kind == "archive":
+        return archive_action(arg)
     if kind == "advisor":
         return advisor_action(arg)
     if kind == "emergency":

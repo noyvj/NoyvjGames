@@ -17,6 +17,7 @@ const DRIFT_PY_MODULES = [
   "drift_collection.py",
   "drift_undo.py",
   "drift_tiers.py",
+  "drift_archive.py",
   "drift_plans.py",
   "drift_assist.py",
   "drift_settings.py",

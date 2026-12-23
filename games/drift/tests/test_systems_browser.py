@@ -99,3 +99,22 @@ def test_hiring_an_advisor_and_using_its_special_in_the_page(base):
         assert page.inner_text("#funds-display") == "Funds: 305"
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_finished_run_lands_in_the_region_archive_and_can_be_charted(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.evaluate("window.pyodide.runPython('import drift_model_region as m; m.region.round_number = 49')")
+        page.evaluate("window.pyodide.runPython('import drift_model_region as m; m.region.region_name = \"Test Harbour\"')")
+        for expected in ("50", "51"):
+            page.click("#advance-round-button")
+            page.wait_for_function(f"document.getElementById('round-display').innerText === 'Round {expected}'")
+        assert page.evaluate("window.pyodide.runPython('import drift_archive; len(drift_archive.archive)')") == 1
+        page.click("#collection-toggle-button")
+        page.wait_for_function("document.getElementById('collection-list').innerText.includes('Region Archive (1 of 12 kept)')")
+        assert "Test Harbour, Gentle" in page.inner_text("#collection-list")
+        page.click("button[data-act='archive:pick:0']")
+        page.wait_for_function("document.querySelectorAll('#collection-list svg.archive-chart polyline').length === 1")
+        assert page.get_attribute("button[data-act='archive:pick:0']", "aria-pressed") == "true"
+        assert page.page_errors == []
+        browser.close()
