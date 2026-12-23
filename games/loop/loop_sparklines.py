@@ -15,7 +15,7 @@ SPARK_CYCLES = 12
 def node_spend_series(measure):
     """Funds spent on one circularity measure in each of the last SPARK_CYCLES cycles, the cycle in progress last."""
     index = BUY_KINDS.index(measure)
-    cost = CIRCULARITY_INVESTMENTS[measure]["cost"]
+    cost = runstate.chain.unit_cost(measure)
     rows = list(runstate.chain.buy_log[-(SPARK_CYCLES - 1):]) + [runstate.chain.buys_now]
     return [row[index] * cost for row in rows]
 

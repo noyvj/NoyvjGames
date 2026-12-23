@@ -122,6 +122,7 @@
            accessibility.js/Aftermath+Herd+Thaw's settings.js this pattern is modeled on. -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
+    <div id="slot-switcher" class="slot-switcher"></div>
     <div id="howto-panel" class="section" hidden></div>
     <div id="achievements-panel" class="section achievements-panel" hidden></div>
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
@@ -175,6 +176,12 @@
         </label>
       </div>
       <div class="settings-row">
+        <label class="settings-checkbox-label" for="light-animation-checkbox">
+          <input type="checkbox" id="light-animation-checkbox">
+          Light animation (the ring and other loops stand still, no blur behind panels; for slower devices)
+        </label>
+      </div>
+      <div class="settings-row">
         <label class="settings-checkbox-label" for="particle-shapes-checkbox">
           <input type="checkbox" id="particle-shapes-checkbox">
           Shaped particles (rings for circular paths, squares for straight ones)
@@ -195,6 +202,15 @@
           <option id="ring-theme-paper" value="paper" disabled>Paper cut-out</option>
         </select>
         <p id="ring-theme-status" class="comparison-message"></p>
+      </div>
+      <div class="settings-row settings-row--stack">
+        <label class="settings-label" for="page-style-select">Page style</label>
+        <select id="page-style-select">
+          <option value="standard">Standard</option>
+          <option value="blueprint">Blueprint</option>
+          <option value="paper">Paper craft</option>
+          <option value="terminal">Retro terminal</option>
+        </select>
       </div>
       <div class="settings-row settings-row--stack">
         <label class="settings-label" for="confirm-threshold-select">Ask before big purchases</label>
@@ -239,6 +255,7 @@
         <button id="challenge-mode-button" class="secondary goods-category-button" type="button" title="A deliberately hard-to-close chain: all circular supply counts at 65%.">Circular design challenge</button>
         <button id="zero-waste-mode-button" class="secondary goods-category-button" type="button" title="A soft challenge: keep lifetime extraction under 150 units. Going over never blocks play.">Zero-waste challenge</button>
       </div>
+      <div id="run-options-body" class="run-options-body"></div>
       <!-- H27: a deterministic weekly featured category (no backend). -->
       <p id="featured-goods-display" class="comparison-message"></p>
     </div>
@@ -585,6 +602,8 @@
         </div>
       </details>
       <!-- GH-15, H-9, H-23: name plates, the secret category, per-category records and a copyable summary. -->
+      <details id="franchise-panel" class="stats-detail-toggle"><summary id="franchise-summary">🏢 Franchise</summary><div id="franchise-body" class="stats-detail-body"></div></details>
+      <details id="cards-panel" class="stats-detail-toggle"><summary id="cards-summary">🃏 Material cards</summary><div class="stats-detail-body"><ul id="cards-list" class="passport-list"></ul><p id="cards-source" class="comparison-message"></p></div></details>
       <details id="career-panel" class="stats-detail-toggle">
         <summary>🏅 Career: name plates &amp; records</summary>
         <div class="stats-detail-body">

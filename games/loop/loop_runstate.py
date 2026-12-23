@@ -54,6 +54,8 @@ planner_slot = 0  # which cycle the "add" buttons put a purchase into
 
 planner_message = ""
 
+active_slot = 0  # H-5: which of the three chain slots the chain in play belongs to (the table is in loop_slots.py)
+
 # Every variable above that gets reassigned. game.py forwards game.<name> to these.
 LIVE_NAMES = (
     "chain",
@@ -71,6 +73,7 @@ LIVE_NAMES = (
     "planner_horizon",
     "planner_slot",
     "planner_message",
+    "active_slot",
 )
 
 

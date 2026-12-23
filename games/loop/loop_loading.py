@@ -7,10 +7,12 @@ from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_renderer import render
 from loop_rules import (
-    ALL_GOODS, ASSIST_MODES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_GOODS_CATEGORY,
-    PASSPORT_MAX_ENTRIES, PASSPORT_SOURCES, REDESIGN_MAX_LEVEL,
+    ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
+    DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, PASSPORT_MAX_ENTRIES,
+    PASSPORT_SOURCES, REDESIGN_MAX_LEVEL, clean_tuning,
 )
 from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_report, load_report
+from loop_slots import load_slots, slot_report
 
 
 def load_state(data):
@@ -120,6 +122,23 @@ def load_state(data):
     runstate.chain.assist_used = data.get("assist_used") is True or runstate.chain.assist != "off"
     runstate.chain.buy_log = buy_log_from_save(data.get("buy_log"))
     runstate.chain.buys_now = buys_now_from_save(data.get("buys_now"))
+    saved_size = data.get("chain_size")  # H-25: an unknown size loads as Standard
+    runstate.chain.size = saved_size if isinstance(saved_size, str) and saved_size in CHAIN_SIZES else DEFAULT_CHAIN_SIZE
+    runstate.chain.target = CHAIN_SIZES[runstate.chain.size]["target"]
+    # GH-10: the franchise level the chain started at, and its goods tier (a tier needs its franchise level).
+    saved_level = data.get("franchise")
+    runstate.chain.franchise = (
+        saved_level if isinstance(saved_level, int) and not isinstance(saved_level, bool) and 0 <= saved_level <= FRANCHISE_MAX_LEVEL else 0
+    )
+    saved_tier = data.get("goods_tier")
+    runstate.chain.tier = (
+        saved_tier if isinstance(saved_tier, str) and saved_tier in GOODS_TIERS and runstate.chain.franchise >= GOODS_TIERS[saved_tier]["unlock"]
+        else DEFAULT_GOODS_TIER
+    )
+    # H-2: the tuner's settings (all four numbers in range, else the normal rules); they set the target and cap again.
+    runstate.chain.tuning = clean_tuning(data.get("tuning"))
+    if runstate.chain.tuning:
+        runstate.chain.target = runstate.chain.tuning["target"]
     plan_clear()
     load_career(data.get("career"))
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
@@ -143,7 +162,9 @@ def load_state(data):
     runstate.goods_categories_tried = set(data.get("goods_categories_tried", []))
     runstate.goods_categories_tried.add(runstate.chain.goods_category)
 
+    load_slots(data)  # H-5: the other chains waiting in their slots
     load_report[:] = integrity_report(data)
+    load_report.extend(slot_report)
     render()
     _seed_achievement_toast_baseline()
     return True

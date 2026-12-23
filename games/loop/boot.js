@@ -21,11 +21,40 @@ const LOOP_PY_MODULES = [
   "loop_planner.py",
   "loop_ghost_codes.py",
   "loop_narrator.py",
+  "loop_cards.py",
+  "loop_franchise.py",
+  "loop_runoptions.py",
+  "loop_slots.py",
   "loop_savegame.py",
   "loop_renderer.py",
   "loop_handlers.py",
   "loop_loading.py",
+  "loop_slotactions.py",
 ];
+
+// GH-22: when the Material cards panel is first opened, read each material's summary from Wikipedia (CORS open) and
+// redraw; a failed read keeps the dated snapshot facts.
+function wireMaterialCards(pyodide) {
+  const panel = document.getElementById("cards-panel");
+  if (!panel) return;
+  panel.addEventListener("toggle", function once(event) {
+    if (!event.target.open) return;
+    event.target.removeEventListener("toggle", once);
+    const data = JSON.parse(window.MATERIALS_JSON || '{"materials": []}');
+    const reads = data.materials.map((m) => fetch(m.api)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => [m.material, String(j.extract || "").split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0, 2).join(" ")])
+      .catch(() => null));
+    Promise.all(reads).then((pairs) => {
+      const facts = {};
+      pairs.filter(Boolean).forEach(([name, text]) => { if (text) facts[name] = text; });
+      if (Object.keys(facts).length) {
+        window.MATERIALS_LIVE = JSON.stringify({ date: new Date().toISOString().slice(0, 10), facts });
+        pyodide.globals.get("render")();
+      }
+    });
+  });
+}
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -50,7 +79,10 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  // GH-22: the dated Wikipedia snapshot behind the material cards (Python reads it, else the file itself).
+  window.MATERIALS_JSON = await fetch("data/materials.json").then((response) => (response.ok ? response.text() : undefined));
   await pyodide.runPythonAsync(code);
+  wireMaterialCards(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(loopTutorialSteps(), { gameId: "loop" });

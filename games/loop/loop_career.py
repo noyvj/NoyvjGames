@@ -1,11 +1,15 @@
 """The career that survives Start New Chain: founder rank, name plates, secret goods, speed flags, ring themes."""
 
+import json
+import os
+
 from js import document
 
 import loop_runstate as runstate
 from loop_bridge import _window
+from loop_model import ChainState
 from loop_rules import (
-    ALL_GOODS, GOODS_CATEGORIES, LEAN_CLOSE_EXTRACTION, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
+    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_CATEGORIES, LEAN_CLOSE_EXTRACTION, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
     RING_THEME_UNLOCKS, SPEED_CLOSE_CYCLE,
 )
 
@@ -20,6 +24,7 @@ career_best = {}  # picked category -> {"fastest_close", "lowest_extraction", "b
 # H-12: lifetime counts from FINISHED chains (the chain in play is added live, so a rewind can never
 # double count). Part of the career: survives Start New Chain, saved with it.
 career_counts = {"cycles": 0, "chains_closed": 0}
+career_franchise = {"level": 0}  # GH-10: franchise level earned (0..FRANCHISE_MAX_LEVEL); survives Start New Chain, saved in the career
 FOUNDER_POINTS_PER_CLOSED_CHAIN = 15
 FOUNDER_POINTS_PER_CATEGORY = 30
 FOUNDER_RANKS = (
@@ -27,13 +32,14 @@ FOUNDER_RANKS = (
     ("Director", 220), ("Chief Circularity Officer", 330), ("Founder", 480),
 )
 CAREER_SPEED_FLAGS = ("cycle12", "lean", "no_trade")
-CAREER_BEST_FIELDS = ("fastest_close", "lowest_extraction", "best_score", "best_streak")
+CAREER_BEST_FIELDS = ("fastest_close", "lowest_extraction", "best_score", "best_streak", "best_circular")
 
 
 def founder_stats():
     """H-12: (cycles run, chains closed, goods mastered) across the whole career, including the chain in play."""
-    cycles = career_counts["cycles"] + len(runstate.chain.circular_fraction_log)
-    closed = career_counts["chains_closed"] + (1 if runstate.chain.first_loop_closed_cycle is not None else 0)
+    live = runstate.chain.tuning is None  # H-2: a custom (tuned) chain never counts toward the career
+    cycles = career_counts["cycles"] + (len(runstate.chain.circular_fraction_log) if live else 0)
+    closed = career_counts["chains_closed"] + (1 if live and runstate.chain.first_loop_closed_cycle is not None else 0)
     mastered = len(career_closed_categories & set(ALL_GOODS))
     return cycles, closed, mastered
 
@@ -106,9 +112,46 @@ def plate_for_mix(shares):
     return "allrounder"
 
 
+def new_chain():
+    """A fresh chain that starts at the career's franchise level (GH-10). Every place that starts a chain uses this."""
+    chain = ChainState()
+    chain.franchise = career_franchise["level"]
+    return chain
+
+
+def franchised(chain=None):
+    """GH-10: a chain that started at a franchise level or in a harder goods tier keeps its own records."""
+    chain = runstate.chain if chain is None else chain
+    return chain.franchise > 0 or chain.tier != DEFAULT_GOODS_TIER
+
+
+def best_key(category, size=None):
+    """H-25 / GH-10: the career_best key of a goods category: the plain category for a Standard everyday chain (so old
+    saves keep their records), 'category:size' for Short and Long, 'category:franchise' for a franchised chain
+    (size is then ignored), so every record is labelled by what kind of chain set it."""
+    if size == "franchise" or (size is None and franchised()):
+        return f"{category}:franchise"
+    size = runstate.chain.size if size is None else size
+    return category if size == DEFAULT_CHAIN_SIZE else f"{category}:{size}"
+
+
+def split_best_key(key):
+    """(category, size) of a career_best key (size may be 'franchise'), or None when it names neither."""
+    category, _, size = key.partition(":")
+    if category not in ALL_GOODS:
+        return None
+    if size == "":
+        return category, DEFAULT_CHAIN_SIZE
+    if size == "franchise" or (size in CHAIN_SIZES and size != DEFAULT_CHAIN_SIZE):
+        return category, size
+    return None
+
+
 def _update_career():
     """Idempotent: folds the current chain into the career records. Called after every
     action, so it must only ever add or improve."""
+    if runstate.chain.tuning:
+        return  # H-2: a custom chain is left out of every record, plate and speed flag
     category = runstate.chain.picked_category
     if runstate.chain.last_cycle_mix is not None:  # the last cycle ran fully closed
         career_closed_categories.add(category)
@@ -117,7 +160,8 @@ def _update_career():
             career_plates.add(plate)
     if runstate.chain.assist_used:
         return  # H-8: an assisted chain adds to what you have tried, never to speed flags or mastery records
-    if runstate.chain.first_loop_closed_cycle is not None:
+    standard = runstate.chain.size == DEFAULT_CHAIN_SIZE and not franchised()  # the speed flags are tuned for the standard size and plain goods
+    if runstate.chain.first_loop_closed_cycle is not None and standard:
         if runstate.chain.first_loop_closed_cycle <= SPEED_CLOSE_CYCLE:
             career_speed.add("cycle12")
         if runstate.chain.first_close_extracted is not None and runstate.chain.first_close_extracted < LEAN_CLOSE_EXTRACTION:
@@ -125,12 +169,16 @@ def _update_career():
         if runstate.chain.first_close_trade_free:
             career_speed.add("no_trade")
     if runstate.chain.total_produced > 0:
-        best = career_best.setdefault(category, {})
+        best = career_best.setdefault(best_key(category), {})
         score = runstate.chain.score()
         if score > best.get("best_score", float("-inf")):
             best["best_score"] = score
         if runstate.chain.best_closed_loop_streak > best.get("best_streak", 0):
             best["best_streak"] = runstate.chain.best_closed_loop_streak
+        if runstate.chain.circular_fraction_log:  # GH-22: the best single cycle, for the material cards
+            pct = round(100 * max(runstate.chain.circular_fraction_log), 1)
+            if pct > best.get("best_circular", 0.0):
+                best["best_circular"] = pct
         if runstate.chain.first_loop_closed_cycle is not None:
             fastest = best.get("fastest_close")
             if fastest is None or runstate.chain.first_loop_closed_cycle < fastest:
@@ -143,7 +191,8 @@ def _update_career():
 
 def career_state():
     """JSON-safe copy of the career (empty dict when there is nothing to save)."""
-    if not (career_closed_categories or career_plates or career_speed or career_best or any(career_counts.values())):
+    if not (career_closed_categories or career_plates or career_speed or career_best or any(career_counts.values())
+            or career_franchise["level"]):
         return {}
     state = {
         "closed": sorted(career_closed_categories),
@@ -153,6 +202,8 @@ def career_state():
     }
     if any(career_counts.values()):
         state["counts"] = dict(career_counts)
+    if career_franchise["level"]:
+        state["franchise"] = career_franchise["level"]
     return state
 
 
@@ -170,8 +221,12 @@ def load_career(data):
     career_speed.clear()
     career_best.clear()
     career_counts.update({"cycles": 0, "chains_closed": 0})
+    career_franchise["level"] = 0
     if not isinstance(data, dict):
         return
+    level = data.get("franchise")
+    if isinstance(level, int) and not isinstance(level, bool) and 0 <= level <= FRANCHISE_MAX_LEVEL:
+        career_franchise["level"] = level
     counts = data.get("counts")
     if isinstance(counts, dict):
         for field in career_counts:
@@ -191,7 +246,7 @@ def load_career(data):
     best = data.get("best")
     if isinstance(best, dict):
         for category, record in best.items():
-            if not (isinstance(category, str) and category in valid_categories and isinstance(record, dict)):
+            if not (isinstance(category, str) and isinstance(record, dict) and split_best_key(category)):
                 continue
             clean = {}
             for field in CAREER_BEST_FIELDS:
@@ -233,3 +288,65 @@ def render_ring_themes():
                 settings.applyRingTheme("standard")
         except Exception:  # noqa: BLE001 -- a cosmetic bridge must never break rendering
             pass
+
+
+# GH-22 / FY-36: material cards. Six per goods category, unlocked by the best circular share (in percent) any
+# chain of that goods has reached in one cycle. The facts are Wikipedia's (data/materials.json, dated snapshot,
+# read live when the panel opens).
+CARD_THRESHOLDS = (10, 25, 40, 60, 80, 100)
+CARD_RARITY = ("common", "common", "uncommon", "rare", "epic", "legendary")
+
+
+def read_data_json(window_name, filename):
+    """The JSON text the page put on `window` (boot.js), else the data file next to this module; None if neither parses."""
+    try:
+        import js as _js  # noqa: PLC0415 -- Pyodide / the pytest fake only
+        raw = getattr(_js, window_name, None)
+    except ImportError:
+        raw = None
+    try:
+        if raw is None:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", filename), encoding="utf-8") as handle:
+                raw = handle.read()
+        return json.loads(str(raw))
+    except (ValueError, OSError):
+        return None
+
+
+def load_materials():
+    return read_data_json("MATERIALS_JSON", "materials.json")
+
+
+def material_cards(data, category):
+    """The six cards of one goods category, in file order."""
+    items = [m for m in data.get("materials", []) if m.get("category") == category]
+    return [
+        {"material": m["material"], "fact": m["fact"], "url": m.get("url", ""), "api": m.get("api", ""),
+         "threshold": CARD_THRESHOLDS[i], "rarity": CARD_RARITY[i]}
+        for i, m in enumerate(items[:len(CARD_THRESHOLDS)])
+    ]
+
+
+def best_circular_percent(category):
+    """The best one-cycle circular percent for the goods, counting the chain in play."""
+    value = max(
+        [rec.get("best_circular", 0.0) for key, rec in career_best.items() if (split_best_key(key) or ("",))[0] == category],
+        default=0.0,
+    )
+    if runstate.chain.picked_category == category and runstate.chain.circular_fraction_log:
+        value = max(value, round(100 * max(runstate.chain.circular_fraction_log), 1))
+    return value
+
+
+def card_unlocked(category, card):
+    return best_circular_percent(category) >= card["threshold"]
+
+
+def card_progress(data):
+    """(cards unlocked, cards in all) over every goods category."""
+    found = total = 0
+    for category in ALL_GOODS:
+        for card in material_cards(data, category):
+            total += 1
+            found += 1 if card_unlocked(category, card) else 0
+    return found, total

@@ -5,14 +5,13 @@ from js import document
 import loop_runstate as runstate
 from loop_achievements import _check_new_achievements_for_toast, _seed_achievement_toast_baseline
 from loop_bridge import _confirm_dialog_ask, _copy_to_clipboard, _haptic, _setting_number, _window
-from loop_career import _update_career, secret_unlocked
+from loop_career import _update_career, career_franchise, new_chain, secret_unlocked
 from loop_effects import (
     LOOP_CLOSED_BANNER_DURATION_MS, _invest_juice, _milestone_step, _show_loop_closed_banner,
     _trigger_circular_burst, _trigger_funds_burst, _trigger_trade_network_pulse,
 )
 from loop_ghost_codes import build_run_code, clear_ghost, ghost_message, load_ghost
 from loop_ledger import LEDGER_SORTS, archive_chain
-from loop_model import ChainState
 from loop_planner import (
     PLANNER_SLOTS, plan, plan_add, plan_added, plan_buys_text, plan_clear, plan_cost, plan_shift, plan_undo,
 )
@@ -21,8 +20,10 @@ from loop_readouts import (
 )
 from loop_renderer import render
 from loop_rules import (
-    BUY_KINDS, CIRCULARITY_INVESTMENTS, GAME_ID, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, clean_note,
+    BUY_KINDS, CIRCULARITY_INVESTMENTS, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, GAME_ID, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, TUNER_FIELDS, clean_note,
 )
+from loop_franchise import franchise_message
+from loop_runoptions import tuner_slider_values, show_tuner_values, tuner_status_text
 from loop_savegame import load_report
 
 
@@ -189,11 +190,12 @@ def on_reset_chain(event=None):
     than left as a silent one-click wipe."""
 
     def _do_reset():
-        runstate.chain = ChainState()
+        runstate.chain = new_chain()  # GH-10: starts at the career franchise level
         plan_clear()  # H-3: a what-if for the old chain means nothing on the new one
 
     def _confirmed():
-        runstate.chains_completed_count += 1
+        if not runstate.chain.tuning:  # H-2: a custom chain does not count as a finished chain
+            runstate.chains_completed_count += 1
         archive_chain()  # H-1: the chain that is ending is filed in Past Chains first
         _run_action(_do_reset)
         message = document.getElementById("reset-chain-message")
@@ -228,6 +230,65 @@ def _make_goods_category_handler(category):
             runstate.goods_categories_tried.add(category)
         _run_action(_do_select)
     return handler
+
+
+def _make_size_handler(size):
+    """H-25: Short / Standard / Long, before the first cycle."""
+    def handler(event=None):
+        _run_action(lambda: runstate.chain.set_size(size))
+    return handler
+
+
+def on_tuner_apply(event=None):
+    """H-2: the sliders become this chain's rules (a custom chain). Out-of-range or late: nothing changes."""
+    values = tuner_slider_values()
+    _run_action(lambda: runstate.chain.set_tuning(values))
+    document.getElementById("tuner-status").innerText = tuner_status_text()
+
+
+def on_tuner_reset(event=None):
+    """H-2: back to the normal rules, sliders included."""
+    _run_action(runstate.chain.clear_tuning)
+    show_tuner_values({field: spec[3] for field, spec in TUNER_FIELDS.items()})
+    document.getElementById("tuner-status").innerText = tuner_status_text()
+
+
+def _make_tier_handler(tier):
+    """GH-10: a goods tier, before the first cycle (and only once its franchise level is reached)."""
+    def handler(event=None):
+        _run_action(lambda: runstate.chain.set_tier(tier))
+    return handler
+
+
+def on_franchise(event=None):
+    """GH-10: franchise. Files the chain (it counts as a finished chain), raises the career franchise level and starts a
+    new chain at that level. Asks first, because the chain in play is put away."""
+    if not runstate.chain.franchise_ready():
+        render()
+        return
+
+    def _confirmed():
+        runstate.chains_completed_count += 1
+        archive_chain()
+        career_franchise["level"] = min(FRANCHISE_MAX_LEVEL, career_franchise["level"] + 1)
+
+        def _start():
+            runstate.chain = new_chain()
+            plan_clear()
+
+        _run_action(_start)
+        message = document.getElementById("franchise-message")
+        message.innerText = franchise_message()
+
+    _confirm_dialog_ask(
+        action_id="loop-franchise",
+        message=(
+            f"Franchise now? This chain is filed in Past Chains and a new one starts. From then on every chain earns "
+            f"{round(FRANCHISE_REVENUE_BONUS * 100)}% more per unit sold for each franchise level, and a harder goods tier opens."
+        ),
+        confirm_label="Franchise",
+        on_confirm=_confirmed,
+    )
 
 
 def on_invest_culture(event=None):

@@ -141,3 +141,105 @@ html[data-reduced-motion="true"] .achievements-toggle--new::after { animation: n
 @media (prefers-reduced-motion: reduce) { .achievements-toggle--new::after { animation: none; } }
 html[data-theme="light"] .achievement-ring { background: rgba(255, 255, 255, 0.75); color: #2f7a52; border-color: #4c9c6e; }
 html[data-theme="light"] .loop-ring-spark { background: rgba(20, 24, 44, 0.97); }
+
+/* H-6: full-page styles (Settings > Page style). settings.js puts data-page-style on <html> (standard, blueprint,
+   paper, terminal). Each style is only a set of colour/font variables (dark and light), applied by ONE shared rule set;
+   a wide screen (900px and up) adds the ornate extras, a narrow one keeps the lighter set. Static: no animation, so
+   nothing here depends on reduced motion. High contrast wins over every style (the :not below). */
+html[data-page-style="blueprint"] {
+  --ps-bg: #0b2a4a; --ps-panel: #0f3a66; --ps-panel-2: #124477; --ps-border: #8fc4ff; --ps-fg: #e6f2ff; --ps-accent: #ffe27a;
+  --ps-accent-fg: #06223f; --ps-btn-bg: #0c2f55; --ps-btn-fg: #e6f2ff; --ps-shadow: rgba(143, 196, 255, 0.35);
+  --ps-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; --ps-radius: 4px;
+}
+html[data-page-style="blueprint"][data-theme="light"] {
+  --ps-bg: #eaf3ff; --ps-panel: #fbfdff; --ps-panel-2: #f1f7ff; --ps-border: #1f5fa8; --ps-fg: #0c2b52; --ps-accent: #1f5fa8;
+  --ps-accent-fg: #ffffff; --ps-btn-bg: #dfeeff; --ps-btn-fg: #0c2b52; --ps-shadow: rgba(31, 95, 168, 0.3);
+}
+html[data-page-style="paper"] {
+  --ps-bg: #2b2420; --ps-panel: #3a3028; --ps-panel-2: #43382f; --ps-border: #c9a36a; --ps-fg: #f6ead6; --ps-accent: #e8a24a;
+  --ps-accent-fg: #2b1c0c; --ps-btn-bg: #4a3d31; --ps-btn-fg: #f6ead6; --ps-shadow: rgba(0, 0, 0, 0.45);
+  --ps-font: Georgia, "Iowan Old Style", "Palatino Linotype", serif; --ps-radius: 12px;
+}
+html[data-page-style="paper"][data-theme="light"] {
+  --ps-bg: #f4ead6; --ps-panel: #fffaf0; --ps-panel-2: #fbf1dc; --ps-border: #a9803f; --ps-fg: #2f2417; --ps-accent: #b4691f;
+  --ps-accent-fg: #ffffff; --ps-btn-bg: #f0e2c4; --ps-btn-fg: #2f2417; --ps-shadow: rgba(122, 90, 40, 0.35);
+}
+html[data-page-style="terminal"] {
+  --ps-bg: #050a05; --ps-panel: #0a140a; --ps-panel-2: #0d1a0d; --ps-border: #2bbf55; --ps-fg: #b8ffc9; --ps-accent: #33ff66;
+  --ps-accent-fg: #031a08; --ps-btn-bg: #0d1f10; --ps-btn-fg: #b8ffc9; --ps-shadow: rgba(51, 255, 102, 0.3);
+  --ps-font: "Courier New", Menlo, Consolas, monospace; --ps-radius: 0;
+}
+html[data-page-style="terminal"][data-theme="light"] {
+  --ps-bg: #e8f0e4; --ps-panel: #f6faf2; --ps-panel-2: #eef5ea; --ps-border: #2c6b3a; --ps-fg: #12361c; --ps-accent: #1f7a35;
+  --ps-accent-fg: #ffffff; --ps-btn-bg: #dbe9d6; --ps-btn-fg: #12361c; --ps-shadow: rgba(44, 107, 58, 0.3);
+}
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) { background: var(--ps-bg); }
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) body { color: var(--ps-fg); font-family: var(--ps-font); }
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) .ambient-bg { display: none; }
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) :is(#game, .section, .context-blurb, .stats-detail-toggle, .vignette, .chain-stage, .rich-map-panel, .achievement-card, .changelog-entry, .near-miss, .narrator-ticker) {
+  background: var(--ps-panel); color: var(--ps-fg); border-color: var(--ps-border); border-radius: var(--ps-radius);
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) :is(.section, .stats-detail-toggle) { background: var(--ps-panel-2); }
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) h1 {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ps-accent); text-shadow: none;
+}
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) button.secondary {
+  background: var(--ps-btn-bg); color: var(--ps-btn-fg); border: 1px solid var(--ps-border); border-radius: var(--ps-radius); box-shadow: none;
+}
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) button.primary {
+  background: var(--ps-accent); color: var(--ps-accent-fg); border-radius: var(--ps-radius); box-shadow: none; font-weight: 700;
+}
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) :is(select, input[type="text"], textarea) {
+  background: var(--ps-btn-bg); color: var(--ps-btn-fg); border: 1px solid var(--ps-border); border-radius: var(--ps-radius);
+}
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) a { color: var(--ps-accent); }
+html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast="true"]) .pc-window-frame { --pc-window-bg: var(--ps-panel); --pc-window-bar-bg: var(--ps-panel-2); --pc-window-line: var(--ps-border); color: var(--ps-fg); }
+@media (min-width: 900px) {
+  /* ornate extras: a drawing grid, paper offsets, scanlines and a green glow */
+  html[data-page-style="blueprint"]:not([data-high-contrast="true"]) {
+    background-image: linear-gradient(var(--ps-shadow) 1px, transparent 1px), linear-gradient(90deg, var(--ps-shadow) 1px, transparent 1px);
+    background-size: 28px 28px; background-attachment: fixed;
+  }
+  html[data-page-style="blueprint"]:not([data-high-contrast="true"]) :is(.section, .stats-detail-toggle, .chain-stage) {
+    box-shadow: inset 0 0 0 4px var(--ps-panel-2), inset 0 0 0 5px var(--ps-shadow);
+  }
+  html[data-page-style="paper"]:not([data-high-contrast="true"]) :is(#game, .section, .stats-detail-toggle, .chain-stage, .vignette) {
+    box-shadow: 4px 4px 0 var(--ps-shadow);
+  }
+  html[data-page-style="paper"]:not([data-high-contrast="true"]) button.secondary { box-shadow: 2px 2px 0 var(--ps-shadow); }
+  html[data-page-style="terminal"]:not([data-high-contrast="true"]) #game {
+    background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px);
+  }
+  html[data-page-style="terminal"]:not([data-high-contrast="true"]):not([data-theme="light"]) body { text-shadow: 0 0 5px rgba(51, 255, 102, 0.35); }
+}
+
+/* H-29: light animation (Settings, or accepted from the slow-device offer). Stills the looping decorations and drops the
+   blur behind the panels; the flow particles keep following their own speed setting. */
+html[data-light-animation="on"] :is(.loop-ring-track, .loop-ring-core, .extraction-smoke, .trade-route-arrow, .rich-flow .rf-dash) { animation: none; }
+html[data-light-animation="on"] .meter-fill::after { animation: none; }
+html[data-light-animation="on"] :is(#game, .section, .context-blurb, .rich-map-panel) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.perf-offer {
+  position: fixed; left: 50%; bottom: 3.6rem; transform: translateX(-50%); z-index: 60; width: min(32rem, calc(100vw - 1.5rem));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.7rem 0.8rem; border-radius: 12px;
+  background: rgba(20, 24, 44, 0.97); color: #e8e9f0; border: 1px solid rgba(140, 160, 255, 0.4); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+.perf-offer p { margin: 0; flex: 1 1 100%; font-size: 0.85rem; }
+.perf-offer button { min-height: 44px; }
+html[data-theme="light"] .perf-offer { background: #fbf6ec; color: #1b1710; border-color: rgba(122, 74, 18, 0.45); box-shadow: 0 8px 24px rgba(40, 30, 10, 0.25); }
+
+/* H-5: the chain-slot strip under the title (three buttons, a rename fold-out). Built by loop_slots.py. */
+.slot-switcher { margin: 0 0 0.6rem; }
+.slot-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+.slot-button { min-height: 44px; padding: 0.35rem 0.4rem; white-space: pre-line; text-align: left; font-size: 0.72rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; overflow-wrap: anywhere; }
+.slot-button.selected { outline: 2px solid #6fd98c; outline-offset: 1px; font-weight: 600; }
+.slot-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.slot-rename { margin-top: 0.3rem; font-size: 0.8rem; }
+.slot-rename summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.slot-rename-label { display: block; margin: 0.3rem 0 0.1rem; font-size: 0.75rem; opacity: 0.85; }
+.slot-name-input { width: 100%; min-height: 44px; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid rgba(140, 160, 255, 0.3); background: rgba(20, 24, 44, 0.6); color: inherit; font-size: 0.9rem; }
+html[data-theme="light"] .slot-button.selected { outline-color: #2f7a52; }
+html[data-theme="light"] .slot-name-input { background: rgba(255, 255, 255, 0.85); }
+#settings-panel select { max-width: 100%; }
+/* Phones: the Credits link is a second flex item of the page body, so it pushed the page wider than the screen. */
+@media (max-width: 560px) { html:not([data-layout="pc"]) body { flex-wrap: wrap; } html:not([data-layout="pc"]) .credits-link { flex: 1 0 100%; } }

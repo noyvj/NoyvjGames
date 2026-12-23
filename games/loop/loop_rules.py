@@ -8,6 +8,66 @@ STARTING_FUNDS = 300.0
 # stays a meaningful, reachable state rather than a moving target.
 PRODUCTION_TARGET = 50.0
 
+# H-25: the chain size picked at chain start (before the first cycle). Only the production target changes: every
+# investment, price and rule stays the same, so a short chain is closed with less and a long one needs more.
+CHAIN_SIZES = {
+    "short": {"label": "Short", "target": 30.0},
+    "standard": {"label": "Standard", "target": PRODUCTION_TARGET},
+    "long": {"label": "Long", "target": 70.0},
+}
+DEFAULT_CHAIN_SIZE = "standard"
+
+# GH-10: Franchise prestige. Once a chain has closed the loop and its score (on the 50-unit scale) passes the bar for the
+# next level, the player may franchise: the chain is filed, a new one starts, and every chain from then on earns
+# FRANCHISE_REVENUE_BONUS more per unit sold for each level. Each level also opens a harder goods tier, picked at
+# chain start (optional: Everyday goods stay available).
+FRANCHISE_MAX_LEVEL = 3
+FRANCHISE_SCORE_BARS = (1000.0, 1400.0, 1800.0)
+FRANCHISE_REVENUE_BONUS = 0.15
+GOODS_TIERS = {
+    "everyday": {"label": "Everyday goods", "supply": 1.0, "unlock": 0},
+    "vehicles": {"label": "Vehicles", "supply": 0.85, "unlock": 1},
+    "buildings": {"label": "Buildings", "supply": 0.7, "unlock": 2},
+}
+DEFAULT_GOODS_TIER = "everyday"
+
+# H-2: the opt-in Sandbox Tuner. field -> (lowest, highest, slider step, default). A chain with any other value is
+# "custom": it is left out of every record and of the difficulty-sensitive achievements.
+TUNER_FIELDS = {
+    "funds": (100.0, 1000.0, 50.0, 300.0),
+    "target": (30.0, 80.0, 5.0, 50.0),
+    "cap": (1.5, 4.0, 0.5, 2.5),
+    "cost": (0.5, 1.5, 0.1, 1.0),
+}
+TUNER_LABELS = {
+    "funds": "Starting funds", "target": "Production target (units a cycle)",
+    "cap": "Damage multiplier cap", "cost": "Investment costs",
+}
+
+
+def tuning_in_range(raw):
+    """H-2: the four tuner fields as floats when every one is a number inside its range, else None (the normal rules
+    count as in range)."""
+    if not isinstance(raw, dict):
+        return None
+    clean = {}
+    for field, (low, high, _step, _default) in TUNER_FIELDS.items():
+        value = raw.get(field)
+        if not (isinstance(value, (int, float)) and not isinstance(value, bool) and value == value and low <= value <= high):
+            return None
+        clean[field] = round(float(value), 2)
+    return clean
+
+
+def clean_tuning(raw):
+    """H-2: a tuning that really changes the rules (all fields in range), else None: bad values and the normal rules
+    both give None, because a chain with the normal rules is not custom."""
+    clean = tuning_in_range(raw)
+    if clean is None or all(clean[field] == TUNER_FIELDS[field][3] for field in TUNER_FIELDS):
+        return None
+    return clean
+
+
 EXTRACTION_COST_PER_UNIT = 2.0
 SALE_PRICE_PER_UNIT = 5.0
 
@@ -464,7 +524,8 @@ def shock_name(shock):
     return "Demand surge"
 
 
-def shock_effect(shock):
+def shock_effect(shock, target=None):
+    target = PRODUCTION_TARGET if target is None else target
     if shock["kind"] == "price_spike":
         return f"raw material costs x{SHOCK_PRICE_MULTIPLIER:.1f} for one cycle"
     if shock["kind"] == "port_strike":
@@ -474,7 +535,7 @@ def shock_effect(shock):
         )
     return (
         f"shoppers want {round((SHOCK_DEMAND_MULTIPLIER - 1) * 100)}% more new goods for one cycle, so the chain "
-        f"needs {PRODUCTION_TARGET * SHOCK_DEMAND_MULTIPLIER:.0f} units of material instead of {PRODUCTION_TARGET:.0f}"
+        f"needs {target * SHOCK_DEMAND_MULTIPLIER:.0f} units of material instead of {target:.0f}"
     )
 
 
@@ -485,25 +546,26 @@ def shock_effect(shock):
 RIVAL_NAME = "Rival Corporation"
 
 
-def rival_funds_after(cycles):
-    """Rival's funds after `cycles` completed cycles."""
+def rival_funds_after(cycles, target=None):
+    """Rival's funds after `cycles` completed cycles (it makes the same production target as the chain, H-25)."""
+    target = PRODUCTION_TARGET if target is None else target
     funds = STARTING_FUNDS
     extracted = 0.0
     for _ in range(max(0, int(cycles))):
         damage = min(1.0, extracted / ENVIRONMENTAL_DAMAGE_SCALE)
         multiplier = 1.0 + damage * (MAX_COST_MULTIPLIER - 1.0)
-        funds += PRODUCTION_TARGET * SALE_PRICE_PER_UNIT - PRODUCTION_TARGET * EXTRACTION_COST_PER_UNIT * multiplier
-        extracted += PRODUCTION_TARGET
+        funds += target * SALE_PRICE_PER_UNIT - target * EXTRACTION_COST_PER_UNIT * multiplier
+        extracted += target
     return funds
 
 
-def rival_extracted_after(cycles):
-    return PRODUCTION_TARGET * max(0, int(cycles))
+def rival_extracted_after(cycles, target=None):
+    return (PRODUCTION_TARGET if target is None else target) * max(0, int(cycles))
 
 
-def rival_profit_in_cycle(cycle):
+def rival_profit_in_cycle(cycle, target=None):
     """What the rival earns in its `cycle`-th cycle (1-based): falls to zero as its damage climbs."""
-    return rival_funds_after(cycle) - rival_funds_after(cycle - 1)
+    return rival_funds_after(cycle, target) - rival_funds_after(cycle - 1, target)
 
 
 # H-10 / H-28: the per-cycle ledger (a row per completed cycle, newest last) and its one-line notes.

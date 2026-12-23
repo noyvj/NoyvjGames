@@ -127,6 +127,12 @@ ACHIEVEMENT_CHECKS = {
     "rival_overtaken": lambda: runstate.chain.rival_crossover_cycle is not None,
 }
 
+# H-2: not about this chain's difficulty, so still counted while a custom (tuned) chain is in play.
+CAREER_WIDE_ACHIEVEMENTS = {
+    "serial_redesigner", "goods_explorer", "goods_collector", "speed_close", "lean_close", "no_trade_close",
+    "plate_collector", "yard_boss",
+}
+
 # GH-20: shown in the achievements panel only, never as an unlock toast.
 SILENT_ACHIEVEMENTS = {"speed_close", "lean_close", "no_trade_close"}
 
@@ -173,7 +179,11 @@ def achievement_ids_earned():
     value that rides the existing save/sync mechanism via get_state()'s
     "achievements_earned" field (ACHIEVEMENTS-SYSTEM-DESIGN.md). Always
     recomputed, never itself a save input."""
-    return [entry["id"] for entry in ACHIEVEMENTS if ACHIEVEMENT_CHECKS[entry["id"]]()]
+    custom = runstate.chain.tuning is not None  # H-2: a custom chain earns only the career-wide ones, kept apart from its rules
+    return [
+        entry["id"] for entry in ACHIEVEMENTS
+        if (not custom or entry["id"] in CAREER_WIDE_ACHIEVEMENTS) and ACHIEVEMENT_CHECKS[entry["id"]]()
+    ]
 
 
 def achievements_summary():
