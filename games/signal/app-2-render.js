@@ -66,30 +66,37 @@
   }
 
   function renderBoard() {
-    var b = A.view.board;
+    renderBoardInto($("board"), A.view, { cursor: A.cursor, pending: A.pendingCells });
+  }
+
+  // Draws one board from a view. The live board passes the cursor and the queued pings; the read-only Replay panel (app-4-replay.js)
+  // passes neither (o.readOnly: every tile is disabled) plus o.highlight = [r, c], the tile the last step used.
+  function renderBoardInto(boardEl, view, o) {
+    var b = view.board;
     var n = b.n;
-    var boardEl = $("board");
-    var hadFocus = boardEl.contains(document.activeElement);
+    var cursor = o.cursor || null;
+    var pending = o.pending || {};
+    var hadFocus = !!cursor && boardEl.contains(document.activeElement);
     boardEl.style.setProperty("--n", n);
     boardEl.setAttribute("role", "group");
     boardEl.innerHTML = "";
-    if (A.cursor.r >= n || A.cursor.c >= n) A.cursor = { r: Math.floor(n / 2), c: Math.floor(n / 2) };
+    if (cursor && (cursor.r >= n || cursor.c >= n)) { A.cursor = { r: Math.floor(n / 2), c: Math.floor(n / 2) }; cursor = A.cursor; }
     var pinged = {};
-    A.view.pings.forEach(function (p) { pinged[p.r + "," + p.c] = p; });
+    view.pings.forEach(function (p) { pinged[p.r + "," + p.c] = p; });
     var marks = {};
-    A.view.marks.forEach(function (m) { marks[m[0] + "," + m[1]] = true; });
+    view.marks.forEach(function (m) { marks[m[0] + "," + m[1]] = true; });
     var possible = null;
-    if (A.view.possible) {
+    if (view.possible) {
       possible = {};
-      A.view.possible.forEach(function (m) { possible[m[0] + "," + m[1]] = true; });
+      view.possible.forEach(function (m) { possible[m[0] + "," + m[1]] = true; });
     }
     var truth = null;
     var guess = null;
-    if (A.view.truth) {
+    if (view.truth) {
       truth = {};
-      A.view.truth.forEach(function (m) { truth[m[0] + "," + m[1]] = true; });
+      view.truth.forEach(function (m) { truth[m[0] + "," + m[1]] = true; });
       guess = {};
-      (A.view.guess || []).forEach(function (m) { guess[m[0] + "," + m[1]] = true; });
+      (view.guess || []).forEach(function (m) { guess[m[0] + "," + m[1]] = true; });
     }
     boardEl.appendChild(el("span", "axis"));
     for (var c0 = 0; c0 < n; c0++) boardEl.appendChild(el("span", "axis", String.fromCharCode(65 + c0)));
@@ -105,7 +112,9 @@
         btn.setAttribute("data-c", c);
         var ring = r === 0 || c === 0 || r === n - 1 || c === n - 1;
         if (ring) btn.classList.add("ring");
-        btn.tabIndex = (r === A.cursor.r && c === A.cursor.c) ? 0 : -1;
+        btn.tabIndex = (cursor && r === cursor.r && c === cursor.c) ? 0 : -1;
+        if (o.readOnly) btn.disabled = true;
+        if (o.highlight && o.highlight[0] === r && o.highlight[1] === c) btn.classList.add("replay-last");
         var desc = label(r, c);
         var p = pinged[key];
         if (p) {
@@ -116,7 +125,7 @@
           btn.appendChild(el("span", "cell-num", String(p.v)));
           btn.appendChild(el("span", "cell-glyph", p.glyph));
           desc += ", pinged, reading " + p.v + " of about " + b.top;
-        } else if (A.pendingCells[key]) {
+        } else if (pending[key]) {
           btn.classList.add("pending");
           btn.appendChild(el("span", "cell-num", "…"));
           desc += ", ping queued";
@@ -394,7 +403,7 @@
 
   // what the other parts use (see the File map in CLAUDE.md)
   A.focusCursor = focusCursor; A.openArchive = openArchive; A.render = render;
-  A.renderAchievements = renderAchievements; A.renderBoard = renderBoard; A.renderCalendar = renderCalendar;
+  A.renderAchievements = renderAchievements; A.renderBoard = renderBoard; A.renderBoardInto = renderBoardInto; A.renderCalendar = renderCalendar;
   A.renderChangelog = renderChangelog; A.renderResult = renderResult; A.renderStats = renderStats;
   A.renderStatus = renderStatus; A.renderTabs = renderTabs; A.restoreResumeState = restoreResumeState;
   A.saveResumeState = saveResumeState; A.setMessage = setMessage;

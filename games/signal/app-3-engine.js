@@ -76,6 +76,7 @@
     (resp.events || []).forEach(function (ev) {
       if (ev.type === "leaderboard" && window.NoyvjLeaderboard) window.NoyvjLeaderboard.report(ev.game, ev.board, ev.score, ev.detail);
     });
+    if (A.replayNote) A.replayNote(resp, req);   // the run recorder (app-4-replay.js): only accepted requests are kept
     if (resp.dirty) persistState();
     if (A.view) { render(); cacheView(); }
     if (req.action === "ping" && A.view.pings && A.view.pings.length > 0) {
@@ -162,6 +163,8 @@
         var moduleSource = await (await fetch(name)).text();
         pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
       }));
+      // Z-14: the shared replay format (shared/replay.py) sits next to the engine; signal_replay.py imports it.
+      pyodide.FS.writeFile("replay.py", await (await fetch("../../shared/replay.py")).text(), { encoding: "utf8" });
       var code = await (await fetch("game.py")).text();
       pyodide.runPython(code);
       timings.game = Math.round(performance.now());
