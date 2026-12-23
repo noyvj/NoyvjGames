@@ -56,7 +56,7 @@
   function reducedMotion() { return document.documentElement.getAttribute("data-reduced-motion") === "true"; }
 
   // ---- panels --------------------------------------------------------------------------------------
-  var PANELS = ["missions", "atlas", "changelog", "settings", "info-page"];
+  var PANELS = ["missions", "atlas", "achievements", "changelog", "settings", "info-page"];
   function setPanel(panelId, buttonId, open) {
     $(panelId).hidden = !open;
     $(buttonId).setAttribute("aria-expanded", String(open));
@@ -113,16 +113,24 @@
   function send(request, quiet) {
     if (!A.engine) return null;
     var reply;
+    A.achText = "";
     try { reply = JSON.parse(A.engine.handle(JSON.stringify(request))); } catch (err) { showToast("Something went wrong. Reload to try again."); return null; }
     if (reply.error) { showToast(reply.error); return null; }
     A.view = reply;
     A.render();
-    if (quiet) { persist(); return A.view; }
-    showToast(A.view.message || "");
+    if (quiet) {
+      if (A.achText) { showToast(A.achText); announce(A.achText); }
+      persist();
+      return A.view;
+    }
+    showToast((A.view.message || "") + (A.achText ? (A.view.message ? " " : "") + A.achText : ""));      // a new achievement is said after the move's own message
+    var extra = A.achText ? " " + A.achText : "";
     if (request.action === "pick" || request.action === "next") {
-      announce("Mission " + A.view.mission.chapter + "." + A.view.mission.number + ", " + A.view.mission.name + ". " + A.view.mission.goal_text);
+      announce("Mission " + A.view.mission.chapter + "." + A.view.mission.number + ", " + A.view.mission.name + ". " + A.view.mission.goal_text + extra);
     } else if (A.view.say) {
-      announce(A.view.say);
+      announce(A.view.say + extra);
+    } else if (A.achText) {
+      announce(A.achText);
     }
     if (A.view.just && $("done-card").scrollIntoView) $("done-card").scrollIntoView({ block: "nearest" });
     persist();

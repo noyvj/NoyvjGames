@@ -67,7 +67,7 @@ button[disabled], button[aria-disabled="true"] { opacity: 0.55; cursor: default;
 @media (max-width: 420px) { .btn-long { display: none; } .btn-short { display: inline; } }
 
 .stat-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
-.stat { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 0.3rem; text-align: center; min-width: 0; }
+.stat { overflow: hidden; background: var(--panel-fill); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 0.3rem; text-align: center; min-width: 0; }
 .stat-label { display: block; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.03em; line-height: 1.15; overflow-wrap: anywhere; }
 .stat-value { display: block; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .stat-value.bump { animation: bump 0.35s ease-out; }

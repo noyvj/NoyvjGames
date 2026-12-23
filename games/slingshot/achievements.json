@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_flight",
+      "label": "First Flight",
+      "description": "Fly a plan."
+    },
+    {
+      "id": "near_neighbour",
+      "label": "Near Neighbour",
+      "description": "Reach the Moon."
+    },
+    {
+      "id": "red_neighbour",
+      "label": "Red Neighbour",
+      "description": "Reach Mars."
+    },
+    {
+      "id": "ten_moons",
+      "label": "Ten Moons",
+      "description": "Finish 10 missions."
+    },
+    {
+      "id": "twenty_moons",
+      "label": "Twenty Moons",
+      "description": "Finish 20 missions."
+    },
+    {
+      "id": "all_thirty_six",
+      "label": "All Thirty-Six",
+      "description": "Finish all 36 missions."
+    },
+    {
+      "id": "slingshot",
+      "label": "Slingshot",
+      "description": "Finish a mission that needs a gravity assist."
+    },
+    {
+      "id": "double_assist",
+      "label": "Double Assist",
+      "description": "Finish two missions that need a gravity assist."
+    },
+    {
+      "id": "thrifty",
+      "label": "Thrifty",
+      "description": "Finish 5 missions with no more fuel than the Desk's own plan."
+    },
+    {
+      "id": "frugal_fleet",
+      "label": "Frugal Fleet",
+      "description": "Finish 20 missions with no more fuel than the Desk's own plan."
+    },
+    {
+      "id": "four_giants",
+      "label": "Four Giants",
+      "description": "Reach all four big moons of Jupiter: Io, Europa, Ganymede and Callisto."
+    },
+    {
+      "id": "ringed_one",
+      "label": "The Ringed One",
+      "description": "Reach Titan, the big moon of Saturn."
+    },
+    {
+      "id": "far_shore",
+      "label": "Far Shore",
+      "description": "Reach Triton, the backwards moon of Neptune."
+    },
+    {
+      "id": "scrubber",
+      "label": "Scrubber",
+      "description": "Move the time slider 100 times."
+    }
+  ]
+}

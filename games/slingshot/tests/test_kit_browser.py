@@ -26,6 +26,11 @@ def test_the_suggestion_ladder_opens_only_on_presses_and_the_goals_and_stats_sho
         page.wait_for_function("document.querySelector('#stat-edits').innerText !== '0'")
         page.click("#fly-button")
         page.wait_for_function("document.querySelector('#stat-done').innerText === '1/36'", timeout=30000)
+        assert "Achievement unlocked: First Flight." in page.inner_text("#toast")
+        page.click("#achievements-toggle-button")
+        assert page.inner_text("#achievements-count") == "2 of 14 achievements earned."
+        assert page.locator("#achievements-list li.earned").count() == 2
+        page.keyboard.press("Escape")
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
         small = page.evaluate("Array.from(document.querySelectorAll('#game button')).filter(b => b.offsetParent && (b.getBoundingClientRect().height < 40)).map(b => b.id || b.textContent.trim()).slice(0, 5)")
         assert small == [], small

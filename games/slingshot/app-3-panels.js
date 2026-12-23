@@ -300,6 +300,39 @@
     }).catch(back);
   }
 
+  // ---- achievements (the engine decides what is earned; this lists them and says so once when one is new) ---------------
+  function renderAchievements() {
+    var list = $("achievements-list");
+    var items = A.view.achievements;
+    var sig = items.map(function (a) { return a.id + ":" + a.have; }).join(",");
+    if (list.dataset.sig !== sig) {
+      list.dataset.sig = sig;
+      list.textContent = "";
+      items.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "Earned" : a.have + " of " + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    }
+    var earnedNow = items.filter(function (a) { return a.earned; }).map(function (a) { return a.id; });
+    var count = earnedNow.length + " of " + items.length;
+    setText($("achievements-count"), count + " achievements earned.");
+    var button = $("achievements-toggle-button");
+    button.setAttribute("aria-label", "Achievements, " + count + " earned");
+    setText(button.querySelector(".btn-long"), "Achievements (" + earnedNow.length + "/" + items.length + ")");
+    setText(button.querySelector(".btn-short"), "Trophies " + earnedNow.length + "/" + items.length);
+    if (A.knownEarned !== null) {
+      var fresh = items.filter(function (a) { return a.earned && A.knownEarned.indexOf(a.id) === -1; });
+      if (fresh.length) A.achText = fresh.map(function (a) { return "Achievement unlocked: " + a.label + "."; }).join(" ");     // send() shows and announces it
+    }
+    A.knownEarned = earnedNow;
+  }
+
   // what the later parts use
   A.renderChapters = renderChapters;
   A.renderAtlas = renderAtlas;
@@ -308,6 +341,7 @@
   A.renderInfo = renderInfo;
   A.renderChangelog = renderChangelog;
   A.loadChangelog = loadChangelog;
+  A.renderAchievements = renderAchievements;
   A.renderHints = renderHints;
   A.pressHint = pressHint;
   A.sendDifficulty = sendDifficulty;

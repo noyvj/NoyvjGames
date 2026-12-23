@@ -40,7 +40,8 @@
       sendDifficulty = A.sendDifficulty,
       wireDifficulty = A.wireDifficulty,
       wireGoals = A.wireGoals,
-      loadLiveNumbers = A.loadLiveNumbers;
+      loadLiveNumbers = A.loadLiveNumbers,
+      renderAchievements = A.renderAchievements;
 
   // ---- the tutorial (shared/tutorial.js; offered from the opening screen, restartable from the toolbar) ---------------
   var TUTORIAL_STEPS = [
@@ -77,6 +78,7 @@
     renderCards();
     renderInfo();
     renderHints();
+    renderAchievements();
     if (A.goalsPanel) A.goalsPanel.refresh();
   }
 
@@ -106,6 +108,7 @@
     });
     wirePanelToggle("missions-toggle-button", "missions-panel");
     wirePanelToggle("atlas-toggle-button", "atlas-panel");
+    wirePanelToggle("achievements-toggle-button", "achievements-panel");
     wirePanelToggle("changelog-toggle-button", "changelog-panel");
     wirePanelToggle("info-page-toggle-button", "info-page-panel");
     $("info-page-toggle-button").addEventListener("click", function () { if (!$("info-page-panel").hidden) loadLiveNumbers(); });
@@ -125,7 +128,7 @@
       askThen("slingshot-reset", "Start over? Every mission will be cleared, with every plan and count.", "Clear it all", function () { A.chaptersSig = ""; A.atlasSig = ""; A.cardsSig = ""; A.scrubTime = Infinity; send({ action: "reset" }); });
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.slingshotRefresh = function () { if (A.engine) { A.missionShown = null; A.chaptersSig = ""; A.atlasSig = ""; A.cardsSig = ""; A.scrubTime = Infinity; send({ action: "open" }); } };
+    window.slingshotRefresh = function () { if (A.engine) { A.knownEarned = null; A.missionShown = null; A.chaptersSig = ""; A.atlasSig = ""; A.cardsSig = ""; A.scrubTime = Infinity; send({ action: "open" }); } };
     document.addEventListener("keydown", function (e) {
       // undo and redo work anywhere except while typing in a field (a field keeps its own undo)
       var tag = e.target && e.target.tagName;

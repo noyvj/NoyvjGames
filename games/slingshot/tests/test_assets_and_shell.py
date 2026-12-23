@@ -179,4 +179,4 @@ def test_the_claude_md_milestone_table_is_accurate_about_what_is_built():
     text = (GAME_DIR / "CLAUDE.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\| (\d|R) \|.*\| (Done|Not started) \|$", text, flags=re.M)
     status = dict(rows)
-    assert [status[k] for k in "12345"] == ["Done"] * 5 and [status[k] for k in "67R"] == ["Not started"] * 3
+    assert [status[k] for k in "123456"] == ["Done"] * 6 and [status[k] for k in "7R"] == ["Not started"] * 2
