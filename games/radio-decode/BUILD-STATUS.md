@@ -7,9 +7,10 @@ Updated after every milestone. Read `planning/radio-decode-plan.md`, `CLAUDE.md`
 - M1 Codecs and checks: ciphers.py, dial.py (static and frequencies), msgs_b1.py, messages.py, tools/brute.py + make_words.py + words.txt, tests (round trip, uniqueness, key graph, dial).
 - M2 Receiver UI: game.py (handle, save contract), bench.py, bench_view.py, render.py (scope, dial, wheel), toolkit.py, index.html, style.css, settings.js, app-1..4 + app.js, favicon, tests incl. one browser test.
 - M3 Bands 2-3: msgs_b2.py (Morse), msgs_b3.py (shift, mirror), Toolkit shelf panel, tests/test_toolkit.py.
+- M4 Bands 4-5, hints, goals: msgs_b4.py, msgs_b5.py (50 messages), hints.py, goals.py, goals strip, hint box, tally, difficulty picker. First complete game.
 
 ## Next
-- M4 Bands 4-5, hints, goals.
+- M5 Standard kit.
 
 ## Open problems / notes
 - Local Python is 3.9: no 3.10+ syntax.

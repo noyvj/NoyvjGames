@@ -18,7 +18,7 @@ Source: the Quick ideas round (A11), owner-approved: "decode binary, hex and sim
 | 1 | Codecs and checks | Encoders and decoders, noise function, band data, band 1 (10 messages) with round-trip and uniqueness tests | Done |
 | 2 | Receiver UI | Dial, scope, decoder bench, helper tools, Logbook entry, save contract. Playable slice | Done |
 | 3 | Bands 2-3 | 20 more messages, Morse, shift wheel, Atbash, Toolkit shelf | Done |
-| 4 | Bands 4-5, hints, goals | 20 more (50), rail, reverse, two-step, keyword ciphers, hint ladder, three-goals strip. First complete game | Not started |
+| 4 | Bands 4-5, hints, goals | 20 more (50), rail, reverse, two-step, keyword ciphers, hint ladder, three-goals strip. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, About with Sources, What's New, keyboard help, confirm dialogs, light theme, accessibility | Not started |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |

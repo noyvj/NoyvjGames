@@ -16,6 +16,8 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   read {i, letter, all}         write your reading of symbol i ("" rubs it out); all true fills every matching symbol
   clear                         rub out your reading of this message
   file                          check the decode and, when it matches, file it in the Logbook
+  hint                          open the next rung of this message's hint ladder (nudge, hint, answer); free, counted in the tally
+  difficulty {level}            easy | normal | hard, told to the engine by the page (a per-browser choice, never saved)
   reset                         start over (everything)
 """
 
@@ -25,6 +27,8 @@ import bench as benches
 import bench_view
 import ciphers
 import dial
+import goals
+import hints
 import messages
 import render
 import toolkit
@@ -33,6 +37,9 @@ SCHEMA = 1
 MAX_COUNT = 10 ** 9
 START_POS = 10
 TALLY_KEYS = ("turns", "attempts", "hints")
+# easy | normal | hard, told to the engine by the page and never saved. Normal is the game as designed; the level only changes the hint ladder.
+difficulty = "normal"
+DIFFICULTIES = ("easy", "normal", "hard")
 
 
 def _int(value, low=0, high=MAX_COUNT, default=None):
@@ -81,6 +88,7 @@ class Game:
         self.filed = []                  # message ids, in the order they were decoded
         self.wrong = {}                  # message id -> times File was pressed and it did not match
         self.benches = {}                # message id -> the player's decoders and reading
+        self.rungs = {}                  # message id -> hint rungs opened (1 to 3)
         self.tally = {key: 0 for key in TALLY_KEYS}
         self.verdict = None              # the last File result (not saved)
         self._drag_from = None           # where a drag of the knob started (not saved)
@@ -235,6 +243,27 @@ class Game:
         self.verdict = {"kind": "filed", "title": "Filed in the Logbook", "text": msg["plain"], "after": msg["after"]}
         return self.view("Decoded and filed: %s" % msg["plain"])
 
+    def hint(self):
+        """Open the next rung of this message's ladder. Free, never touches a record, counted once per press."""
+        msg = self.message
+        if msg is None:
+            return self.view("Tune to a station first: hints are about the message on the bench.", ok=False)
+        if msg["id"] in self.filed:
+            return self.view("This one is already in the Logbook.", ok=False)
+        rung = min(self.rungs.get(msg["id"], 0), hints.rung_cap(difficulty))
+        new = hints.next_rung(rung, difficulty)
+        if new is None:
+            if difficulty == "hard":
+                return self.view("Hard has no answer step. The Difficulty panel can switch to Normal or Easy if you want it.", ok=False)
+            return self.view("That is every hint there is for this message.", ok=False)
+        self.rungs[msg["id"]] = new
+        self.tally["hints"] += 1
+        self.benches[msg["id"]] = hints.apply_rung(msg, self.benches.get(msg["id"]) or benches.blank(msg), new)
+        words = {1: "Nudge opened.", 2: "Hint opened: the decoders are on the bench.", 3: "Answer opened: the settings are filled in and the first word is shown."}[new]
+        if new == 2 and rung == 0:
+            words = "Nudge and hint opened: the decoders are on the bench."
+        return self.view(words)
+
     # ---- save ------------------------------------------------------------------------------------------------------
     def to_dict(self):
         """Only what differs from a fresh game is written, so old and new saves stay compatible. A fresh game saves as {}."""
@@ -253,6 +282,9 @@ class Game:
                 if b != benches.blank(messages.BY_ID[mid])}
         if kept:
             data["benches"] = kept
+        rungs = {mid: n for mid, n in sorted(self.rungs.items()) if n}
+        if rungs:
+            data["rungs"] = rungs
         tally = {k: v for k, v in self.tally.items() if v}
         if tally:
             data["tally"] = tally
@@ -279,12 +311,18 @@ class Game:
         raw = data.get("benches") if isinstance(data.get("benches"), dict) else {}
         cleaned = {mid: clean_bench(messages.BY_ID[mid], b) for mid, b in raw.items() if mid in messages.BY_ID and mid not in self.filed}
         self.benches = {mid: b for mid, b in cleaned.items() if b != benches.blank(messages.BY_ID[mid])}
+        raw = data.get("rungs") if isinstance(data.get("rungs"), dict) else {}
+        self.rungs = {mid: _int(n, 1, 3) for mid, n in raw.items() if mid in messages.BY_ID and _int(n, 1, 3)}
         tally = data.get("tally") if isinstance(data.get("tally"), dict) else {}
         self.tally = {key: _int(tally.get(key), default=0) for key in TALLY_KEYS}
 
     # ---- the view --------------------------------------------------------------------------------------------------
     def decoders_used(self):
         return toolkit.decoders_used([[n for n, _s in messages.solution_steps(messages.BY_ID[mid])] for mid in self.filed])
+
+    def _facts(self):
+        """The numbers the goals are read from."""
+        return {"filed": self.filed, "decoders": len(self.decoders_used()), "sharp": sum(1 for mid in self.filed if mid not in self.wrong)}
 
     def _receiver(self):
         station, offset = self._nearest()
@@ -331,7 +369,8 @@ class Game:
         return {"ok": ok, "message": message, "receiver": self._receiver(),
                 "bench": bench_view.view(msg, self.bench_of(msg), msg["id"] in self.filed) if msg else None,
                 "verdict": self.verdict, "totals": self._totals(), "tally": dict(self.tally), "logbook": self._logbook(),
-                "toolkit": toolkit.shelf(self.decoders_used())}
+                "toolkit": toolkit.shelf(self.decoders_used()), "goals": goals.next_goals(self._facts()), "difficulty": difficulty,
+                "hint": hints.view(msg, self.filed, self.rungs.get(msg["id"], 0) if msg else 0, difficulty)}
 
 
 game = Game()
@@ -390,6 +429,15 @@ def _dispatch(g, action, request):
         return g.clear()
     if action == "file":
         return g.file()
+    if action == "hint":
+        return g.hint()
+    if action == "difficulty":
+        global difficulty
+        level = request.get("level")
+        if level not in DIFFICULTIES:
+            return g.view("That is not a difficulty.", ok=False)
+        difficulty = level
+        return g.view()
     return {"error": "unknown action " + repr(action)}
 
 
