@@ -106,6 +106,9 @@ async function main() {
   // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded below): this game's modifiers are campaign levels.
   const weeklySource = await (await fetch("../../shared/weekly.py")).text();
   pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
+  // FY-25: the site's shared run code (shared/run_code.py) carries a custom scenario to a friend.
+  const runCodeSource = await (await fetch("../../shared/run_code.py")).text();
+  pyodide.FS.writeFile("run_code.py", runCodeSource, { encoding: "utf8" });
   const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
   pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
   const [achievementsJson, changelogJson, code] = await Promise.all([

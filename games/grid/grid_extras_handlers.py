@@ -8,7 +8,7 @@ from pyodide.ffi import create_proxy
 import grid_runstate as runstate
 from grid_autopilot import AUTOPILOT_CHOICES, AUTOPILOT_RESERVES, AUTOPILOT_RUN_ROUNDS
 from grid_callouts import _confirm_dialog_ask
-from grid_custom import custom_code, parse_custom_code
+from grid_custom import custom_share_code, read_share_code
 from grid_custom_ui import SLIDER_IDS, delete_saved, draft, load_library, save_draft_as, set_draft_value
 from grid_campaign import CAMPAIGN_ORDER
 from grid_campaign_ui import share_text
@@ -173,12 +173,12 @@ def on_custom_delete(event=None):
 
 
 def on_custom_copy(event=None):
-    runstate.custom_message = "Code copied." if _copy_to_clipboard(custom_code(draft())) else "Your browser would not copy it: select the code and copy it by hand."
+    runstate.custom_message = "Code copied." if _copy_to_clipboard(custom_share_code(draft())) else "Your browser would not copy it: select the code and copy it by hand."
     render()
 
 
 def on_custom_load_code(event=None):
-    spec, reason = parse_custom_code(document.getElementById("custom-code").value)
+    spec, reason = read_share_code(document.getElementById("custom-code").value)
     if spec is None:
         runstate.custom_message = reason
     else:

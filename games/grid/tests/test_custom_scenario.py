@@ -2,6 +2,7 @@
 browser, shared as a checked code, saved with the run, and it only changes where a run begins."""
 import copy
 import json
+import sys
 from pathlib import Path
 
 from .pagefiles import page_text
@@ -135,7 +136,7 @@ def test_the_panel_works_end_to_end(game_env):
     el = game_env.elements
     m = game_env.module
     m.render()
-    assert el["custom-funds-out"].innerText == "Funds: 500" and el["custom-code"].value.startswith("GRIDSC1.500.100.10.0.")
+    assert el["custom-funds-out"].innerText == "Funds: 500" and el["custom-code"].value.startswith("RUN-GRID-")
     el["custom-funds"].value = "700"
     el["custom-funds"].dispatch("input", type("E", (), {"target": el["custom-funds"]})())
     el["custom-wind"].value = "3"
@@ -181,3 +182,43 @@ def test_markup_and_pc_config():
         assert f'id="{id_}"' in html
     config = json.loads((Path(__file__).resolve().parents[1] / "pc-config.json").read_text(encoding="utf-8"))
     assert any(c["id"] == "pc-custom-panel" and "#custom-panel" in c["members"] for c in config["composites"])
+
+
+# --- FY-25: the share code is the site's shared run code ------------------------------------------------
+
+def test_the_share_code_is_a_run_code_and_round_trips_every_setting(game_env):
+    m = game_env.module
+    code = m.custom_share_code(SPEC)
+    assert code.startswith("RUN-GRID-") and len(code) < 45
+    assert m.read_share_code(" " + code.lower()) == (SPEC, "")
+    for key in m.CUSTOM_FIELDS:
+        low, high, _step = m.CUSTOM_LIMITS[key]
+        for value in (low, high):
+            spec = {**SPEC, key: value}
+            assert m.read_share_code(m.custom_share_code(spec)) == (spec, "")
+
+
+def test_old_scenario_codes_still_load(game_env):
+    m = game_env.module
+    assert m.read_share_code(m.custom_code(SPEC)) == (SPEC, "")
+    spec, reason = m.read_share_code("")
+    assert spec is None and "Paste a scenario code" in reason
+
+
+def test_other_run_codes_and_damaged_ones_are_refused(game_env):
+    m = game_env.module
+    run_code = sys.modules["run_code"]
+    good = m.custom_share_code(SPEC)
+    for text, word in (
+        (run_code.encode({"game": "tide", "mode": "scen", "score": 1}), "for TIDE"),
+        (run_code.encode({"game": "grid", "mode": "hard", "score": 1}), "not a Grid scenario"),
+        (run_code.encode({"game": "grid", "mode": "scen"}), "not a Grid scenario"),
+        (run_code.encode({"game": "grid", "mode": "scen", "score": 10 ** 12}), "outside the allowed range"),
+        (good[:-1] + ("0" if good[-1] != "0" else "1"), "typing mistake"),
+    ):
+        spec, reason = m.read_share_code(text)
+        assert spec is None and word in reason, (text, reason)
+
+
+def test_the_page_boot_writes_the_shared_run_code_module(game_env):
+    assert 'pyodide.FS.writeFile("run_code.py"' in page_text("index.html")
