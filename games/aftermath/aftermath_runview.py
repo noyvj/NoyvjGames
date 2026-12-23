@@ -6,6 +6,7 @@ from pyodide.ffi import create_proxy
 import aftermath_runstate as runstate
 from aftermath_bonuses import format_duration, founding_silenced, run_timer_enabled
 from aftermath_boss import BOSS_NAME, boss_phase_of
+from aftermath_districts import DISTRICTS
 from aftermath_mystery import MYSTERY_NODES, mystery_event_text
 from aftermath_pastruns import expected_next_event_damage
 from aftermath_persist import VERY_BAD_RUN_SCORE, _el, _now
@@ -53,6 +54,9 @@ def event_announcement(entry):
         text = f"{BOSS_NAME}, phase {boss_phase_of(entry)} of 2. " + text
     if entry.get("omen"):  # GE-27
         text += f" {omen_text(entry['omen'])}."
+    hit = [DISTRICTS[k]["label"] for k in entry.get("hit") or [] if isinstance(k, str) and k in DISTRICTS]  # GE-8
+    if hit:
+        text += f" It hit {', '.join(hit)}."
     for node in entry.get("mystery") or []:  # GE-17
         if isinstance(node, str) and node in MYSTERY_NODES:
             text += f" {mystery_event_text(node)}."

@@ -14,7 +14,7 @@ from aftermath_variants import (
 
 TWIST_CHOICES = [(key, twist["label"]) for key, twist in TWISTS.items()] + [(SURPRISE_TWIST, "Surprise me (fixed by the run number)")]
 CURSE_IDS = {key: f"curse-{key}-toggle" for key in CURSES}
-RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle", "boss-toggle") + tuple(CURSE_IDS.values())  # the controls whose change event applies the options (game.py wires them)
+RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle", "boss-toggle", "districts-toggle") + tuple(CURSE_IDS.values())  # the controls whose change event applies the options (game.py wires them)
 INTRO = (
     "Optional ways to start a run. Pick them before your first event; a run under way keeps what it began with. "
     "Nothing here is required for anything in the game, and none of it is left to chance."
@@ -74,6 +74,8 @@ def build_run_options():
     body.appendChild(_make("p", "insight-blurb", "comparison-message"))
     _check_row(body, "boss-toggle", f"{BOSS_NAME} boss (an extra last event: a storm, then an infrastructure failure)")  # GE-4
     body.appendChild(_make("p", "boss-blurb", "comparison-message"))
+    _check_row(body, "districts-toggle", "Settlement districts (place every unit in one of nine districts; each event hits three of them)")  # GE-8
+    body.appendChild(_make("p", "districts-blurb", "comparison-message"))
     group = _make("fieldset", "curses-group", "run-option-group")
     group.appendChild(_make("legend", None, "", "Cursed seasons (optional, up to three)"))
     for key, curse in CURSES.items():
@@ -114,6 +116,7 @@ def apply_run_options(run):
     run.set_omens(_checked("omens-toggle"))  # GE-27
     run.set_insight(_checked("insight-toggle"))  # GE-28
     run.set_boss(_checked("boss-toggle"))  # GE-4
+    run.set_districts(_checked("districts-toggle"))  # GE-8: last, so the starting units a twist adds are laid out too
     run.set_curses([key for key, element_id in CURSE_IDS.items() if _checked(element_id)])  # GE-7
 
 
@@ -208,6 +211,20 @@ def render_run_options():
         if run.can_change_options() and not run.normalised:
             boss_box.checked = run.boss
         boss_box.disabled = not editable or bool(run.custom_events)
+    districts_box = _el("districts-toggle")  # GE-8
+    if districts_box is not None:
+        if run.can_change_options() and not run.normalised:
+            districts_box.checked = run.layout is not None
+        districts_box.disabled = not editable
+    districts_blurb = _el("districts-blurb")
+    if districts_blurb is not None:
+        districts_blurb.innerText = (
+            "On: your units are placed in a 3x3 grid of districts. Each event hits three named districts (shown before it comes) "
+            "and shares its damage between them; resilience in a hit district shields it twice as well as the classic 5% a unit, "
+            "and growth in a hit district pays half. The run is kept off records, ghosts and run codes."
+            if (run.layout is not None if not editable else _checked("districts-toggle")) else
+            "Off. When on, you decide WHERE each unit goes. Fixed by event type, never a roll."
+        )
     boss_blurb = _el("boss-blurb")
     if boss_blurb is not None:
         boss_blurb.innerText = boss_intro_text() if (run.boss if not editable else _checked("boss-toggle")) else (
@@ -236,7 +253,7 @@ def render_run_options():
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
+        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Settlement districts"] if run.layout is not None else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
         status.innerText = (
             "Active in this run: " + ", ".join(parts) + "." if parts else "No run options are active in this run."
         )

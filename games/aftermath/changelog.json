@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "entry": "New: settlement districts mode. Tick it in Run options and the settlement becomes a 3x3 grid (Harbor, Market, Hill, Riverside, Old Town, Farmland, Depot, Campus, Clinic). Every resilience and growth unit you buy goes into the district you have selected (click it, or move with the arrow keys), and you can place or lift units later for free. Each kind of event hits three named districts and shares its damage between them: a flood hits the Harbor, Market and Riverside, a heatwave the Market, Old Town and Farmland, and so on. The next event names its districts before you face it. Resilience in a hit district shields it twice as well as the classic 5% a unit; growth in a hit district pays half that event. Nothing is random, nothing is lost, and the classic rules are untouched. A districts run is kept off records, ghosts and run codes, like the boss run, but still earns knowledge."
+  },
+  {
     "date": "2026-12-23",
     "entry": "New: two mystery nodes at the foot of the skill tree, shown as a question mark. Each says only which skills it needs until you own them; then it reveals what it does and its exact odds, and you can buy it with knowledge. Lucky Break (needs Early Warning Systems and Community Reserves) halves the damage of one event in ten, and Windfall Harvest (needs Adaptive Growth Practices and Reinforced Infrastructure) doubles growth income on one event in ten. Which events is fixed by the run number, never a roll: the card names this run's events and the next-event line shows a banner before each one. They are extras beside the skills, not skills: your skill count, the all-skills achievement and the Second Founding are unchanged, a reset never takes one away, and run 1 and challenge runs never use them."
   },

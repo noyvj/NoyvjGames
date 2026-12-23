@@ -12,6 +12,7 @@ from aftermath_achievements import (
 from aftermath_actions import challenge_run_from_code
 from aftermath_bonuses import TIMER_MAX_SECONDS, run_timer_enabled
 from aftermath_challenges import _load_resources_log, daily_seed_of_code, ghost_run_eligible
+from aftermath_districts import clean_layout, layout_to_lists
 from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
 from aftermath_persist import _now, skill_tree_strength
@@ -87,6 +88,8 @@ def get_state():
         **({"insight": True} if runstate.run.insight else {}),
         # GE-4: the Compound Disaster boss (two more events at the end of the schedule), only when switched on.
         **({"boss": True} if runstate.run.boss else {}),
+        # GE-8: the districts mode and where every unit is placed, only when switched on.
+        **({"districts": layout_to_lists(runstate.run.layout)} if runstate.run.layout is not None else {}),
         # GE-7: the curses taken, only when there are any.
         **({"curses": list(runstate.run.curses)} if runstate.run.curses else {}),
         # GE-6 / GE-12: emergency actions spent, the one armed for the next event and the cover held for it (resources
@@ -156,6 +159,8 @@ def load_state(data):
     runstate.run.damage_taken = data["damage_taken"]
     runstate.run.event_log = copy.deepcopy(data["event_log"])
     runstate.run.resources_log = _load_resources_log(data.get("resources_log"), runstate.run.event_index)  # Z-3d: absent in older saves
+    if not runstate.run.normalised:  # GE-8: absent from older saves; a layout that does not fit the saved units is dropped
+        runstate.run.layout = clean_layout(data.get("districts"), runstate.run.resilience_capacity, runstate.run.growth_capacity)
     saved_seconds = data.get("timer_seconds")  # GE-23: absent from older saves; a bad value is ignored
     if (
         isinstance(saved_seconds, (int, float)) and not isinstance(saved_seconds, bool)

@@ -59,6 +59,7 @@ Unlike the other three (all mitigation-focused), Aftermath treats climate change
 | `aftermath_boss.py` | GE-4: the Compound Disaster boss as fixed numbers and pure helpers (`BOSS_PHASES`, `BOSS_SEVERITY_FACTOR`, the knowledge bonus, `boss_hint`); `BOSS_REUSES_EMERGENCY_ACTIONS` is the one-line Af3 switch. The rules are on `RunState` (`set_boss`, `boss_phase_at`). |
 | `aftermath_gauntlet.py` | GE-11: the challenge gauntlets (events, fixed severities, par) and `best_line()`, the exact search that proves each par. `GAUNTLET_TREE_OFF` is the one-line Af4 switch. |
 | `aftermath_mystery.py` | GE-17: the two mystery nodes (Lucky Break, Windfall Harvest) as a table and pure helpers: odds hash, reveal state. An overlay: they are NOT in `SKILLS`. |
+| `aftermath_districts.py` | GE-8: settlement districts as tables and pure helpers (the nine districts, which three each event hits, the shield per unit, layout save/clean). |
 | `aftermath_persist.py` | localStorage helpers and save health, loaders/savers for every saved record (legacy, societal memory, curriculum, run history, `meta` and its sanitizers, Second Founding data), `skill_tree_strength`. |
 | `aftermath_skilltree.py` | `SkillTreeState` (unlock, reset, move, pins) and the first load of the saved records into the live game. |
 | `aftermath_bonuses.py` | What skills and the Second Founding add to a run, societal memory, mutual aid from neighbouring towns (R-31), settlement looks and the run-timer helpers. |
@@ -77,6 +78,7 @@ Unlike the other three (all mitigation-focused), Aftermath treats climate change
 | `aftermath_model_run.py` | `RunState` (one run: resources, events, damage, payout, score) and the creation of the first live `run`. |
 | `aftermath_gauntletui.py` | GE-11: builds the gauntlet list (rows, Start buttons, ticks) into the Run options body and redraws it. |
 | `aftermath_mysteryui.py` | GE-17: builds the mystery panel at the foot of `#skill-tree`, buying (`buy_mystery`) and its redraw. |
+| `aftermath_districtsui.py` | GE-8: builds the 3x3 districts grid into `#status` (roving tab stop, arrow keys, place/lift buttons) and redraws it. |
 | `aftermath_runoptions.py` | The Run options panel: builds its controls in Python into the empty `#run-options-body` (so `index.html` stays under its cap), reads them into a new run (`apply_run_options`) and keeps them in step with the live run. A new option: control in `build_run_options`, id in `RUN_OPTION_IDS`, read in `apply_run_options`. |
 | `aftermath_eventactions.py` | The 'before the next event' panel (`#event-actions`): emergency actions (GE-6) and insurance / a bet (GE-12), buttons built once, redrawn each render. The rules are on `RunState` (`arm_emergency`, `set_cover`, `_settle_cover_and_emergency`). |
 | `aftermath_renderer.py` | `render()`: redraws the whole page, calling every panel's render function. |

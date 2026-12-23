@@ -16,6 +16,9 @@ from aftermath_bonuses import (
 )
 from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
 from aftermath_chronicle import _chronicle_payout_notes
+from aftermath_districts import (
+    DEFAULT_DISTRICT, DISTRICT_HITS, DISTRICT_MITIGATION_PER_UNIT, DISTRICT_ORDER, auto_layout, income_units, placed, resilience_part,
+)
 from aftermath_gauntlet import GAUNTLETS, GAUNTLET_TREE_OFF, clean_gauntlet_key
 from aftermath_mystery import MYSTERY_NODES, mystery_hit, mystery_node_active
 from aftermath_monuments import earn_monument
@@ -127,6 +130,16 @@ class RunState:
         self.insight = False
         # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
         self.boss = False
+        # GE-8: the opt-in districts mode. `layout` is None in a classic run; in districts mode it is
+        # {"res": {district: units}, "grow": {district: units}} and the placed units are all there is (saved only when on).
+        self.layout = None
+        self.district_cursor = DEFAULT_DISTRICT  # where bought units go; a view choice, never saved
+        self._alloc_districts = []  # the district each undoable purchase went to
+
+    @property
+    def off_records(self):
+        """A boss run (GE-4) or a districts run (GE-8) plays by different numbers, so it is kept off records, ghosts and codes."""
+        return bool(self.boss or self.layout is not None)
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
@@ -144,7 +157,48 @@ class RunState:
         self.growth_capacity += new.get("growth", 0) - old.get("growth", 0)
         self.starting_resources = self.resources
         self.twist = key
+        if self.layout is not None:  # GE-8: the starting units follow the twist
+            self.layout = auto_layout(self.resilience_capacity, self.growth_capacity)
         return True
+
+    # ---- GE-8: settlement districts -------------------------------------------------------------
+    def set_districts(self, flag):
+        """Switches the districts mode on (laying the starting units out in a fixed order) or off. Same rules as set_omens."""
+        if self.normalised or self.gauntlet or not self.can_change_options():
+            return False
+        self.layout = auto_layout(self.resilience_capacity, self.growth_capacity) if flag else None
+        self.district_cursor = DEFAULT_DISTRICT
+        return True
+
+    def district_pool(self, kind):
+        """Units of a kind ('res' or 'grow') owned but not placed (they do nothing until placed)."""
+        capacity = self.resilience_capacity if kind == "res" else self.growth_capacity
+        return capacity - placed(self.layout, kind)
+
+    def place_unit(self, kind, key):
+        """Moves one unplaced unit into a district. Free, and Lift undoes it."""
+        if self.layout is None or key not in DISTRICT_ORDER or kind not in ("res", "grow") or self.is_complete():
+            return False
+        if self.district_pool(kind) < 1:
+            return False
+        self.layout[kind][key] += 1
+        return True
+
+    def lift_unit(self, kind, key):
+        """Takes one unit out of a district into the unplaced pool. Free: nothing is lost, it can be placed again."""
+        if self.layout is None or key not in DISTRICT_ORDER or kind not in ("res", "grow") or self.is_complete():
+            return False
+        if self.layout[kind][key] < 1:
+            return False
+        self.layout[kind][key] -= 1
+        return True
+
+    def _trim_layout(self, prefer):
+        """After capacity shrank (an undo): drop placed units that no longer exist, from `prefer` first, then the fullest."""
+        for kind, capacity in (("res", self.resilience_capacity), ("grow", self.growth_capacity)):
+            while placed(self.layout, kind) > capacity:
+                key = prefer if self.layout[kind].get(prefer, 0) > 0 else max(DISTRICT_ORDER, key=lambda k: self.layout[kind][k])
+                self.layout[kind][key] -= 1
 
     # ---- GE-6: emergency actions ----------------------------------------------------------------
     def emergency_bonus(self):
@@ -318,9 +372,11 @@ class RunState:
     def growth_lost(self):
         return TWISTS[self.twist]["growth_lost"]
 
-    def growth_income(self):
-        """The resources growth pays at each event (GE-24: some twists make the first units pay nothing)."""
-        return int(max(0, self.growth_capacity - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
+    def growth_income(self, event_type=None):
+        """The resources growth pays at each event (GE-24: some twists make the first units pay nothing). GE-8: in districts
+        mode only placed units pay, and those in a district `event_type` hits pay half."""
+        units = self.growth_capacity if self.layout is None else income_units(self.layout, event_type)
+        return int(max(0, units - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
 
     def growth_scale(self):
         """GE-7: 0.5 under the Famine curse, else 1."""
@@ -367,6 +423,8 @@ class RunState:
             return False
         self.resources -= RESILIENCE_COST
         self.resilience_capacity += 1
+        if self.layout is not None:
+            self.layout["res"][self.district_cursor] += 1  # GE-8: new units go to the selected district
         if record:
             self._record_allocation("resilience", 1)
         _note_achievement_progress(ever_invested_resilience=True)
@@ -379,6 +437,8 @@ class RunState:
             return False
         self.resources -= GROWTH_COST
         self.growth_capacity += 1
+        if self.layout is not None:
+            self.layout["grow"][self.district_cursor] += 1
         if record:
             self._record_allocation("growth", 1)
         _note_achievement_progress(ever_invested_growth=True)
@@ -388,6 +448,7 @@ class RunState:
     def _record_allocation(self, kind, units):
         self._timer_touch()  # GE-23
         self.allocation_history.append((kind, units))
+        self._alloc_districts.append(self.district_cursor)  # GE-8
 
     def _timer_touch(self):
         """GE-23: called at every action. Starts the timer at the run's first action (when the switch is on),
@@ -421,6 +482,7 @@ class RunState:
         if not self.allocation_history or self.is_complete():
             return False
         kind, units = self.allocation_history.pop()
+        district = self._alloc_districts.pop() if self._alloc_districts else self.district_cursor  # GE-8
         if kind == "resilience":
             self.resilience_capacity -= units
             self.resources += RESILIENCE_COST * units
@@ -432,6 +494,8 @@ class RunState:
         else:
             self.growth_capacity -= units
             self.resources += GROWTH_COST * units
+        if self.layout is not None:
+            self._trim_layout(district)  # GE-8
         return True
 
     # E-15: x1 / x5 / Max steps.
@@ -445,6 +509,8 @@ class RunState:
     def resilience_units_to_cap(self):
         """How many more resilience units fit before general mitigation
         reaches MAX_MITIGATION (more would be wasted)."""
+        if self.layout is not None:  # GE-8: the cap is per district, so it is the selected district's room to its own cap
+            return max(0, int(math.ceil(MAX_MITIGATION / DISTRICT_MITIGATION_PER_UNIT - 1e-9)) - self.layout["res"][self.district_cursor])
         gap = MAX_MITIGATION - self._raw_mitigation()
         if gap <= 1e-9:
             return 0
@@ -501,8 +567,15 @@ class RunState:
             self._record_allocation("preset", (bought_r, bought_g))
         return bought_r, bought_g
 
-    def mitigation_fraction(self):
-        from_resilience = self.resilience_capacity * RESILIENCE_MITIGATION_PER_UNIT
+    def _resilience_part(self, event_type=None):
+        """What the resilience owned gives: 5% a unit in a classic run; in districts mode the average over the districts the
+        event hits (all nine when no event is named)."""
+        if self.layout is not None:
+            return resilience_part(self.layout, event_type)
+        return self.resilience_capacity * RESILIENCE_MITIGATION_PER_UNIT
+
+    def mitigation_fraction(self, event_type=None):
+        from_resilience = self._resilience_part(event_type)
         return min(
             MAX_MITIGATION,
             from_resilience + early_warning_mitigation_bonus(self._unlocked()) + mutual_aid_mitigation_bonus(self._unlocked()),
@@ -512,7 +585,7 @@ class RunState:
         """Total damage reduction for one event: the general mitigation
         plus any category-specific specialization bonus, still capped at
         MAX_MITIGATION so nothing ever reaches full immunity."""
-        return min(MAX_MITIGATION, self.mitigation_fraction() + self.category_bonus(event_type) + self.emergency_bonus())
+        return min(MAX_MITIGATION, self.mitigation_fraction(event_type) + self.category_bonus(event_type) + self.emergency_bonus())
 
     def damage_breakdown(self, event_type, severity):
         """E-18: base damage, the severity change, each mitigation source (in
@@ -523,7 +596,7 @@ class RunState:
         base = EVENT_BASE_DAMAGE[event_type]
         unmitigated = base * severity
         sources = [
-            ("Resilience investment", self.resilience_capacity * RESILIENCE_MITIGATION_PER_UNIT),
+            ("Resilience investment", self._resilience_part(event_type)),
             ("Early Warning Systems", early_warning_mitigation_bonus(self._unlocked())),
             ("Mutual Aid Network", mutual_aid_mitigation_bonus(self._unlocked())),
             ("Category skill", category_skill_bonus(event_type, self._unlocked())),
@@ -558,12 +631,12 @@ class RunState:
 
         self._timer_touch()  # GE-23
         hits = self.mystery_hits(self.event_index)  # GE-17
-        income = self.growth_income()  # GE-24: a twist can make the first units pay nothing
+        event_type = self.schedule[self.event_index]
+        income = self.growth_income(event_type)  # GE-24: a twist can make the first units pay nothing; GE-8: hit districts pay half
         self.resources += income * 2 if "windfall" in hits else income
         aid = neighbour_aid_due(self)  # R-31: planned, shown beforehand, a fixed function of the run number
         self.resources += aid
 
-        event_type = self.schedule[self.event_index]
         severity = self.severity_at(self.event_index)
         damage = EVENT_BASE_DAMAGE[event_type] * severity * (1 - self.mitigation_for(event_type))
         self.last_breakdown = self.damage_breakdown(event_type, severity)  # E-18
@@ -577,13 +650,15 @@ class RunState:
         insight = self.insight_at(self.event_index)  # GE-28
         self.event_log.append({
             "type": event_type, "damage": damage, "severity": severity,
-            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}), **extras,
+            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}),
+            **({"hit": list(DISTRICT_HITS[event_type])} if self.layout is not None else {}), **extras,
         })
         if insight and entry_is_flawless(self.event_log[-1]):
             self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double
         self.event_index += 1
         self.resources_log.append(self.resources)  # Z-3d
         self.allocation_history = []  # GE-18: nothing to undo after Resolve
+        self._alloc_districts = []
         if entry_is_flawless(self.event_log[-1]):
             _note_achievement_progress(ever_flawless_defense=True)  # GE-15
 
@@ -642,6 +717,7 @@ class RunState:
                         **({"insight": True} if self.insight else {}),
                         **({"curses": list(self.curses)} if self.curses else {}),
                         **({"boss": True} if self.boss else {}),
+                        **({"districts": True} if self.layout is not None else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -654,7 +730,7 @@ class RunState:
                 earn_monument(self)  # GE-30: a top-three score leaves a monument
                 record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
                 _season_run_finished(self.resources)
-                if not self.custom_events and not self.boss:  # E-13 / GE-4: a hand-built or boss schedule never competes on the board
+                if not self.custom_events and not self.off_records:  # E-13 / GE-4 / GE-8: a hand-built or boss schedule never competes on the board
                     _report_hardest_schedule(self)  # E23
 
                 # Playstyle achievements -- only recorded the first time a
