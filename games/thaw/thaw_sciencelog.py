@@ -64,7 +64,7 @@ LOG_FILTER_LABEL = {
     "all": "All", "tipping": "Tipping", "milestone": "Milestones", "invest": "Invest", "pinned": "Pinned",
 }
 _LOG_KIND_WORDS = (
-    ("tipping", ("began melting", "went critical", "cascade")),
+    ("tipping", ("began melting", "went critical", "cascade", "crisis")),
     ("invest", ("pre-emptive", "rescue", "grant", "convoy", "supply crate")),
     ("milestone", ("delayed reaching", "restoration", "perfect-balance", "escalation", "the run is over")),
 )

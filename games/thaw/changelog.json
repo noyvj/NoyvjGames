@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: optional crisis events (Run setup > Crisis events, off by default, chosen before round 1): a wildfire, sinkhole road, heatwave or funding slump can put a warning on one region with a 2-3 round countdown, shown at the station desk and announced to screen readers. Add a Preservation or Monitoring unit to that region in time and it is defused; if not, a small setback lands (a little extra warming, or a 20-fund repair bill, never below zero). Warnings come on a fixed schedule from the round number, so nothing is luck. A run with crises on is marked unranked."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: optional research-grant notes (Run setup > Research grants, off by default, chosen before round 1). Now and then a note arrives at the station desk on a fixed schedule: take 30 funds now, or gamble for 60 funds that pay only if no region is critical after the next round. The odds are shown with every note (from each region's own projection), the safe pick is always there and you can pass for nothing. A run with grants on is marked unranked."
   },
   {

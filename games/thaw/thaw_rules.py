@@ -198,6 +198,22 @@ PLANNER_H = 110
 PLAN_ORDER = ("preserve", "monitor", "output")  # what gets bought first when funds run short
 
 
+# GG-4: crisis events. From CRISIS_FIRST_ROUND a round whose fixed roll falls under CRISIS_CHANCE puts a warning on one
+# managed region (never two on one region, at most CRISIS_MAX_ACTIVE at once) with a 2-3 round countdown. CRISIS_NEED more
+# Preservation or Monitoring units in that region defuse it. (key, label, effect, amount, blurb): a "bump" adds that many
+# degrees (also to the no-action line, like a cascade), "funds" is a repair bill of that many funds, never below zero.
+CRISIS_FIRST_ROUND = 3
+CRISIS_CHANCE = 0.3
+CRISIS_MAX_ACTIVE = 2
+CRISIS_NEED = 1
+CRISIS_KINDS = (
+    ("wildfire", "Wildfire", "bump", 0.5, "A boreal wildfire is heading for the region."),
+    ("sinkhole", "Sinkhole road", "funds", 20.0, "Thawing ground is about to swallow a supply road."),
+    ("heatwave", "Heatwave", "bump", 0.4, "A heatwave is building over the region."),
+    ("slump", "Funding slump", "funds", 20.0, "A funder is about to pause its payments."),
+)
+
+
 # GG-16: research-grant notes. A note arrives when the round's fixed roll falls under GRANT_CHANCE.
 GRANT_SAFE = 30.0
 GRANT_GAMBLE = 60.0

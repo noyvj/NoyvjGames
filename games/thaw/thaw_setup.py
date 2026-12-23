@@ -14,7 +14,8 @@ from thaw_rules import (
     LOADOUT_UNLOCKS_KEY, LOADOUTS,
 )
 from thaw_events import (
-    can_toggle_grants, grants_desk_html, grants_setup_text, set_grants, take_grant,
+    can_toggle_crises, can_toggle_grants, crises_desk_html, crises_setup_text, grants_desk_html, grants_setup_text,
+    set_crises, set_grants, take_grant,
 )
 from thaw_sciencelog import _log_action
 
@@ -299,9 +300,12 @@ def _toggle_html(block_id, action, label, on, text, locked):
 
 
 def _events_html():
-    grants = runstate.grants["on"]
+    grants, crises = runstate.grants["on"], runstate.crises["on"]
     return (
-        '<p class="meter-label">Research grants (optional)</p>'
+        '<p class="meter-label">Crisis events (optional)</p>'
+        + _toggle_html("setup-crises-toggle", "crises-toggle", "Crisis events", crises, crises_setup_text(),
+                       not can_toggle_crises())
+        + '<p class="meter-label">Research grants (optional)</p>'
         + _toggle_html("setup-grants-toggle", "grants-toggle", "Research grants", grants, grants_setup_text(),
                        not can_toggle_grants())
     )
@@ -323,7 +327,7 @@ def run_setup_html():
 
 def desk_html():
     """Everything waiting at the station desk (later sections add their cards here)."""
-    return "".join((_boon_desk_html(), grants_desk_html()))
+    return "".join((crises_desk_html(), grants_desk_html(), _boon_desk_html()))
 
 
 def render_run_setup():
@@ -341,6 +345,8 @@ def handle_setup_action(action):
     kind, _, value = str(action).partition(":")
     if kind == "difficulty":
         return set_difficulty(value)
+    if kind == "crises-toggle":
+        return set_crises(not runstate.crises["on"])
     if kind == "grants-toggle":
         return set_grants(not runstate.grants["on"])
     if kind == "grant":

@@ -9,7 +9,7 @@ import thaw_runstate as runstate
 from thaw_achievements import (
     _check_new_achievements_for_toast, render_skins, set_skin, update_achievements_display,
 )
-from thaw_events import resolve_grants, take_announcements
+from thaw_events import resolve_crises, resolve_grants, take_announcements
 from thaw_flavour import start_temperature_roll
 from thaw_loading import load_state
 from thaw_mechanics import (
@@ -464,7 +464,8 @@ def on_advance_round(event=None):
     apply_balance_bonus()
     deliver_crate_if_due()  # GG-22
     _auto_play_worst_case_region()
-    resolve_grants()  # GG-16 (crisis events join this step in GG-4)
+    resolve_crises()  # GG-4: before the grants, so a gamble sees the round's real result
+    resolve_grants()  # GG-16
     _record_round_events()
     if escalation_level(region.round_number) > level_before:
         _announce_escalation(escalation_level(region.round_number))
