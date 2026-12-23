@@ -6,7 +6,7 @@
   // The core engine, fetched at boot. The charts of chapters 2 to 7, the practice generator and the two-ship option are NOT here: they are
   // lazy packs (modules.json, shared/lazy-packs.js), fetched the first time they are needed. "../../shared/lazy_packs.py" is the loader's
   // few lines of Python (written to the file system under its own name).
-  var ENGINE_MODULES = ["geom.py", "sim.py", "chartkit.py", "charts_open.py", "charts_index.py", "gen.py", "fleet.py", "info.py", "pars.py", "charts.py", "render.py", "solver.py", "state.py", "progress.py", "achievements.py", "fixes.py", "daily.py", "../../shared/lazy_packs.py"];
+  var ENGINE_MODULES = ["geom.py", "sim.py", "chartkit.py", "charts_open.py", "charts_index.py", "gen.py", "fleet.py", "info.py", "pars.py", "charts.py", "render.py", "solver.py", "state.py", "progress.py", "achievements.py", "fixes.py", "daily.py", "dr_replay.py", "../../shared/replay.py", "../../shared/lazy_packs.py"];
   var STORE_KEY = "dead-reckoning:state";
 
   var $ = function (id) { return document.getElementById(id); };
@@ -782,6 +782,7 @@
     var result = JSON.parse(engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     $("engine-status").textContent = "";
+    if (window.DeadReckoningReplay) window.DeadReckoningReplay.note(request, view, result);   // the run recorder (replay-panel.js)
     view = result;
     render();
     persist();
@@ -973,6 +974,7 @@
     window.pyodide = pyodide;   // the shared save widget looks for it
     engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state"),
       needs: pyodide.globals.get("needs"), settled: pyodide.globals.get("load_settled") };
+    if (window.DeadReckoningReplay) window.DeadReckoningReplay.attach(pyodide, withPacks);   // FY-D4: the Replay panel's engine and pack loader
     var saved = lsGet(STORE_KEY);
     if (saved) {
       try { engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }

@@ -715,3 +715,10 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: yes.
 - **Lo4** Loop: the paper page style (H-6) is called "Paper craft". Is that the right name?
   Decision: yes.
+
+## Z-3d1 (2026-12-24): Loop on the shared ghost
+- `loop_best_ghost.py` (after `loop_bridge`, before `loop_ledger`, which draws it; boot.js also writes `shared/ghost.py` into Pyodide before `game.py` runs). `maybe_update_best_ghost()` runs every `render()`: with at least 4 cycles logged and `chain.score()` above the stored result it keeps `circular_fraction_log` as percent (the shared recorder, so at most 120 numbers) in `loop-best-ghost-v1` as `{"result", "trace"}`. The session races the record read at page load (`runstate.best_ghost_baseline`), never its own line. Per device, never in a save (`get_state()` is unchanged, so old saves load unchanged).
+- Drawn as the first series of `past_chains_svg()` (behind the numbered past chains and "now"): a `<g data-testid="ghost-line">` with the sentence as its `<title>`, a faint grey dashed line (`.past-line--best`, dark-grey in the light theme) and the label "Ghost: best chain" inside the plot. The sentence is the shared one ("Ghost: you are 4 points ahead of your best chain at cycle 7.").
+- The sentence and the "Show the ghost of my best chain" checkbox are built from Python (`build_best_ghost_controls`, inserted with `Element.after` below the chart) because `index.html` is near its cap; `tests/fakes.py` `FakeElement.after` records the nodes. The switch is a real checkbox in a 44px label; the pref is `loop-best-ghost-on` ("0" = off); with no ghost it is hidden.
+- Assisted (`assist_used`) and custom-rules (`tuning`) chains neither record nor race (the sentence slot says so). The GH-28 friend ghost (pasted run codes) is a separate feature and unchanged.
+- Tests: `tests/test_shared_ghost.py` (13).

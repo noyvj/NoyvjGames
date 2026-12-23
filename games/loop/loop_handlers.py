@@ -10,6 +10,7 @@ from loop_effects import (
     LOOP_CLOSED_BANNER_DURATION_MS, _invest_juice, _milestone_step, _show_loop_closed_banner,
     _trigger_circular_burst, _trigger_funds_burst, _trigger_trade_network_pulse,
 )
+from loop_best_ghost import on_toggle_best_ghost_pref
 from loop_ghost_codes import build_run_code, clear_ghost, ghost_message, load_ghost
 from loop_ledger import LEDGER_SORTS, archive_chain
 from loop_planner import (
@@ -471,6 +472,13 @@ def on_ghost_load(event=None):
 
 def on_ghost_clear(event=None):
     clear_ghost()
+    render()
+
+
+def on_toggle_best_ghost(event=None):
+    """Z-3d1: the 'Show the ghost of my best chain' checkbox: remembered on this device, never in a save."""
+    box = document.getElementById("best-ghost-toggle")
+    on_toggle_best_ghost_pref(True if box is None else bool(box.checked))
     render()
 
 

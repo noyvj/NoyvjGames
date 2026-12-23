@@ -135,6 +135,22 @@ def set_assist_mode(mode):
     return True
 
 
+def tag_opt_in_run():
+    """FY-D3: switching on an optional system (Seasons, Council votes, Emergency Response, Grant Applications) or hiring an
+    advisor tags the run like a Planner-assist run, for good, so personal bests and tier bests stay clean. Achievements
+    still count. Turning the system off again does not remove the tag."""
+    runstate.opt_in_run = True
+    runstate.assisted_run = True
+
+
+def tag_loaded_systems():
+    """A loaded save that has an optional system on or an advisor hired is tagged too (the tag is saved, but a save made
+    before FY-D3 has no tag to read)."""
+    if (region.seasons_enabled or region.votes_enabled or region.emergency_enabled or region.grants_enabled
+            or region.advisors):
+        tag_opt_in_run()
+
+
 def render_assist():
     for mode in ASSIST_MODES:
         button = document.getElementById(f"assist-{mode}-button")
@@ -146,7 +162,7 @@ def render_assist():
     note = document.getElementById("assist-note")
     if runstate.assisted_run:
         note.innerText = (
-            "This run is tagged assisted: personal bests and tier bests will not update for it, "
+            "This run is tagged assisted" + (" (it also uses an optional system)" if runstate.opt_in_run else "") + ": personal bests and tier bests will not update for it, "
             "and the tag stays even if you switch assist off. Achievements still count."
         )
     else:
@@ -174,15 +190,22 @@ def render_assist():
 
 
 def _assist_state_fields():
-    return {"assist": {"mode": runstate.assist_mode, "assisted": True}} if runstate.assisted_run else {}
+    if not runstate.assisted_run:
+        return {}
+    saved = {"mode": runstate.assist_mode, "assisted": True}
+    if runstate.opt_in_run:
+        saved["systems"] = True
+    return {"assist": saved}
 
 
 def _load_assist_state(data):
     """Saved only once a run was assisted; anything unreadable loads as a plain unassisted run."""
     runstate.assist_mode = "off"
     runstate.assisted_run = False
+    runstate.opt_in_run = False
     saved = data.get("assist")
     if isinstance(saved, dict) and saved.get("assisted") is True:
         runstate.assisted_run = True
+        runstate.opt_in_run = saved.get("systems") is True
         if saved.get("mode") in ASSIST_MODES:
             runstate.assist_mode = saved["mode"]

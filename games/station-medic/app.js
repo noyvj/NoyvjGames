@@ -829,6 +829,8 @@
     $("hint-button").addEventListener("click", function () { send({ action: "hint" }); });
     $("hint-do-button").addEventListener("click", function () { act({ action: "hint_do" }); });
     $("next-button").addEventListener("click", function () { sel = 0; send({ action: "next" }); });
+    // FY-D2: the same free single-step undo as the Z key, as a real button (the engine refuses it, with a sentence, when there is nothing to take back)
+    $("undo-button").addEventListener("click", function () { send({ action: "undo" }); });
     $("restore-button").addEventListener("click", function () {
       var started = view && (view.log.length > 1 || view.shift.cost > 0 || view.result);
       if (!started) { send({ action: "restore" }); return; }

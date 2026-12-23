@@ -1319,3 +1319,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: yes. Say yes and the local AI can build it as a four-step chain.
 - **La18** Drift: a building search (R4-DRPC-5) as Ctrl+F would replace the browser's own find, and buildings have no names. May it be a small Find box, opened with the / key, that highlights buildings by kind (housing, services, infrastructure) instead?
   Decision: yes, and leave Ctrl+F alone. Say yes and the local AI can build it.
+
+## FY-D3 (2026-12-24): opt-in systems tag the run (owner answer Dr2, yes)
+- `runstate.opt_in_run` (in `LIVE_NAMES`) is set by `drift_assist.tag_opt_in_run()`, which also sets `assisted_run`, so every existing assisted-run rule applies unchanged (no personal best, no tier best, no ghost, "(assisted run)" labels). Called when Seasons, Council votes, Emergency Response or Grant Applications is switched ON (`drift_extras._toggle_*`) and on a successful advisor hire (`drift_advisors.advisor_action`). Switching off, firing an advisor or a Rewind does not remove it. Achievements still count.
+- Save: the existing `assist` object gains `"systems": true` only when the run is tagged for this reason (`{"mode", "assisted": true, "systems": true}`); a non-boolean value loads as untagged-for-this-reason. `drift_extras.load_systems` ends with `tag_loaded_systems()`, so an older save that has any of those systems on (or an advisor hired) is tagged when loaded; nothing else about old saves changes.
+- Wording: `drift_tiers.tier_best_note()` and the assist note say "optional system" when that is the reason; the Optional systems panel ends with a sentence telling the player before they switch one on. Drift's passive comparison region is untouched (Dr3).
+- Tests: `tests/test_opt_in_run_tag.py` (7).

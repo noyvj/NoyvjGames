@@ -29,6 +29,10 @@ regional_hint_seen = False
 # starts on. 0 (deterministic) outside a real browser -- setup() sets it.
 vignette_session_offset = 0
 
+# Z-3d1: the ghost of your best chain (loop_best_ghost.py): the record kept on this device, and the one raced this session.
+best_ghost = None
+best_ghost_baseline = None
+
 ghost = None  # GH-28 / H-7: a loaded friend's run (see load_ghost), session and browser only, never in a save
 
 ledger_sort = "newest"
@@ -64,6 +68,8 @@ LIVE_NAMES = (
     "regional_hint_seen",
     "vignette_session_offset",
     "ghost",
+    "best_ghost",
+    "best_ghost_baseline",
     "ledger_sort",
     "info_page_open",
     "achievements_open",

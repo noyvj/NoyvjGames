@@ -6,6 +6,7 @@ import math
 from js import document
 
 import loop_runstate as runstate
+from loop_best_ghost import best_ghost_curve, best_ghost_note_text
 from loop_bridge import _copy_to_clipboard
 from loop_career import career_counts
 from loop_rules import ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LEDGER_COLUMNS, LEDGER_MAX, PAST_CHAINS_MAX, PAST_CURVE_POINTS, clean_note
@@ -255,6 +256,9 @@ def past_chains_svg():
         series.append(("now", [round(f, 2) for f in runstate.chain.circular_fraction_log], "", True))
     if runstate.ghost is not None:  # GH-28: a loaded friend's run, drawn dotted and labelled "ghost"
         series.append(("ghost", list(runstate.ghost["fractions"]), "1 3", "ghost"))
+    ghost_curve = best_ghost_curve()  # Z-3d1: your best earlier chain, faint and dashed, behind the other lines
+    if ghost_curve and len(ghost_curve) >= 2:
+        series.insert(0, ("Ghost: best chain", ghost_curve, "7 4", "best"))
     if not series:
         return ""
     width, height, left, bottom, top, right = 320.0, 150.0, 30.0, 18.0, 8.0, 34.0
@@ -278,9 +282,18 @@ def past_chains_svg():
         stroke_w = 3 if current is True else (2.4 if is_ghost else 1.6)
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
         extra_class = " past-line--now" if current is True else (" past-line--ghost" if is_ghost else "")
+        end_x, end_y = points[-1].split(",")
+        if current == "best":  # Z-3d1: a labelled group, the sentence as its title, the label inside the plot
+            note = html.escape(best_ghost_note_text())
+            parts.append(
+                f'<g class="best-ghost-line" data-testid="ghost-line"><title>{note}</title>'
+                f'<polyline points="{" ".join(points)}" fill="none" class="past-line past-line--best" stroke-width="1.6"{dash_attr}/>'
+                f'<text x="{float(end_x) - 2:.1f}" y="{max(8.0, float(end_y) - 4):.1f}" text-anchor="end" '
+                f'class="past-label past-label--best">{html.escape(label)}</text></g>'
+            )
+            continue
         parts.append(f'<polyline points="{" ".join(points)}" fill="none" class="past-line{extra_class}" '
                      f'stroke-width="{stroke_w}"{dash_attr}/>')
-        end_x, end_y = points[-1].split(",")
         parts.append(f'<text x="{float(end_x) + 3:.1f}" y="{float(end_y) + 3:.1f}" class="past-label">{html.escape(label)}</text>')
     parts.append(f'<text x="{left}" y="{height - 4}" class="past-axis">cycle 1</text>')
     parts.append(f'<text x="{width - right}" y="{height - 4}" text-anchor="end" class="past-axis">cycle {longest}</text>')

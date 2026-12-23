@@ -57,3 +57,5 @@ You are a ship's navigator with only speed, heading and time. Plot a course acro
 - **Do not**: invent a view key or an action (copy from above); show or store the true position before the reveal; look up an id in JS that `index.html` or a JS builder does not create; use a clock or `random` in the engine (`today` comes in the request; `Math.random` only picks a new practice seed); encode anything by colour alone.
 
 The long history, per-chapter build notes and audit logs (working conventions, chart authoring, Watch-by-watch, fog and tides, practice generator, standard kit, achievements, Daily Chart, Two ships, Desktop boot, lazy content packs, deferred work) are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
+
+- **FY-D4 Replay.** `dr_replay.py` (engine, schema, sandboxed `replay_run`) + `replay-panel.js` (recorder and read-only panel) adopt the shared replay format (`shared/replay.py`/`.js`). Details in NOTES.md.

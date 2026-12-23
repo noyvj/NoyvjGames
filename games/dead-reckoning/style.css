@@ -296,3 +296,15 @@ html[data-effects="off"] *, html[data-effects="off"] *::before, html[data-effect
 .daily-grid { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.4rem; max-width: 28rem; }
 .daily-cell { width: 0.8rem; height: 0.8rem; border: 1px solid currentColor; border-radius: 2px; opacity: 0.45; font-size: 0.6rem; line-height: 0.8rem; text-align: center; overflow: hidden; }
 .daily-cell.done { opacity: 1; background: var(--text, currentColor); color: var(--bg, #fff); font-weight: 700; }
+
+/* FY-D4: the Replay panel (replay-panel.js) */
+.replay-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
+.replay-row button, .replay-row input[type="text"] { min-height: 44px; }
+.replay-row input[type="text"] { flex: 1 1 14rem; min-width: 0; padding: 0 0.6rem; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.replay-speeds { display: inline-flex; gap: 0.3rem; }
+.replay-speeds button[aria-pressed="true"] { outline: 2px solid var(--focus); }
+.replay-stage { margin-top: 0.6rem; }
+.replay-chart svg { width: 100%; height: auto; max-width: 36rem; }
+.replay-plan { margin: 0.4rem 0; padding-left: 1.3rem; font-size: 0.9rem; }
+.replay-reveal { font-weight: 600; }
+#replay-scrub { width: 100%; min-height: 44px; }

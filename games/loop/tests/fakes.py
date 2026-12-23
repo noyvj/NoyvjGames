@@ -77,6 +77,10 @@ class FakeElement:
     def setAttribute(self, name, value):
         self.attributes[name] = value
 
+    def after(self, *nodes):
+        """Element.after(): the nodes are added after this one (kept in `after_nodes`; the fake has no tree)."""
+        self.after_nodes = getattr(self, "after_nodes", []) + list(nodes)
+
     def addEventListener(self, event_name, handler):
         self._listeners.setdefault(event_name, []).append(handler)
 

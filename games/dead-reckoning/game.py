@@ -38,6 +38,7 @@ import re
 import achievements
 import charts
 import daily
+import dr_replay
 import fixes
 import fleet
 import gen
@@ -736,6 +737,18 @@ def needs(request_json):
         nxt = charts.next_chart_id(run["chart_id"]) if run is not None else None
         out = charts.packs_for(nxt) if nxt else []
     return json.dumps(out)
+
+
+def replay_needs(text):
+    """Which lazy packs a replay record's chart needs (JSON list), so the page can load them first. Changes nothing."""
+    return dr_replay.needs(text)
+
+
+def replay_run(text, viewer_today=None):
+    """FY-D4: play a recorded passage back through this engine in a sandbox (dr_replay.py); JSON text in, JSON text out, never raises.
+    The player's save, plan and records are never touched."""
+    import sys
+    return dr_replay.run(sys.modules[__name__], text, viewer_today)
 
 
 async def load_settled():

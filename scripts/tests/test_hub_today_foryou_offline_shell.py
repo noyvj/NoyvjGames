@@ -83,17 +83,14 @@ def test_app_nav_has_the_planned_targets_and_no_profile():
     assert {"settings.html", "help.html", "credits.html", "achievements.html"} == set(re.findall(r'<li><a href="([^"]+)"', nav))
 
 
-def test_today_feed_is_a_well_formed_flagged_sample():
+def test_today_feed_lists_dailies_and_no_sample_weekly_challenge():
+    """FY-D1: the sample weekly items are retired; the real weekly card owns the weekly challenge."""
     feed = json.loads((ROOT / "today.json").read_text(encoding="utf-8"))
-    assert feed["version"] == 1 and feed["sample"] is True
-    import datetime
-    starts = [w["start"] for w in feed["weekly"]]
-    assert len(starts) == len(set(starts)) >= 3
-    for w in feed["weekly"]:
-        assert datetime.date.fromisoformat(w["start"]).weekday() == 0, "weeks start on a Monday"
-        assert (ROOT / "games" / w["game"] / "index.html").is_file()
-        assert w["sample"] is True and 0 < len(w["title"]) <= 80 and len(w["text"]) <= 240
+    assert feed["version"] == 1 and "weekly" not in feed and "sample" not in feed
+    assert feed["daily"] and all((ROOT / "games" / d["game"] / "index.html").is_file() for d in feed["daily"])
     assert (ROOT / "today-feed.md").is_file()
+    js = (ROOT / "hub-today.js").read_text(encoding="utf-8")
+    assert "weeklyItem" not in js and "Weekly challenge" not in js.replace('"Weekly challenge" item', "")
 
 
 def test_offline_manifest_is_current_and_consistent():
@@ -133,9 +130,9 @@ def test_reduced_motion_and_phone_only_css():
 
 def today_page(h, path="/index.html?event-date=2026-10-08"):
     page = h.goto(path)
-    # the daily puzzles, streak, weekly challenge and event (or, with tracking off, one "not tracking" item
-    # in place of the first two)
-    page.wait_for_function("document.getElementById('today-items').children.length >= 3")
+    # the daily puzzles, streak and event (or, with tracking off, one "not tracking" item in place of the
+    # first two)
+    page.wait_for_function("document.getElementById('today-items').children.length >= 2")
     return page
 
 
@@ -152,8 +149,9 @@ def test_today_does_not_read_daily_records_until_tracking_is_turned_on(harness):
     assert "not tracking" in low and "turn on daily tracking" in low
     for word in ("not played yet", "done today", "days in a row", "no streak", "signal", "4,210"):
         assert word not in low, word
-    assert "weekly challenge" in low and "seasonal event" in low, "the site's own items still show"
-    assert page.locator("#today-items > li").count() == 3
+    assert "seasonal event" in low, "the site's own item still shows"
+    assert "weekly challenge" not in low, "FY-D1: the sample weekly item is retired"
+    assert page.locator("#today-items > li").count() == 2
     # the button turns tracking on for this device, and the strip then reads the games' records
     page.click(".today-track-button")
     page.wait_for_function("document.getElementById('today-items').textContent.includes('Partly done')")
@@ -165,10 +163,10 @@ def test_today_does_not_read_daily_records_until_tracking_is_turned_on(harness):
 def test_today_empty_states_are_honest(harness):
     h = harness(init_scripts=[SEEN, TRACK])
     page = today_page(h)
-    page.wait_for_function("document.getElementById('today-items').children.length >= 4")
+    page.wait_for_function("document.getElementById('today-items').children.length >= 3")
     text = page.inner_text("#today-strip")
     assert "Not played yet" in text and "No streak yet" in text
-    assert page.locator(".today-sample").count() == 1 and "sample schedule" in text, "the shipped schedule is flagged as a sample"
+    assert page.locator(".today-sample").count() == 0 and "sample" not in text.lower()
     assert h.errors == []
 
 
@@ -205,8 +203,7 @@ def test_today_uses_the_shared_daily_record_for_other_games(harness):
     text = page.inner_text("#today-strip")
     assert "tide daily" in text.lower() and "Done today: 4,210 pts" in text
     assert "4 days in a row in Tide (best 6)" in text
-    assert "No weekly challenge is scheduled this week." in text
-    assert page.locator(".today-sample").count() == 0
+    assert "weekly challenge" not in text.lower()
 
 
 def test_today_lists_every_game_found_in_the_daily_record(harness):
@@ -226,26 +223,15 @@ def test_today_lists_every_game_found_in_the_daily_record(harness):
     assert text.lower().count("signal daily puzzle") == 1
 
 
-def test_today_weekly_picks_the_week_and_loops(harness):
-    h = harness(init_scripts=[SEEN])
-    page = today_page(h, "/index.html?event-date=2026-10-14")
-    assert "Grid: go renewable early" in page.inner_text("#today-strip")
-    assert page.evaluate("""(async () => {
-        const feed = HubToday.sanitizeFeed(await (await fetch('today.json')).json());
-        return [HubToday.weeklyFor(feed, '2026-11-02').entry.game, HubToday.weeklyFor(feed, '2026-10-04'), HubToday.weeklyFor(feed, '2026-11-02').repeating];
-    })()""") == ["herd", None, True]
-
-
 def test_today_feed_failure_and_bad_entries(harness):
     h = harness(init_scripts=[SEEN])
     h.pages["/today.json"] = "not json"
     page = today_page(h)
     assert "could not be loaded" in page.inner_text("#today-strip")
     page2 = h.goto("/index.html")
-    bad = page2.evaluate("""HubToday.sanitizeFeed({version:1, weekly:[
-        {start:'2026-02-30', game:'herd', title:'x'}, {start:'2026-10-05', game:'../evil', title:'x'},
-        {start:'2026-10-05', game:'herd', title:''}, {start:'2026-10-05', game:'herd', title:'ok'}]}).weekly.length""")
-    assert bad == 1
+    bad = page2.evaluate("""HubToday.sanitizeFeed({version:1, weekly:[{start:'2026-10-05', game:'herd', title:'ok'}],
+        daily:[{game:'../evil'}, {game:'tide', label:'Tide daily'}]}).daily.map(d => d.game)""")
+    assert bad == ["tide"], "bad slugs are dropped; the retired weekly field is ignored"
 
 
 def test_today_event_on_and_off_days(harness):
@@ -255,7 +241,7 @@ def test_today_event_on_and_off_days(harness):
     assert "Halloween is on until" in text and "Badge: Halloween 2026 (not earned yet)" in text
     assert "No game hosts this event yet" in text
     page = h.goto("/index.html?event-date=2026-09-10")
-    page.wait_for_function("document.getElementById('today-items').children.length >= 3")
+    page.wait_for_function("document.getElementById('today-items').children.length >= 2")
     page.wait_for_function("document.getElementById('today-items').textContent.includes('Next:') || document.getElementById('today-items').textContent.includes('is on until')")
     assert "No event today. Next:" in page.inner_text("#today-strip")
 

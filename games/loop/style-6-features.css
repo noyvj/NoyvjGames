@@ -70,6 +70,12 @@
 .ghost-code, .ghost-input { width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.7rem; }
 .ghost-code { resize: vertical; word-break: break-all; }
 .ghost-sparks { font-size: 0.85rem; letter-spacing: 0.05em; }
+.past-line--best { stroke: #9aa3b5; stroke-dasharray: 7 4; opacity: 0.6; pointer-events: none; }
+.past-label--best { fill: #9aa3b5; font-size: 6px; font-weight: 400; opacity: 0.9; }
+html[data-theme="light"] .past-line--best { stroke: #5a6378; }
+html[data-theme="light"] .past-label--best { fill: #4a5268; }
+.best-ghost-toggle-label { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.85rem; cursor: pointer; }
+.best-ghost-toggle-label input { width: 20px; height: 20px; }
 .past-line--ghost { stroke: #e0c24c; }
 
 /* H-31: earned achievements sit inside a small closed-loop ring; a freshly earned one plays a short flourish. */

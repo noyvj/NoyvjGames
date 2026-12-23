@@ -9,23 +9,24 @@
  *     streaks). Both are read, never written.
  *   - Your daily streak, from the same two records (Signal: consecutive daily wins; seed.js:
  *     its own streak counter). It never punishes: no streak is just a sentence saying so.
- *   - The weekly challenge, from the admin-edited feed today.json (schema in today-feed.md).
- *     Shipped content is a SAMPLE schedule and is labelled as one on the page.
+ *   - The list of daily-puzzle games, from the admin-edited feed today.json (schema in today-feed.md).
+ *     (FY-D1: the sample "Weekly challenge" item that used to sit here is retired; the real weekly card is
+ *     hub-weekly.js, built from shared/weekly-schedule.json.)
  *   - The seasonal event that is on today (shared/seasonal-events.js, dates from
  *     shared/seasonal-dates.json, copy and badge mark from events.json) or the next one, plus
  *     whether its badge is earned on this device.
  * Daily puzzles and the streak are read from the games' own saved data, so (GN-15) they are shown only when
  * the player has turned that on: settings.html "Show my daily puzzles and streak in the Today strip", stored
  * as localStorage["hub_today_track_dailies"] = "1" on this device. Off (the default) the strip never opens
- * those records at all and says so, with a button to turn it on. The weekly challenge and the seasonal event
- * do not depend on any game's data and always show.
+ * those records at all and says so, with a button to turn it on. The seasonal event does not depend on any
+ * game's data and always shows.
  * Nothing here calls the backend. Every missing piece gets an honest sentence, not a placeholder.
  * "Today" for dailies is the UTC date (Signal resets at UTC midnight). ?event-date=YYYY-MM-DD
  * overrides the date for testing, the same switch the seasonal events use.
  *
  * Games found in noyvj-daily-v1 are listed after the feed's own daily list (Z-5a).
  *
- * window.HubToday: sanitizeFeed, weeklyFor, signalDaily, signalStreak, dailyRecord, utcDate,
+ * window.HubToday: sanitizeFeed, signalDaily, signalStreak, dailyRecord, utcDate,
  * addDays, render().
  */
 (function () {
@@ -34,7 +35,6 @@
   const FEED_URL = "today.json";
   const DAILY_KEY = "noyvj-daily-v1";
   const SIGNAL_KEY = "signal:state";
-  const DONE_KEY = "hub_today_weekly_done";
   const TRACK_KEY = "hub_today_track_dailies";
   const SIGNAL_MODES = [["easy", "Easy"], ["hard", "Hard"]];
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -74,47 +74,17 @@
 
   /** Keeps only well-formed parts of today.json; anything else is dropped, never trusted. */
   function sanitizeFeed(raw) {
-    const out = { sample: false, updated: "", note: "", daily: [], weekly: [], repeat: false };
+    const out = { sample: false, updated: "", note: "", daily: [] };
     if (!raw || typeof raw !== "object" || raw.version !== 1) return out;
     out.sample = raw.sample === true;
     out.updated = realDate(raw.updated) ? raw.updated : "";
     out.note = cleanText(raw.note, 240);
-    out.repeat = raw.repeat === true;
     if (Array.isArray(raw.daily)) {
       raw.daily.forEach((d) => {
         if (d && typeof d === "object" && SLUG_RE.test(String(d.game || ""))) out.daily.push({ game: d.game, label: cleanText(d.label, 60) });
       });
     }
-    if (Array.isArray(raw.weekly)) {
-      raw.weekly.forEach((w) => {
-        if (!w || typeof w !== "object" || !realDate(w.start) || !SLUG_RE.test(String(w.game || ""))) return;
-        const title = cleanText(w.title, 80);
-        if (!title) return;
-        out.weekly.push({ start: w.start, game: w.game, title, text: cleanText(w.text, 240), sample: w.sample === true });
-      });
-      out.weekly.sort((a, b) => (a.start < b.start ? -1 : 1));
-    }
     return out;
-  }
-
-  /** { entry, weekStart, weekEnd, repeating } for the challenge covering `iso`, or null. */
-  function weeklyFor(feed, iso) {
-    const list = feed && feed.weekly ? feed.weekly : [];
-    if (!list.length || !realDate(iso)) return null;
-    const day = dayNumber(iso);
-    for (let i = list.length - 1; i >= 0; i -= 1) {
-      const s = dayNumber(list[i].start);
-      if (s <= day && day < s + 7) return { entry: list[i], weekStart: list[i].start, weekEnd: addDays(list[i].start, 6), repeating: false };
-    }
-    if (feed.repeat) {
-      const first = dayNumber(list[0].start);
-      if (day >= first) {
-        const weeks = Math.floor((day - first) / 7);
-        const start = addDays(list[0].start, weeks * 7);
-        return { entry: list[weeks % list.length], weekStart: start, weekEnd: addDays(start, 6), repeating: true };
-      }
-    }
-    return null;
   }
 
   // ---- daily records ----------------------------------------------------------------------------
@@ -296,44 +266,6 @@
     return li;
   }
 
-  function weeklyItem(feedState, iso, names) {
-    const li = item("Weekly challenge");
-    const body = el("span", "today-body");
-    li.appendChild(body);
-    if (feedState.error) {
-      body.textContent = "The weekly challenge could not be loaded right now.";
-      return li;
-    }
-    const found = weeklyFor(feedState.feed, iso);
-    if (!found) {
-      body.textContent = "No weekly challenge is scheduled this week.";
-      return li;
-    }
-    const w = found.entry;
-    const sample = feedState.feed.sample || w.sample;
-    const head = el("span", "today-challenge-title", w.title);
-    body.appendChild(head);
-    if (sample) {
-      const flag = el("span", "today-sample", "Sample");
-      flag.title = "A placeholder challenge to show how the weekly slot works. The owner has not published a real schedule yet.";
-      body.append(" ", flag);
-    }
-    if (w.text) body.appendChild(el("span", "today-challenge-text", w.text));
-    const meta = el("span", "today-meta");
-    meta.append("Week of " + shortDate(found.weekStart) + ". ");
-    meta.appendChild(gameLink(w.game, names, "Play " + (names[w.game] || w.game)));
-    body.appendChild(meta);
-    const key = found.weekStart + "|" + w.game + "|" + w.title;
-    const label = el("label", "today-check");
-    const box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = lsGet(DONE_KEY) === key;
-    box.addEventListener("change", () => { if (box.checked) lsSet(DONE_KEY, key); else if (lsGet(DONE_KEY) === key) lsSet(DONE_KEY, ""); });
-    label.append(box, " I did this one (your own tick, kept on this device only)");
-    body.appendChild(label);
-    return li;
-  }
-
   async function fetchJson(url) {
     try {
       const res = await fetch(url);
@@ -431,19 +363,17 @@
     } else {
       list.appendChild(trackingOffItem());
     }
-    list.appendChild(weeklyItem(feedState, iso, names));
     list.appendChild(events);
     const status = document.getElementById("today-status");
     if (status) {
       status.textContent = feedState.error
-        ? "The weekly feed could not be loaded; daily status and events below still come from this device."
-        : feedState.feed.sample ? "The weekly challenge is a sample schedule until a real one is published." + (trackingOn() ? " Daily puzzles reset at midnight UTC." : "")
-          : (trackingOn() ? "Daily puzzles reset at midnight UTC." : "");
+        ? "The daily-puzzle list could not be loaded; daily status and events below still come from this device."
+        : (trackingOn() ? "Daily puzzles reset at midnight UTC." : "");
     }
     window.dispatchEvent(new CustomEvent("hub-today-rendered"));
   }
 
-  window.HubToday = { sanitizeFeed, weeklyFor, signalDaily, signalStreak, dailyRecord, utcDate, addDays, render, trackingOn, TRACK_KEY };
+  window.HubToday = { sanitizeFeed, signalDaily, signalStreak, dailyRecord, utcDate, addDays, render, trackingOn, TRACK_KEY };
 
   function start() {
     render();

@@ -31,12 +31,13 @@ from pyodide.ffi import create_proxy
 import loop_runstate as runstate
 from loop_achievements import _seed_achievement_toast_baseline, on_toggle_achievements
 from loop_changelog import on_toggle_changelog
+from loop_best_ghost import wire_best_ghost
 from loop_ghost_codes import restore_ghost
 from loop_handlers import (
     _make_buy_multiple_handler, _make_circularity_handler, _make_size_handler, _make_focus_handler,
     _make_goods_category_handler, _make_mode_handler, _make_tier_handler, on_franchise, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
     _make_relabel_handler, on_advance_cycle, on_assist_change, on_buy_insurance, on_dismiss_load_note,
-    on_dismiss_regional_hint, on_ghost_clear, on_ghost_copy, on_ghost_load, on_invest_culture,
+    on_dismiss_regional_hint, on_ghost_clear, on_ghost_copy, on_ghost_load, on_toggle_best_ghost, on_invest_culture,
     on_invest_overseas_trade, on_invest_regional_trade, on_invest_trade_link, on_ledger_sort,
     on_planner_clear, on_planner_commit, on_planner_horizon, on_planner_slot, on_planner_undo,
     on_replay_tips, on_reset_chain, on_rewind, on_toggle_market_shocks, on_toggle_pool_donation,
@@ -63,6 +64,7 @@ _PART_NAMES = (
     "loop_model",
     "loop_runstate",
     "loop_bridge",
+    "loop_best_ghost",
     "loop_career",
     "loop_ledger",
     "loop_messages",
@@ -220,6 +222,7 @@ def setup():
     document.getElementById("ghost-copy-button").addEventListener("click", create_proxy(on_ghost_copy))
     document.getElementById("ghost-load-button").addEventListener("click", create_proxy(on_ghost_load))
     document.getElementById("ghost-clear-button").addEventListener("click", create_proxy(on_ghost_clear))
+    wire_best_ghost(on_toggle_best_ghost)  # Z-3d1: the best-chain ghost's sentence and switch, built here
     document.getElementById("replay-tips-button").addEventListener("click", create_proxy(on_replay_tips))
     document.getElementById("regional-hint-dismiss-button").addEventListener(
         "click", create_proxy(on_dismiss_regional_hint)

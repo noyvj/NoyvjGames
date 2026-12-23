@@ -21,6 +21,11 @@
       "Captain's log"
     ],
     [
+      "replay-panel",
+      "replay-toggle-button",
+      "Replay"
+    ],
+    [
       "changelog-panel",
       "changelog-toggle-button",
       "What's New"
@@ -71,6 +76,7 @@
       {
         "heading": "Records",
         "ids": [
+          "replay-toggle-button",
           "log-toggle-button",
           "changelog-toggle-button"
         ]
