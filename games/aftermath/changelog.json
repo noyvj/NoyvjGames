@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: two mystery nodes at the foot of the skill tree, shown as a question mark. Each says only which skills it needs until you own them; then it reveals what it does and its exact odds, and you can buy it with knowledge. Lucky Break (needs Early Warning Systems and Community Reserves) halves the damage of one event in ten, and Windfall Harvest (needs Adaptive Growth Practices and Reinforced Infrastructure) doubles growth income on one event in ten. Which events is fixed by the run number, never a roll: the card names this run's events and the next-event line shows a banner before each one. They are extras beside the skills, not skills: your skill count, the all-skills achievement and the Second Founding are unchanged, a reset never takes one away, and run 1 and challenge runs never use them."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: the challenge gauntlet. Open Run options and you will find four hand-built schedules (The Three Floods, Blackout Week, Everyone Is Angry and Long Hot Summer), each with a fixed severity for every event and a par score. They are separate from the numbered runs: your skill tree and memory are switched off, so every gauntlet is the same for everyone, no knowledge is earned and your history is left alone. Finish one to tick it off (a worse try never removes a tick), reach par to mark that too, and when it ends the game shows a line of purchases that reaches the best possible score. Par is exact: the best reachable score is worked out by a full search and par is 90% of it."
   },
   {

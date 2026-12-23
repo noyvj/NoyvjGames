@@ -8,6 +8,7 @@ from js import document, localStorage
 
 import aftermath_runstate as runstate
 from aftermath_gauntlet import GAUNTLET_ORDER
+from aftermath_mystery import clean_mystery_owned
 from aftermath_rules import (
     AWARDED_RUN_STORAGE_KEY, EVENT_LABEL, LEGACY_COUNTS_STORAGE_KEY, LEGACY_STORAGE_KEY,
     RUN_HISTORY_STORAGE_KEY, RUN_LOG_HISTORY_STORAGE_KEY, SCENARIOS, SKILLS, SKILL_TREE_STORAGE_KEY,
@@ -663,6 +664,9 @@ def _sanitize_meta(data):
     monuments = _sanitize_monuments(data.get("monuments"))  # GE-30: the key exists only once a monument does
     if monuments:
         meta["monuments"] = monuments
+    mystery = clean_mystery_owned(data.get("mystery"))  # GE-17: the key exists only once a mystery node is owned
+    if mystery:
+        meta["mystery"] = mystery
     gauntlet = _sanitize_gauntlet(data.get("gauntlet"))  # GE-11: the key exists only once a gauntlet is finished
     if gauntlet:
         meta["gauntlet"] = gauntlet

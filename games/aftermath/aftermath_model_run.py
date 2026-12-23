@@ -17,6 +17,7 @@ from aftermath_bonuses import (
 from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
 from aftermath_chronicle import _chronicle_payout_notes
 from aftermath_gauntlet import GAUNTLETS, GAUNTLET_TREE_OFF, clean_gauntlet_key
+from aftermath_mystery import MYSTERY_NODES, mystery_hit, mystery_node_active
 from aftermath_monuments import earn_monument
 from aftermath_pastruns import _report_hardest_schedule, expected_damage_range
 from aftermath_persist import (
@@ -253,6 +254,15 @@ class RunState:
         start = len(self.schedule) - len(BOSS_PHASES)
         return index - start + 1 if self.boss and index >= start else 0
 
+    # ---- GE-17: mystery nodes (an overlay on the skill tree, kept in meta["mystery"], never in SKILLS) -----------------
+    def mystery_active(self, node_id):
+        """True when the player owns the node and still owns the skills it needs (a challenge run has neither)."""
+        return not self.normalised and mystery_node_active(runstate.meta.get("mystery", ()), runstate.skill_tree.unlocked, node_id)
+
+    def mystery_hits(self, index):
+        """The ids of the owned mystery nodes that touch event `index` of this run, in catalogue order."""
+        return [node for node in MYSTERY_NODES if self.mystery_active(node) and mystery_hit(node, self.run_number, index)]
+
     def set_curses(self, keys):
         """GE-7: takes up to three curses for the run (unknown keys are dropped). Same rules as set_omens."""
         if not self.can_change_options() or self.normalised:
@@ -297,6 +307,8 @@ class RunState:
             factor *= CURSE_FLOOD_FACTOR
         if self.boss_phase_at(index):  # GE-4
             factor *= BOSS_SEVERITY_FACTOR
+        if "lucky_break" in self.mystery_hits(index):  # GE-17: a fixed one event in ten has its damage halved
+            factor *= MYSTERY_NODES["lucky_break"]["damage_factor"]
         return factor
 
     def growth_locked(self):
@@ -545,7 +557,9 @@ class RunState:
             return False
 
         self._timer_touch()  # GE-23
-        self.resources += self.growth_income()  # GE-24: a twist can make the first units pay nothing
+        hits = self.mystery_hits(self.event_index)  # GE-17
+        income = self.growth_income()  # GE-24: a twist can make the first units pay nothing
+        self.resources += income * 2 if "windfall" in hits else income
         aid = neighbour_aid_due(self)  # R-31: planned, shown beforehand, a fixed function of the run number
         self.resources += aid
 
@@ -563,7 +577,7 @@ class RunState:
         insight = self.insight_at(self.event_index)  # GE-28
         self.event_log.append({
             "type": event_type, "damage": damage, "severity": severity,
-            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **extras,
+            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}), **extras,
         })
         if insight and entry_is_flawless(self.event_log[-1]):
             self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double

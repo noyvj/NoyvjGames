@@ -98,6 +98,7 @@ ELEMENT_IDS = [
     "progress-code-status",
     # E13: reset skill tree, with an in-UI two-click confirmation.
     "reset-skill-tree-button",
+    "skill-tree",
     # E14: a dedicated toast for a skill's real-world grounding text,
     # separate from the achievement-unlock toast above.
     "skill-unlock-toast",

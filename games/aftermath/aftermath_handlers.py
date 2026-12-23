@@ -7,6 +7,8 @@ import aftermath_runstate as runstate
 from aftermath_achievements import _check_new_achievements_for_toast, update_achievements_display
 from aftermath_actions import begin_second_founding, start_custom_run, start_gauntlet
 from aftermath_bonuses import entry_aid, run_timer_enabled
+from aftermath_mystery import MYSTERY_NODES
+from aftermath_mysteryui import buy_mystery
 from aftermath_challenges import (
     _builder_message, _custom_named, builder_draft, builder_move, builder_remove, delete_custom_schedule,
     render_ghost, save_custom_schedule, schedule_code,
@@ -468,6 +470,16 @@ def _make_gauntlet_handler(key):
     """GE-11: one handler per Start button in the gauntlet list (start_gauntlet says why when a run is under way)."""
     def handler(event=None):
         start_gauntlet(key)
+    return handler
+
+
+def _make_mystery_handler(key):
+    """GE-17: one handler per unlock button in the mystery nodes panel."""
+    def handler(event=None):
+        bought = buy_mystery(key)
+        render()
+        if bought:
+            announce(f"{MYSTERY_NODES[key]['label']} revealed and unlocked. {MYSTERY_NODES[key]['blurb']}")
     return handler
 
 

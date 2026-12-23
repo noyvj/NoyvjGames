@@ -9,6 +9,7 @@ from aftermath_achievements import (
 )
 from aftermath_bonuses import entry_aid, render_neighbour_aid
 from aftermath_boss import boss_phase_text
+from aftermath_mystery import mystery_event_text
 from aftermath_challenges import challenge_result_text, render_builder, render_challenge, render_ghost
 from aftermath_chronicle import render_chronicle, render_founding
 from aftermath_codex import (
@@ -21,6 +22,7 @@ from aftermath_flourish import (
     render_settlement_look,
 )
 from aftermath_monuments import render_monuments
+from aftermath_mysteryui import render_mystery
 from aftermath_panels import (
     _flash_element, extended_epilogue_text, generational_memory_text, render_info_page, render_real_world,
     update_changelog_display,
@@ -214,7 +216,7 @@ def render():
         next_event_el = document.getElementById("next-event-display")
         next_omen = omen_text(runstate.run.omen_at(runstate.run.event_index))  # GE-27: shown before the event
         boss_phase = runstate.run.boss_phase_at(runstate.run.event_index)  # GE-4
-        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}" + (f" \u2014 {next_omen}" if next_omen else "") + (f" \u2014 {boss_phase_text(boss_phase)}" if boss_phase else "")
+        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}" + (f" \u2014 {next_omen}" if next_omen else "") + (f" \u2014 {boss_phase_text(boss_phase)}" if boss_phase else "") + "".join(f" \u2014 {mystery_event_text(node)}" for node in runstate.run.mystery_hits(runstate.run.event_index))
         next_event_el.className = f"status-line event-category--{EVENT_CATEGORY[next_type]}"
 
         # E8/E16: expected-damage-this-event preview, numeric severity band.
@@ -246,6 +248,7 @@ def render():
         runstate.last_knowledge_preview = knowledge_now
 
     render_neighbour_aid()  # R-31
+    render_mystery()  # GE-17
     last_event_el = document.getElementById("last-event-display")
     if runstate.run.event_log:
         last = runstate.run.event_log[-1]
