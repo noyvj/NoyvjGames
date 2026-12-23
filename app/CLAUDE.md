@@ -20,7 +20,7 @@ compared byte for byte before and after).
 | `routes_accounts.py` | `POST /auth/signup`, `POST /auth/login` (password check, login throttle, session start) | 3 |
 | `routes_account_saves.py` | claim a save code, save slots, snapshots (the save "time machine") | 3 |
 | `routes_owner.py` | `/owner/notes/{key}` (ideas answers, game notes, playtest notes) | 3 |
-| `routes_me.py` | `GET /users/me`, synced settings (`/users/me/settings`) | 3 |
+| `routes_me.py` | `GET /users/me`, synced settings, followed games (`/users/me/pins`) | 3 |
 | `routes_feedback.py` | site feedback (`/feedback`) and admin moderation of feedback and ratings, `GET /admin/stats` | 3 |
 | `routes_email.py` | optional account email (`/users/me/email`) | 3 |
 | `routes_admin_users.py` | `GET /admin/users`, `PATCH /admin/users/{user_id}` (test-account flag) | 3 |
@@ -137,6 +137,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_me.py** (session)
 - GET /users/me -> `username`; GET /users/me/settings -> `settings`; PUT /users/me/settings: a settings object (theme, text scale, reduced motion; validated by `_validate_settings`) -> `settings`
+- GET /users/me/pins -> `pins` ({slug: date}), `max`; PUT /users/me/pins: `game`, `pinned` (Y-17 followed games)
 
 **routes_feedback.py**
 - POST /feedback: `FeedbackIn` (`game_id?`, `rating?` 1-5, `comment?`; needs one of the two) -> `FeedbackOut` (`id`, `game_id`, `user_id`, `rating`, `comment`, `created_at`); session?; limited to `FEEDBACK_RATE_LIMIT_PER_HOUR` per address
@@ -181,7 +182,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 ### Models and tables (`models.py`)
 
-`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results. Passwords are never stored: only `password_hash` (`salt$digest`).
+`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins. Passwords are never stored: only `password_hash` (`salt$digest`).
 
 ### Test conventions (`tests/`)
 

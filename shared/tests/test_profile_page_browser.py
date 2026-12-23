@@ -249,7 +249,8 @@ def test_it_talks_only_to_the_profile_routes_and_sets_no_tracking(harness):
     open_owner(h)
     h.page.wait_for_timeout(200)
     own = {p for p in paths(h) if "settings" not in p[1]}     # shared/site-settings.js syncs the theme on its own
-    assert own == {("GET", "/users/me/profile"), ("POST", "/users/me/profile/backfill"), ("GET", "/users/me/friends")}
+    assert own == {("GET", "/users/me/profile"), ("POST", "/users/me/profile/backfill"), ("GET", "/users/me/friends"),
+                   ("GET", "/users/me/pins")}
     assert h.page.evaluate("document.cookie") == ""
     assert h.page.evaluate("document.querySelectorAll('script[src^=\"http\"]').length") == 0
 

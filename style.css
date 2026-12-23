@@ -2727,3 +2727,11 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #6fb9ac;
 }
+
+/* Y-17: followed games (shared/update-pins.js). */
+.update-pins-list { margin: 0.3rem 0 0.6rem; padding-left: 1.2rem; }
+.update-pins-list li { padding: 0.15rem 0; overflow-wrap: anywhere; }
+.update-pins-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0 0.75rem; }
+.update-pins-choice { display: flex; gap: 0.6rem; align-items: center; min-height: 44px; cursor: pointer; }
+.update-pins-choice input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; }
+#followed summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }

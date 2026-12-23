@@ -118,6 +118,7 @@ const PRECACHE_URLS = [
   "shared/ghost.py",
   "shared/copy-result.js",
   "shared/challenge.js",
+  "shared/update-pins.js",
   "shared/achievement-share.js",
   "shared/time-controls.js",
   "shared/time-controls.css",

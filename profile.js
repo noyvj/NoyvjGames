@@ -186,6 +186,15 @@
     li.children[1].append(note, bar);
   }
 
+  // Y-17: the owner sees the games they follow; a visitor never does.
+  let followedShown = false;
+  async function showFollowed(isOwner) {
+    if (!isOwner) { $("pf-pins").hidden = true; followedShown = false; return; }
+    if (followedShown || !window.NoyvjUpdatePins) return;
+    followedShown = true;
+    $("pf-pins").hidden = !(await window.NoyvjUpdatePins.renderSummary($("pf-pins-body")));
+  }
+
   function renderCard(data, isOwner) {
     shown = data;
     $("pf-card").hidden = false;
@@ -208,6 +217,7 @@
     $("pf-tools-status").textContent = "";
 
     renderTitles(data);
+    showFollowed(isOwner);
 
     const badges = $("pf-badges");
     badges.textContent = "";

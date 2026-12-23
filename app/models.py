@@ -472,3 +472,14 @@ class ChallengeResult(Base):
     seen = Column(Boolean, nullable=False, default=False, server_default=false())
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class UpdatePins(Base):
+    """Y-17: the games a player asked to be told about. One row per account: {"slug": "date pinned"}.
+    The server only keeps the list; the browser works out what is new from each game's changelog."""
+
+    __tablename__ = "update_pins"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    pins_json = Column(Text, nullable=False, default="{}", server_default="{}")
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

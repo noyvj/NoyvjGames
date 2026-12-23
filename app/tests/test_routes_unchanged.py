@@ -37,6 +37,8 @@ EXPECTED_ROUTES = [
     ("GET", "/users/me"),
     ("GET", "/users/me/settings"),
     ("PUT", "/users/me/settings"),
+    ("GET", "/users/me/pins"),
+    ("PUT", "/users/me/pins"),
     ("POST", "/feedback"),
     ("GET", "/feedback"),
     ("GET", "/admin/feedback"),

@@ -49,10 +49,18 @@
   </header>
 
   <main id="whats-new-main" tabindex="-1" class="whats-new-main">
+    <!-- Y-17: followed games, for signed-in players (shared/update-pins.js); hidden otherwise. -->
+    <section id="followed" class="hub-card" data-update-pins-card aria-labelledby="followed-h" hidden>
+      <h2 id="followed-h">Games you follow</h2>
+      <div data-update-pins="picker"></div>
+    </section>
     <p id="whats-new-status" class="whats-new-status">Loading update history&hellip;</p>
     <div id="whats-new-list" class="whats-new-list"></div>
   </main>
 
+  <script src="shared/hub-auth.js"></script>
+  <script src="hub-games.js"></script>
+  <script src="shared/update-pins.js"></script>
   <script src="whats-new-data.js"></script>
   <script>
     // The feed is built live from the two dev logs (see whats-new-data.js for the parsing and the stable
