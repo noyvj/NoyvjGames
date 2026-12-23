@@ -483,3 +483,20 @@ class UpdatePins(Base):
     user_id = Column(String, ForeignKey("users.id"), primary_key=True)
     pins_json = Column(Text, nullable=False, default="{}", server_default="{}")
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class FriendRun(Base):
+    """FY-55: the run code a player chose to share with their friends, one per (account, game). The code is a
+    checked RUN-<GAME>-... string (friend_runs.py): numbers only, nothing typed. Only accepted friends can read
+    it. A new table, so create_all builds it and patch_schema() needs no statement. Removed with the account and
+    part of its export."""
+
+    __tablename__ = "friend_runs"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", name="uq_friend_run"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    code = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

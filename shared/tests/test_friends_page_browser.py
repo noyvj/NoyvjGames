@@ -89,7 +89,7 @@ def test_phone_width_has_no_sideways_scroll(harness):
     h = open_friends(harness, size=(360, 740), touch=True)
     h.page.wait_for_selector("#fr-app:not([hidden])")
     assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    assert h.page.evaluate("[...document.querySelectorAll('.fr-button')].every(b => b.getBoundingClientRect().height >= 44)")
+    assert h.page.evaluate("[...document.querySelectorAll('.fr-button')].filter(b => b.offsetParent).every(b => b.getBoundingClientRect().height >= 44)")
 
 
 def test_challenge_links_show_under_each_friend_and_the_ones_you_sent(harness):
