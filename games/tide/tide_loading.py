@@ -7,9 +7,11 @@ from tide_achievements import _earned_snapshot
 from tide_almanac import almanac_resync
 from tide_bridge import _clamped_int, _finite_number
 from tide_coastline import _resync_previous_flooded_rows
+from tide_catch import merge_collection
 from tide_coasts import clean_coastline, heritage_sites
 from tide_daily import clean_daily
 from tide_flavour import CRITTERS
+from tide_model_extras import FISH_SPECIES_IDS, REEF_BLEACHED, REEF_MAX_STAGE, REEF_TILES
 from tide_readouts import GOALS
 from tide_renderer import render
 from tide_rules import (
@@ -20,6 +22,9 @@ from tide_rules import (
     SETTLEMENT_NAME_MAX, SNAPSHOT_LIMIT, STORM_RESULT_TIERS, WORKSHOP_DEFAULTS,
 )
 from tide_workshop import _autosave_info, clean_workshop_value
+
+
+CATCH_SAVE_LIMIT = 200
 
 
 def _load_ledger(saved):
@@ -319,6 +324,16 @@ def load_state(data):
         for item in saved_crew:
             if item in CREW and item not in runstate.state.crew and len(runstate.state.crew) < CREW_MAX:
                 runstate.state.crew.append(item)
+    saved_reef = data.get("reef")  # GD-7: anything but a list of REEF_TILES whole numbers from -1 to 3 leaves an empty reef
+    runstate.state.reef = [0] * REEF_TILES
+    if (isinstance(saved_reef, list) and len(saved_reef) == REEF_TILES
+            and all(isinstance(t, int) and not isinstance(t, bool) and REEF_BLEACHED <= t <= REEF_MAX_STAGE for t in saved_reef)):
+        runstate.state.reef = list(saved_reef)
+    saved_catch = data.get("catch")  # GD-13: unknown species ids are dropped
+    runstate.state.catch_species = []
+    if isinstance(saved_catch, list):
+        runstate.state.catch_species = [s for s in saved_catch[:CATCH_SAVE_LIMIT] if s in FISH_SPECIES_IDS]
+        merge_collection(runstate.state.catch_species)  # the lifetime collection only ever gains (loading twice changes nothing)
     saved_market = data.get("market")  # GD-8: bad values leave no deal, no dip
     runstate.state.market_event, runstate.state.market_accepted, runstate.state.income_dip_seasons = None, 0, 0
     if isinstance(saved_market, dict):

@@ -1,6 +1,30 @@
 {
   "changelog": [
     {
+      "date": "2026-12-23",
+      "entry": "New: rival harbours. Three computer-run neighbours (a Greedy Industrialist, a Cautious Wall-builder and a Diversifier) each follow one fixed plan on your own sea scenario and coastline, and show up as a faint coastline strip with their population, funds and rows dry beside yours. Reach season 10 with at least a rival's population and funds (standard rules) and its opening becomes a starting preset you can begin a new run with. Nothing about a rival is random, and a rival's strip is never saved."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: the Reef Builder. A 3 by 4 reef plot under the coastline: each Reduction investment gives one reef point, which plants a coral that grows one stage a season. Healthy corals lift the fishing yield (a little more when side by side) and soften a storm surge, but only soften: the lag between acidity and fish stays. Corals bleach while acidity is 15 or higher and come back when it falls; nothing is ever removed. Tiles show their stage as a number as well as a colour."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: Lucky Catch, with no dice. A shoal passes after every third season and waits until you cast the net: the haul is 35 funds at full fishing yield and shrinks with the stock. Each catch logs a species in a fixed, visible order into a 12-species fish collection that you can always finish; the collection is kept in this browser and travels with a save. A net-cast animation plays, and it has its own switch in Settings."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: boat traffic. Small boats drift across the harbour scene: up to four in a healthy harbour, fewer as the fishing yield and the town shrink, none while the stock has crashed, and one abandoned hull stays on the water as a quiet reminder. Ambient only; it stands still with Reduce motion and has a Settings switch."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "Improved: when a coastline row floods, its tiles now flash and ripple one after another with a foam edge, and the coastline gives one brief shake. Ripple and foam, and the shake, each have a Settings switch, and all of it is off with Reduce motion."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "New: a living harbour scene. The sky colour follows the season of the year (spring, summer, autumn, winter), the water tint follows acidity (clear, cloudy, murky, with a hatch pattern as well as a tint), and a storm season darkens the sky. A short caption in words says what the scene shows. It can be switched off in Settings."
+    },
+    {
       "date": "2026-10-11",
       "entry": "New: a community coastline line under the sea-level meter. Once enough players have saved a game, it reads \"Players keep on average 4.3 of 6 coastline rows dry; you keep 5\", using only a group average (never one player's save) and only for settlements on the standard coastline with moderate sea rise. Nothing is shown when too few players have saved, when you are offline, or while Reduce data is on. Your save now carries the number of rows still dry for this line; it is never read back."
     },

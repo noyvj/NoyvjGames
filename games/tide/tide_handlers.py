@@ -8,9 +8,11 @@ from js import document
 import tide_runstate as runstate
 from tide_achievements import update_achievements_display
 from tide_actions import (
-    record_autosave, restore_autosave, rewind_season, start_daily, start_new_run, take_rewind_snapshot,
+    record_autosave, restore_autosave, rewind_season, start_daily, start_new_run, start_rival_run,
+    take_rewind_snapshot,
 )
 from tide_almanac import planner_plan, render_almanac, render_planner
+from tide_boards import handle_board_action
 from tide_bridge import _write_local_storage_item
 from tide_chrome import (
     _copy_to_clipboard, _show_copy_fallback, announce, render_graph_controls,
@@ -29,6 +31,7 @@ from tide_library import library_save_current
 from tide_libraryview import render_library
 from tide_loading import load_state
 from tide_panels import render_info_page, update_changelog_display
+from tide_prefs import reset_scene_prefs, set_pref
 from tide_readouts import (
     AFFORD_PIN_KEY, apply_rolled_name, check_pinned_goal, pin_goal, render_afford, render_goal,
     roll_harbor_name,
@@ -510,4 +513,31 @@ def on_settlement_name_change(event):
 
 def on_set_baseline(event=None):
     runstate.state.set_comparison_baseline()
+    render()
+
+
+def on_boards_click(event=None):
+    """One listener for every button on the harbour boards (Rival harbours, Reef Builder, Lucky Catch)."""
+    getter = getattr(getattr(event, "target", None), "getAttribute", None)
+    if getter is None:
+        return
+    action = getter("data-action")
+    if not action:
+        return
+    if handle_board_action(action, getter("data-arg"), start_rival_run):
+        render()
+
+
+def _make_scene_pref_handler(pref_id):
+    def handler(event=None):
+        target = getattr(event, "target", None)
+        if target is not None:
+            set_pref(pref_id, bool(getattr(target, "checked", True)))
+        render()
+    return handler
+
+
+def on_reset_scene_prefs(event=None):
+    """Settings 'Reset to Default' (settings.js calls this): every scene effect back on."""
+    reset_scene_prefs()
     render()

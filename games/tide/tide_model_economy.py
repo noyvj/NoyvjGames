@@ -223,7 +223,7 @@ class SettlementEconomyMixin:
         if len(self.acidity_history) < lag:
             return 1.0
         lagged_acidity = self.acidity_history[-lag]
-        return max(MIN_FISH_MULTIPLIER, 1 - lagged_acidity * self.workshop["fish"] / FISH_DAMAGE_SCALE)
+        return self.reef_boost(max(MIN_FISH_MULTIPLIER, 1 - lagged_acidity * self.workshop["fish"] / FISH_DAMAGE_SCALE))
 
     def next_season_fish_yield_preview(self):
         """D14: what fish_yield_multiplier() will read out *next* season,
@@ -238,7 +238,7 @@ class SettlementEconomyMixin:
         if len(self.acidity_history) < lag - 1:
             return None
         lagged_acidity = self.acidity_history[-(lag - 1)]
-        return max(MIN_FISH_MULTIPLIER, 1 - lagged_acidity / FISH_DAMAGE_SCALE)
+        return self.reef_boost(max(MIN_FISH_MULTIPLIER, 1 - lagged_acidity / FISH_DAMAGE_SCALE))
 
     def enable_sister(self):
         """D3: switches the sister settlement on (once; it cannot be turned off,

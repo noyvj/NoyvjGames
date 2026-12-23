@@ -8,6 +8,7 @@ from tide_almanac import almanac_sync, render_almanac, render_planner
 from tide_chrome import (
     render_fish_warning_banner, render_graph_controls, update_session_summary_display, update_tab_status,
 )
+from tide_boards import render_boards
 from tide_coastline import (
     damage_saved_message, damage_trend_message, render_coastline, render_coastline_comparison,
     render_scrubber,
@@ -33,6 +34,7 @@ from tide_readouts import (
 )
 from tide_rules import CATEGORIES, FISH_DAMAGE_SCALE, INVEST_LABELS, TIER_BADGES, sea_level_wave_cue_duration
 from tide_savestate import render_coastline_community
+from tide_scene import render_living_scene, render_scene_settings
 from tide_seasonflow import render_balance, render_run_extras
 from tide_ticker import render_ledger, render_live_ticker, render_ticker_history
 from tide_workshop import render_autosaves, render_workshop
@@ -56,6 +58,9 @@ def render_tide_oct9():
     render_acid_boss()
     render_brace()
     render_chess()
+    render_living_scene()  # D-13 / GD-16
+    render_scene_settings()
+    render_boards()  # GD-6 / GD-7 / GD-13
 
 
 def render():

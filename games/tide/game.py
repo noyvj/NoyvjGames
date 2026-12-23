@@ -22,7 +22,7 @@ from tide_flavour import CRITTERS, _make_critter_handler
 from tide_graphs import _load_graph_prefs
 from tide_handlers import (
     _make_diversify_handler, _make_heritage_handler, _make_invest_handler, on_advance_season, on_advance_x5,
-    on_afford_pin_change, on_autosave_click, on_brace, on_brace_button, on_coastline_change, on_copy_text,
+    _make_scene_pref_handler, on_afford_pin_change, on_autosave_click, on_boards_click, on_brace, on_brace_button, on_coastline_change, on_copy_text,
     on_crew_button, on_daily_date_change, on_daily_start, on_enable_sister, on_goal_change, on_library_save,
     on_live_search, on_make_postcard, on_market_answer, on_monitor, on_output_mix_change, on_planner_clear,
     on_planner_commit, on_planner_length, on_replay, on_retreat, on_rewind, on_roll_name, on_run_code_clear,
@@ -34,8 +34,10 @@ from tide_handlers import (
     on_workshop_reset, on_workshop_slider,
 )
 from tide_libraryview import _make_library_select_handler
+from tide_prefs import SCENE_PREFS
 from tide_readouts import _make_net_funds_handler, load_afford_pin
 from tide_renderer import render
+from tide_scene import build_scene_settings
 from tide_rules import (
     CATEGORIES, CREW, DIVERSIFY_COST, GRAPH_RANGES, LEDGER_KEYS, PLANNER_MAX_SEASONS, TICKER_FILTERS,
     WORKSHOP_DEFAULTS,
@@ -52,8 +54,10 @@ _PART_NAMES = (
     "tide_runstate",
     "tide_coasts",
     "tide_bridge",
+    "tide_prefs",
     "tide_model_town",
     "tide_model_economy",
+    "tide_model_extras",
     "tide_model_season",
     "tide_coastline",
     "tide_library",
@@ -70,6 +74,11 @@ _PART_NAMES = (
     "tide_readouts",
     "tide_seasonflow",
     "tide_flavour",
+    "tide_scene",
+    "tide_catch",
+    "tide_reef",
+    "tide_rivals",
+    "tide_boards",
     "tide_workshop",
     "tide_events",
     "tide_savestate",
@@ -300,6 +309,14 @@ def setup():
     acid_brace = document.getElementById("acid-boss-brace-button")
     if acid_brace is not None:
         acid_brace.addEventListener("click", create_proxy(on_brace))
+    build_scene_settings()  # D-13 / GD-15 / GD-16: the effect switches, built into the empty #tide-extra-settings
+    for pref_id, _key, _label in SCENE_PREFS:
+        pref_box = document.getElementById(f"scene-pref-{pref_id}")
+        if pref_box is not None:
+            pref_box.addEventListener("change", create_proxy(_make_scene_pref_handler(pref_id)))
+    boards = document.getElementById("tide-boards")  # GD-6 / GD-7 / GD-13: one listener for every board button
+    if boards is not None:
+        boards.addEventListener("click", create_proxy(on_boards_click))
     theme_select = document.getElementById("scene-theme-select")  # GD-22
     if theme_select is not None:
         theme_select.addEventListener("change", create_proxy(on_scene_theme_change))
