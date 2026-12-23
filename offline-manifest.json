@@ -1217,7 +1217,7 @@
     },
     {
      "path": "games/grid/changelog.json",
-     "bytes": 24841,
+     "bytes": 24941,
      "precached": false
     },
     {
@@ -1462,7 +1462,7 @@
     },
     {
      "path": "games/grid/grid_replay_ui.py",
-     "bytes": 7649,
+     "bytes": 9370,
      "precached": true
     },
     {
@@ -1960,7 +1960,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15205125,
+   "bytes": 15206946,
    "bytes_complete": true
   },
   "tide": {
@@ -3019,7 +3019,7 @@
     },
     {
      "path": "shared/run-code.js",
-     "bytes": 26853,
+     "bytes": 28563,
      "precached": true
     },
     {
@@ -3110,7 +3110,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15161541,
+   "bytes": 15163251,
    "bytes_complete": true
   },
   "herd": {
@@ -3717,12 +3717,12 @@
     },
     {
      "path": "games/thaw/boot.js",
-     "bytes": 4322,
+     "bytes": 4606,
      "precached": true
     },
     {
      "path": "games/thaw/changelog.json",
-     "bytes": 24447,
+     "bytes": 24837,
      "precached": false
     },
     {
@@ -3747,7 +3747,7 @@
     },
     {
      "path": "games/thaw/game.py",
-     "bytes": 13478,
+     "bytes": 13791,
      "precached": true
     },
     {
@@ -3762,7 +3762,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 58514,
+     "bytes": 59393,
      "precached": true
     },
     {
@@ -3782,7 +3782,7 @@
     },
     {
      "path": "games/thaw/pc-config.json",
-     "bytes": 4005,
+     "bytes": 4019,
      "precached": false
     },
     {
@@ -3792,7 +3792,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 62811,
+     "bytes": 63704,
      "precached": true
     },
     {
@@ -3862,7 +3862,7 @@
     },
     {
      "path": "games/thaw/thaw_director.py",
-     "bytes": 10009,
+     "bytes": 10370,
      "precached": true
     },
     {
@@ -3882,12 +3882,12 @@
     },
     {
      "path": "games/thaw/thaw_handlers.py",
-     "bytes": 20070,
+     "bytes": 22419,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_loading.py",
-     "bytes": 8057,
+     "bytes": 8181,
      "precached": true
     },
     {
@@ -3927,7 +3927,7 @@
     },
     {
      "path": "games/thaw/thaw_renderer.py",
-     "bytes": 14166,
+     "bytes": 14221,
      "precached": true
     },
     {
@@ -3973,6 +3973,11 @@
     {
      "path": "games/thaw/thaw_setup.py",
      "bytes": 17611,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_share.py",
+     "bytes": 18212,
      "precached": true
     },
     {
@@ -4250,7 +4255,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14997095,
+   "bytes": 15020969,
    "bytes_complete": true
   },
   "loop": {
@@ -4261,13 +4266,18 @@
      "precached": false
     },
     {
+     "path": "games/loop/autopilot.js",
+     "bytes": 296,
+     "precached": true
+    },
+    {
      "path": "games/loop/boot.js",
-     "bytes": 4299,
+     "bytes": 4697,
      "precached": true
     },
     {
      "path": "games/loop/changelog.json",
-     "bytes": 18930,
+     "bytes": 20295,
      "precached": false
     },
     {
@@ -4287,27 +4297,42 @@
     },
     {
      "path": "games/loop/game.py",
-     "bytes": 12946,
+     "bytes": 13532,
      "precached": true
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 53428,
+     "bytes": 54195,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-lab.js",
+     "bytes": 830,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-levels.js",
+     "bytes": 888,
      "precached": true
     },
     {
      "path": "games/loop/loop_achievements.py",
-     "bytes": 18873,
+     "bytes": 19224,
      "precached": true
     },
     {
      "path": "games/loop/loop_assist.py",
-     "bytes": 5235,
+     "bytes": 5223,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_autopilot.py",
+     "bytes": 5295,
      "precached": true
     },
     {
      "path": "games/loop/loop_best_ghost.py",
-     "bytes": 7305,
+     "bytes": 7380,
      "precached": true
     },
     {
@@ -4322,7 +4347,7 @@
     },
     {
      "path": "games/loop/loop_career.py",
-     "bytes": 15529,
+     "bytes": 18191,
      "precached": true
     },
     {
@@ -4342,12 +4367,12 @@
     },
     {
      "path": "games/loop/loop_ghost_codes.py",
-     "bytes": 10046,
+     "bytes": 11481,
      "precached": true
     },
     {
      "path": "games/loop/loop_handlers.py",
-     "bytes": 18658,
+     "bytes": 21119,
      "precached": true
     },
     {
@@ -4356,13 +4381,18 @@
      "precached": true
     },
     {
+     "path": "games/loop/loop_lab.py",
+     "bytes": 5213,
+     "precached": true
+    },
+    {
      "path": "games/loop/loop_ledger.py",
-     "bytes": 15672,
+     "bytes": 15729,
      "precached": true
     },
     {
      "path": "games/loop/loop_loading.py",
-     "bytes": 9865,
+     "bytes": 11300,
      "precached": true
     },
     {
@@ -4372,7 +4402,7 @@
     },
     {
      "path": "games/loop/loop_model.py",
-     "bytes": 32172,
+     "bytes": 37220,
      "precached": true
     },
     {
@@ -4386,18 +4416,23 @@
      "precached": true
     },
     {
+     "path": "games/loop/loop_puzzles.py",
+     "bytes": 10491,
+     "precached": true
+    },
+    {
      "path": "games/loop/loop_readouts.py",
-     "bytes": 19242,
+     "bytes": 19250,
      "precached": true
     },
     {
      "path": "games/loop/loop_renderer.py",
-     "bytes": 22667,
+     "bytes": 22984,
      "precached": true
     },
     {
      "path": "games/loop/loop_rules.py",
-     "bytes": 29574,
+     "bytes": 33533,
      "precached": true
     },
     {
@@ -4407,17 +4442,17 @@
     },
     {
      "path": "games/loop/loop_runstate.py",
-     "bytes": 3681,
+     "bytes": 4163,
      "precached": true
     },
     {
      "path": "games/loop/loop_savegame.py",
-     "bytes": 11597,
+     "bytes": 12453,
      "precached": true
     },
     {
      "path": "games/loop/loop_slotactions.py",
-     "bytes": 2225,
+     "bytes": 2262,
      "precached": true
     },
     {
@@ -4432,7 +4467,7 @@
     },
     {
      "path": "games/loop/loop_summaries.py",
-     "bytes": 13182,
+     "bytes": 13249,
      "precached": true
     },
     {
@@ -4442,7 +4477,7 @@
     },
     {
      "path": "games/loop/pc-config.json",
-     "bytes": 3549,
+     "bytes": 3788,
      "precached": false
     },
     {
@@ -4452,7 +4487,7 @@
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 56605,
+     "bytes": 57543,
      "precached": true
     },
     {
@@ -4512,7 +4547,7 @@
     },
     {
      "path": "games/loop/style-6-features.css",
-     "bytes": 17096,
+     "bytes": 18212,
      "precached": true
     },
     {
@@ -4623,6 +4658,11 @@
      "precached": true
     },
     {
+     "path": "shared/level-select.js",
+     "bytes": 28868,
+     "precached": true
+    },
+    {
      "path": "shared/lite-mode.css",
      "bytes": 3644,
      "precached": true
@@ -4688,6 +4728,16 @@
      "precached": false
     },
     {
+     "path": "shared/skill-tree.css",
+     "bytes": 5340,
+     "precached": true
+    },
+    {
+     "path": "shared/skill-tree.js",
+     "bytes": 23289,
+     "precached": true
+    },
+    {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
      "precached": false
@@ -4750,7 +4800,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14832542,
+   "bytes": 14937699,
    "bytes_complete": true
   },
   "drift": {

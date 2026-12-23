@@ -542,6 +542,8 @@ SOL, Canopy, Trade Empire: both scripts, the stylesheet, `#time-controls`, the s
 
 One short text a player can send a friend: "this seed, this mode, this result". Built once here for Loop GH-28 and H-7, Tide D-3, Grid C-29 and the friend ties of FY-55; nothing is wired into a game yet. The Python and JavaScript sides are the **same algorithm**, pinned together by `shared/tests/test_run_code.py` (pinned codes, byte layout, every refusal) and `shared/tests/test_run_code_browser.py` (300 encodes, 1,500+ decodes of valid, mangled, foreign and forged codes, and 1,000+ describe lines agree exactly; plus both UIs). **A deliberate change to the format must bump `FORMAT_VERSION` and re-pin both tests**, because shared codes would otherwise change meaning.
 
+Since 2026-12-24 a code may also carry a small **data payload** (up to 720 bytes; pasted input is capped at 2000 characters). Old codes are unchanged; a page still running a cached older copy refuses the longer codes. Loop (ghosts), Grid (replays and scenarios) and Thaw (hand-over challenges, never saved) use it; old `LOOPRUN1-`, `GRIDRP1:` and `GRIDSC1` codes still load.
+
 ### The code
 
 `RUN-TIDE-7G0F4-1JE0H-M62WK-4Y8G0-630-EPX`: the word `RUN`, the game's seed prefix (`prefix_for`: `trade-empire` becomes `TRADEEMPIRE`), the packed body in groups of five, and a three-character checksum. Body characters are Crockford base 32 (`0-9 A-Z` without `I L O U`). The body is bit-packed bytes:

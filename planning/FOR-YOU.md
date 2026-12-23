@@ -231,3 +231,15 @@ Recommended: yes.
 ### Fr3. I added three plain-language bullets to the terms page (friends, challenge links, followed games). Please read them on terms.html: are they right?
 
 Recommended: yes, keep them.
+
+### Lo6. Loop Lab: chains you closed before the Lab existed do not pay patents retroactively, so everyone starts the tree from zero. Is that right?
+
+Recommended: yes.
+
+### Lo7. Loop Autopilot: cycles it runs count toward achievements (it only opens after a closed loop). Should they?
+
+Recommended: yes, keep it, since it is opt-in.
+
+### Th8. Thaw challenge codes: a friend who takes over your run cannot save it, so their own save is never at risk. Is that right?
+
+Recommended: yes.
