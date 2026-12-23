@@ -70,6 +70,7 @@ _PART_NAMES = (
     "aftermath_model_run",
     "aftermath_runoptions",
     "aftermath_eventactions",
+    "aftermath_weekly",
     "aftermath_renderer",
     "aftermath_actions",
     "aftermath_savestate",
