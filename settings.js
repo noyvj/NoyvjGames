@@ -60,7 +60,7 @@
   const PREFERENCE_EXCEPTIONS = ["hub_collections_v1", "hub_offline_games"];
   function isHubPreferenceKey(key) {
     if (AUTH_KEYS.indexOf(key) !== -1 || PREFERENCE_EXCEPTIONS.indexOf(key) !== -1) return false;
-    return /^hub[_-]/.test(key) || SFX_KEYS.indexOf(key) !== -1 || key === "lite-mode" || key === "lite-mode-note-seen" || key === "claim_save_nudge_dismissed" ||
+    return /^hub[_-]/.test(key) || SFX_KEYS.indexOf(key) !== -1 || key === "lite-mode" || key === "lite-mode-note-seen" || key === "next-up-chip" || key === "claim_save_nudge_dismissed" ||
       key === "pwa_install_banner_dismissed" || key === "tutorial-seen:hub";
   }
 
@@ -107,6 +107,21 @@
       say("settings-appearance-status", on
         ? `Reduce motion is on for the hub and ${prefGames().length} games.`
         : "Reduce motion is off (each game goes back to its own default).");
+    });
+  }
+
+  // The next-up achievement chip in the games (shared/next-achievement-auto.js): on unless switched off.
+  function renderNextUp() {
+    const box = $("settings-nextup");
+    if (box) box.checked = lsGet("next-up-chip") !== "off";
+  }
+  function initNextUp() {
+    const box = $("settings-nextup");
+    if (!box) return;
+    renderNextUp();
+    box.addEventListener("change", () => {
+      if (box.checked) lsRemove("next-up-chip"); else lsSet("next-up-chip", "off");
+      say("settings-appearance-status", box.checked ? "Games will show the next achievement." : "Games will not show the next achievement.");
     });
   }
 
@@ -450,6 +465,7 @@
         if (window.NoyvjLite) window.NoyvjLite.refresh();
         say("settings-clear-status", `Reset ${n} hub preference${n === 1 ? "" : "s"}.`);
         renderMotion();
+        renderNextUp();
         renderSfx();
       });
     });
@@ -461,6 +477,7 @@
         say("settings-clear-status", `Erased ${n} items. You are signed out and everything on this page is back to its default.`);
         renderGameDefaults();
         renderMotion();
+        renderNextUp();
         renderSfx();
         renderShortcuts();
         initPrivacyState();
@@ -624,6 +641,7 @@
     renderDataSummary();
     games = await window.HubGames.load();
     initMotion();
+    initNextUp();
     initGameDefaults();
     initLanguage();
     initAccount();
