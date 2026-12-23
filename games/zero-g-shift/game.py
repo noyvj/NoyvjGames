@@ -23,6 +23,7 @@ import json
 import bays
 import goals
 import hints
+import info
 import manifest
 import notes
 import progress
@@ -176,7 +177,7 @@ class Game:
         state = self._state()
         return {"ok": ok, "message": message, "bay": self._bay_view(state), "verdict": self.verdict, "move": self.last, "decks": self._decks_view(), "manifest": manifest.view(self.cleared, self.current),
                 "totals": progress.totals(self.cleared), "tally": dict(self.tally), "goals": goals.next_goals(self.cleared),
-                "goals_summary": goals.summary(self.cleared), "difficulty": difficulty}
+                "goals_summary": goals.summary(self.cleared), "info": info.view(), "difficulty": difficulty}
 
     # ---- actions ---------------------------------------------------------------------------------------------------
     def _judge(self, state):

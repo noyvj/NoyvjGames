@@ -6,7 +6,7 @@ Seed: `planning/zero-g-shift-plan.md` (Quick ideas round A9, TODO QI-9). Persona
 In a weightless cargo bay every thrust sends you or a crate gliding until something stops it, so you plan each slide to dock every crate. Forty-eight bays on six decks of the freight hauler Marrow.
 
 ## Stack
-- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); the page is four glue-only scripts (`app-1-core.js` helpers, engine list and `send()`; `app-2-bay.js` the bay, swipe, keys, slide animation; `app-3-panels.js` stats and the Bays panel; `app.js` wire and boot). The bay, the pieces and the ship are SVG strings built in Python (`render.py`) so their markup is unit-tested.
+- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); the page is four glue-only scripts (`app-1-core.js` helpers, engine list and `send()`; `app-2-bay.js` the bay, swipe, keys, slide animation; `app-3-panels.js` stats and the Bays panel; `app-4-kit.js` About, What's New, difficulty picker, tutorial steps; `app.js` wire and boot). The bay, the pieces and the ship are SVG strings built in Python (`render.py`) so their markup is unit-tested.
 - Runs from any static server. No audio files, and no sound at all in this build. Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code.
 
 ## Core constraints (do not violate without asking)
@@ -29,7 +29,7 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 | 2 | Bay UI | SVG bay, swipe/keys/buttons, slide animation (toggleable), step back and restart, Can I still win?, save contract. Playable slice | Done |
 | 3 | Decks 2-4 | 24 more bays, posts, pads, hatches, manifest panel; every bay open from the start | Done |
 | 4 | Decks 5-6, hints, goals | 16 more bays (48), bumpers and doors, hint ladder, three-goals strip, par medals. First complete game | Done |
-| 5 | Standard kit | Opening screen, tutorial, About, What's New, keyboard help, confirm dialogs, light theme, accessibility | Pending |
+| 5 | Standard kit | Opening screen, tutorial, difficulty picker, About, What's New, keyboard help, confirm dialogs, light theme, accessibility | Done |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Pending |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Pending |
 
@@ -63,3 +63,8 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 - Goals (`goals.py`): the next 3 not-done of a fixed list of 14 (first delivery, finish each deck, 10/24/48 bays, 5/20/48 par medals, a perfect hold), bars plus text, any order. `notes.py`: 48 one-line loadmaster notes shown as story text when a bay is cleared (`verdict.line`; the shared Story toggle hides them).
 - Medals: Par / Par + 3 / Done from `progress.medal`, shown in the clear card, the Bays panel and the Cargo Manifest; the stats strip is Bays cleared, Par medals, Moves, Decks done.
 - New engine modules in `ENGINE_MODULES` (dependencies first): `bays_doors bays_hold manifest notes hints goals`. View gained `goals goals_summary difficulty` and `bay.hint`.
+
+## Milestone 5 notes (standard kit)
+- Opening screen (`shared/opening-screen.js`, New Game offers the tutorial), skippable 10-step tutorial (`shared/tutorial.js`, the Tutorial button reopens it; steps in `app-4-kit.js`, with a hook `window.zeroGShiftTutorialSteps` for the Desktop boot), difficulty picker (`shared/difficulty.js`, mounted in `#difficulty-slot`, never saved, sent to the engine as `difficulty {level}`), About panel (`info.py`: framing that says plainly the game is fiction and a simplification, how it works, inspiration named only, a pledge), `sources.json` kept in step with `info.py` by a test, What's New (`changelog.json`, panel plus `shared/whats-new-banner.js`), keyboard help (`shared/keyboard-shortcuts.js`, press `?`), ConfirmDialog before the reset and before Play it (not on Easy), light theme (every colour variable has a light value, tested), text size, reduced motion, slide animation switch, high contrast, skip link, a polite announcer line for every move, 44 px targets, a visible focus ring.
+- Plan deviation: the plan's "real-world facts" are none (fiction). The About page names Sokoban and ice-sliding puzzles as inspiration only (`sources.json` group `inspiration`) and no fact needs a read date, so no source was invented.
+- Deliberately NOT included yet: `shared/last-played.js` and service-worker registration (hub registration, QI-9-R).

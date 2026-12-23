@@ -10,8 +10,10 @@ Updated after every milestone. Read `planning/zero-g-shift-plan.md`, `CLAUDE.md`
 
 - M4 Decks 5-6 (48 bays), hints.py (ladder + Easy/Normal/Hard in the engine), goals.py, notes.py, medals in the UI. First complete game.
 
+- M5 Standard kit: opening screen, tutorial, difficulty picker, About (info.py) + sources.json, What's New + changelog.json, keyboard help, app-4-kit.js.
+
 ## Next
-- M5 Standard kit: opening screen, tutorial, difficulty picker, About + sources.json, What's New + changelog.json, keyboard help, light theme and accessibility pass.
+- M6 14 achievements (achievements.py, achievements.json, panel and toast, reachability test).
 
 ## Open problems / notes
 - Local Python is 3.9: engine code avoids 3.10+ syntax.

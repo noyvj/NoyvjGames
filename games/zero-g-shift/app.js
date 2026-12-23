@@ -1,4 +1,4 @@
-/* Zero-G Shift, part 4 of 4 (loads last): wire() and boot(). Glue only: it starts the Python engine, hands every request to it and keeps the
+/* Zero-G Shift, part 5 of 5 (loads last): wire() and boot(). Glue only: it starts the Python engine, hands every request to it and keeps the
    save in step. All the rules live in game.py and the modules listed in ZeroGShiftApp.ENGINE_MODULES. */
 (function () {
   "use strict";
@@ -10,6 +10,7 @@
     $("toast").addEventListener("click", function () { A.showToast(""); });
     A.wireBay();
     A.wirePanels();
+    A.wireKit();
     $("reset-button").addEventListener("click", function () {
       A.askThen("zero-g-shift-reset", "Start the whole ship over? Your delivered bays, medals and tally will be erased.", "Erase it", function () {
         A.knownEarned = null;
@@ -22,6 +23,7 @@
   }
 
   async function boot() {
+    var changelog = A.loadChangelog();
     var pyodide = await window.loadPyodide();
     for (var i = 0; i < A.ENGINE_MODULES.length; i++) {
       var source = await (await fetch(A.ENGINE_MODULES[i], { cache: "no-cache" })).text();
@@ -36,7 +38,9 @@
       try { A.engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
     }
     $("engine-status").textContent = "";
-    send({ action: "open" });
+    A.sendDifficulty();
+    await changelog;
+    A.initTutorial();
   }
 
   wire();

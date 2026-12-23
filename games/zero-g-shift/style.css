@@ -176,3 +176,11 @@ html[data-reduced-motion="true"] .stat-value.bump { animation: none; }
   .tagline { display: none; }
   .stat-strip { gap: 0.25rem; }
 }
+
+/* What's New, About. */
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pledge-list, .how-list { padding-left: 1.2rem; margin: 0.3rem 0 0.8rem; }
+.pledge-list li, .how-list li { margin: 0.3rem 0; }
+.info-page-sources { list-style: none; padding: 0; }

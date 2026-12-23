@@ -1,4 +1,4 @@
-/* Zero-G Shift, part 1 of 4: shared helpers, the list of engine modules, talking to the engine and the render registry. Glue only: every rule,
+/* Zero-G Shift, part 1 of 5: shared helpers, the list of engine modules, talking to the engine and the render registry. Glue only: every rule,
    every hint and every medal is the engine's answer (game.py and the modules it imports); the page never works out where a thrust goes. */
 (function () {
   "use strict";
@@ -11,7 +11,7 @@
     lastAction: "open",
     STORE_KEY: "zero-g-shift:state",
     BACKUP_KEY: "zero-g-shift:state-backup",
-    ENGINE_MODULES: ["rules.py", "solver.py", "bays_cargo.py", "bays_crates.py", "bays_posts.py", "bays_hatches.py", "bays_doors.py", "bays_hold.py", "bays.py", "progress.py", "render.py", "manifest.py", "notes.py", "hints.py", "goals.py"]
+    ENGINE_MODULES: ["rules.py", "solver.py", "bays_cargo.py", "bays_crates.py", "bays_posts.py", "bays_hatches.py", "bays_doors.py", "bays_hold.py", "bays.py", "progress.py", "render.py", "manifest.py", "notes.py", "hints.py", "goals.py", "info.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

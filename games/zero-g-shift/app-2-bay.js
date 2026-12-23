@@ -1,4 +1,4 @@
-/* Zero-G Shift, part 2 of 4: the bay (the SVG the engine draws), the slide animation, swipe, keys and the thrust pad. Glue only: the page turns a
+/* Zero-G Shift, part 2 of 5: the bay (the SVG the engine draws), the slide animation, swipe, keys and the thrust pad. Glue only: the page turns a
    swipe or a key into a "thrust" request and draws what comes back; where the thrust goes is the engine's answer. */
 (function () {
   "use strict";

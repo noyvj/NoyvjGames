@@ -8,6 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="icons/favicon-zero-g-shift.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
 <script src="../../shared/error-boundary.js" data-game-id="zero-g-shift"></script>
@@ -34,8 +36,11 @@
     <h1>Zero-G Shift</h1>
   </div>
   <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="bays-toggle-button" type="button" aria-expanded="false" aria-controls="bays-panel">Bays</button>
+    <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
   <p class="tagline">You are a loader on the freight hauler Marrow, in a bay with no gravity. Every thrust sends you or a crate gliding until something stops it. Dock every crate. Nothing is timed and nothing is lost.</p>
 
@@ -45,6 +50,20 @@
     <p id="manifest-summary" class="note manifest-summary"></p>
     <div id="manifest-holder" class="manifest-holder"></div>
     <div id="bays-body" class="bays-body"></div>
+  </section>
+  <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
+    <h2 id="info-page-heading">About Zero-G Shift</h2>
+    <p id="info-page-framing" class="info-page-framing"></p>
+    <h3 id="how-heading"></h3>
+    <ul id="how-list" class="how-list"></ul>
+    <h3 id="facts-heading">Where the ideas come from</h3>
+    <ul id="info-page-sources" class="info-page-sources"></ul>
+    <h3 id="pledge-heading"></h3>
+    <ul id="pledge-list" class="pledge-list"></ul>
+  </section>
+  <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
+    <h2 id="changelog-heading">What's New</h2>
+    <div id="changelog-entries"></div>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -65,6 +84,10 @@
     <div class="settings-row"><button id="reset-button" type="button" data-testid="zero-g-shift-reset">Start the whole ship over</button> <span class="note">Erases your delivered bays and medals. It asks first.</span></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty">
+    <div id="difficulty-slot"></div>
+  </section>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Bays cleared</span><span id="stat-cleared" class="stat-value">0</span></div>
@@ -155,13 +178,40 @@
        data-ad-slot="XXXXXXXXXX"></ins>
 </div>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="zero-g-shift"></script>
+<script src="../../shared/opening-screen.js" data-game-id="zero-g-shift" data-game-name="Zero-G Shift" data-tagline="Thrust, glide, dock. Plan every slide. Nothing is timed."></script>
 <script src="../../shared/story-toggle.js" data-game-id="zero-g-shift" data-story-selectors=".story-text"></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/difficulty.js"></script>
+<script>
+  // pc.js (the Desktop boot only) defines window.ZERO_G_SHIFT_PC_TUTORIAL_STEPS, because the Classic walkthrough points at buttons the Desktop layout
+  // turns into icons and windows. app-4-kit.js asks this function which steps to run.
+  window.zeroGShiftTutorialSteps = function (classicSteps) { return window.ZERO_G_SHIFT_PC_TUTORIAL_STEPS || classicSteps; };
+</script>
 <script src="app-1-core.js"></script>
 <script src="app-2-bay.js"></script>
 <script src="app-3-panels.js"></script>
+<script src="app-4-kit.js"></script>
 <script src="app.js"></script>
+<script src="../../shared/whats-new-banner.js" data-game-id="zero-g-shift"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "bays-toggle-button", panel: "bays-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "Bay: the arrow keys or W, A, S and D thrust; swiping the bay does the same on a touch screen",
+      "Bay: Z, B or Backspace steps back; R restarts; C asks Can I still win?",
+      "Every control is a real button, so Tab and Shift+Tab reach everything",
+      "Esc: close the open panel",
+    ],
+  });
+</script>
 </body>
 </html>

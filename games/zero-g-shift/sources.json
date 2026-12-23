@@ -1,0 +1,26 @@
+{
+  "game": "zero-g-shift",
+  "updated": "2026-12-23",
+  "research": [],
+  "inspiration": [
+    {
+      "title": "Sokoban",
+      "kind": "game",
+      "by": "Hiroyuki Imabayashi (Thinking Rabbit)",
+      "note": "The classic crate-pushing puzzle that put the idea of moving boxes onto marked squares into puzzle games. Zero-G Shift borrows only that idea; its rules and bays are its own."
+    },
+    {
+      "title": "Ice-sliding puzzles",
+      "kind": "other",
+      "note": "A genre of puzzle rooms where you keep sliding until you hit something. Here the same glide is what makes every move a plan."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}

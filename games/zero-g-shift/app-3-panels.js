@@ -1,4 +1,4 @@
-/* Zero-G Shift, part 3 of 4: the stats strip, the Bays panel with the Cargo Manifest (every deck, every bay open), the three goals, the hint ladder and the
+/* Zero-G Shift, part 3 of 5: the stats strip, the Bays panel with the Cargo Manifest (every deck, every bay open), the three goals, the hint ladder and the
    tally. Glue only. */
 (function () {
   "use strict";
