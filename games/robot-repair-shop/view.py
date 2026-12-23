@@ -4,6 +4,7 @@ import friends
 import gifts
 import goals
 import hints
+import info
 import render
 import render_bay
 import robots
@@ -183,7 +184,7 @@ def build(shop, message, ok, extra, difficulty="normal"):
     robot["figures"] = figures(shop, poses, mood)
     robot["mood"] = mood
     return {"ok": ok, "message": message, "robot": robot, "shelves": shelves_view(shop), "totals": totals(shop), "tally": dict(shop.tally),
-            "goals": goals.next_goals(shop), "difficulty": difficulty,
+            "goals": goals.next_goals(shop), "difficulty": difficulty, "info": info.view(),
             "door": door_view(shop), "friends": friends_view(shop),
             "tools": {t: friends.has_tool(shop, t) for t in gifts.TOOLS},
             "last": lines, "test": extra.get("test"), "verdict": extra.get("verdict")}

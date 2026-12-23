@@ -1,0 +1,20 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "Robot Repair Shop is open. Thirty-six quirky robots on six shelves roll into Sparrow Row Workshop: press a command to see what moves, put the cables right, and run the Test Rig. The later shelves bring inverters, stuck wires, robots wired in chains and six-port giants."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Every robot you mend becomes a friend. After your next repair it comes to the door with a gift: a keepsake, a note, or one of three tools (Chalk Notes, a Stethoscope and a Twin Probe). Visitors wait as long as you like."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "A hint ladder that only opens when you ask, a strip of three goals in any order, and an Easy, Normal or Hard choice that only changes how much help the ladder gives."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "An opening screen with a short skippable tutorial, an About page with its sources, this list, a keyboard help card (press ?), a light theme, text size, reduced motion and a switch for the robot wiggle."
+    }
+  ]
+}

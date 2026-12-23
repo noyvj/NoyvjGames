@@ -10,6 +10,7 @@
     $("toast").addEventListener("click", function () { A.showToast(""); });
     A.wireBench();
     A.wirePanels();
+    A.wireKit();
     $("reset-button").addEventListener("click", function () {
       A.askThen("robot-repair-shop-reset", "Start the whole shop over? Your fixed robots, friends, gifts and tally will be erased.", "Erase it", function () {
         A.knownEarned = null;
@@ -22,6 +23,7 @@
   }
 
   async function boot() {
+    var changelog = A.loadChangelog();
     var pyodide = await window.loadPyodide();
     for (var i = 0; i < A.ENGINE_MODULES.length; i++) {
       var source = await (await fetch(A.ENGINE_MODULES[i], { cache: "no-cache" })).text();
@@ -36,7 +38,9 @@
       try { A.engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
     }
     $("engine-status").textContent = "";
-    send({ action: "open" });
+    A.sendDifficulty();
+    await changelog;
+    A.initTutorial();
   }
 
   wire();

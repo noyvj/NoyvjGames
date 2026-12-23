@@ -39,7 +39,7 @@ def test_the_dev_tools_are_not_loaded_by_the_page():
 def test_the_app_scripts_load_after_the_save_widget_and_app_js_boots_last():
     tail = HTML[HTML.index("pyodide.js"):]
     order = ["shared/hub-auth.js", "shared/save-widget.js", "shared/story-toggle.js", "shared/confirm-dialog.js", 'src="app-1-core.js"',
-             'src="app-2-bench.js"', 'src="app-3-panels.js"', 'src="app.js"']
+             'src="app-2-bench.js"', 'src="app-3-panels.js"', 'src="app-4-kit.js"', 'src="app.js"']
     positions = [tail.index(name) for name in order]
     assert positions == sorted(positions)
     for path in APP_FILES:

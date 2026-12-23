@@ -1,0 +1,36 @@
+{
+  "game": "robot-repair-shop",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Patch panel",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Patch_panel",
+      "read": "2026-12-24",
+      "note": "Supplies the About page fact \"Patch bays\": Your patch bay is the same idea on a robot-sized scale: move the cable, not the robot."
+    },
+    {
+      "title": "Signal chain",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Signal_chain",
+      "read": "2026-12-24",
+      "note": "Supplies the About page fact \"Signal chains\": The Chains shelf is two robots wired that way: what the front half does is what the back half hears."
+    },
+    {
+      "title": "Troubleshooting",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Troubleshooting",
+      "read": "2026-12-24",
+      "note": "Supplies the About page fact \"Finding a fault\": Every press is a test. After enough of them only one wiring is possible, and the last wire can be worked out without pressing it."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}

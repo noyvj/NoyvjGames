@@ -173,3 +173,10 @@ html[data-animate="on"]:not([data-reduced-motion="true"]) .rr-body.moved { anima
 .rr-ghost { fill: none; stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; opacity: 0.95; }
 .rr-ghost.rr-c0 { stroke: var(--c0); } .rr-ghost.rr-c1 { stroke: var(--c1); } .rr-ghost.rr-c2 { stroke: var(--c2); }
 .rr-ghost.rr-c3 { stroke: var(--c3); } .rr-ghost.rr-c4 { stroke: var(--c4); } .rr-ghost.rr-c5 { stroke: var(--c5); }
+
+/* The About, What's New and difficulty panels. */
+.info-page-sources { list-style: none; padding: 0; }
+.how-list, .pledge-list { padding-left: 1.1rem; }
+.changelog-date { font-weight: 700; color: var(--accent); }
+.changelog-text { margin: 0.1rem 0 0.6rem; }
+#difficulty-panel { padding: 0.3rem 0.8rem; }
