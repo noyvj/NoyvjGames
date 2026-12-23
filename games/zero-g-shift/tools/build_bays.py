@@ -49,6 +49,10 @@ def swapped_pads(spec):
     return out
 
 
+def check_all(bay, a, *features):
+    return all(needs(f)(bay, a) for f in features)
+
+
 def needs(feature):
     """A test that the deck's new part really matters: take it away and the par changes (or the bay cannot be solved)."""
     def check(bay, a):
@@ -61,6 +65,10 @@ def needs(feature):
             return "b" in "".join(bay.rows) and par_of(without(spec, "b")) != a.par
         if feature == "door":
             return bool(bay.door) and par_of(without(spec, "=", door=True)) != a.par
+        if feature == "post":
+            return "o" in "".join(bay.rows) and par_of(without(spec, "o")) != a.par
+        if feature == "post+pads":
+            return check_all(bay, a, "post", "pads")
         if feature == "pads":
             return len(bay.kinds_in_play) >= 2 and par_of(swapped_pads(spec)) != a.par
         return True

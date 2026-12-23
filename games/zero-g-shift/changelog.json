@@ -1,0 +1,28 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "A Desktop layout for wide windows: the bay fills the stage, the thrust buttons, hints and legend stand in a column beside it, and the Cargo Manifest, Achievements and Settings open as windows from icons or the Menu (Esc). It is the same game and the same save as the Classic layout, and you can switch back to Classic from the opening screen."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "Zero-G Shift is ready to play: forty-eight bays on six decks of the freight hauler Marrow, from open floor and a single crate to the big holds with hatches, bumpers and airlock doors. Every bay has been checked by a solver, and every deck and bay is open from the start."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "A hint ladder on every bay, only when you ask: a nudge about which crate to look at, an arrow for the first thrust, then the whole way drawn as a dotted path with a Play it button. Hints are worked out from where you are now. A strip of three goals stays in view and an Easy, Normal or Hard choice sets how much help the ladder gives."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "Step back and Restart are free and unlimited, and Step back straight after a Restart brings your attempt back. Can I still win? tells you whether the bay can still be cleared and, if not, which move broke it, without changing anything."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "The Cargo Manifest shows the ship as a cutaway, one cell per bay, with a tick for a delivered bay and a gold ring for par. Medals are Par, Par + 3 and Done, and your best is always kept."
+    },
+    {
+      "date": "2026-12-23",
+      "entry": "Zero-G Shift now has a front door and a manual: an opening screen with a short tutorial you can skip, an About page, this What's New list, a keyboard help card (press ?) and a question before the one destructive button. There is a light theme, a text size control, reduced motion and a switch for the slide animation."
+    }
+  ]
+}

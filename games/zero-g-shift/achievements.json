@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_delivery",
+      "label": "First Delivery",
+      "description": "Deliver your first bay."
+    },
+    {
+      "id": "ten_bays",
+      "label": "Ten Bays",
+      "description": "Deliver 10 bays."
+    },
+    {
+      "id": "twenty_four_bays",
+      "label": "Twenty-Four Bays",
+      "description": "Deliver 24 bays."
+    },
+    {
+      "id": "all_forty_eight",
+      "label": "All Forty-Eight",
+      "description": "Deliver every bay."
+    },
+    {
+      "id": "deck_done",
+      "label": "Deck Done",
+      "description": "Deliver every bay of one deck."
+    },
+    {
+      "id": "four_decks",
+      "label": "Four Decks",
+      "description": "Deliver every bay of four decks."
+    },
+    {
+      "id": "at_par",
+      "label": "At Par",
+      "description": "Dock 5 bays at par."
+    },
+    {
+      "id": "par_hand",
+      "label": "Par Hand",
+      "description": "Dock 20 bays at par."
+    },
+    {
+      "id": "perfect_hold",
+      "label": "Perfect Hold",
+      "description": "Dock every bay of one deck at par."
+    },
+    {
+      "id": "long_slide",
+      "label": "Long Slide",
+      "description": "Make a single slide of 8 cells or more."
+    },
+    {
+      "id": "doorkeeper",
+      "label": "Doorkeeper",
+      "description": "Clear a bay with an airlock door."
+    },
+    {
+      "id": "hatch_runner",
+      "label": "Hatch Runner",
+      "description": "Slide a crate through a hatch."
+    },
+    {
+      "id": "back_out",
+      "label": "Back Out",
+      "description": "Step back after a move that left a bay impossible to clear."
+    },
+    {
+      "id": "nothing_wasted",
+      "label": "Nothing Wasted",
+      "description": "Clear a bay in exactly par without asking for a hint."
+    }
+  ]
+}

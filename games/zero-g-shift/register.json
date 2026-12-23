@@ -1,0 +1,103 @@
+{
+  "name": "Zero-G Shift",
+  "working_title": true,
+  "blurb": "A weightless cargo bay puzzle: every thrust sends you or a crate gliding until something stops it, so plan each slide to dock every crate. Forty-eight proved bays on six decks of the freight hauler Marrow, nothing timed. Working title.",
+  "tags": [
+    "space",
+    "quick"
+  ],
+  "tag_labels": [
+    "Space",
+    "Quick"
+  ],
+  "glow": "#f0c24a",
+  "bg": [
+    "#141a2a",
+    "#080a10"
+  ],
+  "status": "All 7 folder milestones complete: you are a loader on the hauler Marrow, in bays with no gravity; every thrust sends you or a crate gliding until something stops it, so plan each slide to dock every crate (48 bays on six decks, each proved solvable by a solver, free unlimited Step back and Restart, a Can I still win? check, a hint ladder worked from where you are, three goals, a Cargo Manifest ship cutaway, Par medals, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck. Hub registration (QI-9-R) is still to do.",
+  "session": "medium",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "pick",
+      "bay": "first-pallet"
+    },
+    {
+      "action": "thrust",
+      "d": "D"
+    },
+    {
+      "action": "thrust",
+      "d": "R"
+    },
+    {
+      "action": "thrust",
+      "d": "D"
+    },
+    {
+      "action": "thrust",
+      "d": "L"
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "back"
+    },
+    {
+      "action": "check"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "play_answer"
+    },
+    {
+      "action": "pick",
+      "bay": "matched-pair"
+    },
+    {
+      "action": "thrust",
+      "d": "U"
+    },
+    {
+      "action": "thrust",
+      "d": "L"
+    },
+    {
+      "action": "check"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    }
+  ],
+  "smoke_steps": 300
+}
