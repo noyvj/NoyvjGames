@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "note": "Z-6: the weekly hub-wide challenge rotation. The pick for a week is a pure function of the UTC date: the week number counted from `anchor` (a Monday) picks rotation[week mod length], so the schedule never runs out and everybody sees the same one. Every entry names a real game and a modifier id that game's weekly adapter (games/<game>/<game>_weekly.py) implements, uses only things the game already does, and should take 1 to 2 hours at most. Add entries at the end only (the order decides which week gets which).",
+  "anchor": "2026-12-21",
+  "rotation": [
+    {
+      "game": "grid", "modifier": "grid_level_coal_town", "minutes": 45,
+      "title": "Grid: win the Coal town level",
+      "rules": "Take the Coal town campaign level: five coal plants already stand, and you have 8 rounds to cover demand with at least 60% of capacity not fossil. Taking it on starts the level for you if you have not built anything yet.",
+      "done_when": "The level shows its goal reached (a campaign run is never filed in your career, so nothing about your record changes)."
+    },
+    {
+      "game": "drift", "modifier": "drift_standard_thriving", "minutes": 60,
+      "title": "Drift: Standard tier, Thriving by round 16",
+      "rules": "Play the Standard tier (the Crisis Calendar on) and bring your region to the Thriving band by round 16. Taking it on switches to Standard if you are still before round 1.",
+      "done_when": "Your region reaches Thriving in round 16 or earlier on the Standard tier."
+    },
+    {
+      "game": "thaw", "modifier": "thaw_severe_calm", "minutes": 75,
+      "title": "Thaw: Severe preset, no critical round through round 24",
+      "rules": "Run the Severe preset and keep Region A out of the critical tier for 23 rounds in a row, using preserve and monitor early. Taking it on picks Severe for you if you are still before round 1 (a Severe run is unranked).",
+      "done_when": "You reach round 24 on Severe and no round so far has read critical."
+    },
+    {
+      "game": "aftermath", "modifier": "aftermath_deluge_famine", "minutes": 30,
+      "title": "Aftermath: Deluge and Famine, finish with 25 resources",
+      "rules": "Take the Deluge curse (floods 1.5 times as severe) and the Famine curse (growth pays half) on a classic run, and still finish it with at least 25 resources left. Taking it on sets both curses if the run has not started.",
+      "done_when": "The run's last event is resolved with 25 or more resources left and both curses on."
+    },
+    {
+      "game": "sol", "modifier": "sol_lean_earth", "minutes": 60,
+      "title": "SOL: a lean, clean Earth",
+      "rules": "Terraform Earth to 50% with at most 6 Auto-Miners, at least 3 Recyclers and Earth's ecology at 80% or better.",
+      "done_when": "All four of those hold on Earth at the same moment (the card shows each one)."
+    },
+    {
+      "game": "grid", "modifier": "grid_level_old_guard", "minutes": 45,
+      "title": "Grid: win the Old guard level",
+      "rules": "Take the Old guard campaign level: two coal and two gas plants already run, and you have 10 rounds to get at least half of capacity clean while covering demand.",
+      "done_when": "The level shows its goal reached."
+    },
+    {
+      "game": "drift", "modifier": "drift_rigorous_net_positive", "minutes": 60,
+      "title": "Drift: Rigorous tier, net positive by round 14",
+      "rules": "Play the Rigorous tier (Crisis Calendar and twice the pressure) and make integration pay for itself by round 14.",
+      "done_when": "Your region turns net-positive in round 14 or earlier on the Rigorous tier."
+    },
+    {
+      "game": "thaw", "modifier": "thaw_standard_saved", "minutes": 60,
+      "title": "Thaw: save 20 degrees by round 24",
+      "rules": "On the Standard preset, hold Region A at least 20 degrees below its undampened path by round 24.",
+      "done_when": "Region A's degrees saved reach 20 in round 24 or earlier."
+    },
+    {
+      "game": "aftermath", "modifier": "aftermath_fortified_slum", "minutes": 30,
+      "title": "Aftermath: Fortified Slum, finish with 120 resources",
+      "rules": "Begin a classic run with the Fortified Slum twist (+2 resilience, your first growth unit pays nothing) and finish it with at least 120 resources left. Taking it on sets the twist if the run has not started.",
+      "done_when": "The run's last event is resolved with 120 or more resources left and the twist on."
+    },
+    {
+      "game": "sol", "modifier": "sol_green_economy", "minutes": 60,
+      "title": "SOL: a green economy on Earth",
+      "rules": "Run at least 5 Auto-Miners on Earth while keeping its ecology at 90% or better and its terraforming at 30% or more.",
+      "done_when": "All three hold on Earth at the same moment (the card shows each one)."
+    },
+    {
+      "game": "grid", "modifier": "grid_level_net_zero_grid", "minutes": 90,
+      "title": "Grid: win the Net-zero grid level",
+      "rules": "Take the Net-zero grid campaign level: four coal plants stand on a 500-fund budget, and you have 12 rounds to cover demand with at least 90% of capacity not fossil.",
+      "done_when": "The level shows its goal reached."
+    },
+    {
+      "game": "drift", "modifier": "drift_demanding_thriving", "minutes": 75,
+      "title": "Drift: Demanding tier, Thriving by round 12",
+      "rules": "Begin the Demanding tier (Crisis Start: 150 funds and a backlog already arrived) and bring your region to Thriving by round 12. It has to be chosen before round 1.",
+      "done_when": "Your region reaches Thriving in round 12 or earlier on the Demanding tier."
+    }
+  ]
+}
