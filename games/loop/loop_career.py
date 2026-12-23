@@ -10,7 +10,7 @@ import loop_runstate as runstate
 from loop_bridge import _window
 from loop_model import ChainState
 from loop_rules import (
-    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_CATEGORIES, LAB_TREE, LEAN_CLOSE_EXTRACTION, PATENT_CAP, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
+    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_CATEGORIES, LAB_TREE, LEAN_CLOSE_EXTRACTION, PATENT_CAP, PLATES, PUZZLES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
     RING_THEME_UNLOCKS, SPEED_CLOSE_CYCLE,
 )
 
@@ -27,6 +27,7 @@ career_best = {}  # picked category -> {"fastest_close", "lowest_extraction", "b
 career_counts = {"cycles": 0, "chains_closed": 0}
 career_franchise = {"level": 0}  # GH-10: franchise level earned (0..FRANCHISE_MAX_LEVEL); survives Start New Chain, saved in the career
 career_lab = {"patents": 0, "owned": []}  # GH-4: Patents earned in all, and the Loop Lab nodes bought with them
+career_puzzles = {}  # GH-6: puzzle id -> {"stars", "cycles"}
 FOUNDER_POINTS_PER_CLOSED_CHAIN = 15
 FOUNDER_POINTS_PER_CATEGORY = 30
 FOUNDER_RANKS = (
@@ -60,7 +61,7 @@ def award_patents(chain):
 
 def founder_stats():
     """H-12: (cycles run, chains closed, goods mastered) across the whole career, including the chain in play."""
-    live = runstate.chain.tuning is None  # H-2: a custom (tuned) chain never counts toward the career
+    live = runstate.chain.tuning is None and runstate.chain.puzzle is None  # H-2 / GH-6: a custom (tuned) chain never counts toward the career
     cycles = career_counts["cycles"] + (len(runstate.chain.circular_fraction_log) if live else 0)
     closed = career_counts["chains_closed"] + (1 if live and runstate.chain.first_loop_closed_cycle is not None else 0)
     mastered = len(career_closed_categories & set(ALL_GOODS))
@@ -176,8 +177,8 @@ def split_best_key(key):
 def _update_career():
     """Idempotent: folds the current chain into the career records. Called after every
     action, so it must only ever add or improve."""
-    if runstate.chain.tuning:
-        return  # H-2: a custom chain is left out of every record, plate and speed flag
+    if runstate.chain.tuning or runstate.chain.puzzle:
+        return  # H-2 / GH-6: custom and puzzle chains are left out of every record, plate and speed flag
     category = runstate.chain.picked_category
     if runstate.chain.last_cycle_mix is not None:  # the last cycle ran fully closed
         career_closed_categories.add(category)
@@ -218,7 +219,7 @@ def _update_career():
 def career_state():
     """JSON-safe copy of the career (empty dict when there is nothing to save)."""
     if not (career_closed_categories or career_plates or career_speed or career_best or any(career_counts.values())
-            or career_franchise["level"] or career_lab["patents"] or career_lab["owned"]):
+            or career_franchise["level"] or career_lab["patents"] or career_lab["owned"] or career_puzzles):
         return {}
     state = {
         "closed": sorted(career_closed_categories),
@@ -232,6 +233,8 @@ def career_state():
         state["franchise"] = career_franchise["level"]
     if career_lab["patents"] or career_lab["owned"]:
         state["lab"] = {"patents": career_lab["patents"], "owned": list(career_lab["owned"])}
+    if career_puzzles:
+        state["puzzles"] = {key: dict(value) for key, value in sorted(career_puzzles.items())}
     return state
 
 
@@ -251,8 +254,18 @@ def load_career(data):
     career_counts.update({"cycles": 0, "chains_closed": 0})
     career_franchise["level"] = 0
     career_lab.update({"patents": 0, "owned": []})
+    career_puzzles.clear()
     if not isinstance(data, dict):
         return
+    puzzles = data.get("puzzles")
+    if isinstance(puzzles, dict):
+        known = {level["id"] for level in PUZZLES}
+        for key, value in puzzles.items():
+            if key not in known or not isinstance(value, dict):
+                continue
+            stars, cycles = value.get("stars"), value.get("cycles")
+            if type(stars) is int and 1 <= stars <= 3 and type(cycles) is int and 1 <= cycles <= 100:
+                career_puzzles[key] = {"stars": stars, "cycles": cycles}
     lab = data.get("lab")
     if isinstance(lab, dict):
         earned = lab.get("patents")
@@ -368,7 +381,7 @@ def best_circular_percent(category):
         [rec.get("best_circular", 0.0) for key, rec in career_best.items() if (split_best_key(key) or ("",))[0] == category],
         default=0.0,
     )
-    if runstate.chain.picked_category == category and runstate.chain.circular_fraction_log:
+    if runstate.chain.picked_category == category and runstate.chain.circular_fraction_log and not runstate.chain.puzzle:
         value = max(value, round(100 * max(runstate.chain.circular_fraction_log), 1))
     return value
 

@@ -18,7 +18,7 @@ from loop_slots import (
 def switch_slot(index):
     """Puts the chain in play away in its slot and brings the chosen slot's chain back (a fresh chain for an empty slot).
     Nothing is lost either way: both chains stay in the save. Returns True when something changed."""
-    if not (isinstance(index, int) and not isinstance(index, bool) and 0 <= index < SLOT_COUNT) or index == runstate.active_slot:
+    if not (isinstance(index, int) and not isinstance(index, bool) and 0 <= index < SLOT_COUNT) or index == runstate.active_slot or runstate.parked_chain is not None:
         return False
     whole = get_state()
     entry = slot_table[runstate.active_slot]

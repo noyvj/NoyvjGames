@@ -19,6 +19,12 @@ from loop_slots import slots_to_save
 
 
 def get_state():
+    """The save. While a puzzle is being played (GH-6) it is the set-aside chain's save, not the puzzle's."""
+    with runstate.real_chain():
+        return _build_state()
+
+
+def _build_state():
     """Return every piece of Loop's tracked state as a plain, JSON-safe
     dict. `chain` is the primary stateful object in the game — its dict/
     list attributes (`circularity_investment`, `circular_fraction_log`)

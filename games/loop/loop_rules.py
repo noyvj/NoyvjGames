@@ -88,6 +88,26 @@ LAB_BAY = {"node": "bay", "label": "Remanufacturing Bay", "cost": 55, "supply": 
 PATENT_CAP = 999
 
 
+def _puzzle(level_id, title, funds, goal, limit, par, kind="level", allowed=("repair", "reuse", "recycle"),
+            target=PRODUCTION_TARGET, tier="everyday", max_extracted=None):
+    return {"id": level_id, "title": title, "kind": kind, "funds": funds, "goal": goal, "limit": limit, "par": par,
+            "allowed": allowed, "target": target, "tier": tier, "max_extracted": max_extracted}
+
+
+# GH-6 Chain Puzzle Mode: every fifth level adds a rule or a mode. `par` cycles earn three stars.
+PUZZLES = (
+    _puzzle("first_link", "First link", 200, 0.4, 6, 1),
+    _puzzle("only_reuse", "Only reuse", 100, 0.9, 8, 3, allowed=("reuse",)),
+    _puzzle("repair_town", "Repair town", 60, 0.8, 8, 3, allowed=("repair",), target=70.0),
+    _puzzle("bought_in", "Bought in", 80, 0.8, 8, 2, allowed=("trade", "regional")),
+    _puzzle("small_footprint", "Small footprint", 100, 1.0, 8, 3, kind="mechanic", max_extracted=110),
+    _puzzle("heavy_goods", "Heavy goods", 100, 0.9, 9, 3, target=70.0, tier="buildings"),
+    _puzzle("far_and_near", "Far and near", 0, 1.0, 9, 3, allowed=("recycle", "overseas")),
+    _puzzle("from_nothing", "From nothing", 0, 1.0, 10, 3, allowed=("repair", "reuse"), target=70.0),
+    _puzzle("tight_yard", "Tight yard", 0, 1.0, 10, 4, tier="vehicles", max_extracted=160),
+)
+
+
 def clean_tuning(raw):
     """H-2: a tuning that really changes the rules (all fields in range), else None: bad values and the normal rules
     both give None, because a chain with the normal rules is not custom."""

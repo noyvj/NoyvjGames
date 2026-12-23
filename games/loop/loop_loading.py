@@ -5,6 +5,7 @@ from loop_achievements import _seed_achievement_toast_baseline
 from loop_career import _finite_number, load_career
 from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
+from loop_puzzles import leave_puzzle
 from loop_renderer import render
 from loop_rules import (
     ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
@@ -36,6 +37,8 @@ def load_state(data):
     module-level reset-survivor counters) defaults defensively via
     `.get(..., <safe default>)` so a save from before that field existed
     loads cleanly instead of raising KeyError."""
+
+    leave_puzzle()  # GH-6: a load always lands on the player's own chain
 
     runstate.chain.cycle_number = data["cycle_number"]
     runstate.chain.funds = data["funds"]

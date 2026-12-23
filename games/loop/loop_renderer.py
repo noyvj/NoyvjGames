@@ -14,6 +14,7 @@ from loop_best_ghost import maybe_update_best_ghost, render_best_ghost
 from loop_ghost_codes import render_ghost
 from loop_info_panel import render_info_page
 from loop_lab import render_lab
+from loop_puzzles import render_puzzle, unlock_puzzle_controls
 from loop_ledger import render_ledger_and_past
 from loop_messages import (
     _request_community_comparison, chain_flow_message, circular_trend_message, cycles_to_close_loop_message,
@@ -46,6 +47,7 @@ from loop_visual_maps import render_visual_views
 
 
 def render():
+    unlock_puzzle_controls()  # GH-6
     render_info_page()
     update_achievements_display()
     update_changelog_display()
@@ -396,3 +398,4 @@ def render():
     render_ghost()  # GH-28 / H-7
     maybe_update_best_ghost()  # Z-3d1
     render_best_ghost()
+    render_puzzle()  # GH-6: last, so it can switch off what a puzzle does not offer

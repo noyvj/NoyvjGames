@@ -175,6 +175,11 @@ ACHIEVEMENT_PROGRESS = {
 
 
 def achievement_ids_earned():
+    with runstate.real_chain():
+        return _achievement_ids_earned()
+
+
+def _achievement_ids_earned():
     """Every achievement id currently satisfied, in catalog order — the
     value that rides the existing save/sync mechanism via get_state()'s
     "achievements_earned" field (ACHIEVEMENTS-SYSTEM-DESIGN.md). Always
@@ -217,6 +222,11 @@ def on_toggle_achievements(event=None):
 
 
 def update_achievements_display():
+    with runstate.real_chain():  # GH-6: a puzzle's chain never shows as earned
+        _update_achievements_display()
+
+
+def _update_achievements_display():
     toggle = document.getElementById("achievements-toggle-button")
     panel = document.getElementById("achievements-panel")
     earned_count = len(achievement_ids_earned())
@@ -365,6 +375,8 @@ def _check_new_achievements_for_toast(delay_ms=0):
     original behavior. Which achievement(s) newly unlocked — and whether
     they get shown at all — is decided the same way regardless of timing;
     only *when* the resulting toast becomes visible changes."""
+    if runstate.chain.puzzle:
+        return  # GH-6: nothing is earned inside a puzzle
     earned_now = set(achievement_ids_earned())
     _story_reach_all(earned_now)
     newly = earned_now - runstate._achievements_seen_ids

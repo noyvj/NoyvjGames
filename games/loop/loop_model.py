@@ -107,6 +107,24 @@ class ChainState:
         self.lab_funds = 0
         self.lab_variants = []
         self.lab_bay = 0
+        # GH-6: the puzzle this chain is playing (a PUZZLES entry), or None for an ordinary chain. Never saved.
+        self.puzzle = None
+
+    def allows(self, kind):
+        """GH-6: a puzzle may rule some purchases out."""
+        return self.puzzle is None or kind in self.puzzle["allowed"]
+
+    def puzzle_outcome(self):
+        """GH-6: "won" or "failed" once the puzzle is decided, else "" (also "" for an ordinary chain)."""
+        level = self.puzzle
+        if level is None or not self.circular_fraction_log:
+            return ""
+        budget = level.get("max_extracted")
+        if budget is not None and self.total_extracted > budget:
+            return "failed"
+        if self.circular_fraction_log[-1] >= level["goal"] - 1e-9:
+            return "won"
+        return "failed" if len(self.circular_fraction_log) >= level["limit"] else ""
 
     def lab_used(self):
         return bool(self.lab_funds or self.lab_variants or self.lab_bay)
@@ -132,7 +150,7 @@ class ChainState:
     def invest_bay(self):
         """GH-4: the fourth slot. The caller checks that the Lab has unlocked it."""
         cost = self.bay_cost()
-        if self.lab_bay >= LAB_BAY["max"] or self.funds < cost:
+        if self.puzzle is not None or self.lab_bay >= LAB_BAY["max"] or self.funds < cost:
             return False
         self.funds -= cost
         self.lab_bay += 1
@@ -167,7 +185,7 @@ class ChainState:
         """GH-10: the loop has closed, the score passes the bar, and the chain is one that counts (not assisted, not custom)."""
         bar = self.franchise_bar()
         return (
-            bar is not None and self.first_loop_closed_cycle is not None and not self.assist_used
+            self.puzzle is None and bar is not None and self.first_loop_closed_cycle is not None and not self.assist_used
             and self.tuning is None and self.standard_score() >= bar
         )
 
@@ -224,7 +242,7 @@ class ChainState:
     def can_choose_mode(self):
         """H13/H23: the modes change the rules of the whole chain, so they
         can only be picked before anything has been produced."""
-        return self.total_produced == 0 and self.cycle_number == 1
+        return self.puzzle is None and self.total_produced == 0 and self.cycle_number == 1
 
     def set_assist(self, mode):
         """H-8: Off / Hints / Guided. Switching it on at any point tags the chain as assisted for good
@@ -343,7 +361,7 @@ class ChainState:
         return self._scaled(CULTURE_BASE_COST * (self.culture_level + 1))
 
     def invest_culture(self):
-        if self.culture_level >= CULTURE_MAX_LEVEL:
+        if self.puzzle is not None or self.culture_level >= CULTURE_MAX_LEVEL:
             return False
         cost = self.culture_cost()
         if self.funds < cost:
@@ -355,7 +373,7 @@ class ChainState:
 
     def redesign_unlocked(self):
         """H3: opens once the loop has closed at least once."""
-        return self.first_loop_closed_cycle is not None
+        return self.puzzle is None and self.first_loop_closed_cycle is not None
 
     def redesign_cost(self, measure):
         return self._scaled(REDESIGN_BASE_COST * (self.redesign_level[measure] + 1))
@@ -376,7 +394,7 @@ class ChainState:
     def set_waste_focus(self, measure):
         """Freely switchable and free (the trade-off is structural: only one
         measure can carry the bonus at a time). None clears it."""
-        if measure is not None and not (isinstance(measure, str) and measure in CIRCULARITY_INVESTMENTS):
+        if self.puzzle is not None or (measure is not None and not (isinstance(measure, str) and measure in CIRCULARITY_INVESTMENTS)):
             return False
         self.waste_focus = measure
         return True
@@ -476,7 +494,7 @@ class ChainState:
 
     def invest_trade_link(self):
         cost = self.unit_cost("trade")
-        if self.funds < cost:
+        if self.funds < cost or not self.allows("trade"):
             return False
         self.funds -= cost
         self.trade_link_investment += 1
@@ -490,7 +508,7 @@ class ChainState:
         unit (see REGIONAL_TRADE_COST/REGIONAL_IMPORT_SUPPLY_PER_UNIT
         above for the exact trade-off)."""
         cost = self.unit_cost("regional")
-        if self.funds < cost:
+        if self.funds < cost or not self.allows("regional"):
             return False
         self.funds -= cost
         self.regional_trade_investment += 1
@@ -501,7 +519,7 @@ class ChainState:
     def invest_overseas_trade(self):
         """H1: the third trading partner (see OVERSEAS_TRADE_COST)."""
         cost = self.unit_cost("overseas")
-        if self.funds < cost:
+        if self.funds < cost or not self.allows("overseas"):
             return False
         self.funds -= cost
         self.overseas_trade_investment += 1
@@ -518,7 +536,7 @@ class ChainState:
     def affordable_count(self, kind, wanted):
         """H-14: how many of `wanted` purchases of `kind` the funds cover right now."""
         cost = self.unit_cost(kind)
-        return max(0, min(int(wanted), int(self.funds // cost)))
+        return max(0, min(int(wanted), int(self.funds // cost))) if self.allows(kind) else 0
 
     def invest_many(self, kind, count):
         """H-14: buys up to `count` of `kind`, one after the other, stopping when the funds run
@@ -568,7 +586,7 @@ class ChainState:
 
     def invest_circularity(self, measure):
         cost = self.unit_cost(measure)
-        if self.funds < cost:
+        if self.funds < cost or not self.allows(measure):
             return False
         self.funds -= cost
         self.circularity_investment[measure] += 1
@@ -616,6 +634,8 @@ class ChainState:
         return True
 
     def advance_cycle(self, note=""):
+        if self.puzzle_outcome():
+            return  # GH-6: a decided puzzle stops here
         self.rewind_snapshot = self._snapshot()
         funds_before = self.funds
         # H-10: what the cycle looked like going in (the supply mix, the partners that delivered, the price).

@@ -1,0 +1,196 @@
+"""GH-6 Chain Puzzle Mode: hand-authored levels played on a chain of their own while the player's chain is set aside
+(runstate.parked_chain), picked on the shared level select (shared/level-select.js through loop-levels.js).
+Every `par` is a cycle count a solver reached (tests/test_puzzles.py plays it again)."""
+
+import json
+
+from js import document
+from pyodide.ffi import create_proxy
+
+import loop_runstate as runstate
+from loop_career import career_puzzles
+from loop_model import ChainState
+from loop_planner import plan_clear
+from loop_rules import BUY_KINDS, CIRCULARITY_INVESTMENTS, PUZZLES
+
+PUZZLE_BY_ID = {level["id"]: level for level in PUZZLES}
+KIND_NAMES = {"trade": "Trade Link", "regional": "Regional Partner", "overseas": "Overseas Consortium"}
+KIND_NAMES.update({m: spec["label"] for m, spec in CIRCULARITY_INVESTMENTS.items()})
+BUY_BUTTONS = {
+    "repair": "repair-invest-button", "reuse": "reuse-invest-button", "recycle": "recycle-invest-button",
+    "trade": "trade-link-invest-button", "regional": "regional-trade-invest-button",
+    "overseas": "overseas-trade-invest-button",
+}
+# Buttons nothing else re-enables: they are unlocked at the start of a render and locked again at its end.
+PUZZLE_LOCKS = (
+    "reset-chain-button", "advance-cycle-button", "culture-invest-button", "insurance-button", "market-shocks-button",
+    "rival-button", "pool-donate-button",
+) + tuple(f"{what}-{m}-button" for what in ("focus", "redesign") for m in CIRCULARITY_INVESTMENTS)
+_locked = []
+
+
+def requires_count(index):
+    """The first three are open; each later one needs one more level finished."""
+    return max(0, index - 2)
+
+
+def puzzle_unlocked(level_id):
+    ids = [level["id"] for level in PUZZLES]
+    if level_id not in ids:
+        return False
+    return len([i for i in career_puzzles if i != level_id]) >= requires_count(ids.index(level_id))
+
+
+def stars_for(level, cycles):
+    if cycles <= level["par"]:
+        return 3
+    return 2 if cycles <= level["par"] + 1 else 1
+
+
+def stars_text(stars):
+    return "\u2605" * stars + "\u2606" * (3 - stars)
+
+
+def enter_puzzle(level_id):
+    """Sets the chain in play aside (once) and starts the level on a fresh chain. False for an unknown or locked one."""
+    if not puzzle_unlocked(level_id):
+        return False
+    level = PUZZLE_BY_ID[level_id]
+    if runstate.parked_chain is None:
+        runstate.parked_chain = runstate.chain
+    chain = ChainState()
+    chain.puzzle = level
+    chain.funds = float(level["funds"])
+    chain.target = float(level["target"])
+    chain.tier = level["tier"]
+    runstate.chain = chain
+    plan_clear()
+    return True
+
+
+def leave_puzzle():
+    """Brings the set-aside chain back. False when no puzzle is being played."""
+    if runstate.parked_chain is None:
+        return False
+    runstate.chain, runstate.parked_chain = runstate.parked_chain, None
+    plan_clear()
+    return True
+
+
+def note_puzzle_result():
+    """After a cycle: a won level keeps its most stars and fewest cycles. Returns the stars just earned, else 0."""
+    chain = runstate.chain
+    if chain.puzzle is None or chain.puzzle_outcome() != "won":
+        return 0
+    cycles = len(chain.circular_fraction_log)
+    stars = stars_for(chain.puzzle, cycles)
+    old = career_puzzles.get(chain.puzzle["id"])
+    if old is None or cycles < old["cycles"]:
+        career_puzzles[chain.puzzle["id"]] = {"stars": max(stars, old["stars"] if old else 0), "cycles": cycles}
+    return stars
+
+
+def goal_text(level):
+    text = f"Reach {level['goal'] * 100:.0f}% circular in one cycle within {level['limit']} cycles (3 stars by cycle {level['par']})."
+    if level["max_extracted"] is not None:
+        text += f" Extract no more than {level['max_extracted']:.0f} units in all."
+    if len(level["allowed"]) < len(BUY_KINDS):
+        text += " You can only buy: " + ", ".join(KIND_NAMES[k] for k in level["allowed"]) + "."
+    return text
+
+
+def progress_text():
+    chain = runstate.chain
+    level = chain.puzzle
+    used = len(chain.circular_fraction_log)
+    outcome = chain.puzzle_outcome()
+    budget = level["max_extracted"]
+    spent = "" if budget is None else f" Extracted {chain.total_extracted:.0f} of {budget:.0f}."
+    if outcome == "won":
+        return f"Solved in {used} cycle{'' if used == 1 else 's'}: {stars_text(stars_for(level, used))}.{spent}"
+    if outcome == "failed":
+        over = budget is not None and chain.total_extracted > budget
+        return ("Over the extraction limit." if over else "Out of cycles.") + spent + " Retry to try another way."
+    return f"Cycle {used + 1} of {level['limit']}.{spent}"
+
+
+def levels_view():
+    """What the level select needs: the level cards and the player's progress."""
+    levels = [{
+        "id": level["id"], "title": level["title"], "kind": level["kind"], "blurb": goal_text(level),
+        "requires_count": requires_count(i), "better": "higher",
+    } for i, level in enumerate(PUZZLES)]
+    done = [i for i in PUZZLE_BY_ID if i in career_puzzles]
+    best = {
+        i: {"value": career_puzzles[i]["stars"],
+            "text": f"{stars_text(career_puzzles[i]['stars'])} in {career_puzzles[i]['cycles']} cycle(s)"}
+        for i in done
+    }
+    return {"levels": levels, "state": {"done": done, "best": best}}
+
+
+def _element(tag, class_name, element_id, text=""):
+    item = document.createElement(tag)
+    item.className = class_name
+    item.id = element_id
+    if text:
+        item.innerText = text
+    return item
+
+
+def build_puzzle_bar(on_retry, on_leave):
+    bar = document.getElementById("puzzle-bar")
+    bar.innerHTML = ""
+    bar.appendChild(_element("p", "comparison-message", "puzzle-goal"))
+    progress = _element("p", "comparison-message", "puzzle-progress")
+    progress.setAttribute("role", "status")
+    bar.appendChild(progress)
+    for element_id, text, handler in (("puzzle-retry-button", "Retry", on_retry), ("puzzle-leave-button", "Back to my chain", on_leave)):
+        button = _element("button", "secondary goods-category-button", element_id, text)
+        button.setAttribute("type", "button")
+        button.addEventListener("click", create_proxy(handler))
+        bar.appendChild(button)
+
+
+def unlock_puzzle_controls():
+    while _locked:
+        document.getElementById(_locked.pop()).disabled = False
+
+
+def _lock(element_id):
+    button = document.getElementById(element_id)
+    if not button.disabled:
+        button.disabled = True
+        _locked.append(element_id)
+
+
+def render_puzzle():
+    """Last in render(): shows the puzzle bar and switches off what a puzzle does not offer."""
+    chain = runstate.chain
+    level = chain.puzzle
+    bar = document.getElementById("puzzle-bar")
+    bar.hidden = level is None
+    _push_levels()
+    if level is None:
+        return
+    document.getElementById("puzzle-goal").innerText = (
+        f"Puzzle: {level['title']}. {goal_text(level)} Your own chain is set aside; nothing you do here changes it."
+    )
+    document.getElementById("puzzle-progress").innerText = progress_text()
+    document.getElementById("goods-category-picker").hidden = True
+    document.getElementById("relabel-goods-panel").hidden = True
+    over = bool(chain.puzzle_outcome())
+    for kind, element_id in BUY_BUTTONS.items():
+        if over or not chain.allows(kind):
+            _lock(element_id)
+    for element_id in PUZZLE_LOCKS:
+        if element_id != "advance-cycle-button" or over:
+            _lock(element_id)
+
+
+def _push_levels():
+    try:
+        from js import window  # noqa: PLC0415 -- the page only
+        window.loopLevels(json.dumps(levels_view()))
+    except (ImportError, AttributeError):
+        pass

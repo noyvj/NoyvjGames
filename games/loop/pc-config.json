@@ -139,6 +139,7 @@
       "#cycle-note-row",
       "#goods-category-picker",
       "#mode-status",
+      "#levels-open-button, #puzzle-bar",
       "#shock-section",
       "#circularity",
       ".invest-row--trade, .invest-row--regional, #regional-hint",

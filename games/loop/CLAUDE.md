@@ -36,6 +36,7 @@ Every file is small enough to read whole (about 7,000 tokens at most, `index.htm
 | `loop_career.py` | Career kept across chains: founder rank, name plates, secret goods, speed flags, ring theme unlocks | rank, plates, career records |
 | `loop_best_ghost.py` | Z-3d1: the ghost of your best chain on the shared `ghost.py` (record in localStorage `loop-best-ghost-v1`, switch `loop-best-ghost-on`, sentence, the controls built from Python after `#past-chains-chart`); NOT a save field; separate from the GH-28 friend ghost | the best-chain ghost |
 | `loop_lab.py`, `loop-lab.js` | GH-4 Loop Lab: patents (`career_lab`, `patents_for` in `loop_career.py`), `LAB_TREE` and the unlock numbers in `loop_rules.py`, the `#lab-body` controls; the chain's options are `lab_funds`, `lab_variants`, `lab_bay` (saved only when set) | the Lab |
+| `loop_puzzles.py`, `loop-levels.js` | GH-6 puzzles (`PUZZLES` in `loop_rules.py`) on the shared level select. A puzzle plays on its own chain with `runstate.parked_chain` holding the real one: saves and achievements read the real one through `runstate.real_chain()`, and anything that records, files or earns must skip `chain.puzzle` | a level or a puzzle rule |
 | `loop_ledger.py` | Cycle ledger table/CSV, Past Chains archive and graph | ledger or past chains |
 | `loop_messages.py` | Status sentences: trend, real-world comparison, scorecard, vignette, chain-flow message | wording of the chain/vignette lines |
 | `loop_info_panel.py` | "The Real Story" info page and its toggle | info page |

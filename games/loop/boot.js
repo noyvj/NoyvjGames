@@ -25,6 +25,7 @@ const LOOP_PY_MODULES = [
   "loop_narrator.py",
   "loop_cards.py",
   "loop_franchise.py",
+  "loop_puzzles.py",
   "loop_runoptions.py",
   "loop_slots.py",
   "loop_savegame.py",

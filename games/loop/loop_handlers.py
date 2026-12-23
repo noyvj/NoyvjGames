@@ -25,6 +25,7 @@ from loop_rules import (
 )
 from loop_franchise import franchise_message
 from loop_lab import lab_buy, lab_fund_bonus, lab_has
+from loop_puzzles import enter_puzzle, leave_puzzle, note_puzzle_result
 from loop_runoptions import tuner_slider_values, show_tuner_values, tuner_status_text
 from loop_savegame import load_report
 
@@ -37,10 +38,14 @@ def on_ledger_sort(event=None):
 
 
 def on_toggle_rival(event=None):
+    if runstate.chain.puzzle:
+        return
     _run_action(lambda: setattr(runstate.chain, "rival_on", not runstate.chain.rival_on))
 
 
 def on_toggle_market_shocks(event=None):
+    if runstate.chain.puzzle:
+        return
     _run_action(lambda: setattr(runstate.chain, "market_shocks", not runstate.chain.market_shocks))
 
 
@@ -72,6 +77,8 @@ def on_buy_insurance(event=None):
 
 
 def on_toggle_pool_donation(event=None):
+    if runstate.chain.puzzle:
+        return
     runstate.chain.donate_surplus = not runstate.chain.donate_surplus
     render()
 
@@ -86,6 +93,8 @@ def on_advance_cycle(event=None):
         plan_shift()  # H-3: the next cycle's plan is now this cycle's
 
     _run_action(_advance)
+    if note_puzzle_result():
+        render()  # the level select picks up the new stars
     note_box.value = ""
     _report_pool_donation()
     # H-4: announce the finished cycle in the polite live region.
@@ -190,6 +199,8 @@ def on_reset_chain(event=None):
     gated now behind the shared ConfirmDialog (same helper shape as
     Grid's retire-last-plant and Herd's pivot-investment guards) rather
     than left as a silent one-click wipe."""
+    if runstate.chain.puzzle:
+        return
 
     def _do_reset():
         runstate.chain = new_chain()  # GH-10: starts at the career franchise level
@@ -218,6 +229,9 @@ def on_reset_chain(event=None):
 
 def _make_goods_category_handler(category):
     def handler(event=None):
+        if runstate.chain.puzzle:
+            return
+
         def _do_select():
             if category == SECRET_GOODS_CATEGORY:
                 # GH-14: only once unlocked, and only before the chain has produced
@@ -315,6 +329,24 @@ def _make_lab_variant_handler(measure):
 def on_lab_bay(event=None):
     if lab_has(LAB_BAY["node"]):
         _run_action(runstate.chain.invest_bay)
+
+
+def on_puzzle_start(level_id):
+    """GH-6: Play pressed on the level select."""
+    if enter_puzzle(str(level_id)):
+        render()
+        _seed_achievement_toast_baseline()
+
+
+def on_puzzle_retry(event=None):
+    if runstate.chain.puzzle:
+        on_puzzle_start(runstate.chain.puzzle["id"])
+
+
+def on_puzzle_leave(event=None):
+    if leave_puzzle():
+        render()
+        _seed_achievement_toast_baseline()
 
 
 def on_invest_culture(event=None):

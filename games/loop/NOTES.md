@@ -728,3 +728,6 @@ Ghost codes are now the shared run code (`RUN-LOOP-`, mode `ghost`, score, stats
 
 ## GH-4 Loop Lab (2026-12-24)
 Patents are paid when a chain is filed (Start New Chain or Franchise): closed loop 2 (3 for a standard, plain chain closed by the speed cycle), else 1 for five or more cycles reaching 50% circular; assisted 1 at most, custom 0. Tree of six nodes costing 16. Options are per chain and opt-in (funds +50/100/150 and the variants before the first purchase; the Remanufacturing Bay, 55 funds for 10 units, three at most, any time, counted with reuse). A chain using any of them files records as `goods:lab` and earns no speed flags or best-chain ghost. Bay purchases are not in the planner or the ghost-code purchase log. Old finished chains do not pay retroactively.
+
+## GH-6 Chain Puzzle Mode (2026-12-24)
+Nine levels, every fifth adds a rule (level 5: extraction budget). 3 stars at par, 2 at par+1, 1 within the limit; levels 1-3 are open, each later one needs one more level finished. Pars 1,3,3,2,3,3,3,3,4 are the best greedy strategy (`tests/test_puzzles.py` replays them). No culture, redesign, focus, bay, shocks, rival or pool inside a puzzle. Only the stars are saved (`career.puzzles`).
