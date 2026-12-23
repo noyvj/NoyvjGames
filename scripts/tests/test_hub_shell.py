@@ -42,7 +42,7 @@ def test_noscript_lists_a_link_to_every_game_on_the_lobby():
     noscript = re.search(r"<noscript>(.*?)</noscript>", INDEX, re.S).group(1)
     linked = re.findall(r'<a href="(games/[^"]+)">', noscript)
     assert linked == [href for _, href, _ in cards()]
-    assert len(linked) == 33
+    assert len(linked) == 34
 
 
 def test_noscript_and_compat_notice_exist_with_alert_role():
@@ -86,7 +86,7 @@ def test_help_data_is_well_formed_and_its_links_exist():
 
 def test_help_answers_match_facts_in_the_code():
     text = json.dumps(json.loads((ROOT / "help-data.json").read_text(encoding="utf-8")))
-    main = (ROOT / "app" / "main.py").read_text(encoding="utf-8")
+    main = (ROOT / "app" / "schemas_saves.py").read_text(encoding="utf-8")
     assert "SAVE_SLOTS_PER_GAME = 3" in main and "three save slots" in text
     assert 'SAVE_CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"' in main
     widget = (ROOT / "shared" / "save-widget.js").read_text(encoding="utf-8")

@@ -2714,3 +2714,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #6ff0c2;
 }
+
+/* Robot Repair Shop: registered by scripts/register_game.py; colours from games/robot-repair-shop/register.json. */
+.title-card-thumb--robot-repair-shop {
+  --thumb-glow: #6fb9ac;
+  background: radial-gradient(circle at 50% 45%, #6fb9ac33 0 30%, transparent 31%), linear-gradient(160deg, #16262a 0%, #0b1012 100%);
+}
+.title-card-thumb--robot-repair-shop::before {
+  content: "R";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #6fb9ac;
+}

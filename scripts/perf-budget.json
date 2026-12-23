@@ -133,6 +133,12 @@
    "pyodide_ms": 3610,
    "total_kb": 5892.5
   },
+  "robot-repair-shop": {
+   "first_interactive_ms": 3640,
+   "own_kb": 498.8,
+   "pyodide_ms": 3629,
+   "total_kb": 5943.5
+  },
   "robot-script": {
    "first_interactive_ms": 1170,
    "own_kb": 345.7,

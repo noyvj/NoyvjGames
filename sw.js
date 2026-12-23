@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 118;
+const SW_VERSION = 119;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1425,6 +1425,41 @@ const PRECACHE_URLS = [
   "games/radio-decode/pc.html",
   "games/radio-decode/pc.css",
   "games/radio-decode/pc.js",
+  "games/robot-repair-shop/index.html",
+  "games/robot-repair-shop/style.css",
+  "games/robot-repair-shop/game.py",
+  "games/robot-repair-shop/app.js",
+  "games/robot-repair-shop/settings.js",
+  "games/robot-repair-shop/changelog.json",
+  "games/robot-repair-shop/achievements.json",
+  "games/robot-repair-shop/achievements.py",
+  "games/robot-repair-shop/friends.py",
+  "games/robot-repair-shop/gifts.py",
+  "games/robot-repair-shop/goals.py",
+  "games/robot-repair-shop/hints.py",
+  "games/robot-repair-shop/info.py",
+  "games/robot-repair-shop/render.py",
+  "games/robot-repair-shop/render_bay.py",
+  "games/robot-repair-shop/robot_kit.py",
+  "games/robot-repair-shop/robots.py",
+  "games/robot-repair-shop/robots_1.py",
+  "games/robot-repair-shop/robots_2.py",
+  "games/robot-repair-shop/robots_3.py",
+  "games/robot-repair-shop/robots_4.py",
+  "games/robot-repair-shop/robots_5.py",
+  "games/robot-repair-shop/robots_6.py",
+  "games/robot-repair-shop/rules.py",
+  "games/robot-repair-shop/solver.py",
+  "games/robot-repair-shop/state.py",
+  "games/robot-repair-shop/view.py",
+  "games/robot-repair-shop/app-1-core.js",
+  "games/robot-repair-shop/app-2-bench.js",
+  "games/robot-repair-shop/app-3-panels.js",
+  "games/robot-repair-shop/app-4-kit.js",
+  "games/robot-repair-shop/sources.json",
+  "games/robot-repair-shop/pc.html",
+  "games/robot-repair-shop/pc.css",
+  "games/robot-repair-shop/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

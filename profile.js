@@ -37,6 +37,7 @@
     "zero-g-shift": "Zero-G Shift",
     "slingshot": "Slingshot",
     "radio-decode": "Radio Decode",
+    "robot-repair-shop": "Robot Repair Shop",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

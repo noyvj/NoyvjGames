@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 137,
+      "commit_count": 141,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge Aftermath batch 2 (GE-4 Compound Disaster, GE-8 districts, GE-11 gauntlet, GE-17 mystery nodes); precache; tick; FOR-YOU Bo1/Af5/Af6",
-        "Aftermath: 44px targets for the gauntlet, mystery and districts buttons on every pointer, browser-pass notes",
-        "Aftermath: GE-8 settlement districts mode (3x3 grid, every unit placed, events hit three named districts, keyboard operable, classic rules untouched)"
+        "Merge small follow-ups (FY-34, 35, 42, 59, 61, 62, 63, 65)",
+        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
+        "FY-35: Aftermath scenario and extended length join the run options in one Modifiers menu"
       ]
     },
     "ai-mistakes": {
@@ -40,11 +40,11 @@
       ]
     },
     "champ-de-mots": {
-      "commit_count": 166,
-      "last_updated": "2026-12-23",
+      "commit_count": 167,
+      "last_updated": "2026-12-24",
       "recent_commits": [
+        "FY-62: label the French and Spanish controls beta and keep Le Champ de Mots' controls in English",
         "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Champ CLAUDE.md under its size limit",
         "Champ CLAUDE.md under its size limit"
       ]
     },
@@ -106,21 +106,21 @@
       ]
     },
     "drift": {
-      "commit_count": 132,
+      "commit_count": 133,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
         "Merge follow-ups batch (FY-D1 to FY-D3, Z-3d1 Loop ghost, FY-D4 Dead Reckoning replay)",
-        "Drift: FY-D3 opt-in systems (seasons, votes, emergency, grants, advisors) tag the run like Planner assist",
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3"
+        "Drift: FY-D3 opt-in systems (seasons, votes, emergency, grants, advisors) tag the run like Planner assist"
       ]
     },
     "evidence-hunt": {
-      "commit_count": 38,
-      "last_updated": "2026-10-22",
+      "commit_count": 40,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "evidence-hunt: 9 test files written by the local AI (test-writing tasks T-/EDGE-)",
-        "Local-AI readiness batch C2: For-the-local-AI map, browser_helpers.py and an example browser test for Station Medic, Logic Gates, Stranded, Evidence Hunt, Heist Committee, Dead Reckoning (LA-1d); docs and tests only"
+        "FY-61: Evidence Hunt optional harder way, infer a spirit's habits from signs in the rooms",
+        "FY-59: Evidence Hunt first trip back to the van is free",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "fog-rescue": {
@@ -237,12 +237,12 @@
       ]
     },
     "loop": {
-      "commit_count": 110,
+      "commit_count": 111,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
         "Merge follow-ups batch (FY-D1 to FY-D3, Z-3d1 Loop ghost, FY-D4 Dead Reckoning replay)",
-        "Loop: Z-3d1 the ghost of your best chain on the shared ghost: circular share per cycle, dashed on the Past chains graph with the shared sentence and an off switch",
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3"
+        "Loop: Z-3d1 the ghost of your best chain on the shared ghost: circular share per cycle, dashed on the Past chains graph with the shared sentence and an off switch"
       ]
     },
     "material-match": {
@@ -322,12 +322,12 @@
       ]
     },
     "radio-decode": {
-      "commit_count": 8,
+      "commit_count": 10,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Radio Decode milestone 7: Desktop boot and wrap-up",
-        "Radio Decode milestone 6: Achievements",
-        "Radio Decode milestone 5: Standard kit"
+        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
+        "Radio Decode: Late Listener needs 50 knob turns, not 200",
+        "Radio Decode milestone 7: Desktop boot and wrap-up"
       ]
     },
     "reaction-bench": {
@@ -347,10 +347,12 @@
       ]
     },
     "robot-repair-shop": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 8,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Robot Repair Shop milestone 7: Desktop boot and wrap-up",
+        "Robot Repair Shop milestone 6: Achievements",
+        "Robot Repair Shop milestone 5: Standard kit"
       ]
     },
     "robot-script": {
@@ -363,12 +365,12 @@
       ]
     },
     "rule-finder": {
-      "commit_count": 23,
-      "last_updated": "2026-12-23",
+      "commit_count": 24,
+      "last_updated": "2026-12-24",
       "recent_commits": [
+        "FY-63: Rule Finder Answer hint rung caps the case at bronze and never earns Quick Eye",
         "Rule Finder: registered on the hub (QI-5-R)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
       ]
     },
     "saboteur-puzzle": {
@@ -386,12 +388,12 @@
       ]
     },
     "signal": {
-      "commit_count": 57,
-      "last_updated": "2026-12-23",
+      "commit_count": 58,
+      "last_updated": "2026-12-24",
       "recent_commits": [
+        "FY-65: Signal re-checks the open puzzle's readings when a save is loaded",
         "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-14: Signal changelog entry and CLAUDE.md (file map, replay, bug-repro use)"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)"
       ]
     },
     "slingshot": {
@@ -454,12 +456,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 139,
+      "commit_count": 140,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
         "Thaw: GG-8 Director sandbox on the shared practice-sandbox toggle, AI stewards of three skill levels and Director bumps (real game untouched, nothing saved or scored)",
-        "Thaw: GG-6 survey mode, hidden lean/middling/rich ground per region threaded through feedback and income (opt-in, unchanged when off)",
-        "Thaw: GG-9 challenge ladder of ten named modifier runs with medals, a trophy shelf and the shared level select"
+        "Thaw: GG-6 survey mode, hidden lean/middling/rich ground per region threaded through feedback and income (opt-in, unchanged when off)"
       ]
     },
     "the-quiet-program": {
@@ -477,21 +479,21 @@
       ]
     },
     "tide": {
-      "commit_count": 113,
+      "commit_count": 114,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
         "Merge Tide batch 2 (GD-2 Harbor Charter, GD-10 Harbor Trials, Z-3d2 shared ghost)",
-        "Tide: GD-10 Harbor Trials and GD-2 Harbor Charter (ten proved starts with par and gold on the shared level select; Charter Marks and a skill tree on the shared tree, sandbag start, second monitor, pier styles)",
-        "Tide: Z-3d2 the ghost of your best run through the shared ghost (dashed fishing-yield line, shared sentence, off switch)"
+        "Tide: GD-10 Harbor Trials and GD-2 Harbor Charter (ten proved starts with par and gold on the shared level select; Charter Marks and a skill tree on the shared tree, sandbag start, second monitor, pier styles)"
       ]
     },
     "trade-empire": {
-      "commit_count": 110,
-      "last_updated": "2026-12-23",
+      "commit_count": 111,
+      "last_updated": "2026-12-24",
       "recent_commits": [
+        "FY-42: Trade Empire shows a Blackout badge on the shared opening screen, added from the game side",
         "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)"
       ]
     },
     "undersleep": {
@@ -510,15 +512,15 @@
       ]
     },
     "zero-g-shift": {
-      "commit_count": 11,
+      "commit_count": 12,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
         "Zero-G Shift registered on the hub (QI-9-R); tick QI-9; FOR-YOU Zg1-Zg3",
-        "Zero-G Shift milestone 7: Desktop boot and wrap-up",
-        "Zero-G Shift milestone 6: Achievements"
+        "Zero-G Shift milestone 7: Desktop boot and wrap-up"
       ]
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 2704
+  "total_commits": 2723
 }

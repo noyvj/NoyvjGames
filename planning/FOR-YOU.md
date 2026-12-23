@@ -191,3 +191,19 @@ Recommended: yes.
 ### Th7. Thaw challenge ladder: several rungs end up with the same medal bands (about 5.2 degrees over 16 rounds) because dampening hits its 85% cap. Should those rungs be redesigned?
 
 Recommended: yes, redesign the duplicates so each rung plays differently.
+
+### Af7. Aftermath fog mode: the classic event schedule repeats every run, so a returning player can remember it. Should fog also shuffle the event order?
+
+Recommended: no, keep the order and numbers as they are.
+
+### Af8. Aftermath fog mode: should Early Warning and Mutual Aid reveal the next one or two events while fog is on?
+
+Recommended: later, not now.
+
+### Eh9. Evidence Hunt: the first trip back to the van is now free. Should later trips be free too?
+
+Recommended: no.
+
+### Rf3. Rule Finder: an old save that had already opened the Answer hint keeps any gold medal it earned. Should it be lowered to bronze like new play?
+
+Recommended: no, never take an earned medal away.

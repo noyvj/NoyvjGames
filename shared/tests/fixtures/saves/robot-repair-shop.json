@@ -1,0 +1,36 @@
+{
+ "attempts": {
+  "button": {
+   "h": 1,
+   "r": 2
+  },
+  "pip": {
+   "log": [
+    {
+     "c": [
+      0
+     ],
+     "r": [
+      [
+       [
+        0,
+        ""
+       ]
+      ]
+     ]
+    }
+   ],
+   "n": 1,
+   "x": 1
+  }
+ },
+ "cur": "button",
+ "schema": 1,
+ "tally": {
+  "hints": 1,
+  "probes": 1,
+  "restarts": 1,
+  "rewires": 1,
+  "tests": 1
+ }
+}
