@@ -62,6 +62,7 @@
         "ids": [
           "steeper-demand-toggle-button",
           "weather-variability-toggle-button",
+          "boss-toggle-button",
           "scenario-toggle-button",
           "career-toggle-button",
           "sandbox-toggle-button"
@@ -214,6 +215,7 @@
       "#auto-advance-status",
       "#renewable-milestone-callout",
       "#emergency-status-display",
+      "#boss-display",
       "#policy-lever-banner",
       "#electrification-display",
       "#active-policy-display",

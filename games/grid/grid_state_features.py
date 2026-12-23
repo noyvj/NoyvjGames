@@ -1,0 +1,81 @@
+"""GridState mixin: a small registry for the saved fields of the newer features (boss rounds, town support, storms,
+the R&D lab, the energy market, challenges, the autopilot, the campaign ...).
+
+Each feature module registers its saved fields with feature_field(name, default, clean):
+  default()   returns a fresh default value (a number, string, list or dict),
+  clean(raw)  returns a checked value for it, or a default when the raw value is wrong.
+get_state() writes a field ONLY when it differs from its default (so every old save stays byte-for-byte what it was)
+and load_state() reads each one through its own clean() (a missing key is the default, so old saves load unchanged).
+Part of the split of the old single-file game.py: see "File map" in games/grid/CLAUDE.md.
+"""
+
+import copy
+
+FEATURE_FIELDS = []  # (name, default factory, clean function), in registration order
+
+
+def feature_field(name, default, clean):
+    """Register one saved field. A field with the same name is registered once."""
+    if not any(field[0] == name for field in FEATURE_FIELDS):
+        FEATURE_FIELDS.append((name, default, clean))
+
+
+def clean_bool(raw):
+    return raw is True
+
+
+def clean_int(low=0, high=10 ** 6):
+    def clean(raw):
+        if isinstance(raw, bool) or not isinstance(raw, (int, float)) or raw != raw or abs(raw) == float("inf"):
+            return low if low > 0 else 0
+        return max(low, min(high, int(raw)))
+    return clean
+
+
+def clean_number(low=0.0, high=10.0 ** 9):
+    def clean(raw):
+        if isinstance(raw, bool) or not isinstance(raw, (int, float)) or raw != raw or abs(raw) == float("inf"):
+            return max(low, 0.0)
+        return float(max(low, min(high, raw)))
+    return clean
+
+
+def clean_text(limit=200):
+    def clean(raw):
+        return raw[:limit] if isinstance(raw, str) else ""
+    return clean
+
+
+def clean_choice(options, fallback):
+    def clean(raw):
+        return raw if isinstance(raw, str) and raw in options else fallback
+    return clean
+
+
+class GridStateFeatures:
+    """Sets every registered field to its default, writes the non-default ones and reads them back, validated."""
+
+    def features_init(self):
+        for name, default, _clean in FEATURE_FIELDS:
+            setattr(self, name, default())
+
+    def features_save(self):
+        out = {}
+        for name, default, _clean in FEATURE_FIELDS:
+            value = getattr(self, name, default())
+            if value != default():
+                out[name] = copy.deepcopy(value)
+        return out
+
+    def features_load(self, data):
+        for name, default, clean in FEATURE_FIELDS:
+            if name in data:
+                setattr(self, name, clean(data[name]))
+            else:
+                setattr(self, name, default())
+
+
+# GC-10 boss rounds (the engine is in grid_state_round.py, the text in grid_advance.py).
+feature_field("boss_rounds_enabled", lambda: False, clean_bool)
+feature_field("bosses_beaten", lambda: 0, clean_int(0, 10 ** 6))
+feature_field("last_boss_message", lambda: "", clean_text(200))

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: opt-in boss rounds. Switch on Boss rounds in the toolbar and every 8th round becomes a named boss (Heatwave, Polar Vortex, Dry Summer), announced one round ahead with what it does: a demand spike or a cut to Hydro output for that one round. Meet all of the demand and you win 150 funds; fall short and nothing is lost, you just get no bonus. It is off by default and saved with your run."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: Look back at past rounds. A slider under the round recap lets you slide through the rounds you have played and read, for each one, the demand, your funds after it, the fleet you had, whether there was a disruption or an aging breakdown and how the weather changed renewable output. It only reads: moving the slider never changes the game. The last 100 rounds are kept and saved with your run; older saves load unchanged."
     },
     {

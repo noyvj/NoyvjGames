@@ -8,7 +8,7 @@ from pyodide.ffi import create_proxy
 import grid_runstate as runstate
 from grid_announce import round_recap_text
 from grid_callouts import _check_renewable_milestone
-from grid_rules import PLANT_LABEL, PLANT_TYPES
+from grid_rules import BOSS_REWARD_FUNDS, BOSS_ROUND_INTERVAL, PLANT_LABEL, PLANT_TYPES, boss_for_round
 
 
 # ---- C-23 round-advance animation ------------------------------------------------------------------------------------
@@ -198,3 +198,46 @@ def on_scrub_input(event=None):
         return
     i = max(1, min(n, i))
     document.getElementById("scrub-readout").innerText = scrub_lines(snapshots[i - 1])
+
+
+# ---- GC-10 boss rounds ----------------------------------------------------------------------------------------------
+# Opt-in (the "Boss rounds" toolbar button, off by default). Every 8th round is a named boss round (Heatwave, Polar
+# Vortex, Dry Summer) shown one round ahead. Meeting all of its demand pays a funds bonus; falling short costs
+# nothing. The numbers are in grid_rules.py (BOSS_ROUNDS), the engine in grid_state_round.py.
+def boss_status_text():
+    state = runstate.state
+    if not state.boss_rounds_enabled:
+        return ""
+    boss = state.boss_this_round()
+    if boss:
+        text = (
+            f"BOSS ROUND: {boss['name']}. {boss['preview']} Demand this round: {state.demand + state.boss_spike():g}. "
+            f"Meet all of it to win {BOSS_REWARD_FUNDS} funds."
+        )
+    elif state.boss_next_round():
+        nxt = state.boss_next_round()
+        text = f"Next round is a boss round: {nxt['name']}. {nxt['preview']}"
+    else:
+        nxt = (state.round_number // BOSS_ROUND_INTERVAL + 1) * BOSS_ROUND_INTERVAL
+        text = f"Next boss round: round {nxt} ({boss_for_round(nxt)['name']})."
+    if state.last_boss_message:
+        text += " " + state.last_boss_message
+    return text
+
+
+def render_boss():
+    text = boss_status_text()
+    display = document.getElementById("boss-display")
+    display.innerText = text
+    display.hidden = not text
+    button = document.getElementById("boss-toggle-button")
+    on = runstate.state.boss_rounds_enabled
+    button.innerText = "Boss rounds: ON" if on else "Boss rounds: OFF"
+    button.title = (
+        f"Every {BOSS_ROUND_INTERVAL}th round is a named boss round, shown one round ahead. Meet all of its demand for "
+        f"{BOSS_REWARD_FUNDS} funds; falling short costs nothing."
+    )
+    if on:
+        button.classList.add("active")
+    else:
+        button.classList.remove("active")

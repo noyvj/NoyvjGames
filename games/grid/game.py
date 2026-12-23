@@ -43,7 +43,7 @@ from grid_handlers_play import (
     on_difficulty_preset_change, on_dismiss_maintain_callout, on_dismiss_renewable_milestone,
     on_dismiss_retire_callout, on_enact_carbon_pricing, on_enact_renewable_subsidy, on_invest_demand_response,
     on_plan_table_click, on_real_grid_change, on_sandbox_balance_reset, on_shadow_change, on_toggle_steeper_demand,
-    on_toggle_weather_variability,
+    on_toggle_boss_rounds, on_toggle_weather_variability,
 )
 
 # ---------------------------------------------------------------------------
@@ -54,6 +54,7 @@ from grid_handlers_play import (
 _PART_NAMES = (
     "grid_rules",
     "grid_runstate",
+    "grid_state_features",
     "grid_state_round",
     "grid_state_extras",
     "grid_state",
@@ -247,6 +248,7 @@ def setup():
     document.getElementById("steeper-demand-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_steeper_demand)
     )
+    document.getElementById("boss-toggle-button").addEventListener("click", create_proxy(on_toggle_boss_rounds))
     document.getElementById("weather-variability-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_weather_variability)
     )

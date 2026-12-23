@@ -225,6 +225,12 @@ def on_toggle_weather_variability(event=None):
     render()
 
 
+def on_toggle_boss_rounds(event=None):
+    """GC-10: switch the opt-in boss rounds on or off."""
+    runstate.state.boss_rounds_enabled = not runstate.state.boss_rounds_enabled
+    render()
+
+
 def on_invest_demand_response(event=None):
     """TODO-C7: the demand-response lever's own button click."""
     cost = runstate.state.demand_response_cost()

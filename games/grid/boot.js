@@ -5,6 +5,7 @@
 const GRID_PY_MODULES = [
   "grid_rules.py",
   "grid_runstate.py",
+  "grid_state_features.py",
   "grid_state_round.py",
   "grid_state_extras.py",
   "grid_state.py",
