@@ -8,7 +8,7 @@ import messages
 import toolkit
 
 SHARP_NEEDED = 10
-TURNS_NEEDED = 200
+TURNS_NEEDED = 50
 
 # (id, label, description, fact, need)
 ACHIEVEMENTS = (
