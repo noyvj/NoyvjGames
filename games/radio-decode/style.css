@@ -167,7 +167,16 @@ html[data-glow="on"] .light.lit { box-shadow: 0 0 8px var(--ok); }
 .log-plain { margin: 0.1rem 0; font-size: 1.05rem; }
 .log-raw summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; min-height: 44px; display: flex; align-items: center; }
 
+/* The Toolkit shelf. */
+.toolkit-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.card { border: 1px dashed var(--edge); border-radius: 10px; padding: 0.4rem 0.6rem; background: var(--surface); }
+.card.filled { border-style: solid; border-width: 2px; border-color: var(--ok); }
+.card-name { margin: 0; font-weight: 700; }
+.card-how { font-size: 0.88rem; margin: 0.3rem 0; }
+.card-example { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem; margin: 0.3rem 0; overflow-wrap: anywhere; }
+
 @media (max-width: 640px) {
+  .toolkit-list { grid-template-columns: minmax(0, 1fr); }
   #game { padding: 0.5rem 0.4rem 2.5rem; }
   .panel { padding: 0.5rem 0.45rem; }
   .tagline { display: none; }

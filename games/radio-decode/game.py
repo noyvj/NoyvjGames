@@ -330,7 +330,8 @@ class Game:
         msg = self.message
         return {"ok": ok, "message": message, "receiver": self._receiver(),
                 "bench": bench_view.view(msg, self.bench_of(msg), msg["id"] in self.filed) if msg else None,
-                "verdict": self.verdict, "totals": self._totals(), "tally": dict(self.tally), "logbook": self._logbook()}
+                "verdict": self.verdict, "totals": self._totals(), "tally": dict(self.tally), "logbook": self._logbook(),
+                "toolkit": toolkit.shelf(self.decoders_used())}
 
 
 game = Game()

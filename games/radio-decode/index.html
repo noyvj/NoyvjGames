@@ -39,6 +39,7 @@
   </div>
   <div class="game-toolbar">
     <button id="logbook-toggle-button" type="button" aria-expanded="false" aria-controls="logbook-panel">Logbook</button>
+    <button id="toolkit-toggle-button" type="button" aria-expanded="false" aria-controls="toolkit-panel">Toolkit</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">You are the night listener at Cold Harbour Post. Turn the dial, catch what comes in, and decode it. Nothing is timed and nothing is lost.</p>
@@ -49,6 +50,12 @@
     <p class="note">One light for every station. A lit light is a decoded message; press any light in an open band to turn the knob there.</p>
     <div id="band-map" class="band-map"></div>
     <div id="logbook-entries" class="logbook-entries"></div>
+  </section>
+  <section id="toolkit-panel" class="panel" hidden aria-labelledby="toolkit-heading">
+    <h2 id="toolkit-heading">Toolkit</h2>
+    <p id="toolkit-summary" class="note strong"></p>
+    <p class="note">Every decoder is yours from the start. A card fills in, with how it works and an example, once you have filed a message with it.</p>
+    <ul id="toolkit-list" class="toolkit-list"></ul>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>

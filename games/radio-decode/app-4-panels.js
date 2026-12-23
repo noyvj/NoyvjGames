@@ -1,4 +1,4 @@
-/* Radio Decode, part 4: the Logbook (the map of every station and the entries, each with its raw signal). Glue only. */
+/* Radio Decode, part 4: the Logbook (the map of every station and the entries, each with its raw signal) and the Toolkit shelf. Glue only. */
 (function () {
   "use strict";
 
@@ -52,12 +52,33 @@
     });
   }
 
+  function renderToolkit() {
+    var holder = $("toolkit-list");
+    var t = A.view.totals;
+    A.setText($("toolkit-summary"), t.decoders + " of " + t.decoders_total + " cards filled in.");
+    if (!changed(holder, A.view.toolkit.map(function (c) { return c.filled ? "1" : "0"; }).join(""))) return;
+    A.view.toolkit.forEach(function (card) {
+      var li = el("li", "card" + (card.filled ? " filled" : ""));
+      li.setAttribute("data-card", card.id);
+      li.appendChild(el("p", "card-name", (card.filled ? "✓ " : "") + card.name));
+      li.appendChild(el("p", "note", card.line));
+      if (card.filled) {
+        li.appendChild(el("p", "card-how", card.how));
+        li.appendChild(el("p", "card-example", "Example: " + card.example));
+      } else {
+        li.appendChild(el("p", "note card-empty", "Not filled in yet: file one message with it."));
+      }
+      holder.appendChild(li);
+    });
+  }
+
   A.wirePanels = function () {
     A.wirePanelToggle("logbook-toggle-button", "logbook-panel");
+    A.wirePanelToggle("toolkit-toggle-button", "toolkit-panel");
     $("band-map").addEventListener("click", function (e) {
       A.onStation(e);
       if (window.NOYVJ_LAYOUT !== "pc" && e.target.closest("[data-id]")) $("receiver-panel").scrollIntoView({ block: "start" });
     });
   };
-  A.renderers.push(renderMap, renderEntries);
+  A.renderers.push(renderMap, renderEntries, renderToolkit);
 })();

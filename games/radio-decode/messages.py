@@ -2,8 +2,10 @@
 
 import ciphers
 import msgs_b1
+import msgs_b2
+import msgs_b3
 
-BAND_MODULES = (msgs_b1,)
+BAND_MODULES = (msgs_b1, msgs_b2, msgs_b3)
 BANDS = tuple(m.BAND for m in BAND_MODULES)
 OPEN_AT = 6          # a band opens when this many messages of the band before it are decoded
 
