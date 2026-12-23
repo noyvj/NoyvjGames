@@ -31,10 +31,20 @@ const DRIFT_PY_MODULES = [
   "drift_decisions.py",
   "drift_dual.py",
   "drift_extras.py",
+  "drift_weekly.py",
   "drift_renderer.py",
   "drift_handlers.py",
   "drift_savestate.py",
 ];
+
+// Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -45,6 +55,9 @@ async function main() {
   // ENGINE_MODULES loop.
   const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
   pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
+  // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above): this game's modifiers are difficulty tiers.
+  const weeklySource = await (await fetch("../../shared/weekly.py")).text();
+  pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
   // Z-3e4: the shared best-run ghost (shared/ghost.py): the trend graph's faint dashed best-region line is built through it.
   const ghostSource = await (await fetch("../../shared/ghost.py")).text();
   pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
@@ -60,6 +73,7 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  await weeklyReady;
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

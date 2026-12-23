@@ -36,6 +36,7 @@ from drift_rules import (
 from drift_tiers import _maybe_update_tier_best
 from drift_trendgraph import wellbeing_band
 from drift_undo import render_round_tools
+from drift_weekly import sync_weekly
 from drift_visuals import (
     REGION_VISUAL_BUILDING_IDS, _pulse, region_visual_building_count, region_visual_height_scale,
     render_pending_pipeline, scaled_seconds, strain_consequence_message, strain_heartbeat_seconds,
@@ -315,6 +316,7 @@ def render():
 
     # I1: strain/wellbeing trend graph (I-12 layers and event markers, I-16 range and crosshair).
     render_trend_graph()
+    sync_weekly(render)  # Z-6: the weekly challenge card, when this is Drift's week
 
     coda_button = document.getElementById("coda-button")
     coda_button.hidden = not region.has_long_horizon_story()

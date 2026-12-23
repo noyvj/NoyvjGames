@@ -33,6 +33,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: the weekly challenge. In weeks when the hub picks Drift, a small card in the corner sets a tier and a milestone, for example the Standard tier with Thriving by round 16. Tap Take it on and the tier is chosen for you where Drift allows it; the card tracks the region and says when the milestone came in time. Nothing is timed and you can step back at any time with nothing lost."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Rival regions. A new Rival regions chip on the trend graph draws three computer-run regions on the same pressure as yours, each with one fixed plan and its own line style: Frugal (long dashes, keeps a reserve), Builder (dash-dot, spends everything) and Reactive (short dashes, builds only when people are not covered). After round 60 a card ranks you against them by the round each first reached Thriving, then the first net-positive round. Nothing is random and nothing is saved; they are worked out from the round count."
   },
   {
