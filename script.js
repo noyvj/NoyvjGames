@@ -512,11 +512,20 @@ function buildGameRows() {
 }
 // Puts the cards, already in the wanted order, into their rows (each row keeps that order) and the rows into
 // the grid in the fixed theme order. One append on the grid per call.
+// Appends `nodes` to `parent` in order, only when they are not already there in that order: moving an
+// element drops keyboard focus and the row's scroll position, and the lobby re-sorts after its data loads.
+function appendInOrder(parent, nodes) {
+  const current = Array.from(parent.children).filter((child) => nodes.includes(child));
+  if (current.length === nodes.length && nodes.every((node, i) => current[i] === node)) return;
+  const focused = document.activeElement;
+  parent.append(...nodes);
+  if (focused && focused !== document.activeElement && parent.contains(focused)) focused.focus({ preventScroll: true });
+}
 function placeCardsInRows(ordered) {
   gameRows.forEach((row) => {
-    row.track.append(...ordered.filter((card) => cardRowKey(card) === row.key));
+    appendInOrder(row.track, ordered.filter((card) => cardRowKey(card) === row.key));
   });
-  gameGrid.append(...Array.from(gameRows.values()).map((row) => row.section));
+  appendInOrder(gameGrid, Array.from(gameRows.values()).map((row) => row.section));
 }
 function refreshRowVisibility() {
   gameRows.forEach((row) => {
