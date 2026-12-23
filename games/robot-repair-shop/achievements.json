@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_repair",
+      "label": "First Repair",
+      "description": "Mend your first robot."
+    },
+    {
+      "id": "ten_repaired",
+      "label": "Ten Repaired",
+      "description": "Mend 10 robots."
+    },
+    {
+      "id": "twenty_five_repaired",
+      "label": "Twenty-Five Repaired",
+      "description": "Mend 25 robots."
+    },
+    {
+      "id": "all_repaired",
+      "label": "All Thirty-Six",
+      "description": "Mend every robot."
+    },
+    {
+      "id": "first_visit",
+      "label": "First Friend Visit",
+      "description": "Have a friend come to the door."
+    },
+    {
+      "id": "ten_gifts",
+      "label": "Ten Gifts",
+      "description": "Collect 10 gifts."
+    },
+    {
+      "id": "all_gifts",
+      "label": "All Gifts",
+      "description": "Collect every gift."
+    },
+    {
+      "id": "shelf_done",
+      "label": "Shelf Done",
+      "description": "Mend every robot on one shelf."
+    },
+    {
+      "id": "three_shelves",
+      "label": "Three Shelves",
+      "description": "Mend every robot on three shelves."
+    },
+    {
+      "id": "right_first_time",
+      "label": "Right First Time",
+      "description": "Mend a robot on your first run of the Test Rig."
+    },
+    {
+      "id": "few_probes",
+      "label": "Few Probes",
+      "description": "Earn 10 few-probe tags."
+    },
+    {
+      "id": "inverted",
+      "label": "Inverted",
+      "description": "Mend a robot that needs the inverter."
+    },
+    {
+      "id": "bypassed",
+      "label": "Bypass",
+      "description": "Mend a robot with a stuck wire."
+    },
+    {
+      "id": "chain_gang",
+      "label": "Chain Gang",
+      "description": "Mend every chained pair."
+    }
+  ]
+}
