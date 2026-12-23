@@ -37,6 +37,9 @@
   .pf-badge-event { border-style: dashed !important; }
   .pf-sub { display: block; font-size: 0.8rem; opacity: 0.75; }
   .pf-count { margin-left: auto; font-weight: 700; white-space: nowrap; }
+  .pf-has-bar > :nth-child(2) { flex: 1 1 auto; min-width: 0; }
+  .pf-bar { display: block; margin-top: 0.3rem; border: 1px solid rgba(160, 175, 215, 0.45); border-radius: 4px; overflow: hidden; }
+  .pf-bar-fill { display: block; border-top: 0.4rem solid #6f8fe0; }
   .pf-private { border-style: dashed; }
   .pf-empty { font-style: italic; opacity: 0.8; }
   .pf-vis { border: 1px solid rgba(160, 175, 215, 0.3); border-radius: 8px; margin: 0.4rem 0 0.6rem; padding: 0.3rem 0.8rem 0.6rem; }
@@ -63,6 +66,7 @@
     <nav class="hub-nav">
       <a href="index.html">&larr; Back to NoyvjGames</a>
       <a href="achievements.html">Achievements</a>
+      <a href="friends.html">Friends</a>
       <a href="settings.html">Settings</a>
       <a href="help.html">Help</a>
       <button type="button" class="hub-nav-button theme-toggle">Theme</button>
@@ -83,7 +87,7 @@
         <label class="pf-switch" for="pf-vis-private"><input type="radio" name="pf-vis" id="pf-vis-private" value="private"> Private (only me)</label>
         <label class="pf-switch" for="pf-vis-public"><input type="radio" name="pf-vis" id="pf-vis-public" value="public"> Public (anyone with my link)</label>
         <label class="pf-switch pf-vis-off" for="pf-vis-friends"><input type="radio" name="pf-vis" id="pf-vis-friends" value="friends" disabled aria-describedby="pf-vis-friends-note"> Friends only</label>
-        <p id="pf-vis-friends-note" class="hub-note">Not available yet: there is no friends list on NoyvjGames, so this option switches on when friends exist. Until then a profile is either private or public.</p>
+        <p id="pf-vis-friends-note" class="hub-note">Not available right now: the friends list could not be reached. A profile is either private or public until it can.</p>
       </fieldset>
       <p id="pf-public-hint" class="hub-note">When public, anyone with your link can see exactly what is listed below the line &ldquo;What others see&rdquo;: your username, the month you joined, your favourite game, your title, your badges, your achievement count for each game, your total time played and your longest streaks. Never your email, saves, save codes or password. Set it back to private at any time and the page disappears for everyone else straight away.</p>
       <div id="pf-share" class="pf-share" hidden>
@@ -137,6 +141,12 @@
       </div>
     </section>
 
+    <!-- Y-17: the owner's followed games (shared/update-pins.js). -->
+    <section id="pf-pins" class="hub-card" aria-labelledby="pf-pins-h" hidden>
+      <h2 id="pf-pins-h">Games you follow</h2>
+      <div id="pf-pins-body"></div>
+    </section>
+
     <section id="pf-message" class="hub-card" hidden>
       <h2 id="pf-message-h"></h2>
       <p id="pf-message-text"></p>
@@ -156,6 +166,7 @@
 
   <script src="shared/hub-auth.js"></script>
   <script src="hub-games.js"></script>
+  <script src="shared/update-pins.js"></script>
   <script src="profile.js"></script>
 </body>
 </html>

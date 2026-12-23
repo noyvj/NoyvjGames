@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 121;
+const SW_VERSION = 122;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -54,6 +54,9 @@ const PRECACHE_URLS = [
   "./whats-new-data.js",
   "./profile.js",
   "./profile.html",
+  "./leaderboards.html",
+  "./friends.html",
+  "./friends.js",
   "./hub-today.js",
   "./hub-weekly.js",
   "./hub-foryou.js",
@@ -61,6 +64,7 @@ const PRECACHE_URLS = [
   "./hub-offline.js",
   "./hub-shell.js",
   "./hub-nav.js",
+  "./hub-challenges.js",
   "./map.html",
   "./my-stats.html",
   "./steward.html",
@@ -113,6 +117,8 @@ const PRECACHE_URLS = [
   "shared/ghost.js",
   "shared/ghost.py",
   "shared/copy-result.js",
+  "shared/challenge.js",
+  "shared/update-pins.js",
   "shared/achievement-share.js",
   "shared/time-controls.js",
   "shared/time-controls.css",

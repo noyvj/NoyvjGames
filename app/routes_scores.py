@@ -11,6 +11,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 import boards
+import friends
 from auth import get_current_user, get_current_user_optional, require_admin
 from database import get_db
 from models import ScoreEntry, ScoreProfile, User
@@ -71,8 +72,11 @@ def _visible_scores(db: Session, game_id: str, board: str, window: str, period: 
     )
 
 
-def _score_rank(db: Session, config: dict, game_id: str, board: str, window: str, period: str, score: float) -> int:
+def _score_rank(db: Session, config: dict, game_id: str, board: str, window: str, period: str, score: float,
+                among: Optional[list] = None) -> int:
     query = _visible_scores(db, game_id, board, window, period)
+    if among is not None:
+        query = query.filter(ScoreEntry.user_id.in_(among))
     query = query.filter(ScoreEntry.score < score) if config["order"] == "asc" else query.filter(ScoreEntry.score > score)
     return query.count() + 1
 
@@ -94,9 +98,12 @@ def get_score_board(
     response: Response,
     window: Optional[str] = None,
     period: Optional[str] = None,
+    scope: Optional[str] = None,
     current_user: Optional[User] = Depends(get_current_user_optional),
     db: Session = Depends(get_db),
 ):
+    """`scope=friends` (session) is the friends tab (Y-3/Y-4): only the caller and the accepted friends
+    who switched sharing on, by username, and no minimum group size."""
     config = _score_board_or_404(game_id, board)
     response.headers["Cache-Control"] = "no-store"
     now = boards.current_time()
@@ -107,9 +114,18 @@ def get_score_board(
         period = boards.window_period(window, now)
     elif not boards.valid_period(window, period, now):
         raise HTTPException(status_code=422, detail="bad period for this window")
+    if scope not in (None, "all", "friends"):
+        raise HTTPException(status_code=422, detail="scope must be 'all' or 'friends'")
+    group = None
+    if scope == "friends":
+        if current_user is None:
+            raise HTTPException(status_code=401, detail="Sign in to see your friends")
+        group = friends.sharing_friend_ids(db, current_user.id) + [current_user.id]
     base = _visible_scores(db, game_id, board, window, period)
+    if group is not None:
+        base = base.filter(ScoreEntry.user_id.in_(group))
     total = base.count()
-    suppressed = total < boards.MIN_VISIBLE
+    suppressed = total < boards.MIN_VISIBLE and group is None
     entries = []
     if not suppressed:
         order = ScoreEntry.score.asc() if config["order"] == "asc" else ScoreEntry.score.desc()
@@ -120,7 +136,7 @@ def get_score_board(
             .limit(boards.TOP_N)
             .all()
         )
-        names = boards.public_names([(e.user_id, username, bool(show)) for e, username, show in rows], game_id)
+        names = boards.public_names([(e.user_id, username, bool(show) or group is not None) for e, username, show in rows], game_id)
         for i, ((entry, _username, _show), name) in enumerate(zip(rows, names)):
             entries.append({
                 "rank": i + 1, "name": name, "score": entry.score, "detail": entry.detail or "",
@@ -138,13 +154,13 @@ def get_score_board(
         if own is not None:
             mine = {
                 "score": own.score, "detail": own.detail or "",
-                "rank": _score_rank(db, config, game_id, board, window, period, own.score),
-                "name": current_user.username if shows_username else boards.anon_name(current_user.id, game_id),
+                "rank": _score_rank(db, config, game_id, board, window, period, own.score, among=group),
+                "name": current_user.username if shows_username or group is not None else boards.anon_name(current_user.id, game_id),
             }
     return {
         "game_id": game_id, "board": board, "label": config["label"], "order": config["order"],
         "unit": config["unit"], "windows": list(config["windows"]), "window": window, "period": period,
-        "min_visible": boards.MIN_VISIBLE, "suppressed": suppressed,
+        "min_visible": boards.MIN_VISIBLE, "suppressed": suppressed, "scope": "all" if group is None else "friends",
         "total": None if suppressed else total, "entries": entries, "mine": mine,
         "shows_username": shows_username,
     }

@@ -1,4 +1,4 @@
-"""The hub's leaderboards.html (planning/TODO.md Y-3, without the friends tab) in
+"""The hub's leaderboards.html (planning/TODO.md Y-3, with the Y-4 friends tab) in
 headless Chromium, with the whole backend mocked: nothing reaches the live API.
 Skipped when Playwright or Chromium is not installed."""
 
@@ -154,4 +154,33 @@ def test_the_page_is_usable_at_phone_width(browser):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     heights = page.evaluate("[...document.querySelectorAll('#lb-windows button, #lb-controls select')].map((e) => e.getBoundingClientRect().height)")
     assert heights and min(heights) >= 44
+    context.close()
+
+
+def test_the_friends_tab_asks_for_friends_and_never_shows_the_public_board_as_friends(browser):
+    context, page, calls = open_page(browser)
+    assert page.locator("#lb-scope").is_hidden()                      # signed out: no tabs
+    context.close()
+
+    context, page, calls = open_page(browser, signed_in=True)         # this mock is an older server: no "scope"
+    page.click("#lb-scope button[data-scope=friends]")
+    page.wait_for_timeout(300)
+    assert any(c[2].get("scope") == ["friends"] for c in calls if c[1].startswith("/leaderboard/"))
+    assert "not available" in page.locator("#lb-message").inner_text()
+    assert page.locator("#lb-rows li").count() == 0
+
+    def friends_board(route, request):
+        data = board("alltime", [{"rank": 1, "name": "mara", "score": 9, "detail": "", "you": False},
+                                 {"rank": 2, "name": "me", "score": 4, "detail": "", "you": True}])
+        data["scope"] = "friends"
+        return route.fulfill(status=200, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"},
+                             content_type="application/json", body=json.dumps(data))
+
+    page.route(f"{API}/leaderboard/canopy/**", lambda route, request: friends_board(route, request) if "scope=friends" in request.url and request.method == "GET" else route.fallback())
+    page.click("#lb-scope button[data-scope=friends]")
+    page.wait_for_timeout(300)
+    assert page.locator("#lb-rows li").all_inner_texts() == ["mara: 9 growth", "me (you): 4 growth"]
+    assert page.locator("#lb-friends-note").is_visible()
+    page.set_viewport_size({"width": 360, "height": 740})
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     context.close()

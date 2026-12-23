@@ -140,12 +140,14 @@
           <a href="my-stats.html">My Stats</a>
           <a href="steward.html">Climate Steward</a>
           <a href="profile.html">Your profile</a>
+          <a href="friends.html">Friends</a>
+          <a href="leaderboards.html">Leaderboards</a>
         </div>
       </details>
       <details class="hub-nav-menu" id="nav-updates">
-        <summary>Updates<span id="updates-nav-badge" class="nav-badge" hidden></span></summary>
+        <summary>Updates<span id="updates-nav-badge" class="nav-badge" hidden></span><span id="pins-nav-badge" class="nav-badge" hidden></span></summary>
         <div class="hub-nav-menu-panel">
-          <a href="whats-new.html">What's New<span id="whats-new-badge" class="nav-badge" hidden></span></a>
+          <a href="whats-new.html">What's New<span id="whats-new-badge" class="nav-badge" hidden></span><span id="pins-badge" class="nav-badge" hidden></span></a>
           <a href="roadmap.html">Roadmap</a>
           <a href="events.html">Events</a>
         </div>
@@ -295,6 +297,13 @@
         <h3 class="pickup-account-heading">Saved to your account</h3>
         <div id="continue-playing-list" class="continue-playing-list"></div>
       </div>
+    </section>
+
+    <!-- Z-2: "a friend beat your challenge" (hub-challenges.js), signed-in players only, hidden when there is none. -->
+    <section id="challenge-news-section" class="continue-playing-section" aria-labelledby="challenge-news-heading" hidden>
+      <h2 id="challenge-news-heading" class="continue-playing-heading">Challenge news</h2>
+      <ul id="challenge-news-list" class="rarest-list"></ul>
+      <p><a href="friends.html">See your challenges</a></p>
     </section>
 
     <section id="recently-added-section" class="continue-playing-section" aria-labelledby="recently-added-heading" hidden>
@@ -1217,6 +1226,8 @@
   <script src="hub-offline.js"></script>
   <script src="hub-shell.js"></script>
   <script src="hub-nav.js"></script>
+<script src="hub-challenges.js"></script>
+<script src="shared/update-pins.js"></script>
   <script src="hub-status.js"></script>
   <script src="hub-shortcuts.js"></script>
   <script>

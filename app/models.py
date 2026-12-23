@@ -393,3 +393,93 @@ class GhostReport(Base):
     reason = Column(String, nullable=False)
     is_resolved = Column(Boolean, nullable=False, default=False, server_default=false())
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class FriendLink(Base):
+    """Y-4: one row per unordered pair of accounts. `user_a` is always the smaller id, so a pair can
+    only exist once; `requester_id` says who asked. status is "pending" until the other side accepts
+    ("accepted"). Declining, cancelling and unfriending delete the row. No message of any kind is
+    stored. A new table, so create_all builds it and patch_schema() needs no statement."""
+
+    __tablename__ = "friend_links"
+    __table_args__ = (UniqueConstraint("user_a", "user_b", name="uq_friend_pair"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_a = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    user_b = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    requester_id = Column(String, nullable=False)
+    status = Column(String, nullable=False, default="pending", server_default="pending")
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class FriendSettings(Base):
+    """Y-4: the account's friend switches. No row means everything OFF: nobody can send this account
+    a request, friends see nothing about it, and its profile is not shown to friends."""
+
+    __tablename__ = "friend_settings"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    accept_requests = Column(Boolean, nullable=False, default=False, server_default=false())
+    share_activity = Column(Boolean, nullable=False, default=False, server_default=false())
+    profile_friends = Column(Boolean, nullable=False, default=False, server_default=false())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class FriendActivity(Base):
+    """Y-4: the last game played and the current run of play days, kept ONLY while the account has
+    share_activity on (turning it off deletes the row). Days are UTC dates, never times."""
+
+    __tablename__ = "friend_activity"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    last_game = Column(String, nullable=False)
+    last_day = Column(String, nullable=False)  # "YYYY-MM-DD" (UTC)
+    streak_days = Column(Integer, nullable=False, default=1, server_default="1")
+
+
+class Challenge(Base):
+    """Z-2: "beat my score on this seed". Created only when a signed-in player ticks the box; the
+    link itself works without it. Holds the game slug, the seed or puzzle code, one number and who
+    may answer ("friends" or "link"). No free text. One row per (account, game, seed)."""
+
+    __tablename__ = "challenges"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", "seed", name="uq_challenge_seed"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    code = Column(String, unique=True, nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    seed = Column(String, nullable=False)
+    score = Column(Float, nullable=False)
+    audience = Column(String, nullable=False, default="friends", server_default="friends")
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class ChallengeResult(Base):
+    """Z-2: a player's answer to a challenge, sent only when they press "send my result". One row per
+    (challenge, account), their best. `seen` is the challenger's "I have read this note" flag."""
+
+    __tablename__ = "challenge_results"
+    __table_args__ = (UniqueConstraint("challenge_id", "user_id", name="uq_challenge_result"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    challenge_id = Column(String, ForeignKey("challenges.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    score = Column(Float, nullable=False)
+    beat = Column(Boolean, nullable=False, default=False, server_default=false())
+    seen = Column(Boolean, nullable=False, default=False, server_default=false())
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class UpdatePins(Base):
+    """Y-17: the games a player asked to be told about. One row per account: {"slug": "date pinned"}.
+    The server only keeps the list; the browser works out what is new from each game's changelog."""
+
+    __tablename__ = "update_pins"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    pins_json = Column(Text, nullable=False, default="{}", server_default="{}")
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

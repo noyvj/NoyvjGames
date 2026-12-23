@@ -1,10 +1,13 @@
 """Player profiles: the owner's view/editor under /users/me/profile and the public GET /profiles/{username}."""
 
+from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
+import friends
 import profiles
-from auth import _normalize_username, get_current_user
+from auth import _normalize_username, get_current_user, get_current_user_optional
 from database import get_db
 from models import User
 from rate_limits import _throttle, PROFILE_LOOKUP_LIMITER, PROFILE_UPDATE_LIMITER
@@ -41,6 +44,9 @@ def put_my_profile(
             raise HTTPException(status_code=429, detail="Too many profile updates, try again later")
         PROFILE_UPDATE_LIMITER.record_failure(current_user.id)
     row = profiles.apply_put(db, current_user, payload)
+    if payload.progress is not None:
+        friends.record_activity(db, current_user.id, payload.progress.game)   # no-op unless sharing is on
+        db.refresh(row)
     return profiles.summarize(current_user, row, viewer="owner")
 
 
@@ -62,10 +68,17 @@ def backfill_my_profile(
 
 
 @router.get("/profiles/{username}")
-def get_public_profile(username: str, request: Request, response: Response, db: Session = Depends(get_db)):
+def get_public_profile(
+    username: str,
+    request: Request,
+    response: Response,
+    current_user: Optional[User] = Depends(get_current_user_optional),
+    db: Session = Depends(get_db),
+):
+    """Public profiles answer anyone; a "friends only" one answers its accepted friends (and itself)."""
     response.headers["Cache-Control"] = "no-store"
     _throttle(PROFILE_LOOKUP_LIMITER, request)
-    found = profiles.public_profile(db, _normalize_username(username))
+    found = profiles.public_profile(db, _normalize_username(username), viewer=current_user)
     if found is None:
         raise HTTPException(status_code=404, detail=PROFILE_NOT_PUBLIC)
     return found

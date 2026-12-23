@@ -108,7 +108,15 @@
       "id": "leaderboards",
       "topic": "playing",
       "q": "Are there leaderboards?",
-      "a": "A few games (currently SOL, Aftermath, Herd and Signal) offer an opt-in community board. Nothing is submitted unless you turn it on in that game."
+      "a": "A few games (currently SOL, Aftermath, Herd and Signal) offer an opt-in community board. Nothing is submitted unless you turn it on in that game. The Leaderboards page lists every board, and with an account it has a Friends tab.",
+      "links": [{ "label": "Leaderboards", "href": "leaderboards.html" }]
+    },
+    {
+      "id": "friends",
+      "topic": "playing",
+      "q": "Can I add friends?",
+      "a": "Yes, with an account. You add a player by their username and they have to agree. There are no messages. Everything is off until you tick it: taking requests, sharing your last-played game, run of days and board scores, and showing friends your profile.",
+      "links": [{ "label": "Friends", "href": "friends.html" }]
     },
     {
       "id": "shortcuts",

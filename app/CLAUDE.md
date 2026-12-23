@@ -20,7 +20,7 @@ compared byte for byte before and after).
 | `routes_accounts.py` | `POST /auth/signup`, `POST /auth/login` (password check, login throttle, session start) | 3 |
 | `routes_account_saves.py` | claim a save code, save slots, snapshots (the save "time machine") | 3 |
 | `routes_owner.py` | `/owner/notes/{key}` (ideas answers, game notes, playtest notes) | 3 |
-| `routes_me.py` | `GET /users/me`, synced settings (`/users/me/settings`) | 3 |
+| `routes_me.py` | `GET /users/me`, synced settings, followed games (`/users/me/pins`) | 3 |
 | `routes_feedback.py` | site feedback (`/feedback`) and admin moderation of feedback and ratings, `GET /admin/stats` | 3 |
 | `routes_email.py` | optional account email (`/users/me/email`) | 3 |
 | `routes_admin_users.py` | `GET /admin/users`, `PATCH /admin/users/{user_id}` (test-account flag) | 3 |
@@ -33,6 +33,10 @@ compared byte for byte before and after).
 | `routes_votes.py` | What's New "was this helpful?" votes + `GET /admin/whats-new-votes` | 3 |
 | `routes_bug_reports.py` | in-game "Report a problem" (`/bug-reports`) + admin triage | 3 |
 | `routes_profiles.py` | player profiles (`/users/me/profile...`, public `GET /profiles/{username}`) | 3 |
+| `routes_friends.py` | the friends list `/users/me/friends...` (Y-4; off until switched on, mutual accept, no messages) | 3 |
+| `friends.py` | the friends rules: switches, pairs, the last-played record (only while sharing is on) | 1 |
+| `routes_challenges.py` | challenge links `POST/GET /challenges` (Z-2) | 3 |
+| `challenges.py` | which games can be challenged (`register_game`), seed and score rules | 1 |
 | `ghosts.py` | ghost settlements: helpers AND `make_router(...)` (the routes; `main.py` calls it, passing in the auth functions) | 3 |
 | `auth.py` | `get_current_user`, `get_current_user_optional`, `require_admin`, `OWNER_USERNAME`, `owner_signup_allowed`, `_normalize_username`, `_test_user_ids` | 2 |
 | `schemas_saves.py` | save-code constants and `SaveIn`, `SaveUpdate`, `SaveOut` (shared by `routes_core` and `routes_account_saves`) | 2 |
@@ -133,6 +137,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_me.py** (session)
 - GET /users/me -> `username`; GET /users/me/settings -> `settings`; PUT /users/me/settings: a settings object (theme, text scale, reduced motion; validated by `_validate_settings`) -> `settings`
+- GET /users/me/pins -> `pins` ({slug: date}), `max`; PUT /users/me/pins: `game`, `pinned` (Y-17 followed games)
 
 **routes_feedback.py**
 - POST /feedback: `FeedbackIn` (`game_id?`, `rating?` 1-5, `comment?`; needs one of the two) -> `FeedbackOut` (`id`, `game_id`, `user_id`, `rating`, `comment`, `created_at`); session?; limited to `FEEDBACK_RATE_LIMIT_PER_HOUR` per address
@@ -151,7 +156,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_scores.py**
 - GET /leaderboard -> `boards`, `min_visible`, `top_n`; public
-- GET /leaderboard/{game_id}/{board}?window&period -> `game_id`, `board`, `label`, `order`, `unit`, `windows`, `window`, `period`, `min_visible`, `suppressed`, `total`, `entries`, `mine`, `shows_username`; session?
+- GET /leaderboard/{game_id}/{board}?window&period&scope -> `game_id`, `board`, `label`, `order`, `unit`, `windows`, `window`, `period`, `min_visible`, `suppressed`, `scope`, `total`, `entries`, `mine`, `shows_username`; session? (`scope=friends` needs a session: the caller and sharing friends, by username)
 - POST /scores: `ScoreSubmit` (`game`, `board`, `score`, `detail?`, `opt_in?`, `windows?`) -> `accepted`, `improved`, `results` (or `accepted`, `reason`); session
 - DELETE /scores/{game_id}/{board} -> `removed`; GET /users/me/scores -> `scores`, `show_username`; DELETE /users/me/scores -> `removed`; session
 - GET/PUT /users/me/leaderboard-privacy (`LeaderboardPrivacyIn`: `show_username`) -> `show_username`; session
@@ -169,11 +174,15 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **ghosts.py** (`make_router`): POST /ghosts: `GhostPublish` (`game`, `scenario`, `hard?`, `series`, `opt_in?`); GET /ghosts/{game_id}/mine; DELETE /ghosts/{game_id}; session. GET /ghosts/{game_id}/peer?scenario&era&hard&exclude (session?). POST /ghosts/report: `GhostReportIn` (`game`, `ghost_id`, `reason?`) public. GET /admin/ghost-reports; POST /admin/ghost-reports/{report_id}/resolve; PUT /admin/ghosts/{ghost_id}/hidden: `GhostHideIn` (`hidden`); admin
 
-**routes_profiles.py**: GET /users/me/profile; PUT /users/me/profile: `ProfilePut` (`is_public?`, `favourite_game?`, `progress?`, `event_badges?`); POST /users/me/profile/backfill -> `updated`, `profile`; all session (update brake per account). GET /profiles/{username} public (404 for both "no such account" and "not public")
+**routes_friends.py** (session): GET /users/me/friends -> `settings`, `friends`, `incoming`, `outgoing`; PUT /users/me/friends/settings: `accept_requests?`, `share_activity?`, `profile_friends?` -> `settings`; POST /users/me/friends: `username` -> `status` ("sent"/"friends"; one 404 for no-such-name and not-accepting); POST /users/me/friends/{username}/accept; DELETE /users/me/friends/{username} (unfriend, decline or cancel)
+
+**routes_challenges.py**: POST /challenges: `game`, `seed`, `score`, `opt_in`, `audience?` ("friends" default, or "link") -> the challenge with its `code`; session. GET /challenges -> `created` (with results), `notes` (unread "beat you"); session. POST /challenges/seen: `ids` -> `seen`; session. GET /challenges/{code} -> game, seed, score, `from` (friends only unless audience is link), `can_answer`; session?. POST /challenges/{code}/results: `score`, `opt_in` -> `recorded`, `beat`; session (friends only unless "link"). DELETE /challenges/{code}; session
+
+**routes_profiles.py**: GET /users/me/profile; PUT /users/me/profile: `ProfilePut` (`is_public?`, `favourite_game?`, `progress?`, `event_badges?`); POST /users/me/profile/backfill -> `updated`, `profile`; all session (update brake per account). GET /profiles/{username} session? (404 for both "no such account" and "not public"; a friends-only profile answers accepted friends)
 
 ### Models and tables (`models.py`)
 
-`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports. Passwords are never stored: only `password_hash` (`salt$digest`).
+`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins. Passwords are never stored: only `password_hash` (`salt$digest`).
 
 ### Test conventions (`tests/`)
 

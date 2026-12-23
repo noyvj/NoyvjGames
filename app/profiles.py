@@ -26,6 +26,7 @@ from typing import List, Optional
 from pydantic import BaseModel, Field, StrictBool, StrictInt, field_validator
 from sqlalchemy.orm import Session
 
+import friends
 from models import Save, User, UserProfile
 
 GAME_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
@@ -249,15 +250,24 @@ def summarize(user: User, row: Optional[UserProfile], viewer: str = "public", no
     return out
 
 
-def public_profile(db: Session, username: str) -> Optional[dict]:
+def _shown_to_friend(db: Session, owner: User, viewer: Optional[User]) -> bool:
+    if viewer is None:
+        return False
+    row = friends.settings_row(db, owner.id)
+    if row is None or not row.profile_friends:
+        return False
+    return viewer.id == owner.id or friends.are_friends(db, owner.id, viewer.id)
+
+
+def public_profile(db: Session, username: str, viewer: Optional[User] = None) -> Optional[dict]:
     """The public view for a (normalised) username, or None when there is no such account or its
-    owner has not turned the profile on. The caller answers both the same way, so the response
+    owner has not turned the profile on (or, for "friends only", the viewer is not an accepted friend). The caller answers both the same way, so the response
     never says whether an account exists."""
     user = db.query(User).filter(User.username == username).first()
     if user is None:
         return None
     row = get_row(db, user.id)
-    if row is None or not row.is_public:
+    if not ((row is not None and row.is_public) or _shown_to_friend(db, user, viewer)):
         return None
     return summarize(user, row, viewer="public")
 

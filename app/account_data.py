@@ -5,13 +5,14 @@ the routes, the authentication and the rate limiting.
 What the server holds about an account (and so what export and delete cover):
   users, auth_sessions, saves (claimed and slotted), save_snapshots (Z-10), leaderboard_entries,
   score_entries, score_profiles, feedback written while signed in, helpful_votes
-  cast while signed in, user_profiles (Z-7/Y-1) and bug_reports the player chose to link to the account (Z-17).
+  cast while signed in, user_profiles (Z-7/Y-1), the friend tables (Y-4), challenges (Z-2), update_pins (Y-17) and bug_reports the player chose to link to the account (Z-17).
 What it does NOT link to an account, so cannot export or remove by account:
   ratings (the hub's star widget and in-game prompts), answer_reports (Le Champ de
   Mots), pool_days totals and the opt-in visit counter. None of those rows carries
   a user id. terms.html says so in plain words.
 """
 
+import json
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -22,9 +23,11 @@ from sqlalchemy.orm import Session
 
 import stats
 from models import (
-    AnswerReport, AuthSession, BugReport, Feedback, GhostSeries, HelpfulVote, LeaderboardEntry, PageView, Rating, Save,
-    SaveSnapshot, ScoreEntry, ScoreProfile, User, UserProfile,
+    AnswerReport, AuthSession, BugReport, Challenge, ChallengeResult, Feedback, FriendActivity, FriendLink, FriendSettings, GhostSeries, HelpfulVote,
+    LeaderboardEntry, PageView, Rating, Save, SaveSnapshot, ScoreEntry, ScoreProfile, UpdatePins, User, UserProfile,
 )
+import challenges
+import friends
 import profiles
 
 # ---------------------------------------------------------------- export / delete
@@ -106,6 +109,9 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
             {"entry_id": r.entry_id, "helpful": bool(r.helpful), "updated_at": _iso(r.updated_at)} for r in votes
         ],
         "profile": profiles.export_block(db, user),
+        "friends": _friends_block(db, user),
+        "challenges": _challenges_block(db, user),
+        "followed_games": _pins_block(db, user),
         "published_ghosts": [   # R-33: what this account published (numbers only), if anything
             {"game_id": g.game_id, "scenario": g.scenario, "hard": bool(g.hard), "final_era": g.era,
              "seasons": g.seasons, "series": g.series_json}
@@ -119,6 +125,45 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
             for r in reports
         ],
     }
+
+
+def _friends_block(db: Session, user: User) -> dict:
+    """Y-4: the switches, the list (other players by username only) and the stored last-played record."""
+    links = friends.links_of(db, user.id)
+    ids = [friends.other_id(link, user.id) for link in links]
+    names = dict(db.query(User.id, User.username).filter(User.id.in_(ids)).all()) if ids else {}
+    activity = db.query(FriendActivity).filter(FriendActivity.user_id == user.id).first()
+    return {
+        "settings": friends.settings_out(friends.settings_row(db, user.id)),
+        "list": [
+            {"username": names.get(friends.other_id(link, user.id)), "status": link.status,
+             "asked_by_you": link.requester_id == user.id, "created_at": _iso(link.created_at)}
+            for link in links
+        ],
+        "activity": None if activity is None else
+        {"last_game": activity.last_game, "last_day": activity.last_day, "streak_days": activity.streak_days},
+    }
+
+
+def _challenges_block(db: Session, user: User) -> dict:
+    """Z-2: the challenges this account sent and the results it sent to others."""
+    return {
+        "sent": [challenges.summary(r) for r in db.query(Challenge).filter(Challenge.user_id == user.id).all()],
+        "answers": [
+            {"game": c.game_id, "seed": c.seed, "score": r.score, "beat": bool(r.beat), "updated_at": _iso(r.updated_at)}
+            for r, c in db.query(ChallengeResult, Challenge).join(Challenge, Challenge.id == ChallengeResult.challenge_id)
+            .filter(ChallengeResult.user_id == user.id).all()
+        ],
+    }
+
+
+def _pins_block(db: Session, user: User) -> dict:
+    """Y-17: {"slug": date pinned} of the games this account follows."""
+    row = db.query(UpdatePins).filter(UpdatePins.user_id == user.id).first()
+    try:
+        return json.loads(row.pins_json) if row is not None else {}
+    except (ValueError, TypeError):
+        return {}
 
 
 def _settings_of(user: User) -> dict:
@@ -151,6 +196,13 @@ def delete_account(db: Session, user: User) -> dict:
         ("ghost_series", GhostSeries),   # R-33: the opt-in published trajectory
     ):
         removed[label] = db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
+    sent = [row[0] for row in db.query(Challenge.id).filter(Challenge.user_id == uid).all()]
+    removed["challenge_results"] = db.query(ChallengeResult).filter(ChallengeResult.user_id == uid).delete(synchronize_session=False)
+    challenges.drop(db, sent)
+    removed["challenges"] = len(sent)
+    removed["friends"] = db.query(FriendLink).filter(or_(FriendLink.user_a == uid, FriendLink.user_b == uid)).delete(synchronize_session=False)
+    for model in (FriendSettings, FriendActivity, UpdatePins):
+        db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
     removed["profile"] = db.query(UserProfile).filter(UserProfile.user_id == uid).delete(synchronize_session=False)
     removed["score_profile"] = db.query(ScoreProfile).filter(ScoreProfile.user_id == uid).delete(synchronize_session=False)
     db.query(User).filter(User.id == uid).delete(synchronize_session=False)

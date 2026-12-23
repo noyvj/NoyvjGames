@@ -1,13 +1,17 @@
 """GET /users/me and the account-synced settings (theme, text scale, reduced motion)."""
 
 import json
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response
+from pydantic import BaseModel, Field, StrictBool
 from sqlalchemy.orm import Session
 
 from auth import get_current_user
 from database import get_db
-from models import User
+from models import UpdatePins, User
+from profiles import GAME_SLUG_RE
+from rate_limits import UPDATE_PIN_LIMITER
 
 
 router = APIRouter()
@@ -94,3 +98,62 @@ def put_my_settings(
     current_user.settings_json = json.dumps(merged)
     db.commit()
     return {"settings": merged}
+
+
+# --- Y-17: "tell me when this game updates" ---
+# Only game slugs and the day each was pinned are stored. No push and no email: the pages work out
+# what is new from each game's changelog.
+MAX_PINS = 60
+
+
+class UpdatePinIn(BaseModel):
+    game: str = Field(max_length=64)
+    pinned: StrictBool
+
+
+def read_pins(row) -> dict:
+    """The stored pins, re-checked on the way out."""
+    try:
+        data = json.loads(row.pins_json) if row is not None else {}
+    except (ValueError, TypeError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items() if GAME_SLUG_RE.match(k) and isinstance(v, str) and len(v) == 10}
+
+
+@router.get("/users/me/pins")
+def get_my_pins(response: Response, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    response.headers["Cache-Control"] = "no-store"
+    row = db.query(UpdatePins).filter(UpdatePins.user_id == current_user.id).first()
+    return {"pins": read_pins(row), "max": MAX_PINS}
+
+
+@router.put("/users/me/pins")
+def put_my_pin(
+    payload: UpdatePinIn,
+    response: Response,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Pin or unpin one game."""
+    response.headers["Cache-Control"] = "no-store"
+    if not GAME_SLUG_RE.match(payload.game):
+        raise HTTPException(status_code=422, detail="game must be a game's short name")
+    if UPDATE_PIN_LIMITER.blocked(current_user.id):
+        raise HTTPException(status_code=429, detail="Too many changes, try again later")
+    UPDATE_PIN_LIMITER.record_failure(current_user.id)
+    row = db.query(UpdatePins).filter(UpdatePins.user_id == current_user.id).first()
+    pins = read_pins(row)
+    if payload.pinned:
+        if payload.game not in pins and len(pins) >= MAX_PINS:
+            raise HTTPException(status_code=409, detail="That is as many games as can be followed")
+        pins.setdefault(payload.game, datetime.now(timezone.utc).date().isoformat())
+    else:
+        pins.pop(payload.game, None)
+    if row is None:
+        row = UpdatePins(user_id=current_user.id)
+        db.add(row)
+    row.pins_json = json.dumps(pins, sort_keys=True)
+    db.commit()
+    return {"pins": pins, "max": MAX_PINS}

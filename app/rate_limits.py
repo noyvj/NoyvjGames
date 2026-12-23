@@ -40,9 +40,25 @@ PROFILE_UPDATE_LIMITER = FailureLimiter(max_failures=90, window_seconds=3600)
 
 # Y-1: public profile lookups, per address, so usernames cannot be walked quickly.
 PROFILE_LOOKUP_LIMITER = FailureLimiter(max_failures=300, window_seconds=3600)
+# Y-4: friend requests and other friend writes, per ACCOUNT. Adding friends by hand is a handful a day.
+FRIEND_REQUEST_LIMITER = FailureLimiter(max_failures=30, window_seconds=3600)
+FRIEND_WRITE_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
+
+
+# Z-2: challenge links and results per ACCOUNT, lookups per address.
+CHALLENGE_LIMITER = FailureLimiter(max_failures=30, window_seconds=3600)
+CHALLENGE_RESULT_LIMITER = FailureLimiter(max_failures=60, window_seconds=3600)
+CHALLENGE_LOOKUP_LIMITER = FailureLimiter(max_failures=300, window_seconds=3600)
+
+# Y-17: pin and unpin, per ACCOUNT.
+UPDATE_PIN_LIMITER = FailureLimiter(max_failures=200, window_seconds=3600)
+
+
 WRITE_LIMITERS = (
     SIGNUP_LIMITER, RATING_LIMITER, SAVE_CREATE_LIMITER, ANSWER_REPORT_LIMITER, PAGEVIEW_LIMITER, SNAPSHOT_LIMITER,
-    BUG_REPORT_LIMITER, PROFILE_UPDATE_LIMITER, PROFILE_LOOKUP_LIMITER,
+    BUG_REPORT_LIMITER, PROFILE_UPDATE_LIMITER, PROFILE_LOOKUP_LIMITER, FRIEND_REQUEST_LIMITER, FRIEND_WRITE_LIMITER,
+    CHALLENGE_LIMITER, CHALLENGE_RESULT_LIMITER, CHALLENGE_LOOKUP_LIMITER,
+    UPDATE_PIN_LIMITER,
 )
 
 

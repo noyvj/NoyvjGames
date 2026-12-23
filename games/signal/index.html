@@ -89,6 +89,7 @@
 <!-- Pyodide is deliberately NOT loaded here: app-3-engine.js injects it after first paint (or on the first tap/key),
      so this static shell is readable and tappable long before the engine (game.py) is warm. -->
 <script src="../../shared/replay.js"></script>
+<script src="../../shared/challenge.js" data-game-id="signal"></script>
 <script src="../../shared/copy-result.js" data-game-id="signal"></script>
 <script src="../../shared/achievement-share.js" data-game-id="signal" data-game-name="Signal"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
@@ -205,6 +206,7 @@
       </div>
     </div>
 
+    <div id="challenge-banner" hidden></div>
     <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Signal board"></div></div>
     <p id="message-line" class="message-line" role="status" aria-live="polite">Tap a tile to ping it.</p>
 
@@ -243,6 +245,7 @@
       <pre id="share-preview" class="share-preview" hidden></pre>
       <button id="share-button" class="primary" type="button">Copy result</button>
       <p id="next-line" class="next-line"></p>
+      <div id="challenge-slot" hidden></div>
     </div>
 
     <div id="leaderboard-mount"></div>

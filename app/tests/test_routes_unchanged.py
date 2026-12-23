@@ -37,6 +37,8 @@ EXPECTED_ROUTES = [
     ("GET", "/users/me"),
     ("GET", "/users/me/settings"),
     ("PUT", "/users/me/settings"),
+    ("GET", "/users/me/pins"),
+    ("PUT", "/users/me/pins"),
     ("POST", "/feedback"),
     ("GET", "/feedback"),
     ("GET", "/admin/feedback"),
@@ -90,6 +92,17 @@ EXPECTED_ROUTES = [
     ("PUT", "/users/me/profile"),
     ("POST", "/users/me/profile/backfill"),
     ("GET", "/profiles/{username}"),
+    ("GET", "/users/me/friends"),
+    ("PUT", "/users/me/friends/settings"),
+    ("POST", "/users/me/friends"),
+    ("POST", "/users/me/friends/{username}/accept"),
+    ("DELETE", "/users/me/friends/{username}"),
+    ("POST", "/challenges"),
+    ("GET", "/challenges"),
+    ("POST", "/challenges/seen"),
+    ("GET", "/challenges/{code}"),
+    ("POST", "/challenges/{code}/results"),
+    ("DELETE", "/challenges/{code}"),
 ]
 
 
