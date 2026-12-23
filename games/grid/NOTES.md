@@ -825,3 +825,16 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: yes. Say yes and the local AI can build it.
 - **La45** Grid: the parts catalogue (R4-PG-14) asked for 40 components, but the open EIA data covers only 17 real plant types that fit the game. Keep the 17 as the full catalogue, or name another source for the rest?
   Decision: keep the 17 and call that the catalogue. Say "NREL" to also look at NREL's technology baseline later.
+
+## Batch 2 (2026-12-24): FY-1, FY-25 to FY-28, GC-3, GC-5, C-30
+
+Every new thing is off or locked until the player chooses it; new save keys are written only when non-default.
+
+- **Panels.** `index.html` holds an empty `<details>` per panel; Python builds the body with `grid_ui.set_html` (writes only on change) and one delegated click listener per body (`data-action`). A closed panel is not built; its `toggle` event builds it. `LAZY_PANELS` in `grid_renderer.py` does the same for the schematic, plan table, fleet overview and capacity factors.
+- **Compare runs (FY-1).** `grid_compare.py`; records in `localStorage` `grid_compare_runs_v1`, never in a save.
+- **Scenario codes (FY-25).** `shared/run_code.py`, mode `scen`, the eight settings packed into the score field.
+- **Upgrade tree (FY-26, GC-5).** Branches `research` (lab_bench, lab_archive, lab_methods; read in `grid_rnd.py`) and `technology` (tech_*; `grid_newplants.py`). New plants live in `new_plants`, not `PLANT_TYPES`: no wear, a running cost, not in shadow grid, fleet and plan tables, mix bars, storms or replay codes, and not sold in campaign levels or challenges.
+- **Neighbours (FY-27).** `grid_neighbours.py`; fixed offer cycle, settled by a round-end hook. `note_money()` (grid_state_features.py) books hook money into the recap (`upkeep`, `neighbour_earned`, `neighbour_paid`).
+- **Storm preparation (FY-28).** In `grid_storm.py`: `storm_prep` = {round, items}; auto-advance waits while `prep_pending()`.
+- **Dispatch (GC-3).** `grid_dispatch.py`; a complete queue multiplies the round's base revenue by 1 - 0.10 x wrong pairs / comparable pairs. The 24-hour picture never changes a number.
+- **Performance (C-30).** Measured: `render()` about 14 ms and an Advance Round click 25-36 ms with the CPU slowed 4x, so there is no per-round spinner; `boot.js` shows a loading state while Pyodide starts.
