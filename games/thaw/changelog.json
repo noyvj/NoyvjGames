@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: starting loadouts (Run setup > Starting loadout). Pick Scout, Builder or Gambler for Region A before you invest anything: Scout gives a 4% permafrost-protection head start for 20 fewer funds, Builder 60 extra funds, Gambler 90 extra funds but 6% less protection until your investment covers it. Scout is open from the start; Builder unlocks with the All Three Fronts achievement and Gambler with The Tipping Point, and an unlock is kept on this device. A loadout stacks with the policy stance and is saved with the game."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: an optional daily boon (Run setup > Daily boon, off by default). The first time you play each day, the station desk offers one tiny boon: +10 funds for Region A, or Monitoring 5 cheaper for the day, or Not today. There is no streak and skipping costs nothing. The choice is remembered on this device only (not in your save); a run that used a boon is marked unranked."
   },
   {

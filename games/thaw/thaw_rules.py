@@ -198,6 +198,17 @@ PLANNER_H = 110
 PLAN_ORDER = ("preserve", "monitor", "output")  # what gets bought first when funds run short
 
 
+# GG-29: starting loadouts for Region A, chosen once before anything is invested (a second axis next to the policy
+# stance). (key, label, blurb, starting funds shift, dampening shift, achievement that unlocks it; None = always open).
+# A negative dampening is clamped so the total never drops below 0%.
+LOADOUTS = (
+    ("scout", "Scout", "Eyes on the ground first: 20 fewer starting funds, a 4% permafrost-protection head start.", -20.0, 0.04, None),
+    ("builder", "Builder", "Build the economy: 60 extra starting funds, no head start.", 60.0, 0.0, "triple_threat"),
+    ("gambler", "Gambler", "Bank on growth: 90 extra starting funds, but 6% less protection until investment covers it.", 90.0, -0.06, "tipping_point_witnessed"),
+)
+LOADOUT_UNLOCKS_KEY = "thaw_loadout_unlocks_v1"
+
+
 # GG-30: the optional daily boon. Once a day (the player's own calendar day) an opted-in player may pick one of two
 # tiny boons. No streak, nothing lost for skipping a day.
 BOON_FUNDS = 10.0

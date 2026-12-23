@@ -163,6 +163,8 @@ class RegionState:
         # baseline dampening it grants (derived from the key, never saved).
         self.policy_stance = None
         self.policy_dampening = 0.0
+        # GG-29: the same idea for a starting loadout (may be negative; the total is clamped at 0).
+        self.loadout_dampening = 0.0
         # G15: consecutive rounds the loop has been held down by investment
         # alone, and the running total of warming pulled back so far.
         self.stabilized_rounds = 0
@@ -283,8 +285,9 @@ class RegionState:
             self.capacity["preserve"] * DAMPENING_PER_PRESERVE_UNIT
             + self.capacity["monitor"] * DAMPENING_PER_MONITOR_UNIT
             + self.policy_dampening
+            + self.loadout_dampening
         )
-        return min(max_dampening(self.round_number), total)
+        return max(0.0, min(max_dampening(self.round_number), total))
 
     def rescue_active(self):
         return self.rescue_rounds_left > 0

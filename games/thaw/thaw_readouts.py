@@ -264,7 +264,7 @@ def rate_breakdown(r):
     uncapped = {
         "preserve": r.capacity["preserve"] * DAMPENING_PER_PRESERVE_UNIT,
         "monitor": r.capacity["monitor"] * DAMPENING_PER_MONITOR_UNIT,
-        "stance": r.policy_dampening,
+        "stance": r.policy_dampening + r.loadout_dampening,
     }
     total_uncapped = sum(uncapped.values())
     removed = {}

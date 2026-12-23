@@ -6,10 +6,12 @@ import json
 from js import document
 
 import thaw_runstate as runstate
+from thaw_achievements import _achievement_label, achievement_ids_earned
 from thaw_bridge import _escape, _read_local_storage_item, _write_local_storage_item
 from thaw_model import difficulty_setting, region, region_b, region_c, region_d
 from thaw_rules import (
     BOON_CHOICES, BOON_FUNDS, BOON_MONITOR_DISCOUNT, BOON_STORAGE_KEY, DIFFICULTIES, DIFFICULTY_KEYS,
+    LOADOUT_UNLOCKS_KEY, LOADOUTS,
 )
 from thaw_sciencelog import _log_action
 
@@ -66,6 +68,106 @@ def _difficulty_html():
         '<p class="meter-label">Difficulty</p>'
         f'<div class="policy-stance-buttons" role="group" aria-label="Difficulty">{buttons}</div>'
         f'<p class="comparison-message">{_escape(difficulty_text())}</p>'
+    )
+
+
+# ===========================================================================
+# GG-29: loadouts (Scout, Builder, Gambler). Chosen once for Region A before anything is invested; each shifts the
+# starting funds and the permafrost-protection head start. Scout is open from the start; the others unlock through
+# achievements, and an unlock is kept for good on this device (localStorage), like the map skins.
+# ===========================================================================
+_unlocked_loadouts = set()
+_unlocks_read = []  # holds one item once the stored list has been read
+
+
+def _loadout(key):
+    for entry in LOADOUTS:
+        if entry[0] == key:
+            return entry
+    return None
+
+
+def load_loadout_unlocks():
+    _unlocked_loadouts.clear()
+    try:
+        listed = json.loads(_read_local_storage_item(LOADOUT_UNLOCKS_KEY) or "[]")
+    except (ValueError, TypeError):
+        listed = []
+    if isinstance(listed, list):
+        _unlocked_loadouts.update(k for k in listed if isinstance(k, str) and _loadout(k) and _loadout(k)[5])
+
+
+def record_loadout_unlocks():
+    """Adds every loadout whose achievement is currently earned to the stored list; returns the new ones."""
+    if not _unlocks_read:
+        load_loadout_unlocks()
+        _unlocks_read.append(True)
+    earned = set(achievement_ids_earned())
+    fresh = [k for k, _l, _b, _f, _d, ach in LOADOUTS if ach and ach in earned and k not in _unlocked_loadouts]
+    if fresh:
+        _unlocked_loadouts.update(fresh)
+        _write_local_storage_item(LOADOUT_UNLOCKS_KEY, json.dumps(sorted(_unlocked_loadouts)))
+    return fresh
+
+
+def loadout_available(key):
+    entry = _loadout(key)
+    return entry is not None and (entry[5] is None or key in _unlocked_loadouts)
+
+
+def can_choose_loadout():
+    return (
+        runstate.loadout is None and not runstate.run_over and region.round_number == 1
+        and sum(region.capacity.values()) == 0
+    )
+
+
+def choose_loadout(key):
+    """Applies a loadout to Region A. Returns True when it took."""
+    record_loadout_unlocks()
+    if not can_choose_loadout() or not loadout_available(key):
+        return False
+    _key, _label, _blurb, funds, dampening, _ach = _loadout(key)
+    runstate.loadout = key
+    region.loadout_dampening = dampening
+    region.funds = max(0.0, region.funds + funds)
+    _log_action("A", f"the {_label} loadout was chosen for the station.")
+    return True
+
+
+def loadout_text():
+    if runstate.loadout:
+        entry = _loadout(runstate.loadout)
+        return f"{entry[1]} loadout chosen. {entry[2]}"
+    if not can_choose_loadout():
+        return "No loadout. It can only be picked before anything is invested in Region A."
+    return "Optional: pick one before you invest anything. It stacks with the policy stance."
+
+
+def _loadout_html():
+    free = can_choose_loadout()
+    buttons = []
+    for key, label, blurb, _f, _d, ach in LOADOUTS:
+        locked = not loadout_available(key)
+        pressed = runstate.loadout == key
+        tip = _escape(blurb + (f" Unlocks with the achievement {_achievement_label(ach)}." if locked else ""))
+        extra = " (locked)" if locked else ""
+        disabled = " disabled" if (locked or not free) and not pressed else ""
+        buttons.append(
+            f'<button type="button" id="setup-loadout-{key}" class="secondary" data-action="loadout:{key}" '
+            f'title="{tip}" aria-pressed="{"true" if pressed else "false"}"{disabled}>{label}{extra}</button>'
+        )
+    lines = "".join(
+        f'<li>{_escape(label)}: {_escape(blurb)}'
+        + (f" Unlocks with: {_escape(_achievement_label(ach))}." if not loadout_available(key) else "")
+        + "</li>"
+        for key, label, blurb, _f, _d, ach in LOADOUTS
+    )
+    return (
+        '<p class="meter-label">Starting loadout (Region A, optional)</p>'
+        f'<div class="policy-stance-buttons" role="group" aria-label="Starting loadout">{"".join(buttons)}</div>'
+        f'<p class="comparison-message">{_escape(loadout_text())}</p>'
+        f'<ul class="setup-list">{lines}</ul>'
     )
 
 
@@ -196,7 +298,7 @@ def _write_if_changed(element_id, html):
 
 
 def run_setup_html():
-    return "".join(f'<div class="setup-block">{part}</div>' for part in (_difficulty_html(), _boon_html()))
+    return "".join(f'<div class="setup-block">{part}</div>' for part in (_difficulty_html(), _loadout_html(), _boon_html()))
 
 
 def desk_html():
@@ -205,6 +307,7 @@ def desk_html():
 
 
 def render_run_setup():
+    record_loadout_unlocks()
     refresh_boon_discount()
     _write_if_changed("run-setup-body", run_setup_html())
     desk = desk_html()
@@ -218,6 +321,8 @@ def handle_setup_action(action):
     kind, _, value = str(action).partition(":")
     if kind == "difficulty":
         return set_difficulty(value)
+    if kind == "loadout":
+        return choose_loadout(value)
     if kind == "boon-toggle":
         return set_boon_enabled(not boon_state()["on"])
     if kind == "boon":
@@ -233,6 +338,8 @@ def export_setup_state(state):
         state["difficulty"] = runstate.difficulty
     if runstate.boon_in_run:
         state["boon"] = True
+    if runstate.loadout:
+        state["loadout"] = runstate.loadout
 
 
 def import_setup_state(data, problems):
@@ -246,3 +353,12 @@ def import_setup_state(data, problems):
     runstate.boon_in_run = data.get("boon") is True
     if "boon" in data and data.get("boon") is not True:
         problems.append("daily boon flag")
+    saved_loadout = data.get("loadout")
+    if isinstance(saved_loadout, str) and _loadout(saved_loadout):
+        runstate.loadout = saved_loadout
+        region.loadout_dampening = _loadout(saved_loadout)[4]
+    else:
+        runstate.loadout = None
+        region.loadout_dampening = 0.0
+        if "loadout" in data:
+            problems.append("loadout")
