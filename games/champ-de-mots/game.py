@@ -123,6 +123,7 @@ _PART_NAMES = (
     "champ_recap",
     "champ_hardcore",
     "champ_seasons",
+    "champ_mockexam",
     "champ_practice",
     "champ_wateropts",
     "champ_farm",

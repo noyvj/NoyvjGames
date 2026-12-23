@@ -146,6 +146,11 @@
       "Farm seasons"
     ],
     [
+      "mockexam-panel",
+      "mockexam-toggle-button",
+      "Mock exam"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -293,6 +298,7 @@
       "#recap-toggle-button",
       "#hardcore-toggle-button",
       "#seasons-toggle-button",
+      "#mockexam-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

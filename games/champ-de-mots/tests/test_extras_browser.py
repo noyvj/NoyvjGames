@@ -133,3 +133,21 @@ def test_the_seasonal_strip_fits_a_phone(base):
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         assert page.errors == []
         browser.close()
+
+
+def test_a_mock_exam_runs_in_the_page_and_ends_with_a_result_on_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.click("#mockexam-toggle-button")
+        page.click("#mockexam-start-1-11-button")
+        page.wait_for_selector("#mockexam-time-line")
+        assert page.inner_text("#mockexam-time-line") == "Time left: 15:00"
+        page.wait_for_function("document.querySelector('#mockexam-time-line').innerText !== 'Time left: 15:00'", timeout=5000)
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        page.click("#mockexam-finish-button")
+        page.wait_for_selector("#mockexam-again-button")
+        text = page.inner_text("#mockexam-panel")
+        assert "Fix these three things" in text and "not a promise" in text
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()

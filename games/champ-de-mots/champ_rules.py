@@ -109,6 +109,7 @@ PRACTICE_MODES = {
     "golden": "Golden plot of the day",
     "quests": "Daily goals",
     "focus": "Study timer (finished sessions)",
+    "mockexam": "Mock exam",
     # FS-17 to FS-22: the six exam formats (formats.py), one ledger entry each
     "clock": "Clock reading",
     "truefalse": "True or false reading",

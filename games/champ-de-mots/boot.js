@@ -49,6 +49,7 @@ const CHAMP_PY_MODULES = [
   "champ_recap.py",
   "champ_hardcore.py",
   "champ_seasons.py",
+  "champ_mockexam.py",
   "champ_practice.py",
   "champ_wateropts.py",
   "champ_farm.py",

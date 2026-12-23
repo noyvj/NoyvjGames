@@ -161,6 +161,8 @@ ELEMENT_IDS = [
     "season-strip",
     "seasons-toggle-button",
     "seasons-panel",
+    "mockexam-toggle-button",
+    "mockexam-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",
