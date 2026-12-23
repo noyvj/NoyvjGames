@@ -632,6 +632,10 @@ LEGACY_TIER_BONUS = {"standard": 1, "rigorous": 2, "demanding": 3}
 LEGACY_MAX_RUNS = 100
 LEGACY_FUNDS_BONUS = 20.0
 LEGACY_HARD_ARRIVALS = {0: 1.0, 1: 1.2, 2: 1.4, 3: 1.6}
+# Arrivals alone made Hard Mode no harder (more integrated people pay more back), so integration also slows: only this
+# share of those who could integrate in a round do. A balanced plan still finishes a Model Region at every level; a slow
+# one loses about 9, 16 and 22 wellbeing and cannot reach Thriving on III.
+LEGACY_HARD_THROUGHPUT = {0: 1.0, 1: 0.8, 2: 0.65, 3: 0.5}
 COMMUNITY_COST = 20.0
 COMMUNITY_CAPACITY = 6.0
 COMMUNITY_THROUGHPUT = 0.1  # people integrated a round per unit (Integration Services: 0.3)
@@ -652,11 +656,11 @@ LEGACY_TREE = {
         {"id": "open_commons", "branch": "commons", "cost": 3, "label": "Open Commons", "requires": ["community_spaces"],
          "description": "Community Spaces integrate people half again as fast."},
         {"id": "hard_1", "branch": "hard", "cost": 2, "label": "Hard Mode I",
-         "description": "Unlocks: 20% more arrivals. A finished run banks 1 extra point."},
+         "description": "Unlocks: 20% more arrivals and 20% slower integration. A finished run banks 1 extra point."},
         {"id": "hard_2", "branch": "hard", "cost": 3, "label": "Hard Mode II", "requires": ["hard_1"],
-         "description": "Unlocks: 40% more arrivals. A finished run banks 2 extra points."},
+         "description": "Unlocks: 40% more arrivals and 35% slower integration. A finished run banks 2 extra points."},
         {"id": "hard_3", "branch": "hard", "cost": 4, "label": "Hard Mode III", "requires": ["hard_2"],
-         "description": "Unlocks: 60% more arrivals. A finished run banks 3 extra points."},
+         "description": "Unlocks: 60% more arrivals and integration at half speed. A finished run banks 3 extra points."},
     ],
 }
 LEGACY_PERK_IDS = ("seed_fund", "welcome_reserve", "community_spaces", "open_commons")

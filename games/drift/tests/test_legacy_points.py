@@ -149,3 +149,22 @@ def test_the_panel_and_the_community_row_render(game_env):
     m.render()
     assert "Invest in Community Spaces" in game_env.elements["legacy-capacity"].innerHTML
     assert "This region uses: Community Spaces." in game_env.elements["legacy-body"].innerHTML
+
+
+def test_every_hard_level_is_harder_and_can_still_reach_a_model_region(game_env):
+    m = game_env.module
+    pending = []
+    for level in (0, 1, 2, 3):
+        region = game_env.region
+        region.__init__()
+        region.apply_legacy([], level)
+        for _ in range(m.LEGACY_RUN_ROUND):
+            for _ in range(40):
+                total = region.total_capacity()
+                kind = "services" if total == 0 or region.capacity["services"] / total < 0.5 else "housing"
+                if region.funds < 60 or not region.invest(kind):
+                    break
+            game_env.advance_round()
+        assert region.wellbeing_score() >= m.MODEL_REGION_WELLBEING_SCORE, (level, region.wellbeing_score())
+        pending.append(region.pending_population())
+    assert pending == sorted(pending) and pending[3] > 2 * pending[0]

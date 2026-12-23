@@ -7,7 +7,7 @@ from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
     COMMUNITY_CAPACITY, COMMUNITY_COST, COMMUNITY_THROUGHPUT, COMMUNITY_THROUGHPUT_OPEN, LEGACY_FUND_PERKS,
-    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, DECISION_LOG_MAX, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
+    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_HARD_THROUGHPUT, LEGACY_PERK_IDS, DECISION_LOG_MAX, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
     CRISIS_START_ARRIVALS, CRISIS_START_FUNDS, CRISIS_START_SEVERITY, DRIFT_LOG_MAX_ENTRIES,
     GRANT_BY_ID, GRANT_FIRST_ROUND, GRANT_GAP, GRANT_ROUNDS, GRANT_TEMPLATES,
     GENERATIONAL_FUNDS_ROUNDS_EQUIVALENT, GENERATIONAL_GAP_CLOSURE, GENERATIONS_PROJECTED,
@@ -573,7 +573,8 @@ class RegionState:
         option = self.emergency_active()  # GI-26: rationing slows integration while it is in force
         if option is not None:
             throughput *= option["throughput_mult"]
-        return min(self.pending_population(), throughput)
+        # GI-9: in Hard Mode only a share of those who could integrate this round do, however much capacity there is.
+        return min(self.pending_population(), throughput) * LEGACY_HARD_THROUGHPUT[self.hard_mode]
 
     def integration_contribution(self):
         """Funds integrated people contribute back each round — the
