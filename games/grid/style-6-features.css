@@ -40,6 +40,7 @@ html[data-reduced-motion="true"] .skyline-graphic.ribbon-a, html[data-reduced-mo
 /* FY-1: the two overlaid trend lines differ by dash and marker shape, not only colour. */
 .compare-svg { display: block; width: 100%; height: auto; margin-top: 0.5rem; }
 .compare-line { fill: none; stroke-width: 1.8; }
+.compare-scale { fill: currentColor; font-size: 8px; opacity: 0.8; }
 .compare-line--a { stroke: #7fb2ff; }
 .compare-line--b { stroke: #e8b04a; stroke-dasharray: 5 3; }
 .compare-point--a { fill: #7fb2ff; }

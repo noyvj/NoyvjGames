@@ -80,7 +80,44 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// C-30: the one slow moment is the engine starting. Until then Advance Round says so and cannot be pressed (rounds
+// themselves take a few hundredths of a second, so they get no spinner).
+function showEngineLoading() {
+  const button = document.getElementById("advance-round-button");
+  const note = document.createElement("p");
+  const label = button.textContent;
+  note.id = "grid-loading-note";
+  note.className = "comparison-message";
+  note.setAttribute("role", "status");
+  note.textContent = "Loading the game engine… this can take a few seconds the first time.";
+  button.before(note);
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  button.textContent = "⏳ Loading…";
+  return {
+    done() {
+      note.remove();
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.textContent = label;
+    },
+    failed() {
+      note.textContent = "The game engine did not load. Check your connection and reload the page.";
+    },
+  };
+}
+
 async function main() {
+  const loading = showEngineLoading();
+  try {
+    await startEngine(loading);
+  } catch (error) {
+    loading.failed();
+    throw error;
+  }
+}
+
+async function startEngine(loading) {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
   // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
@@ -126,6 +163,7 @@ async function main() {
   window.CHANGELOG_JSON = changelogJson;
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
+  loading.done(); // game.py sets its own button states as it starts
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

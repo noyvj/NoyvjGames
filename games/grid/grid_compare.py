@@ -124,7 +124,10 @@ def overlay_svg(records, metric):
         return x, y
 
     unit = COMPARE_METRICS[metric][1]
-    parts = []
+    parts = [
+        f'<text x="6" y="8" class="compare-scale">{high:.0f}{unit}</text>',
+        f'<text x="6" y="{COMPARE_HEIGHT - 1}" class="compare-scale">{low:.0f}{unit}</text>',
+    ]
     for slot, points in lines.items():
         placed = [place(p) for p in points]
         path = " ".join(f"{x:.1f},{y:.1f}" for x, y in placed)

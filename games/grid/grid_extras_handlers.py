@@ -23,7 +23,7 @@ from grid_features_ui import apply_storm_prep_action
 from grid_after_action import after_action
 from grid_announce import _check_new_achievements_for_toast
 from grid_runs import _start_new_run
-from grid_renderer import render
+from grid_renderer import render, wire_lazy_panels
 from grid_handlers_play import on_auto_advance
 
 
@@ -274,6 +274,7 @@ def wire_extras_listeners():
     document.getElementById("replay-copy-button").addEventListener("click", create_proxy(on_replay_copy))
     document.getElementById("replay-watch-button").addEventListener("click", create_proxy(on_replay_watch))
     document.getElementById("replay-slider").addEventListener("input", create_proxy(on_replay_scrub))
+    wire_lazy_panels()
     document.getElementById("compare-body").addEventListener("click", create_proxy(on_compare_click))
     document.getElementById("compare-panel").addEventListener("toggle", create_proxy(lambda event=None: render_compare()))
     document.getElementById("newplants-body").addEventListener("click", create_proxy(on_newplants_click))

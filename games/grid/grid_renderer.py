@@ -14,6 +14,7 @@ from grid_rules import (
     STEEP_DEMAND_GROWTH_MULTIPLIER, WEAR_TIER_GLYPH,
 )
 from grid_weekly import sync_weekly
+from grid_ui import panel_open
 from grid_whatif import render_career_whatif
 from grid_career_data import career_points_available
 from grid_career_actions import unlock_career_perk
@@ -61,11 +62,32 @@ from grid_careerpanel import (
 )
 
 
+# C-30: closed panels below are only built while open (their toggle event builds them), so a redraw does less work.
+LAZY_PANELS = (
+    ("schematic-panel", render_schematic), ("plan-table", render_plan_table), ("fleet-overview", render_fleet_overview),
+    ("capacity-factor-panel", render_capacity_factors),
+)
+
+
+def render_lazy_panels():
+    for panel_id, draw in LAZY_PANELS:
+        if panel_open(panel_id):
+            draw()
+
+
+def wire_lazy_panels():
+    for panel_id, draw in LAZY_PANELS:
+        def on_toggle(event=None, panel=panel_id, build=draw):
+            if panel_open(panel):
+                build()
+
+        document.getElementById(panel_id).addEventListener("toggle", create_proxy(on_toggle))
+
+
 def render():
     render_info_page()
     render_shadow()
     render_real_grid()
-    render_capacity_factors()
     render_regional_grid()
     update_achievements_display()
     update_changelog_display()
@@ -131,11 +153,9 @@ def render():
     render_unlock_flash_setting()
     render_round_animation_setting()
     render_sandbox_balance()
-    render_schematic()
     render_slots()
+    render_lazy_panels()
     render_chart_tables()
-    render_plan_table()
-    render_fleet_overview()
     render_scrubber()
     render_boss()
     render_coach()
