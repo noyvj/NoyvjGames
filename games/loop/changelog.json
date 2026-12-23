@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: Loop now notices when its ring animation runs slowly on your device and offers a one-click Switch to light animation (the ring and other loops stand still, no blur behind the panels). It only asks, once, and never switches by itself. You can also turn Light animation on or off in Settings."
+  },
+  {
+    "date": "2026-12-23",
+    "entry": "New: three named chain slots in one save. A strip under the title shows Chain 1, 2 and 3 with each chain's circular share and when you last played it; tap one to switch (nothing is lost, the chain you leave is kept) or open an empty one to start a new chain, and rename them with Rename chains. Your career, name plates and past chains are shared, and one save code carries all three chains."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: a Page style setting (Settings): Standard, Blueprint, Paper craft or Retro terminal. Each restyles the whole page with colours and fonts only, in dark and light, with a richer look on a big screen and a lighter one on a phone. High contrast still wins, and Standard is the off switch."
   },
   {
