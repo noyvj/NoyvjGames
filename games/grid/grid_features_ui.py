@@ -6,6 +6,8 @@ a GridState with no page at all. Part of the split of the old single-file game.p
 from js import document
 
 import grid_runstate as runstate
+from grid_rules import PLANT_LABEL
+from grid_storm import STORM_NOTICE_ROUNDS, STORM_TRACKS
 from grid_town import TOWN_PHASED_FEE, TOWN_RETRAIN_GAIN, town_text
 
 
@@ -27,3 +29,47 @@ def render_town():
     phased.title = (
         f"On: each coal or gas plant you retire costs {TOWN_PHASED_FEE} more and halves the support hit."
     )
+
+
+def storm_text(state):
+    if not state.storm_enabled:
+        return (
+            "Storm season is off. Switch it on and a named storm is forecast three rounds ahead: which plants are in its "
+            "path and how many units it could hit. You can insulate, service plants and keep batteries to ride it out. "
+            "A storm only cuts one round's output and costs a repair bill; no plant is ever destroyed."
+        )
+    storm = state.storm_ahead()
+    if storm is None:
+        text = f"Storm season is on. No storm is forecast within {STORM_NOTICE_ROUNDS} rounds."
+    else:
+        track = STORM_TRACKS[storm["track"]]
+        path = " and ".join(PLANT_LABEL[t] for t in track["types"])
+        when = "this round" if storm["ahead"] == 0 else f"in {storm['ahead']} round(s), round {storm['round']}"
+        hits = state.storm_hits(storm)
+        hit_text = ", ".join(f"{n} {PLANT_LABEL[t]}" for t, n in hits.items()) or "no plants"
+        text = (
+            f"Storm {storm['name']}, {track['label']}, lands {when}. In its path: {path}. Damage radius: up to "
+            f"{storm['radius']} unit(s) of each. Expected to hit: {hit_text}."
+        )
+        if state.storm_insulated_for == storm["round"]:
+            text += " The grid is insulated for it."
+        else:
+            text += f" Insulating costs {state.storm_insulate_cost(storm):.0f} and halves the hits; servicing (Maintain) the plants in its path trims them too."
+    if state.last_storm_message:
+        text += " " + state.last_storm_message
+    return text
+
+
+def render_storm():
+    state = runstate.state
+    document.getElementById("storm-text").innerText = storm_text(state)
+    document.getElementById("storm-summary").innerText = (
+        "Storm season: ON" + (" (storm forecast)" if state.storm_ahead() else "") if state.storm_enabled else "Storm season"
+    )
+    toggle = document.getElementById("storm-toggle-button")
+    toggle.innerText = f"Storm season: {'ON' if state.storm_enabled else 'OFF'}"
+    insulate = document.getElementById("storm-insulate-button")
+    cost = state.storm_insulate_cost()
+    insulate.innerText = f"Insulate the grid ({cost:.0f})" if cost else "Insulate the grid"
+    insulate.disabled = not state.can_insulate()
+    insulate.title = "Available once a storm is forecast and you can afford it."

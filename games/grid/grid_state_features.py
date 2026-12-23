@@ -15,12 +15,19 @@ FEATURE_FIELDS = []  # (name, default factory, clean function), in registration 
 ROUND_START_HOOKS = []  # functions(state), run at the start of advance_round()
 BUILD_BLOCKERS = []  # functions(state, plant_type) -> reason text, or "" when building is allowed
 AFTER_RETIRE_HOOKS = []  # functions(state, plant_type), run after a successful retire_plant()
+CAPACITY_ADJUSTERS = []  # functions(state, capacity) -> capacity, applied to this round's output for revenue
 ROUND_END_HOOKS = []  # functions(state, info), run at the end of advance_round(); info says what the round did
 
 
 def round_start_hook(function):
     """Decorator: run function(state) at the start of every advance_round()."""
     ROUND_START_HOOKS.append(function)
+    return function
+
+
+def capacity_adjuster(function):
+    """Decorator: function(state, capacity) returns this round's output after the feature's effect (never below 0)."""
+    CAPACITY_ADJUSTERS.append(function)
     return function
 
 
@@ -102,6 +109,11 @@ class GridStateFeatures:
             if reason:
                 return reason
         return ""
+
+    def features_adjust_capacity(self, capacity):
+        for adjuster in CAPACITY_ADJUSTERS:
+            capacity = max(0.0, adjuster(self, capacity))
+        return capacity
 
     def features_after_retire(self, plant_type):
         for hook in AFTER_RETIRE_HOOKS:

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: Storm season. Switch it on in the new Storm season panel and a named storm is forecast three rounds ahead with its track (which plant types lie in its path) and a damage radius (how many units of each could be hit). Insulate the grid for a fee to halve the hits, service the plants in its path (Maintain) to trim them, and batteries cover the lost output. A storm only cuts one round's output and adds a repair bill; no plant is ever destroyed, and it is off by default."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: Town support. Retiring a coal or gas plant now tests a Town Support meter (a new panel): workers lose jobs, so support dips. Fund retraining to win it back, or switch on Phased closures to halve the hit for a small fee. If support crashes, the town protests for one round and building is paused (retraining ends it at once, and it never repeats by itself). The meter nudges the resilience score by up to 5 points. It only starts once you retire a fossil plant, so older runs are unchanged."
     },
     {

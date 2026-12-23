@@ -29,8 +29,21 @@ def on_toggle_town_phased(event=None):
     render()
 
 
+def on_toggle_storm_season(event=None):
+    """GC-24: switch the opt-in storm season on or off."""
+    runstate.state.toggle_storm_season()
+    render()
+
+
+def on_insulate_for_storm(event=None):
+    runstate.state.insulate_for_storm()
+    render()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
+    document.getElementById("storm-toggle-button").addEventListener("click", create_proxy(on_toggle_storm_season))
+    document.getElementById("storm-insulate-button").addEventListener("click", create_proxy(on_insulate_for_storm))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

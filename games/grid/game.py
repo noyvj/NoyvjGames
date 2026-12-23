@@ -58,6 +58,7 @@ _PART_NAMES = (
     "grid_state_features",
     "grid_challenges",
     "grid_town",
+    "grid_storm",
     "grid_state_round",
     "grid_state_extras",
     "grid_state",

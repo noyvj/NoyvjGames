@@ -162,6 +162,15 @@
       ],
       "group": "Game",
       "label": "🏘️ Town support"
+    },
+    {
+      "id": "pc-storm-panel",
+      "title": "Storm season",
+      "members": [
+        "#storm-panel"
+      ],
+      "group": "Game",
+      "label": "⛈️ Storm season"
     }
   ],
   "readouts": [

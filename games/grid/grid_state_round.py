@@ -112,7 +112,7 @@ class GridStateRound:
         PLANT_TYPES' comment on why that's a deliberately separate axis).
         """
         capacity = self._effective_capacity_before_boss(weather_rng)
-        return self._apply_boss_penalty(capacity)
+        return self.features_adjust_capacity(self._apply_boss_penalty(capacity))
 
     def _apply_boss_penalty(self, capacity):
         """GC-10: a Dry Summer boss cuts Hydro output for its one round (never below 0)."""
