@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: optional research-grant notes (Run setup > Research grants, off by default, chosen before round 1). Now and then a note arrives at the station desk on a fixed schedule: take 30 funds now, or gamble for 60 funds that pay only if no region is critical after the next round. The odds are shown with every note (from each region's own projection), the safe pick is always there and you can pass for nothing. A run with grants on is marked unranked."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: starting loadouts (Run setup > Starting loadout). Pick Scout, Builder or Gambler for Region A before you invest anything: Scout gives a 4% permafrost-protection head start for 20 fewer funds, Builder 60 extra funds, Gambler 90 extra funds but 6% less protection until your investment covers it. Scout is open from the start; Builder unlocks with the All Three Fronts achievement and Gambler with The Tipping Point, and an unlock is kept on this device. A loadout stacks with the policy stance and is saved with the game."
   },
   {

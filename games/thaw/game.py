@@ -62,6 +62,7 @@ _PART_NAMES = (
     "thaw_flavour",
     "thaw_pace",
     "thaw_settingscode",
+    "thaw_events",
     "thaw_setup",
     "thaw_savestate",
     "thaw_renderer",

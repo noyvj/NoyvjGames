@@ -198,6 +198,13 @@ PLANNER_H = 110
 PLAN_ORDER = ("preserve", "monitor", "output")  # what gets bought first when funds run short
 
 
+# GG-16: research-grant notes. A note arrives when the round's fixed roll falls under GRANT_CHANCE.
+GRANT_SAFE = 30.0
+GRANT_GAMBLE = 60.0
+GRANT_CHANCE = 0.2
+GRANT_FIRST_ROUND = 2
+
+
 # GG-29: starting loadouts for Region A, chosen once before anything is invested (a second axis next to the policy
 # stance). (key, label, blurb, starting funds shift, dampening shift, achievement that unlocks it; None = always open).
 # A negative dampening is clamped so the total never drops below 0%.

@@ -7,6 +7,7 @@ long_game = False
 hold_the_line = False
 boon_monitor_discount = 0  # GG-30: how much cheaper Monitoring is today (0 unless today's daily boon chose it)
 loadout = None  # GG-29: the chosen loadout key for Region A (thaw_rules.LOADOUTS), or None
+grants = {"on": False, "offer": None, "gamble": None, "safe": 0, "won": 0, "lost": 0}  # GG-16 (thaw_events.new_grants)
 boon_in_run = False  # GG-30: a daily boon was claimed during this run (marks it unranked)
 difficulty = "standard"  # G-6: "gentle" | "standard" | "severe" (thaw_rules.DIFFICULTIES)
 temp_unit = "c"
@@ -98,6 +99,7 @@ LIVE_NAMES = (
     "hold_the_line",
     "difficulty",
     "boon_in_run",
+    "grants",
     "loadout",
     "boon_monitor_discount",
     "temp_unit",

@@ -9,6 +9,7 @@ import thaw_runstate as runstate
 from thaw_achievements import (
     _check_new_achievements_for_toast, render_skins, set_skin, update_achievements_display,
 )
+from thaw_events import resolve_grants, take_announcements
 from thaw_flavour import start_temperature_roll
 from thaw_loading import load_state
 from thaw_mechanics import (
@@ -463,12 +464,13 @@ def on_advance_round(event=None):
     apply_balance_bonus()
     deliver_crate_if_due()  # GG-22
     _auto_play_worst_case_region()
+    resolve_grants()  # GG-16 (crisis events join this step in GG-4)
     _record_round_events()
     if escalation_level(region.round_number) > level_before:
         _announce_escalation(escalation_level(region.round_number))
     check_run_end()
     # G-10: announce before render() so the balance flag is still set.
-    document.getElementById("sr-announcer").innerText = round_announcement()
+    document.getElementById("sr-announcer").innerText = (round_announcement() + " " + take_announcements()).strip()
     render()
     start_temperature_roll(temperature_before, region.temperature)  # GG-19
     _check_new_achievements_for_toast()

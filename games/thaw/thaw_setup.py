@@ -13,6 +13,9 @@ from thaw_rules import (
     BOON_CHOICES, BOON_FUNDS, BOON_MONITOR_DISCOUNT, BOON_STORAGE_KEY, DIFFICULTIES, DIFFICULTY_KEYS,
     LOADOUT_UNLOCKS_KEY, LOADOUTS,
 )
+from thaw_events import (
+    can_toggle_grants, grants_desk_html, grants_setup_text, set_grants, take_grant,
+)
 from thaw_sciencelog import _log_action
 
 _ALL_REGIONS = (region, region_b, region_c, region_d)
@@ -287,6 +290,23 @@ def _boon_desk_html():
     )
 
 
+def _toggle_html(block_id, action, label, on, text, locked):
+    return (
+        f'<button type="button" id="{block_id}" class="secondary" data-action="{action}" '
+        f'aria-pressed="{"true" if on else "false"}"{" disabled" if locked else ""}>{label}: {"on" if on else "off"}</button>'
+        f'<p class="comparison-message">{_escape(text)}{" (Locked once the first round has been played.)" if locked else ""}</p>'
+    )
+
+
+def _events_html():
+    grants = runstate.grants["on"]
+    return (
+        '<p class="meter-label">Research grants (optional)</p>'
+        + _toggle_html("setup-grants-toggle", "grants-toggle", "Research grants", grants, grants_setup_text(),
+                       not can_toggle_grants())
+    )
+
+
 # ===========================================================================
 # The panel: one container, rebuilt from the live game and only written when its markup changed.
 # ===========================================================================
@@ -298,12 +318,12 @@ def _write_if_changed(element_id, html):
 
 
 def run_setup_html():
-    return "".join(f'<div class="setup-block">{part}</div>' for part in (_difficulty_html(), _loadout_html(), _boon_html()))
+    return "".join(f'<div class="setup-block">{part}</div>' for part in (_difficulty_html(), _loadout_html(), _boon_html(), _events_html()))
 
 
 def desk_html():
     """Everything waiting at the station desk (later sections add their cards here)."""
-    return "".join((_boon_desk_html(),))
+    return "".join((_boon_desk_html(), grants_desk_html()))
 
 
 def render_run_setup():
@@ -321,6 +341,10 @@ def handle_setup_action(action):
     kind, _, value = str(action).partition(":")
     if kind == "difficulty":
         return set_difficulty(value)
+    if kind == "grants-toggle":
+        return set_grants(not runstate.grants["on"])
+    if kind == "grant":
+        return take_grant(value)
     if kind == "loadout":
         return choose_loadout(value)
     if kind == "boon-toggle":
