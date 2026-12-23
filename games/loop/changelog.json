@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: Franchise. Once a chain has closed the loop and its score passes a bar (1000, then 1400, then 1800 on the 50-unit scale) you can franchise it: the chain is filed in Past Chains, a new one starts, and from then on every chain earns 15% more per unit sold for each franchise level. Each level also opens a harder goods tier (Vehicles, then Buildings) you can pick at the start of a chain, where all circular supply counts for less. Franchised chains keep their own records."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Loop now notices when its ring animation runs slowly on your device and offers a one-click Switch to light animation (the ring and other loops stand still, no blur behind the panels). It only asks, once, and never switches by itself. You can also turn Light animation on or off in Settings."
   },
   {

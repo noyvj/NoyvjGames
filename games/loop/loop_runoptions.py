@@ -7,7 +7,9 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import loop_runstate as runstate
-from loop_rules import CHAIN_SIZES, DEFAULT_CHAIN_SIZE, TUNER_FIELDS, TUNER_LABELS
+from loop_rules import (
+    CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, TUNER_FIELDS, TUNER_LABELS,
+)
 
 
 def _element(tag, text="", class_name=None, element_id=None):
@@ -29,9 +31,10 @@ def size_note():
     """' (short chain)' for a non-standard chain, '' for a standard one (the production line's suffix)."""
     if runstate.chain.tuning:
         return " (custom chain)"
-    if runstate.chain.size == DEFAULT_CHAIN_SIZE:
-        return ""
-    return f" ({size_label().lower()} chain)"
+    note = "" if runstate.chain.size == DEFAULT_CHAIN_SIZE else f" ({size_label().lower()} chain)"
+    if runstate.chain.tier != DEFAULT_GOODS_TIER:  # GH-10
+        note += f" ({GOODS_TIERS[runstate.chain.tier]['label'].lower()} tier)"
+    return note
 
 
 def size_status_text():
@@ -61,6 +64,17 @@ def build_run_options():
         row.appendChild(button)
     body.appendChild(row)
     body.appendChild(_element("p", "", "comparison-message", "chain-size-status"))
+    body.appendChild(_element("p", "Goods tier (opens with franchises, pick before the first cycle)", "meter-label"))
+    tiers = _element("div", "", "goods-category-buttons", "goods-tier-buttons")
+    tiers.setAttribute("role", "group")
+    tiers.setAttribute("aria-label", "Goods tier")
+    for tier, spec in GOODS_TIERS.items():
+        button = _element("button", spec["label"], "secondary goods-category-button", f"tier-{tier}-button")
+        button.setAttribute("type", "button")
+        button.setAttribute("aria-pressed", "false")
+        tiers.appendChild(button)
+    body.appendChild(tiers)
+    body.appendChild(_element("p", "", "comparison-message", "tier-status"))
     body.appendChild(_build_tuner())
 
 
@@ -75,7 +89,36 @@ def render_run_options():
             button.classList.remove("selected")
         button.disabled = (not runstate.chain.can_choose_mode() and not chosen) or bool(runstate.chain.tuning)
     document.getElementById("chain-size-status").innerText = size_status_text()
+    render_tiers()
     render_tuner()
+
+
+def tier_status_text():
+    chain = runstate.chain
+    spec = GOODS_TIERS[chain.tier]
+    if chain.tier != DEFAULT_GOODS_TIER:
+        return f"{spec['label']} tier: heavier goods, so all circular supply counts at {spec['supply'] * 100:.0f}%."
+    if chain.franchise >= FRANCHISE_MAX_LEVEL:
+        return "Everyday goods. Every tier is open."
+    if chain.franchise == 0:
+        return "Everyday goods. Franchise your first chain to open Vehicles, a harder tier."
+    return "Everyday goods. Harder tiers are optional: they only make closing the loop take more investment."
+
+
+def render_tiers():
+    chain = runstate.chain
+    for tier, spec in GOODS_TIERS.items():
+        button = document.getElementById(f"tier-{tier}-button")
+        open_now = chain.franchise >= spec["unlock"]
+        chosen = chain.tier == tier
+        button.innerText = spec["label"] if open_now else f"{spec['label']} (franchise {spec['unlock']})"
+        button.setAttribute("aria-pressed", "true" if chosen else "false")
+        if chosen:
+            button.classList.add("selected")
+        else:
+            button.classList.remove("selected")
+        button.disabled = not open_now or (not chain.can_choose_mode() and not chosen)
+    document.getElementById("tier-status").innerText = tier_status_text()
 
 
 # ---- H-2: the Sandbox Tuner ----------------------------------------------------------------------------------------

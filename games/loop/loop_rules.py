@@ -17,6 +17,20 @@ CHAIN_SIZES = {
 }
 DEFAULT_CHAIN_SIZE = "standard"
 
+# GH-10: Franchise prestige. Once a chain has closed the loop and its score (on the 50-unit scale) passes the bar for the
+# next level, the player may franchise: the chain is filed, a new one starts, and every chain from then on earns
+# FRANCHISE_REVENUE_BONUS more per unit sold for each level. Each level also opens a harder goods tier, picked at
+# chain start (optional: Everyday goods stay available).
+FRANCHISE_MAX_LEVEL = 3
+FRANCHISE_SCORE_BARS = (1000.0, 1400.0, 1800.0)
+FRANCHISE_REVENUE_BONUS = 0.15
+GOODS_TIERS = {
+    "everyday": {"label": "Everyday goods", "supply": 1.0, "unlock": 0},
+    "vehicles": {"label": "Vehicles", "supply": 0.85, "unlock": 1},
+    "buildings": {"label": "Buildings", "supply": 0.7, "unlock": 2},
+}
+DEFAULT_GOODS_TIER = "everyday"
+
 # H-2: the opt-in Sandbox Tuner. field -> (lowest, highest, slider step, default). A chain with any other value is
 # "custom": it is left out of every record and of the difficulty-sensitive achievements.
 TUNER_FIELDS = {

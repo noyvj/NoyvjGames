@@ -125,7 +125,9 @@ def career_record_line(category, size, record):
     """H-9 / H-25: one record line; a Short or Long chain's record is labelled by its size and its score is also
     given per unit of production target, so it can be compared with a Standard chain."""
     name = ALL_GOODS[category].get("name") or ALL_GOODS[category]["label"].capitalize()
-    if size != DEFAULT_CHAIN_SIZE:
+    if size == "franchise":
+        name += " (franchise chain)"
+    elif size != DEFAULT_CHAIN_SIZE:
         name += f" ({CHAIN_SIZES[size]['label'].lower()} chain)"
     parts = []
     if "fastest_close" in record:
@@ -134,7 +136,7 @@ def career_record_line(category, size, record):
         parts.append(f"{record['lowest_extraction']:.0f} units extracted by then")
     if "best_score" in record:
         text = f"best score {record['best_score']:.0f}"
-        if size != DEFAULT_CHAIN_SIZE:
+        if size in CHAIN_SIZES and size != DEFAULT_CHAIN_SIZE:
             text += f" ({record['best_score'] / CHAIN_SIZES[size]['target']:.1f} per unit)"
         parts.append(text)
     if record.get("best_streak"):
@@ -146,7 +148,7 @@ def career_record_lines():
     """H-9: one line per goods category (and chain size) with any record."""
     lines = []
     for category in ALL_GOODS:
-        for size in CHAIN_SIZES:  # Standard first (the plain key), then Short and Long
+        for size in (*CHAIN_SIZES, "franchise"):  # Standard first (the plain key), then Short and Long, then franchise chains
             record = career_best.get(best_key(category, size))
             if record:
                 lines.append(career_record_line(category, size, record))

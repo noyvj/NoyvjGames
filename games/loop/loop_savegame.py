@@ -7,7 +7,7 @@ from loop_achievements import achievement_ids_earned
 from loop_career import career_state
 from loop_ghost_codes import _plain_int
 from loop_ledger import ledger_to_save, past_chains
-from loop_rules import BUY_KINDS, DEFAULT_CHAIN_SIZE, GOODS_CATEGORIES, LEDGER_MAX
+from loop_rules import BUY_KINDS, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, GOODS_CATEGORIES, LEDGER_MAX
 from loop_slots import slots_to_save
 
 
@@ -112,6 +112,10 @@ def get_state():
         state["shocks_shrugged"] = runstate.chain.shocks_shrugged
     if runstate.chain.size != DEFAULT_CHAIN_SIZE:
         state["chain_size"] = runstate.chain.size  # H-25
+    if runstate.chain.franchise:
+        state["franchise"] = runstate.chain.franchise  # GH-10: the level this chain started at
+    if runstate.chain.tier != DEFAULT_GOODS_TIER:
+        state["goods_tier"] = runstate.chain.tier
     if runstate.chain.tuning:
         state["tuning"] = dict(runstate.chain.tuning)  # H-2: the Sandbox Tuner's settings (a custom chain)
     state.update(slots_to_save())  # H-5: the other chains and the slot names (nothing for a plain one-chain save)
@@ -162,6 +166,8 @@ LOAD_CHECKS = (
     ("buys_now", "Purchases this cycle", None),
     ("chain_size", "Chain size", "standard"),
     ("tuning", "Sandbox tuner settings", None),
+    ("franchise", "Franchise level", 0),
+    ("goods_tier", "Goods tier", "everyday"),
     ("donate_surplus", "Surplus donation switch", False),
     ("lifetime_pool_donated", "Pool donation total", 0.0),
 )

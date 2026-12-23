@@ -5,7 +5,7 @@ from js import document
 import loop_runstate as runstate
 from loop_achievements import _seed_achievement_toast_baseline
 from loop_loading import load_state
-from loop_model import ChainState
+from loop_career import new_chain
 from loop_planner import plan_clear
 from loop_renderer import render
 from loop_savegame import get_state
@@ -33,7 +33,7 @@ def switch_slot(index):
         merged.update(slots_to_save())
         load_state(merged)
         return True
-    runstate.chain = ChainState()  # an empty slot starts a new chain; the career and counters carry on
+    runstate.chain = new_chain()  # an empty slot starts a new chain; the career and counters carry on
     plan_clear()
     render()
     _seed_achievement_toast_baseline()

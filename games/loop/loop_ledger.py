@@ -8,7 +8,7 @@ from js import document
 import loop_runstate as runstate
 from loop_bridge import _copy_to_clipboard
 from loop_career import career_counts
-from loop_rules import ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, LEDGER_COLUMNS, LEDGER_MAX, PAST_CHAINS_MAX, PAST_CURVE_POINTS, clean_note
+from loop_rules import ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LEDGER_COLUMNS, LEDGER_MAX, PAST_CHAINS_MAX, PAST_CURVE_POINTS, clean_note
 
 
 # ===========================================================================
@@ -160,6 +160,10 @@ def past_chain_record():
         record["size"] = runstate.chain.size  # H-25: labelled by chain size
     if runstate.chain.tuning:
         record["custom"] = True  # H-2: tagged custom
+    if runstate.chain.franchise:
+        record["franchise"] = runstate.chain.franchise  # GH-10: the level it started at
+    if runstate.chain.tier != DEFAULT_GOODS_TIER:
+        record["tier"] = runstate.chain.tier
     return record
 
 
@@ -209,6 +213,11 @@ def past_chains_from_save(raw):
             record["assisted"] = True
         if item.get("custom") is True:
             record["custom"] = True
+        level = item.get("franchise")
+        if isinstance(level, int) and not isinstance(level, bool) and 1 <= level <= FRANCHISE_MAX_LEVEL:
+            record["franchise"] = level
+        if isinstance(item.get("tier"), str) and item["tier"] in GOODS_TIERS and item["tier"] != DEFAULT_GOODS_TIER:
+            record["tier"] = item["tier"]
         if isinstance(item.get("size"), str) and item["size"] in CHAIN_SIZES and item["size"] != DEFAULT_CHAIN_SIZE:
             record["size"] = item["size"]
         records.append(record)
@@ -221,6 +230,10 @@ def past_chain_line(index, record):
     size = f" ({CHAIN_SIZES[record['size']]['label'].lower()} chain)" if record.get("size") else ""
     if record.get("custom"):
         size += " (custom rules)"
+    if record.get("tier"):
+        size += f" ({GOODS_TIERS[record['tier']]['label'].lower()} tier)"
+    if record.get("franchise"):
+        size += f" (franchise {record['franchise']})"
     return (
         f"Chain {index}: {label}{size}, {record['cycles']} cycle{'' if record['cycles'] == 1 else 's'}, {closed}; "
         f"{record['extracted']:.0f} units extracted, score {record['score']:.0f}; bought repair {record['repair']}, "

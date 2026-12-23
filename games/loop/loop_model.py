@@ -5,8 +5,9 @@ import copy
 from loop_rules import (
     ASSIST_MODES, BUY_KINDS, CHALLENGE_MODE_SUPPLY_MULTIPLIER, CIRCULARITY_BONUS_WEIGHT,
     CHAIN_SIZES, CIRCULARITY_INVESTMENTS, COMBO_BONUS_PER_LEVEL, COMBO_CAP, CULTURE_BASE_COST, CULTURE_DEMAND_REDUCTION,
-    CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
-    EXTRACTION_COST_PER_UNIT, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LEDGER_MAX, MAX_COST_MULTIPLIER,
+    CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
+    EXTRACTION_COST_PER_UNIT, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, FRANCHISE_SCORE_BARS, GOODS_TIERS,
+    IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LEDGER_MAX, MAX_COST_MULTIPLIER,
     OVERSEAS_IMPORT_SUPPLY_PER_UNIT, PARTNER_COSTS, PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, PRODUCTION_TARGET, REDESIGN_BASE_COST, REDESIGN_MAX_LEVEL, REDESIGN_SUPPLY_BONUS,
     REGIONAL_IMPORT_SUPPLY_PER_UNIT, SALE_PRICE_PER_UNIT, SHOCK_DEMAND_MULTIPLIER,
@@ -99,6 +100,37 @@ class ChainState:
         self.target = PRODUCTION_TARGET
         # H-2: the Sandbox Tuner's settings (None = the normal rules). A chain with a tuning is "custom".
         self.tuning = None
+        # GH-10: the franchise level this chain started with (the career's, set by loop_career.new_chain) and the goods tier.
+        self.franchise = 0
+        self.tier = DEFAULT_GOODS_TIER
+
+    def revenue_multiplier(self):
+        """GH-10: +15% on everything sold per franchise level."""
+        return 1.0 + FRANCHISE_REVENUE_BONUS * self.franchise
+
+    def set_tier(self, tier):
+        """GH-10: a goods tier, only before the first cycle and only once its franchise level is reached."""
+        if not (isinstance(tier, str) and tier in GOODS_TIERS) or not self.can_choose_mode():
+            return False
+        if self.franchise < GOODS_TIERS[tier]["unlock"]:
+            return False
+        self.tier = tier
+        return True
+
+    def franchise_bar(self):
+        """The score (on the 50-unit scale) that opens the next franchise level; None at the top level."""
+        return FRANCHISE_SCORE_BARS[self.franchise] if self.franchise < FRANCHISE_MAX_LEVEL else None
+
+    def standard_score(self):
+        return self.score_per_unit() * PRODUCTION_TARGET
+
+    def franchise_ready(self):
+        """GH-10: the loop has closed, the score passes the bar, and the chain is one that counts (not assisted, not custom)."""
+        bar = self.franchise_bar()
+        return (
+            bar is not None and self.first_loop_closed_cycle is not None and not self.assist_used
+            and self.tuning is None and self.standard_score() >= bar
+        )
 
     def can_tune(self):
         """H-2: the tuning changes prices and the starting funds, so it is only open before the first cycle AND
@@ -177,7 +209,7 @@ class ChainState:
         return True
 
     def supply_multiplier(self):
-        return CHALLENGE_MODE_SUPPLY_MULTIPLIER if self.challenge_mode else 1.0
+        return (CHALLENGE_MODE_SUPPLY_MULTIPLIER if self.challenge_mode else 1.0) * GOODS_TIERS[self.tier]["supply"]
 
     def zero_waste_holding(self):
         """H23: still within the extraction cap. Soft by design: going over
@@ -560,7 +592,7 @@ class ChainState:
         cost = extraction * EXTRACTION_COST_PER_UNIT * self.price_multiplier()
         if extraction <= 0.0 and self.active_shock() is not None:
             self.shocks_shrugged += 1  # GH-3: a closed cycle that landed on a shock
-        revenue = self.target * SALE_PRICE_PER_UNIT
+        revenue = self.target * SALE_PRICE_PER_UNIT * self.revenue_multiplier()
         surplus = self.exportable_surplus()
         if self.donate_surplus and surplus > 0:
             # H11: the surplus goes to the regional pool, not to market.
@@ -568,7 +600,7 @@ class ChainState:
             self.last_donation = surplus
             self.lifetime_pool_donated += surplus
         else:
-            export_revenue = surplus * EXPORT_PRICE_PER_UNIT
+            export_revenue = surplus * EXPORT_PRICE_PER_UNIT * self.revenue_multiplier()
             self.last_donation = 0.0
         # A bad cycle (high damage plus a price spike or a demand surge) can wipe out the cycle's profit but
         # never takes funds the chain already holds.

@@ -7,9 +7,9 @@ from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_renderer import render
 from loop_rules import (
-    clean_tuning,
-    ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY,
-    PASSPORT_MAX_ENTRIES, PASSPORT_SOURCES, REDESIGN_MAX_LEVEL,
+    ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
+    DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, PASSPORT_MAX_ENTRIES,
+    PASSPORT_SOURCES, REDESIGN_MAX_LEVEL, clean_tuning,
 )
 from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_report, load_report
 from loop_slots import load_slots, slot_report
@@ -125,6 +125,16 @@ def load_state(data):
     saved_size = data.get("chain_size")  # H-25: an unknown size loads as Standard
     runstate.chain.size = saved_size if isinstance(saved_size, str) and saved_size in CHAIN_SIZES else DEFAULT_CHAIN_SIZE
     runstate.chain.target = CHAIN_SIZES[runstate.chain.size]["target"]
+    # GH-10: the franchise level the chain started at, and its goods tier (a tier needs its franchise level).
+    saved_level = data.get("franchise")
+    runstate.chain.franchise = (
+        saved_level if isinstance(saved_level, int) and not isinstance(saved_level, bool) and 0 <= saved_level <= FRANCHISE_MAX_LEVEL else 0
+    )
+    saved_tier = data.get("goods_tier")
+    runstate.chain.tier = (
+        saved_tier if isinstance(saved_tier, str) and saved_tier in GOODS_TIERS and runstate.chain.franchise >= GOODS_TIERS[saved_tier]["unlock"]
+        else DEFAULT_GOODS_TIER
+    )
     # H-2: the tuner's settings (all four numbers in range, else the normal rules); they set the target and cap again.
     runstate.chain.tuning = clean_tuning(data.get("tuning"))
     if runstate.chain.tuning:

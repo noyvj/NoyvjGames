@@ -7,8 +7,9 @@ from js import document
 
 import loop_runstate as runstate
 from loop_bridge import _window
+from loop_model import ChainState
 from loop_rules import (
-    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, GOODS_CATEGORIES, LEAN_CLOSE_EXTRACTION, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
+    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_CATEGORIES, LEAN_CLOSE_EXTRACTION, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
     RING_THEME_UNLOCKS, SPEED_CLOSE_CYCLE,
 )
 
@@ -23,6 +24,7 @@ career_best = {}  # picked category -> {"fastest_close", "lowest_extraction", "b
 # H-12: lifetime counts from FINISHED chains (the chain in play is added live, so a rewind can never
 # double count). Part of the career: survives Start New Chain, saved with it.
 career_counts = {"cycles": 0, "chains_closed": 0}
+career_franchise = {"level": 0}  # GH-10: franchise level earned (0..FRANCHISE_MAX_LEVEL); survives Start New Chain, saved in the career
 FOUNDER_POINTS_PER_CLOSED_CHAIN = 15
 FOUNDER_POINTS_PER_CATEGORY = 30
 FOUNDER_RANKS = (
@@ -110,18 +112,37 @@ def plate_for_mix(shares):
     return "allrounder"
 
 
+def new_chain():
+    """A fresh chain that starts at the career's franchise level (GH-10). Every place that starts a chain uses this."""
+    chain = ChainState()
+    chain.franchise = career_franchise["level"]
+    return chain
+
+
+def franchised(chain=None):
+    """GH-10: a chain that started at a franchise level or in a harder goods tier keeps its own records."""
+    chain = runstate.chain if chain is None else chain
+    return chain.franchise > 0 or chain.tier != DEFAULT_GOODS_TIER
+
+
 def best_key(category, size=None):
-    """H-25: the career_best key of a goods category and chain size: the plain category for a Standard chain
-    (so old saves keep their records), 'category:size' for Short and Long, so records are labelled by size."""
+    """H-25 / GH-10: the career_best key of a goods category: the plain category for a Standard everyday chain (so old
+    saves keep their records), 'category:size' for Short and Long, 'category:franchise' for a franchised chain
+    (size is then ignored), so every record is labelled by what kind of chain set it."""
+    if size == "franchise" or (size is None and franchised()):
+        return f"{category}:franchise"
     size = runstate.chain.size if size is None else size
     return category if size == DEFAULT_CHAIN_SIZE else f"{category}:{size}"
 
 
 def split_best_key(key):
-    """(category, size) of a career_best key, or None when it names neither."""
+    """(category, size) of a career_best key (size may be 'franchise'), or None when it names neither."""
     category, _, size = key.partition(":")
-    size = size or DEFAULT_CHAIN_SIZE
-    if category in ALL_GOODS and size in CHAIN_SIZES and (size != DEFAULT_CHAIN_SIZE or ":" not in key):
+    if category not in ALL_GOODS:
+        return None
+    if size == "":
+        return category, DEFAULT_CHAIN_SIZE
+    if size == "franchise" or (size in CHAIN_SIZES and size != DEFAULT_CHAIN_SIZE):
         return category, size
     return None
 
@@ -139,7 +160,7 @@ def _update_career():
             career_plates.add(plate)
     if runstate.chain.assist_used:
         return  # H-8: an assisted chain adds to what you have tried, never to speed flags or mastery records
-    standard = runstate.chain.size == DEFAULT_CHAIN_SIZE  # H-25: the speed flags are tuned for the standard size
+    standard = runstate.chain.size == DEFAULT_CHAIN_SIZE and not franchised()  # the speed flags are tuned for the standard size and plain goods
     if runstate.chain.first_loop_closed_cycle is not None and standard:
         if runstate.chain.first_loop_closed_cycle <= SPEED_CLOSE_CYCLE:
             career_speed.add("cycle12")
@@ -170,7 +191,8 @@ def _update_career():
 
 def career_state():
     """JSON-safe copy of the career (empty dict when there is nothing to save)."""
-    if not (career_closed_categories or career_plates or career_speed or career_best or any(career_counts.values())):
+    if not (career_closed_categories or career_plates or career_speed or career_best or any(career_counts.values())
+            or career_franchise["level"]):
         return {}
     state = {
         "closed": sorted(career_closed_categories),
@@ -180,6 +202,8 @@ def career_state():
     }
     if any(career_counts.values()):
         state["counts"] = dict(career_counts)
+    if career_franchise["level"]:
+        state["franchise"] = career_franchise["level"]
     return state
 
 
@@ -197,8 +221,12 @@ def load_career(data):
     career_speed.clear()
     career_best.clear()
     career_counts.update({"cycles": 0, "chains_closed": 0})
+    career_franchise["level"] = 0
     if not isinstance(data, dict):
         return
+    level = data.get("franchise")
+    if isinstance(level, int) and not isinstance(level, bool) and 0 <= level <= FRANCHISE_MAX_LEVEL:
+        career_franchise["level"] = level
     counts = data.get("counts")
     if isinstance(counts, dict):
         for field in career_counts:

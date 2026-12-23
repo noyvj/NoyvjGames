@@ -34,7 +34,7 @@ from loop_changelog import on_toggle_changelog
 from loop_ghost_codes import restore_ghost
 from loop_handlers import (
     _make_buy_multiple_handler, _make_circularity_handler, _make_size_handler, _make_focus_handler,
-    _make_goods_category_handler, _make_mode_handler, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
+    _make_goods_category_handler, _make_mode_handler, _make_tier_handler, on_franchise, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
     _make_relabel_handler, on_advance_cycle, on_assist_change, on_buy_insurance, on_dismiss_load_note,
     on_dismiss_regional_hint, on_ghost_clear, on_ghost_copy, on_ghost_load, on_invest_culture,
     on_invest_overseas_trade, on_invest_regional_trade, on_invest_trade_link, on_ledger_sort,
@@ -45,10 +45,11 @@ from loop_handlers import (
 from loop_info_panel import on_toggle_info_page
 from loop_ledger import on_copy_ledger
 from loop_renderer import render
+from loop_franchise import build_franchise
 from loop_runoptions import build_run_options, wire_tuner
 from loop_slotactions import _make_slot_handler, _make_slot_rename_handler
 from loop_slots import SLOT_COUNT, build_slots
-from loop_rules import ALL_GOODS, BUY_KINDS, BUY_MULTIPLES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, GOODS_CATEGORIES
+from loop_rules import ALL_GOODS, BUY_KINDS, BUY_MULTIPLES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, GOODS_CATEGORIES, GOODS_TIERS
 from loop_summaries import on_copy_summary
 from loop_visual_maps import VISUAL_VIEWS, _load_visual_prefs, _make_visual_toggle_handler
 
@@ -78,6 +79,8 @@ _PART_NAMES = (
     "loop_ghost_codes",
     "loop_narrator",
     "loop_cards",
+    "loop_franchise",
+    "loop_franchise",
     "loop_runoptions",
     "loop_slots",
     "loop_savegame",
@@ -139,6 +142,9 @@ def setup():
     for size in CHAIN_SIZES:
         document.getElementById(f"chain-size-{size}-button").addEventListener("click", create_proxy(_make_size_handler(size)))
     wire_tuner(on_tuner_apply, on_tuner_reset)
+    for tier in GOODS_TIERS:  # GH-10: the goods-tier buttons (built above) and the Franchise panel
+        document.getElementById(f"tier-{tier}-button").addEventListener("click", create_proxy(_make_tier_handler(tier)))
+    build_franchise(on_franchise)
     build_slots()  # H-5: the three chain-slot buttons and the rename boxes
     for slot in range(SLOT_COUNT):
         document.getElementById(f"slot-{slot}-button").addEventListener("click", create_proxy(_make_slot_handler(slot)))
