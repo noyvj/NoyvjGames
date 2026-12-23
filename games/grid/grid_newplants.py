@@ -12,7 +12,7 @@ from grid_rules import (
     CARBON_PRICING_FOSSIL_COST_MULTIPLIER, GRANT_CLEAN_SURCHARGE, REFUND_FRACTION, RENEWABLE_COST_DECAY,
     RENEWABLE_SUBSIDY_COST_MULTIPLIER,
 )
-from grid_state_features import capacity_adjuster, clean_int, clean_text, feature_field, round_end_hook
+from grid_state_features import capacity_adjuster, clean_int, clean_text, feature_field, note_money, round_end_hook
 
 NEW_PLANT_MAX = 200
 NEW_PLANT_MIN_COST_MULTIPLIER = 0.4
@@ -191,4 +191,5 @@ def new_plant_upkeep(state, info):
         paid = min(state.funds, upkeep)
         state.funds -= paid
         state.lifetime_maintenance_spend += paid
+        note_money(state, "upkeep", paid, -1)
         state.new_plant_message = f"New technology running costs: {paid:.0f} funds last round."

@@ -219,6 +219,7 @@ ELEMENT_IDS += ['custom-panel', 'custom-summary', 'custom-note', 'custom-weather
 ELEMENT_IDS += ['replay-panel', 'replay-summary', 'replay-note', 'replay-code', 'replay-make-button', 'replay-copy-button', 'replay-watch-button', 'replay-slider', 'replay-readout', 'replay-result']
 ELEMENT_IDS += ["compare-panel", "compare-summary", "compare-body"]
 ELEMENT_IDS += ["newplants-panel", "newplants-summary", "newplants-body"]
+ELEMENT_IDS += ["neighbours-panel", "neighbours-summary", "neighbours-body"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

@@ -243,6 +243,15 @@
       ],
       "group": "Game",
       "label": "🧪 New technology"
+    },
+    {
+      "id": "pc-neighbours-panel",
+      "title": "Neighbour trading",
+      "members": [
+        "#neighbours-panel"
+      ],
+      "group": "Game",
+      "label": "🤝 Neighbour trading"
     }
   ],
   "readouts": [
