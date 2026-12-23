@@ -407,3 +407,8 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .detective-gap { white-space: pre-wrap; }
 .detective-word--picked { font-weight: 700; text-decoration: underline; }
 .detective-word--fixed { font-weight: 700; border-bottom: 3px solid currentColor; }
+
+/* L-7: cloze stories. The story is plain running text with the gap shown as a line. */
+.cloze-text { font-size: 1.1rem; line-height: 1.6; }
+.cloze-now { font-weight: 700; border-bottom: 3px solid currentColor; }
+.cloze-done { font-weight: 700; }

@@ -165,6 +165,8 @@ ELEMENT_IDS = [
     "mockexam-panel",
     "detective-toggle-button",
     "detective-panel",
+    "cloze-toggle-button",
+    "cloze-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",

@@ -156,6 +156,11 @@
       "Error detective"
     ],
     [
+      "cloze-panel",
+      "cloze-toggle-button",
+      "Cloze stories"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -305,6 +310,7 @@
       "#seasons-toggle-button",
       "#mockexam-toggle-button",
       "#detective-toggle-button",
+      "#cloze-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

@@ -88,6 +88,7 @@ for _name in (
     "champ_focus",
     "champ_mockexam",
     "champ_detective",
+    "champ_cloze",
     "champ_mnemonic",
     "champ_practice",
     "champ_wateropts",

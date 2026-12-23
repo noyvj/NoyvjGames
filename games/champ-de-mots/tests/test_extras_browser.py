@@ -171,3 +171,19 @@ def test_the_error_detective_finds_and_fixes_a_planted_mistake_on_a_phone(base):
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         assert page.errors == []
         browser.close()
+
+
+def test_a_cloze_story_is_played_through_in_the_page_on_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.click("#cloze-toggle-button")
+        page.click("#cloze-open-famille-button")
+        answers = ["père", "mère", "frère"]
+        for gap, answer in enumerate(answers):
+            assert f"Gap {gap + 1} of 3" in page.inner_text("#cloze-panel")
+            page.locator("#cloze-panel").get_by_role("button", name=answer, exact=True).click()
+        page.wait_for_selector("#cloze-list-button")
+        assert "3 of 3 gaps right on the first try" in page.inner_text("#cloze-panel")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()
