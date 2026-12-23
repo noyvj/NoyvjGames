@@ -1,16 +1,17 @@
 """The instant-replay share code and its read-only viewer (C-29).
 Part of the split of the old single-file game.py: see "File map" in games/grid/CLAUDE.md.
 
-A code is  GRIDRP1:<seed>:<scenario>:<rounds>:<grade><score>:<actions>:<check>  for example
-GRIDRP1:BCDFG:0:4:A100:B6B3/B3//M3:KQ. The seed is the run's 5 letters, the scenario its number in SCENARIO_ORDER, the grade and clean score are
-what the run ENDED with (a claim, shown beside what the replay really gets), the actions are one group per round (B build,
-R retire, M maintain, then the plant's number) and the check is two letters that catch typing mistakes. The viewer plays the
-actions on its OWN fresh grid with that seed, one round at a time, using the same round-by-round lines as "Look back at past
-rounds"; it never touches the game you are playing. A code is data to read, never to run.
+A code is the site's shared run code (FY-7, shared/run_code.py): RUN-GRID-...-CCC, mode "replay", with the run's seed, the
+score it ENDED with (a claim, shown beside what the replay really gets), stats = [scenario number in SCENARIO_ORDER, grade
+number in ABCDF] and a data payload of one byte for the rounds played, then each round's actions (one byte each, kind x 7 +
+plant number) with 255 between rounds. The older GRIDRP1:... codes are still read. The viewer plays the actions on its OWN
+fresh grid with that seed, one round at a time, using the same round-by-round lines as "Look back at past rounds"; it never
+touches the game you are playing. A code is data to read, never to run.
 """
 
 import re
 
+import run_code
 import seed as seed_lib
 from js import document
 
@@ -21,7 +22,11 @@ from grid_replay import REPLAY_LOG_MAX
 from grid_rules import PLANT_TYPES, SCENARIO_ORDER
 from grid_state import GridState
 
-REPLAY_MAX_CODE = 1500
+REPLAY_MAX_CODE = run_code.MAX_DATA_INPUT_LEN
+REPLAY_MODE = "replay"
+_KINDS = "BRM"
+_GRADES = "ABCDF"
+_ROUND_BREAK = 255
 REPLAY_MAX_ROUNDS = 100
 _SEED = "[" + seed_lib.ALPHABET + "]{5}"  # a run seed is GRID- and 5 letters or digits (K7F2Q)
 _CODE = re.compile(r"^GRIDRP1:(" + _SEED + r"):(\d):(\d{1,3}):([ABCDF])(\d{1,3}):([BRM0-9/]*):([A-Z]{2})$")
@@ -50,16 +55,47 @@ def make_code(state=None):
     seed = state.seed.split("-", 1)[-1]
     if not re.fullmatch(_SEED, seed) or state.scenario not in SCENARIO_ORDER:
         return None, "This run's seed cannot be put in a code."
-    groups = [""] * rounds
+    groups = [[] for _ in range(rounds)]
     for token in state.replay_log:
         r, kind, plant = int(token[:-2]), token[-2], token[-1]
         if 1 <= r <= rounds:
-            groups[r - 1] += kind + plant
+            groups[r - 1].append(_KINDS.index(kind) * 7 + int(plant))
+    data = [rounds]
+    for i, group in enumerate(groups):
+        data += ([_ROUND_BREAK] if i else []) + group
     grade = state.benchmark_grade() or "F"
-    score = int(round(state.score()))
-    body = f"GRIDRP1:{seed}:{SCENARIO_ORDER.index(state.scenario)}:{rounds}:{grade}{score}:{'/'.join(groups)}"
-    code = body + ":" + _check(body)
-    return (code, "") if len(code) <= REPLAY_MAX_CODE else (None, "This run is too long to fit in a code.")
+    try:
+        return run_code.encode({
+            "game": "grid", "seed": "GRID-" + seed, "mode": REPLAY_MODE, "score": max(0, int(round(state.score()))),
+            "stats": [SCENARIO_ORDER.index(state.scenario), _GRADES.index(grade)], "data": data,
+        }), ""
+    except run_code.RunCodeError:
+        return None, "This run is too long to fit in a code."
+
+
+def _read_shared(text):
+    """(parts, "") for a shared-format replay code, else (None, a plain reason)."""
+    found = run_code.decode(text, "grid")
+    if not found["ok"]:
+        return None, found["message"]
+    data = found.get("data")
+    if found["mode"] != REPLAY_MODE or not data or not found["seed"] or found["score"] is None or len(found["stats"]) != 2:
+        return None, "That run code is not a Grid replay."
+    rounds, actions = data[0], data[1:]
+    scenario, grade = found["stats"]
+    groups = [[]]
+    for byte in actions:
+        if byte == _ROUND_BREAK:
+            groups.append([])
+        elif byte < len(_KINDS) * 7:
+            groups[-1].append(_KINDS[byte // 7] + str(byte % 7))
+        else:
+            return None, "That code has an action I cannot read."
+    if not (1 <= rounds <= REPLAY_MAX_ROUNDS and len(groups) == rounds and scenario < len(SCENARIO_ORDER)
+            and grade < len(_GRADES) and found["score"] <= 100 and len(actions) - (rounds - 1) <= REPLAY_LOG_MAX):
+        return None, "That code has a number outside the allowed range."
+    return {"seed": found["seed"].split("-", 1)[1], "scenario": SCENARIO_ORDER[scenario], "rounds": rounds,
+            "grade": _GRADES[grade], "score": found["score"], "groups": ["".join(g) for g in groups]}, ""
 
 
 def read_code(text):
@@ -68,6 +104,8 @@ def read_code(text):
         return None, "Paste a replay code first."
     if len(text) > REPLAY_MAX_CODE:
         return None, "That is too long to be a replay code."
+    if text.strip().upper().startswith(run_code.HEADER):
+        return _read_shared(text)
     text = text.strip().upper()
     match = _CODE.match(text)
     if not match:

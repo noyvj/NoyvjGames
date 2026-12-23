@@ -4,6 +4,8 @@ import copy
 import json
 from pathlib import Path
 
+import run_code
+
 from .pagefiles import page_text
 
 
@@ -72,9 +74,12 @@ def test_make_a_code_then_read_it_and_replay_to_the_same_result(game_env):
     m = game_env.module
     s = _play(game_env, PLAN)
     code, why = m.make_code()
-    assert why == "" and code.startswith("GRIDRP1:BCDFG:0:4:") and "B0B1B4/B3B4//B5" in code
+    assert why == "" and code.startswith("RUN-GRID-")
+    found = run_code.decode(code, "grid")
+    assert found["mode"] == "replay" and found["seed"] == "GRID-BCDFG" and found["stats"][0] == 0
     parts, reason = m.read_code(code)
-    assert reason == "" and parts["rounds"] == 4 and parts["scenario"] == "standard" and parts["groups"][2] == ""
+    assert reason == "" and parts["rounds"] == 4 and parts["scenario"] == "standard"
+    assert parts["groups"] == ["B0B1B4", "B3B4", "", "B5"]
     result = m.play_replay(parts)
     assert len(result["lines"]) == 4 and result["lines"][0].startswith("Round 1:")
     assert result["grade"] == (s.benchmark_grade() or "F") and result["score"] == int(round(s.score()))
@@ -96,10 +101,34 @@ def test_a_replay_that_differs_from_the_claim_says_so(game_env):
     assert "The code claims grade F, score 0" in text and "does not cover" in text
 
 
+def _old_code(m, body="GRIDRP1:BCDFG:0:4:A100:B0B1B4/B3B4//B5"):
+    return body + ":" + m._check(body)
+
+
+def test_old_grid_codes_still_replay(game_env):
+    m = game_env.module
+    s = _play(game_env, PLAN)
+    grade, score = s.benchmark_grade() or "F", int(round(s.score()))
+    parts, reason = m.read_code(_old_code(m, f"GRIDRP1:BCDFG:0:4:{grade}{score}:B0B1B4/B3B4//B5").lower())
+    assert reason == "" and m.play_replay(parts)["match"] is True
+
+
+def test_forged_shared_codes_are_refused(game_env):
+    m = game_env.module
+    base = {"game": "grid", "seed": "GRID-BCDFG", "mode": "replay", "score": 90, "stats": [0, 0]}
+    for change in (
+        {"data": [1, 99]}, {"data": [2, 1]}, {"data": [0]}, {"data": [101] + [255] * 100}, {"data": [1], "stats": [9, 0]},
+        {"data": [1], "stats": [0, 5]}, {"data": [1], "score": 101}, {"data": [1], "mode": "scen"}, {"data": None},
+        {"data": [1], "seed": None}, {"data": [1] + [0] * 301},
+    ):
+        parts, reason = m.read_code(run_code.encode({**base, **change}))
+        assert parts is None and reason, change
+
+
 def test_bad_codes_are_refused_with_a_plain_reason(game_env):
     m = game_env.module
     _play(game_env, PLAN)
-    good, _ = m.make_code()
+    good = _old_code(m)
     typo = good[:-2] + ("AA" if not good.endswith("AA") else "BB")
     for text, word in (
         ("", "Paste a replay code"), ("x" * 3000, "too long"), ("hello", "does not look like"),
@@ -151,7 +180,7 @@ def test_the_panel_end_to_end(game_env):
     assert el["replay-summary"].innerText == "Replay code: 6 action(s) noted"
     el["replay-make-button"].dispatch("click", None)
     code = el["replay-code"].value
-    assert code.startswith("GRIDRP1:BCDFG:0:4:") and "Code made" in el["replay-note"].innerText
+    assert code.startswith("RUN-GRID-") and "Code made" in el["replay-note"].innerText
     el["replay-code"].value = ""
     el["replay-watch-button"].dispatch("click", None)
     assert "Paste a replay code" in el["replay-note"].innerText and el["replay-readout"].hidden is True
@@ -163,7 +192,7 @@ def test_the_panel_end_to_end(game_env):
     el["replay-slider"].value = "2"
     el["replay-slider"].dispatch("input", None)
     assert el["replay-readout"].innerText.startswith("Round 2:")
-    el["replay-code"].value = code[:-1] + ("A" if code[-1] != "A" else "B")
+    el["replay-code"].value = code[:-1] + ("A" if code[-1] != "A" else "B")  # one wrong check character
     el["replay-watch-button"].dispatch("click", None)
     assert "typing mistake" in el["replay-note"].innerText and el["replay-slider"].hidden is True
 
@@ -181,7 +210,7 @@ def test_a_real_seed_with_digits_makes_a_code_and_replays(game_env):
     m = game_env.module
     s = _play(game_env, PLAN, seed="GRID-K7F2Q")
     code, why = m.make_code()
-    assert why == "" and code.startswith("GRIDRP1:K7F2Q:0:4:")
+    assert why == "" and run_code.decode(code)["seed"] == "GRID-K7F2Q"
     parts, reason = m.read_code(code.lower())
     assert reason == "" and parts["seed"] == "K7F2Q"
     result = m.play_replay(parts)
