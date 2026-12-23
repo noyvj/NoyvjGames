@@ -27,12 +27,13 @@ from loop_readouts import (
 )
 from loop_rules import (
     BUY_MULTIPLES, CIRCULARITY_BONUS_WEIGHT, CIRCULARITY_INVESTMENTS, CULTURE_DEMAND_REDUCTION,
-    CULTURE_MAX_LEVEL, GOODS_CATEGORIES, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, MAX_COST_MULTIPLIER,
-    OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST, PRODUCTION_TARGET, REDESIGN_MAX_LEVEL,
+    CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, GOODS_CATEGORIES, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, MAX_COST_MULTIPLIER,
+    OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST, REDESIGN_MAX_LEVEL,
     REDESIGN_SUPPLY_BONUS, REGIONAL_IMPORT_SUPPLY_PER_UNIT, REGIONAL_TRADE_COST, RIVAL_NAME,
     SECRET_GOODS_CATEGORY, TRADE_LINK_COST,
 )
 from loop_runstate import current_goods_label
+from loop_runoptions import render_run_options, size_note
 from loop_savegame import load_note_lines
 from loop_sparklines import render_node_sparklines
 from loop_summaries import (
@@ -57,6 +58,7 @@ def render():
 
     picker = document.getElementById("goods-category-picker")
     picker.hidden = runstate.chain.total_produced > 0
+    render_run_options()
     for key in GOODS_CATEGORIES:
         button = document.getElementById(f"goods-category-{key}-button")
         if key == runstate.chain.goods_category:
@@ -97,7 +99,7 @@ def render():
     document.getElementById("culture-count").innerText = str(runstate.chain.culture_level)
     document.getElementById("culture-stats").innerText = (
         f"Each level trims {CULTURE_DEMAND_REDUCTION * 100:.0f}% off the material a cycle needs · "
-        f"now {runstate.chain.material_need():.0f} of {PRODUCTION_TARGET:.0f} units"
+        f"now {runstate.chain.material_need():.0f} of {runstate.chain.target:.0f} units"
     )
     render_passport()
     mode_text = mode_status_text()
@@ -129,7 +131,7 @@ def render():
     return_flow_row = document.getElementById("return-flow-row")
     return_flow_row.style.opacity = f"{fraction:.2f}"
 
-    import_fraction = min(1.0, runstate.chain.imported_supply() / PRODUCTION_TARGET)
+    import_fraction = min(1.0, runstate.chain.imported_supply() / runstate.chain.target)
     import_flow_row = document.getElementById("import-flow-row")
     import_flow_row.style.opacity = f"{import_fraction:.2f}"
 
@@ -145,7 +147,7 @@ def render():
         else f"New extraction this cycle: {runstate.chain.new_extraction_needed():.0f} units of raw material for {current_goods_label()}"
     )
     document.getElementById("production-display").innerText = (
-        f"Production target: {PRODUCTION_TARGET:.0f} units of {current_goods_label()} per cycle"
+        f"Production target: {runstate.chain.target:.0f} units of {current_goods_label()} per cycle{size_note()}"
     )
     document.getElementById("total-extracted-display").innerText = (
         f"Total raw material extracted (lifetime): {runstate.chain.total_extracted:.0f} units"
@@ -246,8 +248,10 @@ def render():
     # figure only being explained on click through the info-toggle below.
     bonus_component = runstate.chain.lifetime_circular_fraction() * CIRCULARITY_BONUS_WEIGHT
     combo_part = f" + combo bonus ({runstate.chain.perfect_bonus:.0f})" if runstate.chain.perfect_bonus > 0 else ""
+    per_unit = f" ({runstate.chain.score_per_unit():.1f} per unit of target)" if runstate.chain.size != DEFAULT_CHAIN_SIZE else ""
     document.getElementById("score-breakdown-display").innerText = (
         f"Score = funds ({runstate.chain.funds:.0f}) + circular bonus ({bonus_component:.0f}){combo_part} = {runstate.chain.score():.0f}"
+        + per_unit
     )
     document.getElementById("trend-display").innerText = circular_trend_message(runstate.chain.circular_trend())
     document.getElementById("loop-projection-display").innerText = cycles_to_close_loop_message()

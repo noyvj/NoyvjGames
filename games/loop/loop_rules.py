@@ -8,6 +8,15 @@ STARTING_FUNDS = 300.0
 # stays a meaningful, reachable state rather than a moving target.
 PRODUCTION_TARGET = 50.0
 
+# H-25: the chain size picked at chain start (before the first cycle). Only the production target changes: every
+# investment, price and rule stays the same, so a short chain is closed with less and a long one needs more.
+CHAIN_SIZES = {
+    "short": {"label": "Short", "target": 30.0},
+    "standard": {"label": "Standard", "target": PRODUCTION_TARGET},
+    "long": {"label": "Long", "target": 70.0},
+}
+DEFAULT_CHAIN_SIZE = "standard"
+
 EXTRACTION_COST_PER_UNIT = 2.0
 SALE_PRICE_PER_UNIT = 5.0
 
@@ -464,7 +473,8 @@ def shock_name(shock):
     return "Demand surge"
 
 
-def shock_effect(shock):
+def shock_effect(shock, target=None):
+    target = PRODUCTION_TARGET if target is None else target
     if shock["kind"] == "price_spike":
         return f"raw material costs x{SHOCK_PRICE_MULTIPLIER:.1f} for one cycle"
     if shock["kind"] == "port_strike":
@@ -474,7 +484,7 @@ def shock_effect(shock):
         )
     return (
         f"shoppers want {round((SHOCK_DEMAND_MULTIPLIER - 1) * 100)}% more new goods for one cycle, so the chain "
-        f"needs {PRODUCTION_TARGET * SHOCK_DEMAND_MULTIPLIER:.0f} units of material instead of {PRODUCTION_TARGET:.0f}"
+        f"needs {target * SHOCK_DEMAND_MULTIPLIER:.0f} units of material instead of {target:.0f}"
     )
 
 
@@ -485,25 +495,26 @@ def shock_effect(shock):
 RIVAL_NAME = "Rival Corporation"
 
 
-def rival_funds_after(cycles):
-    """Rival's funds after `cycles` completed cycles."""
+def rival_funds_after(cycles, target=None):
+    """Rival's funds after `cycles` completed cycles (it makes the same production target as the chain, H-25)."""
+    target = PRODUCTION_TARGET if target is None else target
     funds = STARTING_FUNDS
     extracted = 0.0
     for _ in range(max(0, int(cycles))):
         damage = min(1.0, extracted / ENVIRONMENTAL_DAMAGE_SCALE)
         multiplier = 1.0 + damage * (MAX_COST_MULTIPLIER - 1.0)
-        funds += PRODUCTION_TARGET * SALE_PRICE_PER_UNIT - PRODUCTION_TARGET * EXTRACTION_COST_PER_UNIT * multiplier
-        extracted += PRODUCTION_TARGET
+        funds += target * SALE_PRICE_PER_UNIT - target * EXTRACTION_COST_PER_UNIT * multiplier
+        extracted += target
     return funds
 
 
-def rival_extracted_after(cycles):
-    return PRODUCTION_TARGET * max(0, int(cycles))
+def rival_extracted_after(cycles, target=None):
+    return (PRODUCTION_TARGET if target is None else target) * max(0, int(cycles))
 
 
-def rival_profit_in_cycle(cycle):
+def rival_profit_in_cycle(cycle, target=None):
     """What the rival earns in its `cycle`-th cycle (1-based): falls to zero as its damage climbs."""
-    return rival_funds_after(cycle) - rival_funds_after(cycle - 1)
+    return rival_funds_after(cycle, target) - rival_funds_after(cycle - 1, target)
 
 
 # H-10 / H-28: the per-cycle ledger (a row per completed cycle, newest last) and its one-line notes.

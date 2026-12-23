@@ -7,7 +7,7 @@ from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_renderer import render
 from loop_rules import (
-    ALL_GOODS, ASSIST_MODES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_GOODS_CATEGORY,
+    ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY,
     PASSPORT_MAX_ENTRIES, PASSPORT_SOURCES, REDESIGN_MAX_LEVEL,
 )
 from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_report, load_report
@@ -120,6 +120,9 @@ def load_state(data):
     runstate.chain.assist_used = data.get("assist_used") is True or runstate.chain.assist != "off"
     runstate.chain.buy_log = buy_log_from_save(data.get("buy_log"))
     runstate.chain.buys_now = buys_now_from_save(data.get("buys_now"))
+    saved_size = data.get("chain_size")  # H-25: an unknown size loads as Standard
+    runstate.chain.size = saved_size if isinstance(saved_size, str) and saved_size in CHAIN_SIZES else DEFAULT_CHAIN_SIZE
+    runstate.chain.target = CHAIN_SIZES[runstate.chain.size]["target"]
     plan_clear()
     load_career(data.get("career"))
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)

@@ -86,7 +86,7 @@ def narrator_topic():
     if done == 0 and runstate.chain.lifetime_investment_spend == 0:
         return "opening"
     if runstate.chain.rival_on and done > 0:
-        return "rival_ahead" if rival_funds_after(done) > runstate.chain.funds else "rival_behind"
+        return "rival_ahead" if rival_funds_after(done, runstate.chain.target) > runstate.chain.funds else "rival_behind"
     if runstate.chain.damage_fraction() >= 0.5 and fraction < 0.5:
         return "damage"
     if fraction >= 0.75:

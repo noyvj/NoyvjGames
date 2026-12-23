@@ -7,10 +7,10 @@ from js import document
 import loop_runstate as runstate
 from loop_bridge import _copy_to_clipboard
 from loop_career import (
-    career_best, career_closed_categories, career_plates, plate_for_mix, secret_progress, secret_unlocked,
+    best_key, career_best, career_closed_categories, career_plates, plate_for_mix, secret_progress, secret_unlocked,
 )
 from loop_rules import (
-    ALL_GOODS, CIRCULARITY_INVESTMENTS, DEFAULT_GOODS_CATEGORY, GOODS_CATEGORIES, PASSPORT_PRODUCT_NAME,
+    ALL_GOODS, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, GOODS_CATEGORIES, PASSPORT_PRODUCT_NAME,
     PASSPORT_STORY, PLATES, RIVAL_NAME, SECRET_GOODS, SHOCK_DEMAND_AT, SHOCK_PERIOD, SHOCK_PRICE_AT,
     SHOCK_STRIKE_AT, SHOCK_STRIKE_CYCLES, shock_effect, shock_name,
 )
@@ -37,12 +37,12 @@ def shock_banner_text():
     coming = runstate.chain.next_shock()
     parts = []
     if active is not None:
-        label = f"Market shock now: {shock_name(active)}, {shock_effect(active)}"
+        label = f"Market shock now: {shock_name(active)}, {shock_effect(active, runstate.chain.target)}"
         if active["length"] > 1:
             label += f" (day {active['step']} of {active['length']})"
         parts.append(label + ".")
     if coming is not None:
-        parts.append(f"Heads-up for next cycle: {shock_name(coming)}, {shock_effect(coming)}.")
+        parts.append(f"Heads-up for next cycle: {shock_name(coming)}, {shock_effect(coming, runstate.chain.target)}.")
     return " ".join(parts)
 
 
@@ -121,24 +121,35 @@ def live_plate_text():
     )
 
 
+def career_record_line(category, size, record):
+    """H-9 / H-25: one record line; a Short or Long chain's record is labelled by its size and its score is also
+    given per unit of production target, so it can be compared with a Standard chain."""
+    name = ALL_GOODS[category].get("name") or ALL_GOODS[category]["label"].capitalize()
+    if size != DEFAULT_CHAIN_SIZE:
+        name += f" ({CHAIN_SIZES[size]['label'].lower()} chain)"
+    parts = []
+    if "fastest_close" in record:
+        parts.append(f"first close on cycle {record['fastest_close']}")
+    if "lowest_extraction" in record:
+        parts.append(f"{record['lowest_extraction']:.0f} units extracted by then")
+    if "best_score" in record:
+        text = f"best score {record['best_score']:.0f}"
+        if size != DEFAULT_CHAIN_SIZE:
+            text += f" ({record['best_score'] / CHAIN_SIZES[size]['target']:.1f} per unit)"
+        parts.append(text)
+    if record.get("best_streak"):
+        parts.append(f"longest perfect run {record['best_streak']}")
+    return f"{name}: " + ", ".join(parts)
+
+
 def career_record_lines():
-    """H-9: one line per goods category with any record."""
+    """H-9: one line per goods category (and chain size) with any record."""
     lines = []
     for category in ALL_GOODS:
-        record = career_best.get(category)
-        if not record:
-            continue
-        name = ALL_GOODS[category].get("name") or ALL_GOODS[category]["label"].capitalize()
-        parts = []
-        if "fastest_close" in record:
-            parts.append(f"first close on cycle {record['fastest_close']}")
-        if "lowest_extraction" in record:
-            parts.append(f"{record['lowest_extraction']:.0f} units extracted by then")
-        if "best_score" in record:
-            parts.append(f"best score {record['best_score']:.0f}")
-        if record.get("best_streak"):
-            parts.append(f"longest perfect run {record['best_streak']}")
-        lines.append(f"{name}: " + ", ".join(parts))
+        for size in CHAIN_SIZES:  # Standard first (the plain key), then Short and Long
+            record = career_best.get(best_key(category, size))
+            if record:
+                lines.append(career_record_line(category, size, record))
     return lines
 
 

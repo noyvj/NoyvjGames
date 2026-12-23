@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: pick a chain size before your first cycle: Short (30 units a cycle), Standard (50) or Long (70). A short chain closes with less; a long one needs more of everything. Scores are also shown per unit of target so sizes can be compared, and your career records for Short and Long chains are labelled by size."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Material cards. Every goods category has six cards, each a real material (copper, cotton, oak, iron and so on) with a short fact from Wikipedia, opened by the best circular share any of your chains has reached in one cycle (10, 25, 40, 60, 80 and 100 percent). The panel is in the Career area, names its source and date, and reads the facts live when you open it."
   },
   {

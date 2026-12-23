@@ -22,6 +22,7 @@ const LOOP_PY_MODULES = [
   "loop_ghost_codes.py",
   "loop_narrator.py",
   "loop_cards.py",
+  "loop_runoptions.py",
   "loop_savegame.py",
   "loop_renderer.py",
   "loop_handlers.py",

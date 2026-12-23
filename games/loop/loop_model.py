@@ -4,8 +4,8 @@ import copy
 
 from loop_rules import (
     ASSIST_MODES, BUY_KINDS, CHALLENGE_MODE_SUPPLY_MULTIPLIER, CIRCULARITY_BONUS_WEIGHT,
-    CIRCULARITY_INVESTMENTS, COMBO_BONUS_PER_LEVEL, COMBO_CAP, CULTURE_BASE_COST, CULTURE_DEMAND_REDUCTION,
-    CULTURE_MAX_LEVEL, DEFAULT_GOODS_CATEGORY, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
+    CHAIN_SIZES, CIRCULARITY_INVESTMENTS, COMBO_BONUS_PER_LEVEL, COMBO_CAP, CULTURE_BASE_COST, CULTURE_DEMAND_REDUCTION,
+    CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
     EXTRACTION_COST_PER_UNIT, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LEDGER_MAX, MAX_COST_MULTIPLIER,
     OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST, PARTNER_COSTS, PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, PRODUCTION_TARGET, REDESIGN_BASE_COST, REDESIGN_MAX_LEVEL, REDESIGN_SUPPLY_BONUS,
@@ -94,6 +94,21 @@ class ChainState:
         # H-8: Assist mode, and the chain's tag once assistance has been on at any point.
         self.assist = "off"
         self.assist_used = False
+        # H-25: the chain size (a key of CHAIN_SIZES) and its production target in units per cycle.
+        self.size = DEFAULT_CHAIN_SIZE
+        self.target = PRODUCTION_TARGET
+
+    def set_size(self, size):
+        """H-25: Short / Standard / Long, only before anything has been produced (like the modes)."""
+        if not (isinstance(size, str) and size in CHAIN_SIZES) or not self.can_choose_mode():
+            return False
+        self.size = size
+        self.target = CHAIN_SIZES[size]["target"]
+        return True
+
+    def score_per_unit(self):
+        """H-25: the score divided by the production target, so chains of different sizes compare."""
+        return self.score() / self.target
 
     def can_choose_mode(self):
         """H13/H23: the modes change the rules of the whole chain, so they
@@ -171,7 +186,7 @@ class ChainState:
     def material_need(self):
         """H17: units of material one cycle's production actually needs, after
         any demand-side culture campaign. Equals PRODUCTION_TARGET with none."""
-        need = PRODUCTION_TARGET * (1.0 - CULTURE_DEMAND_REDUCTION * self.culture_level)
+        need = self.target * (1.0 - CULTURE_DEMAND_REDUCTION * self.culture_level)
         shock = self.active_shock()
         if shock is not None and shock["kind"] == "demand_surge":
             need *= SHOCK_DEMAND_MULTIPLIER
@@ -416,7 +431,7 @@ class ChainState:
         -- the honest options are pricier or unchanged."""
         if not self.circular_fraction_log:
             return "steady"
-        last_extraction = PRODUCTION_TARGET * (1.0 - self.circular_fraction_log[-1])
+        last_extraction = self.target * (1.0 - self.circular_fraction_log[-1])
         prev_damage = min(1.0, max(0.0, self.total_extracted - last_extraction) / ENVIRONMENTAL_DAMAGE_SCALE)
         prev_mult = 1.0 + prev_damage * (MAX_COST_MULTIPLIER - 1.0)
         return "rising" if self.extraction_cost_multiplier() > prev_mult + 1e-9 else "steady"
@@ -428,7 +443,7 @@ class ChainState:
         """0..1 — the share of *this* cycle's production target that
         circularity investment covers, capped at 1 (fully closed)."""
         # Floored at zero: a demand surge can need more than the target in new material.
-        return max(0.0, (PRODUCTION_TARGET - self.new_extraction_needed()) / PRODUCTION_TARGET)
+        return max(0.0, (self.target - self.new_extraction_needed()) / self.target)
 
     def lifetime_circular_fraction(self):
         """0..1 — the share of all production ever run through the chain
@@ -503,7 +518,7 @@ class ChainState:
         cost = extraction * EXTRACTION_COST_PER_UNIT * self.price_multiplier()
         if extraction <= 0.0 and self.active_shock() is not None:
             self.shocks_shrugged += 1  # GH-3: a closed cycle that landed on a shock
-        revenue = PRODUCTION_TARGET * SALE_PRICE_PER_UNIT
+        revenue = self.target * SALE_PRICE_PER_UNIT
         surplus = self.exportable_surplus()
         if self.donate_surplus and surplus > 0:
             # H11: the surplus goes to the regional pool, not to market.
@@ -556,10 +571,10 @@ class ChainState:
         del self.passport[:-PASSPORT_MAX_ENTRIES]
         self.circular_fraction_log.append(self.circular_fraction_this_cycle())
         self.total_extracted += extraction
-        self.total_produced += PRODUCTION_TARGET
+        self.total_produced += self.target
         self.cycle_number += 1
         done = self.cycle_number - 1
-        if self.rival_on and self.rival_crossover_cycle is None and self.funds > rival_funds_after(done):
+        if self.rival_on and self.rival_crossover_cycle is None and self.funds > rival_funds_after(done, self.target):
             self.rival_crossover_cycle = done
 
     def score(self):

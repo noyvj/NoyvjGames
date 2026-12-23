@@ -10,7 +10,7 @@ from loop_rules import (
     BURST_MILESTONES, CHALLENGE_MODE_SUPPLY_MULTIPLIER, CIRCULARITY_BONUS_WEIGHT, CIRCULARITY_INVESTMENTS,
     COMBO_CAP, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT, EXTRACTION_COST_PER_UNIT,
     GOODS_CATEGORIES, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, MAX_COST_MULTIPLIER, NEAR_MISS_STEP_UNITS,
-    NEAR_MISS_UNITS, OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST, PRODUCTION_TARGET,
+    NEAR_MISS_UNITS, OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST,
     REGIONAL_IMPORT_SUPPLY_PER_UNIT, REGIONAL_TRADE_COST, RIVAL_NAME, SALE_PRICE_PER_UNIT,
     STREAK_PROGRESS_STEP, TRADE_LINK_COST, ZERO_WASTE_EXTRACTION_CAP, rival_extracted_after,
     rival_funds_after, rival_profit_in_cycle,
@@ -174,7 +174,7 @@ def near_miss_info():
         return None
     fraction = runstate.chain.circular_fraction_this_cycle()
     next_step = (math.floor(fraction * BURST_MILESTONES + 1e-9) + 1) / BURST_MILESTONES
-    short = gap - (1.0 - next_step) * PRODUCTION_TARGET
+    short = gap - (1.0 - next_step) * runstate.chain.target
     limit = NEAR_MISS_UNITS if next_step >= 1.0 else NEAR_MISS_STEP_UNITS
     if short <= 1e-9 or short > limit:
         return None
@@ -215,8 +215,8 @@ def cycle_summary_text():
     if not log:
         return ""
     done = runstate.chain.cycle_number - 1
-    now = PRODUCTION_TARGET * (1.0 - log[-1])
-    before = PRODUCTION_TARGET * (1.0 - log[-2]) if len(log) >= 2 else None
+    now = runstate.chain.target * (1.0 - log[-1])
+    before = runstate.chain.target * (1.0 - log[-2]) if len(log) >= 2 else None
     # The ledger holds the real extraction (a demand surge can need more than the target).
     if runstate.chain.ledger and runstate.chain.ledger[-1]["cycle"] == done:
         now = runstate.chain.ledger[-1]["extraction"]
@@ -295,7 +295,7 @@ def rival_lines():
         return []
     done = runstate.chain.cycle_number - 1
     mine = runstate.chain.funds
-    theirs = rival_funds_after(done)
+    theirs = rival_funds_after(done, runstate.chain.target)
     gap = mine - theirs
     if done == 0:
         lines = [f"Both of you start with {mine:.0f} funds. Advance a cycle and the race begins."]
@@ -307,7 +307,7 @@ def rival_lines():
             f"After {done} cycle{'' if done == 1 else 's'}: you have {mine:.0f} funds, {RIVAL_NAME} has "
             f"{theirs:.0f}. You are {abs(gap):.0f} {word} it."
         ]
-    extracted_rival = rival_extracted_after(done)
+    extracted_rival = rival_extracted_after(done, runstate.chain.target)
     saved = extracted_rival - runstate.chain.total_extracted
     if done > 0:
         if saved >= 0:
@@ -320,7 +320,7 @@ def rival_lines():
                 f"{RIVAL_NAME} has dug up {extracted_rival:.0f} units; you have dug up {runstate.chain.total_extracted:.0f}, "
                 f"{-saved:.0f} more (a demand surge can cause that)."
             )
-        profit = rival_profit_in_cycle(done)
+        profit = rival_profit_in_cycle(done, runstate.chain.target)
         damage = min(1.0, extracted_rival / ENVIRONMENTAL_DAMAGE_SCALE)
         if profit < 0.5:
             lines.append(
@@ -342,7 +342,7 @@ def rival_lines():
 def rival_bar_widths():
     """GH-5: (you %, rival %) bar widths, each against the larger of the two."""
     done = runstate.chain.cycle_number - 1
-    mine, theirs = max(0.0, runstate.chain.funds), max(0.0, rival_funds_after(done))
+    mine, theirs = max(0.0, runstate.chain.funds), max(0.0, rival_funds_after(done, runstate.chain.target))
     top = max(mine, theirs, 1.0)
     return round(mine / top * 100), round(theirs / top * 100)
 

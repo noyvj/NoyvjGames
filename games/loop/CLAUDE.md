@@ -44,6 +44,7 @@ Every file is small enough to read whole (about 7,000 tokens at most, `index.htm
 | `loop_visual_maps.py` | Opt-in rich SVG trade network / supply chain maps and their toggles | the SVG maps |
 | `loop_sparklines.py`, `loop_summaries.py`, `loop_assist.py`, `loop_planner.py`, `loop_ghost_codes.py`, `loop_narrator.py` | Sparklines; rival/shock/rewind texts, copy summary, Career and passport panels; Assist; multi-cycle planner; run codes and ghost; narrator ticker | that feature |
 | `loop_cards.py` | GH-22 Material cards panel (`render_cards`); the unlock logic (`CARD_THRESHOLDS`, `material_cards`, `card_progress`) is in `loop_career.py`, the facts in `data/materials.json` (Wikipedia, dated; boot.js reads them live when the panel first opens) | the cards |
+| `loop_runoptions.py` | The Run options block of the start picker: controls built in Python into the empty `#run-options-body` (chain size now; add new start options here), `render_run_options()`, `size_note()` | a start-of-chain option |
 | `loop_savegame.py`, `loop_loading.py` | `get_state()` and the safe-read helpers / `load_state()` | the save format (keep old saves loading) |
 | `loop_renderer.py` | `render()`: redraws the page from the live chain | something shown on the page every time |
 | `loop_handlers.py` | Every click handler (`on_*`, `_run_action`, handler factories) | a button's behaviour |

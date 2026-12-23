@@ -8,7 +8,7 @@ from js import document
 import loop_runstate as runstate
 from loop_bridge import _copy_to_clipboard
 from loop_career import career_counts
-from loop_rules import ALL_GOODS, LEDGER_COLUMNS, LEDGER_MAX, PAST_CHAINS_MAX, PAST_CURVE_POINTS, clean_note
+from loop_rules import ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, LEDGER_COLUMNS, LEDGER_MAX, PAST_CHAINS_MAX, PAST_CURVE_POINTS, clean_note
 
 
 # ===========================================================================
@@ -156,6 +156,8 @@ def past_chain_record():
     }
     if runstate.chain.assist_used:
         record["assisted"] = True  # H-8: tagged, and left out of the mastery records
+    if runstate.chain.size != DEFAULT_CHAIN_SIZE:
+        record["size"] = runstate.chain.size  # H-25: labelled by chain size
     return record
 
 
@@ -202,6 +204,8 @@ def past_chains_from_save(raw):
         }
         if item.get("assisted") is True:
             record["assisted"] = True
+        if isinstance(item.get("size"), str) and item["size"] in CHAIN_SIZES and item["size"] != DEFAULT_CHAIN_SIZE:
+            record["size"] = item["size"]
         records.append(record)
     return records
 
@@ -209,8 +213,9 @@ def past_chains_from_save(raw):
 def past_chain_line(index, record):
     label = ALL_GOODS[record["category"]]["label"]
     closed = f"closed the loop on cycle {record['closed']}" if record["closed"] else "never closed the loop"
+    size = f" ({CHAIN_SIZES[record['size']]['label'].lower()} chain)" if record.get("size") else ""
     return (
-        f"Chain {index}: {label}, {record['cycles']} cycle{'' if record['cycles'] == 1 else 's'}, {closed}; "
+        f"Chain {index}: {label}{size}, {record['cycles']} cycle{'' if record['cycles'] == 1 else 's'}, {closed}; "
         f"{record['extracted']:.0f} units extracted, score {record['score']:.0f}; bought repair {record['repair']}, "
         f"reuse {record['reuse']}, recycling {record['recycle']}, trade {record['trade']}."
         + (" Assisted." if record.get("assisted") else "")

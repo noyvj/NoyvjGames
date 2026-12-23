@@ -8,7 +8,7 @@ from js import document
 import loop_runstate as runstate
 from loop_bridge import _window
 from loop_rules import (
-    ALL_GOODS, GOODS_CATEGORIES, LEAN_CLOSE_EXTRACTION, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
+    ALL_GOODS, CHAIN_SIZES, DEFAULT_CHAIN_SIZE, GOODS_CATEGORIES, LEAN_CLOSE_EXTRACTION, PLATES, PLATE_DOMINANT_SHARE, PLATE_FOR_SOURCE,
     RING_THEME_UNLOCKS, SPEED_CLOSE_CYCLE,
 )
 
@@ -109,6 +109,22 @@ def plate_for_mix(shares):
     return "allrounder"
 
 
+def best_key(category, size=None):
+    """H-25: the career_best key of a goods category and chain size: the plain category for a Standard chain
+    (so old saves keep their records), 'category:size' for Short and Long, so records are labelled by size."""
+    size = runstate.chain.size if size is None else size
+    return category if size == DEFAULT_CHAIN_SIZE else f"{category}:{size}"
+
+
+def split_best_key(key):
+    """(category, size) of a career_best key, or None when it names neither."""
+    category, _, size = key.partition(":")
+    size = size or DEFAULT_CHAIN_SIZE
+    if category in ALL_GOODS and size in CHAIN_SIZES and (size != DEFAULT_CHAIN_SIZE or ":" not in key):
+        return category, size
+    return None
+
+
 def _update_career():
     """Idempotent: folds the current chain into the career records. Called after every
     action, so it must only ever add or improve."""
@@ -120,7 +136,8 @@ def _update_career():
             career_plates.add(plate)
     if runstate.chain.assist_used:
         return  # H-8: an assisted chain adds to what you have tried, never to speed flags or mastery records
-    if runstate.chain.first_loop_closed_cycle is not None:
+    standard = runstate.chain.size == DEFAULT_CHAIN_SIZE  # H-25: the speed flags are tuned for the standard size
+    if runstate.chain.first_loop_closed_cycle is not None and standard:
         if runstate.chain.first_loop_closed_cycle <= SPEED_CLOSE_CYCLE:
             career_speed.add("cycle12")
         if runstate.chain.first_close_extracted is not None and runstate.chain.first_close_extracted < LEAN_CLOSE_EXTRACTION:
@@ -128,7 +145,7 @@ def _update_career():
         if runstate.chain.first_close_trade_free:
             career_speed.add("no_trade")
     if runstate.chain.total_produced > 0:
-        best = career_best.setdefault(category, {})
+        best = career_best.setdefault(best_key(category), {})
         score = runstate.chain.score()
         if score > best.get("best_score", float("-inf")):
             best["best_score"] = score
@@ -198,7 +215,7 @@ def load_career(data):
     best = data.get("best")
     if isinstance(best, dict):
         for category, record in best.items():
-            if not (isinstance(category, str) and category in valid_categories and isinstance(record, dict)):
+            if not (isinstance(category, str) and isinstance(record, dict) and split_best_key(category)):
                 continue
             clean = {}
             for field in CAREER_BEST_FIELDS:
@@ -281,7 +298,10 @@ def material_cards(data, category):
 
 def best_circular_percent(category):
     """The best one-cycle circular percent for the goods, counting the chain in play."""
-    value = career_best.get(category, {}).get("best_circular", 0.0)
+    value = max(
+        [rec.get("best_circular", 0.0) for key, rec in career_best.items() if (split_best_key(key) or ("",))[0] == category],
+        default=0.0,
+    )
     if runstate.chain.picked_category == category and runstate.chain.circular_fraction_log:
         value = max(value, round(100 * max(runstate.chain.circular_fraction_log), 1))
     return value

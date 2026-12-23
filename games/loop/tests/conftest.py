@@ -159,6 +159,7 @@ ELEMENT_IDS = [
     "plate-live",
     "secret-progress",
     "career-records",
+    "run-options-body",
     "cards-panel",
     "cards-summary",
     "cards-list",

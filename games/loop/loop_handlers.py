@@ -230,6 +230,13 @@ def _make_goods_category_handler(category):
     return handler
 
 
+def _make_size_handler(size):
+    """H-25: Short / Standard / Long, before the first cycle."""
+    def handler(event=None):
+        _run_action(lambda: runstate.chain.set_size(size))
+    return handler
+
+
 def on_invest_culture(event=None):
     _run_action(runstate.chain.invest_culture)
 
