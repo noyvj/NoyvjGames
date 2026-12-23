@@ -33,6 +33,8 @@ if str(SHARED_DIR) not in sys.path:
 ELEMENT_IDS = [
     "sr-announcer",
     "round-display",
+    "season-display",
+    "extras-body",
     "funds-display",
     "total-capacity-display",
     "personal-best-display",

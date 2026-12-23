@@ -25,7 +25,7 @@ from drift_handlers import (
     on_dismiss_load_note, on_ledger_filter, on_ledger_sort, on_open_neighbor, on_play_rounds, on_reallocate,
     on_region_name_input, on_reset_round, on_rewind, on_support_neighbor, on_toggle_accelerated_severity,
     on_toggle_achievements, on_toggle_calendar, on_toggle_changelog, on_toggle_coda, on_toggle_collection,
-    on_toggle_crisis_start, on_toggle_info_page, on_toggle_ledger, setup_batch3,
+    on_systems_click, on_toggle_crisis_start, on_toggle_info_page, on_toggle_ledger, setup_batch3,
 )
 from drift_messages import CODA_LEGACY_CHOICES
 from drift_pages import update_changelog_display
@@ -61,6 +61,8 @@ _PART_NAMES = (
     "drift_loading",
     "drift_report",
     "drift_newsview",
+    "drift_seasons",
+    "drift_extras",
     "drift_renderer",
     "drift_handlers",
     "drift_savestate",
@@ -199,6 +201,8 @@ def setup():
         document.getElementById(f"trend-layer-{layer_key}-button").addEventListener(
             "click", create_proxy(_make_trend_layer_handler(layer_key))
         )
+    for body_id in ("extras-body",):
+        document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
     document.getElementById("summary-copy-area").hidden = True
     document.getElementById("ledger-sort-select").addEventListener("change", create_proxy(on_ledger_sort))
     document.getElementById("ledger-filter-select").addEventListener("change", create_proxy(on_ledger_filter))

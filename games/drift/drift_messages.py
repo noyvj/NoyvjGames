@@ -6,7 +6,7 @@ from drift_model_region import RegionState
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, BACKGROUND_SEVERITY_RISE_PER_ROUND,
     BASE_ARRIVALS_PER_ROUND, MODEL_REGION_WELLBEING_SCORE, STRAIN_LEVEL_THRESHOLDS,
-    THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE,
+    THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, season_for_round,
 )
 
 
@@ -205,10 +205,11 @@ def session_milestone_message(region_state):
 # simplification: if the player toggles accelerated severity mid-run,
 # this recomputes as though it had been on/off for the whole run, since
 # it's a passive ambient contrast, not a precise parallel save).
-def _simulate_control_region(round_number, accelerated_severity_enabled, calendar_enabled=False):
+def _simulate_control_region(round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False):
     control = RegionState()
     control.accelerated_severity_enabled = accelerated_severity_enabled
     control.calendar_enabled = calendar_enabled  # the unmanaged region meets the same fixed events, unbraced
+    control.seasons_enabled = seasons_enabled  # GI-24: and the same seasons
     for _ in range(round_number - 1):
         control.advance_round()
     return control
@@ -252,8 +253,11 @@ def forecast_arrivals(region_state, rounds=FORECAST_ROUNDS):
     if region_state.accelerated_severity_enabled:
         rise *= ACCELERATED_SEVERITY_MULTIPLIER
     out = []
-    for _ in range(rounds):
-        out.append(BASE_ARRIVALS_PER_ROUND + severity * ARRIVALS_PER_SEVERITY_POINT)
+    for step in range(rounds):
+        base = BASE_ARRIVALS_PER_ROUND + severity * ARRIVALS_PER_SEVERITY_POINT
+        if region_state.seasons_enabled:  # GI-24
+            base *= season_for_round(region_state.round_number + step)["arrivals_mult"]
+        out.append(base)
         severity += rise
     return out
 
@@ -270,9 +274,12 @@ def forecast_message(region_state):
             f"To keep strain at zero through then, total capacity would need to reach about "
             f"{needed:.0f} (you have {have:.0f})."
         )
+    season_note = ""
+    if region_state.seasons_enabled:  # GI-24: the forecast already includes each round's season
+        season_note = " The projection includes each round's season (winter and spring bring more people)."
     return (
         f"Projected arrivals over the next {len(arrivals)} rounds, at the current background "
-        f"severity trajectory: {listed} people. {verdict}"
+        f"severity trajectory: {listed} people. {verdict}{season_note}"
     )
 
 

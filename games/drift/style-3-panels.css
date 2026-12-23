@@ -251,3 +251,15 @@ html[data-theme="light"] #news-ticker-toggle-button.active { color: #1d6b3d; }
 html.numbers-only .arrival-stream, html.numbers-only #thriving-vignette-box, html.numbers-only #story-chapters, html.numbers-only #news-ticker { display: none !important; }
 #vocab-group button.active, #numbers-only-toggle-button.active { border-color: rgba(76, 156, 110, 0.6); background: rgba(76, 156, 110, 0.14); color: #7fd6a3; }
 html[data-theme="light"] #vocab-group button.active, html[data-theme="light"] #numbers-only-toggle-button.active { color: #1d6b3d; }
+
+/* GI-24: seasons tint the skyline picture (static, so there is nothing to switch off for Reduce Motion; turning the Seasons
+   system off removes the data-season value and with it the tint). The season is always also written out in #season-display. */
+.region-visual[data-season="spring"] { filter: hue-rotate(-14deg) saturate(1.1); }
+.region-visual[data-season="summer"] { filter: saturate(1.25) brightness(1.06); }
+.region-visual[data-season="autumn"] { filter: sepia(0.4) saturate(1.3); }
+.region-visual[data-season="winter"] { filter: saturate(0.65) brightness(1.08) hue-rotate(14deg); }
+html.high-contrast .region-visual[data-season] { filter: none; }
+
+/* The optional systems panel (GI-24 and the systems after it): one row per system. */
+.extras-row { margin: 0 0 0.7rem; }
+.extras-row .comparison-message { margin: 0.3rem 0 0; }

@@ -81,7 +81,7 @@ def render_trend_graph():
     control_wellbeing = None
     if region.round_number > 2:
         control_wellbeing = _simulate_control_region(
-            region.round_number, region.accelerated_severity_enabled, region.calendar_enabled
+            region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled
         ).wellbeing_log
     trend_svg = trend_graph_svg(
         region.strain_log, region.wellbeing_log, control_wellbeing,

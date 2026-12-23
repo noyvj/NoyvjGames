@@ -29,6 +29,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: Seasons (optional). Under Council and calendar > Optional systems, switch Seasons on and the rounds cycle through Spring, Summer, Harvest and Winter, three rounds each, in a fixed order. Winter brings housing pressure (about 10% more people arrive, 5% less income), the harvest adds about 15% to income, spring brings 5% more people and summer 5% more income. The current season and the next one are written under the round number, the five-round forecast includes them, the skyline picture is tinted to match, and the passive comparison region meets the same seasons. Off by default; nothing is random."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: wording and tone settings. In Settings, Wording changes the word the page uses for the people who reach the region (Arrivals, Newcomers or New residents), and Tone > Numbers only hides the arrival dots, the thriving vignette, the story chapters and the town-news line for a figures-only view that suits a classroom. Both are saved in this browser, not in your save, and Reset to Default puts them back."
   },
   {

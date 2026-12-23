@@ -281,6 +281,7 @@
     <div id="status" class="section">
       <p id="news-ticker" class="news-ticker"></p>
       <p id="round-display" class="status-line">Round 1</p>
+      <p id="season-display" class="status-line" hidden></p>
       <p id="funds-display" class="status-line">Funds: 300</p>
       <p id="total-capacity-display" class="status-line">Total capacity: 0</p>
       <p id="personal-best-display" class="status-line">Personal best wellbeing: 0</p>
@@ -661,6 +662,10 @@
         <p id="autopilot-note" class="comparison-message"></p>
         <button id="autopilot-run-button" class="secondary" type="button">▶ Run Autopilot</button>
         <ul id="autopilot-log" class="autopilot-log" aria-label="Autopilot rule log"></ul>
+      </details>
+      <details class="context-toggle">
+        <summary>Optional systems</summary>
+        <div id="extras-body"></div>
       </details>
       <details class="context-toggle">
         <summary>Budget templates</summary>

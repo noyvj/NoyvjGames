@@ -15,6 +15,7 @@ from drift_collection import (
     choose_skin, render_collection_summary, render_skins,
 )
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
+from drift_extras import action_from_event, handle_action
 from drift_loading import render_load_note
 from drift_model_region import region
 from drift_newsview import render_trend_graph, trend_layers
@@ -45,6 +46,15 @@ from drift_undo import (
     rewind_available, use_rewind_token,
 )
 from drift_visuals import _pop_building, region_visual_building_count
+
+
+def on_systems_click(event=None):
+    """One listener for every button the optional systems render (seasons and the rest): see drift_extras."""
+    action = action_from_event(event)
+    message = handle_action(action) if action else ""
+    if message:
+        render()
+        announce(message)
 
 
 def on_toggle_changelog(event=None):

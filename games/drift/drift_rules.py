@@ -521,3 +521,25 @@ def _number_list(value):
         isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v not in (float("inf"), float("-inf"))
         for v in value
     )
+
+
+# GI-24: Seasons (opt-in). The rounds cycle spring, summer, autumn, winter, SEASON_LENGTH rounds each, starting with
+# spring in round 1. Each season nudges the round's income and arrivals a little; nothing is random and every season
+# is shown ahead of time. Multipliers apply to the round being completed, like the Crisis Calendar's.
+SEASON_LENGTH = 3
+SEASONS = [
+    {"id": "spring", "label": "Spring", "icon": "🌱", "income_mult": 1.0, "arrivals_mult": 1.05,
+     "text": "roads reopen, so about 5% more people arrive"},
+    {"id": "summer", "label": "Summer", "icon": "☀️", "income_mult": 1.05, "arrivals_mult": 1.0,
+     "text": "busy markets add about 5% to income"},
+    {"id": "autumn", "label": "Harvest", "icon": "🌾", "income_mult": 1.15, "arrivals_mult": 1.0,
+     "text": "the harvest adds about 15% to income"},
+    {"id": "winter", "label": "Winter", "icon": "❄️", "income_mult": 0.95, "arrivals_mult": 1.10,
+     "text": "winter housing pressure: about 10% more people arrive and income is 5% lower"},
+]
+
+
+def season_for_round(round_number):
+    """The season a round falls in (a dict from SEASONS)."""
+    index = ((max(1, int(round_number)) - 1) // SEASON_LENGTH) % len(SEASONS)
+    return SEASONS[index]

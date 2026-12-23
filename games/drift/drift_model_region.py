@@ -14,7 +14,7 @@ from drift_rules import (
     SECOND_WAVE_ARRIVALS_MULTIPLIER, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
     SECOND_WAVE_TRIGGER_INTEGRATION, SESSION_MILESTONE_INTERVAL, SPEND_KEYS, STARTING_FUNDS,
     STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, calendar_event_for_round,
-    trend_indicator,
+    season_for_round, trend_indicator,
 )
 
 
@@ -163,6 +163,8 @@ class RegionState:
         # the round the second wave began (for its event marker).
         self.roi_log = []
         self.second_wave_start_round = None
+        # GI-24: opt-in seasons (income and arrivals shift a little with the season of each round).
+        self.seasons_enabled = False
 
     def total_capacity(self):
         return sum(self.capacity[t] for t in CAPACITY_TYPES)
@@ -226,6 +228,17 @@ class RegionState:
             return 1.0
         return spec["braced_arrivals_mult"] if self.round_number in self.braced_rounds else spec["arrivals_mult"]
 
+    # ---- GI-24: Seasons ----
+    def season(self, round_number=None):
+        """The season of a round (default: the current one), or None while Seasons is off."""
+        if not self.seasons_enabled:
+            return None
+        return season_for_round(self.round_number if round_number is None else round_number)
+
+    def _season_arrivals_multiplier(self):
+        season = self.season()
+        return 1.0 if season is None else season["arrivals_mult"]
+
     # ---- GI-13: Perfect Fit ----
     def is_perfect_fit(self):
         """Capacity covers everyone who has arrived with at most PERFECT_FIT_MARGIN to spare."""
@@ -269,6 +282,7 @@ class RegionState:
         if self.second_wave_status == "active":
             base *= SECOND_WAVE_ARRIVALS_MULTIPLIER
         base *= self._event_arrivals_multiplier()
+        base *= self._season_arrivals_multiplier()  # GI-24
         return base + self.spillover_arrivals
 
     def strain_fraction(self):
@@ -438,6 +452,9 @@ class RegionState:
             if "income_mult" in spec:
                 income *= spec["braced_income_mult"] if braced else spec["income_mult"]
             income += spec.get("income_bonus", 0.0)
+        season = self.season(completed_round)  # GI-24
+        if season is not None:
+            income *= season["income_mult"]
         income = max(0.0, income)
 
         # I15: detect the exact round the long-horizon coda first becomes
