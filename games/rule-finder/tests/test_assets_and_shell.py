@@ -65,7 +65,7 @@ def test_the_changelog_is_valid_and_dated():
 def test_the_favicon_is_a_code_drawn_svg_in_this_folder_and_the_page_uses_it():
     svg = (GAME_DIR / "icons" / "favicon-rule-finder.svg").read_text(encoding="utf-8")
     assert svg.startswith("<svg") and "<image" not in svg and "data:" not in svg
-    assert 'href="icons/favicon-rule-finder.svg"' in HTML
+    assert 'href="../../icons/favicon-rule-finder.svg"' in HTML
 
 
 def test_shared_includes_are_in_the_standard_order_after_the_page_scripts():

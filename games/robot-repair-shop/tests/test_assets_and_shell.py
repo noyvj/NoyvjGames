@@ -75,7 +75,7 @@ def test_the_save_widget_is_wired_the_way_the_sibling_games_do_it():
 def test_the_favicon_is_a_code_drawn_svg_in_this_folder_and_the_page_uses_it():
     svg = (GAME_DIR / "icons" / "favicon-robot-repair-shop.svg").read_text(encoding="utf-8")
     assert svg.startswith("<svg") and "<image" not in svg and "data:" not in svg
-    assert 'href="icons/favicon-robot-repair-shop.svg"' in HTML
+    assert 'href="../../icons/favicon-robot-repair-shop.svg"' in HTML
 
 
 def test_the_view_never_decides_what_a_command_does():

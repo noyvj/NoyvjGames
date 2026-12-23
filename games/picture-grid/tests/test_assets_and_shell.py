@@ -91,7 +91,7 @@ def test_this_folder_edits_nothing_outside_itself_and_links_nothing_that_is_miss
 def test_the_favicon_is_a_code_drawn_svg_in_this_folder_and_the_page_uses_it():
     svg = (GAME_DIR / "icons" / "favicon-picture-grid.svg").read_text(encoding="utf-8")
     assert svg.startswith("<svg") and "<image" not in svg and "data:" not in svg
-    assert 'href="icons/favicon-picture-grid.svg"' in HTML
+    assert 'href="../../icons/favicon-picture-grid.svg"' in HTML
 
 
 def test_no_image_files_are_used_for_pictures():

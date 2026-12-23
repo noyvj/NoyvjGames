@@ -105,7 +105,7 @@ def test_this_folder_links_nothing_outside_itself_except_shared_includes():
 def test_the_favicon_is_a_code_drawn_svg_in_this_folder_and_the_page_uses_it():
     svg = (GAME_DIR / "icons" / "favicon-reaction-bench.svg").read_text(encoding="utf-8")
     assert svg.startswith("<svg") and "<image" not in svg and "data:" not in svg
-    assert 'href="icons/favicon-reaction-bench.svg"' in HTML
+    assert 'href="../../icons/favicon-reaction-bench.svg"' in HTML
 
 
 def test_no_image_or_audio_files_are_used():
@@ -175,5 +175,5 @@ def test_the_changelog_is_valid_and_dated():
 def test_the_claude_md_table_matches_what_exists():
     text = (GAME_DIR / "CLAUDE.md").read_text(encoding="utf-8")
     rows = {m.group(1): m.group(2).strip() for m in re.finditer(r"^\| (\d|R) \|.*\| (Done|Not started) \|$", text, flags=re.M)}
-    assert rows == {"1": "Done", "2": "Done", "3": "Done", "4": "Done", "5": "Done", "6": "Done", "7": "Done", "R": "Not started"}
+    assert rows == {"1": "Done", "2": "Done", "3": "Done", "4": "Done", "5": "Done", "6": "Done", "7": "Done", "R": "Done"}
     assert str(len(reactions.ALL)) in text

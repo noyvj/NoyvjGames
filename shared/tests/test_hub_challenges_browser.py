@@ -12,7 +12,7 @@ NOTES = {"created": [], "notes": [{
     "id": "r1", "code": "abcdEFGH_12", "game": "signal", "seed": "P-E4K7Q2", "from": "<img src=x>bea",
     "their_score": 1, "your_score": 4, "unit": "pings",
 }]}
-TOKEN = "localStorage.setItem('hub_bearer_token', 'tok-abc'); localStorage.setItem('hub-onboarding-seen', '1');"
+TOKEN = "localStorage.setItem('hub_bearer_token', 'tok-abc'); localStorage.setItem('hub-onboarding-seen', '1'); localStorage.setItem('tutorial-seen:hub', '1');"
 
 
 @pytest.mark.parametrize("viewport", ["desktop", "phone"])

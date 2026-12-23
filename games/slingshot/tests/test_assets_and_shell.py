@@ -98,7 +98,7 @@ def test_this_folder_edits_nothing_outside_itself():
 def test_the_favicon_is_a_code_drawn_svg_in_this_folder_and_the_page_uses_it():
     svg = (GAME_DIR / "icons" / "favicon-slingshot.svg").read_text(encoding="utf-8")
     assert svg.startswith("<svg") and "<image" not in svg and "data:" not in svg
-    assert 'href="icons/favicon-slingshot.svg"' in HTML
+    assert 'href="../../icons/favicon-slingshot.svg"' in HTML
 
 
 def test_no_image_or_audio_files_are_used_every_planet_and_path_is_drawn_by_the_page():
