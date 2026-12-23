@@ -503,3 +503,15 @@ Recommended: yes.
 ### Gr1. Grid: two challenge rules were adjusted so they can be won: Coal Forever asks for grade B (A is only reachable by building coal in the last round), and Frugal means at most 300 spent between two rounds (a 300 lifetime cap is unwinnable). Is that OK?
 
 Recommended: yes.
+
+### Lo2. Loop: the material cards (GH-22) unlock at 10/25/40/60/80/100 percent best circularity in one cycle. Are those thresholds and the rarity words fine?
+
+Recommended: yes.
+
+### Lo3. Loop: the franchise levels (GH-10) use score bars 1000, 1400 and 1800 on the 50-unit scale, +15 percent revenue per level and goods-tier supply of 85 and 70 percent. Are those fine?
+
+Recommended: yes.
+
+### Lo4. Loop: the paper page style (H-6) is called "Paper craft". Is that the right name?
+
+Recommended: yes.

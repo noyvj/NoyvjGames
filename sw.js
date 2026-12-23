@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 92;
+const SW_VERSION = 93;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -500,6 +500,12 @@ const PRECACHE_URLS = [
   "games/loop/index.html",
   "games/loop/style.css",
   "games/loop/game.py",
+  "games/loop/data/materials.json",
+  "games/loop/loop_cards.py",
+  "games/loop/loop_franchise.py",
+  "games/loop/loop_runoptions.py",
+  "games/loop/loop_slotactions.py",
+  "games/loop/loop_slots.py",
   "games/loop/boot.js",
   "games/loop/community-compare.js",
   "games/loop/feedback.js",
