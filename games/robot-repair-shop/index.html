@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="robot-repair-shop" data-pc-page="pc.html" data-classic-page="index.html"></script>
+<title>Robot Repair Shop - NoyvjGames</title>
+<meta name="description" content="Quirky robots roll into a quiet workshop. Probe them, work out their crossed wiring, fix it, and each repaired robot comes back later with a small gift. Nothing is timed. Working title.">
+<link rel="icon" type="image/svg+xml" href="icons/favicon-robot-repair-shop.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="robot-repair-shop"></script>
+<script src="../../shared/perf-mark.js" data-game-id="robot-repair-shop"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="robot-repair-shop"></script>
+<script src="../../shared/report-problem.js" data-game-id="robot-repair-shop" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="robot-repair-shop"></script>
+<script src="../../shared/site-settings.js" data-game-id="robot-repair-shop"></script>
+<script src="../../shared/night-mode.js"></script>
+<script src="settings.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<script src="../../shared/achievement-share.js" data-game-id="robot-repair-shop" data-game-name="Robot Repair Shop"></script>
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#bench-panel">Skip to the bench</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Robot Repair Shop</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="shelves-toggle-button" type="button" aria-expanded="false" aria-controls="shelves-panel">Robots</button>
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+  </div>
+  <p class="tagline">Quirky robots roll into Sparrow Row Workshop. Press a command, watch what moves, and put their cables right. Nothing is timed and nothing is lost.</p>
+
+  <section id="shelves-panel" class="panel" hidden aria-labelledby="shelves-heading">
+    <h2 id="shelves-heading">Robots</h2>
+    <p class="note">Pick any robot on an open shelf, in any order. A shelf opens when four robots on the one before it are fixed.</p>
+    <div id="shelves-body"></div>
+  </section>
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change a robot or a save.</p>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="animate-checkbox" checked> Robot animation (the part that moves wiggles)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose; it also turns the robot animation off)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="robot-repair-shop-reset">Start the whole shop over</button> <span class="note">Erases your fixed robots, friends and gifts. It asks first.</span></div>
+  </section>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Robots repaired</span><span id="stat-fixed" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Few-probe tags</span><span id="stat-tags" class="stat-value">0</span></div>
+  </section>
+
+  <section id="bench-panel" class="panel" aria-labelledby="bench-heading">
+    <p id="bench-shelf" class="note bench-shelf"></p>
+    <h2 id="bench-heading">Pip</h2>
+    <p id="bench-story" class="story-text"></p>
+    <p id="bench-new" class="note" hidden></p>
+    <div class="bench-grid">
+      <div class="bench-robot">
+        <div id="figure-holder" class="figure-holder"></div>
+        <p id="lamp-word" class="lamp-word" data-mood="waiting"></p>
+        <div id="probe-buttons" class="probe-buttons" role="group" aria-label="Press a command (a probe)"></div>
+        <ul id="last-lines" class="last-lines"></ul>
+        <p id="probe-count" class="note"></p>
+      </div>
+      <div class="bench-work">
+        <h3 id="wanted-heading">What this robot should do</h3>
+        <ul id="wanted-list" class="wanted-list"></ul>
+        <p id="picked-status" class="note picked-status" aria-live="polite"></p>
+        <div id="bays-holder" class="bays-holder"></div>
+        <p id="bin-text" class="note"></p>
+      </div>
+    </div>
+    <div class="bench-buttons">
+      <button id="test-button" type="button" class="primary" data-testid="robot-repair-shop-test">Run the Test Rig</button>
+      <button id="restart-button" type="button" data-testid="robot-repair-shop-restart" disabled>Take apart again</button>
+      <button id="next-button" type="button" data-testid="robot-repair-shop-next" disabled>Next robot</button>
+    </div>
+    <div id="test-box" class="test-box" hidden>
+      <h3>Test Rig</h3>
+      <ul id="test-list" class="test-list"></ul>
+    </div>
+    <div id="verdict-card" class="verdict-card" hidden>
+      <p id="verdict-title" class="verdict-title"></p>
+      <p id="verdict-text" class="note"></p>
+      <p id="verdict-line" class="story-text note"></p>
+    </div>
+    <details class="legend">
+      <summary id="log-summary">Probe log (0)</summary>
+      <ul id="log-list" class="log-list"></ul>
+    </details>
+    <details class="legend">
+      <summary>How the bench works</summary>
+      <ul>
+        <li>Each command button sends a signal down its cable into a numbered port. Inside the robot, that port drives one movement, and you cannot see which until you press.</li>
+        <li>Move a cable by clicking it (or dragging it) and then a port, by pressing a number key, or with the lists under the patch bay. The other cable takes the old port.</li>
+        <li>Some ports are broken: one may swap left and right (fit the inverter), never fire (fit the bypass) or fire twice (fit the delay buffer). The parts bin holds exactly what this robot needs.</li>
+        <li>In a chain, the front half's movement feeds the back half: you press once and watch both.</li>
+        <li>Run the Test Rig when you think it is right. It runs every command and says Right or Wrong. A wrong run costs nothing but the few-probes tag.</li>
+        <li>Left and right are as you see them on the screen.</li>
+      </ul>
+    </details>
+  </section>
+  <details id="tally" class="panel tally">
+    <summary>Tally (everything you have done)</summary>
+    <div class="stat-strip tally-strip">
+      <div class="stat"><span class="stat-label">Probes</span><span id="stat-probes" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Rewires</span><span id="stat-rewires" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Test Rig runs</span><span id="stat-tests" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Taken apart again</span><span id="stat-restarts" class="stat-value">0</span></div>
+    </div>
+  </details>
+  <p id="engine-status" class="note" role="status">Opening the shop...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="robot-repair-shop"></script>
+<script src="../../shared/story-toggle.js" data-game-id="robot-repair-shop" data-story-selectors=".story-text"></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-bench.js"></script>
+<script src="app-3-panels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
