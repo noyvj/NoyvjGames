@@ -299,7 +299,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -520,7 +520,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15037009,
+   "bytes": 15037362,
    "bytes_complete": true
   },
   "canopy": {
@@ -929,7 +929,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -1200,7 +1200,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15314466,
+   "bytes": 15314819,
    "bytes_complete": true
   },
   "grid": {
@@ -1684,7 +1684,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -1920,7 +1920,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15133409,
+   "bytes": 15133762,
    "bytes_complete": true
   },
   "tide": {
@@ -2269,7 +2269,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -2515,7 +2515,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15129773,
+   "bytes": 15130126,
    "bytes_complete": true
   },
   "aftermath": {
@@ -2829,7 +2829,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -3070,7 +3070,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15153872,
+   "bytes": 15154225,
    "bytes_complete": true
   },
   "herd": {
@@ -3429,7 +3429,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -3660,7 +3660,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14981661,
+   "bytes": 14982014,
    "bytes_complete": true
   },
   "thaw": {
@@ -3994,7 +3994,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -4210,7 +4210,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14996533,
+   "bytes": 14996886,
    "bytes_complete": true
   },
   "loop": {
@@ -4509,7 +4509,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -4710,7 +4710,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14831980,
+   "bytes": 14832333,
    "bytes_complete": true
   },
   "drift": {
@@ -5004,7 +5004,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -5210,7 +5210,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14875336,
+   "bytes": 14875689,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -5734,7 +5734,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -5945,7 +5945,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16037013,
+   "bytes": 16037366,
    "bytes_complete": true
   },
   "continuum": {
@@ -6484,7 +6484,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -6715,7 +6715,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16235068,
+   "bytes": 16235421,
    "bytes_complete": true
   },
   "signal": {
@@ -6864,7 +6864,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -7034,7 +7034,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 682035,
+   "bytes": 682388,
    "bytes_complete": true
   },
   "lexis": {
@@ -7248,7 +7248,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -7429,7 +7429,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14422458,
+   "bytes": 14422811,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -7643,7 +7643,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -7834,7 +7834,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14599721,
+   "bytes": 14600074,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -8068,7 +8068,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -8299,7 +8299,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14678847,
+   "bytes": 14679200,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -8498,7 +8498,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -8689,7 +8689,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14472267,
+   "bytes": 14472620,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -8967,7 +8967,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -9183,7 +9183,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14685790,
+   "bytes": 14686143,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -9342,7 +9342,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -9548,7 +9548,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14427098,
+   "bytes": 14427451,
    "bytes_complete": true
   },
   "robot-script": {
@@ -9777,7 +9777,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -9968,7 +9968,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14435889,
+   "bytes": 14436242,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -10137,7 +10137,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -10338,7 +10338,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14426175,
+   "bytes": 14426528,
    "bytes_complete": true
   },
   "station-medic": {
@@ -10542,7 +10542,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -10733,7 +10733,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14448696,
+   "bytes": 14449049,
    "bytes_complete": true
   },
   "stranded": {
@@ -10882,7 +10882,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -11073,7 +11073,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14368008,
+   "bytes": 14368361,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -11277,7 +11277,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -11473,7 +11473,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14482789,
+   "bytes": 14483142,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -11632,7 +11632,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -11823,7 +11823,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14391615,
+   "bytes": 14391968,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -12007,7 +12007,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -12178,7 +12178,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14347496,
+   "bytes": 14347849,
    "bytes_complete": true
   },
   "constellations": {
@@ -12367,7 +12367,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -12558,7 +12558,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14582346,
+   "bytes": 14582699,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -12747,7 +12747,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -12923,7 +12923,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14358784,
+   "bytes": 14359137,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -13082,7 +13082,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -13273,7 +13273,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14381073,
+   "bytes": 14381426,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -13452,7 +13452,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -13633,7 +13633,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14497469,
+   "bytes": 14497822,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -13847,7 +13847,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -14023,7 +14023,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14339580,
+   "bytes": 14339933,
    "bytes_complete": true
   },
   "slingshot": {
@@ -14422,7 +14422,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -14613,7 +14613,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14496601,
+   "bytes": 14496954,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -14957,7 +14957,7 @@
     },
     {
      "path": "shared/a11y.css",
-     "bytes": 5058,
+     "bytes": 5411,
      "precached": true
     },
     {
@@ -15183,7 +15183,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15055554,
+   "bytes": 15055907,
    "bytes_complete": true
   }
  }
