@@ -113,6 +113,7 @@
 
   <section id="difficulty-panel" class="panel" aria-label="Difficulty">
     <div id="difficulty-slot"></div>
+    <label class="signs-choice"><input type="checkbox" id="signs-checkbox"> Read the signs (harder): the client says nothing about habits, and you work them out from what the rooms show</label>
   </section>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
@@ -135,7 +136,7 @@
     <div id="scene-holder" class="scene-holder" aria-hidden="true"></div>
     <p id="presence-line" class="presence-line"></p>
     <div id="accounts" class="accounts" hidden>
-      <p class="bedside-label">What the client says</p>
+      <p id="accounts-heading" class="bedside-label">What the client says</p>
       <ul id="accounts-list" class="account-list"></ul>
     </div>
 
@@ -163,6 +164,7 @@
 
     <section id="accuse-box" class="accuse-box" aria-labelledby="accuse-heading">
       <h3 id="accuse-heading" class="sub">Who is it?</h3>
+      <p id="signs-note" class="note" hidden></p>
       <div id="could-list" class="could-list"></div>
       <p id="accuse-help" class="note"></p>
       <div id="accuse-options" class="accuse-options" role="group" aria-label="Suspects on the sheet"></div>

@@ -234,13 +234,23 @@ class Case:
             out.append(self.keep_bh)
         return out
 
-    def candidates(self, st, slot):
+    def signs(self):
+        """FY-61: (room index, sign text) for every habit the client's account would tell. With no room named the habit's sign is
+        in the first restless room."""
+        out = []
+        for b, r in self.accounts:
+            room = self.slots[0][0] if r is None else r
+            out.append((room, lx.sign_line(b, self.id, room)))
+        return out
+
+    def candidates(self, st, slot, heard=True):
         """The kinds on the sheet that still fit this slot, from what the player holds: the testimony so far, how many restless
-        rooms have turned up, and every clean reading in the notebook."""
+        rooms have turned up, and every clean reading in the notebook. `heard=False` (reading the signs, FY-61) leaves the
+        testimony to the player."""
         rooms = self.slots[slot]
         found = [r for r in rooms if st[ENTERED] >> r & 1]
         all_in = self.all_entered(st)
-        said = self.testimony(st, slot)
+        said = self.testimony(st, slot) if heard else []
         out = []
         for k in self.pool:
             bh = lx.KIND_BEHAVIOURS[k]

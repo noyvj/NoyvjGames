@@ -15,6 +15,8 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   look                     look closely at the keepsake in the current room
   accuse {kinds: [i]}      name the spirit (or both spirits)
   cover                    cover or uncover the sheet ("from memory")
+  difficulty {level}       easy, normal or hard (a per-browser choice the page tells the engine)
+  signs {on}               the harder way: infer habits from signs in the rooms, not the client's account (same kind of choice)
   return                   return the keepsake after the case is solved
   restore                  back to the start of this case (free)
   hint                     climb one more rung of the hint ladder (nudge, hint, answer)
@@ -36,6 +38,7 @@ import progress
 import render
 
 difficulty = "normal"   # AN-17: easy | normal | hard, told to the engine by the page (a per-browser choice, never saved)
+signs = False           # FY-61: read the signs yourself instead of hearing the client's account (same kind of choice, never saved)
 TALLY_KEYS = ("rooms", "readings", "accusations", "wrong", "restores", "hints", "trips")
 GRADE_LABEL = {0: "", 1: "Rough", 2: "Steady", 3: "Clean"}
 MAX_TOKENS = 400
@@ -285,9 +288,19 @@ class Game:
             if st[cw.SOLVED]:
                 ok, why = False, "The case is solved."
             uses.append({"e": e, "name": lx.GEAR_NAME[e], "ev": lx.EV_NAME[e], "how": lx.GEAR_HOW[e], "state": state, "word": self._reading_words(state), "ok": ok, "why": why})
-        return {"i": r, "name": case.rooms[r]["name"], "text": case.room_text(r), "restless": r in case.room_slot, "uses": uses,
+        text = " ".join([case.room_text(r)] + self._signs_in(r))
+        return {"i": r, "name": case.rooms[r]["name"], "text": text, "restless": r in case.room_slot, "uses": uses,
                 "keep": r == case.keep_room, "keep_name": lx.KS_WHAT[case.keep_id] if r == case.keep_room else "", "looked": bool(st[cw.LOOKED]),
                 "none_packed": not uses}
+
+    def _signs_in(self, room):
+        """FY-61: the signs a room shows (none unless the harder way is on)."""
+        return [line for r, line in self.case.signs() if r == room] if signs else []
+
+    def _signs_note(self):
+        if not signs or not (self.case.accounts or self.case.keep_room >= 0):
+            return ""
+        return "Reading the signs: this list does not use them. Compare what the rooms showed with the habit lines on the sheet."
 
     def _notebook(self):
         case, st = self.case, self.st
@@ -302,11 +315,14 @@ class Game:
             rows.append({"i": i, "name": r["name"], "restless": i in case.room_slot, "cells": cells})
         keep = ""
         if st[cw.LOOKED]:
-            keep = "The %s: %s" % (lx.KS_NAME[case.keep_id].lower(), lx.BH_LINE[case.keep_bh])
+            line = lx.BH_KEEPSAKE if signs else lx.BH_LINE          # FY-61: the sign itself, not its meaning
+            keep = "The %s: %s" % (lx.KS_NAME[case.keep_id].lower(), line[case.keep_bh])
         return {"evidence": [{"e": e, "name": lx.EV_NAME[e], "gear": lx.GEAR_NAME[e], "letter": lx.GEAR_LETTER[e]} for e in range(6)], "rows": rows, "keepsake_line": keep}
 
     def _accounts(self):
         case = self.case
+        if signs:                   # FY-61: the client keeps quiet; a sign is listed once its room has been walked into
+            return [{"line": line, "name": "", "room": case.rooms[r]["name"]} for r, line in case.signs() if self.st[cw.ENTERED] >> r & 1]
         out = []
         for b, r in case.accounts:
             out.append({"line": lx.BH_LINE[b], "name": lx.BH_NAME[b], "room": case.rooms[r]["name"] if r is not None else ""})
@@ -320,7 +336,7 @@ class Game:
             found = [r for r in slot if st[cw.ENTERED] >> r & 1]
             if not found:
                 continue
-            kinds = case.candidates(st, s)
+            kinds = case.candidates(st, s, heard=not signs)
             label = "Who it could be" if case.n == 1 else "In the %s" % case.rooms[found[0]]["name"]
             out.append({"label": label, "kinds": [{"id": k, "name": lx.KIND_NAME[k]} for k in kinds], "certain": len(kinds) == 1, "slot": s})
         return out
@@ -347,7 +363,7 @@ class Game:
         if not self.rung:
             return {"rung": 0, "max": _rung_cap()}
         act = hints.next_action(self.case, self.st)
-        d = hints.describe(self.case, self.st, act)
+        d = hints.describe(self.case, self.st, act, signs)
         rung = min(self.rung, _rung_cap())
         out = {"rung": rung, "nudge": d["nudge"], "kind": d["kind"], "max": _rung_cap()}
         if rung >= 2:
@@ -398,7 +414,7 @@ class Game:
                      "covered": bool(st[cw.COVERED]), "practice": case.practice, "code": case.code, "today_seed": self.sbdaily.get(case.code, "") if case.practice else "",
                      "scene": render.scene(min(5, 1 + len(case.rooms) // 3)), "keepsake": bool(case.keep_room >= 0)},
             "house": self._house(), "bag": self._bag(), "room": self._room(), "notebook": self._notebook(), "accounts": self._accounts(),
-            "could": could, "sheet": self._sheet(could), "accuse": {"n": case.n, "options": [{"id": k, "i": lx.KIND_INDEX[k], "name": lx.KIND_NAME[k]} for k in case.pool]},
+            "signs": signs, "signs_note": self._signs_note(), "could": could, "sheet": self._sheet(could), "accuse": {"n": case.n, "options": [{"id": k, "i": lx.KIND_INDEX[k], "name": lx.KIND_NAME[k]} for k in case.pool]},
             "log": self.log[-LOG_KEEP:], "result": result, "chapters": self._chapters_view(), "totals": progress.tier_totals(self.best, self.tiers, difficulty), "tally": dict(self.tally, sandbox=len(self.sbdone)),
             "practice": {"levels": [{"difficulty": d, "name": gen.NAMES[d]} for d in gen.DIFFICULTIES], "opened": sum(self.sbn.values()), "done": len(self.sbdone)},
             "hint": self._hint(), "about": info.view(),
@@ -423,6 +439,8 @@ class Game:
             self.log = self.log[-LOG_KEEP:]
             return False, info_["msg"]
         self.st = st2
+        if act[0] == "go" and self._signs_in(act[1]):
+            info_ = dict(info_, msg=" ".join([info_["msg"]] + self._signs_in(act[1])))
         self.tokens.append(cw.to_token(act))
         self.rung = 0
         self._note(info_)
@@ -539,7 +557,7 @@ def _rung_cap():
 
 
 def handle(request_json):
-    global difficulty
+    global difficulty, signs
     try:
         request = json.loads(request_json)
     except ValueError:
@@ -614,6 +632,11 @@ def handle(request_json):
             ok, message = False, "That is not a difficulty."
         else:
             difficulty = request.get("level")
+    elif action == "signs":
+        if not isinstance(request.get("on"), bool):
+            ok, message = False, "Say on or off."
+        else:
+            signs = request.get("on")
     elif action == "hint":
         if g.case.done(g.st):
             ok, message = False, "The case is finished."

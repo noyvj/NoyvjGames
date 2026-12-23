@@ -11,6 +11,7 @@
     hard: "No answer step (nudge and hint only), and the seals are tighter (Steady allows only 1). Hard seals are kept on their own record, so your Normal seals never change.",
   };
   var BACKUP_KEY = "evidence-hunt:state-backup";
+  var SIGNS_KEY = "evidence-hunt:signs";   // FY-61: per device, like difficulty; never in the save
   var SHORT = ["Cold", "Charge", "Writing", "Lights", "Prints", "Glow"];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -137,9 +138,13 @@
     setText($("case-code-text"), c.code);
     var acc = view.accounts;
     $("accounts").hidden = !acc.length;
+    setText($("accounts-heading"), view.signs ? "Signs you have noticed" : "What the client says");
     var list = $("accounts-list");
     list.textContent = "";
     acc.forEach(function (a) { list.appendChild(el("li", null, (a.room ? "In the " + a.room + ": " : "") + a.line)); });
+    $("signs-checkbox").checked = Boolean(view.signs);
+    $("signs-note").hidden = !view.signs_note;
+    setText($("signs-note"), view.signs_note);
     var entered = 0, total = 0;
     view.house.forEach(function (f) { f.rooms.forEach(function (r) { total += 1; if (r.entered) entered += 1; }); });
     setText($("house-count"), "(" + entered + " of " + total + " rooms entered)");
@@ -628,6 +633,11 @@
     if (!window.NoyvjDifficulty) return send({ action: "open" });
     return send({ action: "difficulty", level: window.NoyvjDifficulty.get(DIFF_GAME) });
   }
+  // ---- reading the signs (FY-61): the same kind of per-device choice; the engine is told and never saves it ----
+  function sendSigns(on) {
+    if (!engine) return null;
+    return send({ action: "signs", on: on });
+  }
   function wireDifficulty() {
     if (!window.NoyvjDifficulty) return;
     window.NoyvjDifficulty.mount("#difficulty-slot", { game: DIFF_GAME, collapsible: true, descriptions: DIFF_TEXT });
@@ -636,6 +646,10 @@
 
   function wire() {
     wireDifficulty();
+    $("signs-checkbox").addEventListener("change", function () {
+      lsSet(SIGNS_KEY, $("signs-checkbox").checked ? "1" : "0");
+      sendSigns($("signs-checkbox").checked);
+    });
     $("toast").addEventListener("click", function () { showToast(""); });
     wirePanelToggle("cases-toggle-button", "cases-panel");
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
@@ -727,6 +741,7 @@
     }
     $("engine-status").textContent = "";
     sendDifficulty();
+    if (lsGet(SIGNS_KEY) === "1") sendSigns(true);
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.evidenceHuntTutorialSteps ? window.evidenceHuntTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "evidence-hunt" });
   }

@@ -47,6 +47,30 @@ BH_KEEPSAKE = {
     "curious": "It always faces the door, as if waiting to see who comes in.",
 }
 
+# FY-61, the harder way: what a room shows for each habit a client would otherwise simply say. The player infers the habit from
+# the sign, so a sign never names it. Three of each, picked by the case and the room, so they are not just a password.
+SIGNS = {
+    "tidy": ("The chairs stand exactly square to the table, and the spoons beside them are lined up by size.",
+             "A blanket is folded into a neat square, though nobody in the house remembers folding it.",
+             "The books are back on their shelf with every spine level, in order of height."),
+    "mover": ("A teaspoon lies on the windowsill, a long way from its drawer.",
+              "Scrapes in the dust show that a stool has travelled from where it usually stands.",
+              "One slipper is by the door and its partner is under the far chair."),
+    "shy": ("The curtain in the far corner sways as you come in, then hangs still, and stays still while you are there.",
+            "A cushion still holds a hollow, as if someone got up and slipped off just as the door opened.",
+            "Something soft seems to draw back into the shadow behind the door as you step inside."),
+    "curious": ("A small chair and a portrait are both turned to face the doorway you came through.",
+                "A floorboard creaks just behind you, one moment after each of your steps.",
+                "Wherever you stand, you have the gentle feeling of someone peering over your shoulder."),
+}
+
+
+def sign_line(behaviour, case_id, room):
+    """The sign for a habit in one room of one case (the same every time)."""
+    options = SIGNS[behaviour]
+    return options[(sum(ord(c) for c in case_id) + room) % len(options)]
+
+
 # id, name, evidence (three), behaviours (two), emblem (sides, hue), who they were
 KINDS = (
     ("hearthkeeper", "Hearthkeeper", ("cold", "charge", "script"), ("tidy", "fond"), (6, 28),

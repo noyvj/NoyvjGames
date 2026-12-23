@@ -251,3 +251,6 @@ html[data-theme="light"] ul.goals-list, html[data-theme="light"] ul.guide-list {
 .ach-list .tick { display: inline-block; min-width: 4rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
 .ach-list li.earned .tick { border-style: double; border-width: 3px; }
 html[data-theme="light"] ul.ach-list { list-style: none; padding-left: 0; margin-left: 0; }
+/* FY-61: the harder way of learning a spirit's habits */
+.signs-choice { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.85rem; margin-top: 0.4rem; }
+.signs-choice input { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
