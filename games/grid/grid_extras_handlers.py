@@ -18,6 +18,7 @@ from grid_replay_ui import copy_code, make_code, show_replay
 from grid_compare import on_compare_click, render_compare
 from grid_newplants_ui import apply_newplants_action, render_newplants
 from grid_neighbours_ui import apply_neighbours_action, render_neighbours
+from grid_features_ui import apply_storm_prep_action
 from grid_after_action import after_action
 from grid_announce import _check_new_achievements_for_toast
 from grid_runs import _start_new_run
@@ -42,6 +43,13 @@ def on_fund_retraining(event=None):
 def on_toggle_town_phased(event=None):
     runstate.state.toggle_town_phased()
     render()
+
+
+def on_storm_prep_click(event=None):
+    """FY-28: buy a storm preparation, or skip the step."""
+    if apply_storm_prep_action(event):
+        after_action()
+        render()
 
 
 def on_toggle_storm_season(event=None):
@@ -233,6 +241,7 @@ def wire_extras_listeners():
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
     document.getElementById("storm-toggle-button").addEventListener("click", create_proxy(on_toggle_storm_season))
     document.getElementById("storm-insulate-button").addEventListener("click", create_proxy(on_insulate_for_storm))
+    document.getElementById("storm-prep").addEventListener("click", create_proxy(on_storm_prep_click))
     for plant_type in ("solar", "wind", "hydro"):
         document.getElementById(f"rnd-{plant_type}-button").addEventListener("click", create_proxy(_make_rnd_handler(plant_type)))
     document.getElementById("market-toggle-button").addEventListener("click", create_proxy(on_toggle_market))

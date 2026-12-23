@@ -5,7 +5,10 @@ the hit units and costs a repair bill; no plant is ever destroyed and funds neve
 Part of the split of the old single-file game.py: see "File map" in games/grid/CLAUDE.md.
 
 Opt-in (`storm_enabled`, off by default). Which storm, track and radius come from the run's seed (`stream("storm", n)`), so a
-seed replays the same storms. No page code here (see grid_features_ui.py).
+seed replays the same storms.
+
+The preparation step (FY-28) opens when a storm lands this round or next: up to three small optional buys, or Skip. Buying
+nothing is exactly the storm as it was before. No page code here (see grid_features_ui.py).
 """
 
 from grid_rules import PLANT_BASE_COST, PLANT_CAPACITY, PLANT_LABEL
@@ -21,6 +24,15 @@ STORM_FRESH_AGE = 2.0
 STORM_REPAIR_FRACTION = 0.2
 STORM_INSULATE_BASE = 40
 STORM_INSULATE_PER_UNIT = 10
+# FY-28: the preparation step. (cost, label, what it does), bought once per storm.
+STORM_PREP = {
+    "parts": (20, "Spare parts", "the repair bill is halved"),
+    "crews": (25, "Standby crews", "one fewer unit of each type in the path is hit"),
+    "backup": (15, "Rented backup", "covers 10 of the lost output"),
+}
+STORM_PREP_NOTICE = 1  # open when the storm is this many rounds ahead, or closer
+STORM_PREP_PARTS_FRACTION = 0.5
+STORM_PREP_BACKUP_OUTPUT = 10
 STORM_NAMES = ("Ada", "Bram", "Cora", "Dov", "Edda", "Finn", "Gale", "Hana")
 STORM_TRACKS = {
     "coastal": {"label": "a coastal gale", "types": ("wind", "solar")},
@@ -32,6 +44,22 @@ STORM_TRACK_ORDER = ("coastal", "river", "ice")
 feature_field("storm_enabled", lambda: False, clean_bool)
 feature_field("storm_insulated_for", lambda: 0, clean_int(0, 10 ** 6))
 feature_field("last_storm_message", lambda: "", clean_text(240))
+
+
+def _no_prep():
+    return {"round": 0, "items": []}
+
+
+def _clean_prep(raw):
+    if not isinstance(raw, dict) or not isinstance(raw.get("items"), list):
+        return _no_prep()
+    return {
+        "round": clean_int(0, 10 ** 6)(raw.get("round")),
+        "items": [key for key in STORM_PREP if key in raw["items"]],
+    }
+
+
+feature_field("storm_prep", _no_prep, _clean_prep)
 
 
 def storm_for_round(state, round_number):
@@ -84,6 +112,8 @@ class GridStateStorm:
                 units -= 1
             if self.storm_insulated_for == storm["round"]:
                 units //= 2
+            if "crews" in self.prep_items(storm):
+                units -= 1
             if units > 0:
                 hits[plant_type] = units
         return hits
@@ -113,8 +143,40 @@ class GridStateStorm:
 
     def storm_lost_output(self, storm=None):
         """Output the hit units cannot give this round, after the batteries cover what they can."""
+        storm = storm or self.storm_this_round()
         lost = sum(PLANT_CAPACITY[t] * n for t, n in self.storm_hits(storm).items())
+        if storm and "backup" in self.prep_items(storm):
+            lost -= STORM_PREP_BACKUP_OUTPUT
         return max(0.0, lost - self.battery_capacity())
+
+    # ---- FY-28: the preparation step ----------------------------------------------------
+    def prep_open(self):
+        """The storm that can be prepared for now, or None."""
+        storm = self.storm_ahead()
+        return storm if storm and storm["ahead"] <= STORM_PREP_NOTICE else None
+
+    def prep_items(self, storm):
+        """What has been bought for this storm."""
+        return self.storm_prep["items"] if storm and self.storm_prep["round"] == storm["round"] else []
+
+    def prep_pending(self):
+        """True while a storm is close and nothing has been bought or skipped for it."""
+        storm = self.prep_open()
+        return bool(storm) and self.storm_prep["round"] != storm["round"]
+
+    def buy_prep(self, item):
+        storm = self.prep_open()
+        if not storm or item not in STORM_PREP or item in self.prep_items(storm) or self.funds < STORM_PREP[item][0]:
+            return False
+        self.funds -= STORM_PREP[item][0]
+        self.storm_prep = {"round": storm["round"], "items": self.prep_items(storm) + [item]}
+        return True
+
+    def skip_prep(self):
+        if not self.prep_pending():
+            return False
+        self.storm_prep = {"round": self.prep_open()["round"], "items": []}
+        return True
 
 
 @capacity_adjuster
@@ -135,6 +197,8 @@ def storm_after_round(state, info):
         return
     storm, hits = plan["storm"], plan["hits"]
     bill = sum(PLANT_BASE_COST[t] * STORM_REPAIR_FRACTION * n for t, n in hits.items())
+    if "parts" in state.prep_items(storm):
+        bill *= STORM_PREP_PARTS_FRACTION
     state.funds = max(0.0, state.funds - bill)
     state.lifetime_disruption_spend += bill
     if hits:
