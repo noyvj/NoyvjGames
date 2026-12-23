@@ -183,6 +183,9 @@
         if (motionCheckbox) {
           motionCheckbox.checked = false;
         }
+        // GD-15 / GD-16 / D-13: the scene-effect switches are built and kept by tide_scene.py / tide_prefs.py.
+        var sceneReset = window.pyodide && window.pyodide.globals && window.pyodide.globals.get("on_reset_scene_prefs");
+        if (sceneReset) sceneReset();
         if (forecastCheckbox) {
           forecastCheckbox.checked = true;
           try { window.localStorage.setItem("tide-season-forecast", "on"); } catch (e) { /* not saved */ }

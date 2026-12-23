@@ -249,6 +249,8 @@ ELEMENT_IDS = [
     "planner-commit-button",
     "planner-clear-button",
 ]
+# 2026-12-23 batch: the living scene, flood shake, harbour boards and the extra Settings rows.
+ELEMENT_IDS += ["tide-scene", "tide-boards", "tide-extra-settings"]
 for _key in ("10", "20", "all"):
     ELEMENT_IDS.append(f"graph-range-{_key}")
 for _n in range(1, 6):

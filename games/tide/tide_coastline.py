@@ -1,9 +1,11 @@
 """Damage messages, the coastline grid renderers (current, mini, before/now) and the season scrubber (D-4)."""
 
-from js import document
+from js import document, setTimeout
+from pyodide.ffi import create_proxy
 
 import tide_runstate as runstate
 from tide_coasts import _is_seawall_row, coastline_grid, heritage_sites, row_flood_threshold, tile_row_state
+from tide_prefs import motion_reduced, pref_on
 from tide_rules import (
     COASTLINE_COLS, COASTLINE_ROWS, FLOODED, HERITAGE_COL, HERITAGE_LOST, HERITAGE_PROTECTED,
     HERITAGE_UPKEEP,
@@ -63,6 +65,29 @@ def heritage_status_text(site):
     return f"{site['emoji']} {site['name']}: unprotected — floods with row {site['row'] + 1}. Protect for {site['cost']}."
 
 
+SHAKE_MS = 450
+
+
+def _shake_scene():
+    """GD-15: a brief screen shake of the coastline frame when a row floods. Off with its Settings switch or with
+    Reduce motion (the stylesheet also drops the animation for an OS-level reduced-motion setting)."""
+    if not pref_on("shake") or motion_reduced():
+        return False
+    scene = document.getElementById("coastline-grid")
+    if scene is None:
+        return False
+    scene.classList.add("coastline-grid--shake")
+    holder = []
+
+    def stop():
+        scene.classList.remove("coastline-grid--shake")
+        holder[0].destroy()
+
+    holder.append(create_proxy(stop))
+    setTimeout(holder[0], SHAKE_MS)
+    return True
+
+
 def render_coastline():
     grid_el = document.getElementById("coastline-grid")
     # D-4: while the season scrubber is on an earlier season, draw that season read-only
@@ -80,6 +105,8 @@ def render_coastline():
     retreat_rows = view["retreat_rows"]
     current_flooded_rows = set()
     tidal_rows = view.get("tidal", [])
+    ripple = live and pref_on("ripple")
+    any_new_flood = False
     for row_index, row in enumerate(coastline_grid(view["sea_level"])):
         tile_state = row[0]  # every column in a row shares the same state
         threshold = row_flood_threshold(row_index)
@@ -107,6 +134,11 @@ def render_coastline():
                 tile.className += " coastline-retreated"
             if just_flooded:
                 tile.className += " coastline-flash"
+                # GD-15: the tiles of a newly flooded row ripple one after another (the column sets the delay in
+                # CSS) and a foam edge washes over them; both have a Settings switch.
+                if ripple:
+                    tile.className += f" coastline-ripple coastline-ripple--c{col_index} coastline-foam"
+                any_new_flood = True
             site = heritage_site_at(row_index, col_index)
             if site is not None:
                 status = view["heritage"].get(site["id"])
@@ -157,6 +189,8 @@ def render_coastline():
             grid_el.appendChild(tile)
     if live:
         runstate._previous_flooded_rows = current_flooded_rows
+    if any_new_flood:
+        _shake_scene()
     grid_el.setAttribute("role", "group")
     grid_el.setAttribute(
         "aria-label",

@@ -189,6 +189,8 @@ def get_state():
         }} if (runstate.state.rewind_used or runstate.state.ironman_earned or runstate.state.actions_count or not runstate.state.hard_lag_all_run) else {}),  # GD-20/23/24
         **({"sightings": list(runstate.state.sightings)} if runstate.state.sightings else {}),  # GD-18
         **({"crew": list(runstate.state.crew)} if runstate.state.crew else {}),  # GD-11
+        **({"reef": list(runstate.state.reef)} if any(runstate.state.reef) else {}),  # GD-7 (written only once a coral is planted)
+        **({"catch": list(runstate.state.catch_species)} if runstate.state.catch_species else {}),  # GD-13 (one species id per net cast)
         **({"chess": {"on": runstate.state.chess_mode, "runoff": list(runstate.state.runoff_queue), "dips": runstate.state.chess_dips}} if runstate.state.chess_mode else {}),  # GD-4
         **({"brace": dict(runstate.state.brace), "storm_result": runstate.state.last_storm_result}
            if (runstate.state.brace["barriers"] or runstate.state.brace["stockpile"] or runstate.state.brace["evacuate"] or runstate.state.last_storm_result) else {}),  # GD-3

@@ -13,6 +13,7 @@ from tide_flavour import _delta_open, _quip
 from tide_loading import load_state
 from tide_model_season import SettlementState
 from tide_renderer import render
+from tide_rivals import RIVALS, rival_opening, rivals_beaten
 from tide_rules import WORKSHOP_DEFAULTS
 from tide_savestate import get_state
 from tide_seasonflow import _last_action_at, _rewind_snapshot, can_rewind
@@ -47,6 +48,20 @@ def start_daily(date_text):
     _daily_ui["message"] = f"Started the daily for {plan['date']}. {daily_plan_text(plan)}"
     _daily_ui["confirm_date"] = ""
     render()
+    return True
+
+
+def start_rival_run(rival_id):
+    """GD-6: a new run that opens the way a beaten rival does (its first season of buying, paid from the usual funds)."""
+    if rival_id not in rivals_beaten():
+        return False
+    fresh = SettlementState()
+    rival_opening(fresh, rival_id)
+    name = next(entry[1] for entry in RIVALS if entry[0] == rival_id)
+    fresh._log_ticker(f"A new run, opened like the {name}.")
+    _install_state(fresh)
+    render()
+    announce(f"Started a new run with the {name} opening.")
     return True
 
 

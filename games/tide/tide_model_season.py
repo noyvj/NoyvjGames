@@ -3,6 +3,7 @@
 import tide_runstate as runstate
 from tide_coasts import _is_seawall_row, flooded_row_count, heritage_sites, tile_row_state
 from tide_model_economy import SettlementEconomyMixin
+from tide_model_extras import SettlementExtrasMixin
 from tide_model_town import SettlementTownMixin
 from tide_rules import (
     ACIDITY_FALL_PER_REDUCTION, ACIDITY_RISE_PER_OUTPUT, ADAPTATION_TIERS, ADVANCE_BATCH,
@@ -384,6 +385,7 @@ class SettlementSeasonMixin:
         self._resolve_acid_boss()  # GD-12: the spike lands before this season's acidity is recorded
         self.acidity_history.append(self.acidity)
         self.max_acidity_ever = max(self.max_acidity_ever, self.acidity)
+        self._advance_reef()  # GD-7: corals grow, or bleach in acid water
 
         rise = self.sea_rise_per_season()
         self.sea_level += rise
@@ -495,8 +497,8 @@ class SettlementSeasonMixin:
         return first_half_avg, second_half_avg
 
 
-class SettlementState(SettlementTownMixin, SettlementEconomyMixin, SettlementSeasonMixin):
-    """One settlement: the three mixins above hold the methods (split so no file is too big for the small local AI);
+class SettlementState(SettlementTownMixin, SettlementEconomyMixin, SettlementExtrasMixin, SettlementSeasonMixin):
+    """One settlement: the mixins hold the methods (split so no file is too big for the small local AI);
     __init__ is in SettlementTownMixin."""
 
 

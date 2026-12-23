@@ -184,6 +184,7 @@
         <label for="scene-theme-select">Scene theme</label>
         <select id="scene-theme-select"></select>
       </div>
+      <div id="tide-extra-settings"></div>
       <div class="settings-row">
         <button id="settings-reset-button" class="secondary" type="button">Reset to Default</button>
       </div>
@@ -372,7 +373,7 @@
     <p class="tagline">Run a coastal settlement. Balance fishing income against ocean health and a slowly rising sea.</p>
     <p class="context-blurb">Ocean acidification and sea-level rise share a real-world trait this game leans on: the delay between cause and effect. Today's emissions and choices don't show their full damage for years — which is exactly why they're easy to underestimate.</p>
 
-    <div class="tide-scene" data-mview="coast" aria-hidden="true">
+    <div id="tide-scene" class="tide-scene" data-mview="coast" aria-hidden="true">
       <div class="tide-scene-sun"></div>
       <div class="tide-scene-wave tide-scene-wave--back"></div>
       <div class="tide-scene-wave tide-scene-wave--mid"></div>
@@ -620,6 +621,7 @@
       </div>
     </div>
 
+    <div id="tide-boards" data-mview="coast"></div>
     <p id="community-index" data-mview="coast" class="comparison-message" hidden></p>
     <!-- R-30: how many coastline rows players keep dry, from the community average (game.py set_community_coastline). -->
     <p id="coastline-community" data-mview="coast" class="comparison-message" hidden></p>

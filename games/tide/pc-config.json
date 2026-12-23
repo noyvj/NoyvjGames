@@ -117,6 +117,15 @@
       "label": "🛠️ Workshop, restore and crew"
     },
     {
+      "id": "pc-boards-panel",
+      "title": "Harbour boards: rivals, reef and catch",
+      "members": [
+        "#tide-boards"
+      ],
+      "group": "Game",
+      "label": "🏝️ Harbour boards"
+    },
+    {
       "id": "pc-status-panel",
       "title": "Status, graphs and history",
       "members": [
