@@ -86,6 +86,7 @@ _PART_NAMES = (
     "signal_session",
     "signal_actions",
     "signal_savestate",
+    "signal_replay",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

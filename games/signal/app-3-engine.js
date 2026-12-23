@@ -162,6 +162,8 @@
         var moduleSource = await (await fetch(name)).text();
         pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
       }));
+      // Z-14: the shared replay format (shared/replay.py) sits next to the engine; signal_replay.py imports it.
+      pyodide.FS.writeFile("replay.py", await (await fetch("../../shared/replay.py")).text(), { encoding: "utf8" });
       var code = await (await fetch("game.py")).text();
       pyodide.runPython(code);
       timings.game = Math.round(performance.now());
