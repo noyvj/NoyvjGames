@@ -95,3 +95,23 @@ Recommended: yes.
 ### He8. Herd: should the rival ranches (GF-4 and GF-26's rival one-liners) be built after the backend community pool exists?
 
 Recommended: yes, later with the backend items.
+
+### Cm1. Champ: the seasonal strip (L-30) follows northern-hemisphere months. The course looks Australian: should "follow the date" use southern-hemisphere seasons?
+
+Recommended: yes, southern hemisphere (the course is Australian), with a setting to switch.
+
+### Cm2. Champ: are the mock-exam grade bands right (A at 85, B at 70, C at 55, otherwise "keep going")?
+
+Recommended: yes for now; tell me the course's real bands later.
+
+### Cm3. Champ: hardcore mode (L-25) is typed answers where a typed form exists, accents always count, and no hints, re-teach cards, deep-dives or slip undo. Is that what "strict" should mean?
+
+Recommended: yes.
+
+### Cm4. Champ: may Review and Proficiency get a stopwatch for the highlight reel's "quickest answer" (L-27)?
+
+Recommended: no, keep Review untimed; the reel can use the practice screens only.
+
+### Cm5. Champ: should the farm layout sandbox's decor (L-11) be earned by achievements (coin-free, matching your answer to La3)?
+
+Recommended: yes.

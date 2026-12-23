@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 101;
+const SW_VERSION = 102;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -617,6 +617,21 @@ const PRECACHE_URLS = [
   "games/champ-de-mots/index.html",
   "games/champ-de-mots/style.css",
   "games/champ-de-mots/game.py",
+  "games/champ-de-mots/champ_cloze.py",
+  "games/champ-de-mots/champ_cloze_data.py",
+  "games/champ-de-mots/champ_detective.py",
+  "games/champ-de-mots/champ_extras.py",
+  "games/champ-de-mots/champ_focus.py",
+  "games/champ-de-mots/champ_hardcore.py",
+  "games/champ-de-mots/champ_mascot.py",
+  "games/champ-de-mots/champ_matrix.py",
+  "games/champ-de-mots/champ_minigames_clock.py",
+  "games/champ-de-mots/champ_mnemonic.py",
+  "games/champ-de-mots/champ_mockexam.py",
+  "games/champ-de-mots/champ_recap.py",
+  "games/champ-de-mots/champ_seasons.py",
+  "games/champ-de-mots/champ_stickers.py",
+  "games/champ-de-mots/seasons.css",
   "games/champ-de-mots/boot.js",
   "games/champ-de-mots/champ_accent.py",
   "games/champ-de-mots/champ_achievements.py",
