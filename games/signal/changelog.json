@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-23",
+      "entry": "New: Replay. Every finished run is kept on this device as a short replay (the puzzle plus your moves), and a new Replay panel plays it back move by move: Play, Pause, Step, 1x to 8x speed and a scrubber, read-only, so watching never changes your save or stats. Open it from a result card (Watch replay) or paste a replay code a friend sent. A replay code in a bug report lets us see exactly the puzzle and moves you saw."
+    },
+    {
       "date": "2026-10-11",
       "entry": "Changed: no daily streak unless you want one. The streak and best-streak tiles, the three streak badges and the streak leaderboard line are now off by default, so missing a day costs nothing. Switch on \"Show my daily streak\" in Settings and your history is counted: nothing was lost, and any streak badges your past days already earned are awarded then."
     },
