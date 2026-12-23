@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: challenge codes (under Challenge a friend). Make a code from an earlier round of your run and send it to a friend: they take over from that round and try to save more degrees than you had. Their own game is set aside while they play and comes back unchanged. The code holds numbers only, is not verified, and nothing is sent anywhere."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: the Director sandbox, a toy mode on the shared practice-sandbox button. Three AI stewards of a skill you pick (Novice, Steady or Expert) run Regions A to C, and you direct the background: spend Director points on a volcanic eruption, soot on the ice or a heat dome on one region and try to tip the regions into the critical tier. The points are fixed (no luck). Your real game is set aside whole and comes back unchanged, and nothing in the sandbox is saved, scored or earns an achievement."
   },
   {

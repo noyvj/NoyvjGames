@@ -82,6 +82,15 @@
       "label": "👻 Run codes & ghost"
     },
     {
+      "id": "pc-lab-panel",
+      "title": "Loop Lab",
+      "members": [
+        "#lab-panel"
+      ],
+      "group": "Game",
+      "label": "🧪 Loop Lab"
+    },
+    {
       "id": "pc-relabel-panel",
       "title": "Relabel goods",
       "members": [
@@ -130,6 +139,8 @@
       "#cycle-note-row",
       "#goods-category-picker",
       "#mode-status",
+      "#autopilot-panel",
+      "#levels-open-button, #puzzle-bar",
       "#shock-section",
       "#circularity",
       ".invest-row--trade, .invest-row--regional, #regional-hint",

@@ -722,3 +722,18 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 - The sentence and the "Show the ghost of my best chain" checkbox are built from Python (`build_best_ghost_controls`, inserted with `Element.after` below the chart) because `index.html` is near its cap; `tests/fakes.py` `FakeElement.after` records the nodes. The switch is a real checkbox in a 44px label; the pref is `loop-best-ghost-on` ("0" = off); with no ghost it is hidden.
 - Assisted (`assist_used`) and custom-rules (`tuning`) chains neither record nor race (the sentence slot says so). The GH-28 friend ghost (pasted run codes) is a separate feature and unchanged.
 - Tests: `tests/test_shared_ghost.py` (13).
+
+## FY-7 shared run code (2026-12-24)
+Ghost codes are now the shared run code (`RUN-LOOP-`, mode `ghost`, score, stats = [cycles, closing cycle], data = zlib JSON `[1, goods, extracted, circular shares, purchases]`); purchases are dropped if the whole run would pass 720 bytes. `LOOPRUN1-` codes still load. `boot.js` now writes `seed.py` and `run_code.py`.
+
+## GH-4 Loop Lab (2026-12-24)
+Patents are paid when a chain is filed (Start New Chain or Franchise): closed loop 2 (3 for a standard, plain chain closed by the speed cycle), else 1 for five or more cycles reaching 50% circular; assisted 1 at most, custom 0. Tree of six nodes costing 16. Options are per chain and opt-in (funds +50/100/150 and the variants before the first purchase; the Remanufacturing Bay, 55 funds for 10 units, three at most, any time, counted with reuse). A chain using any of them files records as `goods:lab` and earns no speed flags or best-chain ghost. Bay purchases are not in the planner or the ghost-code purchase log. Old finished chains do not pay retroactively.
+
+## GH-6 Chain Puzzle Mode (2026-12-24)
+Nine levels, every fifth adds a rule (level 5: extraction budget). 3 stars at par, 2 at par+1, 1 within the limit; levels 1-3 are open, each later one needs one more level finished. Pars 1,3,3,2,3,3,3,3,4 are the best greedy strategy (`tests/test_puzzles.py` replays them). No culture, redesign, focus, bay, shocks, rival or pool inside a puzzle. Only the stars are saved (`career.puzzles`).
+
+## GH-8 Bottleneck mode (2026-12-24)
+A level flag (`bottleneck`), never a save field: cap 12 units a cycle per internal measure, widen +6 for 40 funds, four at most; level 10 (mode, always open) has target 70, 100 funds, 20 cycles, par 4. Supply over a cap is wasted (not exported). It is offered only through the level select, so progress inside it is not saved.
+
+## GH-9 Autopilot (2026-12-24)
+Opens at the first closed loop. Tiers 60 s (free), 30 s (500 funds), 15 s (1500). `floor(elapsed / interval)` cycles, at most 200 per catch-up and never past cycle 1000 (the cycle log is saved); extra time is dropped, and a clock set back owes nothing. A chain with a tier sets no bests, speed flags, franchise or best ghost and pays 1 patent at most; achievements still count. Time spent inside a puzzle is made up on leaving it.

@@ -6,6 +6,7 @@ import zlib
 from pathlib import Path
 
 import pytest
+import run_code
 
 HERE = Path(__file__).resolve().parent.parent
 INDEX = (HERE / "index.html").read_text(encoding="utf-8")
@@ -40,7 +41,7 @@ def test_a_code_round_trips_the_run(game_env):
     module, chain = game_env.module, game_env.chain
     run_some_cycles(game_env)
     code, error = module.build_run_code()
-    assert error == "" and code.startswith("LOOPRUN1-") and "." in code
+    assert error == "" and code.startswith("RUN-LOOP-")
     ghost, problem = module.decode_run_code(code)
     assert problem == ""
     assert ghost["category"] == "electronics" and ghost["cycles"] == 4
@@ -56,9 +57,45 @@ def test_the_code_holds_nothing_a_player_typed(game_env):
     note.value = "my secret note"
     game_env.advance_cycle()
     code, _ = module.build_run_code()
-    payload = code.split("-", 1)[1].split(".")[0]
-    raw = zlib.decompress(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4))).decode()
-    assert "secret" not in raw and set(json.loads(raw)) == {"v", "g", "n", "x", "s", "k", "f", "b"}
+    found = run_code.decode(code, "loop")
+    assert found["mode"] == "ghost" and found["stats"] == [3, 0]
+    body = json.loads(zlib.decompress(bytes(found["data"])))
+    assert "secret" not in json.dumps(body) and body[0] == 1 and body[1] == "electronics" and len(body) == 5
+
+
+def test_old_loop_codes_still_load(game_env):
+    ghost, error = game_env.module.decode_run_code(make_code(game_env.module, GOOD))
+    assert error == "" and ghost["category"] == "clothing" and ghost["cycles"] == 3
+
+
+def test_a_shared_code_is_forgiving_and_refuses_the_wrong_things(game_env):
+    module = game_env.module
+    run_some_cycles(game_env, 2)
+    code, _ = module.build_run_code()
+    assert module.decode_run_code(" " + code.lower().replace("-", " ") + "\n")[1] == ""
+    assert "typing mistake" in module.decode_run_code(code[:-1] + ("A" if code[-1] != "A" else "B"))[1]
+    assert "not this game" in module.decode_run_code(run_code.encode({"game": "tide", "score": 1}))[1]
+    for fields in (
+        {"mode": "ghost"}, {"mode": "other", "score": 1, "stats": [1, 0], "data": b"x"},
+        {"mode": "ghost", "score": 1, "stats": [1, 0], "data": b"junk"},
+        {"mode": "ghost", "score": 1, "stats": [1, 0], "data": zlib.compress(b"[" * 19000)},
+        {"mode": "ghost", "score": 1, "stats": [1, 0], "data": zlib.compress(b"0" * 500000)},
+        {"mode": "ghost", "score": 1, "stats": [1, 0], "data": zlib.compress(b'[1,"spaceships",0,[1],[]]')},
+    ):
+        ghost, error = module.decode_run_code(run_code.encode({"game": "loop", **fields}))
+        assert ghost is None and error, fields
+
+
+def test_a_long_run_with_busy_purchases_still_fits(game_env):
+    module, chain = game_env.module, game_env.chain
+    run_some_cycles(game_env, 2)
+    chain.cycle_number = 61
+    chain.circular_fraction_log = [(i * 37 % 101) / 100 for i in range(60)]
+    chain.buy_log = [[(i * 7 + j * 131) % 999 for j in range(6)] for i in range(60)]
+    code, error = module.build_run_code()
+    assert error == "" and len(code) <= run_code.MAX_DATA_INPUT_LEN
+    ghost, problem = module.decode_run_code(code)
+    assert problem == "" and len(ghost["fractions"]) == 60 and ghost["buys"] in ([], chain.buy_log)
 
 
 def test_only_the_first_sixty_cycles_travel(game_env):
@@ -214,7 +251,7 @@ def test_the_buttons_copy_and_load(game_env):
     run_some_cycles(game_env, 2)
     game_env.elements["ghost-copy-button"].dispatch("click", None)
     code = game_env.elements["ghost-code-output"].value
-    assert code.startswith("LOOPRUN1-")
+    assert code.startswith("RUN-LOOP-")
     assert "Select the code" in game_env.elements["ghost-message"].innerText  # no clipboard under pytest
     game_env.elements["ghost-code-input"].value = code
     game_env.elements["ghost-load-button"].dispatch("click", None)

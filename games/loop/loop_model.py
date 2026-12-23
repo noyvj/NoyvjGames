@@ -7,12 +7,12 @@ from loop_rules import (
     CHAIN_SIZES, CIRCULARITY_INVESTMENTS, COMBO_BONUS_PER_LEVEL, COMBO_CAP, CULTURE_BASE_COST, CULTURE_DEMAND_REDUCTION,
     CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
     EXTRACTION_COST_PER_UNIT, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, FRANCHISE_SCORE_BARS, GOODS_TIERS,
-    IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LEDGER_MAX, MAX_COST_MULTIPLIER,
+    IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS, LEDGER_MAX, MAX_COST_MULTIPLIER,
     OVERSEAS_IMPORT_SUPPLY_PER_UNIT, PARTNER_COSTS, PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, PRODUCTION_TARGET, REDESIGN_BASE_COST, REDESIGN_MAX_LEVEL, REDESIGN_SUPPLY_BONUS,
     REGIONAL_IMPORT_SUPPLY_PER_UNIT, SALE_PRICE_PER_UNIT, SHOCK_DEMAND_MULTIPLIER,
     SHOCK_PRICE_MULTIPLIER, STARTING_FUNDS, WASTE_STREAM_SPECIALIZATION_BONUS,
-    ZERO_WASTE_EXTRACTION_CAP, _GOLDEN, clean_note, clean_tuning, tuning_in_range, rival_funds_after, shock_for_cycle,
+    ZERO_WASTE_EXTRACTION_CAP, _GOLDEN, BOTTLENECK_CAP, WIDEN_COST, WIDEN_MAX, WIDEN_UNITS, clean_note, clean_tuning, tuning_in_range, rival_funds_after, shock_for_cycle,
 )
 
 
@@ -103,6 +103,93 @@ class ChainState:
         # GH-10: the franchise level this chain started with (the career's, set by loop_career.new_chain) and the goods tier.
         self.franchise = 0
         self.tier = DEFAULT_GOODS_TIER
+        # GH-4: the Loop Lab options this chain opted into: extra starting funds, variant measures, bay units.
+        self.lab_funds = 0
+        self.lab_variants = []
+        self.lab_bay = 0
+        # GH-9: the autopilot (tier 0 = never switched on; auto_last is the epoch ms the timer counts from).
+        self.auto_on = False
+        self.auto_tier = 0
+        self.auto_last = 0
+        # GH-6: the puzzle this chain is playing (a PUZZLES entry), or None for an ordinary chain. Never saved.
+        self.puzzle = None
+        self.widen = {m: 0 for m in CIRCULARITY_INVESTMENTS}  # GH-8: widenings per measure (a bottleneck level only)
+
+    def throughput_cap(self, measure):
+        """GH-8: units a cycle the measure can pass in Bottleneck mode, or None for no limit."""
+        if self.puzzle is None or not self.puzzle.get("bottleneck"):
+            return None
+        return BOTTLENECK_CAP + WIDEN_UNITS * self.widen[measure]
+
+    def measure_overflow(self, measure):
+        """GH-8: units a cycle queued behind the measure's cap (0 without one)."""
+        cap = self.throughput_cap(measure)
+        return 0.0 if cap is None else max(0.0, self._uncapped_supply(measure) - cap)
+
+    def can_widen(self, measure):
+        return (
+            measure in self.widen and self.throughput_cap(measure) is not None and not self.puzzle_outcome()
+            and self.widen[measure] < WIDEN_MAX and self.funds >= WIDEN_COST
+        )
+
+    def invest_widen(self, measure):
+        if not self.can_widen(measure):
+            return False
+        self.funds -= WIDEN_COST
+        self.widen[measure] += 1
+        self.lifetime_investment_spend += WIDEN_COST
+        return True
+
+    def allows(self, kind):
+        """GH-6: a puzzle may rule some purchases out."""
+        return self.puzzle is None or kind in self.puzzle["allowed"]
+
+    def puzzle_outcome(self):
+        """GH-6: "won" or "failed" once the puzzle is decided, else "" (also "" for an ordinary chain)."""
+        level = self.puzzle
+        if level is None or not self.circular_fraction_log:
+            return ""
+        budget = level.get("max_extracted")
+        if budget is not None and self.total_extracted > budget:
+            return "failed"
+        if self.circular_fraction_log[-1] >= level["goal"] - 1e-9:
+            return "won"
+        return "failed" if len(self.circular_fraction_log) >= level["limit"] else ""
+
+    def lab_used(self):
+        return bool(self.lab_funds or self.lab_variants or self.lab_bay)
+
+    def set_lab_funds(self, bonus):
+        """GH-4: 0 or one of the Lab's steps, only before the chain starts (never on a custom chain)."""
+        if self.tuning or not self.can_tune() or (bonus and bonus not in LAB_FUND_STEPS.values()):
+            return False
+        self.funds += bonus - self.lab_funds
+        self.lab_funds = bonus
+        return True
+
+    def set_lab_variant(self, measure, on):
+        """GH-4: swaps a measure for its variant before anything is bought."""
+        if measure not in LAB_VARIANTS or not self.can_tune():
+            return False
+        self.lab_variants = [m for m in LAB_VARIANTS if (m == measure and on) or (m != measure and m in self.lab_variants)]
+        return True
+
+    def bay_cost(self):
+        return self._scaled(LAB_BAY["cost"])
+
+    def invest_bay(self):
+        """GH-4: the fourth slot. The caller checks that the Lab has unlocked it."""
+        cost = self.bay_cost()
+        if self.puzzle is not None or self.lab_bay >= LAB_BAY["max"] or self.funds < cost:
+            return False
+        self.funds -= cost
+        self.lab_bay += 1
+        self.lifetime_investment_spend += cost
+        return True
+
+    def supply_per_unit(self, measure):
+        source = LAB_VARIANTS if measure in self.lab_variants else None
+        return source[measure]["supply"] if source else CIRCULARITY_INVESTMENTS[measure]["supply_per_unit"]
 
     def revenue_multiplier(self):
         """GH-10: +15% on everything sold per franchise level."""
@@ -128,7 +215,8 @@ class ChainState:
         """GH-10: the loop has closed, the score passes the bar, and the chain is one that counts (not assisted, not custom)."""
         bar = self.franchise_bar()
         return (
-            bar is not None and self.first_loop_closed_cycle is not None and not self.assist_used
+            self.puzzle is None and bar is not None and self.first_loop_closed_cycle is not None and not self.assist_used
+            and self.auto_tier == 0
             and self.tuning is None and self.standard_score() >= bar
         )
 
@@ -148,6 +236,7 @@ class ChainState:
         if clean is None:  # the normal rules: nothing custom about it
             return self.clear_tuning()
         self.tuning = clean
+        self.lab_funds = 0  # a custom chain sets its own funds
         self.funds = clean["funds"]
         self.target = clean["target"]
         return True
@@ -157,7 +246,7 @@ class ChainState:
         if not self.can_tune():
             return False
         self.tuning = None
-        self.funds = STARTING_FUNDS
+        self.funds = STARTING_FUNDS + self.lab_funds
         self.target = CHAIN_SIZES[self.size]["target"]
         return True
 
@@ -184,7 +273,7 @@ class ChainState:
     def can_choose_mode(self):
         """H13/H23: the modes change the rules of the whole chain, so they
         can only be picked before anything has been produced."""
-        return self.total_produced == 0 and self.cycle_number == 1
+        return self.puzzle is None and self.total_produced == 0 and self.cycle_number == 1
 
     def set_assist(self, mode):
         """H-8: Off / Hints / Guided. Switching it on at any point tags the chain as assisted for good
@@ -303,7 +392,7 @@ class ChainState:
         return self._scaled(CULTURE_BASE_COST * (self.culture_level + 1))
 
     def invest_culture(self):
-        if self.culture_level >= CULTURE_MAX_LEVEL:
+        if self.puzzle is not None or self.culture_level >= CULTURE_MAX_LEVEL:
             return False
         cost = self.culture_cost()
         if self.funds < cost:
@@ -315,7 +404,7 @@ class ChainState:
 
     def redesign_unlocked(self):
         """H3: opens once the loop has closed at least once."""
-        return self.first_loop_closed_cycle is not None
+        return self.puzzle is None and self.first_loop_closed_cycle is not None
 
     def redesign_cost(self, measure):
         return self._scaled(REDESIGN_BASE_COST * (self.redesign_level[measure] + 1))
@@ -336,22 +425,27 @@ class ChainState:
     def set_waste_focus(self, measure):
         """Freely switchable and free (the trade-off is structural: only one
         measure can carry the bonus at a time). None clears it."""
-        if measure is not None and not (isinstance(measure, str) and measure in CIRCULARITY_INVESTMENTS):
+        if self.puzzle is not None or (measure is not None and not (isinstance(measure, str) and measure in CIRCULARITY_INVESTMENTS)):
             return False
         self.waste_focus = measure
         return True
 
-    def measure_supply(self, measure):
+    def _uncapped_supply(self, measure):
         """Units one measure supplies per cycle, after every multiplier. The secret
         yard's built-in scrap line (GH-14) counts as recycling, so every view of the
         supply (maps, passport, contribution lines) keeps summing to the same total."""
-        base = (
-            self.circularity_investment[measure] * CIRCULARITY_INVESTMENTS[measure]["supply_per_unit"]
-            * self.measure_multiplier(measure)
-        )
+        base = self.circularity_investment[measure] * self.supply_per_unit(measure) * self.measure_multiplier(measure)
+        if measure == "reuse":
+            base += self.lab_bay * LAB_BAY["supply"]  # GH-4: the fourth slot counts with reuse in every view
         if measure == "recycle":
             base += self.head_start
         return self.supply_multiplier() * base
+
+    def measure_supply(self, measure):
+        """Units one measure delivers per cycle: what it recovers, held to its throughput cap in Bottleneck mode."""
+        supply = self._uncapped_supply(measure)
+        cap = self.throughput_cap(measure)
+        return supply if cap is None else min(supply, cap)
 
     def internal_circular_supply(self):
         """Units of this cycle's production target met by repair/reuse/
@@ -437,7 +531,7 @@ class ChainState:
 
     def invest_trade_link(self):
         cost = self.unit_cost("trade")
-        if self.funds < cost:
+        if self.funds < cost or not self.allows("trade"):
             return False
         self.funds -= cost
         self.trade_link_investment += 1
@@ -451,7 +545,7 @@ class ChainState:
         unit (see REGIONAL_TRADE_COST/REGIONAL_IMPORT_SUPPLY_PER_UNIT
         above for the exact trade-off)."""
         cost = self.unit_cost("regional")
-        if self.funds < cost:
+        if self.funds < cost or not self.allows("regional"):
             return False
         self.funds -= cost
         self.regional_trade_investment += 1
@@ -462,7 +556,7 @@ class ChainState:
     def invest_overseas_trade(self):
         """H1: the third trading partner (see OVERSEAS_TRADE_COST)."""
         cost = self.unit_cost("overseas")
-        if self.funds < cost:
+        if self.funds < cost or not self.allows("overseas"):
             return False
         self.funds -= cost
         self.overseas_trade_investment += 1
@@ -473,13 +567,13 @@ class ChainState:
     def unit_cost(self, kind):
         """H-14: the price of ONE purchase of `kind` (a circularity measure or a trade partner)."""
         if kind in CIRCULARITY_INVESTMENTS:
-            return self._scaled(CIRCULARITY_INVESTMENTS[kind]["cost"])
+            return self._scaled((LAB_VARIANTS if kind in self.lab_variants else CIRCULARITY_INVESTMENTS)[kind]["cost"])
         return self._scaled(PARTNER_COSTS[kind])
 
     def affordable_count(self, kind, wanted):
         """H-14: how many of `wanted` purchases of `kind` the funds cover right now."""
         cost = self.unit_cost(kind)
-        return max(0, min(int(wanted), int(self.funds // cost)))
+        return max(0, min(int(wanted), int(self.funds // cost))) if self.allows(kind) else 0
 
     def invest_many(self, kind, count):
         """H-14: buys up to `count` of `kind`, one after the other, stopping when the funds run
@@ -529,7 +623,7 @@ class ChainState:
 
     def invest_circularity(self, measure):
         cost = self.unit_cost(measure)
-        if self.funds < cost:
+        if self.funds < cost or not self.allows(measure):
             return False
         self.funds -= cost
         self.circularity_investment[measure] += 1
@@ -570,13 +664,18 @@ class ChainState:
         if not self.can_rewind():
             return False
         saved = self.rewind_snapshot
+        mark = self.auto_last
         self.__dict__.clear()
         self.__dict__.update(copy.deepcopy(saved))
+        if self.auto_tier:
+            self.auto_last = mark  # GH-9: the undone cycle is not owed again by the timer
         self.rewind_used = True
         self.rewind_snapshot = None
         return True
 
     def advance_cycle(self, note=""):
+        if self.puzzle_outcome():
+            return  # GH-6: a decided puzzle stops here
         self.rewind_snapshot = self._snapshot()
         funds_before = self.funds
         # H-10: what the cycle looked like going in (the supply mix, the partners that delivered, the price).

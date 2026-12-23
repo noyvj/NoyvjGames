@@ -152,11 +152,16 @@ def _warm(r, amount):
         r.temperature_history[-1] += amount
 
 
+def directing():
+    """The Director sandbox itself (not a friend's run, G-8, which borrows the same set-aside)."""
+    return runstate.sandbox is not None and not runstate.sandbox.get("friend")
+
+
 def bump(key, label=None):
     """Spends Director points on a bump. `label` names the region of a one-region bump. Returns True when it landed."""
     sb = runstate.sandbox
     entry = _bump(key)
-    if sb is None or entry is None or sb["points"] < entry[4]:
+    if not directing() or entry is None or sb["points"] < entry[4]:
         return False
     _key, name, reach, amount, cost = entry
     if reach == "one":
@@ -176,12 +181,14 @@ def bump(key, label=None):
 
 def handle_action(value):
     """`skill:expert`, `bump:volcano`, `bump:heat_dome:B`, `restart`. True when the sandbox game changed."""
+    if not directing():
+        return False
     parts = str(value).split(":")
     if parts[0] == "skill" and len(parts) == 2:
         return set_skill(parts[1])
     if parts[0] == "bump" and len(parts) in (2, 3):
         return bump(parts[1], parts[2] if len(parts) == 3 else None)
-    if parts[0] == "restart" and is_active():
+    if parts[0] == "restart":
         fresh_game()
         return True
     return False
@@ -200,7 +207,7 @@ def status_text():
 
 def desk_html():
     sb = runstate.sandbox
-    if sb is None:
+    if not directing():
         return ""
     skills = "".join(
         f'<button type="button" id="director-skill-{k}" class="secondary" data-action="director:skill:{k}" '
@@ -234,4 +241,5 @@ def desk_html():
 
 
 def setup_note_html():
-    return f'<div class="setup-block"><p class="comparison-message">{_escape(SANDBOX_NOTE)}</p></div>'
+    note = SANDBOX_NOTE if directing() else "A friend's run is on the board, so the run settings are paused. Nothing here is saved."
+    return f'<div class="setup-block"><p class="comparison-message">{_escape(note)}</p></div>'

@@ -109,6 +109,8 @@ ELEMENT_IDS = [
     # Round-3 batch: GG-5 routing, GG-27 balance, GG-13 medal, GG-20 phew, GG-28 recap,
     # G-4 inspector, G-24 sparkline, G-10 announcer.
     "sr-announcer",
+    "share-status", "share-round", "share-make-button", "share-copy-button", "share-code", "share-take-button",
+    "share-leave-button", "share-message",
     "rate-inspector-region",
     "rate-inspector-body",
     "phew-callout",

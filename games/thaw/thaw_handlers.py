@@ -13,7 +13,11 @@ from thaw_events import resolve_crises, resolve_grants, take_announcements
 from thaw_challenge import challenge_status_text, check_challenge_end, start_challenge, start_problem
 from thaw_rules import CHALLENGE_BY_KEY
 from thaw_stabilise import move_cursor, offer_puzzles
-from thaw_director import after_round as director_after_round, before_round as director_before_round, enter as director_enter, is_active as sandbox_is_active, leave as director_leave
+from thaw_director import after_round as director_after_round, before_round as director_before_round, directing, enter as director_enter, is_active as sandbox_is_active, leave as director_leave
+from thaw_share import (
+    after_friend_round, checkpoints, friend, make_code, message as share_message, note_checkpoint, read_code,
+    selected_round, take_over,
+)
 from thaw_flavour import start_temperature_roll
 from thaw_loading import load_state
 from thaw_mechanics import (
@@ -354,7 +358,9 @@ def undo_last_round():
     # interface choices that are not part of the round stay as the player has them now
     keep_info, keep_d, keep_d_intro = runstate.info_page_open, runstate.worst_case_region_revealed, runstate.worst_case_intro_seen
     keep_labels = (region_b.strategy_label, region_c.strategy_label)
+    remembered = list(checkpoints)
     load_state(snapshot)
+    checkpoints[:] = [c for c in remembered if c["round"] < region.round_number]
     runstate.info_page_open, runstate.worst_case_region_revealed, runstate.worst_case_intro_seen = keep_info, keep_d, keep_d_intro
     region_b.strategy_label, region_c.strategy_label = keep_labels
     document.getElementById("b-strategy-label-input").value = region_b.strategy_label
@@ -485,7 +491,8 @@ def on_advance_round(event=None):
         return
     # GG-17: remember exactly how things stand before this round (one rewind per run uses it).
     if sandbox_is_active():  # GG-8: the stewards act first; there is no rewind in the sandbox
-        director_before_round()
+        if directing():
+            director_before_round()
     else:
         runstate._undo_snapshot = json.loads(json.dumps(get_state()))
     level_before = escalation_level(region.round_number)
@@ -507,8 +514,11 @@ def on_advance_round(event=None):
         _announce_escalation(escalation_level(region.round_number))
     check_run_end()
     check_challenge_end()  # GG-9: a ladder run ends after its last round
-    if sandbox_is_active():
+    if directing():
         director_after_round()  # GG-8
+    after_friend_round()  # G-8
+    if not sandbox_is_active():
+        note_checkpoint()  # G-8: the start of the new round can be handed to a friend
     # G-10: announce before render() so the balance flag is still set.
     document.getElementById("sr-announcer").innerText = (round_announcement() + " " + take_announcements()).strip()
     render()
@@ -541,6 +551,52 @@ def on_settings_reset_click(event=None):
     big-spend threshold."""
     set_confirm_threshold(0)
     render_confirm_threshold()
+
+
+# --- G-8: challenge codes ----------------------------------------------------------------------------------------
+def on_share_make(event=None):
+    code, problem = make_code(selected_round())
+    if code:
+        document.getElementById("share-code").value = code
+    share_message[0] = problem or "Code made. Copy it and send it to a friend; it holds numbers only."
+    render()
+
+
+def on_share_copy(event=None):
+    code = document.getElementById("share-code").value
+    try:
+        from js import navigator  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+        navigator.clipboard.writeText(code)
+        share_message[0] = "Code copied." if code else "Make a code first."
+    except Exception:  # noqa: BLE001 -- no clipboard (tests, or a blocked page)
+        share_message[0] = "Select the code and copy it."
+    render()
+
+
+def on_share_take(event=None):
+    """A bad code only changes the message: the board, the save and the sandbox are left alone."""
+    text = document.getElementById("share-code").value
+    if not str(text).strip() and friend() is not None:
+        text = friend()["code"]
+    challenge, problem = read_code(text)
+    if challenge is None:
+        share_message[0] = problem
+    elif directing():
+        share_message[0] = "Leave the Director sandbox first."
+    else:
+        take_over(live_state() if friend() is None else runstate.sandbox["real_state"], challenge)
+        share_message[0] = f"You are at round {challenge['from']} of your friend's run. Your own game is set aside."
+        document.getElementById("sr-announcer").innerText = share_message[0]
+        _sync_sandbox_page()
+    render()
+
+
+def on_share_leave(event=None):
+    director_leave()
+    share_message[0] = "Your own game is back, exactly as you left it."
+    document.getElementById("sr-announcer").innerText = share_message[0]
+    _sync_sandbox_page()
+    render()
 
 
 # --- GG-8: the three functions shared/sandbox-mode.js calls through Pyodide ----------------------------------

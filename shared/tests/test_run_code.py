@@ -240,3 +240,53 @@ def test_alphabets_and_limits_agree_with_the_seed_module():
     assert rc._int_to_seed(rc._seed_to_int("K7F2Q")) == "K7F2Q"
     assert rc._int_to_seed(0) == "22222" and rc._int_to_seed(rc.SEED_LIMIT - 1) == "ZZZZZ"
     assert rc.MAX_COMPACT_LEN >= len("RUN") + sd.PREFIX_MAX + 56 + 3
+
+
+# -- the optional data payload (flag bit 0) -----------------------------------------------------------
+DATA_FIELDS = {"game": "loop", "mode": "ghost", "data": bytes(range(12))}
+DATA_CODE = "RUN-LOOP-442PE-T3FED-T0R00-1081G-81860-W40J2-GB-G5T"
+
+
+def test_pinned_data_code_and_round_trip():
+    code = rc.encode(DATA_FIELDS)
+    assert code == DATA_CODE
+    d = rc.decode(code, "loop")
+    assert d["ok"] and d["data"] == list(range(12)) and d["mode"] == "ghost" and d["score"] is None
+    assert rc.encode({"game": "loop", "mode": "ghost", "data": list(range(12))}) == code
+    assert rc.decode(code.lower().replace("-", " "), "loop")["data"] == d["data"]
+
+
+def test_codes_without_data_are_unchanged_and_have_no_data_key():
+    assert rc.encode(dict(FULL, data=None)) == rc.encode(dict(FULL, data=b"")) == rc.encode(dict(FULL, data=[])) == FULL_CODE
+    assert "data" not in rc.decode(FULL_CODE)
+
+
+def test_the_largest_payload_fits_the_bounds_and_more_is_refused():
+    code = rc.encode({"game": "a-very-long-game-slug", "seed": sd.new_seed("a-very-long-game-slug"), "mode": "abcdefgh",
+                      "score": rc.MAX_VALUE, "stats": [rc.MAX_VALUE, rc.MAX_VALUE], "data": bytes([255]) * rc.MAX_DATA})
+    assert len(code.replace("-", "")) <= rc.MAX_DATA_COMPACT_LEN and len(code) <= rc.MAX_DATA_INPUT_LEN
+    d = rc.decode(code)
+    assert d["ok"] and len(d["data"]) == rc.MAX_DATA
+    with pytest.raises(rc.RunCodeError) as info:
+        rc.encode({"game": "tide", "data": bytes(rc.MAX_DATA + 1)})
+    assert info.value.reason == "data"
+    assert rc.decode("x" * (rc.MAX_DATA_INPUT_LEN + 1))["error"] == "too-long"
+    assert rc.decode(code + "0" * 100)["error"] in ("checksum", "too-long")
+
+
+@pytest.mark.parametrize("bad", [5, "abc", [256], [-1], [1.5], [True]])
+def test_encode_refuses_bad_data(bad):
+    with pytest.raises(rc.RunCodeError) as info:
+        rc.encode({"game": "tide", "data": bad})
+    assert info.value.reason == "data"
+
+
+@pytest.mark.parametrize("data", [
+    [0x21, 0],                     # data bit but no length
+    [0x21, 0, 0],                  # empty payload is not canonical
+    [0x21, 0, 3, 1, 2],            # payload runs off the end
+    [0x21, 0, 1, 1, 1],            # trailing byte
+    [0x21, 0, 0xD1, 0x05] + [0] * 721,   # longer than MAX_DATA
+])
+def test_malformed_payloads_are_refused(data):
+    assert rc.decode(craft("TIDE", data))["error"] in ("format", "too-long")

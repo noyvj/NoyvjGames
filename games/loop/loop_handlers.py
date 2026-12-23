@@ -21,9 +21,14 @@ from loop_readouts import (
 )
 from loop_renderer import render
 from loop_rules import (
-    BUY_KINDS, CIRCULARITY_INVESTMENTS, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, GAME_ID, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, TUNER_FIELDS, clean_note,
+    BUY_KINDS, CIRCULARITY_INVESTMENTS, FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, GAME_ID, LAB_BAY, LAB_VARIANTS, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, TUNER_FIELDS, clean_note,
+)
+from loop_autopilot import (
+    buy_upgrade, due_cycles, now_ms, render_autopilot, run_cycles, set_autopilot, show_message,
 )
 from loop_franchise import franchise_message
+from loop_lab import lab_buy, lab_fund_bonus, lab_has
+from loop_puzzles import enter_puzzle, leave_puzzle, note_puzzle_result
 from loop_runoptions import tuner_slider_values, show_tuner_values, tuner_status_text
 from loop_savegame import load_report
 
@@ -36,10 +41,14 @@ def on_ledger_sort(event=None):
 
 
 def on_toggle_rival(event=None):
+    if runstate.chain.puzzle:
+        return
     _run_action(lambda: setattr(runstate.chain, "rival_on", not runstate.chain.rival_on))
 
 
 def on_toggle_market_shocks(event=None):
+    if runstate.chain.puzzle:
+        return
     _run_action(lambda: setattr(runstate.chain, "market_shocks", not runstate.chain.market_shocks))
 
 
@@ -71,6 +80,8 @@ def on_buy_insurance(event=None):
 
 
 def on_toggle_pool_donation(event=None):
+    if runstate.chain.puzzle:
+        return
     runstate.chain.donate_surplus = not runstate.chain.donate_surplus
     render()
 
@@ -85,6 +96,8 @@ def on_advance_cycle(event=None):
         plan_shift()  # H-3: the next cycle's plan is now this cycle's
 
     _run_action(_advance)
+    if note_puzzle_result():
+        render()  # the level select picks up the new stars
     note_box.value = ""
     _report_pool_donation()
     # H-4: announce the finished cycle in the polite live region.
@@ -189,6 +202,8 @@ def on_reset_chain(event=None):
     gated now behind the shared ConfirmDialog (same helper shape as
     Grid's retire-last-plant and Herd's pivot-investment guards) rather
     than left as a silent one-click wipe."""
+    if runstate.chain.puzzle:
+        return
 
     def _do_reset():
         runstate.chain = new_chain()  # GH-10: starts at the career franchise level
@@ -217,6 +232,9 @@ def on_reset_chain(event=None):
 
 def _make_goods_category_handler(category):
     def handler(event=None):
+        if runstate.chain.puzzle:
+            return
+
         def _do_select():
             if category == SECRET_GOODS_CATEGORY:
                 # GH-14: only once unlocked, and only before the chain has produced
@@ -290,6 +308,76 @@ def on_franchise(event=None):
         confirm_label="Franchise",
         on_confirm=_confirmed,
     )
+
+
+def on_lab_buy(node_id):
+    """GH-4: a node bought on the Loop Lab's tree."""
+    if lab_buy(node_id):
+        render()
+
+
+def on_lab_funds(event=None):
+    _run_action(lambda: runstate.chain.set_lab_funds(0 if runstate.chain.lab_funds else lab_fund_bonus()))
+
+
+def _make_lab_variant_handler(measure):
+    def handler(event=None):
+        on = measure not in runstate.chain.lab_variants
+        if on and not lab_has(LAB_VARIANTS[measure]["node"]):
+            return
+        _run_action(lambda: runstate.chain.set_lab_variant(measure, on))
+    return handler
+
+
+def on_lab_bay(event=None):
+    if lab_has(LAB_BAY["node"]):
+        _run_action(runstate.chain.invest_bay)
+
+
+def on_puzzle_start(level_id):
+    """GH-6: Play pressed on the level select."""
+    if enter_puzzle(str(level_id)):
+        render()
+        _seed_achievement_toast_baseline()
+
+
+def on_puzzle_retry(event=None):
+    if runstate.chain.puzzle:
+        on_puzzle_start(runstate.chain.puzzle["id"])
+
+
+def on_puzzle_leave(event=None):
+    if leave_puzzle():
+        render()
+        _seed_achievement_toast_baseline()
+
+
+def _make_widen_handler(measure):
+    """GH-8: one more step of throughput."""
+    def handler(event=None):
+        _run_action(lambda: runstate.chain.invest_widen(measure))
+    return handler
+
+
+def on_autopilot_toggle(event=None):
+    """GH-9: the opt-in timer, on or off."""
+    if set_autopilot(not runstate.chain.auto_on, now_ms()):
+        show_message("")
+        _run_action(lambda: None)
+
+
+def on_autopilot_upgrade(event=None):
+    _run_action(buy_upgrade)
+
+
+def autopilot_tick(now):
+    """GH-9: the page's once-a-second clock (autopilot.js). Runs whatever is due, else only moves the countdown."""
+    now = int(now)
+    due = due_cycles(now)
+    if due:
+        _run_action(lambda: run_cycles(due))
+    elif runstate.chain.auto_on:
+        render_autopilot(now)
 
 
 def on_invest_culture(event=None):

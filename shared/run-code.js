@@ -9,11 +9,13 @@
  * The body packs a format version, the seed's 5-character code, a mode token (a-z0-9, up to 8) and
  * an optional result (a score plus up to two whole numbers) in base 32. CCC is a checksum. Nothing a
  * player typed, no name, account or address can be in it. The checksum catches typing mistakes only:
+ * A code may also carry an opaque payload of up to MAX_DATA bytes (flag bit 0; codes without one are unchanged):
+ * the game packs, unpacks and validates it, and puts only numbers in it. A decoded code with one has `data`.
  * a decoded code is something to DISPLAY ("Their run: 4,210 pts, 3 storms"), never a verified score,
  * and nothing in it is ever executed. Every decoded result says verified: false.
  *
  * window.NoyvjRunCode:
- *   encode({game, seed?, mode?, score?, stats?})   -> code text; throws a RangeError with .reason
+ *   encode({game, seed?, mode?, score?, stats?, data?}) -> code text; throws a RangeError with .reason
  *   decode(text[, game])                           -> {ok, error, message, code, game, seed, mode,
  *                                                       score, stats, hasResult, verified:false}; never throws
  *   validate(text[, game]) / isValid / normalize   -> {ok, code, error, message} / bool / canonical text or ""
@@ -42,6 +44,9 @@
   const MAX_MODE = 8;
   const MAX_COMPACT_LEN = 80;
   const MAX_INPUT_LEN = 400;
+  const MAX_DATA = 720;
+  const MAX_DATA_COMPACT_LEN = 1230;
+  const MAX_DATA_INPUT_LEN = 2000;
   const MASK = (1n << 64n) - 1n;
   const DASHES = /[\u2010\u2011\u2012\u2013\u2014\u2212_]/g;
   const SPACE = /[ \t\r\n\f\v\u00a0\u2000-\u200b\u202f\u205f\u3000\ufeff]+/g;
@@ -213,6 +218,13 @@
       flags |= 0x08 | (stats.length << 1);
     }
 
+    let data = f.data === undefined || f.data === null ? [] : f.data;
+    if (ArrayBuffer.isView(data)) data = Array.from(data);
+    if (!Array.isArray(data) || data.length > MAX_DATA || !data.every((b) => isInt(b) && b >= 0 && b <= 255)) {
+      throw fail("data", "A run code's data must be at most " + MAX_DATA + " bytes.");
+    }
+    if (data.length) flags |= 0x01;
+
     const out = [flags];
     if (seedInt !== null) out.push((seedInt >>> 24) & 255, (seedInt >>> 16) & 255, (seedInt >>> 8) & 255, seedInt & 255);
     out.push(mode.length);
@@ -221,6 +233,7 @@
       out.push(...varint(score));
       for (const s of stats) out.push(...varint(s));
     }
+    if (data.length) out.push(...varint(data.length), ...data);
     const body = toB32(out);
     return HEADER + "-" + prefix + "-" + group(body) + "-" + checksum(prefix, body);
   }
@@ -244,14 +257,26 @@
     return [null, "format"];
   }
 
+  /** True when a cleaned code's first body byte says it carries a payload (so it may be a long one). */
+  function hasDataBit(prefix, rest) {
+    if (prefix === null || rest.length < 2) return false;
+    const a = B32.indexOf(ALIASES[rest[0]] || rest[0]);
+    const b = B32.indexOf(ALIASES[rest[1]] || rest[1]);
+    return a >= 0 && b >= 0 && ((((a << 5) | b) >> 2) & 1) === 1;
+  }
+
   function decode(text, game) {
     if (typeof text !== "string") return bad("empty");
-    if (text.length > MAX_INPUT_LEN) return bad("too-long");
+    if (text.length > MAX_DATA_INPUT_LEN) return bad("too-long");
     const s = text.replace(DASHES, "-").replace(SPACE, "").toUpperCase();
-    if (!s) return bad("empty");
-    if (s.replace(/-/g, "").length > MAX_COMPACT_LEN) return bad("too-long");
+    if (!s) return bad(text.length > MAX_INPUT_LEN ? "too-long" : "empty");
+    const compact = s.replace(/-/g, "").length;
+    if (compact > MAX_DATA_COMPACT_LEN) return bad("too-long");
     const hasGame = game !== undefined && game !== null;
     const [prefix, restRaw] = split(s, hasGame ? game : null);
+    if ((compact > MAX_COMPACT_LEN || text.length > MAX_INPUT_LEN) && !hasDataBit(prefix, prefix === null ? "" : restRaw)) {
+      return bad("too-long");
+    }
     if (prefix === null) return bad(restRaw);
     if (!PREFIX_OK.test(prefix)) return bad("format");
     if (hasGame && prefix !== prefixFor(game)) return bad("wrong-game", prefix);
@@ -267,8 +292,8 @@
     if (!data || !data.length) return bad("format");
     const flags = data[0];
     if (flags >> 5 !== FORMAT_VERSION) return bad("version");
-    const hasSeed = !!(flags & 0x10), hasResult = !!(flags & 0x08), nStats = (flags >> 1) & 3, reserved = flags & 1;
-    if (reserved || nStats > MAX_STATS || (nStats && !hasResult)) return bad("format");
+    const hasSeed = !!(flags & 0x10), hasResult = !!(flags & 0x08), nStats = (flags >> 1) & 3, hasData = flags & 1;
+    if (nStats > MAX_STATS || (nStats && !hasResult)) return bad("format");
     let pos = 1;
     let seed = "";
     if (hasSeed) {
@@ -298,9 +323,18 @@
         stats.push(r[0]); pos = r[1];
       }
     }
+    let payload = null;
+    if (hasData) {
+      const r = readVarint(data, pos);
+      if (r === null || r[0] < 1 || r[0] > MAX_DATA || r[1] + r[0] > data.length) return bad("format");
+      payload = data.slice(r[1], r[1] + r[0]);
+      pos = r[1] + r[0];
+    }
     if (pos !== data.length) return bad("format");
-    return { ok: true, error: "", message: "", code: HEADER + "-" + prefix + "-" + group(body) + "-" + check,
+    const out = { ok: true, error: "", message: "", code: HEADER + "-" + prefix + "-" + group(body) + "-" + check,
       game: prefix, seed, mode, score, stats, hasResult, verified: false };
+    if (payload !== null) out.data = payload;
+    return out;
   }
 
   function validate(text, game) {
@@ -504,7 +538,7 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
     const row = el("div", "noyvj-rc-row");
     const input = el("input", "noyvj-rc-input", "", {
       id: id + "-i", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false",
-      maxlength: String(MAX_INPUT_LEN), placeholder: "RUN-" + prefixFor(opts.game) + "-...", "aria-describedby": id + "-h " + id + "-e",
+      maxlength: String(MAX_DATA_INPUT_LEN), placeholder: "RUN-" + prefixFor(opts.game) + "-...", "aria-describedby": id + "-h " + id + "-e",
     });
     const go = el("button", "noyvj-rc-btn noyvj-rc-btn--primary", "👁 " + (opts.buttonLabel || "View run"), { type: "submit" });
     row.append(input, go);

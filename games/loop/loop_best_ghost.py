@@ -73,7 +73,7 @@ runstate.best_ghost_baseline = runstate.best_ghost       # what this session rac
 
 def best_ghost_eligible():
     chain = runstate.chain
-    return not chain.assist_used and chain.tuning is None
+    return not chain.assist_used and chain.auto_tier == 0 and chain.tuning is None and not chain.lab_used() and chain.puzzle is None
 
 
 def best_ghost_enabled():

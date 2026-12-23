@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "Autopilot: once a chain has closed its loop you can switch on a timer that runs cycles by itself, also while you are away, and spend funds to make it faster. It is off unless you turn it on, Advance Cycle still works, and a chain that uses it stays out of your records."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "Bottleneck mode: the tenth puzzle level, Factory floor, is open from the start. Repair, Reuse and Recycling each pass only so many units a cycle, the overflow visibly backs up, and you widen the narrow ones like a small factory."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "Puzzle levels: nine hand-made chain puzzles on the new level select, each with a goal, a cycle limit and up to three stars. Your own chain is set aside while you play one and nothing in your save changes except the stars."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "Loop Lab: finished chains now earn Patents. Spend them on a skill tree to unlock extra starting funds, the Modular Design and Take-Back Depot investment variants and a fourth investment slot, the Remanufacturing Bay. You choose what each chain uses, and chains using them keep their own records."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "Run codes now use the hub's shared format (they start RUN-LOOP-). Old LOOPRUN1- codes still load."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "A ghost of your best chain. The chain with the best score on this device is kept (just its circular share, one number per cycle) and drawn as a faint dashed line labelled Ghost: best chain on the Past chains graph, with a sentence saying whether you are ahead of it. Show the ghost of my best chain switches the line and the sentence off. Assisted and custom-rules chains never become a ghost and never race one, and your saves are not changed."
   },
   {

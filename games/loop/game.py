@@ -32,8 +32,13 @@ import loop_runstate as runstate
 from loop_achievements import _seed_achievement_toast_baseline, on_toggle_achievements
 from loop_changelog import on_toggle_changelog
 from loop_best_ghost import wire_best_ghost
+from loop_lab import build_lab
+from loop_puzzles import build_puzzle_bar
+from loop_autopilot import build_autopilot
 from loop_ghost_codes import restore_ghost
 from loop_handlers import (
+    _make_lab_variant_handler, on_lab_bay, on_lab_funds, on_puzzle_leave, on_puzzle_retry, _make_widen_handler,
+    autopilot_tick, on_autopilot_toggle, on_autopilot_upgrade,
     _make_buy_multiple_handler, _make_circularity_handler, _make_size_handler, _make_focus_handler,
     _make_goods_category_handler, _make_mode_handler, _make_tier_handler, on_franchise, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
     _make_relabel_handler, on_advance_cycle, on_assist_change, on_buy_insurance, on_dismiss_load_note,
@@ -66,6 +71,7 @@ _PART_NAMES = (
     "loop_bridge",
     "loop_best_ghost",
     "loop_career",
+    "loop_lab",
     "loop_ledger",
     "loop_messages",
     "loop_info_panel",
@@ -83,6 +89,8 @@ _PART_NAMES = (
     "loop_cards",
     "loop_franchise",
     "loop_franchise",
+    "loop_puzzles",
+    "loop_autopilot",
     "loop_runoptions",
     "loop_slots",
     "loop_savegame",
@@ -147,6 +155,9 @@ def setup():
     for tier in GOODS_TIERS:  # GH-10: the goods-tier buttons (built above) and the Franchise panel
         document.getElementById(f"tier-{tier}-button").addEventListener("click", create_proxy(_make_tier_handler(tier)))
     build_franchise(on_franchise)
+    build_autopilot(on_autopilot_toggle, on_autopilot_upgrade)  # GH-9
+    build_lab(on_lab_funds, _make_lab_variant_handler, on_lab_bay)  # GH-4
+    build_puzzle_bar(on_puzzle_retry, on_puzzle_leave, _make_widen_handler)  # GH-6 / GH-8
     build_slots()  # H-5: the three chain-slot buttons and the rename boxes
     for slot in range(SLOT_COUNT):
         document.getElementById(f"slot-{slot}-button").addEventListener("click", create_proxy(_make_slot_handler(slot)))

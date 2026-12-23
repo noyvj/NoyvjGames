@@ -1,4 +1,7 @@
-"""Run codes and the ghost (GH-28/H-7): build, decode, store, compare, draw."""
+"""Run codes and the ghost (GH-28/H-7): build, decode, store, compare, draw.
+
+FY-7: new codes are the site's shared run code (shared/run_code.py, mode "ghost": score, stats = [cycles, closing cycle],
+data = zlib JSON of the goods, extraction, circular shares and purchases). The older LOOPRUN1- codes still load."""
 
 import base64
 import html
@@ -6,6 +9,7 @@ import json
 import re
 import zlib
 
+import run_code
 from js import document
 
 import loop_runstate as runstate
@@ -16,7 +20,8 @@ from loop_summaries import summary_blocks
 
 
 # ---- GH-28 ghost run codes and H-7 comparison cards --------------------------------------------------------------------
-GHOST_PREFIX = "LOOPRUN1"
+GHOST_PREFIX = "LOOPRUN1"  # the first format, still read
+GHOST_MODE = "ghost"
 GHOST_MAX_CYCLES = 60  # a code carries the first 60 cycles
 GHOST_MAX_INPUT = 6000  # longer pasted text is refused without being read
 GHOST_MAX_JSON = 20000  # the unpacked size limit (a zip-bomb guard)
@@ -37,18 +42,72 @@ def build_run_code():
         return "", "Run at least one cycle first: a code needs a run to share."
     shown = min(cycles, GHOST_MAX_CYCLES)
     buys = [list(row) for row in runstate.chain.buy_log[:shown]] if len(runstate.chain.buy_log) == cycles else []
-    data = {
-        "v": 1, "g": runstate.chain.picked_category, "n": cycles, "x": round(runstate.chain.total_extracted),
-        "s": round(runstate.chain.score()), "k": runstate.chain.first_loop_closed_cycle or 0,
-        "f": [round(f * 100) for f in runstate.chain.circular_fraction_log[:shown]], "b": buys,
-    }
-    raw = json.dumps(data, separators=(",", ":")).encode("ascii")
-    payload = base64.urlsafe_b64encode(zlib.compress(raw, 9)).decode("ascii").rstrip("=")
-    return f"{GHOST_PREFIX}-{payload}.{_ghost_check(payload)}", ""
+    fractions = [round(f * 100) for f in runstate.chain.circular_fraction_log[:shown]]
+    for carried in (buys, []):  # the purchases are left out in the unlikely case the whole run does not fit
+        body = [1, runstate.chain.picked_category, round(runstate.chain.total_extracted), fractions, carried]
+        data = zlib.compress(json.dumps(body, separators=(",", ":")).encode("ascii"), 9)
+        if len(data) <= run_code.MAX_DATA:
+            break
+    try:
+        return run_code.encode({
+            "game": "loop", "mode": GHOST_MODE, "score": max(0, round(runstate.chain.score())),
+            "stats": [cycles, runstate.chain.first_loop_closed_cycle or 0], "data": data,
+        }), ""
+    except run_code.RunCodeError:
+        return "", "This run's numbers are too large to fit in a code."
 
 
 def _plain_int(value, low, high):
     return isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
+
+
+_BAD = "That run code could not be read."
+
+
+def _unpack(blob):
+    """The JSON inside a compressed payload, or None (bounded, so a small code cannot unpack to a huge one)."""
+    try:
+        unpacker = zlib.decompressobj()
+        raw = unpacker.decompress(blob, GHOST_MAX_JSON)
+        if unpacker.unconsumed_tail or not unpacker.eof:
+            return None
+        return json.loads(raw.decode("ascii"))
+    except (ValueError, zlib.error, UnicodeError, RecursionError):
+        return None
+
+
+def _ghost_from(category, cycles, extracted, score, closed, fractions, buys):
+    """(ghost, error) from a code's values, every one of them checked."""
+    if not (isinstance(category, str) and category in ALL_GOODS and _plain_int(cycles, 1, 1_000_000)):
+        return None, _BAD
+    if not (_plain_int(extracted, 0, 10**9) and _plain_int(score, -(10**9), 10**9) and _plain_int(closed, 0, 1_000_000)):
+        return None, _BAD
+    shown = min(cycles, GHOST_MAX_CYCLES)
+    if not (isinstance(fractions, list) and len(fractions) == shown and all(_plain_int(v, 0, 100) for v in fractions)):
+        return None, _BAD
+    if not isinstance(buys, list) or (buys and len(buys) != shown):
+        return None, _BAD
+    for row in buys:
+        if not (isinstance(row, list) and len(row) == len(BUY_KINDS) and all(_plain_int(v, 0, 999) for v in row)):
+            return None, _BAD
+    return {
+        "category": category, "cycles": cycles, "extracted": extracted, "score": score,
+        "closed": closed or None, "fractions": [v / 100.0 for v in fractions], "buys": [list(r) for r in buys],
+    }, ""
+
+
+def _decode_shared(text):
+    found = run_code.decode(text, "loop")
+    if not found["ok"]:
+        return None, found["message"]
+    if found["mode"] != GHOST_MODE or "data" not in found or found["score"] is None or len(found["stats"]) != 2:
+        return None, _BAD
+    body = _unpack(bytes(found["data"]))
+    if not (isinstance(body, list) and len(body) == 5 and body[0] == 1):
+        return None, _BAD
+    _version, category, extracted, fractions, buys = body
+    cycles, closed = found["stats"]
+    return _ghost_from(category, cycles, extracted, found["score"], closed, fractions, buys)
 
 
 def decode_run_code(text):
@@ -61,41 +120,24 @@ def decode_run_code(text):
         return None, "Paste a run code first."
     if len(compact) > GHOST_MAX_INPUT:
         return None, "That is too long to be a Loop run code."
+    if compact.upper().startswith(run_code.HEADER):
+        return _decode_shared(text)
     match = _GHOST_PATTERN.match(compact)
     if not match:
-        return None, "That does not look like a Loop run code. They start with LOOPRUN1-."
+        return None, "That does not look like a Loop run code. They start with RUN-LOOP-."
     payload, check = match.groups()
     if _ghost_check(payload) != check:
         return None, "That run code has a typing mistake: check each character and try again."
     try:
         blob = base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4))
-        unpacker = zlib.decompressobj()
-        raw = unpacker.decompress(blob, GHOST_MAX_JSON)
-        if unpacker.unconsumed_tail or not unpacker.eof:
-            return None, "That run code could not be read."
-        data = json.loads(raw.decode("ascii"))
-    except (ValueError, zlib.error, UnicodeError):
-        return None, "That run code could not be read."
+    except ValueError:
+        return None, _BAD
+    data = _unpack(blob)
+    if data is None:
+        return None, _BAD
     if not isinstance(data, dict) or data.get("v") != 1:
         return None, "That run code was made by a different version of the game."
-    category, cycles, extracted, score, closed = (data.get(k) for k in ("g", "n", "x", "s", "k"))
-    fractions, buys = data.get("f"), data.get("b")
-    if not (isinstance(category, str) and category in ALL_GOODS and _plain_int(cycles, 1, 1_000_000)):
-        return None, "That run code could not be read."
-    if not (_plain_int(extracted, 0, 10**9) and _plain_int(score, -(10**9), 10**9) and _plain_int(closed, 0, 1_000_000)):
-        return None, "That run code could not be read."
-    shown = min(cycles, GHOST_MAX_CYCLES)
-    if not (isinstance(fractions, list) and len(fractions) == shown and all(_plain_int(v, 0, 100) for v in fractions)):
-        return None, "That run code could not be read."
-    if not isinstance(buys, list) or (buys and len(buys) != shown):
-        return None, "That run code could not be read."
-    for row in buys:
-        if not (isinstance(row, list) and len(row) == len(BUY_KINDS) and all(_plain_int(v, 0, 999) for v in row)):
-            return None, "That run code could not be read."
-    return {
-        "category": category, "cycles": cycles, "extracted": extracted, "score": score,
-        "closed": closed or None, "fractions": [v / 100.0 for v in fractions], "buys": [list(r) for r in buys],
-    }, ""
+    return _ghost_from(*(data.get(k) for k in ("g", "n", "x", "s", "k", "f", "b")))
 
 
 def _storage_get(key):
@@ -128,7 +170,7 @@ def load_ghost(text):
         ghost_message[:] = [error, True]
         return False
     runstate.ghost = loaded
-    _storage_set(GHOST_STORAGE_KEY, "".join(text.split()))
+    _storage_set(GHOST_STORAGE_KEY, text.strip())
     name = ALL_GOODS[loaded["category"]].get("name") or ALL_GOODS[loaded["category"]]["label"].capitalize()
     ghost_message[:] = [f"Ghost loaded: {name} chain of {loaded['cycles']} cycles. It is drawn dotted on the Past chains graph.", False]
     return True

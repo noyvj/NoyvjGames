@@ -11,10 +11,27 @@ for exactly those names (tests use game.chain, game.buy_multiple = 5 and so on).
 to LIVE_NAMES.
 """
 
+from contextlib import contextmanager
+
 from loop_model import ChainState
 from loop_rules import ALL_GOODS, DEFAULT_GOODS_CATEGORY, GOODS_CATEGORIES
 
 chain = ChainState()  # the chain in play: Start New Chain and load_state() replace it
+parked_chain = None  # GH-6: the player's own chain while a puzzle is being played (else None)
+
+
+@contextmanager
+def real_chain():
+    """Inside this block `chain` is the player's own chain, not a puzzle's: saves and achievements read it here."""
+    global chain
+    if parked_chain is None:
+        yield
+        return
+    playing, chain = chain, parked_chain
+    try:
+        yield
+    finally:
+        chain = playing
 
 # Module-level state that deliberately survives a "Start New Chain" reset
 # (H7) -- these two counters exist specifically to measure something
@@ -63,6 +80,7 @@ active_slot = 0  # H-5: which of the three chain slots the chain in play belongs
 # Every variable above that gets reassigned. game.py forwards game.<name> to these.
 LIVE_NAMES = (
     "chain",
+    "parked_chain",
     "chains_completed_count",
     "goods_categories_tried",
     "regional_hint_seen",

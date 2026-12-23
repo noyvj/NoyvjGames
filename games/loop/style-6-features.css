@@ -249,3 +249,18 @@ html[data-theme="light"] .slot-name-input { background: rgba(255, 255, 255, 0.85
 #settings-panel select { max-width: 100%; }
 /* Phones: the Credits link is a second flex item of the page body, so it pushed the page wider than the screen. */
 @media (max-width: 560px) { html:not([data-layout="pc"]) body { flex-wrap: wrap; } html:not([data-layout="pc"]) .credits-link { flex: 1 0 100%; } }
+
+/* GH-8 Bottleneck mode: throughput rows, and a queue of particles behind a measure that is over its cap. Words and the
+   dashed ring carry it too, never colour alone. */
+.factory-floor { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.5rem 0; }
+.factory-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.factory-text { flex: 1 1 12rem; font-size: 0.9rem; }
+.factory-queue { letter-spacing: -0.1em; min-width: 6rem; animation: factory-queue-shove 0.9s ease-in-out infinite alternate; }
+.loop-ring-node.backed-up { outline: 3px dashed currentColor; outline-offset: 4px; animation: factory-node-strain 0.9s ease-in-out infinite alternate; }
+@keyframes factory-queue-shove { from { transform: translateX(0); } to { transform: translateX(4px); } }
+@keyframes factory-node-strain { from { outline-offset: 3px; } to { outline-offset: 7px; } }
+html[data-reduced-motion="true"] .factory-queue,
+html[data-reduced-motion="true"] .loop-ring-node.backed-up { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .factory-queue, .loop-ring-node.backed-up { animation: none; }
+}

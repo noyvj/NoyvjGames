@@ -19,6 +19,12 @@ from loop_slots import slots_to_save
 
 
 def get_state():
+    """The save. While a puzzle is being played (GH-6) it is the set-aside chain's save, not the puzzle's."""
+    with runstate.real_chain():
+        return _build_state()
+
+
+def _build_state():
     """Return every piece of Loop's tracked state as a plain, JSON-safe
     dict. `chain` is the primary stateful object in the game — its dict/
     list attributes (`circularity_investment`, `circular_fraction_log`)
@@ -118,6 +124,14 @@ def get_state():
         state["goods_tier"] = runstate.chain.tier
     if runstate.chain.tuning:
         state["tuning"] = dict(runstate.chain.tuning)  # H-2: the Sandbox Tuner's settings (a custom chain)
+    if runstate.chain.lab_funds:
+        state["lab_funds"] = runstate.chain.lab_funds  # GH-4: the Loop Lab options of this chain
+    if runstate.chain.lab_variants:
+        state["lab_variants"] = list(runstate.chain.lab_variants)
+    if runstate.chain.lab_bay:
+        state["lab_bay"] = runstate.chain.lab_bay
+    if runstate.chain.auto_tier:  # GH-9
+        state["autopilot"] = {"on": runstate.chain.auto_on, "tier": runstate.chain.auto_tier, "last": runstate.chain.auto_last}
     state.update(slots_to_save())  # H-5: the other chains and the slot names (nothing for a plain one-chain save)
     career = career_state()
     if career:
@@ -170,6 +184,10 @@ LOAD_CHECKS = (
     ("goods_tier", "Goods tier", "everyday"),
     ("donate_surplus", "Surplus donation switch", False),
     ("lifetime_pool_donated", "Pool donation total", 0.0),
+    ("lab_funds", "Loop Lab starting funds", 0),
+    ("lab_variants", "Loop Lab variants", None),
+    ("lab_bay", "Remanufacturing Bay", 0),
+    ("autopilot", "Autopilot", None),
 )
 load_report = []  # [(name, "reset" | "repaired")] from the most recent load
 

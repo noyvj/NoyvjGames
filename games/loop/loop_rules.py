@@ -59,6 +59,72 @@ def tuning_in_range(raw):
     return clean
 
 
+# GH-4 Loop Lab: the skill tree that spends Patents (rules in shared/skill_tree.py), and what its nodes unlock.
+LAB_TREE = {
+    "id": "loop_lab", "title": "Loop Lab", "currency": "Patents",
+    "branches": [{"id": "capital", "title": "Starting capital"}, {"id": "design", "title": "Design"}],
+    "nodes": [
+        {"id": "seed_1", "branch": "capital", "cost": 1, "label": "Seed funds I",
+         "description": "A chain may start with 50 extra funds."},
+        {"id": "seed_2", "branch": "capital", "cost": 2, "label": "Seed funds II",
+         "description": "Raises the extra starting funds to 100.", "requires": ["seed_1"]},
+        {"id": "seed_3", "branch": "capital", "cost": 3, "label": "Seed funds III",
+         "description": "Raises the extra starting funds to 150.", "requires": ["seed_2"]},
+        {"id": "modular", "branch": "design", "cost": 2, "label": "Modular Design",
+         "description": "Repair Networks may be built modular: 30 funds for 5.5 units."},
+        {"id": "depot", "branch": "design", "cost": 3, "label": "Take-Back Depot",
+         "description": "Recycling Loops may be built as depots: 45 funds for 8.5 units.", "requires": ["modular"]},
+        {"id": "bay", "branch": "design", "cost": 5, "label": "Fourth slot",
+         "description": "A Remanufacturing Bay: up to three, 55 funds for 10 units each.", "requires": ["depot"]},
+    ],
+}
+LAB_FUND_STEPS = {"seed_1": 50, "seed_2": 100, "seed_3": 150}
+# Investment variants: dearer per purchase, a little cheaper per unit than the base investment they replace.
+LAB_VARIANTS = {
+    "repair": {"node": "modular", "label": "Modular Design", "cost": 30, "supply": 5.5},
+    "recycle": {"node": "depot", "label": "Take-Back Depot", "cost": 45, "supply": 8.5},
+}
+LAB_BAY = {"node": "bay", "label": "Remanufacturing Bay", "cost": 55, "supply": 10.0, "max": 3}
+PATENT_CAP = 999
+
+
+def _puzzle(level_id, title, funds, goal, limit, par, kind="level", allowed=("repair", "reuse", "recycle"),
+            target=PRODUCTION_TARGET, tier="everyday", max_extracted=None, bottleneck=False, open_now=False):
+    return {"id": level_id, "title": title, "kind": kind, "funds": funds, "goal": goal, "limit": limit, "par": par,
+            "allowed": allowed, "target": target, "tier": tier, "max_extracted": max_extracted,
+            "bottleneck": bottleneck, "open_now": open_now}
+
+
+# GH-8 Bottleneck mode: each internal measure passes only so many units a cycle until it is widened.
+BOTTLENECK_CAP = 12.0
+WIDEN_UNITS = 6.0
+WIDEN_COST = 40
+WIDEN_MAX = 4
+
+
+# GH-6 Chain Puzzle Mode: every fifth level adds a rule or a mode. `par` cycles earn three stars.
+PUZZLES = (
+    _puzzle("first_link", "First link", 200, 0.4, 6, 1),
+    _puzzle("only_reuse", "Only reuse", 100, 0.9, 8, 3, allowed=("reuse",)),
+    _puzzle("repair_town", "Repair town", 60, 0.8, 8, 3, allowed=("repair",), target=70.0),
+    _puzzle("bought_in", "Bought in", 80, 0.8, 8, 2, allowed=("trade", "regional")),
+    _puzzle("small_footprint", "Small footprint", 100, 1.0, 8, 3, kind="mechanic", max_extracted=110),
+    _puzzle("heavy_goods", "Heavy goods", 100, 0.9, 9, 3, target=70.0, tier="buildings"),
+    _puzzle("far_and_near", "Far and near", 0, 1.0, 9, 3, allowed=("recycle", "overseas")),
+    _puzzle("from_nothing", "From nothing", 0, 1.0, 10, 3, allowed=("repair", "reuse"), target=70.0),
+    _puzzle("tight_yard", "Tight yard", 0, 1.0, 10, 4, tier="vehicles", max_extracted=160),
+    _puzzle("factory_floor", "Factory floor (Bottleneck mode)", 100, 1.0, 20, 4, kind="mode", target=70.0,
+            bottleneck=True, open_now=True),
+)
+
+
+# GH-9 Autopilot: seconds per cycle and the funds price of each tier, the most cycles one catch-up runs, and the cycle
+# number it stops at (the cycle log is saved, so it must not grow without end).
+AUTOPILOT_TIERS = {1: {"seconds": 60, "cost": 0}, 2: {"seconds": 30, "cost": 500}, 3: {"seconds": 15, "cost": 1500}}
+AUTOPILOT_CATCH_UP = 200
+AUTOPILOT_LAST_CYCLE = 1000
+
+
 def clean_tuning(raw):
     """H-2: a tuning that really changes the rules (all fields in range), else None: bad values and the normal rules
     both give None, because a chain with the normal rules is not custom."""

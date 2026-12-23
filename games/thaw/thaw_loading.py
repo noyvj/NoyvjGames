@@ -16,6 +16,7 @@ from thaw_events import import_events_state
 from thaw_sciencelog import MAX_PINNED, _cap_science_log, science_log
 from thaw_challenge import import_challenge_state
 from thaw_setup import import_setup_state
+from thaw_share import forget_all
 
 
 def load_state(data):
@@ -38,6 +39,7 @@ def load_state(data):
         return False
     data, found = sanitize_save(data)
     load_problems[:] = found
+    forget_all()  # G-8: remembered hand-over positions belong to the game being replaced
     import_setup_state(data, load_problems)
     import_events_state(data, load_problems)
     runstate.undo_used = data.get("undo_used") is True

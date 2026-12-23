@@ -28,7 +28,7 @@ from thaw_handlers import (
     on_temp_unit_change, on_toggle_achievements, on_toggle_archive, on_toggle_changelog,
     on_toggle_climate_scientist, on_toggle_community_compare, on_toggle_framing, on_toggle_hard_mode,
     on_toggle_hold_the_line, on_toggle_info_page, on_toggle_long_game, on_toggle_worst_case_region, on_undo,
-    on_desk_keydown, on_ladder_start, on_run_setup_click,
+    on_desk_keydown, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
 )
 from thaw_challenge import set_start_hook
 from thaw_model import SECONDARY_REGIONS
@@ -68,6 +68,7 @@ _PART_NAMES = (
     "thaw_challenge",
     "thaw_survey",
     "thaw_director",
+    "thaw_share",
     "thaw_story",
     "thaw_setup",
     "thaw_report",
@@ -150,6 +151,8 @@ def setup():
     )
     for select_id in ("routing-source", "routing-dest"):
         document.getElementById(select_id).addEventListener("change", create_proxy(on_routing_change))
+    for name, handler in (("make", on_share_make), ("copy", on_share_copy), ("take", on_share_take), ("leave", on_share_leave)):
+        document.getElementById(f"share-{name}-button").addEventListener("click", create_proxy(handler))
     for container in ("run-setup-body", "station-desk"):
         document.getElementById(container).addEventListener("click", create_proxy(on_run_setup_click))
     document.getElementById("station-desk").addEventListener("keydown", create_proxy(on_desk_keydown))

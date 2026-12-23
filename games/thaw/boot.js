@@ -27,6 +27,7 @@ const THAW_PY_MODULES = [
   "thaw_challenge.py",
   "thaw_survey.py",
   "thaw_director.py",
+  "thaw_share.py",
   "thaw_story.py",
   "thaw_setup.py",
   "thaw_report.py",
@@ -70,6 +71,10 @@ async function main() {
   // rendering stays bespoke -- see the CLAUDE.md build note for why).
   const narrativeLogSource = await (await fetch("../../shared/narrative_log.py")).text();
   pyodide.FS.writeFile("narrative_log.py", narrativeLogSource, { encoding: "utf8" });
+  // G-8: challenge codes are the shared run code (shared/run_code.py, which needs seed.py next to it).
+  for (const name of ["seed.py", "run_code.py"]) {
+    pyodide.FS.writeFile(name, await (await fetch("../../shared/" + name)).text(), { encoding: "utf8" });
+  }
   // Z-3e3: the shared best-run ghost (shared/ghost.py): Region A's pace line and its sentence are built through it.
   const ghostSource = await (await fetch("../../shared/ghost.py")).text();
   pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });

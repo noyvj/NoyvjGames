@@ -74,7 +74,7 @@
     {
       "id": "pc-options-panel",
       "title": "Game options",
-      "members": ["#hold-line", "#hard-mode", "#long-game", "#framing", "#run-setup"],
+      "members": ["#hold-line", "#hard-mode", "#long-game", "#framing", "#run-setup", "#share-run"],
       "group": "Game",
       "label": "🎚 Run setup, Hold the Line, hard mode, long game and framing"
     },

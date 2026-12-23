@@ -8,6 +8,7 @@ const LOOP_PY_MODULES = [
   "loop_bridge.py",
   "loop_best_ghost.py",
   "loop_career.py",
+  "loop_lab.py",
   "loop_ledger.py",
   "loop_messages.py",
   "loop_info_panel.py",
@@ -24,6 +25,8 @@ const LOOP_PY_MODULES = [
   "loop_narrator.py",
   "loop_cards.py",
   "loop_franchise.py",
+  "loop_puzzles.py",
+  "loop_autopilot.py",
   "loop_runoptions.py",
   "loop_slots.py",
   "loop_savegame.py",
@@ -71,6 +74,11 @@ async function main() {
   // ENGINE_MODULES loop.
   const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
   pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
+  // FY-7: the shared run code (shared/run_code.py, which needs seed.py next to it) carries ghost codes; skill_tree.py
+  // holds the Loop Lab's rules (GH-4).
+  for (const name of ["seed.py", "run_code.py", "skill_tree.py"]) {
+    pyodide.FS.writeFile(name, await (await fetch("../../shared/" + name)).text(), { encoding: "utf8" });
+  }
   // Z-3d1: the shared best-run ghost (shared/ghost.py): the Past chains graph's faint dashed best-chain line is built through it.
   const ghostSource = await (await fetch("../../shared/ghost.py")).text();
   pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });

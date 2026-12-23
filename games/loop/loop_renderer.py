@@ -13,6 +13,9 @@ from loop_effects import damage_strain_tier
 from loop_best_ghost import maybe_update_best_ghost, render_best_ghost
 from loop_ghost_codes import render_ghost
 from loop_info_panel import render_info_page
+from loop_autopilot import render_autopilot
+from loop_lab import render_lab
+from loop_puzzles import render_puzzle, unlock_puzzle_controls
 from loop_ledger import render_ledger_and_past
 from loop_messages import (
     _request_community_comparison, chain_flow_message, circular_trend_message, cycles_to_close_loop_message,
@@ -45,6 +48,7 @@ from loop_visual_maps import render_visual_views
 
 
 def render():
+    unlock_puzzle_controls()  # GH-6
     render_info_page()
     update_achievements_display()
     update_changelog_display()
@@ -60,6 +64,8 @@ def render():
     picker = document.getElementById("goods-category-picker")
     picker.hidden = runstate.chain.total_produced > 0
     render_run_options()
+    render_lab()
+    render_autopilot()
     for key in GOODS_CATEGORIES:
         button = document.getElementById(f"goods-category-{key}-button")
         if key == runstate.chain.goods_category:
@@ -298,7 +304,7 @@ def render():
 
         # H4 + H15: cost-per-unit-of-supply, and each measure's running
         # supply contribution per cycle, next to its owned count.
-        cost_per_unit = runstate.chain.unit_cost(measure) / spec["supply_per_unit"]
+        cost_per_unit = runstate.chain.unit_cost(measure) / runstate.chain.supply_per_unit(measure)
         contribution = runstate.chain.measure_supply(measure)
         focus_note = " · focus +25%" if runstate.chain.waste_focus == measure else ""
         if measure == "recycle" and runstate.chain.head_start > 0:
@@ -394,3 +400,4 @@ def render():
     render_ghost()  # GH-28 / H-7
     maybe_update_best_ghost()  # Z-3d1
     render_best_ghost()
+    render_puzzle()  # GH-6: last, so it can switch off what a puzzle does not offer
