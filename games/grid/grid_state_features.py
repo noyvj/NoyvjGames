@@ -12,6 +12,21 @@ Part of the split of the old single-file game.py: see "File map" in games/grid/C
 import copy
 
 FEATURE_FIELDS = []  # (name, default factory, clean function), in registration order
+ROUND_START_HOOKS = []  # functions(state), run at the start of advance_round()
+ROUND_END_HOOKS = []  # functions(state, info), run at the end of advance_round(); info says what the round did
+
+
+def round_start_hook(function):
+    """Decorator: run function(state) at the start of every advance_round()."""
+    ROUND_START_HOOKS.append(function)
+    return function
+
+
+def round_end_hook(function):
+    """Decorator: run function(state, info) at the end of every advance_round(). info is a dict with round, event,
+    aging, demand (the demand that round was played against) and capacity (the output that met it)."""
+    ROUND_END_HOOKS.append(function)
+    return function
 
 
 def feature_field(name, default, clean):
@@ -66,6 +81,14 @@ class GridStateFeatures:
             if value != default():
                 out[name] = copy.deepcopy(value)
         return out
+
+    def features_round_start(self):
+        for hook in ROUND_START_HOOKS:
+            hook(self)
+
+    def features_round_end(self, info):
+        for hook in ROUND_END_HOOKS:
+            hook(self, info)
 
     def features_load(self, data):
         for name, default, clean in FEATURE_FIELDS:

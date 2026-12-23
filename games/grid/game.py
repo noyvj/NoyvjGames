@@ -36,6 +36,7 @@ from grid_handlers_panels import (
     on_slot_clear, on_slot_load, on_slot_new, on_slot_save, on_slot_select, on_start_option_change,
     on_toggle_career, on_toggle_ironman, on_undo_build,
 )
+from grid_extras_handlers import wire_extras_listeners
 from grid_handlers_play import (
     _make_build_handler, _make_maintain_handler, _make_maintenance_schedule_handler, _make_plan_sort_handler,
     _make_plant_key_handler, _make_retire_handler, _make_sandbox_balance_handler, on_advance_round, on_auto_advance,
@@ -55,6 +56,7 @@ _PART_NAMES = (
     "grid_rules",
     "grid_runstate",
     "grid_state_features",
+    "grid_challenges",
     "grid_state_round",
     "grid_state_extras",
     "grid_state",
@@ -75,6 +77,8 @@ _PART_NAMES = (
     "grid_summary",
     "grid_skyline",
     "grid_ribbon",
+    "grid_challenge_ui",
+    "grid_after_action",
     "grid_achievement_cards",
     "grid_runs",
     "grid_sandbox",
@@ -93,6 +97,7 @@ _PART_NAMES = (
     "grid_loading",
     "grid_handlers_panels",
     "grid_handlers_play",
+    "grid_extras_handlers",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -303,6 +308,7 @@ def setup():
     document.getElementById("policy-decline-button").addEventListener(
         "click", create_proxy(on_decline_policy)
     )
+    wire_extras_listeners()  # the newer features' own buttons (grid_extras_handlers.py)
     render()
     _seed_achievement_toast_baseline()
 

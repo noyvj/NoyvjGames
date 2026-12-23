@@ -144,6 +144,15 @@
       ],
       "group": "Game",
       "label": "💾 Run slots"
+    },
+    {
+      "id": "pc-challenge-panel",
+      "title": "Challenges",
+      "members": [
+        "#challenge-panel"
+      ],
+      "group": "Game",
+      "label": "🏅 Challenges"
     }
   ],
   "readouts": [
@@ -205,7 +214,8 @@
     "stagebar": [],
     "stage": [
       ".grid-visual",
-      "#ribbon-note", "#skyline-strip",
+      "#ribbon-note",
+      "#skyline-strip",
       "#plants",
       "#plant-mix"
     ],

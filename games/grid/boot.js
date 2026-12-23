@@ -6,6 +6,7 @@ const GRID_PY_MODULES = [
   "grid_rules.py",
   "grid_runstate.py",
   "grid_state_features.py",
+  "grid_challenges.py",
   "grid_state_round.py",
   "grid_state_extras.py",
   "grid_state.py",
@@ -26,6 +27,8 @@ const GRID_PY_MODULES = [
   "grid_summary.py",
   "grid_skyline.py",
   "grid_ribbon.py",
+  "grid_challenge_ui.py",
+  "grid_after_action.py",
   "grid_achievement_cards.py",
   "grid_runs.py",
   "grid_sandbox.py",
@@ -44,6 +47,7 @@ const GRID_PY_MODULES = [
   "grid_loading.py",
   "grid_handlers_panels.py",
   "grid_handlers_play.py",
+  "grid_extras_handlers.py",
 ];
 
 async function main() {

@@ -21,9 +21,10 @@ from grid_rules import (
 from grid_state_round import GridStateRound
 from grid_state_extras import GridStateExtras
 from grid_state_features import GridStateFeatures
+from grid_challenges import GridStateChallenges
 
 
-class GridState(GridStateRound, GridStateExtras, GridStateFeatures):
+class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults

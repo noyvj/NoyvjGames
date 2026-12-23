@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: opt-in challenges. A Challenges panel offers four goals to pick before your first build: Net-Zero Sprint (90% of capacity from solar, wind and hydro, in as few rounds as you can), Coal Forever (grade B or better after 20 rounds with at least two coal plants still standing), Frugal (never more than 300 funds spent on building and maintenance between two rounds, grade C or better) and Nuclear Renaissance (grade B or better with no wind or solar ever built). Each has its own badge and saved best. Missing one costs nothing: the run carries on as a normal run."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: ribbon-cutting. Building a plant now gives its row a quick pop and flash, a bigger one for the first plant of each type, with a line in words (\"Ribbon cut: your first Solar plant is up!\"). When your grid first passes 25, 50 and 75% clean the skyline brightens once. Settings has a checkbox to turn the effects off, Reduce motion turns them off too, and the words always stay. Nothing about the game changes."
     },
     {

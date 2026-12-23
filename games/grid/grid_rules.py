@@ -445,6 +445,32 @@ GRANT_FINE = 70
 GRANT_REPAIR_AGE = 3.0
 GRANT_CONTEST_ROUNDS = 2
 
+# GC-27 opt-in challenges: chosen before the first build, judged after CHALLENGE_ROUNDS rounds (Net-Zero Sprint can be won
+# earlier). Nothing is lost by missing one: the run carries on as a normal run. "best" says what the saved best means.
+CHALLENGE_ROUNDS = 20
+CHALLENGE_RENEWABLE_GOAL = 0.9
+CHALLENGE_FRUGAL_LIMIT = 300
+CHALLENGE_MIN_COAL = 2
+CHALLENGE_ORDER = ("net_zero_sprint", "coal_forever", "frugal", "nuclear_renaissance")
+CHALLENGES = {
+    "net_zero_sprint": {
+        "name": "Net-Zero Sprint", "badge": "Sprinter", "best": "rounds",
+        "goal": f"Get 90% of your capacity from solar, wind and hydro within {CHALLENGE_ROUNDS} rounds. The fewer rounds, the better.",
+    },
+    "coal_forever": {
+        "name": "Coal Forever", "badge": "Coal Keeper", "best": "score",
+        "goal": f"After {CHALLENGE_ROUNDS} rounds, hold grade B or better while at least {CHALLENGE_MIN_COAL} coal plants are still standing.",
+    },
+    "frugal": {
+        "name": "Frugal", "badge": "Penny Planner", "best": "score",
+        "goal": f"Never spend more than {CHALLENGE_FRUGAL_LIMIT} funds on building and maintenance between two rounds, and hold grade C or better after {CHALLENGE_ROUNDS} rounds.",
+    },
+    "nuclear_renaissance": {
+        "name": "Nuclear Renaissance", "badge": "Atom Smith", "best": "score",
+        "goal": f"Hold grade B or better after {CHALLENGE_ROUNDS} rounds without ever building a wind or solar plant.",
+    },
+}
+
 BOSS_ROUND_INTERVAL = 8
 BOSS_REWARD_FUNDS = 150
 

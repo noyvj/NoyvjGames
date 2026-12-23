@@ -17,3 +17,7 @@
 }
 html[data-reduced-motion="true"] .ribbon-a, html[data-reduced-motion="true"] .ribbon-b,
 html[data-reduced-motion="true"] .skyline-graphic.ribbon-a, html[data-reduced-motion="true"] .skyline-graphic.ribbon-b { animation: none !important; }
+
+/* GC-27: challenge panel. The four best lines are one string with line breaks. */
+.challenge-bests { white-space: pre-line; }
+#challenge-cycle-button { min-height: 44px; }

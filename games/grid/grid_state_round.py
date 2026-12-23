@@ -178,6 +178,7 @@ class GridStateRound:
         if weather_rng is None:
             weather_rng = self.stream("weather").random
         self.undo_record = None
+        self.features_round_start()
         # GC-25: an offer nobody answered lapses as declined when the round moves on.
         if self.grant_offer is not None:
             self.decline_grant()
@@ -413,6 +414,10 @@ class GridStateRound:
             "perfect": perfect_round,
             "immunity": immunity_round,
         }
+        self.features_round_end({
+            "round": round_played, "event": event, "aging": aging_event, "demand": demand_played,
+            "capacity": effective_capacity,
+        })
 
     def renewable_weather_factors(self, round_number=None):
         """The output factor each renewable type gets in a round with weather variability on, in the

@@ -11,7 +11,7 @@ import skill_tree
 import grid_runstate as runstate
 from grid_rules import (
     CAREER_GRADE_POINTS, CAREER_HISTORY_MAX, CAREER_SERIES_POINTS, CAREER_STORAGE_KEY, CAREER_TREE,
-    LOADOUT_NODES, PLANT_TYPES, SCENARIOS, SEED_GAME,
+    CHALLENGES, LOADOUT_NODES, PLANT_TYPES, SCENARIOS, SEED_GAME,
 )
 from grid_sandbox_state import SANDBOX_ALL_PERKS
 from grid_whatif import WHATIF_STRATEGIES
@@ -216,6 +216,22 @@ def run_ghost_traces(clean_fractions, funds, label=""):
     return {"clean": clean, "funds": funds_rec.trace(label) if len(funds) == len(clean_fractions) else None}
 
 
+def _validate_challenge_records(raw):
+    """GC-27: {challenge id: {"wins": n, "best": n}} for the known challenges only; {} when nothing valid."""
+    out = {}
+    if not isinstance(raw, dict):
+        return out
+    for cid in CHALLENGES:
+        entry = raw.get(cid)
+        if not isinstance(entry, dict):
+            continue
+        wins = int(_career_number(entry.get("wins"), 0, 0, 100000))
+        best = _career_number(entry.get("best"), 0, 0, 1000000)
+        if wins > 0:
+            out[cid] = {"wins": wins, "best": int(best) if CHALLENGES[cid]["best"] == "rounds" else float(best)}
+    return out
+
+
 def validate_career(raw):
     """Coerce anything (corrupt JSON, hand-edited save) into a valid career
     dict; every bad field falls back to its default."""
@@ -245,6 +261,9 @@ def validate_career(raw):
         valid = [_validate_run_record(entry) for entry in history]
         out["history"] = [entry for entry in valid if entry is not None][-CAREER_HISTORY_MAX:]
     out["lifetime"] = _validate_lifetime(raw.get("lifetime"))
+    challenge_records = _validate_challenge_records(raw.get("challenges"))
+    if challenge_records:  # GC-27: written only once a challenge was won, so older careers stay as they were
+        out["challenges"] = challenge_records
     # Z-3c: the shared best-run ghost. A save from before it existed has none, so it is migrated from the
     # best finished run in the history (the one ghost_record() used to pick); a bad one is dropped the same way.
     ghost_saved = _validate_career_ghost(raw.get("ghost"))
