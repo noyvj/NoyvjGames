@@ -93,6 +93,7 @@ def run_lazy(body):
     prelude = f"""
 import json, sys
 sys.path.insert(0, {str(GAME_DIR)!r})
+sys.path.insert(0, {str(ROOT / 'shared')!r})
 PACKS = {PACK_MODULES!r}
 def block():
     for m in PACKS:

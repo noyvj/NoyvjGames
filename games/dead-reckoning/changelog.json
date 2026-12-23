@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "Replay: after you sail a chart, open Replay to watch the passage play back move by move, with Play, Pause, Step, Back, three speeds and a slider. \"Copy code for this run\" makes a short REPLAY code that anyone can paste into their own Replay panel to see the same chart and moves (a daily chart that is not yet over for them stays hidden). A replay is read-only: it never changes your save, stars or achievements, sends nothing anywhere, and does not play by itself when reduced motion is on. Runs that used the par plan, and a plan or Watch-by-watch passage resumed after a reload, cannot be coded and the panel says so."
+    },
+    {
       "date": "2026-10-12",
       "entry": "Dead Reckoning now opens faster. Only the first chapter is there when the game starts; each later chapter, the practice charts and the two-ship practice option load the first time you open them (a few kilobytes each, with a small loading note), and the chart list says which ones \"load when opened\". Your saves and stars are untouched, and if something cannot load you are told in plain words and can simply try again."
     },
