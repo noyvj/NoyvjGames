@@ -16,6 +16,8 @@ Company and motivation for the owner while building; ideas and dreams, not playt
 - **Moods:** three numbers, boredom, curiosity, attachment, changed by what happens in games (a surprise raises curiosity, a repeat raises boredom, a long streak with a favourite raises attachment) and read when it picks what to play and what to write.
 - **Dreams** combine 2 or 3 real memories into one strange idea. Every dream must quote the memory ids it used; the code rejects a dream that cites none (guards against generic ideas, and against weak small models).
 
+**Confirmed by the owner 2026-12-23:** the first resident is Ohm, the Optimizer; v1 stays Signal only (a second game comes after v1 works, not before).
+
 ## Playstyles (owner request 2026-12-23: characters are gamer styles, not just quirks)
 Each resident is built on one playstyle, and it is happiest when a game lets it play that style to the full. The style is DATA (a small profile file), so more residents can be added later without new code; v1 builds one.
 - **Style profile:** a handful of weights (efficiency, risk, novelty, completion, exploit-seeking, randomness) that shape (1) the persona prompt, (2) which legal move it leans toward, (3) which game or mode it picks, (4) what it remembers (the moments where its style paid off or was blocked), (5) what it dreams (ideas that would give its style more room).
