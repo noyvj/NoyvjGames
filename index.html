@@ -335,6 +335,14 @@
       <p id="rarest-note" class="community-highlights-text">Your five rarest achievements, by the share of players who have earned them.</p>
       <ul id="rarest-list" class="rarest-list"></ul>
     </section>
+
+    <!-- Y-11: the community activity feed (hub-activity.js). Hidden until the server answers. -->
+    <section id="activity-section" class="continue-playing-section" aria-labelledby="activity-heading" hidden>
+      <h2 id="activity-heading" class="continue-playing-heading">Around the site this week</h2>
+      <ul id="activity-list" class="activity-list"></ul>
+      <label id="activity-opt" class="activity-opt" hidden><input type="checkbox" id="activity-show-name"> Show my username in these lines, with the game and the day I played</label>
+      <p id="activity-status" class="community-highlights-text" role="status"></p>
+    </section>
   </details>
 
   <!-- GN-18: the owner's Playtest queue (owner-playtest.js). Empty and hidden for everyone but the signed-in owner. -->
@@ -1227,6 +1235,7 @@
   <script src="hub-shell.js"></script>
   <script src="hub-nav.js"></script>
 <script src="hub-challenges.js"></script>
+<script src="hub-activity.js"></script>
 <script src="shared/update-pins.js"></script>
   <script src="hub-status.js"></script>
   <script src="hub-shortcuts.js"></script>

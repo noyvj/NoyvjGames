@@ -524,3 +524,14 @@ class ClaimReport(Base):
     is_fixed = Column(Boolean, nullable=False, default=False)
     fixed_note = Column(String, nullable=True)
     fixed_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class ActivitySetting(Base):
+    """Y-11: whether an account wants its username shown in the hub activity feed (off unless switched on).
+    A new table, so create_all builds it. Removed with the account and part of its export."""
+
+    __tablename__ = "activity_settings"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    show_name = Column(Boolean, nullable=False, default=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

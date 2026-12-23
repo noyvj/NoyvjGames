@@ -110,6 +110,9 @@ EXPECTED_ROUTES = [
     ("GET", "/claim-reports"),
     ("PATCH", "/claim-reports/{report_id}"),
     ("PATCH", "/claim-reports/{report_id}/fixed"),
+    ("GET", "/activity"),
+    ("GET", "/users/me/activity"),
+    ("PUT", "/users/me/activity"),
 ]
 
 
