@@ -306,6 +306,7 @@ def main(argv):
     ok &= run([PY, "scripts/generate-seo.py"], "sitemap, robots, JSON-LD, meta")
     ok &= run([PY, "scripts/sync-game-jsonld.py"], "inline JSON-LD in each game page")
     ok &= run([PY, "scripts/generate-share-cards.py"], "share cards")
+    ok &= run([PY, "scripts/generate-game-pages.py"], "per-game info pages")
     ok &= run([PY, "scripts/generate-save-fixtures.py", slug], "save fixtures")
     ok &= run([PY, "scripts/generate-offline-manifest.py"], "offline manifest")
     port = free_port()

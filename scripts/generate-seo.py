@@ -4,7 +4,7 @@
 Run from anywhere:  python3 scripts/generate-seo.py   (add --check to verify only; writes nothing)
 
 Outputs (all committed; re-run when a game is added or a public page appears):
-  sitemap.xml            the public hub pages plus one entry per hub-linked game (games/<slug>/)
+  sitemap.xml            the public hub pages plus, per hub-linked game, games/<slug>/ and its info page game/<slug>/
   robots.txt             allows everything public and points at the sitemap. It deliberately does NOT
                          name the owner-only pages (admin.html, ideas.html, warframe_build_tracker/):
                          a Disallow line is a public advertisement of the very URL it hides. Those
@@ -123,6 +123,7 @@ def sitemap(games):
                      "1.0" if filename == "index.html" else "0.6"))
     for game in games:
         rows.append((sitedata.game_url(game["slug"]), game["updated"], "weekly", "0.8"))
+        rows.append((sitedata.info_url(game["slug"]), game["updated"], "monthly", "0.5"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url, lastmod, freq, prio in rows:
         lines += ["  <url>", f"    <loc>{escape(url)}</loc>"]

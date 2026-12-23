@@ -2298,6 +2298,8 @@ html[data-theme="light"] .today-medal { border-color: rgba(70, 95, 170, 0.7); }
 /* Y-9 / Y-18: the per-card actions row (shown with the other card details). */
 .title-card-actions { flex: 0 0 auto; padding: 0 1.4rem 0.6rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.8rem; }
 .title-card-actions:empty { display: none; }
+.title-card-about { color: #8fb0e8; text-align: center; padding: 0.35rem 0; }
+html[data-theme="light"] .title-card-about { color: #1d3fa8; }
 .title-card-actions > * { flex-shrink: 0; }
 .title-card-offline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
 .title-card-offline[hidden] { display: none; }

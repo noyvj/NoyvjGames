@@ -594,6 +594,13 @@ allTitleCards.forEach((card) => {
     const actions = document.createElement("div");
     actions.className = "title-card-actions";
     card.insertBefore(actions, button);
+    // Y-6: the game's own info page (rating, achievements, progress), shown with the other card details.
+    const about = document.createElement("a");
+    about.className = "title-card-about";
+    about.href = `game/${encodeURIComponent(widget.dataset.gameSlug)}/`;
+    about.textContent = "About this game";
+    about.setAttribute("aria-label", `About ${(card.querySelector(".title-card-name")?.textContent || "this game").trim()}`);
+    actions.appendChild(about);
   }
 });
 
