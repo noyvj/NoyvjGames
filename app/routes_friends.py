@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, StrictBool
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+import challenges
 import friends
 from auth import _normalize_username, get_current_user
 from database import get_db
@@ -48,6 +49,7 @@ def _friend_rows(db: Session, user: User) -> dict:
             .filter(UserProfile.user_id.in_(ids), UserProfile.is_public.is_(True)).all()
         }
     out = {"friends": [], "incoming": [], "outgoing": []}
+    dares = challenges.from_friends(db, user.id, friends.friend_ids(db, user.id))
     for link in links:
         other = friends.other_id(link, user.id)
         name = names.get(other)
@@ -61,6 +63,7 @@ def _friend_rows(db: Session, user: User) -> dict:
         entry = {
             "username": name, "shares": shares, "last_played": None, "streak_days": None,
             "profile_visible": other in public or bool(row and row.profile_friends),
+            "challenges": dares.get(other, []),
         }
         if shares:
             entry.update(friends.activity_of(db, other))

@@ -95,6 +95,12 @@ EXPECTED_ROUTES = [
     ("POST", "/users/me/friends"),
     ("POST", "/users/me/friends/{username}/accept"),
     ("DELETE", "/users/me/friends/{username}"),
+    ("POST", "/challenges"),
+    ("GET", "/challenges"),
+    ("POST", "/challenges/seen"),
+    ("GET", "/challenges/{code}"),
+    ("POST", "/challenges/{code}/results"),
+    ("DELETE", "/challenges/{code}"),
 ]
 
 

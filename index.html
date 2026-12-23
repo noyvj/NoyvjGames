@@ -298,6 +298,13 @@
       </div>
     </section>
 
+    <!-- Z-2: "a friend beat your challenge" (hub-challenges.js), signed-in players only, hidden when there is none. -->
+    <section id="challenge-news-section" class="continue-playing-section" aria-labelledby="challenge-news-heading" hidden>
+      <h2 id="challenge-news-heading" class="continue-playing-heading">Challenge news</h2>
+      <ul id="challenge-news-list" class="rarest-list"></ul>
+      <p><a href="friends.html">See your challenges</a></p>
+    </section>
+
     <section id="recently-added-section" class="continue-playing-section" aria-labelledby="recently-added-heading" hidden>
       <h2 id="recently-added-heading" class="continue-playing-heading">Recently added</h2>
       <div id="recently-added-list" class="continue-playing-list"></div>
@@ -1218,6 +1225,7 @@
   <script src="hub-offline.js"></script>
   <script src="hub-shell.js"></script>
   <script src="hub-nav.js"></script>
+<script src="hub-challenges.js"></script>
   <script src="hub-status.js"></script>
   <script src="hub-shortcuts.js"></script>
   <script>

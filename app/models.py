@@ -436,3 +436,39 @@ class FriendActivity(Base):
     last_game = Column(String, nullable=False)
     last_day = Column(String, nullable=False)  # "YYYY-MM-DD" (UTC)
     streak_days = Column(Integer, nullable=False, default=1, server_default="1")
+
+
+class Challenge(Base):
+    """Z-2: "beat my score on this seed". Created only when a signed-in player ticks the box; the
+    link itself works without it. Holds the game slug, the seed or puzzle code, one number and who
+    may answer ("friends" or "link"). No free text. One row per (account, game, seed)."""
+
+    __tablename__ = "challenges"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", "seed", name="uq_challenge_seed"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    code = Column(String, unique=True, nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    seed = Column(String, nullable=False)
+    score = Column(Float, nullable=False)
+    audience = Column(String, nullable=False, default="friends", server_default="friends")
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class ChallengeResult(Base):
+    """Z-2: a player's answer to a challenge, sent only when they press "send my result". One row per
+    (challenge, account), their best. `seen` is the challenger's "I have read this note" flag."""
+
+    __tablename__ = "challenge_results"
+    __table_args__ = (UniqueConstraint("challenge_id", "user_id", name="uq_challenge_result"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    challenge_id = Column(String, ForeignKey("challenges.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    score = Column(Float, nullable=False)
+    beat = Column(Boolean, nullable=False, default=False, server_default=false())
+    seen = Column(Boolean, nullable=False, default=False, server_default=false())
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

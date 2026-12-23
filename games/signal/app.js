@@ -336,6 +336,41 @@
     document.addEventListener("pointerdown", function (ev) { if (!ev.isPrimary || !boardEl.contains(ev.target)) hideMagnifier(); });
   }
 
+  // ---- challenge links (Z-2, shared/challenge.js) ----------------------------------------------
+  // "?challenge=<seed>&beat=<pings>": the seed is a practice code or "YYYY-MM-DD:easy|hard", the score
+  // is the pings a winning run used.
+  function seedOfView(v) { return v.session.type === "practice" ? v.session.code : v.session.date + ":" + v.session.mode; }
+
+  function openChallengePuzzle(seed) {
+    var daily = /^(\d{4}-\d{2}-\d{2}):(easy|hard)$/.exec(seed);
+    if (daily) { $("practice-controls").hidden = true; act({ action: "open", date: daily[1], mode: daily[2] }); return; }
+    if (!/^P-[EHWB][0-9A-Z]{5}$/.test(seed)) return;
+    var held = A.currentState && A.currentState.practice;
+    var go = function () { $("practice-controls").hidden = false; act({ action: "practice", code: seed }, { slow: true }); };
+    if (held && held.code !== seed && held.result === "inprogress" && held.pings && held.pings.length) {
+      confirmThen("signal-open-challenge", "Open the challenge? Your unfinished practice puzzle will be dropped.", "Open challenge", false, go);
+    } else go();
+  }
+
+  var dare = null;
+
+  function initChallenge() {
+    if (!window.NoyvjChallenge) return;
+    dare = window.NoyvjChallenge.init({ game: GAME, order: "asc", unit: "pings", unitOne: "ping", banner: $("challenge-banner"), slot: $("challenge-slot") });
+    if (dare.challenge) { A.cachedValid = false; setMessage("Opening a challenge..."); }   // no taps queue on the old board
+  }
+
+  // Called by applyResponse for every engine answer. A "boot" (first load, a loaded save, a new day)
+  // picks the saved puzzle, so the challenged one is opened again after it.
+  function challengeNote(resp, req) {
+    if (!dare || !resp.view) return;
+    if (dare.challenge && req && req.action === "boot" && seedOfView(resp.view) !== dare.challenge.seed) {
+      setTimeout(function () { openChallengePuzzle(dare.challenge.seed); }, 0);
+    }
+    var res = resp.view.result;
+    dare.result(res ? { seed: seedOfView(resp.view), won: !!res.won, score: res.pings_used } : null);
+  }
+
   function init() {
     A.tool = "ping";
     A.currentState = jsonParse(lsGet(LS_STATE) || "null");
@@ -352,6 +387,7 @@
     A.cursor = { r: Math.floor(A.view.board.n / 2), c: Math.floor(A.view.board.n / 2) };
     restoreResumeState();
     A.replayInit();
+    initChallenge();
     wire();
     render();
     renderAchievements();
@@ -440,6 +476,9 @@
 
     applyTransform();
   })();
+
+  // what the other parts use (see the File map in CLAUDE.md)
+  A.challengeNote = challengeNote;
 
   window.SignalApp = { timings: timings, act: act, getView: function () { return A.view; }, startEngine: startEngine };
   window.SignalTimings = timings;

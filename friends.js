@@ -75,6 +75,48 @@
     return n === 1 ? "Played today or yesterday." : "Played " + n + " days in a row.";
   }
 
+  // Z-2: a challenge link for one of the games, from the stored seed and score.
+  function challengeHref(c) {
+    return window.NoyvjChallenge.link({ base: new URL("games/" + encodeURIComponent(c.game) + "/index.html", location.href).href, seed: c.seed, score: c.score, code: c.code });
+  }
+
+  const amount = (n, unit) => n + " " + (n === 1 ? String(unit).replace(/s$/, "") : unit);
+
+  function appendChallenges(li, friend) {
+    if (!window.NoyvjChallenge || !Array.isArray(friend.challenges) || !friend.challenges.length) return;
+    const list = el("ul", "fr-sub");
+    friend.challenges.forEach((c) => {
+      const item = el("li");
+      const a = el("a", "", "Challenge in " + gameName(c.game) + ": beat " + amount(c.score, c.unit));
+      a.href = challengeHref(c);
+      item.append(a);
+      if (c.date) item.append(" (" + c.date + ")");
+      if (c.your_score !== null && c.your_score !== undefined) item.append(". You scored " + amount(c.your_score, c.unit) + ".");
+      list.append(item);
+    });
+    li.append(list);
+  }
+
+  async function loadMine() {
+    const res = await api("GET", "/challenges");
+    const created = res.ok && res.data && Array.isArray(res.data.created) ? res.data.created : [];
+    const box = $("fr-challenges");
+    box.textContent = "";
+    $("fr-challenges-card").hidden = !created.length;
+    created.forEach((c) => {
+      const li = personRow(gameName(c.game) + ": " + amount(c.score, c.unit), [button("Delete", "Delete the " + gameName(c.game) + " challenge", async () => {
+        const out = await api("DELETE", "/challenges/" + encodeURIComponent(c.code));
+        if (out.ok) loadMine();
+      })]);
+      li.append(el("p", "fr-line", (c.audience === "link" ? "Anyone with the link may answer." : "Friends only.") + (c.date ? " Sent " + c.date + "." : "")));
+      const results = el("ul", "fr-sub");
+      (c.results || []).forEach((r) => results.append(el("li", "", r.username + ": " + amount(r.score, c.unit) + (r.beat ? " (beat you)" : ""))));
+      if (!(c.results || []).length) results.append(el("li", "", "No results yet."));
+      li.append(results);
+      box.append(li);
+    });
+  }
+
   function renderFriend(friend) {
     const path = "/users/me/friends/" + encodeURIComponent(friend.username);
     const li = personRow(friend.username, [button("Remove", "Remove " + friend.username, () => {
@@ -94,7 +136,7 @@
       p.append(a);
       li.append(p);
     }
-    if (window.NoyvjFriendChallenges) window.NoyvjFriendChallenges.appendTo(li, friend, gameName);
+    appendChallenges(li, friend);
     return li;
   }
 
@@ -155,7 +197,7 @@
     }
     const loaded = window.HubGames ? window.HubGames.load() : Promise.resolve([]);
     games = (await loaded.catch(() => [])) || [];
-    if ((await load()) && window.NoyvjFriendChallenges) window.NoyvjFriendChallenges.loadMine(api, gameName);
+    if (await load()) loadMine();
   }
 
   [["fr-accept", "accept_requests"], ["fr-share", "share_activity"], ["fr-profile", "profile_friends"]].forEach(([id, key]) => {

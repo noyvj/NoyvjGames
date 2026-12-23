@@ -90,3 +90,28 @@ def test_phone_width_has_no_sideways_scroll(harness):
     h.page.wait_for_selector("#fr-app:not([hidden])")
     assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert h.page.evaluate("[...document.querySelectorAll('.fr-button')].every(b => b.getBoundingClientRect().height >= 44)")
+
+
+def test_challenge_links_show_under_each_friend_and_the_ones_you_sent(harness):
+    dare = {"code": "abcdEFGH_12", "game": "signal", "seed": "2026-12-24:hard", "score": 4, "unit": "pings",
+            "order": "asc", "audience": "friends", "date": "2026-12-24", "your_score": 1}
+    data = dict(LIST, friends=[dict(LIST["friends"][0], challenges=[dare])])
+    h = harness(init_scripts=[TOKEN], size=(360, 740))
+    h.api_responses[("GET", "/users/me/friends")] = (200, data)
+    h.api_responses[("GET", "/challenges")] = (200, {"notes": [], "created": [
+        dict(dare, code="mine_000001", results=[{"username": "<i>mara</i>", "score": 1, "beat": True}])]})
+    h.api_responses[("DELETE", "/challenges/mine_000001")] = (200, {"removed": True})
+    h.goto("/friends.html")
+    link = h.page.locator("a:has-text('Challenge in')")
+    link.wait_for()
+    assert link.inner_text().endswith("beat 4 pings")
+    assert link.get_attribute("href").endswith("/games/signal/index.html?challenge=2026-12-24%3Ahard&beat=4&c=abcdEFGH_12#play")
+    assert "You scored 1 ping." in h.page.inner_text("#fr-friends")
+    sent = h.page.locator("#fr-challenges")
+    sent.locator("li").first.wait_for()
+    assert "<i>mara</i>: 1 ping (beat you)" in sent.inner_text() and sent.locator("i").count() == 0
+    assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    h.page.click("#fr-challenges button:has-text('Delete')")
+    h.page.wait_for_timeout(300)
+    assert any(c[0] == "DELETE" and c[1] == "/challenges/mine_000001" for c in h.api_calls)
+    assert h.errors == []

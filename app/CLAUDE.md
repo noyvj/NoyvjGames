@@ -35,6 +35,8 @@ compared byte for byte before and after).
 | `routes_profiles.py` | player profiles (`/users/me/profile...`, public `GET /profiles/{username}`) | 3 |
 | `routes_friends.py` | the friends list `/users/me/friends...` (Y-4; off until switched on, mutual accept, no messages) | 3 |
 | `friends.py` | the friends rules: switches, pairs, the last-played record (only while sharing is on) | 1 |
+| `routes_challenges.py` | challenge links `POST/GET /challenges` (Z-2) | 3 |
+| `challenges.py` | which games can be challenged (`register_game`), seed and score rules | 1 |
 | `ghosts.py` | ghost settlements: helpers AND `make_router(...)` (the routes; `main.py` calls it, passing in the auth functions) | 3 |
 | `auth.py` | `get_current_user`, `get_current_user_optional`, `require_admin`, `OWNER_USERNAME`, `owner_signup_allowed`, `_normalize_username`, `_test_user_ids` | 2 |
 | `schemas_saves.py` | save-code constants and `SaveIn`, `SaveUpdate`, `SaveOut` (shared by `routes_core` and `routes_account_saves`) | 2 |
@@ -173,11 +175,13 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_friends.py** (session): GET /users/me/friends -> `settings`, `friends`, `incoming`, `outgoing`; PUT /users/me/friends/settings: `accept_requests?`, `share_activity?`, `profile_friends?` -> `settings`; POST /users/me/friends: `username` -> `status` ("sent"/"friends"; one 404 for no-such-name and not-accepting); POST /users/me/friends/{username}/accept; DELETE /users/me/friends/{username} (unfriend, decline or cancel)
 
+**routes_challenges.py**: POST /challenges: `game`, `seed`, `score`, `opt_in`, `audience?` ("friends" default, or "link") -> the challenge with its `code`; session. GET /challenges -> `created` (with results), `notes` (unread "beat you"); session. POST /challenges/seen: `ids` -> `seen`; session. GET /challenges/{code} -> game, seed, score, `from` (friends only unless audience is link), `can_answer`; session?. POST /challenges/{code}/results: `score`, `opt_in` -> `recorded`, `beat`; session (friends only unless "link"). DELETE /challenges/{code}; session
+
 **routes_profiles.py**: GET /users/me/profile; PUT /users/me/profile: `ProfilePut` (`is_public?`, `favourite_game?`, `progress?`, `event_badges?`); POST /users/me/profile/backfill -> `updated`, `profile`; all session (update brake per account). GET /profiles/{username} session? (404 for both "no such account" and "not public"; a friends-only profile answers accepted friends)
 
 ### Models and tables (`models.py`)
 
-`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity. Passwords are never stored: only `password_hash` (`salt$digest`).
+`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results. Passwords are never stored: only `password_hash` (`salt$digest`).
 
 ### Test conventions (`tests/`)
 

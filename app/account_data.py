@@ -22,9 +22,10 @@ from sqlalchemy.orm import Session
 
 import stats
 from models import (
-    AnswerReport, AuthSession, BugReport, Feedback, FriendActivity, FriendLink, FriendSettings, GhostSeries, HelpfulVote,
+    AnswerReport, AuthSession, BugReport, Challenge, ChallengeResult, Feedback, FriendActivity, FriendLink, FriendSettings, GhostSeries, HelpfulVote,
     LeaderboardEntry, PageView, Rating, Save, SaveSnapshot, ScoreEntry, ScoreProfile, User, UserProfile,
 )
+import challenges
 import friends
 import profiles
 
@@ -108,6 +109,7 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
         ],
         "profile": profiles.export_block(db, user),
         "friends": _friends_block(db, user),
+        "challenges": _challenges_block(db, user),
         "published_ghosts": [   # R-33: what this account published (numbers only), if anything
             {"game_id": g.game_id, "scenario": g.scenario, "hard": bool(g.hard), "final_era": g.era,
              "seasons": g.seasons, "series": g.series_json}
@@ -141,6 +143,18 @@ def _friends_block(db: Session, user: User) -> dict:
     }
 
 
+def _challenges_block(db: Session, user: User) -> dict:
+    """Z-2: the challenges this account sent and the results it sent to others."""
+    return {
+        "sent": [challenges.summary(r) for r in db.query(Challenge).filter(Challenge.user_id == user.id).all()],
+        "answers": [
+            {"game": c.game_id, "seed": c.seed, "score": r.score, "beat": bool(r.beat), "updated_at": _iso(r.updated_at)}
+            for r, c in db.query(ChallengeResult, Challenge).join(Challenge, Challenge.id == ChallengeResult.challenge_id)
+            .filter(ChallengeResult.user_id == user.id).all()
+        ],
+    }
+
+
 def _settings_of(user: User) -> dict:
     import json
 
@@ -171,6 +185,10 @@ def delete_account(db: Session, user: User) -> dict:
         ("ghost_series", GhostSeries),   # R-33: the opt-in published trajectory
     ):
         removed[label] = db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
+    sent = [row[0] for row in db.query(Challenge.id).filter(Challenge.user_id == uid).all()]
+    removed["challenge_results"] = db.query(ChallengeResult).filter(ChallengeResult.user_id == uid).delete(synchronize_session=False)
+    challenges.drop(db, sent)
+    removed["challenges"] = len(sent)
     removed["friends"] = db.query(FriendLink).filter(or_(FriendLink.user_a == uid, FriendLink.user_b == uid)).delete(synchronize_session=False)
     for model in (FriendSettings, FriendActivity):
         db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
