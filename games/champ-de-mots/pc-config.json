@@ -141,6 +141,11 @@
       "Hardcore mode"
     ],
     [
+      "seasons-panel",
+      "seasons-toggle-button",
+      "Farm seasons"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -275,6 +280,7 @@
       "#legend"
     ],
     "side": [
+      "#season-strip",
       "#mascot",
       "#status > .controls",
       "#placement-hint",
@@ -286,6 +292,7 @@
       "#mascot-toggle-button",
       "#recap-toggle-button",
       "#hardcore-toggle-button",
+      "#seasons-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

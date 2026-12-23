@@ -103,3 +103,33 @@ def test_hardcore_mode_makes_the_first_question_typed_on_a_phone(base):
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         assert page.errors == []
         browser.close()
+
+
+def test_the_seasonal_strip_falls_normally_and_holds_still_under_reduced_motion(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 1440, 900)
+        page.evaluate("window.studyToday = () => '2026-10-15'; pyodide.runPython('import __main__ as g; g.render()')")
+        page.wait_for_selector("#season-strip", state="visible")
+        assert "leaves are falling" in page.inner_text("#season-caption")
+        name = "getComputedStyle(document.querySelector('.season-particle')).animationName"
+        assert page.evaluate(name) == "season-fall"
+        page.emulate_media(reduced_motion="reduce")
+        assert page.evaluate(name) == "none"
+        page.click("#seasons-toggle-button")
+        page.click("#season-weather-button")
+        assert page.locator(".season-particle").count() == 0
+        page.click("#season-pick-off-button")
+        page.wait_for_selector("#season-strip", state="hidden")
+        assert page.errors == []
+        browser.close()
+
+
+def test_the_seasonal_strip_fits_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.evaluate("window.studyToday = () => '2026-12-23'; pyodide.runPython('import __main__ as g; g.render()')")
+        page.wait_for_selector("#season-strip", state="visible")
+        assert "little snow" in page.inner_text("#season-caption")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()

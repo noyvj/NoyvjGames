@@ -23,6 +23,7 @@ from champ_accent import render_accent_bars
 from champ_shop import render_shop
 from champ_extras import render_extras
 from champ_mascot import render_mascot
+from champ_seasons import render_seasons
 from champ_practice import render_practice
 from champ_wateropts import render_water_options
 from champ_farm import render_farm, render_status
@@ -55,6 +56,7 @@ def render():
     render_accent_bars()
     render_water_options()
     render_shop()
+    render_seasons()
     render_mascot()
     render_extras()
     minigames.render()
