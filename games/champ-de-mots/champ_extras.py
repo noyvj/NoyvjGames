@@ -24,11 +24,11 @@ NO_GROWTH_NOTE = "Does not grow plots: this practice counts toward your practice
 
 
 def register_extra(key, title, icon, render_body, growth_note=NO_GROWTH_NOTE, available=None, on_open=None,
-                   on_close=None):
+                   on_close=None, toggle_label=None):
     """Add a panel. render_body(body) fills the empty `body` element; available() may return (ok, reason)."""
     EXTRAS[key] = {
         "title": title, "icon": icon, "render_body": render_body, "growth_note": growth_note,
-        "available": available, "on_open": on_open, "on_close": on_close,
+        "available": available, "on_open": on_open, "on_close": on_close, "toggle_label": toggle_label,
     }
     _PROXIES.setdefault(key, [])
 
@@ -159,7 +159,8 @@ def render_extras():
             ok, reason = spec["available"]()
         toggle.disabled = not ok and key not in OPEN
         toggle.title = reason if not ok else ""
-        toggle.innerText = f"Close {spec['title'].lower()}" if key in OPEN else f"{spec['icon']} {spec['title']}"
+        closed_label = spec["toggle_label"]() if spec["toggle_label"] is not None else f"{spec['icon']} {spec['title']}"
+        toggle.innerText = f"Close {spec['title'].lower()}" if key in OPEN else closed_label
         if key not in OPEN:
             if not panel.hidden:
                 _destroy(key)

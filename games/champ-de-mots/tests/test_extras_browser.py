@@ -69,3 +69,21 @@ def test_the_scarecrow_is_drawn_beside_the_farm_and_can_be_hidden(base):
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         assert page.errors == []
         browser.close()
+
+
+def test_the_weekly_recap_card_opens_and_saves_a_picture(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 1440, 900)
+        page.evaluate(
+            "pyodide.runPython('import __main__ as g; s = g.week_stats; s.update(week=5, watered=7, best_combo=4, new_auto=2, "
+            "prev={\"week\": 4, \"watered\": 7, \"best_combo\": 4, \"new_auto\": 2, \"hardest\": \"\", \"hardest_misses\": 0}); g.render()')"
+        )
+        assert "(ready)" in page.inner_text("#recap-toggle-button")
+        page.click("#recap-toggle-button")
+        page.wait_for_selector("#recap-panel", state="visible")
+        assert "Plots watered: 7" in page.inner_text("#recap-panel")
+        with page.expect_download() as download:
+            page.click("#recap-picture-button")
+        assert download.value.suggested_filename == "le-champ-de-mots-recap.png"
+        assert page.errors == []
+        browser.close()

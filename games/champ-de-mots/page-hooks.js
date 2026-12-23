@@ -51,6 +51,38 @@ window.championDownload = function (filename, text, mime) {
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   } catch (e) { /* a download is a nicety; never break the game */ }
 };
+window.championRecapImage = function (title, linesJson) {
+  // L-21: the weekly recap as a PNG card (drawn here, downloaded here; Python only supplies the words).
+  try {
+    const lines = JSON.parse(linesJson);
+    const canvas = document.createElement("canvas");
+    canvas.width = 800;
+    canvas.height = 120 + lines.length * 58;
+    const g = canvas.getContext("2d");
+    g.fillStyle = "#f6f1de";
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.strokeStyle = "#5b7a3a";
+    g.lineWidth = 8;
+    g.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
+    g.fillStyle = "#2f4a1c";
+    g.font = "bold 36px sans-serif";
+    g.fillText(title, 36, 70);
+    g.font = "28px sans-serif";
+    g.fillStyle = "#3b2a14";
+    lines.forEach(function (line, i) { g.fillText(line, 36, 128 + i * 58); });
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "le-champ-de-mots-recap.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }, "image/png");
+  } catch (e) { /* a picture is a nicety; never break the game */ }
+};
 window.submitAnswerReport = function (jsonPayload) {
   fetch("https://noyvjgames.fastapicloud.dev/answer-reports", {
     method: "POST",

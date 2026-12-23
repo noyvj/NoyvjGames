@@ -131,6 +131,11 @@
       "Scarecrow"
     ],
     [
+      "recap-panel",
+      "recap-toggle-button",
+      "Weekly recap"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -274,6 +279,7 @@
       "#focus-toggle-button",
       "#stickers-toggle-button",
       "#mascot-toggle-button",
+      "#recap-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

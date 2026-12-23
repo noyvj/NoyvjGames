@@ -164,6 +164,8 @@ class FarmState:
     def __init__(self, catalog):
         self.catalog = catalog
         self.current_day = 0
+        # Called as on_review(plot_id, correct) after every scheduled review; the weekly recap's tallies use it.
+        self.on_review = None
         self.plots = []
         self.plots_by_id = {}
         self.rows = []
@@ -277,13 +279,16 @@ class FarmState:
         if plot is None:
             return None
         self.invalidate_unlocks()
-        return schedule_after_review(
+        result = schedule_after_review(
             plot,
             correct,
             self.current_day if day is None else day,
             combo=combo,
             confidence=confidence,
         )
+        if self.on_review is not None:
+            self.on_review(plot_id, correct)
+        return result
 
     def advance_day(self, days=1):
         self.current_day += max(0, int(days))
