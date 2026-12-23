@@ -55,6 +55,8 @@ const GRID_PY_MODULES = [
   "grid_advance.py",
   "grid_careerpanel.py",
   "grid_replay_ui.py",
+  "grid_ui.py",
+  "grid_compare.py",
   "grid_weekly.py",
   "grid_renderer.py",
   "grid_loading.py",

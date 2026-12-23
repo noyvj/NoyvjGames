@@ -225,6 +225,15 @@
       ],
       "group": "Game",
       "label": "🎞️ Replay code"
+    },
+    {
+      "id": "pc-runs-panel",
+      "title": "Compare two runs",
+      "members": [
+        "#compare-panel"
+      ],
+      "group": "Game",
+      "label": "⚖️ Compare two runs"
     }
   ],
   "readouts": [

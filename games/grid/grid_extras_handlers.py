@@ -15,6 +15,7 @@ from grid_campaign_ui import share_text
 from grid_careerpanel import _copy_to_clipboard
 from grid_rules import CHALLENGE_ORDER
 from grid_replay_ui import copy_code, make_code, show_replay
+from grid_compare import on_compare_click, render_compare
 from grid_runs import _start_new_run
 from grid_renderer import render
 from grid_handlers_play import on_auto_advance
@@ -237,5 +238,7 @@ def wire_extras_listeners():
     document.getElementById("replay-copy-button").addEventListener("click", create_proxy(on_replay_copy))
     document.getElementById("replay-watch-button").addEventListener("click", create_proxy(on_replay_watch))
     document.getElementById("replay-slider").addEventListener("input", create_proxy(on_replay_scrub))
+    document.getElementById("compare-body").addEventListener("click", create_proxy(on_compare_click))
+    document.getElementById("compare-panel").addEventListener("toggle", create_proxy(lambda event=None: render_compare()))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

@@ -37,6 +37,7 @@ from grid_ribbon import render_ribbon
 from grid_campaign_ui import render_campaign
 from grid_custom_ui import render_custom
 from grid_replay_ui import render_replay
+from grid_compare import render_compare
 from grid_challenge_ui import render_challenges
 from grid_features_ui import render_autopilot, render_market, render_rnd, render_storm, render_town
 from grid_achievement_cards import update_achievements_display
@@ -145,6 +146,7 @@ def render():
     render_campaign()
     render_custom()
     render_replay()
+    render_compare()
     render_town()
     render_storm()
     render_rnd()

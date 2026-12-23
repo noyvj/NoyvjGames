@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "New: Compare two runs. A new panel saves the run you are playing as A or B (kept in this browser) and lays their trend graphs over each other: clean share, emissions, funds or demand by round, with a table of where each one started and ended. A is a solid line with round markers and B a dashed line with square ones. It only reads your run."
+    },
+    {
       "date": "2026-12-23",
       "entry": "New: the weekly challenge. In weeks when the hub picks Grid, a small card in the corner offers one of three campaign levels (Coal town, Old guard, Net-zero grid). Tap Take it on and, if you have not built anything yet, the level is started for you; the card then tracks it and says when you have won it. It is a campaign run, so it stays unranked, nothing is timed, and you can step back at any time with nothing lost."
     },
