@@ -7,6 +7,14 @@ rule really needs, which switches the lesson starts with, and what kind of lesso
   two       two features decide together. Proof: the two reach the target; no single feature and no starting set does.
   distract  the needed features decide, the rest is noise that tempts the tree. Proof: the needed features reach the target;
             the lesson STARTS with every switch on and that set does NOT reach it, so choosing matters.
+  shortcut  (shelf 4, tools/lesson_specs_s45.py) like distract, but one flagged feature lines up with the answer in the training table
+            only (`proxy`): all switches on does NOT clear, the proxy alone does not, and some wrong answer is a "shortcut".
+  fair      (shelf 5) a shortcut that only holds for one group of cases (`groups`, group 0 is the well-represented one): Pip is right for
+            that group and wrong for the other. The proof also needs a gap between the groups with every switch on.
+  group     (shelf 5) the rule really differs by group, so the group feature must be switched ON; without it Pip is right for the big
+            group and wrong for the small one.
+  mislabel  (shelf 5) some training examples (`flip` of them, from the small group) carry the wrong answer; they have to be set aside.
+            Proof: no set of switches clears with them in, the best set clears without them, and a wrong answer is "mislabelled".
 
 All data is invented. `rule` gets a dict {feature id: value} and returns the bin index. The builder (build_lessons.py) draws the cases
 with a seeded generator and keeps the first seed whose tables pass the proof for the lesson's kind, so every table is fixed and reproducible.
@@ -186,3 +194,6 @@ lesson(id="drone-pings", shelf=2, kind="distract", noun="Ping", bins=["Real", "E
                  num("pingid", "Ping ID", 100, 999, "its id number"), kind("region", "Region", ["north", "south", "east", "west"], "where it came from")],
        rule=lambda v: 0 if v["power"] >= 5 and v["fresh"] else 1, needs=["power", "fresh"],
        learned="A ping is real when its power is 5 or more and it is fresh.")
+
+
+import lesson_specs_s45  # noqa: E402,F401  (shelves 4 and 5 add their specs to SPECS)

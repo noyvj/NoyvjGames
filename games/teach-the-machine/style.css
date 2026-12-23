@@ -64,7 +64,7 @@ button[disabled], button[aria-disabled="true"] { opacity: 0.55; cursor: default;
 .btn-short { display: none; }
 @media (max-width: 420px) { .btn-long { display: none; } .btn-short { display: inline; } }
 
-.stat-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
+.stat-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
 .stat { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 0.3rem; text-align: center; min-width: 0; }
 .stat-label { display: block; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.03em; line-height: 1.15; overflow-wrap: anywhere; }
 .stat-value { display: block; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -199,3 +199,32 @@ html[data-effects="on"][data-reduced-motion="false"] .done-card.fresh { animatio
 .info-page-source-note, .info-page-tie-in { color: var(--muted); font-size: 0.85rem; margin: 0.2rem 0; }
 .info-live { border: 1px dashed var(--edge); border-radius: 8px; padding: 0.4rem 0.7rem; }
 .info-live-text { margin: 0.2rem 0; }
+
+/* Milestone 4: groups, set-aside examples, the suggestion ladder and the goals strip. Never colour alone: every state here is also a word or a border style. */
+.case-group { font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.5rem; }
+.case-group::before { content: "\25A3  "; }
+.group-lines { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.15rem; font-weight: 600; }
+.group-lines .gap-line { border: 2px dashed var(--edge); border-radius: 8px; padding: 0.2rem 0.5rem; }
+.group-lines .gap-line::before { content: "\2717  "; }
+.case.aside { border-style: dashed; border-width: 2px; opacity: 0.75; }
+.case.hinted, .switch.hinted { border-style: dashed; border-width: 4px; border-color: var(--focus); }
+.aside-tag { font-size: 0.75rem; font-weight: 800; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.5rem; }
+.aside-btn { justify-self: start; font-size: 0.85rem; padding: 0.2rem 0.7rem; }
+.sw-hint { grid-column: 2; font-size: 0.78rem; font-weight: 800; }
+.sw-hint:empty { display: none; }
+.shelf-block.off { border-style: dotted; opacity: 0.7; }
+.hint-box { margin: 0.5rem 0; }
+.hint-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.hint-item { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0.6rem; background: var(--surface); border-radius: 8px; border-left-width: 6px; border-left-style: solid; border-left-color: var(--edge); }
+.hint-label { font-weight: 800; flex: 0 0 4.6rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em; }
+.hint-label::before { margin-right: 0.3rem; }
+.hint-rung-1 { border-left-style: dotted; }
+.hint-rung-1 .hint-label::before { content: "\2022"; }
+.hint-rung-2 { border-left-style: dashed; }
+.hint-rung-2 .hint-label::before { content: "\25B8"; }
+.hint-rung-3 { border-left-style: solid; }
+.hint-rung-3 .hint-label::before { content: "\25A0"; }
+.hint-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.goals-slot:empty { display: none; }
+.goals-slot { margin: 0.5rem 0; }
+@media (max-width: 380px) { .hint-item { flex-direction: column; gap: 0.1rem; } .hint-label { flex-basis: auto; } }

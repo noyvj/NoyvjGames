@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-23",
+      "entry": "Two more shelves, so Teach the Machine now has 40 lessons. Shortcuts: something lines up with the answer in Pip's training cases only by habit, and Pip leans on it. Fair Treatment: Pip is right on average but wrong for one group of cases, because the training table hardly had any of them; some lessons need Pip told which group a case is from, and in three of them the log holds wrong answers that you can set aside. After a test each group gets its own line. There is also a suggestion button (a nudge, then a hint, then the answer after a question; nothing opens until you press), a strip of three goals, a Hints stat, and a Settings switch to hide the Fair Treatment shelf."
+    },
+    {
       "date": "2026-10-12",
       "entry": "Teach the Machine now has an opening screen with Continue, New Game and Saves, a short skippable tutorial that you can bring back from the Tutorial button, and a keyboard help list on the ? key. Esc closes whatever is open, and Start over still asks before it clears anything."
     },

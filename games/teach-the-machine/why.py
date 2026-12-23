@@ -12,8 +12,8 @@ guess and the Why panel's path is the very path the learner walked (learner.trac
   5 too_few       none of the above: the right things, no flaw in the data, and the training table simply left a gap near the line
                   between the bins, so Pip drew the line in the wrong place
 
-Shelves 1 to 3 have no shortcut and no mislabelled lessons (those come with shelves 4 and 5), but the rules are all here and tested on
-small made-up lessons.
+Shelves 1 to 3 have no shortcut and no mislabelled lessons; shelf 4 (Shortcuts) brings the shortcut ones and shelf 5 (Fair Treatment) the
+ones with mislabelled examples, which the player can set aside (the `drop` argument: positions in the training table).
 """
 
 import learner
@@ -31,6 +31,13 @@ CATEGORIES = (
     {"id": "mislabelled", "name": "Mislabelled example", "about": "One training example carried the wrong label, and Pip believed it.",
      "example": "A cracked pipe was filed as 'Sound' in the training table. Pip trusted the label and learned that cracked pipes ring true."},
 )
+LOOK = {   # where a player is most likely to meet each kind of mistake (shown in the notebook while the entry is still empty)
+    "missing": "Try a lesson with a needed switch turned off.",
+    "too_few": "Clear a lesson with exactly the right switches, then open a Why on anything still wrong.",
+    "distracting": "Leave every switch on in a lesson of the Distractions shelf.",
+    "shortcut": "The Shortcuts shelf is full of them.",
+    "mislabelled": "On the Fair Treatment shelf some lessons have a log with a wrong answer in it.",
+}
 CATEGORY_IDS = tuple(c["id"] for c in CATEGORIES)
 BY_ID = {c["id"]: c for c in CATEGORIES}
 MAX_NEIGHBOURS = 3
@@ -38,43 +45,48 @@ MAX_NEIGHBOURS = 3
 _cache = {}
 
 
-def _tree(lesson, on, drop=False):
-    key = (lesson["id"], tuple(lessonkit.order_set(lesson, on)), drop)
+def _tree(lesson, on, drop=(), flagged=False):
+    key = (lesson["id"], tuple(lessonkit.order_set(lesson, on)), tuple(sorted(drop)), flagged)
     if key not in _cache:
         if len(_cache) > 4000:
             _cache.clear()
-        _cache[key] = lessonkit.fit(lesson, set(on), drop_flagged=drop)
+        _cache[key] = lessonkit.fit(lesson, set(on), drop_flagged=flagged, drop=drop)
     return _cache[key]
 
 
-def _right(lesson, on, case, drop=False):
-    return learner.predict(_tree(lesson, on, drop), case) == case["label"]
+def _right(lesson, on, case, drop=(), flagged=False):
+    return learner.predict(_tree(lesson, on, drop, flagged), case) == case["label"]
 
 
-def checks(lesson, on, case):
-    """The four counterfactual rules in order: [(category id, True/False)]. The fifth, too_few, is whatever none of these catch."""
+def checks(lesson, on, case, drop=()):
+    """The four counterfactual rules in order: [(category id, True/False)]. The fifth, too_few, is whatever none of these catch.
+    `drop` is the training positions the player has already set aside: every counterfactual starts from that table, and a mislabelled
+    example the player has already set aside cannot be the cause."""
     on = set(on)
+    drop = frozenset(drop)
     needs = set(lesson["needs"])
     shortcuts = set(lesson["shortcuts"])
     return [
-        ("mislabelled", bool(lesson["mislabelled"]) and _right(lesson, on, case, drop=True)),
-        ("missing", bool(needs - on) and _right(lesson, on | needs, case)),
-        ("shortcut", bool(on & shortcuts) and _right(lesson, on - shortcuts, case)),
-        ("distracting", bool(on - needs) and bool(on & needs) and _right(lesson, on & needs, case)),
+        ("mislabelled", bool(set(lesson["mislabelled"]) - drop) and _right(lesson, on, case, drop, flagged=True)),
+        ("missing", bool(needs - on) and _right(lesson, on | needs, case, drop)),
+        ("shortcut", bool(on & shortcuts) and _right(lesson, on - shortcuts, case, drop)),
+        ("distracting", bool(on - needs) and bool(on & needs) and _right(lesson, on & needs, case, drop)),
     ]
 
 
-def categorise(lesson, on, case):
+def categorise(lesson, on, case, drop=()):
     """The one category of a wrong answer."""
-    for cid, hit in checks(lesson, on, case):
+    for cid, hit in checks(lesson, on, case, drop):
         if hit:
             return cid
     return "too_few"
 
 
-def _neighbours(lesson, on, tree, case, key):
+def _neighbours(lesson, on, tree, case, key, drop=()):
     same = []
-    for t in lesson["train_cases"]:
+    for i, t in enumerate(lesson["train_cases"]):
+        if i in drop:
+            continue
         steps, _ = learner.trace(tree, lesson["by_id"], t)
         if learner.leaf_key(steps) == key:
             same.append((learner.distance(lesson["features"], on, case, t), t))
@@ -105,13 +117,13 @@ def _because(lesson, on, category, steps, case):
             "gap, and Pip's line was in the wrong place." % noun)
 
 
-def explain(lesson, on, tree, case):
+def explain(lesson, on, tree, case, drop=()):
     """Everything the Why panel shows for one wrong answer."""
     by_id = lesson["by_id"]
     steps, leaf = learner.trace(tree, by_id, case)
-    category = categorise(lesson, on, case)
+    category = categorise(lesson, on, case, drop)
     bins = lesson["bins"]
-    neighbours = _neighbours(lesson, on, tree, case, learner.leaf_key(steps))
+    neighbours = _neighbours(lesson, on, tree, case, learner.leaf_key(steps), drop)
     decisive = None
     if steps:
         last = steps[-1]
@@ -122,7 +134,7 @@ def explain(lesson, on, tree, case):
         "steps": [{"question": s["question"], "value": s["value"], "answer": s["answer"]} for s in steps],
         "decisive": decisive,
         "group": {"n": leaf["n"], "counts": [{"bin": bins[i], "n": n} for i, n in enumerate(leaf["counts"])]},
-        "neighbours": [{"name": t["name"], "chips": chips(lesson, on, t), "label": bins[t["label"]]} for t in neighbours],
+        "neighbours": [{"id": t["id"], "name": t["name"], "chips": chips(lesson, on, t), "label": bins[t["label"]]} for t in neighbours],
         "category": category, "category_name": BY_ID[category]["name"],
         "because": _because(lesson, on, category, steps, case),
         "looking_at": [by_id[f]["label"] for f in lesson["fids"] if f in on],

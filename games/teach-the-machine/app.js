@@ -3,7 +3,7 @@
    mistake a wrong answer was: it asks the engine, and draws the reply. */
 (function () {
   "use strict";
-  var ENGINE_MODULES = ["learner.py", "lessonkit.py", "lessons_s1.py", "lessons_s2.py", "lessons_s3.py", "lessons.py", "why.py", "info.py"];
+  var ENGINE_MODULES = ["learner.py", "lessonkit.py", "lessons_s1.py", "lessons_s2.py", "lessons_s3.py", "lessons_s4.py", "lessons_s5.py", "lessons.py", "why.py", "info.py", "hints.py", "goals.py"];
   var STORE_KEY = "teach-the-machine:state";
   var BACKUP_KEY = "teach-the-machine:state-backup";
   var BEFORE_NEW_KEY = "teach-the-machine:state-before-new-game";
@@ -15,6 +15,9 @@
   var infoLiveDone = false;
   var lastWhyButton = null;
   var knownCleared = null;
+  var goalsPanel = null;
+  var HINTS_KEY = "teach-the-machine:hints-hidden";
+  var FAIR_KEY = "teach-the-machine:fair-shelf";
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* convenience only */ } }
@@ -69,6 +72,7 @@
     bumpStat("stat-whys", t.whys);
     bumpStat("stat-notebook", t.notebook + "/" + t.notebook_total);
     bumpStat("stat-trains", t.trains);
+    bumpStat("stat-hints", t.hints);
   }
 
   // ---- cases and chips --------------------------------------------------------------------------------
@@ -131,6 +135,7 @@
         btn.appendChild(el("span", "sw-name", f.label));
         btn.appendChild(el("span", "sw-state", ""));
         btn.appendChild(el("span", "sw-about", f.about + " (" + f.range + ")"));
+        btn.appendChild(el("span", "sw-hint", ""));
         btn.addEventListener("click", function () { send({ action: "toggle", feature: f.id }); });
         li.appendChild(btn);
         list.appendChild(li);
@@ -140,27 +145,51 @@
       var btn = list.children[i].firstChild;
       btn.setAttribute("aria-checked", String(f.on));
       setText(btn.querySelector(".sw-state"), f.on ? "ON" : "OFF");
+      var mark = view.hint && view.hint.mark && view.hint.mark.feature === f.id ? view.hint.mark.turn : "";
+      btn.classList.toggle("hinted", Boolean(mark));
+      setText(btn.querySelector(".sw-hint"), mark ? "Hint: switch " + mark : "");
       btn.setAttribute("aria-label", f.label + ", " + (f.on ? "on" : "off") + ". " + f.about + ". Key " + f.key + ".");
     });
   }
 
   function renderTrainList() {
     var l = view.lesson;
-    var sig = l.id + "|" + l.features.map(function (f) { return f.on ? 1 : 0; }).join("");
-    setText($("train-summary"), "Pip's training " + l.noun.toLowerCase() + "s (" + l.train.length + ")");
+    var mark = view.hint && view.hint.mark && view.hint.mark.case ? view.hint.mark.case : "";
+    var sig = l.id + "|" + l.features.map(function (f) { return f.on ? 1 : 0; }).join("") + "|" + l.aside.join(",") + "|" + mark;
+    setText($("train-summary"), "Pip's training " + l.noun.toLowerCase() + "s (" + (l.train.length - l.aside.length) + (l.aside.length ? " studied, " + l.aside.length + " set aside" : "") + ")");
+    var groups = $("train-groups");
+    groups.hidden = !l.train_groups.length;
+    if (l.train_groups.length) setText(groups, "Who is in the training table: " + l.train_groups.map(function (g) { return g.n + " from " + g.name; }).join(", ") + ". The unseen cases may not match.");
+    var aside = $("train-aside-note");
+    aside.hidden = !l.can_aside;
+    if (l.can_aside) setText(aside, "This lesson's log may hold a wrong answer. Pip believes every label it studies. You can set up to " + l.aside_max + " examples aside; Set aside and Put back are free, and Pip does not study an example that is set aside.");
     if (sig === trainSig) return;
     trainSig = sig;
     var list = $("train-list");
     list.textContent = "";
     l.train.forEach(function (c) {
-      var li = el("li", "case");
+      var li = el("li", "case" + (c.aside ? " aside" : "") + (c.id === mark ? " hinted" : ""));
+      li.id = "case-" + c.id;
       var head = el("div", "case-head");
       head.appendChild(el("span", "case-name", c.name));
+      if (c.group) head.appendChild(el("span", "case-group", c.group));
       head.appendChild(el("span", "case-answer", "Answer: " + c.answer));
+      if (c.aside) head.appendChild(el("span", "aside-tag", "Set aside"));
+      if (c.id === mark) head.appendChild(el("span", "aside-tag", "Hint: look here"));
       li.appendChild(head);
       li.appendChild(chipRow(c.chips));
+      if (l.can_aside) li.appendChild(asideButton(c.id, c.name, c.aside));
       list.appendChild(li);
     });
+    if (mark && !$("train-details").open) $("train-details").open = true;
+  }
+  function asideButton(id, name, isAside) {
+    var btn = el("button", "aside-btn", isAside ? "Put back" : "Set aside");
+    btn.type = "button";
+    btn.setAttribute("aria-label", (isAside ? "Put back " : "Set aside ") + name);
+    btn.setAttribute("data-testid", "ttm-aside-" + id);
+    btn.addEventListener("click", function () { send({ action: "aside", case: id }); });
+    return btn;
   }
 
   function renderTree() {
@@ -186,6 +215,14 @@
     var r = l.result;
     setText($("result-heading"), "Unseen " + l.noun.toLowerCase() + "s");
     setText($("result-score"), "Pip got " + r.right + " of " + r.total + " right. It needs " + r.need + (r.passed ? ". Lesson cleared." : "."));
+    var gl = $("result-groups");
+    gl.hidden = !r.groups;
+    if (r.groups) {
+      gl.textContent = "";
+      r.groups.forEach(function (g) { gl.appendChild(el("li", null, g.name + ": " + g.right + " of " + g.total + " right.")); });
+      var low = r.groups.filter(function (g) { return g.right / g.total < 0.7; });
+      if (low.length) gl.appendChild(el("li", "gap-line", "Not fair yet: Pip does much worse for " + low.map(function (g) { return g.name; }).join(" and ") + ". Open a Why on one of its wrong answers."));
+    }
     var sig = l.id + JSON.stringify(r.cases.map(function (c) { return [c.id, c.right, c.pip, c.explained]; })) + l.features.map(function (f) { return f.on ? 1 : 0; }).join("");
     if (sig === resultSig) return;
     resultSig = sig;
@@ -196,6 +233,7 @@
       var main = el("div");
       var head = el("div", "case-head");
       head.appendChild(el("span", "case-name", c.name));
+      if (c.group) head.appendChild(el("span", "case-group", c.group));
       head.appendChild(el("span", "verdict " + (c.right ? "right" : "wrong"), c.right ? "Right" : "Wrong"));
       head.appendChild(el("span", "case-answer", c.right ? "Pip said " + c.pip + "." : "Pip said " + c.pip + ". The answer is " + c.truth + "."));
       main.appendChild(head);
@@ -242,6 +280,7 @@
       head.appendChild(el("span", "case-answer", "Answer: " + n.label));
       li.appendChild(head);
       li.appendChild(chipRow(n.chips));
+      if (l.can_aside) li.appendChild(asideButton(n.id, n.name, false));
       list.appendChild(li);
     });
     if (wasHidden || box.dataset.case !== w.case) {
@@ -269,19 +308,20 @@
     var holder = $("shelf-list");
     holder.textContent = "";
     view.shelves.forEach(function (s) {
-      var block = el("div", "shelf-block" + (s.open ? "" : " locked"));
+      var block = el("div", "shelf-block" + (s.open ? "" : " locked") + (s.off ? " off" : ""));
       block.appendChild(el("h3", null, s.name + " - " + s.done + " of " + s.total + " cleared"));
-      block.appendChild(el("p", "note blurb", s.open ? s.blurb : "Locked. Clear " + plural(s.need, "more lesson", "more lessons") + " on " + s.after + " to open this shelf (" + s.need_total + " in all)."));
+      block.appendChild(el("p", "note blurb", s.off ? "Switched off in Settings. Your cleared lessons here stay cleared." : s.open ? s.blurb : "Locked. Clear " + plural(s.need, "more lesson", "more lessons") + " on " + s.after + " to open this shelf (" + s.need_total + " in all)."));
       var grid = el("ul", "lesson-grid");
       s.lessons.forEach(function (l) {
         var li = el("li");
         var btn = el("button", "lesson-btn" + (l.cleared ? " cleared" : "") + (l.current ? " current" : ""));
         btn.type = "button";
         btn.appendChild(el("span", "lb-name", l.number + ". " + l.title));
-        btn.appendChild(el("span", "lb-meta", !s.open ? "Locked" : l.cleared ? (l.best ? "Cleared, best features" : "Cleared") : "Open"));
+        btn.appendChild(el("span", "lb-meta", s.off ? "Off" : !s.open ? "Locked" : l.cleared ? (l.best ? "Cleared, best features" : "Cleared") : "Open"));
         btn.setAttribute("data-testid", "ttm-lesson-" + l.id);
-        if (!s.open) btn.setAttribute("aria-disabled", "true");
+        if (!s.open || s.off) btn.setAttribute("aria-disabled", "true");
         btn.addEventListener("click", function () {
+          if (s.off) { showToast("The Fair Treatment shelf is switched off in Settings."); return; }
           if (!s.open) { showToast("Clear " + plural(s.need, "more lesson", "more lessons") + " on " + s.after + " first."); return; }
           send({ action: "pick", lesson: l.id });
           setPanel("lessons-panel", "lessons-toggle-button", false);
@@ -316,7 +356,7 @@
         d.appendChild(el("p", null, "An example: " + e.example));
         d.appendChild(el("p", "card-src", "You found this in: " + e.lessons.join(", ") + "."));
       } else {
-        d.appendChild(el("p", null, e.later ? "Examples turn up on a later shelf." : "Open a Why on a wrong answer to look for this kind of mistake."));
+        d.appendChild(el("p", null, "Open a Why on a wrong answer to look for this kind of mistake. " + e.look));
       }
       holder.appendChild(d);
     });
@@ -441,6 +481,55 @@
     }).catch(function () { renderChangelog([]); });
   }
 
+  // ---- the suggestion ladder (the engine owns every rule; this only shows the rungs the player has pressed for) --------------
+  var RUNG_LABELS = { 1: "Nudge", 2: "Hint", 3: "Answer" };
+  function renderHints() {
+    var ui = view.hint_ui;
+    var shown = lsGet(HINTS_KEY) !== "1";
+    $("hint-box").hidden = !shown;
+    $("hints-checkbox").checked = shown;
+    var button = $("hint-button");
+    button.hidden = ui.next === 0;
+    setText(button, ui.label || "Would you like a suggestion?");
+    var h = view.hint;
+    $("hint-apply-button").hidden = !(h && h.can_apply);
+    var note = "";
+    if (ui.next === 1) note = "Nothing is shown until you press. Suggestions are free and never change a cleared lesson.";
+    else if (ui.next === 3) note = "The answer asks first. Nothing changes until you press Set it for me.";
+    setText($("hint-note"), note);
+    var list = $("hint-list");
+    var sig = h ? [h.rung, h.nudge, h.hint, h.answer].join("|") : "";
+    if (list.dataset.sig === sig) return;
+    list.dataset.sig = sig;
+    list.textContent = "";
+    list.hidden = !h;
+    if (!h) return;
+    [[1, h.nudge], [2, h.hint], [3, h.answer]].forEach(function (pair) {
+      if (pair[0] > h.rung || !pair[1]) return;
+      var li = el("li", "hint-item hint-rung-" + pair[0]);
+      li.appendChild(el("span", "hint-label", RUNG_LABELS[pair[0]]));
+      li.appendChild(el("span", "hint-text", pair[1]));
+      list.appendChild(li);
+    });
+  }
+  function pressHint(confirmed) {
+    if (!view || view.hint_ui.next === 0 || $("hint-box").hidden) return;
+    if (view.hint_ui.next === 3 && !confirmed) {
+      askThen("teach-the-machine-hint-answer", "Show the answer? It names the best switches" + (view.lesson.can_aside ? " and the wrong examples" : "") + ". Nothing is lost, and nothing changes until you press Set it for me.", "Show it", function () { pressHint(true); });
+      return;
+    }
+    var result = send({ action: "hint", confirm: confirmed === true });
+    if (!result) return;
+    var items = $("hint-list").querySelectorAll(".hint-item");
+    if (result.ok && items.length) { var last = items[items.length - 1]; last.setAttribute("tabindex", "-1"); last.focus({ preventScroll: true }); }
+  }
+  function wireGoals() {
+    if (!window.NoyvjGoals) return;
+    goalsPanel = window.NoyvjGoals.mount("#goals", { game: "teach-the-machine", title: "Goals", getGoals: function () { return view ? view.goals : []; } });
+    if (goalsPanel && window.NoyvjGoals.bindCheckbox) window.NoyvjGoals.bindCheckbox(goalsPanel, "#goals-checkbox");
+  }
+  function fairOn() { return lsGet(FAIR_KEY) !== "off"; }
+
   // ---- the tutorial (shared/tutorial.js; offered from the opening screen, restartable from the toolbar) ----------------
   // A step whose element is hidden at that moment (the unseen cases before a Test) is shown as a centred card instead.
   var TUTORIAL_STEPS = [
@@ -449,6 +538,8 @@
     { selector: "#train-button", title: "Train", text: "Train makes Pip study its training cases and grow a tree of questions from only the features that are on. You can change the switches and train again as often as you like." },
     { selector: "#test-button", title: "Test", text: "Test asks Pip about cases it has never seen. Each one is marked Right or Wrong, and Pip needs enough right to clear the lesson." },
     { selector: "#result-box", title: "Why was it wrong?", text: "Every wrong answer has a Why button. It shows the exact questions the case went through, the training cases that looked alike, and which of five kinds of mistake it was." },
+    { selector: "#hint-box", title: "Stuck? Ask", text: "The suggestion button never opens by itself. A nudge says what Pip might be fooled by, a hint marks one switch to turn (or one training case to look at), and the last rung, after a question, names the best switches and can set them for you. Suggestions are free." },
+    { selector: "#goals", title: "Your goals", text: "Three goals stay in view, in any order: clearing lessons, explaining wrong answers, filling the Failure Notebook, training Pip. Everything you do counts toward something here." },
     { selector: "#lamp-words", title: "Pip's lamp", text: "The lamp on Pip's head and the sentence under it say how the lesson stands: waiting, trained, puzzled or pleased. The sentence always says it in words as well." },
     { selector: "#lessons-toggle-button", title: "Lessons and shelves", text: "Lessons sit on shelves of eight. Clear any five on a shelf to open the next shelf, and inside a shelf you can go in any order. Clearing a lesson with exactly the right features earns the best mark." },
     { selector: "#notebook-toggle-button", title: "The Failure Notebook", text: "The first time you open a Why on an example of a kind of mistake, it is written into the notebook. Cleared lessons also keep a card of what Pip learned." },
@@ -465,6 +556,8 @@
     renderTree();
     renderResult();
     renderWhy();
+    renderHints();
+    if (goalsPanel) goalsPanel.refresh();
     renderShelves();
     renderNotebook();
     renderGallery();
@@ -534,6 +627,15 @@
     $("train-button").addEventListener("click", function () { send({ action: "train" }); });
     $("test-button").addEventListener("click", function () { send({ action: "test" }); });
     $("reset-switches-button").addEventListener("click", function () { send({ action: "reset_switches" }); });
+    $("hint-button").addEventListener("click", function () { pressHint(false); });
+    $("hint-apply-button").addEventListener("click", function () { send({ action: "hint_apply" }); $("train-button").focus({ preventScroll: true }); });
+    $("hints-checkbox").addEventListener("change", function () { lsSet(HINTS_KEY, $("hints-checkbox").checked ? "0" : "1"); if (view) renderHints(); });
+    $("fair-checkbox").checked = fairOn();
+    $("fair-checkbox").addEventListener("change", function () {
+      lsSet(FAIR_KEY, $("fair-checkbox").checked ? "on" : "off");
+      shelfSig = gallerySig = ""; send({ action: "options", fair: fairOn() });
+    });
+    wireGoals();
     $("why-close-button").addEventListener("click", function () { send({ action: "close_why" }); });
     $("prev-lesson-button").addEventListener("click", function () { var p = prevLesson(); if (p) send({ action: "pick", lesson: p.id }); });
     $("next-lesson-button").addEventListener("click", function () { send({ action: "next" }); });
@@ -554,7 +656,7 @@
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.teachTheMachineRefresh = function () {
-      if (engine) { featureSig = trainSig = shelfSig = notebookSig = gallerySig = resultSig = ""; send({ action: "open" }); }
+      if (engine) { featureSig = trainSig = shelfSig = notebookSig = gallerySig = resultSig = ""; send({ action: "options", fair: fairOn() }); }
     };
     document.addEventListener("keydown", function (e) {
       if (modalOpen()) return;
@@ -570,6 +672,8 @@
       if (key >= "1" && key <= "8") {
         var f = view.lesson.features[parseInt(key, 10) - 1];
         if (f) { e.preventDefault(); send({ action: "toggle", feature: f.id }); }
+      } else if (key === "h") {
+        e.preventDefault(); pressHint(false);
       } else if (key === "t") {
         e.preventDefault(); send({ action: "train" });
       } else if (key === "e" && view.lesson.trained) {
@@ -603,7 +707,7 @@
       try { engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
     }
     $("engine-status").textContent = "";
-    send({ action: "open" });
+    send({ action: "options", fair: fairOn() });
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.teachTheMachineTutorialSteps ? window.teachTheMachineTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "teach-the-machine" });
   }

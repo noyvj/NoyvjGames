@@ -32,30 +32,32 @@ def set_switches(lid, wanted):
 def clear(lid, with_set=None):
     do(action="pick", lesson=lid)
     set_switches(lid, set(with_set or lessons.BY_ID[lid]["best"]))
+    for i in lessons.BY_ID[lid]["mislabelled"]:                        # the wrong examples of a Fair Treatment log have to be set aside
+        do(action="aside", case=lessons.BY_ID[lid]["train_cases"][i]["id"])
     do(action="train")
     return do(action="test")
 
 
 def clear_shelf(s, count=8):
-    for l in lessons.SHELVES[s]["lessons"][:count]:
-        view = clear(l["id"])
-        assert view["lesson"]["cleared"], l["id"]
+    for les in lessons.SHELVES[s]["lessons"][:count]:
+        view = clear(les["id"])
+        assert view["lesson"]["cleared"], les["id"]
 
 
 def test_a_fresh_view_opens_on_lesson_one_with_the_starting_switches():
     v = do(action="open")
-    l = v["lesson"]
-    assert l["id"] == lessons.ORDER[0] and l["number"] == 1 and l["of"] == 8 and l["shelf"] == "Sorting Basics"
-    assert [f["id"] for f in l["features"] if f["on"]] == lessons.BY_ID[l["id"]]["start"]
-    assert not l["trained"] and l["tree"] is None and l["result"] is None and l["why"] is None
-    assert v["totals"]["cleared"] == 0 and v["totals"]["lessons"] == 24 and v["totals"]["shelves_open"] == 1
+    les = v["lesson"]
+    assert les["id"] == lessons.ORDER[0] and les["number"] == 1 and les["of"] == 8 and les["shelf"] == "Sorting Basics"
+    assert [f["id"] for f in les["features"] if f["on"]] == lessons.BY_ID[les["id"]]["start"]
+    assert not les["trained"] and les["tree"] is None and les["result"] is None and les["why"] is None
+    assert v["totals"]["cleared"] == 0 and v["totals"]["lessons"] == 40 and v["totals"]["shelves_open"] == 1
 
 
 def test_the_view_is_plain_json_and_hides_the_unseen_cases_and_the_answers():
     v = do(action="open")
     text = json.dumps(v)
-    for l in lessons.ALL:
-        assert l["learned"] not in text
+    for les in lessons.ALL:
+        assert les["learned"] not in text
     for c in lessons.BY_ID[lessons.ORDER[0]]["test_cases"]:
         assert '"%s"' % c["name"] not in text and '"%s"' % c["id"] not in text, c["name"]     # the unseen table stays out until a test is taken
     assert not any('"%s":' % k in text for k in ("needs", "golden", "mislabelled", "shortcuts", "best_score", "seed"))
@@ -195,8 +197,8 @@ def test_the_gallery_has_a_card_per_cleared_lesson_with_the_tree_in_words():
 def test_shelves_open_at_five_cleared_lessons_in_any_order():
     first = lessons.SHELVES[0]["lessons"]
     assert not do(action="pick", lesson=lessons.SHELVES[1]["lessons"][0]["id"])["ok"]
-    for l in reversed(first[3:]):                                       # any order
-        clear(l["id"])
+    for les in reversed(first[3:]):                                       # any order
+        clear(les["id"])
     v = do(action="open")
     assert v["totals"]["cleared"] == 5 and v["shelves"][1]["open"] and not v["shelves"][2]["open"]
     assert do(action="pick", lesson=lessons.SHELVES[1]["lessons"][0]["id"])["ok"]
@@ -205,8 +207,8 @@ def test_shelves_open_at_five_cleared_lessons_in_any_order():
 
 def test_the_message_names_the_shelf_that_just_opened():
     first = lessons.SHELVES[0]["lessons"]
-    for l in first[:4]:
-        clear(l["id"])
+    for les in first[:4]:
+        clear(les["id"])
     v = clear(first[4]["id"])
     assert v["just"]["opened"] == ["Two Features"] and "A new shelf opens: Two Features." in v["message"]
 
@@ -222,12 +224,12 @@ def test_pick_refuses_a_missing_lesson():
 
 
 def test_every_lesson_can_be_cleared_in_order_with_its_proved_best_set():
-    for s in range(3):
+    for s in range(5):
         clear_shelf(s)
     v = do(action="open")
-    assert v["totals"]["cleared"] == 24 and v["totals"]["best_marks"] == 24 and v["totals"]["shelves_done"] == 3
+    assert v["totals"]["cleared"] == 40 and v["totals"]["best_marks"] == 40 and v["totals"]["shelves_done"] == 5
     assert not do(action="next")["ok"] and "Every lesson is cleared" in do(action="next")["message"]
-    assert len(v["gallery"]) == 24
+    assert len(v["gallery"]) == 40
 
 
 def test_the_tally_counts_trains_tests_and_whys():
@@ -241,7 +243,7 @@ def test_the_tally_counts_trains_tests_and_whys():
 def test_reset_starts_over():
     clear("ripe-crates")
     v = do(action="reset")
-    assert v["totals"]["cleared"] == 0 and v["tally"] == {"trains": 0, "tests": 0, "whys": 0} and game_module.get_state() == {"schema": 1}
+    assert v["totals"]["cleared"] == 0 and v["tally"] == {"trains": 0, "tests": 0, "whys": 0, "hints": 0} and game_module.get_state() == {"schema": 1}
 
 
 def test_unknown_and_malformed_requests_are_answered_not_raised():

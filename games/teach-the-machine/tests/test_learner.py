@@ -8,8 +8,13 @@ import learner
 import lessonkit
 import lessons
 
-YES_NO = lambda fid: {"id": fid, "label": fid.title(), "kind": "yes_no"}
-NUM = lambda fid, lo, hi: {"id": fid, "label": fid.title(), "kind": "number", "lo": lo, "hi": hi, "unit": ""}
+
+def YES_NO(fid):
+    return {"id": fid, "label": fid.title(), "kind": "yes_no"}
+
+
+def NUM(fid, lo, hi):
+    return {"id": fid, "label": fid.title(), "kind": "number", "lo": lo, "hi": hi, "unit": ""}
 
 
 def case(i, label, **v):

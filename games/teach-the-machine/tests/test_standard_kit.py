@@ -70,8 +70,8 @@ def test_the_tutorial_teaches_the_loop_and_does_not_promise_unbuilt_features():
     steps = _steps().lower()
     for word in ("train", "test", "why", "notebook", "shelves", "switch", "lamp", "settings", "skip"):
         assert word in steps, word
-    for unbuilt in ("hint", "achievement", "goal"):
-        assert unbuilt not in steps, unbuilt
+    for built in ("hint", "goal", "suggestion"):         # milestone 4 built the suggestion ladder and the goals strip
+        assert built in steps, built
 
 
 def test_the_tutorial_text_is_short_and_plain():
