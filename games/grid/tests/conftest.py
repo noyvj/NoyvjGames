@@ -213,6 +213,7 @@ ELEMENT_IDS += ["town-panel", "town-summary", "town-text", "town-meter", "town-r
 ELEMENT_IDS += ["storm-panel", "storm-summary", "storm-text", "storm-toggle-button", "storm-insulate-button"]
 ELEMENT_IDS += ["rnd-panel", "rnd-summary", "rnd-text", "rnd-solar-button", "rnd-wind-button", "rnd-hydro-button"]
 ELEMENT_IDS += ["market-panel", "market-summary", "market-text", "market-toggle-button", "market-contract-button"]
+ELEMENT_IDS += ["autopilot-panel", "autopilot-summary", "autopilot-text", "autopilot-run-button"] + [f"autopilot-rule-{i}-{k}" for i in (1, 2, 3) for k in ("plant", "reserve")]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

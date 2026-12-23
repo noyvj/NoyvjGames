@@ -321,6 +321,7 @@ CAREER_BRANCHES = [
     {"id": "projects", "title": "Projects", "blurb": "Named permanent modifiers you buy on purpose. They cheapen builds, speed the cost curve and stretch policy offers."},
     {"id": "loadout", "title": "Starting loadout", "blurb": "Buying a loadout makes it a choice for the start of a run. Pick one at the run setup (Difficulty window on Desktop)."},
     {"id": "meteorology", "title": "Meteorology", "blurb": "Pay a small fee to read next round's weather and disruption roll before you commit a build."},
+    {"id": "automation", "title": "Automation", "blurb": "Managers that build for you from a priority list you set. They stop at the first disruption, breakdown or offer."},
 ]
 _CAREER_NODES = [
     # (id, branch, cost, label, effect text, description, requires)
@@ -353,6 +354,11 @@ _CAREER_NODES = [
      "Pay 20 funds to read next round's weather roll and whether a disruption will hit, before you build.", []),
     ("long_range_outlook", "meteorology", 4, "Long-range outlook", "peek also shows the round after next",
      "Peek forecast also reports the weather roll for the round after next.", ["weather_station"]),
+    ("autopilot_basic", "automation", 4, "Autopilot manager", "2 priority rules, one build per rule per round",
+     "A manager that follows up to 2 rules you set (a plant type and the funds to keep in reserve) and builds one unit per rule each round.", []),
+    ("autopilot_smart", "automation", 5, "Smarter manager", "3 rules, builds only what demand needs, can pick the cheapest renewable",
+     "Up to 3 rules; builds as many units as the coming round needs (never more than 3) and can aim at whichever renewable is cheapest right now.",
+     ["autopilot_basic"]),
 ]
 CAREER_UNLOCKS = {
     nid: {"label": label, "cost": cost, "effect": effect, "description": desc, "branch": branch, "requires": list(req)}

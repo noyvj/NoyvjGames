@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: Autopilot manager. A new Automation branch in the Career upgrade tree sells a manager (Autopilot manager, then Smarter manager) that builds for you from a priority list you set in the new Autopilot panel: pick what to build (or the cheapest renewable) and how many funds to keep in reserve. The Autopilot button plays up to five rounds and stops at the first disruption, breakdown, policy offer or grant, like Auto-advance. The manager only builds, never goes under your reserve and never retires anything. The practice sandbox has every manager so you can try it."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: Energy market. A new panel switches on a spot price for your electricity: a multiplier that drifts a little each round (from your run's seed, so the same seed gives the same market). Ride the spot price, or sign a four-round contract that locks today's price and adds a 10% bonus whenever you meet all of the demand; the panel keeps a running tally of what contracts have earned or cost compared with the spot price. Off by default, and off changes nothing."
     },
     {

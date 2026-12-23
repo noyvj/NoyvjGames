@@ -11,6 +11,7 @@ const GRID_PY_MODULES = [
   "grid_storm.py",
   "grid_rnd.py",
   "grid_market.py",
+  "grid_autopilot.py",
   "grid_state_round.py",
   "grid_state_extras.py",
   "grid_state.py",

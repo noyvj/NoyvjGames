@@ -7,6 +7,7 @@ from js import document
 
 import grid_runstate as runstate
 from grid_rules import PLANT_LABEL
+from grid_autopilot import AUTOPILOT_MAX_RULES, AUTOPILOT_RUN_ROUNDS
 from grid_market import CONTRACT_ROUNDS
 from grid_rnd import RND_MAX_LEVEL, RND_TYPES
 from grid_storm import STORM_NOTICE_ROUNDS, STORM_TRACKS
@@ -150,3 +151,45 @@ def render_market():
     contract.innerText = f"Sign a {CONTRACT_ROUNDS}-round contract at x{state.market_price:.2f}"
     contract.disabled = not state.can_sign_contract()
     contract.title = "Needs the market on and no contract running. Locks today's price and adds a 10% delivery bonus."
+
+
+AUTOPILOT_CHOICE_LABEL = {"cheapest_renewable": "cheapest renewable", **{t: PLANT_LABEL[t].lower() for t in PLANT_LABEL}}
+
+
+def autopilot_text(state):
+    slots = state.autopilot_slots()
+    if slots == 0:
+        return (
+            "No manager hired yet. Buy the Autopilot manager in the Career panel's Automation branch (career points) and it "
+            "will build for you from a priority list you set, up to five rounds at a time."
+        )
+    if not state.autopilot_rules:
+        return f"Your manager follows up to {slots} rules, top one first. Set a rule: pick what to build and how many funds to keep back."
+    lines = []
+    for i, rule in enumerate(state.autopilot_rules[:slots], 1):
+        lines.append(f"{i}. Build {AUTOPILOT_CHOICE_LABEL[rule['plant']]} while funds stay above {rule['reserve']}.")
+    smart = "builds only what next round's demand needs" if "autopilot_smart" in state.perks else "builds one unit per rule each round"
+    return " ".join(lines) + f" The manager {smart}, and stops at the first disruption, breakdown or offer."
+
+
+def render_autopilot():
+    state = runstate.state
+    slots = state.autopilot_slots()
+    document.getElementById("autopilot-text").innerText = autopilot_text(state)
+    document.getElementById("autopilot-summary").innerText = (
+        f"Autopilot: {len(state.autopilot_rules[:slots])} rule(s)" if slots and state.autopilot_rules else "Autopilot"
+    )
+    for i in range(AUTOPILOT_MAX_RULES):
+        plant_button = document.getElementById(f"autopilot-rule-{i + 1}-plant")
+        reserve_button = document.getElementById(f"autopilot-rule-{i + 1}-reserve")
+        unlocked = i < slots
+        plant_button.hidden = reserve_button.hidden = not unlocked
+        rule = state.autopilot_rules[i] if i < len(state.autopilot_rules) else None
+        plant_button.innerText = f"Rule {i + 1}: " + (f"build {AUTOPILOT_CHOICE_LABEL[rule['plant']]}" if rule else "(empty)")
+        reserve_button.innerText = f"keep {rule['reserve']} back" if rule else "keep 0 back"
+        reserve_button.disabled = rule is None
+    run = document.getElementById("autopilot-run-button")
+    run.innerText = f"Run autopilot up to {AUTOPILOT_RUN_ROUNDS} rounds"
+    blocked = state.policy_lever_available or state.grant_offer is not None
+    run.disabled = slots == 0 or not state.autopilot_rules or blocked
+    run.title = "Needs a manager, at least one rule, and no open policy or grant offer."

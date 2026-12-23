@@ -61,6 +61,7 @@ _PART_NAMES = (
     "grid_storm",
     "grid_rnd",
     "grid_market",
+    "grid_autopilot",
     "grid_state_round",
     "grid_state_extras",
     "grid_state",

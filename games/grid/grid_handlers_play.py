@@ -21,7 +21,7 @@ from grid_callouts import (
     _check_disruption_toast, _check_renewable_milestone, _confirm_dialog_ask, _control_kind,
     _play_demolition_puff, plant_key_command,
 )
-from grid_advance import _play_round_animation, auto_advance
+from grid_advance import AUTO_ADVANCE_ROUNDS, _play_round_animation, auto_advance
 from grid_ribbon import note_build
 from grid_after_action import after_action
 from grid_renderer import render
@@ -311,10 +311,12 @@ def on_advance_round(event=None):
     _check_new_achievements_for_toast()
 
 
-def on_auto_advance(event=None):
+def on_auto_advance(event=None, before_round=None, max_rounds=AUTO_ADVANCE_ROUNDS):
+    """Advance up to five rounds, stopping at the first thing that needs a decision. The autopilot button calls this
+    with before_round set to the manager's step."""
     runstate.last_finish_records = []
     reached_before = runstate.state.renewable_50_reached
-    played, message = auto_advance()
+    played, message = auto_advance(max_rounds=max_rounds, before_round=before_round)
     runstate.auto_advance_message = message
     if played:
         after_action()

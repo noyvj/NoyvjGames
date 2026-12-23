@@ -102,9 +102,10 @@ def render_round_animation_setting():
 AUTO_ADVANCE_ROUNDS = 5
 
 
-def auto_advance(max_rounds=AUTO_ADVANCE_ROUNDS, **rngs):
-    """Advance up to max_rounds rounds. Returns (rounds_played, message).
-    rngs are passed straight to GridState.advance_round (tests use them)."""
+def auto_advance(max_rounds=AUTO_ADVANCE_ROUNDS, before_round=None, **rngs):
+    """Advance up to max_rounds rounds. Returns (rounds_played, message). before_round, if given, is called with no
+    arguments before each round (the autopilot builds there); rngs are passed straight to GridState.advance_round
+    (tests use them)."""
     if runstate.state.policy_lever_available:
         return 0, "A policy lever is waiting for your decision first."
     if runstate.state.grant_offer is not None:
@@ -112,6 +113,8 @@ def auto_advance(max_rounds=AUTO_ADVANCE_ROUNDS, **rngs):
     played = 0
     reason = f"Played all {max_rounds} rounds with nothing needing a decision."
     for _ in range(max_rounds):
+        if before_round is not None:
+            before_round()
         runstate.state.advance_round(**rngs)
         played += 1
         _check_renewable_milestone()

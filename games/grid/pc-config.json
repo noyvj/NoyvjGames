@@ -189,6 +189,15 @@
       ],
       "group": "Game",
       "label": "📈 Energy market"
+    },
+    {
+      "id": "pc-autopilot-panel",
+      "title": "Autopilot",
+      "members": [
+        "#autopilot-panel"
+      ],
+      "group": "Game",
+      "label": "🤖 Autopilot"
     }
   ],
   "readouts": [

@@ -34,7 +34,7 @@ from grid_summary import update_summary_panel
 from grid_skyline import render_skyline
 from grid_ribbon import render_ribbon
 from grid_challenge_ui import render_challenges
-from grid_features_ui import render_market, render_rnd, render_storm, render_town
+from grid_features_ui import render_autopilot, render_market, render_rnd, render_storm, render_town
 from grid_achievement_cards import update_achievements_display
 from grid_sandbox import render_sandbox_balance
 from grid_fleet import render_fleet_overview, render_plan_table
@@ -142,6 +142,7 @@ def render():
     render_storm()
     render_rnd()
     render_market()
+    render_autopilot()
     render_number_settings()
     render_confirmation_settings()
     document.getElementById("global-comparison-message").innerText = global_comparison_message(
