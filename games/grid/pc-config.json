@@ -180,6 +180,15 @@
       ],
       "group": "Game",
       "label": "🔬 R&D lab"
+    },
+    {
+      "id": "pc-market-panel",
+      "title": "Energy market",
+      "members": [
+        "#market-panel"
+      ],
+      "group": "Game",
+      "label": "📈 Energy market"
     }
   ],
   "readouts": [

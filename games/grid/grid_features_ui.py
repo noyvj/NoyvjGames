@@ -7,6 +7,7 @@ from js import document
 
 import grid_runstate as runstate
 from grid_rules import PLANT_LABEL
+from grid_market import CONTRACT_ROUNDS
 from grid_rnd import RND_MAX_LEVEL, RND_TYPES
 from grid_storm import STORM_NOTICE_ROUNDS, STORM_TRACKS
 from grid_town import TOWN_PHASED_FEE, TOWN_RETRAIN_GAIN, town_text
@@ -110,3 +111,42 @@ def render_rnd():
         )
         button.disabled = not state.can_invest_rnd(plant_type)
         button.title = "A dead end refunds half the spend and raises the next try's odds."
+
+
+def market_text(state):
+    if not state.market_enabled:
+        return (
+            "The energy market is off: every unit of demand you meet earns the usual price. Switch it on and the price "
+            "becomes a spot multiplier that drifts each round. You can lock it with a four-round contract (a 10% bonus "
+            "whenever you meet all of the demand) or ride the spot price."
+        )
+    text = f"Spot price: x{state.market_price:.2f}."
+    if state.market_history:
+        text += " Recent rounds: " + ", ".join(f"x{p:.2f}" for p in state.market_history[-5:]) + "."
+    contract = state.market_contract
+    if contract:
+        text += (
+            f" Contract: locked at x{contract['price']:.2f} for {contract['left']} more round(s), +10% when all demand is met."
+        )
+    else:
+        text += " No contract: you earn the spot price."
+    if state.market_contract_earned or state.market_contract_cost:
+        net = state.market_contract_earned - state.market_contract_cost
+        word = "earned" if net >= 0 else "cost"
+        text += f" Contracts so far have {word} {abs(net):.0f} compared with riding the spot price."
+    return text
+
+
+def render_market():
+    state = runstate.state
+    document.getElementById("market-text").innerText = market_text(state)
+    document.getElementById("market-summary").innerText = (
+        f"Energy market: spot x{state.market_price:.2f}" + (" (contract)" if state.market_contract else "")
+        if state.market_enabled else "Energy market"
+    )
+    toggle = document.getElementById("market-toggle-button")
+    toggle.innerText = f"Energy market: {'ON' if state.market_enabled else 'OFF'}"
+    contract = document.getElementById("market-contract-button")
+    contract.innerText = f"Sign a {CONTRACT_ROUNDS}-round contract at x{state.market_price:.2f}"
+    contract.disabled = not state.can_sign_contract()
+    contract.title = "Needs the market on and no contract running. Locks today's price and adds a 10% delivery bonus."

@@ -60,6 +60,7 @@ _PART_NAMES = (
     "grid_town",
     "grid_storm",
     "grid_rnd",
+    "grid_market",
     "grid_state_round",
     "grid_state_extras",
     "grid_state",

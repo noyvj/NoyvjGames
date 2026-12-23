@@ -212,6 +212,7 @@ ELEMENT_IDS += ["challenge-panel", "challenge-summary", "challenge-cycle-button"
 ELEMENT_IDS += ["town-panel", "town-summary", "town-text", "town-meter", "town-retrain-button", "town-phased-button"]
 ELEMENT_IDS += ["storm-panel", "storm-summary", "storm-text", "storm-toggle-button", "storm-insulate-button"]
 ELEMENT_IDS += ["rnd-panel", "rnd-summary", "rnd-text", "rnd-solar-button", "rnd-wind-button", "rnd-hydro-button"]
+ELEMENT_IDS += ["market-panel", "market-summary", "market-text", "market-toggle-button", "market-contract-button"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

@@ -16,6 +16,7 @@ ROUND_START_HOOKS = []  # functions(state), run at the start of advance_round()
 BUILD_BLOCKERS = []  # functions(state, plant_type) -> reason text, or "" when building is allowed
 AFTER_RETIRE_HOOKS = []  # functions(state, plant_type), run after a successful retire_plant()
 CAPACITY_ADJUSTERS = []  # functions(state, capacity) -> capacity, applied to this round's output for revenue
+REVENUE_MULTIPLIERS = []  # functions(state, capacity, demand) -> factor on this round's base revenue (1.0 = none)
 ROUND_END_HOOKS = []  # functions(state, info), run at the end of advance_round(); info says what the round did
 
 
@@ -28,6 +29,12 @@ def round_start_hook(function):
 def capacity_adjuster(function):
     """Decorator: function(state, capacity) returns this round's output after the feature's effect (never below 0)."""
     CAPACITY_ADJUSTERS.append(function)
+    return function
+
+
+def revenue_multiplier(function):
+    """Decorator: function(state, capacity, demand) returns a factor for the round's revenue from met demand."""
+    REVENUE_MULTIPLIERS.append(function)
     return function
 
 
@@ -114,6 +121,12 @@ class GridStateFeatures:
         for adjuster in CAPACITY_ADJUSTERS:
             capacity = max(0.0, adjuster(self, capacity))
         return capacity
+
+    def features_revenue_multiplier(self, capacity, demand):
+        factor = 1.0
+        for multiplier in REVENUE_MULTIPLIERS:
+            factor *= multiplier(self, capacity, demand)
+        return factor
 
     def features_after_retire(self, plant_type):
         for hook in AFTER_RETIRE_HOOKS:

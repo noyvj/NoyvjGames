@@ -48,6 +48,17 @@ def _make_rnd_handler(plant_type):
     return handler
 
 
+def on_toggle_market(event=None):
+    """GC-18: switch the opt-in energy market on or off."""
+    runstate.state.toggle_market()
+    render()
+
+
+def on_sign_contract(event=None):
+    runstate.state.sign_contract()
+    render()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
@@ -55,5 +66,7 @@ def wire_extras_listeners():
     document.getElementById("storm-insulate-button").addEventListener("click", create_proxy(on_insulate_for_storm))
     for plant_type in ("solar", "wind", "hydro"):
         document.getElementById(f"rnd-{plant_type}-button").addEventListener("click", create_proxy(_make_rnd_handler(plant_type)))
+    document.getElementById("market-toggle-button").addEventListener("click", create_proxy(on_toggle_market))
+    document.getElementById("market-contract-button").addEventListener("click", create_proxy(on_sign_contract))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

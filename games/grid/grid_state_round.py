@@ -195,7 +195,7 @@ class GridStateRound:
 
         effective_capacity = self.effective_capacity_for_revenue(weather_rng)
         met_demand = min(effective_capacity, self.demand)
-        revenue = met_demand * self.revenue_per_unit
+        revenue = met_demand * self.revenue_per_unit * self.features_revenue_multiplier(effective_capacity, self.demand)
         base_revenue = revenue
         # GC-15: the Perfect Round combo's bonus on this round's base revenue (earned by the
         # streak so far, so it applies before this round's own result is known).

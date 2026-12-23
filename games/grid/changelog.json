@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: Energy market. A new panel switches on a spot price for your electricity: a multiplier that drifts a little each round (from your run's seed, so the same seed gives the same market). Ride the spot price, or sign a four-round contract that locks today's price and adds a 10% bonus whenever you meet all of the demand; the panel keeps a running tally of what contracts have earned or cost compared with the spot price. Off by default, and off changes nothing."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: R&D lab. A new panel lets you put funds into solar, wind or hydro research. Each try has odds of a breakthrough (25% to start, 20% better after every dead end) and after four dead ends in a row the next try is certain, so no luck is needed. A dead end refunds half the spend; a breakthrough makes that plant's price fall faster with every build, for good (up to three levels each). Nothing changes until you research."
     },
     {
