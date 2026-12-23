@@ -169,7 +169,7 @@ Le Champ de Mots has no `handle()` action list and no view dict: Python builds t
 - **Do not.** Invent a view key, id or action. Use `from champ_runstate import x` (use `runstate.x`; a rebound variable also goes in `LIVE_NAMES`). Put `setInterval`, `setTimeout`, `requestAnimationFrame`, `datetime` or `time.time` in the farm's Python (`game.py` and the `champ_*.py` modules except `champ_minigames_*`), `@keyframes`, `animation:` or `transition:` in the farm stylesheets, or the word "streak" in the page (the minigames own all timers), copy the workbook's own exercises (questions are generated from the catalog), or punish a wrong answer (a stage never goes down). Add a `get_state()` key unless its value is not the default. Edit `pc.html`, `sw.js` or `offline-manifest.json`.
 
 ## L-section tools (2026-12-23)
-See `NOTES.md`, section "L-section tools" (focus timer, stickers, scarecrow, recap, hardcore, seasons, mock exam, detective, cloze, matrix; panel kit `champ_extras.py`).
+The ten 2026-12-23 tools are in `NOTES.md` ("L-section tools"); panel kit `champ_extras.py`.
 
 ## Long history
 
