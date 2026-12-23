@@ -535,3 +535,15 @@ Recommended: I will propose rates if you say "propose".
 ### Ti5. Tide: for GD-10 (Harbor Trials levels), what par scores and star thresholds do you want?
 
 Recommended: I will propose them from the existing scenarios if you say "propose".
+
+### Rp1. Replay: today's own daily puzzle cannot be replayed until the viewer has finished it themselves, so a crafted give-up replay code cannot reveal an unfinished answer. That also means you cannot reproduce today's unfinished puzzle from a bug report on the same day. Is that right?
+
+Recommended: yes, it protects the daily; past days and practice codes replay fine.
+
+### Rp2. Replay: should the Report a problem button attach the current replay code to a bug report automatically? (It needs a small backend change.)
+
+Recommended: yes, later, with the backend items.
+
+### Rp3. Replay: should other games adopt the replay format next? Each needs a small schema, a sandboxed handler and a recorder hook. Which first?
+
+Recommended: Dead Reckoning or Station Medic.
