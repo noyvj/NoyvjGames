@@ -76,9 +76,11 @@ _PART_NAMES = (
     "drift_dual",
     "drift_extras",
     "drift_weekly",
+    "drift_slots",
     "drift_renderer",
     "drift_handlers",
     "drift_savestate",
+    "drift_slotswitch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -219,7 +221,7 @@ def setup():
         document.getElementById(f"trend-layer-{layer_key}-button").addEventListener(
             "click", create_proxy(_make_trend_layer_handler(layer_key))
         )
-    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body",
+    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body", "slot-bar",
                     "legacy-capacity"):
         document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
     document.getElementById("summary-copy-area").hidden = True

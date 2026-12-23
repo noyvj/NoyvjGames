@@ -16,6 +16,7 @@ from drift_collection import (
 )
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
 from drift_dual import render_dual
+from drift_slots import switcher
 from drift_extras import action_from_event, handle_action
 from drift_ghost import GHOST_PREF_KEY, _ghost_el
 from drift_legacy import buy_perk, refund_perks
@@ -54,7 +55,10 @@ from drift_visuals import _pop_building, region_visual_building_count
 def on_systems_click(event=None):
     """One listener for every button the optional systems render (seasons and the rest): see drift_extras."""
     action = action_from_event(event)
-    message = handle_action(action) if action else ""
+    if action and action.startswith("slot:"):
+        message = switcher["run"](action.partition(":")[2])
+    else:
+        message = handle_action(action) if action else ""
     if message:
         render()
         announce(message)

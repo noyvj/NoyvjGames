@@ -36,9 +36,11 @@ const DRIFT_PY_MODULES = [
   "drift_dual.py",
   "drift_extras.py",
   "drift_weekly.py",
+  "drift_slots.py",
   "drift_renderer.py",
   "drift_handlers.py",
   "drift_savestate.py",
+  "drift_slotswitch.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.

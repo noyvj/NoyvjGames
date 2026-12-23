@@ -348,3 +348,9 @@ html.reduce-motion .lucky-break { animation: none; }
 .scenario-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; min-height: 44px; }
 .scenario-row input[type="range"] { flex: 1 1 160px; min-height: 44px; }
 .scenario-row input[type="text"] { min-height: 44px; flex: 1 1 140px; }
+
+/* I-6: the three region slots under the title. */
+.slot-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; width: 100%; }
+.slot-bar .slot-button { flex: 1 1 140px; min-height: 44px; margin: 0; }
+.slot-bar .slot-button[disabled] { opacity: 1; border-color: var(--accent, #7fb8ff); }
+.slot-bar small { display: block; font-weight: 400; }

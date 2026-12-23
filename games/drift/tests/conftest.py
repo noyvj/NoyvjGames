@@ -42,6 +42,7 @@ ELEMENT_IDS = [
     "atlas-status",
     "region-week-button",
     "scenario-toggle-button",
+    "slot-bar",
     "scrubber-toggle-button",
     "scrubber-panel",
     "scrubber-note",

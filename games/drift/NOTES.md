@@ -447,6 +447,7 @@ Built from `planning/TODO.md` "GI + I. Drift": I-9, I-25, I-3, I-28, I-27, I-29,
 - **GI-12 Region of the Week (2026-12-24).** Named so it cannot be confused with the Z-6 weekly challenge card. The "personal best" is the average wellbeing over rounds 1 to 30 (round-50 wellbeing converges near 99, so an average is what separates plans). Assisted runs show a score but do not keep it. Tests prove 104 weeks in a row reach Thriving with a simple balanced plan (`tests/test_region_week.py`).
 - **GI-16 Lucky Break (2026-12-24).** One of the opt-in systems, so it tags the run. The schedule is seeded by the start (home, Atlas region or week) and the 10-round block, so it is learnable and identical on every replay. Tests `tests/test_lucky_break.py`.
 - **I-2 Scenario Builder (2026-12-24).** No new engine verb was needed: a scenario is an Atlas-style start plus a `severity_rate()` multiplier. A custom run earns no bests, achievements, collection entries, Legacy Points, mentor record, cross-region learning or weekly tick. The horizon only reports wellbeing at that round; play goes on. Tests `tests/test_scenario.py`, `tests/test_scenario_browser.py`.
+- **I-6 Region slots (2026-12-24).** In-game, not the account's three save slots: they sit inside one save, so a single save code carries all three. Browser-wide parts (collection, Legacy points) are left out of parked states. Like the current region, they last across visits only through a save. Tests `tests/test_region_slots.py`, `tests/test_region_slots_browser.py`.
 
 ## Design specs (LA-13)
 
