@@ -25,7 +25,7 @@ from drift_handlers import (
     on_dismiss_load_note, on_toggle_ghost, on_ledger_filter, on_ledger_sort, on_open_neighbor, on_play_rounds, on_reallocate,
     on_region_name_input, on_reset_round, on_rewind, on_support_neighbor, on_toggle_accelerated_severity,
     on_toggle_achievements, on_toggle_calendar, on_toggle_changelog, on_toggle_coda, on_toggle_collection,
-    on_scrubber_change, on_scrubber_clear, on_scrubber_run, on_systems_click, on_toggle_crisis_start, on_toggle_dual,
+    on_scrubber_change, on_scrubber_clear, on_scrubber_run, on_systems_click, on_toggle_crisis_start, on_toggle_district, on_toggle_dual,
     on_toggle_info_page, on_toggle_ledger, on_toggle_region_week, on_toggle_scrubber, setup_batch3,
 )
 from drift_ghost import _ghost_el
@@ -74,6 +74,7 @@ _PART_NAMES = (
     "drift_legacy",
     "drift_mentor",
     "drift_dual",
+    "drift_district",
     "drift_extras",
     "drift_weekly",
     "drift_slots",
@@ -178,6 +179,7 @@ def setup():
         ("play-rounds-button", on_play_rounds),
         ("ledger-toggle-button", on_toggle_ledger),
         ("scrubber-toggle-button", on_toggle_scrubber),
+        ("district-toggle-button", on_toggle_district),
         ("region-week-button", on_toggle_region_week),
         ("scrubber-run-button", on_scrubber_run),
         ("scrubber-clear-button", on_scrubber_clear),
@@ -221,7 +223,7 @@ def setup():
         document.getElementById(f"trend-layer-{layer_key}-button").addEventListener(
             "click", create_proxy(_make_trend_layer_handler(layer_key))
         )
-    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body", "slot-bar",
+    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body", "slot-bar", "district-body",
                     "legacy-capacity"):
         document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
     document.getElementById("summary-copy-area").hidden = True

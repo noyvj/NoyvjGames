@@ -354,3 +354,11 @@ html.reduce-motion .lucky-break { animation: none; }
 .slot-bar .slot-button { flex: 1 1 140px; min-height: 44px; margin: 0; }
 .slot-bar .slot-button[disabled] { opacity: 1; border-color: var(--accent, #7fb8ff); }
 .slot-bar small { display: block; font-weight: 400; }
+
+/* GI-8: the District Planner lot. Each kind has its letter as well as its pattern, never colour alone. */
+.district-grid { display: grid; grid-template-columns: repeat(6, minmax(44px, 56px)); gap: 4px; justify-content: center; margin: 10px 0; }
+.district-cell { min-height: 48px; min-width: 44px; margin: 0; padding: 0; border: 1px solid var(--text-muted, #9aa3b5); border-radius: 4px; background: transparent; color: inherit; font-weight: 700; text-align: center; line-height: 48px; }
+.district-homes { border-width: 3px; }
+.district-school { border-style: double; border-width: 5px; }
+.district-clinic { border-style: dashed; border-width: 3px; }
+.district-blocked { border-style: dotted; opacity: 0.6; }

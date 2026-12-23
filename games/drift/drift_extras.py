@@ -12,6 +12,7 @@ from drift_decisions import (
 )
 from drift_rules import LUCKY_FUNDS, LUCKY_SPACING, LUCKY_TEXT, _small_int
 from drift_assist import tag_loaded_systems, tag_opt_in_run
+from drift_district import district_action, render_district
 from drift_dual import dual_action, render_dual
 from drift_grants import grants_state_fields, grants_status_text, load_grants
 from drift_legacy import ROW_HOOKS, legacy_action, render_legacy
@@ -111,6 +112,7 @@ def render_extras():
     render_advisors()
     render_legacy()
     render_dual()
+    render_district()
 
 
 def action_from_event(event):
@@ -130,6 +132,8 @@ def handle_action(action):
         return SYSTEMS[arg][3]()
     if kind == "vote":
         return cast_vote_action(arg)
+    if kind == "district":
+        return district_action(arg)
     if kind == "dual":
         return dual_action(arg)
     if kind == "archive":

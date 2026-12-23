@@ -15,6 +15,7 @@ window.KeyboardShortcuts.init({
     { toggle: "ledger-toggle-button", panel: "ledger-panel" },
     { toggle: "scrubber-toggle-button", panel: "scrubber-panel" },
     { toggle: "scenario-toggle-button", panel: "scenario-panel" },
+    { toggle: "district-toggle-button", panel: "district-panel" },
     { toggle: "collection-toggle-button", panel: "collection-panel" },
     { toggle: "report-toggle-button", panel: "report-panel" },
     { toggle: "dual-toggle-button", panel: "dual-panel" },

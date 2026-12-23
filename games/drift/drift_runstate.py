@@ -94,6 +94,7 @@ _last_seen_saved_at = None  # drift_settings reads the last save time into this 
 # GI-10: the What-if replay (never saved): the curve and sentence of the last what-if, and whether its panel is open.
 whatif = None
 scrubber_open = False
+district_open = False  # GI-8
 
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
@@ -143,4 +144,5 @@ LIVE_NAMES = (
     "ghost_baseline",
     "whatif",
     "scrubber_open",
+    "district_open",
 )

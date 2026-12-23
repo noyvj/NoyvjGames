@@ -448,6 +448,7 @@ Built from `planning/TODO.md` "GI + I. Drift": I-9, I-25, I-3, I-28, I-27, I-29,
 - **GI-16 Lucky Break (2026-12-24).** One of the opt-in systems, so it tags the run. The schedule is seeded by the start (home, Atlas region or week) and the 10-round block, so it is learnable and identical on every replay. Tests `tests/test_lucky_break.py`.
 - **I-2 Scenario Builder (2026-12-24).** No new engine verb was needed: a scenario is an Atlas-style start plus a `severity_rate()` multiplier. A custom run earns no bests, achievements, collection entries, Legacy Points, mentor record, cross-region learning or weekly tick. The horizon only reports wellbeing at that round; play goes on. Tests `tests/test_scenario.py`, `tests/test_scenario_browser.py`.
 - **I-6 Region slots (2026-12-24).** In-game, not the account's three save slots: they sit inside one save, so a single save code carries all three. Browser-wide parts (collection, Legacy points) are left out of parked states. Like the current region, they last across visits only through a save. Tests `tests/test_region_slots.py`, `tests/test_region_slots_browser.py`.
+- **GI-8 District Planner (2026-12-24).** The separate optional mode the owner confirmed. Three lots (open, river, hill), each proved able to reach 120 with all three goals. No achievements, tags or save keys.
 
 ## Design specs (LA-13)
 

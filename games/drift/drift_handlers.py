@@ -16,6 +16,7 @@ from drift_collection import (
 )
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
 from drift_dual import render_dual
+from drift_district import render_district
 from drift_slots import switcher
 from drift_extras import action_from_event, handle_action
 from drift_ghost import GHOST_PREF_KEY, _ghost_el
@@ -62,6 +63,16 @@ def on_systems_click(event=None):
     if message:
         render()
         announce(message)
+        if action.startswith("district:"):
+            _refocus(action)
+
+
+def _refocus(action):
+    """Redrawing replaces the District Planner's buttons; keep the keyboard where it was."""
+    try:
+        document.querySelector(f'[data-act="{action}"]').focus()
+    except Exception:  # noqa: BLE001 -- no such button now (or no DOM): leave focus alone
+        pass
 
 
 def on_legacy_buy(node_id):
@@ -683,6 +694,12 @@ def on_scenario_build(indexes_json):
 
 def on_scenario_load(code):
     return _after_scenario(start_scenario(str(code)))
+
+
+def on_toggle_district(event=None):
+    """GI-8: open or close the District Planner."""
+    runstate.district_open = not runstate.district_open
+    render_district()
 
 
 def on_toggle_scrubber(event=None):
