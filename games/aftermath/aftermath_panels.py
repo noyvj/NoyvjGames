@@ -397,7 +397,7 @@ def _maybe_trigger_callouts(run_state):
 # E5: "generational memory" -- occasionally the upcoming event's flavor
 # references what the same slot cost a past run, deepening the legacy system.
 def generational_memory_text(run_state):
-    if run_state.is_complete() or not run_log_history:
+    if run_state.is_complete() or not run_log_history or run_state.fogged():  # FY-34
         return ""
     if (run_state.run_number + run_state.event_index) % 2 != 0:
         return ""
@@ -490,7 +490,7 @@ def real_world_event_type():
     """The event type the note is about: the last one faced, else the next."""
     if runstate.run.event_log:
         return runstate.run.event_log[-1]["type"]
-    if runstate.run.event_index < len(runstate.run.schedule):
+    if runstate.run.event_index < len(runstate.run.schedule) and not runstate.run.fogged():  # FY-34
         return runstate.run.schedule[runstate.run.event_index]
     return None
 

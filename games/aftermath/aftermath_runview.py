@@ -29,6 +29,8 @@ def flawless_hint_text(run_state):
     coming event, and whether the current build is on track."""
     if run_state.is_complete():
         return ""
+    if run_state.fogged():  # FY-34: the limit and the estimate would name the event
+        return f"Flawless Defense (+{FLAWLESS_BONUS_KNOWLEDGE} knowledge) still counts; the fog hides its target."
     event_type = run_state.next_event_type()
     limit = flawless_threshold(event_type)
     damage, _severity = expected_next_event_damage(run_state)
@@ -171,7 +173,8 @@ def run_summary_text(run_state=None):
         f"Aftermath: {name}, run {run_state.run_number} ({scenario}{', extended' if run_state.extended else ''})"
         + ("" if done else " - in progress")
         + (f" - with neighbour aid +{run_state.aid_given:.0f}" if run_state.aid_given else "")  # R-31
-        + (f" - {curse_text(run_state.curses)}" if run_state.curses else ""),  # GE-7
+        + (f" - {curse_text(run_state.curses)}" if run_state.curses else "")  # GE-7
+        + (" - fog of war" if run_state.fog else ""),  # FY-34
         f"{'Score' if done else 'Resources so far'}: {run_state.run_score():.0f}"
         + (f" ({adjusted_text(run_state.run_score(), run_state.event_log)})" if done else "")
         + (f" | Knowledge earned: {run_state.knowledge_points_earned()}" if done else ""),
@@ -228,15 +231,19 @@ def _copy_to_clipboard(text):
         return False
 
 
+# ---- FY-34: fog of war ---------------------------------------------------------
+FOG_ICON = "\U0001F32B\uFE0F"
+FOG_NEXT_TEXT = f"Next: {FOG_ICON} hidden by the fog until it arrives"
+FOG_DAMAGE_TEXT = "Expected damage: hidden by the fog."
+
+
 # ---- E-27: live tab title ----------------------------------------------
 def tab_title(run_state=None):
     run_state = run_state or runstate.run
     if run_state.is_complete():
         return f"Aftermath - Run {run_state.run_number} complete, score {run_state.run_score():.0f}"
-    return (
-        f"Aftermath - Run {run_state.run_number}, event {run_state.event_index + 1} of {len(run_state.schedule)} "
-        f"({EVENT_LABEL[run_state.next_event_type()]} next)"
-    )
+    coming = "hidden by fog" if run_state.fogged() else f"{EVENT_LABEL[run_state.next_event_type()]} next"  # FY-34
+    return f"Aftermath - Run {run_state.run_number}, event {run_state.event_index + 1} of {len(run_state.schedule)} ({coming})"
 
 
 def update_tab_title():
@@ -290,6 +297,8 @@ def skill_helps_text(skill_id, run_state=None):
     if skill_id in founding_silenced():  # GE-10
         return "Your Frontier Charter switches this skill's mitigation off, so buying it would add nothing."
     result = skill_helps_against(skill_id, run_state)
+    if result is not None and run_state.fogged():  # FY-34: the list would name the events still to come
+        return "Helps against: the fog hides the events still to come."
     if result is None:
         if skill_id == "reinforced_infrastructure":
             return "Helps from your next run's first event: +2 resilience is +10% mitigation against every kind of event."
@@ -492,6 +501,11 @@ def schedule_strip_entries(run_state):
                 mitigation=entry_mitigation(logged),
                 omen=logged.get("omen"),  # GE-27
             )
+        elif run_state.fogged(index):  # FY-34: only its place in the run is known
+            entry = {
+                "index": index, "number": index + 1, "type": None, "label": "Hidden", "icon": FOG_ICON,
+                "category": "hidden", "state": "next" if index == run_state.event_index else "upcoming",
+            }
         else:
             severity = run_state.severity_at(index)
             mitigation = run_state.mitigation_for(event_type)
@@ -508,6 +522,8 @@ def schedule_strip_entries(run_state):
 
 def schedule_entry_text(entry):
     """The plain-text detail for one strip entry (hover, focus and screen readers)."""
+    if entry["type"] is None:  # FY-34
+        return f"Event {entry['number']}: hidden by the fog until it arrives."
     head = f"Event {entry['number']}: {entry['label']} ({entry['category']} shock)."
     severity = f"{entry['severity']:.2f}\u00d7 severity, {severity_label(entry['severity'])}"
     if entry.get("omen"):  # GE-27
@@ -587,10 +603,11 @@ def countdown_note_text(run_state):
     stage = countdown_stage(run_state)
     if stage == 0:
         return ""
+    coming = "the next event" if run_state.fogged() else EVENT_LABEL[run_state.next_event_type()]  # FY-34
     if stage == 3:
-        return f"Nothing left you can afford: {EVENT_LABEL[run_state.next_event_type()]} is the next step."
+        return f"Nothing left you can afford: {coming} is the next step."
     left = purchases_left(run_state)
-    return f"You could still buy up to {left} unit{'s' if left != 1 else ''} before {EVENT_LABEL[run_state.next_event_type()]}."
+    return f"You could still buy up to {left} unit{'s' if left != 1 else ''} before {coming}."
 
 
 def run_timer_text(run_state):

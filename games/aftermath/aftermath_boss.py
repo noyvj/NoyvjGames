@@ -71,6 +71,8 @@ def boss_hint(run):
         if not faced:
             return ""
         return f"{BOSS_NAME} faced: " + ("both phases held" if held else "not both phases held") + f", +{bonus} knowledge."
+    if run.fogged():  # FY-34
+        return f"{BOSS_NAME} comes last. The fog hides what it needs until it arrives."
     start = len(run.schedule) - len(BOSS_PHASES)
     if run.event_index < start:
         steps = f"{start - run.event_index} event{'s' if start - run.event_index != 1 else ''} before it"

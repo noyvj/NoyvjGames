@@ -128,6 +128,8 @@ class RunState:
         self.omens = False
         # GE-28: opt-in critical insights (saved only when on).
         self.insight = False
+        # FY-34: opt-in fog of war: every event still to come is hidden until it arrives (saved only when on).
+        self.fog = False
         # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
         self.boss = False
         # GE-8: the opt-in districts mode. `layout` is None in a classic run; in districts mode it is
@@ -222,7 +224,9 @@ class RunState:
             return "busy", "One emergency action per event."
         if self.resources < action["cost"]:
             return "short", f"Needs {action['cost']} resources."
-        if self.mitigation_for(self.next_event_type()) >= MAX_MITIGATION - 1e-9:
+        # FY-34: in fog the coming event is unknown, so "capped" is only said when it would be for every kind of event.
+        coming = EVENT_BASE_DAMAGE if self.fogged() else (self.next_event_type(),)
+        if min(self.mitigation_for(kind) for kind in coming) >= MAX_MITIGATION - 1e-9:
             return "capped", "Mitigation is already at the cap, so it would add nothing."
         return "ready", ""
 
@@ -245,7 +249,7 @@ class RunState:
     # ---- GE-12: insurance and bets ------------------------------------------------------------------
     def cover_quote(self):
         """The prices and limits for the next event, from the preview range the player can see, or None."""
-        if self.is_complete() or self.normalised:
+        if self.is_complete() or self.normalised or self.fogged():  # FY-34: the price would give the forecast away
             return None
         low, high = expected_damage_range(self)
         return {"low": low, "high": high, "premium": insurance_premium(low, high), "stake": BET_STAKE, "limit": bet_limit(low, high)}
@@ -331,6 +335,21 @@ class RunState:
             return False
         self.omens = bool(flag)
         return True
+
+    def set_fog(self, flag):
+        """FY-34: switches the fog of war on or off, under the same rules as set_omens. Insurance and bets are priced
+        from the forecast, so switching the fog on gives back any cover already bought."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        self.fog = bool(flag)
+        if self.fog:
+            self.clear_cover()
+        return True
+
+    def fogged(self, index=None):
+        """FY-34: True when event `index` (the next one by default) must not be shown: the fog is on and it has not arrived."""
+        index = self.event_index if index is None else index
+        return bool(self.fog and not self.normalised and not self.is_complete() and index >= self.event_index)
 
     def set_insight(self, flag):
         """GE-28: switches critical insights on or off, under the same rules as set_omens."""
@@ -715,6 +734,7 @@ class RunState:
                         **({"twist": self.twist} if self.twist != DEFAULT_TWIST else {}),
                         **({"omens": True} if self.omens else {}),
                         **({"insight": True} if self.insight else {}),
+                        **({"fog": True} if self.fog else {}),  # FY-34
                         **({"curses": list(self.curses)} if self.curses else {}),
                         **({"boss": True} if self.boss else {}),
                         **({"districts": True} if self.layout is not None else {}),

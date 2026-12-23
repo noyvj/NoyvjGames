@@ -80,7 +80,7 @@ def district_summary(run, key):
 
 
 def _next_hits(run):
-    event = run.next_event_type()
+    event = None if run.fogged() else run.next_event_type()  # FY-34
     return DISTRICT_HITS.get(event, ()) if event else ()
 
 
@@ -101,7 +101,8 @@ def render_districts():
         intro.innerText = (
             "Units you buy go to the selected district. An event hits three districts and shares its damage between them: "
             "resilience in a hit district shields it, and growth in a hit district pays half that event. "
-            + (f"Next: {EVENT_LABEL[event]} hits {', '.join(DISTRICTS[k]['label'] for k in hits)}." if event else "The run is over.")
+            + ("The fog hides which districts the next event hits." if run.fogged() else
+               f"Next: {EVENT_LABEL[event]} hits {', '.join(DISTRICTS[k]['label'] for k in hits)}." if event else "The run is over.")
         )
     for key in DISTRICT_ORDER:
         button = _el(f"district-{key}-button")

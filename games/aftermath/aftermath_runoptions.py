@@ -14,7 +14,7 @@ from aftermath_variants import (
 
 TWIST_CHOICES = [(key, twist["label"]) for key, twist in TWISTS.items()] + [(SURPRISE_TWIST, "Surprise me (fixed by the run number)")]
 CURSE_IDS = {key: f"curse-{key}-toggle" for key in CURSES}
-RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle", "boss-toggle", "districts-toggle") + tuple(CURSE_IDS.values())  # the controls whose change event applies the options (game.py wires them)
+RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle", "boss-toggle", "districts-toggle", "fog-toggle") + tuple(CURSE_IDS.values())  # the controls whose change event applies the options (game.py wires them)
 INTRO = (
     "Optional ways to start a run. Pick them before your first event; a run under way keeps what it began with. "
     "Nothing here is required for anything in the game, and none of it is left to chance."
@@ -76,6 +76,8 @@ def build_run_options():
     body.appendChild(_make("p", "boss-blurb", "comparison-message"))
     _check_row(body, "districts-toggle", "Settlement districts (place every unit in one of nine districts; each event hits three of them)")  # GE-8
     body.appendChild(_make("p", "districts-blurb", "comparison-message"))
+    _check_row(body, "fog-toggle", "Fog of war, hard mode (each event stays hidden until it arrives)")  # FY-34
+    body.appendChild(_make("p", "fog-blurb", "comparison-message"))
     group = _make("fieldset", "curses-group", "run-option-group")
     group.appendChild(_make("legend", None, "", "Cursed seasons (optional, up to three)"))
     for key, curse in CURSES.items():
@@ -116,6 +118,7 @@ def apply_run_options(run):
     run.set_omens(_checked("omens-toggle"))  # GE-27
     run.set_insight(_checked("insight-toggle"))  # GE-28
     run.set_boss(_checked("boss-toggle"))  # GE-4
+    run.set_fog(_checked("fog-toggle"))  # FY-34
     run.set_districts(_checked("districts-toggle"))  # GE-8: last, so the starting units a twist adds are laid out too
     run.set_curses([key for key, element_id in CURSE_IDS.items() if _checked(element_id)])  # GE-7
 
@@ -135,6 +138,14 @@ def _twist_line():
             return f"Surprise me: run {next_run_number()} gets {twist_text(key)}"
         return twist_text(resolve_twist_choice(choice, next_run_number()))
     return f"This run began with {twist_text(run.twist)}" if run.twist != DEFAULT_TWIST else "This run began with no twist."
+
+
+FOG_ON_TEXT = (
+    "On: every event still to come is hidden until it arrives, so there is no forecast, damage estimate or "
+    "upcoming list, and no insurance or bets (they are priced from the forecast). Damage and payout are unchanged."
+)
+FOG_OFF_TEXT = "Off. When on, you invest without knowing what comes next. Emergency actions still work."
+FOG_HIDDEN_LINE = "On. Which events carry one is hidden by the fog."
 
 
 def omens_line(run_number, event_count, on):
@@ -231,6 +242,15 @@ def render_run_options():
             f"Off. When on, the run ends with a two-phase {BOSS_NAME} (a storm, then an infrastructure failure). "
             "The hint says what it needs; it never takes anything away."
         )
+    fog_box = _el("fog-toggle")  # FY-34
+    if fog_box is not None:
+        if run.can_change_options() and not run.normalised:
+            fog_box.checked = run.fog
+        fog_box.disabled = not editable
+    fog_on = run.fog if not editable else _checked("fog-toggle")
+    fog_blurb = _el("fog-blurb")
+    if fog_blurb is not None:
+        fog_blurb.innerText = FOG_ON_TEXT if fog_on else FOG_OFF_TEXT
     for key, element_id in CURSE_IDS.items():  # GE-7
         box = _el(element_id)
         if box is not None:
@@ -247,13 +267,15 @@ def render_run_options():
         on = run.omens if not editable else _checked("omens-toggle")
         if not editable:
             number = run.run_number
-        omens_blurb.innerText = omens_line(number, len(run.schedule), on)
+        omens_blurb.innerText = FOG_HIDDEN_LINE if on and fog_on else omens_line(number, len(run.schedule), on)
+    if fog_on and insight_blurb is not None and (run.insight if not editable else _checked("insight-toggle")):
+        insight_blurb.innerText = FOG_HIDDEN_LINE
     blurb = _el("twist-blurb")
     if blurb is not None:
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Settlement districts"] if run.layout is not None else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
+        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Fog of war"] if run.fog else []) + (["Settlement districts"] if run.layout is not None else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
         status.innerText = (
             "Active in this run: " + ", ".join(parts) + "." if parts else "No run options are active in this run."
         )

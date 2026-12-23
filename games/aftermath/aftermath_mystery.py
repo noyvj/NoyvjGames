@@ -63,7 +63,7 @@ def mystery_state(node_id, owned, unlocked, knowledge):
     return "available" if knowledge >= MYSTERY_NODES[node_id]["cost"] else "short"
 
 
-def mystery_odds_text(node_id, run_number, event_count):
+def mystery_odds_text(node_id, run_number, event_count, hidden=False):
     """The revealed odds in words, with this run's exact events."""
     found = mystery_events_in_run(node_id, run_number, event_count)
     if run_number <= 1:
@@ -72,6 +72,8 @@ def mystery_odds_text(node_id, run_number, event_count):
         where = f"In run {run_number}: event{'s' if len(found) != 1 else ''} {', '.join(str(n) for n in found)}."
     else:
         where = f"Run {run_number} has no such event."
+    if hidden:  # FY-34: fog of war
+        where = "Which events is hidden by the fog."
     return f"Odds: 1 event in {MYSTERY_ODDS_IN}, fixed by the run number and the event's place (never a roll). {where}"
 
 
