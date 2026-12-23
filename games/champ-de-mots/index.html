@@ -117,6 +117,7 @@
       <button id="phrasebook-toggle-button" class="secondary" type="button">📒 My phrasebook (0)</button>
       <button id="liaison-toggle-button" class="secondary" type="button">🗣️ Liaison practice</button>
       <button id="focus-toggle-button" class="secondary" type="button">⏱️ Study timer</button>
+      <button id="stickers-toggle-button" class="secondary" type="button">🏷️ My stickers</button>
       <button id="achievements-toggle-button" class="secondary" type="button">🏆 Achievements</button>
       <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md,
            origin K16): same hidden-until-opened idiom as Achievements
@@ -658,6 +659,7 @@
         <p id="practice-prompt" class="practice-prompt"></p>
         <p id="practice-note" class="practice-note" hidden></p>
       </div>
+      <div id="practice-sticker" class="practice-blurb practice-sticker" hidden></div>
       <div id="practice-leech" class="practice-blurb practice-leech" hidden>
         <p id="practice-leech-what" class="practice-blurb-line"></p>
         <p id="practice-leech-pieces" class="practice-blurb-line"></p>
@@ -793,6 +795,7 @@
     </div>
 
     <section id="focus-panel" hidden></section>
+    <section id="stickers-panel" hidden></section>
     <div id="liaison-panel" class="section practice" hidden>
       <p id="growth-marker-liaison" class="growth-marker"></p>
       <div class="panel-hero panel-hero--liaison" aria-hidden="true">🗣️</div>

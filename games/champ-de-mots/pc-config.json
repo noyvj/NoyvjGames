@@ -121,6 +121,11 @@
       "Study timer"
     ],
     [
+      "stickers-panel",
+      "stickers-toggle-button",
+      "My stickers"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -261,6 +266,7 @@
       "#review-section",
       "#liaison-toggle-button",
       "#focus-toggle-button",
+      "#stickers-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

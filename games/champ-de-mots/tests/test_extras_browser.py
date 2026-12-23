@@ -26,3 +26,31 @@ def test_study_timer_starts_runs_and_stops_on_a_phone_without_errors(base):
         assert "Nothing is lost" in page.inner_text("#focus-message")
         assert page.errors == []
         browser.close()
+
+
+def _answer_text(page):
+    return page.evaluate("pyodide.runPython('import __main__; __main__.runstate.current_question[\"answer\"]')")
+
+
+def test_a_missed_answer_offers_a_sticker_that_is_kept_on_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.click("#water-next-button")
+        page.wait_for_selector("#practice-panel", state="visible")
+        answer = _answer_text(page)
+        wrong = page.locator("#practice-choices button", has_not_text=answer).first
+        wrong.click()
+        page.wait_for_selector("#practice-sticker-write-button")
+        page.click("#practice-sticker-write-button")
+        page.fill("#practice-sticker-input", "my own hook")
+        page.press("#practice-sticker-input", "Enter")
+        page.wait_for_selector("#practice-sticker-edit-button")
+        assert "my own hook" in page.inner_text("#practice-sticker")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        page.click("#practice-close-button")
+        page.click("#stickers-toggle-button")
+        page.wait_for_selector("#stickers-panel", state="visible")
+        assert "my own hook" in page.inner_text("#stickers-panel")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()

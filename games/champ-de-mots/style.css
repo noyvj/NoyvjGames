@@ -386,3 +386,10 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .focus-lengths { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .focus-lengths button[aria-pressed="true"] { border-width: 3px; font-weight: 700; }
 .focus-crops { font-size: 2rem; line-height: 1.2; margin: 0; letter-spacing: 0.15em; }
+
+/* L-13: memory stickers (practice panel box, My stickers panel, phrasebook rows). Static. */
+.sticker-title { font-weight: 700; }
+.sticker-text { font-style: italic; }
+#practice-sticker input { width: 100%; max-width: 32rem; margin: 0.3rem 0; }
+.phrasebook-sticker { display: block; flex-basis: 100%; font-style: italic; font-size: 0.88rem; }
+.phrasebook-row { flex-wrap: wrap; }

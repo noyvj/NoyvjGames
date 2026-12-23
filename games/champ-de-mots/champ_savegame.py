@@ -18,6 +18,7 @@ from champ_leech import _validated_fail_run, _validated_last_watered, _validated
 from champ_arrange import apply_farm_arrangement
 from champ_placement import _validated_placement_through, close_placement
 from champ_phrasebook import _validated_phrasebook
+from champ_mnemonic import load_stickers, stickers, stickers_state
 from champ_achievements import achievement_ids_earned
 from champ_planner import _planner_cache, _validated_exam_plan
 
@@ -92,6 +93,8 @@ def get_state():
             else {}
         ),
         **({"leech_rests": runstate.leech_rests} if runstate.leech_rests else {}),
+        # L-13: the player's own memory stickers, only once one is written.
+        **({"stickers": stickers_state()} if stickers else {}),
         # L-1 (shop): coins and skins, only once a coin has been earned.
         **({"coins": {"earned": coins_state["earned"], "spent": coins_state["spent"], "owned": list(coins_state["owned"]), "equipped": coins_state["equipped"]}} if coins_state["earned"] else {}),
     }
@@ -128,6 +131,7 @@ def load_state(data):
     quest_state.update(_validated_quests(data.get("quests")))
     runstate.leech_rests = _validated_leech_rests(data.get("leech_rests"))
     coins_state.update(_validated_coins(data.get("coins")))
+    load_stickers(data.get("stickers"))
     _planner_cache.clear()
     # Z11 "My Reports" -- an old save predating this feature simply has no
     # "report_log" key, which sanitize() already treats as "empty list",

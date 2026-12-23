@@ -82,6 +82,7 @@ for _name in (
     "champ_shop",
     "champ_extras",
     "champ_focus",
+    "champ_mnemonic",
     "champ_practice",
     "champ_wateropts",
 ):
