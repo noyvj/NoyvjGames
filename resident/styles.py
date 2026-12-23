@@ -81,11 +81,11 @@ CHARACTERS = {
         "baseline_moods": {"boredom": 0.25, "curiosity": 0.50, "attachment": 0.40},
         "start_moods": {"boredom": 0.20, "curiosity": 0.50, "attachment": 0.40},
         "favourite": {"game": "signal", "strength": 0.70},
-        "grudge": {"key": "corner_a1", "label": "the A1 corner, which is never anywhere near anything", "strength": 0.50},
+        "grudge": {"key": "corner_a1", "label": "the A1 corner", "strength": 0.50},
         "dislikes": [
             {"key": "reading_sum_7", "label": "readings of 7", "strength": 0.60},
-            {"key": "row_5", "label": "row 5, which looks too central to be honest", "strength": 0.35},
-            {"key": "finish_par_plus_one", "label": "finishing exactly one ping over par", "strength": 0.45},
+            {"key": "row_5", "label": "row 5", "strength": 0.35},
+            {"key": "finish_par_plus_one", "label": "finishing one ping over par", "strength": 0.45},
         ],
     },
 }
