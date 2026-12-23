@@ -213,6 +213,29 @@
     return value;
   }
 
+  // H-6: the full-page style (colours and fonts only; css in style-6-features.css). A per-device preference.
+  const PAGE_STYLE_KEY = "loop-page-style";
+  const PAGE_STYLES = ["standard", "blueprint", "paper", "terminal"];
+
+  function readPageStyle() {
+    try {
+      const raw = window.localStorage.getItem(PAGE_STYLE_KEY);
+      if (PAGE_STYLES.indexOf(raw) !== -1) return raw;
+    } catch (e) {
+      // fall through to Standard
+    }
+    return "standard";
+  }
+
+  function applyPageStyle(style) {
+    const value = PAGE_STYLES.indexOf(style) !== -1 ? style : "standard";
+    document.documentElement.setAttribute("data-page-style", value);
+    writeStored(PAGE_STYLE_KEY, value);
+    const select = document.getElementById("page-style-select");
+    if (select) select.value = value;
+    return value;
+  }
+
   function readConfirmThreshold() {
     try {
       const raw = window.localStorage.getItem(CONFIRM_KEY);
@@ -360,6 +383,14 @@
       });
     }
 
+    applyPageStyle(readPageStyle());
+    const pageStyleSelect = document.getElementById("page-style-select");
+    if (pageStyleSelect) {
+      pageStyleSelect.addEventListener("change", function () {
+        applyPageStyle(pageStyleSelect.value);
+      });
+    }
+
     const confirmSelect = document.getElementById("confirm-threshold-select");
     if (confirmSelect) {
       confirmSelect.value = String(readConfirmThreshold());
@@ -407,6 +438,7 @@
         applyFlowSpeed(DEFAULT_FLOW_SPEED);
         applyConfirmThreshold(0);
         applyRingTheme("standard");
+        applyPageStyle("standard");
         TOGGLES.forEach(function (toggle) {
           applyToggle(toggle, toggle.fallback);
         });
@@ -433,6 +465,8 @@
     effectsOn: effectsOn,
     ringTheme: readRingTheme,
     applyRingTheme: applyRingTheme,
+    pageStyle: readPageStyle,
+    applyPageStyle: applyPageStyle,
     haptic: haptic,
     MIN_SCALE: MIN_SCALE,
     MAX_SCALE: MAX_SCALE,

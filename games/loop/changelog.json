@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: a Page style setting (Settings): Standard, Blueprint, Paper craft or Retro terminal. Each restyles the whole page with colours and fonts only, in dark and light, with a richer look on a big screen and a lighter one on a phone. High contrast still wins, and Standard is the off switch."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: an opt-in Sandbox tuner in the start-of-chain options. Before you buy anything, set the starting funds, the production target (30 to 80 units), the damage multiplier cap and the cost of every investment. A chain with changed rules is tagged custom: it is left out of your records, plates, founder rank and the achievements that measure difficulty, and the settings are saved with it."
   },
   {
