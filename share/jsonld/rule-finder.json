@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Rule Finder",
+  "description": "A signal-room sorting game: an old relay lets some items through its gate and stops others. Build your own test items, work out the hidden rule and name it. Forty-eight cases in six drawers, nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/rule-finder/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/rule-finder.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Short session"
+  ],
+  "dateCreated": "2026-10-11",
+  "dateModified": "2026-10-22",
+  "timeRequired": "PT20M"
+}

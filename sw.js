@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 83;
+const SW_VERSION = 84;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1096,6 +1096,31 @@ const PRECACHE_URLS = [
   "games/reaction-bench/pc.html",
   "games/reaction-bench/pc.css",
   "games/reaction-bench/pc.js",
+  "games/rule-finder/index.html",
+  "games/rule-finder/style.css",
+  "games/rule-finder/game.py",
+  "games/rule-finder/app.js",
+  "games/rule-finder/settings.js",
+  "games/rule-finder/changelog.json",
+  "games/rule-finder/achievements.json",
+  "games/rule-finder/achievements.py",
+  "games/rule-finder/cases.py",
+  "games/rule-finder/cases_not.py",
+  "games/rule-finder/cases_numbers.py",
+  "games/rule-finder/cases_odd.py",
+  "games/rule-finder/cases_patterns.py",
+  "games/rule-finder/cases_shapes.py",
+  "games/rule-finder/cases_two.py",
+  "games/rule-finder/codex.py",
+  "games/rule-finder/hints.py",
+  "games/rule-finder/info.py",
+  "games/rule-finder/lang.py",
+  "games/rule-finder/progress.py",
+  "games/rule-finder/render.py",
+  "games/rule-finder/sources.json",
+  "games/rule-finder/pc.html",
+  "games/rule-finder/pc.css",
+  "games/rule-finder/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

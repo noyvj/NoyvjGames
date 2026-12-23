@@ -27,6 +27,7 @@
     lexis: { scale: "lexis-text-scale", motion: "lexis-reduced-motion" },
     "evidence-hunt": { scale: "evidence-hunt-text-scale", motion: "evidence-hunt-reduced-motion" },
     "reaction-bench": { scale: "reaction-bench-text-scale", motion: "reaction-bench-reduced-motion" },
+    "rule-finder": { scale: "rule-finder-text-scale", motion: "rule-finder-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

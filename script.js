@@ -1275,7 +1275,7 @@ async function loadMySaves() {
 // below keeps the dashboard working.
 const ACHIEVEMENT_GAMES_FALLBACK = [
   "sol", "continuum", "canopy", "grid", "trade-empire", "tide",
-  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench",
+  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder",
 ];
 
 async function loadAchievementGameIds() {
@@ -1320,6 +1320,7 @@ const GAME_DISPLAY_NAMES = {
   stranded: "Stranded",
   "evidence-hunt": "Evidence Hunt",
   "reaction-bench": "Reaction Bench",
+  "rule-finder": "Rule Finder",
 };
 
 // --- R2-Z23b: earned holiday-event badges (data contract v1) ---

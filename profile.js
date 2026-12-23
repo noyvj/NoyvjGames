@@ -29,6 +29,7 @@
     "stranded": "Stranded",
     "evidence-hunt": "Evidence Hunt",
     "reaction-bench": "Reaction Bench",
+    "rule-finder": "Rule Finder",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

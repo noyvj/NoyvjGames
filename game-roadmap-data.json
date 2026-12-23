@@ -329,12 +329,12 @@
       ]
     },
     "reaction-bench": {
-      "commit_count": 15,
-      "last_updated": "2026-10-22",
+      "commit_count": 16,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Reaction Bench: registered on the hub (QI-4-R)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "reaction-bench: 6 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "22 test files from the 2026-10-12 local-AI review branch"
       ]
     },
     "repair-the-ships-code": {
@@ -517,6 +517,6 @@
       ]
     }
   },
-  "generated_at": "2026-10-23",
-  "total_commits": 2505
+  "generated_at": "2026-12-23",
+  "total_commits": 2508
 }

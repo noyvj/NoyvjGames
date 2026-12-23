@@ -115,6 +115,12 @@
    "pyodide_ms": 1144,
    "total_kb": 5785.7
   },
+  "rule-finder": {
+   "first_interactive_ms": 4543,
+   "own_kb": 405.0,
+   "pyodide_ms": 4540,
+   "total_kb": 5845.4
+  },
   "signal": {
    "first_interactive_ms": 1260,
    "own_kb": 301.7,
