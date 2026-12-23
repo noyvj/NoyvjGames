@@ -16,7 +16,8 @@
  *     from the same object, so they cannot disagree.
  *   * Always sent: the game id, the page's path (no query string, no hash), your note, and the game's
  *     save-schema version when the game gave one. Everything else is an attachment that is OFF until
- *     the player ticks it: the save code, the browser and window size, the last 20 console lines, and
+ *     the player ticks it: the save code, the replay code of the run (only in games that record runs,
+ *     through shared/replay.js), the browser and window size, the last 20 console lines, and
  *     (signed in only) linking the report to the account so it can be deleted with it.
  *   * Nothing is sent until the Send button is pressed. No analytics, no tracking, no background post.
  *   * The console capture is a ring buffer of the last 20 lines (console.log/info/warn/error/debug,
@@ -111,6 +112,14 @@
     return typeof code === "string" && /^[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/i.test(code.trim()) ? code.trim().toUpperCase() : null;
   }
 
+  // FY-D5: the replay code of the run, in games that record one (shared/replay.js). "" when there is none.
+  function replayCode() {
+    try {
+      const code = window.NoyvjReplay && typeof window.NoyvjReplay.currentCode === "function" ? window.NoyvjReplay.currentCode() : "";
+      return typeof code === "string" && code.indexOf("REPLAY-") === 0 && code.length <= 3000 ? code : null;
+    } catch (e) { return null; }
+  }
+
   function signedInName() {
     return lsGet(TOKEN_KEY) ? (lsGet(USERNAME_KEY) || "your account") : null;
   }
@@ -120,10 +129,14 @@
     return window.innerWidth + "x" + window.innerHeight + " @" + (window.devicePixelRatio || 1) + "x";
   }
 
-  // options: { note, saveCode, browser, console, account } (each attachment a boolean, off by default)
+  // options: { note, saveCode, replay, browser, console, account } (each attachment a boolean, off by default)
   function payload(options) {
     const o = options || {};
     const code = o.saveCode ? saveCode() : null;
+    const replay = o.replay ? replayCode() : null;
+    const attachment = {};
+    if (code) attachment.save_code = code;
+    if (replay) attachment.replay_code = replay;
     return {
       game_id: config.gameId,
       page: location.pathname.slice(0, 300),
@@ -132,7 +145,7 @@
       browser: o.browser ? browserText() : null,
       viewport: o.browser ? viewportText() : null,
       console_log: o.console ? ring.slice() : null,
-      attachment: code ? { save_code: code } : null,
+      attachment: code || replay ? attachment : null,
       link_account: Boolean(o.account && signedInName()),
     };
   }
@@ -149,6 +162,7 @@
       "Browser: " + (p.browser || NOT_ATTACHED),
       "Window size: " + (p.viewport || NOT_ATTACHED),
     ];
+    if (p.attachment && p.attachment.replay_code) lines.push("Replay code: " + p.attachment.replay_code);
     if (p.console_log) {
       lines.push("Console lines (" + p.console_log.length + "):");
       if (!p.console_log.length) lines.push("  (the console has been quiet)");
@@ -209,6 +223,7 @@ html[data-theme="light"] .noyvj-report-button, html[data-theme="light"] .noyvj-r
 .noyvj-report-dialog legend { padding: 0 0.3rem; font-weight: 600; }
 .noyvj-report-dialog .nr-check { display: flex; align-items: flex-start; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0; font-size: 0.88rem; }
 .noyvj-report-dialog .nr-check input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0.1rem 0 0; }
+.noyvj-report-dialog .nr-check[hidden] { display: none !important; }
 .noyvj-report-dialog .nr-check small { display: block; color: var(--nr-muted); font-size: 0.78rem; }
 .noyvj-report-dialog .nr-check[aria-disabled="true"] { opacity: 0.75; }
 .noyvj-report-actions {
@@ -273,10 +288,11 @@ html[data-theme="light"] .noyvj-report-button, html[data-theme="light"] .noyvj-r
 
     const fieldset = el("fieldset", {}, [el("legend", { text: "Optional extras (all off unless you tick them)" })]);
     const save = check("noyvj-report-save", "Attach my save code", "Lets us open your save to see the problem. Anyone with a save code can load that save.");
+    const replay = check("noyvj-report-replay", "Attach the replay code of this run", "Lets us watch the same puzzle and moves. It holds no name and nothing you typed.");
     const browser = check("noyvj-report-browser", "Attach my browser and window size", "For layout and compatibility problems.");
     const consoleBox = check("noyvj-report-console", "Attach the last 20 console lines", "What the page logged just before this. Tokens, save codes and emails are removed.");
     const account = check("noyvj-report-account", "Link this report to my account", "So it is deleted if you delete your account.");
-    [save, browser, consoleBox, account].forEach((c) => fieldset.appendChild(c.row));
+    [save, replay, browser, consoleBox, account].forEach((c) => fieldset.appendChild(c.row));
 
     const previewLabel = el("p", { id: "noyvj-report-preview-label", text: "Exactly what will be sent:" });
     const preview = el("pre", { id: "noyvj-report-preview", tabindex: "0", role: "region", "aria-labelledby": "noyvj-report-preview-label" });
@@ -290,11 +306,11 @@ html[data-theme="light"] .noyvj-report-button, html[data-theme="light"] .noyvj-r
     [title, intro, noteLabel, counter, fieldset, previewLabel, preview, status, actions].forEach((n) => form.appendChild(n));
     dialog.appendChild(form);
     document.body.appendChild(dialog);
-    parts = { form, note, counter, save, browser, console: consoleBox, account, preview, status, copy, close, send };
+    parts = { form, note, counter, save, replay, browser, console: consoleBox, account, preview, status, copy, close, send };
 
     const refresh = () => refreshPreview();
     note.addEventListener("input", () => { draft = note.value; refresh(); });
-    [save, browser, consoleBox, account].forEach((c) => c.input.addEventListener("change", refresh));
+    [save, replay, browser, consoleBox, account].forEach((c) => c.input.addEventListener("change", refresh));
     note.addEventListener("keydown", (event) => {
       if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); submit(); }
     });
@@ -310,6 +326,7 @@ html[data-theme="light"] .noyvj-report-button, html[data-theme="light"] .noyvj-r
     return {
       note: parts.note.value,
       saveCode: parts.save.input.checked,
+      replay: parts.replay.input.checked,
       browser: parts.browser.input.checked,
       console: parts.console.input.checked,
       account: parts.account.input.checked,
@@ -324,6 +341,9 @@ html[data-theme="light"] .noyvj-report-button, html[data-theme="light"] .noyvj-r
     parts.save.text.lastChild.textContent = code
       ? "Lets us open your save to see the problem. Anyone with a save code can load that save."
       : "There is no save code on this device for this game yet, so there is nothing to attach.";
+    const hasReplay = Boolean(replayCode());
+    parts.replay.row.hidden = !hasReplay;
+    if (!hasReplay) parts.replay.input.checked = false;
     const name = signedInName();
     parts.account.row.hidden = !name;
     if (!name) parts.account.input.checked = false;
@@ -349,14 +369,23 @@ html[data-theme="light"] .noyvj-report-button, html[data-theme="light"] .noyvj-r
     refreshPreview();
     setStatus("Sending…");
     try {
-      const response = await fetch(config.apiBase + "/bug-reports", { method: "POST", headers, body: JSON.stringify(body) });
+      const post = (what) => fetch(config.apiBase + "/bug-reports", { method: "POST", headers, body: JSON.stringify(what) });
+      let response = await post(body);
+      let dropped = false;
+      if (response.status === 422 && body.attachment && body.attachment.replay_code) {
+        // An older server does not know replay codes yet: send the rest rather than nothing.
+        const rest = Object.assign({}, body.attachment);
+        delete rest.replay_code;
+        response = await post(Object.assign({}, body, { attachment: Object.keys(rest).length ? rest : null }));
+        dropped = true;
+      }
       if (response.status === 429) throw new Error("rate");
       if (!response.ok) throw new Error("status " + response.status);
       draft = "";
       parts.note.value = "";
       sending = false;
       refreshPreview();
-      setStatus("Thank you. Your report was sent.", "ok");
+      setStatus(dropped ? "Thank you. Your report was sent, but the server could not take the replay code." : "Thank you. Your report was sent.", "ok");
     } catch (err) {
       sending = false;
       refreshPreview();

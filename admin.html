@@ -560,6 +560,7 @@ function bugAttachments(r) {
   const parts = [];
   if (r.schema_version) parts.push(`Save schema <code>${escapeHtml(r.schema_version)}</code>`);
   if (r.attachment && r.attachment.save_code) parts.push(`Save code <code>${escapeHtml(r.attachment.save_code)}</code>`);
+  if (r.attachment && r.attachment.replay_code) parts.push(`Replay code <code style="overflow-wrap:anywhere">${escapeHtml(r.attachment.replay_code)}</code>`);
   if (r.browser) parts.push(`Browser: ${escapeHtml(r.browser)}`);
   if (r.viewport) parts.push(`Window: ${escapeHtml(r.viewport)}`);
   if (r.username) parts.push(`Account: ${escapeHtml(r.username)}`);

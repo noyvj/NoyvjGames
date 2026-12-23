@@ -163,3 +163,24 @@ def test_the_public_cannot_read_reports_back():
         resp = client.get(path)
         assert resp.status_code in (401, 404, 405), path
         assert "ABCD-2345" not in resp.text
+
+
+def test_a_replay_code_is_kept_and_junk_in_its_place_is_refused():
+    """FY-D5: the attachment takes a replay code of the shared format and nothing looser."""
+    import sys
+    from pathlib import Path
+
+    sys.path.append(str(Path(__file__).resolve().parents[2] / "shared"))
+    import replay
+
+    schema = {"game": "dead-reckoning", "actions": ["sail", "add"], "args": {"add": ["h"]}, "max_inputs": 120, "max_arg": 65535}
+    code = replay.encode({"v": 1, "game": "dead-reckoning", "seed": "c1", "mode": "plan",
+                          "inputs": [{"action": "add", "h": 90}] * 30 + [{"action": "sail"}], "result": None}, schema)
+    res = client.post("/bug-reports", json={**GOOD, "game_id": "br-replay",
+                                            "attachment": {"replay_code": code, "save_code": "abcd-2345"}})
+    assert res.status_code == 200
+    rows = client.get("/admin/bug-reports?game_id=br-replay", headers={"X-Admin-Token": "test-admin-token"}).json()
+    assert rows[0]["attachment"] == {"save_code": "ABCD-2345", "replay_code": code}
+    for bad in ("hello", "REPLAY-X-<b>-AAAA", code.lower(), "REPLAY-SIGNAL-" + "AAAAA-" * 700 + "AAAA", 7):
+        res = client.post("/bug-reports", json={**GOOD, "attachment": {"replay_code": bad}})
+        assert res.status_code == 422, bad

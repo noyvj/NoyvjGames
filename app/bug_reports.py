@@ -6,8 +6,9 @@ The routes, authentication and rate limiting are in main.py; this module holds t
 What a report can hold, and why each field is safe to keep:
   * game_id, page (path only), note, schema_version: always sent, shown in the widget's preview.
   * browser, viewport, console_log (<= 20 lines of <= 300 characters), attachment: null unless the
-    player ticked the matching box. The attachment object accepts exactly one key, "save_code",
-    in the site's save-code shape; anything else is refused, so the column cannot become a dump.
+    player ticked the matching box. The attachment object accepts two keys only, "save_code" (the
+    site's save-code shape) and "replay_code" (FY-D5, a shared/replay.py code); anything else is
+    refused, so the column cannot become a dump.
   * user_id: set only when the player was signed in AND ticked "link this to my account".
 Console lines are scrubbed on the way in as a second line of defence (the widget scrubs them too):
 bearer tokens, token-looking query values, save codes and email addresses are replaced with a marker.
@@ -30,7 +31,10 @@ LIST_LIMIT_MAX = 500
 
 # The site's save-code alphabet (main.py SAVE_CODE_ALPHABET): no 0/O, 1/I/L.
 SAVE_CODE_RE = re.compile(r"^[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$")
-ATTACHMENT_KEYS = ("save_code",)
+# A shared/replay.py code: REPLAY-<GAME>-<base-32 groups>-<4 check characters>. Shape and length only.
+REPLAY_CODE_RE = re.compile(r"REPLAY-[A-Z0-9]{2,12}-(?:[0-9A-HJKMNP-TV-Z]{1,5}-)+[0-9A-HJKMNP-TV-Z]{4}\Z")
+REPLAY_CODE_MAX_LENGTH = 3000
+ATTACHMENT_KEYS = ("save_code", "replay_code")
 
 REDACTED = "[removed]"
 _SECRET_PATTERNS = (
@@ -107,6 +111,11 @@ class BugReportIn(BaseModel):
             if not isinstance(code, str) or not SAVE_CODE_RE.match(code.strip().upper()):
                 raise ValueError("save_code is not a valid save code")
             clean["save_code"] = code.strip().upper()
+        if "replay_code" in value:
+            replay = value["replay_code"]
+            if not isinstance(replay, str) or len(replay) > REPLAY_CODE_MAX_LENGTH or not REPLAY_CODE_RE.match(replay):
+                raise ValueError("replay_code is not a valid replay code")
+            clean["replay_code"] = replay
         return clean or None
 
 

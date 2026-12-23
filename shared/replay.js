@@ -19,6 +19,8 @@
  *   player({onFrame, onState, baseDelay, reducedMotion}) -> play / pause / toggle / step / seek / setSpeed / setLength /
  *        destroy and the readable fields index, length, speed, playing. A plain setTimeout chain that is cleared on
  *        pause, at the end and on destroy: nothing in a replay is timed against the player, speed is a viewer control.
+ *   currentCode()            the code for the run in play (or, with no moves yet, the last finished run) from the newest
+ *        recorder on the page, or "" — used by shared/report-problem.js (FY-D5), which attaches it only if ticked
  * Text is only ever written with textContent by callers. Nothing here calls the network.
  */
 (function () {
@@ -310,11 +312,25 @@
   }
 
   // ---- the recorder (keeps the run in memory; the finished run goes to one per-device slot) ----------------
+  const recorders = [];   // newest last: [recorder, schema], so currentCode() can name the run in play
+
+  function currentCode() {
+    for (let i = recorders.length - 1; i >= 0; i--) {
+      try {
+        const [made, schema] = recorders[i];
+        const now = made.current();
+        const run = now && now.inputs.length ? now : made.saved();
+        if (run && run.inputs.length) return encode(run, schema);
+      } catch (e) { /* a record that will not encode is simply not offered */ }
+    }
+    return "";
+  }
+
   function recorder(opts) {
     const schema = opts.schema;
     const storageKey = opts.storageKey;
     let current = null;
-    return {
+    const api = {
       begin(start) {
         const s = start || {};
         const checked = validate({ v: FORMAT_VERSION, game: schema.game, seed: s.seed, mode: s.mode || "", inputs: s.inputs || [], result: s.result || null }, schema);
@@ -350,6 +366,9 @@
       },
       clearSaved() { try { window.localStorage.removeItem(storageKey); } catch (e) { /* nothing to clear */ } },
     };
+    recorders.push([api, schema]);
+    if (recorders.length > 4) recorders.shift();
+    return api;
   }
 
   // ---- the player (play, pause, step, speed) --------------------------------------------------------
@@ -403,5 +422,5 @@
     return api;
   }
 
-  window.NoyvjReplay = { FORMAT_VERSION, MAX_INPUTS, SPEEDS, validate, encode, decode, recorder, player };
+  window.NoyvjReplay = { FORMAT_VERSION, MAX_INPUTS, SPEEDS, validate, encode, decode, recorder, player, currentCode };
 })();

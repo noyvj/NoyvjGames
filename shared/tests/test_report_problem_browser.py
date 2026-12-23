@@ -39,7 +39,8 @@ def test_button_opens_a_dialog_with_every_extra_off_and_nothing_sent(harness):
     h = open_page(harness)
     assert h.page.inner_text(".noyvj-report-button") == "Report a problem"
     open_dialog(h)
-    assert ticked(h) == [False, False, False, False]
+    assert ticked(h) == [False, False, False, False, False]
+    assert h.page.is_hidden("#noyvj-report-replay")          # FY-D5: only in games that record a run
     text = preview(h)
     assert "Game: canopy" in text and "Page: /t.html" in text and "Save schema version: 3" in text
     for label in ("Save code: (not attached)", "Browser: (not attached)", "Window size: (not attached)",
@@ -292,3 +293,49 @@ def test_no_page_errors(harness):
     open_dialog(h)
     h.page.fill("#noyvj-report-note", "x")
     assert h.errors == []
+
+
+REPLAY_PAGE = page_html(
+    '<script src="/shared/report-problem.js" data-game-id="signal"></script><script src="/shared/replay.js"></script>',
+    '<script>var rec = NoyvjReplay.recorder({schema: {game: "signal", actions: ["ping"], args: {ping: ["r", "c"]}}, storageKey: "t:last"});'
+    'rec.begin({seed: "2026-12-24", mode: "easy"});</script>')
+
+
+def test_the_replay_code_is_offered_only_once_there_are_moves_and_sent_only_when_ticked(harness):
+    h = open_page(harness, page=REPLAY_PAGE)
+    open_dialog(h)
+    assert h.page.is_hidden("#noyvj-report-replay")
+    h.page.keyboard.press("Escape")
+    h.page.evaluate('rec.add({action: "ping", r: 2, c: 3})')
+    open_dialog(h)
+    assert h.page.is_visible("#noyvj-report-replay") and not h.page.is_checked("#noyvj-report-replay")
+    assert "Replay code:" not in preview(h)
+    h.page.fill("#noyvj-report-note", "wrong reading")
+    h.page.check("#noyvj-report-replay")
+    code = h.page.evaluate("NoyvjReplay.currentCode()")
+    assert code.startswith("REPLAY-SIGNAL-") and "Replay code: " + code in preview(h)
+    h.api_responses[("POST", "/bug-reports")] = (200, {"id": "r1", "received": True})
+    h.page.click("button.nr-primary")
+    h.page.wait_for_function("document.getElementById('noyvj-report-status').textContent.includes('Thank you')")
+    assert json.loads([c for c in h.api_calls if c[0] == "POST"][0][2])["attachment"] == {"replay_code": code}
+    assert h.errors == []
+
+
+def test_an_older_server_that_refuses_the_replay_code_still_gets_the_report(harness):
+    h = open_page(harness, page=REPLAY_PAGE)
+    h.page.evaluate('rec.add({action: "ping", r: 1, c: 1})')
+    bodies = []
+
+    def answer(route, request):
+        body = json.loads(request.post_data)
+        bodies.append(body)
+        status = 422 if body["attachment"] else 200
+        route.fulfill(status=status, content_type="application/json", body="{}", headers={"access-control-allow-origin": "*"})
+
+    h.page.route(API + "/bug-reports", lambda route, request: answer(route, request) if request.method == "POST" else route.fallback())
+    open_dialog(h)
+    h.page.fill("#noyvj-report-note", "old server")
+    h.page.check("#noyvj-report-replay")
+    h.page.click("button.nr-primary")
+    h.page.wait_for_function("document.getElementById('noyvj-report-status').textContent.includes('could not take the replay code')")
+    assert [b["attachment"] is None for b in bodies] == [False, True]
