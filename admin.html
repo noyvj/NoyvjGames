@@ -168,6 +168,12 @@
   .spark-card .base { stroke: rgba(140, 160, 255, 0.25); stroke-width: 1; }
   .spark-foot { display: flex; justify-content: space-between; font-size: 0.7rem; opacity: 0.55; margin-top: 0.2rem; }
   .vote-up, .vote-down { font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {   /* CH-6: claim reports stack into cards on a phone */
+    #claims-table thead { display: none; }
+    #claims-table, #claims-table tbody, #claims-table tr, #claims-table td { display: block; width: auto; overflow-wrap: anywhere; }
+    #claims-table tr { border-bottom: 1px solid rgba(140, 160, 255, 0.25); padding: 0.4rem 0; }
+    #claims-table td { border: 0; padding: 0.2rem 0; }
+  }
   .bug-console { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 14rem; overflow: auto; font-size: 0.75rem; margin: 0.3rem 0 0; }
   code { font-size: 0.82rem; background: rgba(5, 6, 13, 0.5); padding: 0.1rem 0.35rem; border-radius: 4px; }
 .skip-link-admin{position:absolute;left:-9999px;top:0;background:#a9c3ff;color:#111;padding:.5rem 1rem;z-index:100}.skip-link-admin:focus{left:0}

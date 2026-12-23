@@ -37,7 +37,7 @@
       host: "#rock-group",        // Lighthouse's scene (inside the SVG, so night and fog wash over it too)
       after: "#scene-wrap",
       draw(host) {
-        const g = shape(host, "g", { transform: "translate(748 344) scale(1.15)" });
+        const g = shape(host, "g", { transform: "translate(740 336) scale(1.7)" });
         const leg = { fill: "none", stroke: "#d9825b", "stroke-width": "2.6", "stroke-linecap": "round" };
         ["M2 14 l-7 6", "M7 16 l-4 7", "M26 16 l5 6", "M30 13 l8 5"].forEach((d) => shape(g, "path", Object.assign({ d }, leg)));
         shape(g, "path", { d: "M8 14 C8 -2 30 -4 32 14 Z", fill: "#cdb48d", stroke: "#6e5a41", "stroke-width": "1.5" });
@@ -53,8 +53,8 @@
       host: "#pasture-visual",    // Herd's pasture (a plain box of drawn shapes)
       after: "#pasture-visual",
       draw(host) {
-        const svg = shape(host, "svg", { viewBox: "0 0 60 40", width: "54", height: "36", "aria-hidden": "true", focusable: "false" });
-        svg.setAttribute("style", "position:absolute;right:10px;bottom:6px;z-index:3;pointer-events:none");
+        const svg = shape(host, "svg", { viewBox: "0 0 60 40", width: "46", height: "31", "aria-hidden": "true", focusable: "false" });
+        svg.setAttribute("style", "position:absolute;left:15%;bottom:44px;z-index:1;pointer-events:none");
         shape(svg, "path", { d: "M36 30 C50 34 60 24 55 13 C54 24 47 24 38 22 Z", fill: "#d96f2b" });
         shape(svg, "path", { d: "M55 13 C58 17 57 22 54 24 C54 20 54 17 55 13 Z", fill: "#f6efe4" });
         shape(svg, "ellipse", { cx: "31", cy: "27", rx: "13", ry: "8", fill: "#d96f2b" });
