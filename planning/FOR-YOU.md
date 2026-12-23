@@ -243,3 +243,15 @@ Recommended: yes, keep it, since it is opt-in.
 ### Th8. Thaw challenge codes: a friend who takes over your run cannot save it, so their own save is never at risk. Is that right?
 
 Recommended: yes.
+
+### Ac1. High-contrast and easy-read switches are on the site settings page. Should each game's own Settings panel also have them?
+
+Recommended: yes, a small addition per game.
+
+### Ac2. Should those two readability switches follow your account to other devices? (This needs a small backend change.)
+
+Recommended: yes.
+
+### Ac3. Easy-read uses OpenDyslexic only if it is already installed, otherwise Verdana with wider spacing. Should the font file be added to the site so it looks the same everywhere?
+
+Recommended: not yet, try the spacing version first.

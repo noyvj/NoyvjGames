@@ -62,7 +62,7 @@
     },
     {
      "path": "games/sol/index.html",
-     "bytes": 85123,
+     "bytes": 85193,
      "precached": true
     },
     {
@@ -77,7 +77,7 @@
     },
     {
      "path": "games/sol/pc.html",
-     "bytes": 89444,
+     "bytes": 89514,
      "precached": true
     },
     {
@@ -388,6 +388,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -428,6 +433,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -444,7 +454,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -520,7 +530,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15037571,
+   "bytes": 15055204,
    "bytes_complete": true
   },
   "canopy": {
@@ -812,7 +822,7 @@
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 58992,
+     "bytes": 59062,
      "precached": true
     },
     {
@@ -832,7 +842,7 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 63708,
+     "bytes": 63778,
      "precached": true
     },
     {
@@ -1048,6 +1058,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -1098,6 +1113,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -1114,7 +1134,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -1200,7 +1220,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15315028,
+   "bytes": 15332661,
    "bytes_complete": true
   },
   "grid": {
@@ -1858,6 +1878,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -1884,7 +1909,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -1960,7 +1985,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15206946,
+   "bytes": 15216016,
    "bytes_complete": true
   },
   "tide": {
@@ -2468,6 +2493,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -2484,7 +2514,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -2555,7 +2585,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15130335,
+   "bytes": 15139405,
    "bytes_complete": true
   },
   "aftermath": {
@@ -2762,7 +2792,7 @@
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 57938,
+     "bytes": 58008,
      "precached": true
     },
     {
@@ -2777,7 +2807,7 @@
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 62303,
+     "bytes": 62373,
      "precached": true
     },
     {
@@ -2973,6 +3003,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -3013,6 +3048,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -3049,7 +3089,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -3110,7 +3150,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15163251,
+   "bytes": 15180884,
    "bytes_complete": true
   },
   "herd": {
@@ -3367,7 +3407,7 @@
     },
     {
      "path": "games/herd/index.html",
-     "bytes": 58288,
+     "bytes": 58358,
      "precached": true
     },
     {
@@ -3387,7 +3427,7 @@
     },
     {
      "path": "games/herd/pc.html",
-     "bytes": 62009,
+     "bytes": 62079,
      "precached": true
     },
     {
@@ -3558,6 +3598,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -3603,6 +3648,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -3624,7 +3674,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -3700,7 +3750,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14982223,
+   "bytes": 14999856,
    "bytes_complete": true
   },
   "thaw": {
@@ -4173,6 +4223,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -4194,7 +4249,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -4255,7 +4310,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15020969,
+   "bytes": 15030039,
    "bytes_complete": true
   },
   "loop": {
@@ -4713,6 +4768,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -4724,7 +4784,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -4800,7 +4860,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14937699,
+   "bytes": 14946769,
    "bytes_complete": true
   },
   "drift": {
@@ -4992,7 +5052,7 @@
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 53950,
+     "bytes": 54020,
      "precached": true
     },
     {
@@ -5007,7 +5067,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 57296,
+     "bytes": 57366,
      "precached": true
     },
     {
@@ -5188,6 +5248,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -5223,6 +5288,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -5234,7 +5304,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -5300,7 +5370,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14875898,
+   "bytes": 14893531,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -5697,7 +5767,7 @@
     },
     {
      "path": "games/champ-de-mots/index.html",
-     "bytes": 77435,
+     "bytes": 77505,
      "precached": true
     },
     {
@@ -5732,7 +5802,7 @@
     },
     {
      "path": "games/champ-de-mots/pc.html",
-     "bytes": 84397,
+     "bytes": 84467,
      "precached": true
     },
     {
@@ -5918,6 +5988,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -5958,6 +6033,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -5969,7 +6049,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -6035,7 +6115,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16037811,
+   "bytes": 16055444,
    "bytes_complete": true
   },
   "continuum": {
@@ -6357,7 +6437,7 @@
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 66998,
+     "bytes": 67068,
      "precached": true
     },
     {
@@ -6412,7 +6492,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 71667,
+     "bytes": 71737,
      "precached": true
     },
     {
@@ -6663,6 +6743,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -6703,6 +6788,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -6729,7 +6819,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -6805,7 +6895,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16235630,
+   "bytes": 16253263,
    "bytes_complete": true
   },
   "signal": {
@@ -6852,7 +6942,7 @@
     },
     {
      "path": "games/signal/index.html",
-     "bytes": 20998,
+     "bytes": 21066,
      "precached": true
     },
     {
@@ -6867,7 +6957,7 @@
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 23963,
+     "bytes": 24031,
      "precached": true
     },
     {
@@ -7048,6 +7138,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -7083,6 +7178,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/replay.js",
      "bytes": 17626,
      "precached": true
@@ -7099,7 +7199,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -7129,7 +7229,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 698837,
+   "bytes": 716466,
    "bytes_complete": true
   },
   "lexis": {
@@ -7231,7 +7331,7 @@
     },
     {
      "path": "games/lexis/index.html",
-     "bytes": 24036,
+     "bytes": 24104,
      "precached": true
     },
     {
@@ -7271,7 +7371,7 @@
     },
     {
      "path": "games/lexis/pc.html",
-     "bytes": 26658,
+     "bytes": 26726,
      "precached": true
     },
     {
@@ -7417,6 +7517,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -7452,6 +7557,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -7463,7 +7573,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -7524,7 +7634,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14423020,
+   "bytes": 14440649,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -7636,7 +7746,7 @@
     },
     {
      "path": "games/heist-committee/index.html",
-     "bytes": 15112,
+     "bytes": 18193,
      "precached": true
     },
     {
@@ -7661,7 +7771,7 @@
     },
     {
      "path": "games/heist-committee/pc.html",
-     "bytes": 17318,
+     "bytes": 20399,
      "precached": true
     },
     {
@@ -7817,6 +7927,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -7852,6 +7967,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -7868,7 +7988,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -7929,7 +8049,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14600283,
+   "bytes": 14623938,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -8021,7 +8141,7 @@
     },
     {
      "path": "games/lighthouse/index.html",
-     "bytes": 31937,
+     "bytes": 34951,
      "precached": true
     },
     {
@@ -8076,7 +8196,7 @@
     },
     {
      "path": "games/lighthouse/pc.html",
-     "bytes": 34345,
+     "bytes": 37359,
      "precached": true
     },
     {
@@ -8257,6 +8377,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -8297,6 +8422,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -8323,7 +8453,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -8394,7 +8524,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14679409,
+   "bytes": 14702930,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -8481,7 +8611,7 @@
     },
     {
      "path": "games/pocket-bazaar/index.html",
-     "bytes": 18693,
+     "bytes": 21569,
      "precached": true
     },
     {
@@ -8521,7 +8651,7 @@
     },
     {
      "path": "games/pocket-bazaar/pc.html",
-     "bytes": 20665,
+     "bytes": 23541,
      "precached": true
     },
     {
@@ -8667,6 +8797,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -8707,6 +8842,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -8723,7 +8863,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -8784,7 +8924,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14472829,
+   "bytes": 14496074,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -8924,7 +9064,7 @@
     },
     {
      "path": "games/dead-reckoning/index.html",
-     "bytes": 21529,
+     "bytes": 24522,
      "precached": true
     },
     {
@@ -8954,7 +9094,7 @@
     },
     {
      "path": "games/dead-reckoning/pc.html",
-     "bytes": 23802,
+     "bytes": 26795,
      "precached": true
     },
     {
@@ -9161,6 +9301,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -9196,6 +9341,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/replay.js",
      "bytes": 17626,
      "precached": true
@@ -9217,7 +9367,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -9278,7 +9428,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14686352,
+   "bytes": 14709831,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -9330,7 +9480,7 @@
     },
     {
      "path": "games/logic-gates/index.html",
-     "bytes": 16314,
+     "bytes": 19211,
      "precached": true
     },
     {
@@ -9375,7 +9525,7 @@
     },
     {
      "path": "games/logic-gates/pc.html",
-     "bytes": 18650,
+     "bytes": 21547,
      "precached": true
     },
     {
@@ -9521,6 +9671,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -9561,6 +9716,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -9582,7 +9742,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -9643,7 +9803,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14427660,
+   "bytes": 14450947,
    "bytes_complete": true
   },
   "robot-script": {
@@ -9730,7 +9890,7 @@
     },
     {
      "path": "games/robot-script/index.html",
-     "bytes": 19213,
+     "bytes": 22085,
      "precached": true
     },
     {
@@ -9750,7 +9910,7 @@
     },
     {
      "path": "games/robot-script/pc.html",
-     "bytes": 21416,
+     "bytes": 24288,
      "precached": true
     },
     {
@@ -9956,6 +10116,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -9991,6 +10156,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -10002,7 +10172,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -10063,7 +10233,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14436451,
+   "bytes": 14459688,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -10135,7 +10305,7 @@
     },
     {
      "path": "games/hull-repair/index.html",
-     "bytes": 15470,
+     "bytes": 18448,
      "precached": true
     },
     {
@@ -10160,7 +10330,7 @@
     },
     {
      "path": "games/hull-repair/pc.html",
-     "bytes": 17647,
+     "bytes": 20625,
      "precached": true
     },
     {
@@ -10316,6 +10486,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -10351,6 +10526,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -10372,7 +10552,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -10433,7 +10613,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14426737,
+   "bytes": 14450186,
    "bytes_complete": true
   },
   "station-medic": {
@@ -10535,7 +10715,7 @@
     },
     {
      "path": "games/station-medic/index.html",
-     "bytes": 17934,
+     "bytes": 20898,
      "precached": true
     },
     {
@@ -10560,7 +10740,7 @@
     },
     {
      "path": "games/station-medic/pc.html",
-     "bytes": 20041,
+     "bytes": 23005,
      "precached": true
     },
     {
@@ -10721,6 +10901,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -10756,6 +10941,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -10767,7 +10957,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -10828,7 +11018,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14449258,
+   "bytes": 14472679,
    "bytes_complete": true
   },
   "stranded": {
@@ -10870,7 +11060,7 @@
     },
     {
      "path": "games/stranded/index.html",
-     "bytes": 16049,
+     "bytes": 19091,
      "precached": true
     },
     {
@@ -10900,7 +11090,7 @@
     },
     {
      "path": "games/stranded/pc.html",
-     "bytes": 18060,
+     "bytes": 21102,
      "precached": true
     },
     {
@@ -11061,6 +11251,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -11096,6 +11291,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -11107,7 +11307,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -11168,7 +11368,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14368570,
+   "bytes": 14392147,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -11265,7 +11465,7 @@
     },
     {
      "path": "games/evidence-hunt/index.html",
-     "bytes": 19028,
+     "bytes": 22002,
      "precached": true
     },
     {
@@ -11290,7 +11490,7 @@
     },
     {
      "path": "games/evidence-hunt/pc.html",
-     "bytes": 21215,
+     "bytes": 24189,
      "precached": true
     },
     {
@@ -11456,6 +11656,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -11491,6 +11696,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -11507,7 +11717,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -11568,7 +11778,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14490452,
+   "bytes": 14513893,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -11625,7 +11835,7 @@
     },
     {
      "path": "games/reaction-bench/index.html",
-     "bytes": 16961,
+     "bytes": 19995,
      "precached": true
     },
     {
@@ -11645,7 +11855,7 @@
     },
     {
      "path": "games/reaction-bench/pc.html",
-     "bytes": 19277,
+     "bytes": 22311,
      "precached": true
     },
     {
@@ -11816,6 +12026,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -11851,6 +12066,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -11862,7 +12082,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -11918,7 +12138,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14392177,
+   "bytes": 14415738,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -12000,7 +12220,7 @@
     },
     {
      "path": "games/rule-finder/index.html",
-     "bytes": 18401,
+     "bytes": 21275,
      "precached": true
     },
     {
@@ -12025,7 +12245,7 @@
     },
     {
      "path": "games/rule-finder/pc.html",
-     "bytes": 20408,
+     "bytes": 23282,
      "precached": true
     },
     {
@@ -12166,6 +12386,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -12201,6 +12426,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -12212,7 +12442,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -12273,7 +12503,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14350505,
+   "bytes": 14373746,
    "bytes_complete": true
   },
   "constellations": {
@@ -12370,7 +12600,7 @@
     },
     {
      "path": "games/constellations/index.html",
-     "bytes": 17264,
+     "bytes": 20186,
      "precached": true
     },
     {
@@ -12390,7 +12620,7 @@
     },
     {
      "path": "games/constellations/pc.html",
-     "bytes": 19508,
+     "bytes": 22430,
      "precached": true
     },
     {
@@ -12551,6 +12781,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -12586,6 +12821,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -12597,7 +12837,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -12653,7 +12893,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14582908,
+   "bytes": 14606245,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -12735,7 +12975,7 @@
     },
     {
      "path": "games/mirror-lab/index.html",
-     "bytes": 15280,
+     "bytes": 18125,
      "precached": true
     },
     {
@@ -12765,7 +13005,7 @@
     },
     {
      "path": "games/mirror-lab/pc.html",
-     "bytes": 17501,
+     "bytes": 20346,
      "precached": true
     },
     {
@@ -12911,6 +13151,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -12946,6 +13191,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -12957,7 +13207,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -13018,7 +13268,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14359346,
+   "bytes": 14382529,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -13065,7 +13315,7 @@
     },
     {
      "path": "games/picture-grid/index.html",
-     "bytes": 16676,
+     "bytes": 19673,
      "precached": true
     },
     {
@@ -13090,7 +13340,7 @@
     },
     {
      "path": "games/picture-grid/pc.html",
-     "bytes": 18730,
+     "bytes": 21727,
      "precached": true
     },
     {
@@ -13266,6 +13516,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -13301,6 +13556,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -13312,7 +13572,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -13368,7 +13628,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14381635,
+   "bytes": 14405122,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -13415,7 +13675,7 @@
     },
     {
      "path": "games/teach-the-machine/index.html",
-     "bytes": 18543,
+     "bytes": 21506,
      "precached": true
     },
     {
@@ -13475,7 +13735,7 @@
     },
     {
      "path": "games/teach-the-machine/pc.html",
-     "bytes": 20682,
+     "bytes": 23645,
      "precached": true
     },
     {
@@ -13626,6 +13886,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -13661,6 +13926,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -13672,7 +13942,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -13728,7 +13998,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14498031,
+   "bytes": 14521450,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -13830,7 +14100,7 @@
     },
     {
      "path": "games/zero-g-shift/index.html",
-     "bytes": 15489,
+     "bytes": 18460,
      "precached": true
     },
     {
@@ -13860,7 +14130,7 @@
     },
     {
      "path": "games/zero-g-shift/pc.html",
-     "bytes": 17466,
+     "bytes": 20437,
      "precached": true
     },
     {
@@ -14011,6 +14281,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -14046,6 +14321,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -14057,7 +14337,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -14118,7 +14398,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14340100,
+   "bytes": 14363535,
    "bytes_complete": true
   },
   "slingshot": {
@@ -14200,7 +14480,7 @@
     },
     {
      "path": "games/slingshot/index.html",
-     "bytes": 18549,
+     "bytes": 21526,
      "precached": true
     },
     {
@@ -14260,7 +14540,7 @@
     },
     {
      "path": "games/slingshot/pc.html",
-     "bytes": 20785,
+     "bytes": 23762,
      "precached": true
     },
     {
@@ -14606,6 +14886,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -14641,6 +14926,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -14652,7 +14942,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -14708,7 +14998,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14497163,
+   "bytes": 14520610,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -14800,7 +15090,7 @@
     },
     {
      "path": "games/radio-decode/index.html",
-     "bytes": 17031,
+     "bytes": 19876,
      "precached": true
     },
     {
@@ -14850,7 +15140,7 @@
     },
     {
      "path": "games/radio-decode/pc.html",
-     "bytes": 19110,
+     "bytes": 21955,
      "precached": true
     },
     {
@@ -14986,6 +15276,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -15021,6 +15316,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -15042,7 +15342,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -15103,7 +15403,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14367896,
+   "bytes": 14391079,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -15180,7 +15480,7 @@
     },
     {
      "path": "games/robot-repair-shop/index.html",
-     "bytes": 16715,
+     "bytes": 19622,
      "precached": true
     },
     {
@@ -15200,7 +15500,7 @@
     },
     {
      "path": "games/robot-repair-shop/pc.html",
-     "bytes": 18851,
+     "bytes": 21758,
      "precached": true
     },
     {
@@ -15391,6 +15691,11 @@
      "precached": true
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -15426,6 +15731,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -15437,7 +15747,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -15498,7 +15808,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14344311,
+   "bytes": 14367618,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -15530,7 +15840,7 @@
     },
     {
      "path": "games/trade-empire/index.html",
-     "bytes": 109748,
+     "bytes": 109818,
      "precached": true
     },
     {
@@ -15545,7 +15855,7 @@
     },
     {
      "path": "games/trade-empire/pc.html",
-     "bytes": 113162,
+     "bytes": 113232,
      "precached": true
     },
     {
@@ -15926,6 +16236,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -15966,6 +16281,11 @@
      "precached": true
     },
     {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -15987,7 +16307,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 7284,
+     "bytes": 10206,
      "precached": false
     },
     {
@@ -16068,7 +16388,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15059396,
+   "bytes": 15077029,
    "bytes_complete": true
   }
  }

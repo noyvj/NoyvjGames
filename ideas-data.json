@@ -268,6 +268,21 @@
        "n": "Th8",
        "text": "**Thaw challenge codes: a friend who takes over your run cannot save it, so their own save is never at risk. Is that right?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "Ac1",
+       "text": "**High-contrast and easy-read switches are on the site settings page. Should each game's own Settings panel also have them?** Recommended: yes, a small addition per game.",
+       "answered": false
+      },
+      {
+       "n": "Ac2",
+       "text": "**Should those two readability switches follow your account to other devices? (This needs a small backend change.)** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Ac3",
+       "text": "**Easy-read uses OpenDyslexic only if it is already installed, otherwise Verdana with wider spacing. Should the font file be added to the site so it looks the same everywhere?** Recommended: not yet, try the spacing version first.",
+       "answered": false
       }
      ]
     }
