@@ -159,6 +159,33 @@
     });
   }
 
+  // Y-28: a progress bar per game. The total comes from the game's own achievements.json; without it
+  // the row keeps just its count. The bar is drawn with borders, so it survives printing.
+  async function addProgressBar(li, g) {
+    if (!/^[a-z0-9-]+$/.test(g.game)) return;
+    let total = 0;
+    try {
+      const res = await fetch("games/" + g.game + "/achievements.json");
+      const data = res.ok ? await res.json() : null;
+      total = data && Array.isArray(data.achievements) ? data.achievements.length : 0;
+    } catch (e) { total = 0; }
+    if (!total || !li.isConnected) return;
+    const have = Math.max(0, Math.min(total, Number(g.achievements) || 0));
+    const percent = Math.round((have / total) * 100);
+    li.classList.add("pf-has-bar");
+    const note = document.createElement("span");
+    note.className = "pf-sub";
+    note.textContent = percent + "% of the " + total + " in this game";
+    const bar = document.createElement("span");
+    bar.className = "pf-bar";
+    bar.setAttribute("aria-hidden", "true");   // the line above says the same in words
+    const fill = document.createElement("span");
+    fill.className = "pf-bar-fill";
+    fill.style.width = percent + "%";
+    bar.append(fill);
+    li.children[1].append(note, bar);
+  }
+
   function renderCard(data, isOwner) {
     shown = data;
     $("pf-card").hidden = false;
@@ -207,6 +234,7 @@
       link.textContent = gameName(g.game);
       li.children[1].append(link);
       list.append(li);
+      addProgressBar(li, g);
     });
 
     const streaks = $("pf-streaks");

@@ -4,7 +4,7 @@ keyboard use, phone width and the themes. The backend is answered by the test.""
 
 import json
 
-from conftest import page_html  # noqa: F401  (keeps the shared fixtures importable the same way)
+from conftest import ROOT, page_html  # noqa: F401  (keeps the shared fixtures importable the same way)
 
 TOKEN = "localStorage.setItem('hub_bearer_token','tok-abc');"
 
@@ -485,3 +485,17 @@ def test_printing_keeps_the_card_and_drops_the_buttons(harness):
     h.page.emulate_media(media="print")
     assert h.page.is_visible("#pf-name") and h.page.is_visible("#pf-games")
     assert h.page.is_hidden("#pf-print") and h.page.is_hidden("#hub-header")
+
+
+def test_each_game_has_a_progress_bar_that_also_prints(harness):
+    """Y-28: the total comes from the game's own achievements.json."""
+    h = harness()
+    h.api_responses[("GET", "/profiles/mara")] = (200, PUBLIC)
+    h.goto("/profile.html?u=mara")
+    h.page.wait_for_function("document.querySelectorAll('#pf-games .pf-bar').length === 2")
+    total = len(json.loads((ROOT / "games/canopy/achievements.json").read_text(encoding="utf-8"))["achievements"])
+    row = h.page.locator("#pf-games li").first
+    assert "9 achievements" in row.inner_text() and f"of the {total} in this game" in row.inner_text()
+    h.page.emulate_media(media="print")
+    fill = row.locator(".pf-bar-fill").bounding_box()
+    assert fill["width"] > 0 and fill["height"] >= 4
