@@ -28,6 +28,10 @@
     "entry": "New: difficulty tiers. Gentle (the base game), Standard (adds the Crisis Calendar), Rigorous (adds Accelerated Severity) and Demanding (adds Crisis Start, chosen before round 1) are one-click names for options Drift already had, with a line saying what each changes. A table keeps your best band, best wellbeing, fastest net-positive round and its date for each tier, in this browser."
   },
   {
+    "date": "2026-12-23",
+    "entry": "New: wording and tone settings. In Settings, Wording changes the word the page uses for the people who reach the region (Arrivals, Newcomers or New residents), and Tone > Numbers only hides the arrival dots, the thriving vignette, the story chapters and the town-news line for a figures-only view that suits a classroom. Both are saved in this browser, not in your save, and Reset to Default puts them back."
+  },
+  {
     "date": "2026-10-11",
     "entry": "New, and off unless you want it: Settings has a Town news switch. When it is on, one warm line of local news sits at the top of the status block (a council debating a bench, a library finding a second kettle) and changes with how the region is doing. The jokes are about meetings, timetables and biscuits, never about the people who arrive."
   },

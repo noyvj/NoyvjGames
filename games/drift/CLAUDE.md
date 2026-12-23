@@ -109,3 +109,7 @@ Drift has no `handle()` action list and no view dict: the Python reads the live 
 ## Long history
 
 The long history (per-item build notes, audit logs, site-wide-goal write-ups) was moved out of this file on 2026-10-18 into `NOTES.md` in this folder. Do not read it whole: grep its `## ` headings and read only the section you are told to.
+
+## Added 2026-12-23 (Claude batch: GI-3, GI-7, GI-23, GI-24, GI-26, I-1, I-11 and the rest listed below)
+
+- **I-11 wording and tone (`terms.js`, no Python).** Settings > Wording (`#vocab-group`: arrivals / newcomers / new residents) and Settings > Tone > Numbers only (`#numbers-only-toggle-button`). Per-browser (`drift-vocabulary`, `drift-numbers-only` in localStorage), never in a save. `terms.js` rewrites visible text nodes (and the text the game writes later, through a MutationObserver) and remembers the original so switching back restores it; attributes keep the default word; anything inside `data-no-terms` is skipped. Numbers only is the class `html.numbers-only` (style-3-panels.css) hiding `.arrival-stream`, `#thriving-vignette-box`, `#story-chapters`, `#news-ticker`. A new visible text containing "arrival" is reworded for free; do not write "arrival" into an `aria-label` and expect it to follow.

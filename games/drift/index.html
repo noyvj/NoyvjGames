@@ -89,6 +89,7 @@
 <script src="../../shared/mobile-hud.js"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="settings.js"></script>
+<script src="terms.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
@@ -219,6 +220,18 @@
         </select>
       </div>
       <p id="confirm-threshold-note" class="settings-note"></p>
+      <div class="settings-row">
+        <span class="settings-row-label">Wording</span>
+        <div class="settings-control-group" role="group" aria-label="Word for the people who reach the region" id="vocab-group" data-no-terms>
+          <button id="vocab-arrivals-button" class="secondary" type="button" data-vocab="arrivals" aria-pressed="true">Arrivals</button>
+          <button id="vocab-newcomers-button" class="secondary" type="button" data-vocab="newcomers" aria-pressed="false">Newcomers</button>
+          <button id="vocab-residents-button" class="secondary" type="button" data-vocab="residents" aria-pressed="false">New residents</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-row-label">Tone</span>
+        <button id="numbers-only-toggle-button" class="secondary" type="button" aria-pressed="false" title="Hides the arrival dots, the thriving vignette, the story chapters and the town-news line, for a figures-only view.">Numbers only: Off</button>
+      </div>
       <div class="settings-row">
         <span class="settings-row-label">Contrast</span>
         <button id="high-contrast-toggle-button" class="secondary" type="button">High Contrast: Off</button>

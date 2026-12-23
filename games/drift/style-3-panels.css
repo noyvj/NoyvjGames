@@ -246,3 +246,8 @@ html.high-contrast .news-ticker { border-left-color: #ffffff; background: #00000
 html.high-contrast[data-theme="light"] .news-ticker { background: #ffffff; color: #000000; border-left-color: #000000; }
 .settings-control-group button.active, #news-ticker-toggle-button.active { border-color: rgba(76, 156, 110, 0.6); background: rgba(76, 156, 110, 0.14); color: #7fd6a3; }
 html[data-theme="light"] #news-ticker-toggle-button.active { color: #1d6b3d; }
+
+/* I-11: Settings > Tone > Numbers only (terms.js toggles html.numbers-only): the story-style extras go, the figures stay. */
+html.numbers-only .arrival-stream, html.numbers-only #thriving-vignette-box, html.numbers-only #story-chapters, html.numbers-only #news-ticker { display: none !important; }
+#vocab-group button.active, #numbers-only-toggle-button.active { border-color: rgba(76, 156, 110, 0.6); background: rgba(76, 156, 110, 0.14); color: #7fd6a3; }
+html[data-theme="light"] #vocab-group button.active, html[data-theme="light"] #numbers-only-toggle-button.active { color: #1d6b3d; }
