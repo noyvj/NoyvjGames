@@ -461,6 +461,7 @@ class SettlementSeasonMixin:
         self._record_trend_message()
         self._record_first_flood_message()
         self._record_recovery_message(new_fish_yield)
+        self._trial_check()  # GD-10
 
     def _record_recovery_message(self, fish_yield):
         """D23: a celebratory callout, equal in weight to the decline

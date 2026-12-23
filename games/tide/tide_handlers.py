@@ -8,7 +8,7 @@ from js import document
 import tide_runstate as runstate
 from tide_achievements import update_achievements_display
 from tide_actions import (
-    record_autosave, restore_autosave, rewind_season, start_daily, start_new_run, start_rival_run,
+    record_autosave, restore_autosave, rewind_season, start_daily, start_charter_run, start_new_run, start_rival_run, start_trial_run,
     take_rewind_snapshot,
 )
 from tide_almanac import planner_plan, render_almanac, render_planner
@@ -27,6 +27,7 @@ from tide_flavour import (
     theme_unlocked,
 )
 from tide_graphs import _save_graph_prefs, render_graphs
+from tide_charter import buy_perk, refund_all_perks, refund_perk
 from tide_ghost import set_ghost_enabled
 from tide_library import library_save_current
 from tide_libraryview import render_library
@@ -42,6 +43,7 @@ from tide_rules import (
     ADVANCE_BATCH, CATEGORIES, INVEST_LABELS, PLANNER_MAX_SEASONS, PLANNER_MIN_SEASONS, WORKSHOP_DEFAULTS,
 )
 from tide_runcode import clear_ghosts, load_ghost
+from tide_trials import run_in_progress, set_pending, trial_def
 from tide_seasonflow import _season_numbers, note_action, record_speedrun, show_season_report
 from tide_ticker import render_ledger, render_live_ticker, render_ticker_history
 from tide_workshop import clean_workshop_value, render_workshop, workshop_pending
@@ -351,6 +353,8 @@ def _make_invest_handler(category):
         render()
         if done:
             announce(f"Invested in {INVEST_LABELS[category]}. Funds now {runstate.state.funds:.0f}.")
+        elif not runstate.state.invest_allowed():
+            announce(f"This trial allows {runstate.state.trial['cap']} investments a season, and they are used up.")
         elif funds_before < runstate.state.invest_cost(category):
             announce(f"Not enough funds to invest in {INVEST_LABELS[category]}.")
     return handler
@@ -517,6 +521,43 @@ def on_set_baseline(event=None):
     render()
 
 
+def on_level_start(level_id, level=None):
+    """GD-10: Play pressed in the shared level select (game.py hands this to tide_trials). A run that has not started is
+    replaced at once; a run in progress is asked about first, on the Harbor Trials board."""
+    level_id = str(level_id)
+    if trial_def(level_id) is None:
+        return False
+    if run_in_progress():
+        set_pending(level_id)
+        render()
+        announce("This replaces your run. Use the Start button on the Harbor Trials board to confirm, or keep your run.")
+        return True
+    set_pending("")
+    return start_trial_run(level_id)
+
+
+def on_charter_buy(node_id, node=None):
+    """GD-2: Buy pressed in the shared skill tree. The tree itself never changes anything; this does, then redraws."""
+    result = buy_perk(str(node_id))
+    render()
+    announce("Perk bought." if result["ok"] else {"points": "Not enough Charter Marks yet.", "locked": "Buy the perk before it first."}.get(result["reason"], "Nothing changed."))
+    return result["ok"]
+
+
+def on_charter_refund(node_id, node=None):
+    result = refund_perk(str(node_id))
+    render()
+    announce("Perk refunded; its marks are back." if result["ok"] else "Another perk needs this one, so refund that first.")
+    return result["ok"]
+
+
+def on_charter_refund_all(event=None):
+    refund_all_perks()
+    render()
+    announce("Every perk refunded; all marks are back.")
+    return True
+
+
 def on_toggle_ghost(event=None):
     """Z-3d2: the 'Show the ghost of my best run' checkbox: remembered on this device, never in a save."""
     target = getattr(event, "target", None)
@@ -532,7 +573,7 @@ def on_boards_click(event=None):
     action = getter("data-action")
     if not action:
         return
-    if handle_board_action(action, getter("data-arg"), start_rival_run):
+    if handle_board_action(action, getter("data-arg"), start_rival_run, start_trial_run, start_charter_run):
         render()
 
 

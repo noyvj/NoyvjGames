@@ -50,6 +50,9 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   const help = document.getElementById("kb-shortcuts-panel");
   if (help && !help.hidden) e.__pcMenuOpened = true;
+  // GD-10: the Harbor Trials map (shared/level-select.js, id "level-select-N") closes itself on Escape.
+  const levels = document.querySelector('[id^="level-select"]:not([hidden])');
+  if (levels && levels.getAttribute("role") === "dialog") e.__pcMenuOpened = true;
   // Escape on a graph that is showing its crosshair just clears the crosshair.
   const graph = e.target && e.target.closest ? e.target.closest("svg[data-crosshair]") : null;
   if (graph && graph.__crosshairIndex != null) e.__pcMenuOpened = true;

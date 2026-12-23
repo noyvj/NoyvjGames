@@ -492,3 +492,6 @@ html[data-reduced-motion="true"] .catch-net--cast { animation: none; }
 .catch-list { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.2rem 1rem; font-size: 0.85rem; }
 .catch-species { opacity: 0.7; }
 .catch-species--found { opacity: 1; }
+/* GD-10: the Harbor Trials board (the trial map itself is shared/level-select.js). */
+.board-section button { min-height: 44px; }
+.trial-list { margin: 0.4rem 0; padding-left: 1.2rem; font-size: 0.85rem; }

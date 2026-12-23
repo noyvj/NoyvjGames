@@ -6,6 +6,7 @@ const TIDE_PY_MODULES = [
   "tide_rules.py",
   "tide_runstate.py",
   "tide_coasts.py",
+  "tide_trialdata.py",
   "tide_bridge.py",
   "tide_prefs.py",
   "tide_model_town.py",
@@ -32,6 +33,8 @@ const TIDE_PY_MODULES = [
   "tide_catch.py",
   "tide_reef.py",
   "tide_rivals.py",
+  "tide_trials.py",
+  "tide_charter.py",
   "tide_boards.py",
   "tide_workshop.py",
   "tide_events.py",
@@ -57,8 +60,8 @@ async function main() {
   const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
   pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
   // D-3 / GD-5: the shared run-code and seed modules (run_code.py needs seed.py next to it).
-  // Z-3d2: ghost.py is the shared best-run ghost (the graph's faint dashed best-run line is built through it).
-  for (const f of ["seed.py", "run_code.py", "ghost.py"]) {
+  // Z-3d2: ghost.py is the shared best-run ghost (the graph's faint dashed best-run line is built through it); skill_tree.py holds the Harbor Charter's tree rules.
+  for (const f of ["seed.py", "run_code.py", "ghost.py", "skill_tree.py"]) {
     const src = await (await fetch("../../shared/" + f)).text();
     pyodide.FS.writeFile(f, src, { encoding: "utf8" });
   }

@@ -15,6 +15,13 @@ REEF_FISH_CAP = 0.20
 REEF_SURGE_PER_STAGE = 0.02  # each healthy tile softens a storm surge by this per growth stage
 REEF_SURGE_CAP = 0.25
 
+# GD-10 Harbor Trials: a trial run is scored when its last season resolves: population, plus a fixed number of points for
+# every heritage site protected, up to TRIAL_FISH_POINTS for the fishing yield and half of the damage the walls avoided
+# (the hope-angle number the game already shows). Nothing here is left to chance.
+TRIAL_POINTS_PER_SITE = 15
+TRIAL_FISH_POINTS = 40
+TRIAL_SAVED_DIVISOR = 2
+
 CATCH_EVERY = 3  # a shoal passes after every third resolved season, and waits until the net is cast
 CATCH_BASE = 35  # the haul at full fishing yield; it shrinks with the yield, down to CATCH_MIN
 CATCH_MIN = 5
@@ -57,6 +64,35 @@ class SettlementExtrasMixin:
     def _extras_init(self):
         self.reef = [0] * REEF_TILES  # GD-7
         self.catch_species = []  # GD-13: the species id of each net cast this run, in order
+        # GD-10: the Harbor Trial this run belongs to ({"id", "seasons", "par", "gold", "cap", "done", "score"}) or None.
+        self.trial = None
+        # GD-2: the Harbor Charter perks this run was started with ({"perks": [effect ids], "bonus": the season of the
+        # report the extra monitoring charge was last used after}) or None for an ordinary run.
+        self.charter = None
+
+    # ---- GD-10 Harbor Trials -----------------------------------------------
+    def invest_allowed(self):
+        """False only inside a trial that caps investments per season, once the cap is used up (funds are not touched)."""
+        cap = self.trial.get("cap") if self.trial else None
+        return not cap or sum(self.buys_now) < cap
+
+    def trial_score(self):
+        """Population + 15 per protected heritage site + fishing yield (0 to 40) + half the damage avoided, as it stands."""
+        return (int(self.population) + TRIAL_POINTS_PER_SITE * self.protected_heritage_count()
+                + round(self.fish_yield_multiplier() * TRIAL_FISH_POINTS) + round(self.damage_saved() / TRIAL_SAVED_DIVISOR))
+
+    def trial_seasons_left(self):
+        return max(0, self.trial["seasons"] - (self.season - 1)) if self.trial else 0
+
+    def _trial_check(self):
+        """Called at the end of advance_season(): books the score once, at exactly the trial's last season (so Advance x5 can
+        run past it without changing the result), and tells the ticker."""
+        trial = self.trial
+        if not trial or trial.get("done") or self.season - 1 < trial["seasons"]:
+            return False
+        trial["done"], trial["score"] = True, self.trial_score()
+        self._log_ticker(f"Harbor Trial complete: {trial['score']} points. You can keep playing; the result is kept.")
+        return True
 
     # ---- GD-7 Reef Builder ---------------------------------------------------------------------------------------
     def reef_planted(self):

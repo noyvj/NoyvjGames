@@ -5,6 +5,7 @@ from js import document
 import tide_runstate as runstate
 from tide_achievements import _sync_earned_and_toast, update_achievements_display
 from tide_almanac import almanac_sync, render_almanac, render_planner
+from tide_charter import charter_sync
 from tide_chrome import (
     render_fish_warning_banner, render_graph_controls, update_session_summary_display, update_tab_status,
 )
@@ -165,7 +166,7 @@ def render():
         document.getElementById(f"{category}-count").innerText = str(runstate.state.capacity[category])
         invest_button = document.getElementById(f"{category}-invest-button")
         invest_button.innerText = f"Invest ({runstate.state.invest_cost(category)})"
-        invest_button.disabled = runstate.state.funds < runstate.state.invest_cost(category)
+        invest_button.disabled = runstate.state.funds < runstate.state.invest_cost(category) or not runstate.state.invest_allowed()
         # D-7: three buttons all reading "Invest (30)" are ambiguous to a screen reader.
         invest_button.setAttribute(
             "aria-label", plain(f"Invest {runstate.state.invest_cost(category)} funds in {INVEST_LABELS[category]}")
@@ -188,6 +189,7 @@ def render():
     render_daily()
     render_planner()
     almanac_sync()
+    charter_sync()  # GD-2
     render_almanac()
     update_tab_status()
     render_tide_oct9()

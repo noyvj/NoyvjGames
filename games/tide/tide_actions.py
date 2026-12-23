@@ -6,6 +6,7 @@ import json
 import tide_runstate as runstate
 from tide_almanac import almanac_resync
 from tide_bridge import _write_local_storage_item
+from tide_charter import apply_charter, charter_resync, load_charter
 from tide_chrome import announce
 from tide_coastline import _resync_previous_flooded_rows
 from tide_daily import DAILY_EARLIEST, _daily_ui, daily_plan, daily_plan_text, daily_today
@@ -16,6 +17,7 @@ from tide_renderer import render
 from tide_rivals import RIVALS, rival_opening, rivals_beaten
 from tide_rules import WORKSHOP_DEFAULTS
 from tide_savestate import get_state
+from tide_trials import apply_trial, trial_def
 from tide_seasonflow import _last_action_at, _rewind_snapshot, can_rewind
 from tide_workshop import (
     AUTOSAVE_KEY, AUTOSAVE_MAX_BYTES, AUTOSAVE_SLOTS, _autosave_info, clean_workshop_value, load_autosaves,
@@ -31,6 +33,7 @@ def _install_state(fresh):
     _delta_open["kind"] = ""
     _resync_previous_flooded_rows()
     almanac_resync()
+    charter_resync()
 
 
 def start_daily(date_text):
@@ -62,6 +65,31 @@ def start_rival_run(rival_id):
     _install_state(fresh)
     render()
     announce(f"Started a new run with the {name} opening.")
+    return True
+
+
+def start_charter_run():
+    """GD-2: a new run that uses the owned Charter run perks. The run on screen is replaced (the board asked first)."""
+    fresh = SettlementState()
+    perks = apply_charter(fresh, load_charter()["owned"])
+    if not perks:
+        return False
+    _install_state(fresh)
+    render()
+    announce("Started a Charter run.")
+    return True
+
+
+def start_trial_run(trial_id):
+    """GD-10: a fresh settlement with the trial's start and rules. The run on screen is replaced (the board asked first)."""
+    definition = trial_def(trial_id)
+    if definition is None:
+        return False
+    fresh = apply_trial(SettlementState(), definition)
+    fresh._log_ticker(f"Harbor Trial: {definition['title']}. {definition['seasons']} seasons; par {definition['par']}, gold {definition['gold']}.")
+    _install_state(fresh)
+    render()
+    announce(f"Started the Harbor Trial {definition['title']}: {definition['seasons']} seasons.")
     return True
 
 

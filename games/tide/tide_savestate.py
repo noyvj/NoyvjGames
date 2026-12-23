@@ -161,6 +161,10 @@ def get_state():
         "sea_scenario": runstate.state.sea_scenario,
         **({"coastline": runstate.state.coastline} if runstate.state.coastline != DEFAULT_COASTLINE else {}),  # D-8
         **({"daily": copy.deepcopy(runstate.state.daily)} if runstate.state.daily else {}),  # GD-5
+        **({"charter": {"perks": list(runstate.state.charter["perks"]), "bonus": runstate.state.charter["bonus"]}}
+           if runstate.state.charter_run() else {}),  # GD-2
+        **({"trial": {"id": runstate.state.trial["id"], "done": runstate.state.trial["done"], "score": runstate.state.trial["score"]}}
+           if runstate.state.trial else {}),  # GD-10
         **({"buys": {"log": [list(r) for r in runstate.state.season_buys], "now": list(runstate.state.buys_now)}}
            if (runstate.state.season_buys or any(runstate.state.buys_now)) else {}),  # D-3
         "settlement_name": runstate.state.settlement_name,

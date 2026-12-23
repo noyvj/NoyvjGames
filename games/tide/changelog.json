@@ -2,6 +2,14 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "New: the Harbor Charter. Charter Marks are earned, never bought: one for each run played to the end of season 12 (up to 5), one for every 3 achievements earned in a single run (up to 6) and one for every 3 Harbor Trial stars (up to 6). Spend them in a small skill tree: Sandbag start (a Charter run begins with the first adaptation tier already built, no funds spent), Second monitor charge (one extra monitoring report inside the cooldown) and three pier styles that only change how the harbour scene looks (Stone, Lantern, Coral). Every perk can be refunded, one at a time or all at once, and the marks come back. A Charter run is marked and stays out of the Almanac, the personal best and the library, like custom rules."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "New: Harbor Trials. Ten hand-made starts on the Trials board and a trial map (the shared level select): First Tide, Sour Water, Low Delta, Three Hands (only three investments a season), Storm Season (a mode), Atoll Squeeze, Thin Fishery, Long Memory, Narrow Hands and the Acid Tide (a mechanic). Each is a fixed number of seasons; the score is the population plus 15 per protected heritage site, the fishing yield (up to 40) and half the damage avoided. One star for finishing, two at par, three at gold, and every par and gold was proved reachable by searching real plays on the real engine. Your best score per trial is kept in this browser. Trials stay out of the Almanac, the personal best and the library; nothing is timed and nothing is lost, and you can keep playing after the last season."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "New: the ghost of your best run. The run with the most damage avoided on this device keeps its fishing yield, one number per season; the next time you open Tide it is drawn as a faint, labelled, long-dashed line behind the acidity and fishing-yield graph, with one sentence saying whether you are ahead of it. A checkbox under the graph turns the line and the sentence off together. It is never saved with a run, and custom-rule, daily, trial and charter runs neither become a ghost nor race one."
     },
     {

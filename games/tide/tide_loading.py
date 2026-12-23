@@ -21,6 +21,8 @@ from tide_rules import (
     LEDGER_LIMIT, MARKET_KINDS, OUTPUT_MIX, POP_START, RETREAT_MAX_STEPS, SEA_SCENARIOS,
     SETTLEMENT_NAME_MAX, SNAPSHOT_LIMIT, STORM_RESULT_TIERS, WORKSHOP_DEFAULTS,
 )
+from tide_charter import charter_resync, clean_charter
+from tide_trials import clean_trial
 from tide_workshop import _autosave_info, clean_workshop_value
 
 
@@ -369,6 +371,8 @@ def load_state(data):
         runstate.state.pinned_goal_reached = saved_goal.get("reached") is True
 
     runstate.state.daily = clean_daily(data.get("daily"))  # GD-5
+    runstate.state.charter = clean_charter(data.get("charter"))  # GD-2
+    runstate.state.trial = clean_trial(data.get("trial"))  # GD-10: rebuilt from the trial's own definition; bad data means no trial
     saved_buys = data.get("buys")  # D-3: bad shapes are dropped, which only means this run cannot be shared as a code
     runstate.state.season_buys, runstate.state.buys_now = [], [0, 0, 0]
     if isinstance(saved_buys, dict):
@@ -389,6 +393,7 @@ def load_state(data):
     # had all just happened this instant.
     _resync_previous_flooded_rows()
     almanac_resync()
+    charter_resync()
     runstate._previously_earned_ids = _earned_snapshot()
 
     render()
