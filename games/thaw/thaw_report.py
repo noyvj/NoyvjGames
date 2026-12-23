@@ -14,7 +14,7 @@ POSTER_W = 720
 POSTER_H = 456
 REPORT_LOG_LINES = 3
 REPORT_LINE_CHARS = 96
-_REGIONS = (("A", region), ("B", region_b), ("C", region_c))
+_REPORT_REGIONS = (("A", region), ("B", region_b), ("C", region_c))
 _LINE_COLOURS = {"A": "#1d5fd1", "B": "#c2410c", "C": "#15803d"}
 
 
@@ -60,7 +60,7 @@ def report_summary():
     lines = [
         f"Thaw run report after {played} round{'' if played == 1 else 's'}.",
         f"Temperature saved against no action, averaged over Regions A to C: {deg(saved)}.",
-        " ".join(f"Region {label} ends at {deg(r.temperature, plus=True)}." for label, r in _REGIONS),
+        " ".join(f"Region {label} ends at {deg(r.temperature, plus=True)}." for label, r in _REPORT_REGIONS),
         best_region_message(),
     ]
     quoted = report_log_lines()
@@ -72,7 +72,7 @@ def report_summary():
 def run_report_svg():
     played = max(0, region.round_number - 1)
     saved = max(0.0, average_saved())
-    top = max([0.1] + [float(v) for _l, r in _REGIONS for v in r.temperature_history])
+    top = max([0.1] + [float(v) for _l, r in _REPORT_REGIONS for v in r.temperature_history])
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {POSTER_W} {POSTER_H}" width="{POSTER_W}" '
         f'height="{POSTER_H}" role="img" font-family="Helvetica, Arial, sans-serif">',
@@ -86,7 +86,7 @@ def run_report_svg():
         '<text x="28" y="140" font-size="13" fill="#5b6475">average over Regions A to C, against the same trajectory with no action</text>',
     ]
     box_w, gap, y, h = 208, 18, 158, 110
-    for i, (label, r) in enumerate(_REGIONS):
+    for i, (label, r) in enumerate(_REPORT_REGIONS):
         out.append(_chart(label, r, 28 + i * (box_w + gap), y, box_w, h, top))
     out.append('<text x="28" y="320" font-size="14" font-weight="bold" fill="#1b2230">Best region</text>')
     for i, row in enumerate(textwrap.wrap(best_region_message(), 100)[:2]):

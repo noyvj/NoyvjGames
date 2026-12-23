@@ -84,7 +84,7 @@ def test_investing_in_the_region_defuses_it_before_it_lands(game_env):
     m = game_env.module
     m.set_crises(True)
     entry = _play_until_warning(game_env)
-    r = m._REGIONS[entry["region"]]
+    r = {"A": m.region, "B": m.region_b, "C": m.region_c}[entry["region"]]
     r.funds += 200
     temperature = r.temperature
     r.invest("preserve")
