@@ -12,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import robots  # noqa: E402
 import rules  # noqa: E402
-import solver  # noqa: E402
 
 
 def every_wiring(bay):

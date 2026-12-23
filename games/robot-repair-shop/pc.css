@@ -1,0 +1,33 @@
+/* Robot Repair Shop, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched.
+   The bench (the robot and its patch bay) is the stage and fills it; the side column holds the door, the Test Rig, the result, the hint ladder,
+   the notes, the difficulty choice and the tally; the stats strip and the three goals sit above the stage. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.3rem; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#pc-stagebar #goals { margin: 0; }
+html[data-layout="pc"] .stat { display: flex; flex-direction: column; }
+
+#pc-stage > #bench-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] .bench-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+html[data-layout="pc"] .figure { max-width: 14rem; }
+html[data-layout="pc"] .bay-holder { max-width: min(22rem, 100%); }
+html[data-layout="pc"] .bench-shelf { margin: 0; }
+html[data-layout="pc"] #bench-panel h2 { margin-bottom: 0.1rem; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 22rem); }
+#pc-side { position: relative; min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .bench-buttons { margin: 0; }
+#pc-side .bench-buttons button { flex: 1 1 auto; }
+#pc-side .legend { margin: 0; font-size: 0.85rem; }
+
+html[data-layout="pc"] #story-toggle { top: 0.6rem !important; left: auto !important; right: 12rem !important; }
+html[data-layout="pc"] .friends-grid { max-width: 44rem; }
+
+/* The toast floats over the bench on the Desktop layout, so an achievement or a message never makes the page scroll. */
+html[data-layout="pc"] #toast.on { position: fixed; left: 50%; bottom: 4.5rem; transform: translateX(-50%); z-index: 30; max-width: 36rem; margin: 0; }

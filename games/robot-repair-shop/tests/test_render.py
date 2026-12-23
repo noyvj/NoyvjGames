@@ -53,3 +53,9 @@ def test_every_robot_draws_with_the_shared_labels():
         for k in range(len(robot.bays)):
             labels = view.socket_labels(robot, k)
             assert len(labels) == robot.n and len(set(labels)) == robot.n
+
+
+def test_a_long_socket_label_goes_on_two_lines_and_a_short_one_stays_on_one():
+    svg = render_bay.bay_svg(1, ["when the head moves", "Good night"], [0, 1], {}, "Back half")
+    assert '>when the </tspan>' in svg and '>head moves</tspan>' in svg
+    assert '>Good night</text>' in svg

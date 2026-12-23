@@ -1,0 +1,57 @@
+{
+  "name": "Robot Repair Shop",
+  "working_title": true,
+  "blurb": "Quirky robots roll into a quiet workshop: press a command to see what moves, put their crossed cables right, and every robot you mend comes back later with a gift. Thirty-six robots, nothing timed. Working title.",
+  "tags": [
+    "quick",
+    "cozy"
+  ],
+  "tag_labels": [
+    "Quick",
+    "Cozy"
+  ],
+  "glow": "#6fb9ac",
+  "bg": [
+    "#16262a",
+    "#0b1012"
+  ],
+  "status": "All 7 folder milestones complete: quirky robots roll into Sparrow Row Workshop with crossed wiring; press commands to probe them, move cables in a patch bay, fit an inverter, bypass or delay buffer and run the Test Rig (36 robots on six shelves up to chained pairs and six-port giants, each proved to have exactly one right wiring, a Friends shelf with a gift from every robot and three tools among them, a hint ladder, three goals, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "medium",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "next"},
+    {"action": "pick", "robot": "pip"},
+    {"action": "press", "cmd": 0},
+    {"action": "press", "cmd": 1},
+    {"action": "press", "cmd": 2},
+    {"action": "plug", "bay": 0, "socket": 0, "port": 2},
+    {"action": "plug", "bay": 0, "socket": 1, "port": 0},
+    {"action": "test"},
+    {"action": "restart"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "apply_fix"},
+    {"action": "test"},
+    {"action": "pick", "robot": "button"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "hint"},
+    {"action": "apply_fix"},
+    {"action": "test"},
+    {"action": "visit", "robot": "pip"},
+    {"action": "visit", "robot": "button"},
+    {"action": "pick", "robot": "moth"},
+    {"action": "apply_fix"},
+    {"action": "test"},
+    {"action": "listen", "port": 0},
+    {"action": "press", "cmd": 0, "also": 1},
+    {"action": "part", "bay": 0, "port": 0, "part": "inverter"},
+    {"action": "part", "bay": 0, "port": 0, "part": ""},
+    {"action": "difficulty", "level": "easy"},
+    {"action": "difficulty", "level": "hard"},
+    {"action": "difficulty", "level": "normal"}
+  ],
+  "smoke_steps": 300
+}

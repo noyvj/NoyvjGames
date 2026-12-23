@@ -11,6 +11,7 @@ TOP = 8
 JACK_W = 132
 PORT_X = 224
 PORT_W = 92
+LINE_MAX = 14                                              # the most letters that fit on one line of a socket
 DASHES = ("", "12 5", "3 5", "16 4 3 4", "7 7", "2 3 10 3")
 PART_TAGS = {"inverter": "INV", "bypass": "BYP", "buffer": "BUF"}
 
@@ -25,6 +26,15 @@ def _y(row):
 
 def _attr(text):
     return text.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
+
+def _label(text, y):
+    """A socket's words. A long label (a chain's "when the head moves") goes on two lines, so it never runs under its own pin."""
+    if len(text) <= LINE_MAX:
+        return '<text x="10" y="%d">%s</text>' % (y + 29, _attr(text))
+    words = text.split()
+    top, bottom = " ".join(words[:2]), " ".join(words[2:])
+    return '<text><tspan x="10" y="%d">%s </tspan><tspan x="10" y="%d">%s</tspan></text>' % (y + 21, _attr(top), y + 39, _attr(bottom))
 
 
 def bay_svg(k, labels, cables, parts, title, ghost=None):
@@ -45,7 +55,7 @@ def bay_svg(k, labels, cables, parts, title, ghost=None):
                    % (socket, k, socket, _attr(aria)))
         out.append('<rect x="2" y="%d" width="%d" height="48" rx="8"/>' % (y, JACK_W))
         out.append('<circle class="rr-pin" cx="%d" cy="%d" r="5"/>' % (JACK_W + 4, y + 24))
-        out.append('<text x="10" y="%d">%s</text></g>' % (y + 29, _attr(label)))
+        out.append(_label(label, y) + "</g>")
     for port in range(n):
         y = _y(port)
         part = parts.get(port)

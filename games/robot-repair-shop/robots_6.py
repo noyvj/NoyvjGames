@@ -2,6 +2,7 @@
 
 from robot_kit import make
 
+
 def _faults(mirror, stuck, twice):
     return {"mirror": mirror, "stuck": stuck, "twice": twice}
 

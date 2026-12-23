@@ -11,8 +11,12 @@ Updated after every milestone. Read `planning/robot-repair-shop-plan.md`, `CLAUD
 - M5 Standard kit (2026-12-24): opening screen, tutorial, About (`info.py`, `sources.json`: three Wikipedia pages read 2026-12-24), What's New (`changelog.json`), keyboard help, confirm dialogs, difficulty picker, light theme, accessibility.
 - M6 Achievements (2026-12-24): `achievements.py`, `achievements.json` (14), panel, count on the button, toast, share hooks, `achievements_earned` written only. Reachability test plays all 36 robots on Easy, Normal and Hard.
 
+- M7 Desktop boot and wrap-up (2026-12-24): `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, `register.json` (with smoke actions), docs, changelog. Scripted pass at 1440x900 and 360x740 on both pages: no script errors, no sideways scroll, no page scroll on Desktop.
+
 ## Next
-- M7 Desktop boot and wrap-up.
+- Hub registration only: `scripts/register_game.py robot-repair-shop`, which also precaches the game's files (including `achievements.json`, `changelog.json`, `sources.json`).
 
 ## Open problems / notes
-- (none yet)
+- "Right First Time" is "fixed on the first Test Rig run" (the plan says "with one rewire").
+- The few-probes tag means: first Test Rig run right, probes at or under par, no hint, answer or Stethoscope.
+- Not checked: a real phone's touch dragging, a screen reader walk.

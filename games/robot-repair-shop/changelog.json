@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A Desktop layout for wide windows: the bench fills the stage, the Test Rig, hints and notes stand in a column beside it, and the Robots, Friends shelf, Achievements and Settings open as windows from icons or the Menu (Esc). It is the same game and the same save as the Classic layout."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Robot Repair Shop is open. Thirty-six quirky robots on six shelves roll into Sparrow Row Workshop: press a command to see what moves, put the cables right, and run the Test Rig. The later shelves bring inverters, stuck wires, robots wired in chains and six-port giants."
     },
     {
