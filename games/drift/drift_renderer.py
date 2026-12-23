@@ -59,6 +59,8 @@ def render_non_visual_tables():
     rows = [("Round", f"{region.round_number}"), ("Funds", f"{region.funds:.0f}")]
     for capacity_type in CAPACITY_TYPES:
         rows.append((CAPACITY_LABEL[capacity_type] + " capacity", f"{region.capacity[capacity_type]:.0f}"))
+    if region.community_spaces:
+        rows.append(("Community Spaces capacity", f"{region.community_spaces:.0f}"))
     rows += [
         ("Total capacity", f"{region.total_capacity():.0f}"),
         ("Strain", f"{region.strain_fraction() * 100:.0f}% ({region.strain_level()})"),
@@ -232,7 +234,7 @@ def render():
     # completed.
     control_display = document.getElementById("control-region-contrast-display")
     if region.round_number > 1:
-        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled)
+        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode)
         control_display.hidden = False
         control_display.innerText = control_region_contrast_message(control_region)
     else:
@@ -303,7 +305,7 @@ def render():
     )
     if runstate.coda_visible and region.has_long_horizon_story():
         document.getElementById("coda-control-display").innerText = coda_control_message(
-            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled)
+            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode)
         )
 
     # I2: skyline building count/height tracking real capacity.

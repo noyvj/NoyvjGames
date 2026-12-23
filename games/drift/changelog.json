@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: Legacy Points. A region that has played 50 rounds and stands at Model Region banks points for a permanent perk tree (under Legacy, in the civic tools): extra starting funds, a fourth capacity type called Community Spaces, and three optional Hard Mode levels that bank more. Perks only apply to a region that asks for them before round 1, and such a region does not move your personal or tier bests."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "A run that uses an optional system (Seasons, Council votes, Emergency Response, Grant Applications) or hires an advisor is now tagged like a Planner-assist run: it does not move your personal best or any tier best, so those stay a clean record of the base game. Achievements still count, switching the system off again does not remove the tag, and the Optional systems panel and the tier panel say so."
   },
   {

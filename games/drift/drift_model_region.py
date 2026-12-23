@@ -6,7 +6,8 @@ import drift_runstate as runstate
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
-    CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
+    COMMUNITY_CAPACITY, COMMUNITY_COST, COMMUNITY_THROUGHPUT, COMMUNITY_THROUGHPUT_OPEN, LEGACY_FUND_PERKS,
+    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
     CRISIS_START_ARRIVALS, CRISIS_START_FUNDS, CRISIS_START_SEVERITY, DRIFT_LOG_MAX_ENTRIES,
     GRANT_BY_ID, GRANT_FIRST_ROUND, GRANT_GAP, GRANT_ROUNDS, GRANT_TEMPLATES,
     GENERATIONAL_FUNDS_ROUNDS_EQUIVALENT, GENERATIONAL_GAP_CLOSURE, GENERATIONS_PROJECTED,
@@ -187,9 +188,50 @@ class RegionState:
         self.emergency = None
         self.vote = None
         self.rebate = {}
+        # GI-9: the Legacy perks and Hard Mode level this region asked for before round 1, the Community Spaces it has
+        # built, the round its Legacy Points were banked, and an id that keeps one region from banking twice.
+        self.legacy_perks = []
+        self.hard_mode = 0
+        self.community_spaces = 0.0
+        self.legacy_banked = None
+        self.run_id = None
 
     def total_capacity(self):
-        return sum(self.capacity[t] for t in CAPACITY_TYPES)
+        return sum(self.capacity[t] for t in CAPACITY_TYPES) + self.community_spaces
+
+    # ---- GI-9: Legacy perks ----
+    def can_set_start(self):
+        """A new region's start may still be changed: round 1 and nothing bought."""
+        return self.round_number == 1 and not self.strain_log and not any(self.spend_by_type.values())
+
+    def legacy_funds_bonus(self):
+        return LEGACY_FUNDS_BONUS * sum(1 for p in self.legacy_perks if p in LEGACY_FUND_PERKS)
+
+    def apply_legacy(self, perks, hard_mode):
+        """Use these Legacy perks and this Hard Mode level for the region. Returns False, changing nothing, once it is
+        too late."""
+        if not self.can_set_start() or hard_mode not in LEGACY_HARD_ARRIVALS:
+            return False
+        self.funds -= self.legacy_funds_bonus()
+        self.legacy_perks = [p for p in LEGACY_PERK_IDS if p in perks]
+        self.hard_mode = hard_mode
+        self.funds += self.legacy_funds_bonus()
+        return True
+
+    def has_community_spaces(self):
+        return "community_spaces" in self.legacy_perks
+
+    def community_throughput(self):
+        per_unit = COMMUNITY_THROUGHPUT_OPEN if "open_commons" in self.legacy_perks else COMMUNITY_THROUGHPUT
+        return self.community_spaces * per_unit
+
+    def invest_community(self):
+        if not self.has_community_spaces() or self.funds < COMMUNITY_COST:
+            return False
+        self.funds -= COMMUNITY_COST
+        self.community_spaces += COMMUNITY_CAPACITY
+        self._record_spend("community", COMMUNITY_COST)
+        return True
 
     def policy_effect(self, policy):
         """The summed effect of a policy at its current level (a fraction for
@@ -456,6 +498,7 @@ class RegionState:
             base *= SECOND_WAVE_ARRIVALS_MULTIPLIER
         base *= self._event_arrivals_multiplier()
         base *= self._season_arrivals_multiplier()  # GI-24
+        base *= LEGACY_HARD_ARRIVALS[self.hard_mode]  # GI-9
         return base + self.spillover_arrivals
 
     def strain_fraction(self):
@@ -486,7 +529,7 @@ class RegionState:
         waiting — this cap is the lag: a region can only integrate as
         fast as its services capacity allows, regardless of funds."""
         throughput = (
-            self.capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT
+            (self.capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT + self.community_throughput())
             * max(0.1, 1.0 + self.policy_effect("language_access") + (LEARNING_INTEGRATION_BONUS if self.learning_active else 0.0)
                   + self.program_effect("throughput") + self.advisor_effect("throughput"))
         )
@@ -805,7 +848,7 @@ class RegionState:
     def total_invested(self):
         return sum(
             self.capacity[t] / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t] for t in CAPACITY_TYPES
-        )
+        ) + self.community_spaces / COMMUNITY_CAPACITY * COMMUNITY_COST
 
     def investment_roi(self):
         """Integration contribution returned per fund invested (all
@@ -831,6 +874,7 @@ class RegionState:
             self.funds = STARTING_FUNDS
             self.total_arrivals = 0.0
             self.background_severity = 0.0
+        self.funds += self.legacy_funds_bonus()  # GI-9
         return True
 
     # I19: shift already-committed capacity between types at a small cost.

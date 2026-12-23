@@ -26,6 +26,7 @@ def _take_round_start_snapshot():
     return {
         "funds": region.funds,
         "capacity": dict(region.capacity),
+        "community_spaces": region.community_spaces,
         "policy_level": dict(region.policy_level),
         "cumulative_services_investment": region.cumulative_services_investment,
         "spend_by_type": dict(region.spend_by_type),
@@ -54,6 +55,7 @@ def reset_round():
         return False
     region.funds = snap["funds"]
     region.capacity = dict(snap["capacity"])
+    region.community_spaces = snap.get("community_spaces", region.community_spaces)
     region.policy_level = dict(snap["policy_level"])
     region.cumulative_services_investment = snap["cumulative_services_investment"]
     region.spend_by_type = dict(snap["spend_by_type"])

@@ -267,12 +267,19 @@ def _collect_after_round(completed_round):
         found.append(banked)
         runstate.collection_note = (runstate.collection_note + " " if runstate.collection_note else "") + banked
         _display_achievement_toast("⭐ " + banked)
+    for hook in AFTER_ROUND_HOOKS:  # GI-9: Legacy Points (and any later per-round record)
+        note = hook(completed_round)
+        if note:
+            found.append(note)
+            runstate.collection_note = (runstate.collection_note + " " if runstate.collection_note else "") + note
+            _display_achievement_toast(note)
     return found
 
 
 # I-1: later modules (the Region Archive) hook in here without this file having to import them: functions called with the
 # round just finished when a run is banked, and functions returning extra HTML for the end of the Collection panel.
 RUN_BANKED_HOOKS = []
+AFTER_ROUND_HOOKS = []  # GI-9: each gets the completed round and may return a sentence to add to the round's note
 COLLECTION_EXTRA_HTML = []
 
 

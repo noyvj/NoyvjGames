@@ -37,6 +37,8 @@ ELEMENT_IDS = [
     "extras-body",
     "decision-card",
     "advisors-body",
+    "legacy-body",
+    "legacy-capacity",
     "trend-layer-rivals-button",
     "rivals-card",
     "dual-toggle-button",

@@ -205,8 +205,10 @@ def session_milestone_message(region_state):
 # simplification: if the player toggles accelerated severity mid-run,
 # this recomputes as though it had been on/off for the whole run, since
 # it's a passive ambient contrast, not a precise parallel save).
-def _simulate_control_region(round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False):
+def _simulate_control_region(round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False,
+                             hard_mode=0):
     control = RegionState()
+    control.hard_mode = hard_mode  # GI-9: the same arrivals as yours
     control.accelerated_severity_enabled = accelerated_severity_enabled
     control.calendar_enabled = calendar_enabled  # the unmanaged region meets the same fixed events, unbraced
     control.seasons_enabled = seasons_enabled  # GI-24: and the same seasons
@@ -243,10 +245,11 @@ def _rival_buys(rival_region, rival):
             return
 
 
-def simulate_rival(rival_id, round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False):
+def simulate_rival(rival_id, round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False,
+                   hard_mode=0):
     """The rival region as it stands at the start of `round_number` (cached; a cached run is only ever extended)."""
     rival = RIVAL_BY_ID[rival_id]
-    key = (rival_id, bool(accelerated_severity_enabled), bool(calendar_enabled), bool(seasons_enabled))
+    key = (rival_id, bool(accelerated_severity_enabled), bool(calendar_enabled), bool(seasons_enabled), hard_mode)
     sim = _rival_cache.get(key)
     if sim is None or sim.round_number > round_number:
         sim = RegionState()
@@ -254,6 +257,7 @@ def simulate_rival(rival_id, round_number, accelerated_severity_enabled, calenda
         sim.accelerated_severity_enabled = bool(accelerated_severity_enabled)
         sim.calendar_enabled = bool(calendar_enabled)
         sim.seasons_enabled = bool(seasons_enabled)  # GI-24: the same seasons as yours
+        sim.hard_mode = hard_mode  # GI-9
         _rival_cache[key] = sim
     while sim.round_number < round_number:
         _rival_buys(sim, rival)
@@ -274,7 +278,7 @@ def rivals_standings(region_state):
              "net_positive": by_60(region_state.net_positive_round)}]
     for rival in RIVALS:
         sim = simulate_rival(rival["id"], RIVALS_CARD_ROUND + 1, region_state.accelerated_severity_enabled,
-                             region_state.calendar_enabled, region_state.seasons_enabled)
+                             region_state.calendar_enabled, region_state.seasons_enabled, region_state.hard_mode)
         rows.append({"name": rival["name"], "you": False, "thriving": by_60(sim.thriving_round),
                      "net_positive": by_60(sim.net_positive_round)})
     never = RIVALS_CARD_ROUND + 1

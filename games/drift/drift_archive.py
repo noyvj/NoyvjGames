@@ -17,7 +17,7 @@ ARCHIVE_MAX = 12
 ARCHIVE_COMPARE_MAX = 3
 ARCHIVE_CURVE_MAX_POINTS = 50
 ARCHIVE_BANDS = ("Struggling", "Managing", "Thriving", "Model Region")
-SPEND_LABEL = dict(CAPACITY_LABEL, policy="Policies", realloc="Reallocation")
+SPEND_LABEL = dict(CAPACITY_LABEL, policy="Policies", realloc="Reallocation", community="Community Spaces")
 LINE_NAMES = ("A", "B", "C")  # each compared run also differs by line style, never by colour alone
 CHART_WIDTH = 300
 CHART_HEIGHT = 120

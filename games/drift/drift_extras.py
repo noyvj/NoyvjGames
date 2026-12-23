@@ -13,6 +13,7 @@ from drift_decisions import (
 from drift_assist import tag_loaded_systems, tag_opt_in_run
 from drift_dual import dual_action, render_dual
 from drift_grants import grants_state_fields, grants_status_text, load_grants
+from drift_legacy import legacy_action, render_legacy
 from drift_seasons import render_seasons, seasons_status_text
 
 
@@ -79,6 +80,7 @@ def render_extras():
     render_seasons()
     render_decision_card()
     render_advisors()
+    render_legacy()
     render_dual()
 
 
@@ -103,6 +105,8 @@ def handle_action(action):
         return dual_action(arg)
     if kind == "archive":
         return archive_action(arg)
+    if kind == "legacy":
+        return legacy_action(arg)
     if kind == "advisor":
         return advisor_action(arg)
     if kind == "emergency":

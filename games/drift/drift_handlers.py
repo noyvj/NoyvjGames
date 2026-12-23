@@ -18,6 +18,7 @@ from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledge
 from drift_dual import render_dual
 from drift_extras import action_from_event, handle_action
 from drift_ghost import GHOST_PREF_KEY, _ghost_el
+from drift_legacy import buy_perk, refund_perks
 from drift_loading import render_load_note
 from drift_model_region import region
 from drift_newsview import render_trend_graph, trend_layers
@@ -57,6 +58,19 @@ def on_systems_click(event=None):
     if message:
         render()
         announce(message)
+
+
+def on_legacy_buy(node_id):
+    """GI-9: the Legacy tree (legacy.js) forwards a perk purchase here."""
+    if buy_perk(str(node_id)):
+        render()
+        announce("Perk unlocked. Switch it on for a new region before round 1.")
+
+
+def on_legacy_refund():
+    if refund_perks():
+        render()
+        announce("All Legacy Points refunded.")
 
 
 def on_toggle_changelog(event=None):

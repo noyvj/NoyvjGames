@@ -306,7 +306,7 @@ def pending_pipeline_text(bands):
 
 # I-8: spend categories (the lifetime split feeds the region-personality
 # titles) and the capped per-round ledger.
-SPEND_KEYS = ["housing", "services", "infrastructure", "policy", "realloc"]
+SPEND_KEYS = ["housing", "services", "infrastructure", "policy", "realloc", "community"]
 LEDGER_MAX_ENTRIES = 120
 LEDGER_FIELDS = [
     "round", "income", "spent", "housing", "services", "infrastructure", "policy", "realloc",
@@ -617,3 +617,46 @@ ADVISOR_BY_ID = {a["id"]: a for a in ADVISORS}
 ADVISOR_SURGE_BUILD_REBATE = 0.5
 ADVISOR_CRASH_COURSE_PEOPLE = 10.0
 ADVISOR_SUPPLY_RUN_FUNDS = 25.0
+
+
+# GI-9: Legacy Points and the permanent perk tree (rules mirrored by shared/skill_tree.py). A region that has finished
+# round LEGACY_RUN_ROUND and stands at Model Region banks points once; perks apply only to a region that asks for them
+# before round 1.
+LEGACY_STORAGE_KEY = "drift-legacy-v1"
+LEGACY_RUN_ROUND = 50
+LEGACY_BASE_POINTS = 2
+LEGACY_TIER_BONUS = {"standard": 1, "rigorous": 2, "demanding": 3}
+LEGACY_MAX_RUNS = 100
+LEGACY_FUNDS_BONUS = 20.0
+LEGACY_HARD_ARRIVALS = {0: 1.0, 1: 1.2, 2: 1.4, 3: 1.6}
+COMMUNITY_COST = 20.0
+COMMUNITY_CAPACITY = 6.0
+COMMUNITY_THROUGHPUT = 0.1  # people integrated a round per unit (Integration Services: 0.3)
+COMMUNITY_THROUGHPUT_OPEN = 0.15
+LEGACY_TREE = {
+    "id": "drift_legacy", "title": "Legacy tree", "currency": "points",
+    "branches": [
+        {"id": "start", "title": "Head start"}, {"id": "commons", "title": "Community Spaces"},
+        {"id": "hard", "title": "Hard Mode"},
+    ],
+    "nodes": [
+        {"id": "seed_fund", "branch": "start", "cost": 2, "label": "Seed Fund",
+         "description": "A new region starts with 20 extra funds."},
+        {"id": "welcome_reserve", "branch": "start", "cost": 3, "label": "Welcome Reserve", "requires": ["seed_fund"],
+         "description": "Another 20 extra funds at the start (40 in all)."},
+        {"id": "community_spaces", "branch": "commons", "cost": 3, "label": "Community Spaces",
+         "description": "A fourth capacity type: 6 capacity for 20 funds, and a little integration speed."},
+        {"id": "open_commons", "branch": "commons", "cost": 3, "label": "Open Commons", "requires": ["community_spaces"],
+         "description": "Community Spaces integrate people half again as fast."},
+        {"id": "hard_1", "branch": "hard", "cost": 2, "label": "Hard Mode I",
+         "description": "Unlocks: 20% more arrivals. A finished run banks 1 extra point."},
+        {"id": "hard_2", "branch": "hard", "cost": 3, "label": "Hard Mode II", "requires": ["hard_1"],
+         "description": "Unlocks: 40% more arrivals. A finished run banks 2 extra points."},
+        {"id": "hard_3", "branch": "hard", "cost": 4, "label": "Hard Mode III", "requires": ["hard_2"],
+         "description": "Unlocks: 60% more arrivals. A finished run banks 3 extra points."},
+    ],
+}
+LEGACY_PERK_IDS = ("seed_fund", "welcome_reserve", "community_spaces", "open_commons")
+LEGACY_FUND_PERKS = ("seed_fund", "welcome_reserve")
+HARD_NODES = ("hard_1", "hard_2", "hard_3")
+HARD_NAMES = {0: "off", 1: "I", 2: "II", 3: "III"}

@@ -219,6 +219,8 @@ def tier_best_table_html():
 
 def tier_best_note():
     """The line under the tier-best table."""
+    if region.legacy_perks or region.hard_mode:
+        return "This run uses Legacy perks or Hard Mode, so it does not update any bests."
     if runstate.opt_in_run:
         return ("This run uses an optional system (seasons, votes, emergency response, grants or advisors), "
                 "so it does not update any bests.")

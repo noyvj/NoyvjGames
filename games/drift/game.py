@@ -68,6 +68,7 @@ _PART_NAMES = (
     "drift_grants",
     "drift_advisors",
     "drift_decisions",
+    "drift_legacy",
     "drift_dual",
     "drift_extras",
     "drift_weekly",
@@ -210,7 +211,8 @@ def setup():
         document.getElementById(f"trend-layer-{layer_key}-button").addEventListener(
             "click", create_proxy(_make_trend_layer_handler(layer_key))
         )
-    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body"):
+    for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body",
+                    "legacy-capacity"):
         document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
     document.getElementById("summary-copy-area").hidden = True
     document.getElementById("ledger-sort-select").addEventListener("change", create_proxy(on_ledger_sort))
