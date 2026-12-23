@@ -54,3 +54,18 @@ def test_a_missed_answer_offers_a_sticker_that_is_kept_on_a_phone(base):
         assert page.evaluate(NO_SIDEWAYS_SCROLL)
         assert page.errors == []
         browser.close()
+
+
+def test_the_scarecrow_is_drawn_beside_the_farm_and_can_be_hidden(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.wait_for_selector("#mascot svg")
+        assert "keeps watch" in page.inner_text("#mascot-caption")
+        box = page.locator("#mascot svg").bounding_box()
+        assert box["width"] > 20 and box["x"] >= 0 and box["x"] + box["width"] <= 360
+        page.click("#mascot-toggle-button")
+        page.click("#mascot-show-button")
+        page.wait_for_selector("#mascot", state="hidden")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()

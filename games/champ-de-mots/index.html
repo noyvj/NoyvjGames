@@ -118,6 +118,7 @@
       <button id="liaison-toggle-button" class="secondary" type="button">🗣️ Liaison practice</button>
       <button id="focus-toggle-button" class="secondary" type="button">⏱️ Study timer</button>
       <button id="stickers-toggle-button" class="secondary" type="button">🏷️ My stickers</button>
+      <button id="mascot-toggle-button" class="secondary" type="button">🧑‍🌾 Scarecrow</button>
       <button id="achievements-toggle-button" class="secondary" type="button">🏆 Achievements</button>
       <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md,
            origin K16): same hidden-until-opened idiom as Achievements
@@ -796,6 +797,7 @@
 
     <section id="focus-panel" hidden></section>
     <section id="stickers-panel" hidden></section>
+    <section id="mascot-panel" hidden></section>
     <div id="liaison-panel" class="section practice" hidden>
       <p id="growth-marker-liaison" class="growth-marker"></p>
       <div class="panel-hero panel-hero--liaison" aria-hidden="true">🗣️</div>
@@ -995,6 +997,7 @@
     </div>
     <!-- LM-1: a one-line summary per semester (built by game.py's render_semesters()); the bands themselves are inside #farm. -->
     <div id="semester-summary" class="semester-summary" role="group" aria-label="Semester summary"></div>
+    <div id="mascot" class="mascot" hidden></div>
     <div id="farm" class="farm"></div>
   </div>
 

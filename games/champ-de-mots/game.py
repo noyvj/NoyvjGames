@@ -119,6 +119,7 @@ _PART_NAMES = (
     "champ_extras",
     "champ_focus",
     "champ_stickers",
+    "champ_mascot",
     "champ_practice",
     "champ_wateropts",
     "champ_farm",

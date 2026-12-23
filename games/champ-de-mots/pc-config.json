@@ -126,6 +126,11 @@
       "My stickers"
     ],
     [
+      "mascot-panel",
+      "mascot-toggle-button",
+      "Scarecrow"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -260,6 +265,7 @@
       "#legend"
     ],
     "side": [
+      "#mascot",
       "#status > .controls",
       "#placement-hint",
       "#combo-display",
@@ -267,6 +273,7 @@
       "#liaison-toggle-button",
       "#focus-toggle-button",
       "#stickers-toggle-button",
+      "#mascot-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

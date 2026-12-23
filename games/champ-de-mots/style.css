@@ -393,3 +393,8 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 #practice-sticker input { width: 100%; max-width: 32rem; margin: 0.3rem 0; }
 .phrasebook-sticker { display: block; flex-basis: 100%; font-style: italic; font-size: 0.88rem; }
 .phrasebook-row { flex-wrap: wrap; }
+
+/* L-23: the scarecrow. Poses are swapped in one step; nothing moves. */
+.mascot { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; }
+.mascot svg { flex: 0 0 auto; }
+.mascot-caption { margin: 0; font-size: 0.9rem; line-height: 1.3; }
