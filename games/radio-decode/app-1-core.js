@@ -10,6 +10,7 @@
     knownEarned: null,         // achievement ids earned in the last view (null until the first view, so loading never toasts)
     STORE_KEY: "radio-decode:state",
     BACKUP_KEY: "radio-decode:state-backup",
+    BEFORE_NEW_KEY: "radio-decode:before-new",     // what was here when New Game was chosen
     MATCH_KEY: "radio-decode:match",
     ENGINE_MODULES: ["ciphers.py", "dial.py", "msgs_b1.py", "msgs_b2.py", "msgs_b3.py", "msgs_b4.py", "msgs_b5.py", "messages.py", "toolkit.py", "bench.py", "render.py", "bench_view.py", "hints.py", "goals.py", "info.py", "achievements.py"]
   };

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Radio Decode is complete for now: fourteen achievements that each show how close you are, and a Desktop layout with the decoder bench as the stage, the receiver and hints beside it and everything else in icons and a Menu. Starting a New Game now asks before it empties the Logbook kept in your browser."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Radio Decode now has a front door and a manual: an opening screen with a short tutorial you can skip, an About page with the real codes and where they were read, this What's New list, a keyboard help card (press ?), optional soft sounds, and a light theme."
     },
     {

@@ -232,8 +232,10 @@
 
   function write(letter) {
     if (sel === null) return;
+    var inTiles = $("tiles").contains(document.activeElement);
     var result = send({ action: "read", i: sel, letter: letter, all: $("match-checkbox").checked });
     if (result && result.ok) { A.sound("tap"); if (letter) advance(); }
+    if (inTiles) focusTile(sel);                             // the focus ring follows the selected symbol, so there is only ever one
   }
   A.write = write;
   A.moveSelection = move;
@@ -243,7 +245,9 @@
   function onKey(e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
     var at = e.target;
-    if (at && at.closest && at.closest("input, select, textarea, [role='dialog']:not([hidden])")) return;
+    if (at && at.closest && at.closest("input, select, textarea")) return;
+    var open = document.querySelectorAll("[role='dialog']:not([hidden]), [role='alertdialog']:not([hidden])");
+    if (Array.prototype.some.call(open, function (d) { return d.getClientRects().length > 0; })) return;      // a window or question is up
     if (e.key === "," || e.key === ".") { e.preventDefault(); A.turn(e.key === "," ? -1 : 1); return; }
     if (e.key === "<" || e.key === ">") { e.preventDefault(); A.turn(e.key === "<" ? -10 : 10); return; }
     if (!A.reading()) return;
