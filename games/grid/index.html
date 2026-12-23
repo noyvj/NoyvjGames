@@ -507,6 +507,7 @@
         <p id="coach-text" class="comparison-message"></p>
       </details>
       <!-- C-8: one expandable recap of last round's funds story. -->
+      <details id="scrub-panel" class="section"><summary>Look back at past rounds</summary><label for="scrub-slider">Round</label><input type="range" id="scrub-slider" min="1" max="1" value="1" step="1"><p id="scrub-readout" class="comparison-message" role="status">No rounds played yet.</p></details>
       <details id="round-recap" class="round-recap">
         <summary id="round-recap-summary">Round recap: no round played yet.</summary>
         <p id="round-recap-body" class="round-recap-body"></p>
@@ -549,6 +550,7 @@
       <p id="real-grid-verdict" class="comparison-message"></p>
       <div id="real-grid-table" class="shadow-table"></div>
       <p id="real-grid-source" class="comparison-message" hidden></p>
+      <details id="capacity-factor-panel" class="info-toggle"><summary>Nameplate against what plants really deliver</summary><div id="capacity-factor-table" class="shadow-table"></div><p id="capacity-factor-source" class="comparison-message"></p></details>
       <p id="renewable-blurb" class="comparison-message" hidden></p>
       <!-- C3: regional grid -- a lighter multi-grid mode, one-way like the sister-settlement pattern. -->
       <p class="meter-label">Regional grid (share your spare capacity)</p>
@@ -832,6 +834,7 @@
           </table>
         </div>
       </details>
+      <details id="plan-table" class="fleet-overview"><summary>Plan table (sortable)</summary><div class="chart-table-wrap"><table class="chart-table fleet-table"><caption>One more unit of each plant. Press a heading to sort.</caption><thead><tr><th scope="col"><button id="plan-sort-plant" class="fleet-sort-button">Plant</button></th><th scope="col"><button id="plan-sort-cost" class="fleet-sort-button">Cost</button></th><th scope="col"><button id="plan-sort-output" class="fleet-sort-button">Output</button></th><th scope="col"><button id="plan-sort-emissions" class="fleet-sort-button">Emissions per round</button></th><th scope="col"><button id="plan-sort-payback" class="fleet-sort-button">Payback (rounds)</button></th><th>Build</th></tr></thead><tbody id="plan-body"></tbody></table></div></details>
     </div>
 
     <!-- B-7: the game's own screen-reader live region; used only when shared/announcer.js is not on the page. -->

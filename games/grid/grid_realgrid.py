@@ -200,6 +200,32 @@ def capacity_factor_note(data):
     )
 
 
+def render_capacity_factors():
+    table = document.getElementById("capacity-factor-table")
+    source = document.getElementById("capacity-factor-source")
+    table.innerHTML = ""
+    data = load_capacity_factors()
+    if data is None:
+        source.innerText = "Capacity factor data could not be loaded."
+        return
+    header = document.createElement("div")
+    header.className = "shadow-row shadow-row--head"
+    for text in ("Plant", "Nameplate", "Delivers on average", "Share of nameplate"):
+        cell = document.createElement("span")
+        cell.innerText = text
+        header.appendChild(cell)
+    table.appendChild(header)
+    for row in capacity_factor_rows(data):
+        line = document.createElement("div")
+        line.className = "shadow-row"
+        for text in (row["label"], f"{row['nameplate']:g}", f"{row['average']:.1f}", f"{row['pct']:.1f}%"):
+            cell = document.createElement("span")
+            cell.innerText = text
+            line.appendChild(cell)
+        table.appendChild(line)
+    source.innerText = capacity_factor_note(data)
+
+
 def render_regional_grid():
     button = document.getElementById("regional-grid-connect-button")
     display = document.getElementById("regional-grid-display")

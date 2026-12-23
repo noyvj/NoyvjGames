@@ -56,6 +56,9 @@ ELEMENT_IDS = [
     "real-grid-verdict",
     "real-grid-table",
     "real-grid-source",
+    "capacity-factor-panel",
+    "capacity-factor-table",
+    "capacity-factor-source",
     "shadow-select",
     "shadow-verdict",
     "shadow-table",
@@ -193,12 +196,16 @@ ELEMENT_IDS += ["pref-coach", "coach-panel", "coach-text", "settings-reset-butto
                 "sandbox-bal-cost-decay", "sandbox-bal-cost-decay-out", "sandbox-bal-breakdown", "sandbox-bal-breakdown-out",
                 "sandbox-bal-growth", "sandbox-bal-growth-out", "sandbox-bal-revenue", "sandbox-bal-revenue-out", "trend-controls", "plant-mix",
                 "rank-display", "career-rank-display", "rank-theme-select", "rank-theme-note"]
+# Plan table.
+ELEMENT_IDS += ["plan-table", "plan-body"] + [f"plan-sort-{k}" for k in ("plant", "cost", "output", "emissions", "payback")]
+
 # C-14 fleet overview.
 ELEMENT_IDS += ["fleet-body"] + [f"fleet-sort-{k}" for k in ("plant", "count", "wear", "risk", "next", "revenue")]
 
 ELEMENT_IDS += ["electrification-display"]
 ELEMENT_IDS += ["bench-panel", "bench-voltage", "bench-current", "bench-distance", "bench-readout"]
 ELEMENT_IDS += ["autoplan-panel", "autoplan-text", "autoplan-build-button"]
+ELEMENT_IDS += ["scrub-panel", "scrub-slider", "scrub-readout"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

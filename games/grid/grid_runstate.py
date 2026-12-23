@@ -52,6 +52,8 @@ weather_log_open = False
 
 fleet_sort_key = "count"
 fleet_sort_reverse = True
+plan_sort_key = "payback"
+plan_sort_reverse = False
 
 
 confirm_reset_message = ""
@@ -126,6 +128,8 @@ LIVE_NAMES = (
     "weather_log_open",
     "fleet_sort_key",
     "fleet_sort_reverse",
+    "plan_sort_key",
+    "plan_sort_reverse",
     "confirm_reset_message",
     "slot_attached",
     "slot_message",

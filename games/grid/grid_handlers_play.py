@@ -6,8 +6,9 @@ Part of the split of the old single-file game.py: see "File map" in games/grid/C
 from js import document
 
 import grid_runstate as runstate
-from grid_rules import ARBITRAGE_MODES, PLANT_LABEL, SCENARIO_ORDER
+from grid_rules import ARBITRAGE_MODES, PLANT_LABEL, PLANT_TYPES, SCENARIO_ORDER
 from grid_sandbox_state import SANDBOX_BALANCE_DEFAULTS, new_sandbox_state
+from grid_fleet import set_plan_sort
 from grid_shadow import record_shadow_action, set_shadow_scenario
 from grid_savegame import get_state
 from grid_announce import _check_new_achievements_for_toast, _funds_phrase, announce, round_announcement_text
@@ -52,6 +53,22 @@ def _make_build_handler(plant_type):
         render()
         _check_new_achievements_for_toast()
     return handler
+
+
+def _make_plan_sort_handler(key):
+    def handler(event=None):
+        set_plan_sort(key)
+        render()
+    return handler
+
+
+def on_plan_table_click(event=None):
+    """R4-GRPC-8: a Build button in the plan table builds one unit of its plant (other clicks do nothing)."""
+    if event is None or not hasattr(event.target, "getAttribute"):
+        return
+    plant_type = event.target.getAttribute("data-plant")
+    if plant_type in PLANT_TYPES:
+        _make_build_handler(plant_type)()
 
 
 def on_autoplan_build(event=None):
