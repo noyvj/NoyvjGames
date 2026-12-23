@@ -15,7 +15,7 @@ Source: the Quick ideas round (A11), owner-approved: "decode binary, hex and sim
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Codecs and checks | Encoders and decoders, noise function, band data, band 1 (10 messages) with round-trip and uniqueness tests | Not started |
+| 1 | Codecs and checks | Encoders and decoders, noise function, band data, band 1 (10 messages) with round-trip and uniqueness tests | Done |
 | 2 | Receiver UI | Dial, scope, decoder bench, helper tools, Logbook entry, save contract. Playable slice | Not started |
 | 3 | Bands 2-3 | 20 more messages, Morse, shift wheel, Atbash, Toolkit shelf | Not started |
 | 4 | Bands 4-5, hints, goals | 20 more (50), rail, reverse, two-step, keyword ciphers, hint ladder, three-goals strip. First complete game | Not started |
