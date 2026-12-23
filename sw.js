@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 119;
+const SW_VERSION = 120;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -247,6 +247,14 @@ const PRECACHE_URLS = [
   "games/grid/index.html",
   "games/grid/style.css",
   "games/grid/game.py",
+  "games/grid/grid_compare.py",
+  "games/grid/grid_dispatch.py",
+  "games/grid/grid_dispatch_ui.py",
+  "games/grid/grid_neighbours.py",
+  "games/grid/grid_neighbours_ui.py",
+  "games/grid/grid_newplants.py",
+  "games/grid/grid_newplants_ui.py",
+  "games/grid/grid_ui.py",
   "games/grid/grid_weekly.py",
   "games/grid/grid_after_action.py",
   "games/grid/grid_autopilot.py",

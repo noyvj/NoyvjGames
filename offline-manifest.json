@@ -1212,12 +1212,12 @@
     },
     {
      "path": "games/grid/boot.js",
-     "bytes": 6535,
+     "bytes": 8226,
      "precached": true
     },
     {
      "path": "games/grid/changelog.json",
-     "bytes": 22751,
+     "bytes": 24841,
      "precached": false
     },
     {
@@ -1257,7 +1257,7 @@
     },
     {
      "path": "games/grid/game.py",
-     "bytes": 16199,
+     "bytes": 16375,
      "precached": true
     },
     {
@@ -1267,12 +1267,12 @@
     },
     {
      "path": "games/grid/grid_achievements.py",
-     "bytes": 11458,
+     "bytes": 11500,
      "precached": true
     },
     {
      "path": "games/grid/grid_advance.py",
-     "bytes": 10290,
+     "bytes": 10652,
      "precached": true
     },
     {
@@ -1282,7 +1282,7 @@
     },
     {
      "path": "games/grid/grid_announce.py",
-     "bytes": 8843,
+     "bytes": 9132,
      "precached": true
     },
     {
@@ -1341,13 +1341,18 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_compare.py",
+     "bytes": 10745,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_custom.py",
-     "bytes": 5157,
+     "bytes": 6923,
      "precached": true
     },
     {
      "path": "games/grid/grid_custom_ui.py",
-     "bytes": 5461,
+     "bytes": 5477,
      "precached": true
     },
     {
@@ -1356,13 +1361,23 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_dispatch.py",
+     "bytes": 6359,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_dispatch_ui.py",
+     "bytes": 7505,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_extras_handlers.py",
-     "bytes": 10388,
+     "bytes": 12651,
      "precached": true
     },
     {
      "path": "games/grid/grid_features_ui.py",
-     "bytes": 10137,
+     "bytes": 11793,
      "precached": true
     },
     {
@@ -1401,6 +1416,26 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_neighbours.py",
+     "bytes": 5088,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_neighbours_ui.py",
+     "bytes": 3635,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_newplants.py",
+     "bytes": 9551,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_newplants_ui.py",
+     "bytes": 3309,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_panels.py",
      "bytes": 5008,
      "precached": true
@@ -1417,7 +1452,7 @@
     },
     {
      "path": "games/grid/grid_renderer.py",
-     "bytes": 19229,
+     "bytes": 20145,
      "precached": true
     },
     {
@@ -1427,7 +1462,7 @@
     },
     {
      "path": "games/grid/grid_replay_ui.py",
-     "bytes": 7531,
+     "bytes": 7649,
      "precached": true
     },
     {
@@ -1437,12 +1472,12 @@
     },
     {
      "path": "games/grid/grid_rnd.py",
-     "bytes": 4003,
+     "bytes": 4973,
      "precached": true
     },
     {
      "path": "games/grid/grid_rules.py",
-     "bytes": 29675,
+     "bytes": 31479,
      "precached": true
     },
     {
@@ -1457,7 +1492,7 @@
     },
     {
      "path": "games/grid/grid_runstate.py",
-     "bytes": 5048,
+     "bytes": 5189,
      "precached": true
     },
     {
@@ -1472,12 +1507,12 @@
     },
     {
      "path": "games/grid/grid_savegame.py",
-     "bytes": 24005,
+     "bytes": 24285,
      "precached": true
     },
     {
      "path": "games/grid/grid_schematic.py",
-     "bytes": 7024,
+     "bytes": 7432,
      "precached": true
     },
     {
@@ -1497,27 +1532,27 @@
     },
     {
      "path": "games/grid/grid_state.py",
-     "bytes": 29628,
+     "bytes": 29859,
      "precached": true
     },
     {
      "path": "games/grid/grid_state_extras.py",
-     "bytes": 12084,
+     "bytes": 12401,
      "precached": true
     },
     {
      "path": "games/grid/grid_state_features.py",
-     "bytes": 5838,
+     "bytes": 6428,
      "precached": true
     },
     {
      "path": "games/grid/grid_state_round.py",
-     "bytes": 24964,
+     "bytes": 25487,
      "precached": true
     },
     {
      "path": "games/grid/grid_storm.py",
-     "bytes": 6214,
+     "bytes": 8796,
      "precached": true
     },
     {
@@ -1533,6 +1568,11 @@
     {
      "path": "games/grid/grid_trend.py",
      "bytes": 21162,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_ui.py",
+     "bytes": 1756,
      "precached": true
     },
     {
@@ -1552,12 +1592,12 @@
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 70000,
+     "bytes": 70633,
      "precached": true
     },
     {
      "path": "games/grid/pc-config.json",
-     "bytes": 7401,
+     "bytes": 8193,
      "precached": false
     },
     {
@@ -1567,7 +1607,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 76158,
+     "bytes": 77359,
      "precached": true
     },
     {
@@ -1622,7 +1662,7 @@
     },
     {
      "path": "games/grid/style-6-features.css",
-     "bytes": 3155,
+     "bytes": 4504,
      "precached": true
     },
     {
@@ -1920,7 +1960,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15133971,
+   "bytes": 15205125,
    "bytes_complete": true
   },
   "tide": {

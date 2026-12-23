@@ -207,3 +207,15 @@ Recommended: no.
 ### Rf3. Rule Finder: an old save that had already opened the Answer hint keeps any gold medal it earned. Should it be lowered to bronze like new play?
 
 Recommended: no, never take an earned medal away.
+
+### Gr6. Grid neighbour trading: I read your "2 units" interconnector limit as 2 units of 10 capacity (20 in total). Is 20 right?
+
+Recommended: yes, a literal 2 capacity would be worth only about 3 funds a round.
+
+### Gr7. Grid dispatch puzzle: skipping it earns the same revenue as solving it. Should it stay a no-risk learning puzzle?
+
+Recommended: yes.
+
+### Gr8. Grid dispatch puzzle: the original idea said better dispatch also cuts brownouts, which is not built (it only changes revenue). Should it cut brownouts too?
+
+Recommended: no, keep it to revenue.
