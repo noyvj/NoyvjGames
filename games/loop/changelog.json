@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "entry": "A ghost of your best chain. The chain with the best score on this device is kept (just its circular share, one number per cycle) and drawn as a faint dashed line labelled Ghost: best chain on the Past chains graph, with a sentence saying whether you are ahead of it. Show the ghost of my best chain switches the line and the sentence off. Assisted and custom-rules chains never become a ghost and never race one, and your saves are not changed."
+  },
+  {
     "date": "2026-12-23",
     "entry": "New: Franchise. Once a chain has closed the loop and its score passes a bar (1000, then 1400, then 1800 on the 50-unit scale) you can franchise it: the chain is filed in Past Chains, a new one starts, and from then on every chain earns 15% more per unit sold for each franchise level. Each level also opens a harder goods tier (Vehicles, then Buildings) you can pick at the start of a chain, where all circular supply counts for less. Franchised chains keep their own records."
   },

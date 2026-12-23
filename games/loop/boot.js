@@ -6,6 +6,7 @@ const LOOP_PY_MODULES = [
   "loop_model.py",
   "loop_runstate.py",
   "loop_bridge.py",
+  "loop_best_ghost.py",
   "loop_career.py",
   "loop_ledger.py",
   "loop_messages.py",
@@ -70,6 +71,9 @@ async function main() {
   // ENGINE_MODULES loop.
   const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
   pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
+  // Z-3d1: the shared best-run ghost (shared/ghost.py): the Past chains graph's faint dashed best-chain line is built through it.
+  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
+  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
   // "What's New" changelog (K16, planning/TODO.md) -- same fetch
   // convention as achievements.json above.
   const [achievementsJson, changelogJson, code] = await Promise.all([

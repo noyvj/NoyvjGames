@@ -10,6 +10,7 @@ from loop_assist import render_assist
 from loop_career import founder_rank, founder_text, render_ring_themes, secret_unlocked
 from loop_changelog import update_changelog_display
 from loop_effects import damage_strain_tier
+from loop_best_ghost import maybe_update_best_ghost, render_best_ghost
 from loop_ghost_codes import render_ghost
 from loop_info_panel import render_info_page
 from loop_ledger import render_ledger_and_past
@@ -391,3 +392,5 @@ def render():
     render_planner()  # H-3
     render_assist()  # H-8
     render_ghost()  # GH-28 / H-7
+    maybe_update_best_ghost()  # Z-3d1
+    render_best_ghost()
