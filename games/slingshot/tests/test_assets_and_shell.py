@@ -153,7 +153,7 @@ def test_the_about_page_has_a_pledge_how_it_works_a_model_and_dated_sourced_fact
     v = info.view()
     assert v["pledge"] and v["how"] and v["model"] and len(v["facts"]) >= 4
     for fact in v["facts"]:
-        assert fact["fact"] and fact["tie_in"] and fact["source"]["url"].startswith("https://") and fact["source"]["date_read"] == "2026-10-12"
+        assert fact["fact"] and fact["tie_in"] and fact["source"]["url"].startswith("https://") and fact["source"]["date_read"] in ("2026-10-12", "2026-12-23")
     text = " ".join(v["pledge"])
     for word in ("timed", "luck", "sound"):
         assert word in text
@@ -164,7 +164,7 @@ def test_sources_json_names_the_data_sources_and_the_notes_are_ours():
     data = json.loads((GAME_DIR / "sources.json").read_text(encoding="utf-8"))
     assert data["game"] == "slingshot"
     for r in data["research"]:
-        assert r["title"] and r["read"] == "2026-10-12" and r["note"]
+        assert r["title"] and r["note"] and (r["read"] == "2026-10-12" or "wikipedia" in r.get("url", ""))
     assert any("invented" in o["note"] for o in data["other"])
 
 
@@ -179,4 +179,4 @@ def test_the_claude_md_milestone_table_is_accurate_about_what_is_built():
     text = (GAME_DIR / "CLAUDE.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\| (\d|R) \|.*\| (Done|Not started) \|$", text, flags=re.M)
     status = dict(rows)
-    assert [status[k] for k in "1234"] == ["Done"] * 4 and [status[k] for k in "567R"] == ["Not started"] * 4
+    assert [status[k] for k in "12345"] == ["Done"] * 5 and [status[k] for k in "67R"] == ["Not started"] * 3

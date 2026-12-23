@@ -42,6 +42,19 @@
       wireGoals = A.wireGoals,
       loadLiveNumbers = A.loadLiveNumbers;
 
+  // ---- the tutorial (shared/tutorial.js; offered from the opening screen, restartable from the toolbar) ---------------
+  var TUTORIAL_STEPS = [
+    { title: "Welcome to Kestrel Desk", text: "You plan the burns; a probe called Wren flies them exactly as planned. Each mission names a goal and a fuel budget. Nothing is timed, nothing can go wrong, and you can skip this tour at any time." },
+    { selector: "#chart", title: "The chart", text: "The whole flight is drawn as soon as the plan changes: the glowing line is the path, a numbered diamond is a burn, a dashed ring marks the goal. Drag the time slider to see where everything is at any moment." },
+    { selector: "#plan-panel", title: "Burns", text: "A burn is three numbers: when, which way and how hard. The way is measured from Wren's own travel: 0 is straight ahead, 180 is backwards. Press Add a burn, or Burn here on the chart." },
+    { selector: "#fly-button", title: "Fly this plan", text: "Fly makes the flight count. A miss is only a report in words: the plan stays on screen, the fuel is not lost, and you change it and fly again." },
+    { selector: "#hint-box", title: "Stuck? Ask", text: "The suggestion button never opens by itself. A nudge says whose pull matters and about when, a hint shows the first burn as a ghost on the chart, and the last rung shows the whole plan. Every mission can be finished without guessing." },
+    { selector: "#missions-toggle-button", title: "Missions", text: "Thirty-six missions in five chapters, from the Moon out to Jupiter's moons and Neptune's. Every mission is open from the start, in any order; the chapters are only a suggested order." },
+    { selector: "#atlas-toggle-button", title: "The Moon Atlas", text: "Every place you reach is marked here with the fuel you used, and gets a card of real numbers with their sources and dates." },
+    { selector: "#settings-toggle-button", title: "Settings and difficulty", text: "Text size, reduced motion, effects, high contrast and the light theme are in Settings. Difficulty (Easy, Normal, Hard) changes only how the suggestions open." },
+    { title: "That is all", text: "Press ? at any time for the keyboard help. The Tutorial button in the toolbar brings this tour back." }
+  ];
+
   // ---- render --------------------------------------------------------------------------------------------------
   function render() {
     var m = A.view.mission;
@@ -120,6 +133,7 @@
         if (e.key === "z" || e.key === "Z") { e.preventDefault(); send({ action: e.shiftKey ? "redo" : "undo" }); return; }
         if (e.key === "y" || e.key === "Y") { e.preventDefault(); send({ action: "redo" }); return; }
       }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "h" || e.key === "H" || e.code === "KeyH") && A.view) { e.preventDefault(); pressHint(false); return; }
       if (e.key === "Escape") {
         PANELS.forEach(function (name) {
           var panel = $(name + "-panel");
@@ -148,6 +162,7 @@
     send({ action: "open" });
     sendDifficulty();
     await changelog;
+    if (window.GameTutorial) window.GameTutorial.init(window.slingshotTutorialSteps ? window.slingshotTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "slingshot" });
   }
 
   // what the later parts use

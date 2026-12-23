@@ -50,7 +50,7 @@ Chapter 1 Near Neighbours (7, Earth scene from a high circular orbit, the Moon):
 | 2 | Planner UI | Chart, burn editor, Fly, scrubber, predicted path, results card, save contract. Playable slice | Done |
 | 3 | Chapters 2-3 | 15 more missions, Mars moons, gravity assists, mission picker, Moon Atlas | Done |
 | 4 | Chapters 4-5, hints, goals | 14 more missions (36 total), giants and far shore, hint ladder, three-goals strip, live data. First complete game | Done |
-| 5 | Standard kit | Opening screen, tutorial, About with Sources, What's New, keyboard help, confirm dialogs, light theme, accessibility | Not started |
+| 5 | Standard kit | Opening screen, tutorial, About with Sources, What's New, keyboard help, confirm dialogs, light theme, accessibility | Done |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 | R | Register in the hub | Same steps as the earlier new games (TODO QI-6-R) | Not started |

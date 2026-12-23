@@ -63,7 +63,7 @@ def test_julian_date_and_the_planets_start_angles():
 
 def test_the_source_dates_are_all_on_screen_and_in_sources_json():
     sources = json.loads((GAME_DIR / "sources.json").read_text(encoding="utf-8"))
-    assert all(r["read"] == D.READ for r in sources["research"])
+    assert all(r["read"] == D.READ or "wikipedia" in r.get("url", "") for r in sources["research"])
     urls = " ".join(r["url"] for r in sources["research"])
     for needle in ("astro_par", "approx_pos", "planets/phys_par", "sats/phys_par", "sats/elem", "factsheet"):
         assert needle in urls

@@ -56,13 +56,13 @@ FACTS = (
         "fact": "Jupiter's four largest moons, Io, Europa, Ganymede and Callisto, were first seen by Galileo in 1610 and are called the Galilean moons. "
                 "Ganymede is the largest moon in the Solar System.",
         "tie_in": "Chapter 4 visits all four, from the innermost and fastest (Io) to the outermost (Callisto).",
-        "source": {"title": "Galilean moons", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Galilean_moons"},
+        "source": {"title": "Galilean moons", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Galilean_moons", "date_read": "2026-12-23"},
     },
     {
         "id": "triton", "heading": "The moon that goes backwards",
         "fact": "Triton, Neptune's largest moon, goes round its planet in the opposite direction to the planet's spin, which suggests it was captured rather than formed there.",
         "tie_in": "The last two missions are about it: one going the same way as Triton (cheap), one meeting it head on (the biggest brake in the game).",
-        "source": {"title": "Triton (moon)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Triton_(moon)"},
+        "source": {"title": "Triton (moon)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Triton_(moon)", "date_read": "2026-12-23"},
     },
     {
         "id": "patched", "heading": "One pull at a time",
@@ -111,4 +111,4 @@ def view():
     return {"live": {"sources": list(LIVE_SOURCES), "checks": live_checks()}, "framing": FRAMING, "date_read": DATE_READ, "pledge_heading": "What this game will never do", "pledge": list(PLEDGE),
             "how_heading": "How it works", "how": list(HOW), "model_heading": "What is simplified", "model": list(MODEL),
             "facts_heading": "The real Solar System",
-            "facts": [dict(f, source=dict(f["source"], date_read=DATE_READ)) for f in FACTS]}
+            "facts": [dict(f, source=dict({"date_read": DATE_READ}, **f["source"])) for f in FACTS]}
