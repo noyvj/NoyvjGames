@@ -87,3 +87,19 @@ def test_the_weekly_recap_card_opens_and_saves_a_picture(base):
         assert download.value.suggested_filename == "le-champ-de-mots-recap.png"
         assert page.errors == []
         browser.close()
+
+
+def test_hardcore_mode_makes_the_first_question_typed_on_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 740)
+        page.click("#hardcore-toggle-button")
+        page.wait_for_selector("#hardcore-panel", state="visible")
+        page.click("#hardcore-switch-button")
+        assert page.get_attribute("#hardcore-switch-button", "aria-pressed") == "true"
+        page.click("#hardcore-close-button")
+        page.click("#water-next-button")
+        page.wait_for_selector("#practice-answer-input", state="visible")
+        assert page.locator("#practice-choices button").count() == 0
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)
+        assert page.errors == []
+        browser.close()

@@ -71,7 +71,7 @@ def render_deepdive():
     toggle = _element("practice-deepdive-button")
     panel = _element("practice-deepdive")
     plot = state.plots_by_id.get(runstate.current_question["plot_id"]) if runstate.practice_open and runstate.current_question else None
-    data = grammar_deep_dive(plot)
+    data = None if runstate.HARDCORE else grammar_deep_dive(plot)  # L-25: no hints under Hardcore
     if data is None:
         toggle.hidden = True
         panel.hidden = True

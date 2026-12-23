@@ -70,6 +70,7 @@ from champ_prefs import (
 )
 from champ_shop import on_toggle_shop
 from champ_extras import setup_extras
+from champ_hardcore import load_hardcore_pref
 from champ_practice import (
     forgive_slip, on_answer_keydown, on_next_day, on_next_practice_plot, on_submit_typed, on_water_next,
     set_confidence,
@@ -130,6 +131,7 @@ def setup():
     _populate_cram_selects()
     _populate_water_selects()
     runstate.ALWAYS_MULTIPLE_CHOICE = pref_get(PREF_ALWAYS_MC) == "1"
+    load_hardcore_pref()
     _load_semester_prefs()
     _element("always-mc-checkbox").checked = runstate.ALWAYS_MULTIPLE_CHOICE
     _element("format-schedule-note").innerText = " ".join(format_schedule_lines())

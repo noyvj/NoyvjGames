@@ -382,6 +382,8 @@ def check_answer(question, given, tier=None, accent_sensitive=None):
     as always) lets a caller opt into the accent-sensitivity toggle."""
     if question["mode"] == "choice":
         return given == question["answer"]
+    if runstate.HARDCORE:
+        accent_sensitive = True  # L-25 Hardcore: accents always count
     fold_accents = True if accent_sensitive is None else not accent_sensitive
     if not fold_accents and _answer_is_english(question):
         fold_accents = True

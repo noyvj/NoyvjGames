@@ -62,6 +62,8 @@ def wants_typed(plot):
     the plot's scheduling state (so the answer to 'typed or choice?' changes as
     the plot is answered, and is the same every time for the same state)
     against its typed share."""
+    if runstate.HARDCORE:
+        return True  # L-25 Hardcore: no multiple-choice fallback wherever a typed form exists
     percent = question_format_percent(plot)
     if percent <= 0:
         return False

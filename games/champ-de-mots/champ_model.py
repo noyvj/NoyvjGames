@@ -164,8 +164,8 @@ class FarmState:
     def __init__(self, catalog):
         self.catalog = catalog
         self.current_day = 0
-        # Called as on_review(plot_id, correct) after every scheduled review; the weekly recap's tallies use it.
-        self.on_review = None
+        # Each is called as listener(plot_id, correct) after every scheduled review (the weekly recap's tallies).
+        self.on_review_listeners = []
         self.plots = []
         self.plots_by_id = {}
         self.rows = []
@@ -286,8 +286,8 @@ class FarmState:
             combo=combo,
             confidence=confidence,
         )
-        if self.on_review is not None:
-            self.on_review(plot_id, correct)
+        for listener in self.on_review_listeners:
+            listener(plot_id, correct)
         return result
 
     def advance_day(self, days=1):

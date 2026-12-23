@@ -136,6 +136,11 @@
       "Weekly recap"
     ],
     [
+      "hardcore-panel",
+      "hardcore-toggle-button",
+      "Hardcore mode"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -280,6 +285,7 @@
       "#stickers-toggle-button",
       "#mascot-toggle-button",
       "#recap-toggle-button",
+      "#hardcore-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

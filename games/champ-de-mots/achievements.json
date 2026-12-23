@@ -49,6 +49,11 @@
       "id": "row_23",
       "label": "The whole farm, automated",
       "description": "Fully automate every plot across all 23 syllabus weeks."
+    },
+    {
+      "id": "hardcore_week",
+      "label": "A week under Hardcore",
+      "description": "Answer every plot of one week correctly with Hardcore mode on (typed answers, accents counted, no hint cards)."
     }
   ]
 }

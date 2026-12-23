@@ -30,7 +30,7 @@ def _fully_automate(state, plot):
 
 def test_the_achievements_catalog_loads_and_is_non_empty(game_env):
     module = game_env.module
-    assert len(module.ACHIEVEMENTS) == 10
+    assert len(module.ACHIEVEMENTS) == 11
 
 
 def test_every_catalog_entry_has_a_stable_id_label_and_description(game_env):
@@ -310,8 +310,8 @@ def test_achievements_glyphs_cover_all_catalog_entries(game_env):
 
 def test_achievement_glyphs_have_unique_emoji_and_words(game_env):
     module = game_env.module
-    assert len({g[0] for g in module.ACHIEVEMENT_GLYPHS.values()}) == 10
-    assert len({g[1] for g in module.ACHIEVEMENT_GLYPHS.values()}) == 10
+    assert len({g[0] for g in module.ACHIEVEMENT_GLYPHS.values()}) == 11
+    assert len({g[1] for g in module.ACHIEVEMENT_GLYPHS.values()}) == 11
 
 
 def test_glyph_for_returns_correct_tuple_for_known_id(game_env):

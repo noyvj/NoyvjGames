@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New optional Hardcore mode (Hardcore mode button): typed answers wherever a plot has a typed form, accents always count, and the hint cards before an answer and the slip undo are switched off. Answer every plot of one week correctly under it to earn A week under Hardcore. You can switch it off at any moment; nothing is lost and no plot goes backwards."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New Weekly recap card: after each real week ends, one card shows how many plots you watered, your best run of correct answers, the plots that became automated and the hardest word, with a Save as a picture button. The button only says 'ready'; nothing pops up, a quiet week is fine, and you can close it whenever you like."
   },
   {

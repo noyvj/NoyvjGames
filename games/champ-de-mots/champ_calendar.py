@@ -108,7 +108,7 @@ def _this_week():
 
 
 def note_week_review(plot_id, correct):
-    """state.on_review: a correct review is a watering, a miss counts toward the week's hardest word."""
+    """state.on_review_listeners: a correct review is a watering, a miss counts toward the week's hardest word."""
     if not _this_week():
         return
     if correct:
@@ -129,7 +129,7 @@ def note_week_answer():
     week_stats["last_auto"] = now
 
 
-state.on_review = note_week_review
+state.on_review_listeners.append(note_week_review)
 
 
 def week_stats_state():

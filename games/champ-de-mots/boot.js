@@ -47,6 +47,7 @@ const CHAMP_PY_MODULES = [
   "champ_stickers.py",
   "champ_mascot.py",
   "champ_recap.py",
+  "champ_hardcore.py",
   "champ_practice.py",
   "champ_wateropts.py",
   "champ_farm.py",

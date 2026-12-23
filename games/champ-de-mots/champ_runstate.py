@@ -24,6 +24,8 @@ from champ_rules import PLANNER_DEFAULT_MINUTES, PRACTICE_MODES, _blank_practice
 # seeded generator, exactly as before). The "Always multiple choice" setting
 # switches the whole thing off.
 ALWAYS_MULTIPLE_CHOICE = False
+# L-25: opt-in Hardcore mode (typed answers wherever possible, accents always count, no hint cards); a per-device pref.
+HARDCORE = False
 
 
 error_pattern_counts = {}
@@ -275,6 +277,7 @@ planner_open = False
 # Every variable above that gets reassigned. game.py forwards game.<name> to this module for exactly these names.
 LIVE_NAMES = (
     "ALWAYS_MULTIPLE_CHOICE",
+    "HARDCORE",
     "error_pattern_counts",
     "current_question",
     "current_result",

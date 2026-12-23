@@ -74,7 +74,8 @@ def _restore_plot(plot, record):
 
 def can_forgive_slip():
     return (
-        not runstate.slip_used
+        not runstate.HARDCORE  # L-25: no 'that was a slip' undo under Hardcore
+        and not runstate.slip_used
         and runstate._slip_snapshot is not None
         and runstate.current_question is not None
         and runstate.current_result is False
@@ -269,7 +270,7 @@ def render_practice():
 
     # L-18: a stubborn weed shows its re-teach card until it is answered.
     leech_box = _element("practice-leech")
-    show_leech = (not answered) and plot is not None and is_leech(plot)
+    show_leech = (not answered) and plot is not None and is_leech(plot) and not runstate.HARDCORE  # L-25: no hint cards
     leech_box.hidden = not show_leech
     if show_leech:
         what_line, pieces_line, hook_line = leech_reteach_lines(plot)

@@ -156,6 +156,8 @@ ELEMENT_IDS = [
     "mascot-panel",
     "recap-toggle-button",
     "recap-panel",
+    "hardcore-toggle-button",
+    "hardcore-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",
