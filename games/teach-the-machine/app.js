@@ -3,7 +3,7 @@
    mistake a wrong answer was: it asks the engine, and draws the reply. */
 (function () {
   "use strict";
-  var ENGINE_MODULES = ["learner.py", "lessonkit.py", "lessons_s1.py", "lessons_s2.py", "lessons_s3.py", "lessons_s4.py", "lessons_s5.py", "lessons.py", "why.py", "info.py", "hints.py", "goals.py"];
+  var ENGINE_MODULES = ["learner.py", "lessonkit.py", "lessons_s1.py", "lessons_s2.py", "lessons_s3.py", "lessons_s4.py", "lessons_s5.py", "lessons.py", "why.py", "info.py", "hints.py", "goals.py", "achievements.py"];
   var STORE_KEY = "teach-the-machine:state";
   var BACKUP_KEY = "teach-the-machine:state-backup";
   var BEFORE_NEW_KEY = "teach-the-machine:state-before-new-game";
@@ -528,6 +528,44 @@
     goalsPanel = window.NoyvjGoals.mount("#goals", { game: "teach-the-machine", title: "Goals", getGoals: function () { return view ? view.goals : []; } });
     if (goalsPanel && window.NoyvjGoals.bindCheckbox) window.NoyvjGoals.bindCheckbox(goalsPanel, "#goals-checkbox");
   }
+  // ---- achievements (the engine decides what is earned; this lists them and says so once when one is new) ------------
+  var knownEarned = null;      // null until the first view, so loading a game or a save never fires a toast
+  function renderAchievements() {
+    var list = $("achievements-list");
+    var items = view.achievements;
+    var sig = items.map(function (a) { return a.id + ":" + a.have; }).join(",");
+    if (list.dataset.sig !== sig) {
+      list.dataset.sig = sig;
+      list.textContent = "";
+      items.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "Earned" : a.have + " of " + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    }
+    var earnedNow = items.filter(function (a) { return a.earned; }).map(function (a) { return a.id; });
+    var count = earnedNow.length + " of " + items.length;
+    setText($("achievements-count"), count + " achievements earned.");
+    var button = $("achievements-toggle-button");
+    button.setAttribute("aria-label", "Achievements, " + count + " earned");
+    setText(button.querySelector(".btn-long"), "Achievements (" + earnedNow.length + "/" + items.length + ")");
+    setText(button.querySelector(".btn-short"), "Trophies " + earnedNow.length + "/" + items.length);
+    if (knownEarned !== null) {
+      var fresh = items.filter(function (a) { return a.earned && knownEarned.indexOf(a.id) === -1; });
+      if (fresh.length) {
+        var text = fresh.map(function (a) { return "Achievement unlocked: " + a.label + "."; }).join(" ");
+        var t = $("toast");
+        showToast((t.textContent ? t.textContent + " " : "") + text);
+        announce(text);
+      }
+    }
+    knownEarned = earnedNow;
+  }
   function fairOn() { return lsGet(FAIR_KEY) !== "off"; }
 
   // ---- the tutorial (shared/tutorial.js; offered from the opening screen, restartable from the toolbar) ----------------
@@ -542,6 +580,7 @@
     { selector: "#goals", title: "Your goals", text: "Three goals stay in view, in any order: clearing lessons, explaining wrong answers, filling the Failure Notebook, training Pip. Everything you do counts toward something here." },
     { selector: "#lamp-words", title: "Pip's lamp", text: "The lamp on Pip's head and the sentence under it say how the lesson stands: waiting, trained, puzzled or pleased. The sentence always says it in words as well." },
     { selector: "#lessons-toggle-button", title: "Lessons and shelves", text: "Lessons sit on shelves of eight. Clear any five on a shelf to open the next shelf, and inside a shelf you can go in any order. Clearing a lesson with exactly the right features earns the best mark." },
+    { selector: "#achievements-toggle-button", title: "Achievements", text: "Fourteen achievements, each with a number that shows how close you are. None is timed or luck, and a small message tells you when one is earned." },
     { selector: "#notebook-toggle-button", title: "The Failure Notebook", text: "The first time you open a Why on an example of a kind of mistake, it is written into the notebook. Cleared lessons also keep a card of what Pip learned." },
     { selector: "#settings-toggle-button", title: "Settings", text: "Text size, reduced motion, effects, high contrast and the light theme are in Settings, and Start over asks before it clears anything." },
     { title: "That is all", text: "Press ? at any time for the keyboard help. The Tutorial button in the toolbar brings this tour back." }
@@ -557,6 +596,7 @@
     renderResult();
     renderWhy();
     renderHints();
+    renderAchievements();
     if (goalsPanel) goalsPanel.refresh();
     renderShelves();
     renderNotebook();
@@ -580,8 +620,8 @@
     try { reply = JSON.parse(engine.handle(JSON.stringify(request))); } catch (err) { showToast("Something went wrong. Reload to try again."); return null; }
     if (reply.error) { showToast(reply.error); return null; }
     view = reply;
+    showToast(view.message || "");        // before render(), so an achievement toast is added to the message, not wiped by it
     render();
-    showToast(view.message || "");
     var text = view.say || view.message;
     if (request.action === "pick" || request.action === "next") {
       var l = view.lesson;
@@ -615,7 +655,7 @@
   }
   function closePanels() {
     var closed = false;
-    ["lessons", "notebook", "changelog", "settings", "info-page"].forEach(function (name) {
+    ["lessons", "notebook", "achievements", "changelog", "settings", "info-page"].forEach(function (name) {
       var panel = $(name + "-panel");
       if (panel && !panel.hidden) { setPanel(name + "-panel", name + "-toggle-button", false); closed = true; }
     });
@@ -646,6 +686,7 @@
     });
     wirePanelToggle("lessons-toggle-button", "lessons-panel");
     wirePanelToggle("notebook-toggle-button", "notebook-panel");
+    wirePanelToggle("achievements-toggle-button", "achievements-panel");
     wirePanelToggle("changelog-toggle-button", "changelog-panel");
     wirePanelToggle("info-page-toggle-button", "info-page-panel");
     $("info-page-toggle-button").addEventListener("click", function () { if (!$("info-page-panel").hidden) loadLiveInfo(); });
@@ -656,7 +697,7 @@
     });
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.teachTheMachineRefresh = function () {
-      if (engine) { featureSig = trainSig = shelfSig = notebookSig = gallerySig = resultSig = ""; send({ action: "options", fair: fairOn() }); }
+      if (engine) { knownEarned = null; featureSig = trainSig = shelfSig = notebookSig = gallerySig = resultSig = ""; send({ action: "options", fair: fairOn() }); }
     };
     document.addEventListener("keydown", function (e) {
       if (modalOpen()) return;

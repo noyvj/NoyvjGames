@@ -7,7 +7,7 @@ Built by Claude (Sonnet 5.5) on 2026-12-23 for milestones 4, 6 and 7 (the local 
 | 1-3 | Learner and prover, workshop UI, shelves 2-3 | Done (2026-10-12) | |
 | 4 | Shelves 4-5, hints, goals | Done | `teach-the-machine-milestone-04` |
 | 5 | Standard kit | Done (2026-10-12) | |
-| 6 | Achievements | Not started | |
+| 6 | Achievements | Done | `teach-the-machine-milestone-06` |
 | 7 | Desktop boot and wrap-up | Not started | |
 | R | Register in the hub | Not started (the main session runs `scripts/register_game.py`) | |
 
@@ -16,3 +16,7 @@ Built by Claude (Sonnet 5.5) on 2026-12-23 for milestones 4, 6 and 7 (the local 
 - Hint ladder (`hints.py`), goals strip (`goals.py`), set-aside examples, per-group result lines, Fair Treatment shelf setting, Hints stat, tour steps.
 - Fixed the flake8 E741 `l` names (and the other flake8 findings) in the folder.
 - Tests: `tests/test_hints_goals.py`, `tests/test_m4_browser.py`, and the shelf/lesson tests extended.
+
+## Milestone 6 (done)
+- `achievements.py` (14, facts computed from the cleared lessons, tally and notebook), `achievements.json` manifest, `achievements_earned` projection in the save, the Achievements panel and toast, tour step.
+- Tests: `tests/test_achievements.py` (manifest, thresholds, save projection never read back, wiring, and a real play-through that earns all 14), `tests/test_m6_browser.py`.

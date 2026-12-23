@@ -228,3 +228,10 @@ html[data-effects="on"][data-reduced-motion="false"] .done-card.fresh { animatio
 .goals-slot:empty { display: none; }
 .goals-slot { margin: 0.5rem 0; }
 @media (max-width: 380px) { .hint-item { flex-direction: column; gap: 0.1rem; } .hint-label { flex-basis: auto; } }
+
+/* Milestone 6: the achievements list (an earned one says "Earned" in words and has a double border; an unearned one shows how far along it is). */
+.ach-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border-color: var(--ok); border-width: 2px; }
+.ach-list .tick { display: inline-block; min-width: 4.6rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
+.ach-list li.earned .tick { border-style: double; border-width: 3px; }

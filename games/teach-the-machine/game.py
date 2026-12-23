@@ -27,6 +27,7 @@ been taken or the lesson is cleared (a test checks).
 
 import json
 
+import achievements
 import goals
 import hints
 import info
@@ -136,7 +137,14 @@ class Game:
         tally = {k: v for k, v in self.tally.items() if v}
         if tally:
             data["tally"] = tally
+        earned = achievements.earned(self.facts())
+        if earned:
+            data["achievements_earned"] = earned           # written for the hub's dashboard, never read back
         return data
+
+    def facts(self):
+        """What the achievements are computed from: the lessons cleared, the tally and the notebook."""
+        return achievements.facts_of(self.cleared, self.tally, self.notebook)
 
     def load(self, data):
         """Take a saved dict, checking every field on its own; a bad field falls back to its default. A cleared lesson only counts if its
@@ -288,7 +296,7 @@ class Game:
         return {
             "ok": ok, "message": self.message, "say": self.say, "lesson": self._lesson_view(), "just": self.just,
             "shelves": self._shelves(), "notebook": self._notebook(), "gallery": self._gallery(), "tally": dict(t),
-            "hint": self._hint_view(), "hint_ui": self._hint_ui(), "options": {"fair": self.fair_on},
+            "hint": self._hint_view(), "hint_ui": self._hint_ui(), "achievements": achievements.view(self.facts()), "options": {"fair": self.fair_on},
             "goals": goals.queue(self.cleared, t["whys"], sum(1 for c in why.CATEGORY_IDS if self.notebook.get(c)), t["trains"], self.fair_on),
             "totals": {"lessons": self._visible_total(), "cleared": self._visible_cleared(), "hints": t["hints"], "shelves": len(lessons.SHELVES),
                        "shelves_open": sum(1 for s in range(len(lessons.SHELVES)) if lessons.shelf_open(self.cleared, s)),
