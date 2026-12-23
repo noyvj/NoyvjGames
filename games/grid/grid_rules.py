@@ -323,6 +323,7 @@ CAREER_BRANCHES = [
     {"id": "meteorology", "title": "Meteorology", "blurb": "Pay a small fee to read next round's weather and disruption roll before you commit a build."},
     {"id": "automation", "title": "Automation", "blurb": "Managers that build for you from a priority list you set. They stop at the first disruption, breakdown or offer."},
     {"id": "research", "title": "R&D lab", "blurb": "Upgrades for the R&D lab panel: cheaper tries, better refunds and, at the top, research with no dead ends."},
+    {"id": "technology", "title": "New technology", "blurb": "New kinds of plant for later runs, each with a catch of its own. Built from the New technology panel."},
 ]
 _CAREER_NODES = [
     # (id, branch, cost, label, effect text, description, requires)
@@ -366,6 +367,16 @@ _CAREER_NODES = [
      "Every failed idea is filed and reused: a dead end pays back 75% of the try.", ["lab_bench"]),
     ("lab_methods", "research", 5, "Proven methods", "no dead ends: every try works, at 1.6x the price",
      "Research step by step: every try is a certain breakthrough and costs 1.6 times as much.", ["lab_archive"]),
+    ("tech_gas_capture", "technology", 3, "Gas with capture", "unlocks a low-emission gas plant",
+     "Build gas plants that catch most of their carbon. Still fossil, with running costs.", []),
+    ("tech_offshore_wind", "technology", 4, "Offshore wind", "unlocks large wind farms at sea",
+     "Big, learns with every build, but swings harder with the weather.", []),
+    ("tech_geothermal", "technology", 5, "Geothermal", "unlocks steady heat-from-rock plants",
+     "Steady, clean and renewable, on three drilling sites.", []),
+    ("tech_smr", "technology", 6, "Small modular nuclear", "unlocks factory-built reactors",
+     "Cheaper with every unit; each one starts a round after you build it.", []),
+    ("tech_green_hydrogen", "technology", 7, "Green hydrogen", "unlocks turbines fed by spare renewables",
+     "Clean backup that only runs as far as your renewables can fuel it.", ["tech_offshore_wind"]),
 ]
 CAREER_UNLOCKS = {
     nid: {"label": label, "cost": cost, "effect": effect, "description": desc, "branch": branch, "requires": list(req)}

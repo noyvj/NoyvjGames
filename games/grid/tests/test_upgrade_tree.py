@@ -23,7 +23,9 @@ def test_the_tree_is_valid_and_keeps_the_four_original_perks_as_first_nodes(game
     for old in ("seed_capital", "crew_training", "storage_partners", "demand_analytics"):
         node = g.CAREER_UNLOCKS[old]
         assert node["branch"] == "operations" and node["requires"] == []
-    assert {n["branch"] for n in g.CAREER_TREE["nodes"]} == {"operations", "projects", "loadout", "meteorology", "automation", "research"}  # GC-16 Automation, FY-26 R&D lab
+    assert {n["branch"] for n in g.CAREER_TREE["nodes"]} == {
+        "operations", "projects", "loadout", "meteorology", "automation", "research", "technology",  # GC-16, FY-26, GC-5
+    }
     assert g.CAREER_UNLOCK_ORDER[:4] == ["seed_capital", "crew_training", "storage_partners", "demand_analytics"]
     assert set(g.LOADOUT_NODES) == {"old_coal_contract", "storage_startup", "diplomatic_immunity"}
 

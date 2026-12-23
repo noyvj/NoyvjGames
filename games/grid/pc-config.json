@@ -234,6 +234,15 @@
       ],
       "group": "Game",
       "label": "⚖️ Compare two runs"
+    },
+    {
+      "id": "pc-newplants-panel",
+      "title": "New technology",
+      "members": [
+        "#newplants-panel"
+      ],
+      "group": "Game",
+      "label": "🧪 New technology"
     }
   ],
   "readouts": [

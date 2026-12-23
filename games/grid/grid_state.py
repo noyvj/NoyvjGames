@@ -30,9 +30,10 @@ from grid_autopilot import GridStateAutopilot
 from grid_campaign import GridStateCampaign
 from grid_custom import GridStateCustom
 from grid_replay import GridStateReplay
+from grid_newplants import GridStateNewPlants
 
 
-class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign, GridStateCustom, GridStateReplay):
+class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign, GridStateCustom, GridStateReplay, GridStateNewPlants):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -190,7 +191,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
 
     def set_seed(self, text):
         """Use a typed seed for this run. Only before anything is built or advanced."""
-        if self.round_number != 1 or any(self.cumulative_built.values()):
+        if self.round_number != 1 or self.has_built():
             return False
         result = seed_lib.validate(text, SEED_GAME)
         if not result["ok"]:
@@ -202,7 +203,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
 
     def unstarted(self):
         """True while nothing has been built or advanced (setup choices are still allowed)."""
-        return self.round_number == 1 and not any(self.cumulative_built.values()) and self.demand_response_level == 0
+        return self.round_number == 1 and not self.has_built() and self.demand_response_level == 0
 
     def arbitrage_efficiency(self):
         return STORAGE_PARTNERS_EFFICIENCY if "storage_partners" in self.perks else ARBITRAGE_EFFICIENCY
@@ -237,7 +238,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         scenario can never be used to reset progress mid-run."""
         if scenario_id not in SCENARIOS:
             return False
-        if self.round_number != 1 or any(self.cumulative_built.values()):
+        if self.round_number != 1 or self.has_built():
             return False
         scenario = SCENARIOS[scenario_id]
         self.plant_counts = {t: 0 for t in PLANT_TYPES}
@@ -345,7 +346,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
     def total_capacity(self):
         # Generation only -- battery is storage, not generation (see
         # GENERATION_TYPES' comment above PLANT_TYPES).
-        return sum(self.plant_counts[t] * PLANT_CAPACITY[t] for t in GENERATION_TYPES)
+        return sum(self.plant_counts[t] * PLANT_CAPACITY[t] for t in GENERATION_TYPES) + self.new_capacity()
 
     def battery_capacity(self):
         """C2: total storage-buffer capacity, in the same units as
@@ -354,7 +355,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         return self.plant_counts["battery"] * PLANT_CAPACITY["battery"]
 
     def fossil_capacity(self):
-        return sum(self.plant_counts[t] * PLANT_CAPACITY[t] for t in ("coal", "gas"))
+        return sum(self.plant_counts[t] * PLANT_CAPACITY[t] for t in ("coal", "gas")) + self.new_fossil_capacity()
 
     def fossil_share(self):
         total = self.total_capacity()
@@ -375,7 +376,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         return sum(
             self.plant_counts[t] * PLANT_CAPACITY[t] * EMISSIONS_FACTOR[t]
             for t in PLANT_TYPES
-        )
+        ) + self.new_emissions()
 
     def disruption_probability(self):
         if self.campaign_level:  # GC-12: a campaign level is a calm planning puzzle (no random disruptions)

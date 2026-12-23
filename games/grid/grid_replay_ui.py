@@ -38,6 +38,8 @@ def make_code(state=None):
     state = state or runstate.state
     if runstate.sandbox_active:
         return None, "The practice sandbox has no replay code: it never counts."
+    if any(state.new_built.values()):
+        return None, "Replay codes do not cover the new technology plants yet."
     if state.campaign_level or state.custom_scenario:
         return None, "Replay codes cover the ordinary scenarios, not campaign levels or custom starts."
     rounds = state.round_number - 1

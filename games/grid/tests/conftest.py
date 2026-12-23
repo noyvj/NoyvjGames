@@ -218,6 +218,7 @@ ELEMENT_IDS += ["campaign-panel", "campaign-summary", "campaign-text", "campaign
 ELEMENT_IDS += ['custom-panel', 'custom-summary', 'custom-note', 'custom-weather', 'custom-apply-button', 'custom-name', 'custom-save-button', 'custom-saved', 'custom-delete-button', 'custom-code', 'custom-copy-button', 'custom-load-button', 'custom-funds', 'custom-demand', 'custom-growth', 'custom-coal', 'custom-gas', 'custom-solar', 'custom-wind', 'custom-funds-out', 'custom-demand-out', 'custom-growth-out', 'custom-coal-out', 'custom-gas-out', 'custom-solar-out', 'custom-wind-out']
 ELEMENT_IDS += ['replay-panel', 'replay-summary', 'replay-note', 'replay-code', 'replay-make-button', 'replay-copy-button', 'replay-watch-button', 'replay-slider', 'replay-readout', 'replay-result']
 ELEMENT_IDS += ["compare-panel", "compare-summary", "compare-body"]
+ELEMENT_IDS += ["newplants-panel", "newplants-summary", "newplants-body"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

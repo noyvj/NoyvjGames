@@ -68,7 +68,7 @@ def renewable_capacity_share():
     total = runstate.state.total_capacity()
     if total == 0:
         return 0.0
-    renewable_capacity = sum(runstate.state.plant_counts[t] * PLANT_CAPACITY[t] for t in RENEWABLE_TYPES)
+    renewable_capacity = sum(runstate.state.plant_counts[t] * PLANT_CAPACITY[t] for t in RENEWABLE_TYPES) + runstate.state.new_renewable_capacity()
     return renewable_capacity / total
 
 

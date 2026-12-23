@@ -16,6 +16,9 @@ from grid_careerpanel import _copy_to_clipboard
 from grid_rules import CHALLENGE_ORDER
 from grid_replay_ui import copy_code, make_code, show_replay
 from grid_compare import on_compare_click, render_compare
+from grid_newplants_ui import apply_newplants_action, render_newplants
+from grid_after_action import after_action
+from grid_announce import _check_new_achievements_for_toast
 from grid_runs import _start_new_run
 from grid_renderer import render
 from grid_handlers_play import on_auto_advance
@@ -209,6 +212,14 @@ def on_replay_scrub(event=None):
     render()
 
 
+def on_newplants_click(event=None):
+    """GC-5: build or retire a new-technology plant."""
+    if apply_newplants_action(event):
+        after_action()
+        render()
+        _check_new_achievements_for_toast()
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
@@ -240,5 +251,7 @@ def wire_extras_listeners():
     document.getElementById("replay-slider").addEventListener("input", create_proxy(on_replay_scrub))
     document.getElementById("compare-body").addEventListener("click", create_proxy(on_compare_click))
     document.getElementById("compare-panel").addEventListener("toggle", create_proxy(lambda event=None: render_compare()))
+    document.getElementById("newplants-body").addEventListener("click", create_proxy(on_newplants_click))
+    document.getElementById("newplants-panel").addEventListener("toggle", create_proxy(lambda event=None: render_newplants()))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))

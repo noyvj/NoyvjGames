@@ -38,6 +38,7 @@ from grid_campaign_ui import render_campaign
 from grid_custom_ui import render_custom
 from grid_replay_ui import render_replay
 from grid_compare import render_compare
+from grid_newplants_ui import render_newplants
 from grid_challenge_ui import render_challenges
 from grid_features_ui import render_autopilot, render_market, render_rnd, render_storm, render_town
 from grid_achievement_cards import update_achievements_display
@@ -147,6 +148,7 @@ def render():
     render_custom()
     render_replay()
     render_compare()
+    render_newplants()
     render_town()
     render_storm()
     render_rnd()
@@ -192,7 +194,7 @@ def render():
 
     scenario_button = document.getElementById("scenario-toggle-button")
     scenario_button.innerText = f"Scenario: {SCENARIOS[runstate.state.scenario]['label']}"
-    scenario_locked = (runstate.state.round_number != 1 or any(runstate.state.cumulative_built.values())) and not runstate.sandbox_active
+    scenario_locked = (runstate.state.round_number != 1 or runstate.state.has_built()) and not runstate.sandbox_active
     scenario_button.disabled = scenario_locked
     scenario_button.title = (
         "Starting scenario -- locked once you build anything or advance a round."

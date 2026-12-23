@@ -44,3 +44,7 @@ html[data-reduced-motion="true"] .skyline-graphic.ribbon-a, html[data-reduced-mo
 .compare-line--b { stroke: #e8b04a; stroke-dasharray: 5 3; }
 .compare-point--a { fill: #7fb2ff; }
 .compare-point--b { fill: #e8b04a; }
+
+/* GC-5: one block per new plant type. */
+.panel-row { margin-top: 0.6rem; border-top: 1px solid rgba(140, 160, 255, 0.25); padding-top: 0.4rem; }
+.panel-row h4 { margin: 0 0 0.2rem; font-size: 0.95rem; }
