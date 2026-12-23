@@ -75,6 +75,7 @@ THEMES = {
     "teach-the-machine": (["#18222c", "#0b0f13"], "stars", "#ffb454", "#141a24", ("letter", "T", "#ffffff")),
     "zero-g-shift": (["#141a2a", "#080a10"], "stars", "#f0c24a", "#141a24", ("letter", "Z", "#ffffff")),
     "slingshot": (["#121a30", "#070b16"], "stars", "#f1d58a", "#141a24", ("letter", "S", "#ffffff")),
+    "radio-decode": (["#11242a", "#070c0d"], "stars", "#6ff0c2", "#141a24", ("letter", "R", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

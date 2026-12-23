@@ -701,6 +701,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, slingshot_request
+        elif slug == "radio-decode":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, radio_decode_request
         else:
             raise KeyError(slug)
 
@@ -745,9 +750,14 @@ def slingshot_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'mission': 'c1m1'}, {'action': 'pick', 'mission': 'c1m2'}, {'action': 'burn_add', 't': 10, 'head': 0, 'dv': 3.2, 'at': 'time'}, {'action': 'burn_add', 't': 40, 'head': 90, 'dv': 0.5, 'at': 'peri'}, {'action': 'burn_set', 'i': 0, 'dv': 2.9}, {'action': 'burn_del', 'i': 0}, {'action': 'pass_set', 'body': 'moon', 'dv': -0.3}, {'action': 'plan_clear'}, {'action': 'undo'}, {'action': 'redo'}, {'action': 'fly'}, {'action': 'scrub', 'n': 5}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint', 'confirm': True}, {'action': 'hint_use'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
 
 
+def radio_decode_request(rng, last):
+    """Radio Decode: one of the requests listed in games/radio-decode/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'jump', 'id': 'n01'}, {'action': 'jump', 'id': 'n03'}, {'action': 'tune', 'pos': 20, 'live': True}, {'action': 'tune', 'pos': 37}, {'action': 'turn', 'by': 1}, {'action': 'turn', 'by': -10}, {'action': 'band', 'band': 1}, {'action': 'band', 'band': 2}, {'action': 'decoder', 'slot': 1, 'name': 'bits'}, {'action': 'decoder', 'slot': 1, 'name': 'hex'}, {'action': 'decoder', 'slot': 1, 'name': 'shift'}, {'action': 'decoder', 'slot': 2, 'name': 'mirror'}, {'action': 'decoder', 'slot': 1, 'name': ''}, {'action': 'setting', 'slot': 1, 'shift': 3}, {'action': 'setting', 'slot': 1, 'key': 'TEA'}, {'action': 'read', 'i': 0, 'letter': 'I', 'all': True}, {'action': 'read', 'i': 1, 'letter': 'S', 'all': True}, {'action': 'read', 'i': 3, 'letter': 'A', 'all': True}, {'action': 'read', 'i': 4, 'letter': 'N', 'all': True}, {'action': 'read', 'i': 5, 'letter': 'Y', 'all': True}, {'action': 'read', 'i': 6, 'letter': 'O', 'all': True}, {'action': 'read', 'i': 8, 'letter': 'E', 'all': True}, {'action': 'read', 'i': 13, 'letter': 'T', 'all': True}, {'action': 'read', 'i': 14, 'letter': 'H', 'all': True}, {'action': 'read', 'i': 18, 'letter': 'B', 'all': True}, {'action': 'read', 'i': 21, 'letter': 'D', 'all': True}, {'action': 'read', 'i': 0, 'letter': '', 'all': False}, {'action': 'clear'}, {'action': 'file'}, {'action': 'file'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'file'}, {'action': 'jump', 'id': 'n05'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

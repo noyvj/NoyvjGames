@@ -78,8 +78,10 @@ def game_files(slug):
     py = sorted(p.name for p in gdir.glob("*.py") if p.name not in first and p.name not in packs)
     data = sorted(p.name for p in gdir.glob("*.json") if p.name not in first and p.name not in packs
                   and p.name not in ("register.json", "pc-config.json"))
+    code = sorted(p.name for p in gdir.iterdir() if p.is_file() and p.suffix in (".js", ".css") and p.name not in first
+                  and p.name not in packs and not p.name.startswith(("pc.", "test_", "layout-pref")))
     pc = [n for n in ("pc.html", "pc.css", "pc.js") if (gdir / n).exists()]
-    return [f"games/{slug}/{n}" for n in first + py + data + pc]
+    return [f"games/{slug}/{n}" for n in first + py + code + data + pc]
 
 
 def bump_counts(text, old, new, patterns):

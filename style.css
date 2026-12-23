@@ -2701,3 +2701,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #f1d58a;
 }
+
+/* Radio Decode: registered by scripts/register_game.py; colours from games/radio-decode/register.json. */
+.title-card-thumb--radio-decode {
+  --thumb-glow: #6ff0c2;
+  background: radial-gradient(circle at 50% 45%, #6ff0c233 0 30%, transparent 31%), linear-gradient(160deg, #11242a 0%, #070c0d 100%);
+}
+.title-card-thumb--radio-decode::before {
+  content: "R";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #6ff0c2;
+}

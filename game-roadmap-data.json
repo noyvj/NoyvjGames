@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 131,
-      "last_updated": "2026-12-23",
+      "commit_count": 137,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: aftermath weekly challenge adapter (pilot): card, setup, check, tests"
+        "Merge Aftermath batch 2 (GE-4 Compound Disaster, GE-8 districts, GE-11 gauntlet, GE-17 mystery nodes); precache; tick; FOR-YOU Bo1/Af5/Af6",
+        "Aftermath: 44px targets for the gauntlet, mystery and districts buttons on every pointer, browser-pass notes",
+        "Aftermath: GE-8 settlement districts mode (3x3 grid, every unit placed, events hit three named districts, keyboard operable, classic rules untouched)"
       ]
     },
     "ai-mistakes": {
@@ -83,12 +83,12 @@
       ]
     },
     "dead-reckoning": {
-      "commit_count": 63,
-      "last_updated": "2026-12-23",
+      "commit_count": 64,
+      "last_updated": "2026-12-24",
       "recent_commits": [
+        "Dead Reckoning: FY-D4 shared replay format: schema, sandboxed replay_run, recorder and a read-only Replay panel",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md"
       ]
     },
     "deep-descent": {
@@ -106,12 +106,12 @@
       ]
     },
     "drift": {
-      "commit_count": 130,
-      "last_updated": "2026-12-23",
+      "commit_count": 132,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: drift weekly challenge adapter (pilot): card, setup, check, tests"
+        "Merge follow-ups batch (FY-D1 to FY-D3, Z-3d1 Loop ghost, FY-D4 Dead Reckoning replay)",
+        "Drift: FY-D3 opt-in systems (seasons, votes, emergency, grants, advisors) tag the run like Planner assist",
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3"
       ]
     },
     "evidence-hunt": {
@@ -237,12 +237,12 @@
       ]
     },
     "loop": {
-      "commit_count": 108,
-      "last_updated": "2026-12-23",
+      "commit_count": 110,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Merge branch 'main' into batch/loop-1"
+        "Merge follow-ups batch (FY-D1 to FY-D3, Z-3d1 Loop ghost, FY-D4 Dead Reckoning replay)",
+        "Loop: Z-3d1 the ghost of your best chain on the shared ghost: circular share per cycle, dashed on the Past chains graph with the shared sentence and an off switch",
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3"
       ]
     },
     "material-match": {
@@ -322,10 +322,12 @@
       ]
     },
     "radio-decode": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 8,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Radio Decode milestone 7: Desktop boot and wrap-up",
+        "Radio Decode milestone 6: Achievements",
+        "Radio Decode milestone 5: Standard kit"
       ]
     },
     "reaction-bench": {
@@ -393,12 +395,12 @@
       ]
     },
     "slingshot": {
-      "commit_count": 30,
+      "commit_count": 31,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Slingshot registered on the hub (QI-6-R); signed pass values allowed in save checks; sources page test allows manifest-only games; tick QI-6; FOR-YOU Sl1",
         "Slingshot milestone 7: Desktop boot and wrap-up",
-        "Slingshot milestone 6: Achievements",
-        "Slingshot milestone 5: Standard kit"
+        "Slingshot milestone 6: Achievements"
       ]
     },
     "sol": {
@@ -418,12 +420,12 @@
       ]
     },
     "station-medic": {
-      "commit_count": 72,
-      "last_updated": "2026-12-23",
+      "commit_count": 74,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch"
+        "Station Medic: FY-D2 Undo last action is 44px tall on every layout, not only under the phone touch rule",
+        "Station Medic: FY-D2 an Undo last action button beside Restore",
+        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)"
       ]
     },
     "stranded": {
@@ -452,12 +454,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 135,
-      "last_updated": "2026-12-23",
+      "commit_count": 139,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: thaw weekly challenge adapter (pilot): card, setup, check, tests"
+        "Thaw: GG-8 Director sandbox on the shared practice-sandbox toggle, AI stewards of three skill levels and Director bumps (real game untouched, nothing saved or scored)",
+        "Thaw: GG-6 survey mode, hidden lean/middling/rich ground per region threaded through feedback and income (opt-in, unchanged when off)",
+        "Thaw: GG-9 challenge ladder of ten named modifier runs with medals, a trophy shelf and the shared level select"
       ]
     },
     "the-quiet-program": {
@@ -475,12 +477,12 @@
       ]
     },
     "tide": {
-      "commit_count": 110,
-      "last_updated": "2026-12-23",
+      "commit_count": 113,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Tide: D-13 GD-6 GD-7 GD-13 GD-15 GD-16 living harbour scene, flood ripple/foam/shake, boat traffic, rival harbours, Reef Builder, Lucky Catch"
+        "Merge Tide batch 2 (GD-2 Harbor Charter, GD-10 Harbor Trials, Z-3d2 shared ghost)",
+        "Tide: GD-10 Harbor Trials and GD-2 Harbor Charter (ten proved starts with par and gold on the shared level select; Charter Marks and a skill tree on the shared tree, sandbag start, second monitor, pier styles)",
+        "Tide: Z-3d2 the ghost of your best run through the shared ghost (dashed fishing-yield line, shared sentence, off switch)"
       ]
     },
     "trade-empire": {
@@ -518,5 +520,5 @@
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 2668
+  "total_commits": 2704
 }

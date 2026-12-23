@@ -121,6 +121,12 @@
    "pyodide_ms": 3564,
    "total_kb": 5788.5
   },
+  "radio-decode": {
+   "first_interactive_ms": 3679,
+   "own_kb": 517.2,
+   "pyodide_ms": 3678,
+   "total_kb": 5961.8
+  },
   "reaction-bench": {
    "first_interactive_ms": 3615,
    "own_kb": 447.9,

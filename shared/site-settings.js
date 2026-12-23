@@ -34,6 +34,7 @@
     "teach-the-machine": { scale: "teach-the-machine-text-scale", motion: "teach-the-machine-reduced-motion" },
     "zero-g-shift": { scale: "zero-g-shift-text-scale", motion: "zero-g-shift-reduced-motion" },
     "slingshot": { scale: "slingshot-text-scale", motion: "slingshot-reduced-motion" },
+    "radio-decode": { scale: "radio-decode-text-scale", motion: "radio-decode-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },
