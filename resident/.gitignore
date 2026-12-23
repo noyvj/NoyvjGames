@@ -1,0 +1,3 @@
+# the resident's own saved state, diary and usage log (private, local to this machine)
+data/
+__pycache__/
