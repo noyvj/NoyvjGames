@@ -3,7 +3,7 @@
 from js import document
 
 import drift_runstate as runstate
-from drift_messages import _simulate_control_region
+from drift_messages import RIVALS, _simulate_control_region, rivals_card_lines, rivals_standings, simulate_rival
 from drift_model_region import region
 from drift_trendgraph import (
     TREND_LAYER_DEFAULT, TREND_LAYER_ORDER, TREND_RANGES, trend_events, trend_graph_svg, trend_legend_text,
@@ -83,6 +83,14 @@ def render_trend_graph():
         control_wellbeing = _simulate_control_region(
             region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled
         ).wellbeing_log
+    rivals = None  # GI-6: the three rival regions' wellbeing, only while the Rival regions layer is on
+    if trend_layers.get("rivals") and region.round_number > 2:
+        rivals = [
+            (r["id"], r["name"], simulate_rival(
+                r["id"], region.round_number, region.accelerated_severity_enabled, region.calendar_enabled,
+                region.seasons_enabled).wellbeing_log)
+            for r in RIVALS
+        ]
     trend_svg = trend_graph_svg(
         region.strain_log, region.wellbeing_log, control_wellbeing,
         first_round=region.round_number - len(region.strain_log),
@@ -90,6 +98,7 @@ def render_trend_graph():
         events=trend_events(region) if trend_layers["events"] else [],
         roi_history=region.roi_log,
         view_rounds=TREND_RANGES[runstate.trend_range],
+        rival_histories=rivals,
     )
     document.getElementById("trend-graph").innerHTML = trend_svg
     document.getElementById("trend-graph-message").innerText = (
@@ -101,6 +110,19 @@ def render_trend_graph():
         _set_pressed(button, key == runstate.trend_range)
     for key in TREND_LAYER_ORDER:
         _set_pressed(document.getElementById(f"trend-layer-{key}-button"), trend_layers[key])
+    render_rivals_card()  # GI-6
+
+
+def render_rivals_card():
+    """GI-6: the round-60 standings against the three rival regions (hidden before round 60 has been played)."""
+    card = document.getElementById("rivals-card")
+    rows = rivals_standings(region)
+    card.hidden = rows is None
+    if rows is None:
+        return
+    card.innerHTML = "<strong>Round 60 against the rival regions</strong><ol>" + "".join(
+        f"<li>{line.split('. ', 1)[1]}</li>" for line in rivals_card_lines(rows)
+    ) + "</ol><p>Ranked by the round each region first reached Thriving, then the first net-positive round.</p>"
 
 
 def tab_title():

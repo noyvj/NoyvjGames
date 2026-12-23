@@ -5,7 +5,7 @@ from js import document
 from drift_model_region import RegionState
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, BACKGROUND_SEVERITY_RISE_PER_ROUND,
-    BASE_ARRIVALS_PER_ROUND, MODEL_REGION_WELLBEING_SCORE, STRAIN_LEVEL_THRESHOLDS,
+    BASE_ARRIVALS_PER_ROUND, INVEST_COST, MODEL_REGION_WELLBEING_SCORE, STRAIN_LEVEL_THRESHOLDS,
     THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, season_for_round,
 )
 
@@ -213,6 +213,82 @@ def _simulate_control_region(round_number, accelerated_severity_enabled, calenda
     for _ in range(round_number - 1):
         control.advance_round()
     return control
+
+
+# GI-6: three computer-run rival regions on the same pressure curve as yours (your Accelerated Severity and Crisis
+# Calendar settings, events unbraced), each with one fixed plan. Like the passive region they are a pure function of
+# the round count, so nothing is saved; each simulation is cached and only extended as rounds pass.
+RIVALS = [
+    {"id": "frugal", "name": "Frugal region", "reserve": 300.0, "services_share": 0.4, "surplus": "housing",
+     "reactive": False, "plan": "keeps 300 funds in reserve; services to 40% of capacity, then housing"},
+    {"id": "builder", "name": "Builder region", "reserve": 0.0, "services_share": 0.5, "surplus": "infrastructure",
+     "reactive": False, "plan": "spends everything each round; services to 50% of capacity, then infrastructure"},
+    {"id": "reactive", "name": "Reactive region", "reserve": 0.0, "services_share": 0.3, "surplus": "housing",
+     "reactive": True, "plan": "builds only when some arrivals are not covered; services to 30%, then housing"},
+]
+RIVAL_BY_ID = {r["id"]: r for r in RIVALS}
+RIVALS_CARD_ROUND = 60
+_rival_cache = {}
+
+
+def _rival_buys(rival_region, rival):
+    """One round of a rival's fixed plan (at most 25 purchases, like the Autopilot)."""
+    for _ in range(25):
+        if rival["reactive"] and rival_region.round_number > 1 and rival_region.strain_fraction() <= 0.0:
+            return
+        total = rival_region.total_capacity()
+        share = rival_region.capacity["services"] / total if total > 0 else 0.0
+        kind = "services" if share < rival["services_share"] else rival["surplus"]
+        if rival_region.funds - rival["reserve"] < INVEST_COST[kind] or not rival_region.invest(kind):
+            return
+
+
+def simulate_rival(rival_id, round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False):
+    """The rival region as it stands at the start of `round_number` (cached; a cached run is only ever extended)."""
+    rival = RIVAL_BY_ID[rival_id]
+    key = (rival_id, bool(accelerated_severity_enabled), bool(calendar_enabled), bool(seasons_enabled))
+    sim = _rival_cache.get(key)
+    if sim is None or sim.round_number > round_number:
+        sim = RegionState()
+        sim.learning_active = False
+        sim.accelerated_severity_enabled = bool(accelerated_severity_enabled)
+        sim.calendar_enabled = bool(calendar_enabled)
+        sim.seasons_enabled = bool(seasons_enabled)  # GI-24: the same seasons as yours
+        _rival_cache[key] = sim
+    while sim.round_number < round_number:
+        _rival_buys(sim, rival)
+        sim.advance_round()
+    return sim
+
+
+def rivals_standings(region_state):
+    """GI-6: the round-60 standings once round 60 has been played, else None. Ranked by the round each region first
+    reached Thriving (by round 60; sooner is better, never is last), then by the first net-positive round."""
+    if region_state.round_number <= RIVALS_CARD_ROUND:
+        return None
+
+    def by_60(value):
+        return value if value is not None and value <= RIVALS_CARD_ROUND else None
+
+    rows = [{"name": "Your region", "you": True, "thriving": by_60(region_state.thriving_round),
+             "net_positive": by_60(region_state.net_positive_round)}]
+    for rival in RIVALS:
+        sim = simulate_rival(rival["id"], RIVALS_CARD_ROUND + 1, region_state.accelerated_severity_enabled,
+                             region_state.calendar_enabled, region_state.seasons_enabled)
+        rows.append({"name": rival["name"], "you": False, "thriving": by_60(sim.thriving_round),
+                     "net_positive": by_60(sim.net_positive_round)})
+    never = RIVALS_CARD_ROUND + 1
+    rows.sort(key=lambda row: (row["thriving"] or never, row["net_positive"] or never, not row["you"]))
+    return rows
+
+
+def rivals_card_lines(rows):
+    lines = []
+    for place, row in enumerate(rows, 1):
+        thriving = f"Thriving from round {row['thriving']}" if row["thriving"] else "not Thriving by round 60"
+        net = f"net positive from round {row['net_positive']}" if row["net_positive"] else "not net positive by round 60"
+        lines.append(f"{place}. {row['name']}: {thriving}, {net}.")
+    return lines
 
 
 def control_region_contrast_message(control):

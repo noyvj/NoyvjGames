@@ -29,6 +29,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: Rival regions. A new Rival regions chip on the trend graph draws three computer-run regions on the same pressure as yours, each with one fixed plan and its own line style: Frugal (long dashes, keeps a reserve), Builder (dash-dot, spends everything) and Reactive (short dashes, builds only when people are not covered). After round 60 a card ranks you against them by the round each first reached Thriving, then the first net-positive round. Nothing is random and nothing is saved; they are worked out from the round count."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Side by side. A new ↔️ Side by side window puts your region and the neighbouring district next to each other, one column each, with funds, capacity by type, strain, integrated people and wellbeing for both; the better value of each pair is marked 'ahead' in words, and hovering or focusing a line in one column lights the same measure in the other. On a phone it shows one column at a time with two tabs. It is available once the neighbouring district is open (from round 3)."
   },
   {
