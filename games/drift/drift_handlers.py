@@ -42,7 +42,7 @@ from drift_settings import (
     policy_confirm_message, policy_move_share, realloc_confirm_message, realloc_move_share,
     render_confirm_threshold, render_glossary, render_save_nudge,
 )
-from drift_tiers import TIERS, _set_accelerated_severity, apply_tier
+from drift_tiers import TIERS, _set_accelerated_severity, apply_tier, choose_atlas
 from drift_trendgraph import TREND_LAYER_LABEL, TREND_RANGES, wellbeing_band
 from drift_undo import (
     _take_full_snapshot, _take_round_start_snapshot, play_rounds, render_round_tools, reset_round,
@@ -642,3 +642,12 @@ def setup_batch3():
     document.getElementById("report-print-button").addEventListener("click", create_proxy(on_print_report))
     document.getElementById("report-copy-area").hidden = True
     document.getElementById("band-change-note").hidden = True
+
+
+def on_atlas_start(level_id):
+    """GI-4: Play on a Region Atlas card (atlas.js forwards window.NoyvjLevelStart here)."""
+    ok, message = choose_atlas(str(level_id))
+    runstate.round_tools_message = message
+    render()
+    announce(message)
+    return ok

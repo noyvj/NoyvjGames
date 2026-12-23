@@ -55,7 +55,7 @@ runstate.ghost_baseline = runstate.ghost_best  # what this session races (fixed 
 
 
 def ghost_eligible():
-    return not runstate.assisted_run
+    return not runstate.assisted_run and not region.atlas_region
 
 
 def ghost_enabled():

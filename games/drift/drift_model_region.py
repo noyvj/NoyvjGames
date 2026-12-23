@@ -7,7 +7,7 @@ from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
     COMMUNITY_CAPACITY, COMMUNITY_COST, COMMUNITY_THROUGHPUT, COMMUNITY_THROUGHPUT_OPEN, LEGACY_FUND_PERKS,
-    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
+    LEGACY_FUNDS_BONUS, LEGACY_HARD_ARRIVALS, LEGACY_PERK_IDS, ATLAS_BY_ID, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, COUNCIL_BY_ID,
     CRISIS_START_ARRIVALS, CRISIS_START_FUNDS, CRISIS_START_SEVERITY, DRIFT_LOG_MAX_ENTRIES,
     GRANT_BY_ID, GRANT_FIRST_ROUND, GRANT_GAP, GRANT_ROUNDS, GRANT_TEMPLATES,
     GENERATIONAL_FUNDS_ROUNDS_EQUIVALENT, GENERATIONAL_GAP_CLOSURE, GENERATIONS_PROJECTED,
@@ -136,6 +136,9 @@ class RegionState:
         # I15: opt-in already-strained starting state; only togglable
         # before any round is played.
         self.crisis_start_enabled = False
+        # GI-4: the Region Atlas start (None = the home region) and the income per round that start earns.
+        self.atlas_region = None
+        self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
         # I1/I7: people pushed on from a neighbouring region in critical
         # strain. Derived each round from the neighbour's state (see
         # _sync_spillover), never saved.
@@ -659,7 +662,7 @@ class RegionState:
             self.perfect_fit_streak = 0
 
         contribution = self.integration_contribution()
-        income = BASE_REGIONAL_INCOME_PER_ROUND * (1 - strain)
+        income = self.base_income * (1 - strain)  # GI-4
         income += contribution
         self.cumulative_integration_contribution += contribution
         income += self.program_effect("income")  # GI-1: council programs and their trade-offs
@@ -846,8 +849,10 @@ class RegionState:
     # bought at a fixed cost per fixed capacity step, so spend is exactly
     # recoverable from standing capacity -- no separate counter needed.
     def total_invested(self):
+        given = ATLAS_BY_ID[self.atlas_region]["capacity"] if self.atlas_region else {}  # GI-4: not bought
         return sum(
-            self.capacity[t] / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t] for t in CAPACITY_TYPES
+            max(0.0, self.capacity[t] - given.get(t, 0.0)) / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t]
+            for t in CAPACITY_TYPES
         ) + self.community_spaces / COMMUNITY_CAPACITY * COMMUNITY_COST
 
     def investment_roi(self):
@@ -860,12 +865,17 @@ class RegionState:
 
     # I15: an already-strained start, applied only before round 1 resolves.
     def can_toggle_crisis_start(self):
+        if self.atlas_region is not None:  # GI-4: an Atlas start's own buildings do not count as a purchase
+            return self.can_set_start()
         return self.round_number == 1 and self.total_capacity() == 0 and not self.strain_log
 
     def set_crisis_start(self, enabled):
         if not self.can_toggle_crisis_start():
             return False
         self.crisis_start_enabled = bool(enabled)
+        self.atlas_region = None  # GI-4: Crisis Start replaces an Atlas start
+        self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.capacity = {t: 0.0 for t in CAPACITY_TYPES}
         if enabled:
             self.funds = CRISIS_START_FUNDS
             self.total_arrivals = CRISIS_START_ARRIVALS
@@ -875,6 +885,22 @@ class RegionState:
             self.total_arrivals = 0.0
             self.background_severity = 0.0
         self.funds += self.legacy_funds_bonus()  # GI-9
+        return True
+
+    # GI-4: the Region Atlas, chosen before round 1 and before anything is bought.
+    def apply_atlas(self, atlas_id):
+        """Start this region as an Atlas region (None = the home region); turns Crisis Start off. Returns False and
+        changes nothing when it is too late or the id is unknown."""
+        if not self.can_set_start() or (atlas_id is not None and atlas_id not in ATLAS_BY_ID):
+            return False
+        profile = ATLAS_BY_ID.get(atlas_id)
+        self.crisis_start_enabled = False
+        self.atlas_region = atlas_id
+        self.base_income = profile["income"] if profile else BASE_REGIONAL_INCOME_PER_ROUND
+        self.funds = (profile["funds"] if profile else STARTING_FUNDS) + self.legacy_funds_bonus()
+        self.total_arrivals = profile["arrivals"] if profile else 0.0
+        self.background_severity = profile["severity"] if profile else 0.0
+        self.capacity = {t: (profile["capacity"].get(t, 0.0) if profile else 0.0) for t in CAPACITY_TYPES}
         return True
 
     # I19: shift already-committed capacity between types at a small cost.

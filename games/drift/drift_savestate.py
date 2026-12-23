@@ -21,6 +21,7 @@ from drift_plans import autopilot_log
 from drift_renderer import render
 from drift_report import _after_load_batch3
 from drift_rules import (
+    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND,
     CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS,
     STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int,
 )
@@ -60,6 +61,7 @@ def get_state():
         "region_name": region.region_name,
         "coda_legacy_choice": region.coda_legacy_choice,
         "crisis_start_enabled": region.crisis_start_enabled,
+        **({"atlas_region": region.atlas_region} if region.atlas_region else {}),  # GI-4
         **({"policy_level": dict(region.policy_level)} if any(region.policy_level.values()) else {}),
         **({"learning_active": True} if region.learning_active else {}),
         **(
@@ -176,6 +178,9 @@ def load_state(data):
     if saved_choice in CODA_LEGACY_CHOICES or saved_choice is None:
         region.coda_legacy_choice = saved_choice
     region.crisis_start_enabled = bool(data.get("crisis_start_enabled", region.crisis_start_enabled))
+    saved_atlas = data.get("atlas_region")  # GI-4: absent for the home region and in older saves
+    region.atlas_region = saved_atlas if isinstance(saved_atlas, str) and saved_atlas in ATLAS_BY_ID else None
+    region.base_income = ATLAS_BY_ID[region.atlas_region]["income"] if region.atlas_region else BASE_REGIONAL_INCOME_PER_ROUND
     # I29: a loaded region keeps whatever it began with; a save without the key began without it.
     region.learning_active = data.get("learning_active") is True
     region.second_wave_status = None

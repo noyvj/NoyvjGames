@@ -33,7 +33,7 @@ from drift_rules import (
     INVEST_COST, REALLOCATION_FUNDS_COST, REALLOCATION_LOSS_FRACTION, REALLOCATION_UNITS,
     THRIVING_WELLBEING_SCORE, subscore_arrow, subscore_sparkline, trend_indicator,
 )
-from drift_tiers import _maybe_update_tier_best
+from drift_tiers import _maybe_update_tier_best, render_atlas_status
 from drift_trendgraph import wellbeing_band
 from drift_undo import render_round_tools
 from drift_weekly import sync_weekly
@@ -234,7 +234,7 @@ def render():
     # completed.
     control_display = document.getElementById("control-region-contrast-display")
     if region.round_number > 1:
-        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode)
+        control_region = _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region)
         control_display.hidden = False
         control_display.innerText = control_region_contrast_message(control_region)
     else:
@@ -291,6 +291,7 @@ def render():
         crisis_button.classList.add("active")
     else:
         crisis_button.classList.remove("active")
+    render_atlas_status()  # GI-4
     document.getElementById("realloc-button").disabled = not (
         region.funds >= REALLOCATION_FUNDS_COST
         and any(region.capacity[t] >= REALLOCATION_UNITS for t in CAPACITY_TYPES)
@@ -305,7 +306,7 @@ def render():
     )
     if runstate.coda_visible and region.has_long_horizon_story():
         document.getElementById("coda-control-display").innerText = coda_control_message(
-            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode)
+            region, _simulate_control_region(region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled, region.hard_mode, region.atlas_region)
         )
 
     # I2: skyline building count/height tracking real capacity.

@@ -87,7 +87,7 @@ def render_trend_graph():
     if region.round_number > 2:
         control_wellbeing = _simulate_control_region(
             region.round_number, region.accelerated_severity_enabled, region.calendar_enabled, region.seasons_enabled,
-            region.hard_mode
+            region.hard_mode, region.atlas_region
         ).wellbeing_log
     rivals = None  # GI-6: the three rival regions' wellbeing, only while the Rival regions layer is on
     if trend_layers.get("rivals") and region.round_number > 2:

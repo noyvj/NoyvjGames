@@ -206,8 +206,11 @@ def session_milestone_message(region_state):
 # this recomputes as though it had been on/off for the whole run, since
 # it's a passive ambient contrast, not a precise parallel save).
 def _simulate_control_region(round_number, accelerated_severity_enabled, calendar_enabled=False, seasons_enabled=False,
-                             hard_mode=0):
+                             hard_mode=0, atlas_region=None):
     control = RegionState()
+    if atlas_region:  # GI-4: the same starting pressure as yours, with nothing ever built
+        control.apply_atlas(atlas_region)
+        control.capacity = dict.fromkeys(control.capacity, 0.0)
     control.hard_mode = hard_mode  # GI-9: the same arrivals as yours
     control.accelerated_severity_enabled = accelerated_severity_enabled
     control.calendar_enabled = calendar_enabled  # the unmanaged region meets the same fixed events, unbraced

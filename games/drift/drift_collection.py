@@ -12,7 +12,7 @@ from drift_achievements import (
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, RUN_HISTORY_STORAGE_KEY,
+    ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, RUN_HISTORY_STORAGE_KEY,
     RUN_STARS_NET_POSITIVE_ROUND, RUN_STARS_ROI, RUN_STARS_ROUND, RUN_STARS_WELLBEING,
 )
 from drift_visuals import _set_pressed
@@ -242,6 +242,33 @@ def merge_collection(other):
 collection = _load_collection()
 
 
+# ---- GI-4: clearing a Region Atlas start ----
+def atlas_cleared_now(completed_round):
+    """The Atlas level id this round clears ("home" for the ordinary start), or None. A region is cleared on the round
+    it first reaches Thriving, if that is by ATLAS_CLEAR_ROUND; assisted runs never clear one (like the tier bests)."""
+    if runstate.assisted_run or region.thriving_round != completed_round or completed_round > ATLAS_CLEAR_ROUND:
+        return None
+    return region.atlas_region or "home"
+
+
+def _note_atlas_clear(completed_round):
+    level_id = atlas_cleared_now(completed_round)
+    if level_id is None:
+        return None
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+        levels = getattr(window, "NoyvjLevels", None)
+        if levels is not None:
+            levels.complete(level_id, completed_round)
+    except Exception:  # noqa: BLE001 -- the level select is an extra; the run goes on without it
+        pass
+    name = ATLAS_BY_ID[level_id]["name"] if level_id in ATLAS_BY_ID else "Home region"
+    return f"Region Atlas: {name} cleared (Thriving by round {completed_round})."
+
+
+AFTER_ROUND_HOOKS_FIRST = (_note_atlas_clear,)
+
+
 def _collect_after_round(completed_round):
     """Record any civic milestone newly met and the personality title once the
     region has played TITLE_MIN_ROUND rounds. Returns the list of new names."""
@@ -267,7 +294,7 @@ def _collect_after_round(completed_round):
         found.append(banked)
         runstate.collection_note = (runstate.collection_note + " " if runstate.collection_note else "") + banked
         _display_achievement_toast("⭐ " + banked)
-    for hook in AFTER_ROUND_HOOKS:  # GI-9: Legacy Points (and any later per-round record)
+    for hook in AFTER_ROUND_HOOKS_FIRST + tuple(AFTER_ROUND_HOOKS):  # GI-4, GI-9: Legacy Points (and any later per-round record)
         note = hook(completed_round)
         if note:
             found.append(note)

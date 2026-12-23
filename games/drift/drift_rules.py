@@ -660,3 +660,25 @@ LEGACY_PERK_IDS = ("seed_fund", "welcome_reserve", "community_spaces", "open_com
 LEGACY_FUND_PERKS = ("seed_fund", "welcome_reserve")
 HARD_NODES = ("hard_1", "hard_2", "hard_3")
 HARD_NAMES = {0: "off", 1: "I", 2: "II", 3: "III"}
+
+
+# GI-4: the Region Atlas. Four starting regions; each opens when the one before it is cleared (the ordinary home
+# region opens the first). Cleared = the region reached Thriving by ATLAS_CLEAR_ROUND. Checked against the real
+# engine: the default Budget Autopilot clears every region (rounds 7 to 13), a region without integration services
+# never does, and hoarding funds clears the calm regions fast but not the pressured ones.
+ATLAS_CLEAR_ROUND = 15
+ATLAS_REGIONS = [
+    {"id": "coastal_port", "name": "Coastal Port", "funds": 300.0, "income": 65.0,
+     "capacity": {"infrastructure": 12.0}, "arrivals": 0.0, "severity": 2.0,
+     "blurb": "A busy harbour: more trade income and docks already built, but more people arrive from the start."},
+    {"id": "mountain_valley", "name": "Mountain Valley", "funds": 360.0, "income": 40.0,
+     "capacity": {"housing": 20.0}, "arrivals": 0.0, "severity": 0.0,
+     "blurb": "A small, steady economy with savings and spare housing, but less income each round."},
+    {"id": "border_junction", "name": "Border Junction", "funds": 250.0, "income": 50.0,
+     "capacity": {}, "arrivals": 30.0, "severity": 3.0,
+     "blurb": "A crossing point: people are already arriving and pressure is high from round 1."},
+    {"id": "post_industrial", "name": "Post-Industrial Town", "funds": CRISIS_START_FUNDS, "income": 45.0,
+     "capacity": {"infrastructure": 18.0}, "arrivals": CRISIS_START_ARRIVALS, "severity": CRISIS_START_SEVERITY,
+     "blurb": "The Crisis Start numbers in an old mill town: little money and a backlog, but sturdy old infrastructure."},
+]
+ATLAS_BY_ID = {a["id"]: a for a in ATLAS_REGIONS}

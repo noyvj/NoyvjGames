@@ -39,6 +39,8 @@ ELEMENT_IDS = [
     "advisors-body",
     "legacy-body",
     "legacy-capacity",
+    "atlas-status",
+    "atlas-open-button",
     "trend-layer-rivals-button",
     "rivals-card",
     "dual-toggle-button",

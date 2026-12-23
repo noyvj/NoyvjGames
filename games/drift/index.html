@@ -118,6 +118,7 @@
       <button id="report-toggle-button" class="secondary" type="button">📄 Region Report</button>
       <button id="accelerated-severity-toggle-button" class="secondary difficulty-toggle" type="button">Loading...</button>
       <button id="crisis-start-toggle-button" class="secondary difficulty-toggle" type="button">Crisis Start: OFF</button>
+      <button id="atlas-open-button" class="secondary" type="button">🗺️ Region Atlas</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
       <button id="non-visual-toggle-button" class="secondary" type="button">Non-Visual Mode: Off</button>
     </div>
@@ -564,6 +565,7 @@
       <details class="context-toggle">
         <summary>Reallocate committed capacity</summary>
         <p id="realloc-note" class="comparison-message"></p>
+        <p id="atlas-status" class="panel-note"></p>
         <div class="realloc-row">
           <select id="realloc-from" aria-label="Move capacity from">
             <option value="housing">From Housing</option>
@@ -775,6 +777,8 @@
   <script src="../../shared/last-played.js" data-game-id="drift"></script>
   <script src="../../shared/skill-tree.js"></script>
   <script src="legacy.js"></script>
+  <script src="atlas.js"></script>
+  <script src="../../shared/level-select.js" data-game-id="drift" data-levels="atlas-levels.json" data-open="#atlas-open-button"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="drift"></script>
   <script src="../../shared/achievement-stats.js" data-game-id="drift"></script>
   <script src="../../shared/community-index.js" data-game-id="drift" data-target="#community-index" data-template="Community capacity index: across {count} regions, average wellbeing is {wellbeing_score:mean} out of 100 (median {wellbeing_score:p50})."></script>
