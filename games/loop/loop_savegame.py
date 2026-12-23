@@ -111,6 +111,8 @@ def get_state():
         state["shocks_shrugged"] = runstate.chain.shocks_shrugged
     if runstate.chain.size != DEFAULT_CHAIN_SIZE:
         state["chain_size"] = runstate.chain.size  # H-25
+    if runstate.chain.tuning:
+        state["tuning"] = dict(runstate.chain.tuning)  # H-2: the Sandbox Tuner's settings (a custom chain)
     career = career_state()
     if career:
         state["career"] = career
@@ -157,6 +159,7 @@ LOAD_CHECKS = (
     ("buy_log", "Purchases per cycle", None),
     ("buys_now", "Purchases this cycle", None),
     ("chain_size", "Chain size", "standard"),
+    ("tuning", "Sandbox tuner settings", None),
     ("donate_surplus", "Surplus donation switch", False),
     ("lifetime_pool_donated", "Pool donation total", 0.0),
 )

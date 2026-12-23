@@ -8,7 +8,7 @@ from js import document
 import loop_runstate as runstate
 from loop_rules import (
     CIRCULARITY_INVESTMENTS, EXPORT_PRICE_PER_UNIT, IMPORT_SUPPLY_PER_UNIT, OVERSEAS_IMPORT_SUPPLY_PER_UNIT,
-    OVERSEAS_TRADE_COST, REGIONAL_IMPORT_SUPPLY_PER_UNIT, REGIONAL_TRADE_COST, TRADE_LINK_COST,
+    REGIONAL_IMPORT_SUPPLY_PER_UNIT,
 )
 
 
@@ -140,14 +140,14 @@ def trade_partner_flows():
     to exactly chain.imported_supply()."""
     rows = []
     for key, label, icon, owned, per_unit, cost in (
-        ("link", "Trade Link", "\U0001F310", runstate.chain.trade_link_investment, IMPORT_SUPPLY_PER_UNIT, TRADE_LINK_COST),
+        ("link", "Trade Link", "\U0001F310", runstate.chain.trade_link_investment, IMPORT_SUPPLY_PER_UNIT, runstate.chain.unit_cost("trade")),
         (
             "regional", "Regional Partner", "\U0001F69A", runstate.chain.regional_trade_investment,
-            REGIONAL_IMPORT_SUPPLY_PER_UNIT, REGIONAL_TRADE_COST,
+            REGIONAL_IMPORT_SUPPLY_PER_UNIT, runstate.chain.unit_cost("regional"),
         ),
         (
             "overseas", "Overseas Consortium", "\U0001F6A2", runstate.chain.overseas_trade_investment,
-            OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST,
+            OVERSEAS_IMPORT_SUPPLY_PER_UNIT, runstate.chain.unit_cost("overseas"),
         ),
     ):
         rows.append((key, label, icon, owned, runstate.chain.partner_supply("trade" if key == "link" else key), cost / per_unit))

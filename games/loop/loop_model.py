@@ -7,11 +7,11 @@ from loop_rules import (
     CHAIN_SIZES, CIRCULARITY_INVESTMENTS, COMBO_BONUS_PER_LEVEL, COMBO_CAP, CULTURE_BASE_COST, CULTURE_DEMAND_REDUCTION,
     CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT,
     EXTRACTION_COST_PER_UNIT, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, LEDGER_MAX, MAX_COST_MULTIPLIER,
-    OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST, PARTNER_COSTS, PASSPORT_MAX_ENTRIES,
+    OVERSEAS_IMPORT_SUPPLY_PER_UNIT, PARTNER_COSTS, PASSPORT_MAX_ENTRIES,
     PASSPORT_SOURCES, PRODUCTION_TARGET, REDESIGN_BASE_COST, REDESIGN_MAX_LEVEL, REDESIGN_SUPPLY_BONUS,
-    REGIONAL_IMPORT_SUPPLY_PER_UNIT, REGIONAL_TRADE_COST, SALE_PRICE_PER_UNIT, SHOCK_DEMAND_MULTIPLIER,
-    SHOCK_PRICE_MULTIPLIER, STARTING_FUNDS, TRADE_LINK_COST, WASTE_STREAM_SPECIALIZATION_BONUS,
-    ZERO_WASTE_EXTRACTION_CAP, _GOLDEN, clean_note, rival_funds_after, shock_for_cycle,
+    REGIONAL_IMPORT_SUPPLY_PER_UNIT, SALE_PRICE_PER_UNIT, SHOCK_DEMAND_MULTIPLIER,
+    SHOCK_PRICE_MULTIPLIER, STARTING_FUNDS, WASTE_STREAM_SPECIALIZATION_BONUS,
+    ZERO_WASTE_EXTRACTION_CAP, _GOLDEN, clean_note, clean_tuning, tuning_in_range, rival_funds_after, shock_for_cycle,
 )
 
 
@@ -97,10 +97,49 @@ class ChainState:
         # H-25: the chain size (a key of CHAIN_SIZES) and its production target in units per cycle.
         self.size = DEFAULT_CHAIN_SIZE
         self.target = PRODUCTION_TARGET
+        # H-2: the Sandbox Tuner's settings (None = the normal rules). A chain with a tuning is "custom".
+        self.tuning = None
+
+    def can_tune(self):
+        """H-2: the tuning changes prices and the starting funds, so it is only open before the first cycle AND
+        before anything has been bought."""
+        return self.can_choose_mode() and self.lifetime_investment_spend == 0
+
+    def set_tuning(self, values):
+        """H-2: applies a tuning (funds, target, cap, cost). Returns False when the values are out of range or the
+        chain has begun; values equal to the normal rules clear the tuning instead."""
+        if not self.can_tune() or not isinstance(values, dict):
+            return False
+        if tuning_in_range(values) is None:
+            return False
+        clean = clean_tuning(values)
+        if clean is None:  # the normal rules: nothing custom about it
+            return self.clear_tuning()
+        self.tuning = clean
+        self.funds = clean["funds"]
+        self.target = clean["target"]
+        return True
+
+    def clear_tuning(self):
+        """H-2: back to the normal rules (funds and target return to the chain size's own)."""
+        if not self.can_tune():
+            return False
+        self.tuning = None
+        self.funds = STARTING_FUNDS
+        self.target = CHAIN_SIZES[self.size]["target"]
+        return True
+
+    def cost_cap(self):
+        """The hard ceiling of the extraction cost multiplier (normally MAX_COST_MULTIPLIER)."""
+        return self.tuning["cap"] if self.tuning else MAX_COST_MULTIPLIER
+
+    def _scaled(self, base):
+        return base if not self.tuning else max(1, round(base * self.tuning["cost"]))
 
     def set_size(self, size):
-        """H-25: Short / Standard / Long, only before anything has been produced (like the modes)."""
-        if not (isinstance(size, str) and size in CHAIN_SIZES) or not self.can_choose_mode():
+        """H-25: Short / Standard / Long, only before anything has been produced (like the modes). A tuned chain
+        has its own target, so the size buttons wait until the tuning is cleared."""
+        if self.tuning or not (isinstance(size, str) and size in CHAIN_SIZES) or not self.can_choose_mode():
             return False
         self.size = size
         self.target = CHAIN_SIZES[size]["target"]
@@ -229,7 +268,7 @@ class ChainState:
         return self.supply_multiplier() * owned * per_unit
 
     def culture_cost(self):
-        return CULTURE_BASE_COST * (self.culture_level + 1)
+        return self._scaled(CULTURE_BASE_COST * (self.culture_level + 1))
 
     def invest_culture(self):
         if self.culture_level >= CULTURE_MAX_LEVEL:
@@ -247,7 +286,7 @@ class ChainState:
         return self.first_loop_closed_cycle is not None
 
     def redesign_cost(self, measure):
-        return REDESIGN_BASE_COST * (self.redesign_level[measure] + 1)
+        return self._scaled(REDESIGN_BASE_COST * (self.redesign_level[measure] + 1))
 
     def redesign(self, measure):
         if measure not in self.redesign_level or not self.redesign_unlocked():
@@ -365,11 +404,12 @@ class ChainState:
         return max(0.0, self.material_need() - self.circular_supply())
 
     def invest_trade_link(self):
-        if self.funds < TRADE_LINK_COST:
+        cost = self.unit_cost("trade")
+        if self.funds < cost:
             return False
-        self.funds -= TRADE_LINK_COST
+        self.funds -= cost
         self.trade_link_investment += 1
-        self.lifetime_investment_spend += TRADE_LINK_COST
+        self.lifetime_investment_spend += cost
         self.buys_now[BUY_KINDS.index("trade")] += 1
         return True
 
@@ -378,29 +418,31 @@ class ChainState:
         than the Local Trade Link but supplies more import capacity per
         unit (see REGIONAL_TRADE_COST/REGIONAL_IMPORT_SUPPLY_PER_UNIT
         above for the exact trade-off)."""
-        if self.funds < REGIONAL_TRADE_COST:
+        cost = self.unit_cost("regional")
+        if self.funds < cost:
             return False
-        self.funds -= REGIONAL_TRADE_COST
+        self.funds -= cost
         self.regional_trade_investment += 1
-        self.lifetime_investment_spend += REGIONAL_TRADE_COST
+        self.lifetime_investment_spend += cost
         self.buys_now[BUY_KINDS.index("regional")] += 1
         return True
 
     def invest_overseas_trade(self):
         """H1: the third trading partner (see OVERSEAS_TRADE_COST)."""
-        if self.funds < OVERSEAS_TRADE_COST:
+        cost = self.unit_cost("overseas")
+        if self.funds < cost:
             return False
-        self.funds -= OVERSEAS_TRADE_COST
+        self.funds -= cost
         self.overseas_trade_investment += 1
-        self.lifetime_investment_spend += OVERSEAS_TRADE_COST
+        self.lifetime_investment_spend += cost
         self.buys_now[BUY_KINDS.index("overseas")] += 1
         return True
 
     def unit_cost(self, kind):
         """H-14: the price of ONE purchase of `kind` (a circularity measure or a trade partner)."""
         if kind in CIRCULARITY_INVESTMENTS:
-            return CIRCULARITY_INVESTMENTS[kind]["cost"]
-        return PARTNER_COSTS[kind]
+            return self._scaled(CIRCULARITY_INVESTMENTS[kind]["cost"])
+        return self._scaled(PARTNER_COSTS[kind])
 
     def affordable_count(self, kind, wanted):
         """H-14: how many of `wanted` purchases of `kind` the funds cover right now."""
@@ -433,7 +475,7 @@ class ChainState:
             return "steady"
         last_extraction = self.target * (1.0 - self.circular_fraction_log[-1])
         prev_damage = min(1.0, max(0.0, self.total_extracted - last_extraction) / ENVIRONMENTAL_DAMAGE_SCALE)
-        prev_mult = 1.0 + prev_damage * (MAX_COST_MULTIPLIER - 1.0)
+        prev_mult = 1.0 + prev_damage * (self.cost_cap() - 1.0)
         return "rising" if self.extraction_cost_multiplier() > prev_mult + 1e-9 else "steady"
 
     def is_loop_closed(self):
@@ -454,7 +496,7 @@ class ChainState:
         return max(0.0, circular_total / self.total_produced)
 
     def invest_circularity(self, measure):
-        cost = CIRCULARITY_INVESTMENTS[measure]["cost"]
+        cost = self.unit_cost(measure)
         if self.funds < cost:
             return False
         self.funds -= cost
@@ -470,7 +512,7 @@ class ChainState:
         return min(1.0, self.total_extracted / ENVIRONMENTAL_DAMAGE_SCALE)
 
     def extraction_cost_multiplier(self):
-        return 1.0 + self.damage_fraction() * (MAX_COST_MULTIPLIER - 1.0)
+        return 1.0 + self.damage_fraction() * (self.cost_cap() - 1.0)
 
     def _snapshot(self):
         """A deep copy of every chain field except the undo point itself."""

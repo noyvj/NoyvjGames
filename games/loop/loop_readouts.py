@@ -10,9 +10,8 @@ from loop_rules import (
     BURST_MILESTONES, CHALLENGE_MODE_SUPPLY_MULTIPLIER, CIRCULARITY_BONUS_WEIGHT, CIRCULARITY_INVESTMENTS,
     COMBO_CAP, ENVIRONMENTAL_DAMAGE_SCALE, EXPORT_PRICE_PER_UNIT, EXTRACTION_COST_PER_UNIT,
     GOODS_CATEGORIES, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, MAX_COST_MULTIPLIER, NEAR_MISS_STEP_UNITS,
-    NEAR_MISS_UNITS, OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST,
-    REGIONAL_IMPORT_SUPPLY_PER_UNIT, REGIONAL_TRADE_COST, RIVAL_NAME, SALE_PRICE_PER_UNIT,
-    STREAK_PROGRESS_STEP, TRADE_LINK_COST, ZERO_WASTE_EXTRACTION_CAP, rival_extracted_after,
+    NEAR_MISS_UNITS, OVERSEAS_IMPORT_SUPPLY_PER_UNIT, REGIONAL_IMPORT_SUPPLY_PER_UNIT, RIVAL_NAME, SALE_PRICE_PER_UNIT,
+    STREAK_PROGRESS_STEP, ZERO_WASTE_EXTRACTION_CAP, rival_extracted_after,
     rival_funds_after, rival_profit_in_cycle,
 )
 
@@ -59,11 +58,11 @@ def top_investment_measure():
 def _partner_options():
     """(label, cost, supply_per_unit) for every purchasable supply source."""
     options = [
-        (spec["label"], spec["cost"], spec["supply_per_unit"]) for spec in CIRCULARITY_INVESTMENTS.values()
+        (spec["label"], runstate.chain.unit_cost(m), spec["supply_per_unit"]) for m, spec in CIRCULARITY_INVESTMENTS.items()
     ]
-    options.append(("Trade Link", TRADE_LINK_COST, IMPORT_SUPPLY_PER_UNIT))
-    options.append(("Regional Partner", REGIONAL_TRADE_COST, REGIONAL_IMPORT_SUPPLY_PER_UNIT))
-    options.append(("Overseas Consortium", OVERSEAS_TRADE_COST, OVERSEAS_IMPORT_SUPPLY_PER_UNIT))
+    options.append(("Trade Link", runstate.chain.unit_cost("trade"), IMPORT_SUPPLY_PER_UNIT))
+    options.append(("Regional Partner", runstate.chain.unit_cost("regional"), REGIONAL_IMPORT_SUPPLY_PER_UNIT))
+    options.append(("Overseas Consortium", runstate.chain.unit_cost("overseas"), OVERSEAS_IMPORT_SUPPLY_PER_UNIT))
     return options
 
 
@@ -156,12 +155,12 @@ def _supply_options():
     supply right now, with every multiplier applied."""
     mult = runstate.chain.supply_multiplier()
     options = [
-        (spec["label"], spec["cost"], spec["supply_per_unit"] * runstate.chain.measure_multiplier(m) * mult)
+        (spec["label"], runstate.chain.unit_cost(m), spec["supply_per_unit"] * runstate.chain.measure_multiplier(m) * mult)
         for m, spec in CIRCULARITY_INVESTMENTS.items()
     ]
-    options.append(("Trade Link", TRADE_LINK_COST, IMPORT_SUPPLY_PER_UNIT * mult))
-    options.append(("Regional Partner", REGIONAL_TRADE_COST, REGIONAL_IMPORT_SUPPLY_PER_UNIT * mult))
-    options.append(("Overseas Consortium", OVERSEAS_TRADE_COST, OVERSEAS_IMPORT_SUPPLY_PER_UNIT * mult))
+    options.append(("Trade Link", runstate.chain.unit_cost("trade"), IMPORT_SUPPLY_PER_UNIT * mult))
+    options.append(("Regional Partner", runstate.chain.unit_cost("regional"), REGIONAL_IMPORT_SUPPLY_PER_UNIT * mult))
+    options.append(("Overseas Consortium", runstate.chain.unit_cost("overseas"), OVERSEAS_IMPORT_SUPPLY_PER_UNIT * mult))
     return options
 
 
@@ -248,12 +247,12 @@ def cost_equation_text():
     if spike != 1.0:
         return (
             f"Each extracted unit costs: base {EXTRACTION_COST_PER_UNIT:.1f} x damage multiplier {mult:.2f} "
-            f"(cap {MAX_COST_MULTIPLIER:.1f}) x price spike {spike:.1f} = "
+            f"(cap {runstate.chain.cost_cap():.1f}) x price spike {spike:.1f} = "
             f"{EXTRACTION_COST_PER_UNIT * mult * spike:.2f} funds."
         )
     return (
         f"Each extracted unit costs: base {EXTRACTION_COST_PER_UNIT:.1f} x damage multiplier {mult:.2f} "
-        f"(cap {MAX_COST_MULTIPLIER:.1f}) = {EXTRACTION_COST_PER_UNIT * mult:.2f} funds."
+        f"(cap {runstate.chain.cost_cap():.1f}) = {EXTRACTION_COST_PER_UNIT * mult:.2f} funds."
     )
 
 
@@ -420,4 +419,6 @@ def mode_status_text():
                 f"Zero-waste challenge missed: {used:.0f} units extracted, over the "
                 f"{ZERO_WASTE_EXTRACTION_CAP:.0f} cap. Play carries on."
             )
+    if runstate.chain.tuning:
+        parts.append("Custom chain (Sandbox Tuner): left out of records and the achievements that measure difficulty.")
     return " ".join(parts)

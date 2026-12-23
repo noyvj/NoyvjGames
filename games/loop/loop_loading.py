@@ -7,6 +7,7 @@ from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_renderer import render
 from loop_rules import (
+    clean_tuning,
     ALL_GOODS, ASSIST_MODES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_CATEGORY,
     PASSPORT_MAX_ENTRIES, PASSPORT_SOURCES, REDESIGN_MAX_LEVEL,
 )
@@ -123,6 +124,10 @@ def load_state(data):
     saved_size = data.get("chain_size")  # H-25: an unknown size loads as Standard
     runstate.chain.size = saved_size if isinstance(saved_size, str) and saved_size in CHAIN_SIZES else DEFAULT_CHAIN_SIZE
     runstate.chain.target = CHAIN_SIZES[runstate.chain.size]["target"]
+    # H-2: the tuner's settings (all four numbers in range, else the normal rules); they set the target and cap again.
+    runstate.chain.tuning = clean_tuning(data.get("tuning"))
+    if runstate.chain.tuning:
+        runstate.chain.target = runstate.chain.tuning["target"]
     plan_clear()
     load_career(data.get("career"))
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)

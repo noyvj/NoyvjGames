@@ -17,6 +17,43 @@ CHAIN_SIZES = {
 }
 DEFAULT_CHAIN_SIZE = "standard"
 
+# H-2: the opt-in Sandbox Tuner. field -> (lowest, highest, slider step, default). A chain with any other value is
+# "custom": it is left out of every record and of the difficulty-sensitive achievements.
+TUNER_FIELDS = {
+    "funds": (100.0, 1000.0, 50.0, 300.0),
+    "target": (30.0, 80.0, 5.0, 50.0),
+    "cap": (1.5, 4.0, 0.5, 2.5),
+    "cost": (0.5, 1.5, 0.1, 1.0),
+}
+TUNER_LABELS = {
+    "funds": "Starting funds", "target": "Production target (units a cycle)",
+    "cap": "Damage multiplier cap", "cost": "Investment costs",
+}
+
+
+def tuning_in_range(raw):
+    """H-2: the four tuner fields as floats when every one is a number inside its range, else None (the normal rules
+    count as in range)."""
+    if not isinstance(raw, dict):
+        return None
+    clean = {}
+    for field, (low, high, _step, _default) in TUNER_FIELDS.items():
+        value = raw.get(field)
+        if not (isinstance(value, (int, float)) and not isinstance(value, bool) and value == value and low <= value <= high):
+            return None
+        clean[field] = round(float(value), 2)
+    return clean
+
+
+def clean_tuning(raw):
+    """H-2: a tuning that really changes the rules (all fields in range), else None: bad values and the normal rules
+    both give None, because a chain with the normal rules is not custom."""
+    clean = tuning_in_range(raw)
+    if clean is None or all(clean[field] == TUNER_FIELDS[field][3] for field in TUNER_FIELDS):
+        return None
+    return clean
+
+
 EXTRACTION_COST_PER_UNIT = 2.0
 SALE_PRICE_PER_UNIT = 5.0
 

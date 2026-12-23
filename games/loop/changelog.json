@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: an opt-in Sandbox tuner in the start-of-chain options. Before you buy anything, set the starting funds, the production target (30 to 80 units), the damage multiplier cap and the cost of every investment. A chain with changed rules is tagged custom: it is left out of your records, plates, founder rank and the achievements that measure difficulty, and the settings are saved with it."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: pick a chain size before your first cycle: Short (30 units a cycle), Standard (50) or Long (70). A short chain closes with less; a long one needs more of everything. Scores are also shown per unit of target so sizes can be compared, and your career records for Short and Long chains are labelled by size."
   },
   {

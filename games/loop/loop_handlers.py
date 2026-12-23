@@ -21,8 +21,9 @@ from loop_readouts import (
 )
 from loop_renderer import render
 from loop_rules import (
-    BUY_KINDS, CIRCULARITY_INVESTMENTS, GAME_ID, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, clean_note,
+    BUY_KINDS, CIRCULARITY_INVESTMENTS, GAME_ID, SECRET_GOODS_CATEGORY, SECRET_HEAD_START_UNITS, TUNER_FIELDS, clean_note,
 )
+from loop_runoptions import tuner_slider_values, show_tuner_values, tuner_status_text
 from loop_savegame import load_report
 
 
@@ -193,7 +194,8 @@ def on_reset_chain(event=None):
         plan_clear()  # H-3: a what-if for the old chain means nothing on the new one
 
     def _confirmed():
-        runstate.chains_completed_count += 1
+        if not runstate.chain.tuning:  # H-2: a custom chain does not count as a finished chain
+            runstate.chains_completed_count += 1
         archive_chain()  # H-1: the chain that is ending is filed in Past Chains first
         _run_action(_do_reset)
         message = document.getElementById("reset-chain-message")
@@ -235,6 +237,20 @@ def _make_size_handler(size):
     def handler(event=None):
         _run_action(lambda: runstate.chain.set_size(size))
     return handler
+
+
+def on_tuner_apply(event=None):
+    """H-2: the sliders become this chain's rules (a custom chain). Out-of-range or late: nothing changes."""
+    values = tuner_slider_values()
+    _run_action(lambda: runstate.chain.set_tuning(values))
+    document.getElementById("tuner-status").innerText = tuner_status_text()
+
+
+def on_tuner_reset(event=None):
+    """H-2: back to the normal rules, sliders included."""
+    _run_action(runstate.chain.clear_tuning)
+    show_tuner_values({field: spec[3] for field, spec in TUNER_FIELDS.items()})
+    document.getElementById("tuner-status").innerText = tuner_status_text()
 
 
 def on_invest_culture(event=None):

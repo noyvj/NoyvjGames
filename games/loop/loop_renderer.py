@@ -27,11 +27,9 @@ from loop_readouts import (
 )
 from loop_rules import (
     BUY_MULTIPLES, CIRCULARITY_BONUS_WEIGHT, CIRCULARITY_INVESTMENTS, CULTURE_DEMAND_REDUCTION,
-    CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, GOODS_CATEGORIES, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, MAX_COST_MULTIPLIER,
-    OVERSEAS_IMPORT_SUPPLY_PER_UNIT, OVERSEAS_TRADE_COST, REDESIGN_MAX_LEVEL,
-    REDESIGN_SUPPLY_BONUS, REGIONAL_IMPORT_SUPPLY_PER_UNIT, REGIONAL_TRADE_COST, RIVAL_NAME,
-    SECRET_GOODS_CATEGORY, TRADE_LINK_COST,
-)
+    CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE, GOODS_CATEGORIES, IMPORT_SUPPLY_PER_UNIT, INSURANCE_COST, OVERSEAS_IMPORT_SUPPLY_PER_UNIT, REDESIGN_MAX_LEVEL,
+    REDESIGN_SUPPLY_BONUS, REGIONAL_IMPORT_SUPPLY_PER_UNIT, RIVAL_NAME,
+    SECRET_GOODS_CATEGORY, )
 from loop_runstate import current_goods_label
 from loop_runoptions import render_run_options, size_note
 from loop_savegame import load_note_lines
@@ -162,12 +160,12 @@ def render():
     trend_note = " \u2197 pricier than last cycle" if trend_word == "rising" else ""
     document.getElementById("damage-display").innerText += trend_note
     document.getElementById("damage-display").title = (
-        f"Extraction cost has a hard ceiling of x{MAX_COST_MULTIPLIER:.2f} -- it can never rise above that, "
+        f"Extraction cost has a hard ceiling of x{runstate.chain.cost_cap():.2f} -- it can never rise above that, "
         f"however much damage accumulates. Currently x{runstate.chain.extraction_cost_multiplier():.2f}."
     )
     # V-E-4 (H10): the same ceiling note as visible text, not only a hover tooltip.
     document.getElementById("damage-ceiling-note").innerText = (
-        f"Extraction cost has a hard ceiling of x{MAX_COST_MULTIPLIER:.2f}: it can never rise above that, "
+        f"Extraction cost has a hard ceiling of x{runstate.chain.cost_cap():.2f}: it can never rise above that, "
         f"however much damage accumulates. Currently x{runstate.chain.extraction_cost_multiplier():.2f}."
     )
     document.getElementById("damage-bar").style.width = f"{runstate.chain.damage_fraction() * 100:.0f}%"
@@ -291,11 +289,11 @@ def render():
         )
         button = document.getElementById(f"{measure}-invest-button")
         button.innerText = purchase_label(measure, spec["label"])
-        button.disabled = runstate.chain.funds < spec["cost"]
+        button.disabled = runstate.chain.funds < runstate.chain.unit_cost(measure)
 
         # H4 + H15: cost-per-unit-of-supply, and each measure's running
         # supply contribution per cycle, next to its owned count.
-        cost_per_unit = spec["cost"] / spec["supply_per_unit"]
+        cost_per_unit = runstate.chain.unit_cost(measure) / spec["supply_per_unit"]
         contribution = runstate.chain.measure_supply(measure)
         focus_note = " · focus +25%" if runstate.chain.waste_focus == measure else ""
         if measure == "recycle" and runstate.chain.head_start > 0:
@@ -340,7 +338,7 @@ def render():
     document.getElementById("trade-link-count").innerText = str(runstate.chain.trade_link_investment)
     trade_link_button = document.getElementById("trade-link-invest-button")
     trade_link_button.innerText = purchase_label("trade", "Trade Link")
-    trade_link_button.disabled = runstate.chain.funds < TRADE_LINK_COST
+    trade_link_button.disabled = runstate.chain.funds < runstate.chain.unit_cost("trade")
     # Onboarding-tooltip coverage (planning/TODO.md, origin A14): the two
     # trade-partner buttons look interchangeable at a glance and the
     # section's own "i" toggle only explains Trade Link generally, never
@@ -349,32 +347,32 @@ def render():
     # permanent UI to explain the choice. `title` states each one's real
     # cost-per-unit so the two buttons self-explain on hover/long-press.
     trade_link_button.title = (
-        f"{TRADE_LINK_COST} funds for {IMPORT_SUPPLY_PER_UNIT:.0f} imported units/cycle "
-        f"({TRADE_LINK_COST / IMPORT_SUPPLY_PER_UNIT:.2f} funds/unit)."
+        f"{runstate.chain.unit_cost('trade')} funds for {IMPORT_SUPPLY_PER_UNIT:.0f} imported units/cycle "
+        f"({runstate.chain.unit_cost('trade') / IMPORT_SUPPLY_PER_UNIT:.2f} funds/unit)."
     )
 
     document.getElementById("regional-trade-count").innerText = str(runstate.chain.regional_trade_investment)
     regional_trade_button = document.getElementById("regional-trade-invest-button")
     regional_trade_button.innerText = purchase_label("regional", "Regional Partner")
-    regional_trade_button.disabled = runstate.chain.funds < REGIONAL_TRADE_COST
+    regional_trade_button.disabled = runstate.chain.funds < runstate.chain.unit_cost("regional")
     regional_trade_button.title = (
-        f"{REGIONAL_TRADE_COST} funds for {REGIONAL_IMPORT_SUPPLY_PER_UNIT:.0f} imported units/cycle "
-        f"({REGIONAL_TRADE_COST / REGIONAL_IMPORT_SUPPLY_PER_UNIT:.2f} funds/unit) — a separate trade "
+        f"{runstate.chain.unit_cost('regional')} funds for {REGIONAL_IMPORT_SUPPLY_PER_UNIT:.0f} imported units/cycle "
+        f"({runstate.chain.unit_cost('regional') / REGIONAL_IMPORT_SUPPLY_PER_UNIT:.2f} funds/unit) — a separate trade "
         f"partner from Trade Link, so both can be invested in at once."
     )
 
     document.getElementById("overseas-trade-count").innerText = str(runstate.chain.overseas_trade_investment)
     overseas_button = document.getElementById("overseas-trade-invest-button")
     overseas_button.innerText = purchase_label("overseas", "Overseas Consortium")
-    overseas_button.disabled = runstate.chain.funds < OVERSEAS_TRADE_COST
+    overseas_button.disabled = runstate.chain.funds < runstate.chain.unit_cost("overseas")
     overseas_button.title = (
-        f"{OVERSEAS_TRADE_COST} funds for {OVERSEAS_IMPORT_SUPPLY_PER_UNIT:.0f} imported units/cycle "
-        f"({OVERSEAS_TRADE_COST / OVERSEAS_IMPORT_SUPPLY_PER_UNIT:.2f} funds/unit) -- the best price per unit "
+        f"{runstate.chain.unit_cost('overseas')} funds for {OVERSEAS_IMPORT_SUPPLY_PER_UNIT:.0f} imported units/cycle "
+        f"({runstate.chain.unit_cost('overseas') / OVERSEAS_IMPORT_SUPPLY_PER_UNIT:.2f} funds/unit) -- the best price per unit "
         f"of the three partners, but a big single purchase."
     )
     # H28: one-time hint the first time the Regional Partner is affordable.
     document.getElementById("regional-hint").hidden = not (
-        runstate.chain.funds >= REGIONAL_TRADE_COST and not runstate.regional_hint_seen
+        runstate.chain.funds >= runstate.chain.unit_cost("regional") and not runstate.regional_hint_seen
     )
     document.getElementById("network-map-display").innerText = network_map_text()
     render_visual_views()

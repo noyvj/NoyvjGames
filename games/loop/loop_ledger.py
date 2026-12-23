@@ -158,6 +158,8 @@ def past_chain_record():
         record["assisted"] = True  # H-8: tagged, and left out of the mastery records
     if runstate.chain.size != DEFAULT_CHAIN_SIZE:
         record["size"] = runstate.chain.size  # H-25: labelled by chain size
+    if runstate.chain.tuning:
+        record["custom"] = True  # H-2: tagged custom
     return record
 
 
@@ -166,9 +168,10 @@ def archive_chain():
     record = past_chain_record()
     if record is None:
         return False
-    career_counts["cycles"] += record["cycles"]  # H-12: the finished chain joins the career totals
-    if record["closed"] is not None:
-        career_counts["chains_closed"] += 1
+    if not record.get("custom"):  # H-2: a custom chain is filed in Past Chains but never counts toward the career
+        career_counts["cycles"] += record["cycles"]  # H-12: the finished chain joins the career totals
+        if record["closed"] is not None:
+            career_counts["chains_closed"] += 1
     past_chains.append(record)
     del past_chains[:-PAST_CHAINS_MAX]
     return True
@@ -204,6 +207,8 @@ def past_chains_from_save(raw):
         }
         if item.get("assisted") is True:
             record["assisted"] = True
+        if item.get("custom") is True:
+            record["custom"] = True
         if isinstance(item.get("size"), str) and item["size"] in CHAIN_SIZES and item["size"] != DEFAULT_CHAIN_SIZE:
             record["size"] = item["size"]
         records.append(record)
@@ -214,6 +219,8 @@ def past_chain_line(index, record):
     label = ALL_GOODS[record["category"]]["label"]
     closed = f"closed the loop on cycle {record['closed']}" if record["closed"] else "never closed the loop"
     size = f" ({CHAIN_SIZES[record['size']]['label'].lower()} chain)" if record.get("size") else ""
+    if record.get("custom"):
+        size += " (custom rules)"
     return (
         f"Chain {index}: {label}{size}, {record['cycles']} cycle{'' if record['cycles'] == 1 else 's'}, {closed}; "
         f"{record['extracted']:.0f} units extracted, score {record['score']:.0f}; bought repair {record['repair']}, "

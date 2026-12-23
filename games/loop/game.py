@@ -34,7 +34,7 @@ from loop_changelog import on_toggle_changelog
 from loop_ghost_codes import restore_ghost
 from loop_handlers import (
     _make_buy_multiple_handler, _make_circularity_handler, _make_size_handler, _make_focus_handler,
-    _make_goods_category_handler, _make_mode_handler, _make_planner_add_handler, _make_redesign_handler,
+    _make_goods_category_handler, _make_mode_handler, on_tuner_apply, on_tuner_reset, _make_planner_add_handler, _make_redesign_handler,
     _make_relabel_handler, on_advance_cycle, on_assist_change, on_buy_insurance, on_dismiss_load_note,
     on_dismiss_regional_hint, on_ghost_clear, on_ghost_copy, on_ghost_load, on_invest_culture,
     on_invest_overseas_trade, on_invest_regional_trade, on_invest_trade_link, on_ledger_sort,
@@ -45,8 +45,8 @@ from loop_handlers import (
 from loop_info_panel import on_toggle_info_page
 from loop_ledger import on_copy_ledger
 from loop_renderer import render
-from loop_runoptions import build_run_options
-from loop_rules import ALL_GOODS, BUY_KINDS, BUY_MULTIPLES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, GOODS_CATEGORIES
+from loop_runoptions import build_run_options, on_tuner_input
+from loop_rules import ALL_GOODS, BUY_KINDS, BUY_MULTIPLES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, GOODS_CATEGORIES, TUNER_FIELDS
 from loop_summaries import on_copy_summary
 from loop_visual_maps import VISUAL_VIEWS, _load_visual_prefs, _make_visual_toggle_handler
 
@@ -134,6 +134,10 @@ def setup():
     build_run_options()  # H-25: the chain-size buttons are made here, then wired just below
     for size in CHAIN_SIZES:
         document.getElementById(f"chain-size-{size}-button").addEventListener("click", create_proxy(_make_size_handler(size)))
+    document.getElementById("tuner-apply-button").addEventListener("click", create_proxy(on_tuner_apply))
+    document.getElementById("tuner-reset-button").addEventListener("click", create_proxy(on_tuner_reset))
+    for field in TUNER_FIELDS:
+        document.getElementById(f"tuner-{field}-input").addEventListener("input", create_proxy(on_tuner_input))
     document.getElementById("pool-donate-button").addEventListener("click", create_proxy(on_toggle_pool_donation))
     for count in BUY_MULTIPLES:
         document.getElementById(f"buy-x{count}-button").addEventListener(

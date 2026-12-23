@@ -35,8 +35,9 @@ CAREER_BEST_FIELDS = ("fastest_close", "lowest_extraction", "best_score", "best_
 
 def founder_stats():
     """H-12: (cycles run, chains closed, goods mastered) across the whole career, including the chain in play."""
-    cycles = career_counts["cycles"] + len(runstate.chain.circular_fraction_log)
-    closed = career_counts["chains_closed"] + (1 if runstate.chain.first_loop_closed_cycle is not None else 0)
+    live = runstate.chain.tuning is None  # H-2: a custom (tuned) chain never counts toward the career
+    cycles = career_counts["cycles"] + (len(runstate.chain.circular_fraction_log) if live else 0)
+    closed = career_counts["chains_closed"] + (1 if live and runstate.chain.first_loop_closed_cycle is not None else 0)
     mastered = len(career_closed_categories & set(ALL_GOODS))
     return cycles, closed, mastered
 
@@ -128,6 +129,8 @@ def split_best_key(key):
 def _update_career():
     """Idempotent: folds the current chain into the career records. Called after every
     action, so it must only ever add or improve."""
+    if runstate.chain.tuning:
+        return  # H-2: a custom chain is left out of every record, plate and speed flag
     category = runstate.chain.picked_category
     if runstate.chain.last_cycle_mix is not None:  # the last cycle ran fully closed
         career_closed_categories.add(category)

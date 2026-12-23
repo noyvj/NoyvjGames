@@ -6,7 +6,7 @@ in loop_handlers.py."""
 from js import document
 
 import loop_runstate as runstate
-from loop_rules import CHAIN_SIZES, DEFAULT_CHAIN_SIZE
+from loop_rules import CHAIN_SIZES, DEFAULT_CHAIN_SIZE, TUNER_FIELDS, TUNER_LABELS
 
 
 def _element(tag, text="", class_name=None, element_id=None):
@@ -26,6 +26,8 @@ def size_label(size=None):
 
 def size_note():
     """' (short chain)' for a non-standard chain, '' for a standard one (the production line's suffix)."""
+    if runstate.chain.tuning:
+        return " (custom chain)"
     if runstate.chain.size == DEFAULT_CHAIN_SIZE:
         return ""
     return f" ({size_label().lower()} chain)"
@@ -33,6 +35,8 @@ def size_note():
 
 def size_status_text():
     chain = runstate.chain
+    if chain.tuning:
+        return f"The tuner sets this chain's size: {chain.target:.0f} units a cycle. Go back to the normal rules to pick a size."
     if chain.can_choose_mode():
         return (
             f"{size_label()} chain: {chain.target:.0f} units of goods a cycle. A short chain is quicker to close, a long "
@@ -56,6 +60,7 @@ def build_run_options():
         row.appendChild(button)
     body.appendChild(row)
     body.appendChild(_element("p", "", "comparison-message", "chain-size-status"))
+    body.appendChild(_build_tuner())
 
 
 def render_run_options():
@@ -67,5 +72,103 @@ def render_run_options():
             button.classList.add("selected")
         else:
             button.classList.remove("selected")
-        button.disabled = not runstate.chain.can_choose_mode() and not chosen
+        button.disabled = (not runstate.chain.can_choose_mode() and not chosen) or bool(runstate.chain.tuning)
     document.getElementById("chain-size-status").innerText = size_status_text()
+    render_tuner()
+
+
+# ---- H-2: the Sandbox Tuner ----------------------------------------------------------------------------------------
+def tuner_value_text(field, value):
+    if field == "cost":
+        return f"{value * 100:.0f}%"
+    if field == "cap":
+        return f"x{value:.1f}"
+    return f"{value:.0f}"
+
+
+def _build_tuner():
+    panel = _element("details", "", "stats-detail-toggle", "tuner-panel")
+    panel.appendChild(_element("summary", "\U0001F6E0\uFE0F Sandbox tuner (custom chain)", "", "tuner-summary"))
+    body = _element("div", "", "stats-detail-body")
+    body.appendChild(_element(
+        "p",
+        "Opt in to change the rules for ONE chain before you buy anything. A chain with changed rules is tagged "
+        "custom and left out of your records and the achievements that measure difficulty.",
+        "comparison-message",
+    ))
+    for field, (low, high, step, default) in TUNER_FIELDS.items():
+        row = _element("div", "", "settings-row settings-row--stack")
+        label = _element("label", TUNER_LABELS[field], "settings-label")
+        label.setAttribute("for", f"tuner-{field}-input")
+        slider = _element("input", "", "", f"tuner-{field}-input")
+        for name, value in (("type", "range"), ("min", low), ("max", high), ("step", step), ("value", default)):
+            slider.setAttribute(name, str(value))
+        slider.value = str(default)
+        output = _element("span", tuner_value_text(field, default), "tuner-value", f"tuner-{field}-value")
+        output.setAttribute("aria-hidden", "true")
+        row.appendChild(label)
+        row.appendChild(slider)
+        row.appendChild(output)
+        body.appendChild(row)
+    buttons = _element("div", "", "goods-category-buttons")
+    apply_button = _element("button", "Use these settings", "secondary goods-category-button", "tuner-apply-button")
+    apply_button.setAttribute("type", "button")
+    reset_button = _element("button", "Back to the normal rules", "secondary goods-category-button", "tuner-reset-button")
+    reset_button.setAttribute("type", "button")
+    buttons.appendChild(apply_button)
+    buttons.appendChild(reset_button)
+    body.appendChild(buttons)
+    body.appendChild(_element("p", "", "comparison-message", "tuner-status"))
+    body.setAttribute("aria-live", "polite")
+    panel.appendChild(body)
+    return panel
+
+
+def tuner_slider_values():
+    """The four slider positions as numbers (a missing or odd value reads as the normal rule's own)."""
+    values = {}
+    for field, (_low, _high, _step, default) in TUNER_FIELDS.items():
+        raw = getattr(document.getElementById(f"tuner-{field}-input"), "value", default)
+        try:
+            values[field] = float(raw)
+        except (TypeError, ValueError):
+            values[field] = default
+    return values
+
+
+def show_tuner_values(values):
+    """Moves the sliders to `values` and updates the numbers beside them."""
+    for field, value in values.items():
+        document.getElementById(f"tuner-{field}-input").value = str(value)
+        document.getElementById(f"tuner-{field}-value").innerText = tuner_value_text(field, float(value))
+
+
+def on_tuner_input(event=None):
+    """Only the numbers beside the sliders follow the sliders; nothing changes in the chain until 'Use these settings'."""
+    for field, value in tuner_slider_values().items():
+        document.getElementById(f"tuner-{field}-value").innerText = tuner_value_text(field, value)
+
+
+def tuner_status_text():
+    chain = runstate.chain
+    if chain.tuning:
+        t = chain.tuning
+        return (
+            f"Custom chain: {t['funds']:.0f} starting funds, {t['target']:.0f} units a cycle, damage cap x{t['cap']:.1f}, "
+            f"investment costs {t['cost'] * 100:.0f}%. It is left out of records and difficulty achievements. "
+            "(The explanations elsewhere on the page still quote the normal numbers.)"
+        )
+    if not chain.can_tune():
+        return "The tuner is only open before the first cycle and before you buy anything. Start a new chain to use it."
+    return "Normal rules. Move the sliders and press Use these settings to make this a custom chain."
+
+
+def render_tuner():
+    chain = runstate.chain
+    if chain.tuning:
+        show_tuner_values(chain.tuning)
+    for field in TUNER_FIELDS:
+        document.getElementById(f"tuner-{field}-input").disabled = not chain.can_tune()
+    document.getElementById("tuner-apply-button").disabled = not chain.can_tune()
+    document.getElementById("tuner-reset-button").disabled = not chain.can_tune() or not chain.tuning
+    document.getElementById("tuner-status").innerText = tuner_status_text()
