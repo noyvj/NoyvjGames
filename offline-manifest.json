@@ -4187,12 +4187,12 @@
     },
     {
      "path": "games/loop/boot.js",
-     "bytes": 3998,
+     "bytes": 4299,
      "precached": true
     },
     {
      "path": "games/loop/changelog.json",
-     "bytes": 18435,
+     "bytes": 18930,
      "precached": false
     },
     {
@@ -4212,7 +4212,7 @@
     },
     {
      "path": "games/loop/game.py",
-     "bytes": 12750,
+     "bytes": 12946,
      "precached": true
     },
     {
@@ -4228,6 +4228,11 @@
     {
      "path": "games/loop/loop_assist.py",
      "bytes": 5235,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_best_ghost.py",
+     "bytes": 7305,
      "precached": true
     },
     {
@@ -4267,7 +4272,7 @@
     },
     {
      "path": "games/loop/loop_handlers.py",
-     "bytes": 18313,
+     "bytes": 18658,
      "precached": true
     },
     {
@@ -4277,7 +4282,7 @@
     },
     {
      "path": "games/loop/loop_ledger.py",
-     "bytes": 14720,
+     "bytes": 15672,
      "precached": true
     },
     {
@@ -4312,7 +4317,7 @@
     },
     {
      "path": "games/loop/loop_renderer.py",
-     "bytes": 22533,
+     "bytes": 22667,
      "precached": true
     },
     {
@@ -4327,7 +4332,7 @@
     },
     {
      "path": "games/loop/loop_runstate.py",
-     "bytes": 3466,
+     "bytes": 3681,
      "precached": true
     },
     {
@@ -4432,7 +4437,7 @@
     },
     {
      "path": "games/loop/style-6-features.css",
-     "bytes": 16594,
+     "bytes": 17096,
      "precached": true
     },
     {
@@ -4670,7 +4675,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14821535,
+   "bytes": 14831980,
    "bytes_complete": true
   },
   "drift": {
@@ -4687,7 +4692,7 @@
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 20751,
+     "bytes": 21203,
      "precached": false
     },
     {
@@ -4697,7 +4702,7 @@
     },
     {
      "path": "games/drift/drift_advisors.py",
-     "bytes": 4056,
+     "bytes": 4130,
      "precached": true
     },
     {
@@ -4707,7 +4712,7 @@
     },
     {
      "path": "games/drift/drift_assist.py",
-     "bytes": 8825,
+     "bytes": 9852,
      "precached": true
     },
     {
@@ -4732,7 +4737,7 @@
     },
     {
      "path": "games/drift/drift_extras.py",
-     "bytes": 4886,
+     "bytes": 5470,
      "precached": true
     },
     {
@@ -4807,7 +4812,7 @@
     },
     {
      "path": "games/drift/drift_runstate.py",
-     "bytes": 3912,
+     "bytes": 4055,
      "precached": true
     },
     {
@@ -4827,7 +4832,7 @@
     },
     {
      "path": "games/drift/drift_tiers.py",
-     "bytes": 9900,
+     "bytes": 10162,
      "precached": true
     },
     {
@@ -5170,7 +5175,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14872794,
+   "bytes": 14875336,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8666,12 +8671,12 @@
     },
     {
      "path": "games/dead-reckoning/app.js",
-     "bytes": 53190,
+     "bytes": 53509,
      "precached": true
     },
     {
      "path": "games/dead-reckoning/changelog.json",
-     "bytes": 2129,
+     "bytes": 2810,
      "precached": true
     },
     {
@@ -8687,19 +8692,19 @@
     {
      "path": "games/dead-reckoning/charts_compass.py",
      "bytes": 3943,
-     "precached": false,
+     "precached": true,
      "pack": "chapter-compass"
     },
     {
      "path": "games/dead-reckoning/charts_fixes.py",
      "bytes": 5283,
-     "precached": false,
+     "precached": true,
      "pack": "chapter-fixes"
     },
     {
      "path": "games/dead-reckoning/charts_fog.py",
      "bytes": 4228,
-     "precached": false,
+     "precached": true,
      "pack": "chapter-fog"
     },
     {
@@ -8715,19 +8720,19 @@
     {
      "path": "games/dead-reckoning/charts_tides.py",
      "bytes": 4112,
-     "precached": false,
+     "precached": true,
      "pack": "chapter-tides"
     },
     {
      "path": "games/dead-reckoning/charts_two.py",
      "bytes": 8447,
-     "precached": false,
+     "precached": true,
      "pack": "chapter-ships"
     },
     {
      "path": "games/dead-reckoning/charts_wind.py",
      "bytes": 5597,
-     "precached": false,
+     "precached": true,
      "pack": "chapter-wind"
     },
     {
@@ -8738,6 +8743,11 @@
     {
      "path": "games/dead-reckoning/daily.py",
      "bytes": 8112,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/dr_replay.py",
+     "bytes": 10869,
      "precached": true
     },
     {
@@ -8752,7 +8762,7 @@
     },
     {
      "path": "games/dead-reckoning/game.py",
-     "bytes": 49149,
+     "bytes": 49668,
      "precached": true
     },
     {
@@ -8763,13 +8773,13 @@
     {
      "path": "games/dead-reckoning/genmake.py",
      "bytes": 13308,
-     "precached": false,
+     "precached": true,
      "pack": "practice"
     },
     {
      "path": "games/dead-reckoning/gentwo.py",
      "bytes": 6713,
-     "precached": false,
+     "precached": true,
      "pack": "two-ships"
     },
     {
@@ -8784,7 +8794,7 @@
     },
     {
      "path": "games/dead-reckoning/index.html",
-     "bytes": 21164,
+     "bytes": 21529,
      "precached": true
     },
     {
@@ -8804,7 +8814,7 @@
     },
     {
      "path": "games/dead-reckoning/pc-config.json",
-     "bytes": 2069,
+     "bytes": 2183,
      "precached": false
     },
     {
@@ -8814,7 +8824,7 @@
     },
     {
      "path": "games/dead-reckoning/pc.html",
-     "bytes": 23333,
+     "bytes": 23802,
      "precached": true
     },
     {
@@ -8830,6 +8840,11 @@
     {
      "path": "games/dead-reckoning/render.py",
      "bytes": 24156,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/replay-panel.js",
+     "bytes": 19505,
      "precached": true
     },
     {
@@ -8850,7 +8865,7 @@
     {
      "path": "games/dead-reckoning/soundings.py",
      "bytes": 2413,
-     "precached": false,
+     "precached": true,
      "pack": "soundings"
     },
     {
@@ -8865,7 +8880,7 @@
     },
     {
      "path": "games/dead-reckoning/style.css",
-     "bytes": 23370,
+     "bytes": 24188,
      "precached": true
     },
     {
@@ -9051,6 +9066,11 @@
      "precached": true
     },
     {
+     "path": "shared/replay.js",
+     "bytes": 17626,
+     "precached": true
+    },
+    {
      "path": "shared/report-problem.js",
      "bytes": 22021,
      "precached": true
@@ -9128,7 +9148,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14634505,
+   "bytes": 14685790,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -10300,7 +10320,7 @@
     },
     {
      "path": "games/station-medic/app.js",
-     "bytes": 47791,
+     "bytes": 48035,
      "precached": true
     },
     {
@@ -10360,7 +10380,7 @@
     },
     {
      "path": "games/station-medic/changelog.json",
-     "bytes": 1628,
+     "bytes": 1948,
      "precached": true
     },
     {
@@ -10385,7 +10405,7 @@
     },
     {
      "path": "games/station-medic/index.html",
-     "bytes": 17746,
+     "bytes": 17934,
      "precached": true
     },
     {
@@ -10410,7 +10430,7 @@
     },
     {
      "path": "games/station-medic/pc.html",
-     "bytes": 19853,
+     "bytes": 20041,
      "precached": true
     },
     {
@@ -10450,7 +10470,7 @@
     },
     {
      "path": "games/station-medic/style.css",
-     "bytes": 22102,
+     "bytes": 22210,
      "precached": true
     },
     {
@@ -10678,7 +10698,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14447648,
+   "bytes": 14448696,
    "bytes_complete": true
   },
   "stranded": {

@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 107;
+const SW_VERSION = 109;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -537,6 +537,7 @@ const PRECACHE_URLS = [
   "games/loop/index.html",
   "games/loop/style.css",
   "games/loop/game.py",
+  "games/loop/loop_best_ghost.py",
   "games/loop/data/materials.json",
   "games/loop/loop_cards.py",
   "games/loop/loop_franchise.py",
@@ -859,6 +860,17 @@ const PRECACHE_URLS = [
   "games/dead-reckoning/index.html",
   "games/dead-reckoning/style.css",
   "games/dead-reckoning/game.py",
+  "games/dead-reckoning/charts_compass.py",
+  "games/dead-reckoning/charts_fixes.py",
+  "games/dead-reckoning/charts_fog.py",
+  "games/dead-reckoning/charts_tides.py",
+  "games/dead-reckoning/charts_two.py",
+  "games/dead-reckoning/charts_wind.py",
+  "games/dead-reckoning/dr_replay.py",
+  "games/dead-reckoning/genmake.py",
+  "games/dead-reckoning/gentwo.py",
+  "games/dead-reckoning/replay-panel.js",
+  "games/dead-reckoning/soundings.py",
   "games/dead-reckoning/app.js",
   "games/dead-reckoning/swipe-legs.js",
   "games/dead-reckoning/settings.js",

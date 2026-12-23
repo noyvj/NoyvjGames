@@ -167,3 +167,15 @@ Recommended: yes.
 ### Ti8. Tide: in the Harbor Trials the best plans buy defences straight away and then mostly wait, because Output pays back too slowly. Should some trials have a start where Output does pay back?
 
 Recommended: yes, change two of the ten trials and re-prove their pars.
+
+### Dr5. Drift: using votes or the emergency response now tags a run like Planner assist (as well as seasons, grants and advisors), so it stays out of tier bests. Is that right?
+
+Recommended: yes.
+
+### Lo5. Loop: the faint "best chain" line is judged by score, needs at least 4 cycles and skips assisted or custom-rules chains. Is that right?
+
+Recommended: yes.
+
+### Rp4. Dead Reckoning replay: watch-by-watch resumes, two-ship plans, par-plan runs and runs over 120 moves are not recorded, and the panel says so. Is that acceptable?
+
+Recommended: yes.
