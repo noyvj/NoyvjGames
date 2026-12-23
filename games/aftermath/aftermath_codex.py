@@ -64,8 +64,8 @@ def growth_step_label(run_state, step):
         return "Growth is locked this run (Rich Start)"
     units = run_state.step_units("growth", step)
     if step == 1 or units < 1:
-        return growth_button_label(run_state.growth_capacity, 1, run_state.growth_lost())
-    return growth_button_label(run_state.growth_capacity, units, run_state.growth_lost())
+        return growth_button_label(run_state.growth_capacity, 1, run_state.growth_lost(), run_state.growth_scale())
+    return growth_button_label(run_state.growth_capacity, units, run_state.growth_lost(), run_state.growth_scale())
 
 
 # ---- E-12 / E-1: records across every run -------------------------------

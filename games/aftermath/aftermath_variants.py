@@ -1,4 +1,4 @@
-"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28). Fixed tables and pure helpers; no browser calls, no state.
+"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28), cursed seasons (GE-7). Fixed tables and pure helpers; no browser calls, no state.
 
 Every variant is opt-in, chosen before a run's first event and shown beforehand, and none of them is decided by luck
 (a "surprise" is a fixed function of the run number, so the same run number always gets the same one)."""
@@ -115,3 +115,41 @@ def insight_for(run_number, event_index):
 def insights_in_run(run_number, event_count):
     """The 1-based event numbers of a run where an insight is possible."""
     return [index + 1 for index in range(event_count) if insight_for(run_number, index)]
+
+
+# GE-7: cursed seasons. Up to three curses can be taken before a run. Each makes the run harder in one stated way and
+# every curse taken raises the knowledge the run pays out (never lowers it), so taking none costs nothing and no
+# achievement needs a curse. The tier names are the bragging rights shown in Past Runs.
+CURSES = {
+    "deluge": {"label": "Deluge", "blurb": "every flood is 1.5\u00d7 as severe"},
+    "famine": {"label": "Famine", "blurb": "growth pays half as much"},
+    "blindfold": {"label": "Blindfold", "blurb": "Early Warning Systems does nothing this run"},
+}
+CURSE_FLOOD_FACTOR = 1.5
+CURSE_GROWTH_FACTOR = 0.5
+CURSE_KNOWLEDGE_MULTIPLIER = {0: 1.0, 1: 1.25, 2: 1.5, 3: 2.0}
+CURSE_TIERS = {1: "Singed", 2: "Scorched", 3: "Cinderborn"}
+
+
+def clean_curses(value):
+    """The valid, distinct curse keys in the catalogue's order (anything else in `value` is dropped)."""
+    chosen = set(value) if isinstance(value, (list, tuple, set)) else set()
+    return tuple(key for key in CURSES if key in chosen)
+
+
+def curse_multiplier(curses):
+    return CURSE_KNOWLEDGE_MULTIPLIER[len(clean_curses(curses))]
+
+
+def curse_tier(curses):
+    """'Singed' / 'Scorched' / 'Cinderborn' for 1 / 2 / 3 curses, '' for none."""
+    return CURSE_TIERS.get(len(clean_curses(curses)), "")
+
+
+def curse_text(curses):
+    """'Scorched (Deluge, Famine): knowledge x1.5' for the run summary and Past Runs; '' for none."""
+    curses = clean_curses(curses)
+    if not curses:
+        return ""
+    names = ", ".join(CURSES[key]["label"] for key in curses)
+    return f"{curse_tier(curses)} ({names}): knowledge \u00d7{curse_multiplier(curses):g}"

@@ -16,7 +16,7 @@ from aftermath_model_run import RunState
 from aftermath_persist import _now, skill_tree_strength
 from aftermath_renderer import render
 from aftermath_rules import DEFAULT_SCENARIO, SKILLS
-from aftermath_variants import DEFAULT_TWIST, TWISTS, clean_twist
+from aftermath_variants import DEFAULT_TWIST, TWISTS, clean_curses, clean_twist
 
 
 # B-23: a few honest, already-computed numbers for the hub's Climate Steward page. Written into the save as a
@@ -80,6 +80,8 @@ def get_state():
         **({"omens": True} if runstate.run.omens else {}),
         # GE-28: critical insights, only when switched on.
         **({"insight": True} if runstate.run.insight else {}),
+        # GE-7: the curses taken, only when there are any.
+        **({"curses": list(runstate.run.curses)} if runstate.run.curses else {}),
         # GE-23: the run timer's seconds so far, only for a run that is being timed.
         **({"timer_seconds": int(runstate.run.elapsed)} if runstate.run.timed and runstate.run.elapsed >= 1 else {}),
         # Z-3d: the resources after each event, only while the run can be compared with a ghost.
@@ -150,6 +152,7 @@ def load_state(data):
         runstate.run.starting_resources += TWISTS[saved_twist]["resources"]
     runstate.run.omens = data.get("omens") is True and not runstate.run.normalised  # GE-27
     runstate.run.insight = data.get("insight") is True and not runstate.run.normalised  # GE-28
+    runstate.run.curses = () if runstate.run.normalised else clean_curses(data.get("curses"))  # GE-7: bad values drop out
     runstate.event_badges = _clean_event_badges(data.get("event_badges"))
     if runstate.event_badges:
         _season_hook("aftermathAdoptBadges", json.dumps(runstate.event_badges))

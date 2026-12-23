@@ -25,7 +25,8 @@ from aftermath_rules import (
 )
 from aftermath_skillmap import record_skill_progress
 from aftermath_variants import (
-    DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, OMENS, TWISTS, clean_twist, insight_for, omen_for,
+    CURSE_FLOOD_FACTOR, CURSE_GROWTH_FACTOR, DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, OMENS, TWISTS, clean_curses,
+    clean_twist, curse_multiplier, insight_for, omen_for,
 )
 
 
@@ -62,6 +63,8 @@ class RunState:
         # bonuses, no skill or memory mitigation, severity from the code's draw at the
         # un-widened band. `challenge` keeps the code and the sender's result for comparison.
         self.normalised = bool(normalised)
+        # GE-7: the curses taken for this run (keys of CURSES, in catalogue order); saved only when there are any.
+        self.curses = ()
         self.draw = int(draw) if draw is not None else run_number
         self.challenge = challenge if self.normalised and isinstance(challenge, dict) else None
         self.event_index = 0
@@ -123,6 +126,13 @@ class RunState:
         self.twist = key
         return True
 
+    def set_curses(self, keys):
+        """GE-7: takes up to three curses for the run (unknown keys are dropped). Same rules as set_omens."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        self.curses = clean_curses(keys)
+        return True
+
     def set_omens(self, flag):
         """GE-27: switches the run's lucky breaks and dark omens on or off. Returns False once the run is under way,
         and for a friend's challenge run (it has the same numbers for everyone)."""
@@ -155,7 +165,10 @@ class RunState:
     def severity_modifier(self, index):
         """Everything an option multiplies into an event's severity (1.0 for a plain run)."""
         omen = self.omen_at(index)
-        return OMENS[omen]["factor"] if omen else 1.0
+        factor = OMENS[omen]["factor"] if omen else 1.0
+        if "deluge" in self.curses and self.schedule[index] == "flood":  # GE-7
+            factor *= CURSE_FLOOD_FACTOR
+        return factor
 
     def growth_locked(self):
         """GE-24: Rich Start cannot buy growth this run."""
@@ -166,7 +179,11 @@ class RunState:
 
     def growth_income(self):
         """The resources growth pays at each event (GE-24: some twists make the first units pay nothing)."""
-        return max(0, self.growth_capacity - self.growth_lost()) * GROWTH_INCOME_PER_UNIT
+        return int(max(0, self.growth_capacity - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
+
+    def growth_scale(self):
+        """GE-7: 0.5 under the Famine curse, else 1."""
+        return CURSE_GROWTH_FACTOR if "famine" in self.curses else 1.0
 
     @property
     def aid_given(self):
@@ -175,7 +192,10 @@ class RunState:
         return sum(entry_aid(e) for e in self.event_log)
 
     def _unlocked(self):
-        return frozenset() if self.normalised else (runstate.skill_tree.unlocked | founding_owned())
+        if self.normalised:
+            return frozenset()
+        owned = runstate.skill_tree.unlocked | founding_owned()
+        return owned - {"early_warning"} if "blindfold" in self.curses else owned  # GE-7: the Blindfold curse
 
     def _memory(self):
         return frozenset() if self.normalised else societal_memory
@@ -468,6 +488,7 @@ class RunState:
                         **({"twist": self.twist} if self.twist != DEFAULT_TWIST else {}),
                         **({"omens": True} if self.omens else {}),
                         **({"insight": True} if self.insight else {}),
+                        **({"curses": list(self.curses)} if self.curses else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -529,7 +550,12 @@ class RunState:
         flawless = flawless_count(self.event_log)
         insights = self.insight_count()  # GE-28
         bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE
+        before_curses = base + bonus
+        multiplier = curse_multiplier(self.curses)  # GE-7: never below 1, so a curse can only add
+        total = max(before_curses, int(before_curses * multiplier + 0.5))
         return {
+            "curse_multiplier": multiplier,
+            "curse_bonus": total - before_curses,
             "insights": insights,
             "resources": self.run_score(),
             "raw": raw,
@@ -538,7 +564,7 @@ class RunState:
             "flawless": flawless,
             "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE,
             "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
-            "total": base + bonus,
+            "total": total,
             "schedule_factor": factor,
         }
 

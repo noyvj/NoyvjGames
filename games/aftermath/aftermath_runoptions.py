@@ -3,15 +3,16 @@
 from js import document
 
 import aftermath_runstate as runstate
-from aftermath_persist import _el
+from aftermath_persist import _el, run_log_history
 from aftermath_variants import (
-    DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, INSIGHT_PERCENT, OMENS, SURPRISE_TWIST, TWISTS, insights_in_run, omens_in_run, resolve_twist_choice, twist_for_run_number,
-    twist_text,
+    CURSE_TIERS, CURSES, DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, INSIGHT_PERCENT, OMENS, SURPRISE_TWIST, TWISTS,
+    curse_multiplier, curse_tier, insights_in_run, omens_in_run, resolve_twist_choice, twist_for_run_number, twist_text,
 )
 
 
 TWIST_CHOICES = [(key, twist["label"]) for key, twist in TWISTS.items()] + [(SURPRISE_TWIST, "Surprise me (fixed by the run number)")]
-RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle")  # the controls whose change event applies the options (game.py wires them)
+CURSE_IDS = {key: f"curse-{key}-toggle" for key in CURSES}
+RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle") + tuple(CURSE_IDS.values())  # the controls whose change event applies the options (game.py wires them)
 INTRO = (
     "Optional ways to start a run. Pick them before your first event; a run under way keeps what it began with. "
     "Nothing here is required for anything in the game, and none of it is left to chance."
@@ -69,6 +70,12 @@ def build_run_options():
     body.appendChild(_make("p", "omens-blurb", "comparison-message"))
     _check_row(body, "insight-toggle", f"Critical insights (a flawless defence at about {INSIGHT_PERCENT}% of events earns double knowledge)")
     body.appendChild(_make("p", "insight-blurb", "comparison-message"))
+    group = _make("fieldset", "curses-group", "run-option-group")
+    group.appendChild(_make("legend", None, "", "Cursed seasons (optional, up to three)"))
+    for key, curse in CURSES.items():
+        _check_row(group, CURSE_IDS[key], f"{curse['label']}: {curse['blurb']}")
+    group.appendChild(_make("p", "curses-blurb", "comparison-message"))
+    body.appendChild(group)
     status = _make("p", "run-options-status", "comparison-message")
     status.setAttribute("role", "status")
     body.appendChild(status)
@@ -101,6 +108,7 @@ def apply_run_options(run):
     run.set_twist(resolve_twist_choice(_value("twist-select", DEFAULT_TWIST), run.run_number))
     run.set_omens(_checked("omens-toggle"))  # GE-27
     run.set_insight(_checked("insight-toggle"))  # GE-28
+    run.set_curses([key for key, element_id in CURSE_IDS.items() if _checked(element_id)])  # GE-7
 
 
 def options_editable():
@@ -144,6 +152,25 @@ def insight_line(run_number, event_count, on):
     return f"On. Run {run_number}: events {where} are insight events (a flawless defence there earns +{1 + INSIGHT_BONUS_KNOWLEDGE})."
 
 
+def best_curse_tier():
+    """GE-7: the highest tier of cursed season finished so far, from the saved run log ('' when none)."""
+    best = 0
+    for entry in run_log_history:
+        curses = entry.get("curses") if isinstance(entry, dict) else None
+        if isinstance(curses, list):
+            best = max(best, len([c for c in curses if c in CURSES]))
+    return CURSE_TIERS.get(best, "")
+
+
+def curses_line(chosen):
+    """GE-7: what the chosen curses are worth, and the tier, in words (the checkboxes carry the details)."""
+    best = best_curse_tier()
+    record = f" Your best so far: {best}." if best else ""
+    if not chosen:
+        return "None taken: knowledge is paid out as usual. Each curse taken raises it (one \u00d71.25, two \u00d71.5, three \u00d72)." + record
+    return f"{curse_tier(chosen)}: {len(chosen)} curse{'s' if len(chosen) != 1 else ''}, knowledge \u00d7{curse_multiplier(chosen):g}." + record
+
+
 def render_run_options():
     """Keeps the Run options controls in step with the live run: locked once the run is under way."""
     run = runstate.run
@@ -169,6 +196,16 @@ def render_run_options():
     if insight_blurb is not None:
         insight_number = run.run_number if not editable else next_run_number()
         insight_blurb.innerText = insight_line(insight_number, len(run.schedule), run.insight if not editable else _checked("insight-toggle"))
+    for key, element_id in CURSE_IDS.items():  # GE-7
+        box = _el(element_id)
+        if box is not None:
+            if run.can_change_options() and not run.normalised:
+                box.checked = key in run.curses
+            box.disabled = not editable
+    curses_blurb = _el("curses-blurb")
+    if curses_blurb is not None:
+        chosen = [key for key, element_id in CURSE_IDS.items() if _checked(element_id)] if editable else list(run.curses)
+        curses_blurb.innerText = curses_line(chosen)
     omens_blurb = _el("omens-blurb")
     if omens_blurb is not None:
         number = next_run_number()
@@ -181,7 +218,7 @@ def render_run_options():
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else [])
+        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
         status.innerText = (
             "Active in this run: " + ", ".join(parts) + "." if parts else "No run options are active in this run."
         )

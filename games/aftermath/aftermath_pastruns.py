@@ -17,7 +17,7 @@ from aftermath_rules import (
     SEVERITY_VARIATION_RANGE_PER_SKILL, SKILLS, adjusted_score, adjusted_text, severity_bounds,
     severity_label,
 )
-from aftermath_variants import omen_text
+from aftermath_variants import curse_text, omen_text
 
 
 # ===========================================================================
@@ -415,6 +415,7 @@ def _past_run_card(index, entry, is_record):
         f" · {run_mode_label(entry)}"
         + (f" · neighbour aid +{entry['neighbour_aid']:.0f}" if entry.get("neighbour_aid") else "")  # R-31
         + (f" · {look_label(entry_look(entry))}" if entry_look(entry) != DEFAULT_LOOK else "")  # GE-25
+        + (f" · \U0001F525 {curse_text(entry['curses'])}" if curse_text(entry.get("curses")) else "")  # GE-7: bragging rights
         + (f" · \u23f1 {format_duration(entry_seconds(entry))}{' (fastest)' if run_number == fastest_run_number() else ''}" if entry_seconds(entry) is not None else "")  # GE-23
         + (" · archived" if run_number in runstate.meta["archived_runs"] else "")
     )

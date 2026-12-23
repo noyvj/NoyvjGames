@@ -13,7 +13,7 @@ from aftermath_rules import (
     SCENARIOS, adjusted_text, entry_is_flawless, entry_mitigation, entry_prevented, flawless_count,
     held_streak, severity_label,
 )
-from aftermath_variants import INSIGHT_BONUS_KNOWLEDGE, INSIGHT_SPARKLE, omen_text
+from aftermath_variants import INSIGHT_BONUS_KNOWLEDGE, INSIGHT_SPARKLE, curse_text, omen_text
 
 
 # ---- GE-15 hint, GE-13 popup, E-5 announcements -------------------------
@@ -124,6 +124,8 @@ def knowledge_breakdown_lines(run_state):
         )
     if info["insights"]:  # GE-28
         lines.append(f"{INSIGHT_SPARKLE} x{info['insights']}: +{info['insight_bonus']} knowledge (a flawless defence at an insight event is worth double)")
+    if info["curse_bonus"]:  # GE-7
+        lines.append(f"{curse_text(run_state.curses)}: +{info['curse_bonus']} knowledge")
     lines.append(f"Total: {info['total']} knowledge point{'s' if info['total'] != 1 else ''}")
     return lines
 
@@ -135,6 +137,8 @@ def knowledge_preview_detail(run_state):
         detail += f", +{info['flawless_bonus']} Flawless Defense"
     if info["insights"]:  # GE-28
         detail += f", +{info['insight_bonus']} critical insight"
+    if info["curse_bonus"]:  # GE-7
+        detail += f", +{info['curse_bonus']} cursed season"
     return f" ({detail})"
 
 
@@ -147,7 +151,8 @@ def run_summary_text(run_state=None):
     lines = [
         f"Aftermath: {name}, run {run_state.run_number} ({scenario}{', extended' if run_state.extended else ''})"
         + ("" if done else " - in progress")
-        + (f" - with neighbour aid +{run_state.aid_given:.0f}" if run_state.aid_given else ""),  # R-31
+        + (f" - with neighbour aid +{run_state.aid_given:.0f}" if run_state.aid_given else "")  # R-31
+        + (f" - {curse_text(run_state.curses)}" if run_state.curses else ""),  # GE-7
         f"{'Score' if done else 'Resources so far'}: {run_state.run_score():.0f}"
         + (f" ({adjusted_text(run_state.run_score(), run_state.event_log)})" if done else "")
         + (f" | Knowledge earned: {run_state.knowledge_points_earned()}" if done else ""),
