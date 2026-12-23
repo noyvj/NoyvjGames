@@ -13,7 +13,8 @@ from aftermath_bonuses import (
 )
 from aftermath_challenges import _note_challenge_result, _record_shared_daily, file_run_ghost
 from aftermath_chronicle import _chronicle_payout_notes
-from aftermath_pastruns import _report_hardest_schedule
+from aftermath_monuments import earn_monument
+from aftermath_pastruns import _report_hardest_schedule, expected_damage_range
 from aftermath_persist import (
     _now, note_curriculum_run, run_log_history, save_highest_awarded_run, save_legacy_event_counts,
     save_legacy_events, save_run_history, save_run_log_history, skill_tree_strength, societal_memory,
@@ -21,9 +22,14 @@ from aftermath_persist import (
 from aftermath_rules import (
     DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_LABEL, EVENT_SCHEDULE, FLAWLESS_BONUS_KNOWLEDGE, GROWTH_COST,
     GROWTH_INCOME_PER_UNIT, MAX_MITIGATION, RESILIENCE_COST, RESILIENCE_MITIGATION_PER_UNIT, SCENARIOS,
-    STARTING_RESOURCES, entry_is_flawless, event_severity, flawless_count, severity_label,
+    SKILLS, STARTING_RESOURCES, entry_is_flawless, event_severity, flawless_count, severity_label,
 )
 from aftermath_skillmap import record_skill_progress
+from aftermath_variants import (
+    BET_RETURN_SHARE, BET_STAKE, CURSE_FLOOD_FACTOR, CURSE_GROWTH_FACTOR, DEFAULT_TWIST, EMERGENCY_ACTIONS,
+    INSIGHT_BONUS_KNOWLEDGE, INSURANCE_RECOVER_SHARE, OMENS, TWISTS, bet_limit, clean_curses, clean_twist,
+    curse_multiplier, insight_for, insurance_premium, omen_for,
+)
 
 
 class RunState:
@@ -59,6 +65,8 @@ class RunState:
         # bonuses, no skill or memory mitigation, severity from the code's draw at the
         # un-widened band. `challenge` keeps the code and the sender's result for comparison.
         self.normalised = bool(normalised)
+        # GE-7: the curses taken for this run (keys of CURSES, in catalogue order); saved only when there are any.
+        self.curses = ()
         self.draw = int(draw) if draw is not None else run_number
         self.challenge = challenge if self.normalised and isinstance(challenge, dict) else None
         self.event_index = 0
@@ -95,6 +103,180 @@ class RunState:
         # E-18: how the most recent event's damage was worked out. In memory
         # only (never saved): after a load there is no breakdown to show.
         self.last_breakdown = None
+        # GE-24: the starting twist this run began with (a key of TWISTS). Saved only when it is not "none".
+        self.twist = DEFAULT_TWIST
+        # GE-6 / GE-12: emergency actions spent this run, the one paid for the next event, and the cover held for it.
+        self.emergency_used = []
+        self.emergency_armed = None
+        self.cover = None  # {"kind": "insurance"|"bet", "paid": int, "limit": float}
+        # GE-27: opt-in lucky breaks and dark omens (saved only when on).
+        self.omens = False
+        # GE-28: opt-in critical insights (saved only when on).
+        self.insight = False
+
+    def can_change_options(self):
+        """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
+        return self.event_index == 0 and not self.allocation_history and not self.is_complete()
+
+    def set_twist(self, key):
+        """GE-24: begins the run with a quirk, taking back the previous one's changes first, so choosing again never
+        stacks. Returns False (nothing changed) once the run is under way, and for a friend's challenge run."""
+        key = clean_twist(key)
+        if not self.can_change_options() or (self.normalised and key != DEFAULT_TWIST):
+            return False
+        old, new = TWISTS[self.twist], TWISTS[key]
+        self.resources += new["resources"] - old["resources"]
+        self.resilience_capacity += new["resilience"] - old["resilience"]
+        self.growth_capacity += new.get("growth", 0) - old.get("growth", 0)
+        self.starting_resources = self.resources
+        self.twist = key
+        return True
+
+    # ---- GE-6: emergency actions ----------------------------------------------------------------
+    def emergency_bonus(self):
+        """The extra mitigation the armed emergency action adds to the next event (0 when none is armed)."""
+        return EMERGENCY_ACTIONS[self.emergency_armed]["bonus"] if self.emergency_armed in EMERGENCY_ACTIONS else 0.0
+
+    def emergency_status(self, key):
+        """(state, why): "ready", "armed", "used", "locked", "short", "capped", "busy" or "closed", and the sentence."""
+        action = EMERGENCY_ACTIONS[key]
+        if self.is_complete() or self.normalised:
+            return "closed", "Emergency actions are not available here."
+        if self.emergency_armed == key:
+            return "armed", ""
+        if key in self.emergency_used:
+            return "used", "Already used this run."
+        if action["skill"] not in self._unlocked():
+            return "locked", f"Unlocked by the {SKILLS[action['skill']]['label']} skill."
+        if self.emergency_armed is not None:
+            return "busy", "One emergency action per event."
+        if self.resources < action["cost"]:
+            return "short", f"Needs {action['cost']} resources."
+        if self.mitigation_for(self.next_event_type()) >= MAX_MITIGATION - 1e-9:
+            return "capped", "Mitigation is already at the cap, so it would add nothing."
+        return "ready", ""
+
+    def arm_emergency(self, key):
+        """Pays for an emergency action now; it applies to the next event only. Returns True when it was armed."""
+        if key not in EMERGENCY_ACTIONS or self.emergency_status(key)[0] != "ready":
+            return False
+        self.resources -= EMERGENCY_ACTIONS[key]["cost"]
+        self.emergency_armed = key
+        return True
+
+    def disarm_emergency(self):
+        """Cancels the armed action before the event and gives its cost back. Nothing is lost."""
+        if self.emergency_armed not in EMERGENCY_ACTIONS or self.is_complete():
+            return False
+        self.resources += EMERGENCY_ACTIONS[self.emergency_armed]["cost"]
+        self.emergency_armed = None
+        return True
+
+    # ---- GE-12: insurance and bets ------------------------------------------------------------------
+    def cover_quote(self):
+        """The prices and limits for the next event, from the preview range the player can see, or None."""
+        if self.is_complete() or self.normalised:
+            return None
+        low, high = expected_damage_range(self)
+        return {"low": low, "high": high, "premium": insurance_premium(low, high), "stake": BET_STAKE, "limit": bet_limit(low, high)}
+
+    def set_cover(self, kind):
+        """Buys insurance or places a bet on the next event (one cover at a time). Returns True when it was bought."""
+        quote = self.cover_quote()
+        if quote is None or self.cover is not None or kind not in ("insurance", "bet"):
+            return False
+        paid = quote["premium"] if kind == "insurance" else quote["stake"]
+        if self.resources < paid:
+            return False
+        self.resources -= paid
+        self.cover = {"kind": kind, "paid": paid, "limit": quote["limit"] if kind == "bet" else 0.0}
+        return True
+
+    def clear_cover(self):
+        """Cancels the cover before the event: the full price comes back."""
+        if self.cover is None or self.is_complete():
+            return False
+        self.resources += self.cover["paid"]
+        self.cover = None
+        return True
+
+    def _settle_cover_and_emergency(self, damage):
+        """After an event's damage is taken: pays out insurance or a won bet, spends the armed emergency action, and
+        returns the extra event_log fields describing them (empty for a plain event)."""
+        extras = {}
+        if self.cover is not None:
+            kind, paid = self.cover["kind"], self.cover["paid"]
+            if kind == "insurance":
+                back = round(damage * INSURANCE_RECOVER_SHARE, 1)
+            else:
+                back = round(paid * BET_RETURN_SHARE, 1) if damage <= self.cover["limit"] + 1e-9 else 0
+            self.resources += back
+            extras["cover"] = {"kind": kind, "paid": paid, "back": back}
+            self.cover = None
+        if self.emergency_armed in EMERGENCY_ACTIONS:
+            extras["emergency"] = self.emergency_armed
+            self.emergency_used.append(self.emergency_armed)
+            self.emergency_armed = None
+        return extras
+
+    def set_curses(self, keys):
+        """GE-7: takes up to three curses for the run (unknown keys are dropped). Same rules as set_omens."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        self.curses = clean_curses(keys)
+        return True
+
+    def set_omens(self, flag):
+        """GE-27: switches the run's lucky breaks and dark omens on or off. Returns False once the run is under way,
+        and for a friend's challenge run (it has the same numbers for everyone)."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        self.omens = bool(flag)
+        return True
+
+    def set_insight(self, flag):
+        """GE-28: switches critical insights on or off, under the same rules as set_omens."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        self.insight = bool(flag)
+        return True
+
+    def insight_at(self, index):
+        """GE-28: True when a flawless defence at event `index` would earn double knowledge (always False when off)."""
+        return bool(self.insight and not self.normalised and insight_for(self.run_number, index))
+
+    def insight_count(self):
+        """How many of the events faced were a flawless defence at an insight event."""
+        return sum(1 for entry in self.event_log if entry.get("insight") is True and entry_is_flawless(entry))
+
+    def omen_at(self, index):
+        """GE-27: "lucky", "dark" or None for event `index` of this run (always None with the option off)."""
+        if not self.omens or self.normalised:
+            return None
+        return omen_for(self.run_number, index)
+
+    def severity_modifier(self, index):
+        """Everything an option multiplies into an event's severity (1.0 for a plain run)."""
+        omen = self.omen_at(index)
+        factor = OMENS[omen]["factor"] if omen else 1.0
+        if "deluge" in self.curses and self.schedule[index] == "flood":  # GE-7
+            factor *= CURSE_FLOOD_FACTOR
+        return factor
+
+    def growth_locked(self):
+        """GE-24: Rich Start cannot buy growth this run."""
+        return bool(TWISTS[self.twist]["growth_locked"])
+
+    def growth_lost(self):
+        return TWISTS[self.twist]["growth_lost"]
+
+    def growth_income(self):
+        """The resources growth pays at each event (GE-24: some twists make the first units pay nothing)."""
+        return int(max(0, self.growth_capacity - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
+
+    def growth_scale(self):
+        """GE-7: 0.5 under the Famine curse, else 1."""
+        return CURSE_GROWTH_FACTOR if "famine" in self.curses else 1.0
 
     @property
     def aid_given(self):
@@ -103,7 +285,10 @@ class RunState:
         return sum(entry_aid(e) for e in self.event_log)
 
     def _unlocked(self):
-        return frozenset() if self.normalised else (runstate.skill_tree.unlocked | founding_owned())
+        if self.normalised:
+            return frozenset()
+        owned = runstate.skill_tree.unlocked | founding_owned()
+        return owned - {"early_warning"} if "blindfold" in self.curses else owned  # GE-7: the Blindfold curse
 
     def _memory(self):
         return frozenset() if self.normalised else societal_memory
@@ -117,7 +302,7 @@ class RunState:
         plain band so both players face the same numbers."""
         if self.normalised:
             return event_severity(self.draw, index, 0, 0)
-        return event_severity(self.run_number, index, skill_tree_strength())
+        return event_severity(self.run_number, index, skill_tree_strength()) * self.severity_modifier(index)
 
     def is_complete(self):
         return self.event_index >= len(self.schedule)
@@ -140,7 +325,7 @@ class RunState:
         return True
 
     def invest_growth(self, record=True):
-        if self.resources < GROWTH_COST:
+        if self.growth_locked() or self.resources < GROWTH_COST:
             return False
         self.resources -= GROWTH_COST
         self.growth_capacity += 1
@@ -220,6 +405,8 @@ class RunState:
         the original rule (one unit whenever it is affordable); x5 and Max
         stop at the resource limit and, for resilience, at the 85% cap."""
         cost = RESILIENCE_COST if kind == "resilience" else GROWTH_COST
+        if kind == "growth" and self.growth_locked():  # GE-24
+            return 0
         affordable = int(self.resources // cost)
         if step == 1:
             return 1 if affordable >= 1 else 0
@@ -275,7 +462,7 @@ class RunState:
         """Total damage reduction for one event: the general mitigation
         plus any category-specific specialization bonus, still capped at
         MAX_MITIGATION so nothing ever reaches full immunity."""
-        return min(MAX_MITIGATION, self.mitigation_fraction() + self.category_bonus(event_type))
+        return min(MAX_MITIGATION, self.mitigation_fraction() + self.category_bonus(event_type) + self.emergency_bonus())
 
     def damage_breakdown(self, event_type, severity):
         """E-18: base damage, the severity change, each mitigation source (in
@@ -291,10 +478,11 @@ class RunState:
             ("Mutual Aid Network", mutual_aid_mitigation_bonus(self._unlocked())),
             ("Category skill", category_skill_bonus(event_type, self._unlocked())),
             ("Societal memory", category_memory_bonus(event_type, self._memory())),
+            ("Emergency action", self.emergency_bonus()),  # GE-6
         ]
         general_raw = sources[0][1] + sources[1][1] + sources[2][1]
         general = min(MAX_MITIGATION, general_raw)
-        total = min(MAX_MITIGATION, general + sources[3][1] + sources[4][1])
+        total = min(MAX_MITIGATION, general + sources[3][1] + sources[4][1] + sources[5][1])
         raw_total = sum(amount for _, amount in sources)
         return {
             "type": event_type,
@@ -319,7 +507,7 @@ class RunState:
             return False
 
         self._timer_touch()  # GE-23
-        self.resources += self.growth_capacity * GROWTH_INCOME_PER_UNIT
+        self.resources += self.growth_income()  # GE-24: a twist can make the first units pay nothing
         aid = neighbour_aid_due(self)  # R-31: planned, shown beforehand, a fixed function of the run number
         self.resources += aid
 
@@ -329,7 +517,15 @@ class RunState:
         self.last_breakdown = self.damage_breakdown(event_type, severity)  # E-18
         self.resources = max(0.0, self.resources - damage)
         self.damage_taken += damage
-        self.event_log.append({"type": event_type, "damage": damage, "severity": severity, **({"aid": aid} if aid else {})})
+        extras = self._settle_cover_and_emergency(damage)  # GE-6 / GE-12
+        omen = self.omen_at(self.event_index)  # GE-27
+        insight = self.insight_at(self.event_index)  # GE-28
+        self.event_log.append({
+            "type": event_type, "damage": damage, "severity": severity,
+            **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **extras,
+        })
+        if insight and entry_is_flawless(self.event_log[-1]):
+            self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double
         self.event_index += 1
         self.resources_log.append(self.resources)  # Z-3d
         self.allocation_history = []  # GE-18: nothing to undo after Resolve
@@ -383,6 +579,11 @@ class RunState:
                         **({"neighbour_aid": self.aid_given} if self.aid_given else {}),
                         # GE-25: the settlement's look this run, only written when it is not the default.
                         **({"look": self.look} if self.look != DEFAULT_LOOK else {}),
+                        # GE-24 / GE-27: the options this run was played with, only when they were on.
+                        **({"twist": self.twist} if self.twist != DEFAULT_TWIST else {}),
+                        **({"omens": True} if self.omens else {}),
+                        **({"insight": True} if self.insight else {}),
+                        **({"curses": list(self.curses)} if self.curses else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -392,6 +593,7 @@ class RunState:
                 save_highest_awarded_run(runstate.highest_awarded_run)
                 file_run_ghost(self)  # Z-3d
                 _chronicle_payout_notes(self)  # E-7: a memory that formed and a lesson that was finished
+                earn_monument(self)  # GE-30: a top-three score leaves a monument
                 record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
                 _season_run_finished(self.resources)
                 if not self.custom_events:  # E-13: a hand-built schedule never competes on the board
@@ -442,15 +644,23 @@ class RunState:
         if factor < 1.0:
             base = max(1, round(base * factor))
         flawless = flawless_count(self.event_log)
-        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE
+        insights = self.insight_count()  # GE-28
+        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE
+        before_curses = base + bonus
+        multiplier = curse_multiplier(self.curses)  # GE-7: never below 1, so a curse can only add
+        total = max(before_curses, int(before_curses * multiplier + 0.5))
         return {
+            "curse_multiplier": multiplier,
+            "curse_bonus": total - before_curses,
+            "insights": insights,
             "resources": self.run_score(),
             "raw": raw,
             "base": base,
             "floor_applied": raw < 1,
             "flawless": flawless,
-            "flawless_bonus": bonus,
-            "total": base + bonus,
+            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE,
+            "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
+            "total": total,
             "schedule_factor": factor,
         }
 

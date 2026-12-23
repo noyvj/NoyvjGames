@@ -7,17 +7,19 @@ from aftermath_achievements import (
     legacy_message, progress_comparison, progress_message, societal_memory_message,
     update_achievements_display,
 )
-from aftermath_bonuses import entry_aid, growth_income_now, render_neighbour_aid
+from aftermath_bonuses import entry_aid, render_neighbour_aid
 from aftermath_challenges import challenge_result_text, render_builder, render_challenge, render_ghost
 from aftermath_chronicle import render_chronicle, render_founding
 from aftermath_codex import (
     INVEST_STEPS, growth_step_label, render_codex_panel, render_stats_panel, resilience_button_label,
     set_invest_step,
 )
+from aftermath_eventactions import render_event_actions
 from aftermath_flourish import (
     render_achievement_strip, render_dock_resources, render_hit_number, render_mood_strip,
     render_settlement_look,
 )
+from aftermath_monuments import render_monuments
 from aftermath_panels import (
     _flash_element, extended_epilogue_text, generational_memory_text, render_info_page, render_real_world,
     update_changelog_display,
@@ -28,11 +30,13 @@ from aftermath_pastruns import (
     runs_completed_text, severity_tooltip_text, streak_text, toughest_badge_title, toughest_run_text,
     toughest_run_yet, toughest_survived_run_badge_earned,
 )
+from aftermath_reel import render_run_reel
 from aftermath_persist import curriculum_message
 from aftermath_rules import (
     EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, EVENT_SCHEDULE, SCENARIOS, SKILLS, adjusted_text,
     severity_label,
 )
+from aftermath_runoptions import render_run_options
 from aftermath_runview import (
     epitaph_hidden, epitaph_text, flawless_hint_text, knowledge_breakdown_lines, knowledge_preview_detail,
     render_damage_popup, render_damage_waterfall, render_run_timer, render_schedule_strip, skill_helps_text,
@@ -44,6 +48,7 @@ from aftermath_skillmap import (
 from aftermath_tools import (
     render_presets, render_route_planner, render_save_health, render_schedule_text, render_skill_filters,
 )
+from aftermath_variants import INSIGHT_SPARKLE, cover_text, omen_text
 
 
 # ---- GE-18 / E-15 handlers ---------------------------------------------
@@ -84,8 +89,11 @@ def render():
     render_founding()  # GE-10
     render_mood_strip()  # GE-20
     render_settlement_look()  # GE-25
+    render_monuments()  # GE-30
     render_hit_number()  # GE-14
     render_run_timer()  # GE-23
+    render_run_options()  # GE-24
+    render_event_actions()  # GE-6 / GE-12
     render_dock_resources()  # E-26
     render_chronicle()  # E-7
     render_challenge()  # E-4
@@ -93,7 +101,7 @@ def render():
     document.getElementById("resources-display").innerText = f"Resources: {runstate.run.resources:.0f}"
     document.getElementById("resilience-display").innerText = f"Resilience: {runstate.run.resilience_capacity}"
     document.getElementById("growth-display").innerText = (
-        f"Growth: {runstate.run.growth_capacity} (+{growth_income_now(runstate.run.growth_capacity)} resources/event)"
+        f"Growth: {runstate.run.growth_capacity} (+{runstate.run.growth_income()} resources/event)"
     )
     document.getElementById("runs-completed-display").innerText = runs_completed_text()  # E4/E25
     document.getElementById("settlement-badge-toughest").classList.remove("settlement-badge--earned")
@@ -159,6 +167,7 @@ def render():
             f"{adjusted_text(runstate.run.run_score(), runstate.run.event_log)}"  # E-9
         )
         run_summary_panel.appendChild(stats)
+        render_run_reel(run_summary_panel, runstate.run)  # GE-29: the worst hit and the best save, before the table
         _render_event_breakdown_lines(run_summary_panel, runstate.run.event_log)
         # E-23: where the knowledge points came from.
         breakdown = document.createElement("div")
@@ -200,7 +209,8 @@ def render():
         )
         next_type = runstate.run.next_event_type()
         next_event_el = document.getElementById("next-event-display")
-        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}"
+        next_omen = omen_text(runstate.run.omen_at(runstate.run.event_index))  # GE-27: shown before the event
+        next_event_el.innerText = f"Next: {EVENT_ICON[next_type]} {EVENT_LABEL[next_type]}" + (f" \u2014 {next_omen}" if next_omen else "")
         next_event_el.className = f"status-line event-category--{EVENT_CATEGORY[next_type]}"
 
         # E8/E16: expected-damage-this-event preview, numeric severity band.
@@ -239,6 +249,9 @@ def render():
             f"Last: {EVENT_ICON[last['type']]} {EVENT_LABEL[last['type']]} "
             f"— {last['damage']:.0f} damage ({severity_label(last['severity'])} intensity)"
             + (f" · neighbours sent +{entry_aid(last):.0f}" if entry_aid(last) else "")  # R-31
+            + (f" \u00b7 {omen_text(last.get('omen'))}" if last.get("omen") else "")  # GE-27
+            + (f" \u00b7 {INSIGHT_SPARKLE} Double knowledge." if last.get("insight") else "")  # GE-28
+            + (f" \u00b7 {cover_text(last.get('cover'))}" if cover_text(last.get("cover")) else "")  # GE-12
         )
         # E19: distinct visual intensity per event severity, alongside the
         # pre-existing weather/non-weather/social category class.

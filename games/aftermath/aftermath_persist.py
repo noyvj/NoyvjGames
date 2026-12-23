@@ -590,6 +590,23 @@ def _sanitize_ghosts(value):
     return out
 
 
+def _sanitize_monuments(value):
+    """GE-30: meta["monuments"], [{"run", "score", "rank", "name"}] oldest first, at most 30, each field checked."""
+    out = []
+    if not isinstance(value, list):
+        return out
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        run_number, score, rank, name = item.get("run"), item.get("score"), item.get("rank"), item.get("name")
+        if any(isinstance(v, bool) or not isinstance(v, int) for v in (run_number, score, rank)):
+            continue
+        if run_number < 1 or run_number > 10 ** 9 or not 0 <= score <= 10 ** 9 or rank not in (1, 2, 3) or not isinstance(name, str):
+            continue
+        out.append({"run": run_number, "score": score, "rank": rank, "name": name.strip()[:SETTLEMENT_NAME_MAX] or "Unnamed settlement"})
+    return out[-30:]
+
+
 def _sanitize_meta(data):
     meta = _default_meta()
     if not isinstance(data, dict):
@@ -626,6 +643,9 @@ def _sanitize_meta(data):
     ghosts = _sanitize_ghosts(data.get("ghosts"))  # Z-3d: the key exists only once a ghost does
     if ghosts:
         meta["ghosts"] = ghosts
+    monuments = _sanitize_monuments(data.get("monuments"))  # GE-30: the key exists only once a monument does
+    if monuments:
+        meta["monuments"] = monuments
     return meta
 
 

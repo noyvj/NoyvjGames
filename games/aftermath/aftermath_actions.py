@@ -16,6 +16,7 @@ from aftermath_chronicle import chronicle_note, founding_ready, founding_refund_
 from aftermath_model_run import RunState
 from aftermath_persist import FOUNDING_MAX_STARS, _el, _now, save_meta
 from aftermath_renderer import render
+from aftermath_runoptions import apply_run_options
 from aftermath_rules import DEFAULT_SCENARIO, SCENARIOS
 from aftermath_runview import announce
 
@@ -122,6 +123,7 @@ def leave_challenge(event=None):
         extended=bool(extended.checked) if extended is not None else False,
         scenario=scenario.value if scenario is not None and scenario.value in SCENARIOS else DEFAULT_SCENARIO,
     )
+    apply_run_options(runstate.run)  # GE-24
     _reset_run_ui_state()
     runstate.challenge_status_text = "Left the challenge: back to your own settlement."
     render()
@@ -139,6 +141,7 @@ def start_custom_run(name):
     if runstate.run.normalised:
         number = runstate.highest_awarded_run + 1
     runstate.run = RunState(run_number=number, custom_events=entry["events"], custom_name=entry["name"])
+    apply_run_options(runstate.run)  # GE-24
     _reset_run_ui_state()
     return f"Started a run on {entry['name']}: {len(entry['events'])} events. It is tagged as a custom schedule."
 
@@ -171,6 +174,7 @@ def start_new_run(event=None):
     # A finished challenge run never counted as a numbered run, so the next real one follows the last awarded.
     base = runstate.highest_awarded_run if runstate.run.normalised else runstate.run.run_number
     runstate.run = RunState(run_number=max(base, runstate.highest_awarded_run) + 1, extended=extended, scenario=scenario)
+    apply_run_options(runstate.run)  # GE-24: the Run options panel's choices
     render()
     _check_new_achievements_for_toast()
 

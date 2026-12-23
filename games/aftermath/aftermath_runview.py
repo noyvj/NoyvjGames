@@ -13,6 +13,7 @@ from aftermath_rules import (
     SCENARIOS, adjusted_text, entry_is_flawless, entry_mitigation, entry_prevented, flawless_count,
     held_streak, severity_label,
 )
+from aftermath_variants import EMERGENCY_ACTIONS, INSIGHT_BONUS_KNOWLEDGE, INSIGHT_SPARKLE, cover_text, curse_text, omen_text
 
 
 # ---- GE-15 hint, GE-13 popup, E-5 announcements -------------------------
@@ -29,10 +30,16 @@ def flawless_hint_text(run_state):
     limit = flawless_threshold(event_type)
     damage, _severity = expected_next_event_damage(run_state)
     status = "on track" if damage <= limit + 1e-9 else f"expected {damage:.0f}"
-    return (
+    text = (
         f"Flawless Defense (+{FLAWLESS_BONUS_KNOWLEDGE} knowledge): hold {EVENT_LABEL[event_type]} damage to "
         f"{limit:.0f} or less ({status})."
     )
+    if run_state.insight_at(run_state.event_index):  # GE-28: said beforehand, never a surprise
+        text += (
+            f" {INSIGHT_SPARKLE} This is an insight event: a flawless defence here earns "
+            f"+{FLAWLESS_BONUS_KNOWLEDGE + INSIGHT_BONUS_KNOWLEDGE} instead."
+        )
+    return text
 
 
 def event_announcement(entry):
@@ -40,8 +47,14 @@ def event_announcement(entry):
     text = (
         f"{EVENT_LABEL[entry['type']]} hit, {entry['damage']:.0f} damage, {prevented:.0f} prevented."
     )
+    if entry.get("omen"):  # GE-27
+        text += f" {omen_text(entry['omen'])}."
+    if entry.get("emergency") in EMERGENCY_ACTIONS:  # GE-6
+        text += f" {EMERGENCY_ACTIONS[entry['emergency']]['label']} used."
+    if cover_text(entry.get("cover")):  # GE-12
+        text += f" You were {cover_text(entry['cover'])}."
     if entry_is_flawless(entry):
-        text += " Flawless Defense."
+        text += " Flawless Defense." + (f" {INSIGHT_SPARKLE} Double knowledge." if entry.get("insight") else "")
     return text
 
 
@@ -113,6 +126,10 @@ def knowledge_breakdown_lines(run_state):
         lines.append(
             f"Flawless Defense x{info['flawless']}: +{info['flawless_bonus']} knowledge"
         )
+    if info["insights"]:  # GE-28
+        lines.append(f"{INSIGHT_SPARKLE} x{info['insights']}: +{info['insight_bonus']} knowledge (a flawless defence at an insight event is worth double)")
+    if info["curse_bonus"]:  # GE-7
+        lines.append(f"{curse_text(run_state.curses)}: +{info['curse_bonus']} knowledge")
     lines.append(f"Total: {info['total']} knowledge point{'s' if info['total'] != 1 else ''}")
     return lines
 
@@ -122,6 +139,10 @@ def knowledge_preview_detail(run_state):
     detail = f"{info['base']} from {info['resources']:.0f} resources"
     if info["flawless"]:
         detail += f", +{info['flawless_bonus']} Flawless Defense"
+    if info["insights"]:  # GE-28
+        detail += f", +{info['insight_bonus']} critical insight"
+    if info["curse_bonus"]:  # GE-7
+        detail += f", +{info['curse_bonus']} cursed season"
     return f" ({detail})"
 
 
@@ -134,7 +155,8 @@ def run_summary_text(run_state=None):
     lines = [
         f"Aftermath: {name}, run {run_state.run_number} ({scenario}{', extended' if run_state.extended else ''})"
         + ("" if done else " - in progress")
-        + (f" - with neighbour aid +{run_state.aid_given:.0f}" if run_state.aid_given else ""),  # R-31
+        + (f" - with neighbour aid +{run_state.aid_given:.0f}" if run_state.aid_given else "")  # R-31
+        + (f" - {curse_text(run_state.curses)}" if run_state.curses else ""),  # GE-7
         f"{'Score' if done else 'Resources so far'}: {run_state.run_score():.0f}"
         + (f" ({adjusted_text(run_state.run_score(), run_state.event_log)})" if done else "")
         + (f" | Knowledge earned: {run_state.knowledge_points_earned()}" if done else ""),
@@ -453,6 +475,7 @@ def schedule_strip_entries(run_state):
                 damage=logged["damage"],
                 severity=logged.get("severity", 1.0),
                 mitigation=entry_mitigation(logged),
+                omen=logged.get("omen"),  # GE-27
             )
         else:
             severity = run_state.severity_at(index)
@@ -462,6 +485,7 @@ def schedule_strip_entries(run_state):
                 damage=EVENT_BASE_DAMAGE[event_type] * severity * (1 - mitigation),
                 severity=severity,
                 mitigation=mitigation,
+                omen=run_state.omen_at(index),  # GE-27
             )
         entries.append(entry)
     return entries
@@ -471,6 +495,8 @@ def schedule_entry_text(entry):
     """The plain-text detail for one strip entry (hover, focus and screen readers)."""
     head = f"Event {entry['number']}: {entry['label']} ({entry['category']} shock)."
     severity = f"{entry['severity']:.2f}\u00d7 severity, {severity_label(entry['severity'])}"
+    if entry.get("omen"):  # GE-27
+        head += f" {omen_text(entry['omen'])}."
     if entry["state"] == "done":
         mitigation = entry["mitigation"]
         held = f", {mitigation * 100:.0f}% prevented" if mitigation is not None else ""

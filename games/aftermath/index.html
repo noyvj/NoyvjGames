@@ -324,6 +324,8 @@
       <p id="neighbour-aid-display" class="status-line neighbour-aid-display" role="status" hidden></p>
       <!-- GE-15: what a Flawless Defense needs for the coming event. -->
       <p id="flawless-hint-display" class="status-line flawless-hint-display"></p>
+      <!-- GE-6 / GE-12: emergency actions, insurance and a bet for the next event (aftermath_eventactions.py builds the buttons). -->
+      <div id="event-actions" class="event-actions" hidden></div>
       <!-- E-17: every event in this run, in order, with hover/focus details (also a plain-text list for screen readers). -->
       <div class="schedule-strip-wrapper">
         <p class="meter-label" id="schedule-strip-label">Schedule</p>
@@ -485,6 +487,13 @@
         <span id="extended-run-toggle-label">Extended Run (double-length schedule)</span>
       </label>
     </div>
+
+    <!-- GE-24 and the run options after it: choices made before a run's first event. aftermath_runoptions.py builds
+         everything inside #run-options-body (so the page file stays small); the panel locks once the run is under way. -->
+    <details id="run-options-panel" class="section progress-code-toggle run-options-panel">
+      <summary>🎲 Run options</summary>
+      <div id="run-options-body"></div>
+    </details>
 
     <!-- E-25: create, apply and delete allocation presets. They are kept with this browser's settlement notes (and travel in the progress export). -->
     <details id="presets-panel" class="section progress-code-toggle presets-panel">

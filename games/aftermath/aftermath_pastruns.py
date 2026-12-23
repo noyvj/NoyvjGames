@@ -17,6 +17,7 @@ from aftermath_rules import (
     SEVERITY_VARIATION_RANGE_PER_SKILL, SKILLS, adjusted_score, adjusted_text, severity_bounds,
     severity_label,
 )
+from aftermath_variants import EMERGENCY_ACTIONS, cover_text, curse_text, omen_text
 
 
 # ===========================================================================
@@ -176,6 +177,9 @@ def _render_event_breakdown_lines(container, event_log, show_category=False):
         line.innerText = (
             f"{category_prefix}{EVENT_ICON[entry['type']]} {EVENT_LABEL[entry['type']]} — "
             f"{entry['damage']:.0f} damage ({severity_label(entry['severity'])} intensity)"
+            + (f" \u00b7 {omen_text(entry['omen'])}" if entry.get("omen") else "")  # GE-27
+            + (f" \u00b7 {EMERGENCY_ACTIONS[entry['emergency']]['label']} used" if entry.get("emergency") in EMERGENCY_ACTIONS else "")  # GE-6
+            + (f" \u00b7 {cover_text(entry.get('cover'))}" if cover_text(entry.get("cover")) else "")  # GE-12
         )
         container.appendChild(line)
 
@@ -413,6 +417,7 @@ def _past_run_card(index, entry, is_record):
         f" · {run_mode_label(entry)}"
         + (f" · neighbour aid +{entry['neighbour_aid']:.0f}" if entry.get("neighbour_aid") else "")  # R-31
         + (f" · {look_label(entry_look(entry))}" if entry_look(entry) != DEFAULT_LOOK else "")  # GE-25
+        + (f" · \U0001F525 {curse_text(entry['curses'])}" if curse_text(entry.get("curses")) else "")  # GE-7: bragging rights
         + (f" · \u23f1 {format_duration(entry_seconds(entry))}{' (fastest)' if run_number == fastest_run_number() else ''}" if entry_seconds(entry) is not None else "")  # GE-23
         + (" · archived" if run_number in runstate.meta["archived_runs"] else "")
     )
@@ -558,7 +563,8 @@ def expected_damage_range(run_state):
         return exact, exact
     low_sev, high_sev = severity_bounds(skill_tree_strength())
     base = EVENT_BASE_DAMAGE[event_type] * (1 - run_state.mitigation_for(event_type))
-    return base * low_sev, base * high_sev
+    modifier = run_state.severity_modifier(run_state.event_index)  # GE-27: a lucky break or dark omen moves the whole band
+    return base * low_sev * modifier, base * high_sev * modifier
 
 
 def severity_tooltip_text(run_number):

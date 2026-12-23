@@ -593,3 +593,10 @@ button.primary:disabled::after {
 .progress-code-toggle[open] > summary {
   margin-bottom: 0.75rem;
 }
+
+/* GE-30: monuments in the settlement art (small, top-left sky) and the trophy shelf in Past Runs */
+.settlement-monuments { position: absolute; top: 4px; left: 6px; display: flex; gap: 3px; z-index: 3; pointer-events: none; }
+.settlement-monument { font-size: 15px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
+.trophy-shelf { margin: 0.8rem 0 0.2rem; padding: 0.5rem 0.7rem; border: 1px solid rgba(140, 160, 255, 0.3); border-radius: 8px; font-size: 0.85rem; }
+.trophy-shelf-heading { margin: 0 0 0.3rem; font-weight: 700; }
+.trophy-shelf-line { margin: 0.2rem 0; }

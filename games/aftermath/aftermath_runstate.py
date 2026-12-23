@@ -81,6 +81,9 @@ _achievement_strip_signature = None
 
 chronicle_open = False
 
+reel_started = None  # GE-29: (run number, clock seconds) when the recap reel first showed for a finished run
+reel_skipped = None  # GE-29: the run number whose recap reel the player skipped
+
 meta = None  # aftermath_persist loads the saved meta record here when it is imported (load_meta())
 
 skill_tree = None  # aftermath_skilltree loads the skill tree here when it is imported
@@ -135,6 +138,8 @@ LIVE_NAMES = (
     "skill_search_text",
     "skill_filter_status",
     "skill_filter_group",
+    "reel_started",
+    "reel_skipped",
     "preset_selected",
     "preset_status_text",
     "save_health_announced",

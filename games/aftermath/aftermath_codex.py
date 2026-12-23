@@ -60,10 +60,12 @@ def resilience_button_label(run_state, step):
 
 
 def growth_step_label(run_state, step):
+    if run_state.growth_locked():  # GE-24
+        return "Growth is locked this run (Rich Start)"
     units = run_state.step_units("growth", step)
     if step == 1 or units < 1:
-        return growth_button_label(run_state.growth_capacity)
-    return growth_button_label(run_state.growth_capacity, units)
+        return growth_button_label(run_state.growth_capacity, 1, run_state.growth_lost(), run_state.growth_scale())
+    return growth_button_label(run_state.growth_capacity, units, run_state.growth_lost(), run_state.growth_scale())
 
 
 # ---- E-12 / E-1: records across every run -------------------------------
