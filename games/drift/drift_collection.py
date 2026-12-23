@@ -12,7 +12,7 @@ from drift_achievements import (
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, RUN_HISTORY_STORAGE_KEY, RUN_STARS_NET_POSITIVE_ROUND, RUN_STARS_ROI, RUN_STARS_ROUND, RUN_STARS_WELLBEING, is_week_id,
+    ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CAPACITY_TYPES, REGION_NAME_MAX_LENGTH, RUN_HISTORY_MAX, RUN_HISTORY_STORAGE_KEY, RUN_STARS_NET_POSITIVE_ROUND, RUN_STARS_ROI, RUN_STARS_ROUND, RUN_STARS_WELLBEING, is_week_id, is_custom_id,
 )
 from drift_visuals import _set_pressed
 
@@ -274,6 +274,8 @@ def _collect_after_round(completed_round):
     """Record any civic milestone newly met and the personality title once the
     region has played TITLE_MIN_ROUND rounds. Returns the list of new names."""
     runstate.whatif = None  # GI-10: a what-if belongs to the round it was made in
+    if is_custom_id(region.atlas_region):  # I-2: nothing is collected from a custom scenario
+        return []
     found = []
     for entry in CIVIC_MILESTONES:
         if entry["id"] in collection["civic"]:

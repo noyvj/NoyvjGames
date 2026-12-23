@@ -41,6 +41,7 @@ ELEMENT_IDS = [
     "legacy-capacity",
     "atlas-status",
     "region-week-button",
+    "scenario-toggle-button",
     "scrubber-toggle-button",
     "scrubber-panel",
     "scrubber-note",

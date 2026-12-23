@@ -15,9 +15,7 @@ from drift_collection import AFTER_ROUND_HOOKS
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    CAPACITY_PER_INVESTMENT, COMMUNITY_CAPACITY, COMMUNITY_COST, HARD_NAMES, HARD_NODES, LEGACY_BASE_POINTS,
-    LEGACY_MAX_RUNS, LEGACY_PERK_IDS, LEGACY_RUN_ROUND, LEGACY_STORAGE_KEY, LEGACY_TIER_BONUS, LEGACY_TREE,
-    MODEL_REGION_WELLBEING_SCORE, _finite_number, _small_int,
+    CAPACITY_PER_INVESTMENT, COMMUNITY_CAPACITY, COMMUNITY_COST, HARD_NAMES, HARD_NODES, LEGACY_BASE_POINTS, LEGACY_MAX_RUNS, LEGACY_PERK_IDS, LEGACY_RUN_ROUND, LEGACY_STORAGE_KEY, LEGACY_TIER_BONUS, LEGACY_TREE, MODEL_REGION_WELLBEING_SCORE, _finite_number, _small_int, is_custom_id,
 )
 from drift_tiers import _now_ms, current_tier_id
 from drift_undo import _take_round_start_snapshot
@@ -90,6 +88,8 @@ def bank_legacy(completed_round):
     (once per region). Returns a sentence, or None."""
     if region.run_id is None:
         region.run_id = str(int(_now_ms()))
+    if is_custom_id(region.atlas_region):  # I-2
+        return None
     if (completed_round < LEGACY_RUN_ROUND or region.legacy_banked is not None
             or region.wellbeing_score() < MODEL_REGION_WELLBEING_SCORE):
         return None

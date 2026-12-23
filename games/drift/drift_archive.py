@@ -9,7 +9,7 @@ from drift_collection import COLLECTION_EXTRA_HTML, RUN_BANKED_HOOKS, _run_token
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    CAPACITY_LABEL, INVEST_COST, REGION_NAME_MAX_LENGTH, SPEND_KEYS, _finite_number, _small_int,
+    CAPACITY_LABEL, INVEST_COST, REGION_NAME_MAX_LENGTH, SPEND_KEYS, _finite_number, _small_int, is_custom_id,
 )
 from drift_tiers import current_tier_id, tier_name
 from drift_trendgraph import wellbeing_band
@@ -94,7 +94,7 @@ def archive_entry(completed_round):
         "token": _run_token(), "name": region.region_name, "difficulty": tier_name(current_tier_id()),
         "round": completed_round, "band": wellbeing_band(score), "net_positive": region.net_positive_round,
         "roi": round(region.investment_roi() or 0.0, 2), "spend": dict(region.spend_by_type), "curve": curve,
-        "thriving": region.thriving_round, "build": build_order(),
+        **({} if is_custom_id(region.atlas_region) else {"thriving": region.thriving_round, "build": build_order()}),
     }
 
 

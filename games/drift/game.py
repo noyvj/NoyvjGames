@@ -61,6 +61,7 @@ _PART_NAMES = (
     "drift_archive",
     "drift_plans",
     "drift_assist",
+    "drift_scenario",
     "drift_settings",
     "drift_loading",
     "drift_report",

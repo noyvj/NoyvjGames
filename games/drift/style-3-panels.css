@@ -343,3 +343,8 @@ html.high-contrast .dual-row:hover, html.high-contrast .dual-row:focus { border-
 @keyframes lucky-twinkle { 50% { text-shadow: 0 0 8px var(--accent, #7fb8ff); } }
 html.reduce-motion .lucky-break { animation: none; }
 @media (prefers-reduced-motion: reduce) { .lucky-break { animation: none; } }
+
+/* I-2: Scenario Builder rows. */
+.scenario-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; min-height: 44px; }
+.scenario-row input[type="range"] { flex: 1 1 160px; min-height: 44px; }
+.scenario-row input[type="text"] { min-height: 44px; flex: 1 1 140px; }

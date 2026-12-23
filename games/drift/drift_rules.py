@@ -739,6 +739,8 @@ def week_profile(start_id):
 
 def start_profile(start_id):
     """The starting numbers of an Atlas or Region-of-the-Week start, or None for the home region."""
+    if is_custom_id(start_id):  # I-2
+        return _scenario_profile(start_id)
     return week_profile(start_id) if is_week_id(start_id) else ATLAS_BY_ID.get(start_id)
 
 
@@ -772,3 +774,61 @@ def lucky_break_for(start_id, round_number):
     if round_number != block * LUCKY_SPACING + 2 + rng.below(LUCKY_SPACING - 1):
         return None
     return rng.choice(LUCKY_KINDS)
+
+
+# I-2: Scenario Builder. A code is "SC-" plus one seed-alphabet character per field (its choice number) and a check
+# character. Fields: key, label, values, label format, starting choice.
+CUSTOM_PREFIX = "custom:"
+SCENARIO_FIELDS = (
+    ("housing", "Starting Housing", (0.0, 10.0, 20.0, 30.0, 40.0), "{:.0f}", 0),
+    ("services", "Starting Integration Services", (0.0, 10.0, 20.0, 30.0, 40.0), "{:.0f}", 0),
+    ("infrastructure", "Starting Infrastructure", (0.0, 10.0, 20.0, 30.0, 40.0), "{:.0f}", 0),
+    ("income", "Income a round", (30.0, 40.0, 50.0, 60.0, 70.0, 80.0), "{:.0f}", 2),
+    ("severity_rate", "Pressure growth", (0.5, 1.0, 1.5, 2.0, 3.0), "{:g}x", 1),
+    ("horizon", "Horizon (rounds)", (50, 100, 150), "{}", 0),
+)
+_SCENARIO_CODE = re.compile(r"^SC-([2-9A-HJKMNP-Z]{6})-([2-9A-HJKMNP-Z])$")
+
+
+def _scenario_check(body):
+    return seed_lib.ALPHABET[seed_lib.fnv1a64(f"drift-scenario|{body}") % len(seed_lib.ALPHABET)]
+
+
+def encode_scenario(indexes):
+    """The code for a list of choice numbers, or None when one is out of range."""
+    if not isinstance(indexes, list) or len(indexes) != len(SCENARIO_FIELDS):
+        return None
+    if not all(_small_int(i, 0) and i < len(field[2]) for i, field in zip(indexes, SCENARIO_FIELDS)):
+        return None
+    body = "".join(seed_lib.ALPHABET[i] for i in indexes)
+    return f"SC-{body}-{_scenario_check(body)}"
+
+
+def decode_scenario(code):
+    """{field key: value} for a good code, else None."""
+    match = _SCENARIO_CODE.match(code) if isinstance(code, str) else None
+    if not match or _scenario_check(match.group(1)) != match.group(2):
+        return None
+    indexes = [seed_lib.ALPHABET.index(c) for c in match.group(1)]
+    if any(i >= len(field[2]) for i, field in zip(indexes, SCENARIO_FIELDS)):
+        return None
+    return {field[0]: field[2][i] for i, field in zip(indexes, SCENARIO_FIELDS)}
+
+
+def scenario_code(text):
+    """A typed code in its standard form, or None."""
+    code = "".join(text.split()).upper() if isinstance(text, str) else ""
+    return code if decode_scenario(code) else None
+
+
+def is_custom_id(value):
+    return isinstance(value, str) and value.startswith(CUSTOM_PREFIX) and decode_scenario(value[len(CUSTOM_PREFIX):]) is not None
+
+
+def _scenario_profile(start_id):
+    fields = decode_scenario(start_id[len(CUSTOM_PREFIX):])
+    return {
+        "id": start_id, "name": f"Custom scenario {start_id[len(CUSTOM_PREFIX):]}", "funds": STARTING_FUNDS,
+        "income": fields["income"], "capacity": {t: fields[t] for t in CAPACITY_TYPES}, "arrivals": 0.0, "severity": 0.0,
+        "severity_rate": fields["severity_rate"], "horizon": fields["horizon"],
+    }

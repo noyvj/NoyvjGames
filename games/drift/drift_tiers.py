@@ -10,7 +10,7 @@ from drift_messages import arrival_stream_dot_count
 from drift_model_region import region
 from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
-    ACCELERATED_SEVERITY_MULTIPLIER, ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CRISIS_START_FUNDS, STARTING_FUNDS, _is_number, _small_int, is_week_id, start_profile,
+    ACCELERATED_SEVERITY_MULTIPLIER, ATLAS_BY_ID, ATLAS_CLEAR_ROUND, CRISIS_START_FUNDS, STARTING_FUNDS, _is_number, _small_int, is_week_id, start_profile, is_custom_id,
 )
 from drift_trendgraph import wellbeing_band
 from drift_undo import _take_round_start_snapshot
@@ -270,6 +270,8 @@ def choose_atlas(level_id):
 
 
 def atlas_status_text():
+    if is_custom_id(region.atlas_region):
+        return f"{start_profile(region.atlas_region)['name']}."  # I-2: render_scenario() writes the detail
     if is_week_id(region.atlas_region):
         return f"{start_profile(region.atlas_region)['name']}."  # GI-12: render_region_week() writes the detail
     profile = ATLAS_BY_ID.get(region.atlas_region)

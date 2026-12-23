@@ -335,6 +335,7 @@ def forecast_arrivals(region_state, rounds=FORECAST_ROUNDS):
     rise = BACKGROUND_SEVERITY_RISE_PER_ROUND
     if region_state.accelerated_severity_enabled:
         rise *= ACCELERATED_SEVERITY_MULTIPLIER
+    rise *= region_state.severity_rate()  # I-2
     out = []
     for step in range(rounds):
         base = BASE_ARRIVALS_PER_ROUND + severity * ARRIVALS_PER_SEVERITY_POINT

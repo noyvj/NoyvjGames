@@ -505,6 +505,10 @@ class RegionState:
         elif len(log) < DECISION_LOG_MAX:
             log.append([self.round_number, verb, arg, 1])
 
+    def severity_rate(self):
+        """I-2: how fast this start's background pressure grows (1 for every start but a custom one)."""
+        return start_profile(self.atlas_region).get("severity_rate", 1.0) if self.atlas_region else 1.0
+
     def _grant_lucky_break(self):
         """GI-16: the windfall of the round that is starting, when the seeded schedule has one."""
         kind = lucky_break_for(self.atlas_region, self.round_number) if self.lucky_enabled else None
@@ -726,6 +730,7 @@ class RegionState:
         severity_rise = BACKGROUND_SEVERITY_RISE_PER_ROUND
         if self.accelerated_severity_enabled:
             severity_rise *= ACCELERATED_SEVERITY_MULTIPLIER
+        severity_rise *= self.severity_rate()  # I-2
         self.background_severity += severity_rise
         self.funds += income
         if event is not None:

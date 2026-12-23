@@ -22,9 +22,7 @@ from drift_plans import autopilot_log
 from drift_renderer import render
 from drift_report import _after_load_batch3
 from drift_rules import (
-    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND, DECISION_LOG_MAX, DECISION_VERBS, is_week_id, start_profile,
-    CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS,
-    STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int,
+    ATLAS_BY_ID, BASE_REGIONAL_INCOME_PER_ROUND, DECISION_LOG_MAX, DECISION_VERBS, is_week_id, start_profile, CAPACITY_TYPES, POLICIES, POLICY_MAX_LEVEL, REGION_NAME_MAX_LENGTH, SECOND_WAVE_ROUNDS, STRAIN_LEVEL_THRESHOLDS, _finite_number, _number_list, _small_int, is_custom_id,
 )
 from drift_undo import _reset_undo_state
 
@@ -200,7 +198,7 @@ def load_state(data):
         region.coda_legacy_choice = saved_choice
     region.crisis_start_enabled = bool(data.get("crisis_start_enabled", region.crisis_start_enabled))
     saved_atlas = data.get("atlas_region")  # GI-4: absent for the home region and in older saves
-    known = isinstance(saved_atlas, str) and (saved_atlas in ATLAS_BY_ID or is_week_id(saved_atlas))
+    known = isinstance(saved_atlas, str) and (saved_atlas in ATLAS_BY_ID or is_week_id(saved_atlas) or is_custom_id(saved_atlas))
     region.atlas_region = saved_atlas if known else None
     region.base_income = start_profile(region.atlas_region)["income"] if region.atlas_region else BASE_REGIONAL_INCOME_PER_ROUND
     region.decision_log = clean_decision_log(data.get("decision_log"))  # GI-10

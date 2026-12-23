@@ -43,6 +43,7 @@ from drift_settings import (
 from drift_tiers import TIERS, _set_accelerated_severity, apply_tier, choose_atlas
 from drift_trendgraph import TREND_LAYER_LABEL, TREND_RANGES, wellbeing_band
 from drift_regionweek import toggle_region_week
+from drift_scenario import build_scenario, start_scenario
 from drift_undo import (
     _take_full_snapshot, _take_round_start_snapshot, play_rounds, render_round_tools, render_scrubber, reset_round,
     rewind_available, run_whatif, use_rewind_token,
@@ -661,6 +662,23 @@ def on_toggle_region_week(event=None):
     runstate.round_tools_message = message
     render()
     announce(message)
+
+
+def _after_scenario(result):
+    ok, message = result
+    if ok:
+        render()
+        announce(message)
+    return message
+
+
+def on_scenario_build(indexes_json):
+    """I-2: scenario.js hands over the sliders' choice numbers; returns the sentence it shows."""
+    return _after_scenario(build_scenario(str(indexes_json)))
+
+
+def on_scenario_load(code):
+    return _after_scenario(start_scenario(str(code)))
 
 
 def on_toggle_scrubber(event=None):
