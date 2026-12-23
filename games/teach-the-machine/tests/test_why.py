@@ -41,7 +41,7 @@ def test_every_wrong_answer_of_every_set_of_switches_has_exactly_one_category():
 
 def test_each_rule_means_what_it_says():
     for lesson in lessons.ALL:
-        needs, fids = set(lesson["needs"]), set(lesson["fids"])
+        needs = set(lesson["needs"])
         for on in subsets.all_scores(lesson):
             if not on:
                 continue
@@ -58,13 +58,17 @@ def test_each_rule_means_what_it_says():
                 elif category == "too_few":
                     # none of the other rules applies: either nothing is missing or switching the needed ones on does not help
                     assert not any(hit for _, hit in why.checks(lesson, on, c))
+                elif category == "shortcut":
+                    assert on & set(lesson["shortcuts"]) and learner.predict(lessonkit.fit(lesson, on - set(lesson["shortcuts"])), c) == c["label"]
+                elif category == "mislabelled":
+                    assert lesson["mislabelled"] and learner.predict(lessonkit.fit(lesson, on, drop_flagged=True), c) == c["label"]
                 else:
-                    pytest.fail("shelves 1 to 3 have no shortcut or mislabelled lessons: %s" % category)
+                    pytest.fail(category)
 
 
 def test_shelves_one_to_three_can_show_missing_distracting_and_too_few_and_nothing_else():
     found = set()
-    for lesson in lessons.ALL:
+    for lesson in lessons.ALL[:24]:
         for on in subsets.all_scores(lesson):
             if on:
                 found |= {why.categorise(lesson, on, c) for c in wrong_cases(lesson, on)[1]}
@@ -72,11 +76,47 @@ def test_shelves_one_to_three_can_show_missing_distracting_and_too_few_and_nothi
 
 
 def test_the_best_set_leaves_only_too_few_examples_mistakes():
-    """With exactly the right features nothing is missing or distracting: whatever is still wrong is the gap in the training table."""
+    """With exactly the right features nothing is missing or distracting: whatever is still wrong is the gap in the training table
+    (or, in a lesson whose log holds wrong answers and that has not set them aside, the wrong answers themselves)."""
     for lesson in lessons.ALL:
         tree, wrong = wrong_cases(lesson, set(lesson["best"]))
         for c in wrong:
-            assert why.categorise(lesson, set(lesson["best"]), c) == "too_few"
+            assert why.categorise(lesson, set(lesson["best"]), c) in (("mislabelled", "too_few") if lesson["mislabelled"] else ("too_few",))
+
+
+def test_all_five_kinds_of_mistake_turn_up_somewhere_in_the_forty_lessons():
+    found = {}
+    for lesson in lessons.ALL:
+        for on in subsets.all_scores(lesson):
+            if on:
+                for c in wrong_cases(lesson, on)[1]:
+                    found.setdefault(why.categorise(lesson, on, c), set()).add(lesson["shelf"])
+    assert set(found) == set(why.CATEGORY_IDS)
+    assert found["shortcut"] >= {3, 4} and found["mislabelled"] == {4}          # shortcuts on shelf 4 (and 5), wrong examples only on shelf 5
+
+
+def test_setting_the_wrong_examples_aside_removes_the_mislabelled_mistakes():
+    for lesson in lessons.SHELVES[4]["lessons"][5:]:
+        on = set(lesson["best"])
+        drop = set(lesson["mislabelled"])
+        tree = lessonkit.fit(lesson, on, drop=drop)
+        assert not [c for c in lesson["test_cases"] if learner.predict(tree, c) != c["label"] and why.categorise(lesson, on, c, drop) == "mislabelled"]
+        assert why.categorise(lesson, on, lesson["test_cases"][0], drop) != "mislabelled"
+        wrong = [c for c in lesson["test_cases"] if learner.predict(lessonkit.fit(lesson, on), c) != c["label"]]
+        assert wrong and "mislabelled" in {why.categorise(lesson, on, c) for c in wrong}     # with the wrong examples still in, some mistakes are exactly that
+
+
+def test_the_neighbours_of_a_why_never_include_an_example_that_was_set_aside():
+    lesson = lessons.BY_ID["sample-log"]
+    on = set(lesson["start"])
+    drop = {0, 1, 2, 3}
+    tree = lessonkit.fit(lesson, on, drop=drop)
+    wrong = [c for c in lesson["test_cases"] if learner.predict(tree, c) != c["label"]]
+    assert wrong
+    gone = {lesson["train_cases"][i]["id"] for i in drop}
+    for c in wrong:
+        e = why.explain(lesson, on, tree, c, drop)
+        assert not gone & {n["id"] for n in e["neighbours"]}
 
 
 def test_the_explanation_replays_the_learners_walk():
@@ -123,7 +163,7 @@ def test_the_explanation_is_the_same_every_time():
     assert [why.explain(lesson, on, tree, c) for c in wrong] == [why.explain(lesson, on, tree, c) for c in wrong]
 
 
-# ---- shortcut and mislabelled: no shipped lesson has them yet (shelves 4 and 5), so prove the rules on small made-up lessons ----------
+# ---- shortcut and mislabelled: the rules proved on small made-up lessons (the real ones are checked above) -------------------------
 def made_up(train, test, shortcuts=(), mislabelled=(), needs=("x",)):
     feats = [{"id": "s", "label": "Habit", "kind": "yes_no", "about": ""}, {"id": "x", "label": "Level", "kind": "number", "lo": 0, "hi": 9, "unit": "", "about": ""}]
     raw = {"id": "made-up", "kind": "basic", "title": "Made up", "task": "", "noun": "Thing", "bins": ["A", "B"], "features": feats,

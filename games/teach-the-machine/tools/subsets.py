@@ -22,13 +22,14 @@ def all_sets(fids):
             yield combo
 
 
-def all_scores(lesson):
-    """{tuple of feature ids (in lesson order): right answers on the unseen table} for every set of switches."""
+def all_scores(lesson, drop=()):
+    """{tuple of feature ids (in lesson order): right answers on the unseen table} for every set of switches (training without the
+    positions in `drop`: for a lesson with mislabelled examples the proofs use the table without them)."""
     fids = lesson["fids"]
     out = {}
     for combo in all_sets(fids):
         on = tuple(fids[i] for i in combo)
-        out[on] = lessonkit.score(lesson, set(on))[0]
+        out[on] = lessonkit.score(lesson, set(on), drop=drop)[0]
     return out
 
 
@@ -36,6 +37,9 @@ def best_set(lesson, scores=None):
     """(the best tuple of feature ids, its score)."""
     scores = scores if scores is not None else all_scores(lesson)
     fids = lesson["fids"]
-    key = lambda on: (-scores[on], len(on), tuple(fids.index(f) for f in on))
+
+    def key(on):
+        return (-scores[on], len(on), tuple(fids.index(f) for f in on))
+
     on = min(scores, key=key)
     return on, scores[on]

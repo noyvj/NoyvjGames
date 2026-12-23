@@ -1,7 +1,7 @@
 """Teach the Machine -- the About page: what the game is, what it will never do, and the real method behind Pip.
 
 Pip, the workshop and every crate, door and signal are invented, and so is all the data. The method is real: Pip is a small decision
-tree, trained by information gain. The facts below were read from the named Wikipedia pages on the date given and are reworded here, never
+tree, trained by information gain. The facts below were read from the named Wikipedia pages on the date given (each fact says its own date) and are reworded here, never
 copied. About also tries to read the summary of the Decision tree learning article live when it is opened (app.js asks Wikipedia's
 summary service) and names the day it was read; if that fails, the notes below stand with their own read date. Nothing here depends on a
 clock: the live read date is made by the page.
@@ -27,7 +27,8 @@ HOW = (
     "Press Test and Pip sorts cases it has never seen. Each answer is marked Right or Wrong in words. Get enough right (the lesson says how many) and the lesson is cleared.",
     "Every wrong answer has a Why button. It shows the exact questions the case went through, the question that decided it, the training cases that looked alike, and which of five kinds of mistake it was. Each kind goes into your Failure Notebook the first time you find one.",
     "Nothing says which features to use. Switching a feature off can help as much as switching one on. Change the switches and Train again as often as you like.",
-    "Five cleared lessons on a shelf open the next shelf. Inside a shelf, any order.",
+    "Five cleared lessons on a shelf open the next shelf. Inside a shelf, any order. There are five shelves of eight: sorting basics, two features, distractions, shortcuts and fair treatment.",
+    "Stuck? The suggestion button gives a nudge, then a hint, then (after a question) the answer, one press at a time. Nothing opens by itself and nothing is lost by asking.",
 )
 
 FACTS = (
@@ -55,10 +56,22 @@ FACTS = (
         "tie_in": "That is what the Distractions shelf is about: with a short training table, a useless feature can look useful, and switching it off is the fix.",
         "source": {"title": "Overfitting", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Overfitting"},
     },
+    {
+        "id": "sampling", "heading": "Who is in the sample", "read": "2026-12-23",
+        "fact": "Sampling bias is when a sample is gathered so that some members of the group being studied are more likely to be picked than others. If that is not allowed for, a result can be blamed on the thing being studied when it really came from how the sample was collected.",
+        "tie_in": "That is the Fair Treatment shelf: Pip's training table has hardly any cases from Deep deck, so what Pip learns suits Ridge deck. The training list says who is in it, and each test says how Pip did for each group.",
+        "source": {"title": "Sampling bias", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sampling_bias"},
+    },
+    {
+        "id": "unfair", "heading": "Unfair outcomes", "read": "2026-12-23",
+        "fact": "Algorithmic bias is a systematic and repeatable tendency of a computer system to give unfair outcomes, such as favouring one category over another, in ways that may differ from what the system was meant to do.",
+        "tie_in": "Pip never means to be unfair, and the lessons are invented. They show how a rule that is right on average, or a wrong label, or a habit in the data can still be wrong for one group.",
+        "source": {"title": "Algorithmic bias", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Algorithmic_bias"},
+    },
 )
 
 
 def view():
     return {"framing": FRAMING, "date_read": DATE_READ, "pledge_heading": "What this game will never do", "pledge": list(PLEDGE),
             "how_heading": "How it works", "how": list(HOW), "facts_heading": "The real method",
-            "facts": [dict(f, source=dict(f["source"], date_read=DATE_READ)) for f in FACTS], "live": dict(LIVE_SOURCE)}
+            "facts": [dict(f, source=dict(f["source"], date_read=f.get("read", DATE_READ))) for f in FACTS], "live": dict(LIVE_SOURCE)}

@@ -15,6 +15,20 @@
       "url": "https://en.wikipedia.org/wiki/Overfitting",
       "read": "2026-10-12",
       "note": "Supplies the About page fact behind the Distractions shelf: overfitting is a model fitting its data so closely that it mistakes noise for structure, and a model can improve on training data while getting worse on data it has not seen."
+    },
+    {
+      "title": "Sampling bias",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sampling_bias",
+      "read": "2026-12-23",
+      "note": "Supplies the About fact for the Fair Treatment shelf: a sample gathered so that some members of the group are more likely to be picked than others can lead to a result being blamed on the wrong cause."
+    },
+    {
+      "title": "Algorithmic bias",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Algorithmic_bias",
+      "read": "2026-12-23",
+      "note": "Supplies the About fact on unfair outcomes: a systematic and repeatable tendency of a computer system to favour one category over another, which may differ from what it was meant to do."
     }
   ],
   "inspiration": [

@@ -30,7 +30,7 @@ def clear(lid, on=None):
 
 
 def shelf_one():
-    return [l["id"] for l in lessons.SHELVES[0]["lessons"]]
+    return [les["id"] for les in lessons.SHELVES[0]["lessons"]]
 
 
 def test_a_fresh_game_saves_only_the_layout_version():
@@ -45,7 +45,7 @@ def test_the_save_is_plain_json_data_with_known_keys():
     do(action="why", case=wrong["id"])
     state = game_module.get_state()
     assert json.loads(json.dumps(state)) == state
-    assert set(state) <= {"schema", "cur", "cleared", "sel", "notebook", "tally", "achievements_earned"}
+    assert set(state) <= {"schema", "cur", "cleared", "sel", "notebook", "tally", "aside", "achievements_earned"}
     assert state["cleared"] == {shelf_one()[0]: ["glow"]} and state["tally"]["whys"] == 1
 
 
@@ -94,7 +94,7 @@ def test_a_cleared_lesson_in_a_closed_shelf_is_dropped_and_shelves_are_judged_in
     game_module.load_state({"schema": 1, "cleared": {two: lessons.BY_ID[two]["best"], three: lessons.BY_ID[three]["best"]}, "cur": three})
     v = do(action="open")
     assert v["totals"]["cleared"] == 0 and v["lesson"]["id"] == lessons.ORDER[0]
-    five = {l: lessons.BY_ID[l]["best"] for l in shelf_one()[:5]}
+    five = {les: lessons.BY_ID[les]["best"] for les in shelf_one()[:5]}
     game_module.load_state({"schema": 1, "cleared": dict(five, **{two: lessons.BY_ID[two]["best"], three: lessons.BY_ID[three]["best"]})})
     assert do(action="open")["totals"]["cleared"] == 6                     # shelf 2 was open by the five, shelf 3 still needs five of shelf 2
 
@@ -113,7 +113,7 @@ def test_each_bad_field_falls_back_on_its_own():
     lid = shelf_one()[0]
     game_module.load_state({"schema": 1, "cleared": {lid: ["glow"]}, "tally": {"trains": -5, "tests": "x", "whys": 7}, "sel": 3, "notebook": "no", "cur": 12})
     v = do(action="open")
-    assert v["totals"]["cleared"] == 1 and v["tally"] == {"trains": 0, "tests": 0, "whys": 7} and v["lesson"]["id"] == lessons.ORDER[0]
+    assert v["totals"]["cleared"] == 1 and v["tally"] == {"trains": 0, "tests": 0, "whys": 7, "hints": 0} and v["lesson"]["id"] == lessons.ORDER[0]
     assert v["totals"]["notebook"] == 0
 
 
