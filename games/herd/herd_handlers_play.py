@@ -273,6 +273,7 @@ def on_advance_round(event=None):
     welfare_before, pressure_before = runstate.farm.welfare(), runstate.farm.pressure_fraction()
     runstate.farm.undo_snapshot = None if runstate.sandbox_active else get_state()  # GF-18: the state to rewind to
     runstate.farm.advance_round()
+    runstate.replay_index = None  # F-3: the replay follows the newest round again
     if runstate.sandbox_active:
         runstate.farm.event_active = False
     else:

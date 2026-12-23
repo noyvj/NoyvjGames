@@ -69,6 +69,8 @@ def get_state():
     # GF-29/F-17/GF-15/GF-16/GF-5: written only once there is something to keep.
     if len(runstate.farm.funds_history) > 1:
         state["funds_history"] = list(runstate.farm.funds_history)
+    if len(runstate.farm.round_records) > 1:
+        state["round_records"] = [list(r) if r else None for r in runstate.farm.round_records]
     if runstate.farm.lever_log:
         state["lever_log"] = [list(entry) for entry in runstate.farm.lever_log]
     if runstate.farm.perfect_streak > 0:
@@ -198,6 +200,24 @@ def _load_policy_fields(data):
     runstate.farm.label_rounds_left = min(POLICY_LABEL_ROUNDS, _safe_int(data.get("label_rounds_left"), 0))
 
 
+def _clean_round_records(records):
+    """F-3: one [herd, coupling, pressure] per round, aligned with methane_history. A bad entry becomes None;
+    a missing or wrong-length list is padded like funds_history so rounds already played never invent numbers."""
+    length = len(runstate.farm.methane_history)
+    if isinstance(records, list) and len(records) == length:
+        cleaned = []
+        for rec in records:
+            if (
+                isinstance(rec, (list, tuple)) and len(rec) == 3 and all(_is_finite_number(v) and not isinstance(v, bool) for v in rec)
+                and rec[0] >= 0 and rec[1] > 0 and 0 <= rec[2] <= 1
+            ):
+                cleaned.append([int(rec[0]), float(rec[1]), float(rec[2])])
+            else:
+                cleaned.append(None)
+        return cleaned
+    return [None] * (length - 1) + [[runstate.farm.herd_size, runstate.farm.coupling_ratio(), runstate.farm.pressure_fraction()]]
+
+
 def _load_progress_fields(data):
     """Validated load of the highlights/log/streak/collection fields; every one
     defaults safely so older saves and hand-edited payloads cannot crash."""
@@ -218,6 +238,7 @@ def _load_progress_fields(data):
     if cleaned is None or len(cleaned) != len(runstate.farm.methane_history):
         cleaned = [None] * (len(runstate.farm.methane_history) - 1) + [runstate.farm.funds]
     runstate.farm.funds_history = cleaned
+    runstate.farm.round_records = _clean_round_records(data.get("round_records"))
     log = data.get("lever_log")
     runstate.farm.lever_log = []
     if isinstance(log, list):

@@ -53,6 +53,8 @@ combos_found = []
 
 # F-17: lever history log with a filter.
 lever_history_filter = "all"
+# F-3: which round the replay slider shows (None = the latest round).
+replay_index = None
 
 
 # ===========================================================================
@@ -146,6 +148,7 @@ LIVE_NAMES = (
     "breeds_collected",
     "combos_found",
     "lever_history_filter",
+    "replay_index",
     "bulk_mode",
     "last_deltas",
     "delta_pinned",

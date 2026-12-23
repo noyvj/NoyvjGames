@@ -106,6 +106,7 @@ ELEMENT_IDS = [
     # Round-3 Herd batch: ratings, streak, collection, lever history, efficiency, cap headroom.
     "rating-display", "streak-display", "collection-summary", "breed-shelf-grid",
     "combo-book-list", "lever-history-list", "lever-history-filter", "round-announcer",
+    "round-replay-slider", "round-replay-readout", "round-replay-gauge", "round-replay-markers",
     "cap-headroom-meter", "cap-headroom-display", "cap-headroom-bar",
     "feed-efficiency", "caps-efficiency", "capture-efficiency", "pivot-efficiency",
     "litter-efficiency", "biofilter-efficiency",

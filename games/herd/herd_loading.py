@@ -120,6 +120,7 @@ def _apply_state(data):
     )
     runstate.farm.supply_chain_investment = min(SUPPLY_CHAIN_MAX_UNITS, _safe_int(data.get("supply_chain_investment"), 0))
     _load_progress_fields(data)
+    runstate.replay_index = None  # F-3
     runstate.farm.variation_enabled = data.get("variation_enabled") is True
     runstate.farm.regional_cap_enabled = data.get("regional_cap_enabled") is True
     runstate.farm.policy_offer_pending = data.get("policy_offer_pending") is True

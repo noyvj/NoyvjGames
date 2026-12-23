@@ -26,7 +26,7 @@ from herd_sandbox import SANDBOX_CONTROLS, sandbox_control_id
 from herd_barns import BARN_SKINS, DEFAULT_BARN
 from herd_rules_ui import _load_stored_rules, rule_id
 from herd_ledger import _ghost_el, on_ledger_clear, on_ledger_filter
-from herd_collection import on_lever_history_filter
+from herd_collection import on_lever_history_filter, on_replay_slide
 from herd_round import BULK_BUTTON_IDS, _make_delta_pin_handler, on_herd_slider_input
 from herd_explain import EXPLAIN_KINDS, _make_explain_handler
 from herd_planner import (
@@ -215,6 +215,7 @@ def setup():
     document.getElementById("lever-history-filter").addEventListener(
         "change", create_proxy(on_lever_history_filter)
     )
+    document.getElementById("round-replay-slider").addEventListener("input", create_proxy(on_replay_slide))
     for mode, element_id in BULK_BUTTON_IDS.items():
         document.getElementById(element_id).addEventListener("click", create_proxy(_make_bulk_handler(mode)))
     document.getElementById("herd-size-slider").addEventListener("input", create_proxy(on_herd_slider_input))

@@ -116,6 +116,10 @@ Herd has no `handle()` action list and no view dict: the Python redraws the DOM 
 - **Browser tests.** Copy `tests/test_example_browser.py` (`from browser_helpers import open_game`; `base` is a fixture from `conftest.py`): it boots the page, clicks `#grow-herd-button`, asserts `#herd-display` and `page.errors == []`.
 - **Do not.** Invent a view key, id or action. Rebind a name from `herd_runstate` with `from herd_runstate import x` (use `runstate.x`). Add a `get_state()` key unless its value is not the default, and validate it in `load_state`. Put a per-device setting (all `herd-*` keys) into a save; it lives in `localStorage`. Change what `coupling_ratio()` means (the whole lesson rests on it), or edit `pc.html`, `sw.js`, `offline-manifest.json`. Add timers, countdowns or audio (nothing is timed, no sound files); keep every effect off under reduced motion/lite mode.
 
+## Round 5 batch (2026-12-23, Claude)
+
+- **F-3 round replay.** `FarmState.round_records` ([herd, coupling, pressure] per round, aligned with `methane_history`; saved as `round_records` only after the first advance, validated entry by entry by `_clean_round_records` in `herd_savegame.py`, padded with `None` for old saves). `replay_frame/replay_text/replay_marker_items/render_replay/on_replay_slide` are in `herd_collection.py`; `runstate.replay_index` (None = newest) resets on advance and load. Markup `#round-replay` sits in `#collection-extras` and is a member of the Desktop `pc-collection-panel` window.
+
 ## Long history
 
 The long history (per-item build notes, audit logs, site-wide-goal write-ups) was moved out of this file on 2026-10-18 into `NOTES.md` in this folder. Do not read it whole: grep its `## ` headings and read only the section you are told to.
