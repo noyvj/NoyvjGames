@@ -684,6 +684,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, teach_the_machine_request
+        elif slug == "zero-g-shift":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, zero_g_shift_request
         else:
             raise KeyError(slug)
 
@@ -718,9 +723,14 @@ def teach_the_machine_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'lesson': 'ripe-crates'}, {'action': 'pick', 'lesson': 'safe-doors'}, {'action': 'toggle', 'feature': 'glow'}, {'action': 'toggle', 'feature': 'stripes'}, {'action': 'toggle', 'feature': 'weight'}, {'action': 'reset_switches'}, {'action': 'train'}, {'action': 'test'}, {'action': 'why', 'case': 'U1'}, {'action': 'close_why'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint', 'confirm': True}, {'action': 'hint_apply'}, {'action': 'aside', 'case': 'T1'}, {'action': 'options', 'fair': False}, {'action': 'options', 'fair': True}, {'action': 'hint'}]))
 
 
+def zero_g_shift_request(rng, last):
+    """Zero-G Shift: one of the requests listed in games/zero-g-shift/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'bay': 'first-pallet'}, {'action': 'thrust', 'd': 'D'}, {'action': 'thrust', 'd': 'R'}, {'action': 'thrust', 'd': 'D'}, {'action': 'thrust', 'd': 'L'}, {'action': 'back'}, {'action': 'restart'}, {'action': 'back'}, {'action': 'check'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'play_answer'}, {'action': 'pick', 'bay': 'matched-pair'}, {'action': 'thrust', 'd': 'U'}, {'action': 'thrust', 'd': 'L'}, {'action': 'check'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

@@ -1275,7 +1275,7 @@ async function loadMySaves() {
 // below keeps the dashboard working.
 const ACHIEVEMENT_GAMES_FALLBACK = [
   "sol", "continuum", "canopy", "grid", "trade-empire", "tide",
-  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine",
+  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift",
 ];
 
 async function loadAchievementGameIds() {
@@ -1325,6 +1325,7 @@ const GAME_DISPLAY_NAMES = {
   "mirror-lab": "Mirror Lab",
   "picture-grid": "Picture Grid",
   "teach-the-machine": "Teach the Machine",
+  "zero-g-shift": "Zero-G Shift",
 };
 
 // --- R2-Z23b: earned holiday-event badges (data contract v1) ---

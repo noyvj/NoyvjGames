@@ -127,3 +127,15 @@ Recommended: no, keep the dated Wikipedia facts.
 ### Tm3. Teach the Machine: are Ridge deck and Deep deck fine as the two invented groups in the fairness lessons?
 
 Recommended: yes.
+
+### Zg1. Zero-G Shift: should Restart also reset a bay's hint rungs? Today they stay, so the "Nothing Wasted" mark is lost for good on a bay once any hint is asked.
+
+Recommended: keep hint rungs, but let a full Restart give the mark back (change it).
+
+### Zg2. Zero-G Shift: the About page is fiction only (it names Sokoban and ice-sliding puzzles as inspiration). Should it get real sourced facts?
+
+Recommended: no, keep it fiction-only.
+
+### Zg3. Zero-G Shift: the hub tags are Space and Quick, with a "medium" session (about 20 minutes). Are those right?
+
+Recommended: yes.

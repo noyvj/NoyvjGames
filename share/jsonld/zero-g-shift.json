@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Zero-G Shift",
+  "description": "A weightless cargo bay puzzle: every thrust sends you or a crate gliding until something stops it, so plan each slide to dock every crate. Forty-eight proved bays on six decks of the freight hauler Marrow, nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/zero-g-shift/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/zero-g-shift.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Space",
+    "Short session"
+  ],
+  "dateCreated": "2026-12-23",
+  "dateModified": "2026-12-24",
+  "timeRequired": "PT20M"
+}

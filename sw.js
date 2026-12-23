@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 103;
+const SW_VERSION = 104;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1306,6 +1306,34 @@ const PRECACHE_URLS = [
   "games/teach-the-machine/pc.html",
   "games/teach-the-machine/pc.css",
   "games/teach-the-machine/pc.js",
+  "games/zero-g-shift/index.html",
+  "games/zero-g-shift/style.css",
+  "games/zero-g-shift/game.py",
+  "games/zero-g-shift/app.js",
+  "games/zero-g-shift/settings.js",
+  "games/zero-g-shift/changelog.json",
+  "games/zero-g-shift/achievements.json",
+  "games/zero-g-shift/achievements.py",
+  "games/zero-g-shift/bays.py",
+  "games/zero-g-shift/bays_cargo.py",
+  "games/zero-g-shift/bays_crates.py",
+  "games/zero-g-shift/bays_doors.py",
+  "games/zero-g-shift/bays_hatches.py",
+  "games/zero-g-shift/bays_hold.py",
+  "games/zero-g-shift/bays_posts.py",
+  "games/zero-g-shift/goals.py",
+  "games/zero-g-shift/hints.py",
+  "games/zero-g-shift/info.py",
+  "games/zero-g-shift/manifest.py",
+  "games/zero-g-shift/notes.py",
+  "games/zero-g-shift/progress.py",
+  "games/zero-g-shift/render.py",
+  "games/zero-g-shift/rules.py",
+  "games/zero-g-shift/solver.py",
+  "games/zero-g-shift/sources.json",
+  "games/zero-g-shift/pc.html",
+  "games/zero-g-shift/pc.css",
+  "games/zero-g-shift/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

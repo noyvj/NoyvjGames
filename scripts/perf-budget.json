@@ -186,6 +186,12 @@
    "own_kb": 423.9,
    "pyodide_ms": 1672,
    "total_kb": 5864.0
+  },
+  "zero-g-shift": {
+   "first_interactive_ms": 3879,
+   "own_kb": 484.4,
+   "pyodide_ms": 3876,
+   "total_kb": 5929.1
   }
  }
 }

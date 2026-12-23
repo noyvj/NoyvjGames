@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 130,
+      "commit_count": 131,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: aftermath weekly challenge adapter (pilot): card, setup, check, tests",
-        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld"
+        "Z-6: aftermath weekly challenge adapter (pilot): card, setup, check, tests"
       ]
     },
     "ai-mistakes": {
@@ -40,12 +40,12 @@
       ]
     },
     "champ-de-mots": {
-      "commit_count": 165,
+      "commit_count": 166,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Champ CLAUDE.md under its size limit",
-        "Champ CLAUDE.md under its size limit",
-        "Champ batch and resident page merged: precache and manifest, CLAUDE.md trimmed, tick 12 items, FOR-YOU Cm1-Cm5"
+        "Champ CLAUDE.md under its size limit"
       ]
     },
     "chronicle": {
@@ -74,12 +74,12 @@
       ]
     },
     "continuum": {
-      "commit_count": 120,
+      "commit_count": 121,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
       ]
     },
     "dead-reckoning": {
@@ -106,12 +106,12 @@
       ]
     },
     "drift": {
-      "commit_count": 129,
+      "commit_count": 130,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: drift weekly challenge adapter (pilot): card, setup, check, tests",
-        "Z-3e4: Drift opts in to the shared ghost: your best region's wellbeing per round, dashed on the trend graph with the shared sentence and an off switch"
+        "Z-6: drift weekly challenge adapter (pilot): card, setup, check, tests"
       ]
     },
     "evidence-hunt": {
@@ -163,12 +163,12 @@
       ]
     },
     "herd": {
-      "commit_count": 141,
+      "commit_count": 142,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Herd: F-5 the score to beat is never negative (saves hold no negative numbers; found by the smoke test)",
-        "Herd: GF-20 farm event tests patch the module copy FarmState really runs in"
+        "Herd: F-5 the score to beat is never negative (saves hold no negative numbers; found by the smoke test)"
       ]
     },
     "housing-board": {
@@ -203,12 +203,12 @@
       ]
     },
     "lexis": {
-      "commit_count": 57,
+      "commit_count": 58,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
       ]
     },
     "lighthouse": {
@@ -237,12 +237,12 @@
       ]
     },
     "loop": {
-      "commit_count": 107,
+      "commit_count": 108,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Merge branch 'main' into batch/loop-1",
-        "Loop: keep a 360px phone from scrolling sideways (Credits link, Settings selects)"
+        "Merge branch 'main' into batch/loop-1"
       ]
     },
     "material-match": {
@@ -384,12 +384,12 @@
       ]
     },
     "signal": {
-      "commit_count": 56,
+      "commit_count": 57,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-14: Signal changelog entry and CLAUDE.md (file map, replay, bug-repro use)",
-        "Z-14: Signal browser tests for the recorder, Replay panel, pasted codes, Desktop window and 360px layout"
+        "Z-14: Signal changelog entry and CLAUDE.md (file map, replay, bug-repro use)"
       ]
     },
     "slingshot": {
@@ -402,12 +402,12 @@
       ]
     },
     "sol": {
-      "commit_count": 108,
+      "commit_count": 109,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: sol weekly challenge adapter (pilot): card, setup, check, tests",
-        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld"
+        "Z-6: sol weekly challenge adapter (pilot): card, setup, check, tests"
       ]
     },
     "space-museum": {
@@ -436,12 +436,12 @@
       ]
     },
     "teach-the-machine": {
-      "commit_count": 17,
+      "commit_count": 18,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Teach the Machine milestone 7: Desktop boot and wrap-up",
-        "Teach the Machine milestone 6: 14 achievements",
-        "Teach the Machine milestone 4: shelves 4-5, hint ladder, goals"
+        "Teach the Machine milestone 6: 14 achievements"
       ]
     },
     "terminal-logs": {
@@ -452,12 +452,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 134,
+      "commit_count": 135,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: thaw weekly challenge adapter (pilot): card, setup, check, tests",
-        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
+        "Z-6: thaw weekly challenge adapter (pilot): card, setup, check, tests"
       ]
     },
     "the-quiet-program": {
@@ -475,21 +475,21 @@
       ]
     },
     "tide": {
-      "commit_count": 109,
+      "commit_count": 110,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Tide: D-13 GD-6 GD-7 GD-13 GD-15 GD-16 living harbour scene, flood ripple/foam/shake, boat traffic, rival harbours, Reef Builder, Lucky Catch",
-        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld"
+        "Tide: D-13 GD-6 GD-7 GD-13 GD-15 GD-16 living harbour scene, flood ripple/foam/shake, boat traffic, rival harbours, Reef Builder, Lucky Catch"
       ]
     },
     "trade-empire": {
-      "commit_count": 109,
+      "commit_count": 110,
       "last_updated": "2026-12-23",
       "recent_commits": [
+        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
         "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games",
-        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8"
+        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
       ]
     },
     "undersleep": {
@@ -508,15 +508,15 @@
       ]
     },
     "zero-g-shift": {
-      "commit_count": 4,
-      "last_updated": "2026-10-20",
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "zero-g-shift: 2 test files written by the local AI (test-writing tasks T-/EDGE-)",
-        "local-ai: T-Analysis-known: Write pytest tests for the method Analysis.known() in solver.py. Put them in a NEW file tests/test_ai_solver_Analysis_known.py and change no other file. Import modules the same way tests/test_bays.py does. Build every input exactly the way that file does (copy its setup or use a real level from the game's data); never invent a data format. Read Analysis.known() carefully and test what it really does: two or three normal cases and one edge case, each with a short docstring. Every test must pass.",
-        "local-ai: T-crate-name: Write pytest tests for the function crate_name() in rules.py. Put them in a NEW file tests/test_ai_rules_crate_name.py and change no other file. Import modules the same way tests/test_bays.py does. Read crate_name() carefully and test what it really does: two or three normal cases and one edge case, each with a short docstring. Every test must pass."
+        "Zero-G Shift milestone 7: Desktop boot and wrap-up",
+        "Zero-G Shift milestone 6: Achievements",
+        "Zero-G Shift milestone 5: Standard kit"
       ]
     }
   },
-  "generated_at": "2026-12-23",
-  "total_commits": 2654
+  "generated_at": "2026-12-24",
+  "total_commits": 2662
 }

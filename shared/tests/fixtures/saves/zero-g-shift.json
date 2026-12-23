@@ -1,0 +1,17 @@
+{
+ "facts": {
+  "long": 3
+ },
+ "lines": {
+  "first-pallet": "LD"
+ },
+ "rungs": {
+  "first-pallet": 3
+ },
+ "schema": 1,
+ "tally": {
+  "checks": 2,
+  "hints": 2,
+  "moves": 2
+ }
+}

@@ -73,6 +73,7 @@ THEMES = {
     "mirror-lab": (["#121722", "#07090d"], "stars", "#8fd0ff", "#141a24", ("letter", "M", "#ffffff")),
     "picture-grid": (["#1b2232", "#0e1118"], "stars", "#e8c77a", "#141a24", ("letter", "P", "#ffffff")),
     "teach-the-machine": (["#18222c", "#0b0f13"], "stars", "#ffb454", "#141a24", ("letter", "T", "#ffffff")),
+    "zero-g-shift": (["#141a2a", "#080a10"], "stars", "#f0c24a", "#141a24", ("letter", "Z", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

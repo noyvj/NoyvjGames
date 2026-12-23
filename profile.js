@@ -34,6 +34,7 @@
     "mirror-lab": "Mirror Lab",
     "picture-grid": "Picture Grid",
     "teach-the-machine": "Teach the Machine",
+    "zero-g-shift": "Zero-G Shift",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it
