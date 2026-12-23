@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 154/921 items checked off (16.7%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 154/925 items checked off (16.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -83,6 +83,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PT. Thaw: made for you | 0/6 | 0% | ░░░░░░░░░░ |
 | PL. Loop: made for you | 0/6 | 0% | ░░░░░░░░░░ |
 | PO. Continuum: made for you | 0/6 | 0% | ░░░░░░░░░░ |
+| CHMG. Le Champ de Mots: minigame ideas by week | 0/5 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -91,7 +92,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | TE. Trade Empire: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | CO. Continuum: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | CH. Le Champ de Mots: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
-| CHMG. Le Champ de Mots: minigame ideas by week | 0/1 | 0% | ░░░░░░░░░░ |
 | SI. Signal: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | LE. Lexis: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HC. Heist Committee: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -111,7 +111,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 1 sections at 100%** (LEPC) | 10/10 | 100% | ██████████ |
-| **All sections** | **154/921** | **16.7%** | ██░░░░░░░░ |
+| **All sections** | **154/925** | **16.6%** | ██░░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -939,9 +939,13 @@ Dropped (you said no): PG-30.
 
 ## CHMG. Le Champ de Mots: minigame ideas by week
 
-32 ideas on the sheet: 0 yes, 0 no, 0 later, 32 not answered yet.
+32 ideas on the sheet: 4 yes, 0 no, 0 later, 28 not answered yet.
 
-- [ ] R4-CHMG-add: When you have answered the rest of this section on the ideas sheet (32 ideas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32), read the answers from the owner note and add the yes ones here as items. [needs you]
+- [ ] R4-CHMG-29: (small) Cross-week, Gender Garden: sort nouns from all weeks into le and la beds as they grow, tracking your gender accuracy. [local AI: yes]
+- [ ] R4-CHMG-30: (small) Cross-week, Tutorial Remix: replay the question formats your own tutorials use (fill in the blank, matching, sentence rewrite) over words from the weeks you choose. [local AI: yes]
+- [ ] R4-CHMG-31: (small) Cross-week, Pronoun Pinball: send each sentence's noun to the right pronoun slot (le, la, les, lui, en, y) as the ball bounces, calm and untimed. [local AI: yes]
+- [ ] R4-CHMG-32: (small) Cross-week, Semester Map: a drawn map of the whole semester where each week is a town and each minigame played there lights it up, so you can see where you have practised least. [local AI: yes]
+- [ ] R4-CHMG-add: When you have answered the rest of this section on the ideas sheet (28 ideas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## SI. Signal: general ideas
 
