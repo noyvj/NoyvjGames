@@ -573,3 +573,24 @@ VOTE_FLAVOUR = [
     ("Residents' groups ask that new homes come before new programs.", "Residents' groups ask that programs come before new homes."),
     ("The budget chair notes that homes can be started quickly.", "The budget chair notes that classes pay back soonest."),
 ]
+
+
+# GI-26: Emergency Response (opt-in, needs the Crisis Calendar). In a round whose scheduled event is a surge (an Arrivals
+# surge or a Surge Test) the player may pick ONE of three responses before advancing; each has a different price and
+# effect and lasts this round and the next (when the surge shows up in the strain). Advancing without a response is always
+# allowed. Nothing is random and nothing ends a run.
+EMERGENCY_ROUNDS = 2
+EMERGENCY_OPTIONS = {
+    "shelter": {
+        "label": "Open temporary shelter", "cost": 30.0, "coverage": 16.0, "throughput_mult": 1.0,
+        "text": "30 funds: +16 coverage against strain for 2 rounds",
+    },
+    "mutual_aid": {
+        "label": "Request mutual aid", "cost": 10.0, "coverage": 8.0, "throughput_mult": 1.0,
+        "text": "10 funds: +8 coverage against strain for 2 rounds",
+    },
+    "ration": {
+        "label": "Ration services", "cost": 0.0, "coverage": 10.0, "throughput_mult": 0.5,
+        "text": "free: +10 coverage for 2 rounds, but integration runs at half speed meanwhile",
+    },
+}

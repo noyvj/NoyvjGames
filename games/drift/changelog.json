@@ -29,6 +29,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: Emergency Response (optional). With the Crisis Calendar on, switch Emergency Response on under Optional systems and every surge round (an Arrivals surge or a Surge Test) shows three responses above Advance Round: open temporary shelter (30 funds, +16 coverage), request mutual aid (10 funds, +8 coverage) or ration services (free, +10 coverage, but integration runs at half speed). Each lasts that round and the next. You can still just press Advance Round, Play 5 rounds waits for you to choose, and Reset this round takes the response back."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Council votes (optional). Under Council and calendar > Optional systems, switch Council votes on and, in any round where your funds pay for a Housing or an Integration Services purchase but not both, a two-button vote appears above Advance Round with a short line for each side. Whichever path the council backs gets 15% of its next purchase that round refunded. One vote a round, either choice is fine, nothing is random, and Reset this round takes a vote back with the funds."
   },
   {

@@ -6,7 +6,10 @@ from js import document
 
 from drift_grants import grant_card_text
 from drift_model_region import region
-from drift_rules import CAPACITY_LABEL, INVEST_COST, VOTE_CHOICES, VOTE_FLAVOUR, VOTE_REBATE_FRACTION, _small_int
+from drift_rules import (
+    CAPACITY_LABEL, EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, INVEST_COST, VOTE_CHOICES, VOTE_FLAVOUR, VOTE_REBATE_FRACTION,
+    _small_int,
+)
 
 
 # ---- GI-23: Council votes ----
@@ -90,6 +93,72 @@ def cast_vote_action(choice):
     return f"The council backs {CAPACITY_LABEL[choice]}: {vote_rebate_text(choice)}."
 
 
+# ---- GI-26: Emergency Response ----
+def emergency_card_html():
+    """The three-response panel in a surge round, the response in force afterwards, else ""."""
+    if region.emergency_available():
+        event = region.calendar_event()
+        buttons = "".join(
+            f'<button type="button" class="secondary" data-act="emergency:{key}"'
+            f'{" disabled" if region.funds < option["cost"] else ""}>{option["label"]} ({option["text"]})</button>'
+            for key, option in EMERGENCY_OPTIONS.items()
+        )
+        return (
+            f'<p class="decision-line decision-emergency">🚨 Emergency response for {event["name"]}: more people arrive when '
+            f"this round ends. Pick one response (it covers this round and the next), or press Advance Round without one.</p>"
+            f'<div class="decision-buttons" role="group" aria-label="Emergency response">{buttons}</div>'
+        )
+    option = region.emergency_active()
+    if region.emergency_enabled and option is not None:
+        left = EMERGENCY_ROUNDS - (region.round_number - region.emergency["round"])
+        unit = "round" if left == 1 else "rounds"
+        return (
+            f'<p class="decision-line decision-emergency">🚨 Response in force: {option["label"]} ({option["text"]}); '
+            f"{left} {unit} left.</p>"
+        )
+    return ""
+
+
+def emergency_status_text():
+    if not region.emergency_enabled:
+        return (
+            "Off. Needs the Crisis Calendar. Switch it on and, in a surge round (an Arrivals surge or a Surge Test), a "
+            "three-response panel appears above Advance Round: open temporary shelter (30 funds, +16 coverage), request "
+            "mutual aid (10 funds, +8 coverage) or ration services (free, +10 coverage, integration at half speed). Each "
+            "lasts two rounds. You can always advance without one."
+        )
+    if not region.calendar_enabled:
+        return "On, but the Crisis Calendar is off, so no surge rounds are scheduled. Switch the calendar on to see them."
+    return "On. The response panel appears in surge rounds."
+
+
+def emergency_state_fields():
+    if not region.emergency_enabled:
+        return {}
+    saved = {}
+    if region.emergency is not None and region.round_number - region.emergency["round"] < EMERGENCY_ROUNDS:
+        saved["response"] = dict(region.emergency)
+    return {"emergency": saved}
+
+
+def load_emergency(raw):
+    region.emergency_enabled = isinstance(raw, dict)
+    region.emergency = None
+    if not region.emergency_enabled:
+        return
+    response = raw.get("response")
+    if isinstance(response, dict) and response.get("choice") in EMERGENCY_OPTIONS and _small_int(response.get("round"), 1):
+        region.emergency = {"round": response["round"], "choice": response["choice"]}
+
+
+def emergency_action(choice):
+    """The action behind a response button: the sentence to announce, or "" when it could not be taken."""
+    if not region.respond_emergency(choice):
+        return ""
+    option = EMERGENCY_OPTIONS[choice]
+    return f"{option['label']}: {option['text']}."
+
+
 def decision_card_parts():
     """The card's paragraphs as HTML strings, in the order they show."""
     parts = []
@@ -99,6 +168,9 @@ def decision_card_parts():
     vote = vote_card_html()
     if vote:
         parts.append(vote)
+    emergency = emergency_card_html()
+    if emergency:
+        parts.append(emergency)
     return parts
 
 

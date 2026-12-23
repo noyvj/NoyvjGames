@@ -14,7 +14,7 @@ from drift_rules import (
     INVEST_COST, LEARNING_INTEGRATION_BONUS, LEARNING_STORAGE_KEY, LEDGER_FIELDS, LEDGER_MAX_ENTRIES,
     PERFECT_FIT_FUNDS_PER_STREAK, PERFECT_FIT_MARGIN, PERFECT_FIT_STREAK_CAP, POLICIES, POLICY_BASE_COST,
     POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_LOSS_FRACTION, REALLOCATION_UNITS,
-    SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
+    EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
     SECOND_WAVE_TRIGGER_INTEGRATION, SESSION_MILESTONE_INTERVAL, SPEND_KEYS, STARTING_FUNDS,
     STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, calendar_event_for_round,
     season_for_round, trend_indicator,
@@ -176,6 +176,9 @@ class RegionState:
         # GI-23: opt-in Council votes. vote is this round's vote ({"round", "choice"}) or None; rebate maps a capacity
         # type to the share of its next purchase's cost that is refunded (it is cleared when the round advances).
         self.votes_enabled = False
+        # GI-26: opt-in Emergency Response; emergency is the response chosen ({"round", "choice"}) or None.
+        self.emergency_enabled = False
+        self.emergency = None
         self.vote = None
         self.rebate = {}
 
@@ -202,7 +205,9 @@ class RegionState:
     def coverage_bonus(self):
         """Capacity-equivalent units counted against arrivals without being built:
         sponsorship plus whatever the council programs add (or take away)."""
-        return self.policy_effect("sponsorship") + self.program_effect("coverage")
+        bonus = self.policy_effect("sponsorship") + self.program_effect("coverage")
+        option = self.emergency_active()  # GI-26
+        return bonus + (option["coverage"] if option is not None else 0.0)
 
     # ---- GI-2 / GI-11: the Crisis Calendar ----
     def calendar_event(self, round_number=None):
@@ -258,13 +263,37 @@ class RegionState:
         self.round_buys += 1
         return True
 
+    # ---- GI-26: Emergency Response ----
+    def emergency_available(self):
+        """True in a surge round (needs the Crisis Calendar) while Emergency Response is on and no response is chosen."""
+        if not self.emergency_enabled or self.emergency is not None and self.emergency["round"] == self.round_number:
+            return False
+        event = self.calendar_event()
+        return event is not None and "arrivals_mult" in CALENDAR_KINDS[event["kind"]]
+
+    def emergency_active(self):
+        """The option in force this round (chosen this round or last), or None."""
+        if self.emergency is None or not 0 <= self.round_number - self.emergency["round"] < EMERGENCY_ROUNDS:
+            return None
+        return EMERGENCY_OPTIONS[self.emergency["choice"]]
+
+    def respond_emergency(self, choice):
+        option = EMERGENCY_OPTIONS.get(choice)
+        if option is None or not self.emergency_available() or self.funds < option["cost"]:
+            return False
+        self.funds -= option["cost"]
+        self.emergency = {"round": self.round_number, "choice": choice}
+        self.round_buys += 1
+        return True
+
     def round_scoped_snapshot(self):
-        """What Reset this round must put back besides funds and capacity: the votes and rebates made this round."""
-        return {"vote": copy.deepcopy(self.vote), "rebate": dict(self.rebate)}
+        """What Reset this round must put back besides funds and capacity: the votes, rebates and responses made this round."""
+        return {"vote": copy.deepcopy(self.vote), "rebate": dict(self.rebate), "emergency": copy.deepcopy(self.emergency)}
 
     def restore_round_scoped(self, snap):
         self.vote = copy.deepcopy(snap.get("vote"))
         self.rebate = dict(snap.get("rebate", {}))
+        self.emergency = copy.deepcopy(snap.get("emergency"))
 
     # ---- GI-7: Grant Applications ----
     @staticmethod
@@ -403,6 +432,9 @@ class RegionState:
             * max(0.1, 1.0 + self.policy_effect("language_access") + (LEARNING_INTEGRATION_BONUS if self.learning_active else 0.0)
                   + self.program_effect("throughput"))
         )
+        option = self.emergency_active()  # GI-26: rationing slows integration while it is in force
+        if option is not None:
+            throughput *= option["throughput_mult"]
         return min(self.pending_population(), throughput)
 
     def integration_contribution(self):

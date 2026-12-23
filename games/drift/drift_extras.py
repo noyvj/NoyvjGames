@@ -4,7 +4,10 @@ button and a status line, plus the one click handler that serves every button th
 from js import document
 
 from drift_model_region import region
-from drift_decisions import cast_vote_action, load_votes, render_decision_card, votes_state_fields, votes_status_text
+from drift_decisions import (
+    cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
+    render_decision_card, votes_state_fields, votes_status_text,
+)
 from drift_grants import grants_state_fields, grants_status_text, load_grants
 from drift_seasons import render_seasons, seasons_status_text
 
@@ -30,10 +33,19 @@ def _toggle_votes():
     )
 
 
+def _toggle_emergency():
+    region.emergency_enabled = not region.emergency_enabled
+    return (
+        "Emergency Response is on: surge rounds offer three responses." if region.emergency_enabled
+        else "Emergency Response is off."
+    )
+
+
 # toggle id -> (label, is it on, status text, toggle function)
 SYSTEMS = {
     "seasons": ("Seasons", lambda: region.seasons_enabled, seasons_status_text, _toggle_seasons),
     "votes": ("Council votes", lambda: region.votes_enabled, votes_status_text, _toggle_votes),
+    "emergency": ("Emergency Response", lambda: region.emergency_enabled, emergency_status_text, _toggle_emergency),
     "grants": ("Grant Applications", lambda: region.grants_enabled, grants_status_text, _toggle_grants),
 }
 
@@ -69,6 +81,8 @@ def handle_action(action):
         return SYSTEMS[arg][3]()
     if kind == "vote":
         return cast_vote_action(arg)
+    if kind == "emergency":
+        return emergency_action(arg)
     return ""
 
 
@@ -80,6 +94,7 @@ def systems_state_fields():
         saved["seasons"] = True
     saved.update(grants_state_fields())
     saved.update(votes_state_fields())
+    saved.update(emergency_state_fields())
     return {"systems": saved} if saved else {}
 
 
@@ -90,3 +105,4 @@ def load_systems(data):
     region.seasons_enabled = raw.get("seasons") is True
     load_grants(raw.get("grants"))
     load_votes(raw.get("votes"))
+    load_emergency(raw.get("emergency"))

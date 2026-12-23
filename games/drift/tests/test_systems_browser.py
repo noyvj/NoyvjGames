@@ -64,3 +64,22 @@ def test_a_council_vote_appears_when_funds_cover_only_one_purchase_and_refunds_i
         assert page.inner_text("#funds-display") == "Funds: 3"  # 20 spent, 15% (3 funds) back
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_surge_round_offers_three_emergency_responses(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.evaluate("document.querySelector('#extras-body').closest('details').open = true")
+        page.click("#calendar-toggle-button")
+        page.click("button[data-act='toggle:emergency']")
+        for n in range(2, 13):  # round 12 is the first Arrivals surge
+            page.click("#advance-round-button")
+            page.wait_for_function(f"document.getElementById('round-display').innerText === 'Round {n}'")
+        page.wait_for_function("document.getElementById('decision-card').innerText.includes('Emergency response')")
+        assert page.locator("#decision-card button[data-act^='emergency:']").count() == 3
+        funds = int(page.inner_text("#funds-display").split(":")[1])
+        page.click("button[data-act='emergency:shelter']")
+        page.wait_for_function("document.getElementById('decision-card').innerText.includes('Response in force')")
+        assert int(page.inner_text("#funds-display").split(":")[1]) == funds - 30
+        assert page.page_errors == []
+        browser.close()

@@ -117,6 +117,8 @@ def _auto_block_reason():
         and region.round_number not in region.braced_rounds
     ):
         return f"{event['name']} is due this round: brace for it, or press Advance Round yourself"
+    if region.emergency_available():  # GI-26: a surge response is chosen by hand, like a brace
+        return f"{region.calendar_event()['name']} is due this round: pick a response, or press Advance Round yourself"
     return None
 
 
