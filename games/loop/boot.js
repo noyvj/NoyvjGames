@@ -103,8 +103,10 @@ async function main() {
   if (window.GameTutorial) {
     GameTutorial.init(loopTutorialSteps(), { gameId: "loop" });
   }
+  if (window.LoopDock) window.LoopDock.init(); // H-11: the three-tab bottom dock on narrow screens
   if (window.MobileHud) {
     MobileHud.init([
+      { selector: "#cycle-display", label: "" },
       { selector: "#funds-display", label: "" },
       { selector: "#circular-fraction-display", label: "" },
       { selector: "#damage-display", label: "" },

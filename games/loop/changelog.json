@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "Phone layout: on a narrow screen a bottom bar now switches between Chain, Invest and Stats (you can also swipe), with Advance Cycle always to hand and the cycle number added to the numbers strip at the top."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "Two-chain juggling: an optional panel where two kinds of goods share one purse and one damage meter. What you invest in one chain also helps the other a little, and each trade partner serves one side a cycle. Your main chain is not affected."
   },
   {

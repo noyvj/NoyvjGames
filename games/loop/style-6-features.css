@@ -266,8 +266,37 @@ html[data-reduced-motion="true"] .loop-ring-node.backed-up { animation: none; }
 }
 
 /* GH-27 two-chain juggling: two columns that stack on a narrow screen. */
-.juggle-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
+.juggle-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
 .juggle-column { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; border: 1px solid rgba(140, 160, 255, 0.25); border-radius: 10px; padding: 0.6rem; }
 .juggle-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .juggle-partner p { flex: 1 1 12rem; margin: 0; }
 .juggle-panel button { min-height: 44px; }
+
+/* H-11: the phone layout. loop-dock.js marks each section with its tab; only the narrow screen hides anything, and the
+   tutorial (which points at sections) sees all of them. The dock sits above the 50px ad bar. */
+#loop-dock { display: none; }
+@media (max-width: 640px) {
+  #loop-dock.mobile-docked {
+    display: flex; gap: 0.3rem; position: fixed; left: 0; right: 0; bottom: 50px; z-index: 55; padding: 0.35rem 0.4rem;
+    background: rgba(8, 9, 16, 0.95); border-top: 1px solid rgba(140, 160, 255, 0.3);
+  }
+  #loop-dock button { flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; padding: 0.3rem 0.2rem; font: inherit; font-size: 0.85rem;
+    color: #eaeaf0; background: transparent; border: 1px solid rgba(140, 160, 255, 0.35); border-radius: 8px; }
+  #loop-dock .loop-dock-tab[aria-pressed="true"] { font-weight: 700; border-color: #a9c3ff; box-shadow: inset 0 3px 0 #a9c3ff; }
+  #loop-dock #loop-dock-advance { flex: 1.3 1 0; font-weight: 700; background: #2f4a9a; color: #fff; }
+  #loop-dock #loop-dock-advance:disabled { opacity: 0.5; }
+  body.loop-tabs { padding-bottom: 118px; }
+  /* The floating story and light/dark pills sit above the dock instead of on it. */
+  body.loop-tabs #story-toggle { bottom: calc(118px + 0.4rem); }
+  body.loop-tabs #theme-toggle-floating { bottom: calc(118px + 3.2rem) !important; }
+  body.loop-tabs .achievement-toast { bottom: 126px; }
+  body.loop-tabs[data-loop-active="chain"]:not(:has(#tutorial-overlay:not([hidden]))) [data-loop-tab]:not([data-loop-tab="chain"]),
+  body.loop-tabs[data-loop-active="invest"]:not(:has(#tutorial-overlay:not([hidden]))) [data-loop-tab]:not([data-loop-tab="invest"]),
+  body.loop-tabs[data-loop-active="stats"]:not(:has(#tutorial-overlay:not([hidden]))) [data-loop-tab]:not([data-loop-tab="stats"]) {
+    display: none !important;
+  }
+}
+html[data-theme="light"] #loop-dock.mobile-docked { background: #eef1fb; border-top-color: #c3cbe6; }
+html[data-theme="light"] #loop-dock button { color: #1b2140; border-color: #8c97c4; }
+html[data-theme="light"] #loop-dock .loop-dock-tab[aria-pressed="true"] { border-color: #2f4a9a; box-shadow: inset 0 3px 0 #2f4a9a; }
+html[data-theme="light"] #loop-dock #loop-dock-advance { color: #fff; }
