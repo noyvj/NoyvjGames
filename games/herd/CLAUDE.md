@@ -119,6 +119,7 @@ Herd has no `handle()` action list and no view dict: the Python redraws the DOM 
 ## Round 5 batch (2026-12-23, Claude)
 
 - **F-3 round replay.** `FarmState.round_records` ([herd, coupling, pressure] per round, aligned with `methane_history`; saved as `round_records` only after the first advance, validated entry by entry by `_clean_round_records` in `herd_savegame.py`, padded with `None` for old saves). `replay_frame/replay_text/replay_marker_items/render_replay/on_replay_slide` are in `herd_collection.py`; `runstate.replay_index` (None = newest) resets on advance and load. Markup `#round-replay` sits in `#collection-extras` and is a member of the Desktop `pc-collection-panel` window.
+- **GF-2 legacy tree.** `LEGACY_PERKS` gained `branch`/`requires` and four perks (`capture_start`, `heritage_line`, `second_opinion`, `heritage_farmhouse`); `perk_requirements_met`, `generation_goals` (early certification by `CERT_EARLY_ROUND` = 15 is +1 handover point), `legacy_tree_json` and `buy_legacy_node` are in `herd_succession.py`. `FarmState.certified_round` and `second_opinion_used` save only when set. `legacy-tree.js` draws the tree with `shared/skill-tree.js` (Python owns the state; `#legacy-tree`), the old perk buttons stay as the keyboard path. The seventh barn `farmhouse` has `unlock: "legacy:<perk>"` (bought with the perk, not an achievement).
 
 ## Long history
 

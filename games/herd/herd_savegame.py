@@ -117,6 +117,10 @@ def get_state():
     # F-9: advisor pool state, written only once there is something to keep.
     if runstate.farm.policy_offer_pending and len(runstate.farm.policy_offer) == 2:
         state["policy_offer"] = list(runstate.farm.policy_offer)
+    if runstate.farm.certified_round is not None:
+        state["certified_round"] = runstate.farm.certified_round
+    if runstate.farm.second_opinion_used:
+        state["second_opinion_used"] = True
     if runstate.farm.policy_seen:
         state["policy_seen"] = list(runstate.farm.policy_seen)
     if runstate.farm.policy_history:

@@ -2,6 +2,8 @@
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
 
+import json
+
 from js import document
 
 import herd_runstate as runstate
@@ -27,13 +29,39 @@ SUCCESSION_FLOCK_BONUS_POINTS = 1
 SUCCESSION_FLOCK_MIN_SIZE = 3
 LEGACY_PERKS = {
     "family_savings": {"label": "Family Savings", "cost": 1, "max": 3,
-                       "blurb": "+75 starting funds per level, every generation."},
+                       "blurb": "+75 starting funds per level, every generation.", "branch": "savings"},
     "heritage_flock": {"label": "Heritage Flock", "cost": 2, "max": 1,
-                       "blurb": "The poultry flock is available from round 1, no certification needed."},
+                       "blurb": "The poultry flock is available from round 1, no certification needed.", "branch": "farm"},
     "mentor_methods": {"label": "Mentor's Methods", "cost": 2, "max": 1,
-                       "blurb": "Every generation starts with one Feed Additives unit already in place."},
+                       "blurb": "Every generation starts with one Feed Additives unit already in place.", "branch": "herd"},
+    "capture_start": {"label": "Biogas Inheritance", "cost": 2, "max": 1, "branch": "herd", "requires": ["mentor_methods"],
+                      "blurb": "Every generation starts with one Methane Capture unit already in place."},
+    "heritage_line": {"label": "Heritage Breeding Line", "cost": 3, "max": 1, "branch": "herd", "requires": ["capture_start"],
+                      "blurb": "The heritage line breeds true: breeding investments mature in 2 rounds instead of 3."},
+    "second_opinion": {"label": "Second Opinion", "cost": 2, "max": 1, "branch": "farm", "requires": ["heritage_flock"],
+                       "blurb": "Once per generation, ask the policy advisor for a different pair of options."},
+    "heritage_farmhouse": {"label": "Heritage Farmhouse", "cost": 1, "max": 1, "branch": "farm", "requires": ["second_opinion"],
+                           "blurb": "A farmhouse barn style for the pasture picture. Looks only."},
 }
 FAMILY_SAVINGS_FUNDS = 75
+CERT_EARLY_ROUND = 15  # GF-2: a farm certified by this round earns one more legacy point on handover
+SUCCESSION_EARLY_CERT_POINTS = 1
+
+
+def perk_requirements_met(name):
+    return all(runstate.legacy_perks.get(req, 0) >= 1 for req in LEGACY_PERKS[name].get("requires", []))
+
+
+def generation_goals():
+    """GF-2: the two early goals every generation chases, as [(text, done)]."""
+    farm = runstate.farm
+    early = farm.certified_round is not None and farm.certified_round <= CERT_EARLY_ROUND
+    return [
+        (f"Certified by round {CERT_EARLY_ROUND} (+{SUCCESSION_EARLY_CERT_POINTS} point)"
+         + (f": done in round {farm.certified_round}" if early else ""), early),
+        (f"A flock of {SUCCESSION_FLOCK_MIN_SIZE} poultry (+{SUCCESSION_FLOCK_BONUS_POINTS} point)",
+         farm.poultry_size >= SUCCESSION_FLOCK_MIN_SIZE),
+    ]
 
 
 def can_hand_over():
@@ -45,6 +73,8 @@ def handover_points():
     points = SUCCESSION_BASE_POINTS
     if runstate.farm.poultry_size >= SUCCESSION_FLOCK_MIN_SIZE:
         points += SUCCESSION_FLOCK_BONUS_POINTS
+    if runstate.farm.certified_round is not None and runstate.farm.certified_round <= CERT_EARLY_ROUND:
+        points += SUCCESSION_EARLY_CERT_POINTS  # GF-2
     return points
 
 
@@ -56,6 +86,10 @@ def _apply_perk_to_farm(name):
         runstate.farm.counterfactual_funds += FAMILY_SAVINGS_FUNDS
     elif name == "mentor_methods":
         runstate.farm.decoupling_investment["feed"] += 1
+    elif name == "capture_start":
+        runstate.farm.decoupling_investment["capture"] += 1
+    elif name == "heritage_farmhouse" and "farmhouse" not in runstate.barns_unlocked:
+        runstate.barns_unlocked.append("farmhouse")
 
 
 def buy_legacy_perk(name):
@@ -64,6 +98,8 @@ def buy_legacy_perk(name):
         return False
     level = runstate.legacy_perks.get(name, 0)
     if level >= spec["max"] or runstate.legacy_points < spec["cost"]:
+        return False
+    if not perk_requirements_met(name):
         return False
     runstate.legacy_points -= spec["cost"]
     runstate.legacy_perks[name] = level + 1
@@ -115,8 +151,18 @@ def render_succession():
         level = runstate.legacy_perks.get(name, 0)
         button = document.getElementById(f"perk-{name.replace('_', '-')}-button")
         button.innerText = f"{spec['label']} ({level}/{spec['max']}) \u2014 {spec['cost']} pt"
-        button.title = spec["blurb"]
-        button.disabled = level >= spec["max"] or runstate.legacy_points < spec["cost"]
+        met = perk_requirements_met(name)
+        needs = "" if met else " Needs " + ", ".join(LEGACY_PERKS[r]["label"] for r in spec.get("requires", [])) + "."
+        button.title = spec["blurb"] + needs
+        button.disabled = level >= spec["max"] or runstate.legacy_points < spec["cost"] or not met
+    document.getElementById("succession-goals").innerHTML = "".join(
+        f"<li>{'✓' if done else '○'} {text}</li>" for text, done in generation_goals()
+    )
+    second = document.getElementById("policy-second-opinion-button")
+    second.hidden = not (
+        runstate.legacy_perks.get("second_opinion", 0) and not runstate.farm.second_opinion_used
+        and runstate.farm.policy_offer_pending
+    )
 
 
 def _report_decoupling_gap():
@@ -148,3 +194,49 @@ def celebrate_round(income, beat):
         return False
     hook.roundGain(float(income), bool(beat))
     return True
+
+
+# ---- GF-2: the legacy perks as a tree for the shared skill-tree component (Python owns the state) ----
+LEGACY_BRANCHES = [
+    {"id": "savings", "title": "Savings", "blurb": "Money the family puts by."},
+    {"id": "herd", "title": "Herd", "blurb": "Know-how and kit passed down with the cows."},
+    {"id": "farm", "title": "Farm", "blurb": "The flock, the advisor and the farmhouse."},
+]
+
+
+def _node_ids(name):
+    spec = LEGACY_PERKS[name]
+    return [f"{name}_{n}" for n in range(1, spec["max"] + 1)] if spec["max"] > 1 else [name]
+
+
+def legacy_tree():
+    nodes = []
+    for name, spec in LEGACY_PERKS.items():
+        ids = _node_ids(name)
+        for n, node_id in enumerate(ids):
+            requires = [ids[n - 1]] if n else list(spec.get("requires", []))
+            label = spec["label"] + (f" {n + 1}" if len(ids) > 1 else "")
+            nodes.append({"id": node_id, "branch": spec["branch"], "cost": spec["cost"], "label": label,
+                          "description": spec["blurb"], "requires": requires})
+    return {"id": "herd-legacy", "title": "Family legacy", "currency": "legacy points",
+            "branches": LEGACY_BRANCHES, "nodes": nodes}
+
+
+def legacy_tree_json():
+    """For legacy-tree.js: the tree, the owned node ids and the points ever earned."""
+    owned = []
+    spent = 0
+    for name, level in runstate.legacy_perks.items():
+        owned += _node_ids(name)[:level]
+        spent += LEGACY_PERKS[name]["cost"] * level
+    return json.dumps({"tree": legacy_tree(), "owned": owned, "earned": runstate.legacy_points + spent})
+
+
+def buy_legacy_node(node_id):
+    """Buys the perk level a tree node stands for (only the next level of a multi-level perk). Returns the new JSON."""
+    node_id = str(node_id)
+    for name in LEGACY_PERKS:
+        ids = _node_ids(name)
+        if node_id in ids and ids.index(node_id) == runstate.legacy_perks.get(name, 0):
+            buy_legacy_perk(name)
+    return legacy_tree_json()

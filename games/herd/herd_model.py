@@ -126,6 +126,8 @@ class FarmState:
         # F11 — sustainable certification progress. Both persist.
         self.certification_streak = 0
         self.certified = False
+        self.certified_round = None  # GF-2: the round certification was earned
+        self.second_opinion_used = False  # GF-2
 
         # F16 — one-tick flag (not saved): the round's added methane just
         # dropped below the previous round's, i.e. the curve flattened.
@@ -524,6 +526,14 @@ class FarmState:
         self.policy_offer = []
         return True
 
+    def ask_second_opinion(self):
+        """GF-2: with the Second Opinion perk, once per generation, a fresh pair from the advisor's fixed pool."""
+        if not self.policy_offer_pending or self.second_opinion_used or not runstate.legacy_perks.get("second_opinion", 0):
+            return False
+        self.policy_offer = self.draw_policy_offer()
+        self.second_opinion_used = True
+        return True
+
     # ---- F23 poultry ----
     def poultry_unlocked(self):
         # F25: a heritage flock (legacy perk) carries the unlock to every
@@ -567,7 +577,7 @@ class FarmState:
         if self.funds < GENETICS_COST:
             return False
         self.funds -= GENETICS_COST
-        self.genetics_pending.append(GENETICS_MATURE_ROUNDS)
+        self.genetics_pending.append(GENETICS_MATURE_ROUNDS - (1 if runstate.legacy_perks.get("heritage_line", 0) else 0))  # GF-2
         self.log_purchase("genetics", GENETICS_COST)
         return True
 
@@ -817,6 +827,7 @@ class FarmState:
             self.certification_streak = 0
         if not self.certified and self.certification_streak >= CERTIFICATION_ROUNDS_REQUIRED:
             self.certified = True
+            self.certified_round = self.round_number
 
         # F5/F11/F17 — one-time nudge callouts, checked in a fixed
         # priority order so at most one fires per round (the shared

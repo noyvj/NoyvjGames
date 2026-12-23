@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: the family legacy tree. The legacy perks you buy between generations are now drawn as a tree in three branches (Savings, Herd, Farm), and four new perks join it: Biogas Inheritance (start each generation with a Methane Capture unit), Heritage Breeding Line (breeding matures in 2 rounds instead of 3), Second Opinion (once per generation, ask the policy advisor for a different pair of options) and Heritage Farmhouse (a new barn style). A farm certified by round 15 now earns one more legacy point, and the succession panel lists both early goals with a tick when they are done. The perk buttons are still there for keyboard and screen-reader play; a perk whose earlier step you do not own yet says what it needs."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: round replay. In the Collection panel, a Round slider steps through every round you have played and shows that round in words: herd size, funds, methane, coupling ratio, the pressure haze, the methane wisps and how many pasture cows were out, with a small gauge and a list of the levers you bought and the advisor choice you made that round. It is a slider, not a timer. Rounds played before this update show \"not recorded\" for the numbers an old save never kept."
   },
   {

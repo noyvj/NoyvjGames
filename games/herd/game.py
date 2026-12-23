@@ -40,7 +40,7 @@ from herd_renderer import render
 from herd_handlers_play import (
     _make_bulk_handler, _make_decoupling_handler, _make_perk_handler, _make_policy_handler,
     _make_poultry_handler, _make_satellite_handler, on_advance_round, on_event_choice, on_grow_herd, on_grow_poultry,
-    on_hand_over_farm, on_herd_slider_buy, on_invest_genetics, on_invest_plant_pivot, on_invest_supply_chain,
+    on_hand_over_farm, on_herd_slider_buy, on_second_opinion, on_invest_genetics, on_invest_plant_pivot, on_invest_supply_chain,
     on_toggle_cap, on_toggle_variation, on_undo_round,
 )
 from herd_handlers_panels import (
@@ -192,6 +192,11 @@ def setup():
         ("perk-family-savings-button", _make_perk_handler("family_savings")),
         ("perk-heritage-flock-button", _make_perk_handler("heritage_flock")),
         ("perk-mentor-methods-button", _make_perk_handler("mentor_methods")),
+        ("perk-capture-start-button", _make_perk_handler("capture_start")),
+        ("perk-heritage-line-button", _make_perk_handler("heritage_line")),
+        ("perk-second-opinion-button", _make_perk_handler("second_opinion")),
+        ("perk-heritage-farmhouse-button", _make_perk_handler("heritage_farmhouse")),
+        ("policy-second-opinion-button", on_second_opinion),
         ("genetics-invest-button", on_invest_genetics),
         ("supply-chain-invest-button", on_invest_supply_chain),
         ("variation-checkbox", on_toggle_variation),

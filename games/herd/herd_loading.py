@@ -89,6 +89,8 @@ def _apply_state(data):
     )
     runstate.farm.certification_streak = data.get("certification_streak", 0)
     runstate.farm.certified = bool(data.get("certified", False))
+    saved_cert_round = _safe_int(data.get("certified_round"), 0)
+    runstate.farm.certified_round = saved_cert_round if runstate.farm.certified and saved_cert_round >= 1 else None  # GF-2
     # F25: succession state, validated (ints only; perk names must exist and
     # levels are clamped to each perk's own maximum).
     runstate.generation = max(1, _safe_int(data.get("generation"), 1))
@@ -124,6 +126,7 @@ def _apply_state(data):
     runstate.farm.variation_enabled = data.get("variation_enabled") is True
     runstate.farm.regional_cap_enabled = data.get("regional_cap_enabled") is True
     runstate.farm.policy_offer_pending = data.get("policy_offer_pending") is True
+    runstate.farm.second_opinion_used = data.get("second_opinion_used") is True  # GF-2
     runstate.farm.subsidy_rounds_left = _safe_int(data.get("subsidy_rounds_left"), 0)
     _load_policy_fields(data)
     # achievements_earned is deliberately never read back here -- it's a

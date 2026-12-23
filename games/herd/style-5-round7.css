@@ -24,6 +24,7 @@ html[data-lite="true"] #game, html[data-lite="true"] .pinned-strip { backdrop-fi
 .pasture-visual[data-barn="sunflower"] { --barn-wall: #e2b934; --barn-roof: #8a5a14; --barn-trim: #fff7d6; --fence: #f3e0a0; --barn-mark: "\1F33B"; --tractor-filter: hue-rotate(25deg) saturate(1.3); }
 .pasture-visual[data-barn="moonlit"] { --barn-wall: #3b4a7a; --barn-roof: #232b4d; --barn-trim: #cfd8ff; --fence: #6f7aa8; --barn-mark: "\1F319"; --tractor-filter: hue-rotate(200deg); }
 .pasture-visual[data-barn="gold"] { --barn-wall: #d6a92f; --barn-roof: #f0d36a; --barn-trim: #fff3b0; --fence: #f0d36a; --barn-mark: "\2B50"; --tractor-filter: sepia(1) saturate(3); }
+.pasture-visual[data-barn="farmhouse"] { --barn-wall: #f1e3c6; --barn-roof: #7a4b2a; --barn-trim: #ffffff; --fence: #b88a5a; --barn-mark: "\1F3E1"; --tractor-filter: sepia(0.4); }
 .pasture-barn { position: absolute; right: 10px; bottom: 30px; width: 46px; height: 32px; background: var(--barn-wall); border: 2px solid var(--barn-trim); border-radius: 2px 2px 0 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); z-index: 1; }
 .pasture-barn-roof { position: absolute; left: -7px; right: -7px; top: -13px; height: 12px; background: var(--barn-roof); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
 .pasture-barn-door { position: absolute; left: 50%; bottom: -2px; width: 20px; height: 20px; margin-left: -10px; background: var(--barn-roof); border: 2px solid var(--barn-trim); border-bottom: 0; text-align: center; font-size: 11px; line-height: 17px; overflow: hidden; }
@@ -43,6 +44,8 @@ html[data-lite="true"] #game, html[data-lite="true"] .pinned-strip { backdrop-fi
 .barn-swatch--sunflower { --swatch-wall: #e2b934; --swatch-roof: #8a5a14; }
 .barn-swatch--moonlit { --swatch-wall: #3b4a7a; --swatch-roof: #232b4d; }
 .barn-swatch--gold { --swatch-wall: #d6a92f; --swatch-roof: #f0d36a; }
+.barn-swatch--farmhouse { --swatch-wall: #f1e3c6; --swatch-roof: #7a4b2a; }
+.succession-goals { list-style: none; padding: 0; margin: 0.3rem 0; }
 
 /* ---- Round 7: GF-21 golden cow ---- */
 .golden-cow-glider {

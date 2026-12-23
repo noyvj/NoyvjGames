@@ -232,6 +232,11 @@ def _make_perk_handler(name):
     return handler
 
 
+def on_second_opinion(event=None):
+    runstate.farm.ask_second_opinion()  # GF-2
+    render()
+
+
 def on_invest_plant_pivot(event=None):
     # F16 (planning/TODO.md's shared confirmation-dialog goal) -- this is
     # the pricier of the two decoupling investments (25, vs. 15/20/20 for
