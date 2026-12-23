@@ -4,6 +4,7 @@ index.html stays small (the same pattern as Aftermath's Run options). Rules live
 in loop_handlers.py."""
 
 from js import document
+from pyodide.ffi import create_proxy
 
 import loop_runstate as runstate
 from loop_rules import CHAIN_SIZES, DEFAULT_CHAIN_SIZE, TUNER_FIELDS, TUNER_LABELS
@@ -147,6 +148,14 @@ def on_tuner_input(event=None):
     """Only the numbers beside the sliders follow the sliders; nothing changes in the chain until 'Use these settings'."""
     for field, value in tuner_slider_values().items():
         document.getElementById(f"tuner-{field}-value").innerText = tuner_value_text(field, value)
+
+
+def wire_tuner(on_apply, on_reset):
+    """Hooks the tuner's buttons and sliders up (the controls are made by build_run_options, so index.html has no ids)."""
+    document.getElementById("tuner-apply-button").addEventListener("click", create_proxy(on_apply))
+    document.getElementById("tuner-reset-button").addEventListener("click", create_proxy(on_reset))
+    for field in TUNER_FIELDS:
+        document.getElementById(f"tuner-{field}-input").addEventListener("input", create_proxy(on_tuner_input))
 
 
 def tuner_status_text():

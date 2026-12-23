@@ -45,8 +45,8 @@ from loop_handlers import (
 from loop_info_panel import on_toggle_info_page
 from loop_ledger import on_copy_ledger
 from loop_renderer import render
-from loop_runoptions import build_run_options, on_tuner_input
-from loop_rules import ALL_GOODS, BUY_KINDS, BUY_MULTIPLES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, GOODS_CATEGORIES, TUNER_FIELDS
+from loop_runoptions import build_run_options, wire_tuner
+from loop_rules import ALL_GOODS, BUY_KINDS, BUY_MULTIPLES, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, GOODS_CATEGORIES
 from loop_summaries import on_copy_summary
 from loop_visual_maps import VISUAL_VIEWS, _load_visual_prefs, _make_visual_toggle_handler
 
@@ -134,10 +134,7 @@ def setup():
     build_run_options()  # H-25: the chain-size buttons are made here, then wired just below
     for size in CHAIN_SIZES:
         document.getElementById(f"chain-size-{size}-button").addEventListener("click", create_proxy(_make_size_handler(size)))
-    document.getElementById("tuner-apply-button").addEventListener("click", create_proxy(on_tuner_apply))
-    document.getElementById("tuner-reset-button").addEventListener("click", create_proxy(on_tuner_reset))
-    for field in TUNER_FIELDS:
-        document.getElementById(f"tuner-{field}-input").addEventListener("input", create_proxy(on_tuner_input))
+    wire_tuner(on_tuner_apply, on_tuner_reset)
     document.getElementById("pool-donate-button").addEventListener("click", create_proxy(on_toggle_pool_donation))
     for count in BUY_MULTIPLES:
         document.getElementById(f"buy-x{count}-button").addEventListener(
