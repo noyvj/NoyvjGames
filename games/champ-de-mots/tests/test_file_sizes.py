@@ -7,7 +7,7 @@ from pathlib import Path
 GAME_DIR = Path(__file__).resolve().parent.parent
 MAX_TOKENS = 14_000
 EDITABLE_SUFFIXES = {".py", ".js", ".css", ".html"}
-EXEMPT = {"pc.html", "study-table.html"}  # generated, never edited by hand
+EXEMPT = {"pc.html", "study-table.html", "oral-exam-guide.html"}  # generated, never edited by hand (scripts/generate-oral-exam-guide.py)
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 # index.html is about 75 KB of markup: one page with some forty panels, no function or rule inside it to cut out (its
 # scripts and the stylesheet were already moved into their own files). Cutting it further would mean loading panels
