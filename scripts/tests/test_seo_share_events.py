@@ -92,6 +92,17 @@ def test_per_game_jsonld_is_valid_and_points_at_real_things():
         assert "aggregateRating" not in data  # never copy a live rating into static markup
 
 
+def test_every_game_page_inlines_its_jsonld():
+    for game in GAMES:
+        page = (ROOT / "games" / game["slug"] / "index.html").read_text(encoding="utf-8")
+        head = page[: page.index("</head>")]
+        found = re.findall(r'<script type="application/ld\+json"[^>]*>\n(.*?)\n</script>', head, re.S)
+        assert len(found) == 1, game["slug"]
+        expected = json.loads((ROOT / "share" / "jsonld" / f"{game['slug']}.json").read_text(encoding="utf-8"))
+        assert json.loads(found[0].replace("<\\/", "</")) == expected, game["slug"]
+        assert head.index("application/ld+json") < head.index("shared/theme.js")
+
+
 def test_index_embeds_valid_hub_jsonld():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     match = re.search(r'<script type="application/ld\+json" id="hub-jsonld">\n(.*?)\n</script>', html, re.S)
