@@ -1,0 +1,25 @@
+{
+ "achievements_earned": [
+  "first_balance"
+ ],
+ "cur": "magnesium-oxide",
+ "dials": {
+  "water": [
+   2,
+   1,
+   2
+  ]
+ },
+ "hints": {
+  "magnesium-oxide": 2,
+  "water": 3
+ },
+ "schema": 1,
+ "shelf": {
+  "water": 1
+ },
+ "tally": {
+  "hints": 5,
+  "runs": 1
+ }
+}

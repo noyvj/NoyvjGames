@@ -22,6 +22,7 @@
     "logic-gates": "medium",
     "loop": "medium",
     "pocket-bazaar": "short",
+    "reaction-bench": "medium",
     "robot-script": "medium",
     "signal": "short",
     "sol": "long",

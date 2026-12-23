@@ -2597,3 +2597,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   .hub-nav-menu > summary, .hub-nav .hub-nav-button { padding: 0 0.45rem; }
   .hub-nav .theme-toggle { padding: 0 0.6rem; }
 }
+
+/* Reaction Bench: registered by scripts/register_game.py; colours from games/reaction-bench/register.json. */
+.title-card-thumb--reaction-bench {
+  --thumb-glow: #6fd6c8;
+  background: radial-gradient(circle at 50% 45%, #6fd6c833 0 30%, transparent 31%), linear-gradient(160deg, #16232e 0%, #0b1218 100%);
+}
+.title-card-thumb--reaction-bench::before {
+  content: "R";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #6fd6c8;
+}

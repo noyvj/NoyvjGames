@@ -78,7 +78,7 @@ The game is deliberately NOT linked or registered. In the same pattern as Pictur
 | 5 | Standard kit | Opening screen, tutorial, About with Sources, What's New, keyboard help, confirm dialogs, light theme, accessibility pass | Done |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Done |
-| R | Register in the hub | Same steps as the earlier new games (TODO QI-4-R) | Not started |
+| R | Register in the hub | Same steps as the earlier new games (TODO QI-4-R) | Done |
 
 ## For the local AI (exact names; every one was checked against the code)
 - File map: `game.py` (entry: `handle(json) -> json`, `get_state()`, `load_state(d)`), engine modules `elements chem reactions_c1..c5 reactions info hints goals achievements` (the `ENGINE_MODULES` list at the top of `app.js`, in load order), `app.js` (glue only), `index.html`, `style.css`, `settings.js`, `pc-config.json` + `pc.js` + `pc.css` (Desktop layout; `pc.html` is generated), `tools/` (dev proofs, never loaded).

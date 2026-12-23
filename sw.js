@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 82;
+const SW_VERSION = 83;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1073,6 +1073,29 @@ const PRECACHE_URLS = [
   "games/evidence-hunt/pc.html",
   "games/evidence-hunt/pc.css",
   "games/evidence-hunt/pc.js",
+  "games/reaction-bench/index.html",
+  "games/reaction-bench/style.css",
+  "games/reaction-bench/game.py",
+  "games/reaction-bench/app.js",
+  "games/reaction-bench/settings.js",
+  "games/reaction-bench/changelog.json",
+  "games/reaction-bench/achievements.json",
+  "games/reaction-bench/achievements.py",
+  "games/reaction-bench/chem.py",
+  "games/reaction-bench/elements.py",
+  "games/reaction-bench/goals.py",
+  "games/reaction-bench/hints.py",
+  "games/reaction-bench/info.py",
+  "games/reaction-bench/reactions.py",
+  "games/reaction-bench/reactions_c1.py",
+  "games/reaction-bench/reactions_c2.py",
+  "games/reaction-bench/reactions_c3.py",
+  "games/reaction-bench/reactions_c4.py",
+  "games/reaction-bench/reactions_c5.py",
+  "games/reaction-bench/sources.json",
+  "games/reaction-bench/pc.html",
+  "games/reaction-bench/pc.css",
+  "games/reaction-bench/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

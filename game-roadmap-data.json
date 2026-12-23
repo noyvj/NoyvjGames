@@ -1,221 +1,522 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 77,
-      "last_updated": "2026-10-07",
+      "commit_count": 118,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Aftermath Desktop boot (agent-built, reviewed) and offline cache entries",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "Light-theme polish for Le Champ, Tide, Trade Empire, Aftermath and SOL (Y11b)"
+        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Local-AI readiness batch a: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
+      ]
+    },
+    "ai-mistakes": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "anomaly-catalogue": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "binary-bakery": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "canopy": {
-      "commit_count": 86,
-      "last_updated": "2026-10-07",
+      "commit_count": 145,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Canopy fixes (UX-1,3,4,5); shared save/menu fixes (UX-2,6,8): slot buttons, New Game overwrite, main-page menu, slot timestamps",
-        "Canopy and Tide Desktop boots (agent-built, reviewed), offline cache entries, Esc fix for the shortcuts overlay",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering"
+        "LA-13: Canopy two new regions (R4-CA-4) spec and 6 local-AI steps; owner questions La68-La69; Canopy display test joins paths for Windows",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "local-ai: R4-CAPC-6-1: NEW file tests/test_season_frames.py. Season time-lapse part 1: record a frame at each season's end. (1) canopy_worldvars.py, at the end: SEASON_FRAMES_MAX = 20; SEASON_FRAME_LETTER = {PRESERVED: \"P\", BARE: \"B\", REPLANTING: \"R\", RECOVERED: \"C\"}; season_frames = [] (a list changed in place). (2) canopy_weather.py: import SEASON_FRAME_LETTER, SEASON_FRAMES_MAX, season_frames from canopy_worldvars. In _end_season, directly after the line runstate.season_min_relations = runstate.community_relations (the last of the two lines under runstate.season_cleared = False), append to season_frames: {\"n\": runstate.forest_tick // SEASON_CYCLE_TICKS, \"label\": ended, \"cols\": runstate.GRID_COLS, \"cells\": \"\".join(\"X\" if plot.blocked else SEASON_FRAME_LETTER[plot.state] for plot in runstate.plots)} and then del season_frames[:-SEASON_FRAMES_MAX]. (3) canopy_gbstate.py: import season_frames from canopy_worldvars (add to the existing import); in _reset_gb_state, directly after del _gb_toast_queue[:] add del season_frames[:]. Tests (game_env.tick(n) runs n ticks; m = game_env.module): m.season_frames == [] at the start; after game_env.tick(40) there is 1 frame with n 1, label \"Spring\", cols == m.runstate.GRID_COLS, len(cells) == len(m.plots) and set(cells) == {\"P\"}; tick(3), game_env.select(0), game_env.clear(), tick(37): the newest frame's cells[0] == \"B\"; 22 times tick(40) keep 20 frames, the last n 22 and the first n 3; game_env.reset_session() empties the list."
       ]
     },
     "champ-de-mots": {
-      "commit_count": 112,
-      "last_updated": "2026-10-07",
+      "commit_count": 146,
+      "last_updated": "2026-10-23",
       "recent_commits": [
-        "Le Champ de Mots: player titles from the practice score (L-26)",
-        "Champ exam planner: cautious figure assumes one answer in four wrong (your choice), 80% target kept",
-        "Le Champ de Mots Round 3 batch 1: exam planner and countdown, farm filter and sort, accent bar (L-9, L-28, L-24, L-20)"
+        "Merge remote-tracking branch 'origin/main'",
+        "Champ de Mots: FREN152 oral exam study guide page (generated from the course catalog)",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+      ]
+    },
+    "chronicle": {
+      "commit_count": 24,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Audit tooling and step-writing lessons from the Chronicle pilot: tick both TODO lists, replaces lines keep only ids, manual label overrides (FY-11 and CH-11 are not for the local AI), lessons in FOR-CLAUDE.md, Chronicle file shapes in its map",
+        "R4-CLP-21 review: year tests use the g/p fixtures (no leaked global state), add the no-leak, range, bad-input and read-only checks; document the year action in CLAUDE.md"
+      ]
+    },
+    "circuit-playground": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "constellations": {
+      "commit_count": 11,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "constellations: 9 test files written by the local AI (test-writing tasks T-/EDGE-)"
       ]
     },
     "continuum": {
-      "commit_count": 86,
-      "last_updated": "2026-10-07",
+      "commit_count": 118,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Continuum Round 3 batch 1: stat sparklines, change explainer, post-mortem (K-27, K-16, K-14)",
-        "Desktop boot: per-game pc-config.json, readout chips, generic tests and the conversion guide",
-        "Desktop windows: draggable, remembered position, click to front, double-click to centre"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Audit R4-COPC-1: wheel zoom is a 10 percent step as written (was linear), one touch finger orbits again, pointerup matched by pointer id, middle-press mousedown suppressed; browser tests use browser_helpers and the spec values",
+        "local-ai: R4-COPC-1-6: Settlement camera, part 6 of 6 (browser test for the two-finger tap from part 5; add to tests/test_camera_controls_browser.py, a NEW file from part 2, using its scene_ready skip rule). Test `test_a_two_finger_tap_returns_to_the_last_preset`: click #camera-preset-closeup-button, dispatch a wheel (deltaY -100) so cameraState().distance changes from 5.5. Then on #visual3d-container dispatch two PointerEvent pointerdown with pointerType \"touch\", pointerId 1 and 2, bubbles true, clientX 200 and 260, clientY 200; then on window pointerup for pointerId 2 and then 1. cameraState() equals {yaw: 0.7, pitch: 0.4, distance: 5.5, targetX: 0, targetZ: 0}. Second test: the same wheel, the two pointerdowns, a window pointermove for pointerId 1 with clientX 240 (40 px), then the pointerups: distance stays at the wheel value. Third: one finger only (pointerId 1 down and up) changes nothing."
       ]
     },
     "dead-reckoning": {
-      "commit_count": 9,
-      "last_updated": "2026-10-09",
+      "commit_count": 62,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Milestone 10: Achievements and own-folder wrap-up",
-        "Milestone 9: Standard kit",
-        "Milestone 8: Practice generator"
+        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Audit R4-DEPC-5-1: replace weak browser test with the step-2 spec (distance, bearing, ruler untouched, plain click still opens it); reset held R on window blur"
+      ]
+    },
+    "deep-descent": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "derelict-garden": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "drift": {
-      "commit_count": 85,
-      "last_updated": "2026-10-07",
+      "commit_count": 115,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Drift Desktop boot (agent-built, reviewed) and offline cache entries",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "Canopy and Drift W2: sourced real-world examples"
+        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Audited drift I-5: make the non-visual mode work"
       ]
     },
     "evidence-hunt": {
-      "commit_count": 7,
-      "last_updated": "2026-10-10",
+      "commit_count": 38,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Evidence Hunt milestone 7: Desktop boot",
-        "Evidence Hunt milestone 6: Achievements",
-        "Evidence Hunt milestone 5: Standard kit"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "evidence-hunt: 9 test files written by the local AI (test-writing tasks T-/EDGE-)",
+        "Local-AI readiness batch C2: For-the-local-AI map, browser_helpers.py and an example browser test for Station Medic, Logic Gates, Stranded, Evidence Hunt, Heist Committee, Dead Reckoning (LA-1d); docs and tests only"
+      ]
+    },
+    "fog-rescue": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "food-bank": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "glitch-hunter": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "grid": {
-      "commit_count": 80,
-      "last_updated": "2026-10-06",
+      "commit_count": 148,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Grid Desktop boot (agent-built, reviewed) and offline cache entries",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "Grid W1: Kestrel Valley story mode; shared story-chapters.js"
+        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Local-AI queue: done and redo step lines (refresh_queue reads them from incoming-tasks.txt), Grid audit rules in Grid's map, notes for the Windows session"
       ]
     },
     "heist-committee": {
-      "commit_count": 9,
-      "last_updated": "2026-10-09",
+      "commit_count": 32,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Milestone 9: Own-folder wrap-up (Desktop boot, final docs)",
-        "Milestone 8: Balance and bots",
-        "Milestone 7: Achievements + story"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "heist-committee: 33 test files written by the local AI (test-writing tasks T-/EDGE-)"
       ]
     },
     "herd": {
-      "commit_count": 72,
-      "last_updated": "2026-10-07",
+      "commit_count": 131,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Herd Desktop boot (agent-built, reviewed) and offline cache entries",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "Herd R-23: reactive tagline"
+        "LA-13: Herd Extension Officer (R4-PH-2) spec and 7 local-AI steps, par proved by search; owner questions La70-La71; queue files rebuilt",
+        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+      ]
+    },
+    "housing-board": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "hull-repair": {
-      "commit_count": 8,
-      "last_updated": "2026-10-10",
+      "commit_count": 66,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Hull Repair milestone 7: Desktop boot and wrap-up",
-        "Hull Repair milestone 6: Achievements",
-        "Hull Repair milestone 5: Standard kit"
+        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch"
+      ]
+    },
+    "keep-talking": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "last-line": {
+      "commit_count": 2,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "new_game.py: take only the plan's milestone table (skip decision tables and SUPERSEDED tables, prefer a revised one); fix the garbled milestone tables it gave Last Line and Undersleep",
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "lexis": {
-      "commit_count": 11,
-      "last_updated": "2026-10-07",
+      "commit_count": 55,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Milestone 7: Lexis story spine, contact report and Info page (agent-built, reviewed)",
-        "Milestone 6: Lexis planet 3, the Bridge language in the view (agent-built, reviewed)",
-        "Lexis milestone 6 (part 1): Bridge language engine, scenes and deducibility checker"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "lexis: 32 test files written by the local AI (test-writing tasks T-/EDGE-)"
       ]
     },
     "lighthouse": {
-      "commit_count": 11,
-      "last_updated": "2026-10-09",
+      "commit_count": 49,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Milestone 9: Own-folder wrap-up",
-        "Milestone 8: Achievements and polish",
-        "Milestone 7: Standard kit"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "lighthouse: 69 test files written by the local AI (test-writing tasks T-/EDGE-)"
+      ]
+    },
+    "loadout-lab": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "logic-gates": {
-      "commit_count": 8,
-      "last_updated": "2026-10-09",
+      "commit_count": 61,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Logic Gates milestone 8: Wrap-up",
-        "Logic Gates milestone 7: Desktop boot",
-        "Logic Gates milestone 6: Achievements"
+        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Audit R4-LGPC-8-1: reset the timing_on global after each timing test; clearer test name"
       ]
     },
     "loop": {
-      "commit_count": 72,
-      "last_updated": "2026-10-07",
+      "commit_count": 94,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Loop Desktop boot (agent-built, reviewed) and offline cache entries",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "Loop H11: opt-in regional recycling pool donation"
+        "LA-1c: Loop readiness pass: CLAUDE.md 94 KB down to 24 KB (history moved verbatim to NOTES.md), For-the-local-AI map, browser helper and example browser test; four tests read files as utf-8",
+        "LA-7: dated live-data snapshots (Loop materials, Chronicle history sets, SOL wonders and transfer data, Canopy regions, carbon and wildlife, Grid capacity factors, learning curve, Moon facts and reference plants, Tide sea-level pathways and specimens, Thaw ice cores) with fetch scripts, tests and local-AI steps",
+        "Loop: split game.py, index.html and style.css into files under about 12k tokens (SP-0a)"
+      ]
+    },
+    "material-match": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "memory-archivist": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "mirror-lab": {
+      "commit_count": 21,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "mirror-lab: 9 test files written by the local AI (test-writing tasks T-/EDGE-)",
+        "Local-AI readiness batch D: For-the-local-AI map, helper and example browser test, register.json for Mirror Lab, Picture Grid, Reaction Bench, Constellations, Teach the Machine, Slingshot, Rule Finder (LA-1d, LA-3a); docs and tests only"
+      ]
+    },
+    "night-cameras": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "orbit-maths": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "overclock": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "pattern-match": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "picture-grid": {
+      "commit_count": 16,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "picture-grid: 5 test files written by the local AI (test-writing tasks T-/EDGE-)"
       ]
     },
     "pocket-bazaar": {
-      "commit_count": 9,
-      "last_updated": "2026-10-09",
+      "commit_count": 53,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Pocket Bazaar: report-a-problem and profile includes (shared wiring script)",
-        "Milestone 8: Own-folder wrap-up (Desktop boot, favicon, docs)",
-        "Milestone 7: Achievements and story"
+        "Local AI runner: fail a step whose new or changed test file is empty, asserts nothing or is all skipped (LA-11 hand-off, test_quality.py); size tests count LF bytes",
+        "Pocket Bazaar: split app.js into ordered scripts sharing one namespace object (LA-1e), File map in CLAUDE.md, script-part and file-size tests; no behaviour change",
+        "22 test files from the 2026-10-12 local-AI review branch"
+      ]
+    },
+    "query-the-archive": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "radio-decode": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "reaction-bench": {
+      "commit_count": 15,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "reaction-bench: 6 test files written by the local AI (test-writing tasks T-/EDGE-)"
+      ]
+    },
+    "repair-the-ships-code": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "robot-repair-shop": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "robot-script": {
-      "commit_count": 7,
-      "last_updated": "2026-10-09",
+      "commit_count": 47,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Robot Script milestone 7: Desktop boot and wrap-up",
-        "Robot Script milestone 6: Achievements",
-        "Robot Script milestone 5: Standard kit"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Local AI runner: fail a step whose new or changed test file is empty, asserts nothing or is all skipped (LA-11 hand-off, test_quality.py); size tests count LF bytes",
+        "Robot Script: split app.js into ordered scripts sharing one namespace object (LA-1e), File map in CLAUDE.md, script-part and file-size tests; no behaviour change"
+      ]
+    },
+    "rule-finder": {
+      "commit_count": 22,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "rule-finder: 6 test files written by the local AI (test-writing tasks T-/EDGE-)"
+      ]
+    },
+    "saboteur-puzzle": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "shared-station": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "signal": {
-      "commit_count": 3,
-      "last_updated": "2026-10-07",
+      "commit_count": 49,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Signal Desktop boot (agent-built, reviewed) and offline cache entries",
-        "Signal: daily deduction puzzle game (10 milestones, 190 tests)"
+        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Audit signal: drop trailing blank lines in game.py (flake8 W391 left by the parts split)"
+      ]
+    },
+    "slingshot": {
+      "commit_count": 26,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "slingshot: 6 test files written by the local AI (test-writing tasks T-/EDGE-)",
+        "Local-AI readiness batch D: For-the-local-AI map, helper and example browser test, register.json for Mirror Lab, Picture Grid, Reaction Bench, Constellations, Teach the Machine, Slingshot, Rule Finder (LA-1d, LA-3a); docs and tests only"
       ]
     },
     "sol": {
-      "commit_count": 74,
-      "last_updated": "2026-10-07",
+      "commit_count": 105,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "SOL Desktop boot (agent-built, reviewed); service worker v28",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "SOL R-9/R-10: welcome-back machine and click delta, personal-best playthrough"
+        "LA-13 design pass, batch 2: specs and local-AI steps for Aftermath (Fog of War, Marathon, field clinic, relief convoys), Drift (Region Atlas, Rival Regions, what-if replay), Herd legacy perks, SOL research forks and Grid's Moon base; owner questions La61-La67",
+        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+      ]
+    },
+    "space-museum": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "station-medic": {
-      "commit_count": 7,
-      "last_updated": "2026-10-10",
+      "commit_count": 71,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Station Medic milestone 7: Desktop boot and wrap-up",
-        "Station Medic milestone 6: Achievements",
-        "Station Medic milestone 5: Standard kit"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "station-medic: 8 test files written by the local AI (test-writing tasks T-/EDGE-)"
       ]
     },
     "stranded": {
-      "commit_count": 7,
-      "last_updated": "2026-10-10",
+      "commit_count": 29,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Stranded milestone 7: Desktop boot",
-        "Stranded milestone 6: Achievements",
-        "Stranded milestone 5: Standard kit"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "22 test files from the 2026-10-12 local-AI review branch",
+        "stranded: 4 test files written by the local AI (test-writing tasks T-/EDGE-)"
+      ]
+    },
+    "teach-the-machine": {
+      "commit_count": 14,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "teach-the-machine: 3 test files written by the local AI (test-writing tasks T-/EDGE-)",
+        "Local-AI readiness batch D: For-the-local-AI map, helper and example browser test, register.json for Mirror Lab, Picture Grid, Reaction Bench, Constellations, Teach the Machine, Slingshot, Rule Finder (LA-1d, LA-3a); docs and tests only"
+      ]
+    },
+    "terminal-logs": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "thaw": {
-      "commit_count": 76,
-      "last_updated": "2026-10-07",
+      "commit_count": 123,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Thaw Desktop boot (agent-built, reviewed), offline cache entries, light-theme notification fix",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "Thaw G9: long game mode"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "LA-7: dated live-data snapshots (Loop materials, Chronicle history sets, SOL wonders and transfer data, Canopy regions, carbon and wildlife, Grid capacity factors, learning curve, Moon facts and reference plants, Tide sea-level pathways and specimens, Thaw ice cores) with fetch scripts, tests and local-AI steps",
+        "Local-AI readiness batch b: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
+      ]
+    },
+    "the-quiet-program": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "three-sides-of-the-story": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
       ]
     },
     "tide": {
-      "commit_count": 70,
-      "last_updated": "2026-10-07",
+      "commit_count": 106,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Tide: Harbor Ledger, Advance x5, game keys, accessibility, ticker filters, tab status (agent-built, reviewed)",
-        "Canopy and Tide Desktop boots (agent-built, reviewed), offline cache entries, Esc fix for the shortcuts overlay",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering"
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "LA-7: dated live-data snapshots (Loop materials, Chronicle history sets, SOL wonders and transfer data, Canopy regions, carbon and wildlife, Grid capacity factors, learning curve, Moon facts and reference plants, Tide sea-level pathways and specimens, Thaw ice cores) with fetch scripts, tests and local-AI steps",
+        "Local-AI readiness batch b: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
       ]
     },
     "trade-empire": {
-      "commit_count": 82,
-      "last_updated": "2026-10-07",
+      "commit_count": 107,
+      "last_updated": "2026-10-22",
       "recent_commits": [
-        "Trade Empire Desktop boot (agent-built, reviewed) and offline cache entries",
-        "Fix playtest audit findings: blanket hidden rule, collapsed save widget on phones, compact toggles, wrapping rows, install banner ordering",
-        "Trade Empire: charter renewal, perk tree, lifetime ledger, harder charter (O-1..O-4)"
+        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8",
+        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
+        "Local-AI readiness batch a: slim CLAUDE.md with a For-the-local-AI map, long history moved verbatim to NOTES.md, browser_helpers.py and an example browser test per game (LA-1); docs and tests only"
+      ]
+    },
+    "undersleep": {
+      "commit_count": 2,
+      "last_updated": "2026-10-22",
+      "recent_commits": [
+        "new_game.py: take only the plan's milestone table (skip decision tables and SUPERSEDED tables, prefer a revised one); fix the garbled milestone tables it gave Last Line and Undersleep",
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "water-works": {
+      "commit_count": 1,
+      "last_updated": "2026-10-13",
+      "recent_commits": [
+        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+      ]
+    },
+    "zero-g-shift": {
+      "commit_count": 4,
+      "last_updated": "2026-10-20",
+      "recent_commits": [
+        "zero-g-shift: 2 test files written by the local AI (test-writing tasks T-/EDGE-)",
+        "local-ai: T-Analysis-known: Write pytest tests for the method Analysis.known() in solver.py. Put them in a NEW file tests/test_ai_solver_Analysis_known.py and change no other file. Import modules the same way tests/test_bays.py does. Build every input exactly the way that file does (copy its setup or use a real level from the game's data); never invent a data format. Read Analysis.known() carefully and test what it really does: two or three normal cases and one edge case, each with a short docstring. Every test must pass.",
+        "local-ai: T-crate-name: Write pytest tests for the function crate_name() in rules.py. Put them in a NEW file tests/test_ai_rules_crate_name.py and change no other file. Import modules the same way tests/test_bays.py does. Read crate_name() carefully and test what it really does: two or three normal cases and one edge case, each with a short docstring. Every test must pass."
       ]
     }
   },
-  "generated_at": "2026-10-07",
-  "total_commits": 1039
+  "generated_at": "2026-10-23",
+  "total_commits": 2505
 }

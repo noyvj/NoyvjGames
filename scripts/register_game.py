@@ -139,7 +139,7 @@ def main(argv):
         card = (f'    <article class="title-card" data-tags="{" ".join(cfg.get("tags", []))}">\n'
                 f'      <a class="title-card-link" href="games/{slug}/index.html">\n'
                 f'        <div class="title-card-thumb title-card-thumb--{slug}"></div>\n'
-                f'        <h2 class="title-card-name">{name}</h2>\n'
+                f'        <h3 class="title-card-name">{name}</h3>\n'
                 f'        <p class="title-card-blurb">{cfg["blurb"]}</p>\n'
                 f'        <div class="title-card-tags">{pills}</div>\n'
                 f'      </a>\n\n'
@@ -216,7 +216,10 @@ def main(argv):
     t = read(p)
     if f"| {slug} |" not in t:
         title = name + (" (working title)" if cfg.get("working_title") else "")
-        row = f"| {slug} | {title} | {cfg.get('status', 'Registered on the hub')}. Hub-linked, no BCM tag |"
+        status = cfg.get('status', 'Registered on the hub').rstrip(". ")
+        if not status.endswith("Hub-linked, no BCM tag"):
+            status += ". Hub-linked, no BCM tag"
+        row = f"| {slug} | {title} | {status} |"
         write(p, insert_after_line(t, f"| {last} |", row, p), "Current games row", dry)
 
     # 10. share cards: the game's theme (its initial on its colours)
@@ -231,6 +234,7 @@ def main(argv):
         "scripts/tests/test_hub_shell.py": [r"len\(linked\) == {n}\b"],
         "scripts/tests/test_seo_share_events.py": [r"len\(slugs\) == {n}\b"],
         "scripts/tests/test_hub_regressions_browser.py": [r"length === {n}\b"],
+        "scripts/tests/test_hub_lobby_rework_browser.py": [r"got\.values\(\)\) == {n}\b", r"\.length\"\) == {n}\b", r"shown_cards < {n}\b"],
         "scripts/tests/test_hub_today_foryou_offline_shell.py": [
             r"\.offline-button'\)\.length >= {n}\b", r"1 of {n} games downloaded",
             r"filter\(c => !c\.hidden\)\.length\"\) == {n}\b"],
@@ -248,7 +252,7 @@ def main(argv):
     t = read(p)
     fn = slug.replace("-", "_") + "_request"
     if f'"{slug}"' not in t.split("ENGINE_GAMES = [")[1].split("]")[0]:
-        actions = json.dumps(cfg.get("smoke_actions") or [{"action": "reset"}])
+        actions = repr(cfg.get("smoke_actions") or [{"action": "reset"}])  # a Python literal (True, not true)
         func = (f"def {fn}(rng, last):\n"
                 f"    \"\"\"{name}: one of the requests listed in games/{slug}/register.json (scripts/register_game.py).\"\"\"\n"
                 f"    return dict(rng.choice({actions}))\n\n\n")
@@ -267,6 +271,14 @@ def main(argv):
         steps = int(cfg.get("smoke_steps", 300))
         t = re.sub(r'(STEPS = \{.*?)(\})', lambda m: m.group(1).rstrip() + f', "{slug}": {steps}' + m.group(2), t, count=1, flags=re.S)
         write(p, t, "smoke steps", dry)
+
+    # 12b. session-length tier (game-sessions.json, read by script.js and test_hub_shell); register.json "session" or medium
+    p = ROOT / "game-sessions.json"
+    sess = json.loads(read(p))
+    if slug not in sess["games"]:
+        sess["games"][slug] = cfg.get("session", "medium")
+        sess["games"] = dict(sorted(sess["games"].items()))
+        write(p, json.dumps(sess, indent=2, ensure_ascii=False) + "\n", "session-length tier", dry)
 
     # 13. favicon: the game's own SVG, its initial on its colours
     icon = ROOT / "icons" / f"favicon-{slug}.svg"

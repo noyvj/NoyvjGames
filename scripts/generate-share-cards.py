@@ -67,6 +67,7 @@ THEMES = {
     "station-medic": (["#24313a", "#12181d"], "pulse", "#e0a458", "#12181d", ("medic",)),
     "stranded": (["#121a30", "#0a0f1c"], "stars", "#f0b35a", "#0e1424", ("moon",)),
     "evidence-hunt": (["#1f2a3c", "#0e131c"], "stars", "#a98bff", "#141a24", ("house",)),
+    "reaction-bench": (["#16232e", "#0b1218"], "stars", "#6fd6c8", "#141a24", ("letter", "R", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))
