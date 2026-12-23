@@ -1793,3 +1793,6 @@ def test_the_send_button_sends_and_the_line_says_so(game_env):
 
 ## Lucky breaks and dark omens (GE-27, 2026-12-23)
 - `omen_for(run_number, event_index)` (`aftermath_variants.py`) is a pure hash: seed `(run*41 + index*29 + 11) % 100`, 0-2 lucky (x0.7), 3-4 dark (x1.3), run 1 never. `RunState.omens` (opt-in, saved as `omens: true` only when on), `set_omens`, `omen_at(index)`, `severity_modifier(index)` (the one place options multiply into severity: `severity_at` and `expected_damage_range` both use it). The event_log entry gets `omen` and the run log gets `omens: true` only when it applied. Banners: `omen_text()` on the Next line, last-event line, schedule strip detail, announcement and Past Runs lines. Tests: `tests/test_omens.py`.
+
+## Critical insights (GE-28, 2026-12-23)
+- `insight_for(run_number, event_index)` (`aftermath_variants.py`): seed `(run*53 + index*19 + 5) % 100 < 15`. `RunState.insight` (opt-in, saved as `insight: true` only when on), `set_insight`, `insight_at(index)`, `insight_count()`. At resolve, an event that was flawless at an insight event gets `insight: true` in its `event_log` entry (so a save keeps it); `knowledge_breakdown()` adds `insights` and `insight_bonus` (+1 each, on top of the Flawless Defense bonus) into `total`. Hint: `flawless_hint_text` names the insight event beforehand. Tests: `tests/test_insights.py`.

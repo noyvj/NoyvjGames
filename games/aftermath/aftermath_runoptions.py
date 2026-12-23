@@ -5,13 +5,13 @@ from js import document
 import aftermath_runstate as runstate
 from aftermath_persist import _el
 from aftermath_variants import (
-    DEFAULT_TWIST, OMENS, SURPRISE_TWIST, TWISTS, omens_in_run, resolve_twist_choice, twist_for_run_number,
+    DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, INSIGHT_PERCENT, OMENS, SURPRISE_TWIST, TWISTS, insights_in_run, omens_in_run, resolve_twist_choice, twist_for_run_number,
     twist_text,
 )
 
 
 TWIST_CHOICES = [(key, twist["label"]) for key, twist in TWISTS.items()] + [(SURPRISE_TWIST, "Surprise me (fixed by the run number)")]
-RUN_OPTION_IDS = ("twist-select", "omens-toggle")  # the controls whose change event applies the options (game.py wires them)
+RUN_OPTION_IDS = ("twist-select", "omens-toggle", "insight-toggle")  # the controls whose change event applies the options (game.py wires them)
 INTRO = (
     "Optional ways to start a run. Pick them before your first event; a run under way keeps what it began with. "
     "Nothing here is required for anything in the game, and none of it is left to chance."
@@ -67,6 +67,8 @@ def build_run_options():
     body.appendChild(blurb)
     _check_row(body, "omens-toggle", "Lucky breaks and dark omens (about 1 event in 20 is eased or sharpened)")
     body.appendChild(_make("p", "omens-blurb", "comparison-message"))
+    _check_row(body, "insight-toggle", f"Critical insights (a flawless defence at about {INSIGHT_PERCENT}% of events earns double knowledge)")
+    body.appendChild(_make("p", "insight-blurb", "comparison-message"))
     status = _make("p", "run-options-status", "comparison-message")
     status.setAttribute("role", "status")
     body.appendChild(status)
@@ -98,6 +100,7 @@ def apply_run_options(run):
         return
     run.set_twist(resolve_twist_choice(_value("twist-select", DEFAULT_TWIST), run.run_number))
     run.set_omens(_checked("omens-toggle"))  # GE-27
+    run.set_insight(_checked("insight-toggle"))  # GE-28
 
 
 def options_editable():
@@ -130,6 +133,17 @@ def omens_line(run_number, event_count, on):
     return f"On. Run {run_number}: " + "; ".join(f"event {n} is a {OMENS[o]['label'].lower()} (\u00d7{OMENS[o]['factor']:g})" for n, o in found) + "."
 
 
+def insight_line(run_number, event_count, on):
+    """GE-28: which events are insight events, readable before the run (a flawless defence there earns double)."""
+    if not on:
+        return "Off. When on, a flawless defence at some events earns double knowledge (+2 instead of +1); which events is fixed by the run number and shown before each one."
+    found = insights_in_run(run_number, event_count)
+    if not found:
+        return f"On. Run {run_number} has no insight events, so every flawless defence earns the usual +1."
+    where = ", ".join(str(n) for n in found)
+    return f"On. Run {run_number}: events {where} are insight events (a flawless defence there earns +{1 + INSIGHT_BONUS_KNOWLEDGE})."
+
+
 def render_run_options():
     """Keeps the Run options controls in step with the live run: locked once the run is under way."""
     run = runstate.run
@@ -146,6 +160,15 @@ def render_run_options():
     select.disabled = not editable
     if omens_box is not None:
         omens_box.disabled = not editable
+    insight_box = _el("insight-toggle")
+    if insight_box is not None:
+        if run.can_change_options() and not run.normalised:
+            insight_box.checked = run.insight
+        insight_box.disabled = not editable
+    insight_blurb = _el("insight-blurb")
+    if insight_blurb is not None:
+        insight_number = run.run_number if not editable else next_run_number()
+        insight_blurb.innerText = insight_line(insight_number, len(run.schedule), run.insight if not editable else _checked("insight-toggle"))
     omens_blurb = _el("omens-blurb")
     if omens_blurb is not None:
         number = next_run_number()
@@ -158,7 +181,7 @@ def render_run_options():
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else [])
+        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else [])
         status.innerText = (
             "Active in this run: " + ", ".join(parts) + "." if parts else "No run options are active in this run."
         )

@@ -24,7 +24,9 @@ from aftermath_rules import (
     STARTING_RESOURCES, entry_is_flawless, event_severity, flawless_count, severity_label,
 )
 from aftermath_skillmap import record_skill_progress
-from aftermath_variants import DEFAULT_TWIST, OMENS, TWISTS, clean_twist, omen_for
+from aftermath_variants import (
+    DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, OMENS, TWISTS, clean_twist, insight_for, omen_for,
+)
 
 
 class RunState:
@@ -100,6 +102,8 @@ class RunState:
         self.twist = DEFAULT_TWIST
         # GE-27: opt-in lucky breaks and dark omens (saved only when on).
         self.omens = False
+        # GE-28: opt-in critical insights (saved only when on).
+        self.insight = False
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
@@ -126,6 +130,21 @@ class RunState:
             return False
         self.omens = bool(flag)
         return True
+
+    def set_insight(self, flag):
+        """GE-28: switches critical insights on or off, under the same rules as set_omens."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        self.insight = bool(flag)
+        return True
+
+    def insight_at(self, index):
+        """GE-28: True when a flawless defence at event `index` would earn double knowledge (always False when off)."""
+        return bool(self.insight and not self.normalised and insight_for(self.run_number, index))
+
+    def insight_count(self):
+        """How many of the events faced were a flawless defence at an insight event."""
+        return sum(1 for entry in self.event_log if entry.get("insight") is True and entry_is_flawless(entry))
 
     def omen_at(self, index):
         """GE-27: "lucky", "dark" or None for event `index` of this run (always None with the option off)."""
@@ -385,10 +404,13 @@ class RunState:
         self.resources = max(0.0, self.resources - damage)
         self.damage_taken += damage
         omen = self.omen_at(self.event_index)  # GE-27
+        insight = self.insight_at(self.event_index)  # GE-28
         self.event_log.append({
             "type": event_type, "damage": damage, "severity": severity,
             **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}),
         })
+        if insight and entry_is_flawless(self.event_log[-1]):
+            self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double
         self.event_index += 1
         self.resources_log.append(self.resources)  # Z-3d
         self.allocation_history = []  # GE-18: nothing to undo after Resolve
@@ -445,6 +467,7 @@ class RunState:
                         # GE-24 / GE-27: the options this run was played with, only when they were on.
                         **({"twist": self.twist} if self.twist != DEFAULT_TWIST else {}),
                         **({"omens": True} if self.omens else {}),
+                        **({"insight": True} if self.insight else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -504,14 +527,17 @@ class RunState:
         if factor < 1.0:
             base = max(1, round(base * factor))
         flawless = flawless_count(self.event_log)
-        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE
+        insights = self.insight_count()  # GE-28
+        bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE
         return {
+            "insights": insights,
             "resources": self.run_score(),
             "raw": raw,
             "base": base,
             "floor_applied": raw < 1,
             "flawless": flawless,
-            "flawless_bonus": bonus,
+            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE,
+            "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
             "total": base + bonus,
             "schedule_factor": factor,
         }

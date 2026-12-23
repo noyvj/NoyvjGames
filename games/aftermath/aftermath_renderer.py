@@ -45,7 +45,7 @@ from aftermath_skillmap import (
 from aftermath_tools import (
     render_presets, render_route_planner, render_save_health, render_schedule_text, render_skill_filters,
 )
-from aftermath_variants import omen_text
+from aftermath_variants import INSIGHT_SPARKLE, omen_text
 
 
 # ---- GE-18 / E-15 handlers ---------------------------------------------
@@ -244,6 +244,7 @@ def render():
             f"— {last['damage']:.0f} damage ({severity_label(last['severity'])} intensity)"
             + (f" · neighbours sent +{entry_aid(last):.0f}" if entry_aid(last) else "")  # R-31
             + (f" \u00b7 {omen_text(last.get('omen'))}" if last.get("omen") else "")  # GE-27
+            + (f" \u00b7 {INSIGHT_SPARKLE} Double knowledge." if last.get("insight") else "")  # GE-28
         )
         # E19: distinct visual intensity per event severity, alongside the
         # pre-existing weather/non-weather/social category class.

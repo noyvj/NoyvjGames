@@ -13,7 +13,7 @@ from aftermath_rules import (
     SCENARIOS, adjusted_text, entry_is_flawless, entry_mitigation, entry_prevented, flawless_count,
     held_streak, severity_label,
 )
-from aftermath_variants import omen_text
+from aftermath_variants import INSIGHT_BONUS_KNOWLEDGE, INSIGHT_SPARKLE, omen_text
 
 
 # ---- GE-15 hint, GE-13 popup, E-5 announcements -------------------------
@@ -30,10 +30,16 @@ def flawless_hint_text(run_state):
     limit = flawless_threshold(event_type)
     damage, _severity = expected_next_event_damage(run_state)
     status = "on track" if damage <= limit + 1e-9 else f"expected {damage:.0f}"
-    return (
+    text = (
         f"Flawless Defense (+{FLAWLESS_BONUS_KNOWLEDGE} knowledge): hold {EVENT_LABEL[event_type]} damage to "
         f"{limit:.0f} or less ({status})."
     )
+    if run_state.insight_at(run_state.event_index):  # GE-28: said beforehand, never a surprise
+        text += (
+            f" {INSIGHT_SPARKLE} This is an insight event: a flawless defence here earns "
+            f"+{FLAWLESS_BONUS_KNOWLEDGE + INSIGHT_BONUS_KNOWLEDGE} instead."
+        )
+    return text
 
 
 def event_announcement(entry):
@@ -44,7 +50,7 @@ def event_announcement(entry):
     if entry.get("omen"):  # GE-27
         text += f" {omen_text(entry['omen'])}."
     if entry_is_flawless(entry):
-        text += " Flawless Defense."
+        text += " Flawless Defense." + (f" {INSIGHT_SPARKLE} Double knowledge." if entry.get("insight") else "")
     return text
 
 
@@ -116,6 +122,8 @@ def knowledge_breakdown_lines(run_state):
         lines.append(
             f"Flawless Defense x{info['flawless']}: +{info['flawless_bonus']} knowledge"
         )
+    if info["insights"]:  # GE-28
+        lines.append(f"{INSIGHT_SPARKLE} x{info['insights']}: +{info['insight_bonus']} knowledge (a flawless defence at an insight event is worth double)")
     lines.append(f"Total: {info['total']} knowledge point{'s' if info['total'] != 1 else ''}")
     return lines
 
@@ -125,6 +133,8 @@ def knowledge_preview_detail(run_state):
     detail = f"{info['base']} from {info['resources']:.0f} resources"
     if info["flawless"]:
         detail += f", +{info['flawless_bonus']} Flawless Defense"
+    if info["insights"]:  # GE-28
+        detail += f", +{info['insight_bonus']} critical insight"
     return f" ({detail})"
 
 

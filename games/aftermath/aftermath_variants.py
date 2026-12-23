@@ -1,4 +1,4 @@
-"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27). Fixed tables and pure helpers; no browser calls, no state.
+"""Optional run variants: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28). Fixed tables and pure helpers; no browser calls, no state.
 
 Every variant is opt-in, chosen before a run's first event and shown beforehand, and none of them is decided by luck
 (a "surprise" is a fixed function of the run number, so the same run number always gets the same one)."""
@@ -96,3 +96,22 @@ def omens_in_run(run_number, event_count):
         if omen:
             found.append((index + 1, omen))
     return found
+
+
+# GE-28: critical insights. Opt-in per run. A fixed share of events (INSIGHT_PERCENT in 100, decided by the run number and
+# the event's place, so the whole run's insight events are known beforehand) double the knowledge a Flawless Defense earns
+# there: +2 instead of +1. It only ever adds, it needs no luck (a flawless defence is the player's own doing) and the next
+# event's hint says when it can happen.
+INSIGHT_PERCENT = 15
+INSIGHT_BONUS_KNOWLEDGE = 1  # the extra points on top of the Flawless Defense bonus
+INSIGHT_SPARKLE = "\u2728 Critical insight!"
+
+
+def insight_for(run_number, event_index):
+    """True when event `event_index` of run `run_number` is one where a flawless defence earns double."""
+    return (int(run_number) * 53 + int(event_index) * 19 + 5) % 100 < INSIGHT_PERCENT
+
+
+def insights_in_run(run_number, event_count):
+    """The 1-based event numbers of a run where an insight is possible."""
+    return [index + 1 for index in range(event_count) if insight_for(run_number, index)]
