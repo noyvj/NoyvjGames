@@ -249,7 +249,7 @@ def test_it_talks_only_to_the_profile_routes_and_sets_no_tracking(harness):
     open_owner(h)
     h.page.wait_for_timeout(200)
     own = {p for p in paths(h) if "settings" not in p[1]}     # shared/site-settings.js syncs the theme on its own
-    assert own == {("GET", "/users/me/profile"), ("POST", "/users/me/profile/backfill")}
+    assert own == {("GET", "/users/me/profile"), ("POST", "/users/me/profile/backfill"), ("GET", "/users/me/friends")}
     assert h.page.evaluate("document.cookie") == ""
     assert h.page.evaluate("document.querySelectorAll('script[src^=\"http\"]').length") == 0
 
@@ -302,18 +302,35 @@ def test_visitors_never_get_the_settings_button(harness):
     assert h.page.is_hidden("#pf-ownerbar") and h.page.is_hidden("#pf-settings-toggle")
 
 
-def test_visibility_has_private_public_and_a_friends_option_that_says_it_is_not_there_yet(harness):
+def test_friends_only_stays_off_when_the_server_has_no_friends_list(harness):
     h = harness(init_scripts=[TOKEN])
     h.api_responses[("GET", "/users/me/profile")] = (200, OWNER)
     h.goto("/profile.html?u=mara")
     open_owner(h)
     assert h.page.is_disabled("#pf-vis-friends")
-    assert "no friends list" in text(h, "#pf-vis-friends-note").lower()
+    assert "could not be reached" in text(h, "#pf-vis-friends-note")
     h.api_responses[("PUT", "/users/me/profile")] = (200, {**OWNER, "is_public": True})
     h.page.check("#pf-vis-public")
     h.page.wait_for_selector("#pf-share:not([hidden])")
     assert puts(h) == [{"is_public": True}]
     assert "anyone with your link" in text(h, "#pf-vis-badge").lower()
+
+
+def test_friends_only_is_offered_once_the_friends_list_answers_and_saves_both_switches(harness):
+    h = harness(init_scripts=[TOKEN])
+    off = {"accept_requests": False, "share_activity": False, "profile_friends": False}
+    h.api_responses[("GET", "/users/me/profile")] = (200, OWNER)
+    h.api_responses[("GET", "/users/me/friends")] = (200, {"settings": off, "friends": [], "incoming": [], "outgoing": []})
+    h.api_responses[("PUT", "/users/me/friends/settings")] = (200, {"settings": {**off, "profile_friends": True}})
+    h.api_responses[("PUT", "/users/me/profile")] = (200, OWNER)
+    h.goto("/profile.html?u=mara")
+    open_owner(h)
+    h.page.wait_for_selector("#pf-vis-friends:not([disabled])")
+    h.page.check("#pf-vis-friends")
+    h.page.wait_for_function("document.querySelector('#pf-vis-badge').textContent.includes('friends')")
+    sent = [json.loads(c[2]) for c in h.api_calls if c[:2] == ("PUT", "/users/me/friends/settings")]
+    assert sent == [{"profile_friends": True}] and puts(h) == [{"is_public": False}]
+    assert h.page.is_checked("#pf-vis-friends") and h.page.is_visible("#pf-share") and h.page.is_hidden("#pf-private-note")
 
 
 # ---- GN-7: fill the profile in from existing saves ----

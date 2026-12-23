@@ -42,6 +42,7 @@
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it
   let shown = null;                     // the data on screen
+  let friendSettings = null;            // the owner's friend switches, null until (unless) the server has them
 
   const token = () => { try { return typeof hubGetBearerToken === "function" ? hubGetBearerToken() : null; } catch (e) { return null; } };
   const authHeaders = () => (token() ? { Authorization: "Bearer " + token() } : {});
@@ -221,20 +222,56 @@
     return new URL("profile.html?u=" + encodeURIComponent(username), location.href).href;
   }
 
+  // Who can see the page. "Friends only" is private here plus a switch on the friends list, so it is
+  // offered only when that list answers (an older server has none: the option stays off).
+  function renderVisibility(isPublic) {
+    const friendsOnly = !isPublic && friendSettings !== null && Boolean(friendSettings.profile_friends);
+    $("pf-vis-public").checked = isPublic;
+    $("pf-vis-private").checked = !isPublic && !friendsOnly;
+    $("pf-vis-friends").checked = friendsOnly;
+    $("pf-vis-friends").disabled = friendSettings === null;
+    $("pf-vis-friends").parentElement.classList.toggle("pf-vis-off", friendSettings === null);
+    if (friendSettings !== null) {
+      $("pf-vis-friends-note").textContent = "Only players on your friends list, signed in, can open the page. Manage the list on the Friends page.";
+    }
+    $("pf-vis-badge").textContent = isPublic ? "Visible to anyone with your link"
+      : friendsOnly ? "Visible to your friends" : "Private: only you can see this page";
+    $("pf-state").textContent = isPublic ? "Your profile is public. Anyone with the link can see it."
+      : friendsOnly ? "Your profile is visible to your friends only." : "Your profile is private. Only you can see this page.";
+    $("pf-private-note").hidden = isPublic || friendsOnly;
+    $("pf-share").hidden = !(isPublic || friendsOnly);
+  }
+
+  async function loadFriendSettings() {
+    const res = await api("/users/me/friends", { headers: authHeaders() });
+    friendSettings = res.ok && res.body && res.body.settings ? res.body.settings : null;
+    if (ownData) renderVisibility(Boolean(ownData.is_public));
+  }
+
+  async function chooseVisibility(value) {
+    if (friendSettings !== null && Boolean(friendSettings.profile_friends) !== (value === "friends")) {
+      const res = await api("/users/me/friends/settings", {
+        method: "PUT",
+        headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+        body: JSON.stringify({ profile_friends: value === "friends" }),
+      });
+      if (!res.ok || !res.body) {
+        $("pf-owner-status").textContent = "That did not save (the server may be asleep). Nothing changed; try again in a moment.";
+        renderOwner(ownData);
+        return;
+      }
+      friendSettings = res.body.settings;
+    }
+    await putProfile({ is_public: value === "public" });
+  }
+
   function renderOwner(data) {
     ownData = data;
     // GN-10: the owner sees their page like anyone else's, plus a "Profile settings" button that opens the controls.
     $("pf-ownerbar").hidden = false;
     $("pf-owner").hidden = $("pf-settings-toggle").getAttribute("aria-expanded") !== "true";
     const isPublic = Boolean(data.is_public);
-    $("pf-vis-public").checked = isPublic;
-    $("pf-vis-private").checked = !isPublic;
-    $("pf-vis-badge").textContent = isPublic ? "Visible to anyone with your link" : "Private: only you can see this page";
-    $("pf-state").textContent = isPublic
-      ? "Your profile is public. Anyone with the link can see it."
-      : "Your profile is private. Only you can see this page.";
-    $("pf-private-note").hidden = isPublic;
-    $("pf-share").hidden = !isPublic;
+    renderVisibility(isPublic);
     $("pf-link").value = shareLink(data.username);
     const select = $("pf-favourite");
     select.textContent = "";
@@ -353,6 +390,7 @@
       setStatus("");
       document.title = own.username + " — Profile — NoyvjGames";
       renderOwner(own);
+      loadFriendSettings();
       let done = null;
       try { done = localStorage.getItem("pf-backfilled:" + own.username); } catch (e) { done = null; }
       if (!done) backfill(false);
@@ -365,7 +403,7 @@
         [{ href: "index.html#account-section", label: "Go to the hub to sign in" }]);
       return;
     }
-    const res = await api("/profiles/" + encodeURIComponent(wanted));
+    const res = await api("/profiles/" + encodeURIComponent(wanted), { headers: authHeaders() });   // signed in: friends-only pages open
     if (res.ok && res.body) {
       setStatus("");
       document.title = res.body.username + " — Profile — NoyvjGames";
@@ -385,7 +423,7 @@
   }
 
   document.querySelectorAll('input[name="pf-vis"]').forEach((radio) => {
-    radio.addEventListener("change", (event) => { if (event.target.checked) putProfile({ is_public: event.target.value === "public" }); });
+    radio.addEventListener("change", (event) => { if (event.target.checked) chooseVisibility(event.target.value); });
   });
   $("pf-settings-toggle").addEventListener("click", () => {
     const open = $("pf-settings-toggle").getAttribute("aria-expanded") !== "true";

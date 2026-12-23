@@ -90,6 +90,11 @@ EXPECTED_ROUTES = [
     ("PUT", "/users/me/profile"),
     ("POST", "/users/me/profile/backfill"),
     ("GET", "/profiles/{username}"),
+    ("GET", "/users/me/friends"),
+    ("PUT", "/users/me/friends/settings"),
+    ("POST", "/users/me/friends"),
+    ("POST", "/users/me/friends/{username}/accept"),
+    ("DELETE", "/users/me/friends/{username}"),
 ]
 
 

@@ -22,9 +22,10 @@ from sqlalchemy.orm import Session
 
 import stats
 from models import (
-    AnswerReport, AuthSession, BugReport, Feedback, GhostSeries, HelpfulVote, LeaderboardEntry, PageView, Rating, Save,
-    SaveSnapshot, ScoreEntry, ScoreProfile, User, UserProfile,
+    AnswerReport, AuthSession, BugReport, Feedback, FriendActivity, FriendLink, FriendSettings, GhostSeries, HelpfulVote,
+    LeaderboardEntry, PageView, Rating, Save, SaveSnapshot, ScoreEntry, ScoreProfile, User, UserProfile,
 )
+import friends
 import profiles
 
 # ---------------------------------------------------------------- export / delete
@@ -106,6 +107,7 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
             {"entry_id": r.entry_id, "helpful": bool(r.helpful), "updated_at": _iso(r.updated_at)} for r in votes
         ],
         "profile": profiles.export_block(db, user),
+        "friends": _friends_block(db, user),
         "published_ghosts": [   # R-33: what this account published (numbers only), if anything
             {"game_id": g.game_id, "scenario": g.scenario, "hard": bool(g.hard), "final_era": g.era,
              "seasons": g.seasons, "series": g.series_json}
@@ -118,6 +120,24 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
              "created_at": _iso(r.created_at)}
             for r in reports
         ],
+    }
+
+
+def _friends_block(db: Session, user: User) -> dict:
+    """Y-4: the switches, the list (other players by username only) and the stored last-played record."""
+    links = friends.links_of(db, user.id)
+    ids = [friends.other_id(link, user.id) for link in links]
+    names = dict(db.query(User.id, User.username).filter(User.id.in_(ids)).all()) if ids else {}
+    activity = db.query(FriendActivity).filter(FriendActivity.user_id == user.id).first()
+    return {
+        "settings": friends.settings_out(friends.settings_row(db, user.id)),
+        "list": [
+            {"username": names.get(friends.other_id(link, user.id)), "status": link.status,
+             "asked_by_you": link.requester_id == user.id, "created_at": _iso(link.created_at)}
+            for link in links
+        ],
+        "activity": None if activity is None else
+        {"last_game": activity.last_game, "last_day": activity.last_day, "streak_days": activity.streak_days},
     }
 
 
@@ -151,6 +171,9 @@ def delete_account(db: Session, user: User) -> dict:
         ("ghost_series", GhostSeries),   # R-33: the opt-in published trajectory
     ):
         removed[label] = db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
+    removed["friends"] = db.query(FriendLink).filter(or_(FriendLink.user_a == uid, FriendLink.user_b == uid)).delete(synchronize_session=False)
+    for model in (FriendSettings, FriendActivity):
+        db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
     removed["profile"] = db.query(UserProfile).filter(UserProfile.user_id == uid).delete(synchronize_session=False)
     removed["score_profile"] = db.query(ScoreProfile).filter(ScoreProfile.user_id == uid).delete(synchronize_session=False)
     db.query(User).filter(User.id == uid).delete(synchronize_session=False)

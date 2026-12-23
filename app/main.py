@@ -34,6 +34,7 @@ from routes_admin_timeseries import router as routes_admin_timeseries_router
 from routes_votes import router as routes_votes_router
 from routes_bug_reports import router as routes_bug_reports_router
 from routes_profiles import router as routes_profiles_router
+from routes_friends import router as routes_friends_router
 
 
 logger = logging.getLogger(__name__)
@@ -116,6 +117,7 @@ app.include_router(ghosts.make_router(
 
 
 app.include_router(routes_profiles_router)
+app.include_router(routes_friends_router)
 
 
 # --- Compatibility names. The old single-file main.py exposed all of these, and tests and scripts use
