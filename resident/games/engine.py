@@ -14,6 +14,7 @@ import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIGNAL_DIR = os.path.join(REPO_ROOT, "games", "signal")
+SHARED_DIR = os.path.join(REPO_ROOT, "shared")  # signal_replay.py imports the shared replay module by plain name
 
 _MODULE = None
 
@@ -25,6 +26,8 @@ def load_signal_engine():
         return _MODULE
     if SIGNAL_DIR not in sys.path:
         sys.path.insert(0, SIGNAL_DIR)
+    if SHARED_DIR not in sys.path:
+        sys.path.insert(0, SHARED_DIR)
     sys.modules.pop("js", None)  # game code does an optional `import js`; under CPython it must fail cleanly
     spec = importlib.util.spec_from_file_location("signal_game", os.path.join(SIGNAL_DIR, "game.py"))
     module = importlib.util.module_from_spec(spec)
