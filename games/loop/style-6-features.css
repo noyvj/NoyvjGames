@@ -227,3 +227,16 @@ html[data-light-animation="on"] :is(#game, .section, .context-blurb, .rich-map-p
 .perf-offer p { margin: 0; flex: 1 1 100%; font-size: 0.85rem; }
 .perf-offer button { min-height: 44px; }
 html[data-theme="light"] .perf-offer { background: #fbf6ec; color: #1b1710; border-color: rgba(122, 74, 18, 0.45); box-shadow: 0 8px 24px rgba(40, 30, 10, 0.25); }
+
+/* H-5: the chain-slot strip under the title (three buttons, a rename fold-out). Built by loop_slots.py. */
+.slot-switcher { margin: 0 0 0.6rem; }
+.slot-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+.slot-button { min-height: 44px; padding: 0.35rem 0.4rem; white-space: pre-line; text-align: left; font-size: 0.72rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; overflow-wrap: anywhere; }
+.slot-button.selected { outline: 2px solid #6fd98c; outline-offset: 1px; font-weight: 600; }
+.slot-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.slot-rename { margin-top: 0.3rem; font-size: 0.8rem; }
+.slot-rename summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.slot-rename-label { display: block; margin: 0.3rem 0 0.1rem; font-size: 0.75rem; opacity: 0.85; }
+.slot-name-input { width: 100%; min-height: 44px; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid rgba(140, 160, 255, 0.3); background: rgba(20, 24, 44, 0.6); color: inherit; font-size: 0.9rem; }
+html[data-theme="light"] .slot-button.selected { outline-color: #2f7a52; }
+html[data-theme="light"] .slot-name-input { background: rgba(255, 255, 255, 0.85); }

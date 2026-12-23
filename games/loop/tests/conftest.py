@@ -160,6 +160,7 @@ ELEMENT_IDS = [
     "secret-progress",
     "career-records",
     "run-options-body",
+    "slot-switcher",
     "cards-panel",
     "cards-summary",
     "cards-list",

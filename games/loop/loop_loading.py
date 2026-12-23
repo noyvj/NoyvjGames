@@ -12,6 +12,7 @@ from loop_rules import (
     PASSPORT_MAX_ENTRIES, PASSPORT_SOURCES, REDESIGN_MAX_LEVEL,
 )
 from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_report, load_report
+from loop_slots import load_slots, slot_report
 
 
 def load_state(data):
@@ -151,7 +152,9 @@ def load_state(data):
     runstate.goods_categories_tried = set(data.get("goods_categories_tried", []))
     runstate.goods_categories_tried.add(runstate.chain.goods_category)
 
+    load_slots(data)  # H-5: the other chains waiting in their slots
     load_report[:] = integrity_report(data)
+    load_report.extend(slot_report)
     render()
     _seed_achievement_toast_baseline()
     return True

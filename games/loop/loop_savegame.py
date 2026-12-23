@@ -8,6 +8,7 @@ from loop_career import career_state
 from loop_ghost_codes import _plain_int
 from loop_ledger import ledger_to_save, past_chains
 from loop_rules import BUY_KINDS, DEFAULT_CHAIN_SIZE, GOODS_CATEGORIES, LEDGER_MAX
+from loop_slots import slots_to_save
 
 
 # SAVE-BUTTON-INTEGRATION.md contract for the shared shared/save-widget.js:
@@ -113,6 +114,7 @@ def get_state():
         state["chain_size"] = runstate.chain.size  # H-25
     if runstate.chain.tuning:
         state["tuning"] = dict(runstate.chain.tuning)  # H-2: the Sandbox Tuner's settings (a custom chain)
+    state.update(slots_to_save())  # H-5: the other chains and the slot names (nothing for a plain one-chain save)
     career = career_state()
     if career:
         state["career"] = career

@@ -11,7 +11,8 @@ VARIABLES = ("--ps-bg", "--ps-panel", "--ps-panel-2", "--ps-border", "--ps-fg", 
 def block():
     css = (GAME_DIR / "style-6-features.css").read_text(encoding="utf-8")
     assert css in game_css()
-    return css[css.index("/* H-6: full-page styles"):]
+    start = css.index("/* H-6: full-page styles")
+    return css[start:css.index("/* H-29", start)]  # the next feature's block starts here
 
 
 def test_settings_offers_every_style_and_defaults_to_standard():

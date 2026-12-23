@@ -116,6 +116,7 @@
       ".hub-back-link",
       "h1",
       ".game-toolbar",
+      "#slot-switcher",
       ".story-chapters"
     ],
     "stagebar": [],

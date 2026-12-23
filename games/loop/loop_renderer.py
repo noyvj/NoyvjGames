@@ -32,6 +32,7 @@ from loop_rules import (
     SECRET_GOODS_CATEGORY, )
 from loop_runstate import current_goods_label
 from loop_runoptions import render_run_options, size_note
+from loop_slots import render_slots
 from loop_savegame import load_note_lines
 from loop_sparklines import render_node_sparklines
 from loop_summaries import (
@@ -222,6 +223,7 @@ def render():
     # H-22: a live tab title.
     document.title = f"Loop - C{runstate.chain.cycle_number} - {runstate.chain.circular_fraction_this_cycle() * 100:.0f}% circular"
     render_career()
+    render_slots()
     render_cards()
     render_ledger_and_past()
     render_ring_themes()
