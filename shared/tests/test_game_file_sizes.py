@@ -24,6 +24,7 @@ INDEX_CAPS = {
 NOT_SPLIT_YET = {"drift": 5}   # (game -> how many files may still be over the limit)
 # Other files over the limit on purpose: path (relative to the repo root) -> why.
 EXEMPT = {
+    "games/champ-de-mots/oral-exam-guide.html": "generated page from the course catalog (the FREN152 oral exam study guide)",
     "games/champ-de-mots/study-table.html": "generated page of every word (scripts/generate-champ-study-table.py)",
     "games/continuum/info_content.py": "data-like content module just under the limit, left whole on purpose (SP-1a)",
 }
