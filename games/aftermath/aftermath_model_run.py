@@ -13,6 +13,7 @@ from aftermath_bonuses import (
 )
 from aftermath_challenges import _note_challenge_result, _record_shared_daily, file_run_ghost
 from aftermath_chronicle import _chronicle_payout_notes
+from aftermath_monuments import earn_monument
 from aftermath_pastruns import _report_hardest_schedule, expected_damage_range
 from aftermath_persist import (
     _now, note_curriculum_run, run_log_history, save_highest_awarded_run, save_legacy_event_counts,
@@ -592,6 +593,7 @@ class RunState:
                 save_highest_awarded_run(runstate.highest_awarded_run)
                 file_run_ghost(self)  # Z-3d
                 _chronicle_payout_notes(self)  # E-7: a memory that formed and a lesson that was finished
+                earn_monument(self)  # GE-30: a top-three score leaves a monument
                 record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
                 _season_run_finished(self.resources)
                 if not self.custom_events:  # E-13: a hand-built schedule never competes on the board

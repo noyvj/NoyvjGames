@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: legacy monuments. When a finished run lands in your top three scores (once you have played at least four), a small monument joins the settlement picture (a moai for your best run, a tower for second, a fountain for third) with a plaque showing the settlement's name, run and score on hover, and every monument is listed on a Trophy shelf at the foot of Past Runs. They are kept for good even when later runs push that run down the table. Runs helped by neighbour aid and hand-built schedules never earn one."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: insurance and a bet before each event, next to the emergency actions. Insurance costs half the middle of the damage range shown for the next event and gives back 60% of whatever the event really does. A bet stakes 20: you get 30 back if the damage comes in at or under 85% of the middle of the range as it was when you placed the bet (you can still invest to get there); otherwise the stake is spent. Both are opt-in, priced on the button, one at a time, and pressing the button again cancels and refunds the full price. Challenge runs have neither."
   },
   {

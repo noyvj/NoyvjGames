@@ -19,6 +19,7 @@ from aftermath_flourish import (
     render_achievement_strip, render_dock_resources, render_hit_number, render_mood_strip,
     render_settlement_look,
 )
+from aftermath_monuments import render_monuments
 from aftermath_panels import (
     _flash_element, extended_epilogue_text, generational_memory_text, render_info_page, render_real_world,
     update_changelog_display,
@@ -87,6 +88,7 @@ def render():
     render_founding()  # GE-10
     render_mood_strip()  # GE-20
     render_settlement_look()  # GE-25
+    render_monuments()  # GE-30
     render_hit_number()  # GE-14
     render_run_timer()  # GE-23
     render_run_options()  # GE-24

@@ -33,6 +33,7 @@ from aftermath_handlers import (
     on_toggle_codex, on_toggle_ghost, on_toggle_info_page, on_toggle_mentor, on_toggle_past_runs,
     on_toggle_stats, on_undo_allocation,
 )
+from aftermath_monuments import build_trophy_shelf
 from aftermath_pastruns import load_mentor_enabled
 from aftermath_persist import _el, probe_storage
 from aftermath_renderer import _make_step_handler, render
@@ -64,6 +65,7 @@ _PART_NAMES = (
     "aftermath_skillmap",
     "aftermath_chronicle",
     "aftermath_flourish",
+    "aftermath_monuments",
     "aftermath_model_run",
     "aftermath_runoptions",
     "aftermath_eventactions",
@@ -127,6 +129,7 @@ def _wire_round3_batch2():
     for _option_id in RUN_OPTION_IDS:
         _listen(_option_id, "change", on_run_options_change)
     build_event_actions()  # GE-6 / GE-12
+    build_trophy_shelf()  # GE-30
     for _button_id, (_kind, _key) in EVENT_ACTION_BUTTON_IDS.items():
         _listen(_button_id, "click", _make_event_action_handler(_kind, _key))
     build_library_buttons()
