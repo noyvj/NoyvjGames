@@ -6,6 +6,7 @@ import aftermath_runstate as runstate
 from aftermath_boss import BOSS_NAME, boss_intro_text
 from aftermath_gauntletui import build_gauntlet_list, render_gauntlet_list
 from aftermath_persist import _el, run_log_history
+from aftermath_rules import DEFAULT_SCENARIO, SCENARIOS
 from aftermath_variants import (
     CURSE_TIERS, CURSES, DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, INSIGHT_PERCENT, OMENS, SURPRISE_TWIST, TWISTS,
     curse_multiplier, curse_tier, insights_in_run, omens_in_run, resolve_twist_choice, twist_for_run_number, twist_text,
@@ -275,7 +276,7 @@ def render_run_options():
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Fog of war"] if run.fog else []) + (["Settlement districts"] if run.layout is not None else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
+        parts = ([SCENARIOS[run.scenario]["label"] + " scenario"] if run.scenario != DEFAULT_SCENARIO and not run.custom_events else []) + (["Extended run"] if run.extended else []) + ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Fog of war"] if run.fog else []) + (["Settlement districts"] if run.layout is not None else []) + [CURSES[key]["label"] + " curse" for key in run.curses]
         status.innerText = (
-            "Active in this run: " + ", ".join(parts) + "." if parts else "No run options are active in this run."
+            "Active in this run: " + ", ".join(parts) + "." if parts else "No modifiers are active in this run."
         )

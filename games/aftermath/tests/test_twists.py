@@ -102,7 +102,7 @@ def test_the_select_changes_the_untouched_run_and_describes_it(game_env):
     assert game_env.elements["run-options-status"].innerText == "Active in this run: Rich Start."
     _pick(game_env, "none")
     assert game_env.run.resources == base
-    assert game_env.elements["run-options-status"].innerText == "No run options are active in this run."
+    assert game_env.elements["run-options-status"].innerText == "No modifiers are active in this run."
 
 
 def test_surprise_in_the_select_names_the_twist_before_the_run(game_env):

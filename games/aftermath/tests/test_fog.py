@@ -1,4 +1,8 @@
-"""FY-34: the opt-in fog of war (every event still to come is hidden until it arrives)."""
+"""FY-34: the opt-in fog of war (every event still to come is hidden until it arrives) and FY-35: the one Modifiers menu."""
+
+import re
+
+from .pagefiles import page_text
 
 FORECAST_IDS = (
     "next-event-display", "expected-damage-display", "flawless-hint-display", "schedule-detail", "schedule-text",
@@ -110,3 +114,10 @@ def test_a_finished_fog_run_is_labelled_and_a_challenge_run_has_no_fog(game_env)
     assert "fog of war" in m.run_summary_text()
     assert not m.RunState(run_number=2, normalised=True).set_fog(True)
 
+
+def test_scenario_and_length_sit_inside_the_one_modifiers_menu():
+    page = page_text()
+    menu = re.search(r'<details id="run-options-panel".*?</details>', page, re.S).group(0)
+    assert "<summary>🎲 Modifiers</summary>" in menu
+    for element_id in ("scenario-select", "extended-run-toggle", "run-options-body"):
+        assert f'id="{element_id}"' in menu

@@ -251,7 +251,9 @@ html[data-theme="light"] .founding-skill[data-state="owned"] { border-color: #8a
 html[data-high-contrast="true"] .founding-skill { background: #000000; border-color: #ffffff; }
 html[data-high-contrast="true"][data-theme="light"] .founding-skill { background: #ffffff; border-color: #000000; }
 
-/* GE-24 and the run options after it: the Run options panel (a select, optional checkboxes, plain-text status) */
+/* GE-24 and the run options after it: the Modifiers panel (a select, optional checkboxes, plain-text status) */
+/* FY-35: the scenario picker and the extended-run tick live at the top of the Modifiers panel */
+.run-options-panel .extended-run-toggle-wrapper { justify-content: flex-start; flex-wrap: wrap; opacity: 1; min-height: 44px; }
 .run-option-label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; margin: 0.4rem 0; }
 .run-option-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin: 0.3rem 0; }
 .run-option-check input { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
