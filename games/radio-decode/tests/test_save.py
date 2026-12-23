@@ -42,7 +42,7 @@ def test_junk_falls_back_to_defaults_field_by_field():
         game.load_state(junk)
         assert game.get_state() == {}, junk
     game.load_state({"filed": ["n01", "n01", 7, "zz", "n02"], "pos": 50, "captured": "n02"})
-    assert game.get_state() == {"filed": ["n01", "n02"], "pos": 50, "captured": "n02", "schema": 1}
+    assert game.get_state() == {"filed": ["n01", "n02"], "pos": 50, "captured": "n02", "achievements_earned": ["first_signal"], "schema": 1}
 
 
 def test_a_saved_reading_keeps_only_letters_in_places_that_are_read():

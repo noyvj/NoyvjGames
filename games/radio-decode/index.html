@@ -41,6 +41,7 @@
     <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="logbook-toggle-button" type="button" aria-expanded="false" aria-controls="logbook-panel">Logbook</button>
     <button id="toolkit-toggle-button" type="button" aria-expanded="false" aria-controls="toolkit-panel">Toolkit</button>
+    <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
@@ -59,6 +60,12 @@
     <p id="toolkit-summary" class="note strong"></p>
     <p class="note">Every decoder is yours from the start. A card fills in, with how it works and an example, once you have filed a message with it.</p>
     <ul id="toolkit-list" class="toolkit-list"></ul>
+  </section>
+  <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
+    <h2 id="ach-heading">Achievements</h2>
+    <p id="achievements-count" class="note achievements-count"></p>
+    <p class="note">Every one can be earned in any order, on any difficulty, with no luck and no deadline, and each shows how close you are.</p>
+    <ul id="achievements-list" class="ach-list"></ul>
   </section>
   <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
     <h2 id="info-page-heading">About Radio Decode</h2>
@@ -240,6 +247,7 @@
     panels: [
       { toggle: "logbook-toggle-button", panel: "logbook-panel" },
       { toggle: "toolkit-toggle-button", panel: "toolkit-panel" },
+      { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },

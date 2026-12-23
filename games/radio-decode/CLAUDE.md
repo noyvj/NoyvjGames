@@ -20,7 +20,7 @@ Source: the Quick ideas round (A11), owner-approved: "decode binary, hex and sim
 | 3 | Bands 2-3 | 20 more messages, Morse, shift wheel, Atbash, Toolkit shelf | Done |
 | 4 | Bands 4-5, hints, goals | 20 more (50), rail, reverse, two-step, keyword ciphers, hint ladder, three-goals strip. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, About with Sources, What's New, keyboard help, confirm dialogs, light theme, accessibility | Done |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 
 ## Working conventions

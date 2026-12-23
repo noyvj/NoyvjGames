@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_signal",
+      "label": "First Signal",
+      "description": "Decode your first message."
+    },
+    {
+      "id": "ten_heard",
+      "label": "Ten Heard",
+      "description": "Decode 10 messages."
+    },
+    {
+      "id": "twenty_five_heard",
+      "label": "Twenty-Five Heard",
+      "description": "Decode 25 messages."
+    },
+    {
+      "id": "fifty_heard",
+      "label": "Fifty Heard",
+      "description": "Decode all fifty messages."
+    },
+    {
+      "id": "bits_and_bytes",
+      "label": "Bits and Bytes",
+      "description": "Decode all of the Night Band."
+    },
+    {
+      "id": "morse_reader",
+      "label": "Morse Reader",
+      "description": "Decode all of Dots and Dashes."
+    },
+    {
+      "id": "shift_worker",
+      "label": "Shift Worker",
+      "description": "Decode all of Shifted Voices."
+    },
+    {
+      "id": "cross_wires",
+      "label": "Cross Wires Done",
+      "description": "Decode all of Cross Wires."
+    },
+    {
+      "id": "long_call",
+      "label": "Long Call Answered",
+      "description": "Decode all of The Long Call."
+    },
+    {
+      "id": "toolkit_full",
+      "label": "Toolkit Full",
+      "description": "File a message with every decoder."
+    },
+    {
+      "id": "two_step",
+      "label": "Two-Step",
+      "description": "Decode a message that was coded twice."
+    },
+    {
+      "id": "key_keeper",
+      "label": "Key Keeper",
+      "description": "Decode a key word's message and then use the word."
+    },
+    {
+      "id": "sharp_ear",
+      "label": "Sharp Ear",
+      "description": "Decode 10 messages with no wrong File."
+    },
+    {
+      "id": "late_listener",
+      "label": "Late Listener",
+      "description": "Turn the knob 200 times."
+    }
+  ]
+}

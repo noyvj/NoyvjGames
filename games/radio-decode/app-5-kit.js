@@ -1,5 +1,5 @@
-/* Radio Decode, part 5: the standard kit pieces of the page: the About panel (with its live Wikipedia read), What's New, the sound control and the
-   tutorial steps. Glue only. */
+/* Radio Decode, part 5: the standard kit pieces of the page: the About panel (with its live Wikipedia read), What's New, achievements, the sound control
+   and the tutorial steps. Glue only. */
 (function () {
   "use strict";
 
@@ -101,6 +101,35 @@
     });
   }
 
+  function renderAchievements() {
+    var v = A.view;
+    var list = $("achievements-list");
+    var earnedNow = [];
+    if (A.changed(list, v.achievements.map(function (a) { return a.id + a.have; }).join(","))) {
+      v.achievements.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "Earned" : a.have + "/" + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    }
+    v.achievements.forEach(function (a) { if (a.earned) earnedNow.push(a.id); });
+    setText($("achievements-count"), v.achievements_summary.text);
+    setText($("achievements-toggle-button"), "Achievements (" + earnedNow.length + "/" + v.achievements.length + ")");
+    if (A.knownEarned !== null) {
+      earnedNow.filter(function (id) { return A.knownEarned.indexOf(id) === -1; }).forEach(function (id) {
+        var a = v.achievements.filter(function (x) { return x.id === id; })[0];
+        A.showToast("Achievement unlocked: " + a.label + ".");
+        A.announce("Achievement unlocked: " + a.label + ".");
+      });
+    }
+    A.knownEarned = earnedNow;
+  }
+
   // ---- what's new: the page sets window.CHANGELOG_JSON (the raw text of changelog.json) for shared/whats-new-banner.js ----
   function renderChangelog(entries) {
     var holder = $("changelog-entries");
@@ -139,9 +168,9 @@
     if (window.GameTutorial) window.GameTutorial.init(window.radioDecodeTutorialSteps ? window.radioDecodeTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "radio-decode" });
   };
   A.wireKit = function () {
-    ["changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+    ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
     $("info-page-toggle-button").addEventListener("click", function () { if (!$("info-page-panel").hidden) readLive(); });
     if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
   };
-  A.renderers.push(renderInfo);
+  A.renderers.push(renderInfo, renderAchievements);
 })();

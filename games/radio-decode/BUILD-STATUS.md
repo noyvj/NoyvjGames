@@ -9,9 +9,10 @@ Updated after every milestone. Read `planning/radio-decode-plan.md`, `CLAUDE.md`
 - M3 Bands 2-3: msgs_b2.py (Morse), msgs_b3.py (shift, mirror), Toolkit shelf panel, tests/test_toolkit.py.
 - M4 Bands 4-5, hints, goals: msgs_b4.py, msgs_b5.py (50 messages), hints.py, goals.py, goals strip, hint box, tally, difficulty picker. First complete game.
 - M5 Standard kit: opening screen, tutorial, About (info.py) with live Wikipedia read + sources.json, What's New + changelog.json, keyboard help, story toggle, optional shared sfx, app-5-kit.js, tests/test_standard_kit.py.
+- M6 14 achievements: achievements.py, achievements.json, panel + toast + share, reachability tests and one browser test.
 
 ## Next
-- M6 Achievements.
+- M7 Desktop boot and wrap-up.
 
 ## Open problems / notes
 - Local Python is 3.9: no 3.10+ syntax.

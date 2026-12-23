@@ -23,6 +23,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 import bench as benches
 import bench_view
 import ciphers
@@ -289,6 +290,9 @@ class Game:
         tally = {k: v for k, v in self.tally.items() if v}
         if tally:
             data["tally"] = tally
+        earned = achievements.earned(self._achievement_facts())
+        if earned:
+            data["achievements_earned"] = earned       # written for the hub's dashboard, never read back (load() has no line for it)
         if data:
             data["schema"] = SCHEMA
         return data
@@ -324,6 +328,9 @@ class Game:
     def _facts(self):
         """The numbers the goals are read from."""
         return {"filed": self.filed, "decoders": len(self.decoders_used()), "sharp": sum(1 for mid in self.filed if mid not in self.wrong)}
+
+    def _achievement_facts(self):
+        return achievements.facts(self.filed, self.wrong, self.tally["turns"])
 
     def _receiver(self):
         station, offset = self._nearest()
@@ -371,6 +378,7 @@ class Game:
                 "bench": bench_view.view(msg, self.bench_of(msg), msg["id"] in self.filed) if msg else None,
                 "verdict": self.verdict, "totals": self._totals(), "tally": dict(self.tally), "logbook": self._logbook(),
                 "toolkit": toolkit.shelf(self.decoders_used()), "goals": goals.next_goals(self._facts()), "difficulty": difficulty, "info": info.view(),
+                "achievements": achievements.view(self._achievement_facts()), "achievements_summary": achievements.summary(self._achievement_facts()),
                 "hint": hints.view(msg, self.filed, self.rungs.get(msg["id"], 0) if msg else 0, difficulty)}
 
 
