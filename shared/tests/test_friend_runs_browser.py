@@ -43,8 +43,9 @@ def test_signed_out_there_is_no_share_button_and_no_request(harness):
 
 
 def test_share_sends_only_the_code_and_friends_runs_can_be_viewed(harness):
-    h = open_page(harness, runs={"mine": [], "friends": [{"username": "<i>mara</i>", "game": "aftermath", "code": THEIRS},
-                                                        {"username": "junk", "game": "aftermath", "code": "RUN-NOPE"}]})
+    shared = [{"username": "<i>mara</i>", "game": "aftermath", "code": THEIRS},
+              {"username": "junk", "game": "aftermath", "code": "RUN-NOPE"}]
+    h = open_page(harness, runs={"mine": [], "friends": shared})
     h.page.wait_for_selector(".noyvj-rc-friends")
     text = h.page.inner_text(".noyvj-rc-friends")
     assert "<i>mara</i>: 4,210, classic mode" in text and "junk" not in text
