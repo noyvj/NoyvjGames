@@ -213,3 +213,17 @@ html[data-page-style]:not([data-page-style="standard"]):not([data-high-contrast=
   }
   html[data-page-style="terminal"]:not([data-high-contrast="true"]):not([data-theme="light"]) body { text-shadow: 0 0 5px rgba(51, 255, 102, 0.35); }
 }
+
+/* H-29: light animation (Settings, or accepted from the slow-device offer). Stills the looping decorations and drops the
+   blur behind the panels; the flow particles keep following their own speed setting. */
+html[data-light-animation="on"] :is(.loop-ring-track, .loop-ring-core, .extraction-smoke, .trade-route-arrow, .rich-flow .rf-dash) { animation: none; }
+html[data-light-animation="on"] .meter-fill::after { animation: none; }
+html[data-light-animation="on"] :is(#game, .section, .context-blurb, .rich-map-panel) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.perf-offer {
+  position: fixed; left: 50%; bottom: 3.6rem; transform: translateX(-50%); z-index: 60; width: min(32rem, calc(100vw - 1.5rem));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.7rem 0.8rem; border-radius: 12px;
+  background: rgba(20, 24, 44, 0.97); color: #e8e9f0; border: 1px solid rgba(140, 160, 255, 0.4); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+.perf-offer p { margin: 0; flex: 1 1 100%; font-size: 0.85rem; }
+.perf-offer button { min-height: 44px; }
+html[data-theme="light"] .perf-offer { background: #fbf6ec; color: #1b1710; border-color: rgba(122, 74, 18, 0.45); box-shadow: 0 8px 24px rgba(40, 30, 10, 0.25); }

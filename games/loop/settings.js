@@ -236,6 +236,118 @@
     return value;
   }
 
+  // H-29: light animation. A per-device preference (html[data-light-animation]) that stills the ring and the other
+  // looping decorations and drops the blur behind the panels. The game never switches it on by itself: it samples the
+  // frame times once, and only OFFERS the switch (one click to accept, remembered either way).
+  const LIGHT_KEY = "loop-light-animation";
+  const LIGHT_ASKED_KEY = "loop-light-animation-asked";
+  const SAMPLE_FRAMES = 90;
+  const SLOW_MEDIAN_MS = 40;
+  const VERY_SLOW_MS = 66;
+  const VERY_SLOW_SHARE = 0.4;
+
+  function applyLightAnimation(on) {
+    document.documentElement.setAttribute("data-light-animation", on ? "on" : "off");
+    writeStored(LIGHT_KEY, on);
+    const box = document.getElementById("light-animation-checkbox");
+    if (box) box.checked = on;
+    if (on) hideLightOffer();
+    return on;
+  }
+
+  function lightAnimationOn() {
+    return document.documentElement.getAttribute("data-light-animation") === "on";
+  }
+
+  // Pure: did the sampled frame gaps (milliseconds) struggle? Slow means a median gap over 40 ms (under 25 frames a
+  // second), or at least 40% of the frames taking over 66 ms.
+  function frameVerdict(gaps) {
+    if (!gaps || gaps.length < 30) return false;
+    const sorted = gaps.slice().sort(function (a, b) { return a - b; });
+    const median = sorted[Math.floor(sorted.length / 2)];
+    const veryLong = gaps.filter(function (g) { return g > VERY_SLOW_MS; }).length;
+    return median > SLOW_MEDIAN_MS || veryLong / gaps.length >= VERY_SLOW_SHARE;
+  }
+
+  function hideLightOffer() {
+    const offer = document.getElementById("perf-offer");
+    if (offer) offer.hidden = true;
+  }
+
+  function showLightOffer() {
+    let offer = document.getElementById("perf-offer");
+    if (!offer) {
+      offer = document.createElement("div");
+      offer.id = "perf-offer";
+      offer.className = "perf-offer";
+      offer.setAttribute("role", "status");
+      const text = document.createElement("p");
+      text.id = "perf-offer-text";
+      text.textContent = "The ring animation looks slow on this device. Switch to light animation? The ring and other loops stand still; nothing about the game changes.";
+      const yes = document.createElement("button");
+      yes.type = "button";
+      yes.id = "perf-offer-yes";
+      yes.className = "secondary";
+      yes.textContent = "Switch to light animation";
+      yes.addEventListener("click", function () {
+        writeStored(LIGHT_ASKED_KEY, true);
+        applyLightAnimation(true);
+      });
+      const no = document.createElement("button");
+      no.type = "button";
+      no.id = "perf-offer-no";
+      no.className = "secondary";
+      no.textContent = "No thanks";
+      no.addEventListener("click", function () {
+        writeStored(LIGHT_ASKED_KEY, true);
+        hideLightOffer();
+      });
+      offer.appendChild(text);
+      offer.appendChild(yes);
+      offer.appendChild(no);
+      document.body.appendChild(offer);
+    }
+    offer.hidden = false;
+  }
+
+  // Samples SAMPLE_FRAMES animation frames once the game engine has loaded (loading it would make any page look slow)
+  // and the tab is visible, then offers the switch if they were slow. Skipped when the choice is already made or
+  // there is no animation to lighten (reduced motion, flow animation off, the site's lite mode).
+  function startFrameSampling() {
+    if (readFlag(LIGHT_ASKED_KEY) || lightAnimationOn() || !window.requestAnimationFrame) return;
+    function skip() {
+      return document.documentElement.getAttribute("data-reduced-motion") === "true"
+        || document.documentElement.getAttribute("data-flow-speed") === "off"
+        || document.documentElement.getAttribute("data-lite") === "true"
+        || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+    function engineReady() {
+      try { return !!(window.pyodide && window.pyodide.globals.get("get_state")); } catch (e) { return false; }
+    }
+    function sample() {
+      const gaps = [];
+      let last = null;
+      let valid = true;
+      function onVisibility() { valid = false; }
+      document.addEventListener("visibilitychange", onVisibility);
+      function frame(now) {
+        if (!valid) { document.removeEventListener("visibilitychange", onVisibility); return; }
+        if (last !== null) gaps.push(now - last);
+        last = now;
+        if (gaps.length < SAMPLE_FRAMES) { window.requestAnimationFrame(frame); return; }
+        document.removeEventListener("visibilitychange", onVisibility);
+        if (!skip() && frameVerdict(gaps)) showLightOffer();
+      }
+      window.requestAnimationFrame(frame);
+    }
+    function waitForEngine(tries) {
+      if (document.visibilityState !== "visible" || tries > 240) return;
+      if (!engineReady()) { window.setTimeout(function () { waitForEngine(tries + 1); }, 500); return; }
+      window.setTimeout(function () { if (!skip() && document.visibilityState === "visible") sample(); }, 1500);
+    }
+    waitForEngine(0);
+  }
+
   function readConfirmThreshold() {
     try {
       const raw = window.localStorage.getItem(CONFIRM_KEY);
@@ -383,6 +495,15 @@
       });
     }
 
+    applyLightAnimation(readFlag(LIGHT_KEY));
+    const lightBox = document.getElementById("light-animation-checkbox");
+    if (lightBox) {
+      lightBox.addEventListener("change", function () {
+        applyLightAnimation(lightBox.checked);
+      });
+    }
+    startFrameSampling();
+
     applyPageStyle(readPageStyle());
     const pageStyleSelect = document.getElementById("page-style-select");
     if (pageStyleSelect) {
@@ -439,6 +560,8 @@
         applyConfirmThreshold(0);
         applyRingTheme("standard");
         applyPageStyle("standard");
+        applyLightAnimation(false);
+        writeStored(LIGHT_ASKED_KEY, false);
         TOGGLES.forEach(function (toggle) {
           applyToggle(toggle, toggle.fallback);
         });
@@ -465,6 +588,10 @@
     effectsOn: effectsOn,
     ringTheme: readRingTheme,
     applyRingTheme: applyRingTheme,
+    lightAnimation: lightAnimationOn,
+    applyLightAnimation: applyLightAnimation,
+    frameVerdict: frameVerdict,
+    showLightOffer: showLightOffer,
     pageStyle: readPageStyle,
     applyPageStyle: applyPageStyle,
     haptic: haptic,
