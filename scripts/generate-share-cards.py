@@ -528,6 +528,15 @@ def inject_game(text, block):
     return inject(head + sep + rest, block)
 
 
+# A game page's own head says this instead of the lobby blurb. Pocket Bazaar's pledge test lets the words it
+# rules out appear only in the pledge itself, and its blurb names them.
+PAGE_DESCRIPTIONS = {
+    "pocket-bazaar": "A tiny market stall: customers ask for goods, you merge basic goods on a small board into "
+                     "better ones and hand them over before they run out of patience. Nothing runs on a clock. "
+                     "Working title.",
+}
+
+
 def build_outputs(games):
     """{relative path: text} for every snippet and page block (the PNGs are written separately)."""
     out = {}
@@ -539,7 +548,8 @@ def build_outputs(games):
         title = f"{game['name']} - NoyvjGames"
         out[f"share/meta/{game['slug']}.html"] = (
             f"<title>{sitedata.esc(title)}</title>\n"
-            + meta_block(title, game["blurb"], sitedata.game_url(game["slug"]), sitedata.share_image_url(game["slug"]),
+            + meta_block(title, PAGE_DESCRIPTIONS.get(game["slug"], game["blurb"]), sitedata.game_url(game["slug"]),
+                         sitedata.share_image_url(game["slug"]),
                          f"{game['name']} on NoyvjGames")
         )
     # Each hub-linked game page gets the same block as its snippet (its own older description line, if any, goes).
