@@ -52,6 +52,7 @@ from loop_info_panel import on_toggle_info_page
 from loop_ledger import on_copy_ledger
 from loop_renderer import render
 from loop_franchise import build_franchise
+from loop_juggle import build_juggle
 from loop_landfill import build_landfill
 from loop_runoptions import build_run_options, wire_tuner
 from loop_slotactions import _make_slot_handler, _make_slot_rename_handler
@@ -95,6 +96,7 @@ _PART_NAMES = (
     "loop_autopilot",
     "loop_runoptions",
     "loop_slots",
+    "loop_juggle",
     "loop_savegame",
     "loop_renderer",
     "loop_handlers",
@@ -161,6 +163,7 @@ def setup():
     build_lab(on_lab_funds, _make_lab_variant_handler, on_lab_bay)  # GH-4
     build_puzzle_bar(on_puzzle_retry, on_puzzle_leave, _make_widen_handler)  # GH-6 / GH-8
     build_landfill(on_toggle_landfill, on_buy_rig)  # GH-26
+    build_juggle()  # GH-27
     build_slots()  # H-5: the three chain-slot buttons and the rename boxes
     for slot in range(SLOT_COUNT):
         document.getElementById(f"slot-{slot}-button").addEventListener("click", create_proxy(_make_slot_handler(slot)))

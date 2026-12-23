@@ -4,6 +4,7 @@ import loop_runstate as runstate
 from loop_achievements import _seed_achievement_toast_baseline
 from loop_autopilot import catch_up_message, due_cycles, now_ms, run_cycles, show_message
 from loop_career import _finite_number, _update_career, load_career
+from loop_juggle import load_juggle
 from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_puzzles import leave_puzzle
@@ -170,6 +171,7 @@ def load_state(data):
     runstate.chain.auto_on = valid and auto.get("on") is True
     plan_clear()
     load_career(data.get("career"))
+    load_juggle(data.get("juggle"))  # GH-27
     runstate.chain.lifetime_investment_spend = data.get("lifetime_investment_spend", 0.0)
     runstate.chain.lifetime_export_revenue = data.get("lifetime_export_revenue", 0.0)
     runstate.chain.donate_surplus = data.get("donate_surplus") is True

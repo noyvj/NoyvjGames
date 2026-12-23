@@ -50,6 +50,8 @@ vignette_session_offset = 0
 best_ghost = None
 best_ghost_baseline = None
 
+juggle = None  # GH-27: the two-chain mode's state (loop_juggle.py sets it; "Start over" and a load replace it)
+
 ghost = None  # GH-28 / H-7: a loaded friend's run (see load_ghost), session and browser only, never in a save
 
 ledger_sort = "newest"
@@ -86,6 +88,7 @@ LIVE_NAMES = (
     "regional_hint_seen",
     "vignette_session_offset",
     "ghost",
+    "juggle",
     "best_ghost",
     "best_ghost_baseline",
     "ledger_sort",

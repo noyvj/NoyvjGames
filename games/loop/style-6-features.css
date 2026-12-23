@@ -264,3 +264,10 @@ html[data-reduced-motion="true"] .loop-ring-node.backed-up { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .factory-queue, .loop-ring-node.backed-up { animation: none; }
 }
+
+/* GH-27 two-chain juggling: two columns that stack on a narrow screen. */
+.juggle-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
+.juggle-column { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; border: 1px solid rgba(140, 160, 255, 0.25); border-radius: 10px; padding: 0.6rem; }
+.juggle-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.juggle-partner p { flex: 1 1 12rem; margin: 0; }
+.juggle-panel button { min-height: 44px; }

@@ -6,6 +6,7 @@ import loop_runstate as runstate
 from loop_achievements import achievement_ids_earned
 from loop_career import career_state
 from loop_ghost_codes import _plain_int
+from loop_juggle import juggle_to_save
 from loop_ledger import ledger_to_save, past_chains
 from loop_rules import BUY_KINDS, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, GOODS_CATEGORIES, LEDGER_MAX
 from loop_slots import slots_to_save
@@ -134,6 +135,9 @@ def _build_state():
         state["lab_bay"] = runstate.chain.lab_bay
     if runstate.chain.auto_tier:  # GH-9
         state["autopilot"] = {"on": runstate.chain.auto_on, "tier": runstate.chain.auto_tier, "last": runstate.chain.auto_last}
+    pair = juggle_to_save()  # GH-27: the two-chain mode (its own numbers, shared by every chain slot)
+    if pair:
+        state["juggle"] = pair
     state.update(slots_to_save())  # H-5: the other chains and the slot names (nothing for a plain one-chain save)
     career = career_state()
     if career:
@@ -191,6 +195,7 @@ LOAD_CHECKS = (
     ("lab_bay", "Remanufacturing Bay", 0),
     ("autopilot", "Autopilot", None),
     ("landfill", "Landfill mining", None),
+    ("juggle", "Two-chain juggling", None),
 )
 load_report = []  # [(name, "reset" | "repaired")] from the most recent load
 
