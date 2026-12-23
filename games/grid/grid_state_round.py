@@ -348,9 +348,10 @@ class GridStateRound:
         # TODO-C7: demand_growth_this_round() is the single source of truth
         # for how much demand rises this round, including any demand-
         # response investment -- see that method's own docstring.
-        demand_growth = self.demand_growth_this_round()
+        demand_growth = self.demand_growth_this_round(into=self.round_number)
         self.demand += demand_growth
         self.demand += self.electrification_jump(self.round_number)
+        self.demand += self.daily_surge(self.round_number)
 
         self.last_event = event
         if event:

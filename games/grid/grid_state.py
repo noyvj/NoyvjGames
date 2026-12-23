@@ -21,6 +21,7 @@ from grid_rules import (
 from grid_state_round import GridStateRound
 from grid_state_extras import GridStateExtras
 from grid_state_features import GridStateFeatures
+from grid_daily import GridStateDaily
 from grid_challenges import GridStateChallenges
 from grid_town import GridStateTown
 from grid_storm import GridStateStorm
@@ -36,7 +37,7 @@ from grid_dispatch import GridStateDispatch
 
 
 class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign, GridStateCustom, GridStateReplay, GridStateNewPlants,
-                GridStateNeighbours, GridStateDispatch):
+                GridStateNeighbours, GridStateDispatch, GridStateDaily):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -200,6 +201,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         if not result["ok"]:
             return False
         self.seed = result["seed"]
+        self.daily_date = ""  # GC-29: a typed or shared seed is not the daily grid
         self.plant_names = {t: [] for t in PLANT_TYPES}
         self.name_serial = {t: 0 for t in PLANT_TYPES}
         return True

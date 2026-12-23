@@ -630,3 +630,20 @@ def incident_ids(event, aging_event):
     if aging_event is not None:
         ids.append("aging_" + aging_event["plant"])
     return ids
+
+
+# GC-29 the daily grid (grid_daily.py): the UTC date's shared seed also fixes the demand pace (one of
+# DAILY_GROWTH_CHOICES for each block of DAILY_BLOCK rounds) and DAILY_SURGE_COUNT permanent demand surges. Weather
+# variability is on, career perks are off, and the score is fixed after DAILY_ROUNDS rounds: the average share of demand
+# met with clean power, as 0 to 100.
+DAILY_ROUNDS = 20
+DAILY_BLOCK = 5
+DAILY_GROWTH_CHOICES = (8, 10, 12)
+DAILY_SURGE_COUNT = 2
+DAILY_SURGE_FIRST, DAILY_SURGE_LAST = 5, 18
+DAILY_SURGE_SIZES = (10, 15, 20)
+DAILY_SURGE_TITLES = (
+    "A stadium opens", "A heatwave switches the coolers on", "A data centre connects", "Electric buses arrive",
+    "A new suburb connects",
+)
+DAILY_HISTORY_KEEP = 30

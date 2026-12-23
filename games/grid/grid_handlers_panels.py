@@ -9,7 +9,8 @@ import seed as seed_lib
 from js import document
 
 import grid_runstate as runstate
-from grid_rules import CAREER_MIN_ROUNDS, PLANT_LABEL, RANK_THEMES, SEED_GAME
+from grid_daily import daily_seed_for
+from grid_rules import CAREER_MIN_ROUNDS, DAILY_ROUNDS, PLANT_LABEL, RANK_THEMES, SEED_GAME
 from grid_career_actions import run_career_points, set_loadout
 from grid_prefs import reset_prefs, reset_skipped_confirmations, set_pref
 from grid_savegame import get_state
@@ -47,10 +48,11 @@ def _make_pref_select_handler(key):
     return handler
 
 
-def start_todays_run(seed_text):
+def start_todays_run(seed_text, date=None):
     """Z-5c: the "Today's run" button (shared/seed.js) hands over the UTC date's shared seed. It becomes this run's seed only
     while nothing has been built or advanced, exactly like the "Use a seed" box, and never in the sandbox. A run already under
-    way is left alone (the button says how to start a fresh one), so nothing is lost. Returns the sentence to show."""
+    way is left alone (the button says how to start a fresh one), so nothing is lost. With the date too (GC-29) the run is the
+    daily grid: the date also fixes demand and the settings. Returns the sentence to show."""
     result = seed_lib.validate(seed_text, SEED_GAME)
     if not result["ok"]:
         return result["message"]
@@ -60,6 +62,14 @@ def start_todays_run(seed_text):
         _tell_footer_seed()
         return ("Today's run starts a fresh run, and this one is under way. Nothing was changed. "
                 "Finish it first (Career, Finish run), then press the button again.")
+    if date and daily_seed_for(date) == result["seed"]:
+        if not runstate.state.start_daily_grid(date):
+            return "Leave the campaign level or custom scenario first, then press the button again."
+        render()
+        _tell_footer_seed()
+        return (f"Daily grid {date} is set: seed {runstate.state.seed}, weather on, career perks off. "
+                f"Your score is fixed after {DAILY_ROUNDS} rounds and listed below with your earlier ones; "
+                "that, or finishing the run (Career, Finish run), counts it for today.")
     runstate.state.set_seed(result["seed"])
     render()
     _tell_footer_seed()

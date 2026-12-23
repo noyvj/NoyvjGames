@@ -147,7 +147,7 @@ def result_text(parts, result):
         return text + " That matches what the code claims."
     return (
         text + f" The code claims grade {parts['grade']}, score {parts['score']}: this run probably used something the replay "
-        "does not cover (policies, demand response, grants or career perks), so the two differ."
+        "does not cover (policies, demand response, grants, career perks or a daily grid), so the two differ."
     )
 
 

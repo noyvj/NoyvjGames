@@ -56,7 +56,8 @@ def finish_run():
     _add_to_lifetime(record)
     runstate.last_finish_records = broken
     save_career_to_storage()
-    _record_shared_daily(runstate.state.seed, grade, score)
+    if not runstate.state.daily_result:  # GC-29: a daily grid that reached its last round has already recorded itself
+        _record_shared_daily(runstate.state.seed, grade, score)
     _start_new_run()
     return points
 

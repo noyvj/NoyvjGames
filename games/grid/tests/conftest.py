@@ -156,6 +156,8 @@ ELEMENT_IDS = [
     "arbitrage-mode-button",
     "arbitrage-status-display",
     "emergency-status-display",
+    "daily-grid-status",
+    "daily-grid-history",
     "funds-bar-revenue",
     "funds-bar-build",
     "funds-bar-maintenance",

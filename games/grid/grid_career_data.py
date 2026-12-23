@@ -334,4 +334,7 @@ def _sync_perks():
     if runstate.sandbox_active:  # Z-18: every upgrade-tree node is on in the sandbox
         runstate.state.perks = set(SANDBOX_ALL_PERKS)
         return
+    if runstate.state.daily_active():  # GC-29: the daily grid is the same for everyone, so no career perks
+        runstate.state.perks = set()
+        return
     runstate.state.perks = set(skill_tree.effects(CAREER_TREE, runstate.career["unlocked"]))
