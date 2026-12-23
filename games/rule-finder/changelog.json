@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A case named while the answer hint is showing now holds at a bronze medal and does not count for Quick Eye or At Par. The button says so before you press it, and medals you already earned are kept. Nudges and hints still never touch a medal."
+    },
+    {
       "date": "2026-10-11",
       "entry": "A Desktop layout for wide windows: the gate, your log and the Rule Builder fill the stage, the tally sits in a side column, and the Drawers wall, the Rule Codex, Achievements and Settings open as windows from icons or the Menu (Esc). It is the same game and the same save; the Classic layout is unchanged and is still what phones use."
     },

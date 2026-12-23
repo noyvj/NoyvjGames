@@ -59,13 +59,26 @@ class Case:
         return lang.families(self.kind, self.rule)
 
 
-def medal_for(case, tests):
-    """'gold' within par, 'silver' within SILVER_ALLOWANCE more, else 'bronze'; named at all is at least bronze."""
+def medal_for(case, tests, helped=False):
+    """'gold' within par, 'silver' within SILVER_ALLOWANCE more, else 'bronze'; named at all is at least bronze. `helped` (the
+    Answer hint rung was showing, FY-63) caps the medal at bronze."""
+    if helped:
+        return "bronze"
     if tests <= case.par:
         return "gold"
     if tests <= case.par + SILVER_ALLOWANCE:
         return "silver"
     return "bronze"
+
+
+def record_medal(case, rec):
+    """The medal of a named record ({"t": tests, "a": 1 if the Answer was used, ...})."""
+    return medal_for(case, rec["t"], bool(rec.get("a")))
+
+
+def within_par(case, rec):
+    """True for a record that counts as a clean naming: within par and without the Answer rung."""
+    return rec["t"] <= case.par and not rec.get("a")
 
 
 DRAWER_LIST = []

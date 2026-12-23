@@ -42,7 +42,7 @@ def _int(value, low=0, high=MAX_COUNT, default=0):
 
 class Game:
     def __init__(self):
-        self.named = {}                  # case id -> {"t": best tests, "r": rule text, "m": near miss before naming}
+        self.named = {}                  # case id -> {"t": best tests, "r": rule text, "m": near miss before naming, "a": answer used}
         self.log = {}                    # case id -> {"t": [tested items], "f": [free counter-examples]}
         self.tally = {key: 0 for key in TALLY_KEYS}
         self.read = []                   # Codex pages opened (only named cases)
@@ -109,7 +109,7 @@ class Game:
             if rule is not None and lang.uses_not(rule):
                 both += 1
         return {"named": totals["named"], "drawers_closed": totals["drawers_closed"], "clean": totals["clean"],
-                "quick": sum(1 for rec in named.values() if rec["t"] <= 3), "counter": sum(1 for rec in named.values() if rec["m"]),
+                "quick": sum(1 for rec in named.values() if rec["t"] <= 3 and not rec.get("a")), "counter": sum(1 for rec in named.values() if rec["m"]),
                 "both": both, "tests": self.tally["tests"], "shapes_drawer": progress.drawer_named_by_id(named, "shapes"),
                 "odd_drawer": progress.drawer_named_by_id(named, "odd"), "read": len([c for c in self.read if c in named])}
 
@@ -128,6 +128,8 @@ class Game:
             if rule is None or tests < 0 or not lang.agree(case.kind, rule, case.rule):
                 continue
             self.named[case.id] = {"t": tests, "r": lang.encode_rule(rule), "m": 1 if rec.get("m") == 1 else 0}
+            if rec.get("a") == 1:        # FY-63: absent from older saves, which keep their medals
+                self.named[case.id]["a"] = 1
         raw = data.get("log") if isinstance(data.get("log"), dict) else {}
         for case in cases.ALL_CASES:
             rec = raw.get(case.id)
@@ -166,7 +168,7 @@ class Game:
             for c in drawer["cases"]:
                 rec = self.named.get(c.id)
                 entries.append({"id": c.id, "name": c.name, "number": c.number, "named": rec is not None,
-                                "best": rec["t"] if rec else None, "medal": cases.medal_for(c, rec["t"]) if rec else "",
+                                "best": rec["t"] if rec else None, "medal": cases.record_medal(c, rec) if rec else "",
                                 "kind": c.kind, "current": c.id == self.current})
             out.append({"id": drawer["id"], "name": drawer["name"], "blurb": drawer["blurb"], "max_clauses": drawer["max_clauses"],
                         "named": progress.drawer_named(self.named, drawer), "total": len(drawer["cases"]), "cases": entries})
@@ -181,7 +183,8 @@ class Game:
             "id": c.id, "name": c.name, "number": c.number, "of": len(drawer["cases"]), "drawer": drawer["name"],
             "blurb": drawer["blurb"], "max_clauses": drawer["max_clauses"], "kind": c.kind, "subject": lang.SUBJECT[c.kind],
             "status": "named" if rec else "open", "par": c.par, "tests": len(entry["t"]), "free": len(entry["f"]),
-            "best": rec["t"] if rec else None, "medal": cases.medal_for(c, rec["t"]) if rec else "",
+            "best": rec["t"] if rec else None, "medal": cases.record_medal(c, rec) if rec else "",
+            "helped": bool(rec and rec.get("a")), "answer_shown": self.rungs.get(c.id, 0) >= 3,
             "log": [self._entry_view(k, src, c) for k, src in self._seen_entries(c)],
         }
         if rec:
@@ -255,11 +258,17 @@ class Game:
             tests = len(entry["t"])
             prior = self.named.get(c.id)
             near = 1 if entry["f"] else 0
-            best = tests if prior is None else min(prior["t"], tests)
-            keep = prior if prior is not None and prior["t"] <= tests else {"r": lang.encode_rule(rule)}
+            helped = self.rungs.get(c.id, 0) >= 3          # FY-63: the Answer rung was showing
+            # A record earned without the Answer is never touched by a run that had it (it can neither drop nor be bought).
+            kept_as_is = helped and prior is not None and not prior.get("a")
+            best = tests if prior is None else (prior["t"] if kept_as_is else min(prior["t"], tests))
+            keep = prior if prior is not None and (prior["t"] <= tests or kept_as_is) else {"r": lang.encode_rule(rule)}
             self.named[c.id] = {"t": best, "r": keep["r"], "m": near or (prior["m"] if prior else 0)}
-            self.verdict = {"kind": "named", "tests": tests, "best": best, "first": prior is None, "improved": prior is not None and tests < prior["t"],
-                            "medal": cases.medal_for(c, best), "words": c.words, "line": c.line, "next": progress.next_case(self.named, c.id)}
+            if (helped and prior is None) or (prior is not None and prior.get("a")):
+                self.named[c.id]["a"] = 1
+            self.verdict = {"kind": "named", "tests": tests, "best": best, "first": prior is None,
+                            "improved": prior is not None and best < prior["t"], "helped": helped, "kept": kept_as_is,
+                            "medal": cases.record_medal(c, self.named[c.id]), "words": c.words, "line": c.line, "next": progress.next_case(self.named, c.id)}
             return self.view()
         other = lang.first_difference(c.kind, rule, c.rule)
         self._entry()["f"].append(other)

@@ -1,5 +1,5 @@
 """Rule Finder -- the hint ladder. Three rungs per case, all free, all on request only (each rung opens only when the player presses
-for it), none touching a medal or a named case:
+for it), none touching a named case; only the answer touches a medal (FY-63: a case named with it showing holds at bronze):
 
   1 a nudge: which KIND of property to look at (sums, order, repeats, ...), never which clause or how they are joined;
   2 a hint: one test item worth sending next (the first item of the shortest path not seen yet), shown as a ghost tile;
