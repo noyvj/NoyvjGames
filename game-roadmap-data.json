@@ -361,12 +361,12 @@
       ]
     },
     "rule-finder": {
-      "commit_count": 22,
-      "last_updated": "2026-10-22",
+      "commit_count": 23,
+      "last_updated": "2026-12-23",
       "recent_commits": [
+        "Rule Finder: registered on the hub (QI-5-R)",
         "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "rule-finder: 6 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "22 test files from the 2026-10-12 local-AI review branch"
       ]
     },
     "saboteur-puzzle": {
@@ -518,5 +518,5 @@
     }
   },
   "generated_at": "2026-12-23",
-  "total_commits": 2508
+  "total_commits": 2509
 }

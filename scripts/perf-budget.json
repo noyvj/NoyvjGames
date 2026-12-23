@@ -25,6 +25,12 @@
    "pyodide_ms": 1324,
    "total_kb": 6045.9
   },
+  "constellations": {
+   "first_interactive_ms": 3675,
+   "own_kb": 457.9,
+   "pyodide_ms": 3665,
+   "total_kb": 5902.6
+  },
   "continuum": {
    "first_interactive_ms": 1487,
    "own_kb": 438.6,

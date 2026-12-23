@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Constellations",
+  "description": "A night-sky logic puzzle: numbers on stars say how many lines must touch them, and the shape that falls out is a real constellation you keep in your Sky Atlas. Forty charts in five seasons, real stars, nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/constellations/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/constellations.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Space",
+    "Short session"
+  ],
+  "dateCreated": "2026-10-12",
+  "dateModified": "2026-10-22",
+  "timeRequired": "PT20M"
+}

@@ -69,6 +69,7 @@ THEMES = {
     "evidence-hunt": (["#1f2a3c", "#0e131c"], "stars", "#a98bff", "#141a24", ("house",)),
     "reaction-bench": (["#16232e", "#0b1218"], "stars", "#6fd6c8", "#141a24", ("letter", "R", "#ffffff")),
     "rule-finder": (["#181c24", "#0d0f13"], "stars", "#e0bd72", "#141a24", ("letter", "R", "#ffffff")),
+    "constellations": (["#121a30", "#070b16"], "stars", "#f1d58a", "#141a24", ("letter", "C", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

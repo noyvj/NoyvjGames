@@ -30,6 +30,7 @@
     "evidence-hunt": "Evidence Hunt",
     "reaction-bench": "Reaction Bench",
     "rule-finder": "Rule Finder",
+    "constellations": "Constellations",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it
