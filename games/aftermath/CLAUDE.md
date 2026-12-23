@@ -57,6 +57,7 @@ Unlike the other three (all mitigation-focused), Aftermath treats climate change
 | `aftermath_rules.py` | Fixed numbers and tables: costs, `EVENT_SCHEDULE`, `SCENARIOS`, event labels/icons/damage/categories, severity helpers, `SKILLS`, storage keys. |
 | `aftermath_variants.py` | Run variants as fixed tables and pure helpers, no state: starting twists (GE-24), lucky breaks and dark omens (GE-27), critical insights (GE-28), cursed seasons (GE-7), emergency actions (GE-6), insurance and bets (GE-12), place art and weather (E-8). Every one is opt-in and fixed by the run number, never a roll. |
 | `aftermath_boss.py` | GE-4: the Compound Disaster boss as fixed numbers and pure helpers (`BOSS_PHASES`, `BOSS_SEVERITY_FACTOR`, the knowledge bonus, `boss_hint`); `BOSS_REUSES_EMERGENCY_ACTIONS` is the one-line Af3 switch. The rules are on `RunState` (`set_boss`, `boss_phase_at`). |
+| `aftermath_gauntlet.py` | GE-11: the challenge gauntlets (events, fixed severities, par) and `best_line()`, the exact search that proves each par. `GAUNTLET_TREE_OFF` is the one-line Af4 switch. |
 | `aftermath_persist.py` | localStorage helpers and save health, loaders/savers for every saved record (legacy, societal memory, curriculum, run history, `meta` and its sanitizers, Second Founding data), `skill_tree_strength`. |
 | `aftermath_skilltree.py` | `SkillTreeState` (unlock, reset, move, pins) and the first load of the saved records into the live game. |
 | `aftermath_bonuses.py` | What skills and the Second Founding add to a run, societal memory, mutual aid from neighbouring towns (R-31), settlement looks and the run-timer helpers. |
@@ -73,6 +74,7 @@ Unlike the other three (all mitigation-focused), Aftermath treats climate change
 | `aftermath_monuments.py` | GE-30: top-three runs leave a monument (`earn_monument`, kept in `meta['monuments']`), drawn in the art and listed on the trophy shelf at the foot of Past Runs. |
 | `aftermath_reel.py` | GE-29: the run recap highlight reel (worst hit and best save) at the top of the end-of-run summary, with Skip and a static fallback. |
 | `aftermath_model_run.py` | `RunState` (one run: resources, events, damage, payout, score) and the creation of the first live `run`. |
+| `aftermath_gauntletui.py` | GE-11: builds the gauntlet list (rows, Start buttons, ticks) into the Run options body and redraws it. |
 | `aftermath_runoptions.py` | The Run options panel: builds its controls in Python into the empty `#run-options-body` (so `index.html` stays under its cap), reads them into a new run (`apply_run_options`) and keeps them in step with the live run. A new option: control in `build_run_options`, id in `RUN_OPTION_IDS`, read in `apply_run_options`. |
 | `aftermath_eventactions.py` | The 'before the next event' panel (`#event-actions`): emergency actions (GE-6) and insurance / a bet (GE-12), buttons built once, redrawn each render. The rules are on `RunState` (`arm_emergency`, `set_cover`, `_settle_cover_and_emergency`). |
 | `aftermath_renderer.py` | `render()`: redraws the whole page, calling every panel's render function. |

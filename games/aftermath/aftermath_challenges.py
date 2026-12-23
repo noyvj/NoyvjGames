@@ -8,6 +8,7 @@ from pyodide.ffi import create_proxy
 
 import aftermath_runstate as runstate
 from aftermath_bonuses import neighbour_aid_plan
+from aftermath_gauntlet import GAUNTLETS, GAUNTLET_ORDER, best_line, par_line_text
 from aftermath_persist import (
     CHALLENGE_BEST_MAX, CUSTOM_MAX_EVENTS, CUSTOM_MIN_EVENTS, CUSTOM_NAME_MAX, CUSTOM_SCHEDULES_MAX,
     GHOST_STORAGE_KEY, _clean_name, _el, _sanitize_ghosts, ghost_mode_key, save_meta,
@@ -32,7 +33,7 @@ render = None
 def ghost_run_eligible(run_state):
     """Can this run be compared with a ghost (and become one)? Not a friend's challenge, a built schedule
     or a run with neighbour aid planned or received."""
-    return not (run_state.normalised or run_state.custom_events or run_state.aid_given or run_state.boss or neighbour_aid_plan(run_state))
+    return not (run_state.normalised or run_state.gauntlet or run_state.custom_events or run_state.aid_given or run_state.boss or neighbour_aid_plan(run_state))
 
 
 def _load_resources_log(raw, event_index):
@@ -219,7 +220,7 @@ def run_code_fields(run_state=None):
     run_state = run_state or runstate.run
     if not run_state.is_complete():
         return None
-    if run_state.aid_given or run_state.boss:  # R-31 / GE-4: a run with neighbour aid or a boss is not on equal terms, so it has no code
+    if run_state.aid_given or run_state.boss or run_state.gauntlet:  # R-31 / GE-4 / GE-11 (a gauntlet has its own fixed schedule, no code): a run with neighbour aid or a boss is not on equal terms, so it has no code
         return None
     seed_text = seed_text_for_int(run_code_seed_number(run_state))
     if seed_text is None:
@@ -356,7 +357,39 @@ def _note_challenge_result(run_state):
     save_meta()
 
 
+def _note_gauntlet_result(run_state):
+    """GE-11: finishing a gauntlet ticks it (a key in meta["gauntlet"]), keeps the best score and whether par was matched.
+    Never lowers anything: a worse run leaves the tick and the best as they were."""
+    spec = GAUNTLETS[run_state.gauntlet]
+    score = int(round(max(0.0, run_state.run_score())))
+    kept = runstate.meta.get("gauntlet", {}).get(run_state.gauntlet, {"best": 0, "par": False})
+    runstate.meta.setdefault("gauntlet", {})[run_state.gauntlet] = {
+        "best": max(score, kept["best"]), "par": bool(kept["par"] or score >= spec["par"]),
+    }
+    save_meta()
+
+
+def gauntlet_done_count():
+    return len(runstate.meta.get("gauntlet", {}))
+
+
+def gauntlet_result_text(run_state):
+    spec = GAUNTLETS[run_state.gauntlet]
+    mine = int(round(run_state.run_score()))
+    verdict = (
+        f"you matched par ({spec['par']})." if mine >= spec["par"]
+        else f"par is {spec['par']}, {spec['par'] - mine} more than this run; your tick stays and you can try again any time."
+    )
+    line = par_line_text(best_line(spec["events"], spec["severities"])[1])
+    return (
+        f"Gauntlet finished: {spec['label']}. You ended with {mine} resources and {verdict} "
+        f"A line that reaches {spec['optimum']:.0f}: {line} It earns no knowledge and leaves your history alone."
+    )
+
+
 def challenge_result_text(run_state):
+    if run_state.gauntlet:  # GE-11
+        return gauntlet_result_text(run_state)
     info = run_state.challenge or {}
     mine = int(round(run_state.run_score()))
     if info.get("daily_seed"):  # Z-5c
@@ -381,6 +414,8 @@ def challenge_result_text(run_state):
 def challenge_stats_text():
     played = runstate.meta["challenge_runs"]
     text = f"Challenge runs finished: {played}."
+    if gauntlet_done_count():  # GE-11
+        text += f" Gauntlets finished: {gauntlet_done_count()} of {len(GAUNTLET_ORDER)}."
     if runstate.run.normalised and runstate.run.challenge:
         best = runstate.meta["challenge_best"].get(runstate.run.challenge.get("code"))
         if best is not None:
@@ -392,6 +427,12 @@ def challenge_banner_text(run_state=None):
     run_state = run_state or runstate.run
     if not run_state.normalised:
         return ""
+    if run_state.gauntlet:  # GE-11
+        spec = GAUNTLETS[run_state.gauntlet]
+        return (
+            f"Challenge gauntlet: {spec['label']}, {len(run_state.schedule)} events with fixed severities, your skill tree and "
+            f"memory switched off. Par is {spec['par']} resources. No knowledge is earned."
+        )
     info = run_state.challenge or {}
     if info.get("daily_seed"):  # Z-5c
         return (
@@ -421,11 +462,12 @@ def render_challenge():
         status.innerText = runstate.challenge_status_text
     wrap = _el("run-end-code-wrap")
     if wrap is not None:
-        wrap.hidden = not runstate.run.is_complete() or bool(runstate.run.aid_given)  # R-31: an aided run has no code to copy
+        wrap.hidden = not runstate.run.is_complete() or bool(runstate.run.aid_given) or bool(runstate.run.gauntlet)  # R-31: an aided run has no code to copy
     note = _el("run-end-code-note")
     if note is not None:
         note.innerText = (
-            "This run had help from neighbouring towns, so it has no run code (codes compare runs on equal terms)."
+            "A gauntlet has no run code: its schedule and severities are fixed for everyone." if runstate.run.gauntlet
+            else "This run had help from neighbouring towns, so it has no run code (codes compare runs on equal terms)."
             if runstate.run.is_complete() and runstate.run.aid_given
             else "" if runstate.run.is_complete() else "Finish a run to get its run code, then copy it for a friend."
         )

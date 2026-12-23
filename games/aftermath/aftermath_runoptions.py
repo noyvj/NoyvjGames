@@ -4,6 +4,7 @@ from js import document
 
 import aftermath_runstate as runstate
 from aftermath_boss import BOSS_NAME, boss_intro_text
+from aftermath_gauntletui import build_gauntlet_list, render_gauntlet_list
 from aftermath_persist import _el, run_log_history
 from aftermath_variants import (
     CURSE_TIERS, CURSES, DEFAULT_TWIST, INSIGHT_BONUS_KNOWLEDGE, INSIGHT_PERCENT, OMENS, SURPRISE_TWIST, TWISTS,
@@ -82,6 +83,7 @@ def build_run_options():
     status = _make("p", "run-options-status", "comparison-message")
     status.setAttribute("role", "status")
     body.appendChild(status)
+    build_gauntlet_list(body)  # GE-11
 
 
 def _value(element_id, default=""):
@@ -181,6 +183,7 @@ def render_run_options():
     select = _el("twist-select")
     if select is None:
         return
+    render_gauntlet_list()  # GE-11
     if run.can_change_options() and not run.normalised:
         if not (select.value == SURPRISE_TWIST and run.twist == twist_for_run_number(run.run_number)):
             select.value = run.twist

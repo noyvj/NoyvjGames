@@ -13,6 +13,7 @@ from aftermath_challenges import (
     daily_seed_of_code, run_is_untouched,
 )
 from aftermath_chronicle import chronicle_note, founding_ready, founding_refund_total
+from aftermath_gauntlet import GAUNTLETS, clean_gauntlet_key
 from aftermath_model_run import RunState
 from aftermath_persist import FOUNDING_MAX_STARS, _el, _now, save_meta
 from aftermath_renderer import render
@@ -78,6 +79,28 @@ def start_challenge(code):
                 f"Challenge started: {len(runstate.run.schedule)} events, your skills and memory are switched off, "
                 "no knowledge is earned."
             )
+    runstate.challenge_status_text = message
+    render()
+    announce(message)
+    return message
+
+
+def start_gauntlet(key):
+    """GE-11: plays one challenge gauntlet (a hand-built schedule with fixed severities and a par). Only between runs, like
+    a friend's challenge, so a run under way is never thrown away. Returns the message shown."""
+    key = clean_gauntlet_key(key)
+    if key is None:
+        message = "That gauntlet does not exist."
+    elif not (runstate.run.is_complete() or runstate.run.event_index == 0):
+        message = "Finish your current run first (or save it with the Save button), then start the gauntlet."
+    else:
+        runstate.run = RunState(run_number=max(1, runstate.highest_awarded_run), gauntlet=key)
+        _reset_run_ui_state()
+        spec = GAUNTLETS[key]
+        message = (
+            f"Gauntlet started: {spec['label']}, {len(runstate.run.schedule)} events with fixed severities and a par of {spec['par']}. "
+            "Your skills and memory are switched off and no knowledge is earned."
+        )
     runstate.challenge_status_text = message
     render()
     announce(message)

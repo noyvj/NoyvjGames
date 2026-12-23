@@ -12,6 +12,7 @@ from aftermath_achievements import (
 from aftermath_actions import challenge_run_from_code
 from aftermath_bonuses import TIMER_MAX_SECONDS, run_timer_enabled
 from aftermath_challenges import _load_resources_log, daily_seed_of_code, ghost_run_eligible
+from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
 from aftermath_persist import _now, skill_tree_strength
 from aftermath_renderer import render
@@ -76,6 +77,8 @@ def get_state():
         **({"challenge_daily": True} if runstate.run.normalised and runstate.run.challenge and runstate.run.challenge.get("daily_seed") else {}),
         **({"custom_events": list(runstate.run.custom_events), "custom_name": runstate.run.custom_name or ""}
            if runstate.run.custom_events and not runstate.run.normalised else {}),
+        # GE-11: a challenge gauntlet run keeps its key (the events and severities are rebuilt from the table on load).
+        **({"gauntlet": runstate.run.gauntlet} if runstate.run.gauntlet else {}),
         # GE-24: the starting twist, only when the run has one.
         **({"twist": runstate.run.twist} if runstate.run.twist != DEFAULT_TWIST else {}),
         # GE-27: lucky breaks and dark omens, only when switched on.
@@ -133,6 +136,8 @@ def load_state(data):
             restored.run_number = data["run_number"]
             if data.get("challenge_daily") is True:  # Z-5c: only a classic-mode code can be a Today's run
                 restored.challenge["daily_seed"] = daily_seed_of_code(data["challenge_code"])
+    if restored is None and clean_gauntlet_key(data.get("gauntlet")):  # GE-11: absent from older saves; an unknown name is no gauntlet
+        restored = RunState(run_number=data["run_number"], gauntlet=data["gauntlet"])
     if restored is None:
         custom = data.get("custom_events")
         restored = RunState(

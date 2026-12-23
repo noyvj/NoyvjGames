@@ -5,7 +5,7 @@ from js import document, localStorage
 
 import aftermath_runstate as runstate
 from aftermath_achievements import _check_new_achievements_for_toast, update_achievements_display
-from aftermath_actions import begin_second_founding, start_custom_run
+from aftermath_actions import begin_second_founding, start_custom_run, start_gauntlet
 from aftermath_bonuses import entry_aid, run_timer_enabled
 from aftermath_challenges import (
     _builder_message, _custom_named, builder_draft, builder_move, builder_remove, delete_custom_schedule,
@@ -432,7 +432,7 @@ def on_scenario_change(event=None):
     schedule immediately; between runs it is read by start_new_run(); once a
     run is underway the choice can no longer change it."""
     value = document.getElementById("scenario-select").value
-    if value in SCENARIOS and runstate.run.event_index == 0 and not runstate.run.is_complete() and not runstate.run.normalised:
+    if value in SCENARIOS and runstate.run.event_index == 0 and not runstate.run.is_complete() and not runstate.run.normalised and not runstate.run.gauntlet:
         runstate.run = RunState(run_number=runstate.run.run_number, extended=runstate.run.extended, scenario=value)
         apply_run_options(runstate.run)  # GE-24: a new RunState forgets the Run options, so read them again
     render()
@@ -461,6 +461,13 @@ def _make_event_action_handler(kind, key):
                 message = "That is not available now (one cover at a time, and you need the resources)."
         render()
         announce(message)
+    return handler
+
+
+def _make_gauntlet_handler(key):
+    """GE-11: one handler per Start button in the gauntlet list (start_gauntlet says why when a run is under way)."""
+    def handler(event=None):
+        start_gauntlet(key)
     return handler
 
 

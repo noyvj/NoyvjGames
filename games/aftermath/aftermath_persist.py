@@ -7,6 +7,7 @@ import ghost as ghost_lib
 from js import document, localStorage
 
 import aftermath_runstate as runstate
+from aftermath_gauntlet import GAUNTLET_ORDER
 from aftermath_rules import (
     AWARDED_RUN_STORAGE_KEY, EVENT_LABEL, LEGACY_COUNTS_STORAGE_KEY, LEGACY_STORAGE_KEY,
     RUN_HISTORY_STORAGE_KEY, RUN_LOG_HISTORY_STORAGE_KEY, SCENARIOS, SKILLS, SKILL_TREE_STORAGE_KEY,
@@ -607,6 +608,22 @@ def _sanitize_monuments(value):
     return out[-30:]
 
 
+def _sanitize_gauntlet(value):
+    """GE-11: meta["gauntlet"], {key: {"best": int, "par": bool}} for each gauntlet finished (a key present IS the tick)."""
+    out = {}
+    if not isinstance(value, dict):
+        return out
+    for key in GAUNTLET_ORDER:
+        item = value.get(key)
+        if not isinstance(item, dict):
+            continue
+        best = item.get("best")
+        if isinstance(best, bool) or not isinstance(best, int) or not 0 <= best <= 10 ** 9:
+            best = 0
+        out[key] = {"best": best, "par": item.get("par") is True}
+    return out
+
+
 def _sanitize_meta(data):
     meta = _default_meta()
     if not isinstance(data, dict):
@@ -646,6 +663,9 @@ def _sanitize_meta(data):
     monuments = _sanitize_monuments(data.get("monuments"))  # GE-30: the key exists only once a monument does
     if monuments:
         meta["monuments"] = monuments
+    gauntlet = _sanitize_gauntlet(data.get("gauntlet"))  # GE-11: the key exists only once a gauntlet is finished
+    if gauntlet:
+        meta["gauntlet"] = gauntlet
     return meta
 
 

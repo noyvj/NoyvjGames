@@ -14,8 +14,9 @@ from aftermath_bonuses import (
     founding_star_resources, look_for_skill_count, mutual_aid_mitigation_bonus, neighbour_aid_due,
     record_societal_memory, run_timer_enabled, starting_resilience_bonus, starting_resources_bonus,
 )
-from aftermath_challenges import _note_challenge_result, _record_shared_daily, file_run_ghost
+from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
 from aftermath_chronicle import _chronicle_payout_notes
+from aftermath_gauntlet import GAUNTLETS, GAUNTLET_TREE_OFF, clean_gauntlet_key
 from aftermath_monuments import earn_monument
 from aftermath_pastruns import _report_hardest_schedule, expected_damage_range
 from aftermath_persist import (
@@ -37,7 +38,7 @@ from aftermath_variants import (
 
 class RunState:
     def __init__(self, run_number=1, extended=False, scenario=DEFAULT_SCENARIO,
-                 normalised=False, draw=None, custom_events=None, custom_name=None, challenge=None):
+                 normalised=False, draw=None, custom_events=None, custom_name=None, challenge=None, gauntlet=None):
         """Reads current skill-tree bonuses at creation time — a new run
         starts a little more capable than the last, per unlocked skills.
 
@@ -64,6 +65,13 @@ class RunState:
             self.custom_name = custom_name if isinstance(custom_name, str) and custom_name else None
             self.schedule = list(custom_events)
             self.extended = False
+        # GE-11: a gauntlet run plays a hand-built schedule with fixed severities. With GAUNTLET_TREE_OFF (Af4) it is built
+        # normalised, like a friend's challenge: no tree, no memory, no options, no knowledge, so its par is one proved number.
+        self.gauntlet = clean_gauntlet_key(gauntlet)
+        if self.gauntlet:
+            self.schedule = list(GAUNTLETS[self.gauntlet]["events"])
+            self.extended, self.custom_events, self.custom_name = False, None, None
+            normalised = normalised or GAUNTLET_TREE_OFF
         # E-4: a challenge run (a friend's run code) ignores the player's own tree: no starting
         # bonuses, no skill or memory mitigation, severity from the code's draw at the
         # un-widened band. `challenge` keeps the code and the sender's result for comparison.
@@ -121,7 +129,7 @@ class RunState:
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
-        return self.event_index == 0 and not self.allocation_history and not self.is_complete()
+        return self.event_index == 0 and not self.allocation_history and not self.is_complete() and not self.gauntlet
 
     def set_twist(self, key):
         """GE-24: begins the run with a quirk, taking back the previous one's changes first, so choosing again never
@@ -328,6 +336,8 @@ class RunState:
         """The severity multiplier for event `index` of this run: the player's own pattern
         (widened by their tree and career), or, in a challenge run, the code's fixed draw at the
         plain band so both players face the same numbers."""
+        if self.gauntlet:  # GE-11: written into the table, the same for everyone, never a hash
+            return GAUNTLETS[self.gauntlet]["severities"][index] * self.severity_modifier(index)
         if self.normalised:
             return event_severity(self.draw, index, 0, 0)
         return event_severity(self.run_number, index, skill_tree_strength()) * self.severity_modifier(index)
@@ -567,7 +577,9 @@ class RunState:
         if severity_label(severity) == "severe" and self.resources > 0:
             _note_achievement_progress(ever_survived_severe_event=True)
 
-        if self.is_complete() and self.normalised:
+        if self.is_complete() and self.gauntlet:
+            _note_gauntlet_result(self)  # GE-11: a gauntlet earns nothing for the tree; it ticks the gauntlet list
+        elif self.is_complete() and self.normalised:
             _note_challenge_result(self)  # E-4: a friend's challenge earns nothing for the tree
             _record_shared_daily(self)  # Z-5c: Today's run on today's seed counts once in the shared daily record
         elif self.is_complete():

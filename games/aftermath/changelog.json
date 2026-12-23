@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-23",
+    "entry": "New: the challenge gauntlet. Open Run options and you will find four hand-built schedules (The Three Floods, Blackout Week, Everyone Is Angry and Long Hot Summer), each with a fixed severity for every event and a par score. They are separate from the numbered runs: your skill tree and memory are switched off, so every gauntlet is the same for everyone, no knowledge is earned and your history is left alone. Finish one to tick it off (a worse try never removes a tick), reach par to mark that too, and when it ends the game shows a line of purchases that reaches the best possible score. Par is exact: the best reachable score is worked out by a full search and par is 90% of it."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: the Compound Disaster boss. In Run options you can tick an extra last event for the run: a Storm, then an Infrastructure Failure straight after it, each 1.25 times as severe as the same event would be. A line above the buttons says what it needs (about how many more resilience units to reach 50% mitigation against each phase), and the emergency actions you own work before each phase as they do for any event. Facing both phases pays 4 extra knowledge; holding both (each prevents at least half of its damage) pays 8. It is never luck: the severity comes from the same fixed run-number pattern as every event. A boss run is kept off the records, ghosts, run codes and monuments, so choosing it never changes a score you are comparing against."
   },
   {
