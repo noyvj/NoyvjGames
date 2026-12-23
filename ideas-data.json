@@ -543,6 +543,26 @@
        "n": "Re2",
        "text": "**Resident (Ohm): Ohm's irrational dislike is \"row 5\", and the fake player opens on E5, so the dislike fires in almost every game. Keep it, or change it to something rarer (for example sums of 7)?** Recommended: change it to sums of 7, which is rarer and matches the plan. Say \"keep\" to leave row 5.",
        "answered": false
+      },
+      {
+       "n": "Af1",
+       "text": "**Aftermath: the insurance and bet prices (insurance costs 50% of the damage midpoint and pays 60% back; the bet stakes 20 for 30 back at 85% of the midpoint) are my guesses. Are they about right, or should they cost more?** Recommended: keep them for now; say \"more\" and I will raise them.",
+       "answered": false
+      },
+      {
+       "n": "Af2",
+       "text": "**Aftermath: the cursed-season names (Deluge, Famine, Blindfold) and the tier names (Singed, Scorched, Cinderborn) are my own wording. Any changes?** Recommended: keep them. Tell me the names you would rather have.",
+       "answered": false
+      },
+      {
+       "n": "Af3",
+       "text": "**Aftermath: should the Compound Disaster boss (GE-4) reuse the emergency actions between its two phases, or get its own button?** Recommended: reuse the emergency actions.",
+       "answered": false
+      },
+      {
+       "n": "Af4",
+       "text": "**Aftermath: for the challenge gauntlet (GE-11), should gauntlet runs switch the skill tree off so the par is fixed and provable?** Recommended: yes, tree off, so every gauntlet has one provable par.",
+       "answered": false
       }
      ]
     }

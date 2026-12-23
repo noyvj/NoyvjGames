@@ -463,3 +463,19 @@ Recommended: fine for now. Say "review" and I will list the table in plain words
 ### Re2. Resident (Ohm): Ohm's irrational dislike is "row 5", and the fake player opens on E5, so the dislike fires in almost every game. Keep it, or change it to something rarer (for example sums of 7)?
 
 Recommended: change it to sums of 7, which is rarer and matches the plan. Say "keep" to leave row 5.
+
+### Af1. Aftermath: the insurance and bet prices (insurance costs 50% of the damage midpoint and pays 60% back; the bet stakes 20 for 30 back at 85% of the midpoint) are my guesses. Are they about right, or should they cost more?
+
+Recommended: keep them for now; say "more" and I will raise them.
+
+### Af2. Aftermath: the cursed-season names (Deluge, Famine, Blindfold) and the tier names (Singed, Scorched, Cinderborn) are my own wording. Any changes?
+
+Recommended: keep them. Tell me the names you would rather have.
+
+### Af3. Aftermath: should the Compound Disaster boss (GE-4) reuse the emergency actions between its two phases, or get its own button?
+
+Recommended: reuse the emergency actions.
+
+### Af4. Aftermath: for the challenge gauntlet (GE-11), should gauntlet runs switch the skill tree off so the par is fixed and provable?
+
+Recommended: yes, tree off, so every gauntlet has one provable par.

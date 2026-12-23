@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 88;
+const SW_VERSION = 89;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -340,6 +340,11 @@ const PRECACHE_URLS = [
   "games/aftermath/index.html",
   "games/aftermath/style.css",
   "games/aftermath/game.py",
+  "games/aftermath/aftermath_eventactions.py",
+  "games/aftermath/aftermath_monuments.py",
+  "games/aftermath/aftermath_reel.py",
+  "games/aftermath/aftermath_runoptions.py",
+  "games/aftermath/aftermath_variants.py",
   "games/aftermath/aftermath_achievements.py",
   "games/aftermath/aftermath_actions.py",
   "games/aftermath/aftermath_bonuses.py",
