@@ -21,6 +21,7 @@ from champ_achievements import render_achievements, render_changelog
 from champ_planner import render_planner
 from champ_accent import render_accent_bars
 from champ_shop import render_shop
+from champ_extras import render_extras
 from champ_practice import render_practice
 from champ_wateropts import render_water_options
 from champ_farm import render_farm, render_status
@@ -53,6 +54,7 @@ def render():
     render_accent_bars()
     render_water_options()
     render_shop()
+    render_extras()
     minigames.render()
 
 
@@ -78,6 +80,8 @@ for _name in (
     "champ_planner",
     "champ_prefs",
     "champ_shop",
+    "champ_extras",
+    "champ_focus",
     "champ_practice",
     "champ_wateropts",
 ):

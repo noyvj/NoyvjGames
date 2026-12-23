@@ -16,6 +16,7 @@ from champ_minigames_sprint import _setup_sprint, _sprint_candidate_plots, rende
 from champ_minigames_arcade import _can_water
 from champ_minigames_games import _GapsGame, _ListenGame, _OrderGame, _PairsGame
 from champ_minigames_amis import AMIS, amis_cache_is_stale, fetch_amis, load_amis_cache
+from champ_minigames_clock import any_clock_active, clock_tick  # noqa: F401 -- re-exported as minigames.clock_tick
 import sys
 
 
@@ -91,7 +92,7 @@ def any_timed_run_active():
     really was held. Reads state only; never moves a clock."""
     if runstate.blitz_active or runstate.racer_active or runstate.boutique_active or runstate.cafe_active or runstate.sprint_active:
         return True
-    return any(game.active for game in NEW_GAMES)
+    return any(game.active for game in NEW_GAMES) or any_clock_active()
 
 
 def pairs_available():

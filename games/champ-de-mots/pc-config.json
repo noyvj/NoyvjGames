@@ -116,6 +116,11 @@
       "Liaison practice"
     ],
     [
+      "focus-panel",
+      "focus-toggle-button",
+      "Study timer"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -255,6 +260,7 @@
       "#combo-display",
       "#review-section",
       "#liaison-toggle-button",
+      "#focus-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

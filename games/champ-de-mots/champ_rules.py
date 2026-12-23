@@ -108,6 +108,7 @@ PRACTICE_MODES = {
     "bonus": "Bonus sentences",
     "golden": "Golden plot of the day",
     "quests": "Daily goals",
+    "focus": "Study timer (finished sessions)",
     # FS-17 to FS-22: the six exam formats (formats.py), one ledger entry each
     "clock": "Clock reading",
     "truefalse": "True or false reading",

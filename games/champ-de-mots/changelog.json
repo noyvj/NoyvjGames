@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-23",
+    "entry": "New optional Study timer (Study timer button): pick 15, 25 or 45 minutes, start it, and your crops grow in steps while it runs. A finished session adds a point to your practice score (shown in the dashboard as Study timer). Stopping early costs nothing and loses nothing."
+  },
+  {
     "date": "2026-10-11",
     "entry": "The Title line under your practice score (Apprenti, Jardinier, Fermier, Maître de Ferme) has gone. Titles now belong to your whole account instead of one game: open your profile page to see your current title and a shelf of every title and what earns it. Your practice score itself is unchanged."
   },

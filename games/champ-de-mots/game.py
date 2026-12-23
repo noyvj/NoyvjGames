@@ -67,6 +67,7 @@ gaps_tick = minigames.gaps_tick
 listenpick_tick = minigames.listenpick_tick
 wordorder_tick = minigames.wordorder_tick
 amis_tick = minigames.amis_tick
+clock_tick = minigames.clock_tick
 minigame_run_active = minigames.any_timed_run_active
 
 # ---------------------------------------------------------------------------
@@ -114,6 +115,8 @@ _PART_NAMES = (
     "champ_accent",
     "champ_prefs",
     "champ_shop",
+    "champ_extras",
+    "champ_focus",
     "champ_practice",
     "champ_wateropts",
     "champ_farm",

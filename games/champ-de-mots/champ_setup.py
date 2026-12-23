@@ -69,6 +69,7 @@ from champ_prefs import (
     PREF_ALWAYS_MC, format_schedule_lines, on_toggle_accent_sensitivity, on_toggle_always_mc,
 )
 from champ_shop import on_toggle_shop
+from champ_extras import setup_extras
 from champ_practice import (
     forgive_slip, on_answer_keydown, on_next_day, on_next_practice_plot, on_submit_typed, on_water_next,
     set_confidence,
@@ -307,5 +308,6 @@ def setup():
     minigames.on_amis_loaded = render
     render_growth_markers()
     minigames.setup()
+    setup_extras()
 
     render()

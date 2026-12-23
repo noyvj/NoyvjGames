@@ -377,3 +377,12 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .formats-clock-box { max-width: 160px; margin: 0.3rem 0; }
 .formats-clock { width: 100%; height: auto; display: block; }
 .practice-typed-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+/* L-22 and the small-panel kit (champ_extras.py): panels built in Python. Static; discrete changes only. */
+.extras-panel { margin: 0.6rem 0; }
+.extras-heading { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.extras-body { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; max-width: 100%; }
+.extras-body > * { max-width: 100%; }
+.focus-lengths { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.focus-lengths button[aria-pressed="true"] { border-width: 3px; font-weight: 700; }
+.focus-crops { font-size: 2rem; line-height: 1.2; margin: 0; letter-spacing: 0.15em; }

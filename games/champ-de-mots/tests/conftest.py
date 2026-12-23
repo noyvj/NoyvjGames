@@ -146,6 +146,8 @@ ELEMENT_IDS = [
     "srs-explainer",
     "srs-explainer-body",
     "liaison-toggle-button",
+    "focus-toggle-button",
+    "focus-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",
