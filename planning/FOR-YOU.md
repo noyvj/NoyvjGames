@@ -563,3 +563,23 @@ Recommended: yes, after you have tried the first five.
 ### Wk4. Weekly challenge: the Drift "Standard" tier challenge assumes the Crisis Calendar stays on. Is that what you want?
 
 Recommended: yes.
+
+### He4. Herd: should a farm that uses the daily perk (GF-30) be unranked for the leaderboard? It currently still counts, because every player gets the same perk pair on a given date.
+
+Recommended: keep it ranked.
+
+### He5. Herd: are the challenge-ladder medal thresholds right (decouple the herd 15 at ratio 0.5 with gold by round 9; cap profit with funds 350/430/500 after 20 rounds; poultry only score 0/100/200)?
+
+Recommended: yes, try them and tell me.
+
+### He6. Herd: are the six certification-crate prizes right (four keepsakes and two repeatable small perks)?
+
+Recommended: yes.
+
+### He7. Herd: are the disaster losses (25% and 20% of one round's income, each blunted by one lever) and the contract rules (a 3-round contract with no fee) what you wanted?
+
+Recommended: yes.
+
+### He8. Herd: should the rival ranches (GF-4 and GF-26's rival one-liners) be built after the backend community pool exists?
+
+Recommended: yes, later with the backend items.
