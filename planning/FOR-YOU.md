@@ -219,3 +219,15 @@ Recommended: yes.
 ### Gr8. Grid dispatch puzzle: the original idea said better dispatch also cuts brownouts, which is not built (it only changes revenue). Should it cut brownouts too?
 
 Recommended: no, keep it to revenue.
+
+### Fr1. Friends: should "share with friends" switch on by itself when you accept a friend request?
+
+Recommended: no, keep it off until you tick it.
+
+### Fr2. Challenge links are in Signal only so far. Should Evidence Hunt, which already has shareable practice codes, be the next game to get them?
+
+Recommended: yes.
+
+### Fr3. I added three plain-language bullets to the terms page (friends, challenge links, followed games). Please read them on terms.html: are they right?
+
+Recommended: yes, keep them.
