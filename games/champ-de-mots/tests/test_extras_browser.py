@@ -139,6 +139,8 @@ def test_a_mock_exam_runs_in_the_page_and_ends_with_a_result_on_a_phone(base):
     with sync_playwright() as p:
         browser, page = open_game(p, base, 360, 740)
         page.click("#mockexam-toggle-button")
+        page.wait_for_selector("#mockexam-lo-select")
+        assert page.evaluate(NO_SIDEWAYS_SCROLL)  # the range selects (long week titles) must not widen the phone page
         page.click("#mockexam-start-1-11-button")
         page.wait_for_selector("#mockexam-time-line")
         assert page.inner_text("#mockexam-time-line") == "Time left: 15:00"

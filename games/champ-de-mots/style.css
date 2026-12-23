@@ -420,3 +420,5 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .matrix-cell--solved { font-weight: 700; border-width: 2px; }
 .matrix-input { width: 100%; min-width: 0; box-sizing: border-box; text-align: center; }
 .matrix-input--again { border-style: dashed; border-width: 2px; }
+.extras-body label { display: block; max-width: 100%; }
+.extras-body select, .extras-body input[type="text"] { max-width: 100%; box-sizing: border-box; }

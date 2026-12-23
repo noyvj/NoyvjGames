@@ -55,6 +55,11 @@
       "id": "row_23",
       "title": "The whole farm in bloom",
       "text": "The last row is done, and the entire field is in flower, every plot looking after itself. You lock the gate for the evening, and the village lamps come on across the valley. The garden will still be here whenever you want to visit, and there is always a new word to plant."
+    },
+    {
+      "id": "hardcore_week",
+      "title": "The hard way, one week",
+      "text": "You took a whole week the long way round: every plot answered by typing it out, every accent in its place, no little cards to lean on. The scarecrow tips its hat as you cross the last row. Tomorrow you can go back to the easy way, or not; the field does not mind either."
     }
   ]
 }

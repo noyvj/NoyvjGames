@@ -255,3 +255,6 @@ html[data-visual-style="highdef"]:not([data-theme="light"]) .pc-window-frame :is
 @media (max-width: 1280px) {
   #pc-stage > #farm .semester-rows { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
 }
+
+/* The small-panel kit (champ_extras.py) draws its own heading; in a Desktop window the title bar already says it. */
+html[data-layout="pc"] .extras-heading { display: none; }

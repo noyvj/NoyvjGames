@@ -8,7 +8,6 @@ Part of the split of the old single-file game.py: see "File map" in games/champ-
 from js import document
 
 import champ_minigames_clock as clock
-from champ_catalog import CHAPTER_TITLES
 from champ_extras import register_extra, ui_button, ui_text
 from champ_grading import check_question_answer
 from champ_model import state
@@ -147,19 +146,12 @@ def _range_selects(body):
         for sequence in range(1, 24):
             option = document.createElement("option")
             option.value = str(sequence)
-            option.innerText = f"{sequence}. {CHAPTER_TITLES.get(str(_chapter_of(sequence)), '')}".strip()
+            option.innerText = f"Week {sequence}"
             select.appendChild(option)
         select.value = str(exam[field])
         select.setAttribute("aria-label", label)
         wrapper.appendChild(select)
         body.appendChild(wrapper)
-
-
-def _chapter_of(sequence):
-    for week in state.catalog["weeks"]:
-        if week["sequence"] == sequence:
-            return week["chapter"]
-    return ""
 
 
 def _set_range(lo, hi):
