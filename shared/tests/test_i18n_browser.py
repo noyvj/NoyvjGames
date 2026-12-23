@@ -96,6 +96,16 @@ def test_tutorial_card_words_and_relabel_when_the_language_arrives(harness):
     h.page.evaluate("document.querySelector('.tutorial-next-button').click()")
 
 
+def test_a_page_that_keeps_english_controls_ignores_the_stored_language(harness):
+    head = '<meta name="noyvj-controls-lang" content="en">' + HEAD
+    h = open_page(harness, lang="fr", head=head)
+    assert h.page.evaluate("NoyvjI18n.lang()") == "en"
+    h.page.evaluate("ConfirmDialog.ask({id: 'i18n-en', message: null, onConfirm: () => {}})")
+    assert "Cancel" in h.page.inner_text("body") and "Annuler" not in h.page.inner_text("body")
+    assert not [u for u in h.requested if "/strings/" in u]
+    assert h.page.evaluate("localStorage.getItem('hub_lang')") == "fr"      # other games still get it
+
+
 def test_a_broken_language_file_leaves_english(harness):
     h = harness()
     h.pages["/t.html"] = page_html(head=HEAD, body=BODY)
@@ -191,7 +201,7 @@ def test_hub_settings_chooser_stores_the_language_and_reset_clears_it(harness):
     h = harness(init_scripts=["localStorage.setItem('hub-onboarding-seen','1'); localStorage.setItem('tutorial-seen:hub','1');"])
     page = h.goto("/settings.html")
     page.wait_for_selector("#settings-lang option[value='fr']", state="attached")
-    assert page.evaluate("[...document.querySelectorAll('#settings-lang option')].map(o => o.textContent)") == ["English", "Español", "Français"]
+    assert page.evaluate("[...document.querySelectorAll('#settings-lang option')].map(o => o.textContent)") == ["English", "Español (beta)", "Français (beta)"]
     assert page.evaluate("document.getElementById('settings-lang').value") == "en"
     page.select_option("#settings-lang", "es")
     assert page.evaluate("localStorage.getItem('hub_lang')") == "es"
