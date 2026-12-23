@@ -25,6 +25,7 @@ const GRID_PY_MODULES = [
   "grid_difficulty.py",
   "grid_summary.py",
   "grid_skyline.py",
+  "grid_ribbon.py",
   "grid_achievement_cards.py",
   "grid_runs.py",
   "grid_sandbox.py",

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: ribbon-cutting. Building a plant now gives its row a quick pop and flash, a bigger one for the first plant of each type, with a line in words (\"Ribbon cut: your first Solar plant is up!\"). When your grid first passes 25, 50 and 75% clean the skyline brightens once. Settings has a checkbox to turn the effects off, Reduce motion turns them off too, and the words always stay. Nothing about the game changes."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: opt-in boss rounds. Switch on Boss rounds in the toolbar and every 8th round becomes a named boss (Heatwave, Polar Vortex, Dry Summer), announced one round ahead with what it does: a demand spike or a cut to Hydro output for that one round. Meet all of the demand and you win 150 funds; fall short and nothing is lost, you just get no bonus. It is off by default and saved with your run."
     },
     {

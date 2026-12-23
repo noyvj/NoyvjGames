@@ -74,6 +74,7 @@ _PART_NAMES = (
     "grid_difficulty",
     "grid_summary",
     "grid_skyline",
+    "grid_ribbon",
     "grid_achievement_cards",
     "grid_runs",
     "grid_sandbox",
@@ -196,6 +197,9 @@ def setup():
     document.getElementById("sandbox-bal-reset").addEventListener("click", create_proxy(on_sandbox_balance_reset))
     document.getElementById("pref-round-animation").addEventListener(
         "change", create_proxy(_make_pref_checkbox_handler("round_animation"))
+    )
+    document.getElementById("pref-ribbon-juice").addEventListener(
+        "change", create_proxy(_make_pref_checkbox_handler("ribbon_juice"))
     )
     document.getElementById("pref-unlock-flash").addEventListener(
         "change", create_proxy(_make_pref_checkbox_handler("unlock_flash"))

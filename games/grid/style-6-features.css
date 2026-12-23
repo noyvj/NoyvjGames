@@ -1,0 +1,19 @@
+/* Styles for the newer features (2026-12-23 batch): ribbon-cutting effects, boss rounds and the panels that follow.
+   Every animation here is switched off by Reduce motion (the OS setting and the Settings checkbox) and by its own
+   Settings choice; the words and numbers never depend on it. */
+
+/* GC-6: ribbon-cutting. A new plant pops in and flashes (bigger for the first of its type); the skyline brightens
+   when the grid first reaches 25, 50 and 75% clean. */
+@keyframes ribbon-pop { 0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(240, 200, 80, 0.9); } 40% { transform: scale(1.02); box-shadow: 0 0 0 6px rgba(240, 200, 80, 0.55); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(240, 200, 80, 0); } }
+@keyframes ribbon-pop-big { 0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(240, 200, 80, 1); } 35% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(240, 200, 80, 0.6); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(240, 200, 80, 0); } }
+@keyframes ribbon-sky { 0% { filter: brightness(1); } 30% { filter: brightness(1.9) saturate(1.4); } 100% { filter: brightness(1); } }
+.ribbon-a, .ribbon-b { animation: ribbon-pop 0.7s ease-out 1; }
+.ribbon-first.ribbon-a, .ribbon-first.ribbon-b { animation-name: ribbon-pop-big; animation-duration: 1.1s; }
+.skyline-graphic.ribbon-a, .skyline-graphic.ribbon-b { animation: ribbon-sky 1.2s ease-out 1; }
+.ribbon-note { font-weight: 600; margin: 0.3rem 0; }
+.ribbon-note[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-a, .ribbon-b, .ribbon-first.ribbon-a, .ribbon-first.ribbon-b, .skyline-graphic.ribbon-a, .skyline-graphic.ribbon-b { animation: none !important; }
+}
+html[data-reduced-motion="true"] .ribbon-a, html[data-reduced-motion="true"] .ribbon-b,
+html[data-reduced-motion="true"] .skyline-graphic.ribbon-a, html[data-reduced-motion="true"] .skyline-graphic.ribbon-b { animation: none !important; }

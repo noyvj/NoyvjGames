@@ -110,6 +110,10 @@ _round_animation_token = 0
 difficulty_note = ""
 
 
+ribbon_event = None   # GC-6: what the next redraw should celebrate (never saved)
+ribbon_flip = 0
+
+
 sandbox_active = False
 _sandbox_real = None
 
@@ -147,6 +151,8 @@ LIVE_NAMES = (
     "auto_advance_message",
     "_round_animation_token",
     "difficulty_note",
+    "ribbon_event",
+    "ribbon_flip",
     "sandbox_active",
     "_sandbox_real",
 )

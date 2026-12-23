@@ -205,7 +205,7 @@
     "stagebar": [],
     "stage": [
       ".grid-visual",
-      "#skyline-strip",
+      "#ribbon-note", "#skyline-strip",
       "#plants",
       "#plant-mix"
     ],

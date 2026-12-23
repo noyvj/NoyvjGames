@@ -207,6 +207,7 @@ ELEMENT_IDS += ["bench-panel", "bench-voltage", "bench-current", "bench-distance
 ELEMENT_IDS += ["autoplan-panel", "autoplan-text", "autoplan-build-button"]
 ELEMENT_IDS += ["scrub-panel", "scrub-slider", "scrub-readout"]
 ELEMENT_IDS += ["boss-toggle-button", "boss-display"]
+ELEMENT_IDS += ["ribbon-note", "pref-ribbon-juice"]
 INITIALLY_DISABLED_IDS = (
     [f"{p}-build-button" for p in PLANT_TYPES]
     + [f"{p}-retire-button" for p in PLANT_TYPES]

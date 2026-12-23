@@ -72,6 +72,7 @@
 <link rel="stylesheet" href="style-3-plants.css">
 <link rel="stylesheet" href="style-4-rounds.css">
 <link rel="stylesheet" href="style-5-extras.css">
+<link rel="stylesheet" href="style-6-features.css">
 <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../../shared/theme-light-games.css">
   <script src="../../shared/theme.js" data-floating-toggle></script>
@@ -279,6 +280,12 @@
         </label>
       </div>
       <div class="settings-row">
+        <label class="settings-checkbox-label" for="pref-ribbon-juice">
+          <input type="checkbox" id="pref-ribbon-juice" checked>
+          Ribbon-cutting effects: a pop on a new plant and a skyline light-up at 25, 50 and 75% clean
+        </label>
+      </div>
+      <div class="settings-row">
         <label class="settings-checkbox-label" for="pref-unlock-flash">
           <input type="checkbox" id="pref-unlock-flash" checked>
           Power-up flash on a newly earned achievement card
@@ -349,6 +356,7 @@
     </div>
 
     <!-- GC-8: the city the grid serves: buildings light as demand is met, dim after a brownout, haze with emissions. Switch off in Settings. -->
+    <p id="ribbon-note" class="callout ribbon-note" role="status" hidden></p>
     <div id="skyline-strip" class="skyline-strip">
       <div id="skyline-graphic" class="skyline-graphic"></div>
       <p id="skyline-caption" class="skyline-caption"></p>

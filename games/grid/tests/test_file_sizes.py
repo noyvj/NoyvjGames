@@ -51,5 +51,5 @@ def test_the_pages_load_the_split_stylesheets_in_order():
         links = re.findall(r'<link rel="stylesheet" href="(style[^"]*\.css)"', html)
         assert links == [
             "style-1-base.css", "style-2-panels.css", "style-3-plants.css", "style-4-rounds.css",
-            "style-5-extras.css", "style.css",
+            "style-5-extras.css", "style-6-features.css", "style.css",
         ], page
