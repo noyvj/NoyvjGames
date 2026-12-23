@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cameos": [
+    {
+      "id": "tide-hermit-crab",
+      "from": { "game": "tide", "achievement": "tier_seawalls" },
+      "to": "lighthouse",
+      "note": "A hermit crab from Tide's shore has moved onto the rock."
+    },
+    {
+      "id": "canopy-fox",
+      "from": { "game": "canopy", "achievement": "wildlife_returns" },
+      "to": "herd",
+      "note": "A fox from Canopy's forest has wandered into the pasture."
+    }
+  ]
+}
