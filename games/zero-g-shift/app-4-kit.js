@@ -105,7 +105,7 @@
   var TUTORIAL_STEPS = [
     { title: "Welcome aboard the Marrow", text: "You are a loader in a bay with no gravity. Every thrust sends you or a crate gliding until something stops it. Dock every crate. Nothing is timed and nothing is lost. Skip any time and reopen this from the Tutorial button." },
     { selector: "#bay-holder", title: "The bay", text: "You are the round suit. A crate has a shape and a letter, and its pad is a dashed outline of the same shape and letter. Slide into a loose crate and you stop while it glides on. A pad catches a crate of its own kind." },
-    { selector: ".thrust-pad", title: "Thrusting", text: "Swipe on the bay, press the arrow keys or W, A, S and D, or use these four buttons. Every thrust goes until something blocks the way." },
+    { selector: "#thrust-pad", title: "Thrusting", text: "Swipe on the bay, press the arrow keys or W, A, S and D, or use these four buttons. Every thrust goes until something blocks the way." },
     { selector: "#back-button", title: "Step back and Restart", text: "Both are free and unlimited. Step back undoes one move; Restart puts the bay back at its start, and Step back straight after it brings your attempt back." },
     { selector: "#check-button", title: "Can I still win?", text: "Some thrusts make a bay impossible to clear. This tells you whether the bay can still be cleared and, if not, which move broke it. It never changes anything." },
     { selector: "#hint-button", title: "Hints are free", text: "A nudge says which crate to look at, a hint draws an arrow for the first thrust, and the answer draws the whole way. They only come when you press, and the bay still counts." },

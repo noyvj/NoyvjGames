@@ -1,6 +1,6 @@
 # Zero-G Shift
 
-Seed: `planning/zero-g-shift-plan.md` (Quick ideas round A9, TODO QI-9). Personal project, no BCM tag, working title. Built 2026-10-11 by a background agent.
+Seed: `planning/zero-g-shift-plan.md` (Quick ideas round A9, TODO QI-9). Personal project, no BCM tag, working title. Milestones 1 to 7 built by background agents (M1 2026-10-11; M2 to M7 2026-12-23/24, by Claude because the local AI is offline). The game is complete; only hub registration is left (QI-9-R). NOT registered in the hub yet.
 
 ## One-line pitch
 In a weightless cargo bay every thrust sends you or a crate gliding until something stops it, so you plan each slide to dock every crate. Forty-eight bays on six decks of the freight hauler Marrow.
@@ -31,7 +31,7 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 | 4 | Decks 5-6, hints, goals | 16 more bays (48), bumpers and doors, hint ladder, three-goals strip, par medals. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, difficulty picker, About, What's New, keyboard help, confirm dialogs, light theme, accessibility | Done |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
-| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Pending |
+| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, `register.json`, docs, changelog | Done |
 
 ## Working conventions
 - Commit only this folder with a pathspec commit, then tag `zero-g-shift-milestone-0N`. Hub registration is a separate later job.
@@ -74,3 +74,21 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 - Derived from the cleared bays plus the saved `facts` (`long`, `hatch`, `back_out`, `pure`); `get_state()` writes `achievements_earned` only when something is earned (a fresh game still saves as `{}`) and `load()` never reads it back. The view carries `achievements` (id, label, description, earned, have, need) and `achievements_summary`.
 - Reachability: `tests/test_achievements.py` plays all 48 stored lines through the real actions on Easy, Normal and Hard, then a real slide of 8 cells, a dead end and a Step back, and checks all 14 are earned; each threshold is also tested one short. A bay cleared after Play it or any hint is never "Nothing Wasted".
 - Page: Achievements button (with the count), panel (`#achievements-panel`, list with `data-achievement-id` / `data-achievement-label` hooks and the shared Share button via `shared/achievement-share.js`), a toast and an announcer line when a clear earns one (never when a save is loaded or the ship is reset: `knownEarned` is reset to null first).
+
+## Desktop boot (milestone 7)
+- `pc.html` is generated (`importlib` on `scripts/generate-pc-pages.py`, `build("zero-g-shift", cfg)` written to this folder only; `python3 scripts/generate-pc-pages.py --check` and `python3 -m pytest -q shared/tests/test_pc_games.py shared/tests/test_pc_shell_wiring.py` pass). `pc-config.json`: the bay panel (deck line, heading, the board, status and message lines) is the stage and fills it; the side column holds the thrust buttons (`#thrust-pad`), Step back / Restart / Can I still win? / Next bay, the clear card, the hint ladder, both legends, the difficulty choice and the tally; the stats strip and the three goals sit above the stage. Icons: Cargo Manifest, Achievements, Settings; the Menu holds the tutorial, About, Credits and What's New. The Desktop tutorial (`pc.js`, `window.ZERO_G_SHIFT_PC_TUTORIAL_STEPS`) has 10 steps whose targets all exist there. The bay's width is capped at `max(20rem, 100vh - 31rem)`; `onPick` skips `scrollIntoView` when `window.NOYVJ_LAYOUT === "pc"`.
+- Verified live at 1440x900 (Desktop: bay 404 px square with the thrust buttons beside it, an arrow-key clear, the toast, the Cargo Manifest window, picking a bay from the ship, the hint ladder) and 360x740 (Classic, dark and light, biggest bay: no horizontal scroll, thrust buttons 44 px), no console errors from the game. The only buttons under 44 px are the shared save widget and the Desktop menu button.
+
+## Hub registration (QI-9-R): what a later session must do
+`python3 scripts/register_game.py zero-g-shift` does it from `register.json` (tags space and quick, session medium, glow and background colours, the smoke requests). By hand, if needed, the pattern is every sibling with `mirror-lab` in it (`grep -rl mirror-lab`): hub `index.html` title card, `style.css` thumbnail, `script.js` lists, `sw.js` precache and `offline-manifest.json` (the files listed under Milestone 2 plus `manifest.py notes.py hints.py goals.py info.py achievements.py bays_crates.py bays_posts.py bays_hatches.py bays_doors.py bays_hold.py app-4-kit.js pc.html pc.css pc.js changelog.json`), `game-manifest.json`, `game-sessions.json`, `shared/site-settings.js` (keys `zero-g-shift-text-scale` and `zero-g-shift-reduced-motion`), `shared/profile.js`, `achievements.html`, `admin.html`, `sitemap.xml`, share cards, perf budget, smoke tests. Then move the favicon to the root `icons/` and point this page's `<link rel="icon">` at `../../icons/favicon-zero-g-shift.svg`, add `shared/last-played.js` and the service-worker snippet, and flip `tests/test_standard_kit.py::test_the_page_never_registers_a_service_worker_or_the_hub_only_includes_yet`.
+- Manual checks worth a human pass: touch swipe on a real phone, a screen-reader walk through the bay-in-words list and the announcer lines, the Desktop opening-screen "Switch to Classic layout" button.
+
+## Files the page fetches at load (final list, for the precache)
+`index.html`, `style.css`, `settings.js`, `app-1-core.js`, `app-2-bay.js`, `app-3-panels.js`, `app-4-kit.js`, `app.js`, `icons/favicon-zero-g-shift.svg`, `changelog.json`, `game.py` and the engine modules `rules.py solver.py bays_cargo.py bays_crates.py bays_posts.py bays_hatches.py bays_doors.py bays_hold.py bays.py progress.py render.py manifest.py notes.py hints.py goals.py info.py achievements.py`. The Desktop boot adds `pc.html pc.css pc.js`. `tools/` is never loaded.
+
+## For the local AI (exact names; checked against the code)
+- File map: `game.py` (entry: `handle(json) -> json`, `get_state()`, `load_state(d)`), engine modules in `ENGINE_MODULES` (top of `app-1-core.js`, dependencies first): `rules solver bays_cargo bays_crates bays_posts bays_hatches bays_doors bays_hold bays progress render manifest notes hints goals info achievements`; page scripts `app-1-core.js app-2-bay.js app-3-panels.js app-4-kit.js app.js`, `index.html`, `style.css`, `settings.js`, `pc-config.json` + `pc.js` + `pc.css` (`pc.html` is generated), `tools/` (the bay finder, never loaded).
+- Actions of `handle()`: `open`, `pick {bay}`, `next`, `thrust {d}` (U D L R), `back`, `restart`, `check`, `hint`, `play_answer`, `difficulty {level}` (easy normal hard), `reset`. A refused request comes back as a normal view with `"ok": false` and a `message`; an unknown action returns `{"error": ...}`.
+- View keys (the whole reply): `ok message bay verdict move decks manifest totals tally goals goals_summary info difficulty achievements achievements_summary`.
+- `get_state()` keys (only non-default ones; a fresh game is `{}`): `schema cur cleared lines aside tally rungs facts achievements_earned` (`achievements_earned` is written, never read back).
+- Do not: invent a view key or action, edit `bays_*.py` by hand (run `tools/build_bays.py`), edit `pc.html`, add a clock, randomness or timer, or tell anything by colour alone.

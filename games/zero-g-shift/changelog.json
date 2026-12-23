@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A Desktop layout for wide windows: the bay fills the stage, the thrust buttons, hints and legend stand in a column beside it, and the Cargo Manifest, Achievements and Settings open as windows from icons or the Menu (Esc). It is the same game and the same save as the Classic layout, and you can switch back to Classic from the opening screen."
+    },
+    {
       "date": "2026-12-23",
       "entry": "Zero-G Shift is ready to play: forty-eight bays on six decks of the freight hauler Marrow, from open floor and a single crate to the big holds with hatches, bumpers and airlock doors. Every bay has been checked by a solver, and every deck and bay is open from the start."
     },

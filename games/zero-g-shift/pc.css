@@ -1,0 +1,35 @@
+/* Zero-G Shift, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched.
+   The bay (heading, the board and the status line) is the stage and fills it; the side column holds the thrust buttons, the
+   Step back and Restart buttons, the result card, the hint ladder, the legend, the difficulty choice and the tally; the stats
+   strip and the three goals sit above the stage. The frame, windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#pc-stagebar #goals { margin: 0; }
+html[data-layout="pc"] .stat { display: flex; flex-direction: column; }
+
+#pc-stage > #bay-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] .bay-holder { max-width: min(100%, max(20rem, calc(100vh - 31rem))); }
+html[data-layout="pc"] .bay-status { margin: 0.2rem 0; }
+html[data-layout="pc"] .bay-message { margin: 0; }
+html[data-layout="pc"] .bay-deck { margin: 0 0 0.1rem; }
+html[data-layout="pc"] #bay-panel h2 { margin-bottom: 0.1rem; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(15rem, 22vw, 21rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .thrust-pad { grid-template-columns: repeat(3, minmax(3.2rem, 1fr)); }
+#pc-side .bay-buttons { justify-content: stretch; margin: 0; }
+#pc-side .bay-buttons button { flex: 1 1 auto; }
+#pc-side .verdict-card { margin: 0; }
+#pc-side .legend { margin: 0; font-size: 0.85rem; }
+#pc-side .hint-box { margin: 0; }
+#pc-side #difficulty-panel, #pc-side #tally { margin: 0; }
+
+html[data-layout="pc"] #story-toggle { top: 0.6rem !important; left: auto !important; right: 12rem !important; }
+html[data-layout="pc"] .manifest-holder { max-width: 36rem; }

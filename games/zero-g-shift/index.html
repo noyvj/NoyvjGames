@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="zero-g-shift" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Zero-G Shift - NoyvjGames</title>
 <meta name="description" content="A weightless cargo bay puzzle: every thrust sends you or a crate gliding until something stops it, so plan each slide to dock every crate. Nothing is timed. Working title.">
 <link rel="icon" type="image/svg+xml" href="icons/favicon-zero-g-shift.svg">
@@ -115,7 +116,7 @@
     <p id="bay-keys" class="sr-only">Arrow keys or W, A, S and D thrust. Z or B steps back, R restarts, C asks whether the bay can still be cleared.</p>
     <p id="bay-status" class="bay-status" aria-hidden="true"></p>
     <p id="bay-message" class="note bay-message"></p>
-    <div class="thrust-pad" role="group" aria-label="Thrust">
+    <div id="thrust-pad" class="thrust-pad" role="group" aria-label="Thrust">
       <button type="button" class="thrust-btn thrust-up" data-d="U" data-testid="zero-g-shift-thrust-U">&#9650; Up</button>
       <button type="button" class="thrust-btn thrust-left" data-d="L" data-testid="zero-g-shift-thrust-L">&#9664; Left</button>
       <button type="button" class="thrust-btn thrust-right" data-d="R" data-testid="zero-g-shift-thrust-R">Right &#9654;</button>

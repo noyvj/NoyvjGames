@@ -1,0 +1,40 @@
+{
+  "windows": [
+    ["bays-panel", "bays-toggle-button", "Cargo Manifest"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Zero-G Shift"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["bays-toggle-button", "🚢"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#goals"],
+    "stage": ["#bay-panel"],
+    "side": ["#thrust-pad", ".bay-buttons", "#verdict-card", "#hint-box", ".legend", "#difficulty-panel", "#tally"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Thrust, hints and notes",
+  "hints": [
+    ["Arrows / WASD", "Thrust"],
+    ["Z", "Step back"],
+    ["R", "Restart"],
+    ["C", "Can I still win?"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

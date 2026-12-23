@@ -14,9 +14,11 @@ Updated after every milestone. Read `planning/zero-g-shift-plan.md`, `CLAUDE.md`
 
 - M6 14 achievements: achievements.py, achievements.json, panel + toast + share, reachability tests.
 
+- M7 Desktop boot: pc-config.json, pc.css, pc.js, generated pc.html, register.json, tests/test_desktop_boot.py, final docs. Live pass at 1440x900 and 360x740 done.
+
 ## Next
-- M7 Desktop boot (pc-config.json, pc.css, pc.js, generated pc.html), register.json, wrap-up docs, final Playwright pass.
+- Nothing left in the folder. Hub registration (QI-9-R) is the main session's job: `python3 scripts/register_game.py zero-g-shift` (see "Hub registration" in CLAUDE.md).
 
 ## Open problems / notes
 - Local Python is 3.9: engine code avoids 3.10+ syntax.
-- To rework a deck: edit its profiles in `tools/texts.py`, run `python3 tools/build_bays.py N`, run the tests.
+- To rework a deck: edit its profiles in `tools/texts.py`, run `python3 tools/build_bays.py N` (deck 6 takes about 15 minutes), run the tests.
