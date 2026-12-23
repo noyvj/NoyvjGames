@@ -5,9 +5,9 @@ from js import document
 import thaw_runstate as runstate
 from thaw_bridge import _escape
 from thaw_graphs import graph_indexes
-from thaw_model import RegionState, deg, region, region_b, region_c, region_d
+from thaw_model import RegionState, deg, invest_cost, region, region_b, region_c, region_d
 from thaw_rules import (
-    CATEGORIES, INVEST_COST, MELT_THRESHOLD, PLANNER_H, PLANNER_MAX_UNITS, PLANNER_ROUNDS, PLANNER_W,
+    CATEGORIES, MELT_THRESHOLD, PLANNER_H, PLANNER_MAX_UNITS, PLANNER_ROUNDS, PLANNER_W,
     PLAN_ORDER,
 )
 from thaw_saveparts import _apply_region_state, _region_state_dict
@@ -64,7 +64,7 @@ def planner_projection(r, plan, repeat=False, rounds=PLANNER_ROUNDS):
 
 
 def plan_cost(plan):
-    return sum(INVEST_COST[c] * plan.get(c, 0) for c in CATEGORIES)
+    return sum(invest_cost(c) * plan.get(c, 0) for c in CATEGORIES)
 
 
 def planner_chart_svg(base, planned, name):

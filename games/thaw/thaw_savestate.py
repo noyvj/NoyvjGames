@@ -10,7 +10,9 @@ from thaw_graphs import graph_indexes
 from thaw_mechanics import run_unranked
 from thaw_model import region, region_b, region_c, region_d
 from thaw_saveparts import _region_state_dict
+from thaw_events import export_events_state
 from thaw_sciencelog import science_log
+from thaw_setup import export_setup_state
 
 
 def history_readout_text():
@@ -89,6 +91,8 @@ def get_state():
     # GG-22: written only once a crate has arrived.
     if runstate.crates_delivered > 0:
         state["crates"] = {"delivered": runstate.crates_delivered, "opened": runstate.crates_opened}
+    export_events_state(state)  # GG-16 (and GG-4): written only while the mode is on
+    export_setup_state(state)  # G-6 (and the later run-setup keys): each written only when not default
     # FY-32: write-only marker for the shared stats; never read back (load_state recomputes it).
     if run_unranked():
         state["unranked"] = True

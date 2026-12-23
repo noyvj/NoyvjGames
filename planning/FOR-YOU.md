@@ -463,3 +463,43 @@ Recommended: fine for now. Say "review" and I will list the table in plain words
 ### Re2. Resident (Ohm): Ohm's irrational dislike is "row 5", and the fake player opens on E5, so the dislike fires in almost every game. Keep it, or change it to something rarer (for example sums of 7)?
 
 Recommended: change it to sums of 7, which is rarer and matches the plan. Say "keep" to leave row 5.
+
+### Af1. Aftermath: the insurance and bet prices (insurance costs 50% of the damage midpoint and pays 60% back; the bet stakes 20 for 30 back at 85% of the midpoint) are my guesses. Are they about right, or should they cost more?
+
+Recommended: keep them for now; say "more" and I will raise them.
+
+### Af2. Aftermath: the cursed-season names (Deluge, Famine, Blindfold) and the tier names (Singed, Scorched, Cinderborn) are my own wording. Any changes?
+
+Recommended: keep them. Tell me the names you would rather have.
+
+### Af3. Aftermath: should the Compound Disaster boss (GE-4) reuse the emergency actions between its two phases, or get its own button?
+
+Recommended: reuse the emergency actions.
+
+### Af4. Aftermath: for the challenge gauntlet (GE-11), should gauntlet runs switch the skill tree off so the par is fixed and provable?
+
+Recommended: yes, tree off, so every gauntlet has one provable par.
+
+### Dr1. Drift: the Council vote (GI-23) is an inline card above Advance Round, not a pop-up. Is that fine?
+
+Recommended: yes, an inline card keeps the page calm.
+
+### Dr2. Drift: should a run that uses the new opt-in systems (grants, advisors, seasons) be tagged like a Planner-assist run, so tier bests stay clean?
+
+Recommended: yes, tag the run.
+
+### Dr3. Drift: should the passive comparison region also get grants, advisors and votes? Only seasons are mirrored there now.
+
+Recommended: no, keep the comparison plain.
+
+### Th8. Thaw: GG-10 asks for a 10-second "stabilise" minigame, but nothing in the games is timed. May it become an untimed "route N sensors" puzzle, or be dropped?
+
+Recommended: make it an untimed puzzle.
+
+### Th9. Thaw: runs that use difficulty presets, the daily boon, grants or crises are unranked; loadouts stay ranked like policy stances. Is that right?
+
+Recommended: yes.
+
+### Gr1. Grid: two challenge rules were adjusted so they can be won: Coal Forever asks for grade B (A is only reachable by building coal in the last round), and Frugal means at most 300 spent between two rounds (a 300 lifetime cap is unwinnable). Is that OK?
+
+Recommended: yes.

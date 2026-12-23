@@ -137,8 +137,8 @@ def _steward_move(policy, r):
 def simulate_steward(policy):
     """Plays a whole Hold the Line run for one steward on three fresh regions. Returns
     {"survived", "saved"} using the same rules as the player's run."""
-    saved_flags = (runstate.hold_the_line, runstate.long_game)
-    runstate.hold_the_line, runstate.long_game = True, False
+    saved_flags = (runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount)
+    runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount = True, False, "standard", 0
     try:
         rs = [RegionState() for _ in range(3)]
         survived = 0
@@ -152,7 +152,7 @@ def simulate_steward(policy):
             survived += 1
         return {"survived": survived, "saved": round(average_saved(rs), 3)}
     finally:
-        runstate.hold_the_line, runstate.long_game = saved_flags
+        runstate.hold_the_line, runstate.long_game, runstate.difficulty, runstate.boon_monitor_discount = saved_flags
 
 
 def steward_scores():

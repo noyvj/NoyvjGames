@@ -521,3 +521,99 @@ def _number_list(value):
         isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v not in (float("inf"), float("-inf"))
         for v in value
     )
+
+
+# GI-24: Seasons (opt-in). The rounds cycle spring, summer, autumn, winter, SEASON_LENGTH rounds each, starting with
+# spring in round 1. Each season nudges the round's income and arrivals a little; nothing is random and every season
+# is shown ahead of time. Multipliers apply to the round being completed, like the Crisis Calendar's.
+SEASON_LENGTH = 3
+SEASONS = [
+    {"id": "spring", "label": "Spring", "icon": "🌱", "income_mult": 1.0, "arrivals_mult": 1.05,
+     "text": "roads reopen, so about 5% more people arrive"},
+    {"id": "summer", "label": "Summer", "icon": "☀️", "income_mult": 1.05, "arrivals_mult": 1.0,
+     "text": "busy markets add about 5% to income"},
+    {"id": "autumn", "label": "Harvest", "icon": "🌾", "income_mult": 1.15, "arrivals_mult": 1.0,
+     "text": "the harvest adds about 15% to income"},
+    {"id": "winter", "label": "Winter", "icon": "❄️", "income_mult": 0.95, "arrivals_mult": 1.10,
+     "text": "winter housing pressure: about 10% more people arrive and income is 5% lower"},
+]
+
+
+def season_for_round(round_number):
+    """The season a round falls in (a dict from SEASONS)."""
+    index = ((max(1, int(round_number)) - 1) // SEASON_LENGTH) % len(SEASONS)
+    return SEASONS[index]
+
+
+# GI-7: Grant Applications (opt-in). A grant asks for a capacity mix (so many units of capacity added since the offer)
+# within GRANT_ROUNDS rounds and pays its reward the round the goal is met. A grant that is not met just lapses: no
+# penalty, and the next offer comes GRANT_GAP rounds later. Offers follow GRANT_TEMPLATES in order, so the schedule is
+# fixed and shown, never random. Nothing is checked until the end of a round.
+GRANT_FIRST_ROUND = 4
+GRANT_ROUNDS = 5
+GRANT_GAP = 2
+GRANT_TEMPLATES = [
+    {"id": "language_hub", "name": "Language Hub Grant", "need": {"services": 16.0}, "reward": 70.0},
+    {"id": "shelter_fund", "name": "Shelter Fund", "need": {"housing": 30.0}, "reward": 70.0},
+    {"id": "lifelines", "name": "Lifelines Grant", "need": {"infrastructure": 12.0}, "reward": 60.0},
+    {"id": "balanced_growth", "name": "Balanced Growth Grant", "need": {"housing": 20.0, "services": 16.0}, "reward": 110.0},
+]
+GRANT_BY_ID = {t["id"]: t for t in GRANT_TEMPLATES}
+
+
+# GI-23: Council votes (opt-in). When funds can pay for a Housing or an Integration Services purchase but not both, the
+# council offers a two-button vote for the round: the path it backs refunds VOTE_REBATE_FRACTION of the cost of the next
+# purchase of that kind this round. One vote a round, nothing is random, and either path is fine (it is a small nudge,
+# not a test). The flavour line depends only on the round number.
+VOTE_REBATE_FRACTION = 0.15
+VOTE_CHOICES = ("housing", "services")
+VOTE_FLAVOUR = [
+    ("A councillor points to the waiting list for places to live.", "A councillor points to the queue for language classes."),
+    ("The housing office asks for the next block to be started now.", "The learning office asks for another classroom to be opened now."),
+    ("Residents' groups ask that new homes come before new programs.", "Residents' groups ask that programs come before new homes."),
+    ("The budget chair notes that homes can be started quickly.", "The budget chair notes that classes pay back soonest."),
+]
+
+
+# GI-26: Emergency Response (opt-in, needs the Crisis Calendar). In a round whose scheduled event is a surge (an Arrivals
+# surge or a Surge Test) the player may pick ONE of three responses before advancing; each has a different price and
+# effect and lasts this round and the next (when the surge shows up in the strain). Advancing without a response is always
+# allowed. Nothing is random and nothing ends a run.
+EMERGENCY_ROUNDS = 2
+EMERGENCY_OPTIONS = {
+    "shelter": {
+        "label": "Open temporary shelter", "cost": 30.0, "coverage": 16.0, "throughput_mult": 1.0,
+        "text": "30 funds: +16 coverage against strain for 2 rounds",
+    },
+    "mutual_aid": {
+        "label": "Request mutual aid", "cost": 10.0, "coverage": 8.0, "throughput_mult": 1.0,
+        "text": "10 funds: +8 coverage against strain for 2 rounds",
+    },
+    "ration": {
+        "label": "Ration services", "cost": 0.0, "coverage": 10.0, "throughput_mult": 0.5,
+        "text": "free: +10 coverage for 2 rounds, but integration runs at half speed meanwhile",
+    },
+}
+
+
+# GI-3: Advisors. The player may hire up to ADVISOR_MAX specialists (all three exist, so nothing is drawn or random). Each
+# has a one-off hire price, a small salary every round, a small passive bonus while hired and a special move on a
+# cooldown counted in rounds. Firing refunds half the hire price and the cooldown stays put, so hiring and firing can
+# never be used to dodge it. Nothing here is timed.
+ADVISOR_MAX = 3
+ADVISOR_SALARY = 2.0
+ADVISORS = [
+    {"id": "housing_planner", "name": "Housing Planner", "hire": 40.0, "refund": 20.0, "cooldown": 4,
+     "passive": {"coverage": 3.0}, "passive_text": "+3 coverage against strain",
+     "special": "Surge Build", "special_text": "every Housing purchase for the rest of this round costs half"},
+    {"id": "language_teacher", "name": "Language Teacher", "hire": 40.0, "refund": 20.0, "cooldown": 5,
+     "passive": {"throughput": 0.08}, "passive_text": "+8% integration throughput",
+     "special": "Crash Course", "special_text": "up to 10 waiting people are integrated at once"},
+    {"id": "logistics_chief", "name": "Logistics Chief", "hire": 40.0, "refund": 20.0, "cooldown": 6,
+     "passive": {"income": 4.0}, "passive_text": "+4 funds of income a round",
+     "special": "Supply Run", "special_text": "+25 funds right now"},
+]
+ADVISOR_BY_ID = {a["id"]: a for a in ADVISORS}
+ADVISOR_SURGE_BUILD_REBATE = 0.5
+ADVISOR_CRASH_COURSE_PEOPLE = 10.0
+ADVISOR_SUPPLY_RUN_FUNDS = 25.0

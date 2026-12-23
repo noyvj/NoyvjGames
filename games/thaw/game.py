@@ -28,6 +28,7 @@ from thaw_handlers import (
     on_temp_unit_change, on_toggle_achievements, on_toggle_archive, on_toggle_changelog,
     on_toggle_climate_scientist, on_toggle_community_compare, on_toggle_framing, on_toggle_hard_mode,
     on_toggle_hold_the_line, on_toggle_info_page, on_toggle_long_game, on_toggle_worst_case_region, on_undo,
+    on_run_setup_click,
 )
 from thaw_model import SECONDARY_REGIONS
 from thaw_presets import PRESET_WEIGHTS, load_confirm_threshold, preset_tooltip_text
@@ -61,6 +62,10 @@ _PART_NAMES = (
     "thaw_flavour",
     "thaw_pace",
     "thaw_settingscode",
+    "thaw_events",
+    "thaw_story",
+    "thaw_setup",
+    "thaw_report",
     "thaw_savestate",
     "thaw_renderer",
     "thaw_loading",
@@ -138,6 +143,8 @@ def setup():
     )
     for select_id in ("routing-source", "routing-dest"):
         document.getElementById(select_id).addEventListener("change", create_proxy(on_routing_change))
+    for container in ("run-setup-body", "station-desk"):
+        document.getElementById(container).addEventListener("click", create_proxy(on_run_setup_click))
     document.getElementById("undo-button").addEventListener("click", create_proxy(on_undo))
     document.getElementById("load-notice-dismiss").addEventListener("click", create_proxy(on_dismiss_load_notice))
     document.getElementById("replay-slider").addEventListener("input", create_proxy(on_replay_change))

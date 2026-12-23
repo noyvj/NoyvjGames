@@ -61,7 +61,7 @@
     "Short session"
   ],
   "dateCreated": "2026-08-01",
-  "dateModified": "2026-10-07",
+  "dateModified": "2026-12-23",
   "timeRequired": "PT20M"
 }
 </script>
@@ -72,6 +72,7 @@
 <link rel="stylesheet" href="style-3-plants.css">
 <link rel="stylesheet" href="style-4-rounds.css">
 <link rel="stylesheet" href="style-5-extras.css">
+<link rel="stylesheet" href="style-6-features.css">
 <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../../shared/theme-light-games.css">
   <script src="../../shared/theme.js" data-floating-toggle></script>
@@ -126,6 +127,7 @@
     <div class="game-toolbar">
       <button id="steeper-demand-toggle-button" class="secondary difficulty-toggle" type="button">Loading...</button>
       <button id="weather-variability-toggle-button" class="secondary difficulty-toggle" type="button">Loading...</button>
+      <button id="boss-toggle-button" class="secondary difficulty-toggle" type="button">Loading...</button>
       <button id="scenario-toggle-button" class="secondary difficulty-toggle" type="button">Loading...</button>
       <button id="career-toggle-button" class="secondary" type="button">🎖️ Career</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
@@ -278,6 +280,12 @@
         </label>
       </div>
       <div class="settings-row">
+        <label class="settings-checkbox-label" for="pref-ribbon-juice">
+          <input type="checkbox" id="pref-ribbon-juice" checked>
+          Ribbon-cutting effects: a pop on a new plant and a skyline light-up at 25, 50 and 75% clean
+        </label>
+      </div>
+      <div class="settings-row">
         <label class="settings-checkbox-label" for="pref-unlock-flash">
           <input type="checkbox" id="pref-unlock-flash" checked>
           Power-up flash on a newly earned achievement card
@@ -348,6 +356,7 @@
     </div>
 
     <!-- GC-8: the city the grid serves: buildings light as demand is met, dim after a brownout, haze with emissions. Switch off in Settings. -->
+    <p id="ribbon-note" class="callout ribbon-note" role="status" hidden></p>
     <div id="skyline-strip" class="skyline-strip">
       <div id="skyline-graphic" class="skyline-graphic"></div>
       <p id="skyline-caption" class="skyline-caption"></p>
@@ -428,6 +437,7 @@
       <p id="electrification-display" class="callout" hidden></p>
       <!-- C27: emergency-response scenario status (only shown in that scenario) -->
       <p id="emergency-status-display" class="callout" hidden></p>
+      <p id="boss-display" class="callout" hidden></p>
       <!-- TODO-C7: demand response -- a fourth lever, trimming demand growth
            itself instead of building capacity to meet whatever it turns out
            to be. -->
@@ -507,6 +517,15 @@
         <p id="coach-text" class="comparison-message"></p>
       </details>
       <!-- C-8: one expandable recap of last round's funds story. -->
+      <details id="challenge-panel" class="section"><summary id="challenge-summary">Challenges</summary><button id="challenge-cycle-button" class="secondary" type="button">Loading...</button><p id="challenge-text" class="comparison-message" role="status"></p><p id="challenge-bests" class="comparison-message challenge-bests"></p></details>
+      <details id="town-panel" class="section"><summary id="town-summary">Town support</summary><p id="town-text" class="comparison-message" role="status"></p><meter id="town-meter" min="0" max="100" value="60" aria-label="Town support" hidden></meter><button id="town-retrain-button" class="secondary" type="button">Loading...</button><button id="town-phased-button" class="secondary" type="button">Loading...</button></details>
+      <details id="storm-panel" class="section"><summary id="storm-summary">Storm season</summary><p id="storm-text" class="comparison-message" role="status"></p><button id="storm-toggle-button" class="secondary" type="button">Loading...</button><button id="storm-insulate-button" class="secondary" type="button">Loading...</button></details>
+      <details id="rnd-panel" class="section"><summary id="rnd-summary">R&amp;D lab</summary><p id="rnd-text" class="comparison-message" role="status"></p><button id="rnd-solar-button" class="secondary" type="button">Loading...</button><button id="rnd-wind-button" class="secondary" type="button">Loading...</button><button id="rnd-hydro-button" class="secondary" type="button">Loading...</button></details>
+      <details id="market-panel" class="section"><summary id="market-summary">Energy market</summary><p id="market-text" class="comparison-message" role="status"></p><button id="market-toggle-button" class="secondary" type="button">Loading...</button><button id="market-contract-button" class="secondary" type="button">Loading...</button></details>
+      <details id="autopilot-panel" class="section"><summary id="autopilot-summary">Autopilot</summary><p id="autopilot-text" class="comparison-message" role="status"></p><button id="autopilot-rule-1-plant" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-1-reserve" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-2-plant" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-2-reserve" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-3-plant" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-rule-3-reserve" class="secondary" type="button" hidden>Loading...</button><button id="autopilot-run-button" class="secondary" type="button">Loading...</button></details>
+      <details id="campaign-panel" class="section"><summary id="campaign-summary">Campaign</summary><p id="campaign-text" class="comparison-message" role="status"></p><button id="campaign-level-button" class="secondary" type="button">Loading...</button><button id="campaign-leave-button" class="secondary" type="button" hidden>Leave the level (start a fresh run)</button><p id="campaign-share-text" class="comparison-message" hidden></p><button id="campaign-copy-button" class="secondary" type="button" hidden>Copy result</button></details>
+      <details id="custom-panel" class="section"><summary id="custom-summary">Custom scenario</summary><p id="custom-note" class="comparison-message" role="status"></p><label for="custom-funds" id="custom-funds-out"></label><input type="range" id="custom-funds" min="100" max="1000" step="50" value="500"><label for="custom-demand" id="custom-demand-out"></label><input type="range" id="custom-demand" min="60" max="300" step="10" value="100"><label for="custom-growth" id="custom-growth-out"></label><input type="range" id="custom-growth" min="5" max="20" step="1" value="10"><label for="custom-coal" id="custom-coal-out"></label><input type="range" id="custom-coal" min="0" max="8" step="1" value="0"><label for="custom-gas" id="custom-gas-out"></label><input type="range" id="custom-gas" min="0" max="8" step="1" value="0"><label for="custom-solar" id="custom-solar-out"></label><input type="range" id="custom-solar" min="0" max="8" step="1" value="0"><label for="custom-wind" id="custom-wind-out"></label><input type="range" id="custom-wind" min="0" max="8" step="1" value="0"><label><input type="checkbox" id="custom-weather"> Weather variability</label><button id="custom-apply-button" class="secondary" type="button">Start with these settings</button><label for="custom-name">Name</label><input type="text" id="custom-name" maxlength="24"><button id="custom-save-button" class="secondary" type="button">Save by name</button><label for="custom-saved">Saved</label><select id="custom-saved"></select><button id="custom-delete-button" class="secondary" type="button">Delete</button><label for="custom-code">Share code</label><input type="text" id="custom-code" spellcheck="false"><button id="custom-copy-button" class="secondary" type="button">Copy code</button><button id="custom-load-button" class="secondary" type="button">Use pasted code</button></details>
+      <details id="replay-panel" class="section"><summary id="replay-summary">Replay code</summary><p id="replay-note" class="comparison-message" role="status"></p><label for="replay-code">Code</label><input type="text" id="replay-code" spellcheck="false"><button id="replay-make-button" class="secondary" type="button">Make a code from this run</button><button id="replay-copy-button" class="secondary" type="button">Copy code</button><button id="replay-watch-button" class="secondary" type="button">Watch this code</button><input type="range" id="replay-slider" min="1" max="1" value="1" step="1" aria-label="Replay round" hidden><p id="replay-readout" class="comparison-message" role="status" hidden></p><p id="replay-result" class="comparison-message" hidden></p></details>
       <details id="scrub-panel" class="section"><summary>Look back at past rounds</summary><label for="scrub-slider">Round</label><input type="range" id="scrub-slider" min="1" max="1" value="1" step="1"><p id="scrub-readout" class="comparison-message" role="status">No rounds played yet.</p></details>
       <details id="round-recap" class="round-recap">
         <summary id="round-recap-summary">Round recap: no round played yet.</summary>

@@ -8,6 +8,7 @@ import drift_runstate as runstate
 from drift_achievements import achievement_ids_earned, announce
 from drift_assist import _assist_state_fields, _load_assist_state
 from drift_calendar import _reset_civic_notes
+from drift_extras import load_systems, systems_state_fields
 from drift_collection import _seed_achievement_toast_baseline, merge_collection
 from drift_loading import (
     _ledger_state_fields, _load_civic_state, _load_ledger, _load_neighbor, _load_roi_log, _load_spend_dict,
@@ -72,6 +73,7 @@ def get_state():
         **_neighbor_state_fields(),
         **_ledger_state_fields(),
         **_assist_state_fields(),
+        **systems_state_fields(),
         "coda_visible": runstate.coda_visible,
         "info_page_open": runstate.info_page_open,
         # I17: a write-only number for the community capacity index; never read back.
@@ -217,6 +219,7 @@ def load_state(data):
     merge_collection(data.get("collection"))
     _load_civic_state(data)
     _load_assist_state(data)
+    load_systems(data)
     _after_load_batch3()
     autopilot_log.clear()
     _reset_civic_notes()

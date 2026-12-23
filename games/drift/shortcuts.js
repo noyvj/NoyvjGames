@@ -15,6 +15,7 @@ window.KeyboardShortcuts.init({
     { toggle: "ledger-toggle-button", panel: "ledger-panel" },
     { toggle: "collection-toggle-button", panel: "collection-panel" },
     { toggle: "report-toggle-button", panel: "report-panel" },
+    { toggle: "dual-toggle-button", panel: "dual-panel" },
     { toggle: "settings-toggle-button", panel: "settings-panel" },
     { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     { toggle: "coda-button", panel: "coda-section" },

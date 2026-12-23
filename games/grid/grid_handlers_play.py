@@ -21,7 +21,9 @@ from grid_callouts import (
     _check_disruption_toast, _check_renewable_milestone, _confirm_dialog_ask, _control_kind,
     _play_demolition_puff, plant_key_command,
 )
-from grid_advance import _play_round_animation, auto_advance
+from grid_advance import AUTO_ADVANCE_ROUNDS, _play_round_animation, auto_advance
+from grid_ribbon import note_build
+from grid_after_action import after_action
 from grid_renderer import render
 
 
@@ -36,8 +38,10 @@ def _make_build_handler(plant_type):
     def handler(event=None):
         cost = runstate.state.plant_cost(plant_type)
         funds_before = runstate.state.funds
+        was_first = runstate.state.cumulative_built[plant_type] == 0
         if runstate.state.build_plant(plant_type):
             record_shadow_action("build", plant_type)
+            note_build(plant_type, was_first)
             announce(
                 f"Built a {PLANT_LABEL[plant_type]} plant, {runstate.state.plant_name_list(plant_type)[-1]}. "
                 f"{runstate.state.plant_counts[plant_type]} {PLANT_LABEL[plant_type]} standing. {_funds_phrase()}"
@@ -50,6 +54,7 @@ def _make_build_handler(plant_type):
         _check_renewable_milestone()
         if runstate.state.renewable_50_reached and not reached_before:
             announce("More than half your grid's capacity is now renewable")
+        after_action()
         render()
         _check_new_achievements_for_toast()
     return handler
@@ -112,6 +117,7 @@ def _make_retire_handler(plant_type):
             runstate.state.seen_retire_callout = True
             runstate.retire_callout_visible = True
         _check_renewable_milestone()
+        after_action()
         render()
         _check_new_achievements_for_toast()
 
@@ -225,6 +231,12 @@ def on_toggle_weather_variability(event=None):
     render()
 
 
+def on_toggle_boss_rounds(event=None):
+    """GC-10: switch the opt-in boss rounds on or off."""
+    runstate.state.boss_rounds_enabled = not runstate.state.boss_rounds_enabled
+    render()
+
+
 def on_invest_demand_response(event=None):
     """TODO-C7: the demand-response lever's own button click."""
     cost = runstate.state.demand_response_cost()
@@ -290,6 +302,7 @@ def on_advance_round(event=None):
     reached_before = runstate.state.renewable_50_reached
     runstate.state.advance_round()
     _check_renewable_milestone()
+    after_action()
     render()
     autosave_slot()
     _play_round_animation()
@@ -298,12 +311,15 @@ def on_advance_round(event=None):
     _check_new_achievements_for_toast()
 
 
-def on_auto_advance(event=None):
+def on_auto_advance(event=None, before_round=None, max_rounds=AUTO_ADVANCE_ROUNDS):
+    """Advance up to five rounds, stopping at the first thing that needs a decision. The autopilot button calls this
+    with before_round set to the manager's step."""
     runstate.last_finish_records = []
     reached_before = runstate.state.renewable_50_reached
-    played, message = auto_advance()
+    played, message = auto_advance(max_rounds=max_rounds, before_round=before_round)
     runstate.auto_advance_message = message
     if played:
+        after_action()
         render()
         autosave_slot()
         _play_round_animation()

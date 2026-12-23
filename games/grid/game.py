@@ -36,6 +36,7 @@ from grid_handlers_panels import (
     on_slot_clear, on_slot_load, on_slot_new, on_slot_save, on_slot_select, on_start_option_change,
     on_toggle_career, on_toggle_ironman, on_undo_build,
 )
+from grid_extras_handlers import wire_extras_listeners
 from grid_handlers_play import (
     _make_build_handler, _make_maintain_handler, _make_maintenance_schedule_handler, _make_plan_sort_handler,
     _make_plant_key_handler, _make_retire_handler, _make_sandbox_balance_handler, on_advance_round, on_auto_advance,
@@ -43,7 +44,7 @@ from grid_handlers_play import (
     on_difficulty_preset_change, on_dismiss_maintain_callout, on_dismiss_renewable_milestone,
     on_dismiss_retire_callout, on_enact_carbon_pricing, on_enact_renewable_subsidy, on_invest_demand_response,
     on_plan_table_click, on_real_grid_change, on_sandbox_balance_reset, on_shadow_change, on_toggle_steeper_demand,
-    on_toggle_weather_variability,
+    on_toggle_boss_rounds, on_toggle_weather_variability,
 )
 
 # ---------------------------------------------------------------------------
@@ -54,6 +55,16 @@ from grid_handlers_play import (
 _PART_NAMES = (
     "grid_rules",
     "grid_runstate",
+    "grid_state_features",
+    "grid_challenges",
+    "grid_town",
+    "grid_storm",
+    "grid_rnd",
+    "grid_market",
+    "grid_autopilot",
+    "grid_campaign",
+    "grid_custom",
+    "grid_replay",
     "grid_state_round",
     "grid_state_extras",
     "grid_state",
@@ -73,6 +84,12 @@ _PART_NAMES = (
     "grid_difficulty",
     "grid_summary",
     "grid_skyline",
+    "grid_ribbon",
+    "grid_challenge_ui",
+    "grid_campaign_ui",
+    "grid_custom_ui",
+    "grid_after_action",
+    "grid_features_ui",
     "grid_achievement_cards",
     "grid_runs",
     "grid_sandbox",
@@ -87,10 +104,12 @@ _PART_NAMES = (
     "grid_callouts",
     "grid_advance",
     "grid_careerpanel",
+    "grid_replay_ui",
     "grid_renderer",
     "grid_loading",
     "grid_handlers_panels",
     "grid_handlers_play",
+    "grid_extras_handlers",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
@@ -196,6 +215,9 @@ def setup():
     document.getElementById("pref-round-animation").addEventListener(
         "change", create_proxy(_make_pref_checkbox_handler("round_animation"))
     )
+    document.getElementById("pref-ribbon-juice").addEventListener(
+        "change", create_proxy(_make_pref_checkbox_handler("ribbon_juice"))
+    )
     document.getElementById("pref-unlock-flash").addEventListener(
         "change", create_proxy(_make_pref_checkbox_handler("unlock_flash"))
     )
@@ -247,6 +269,7 @@ def setup():
     document.getElementById("steeper-demand-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_steeper_demand)
     )
+    document.getElementById("boss-toggle-button").addEventListener("click", create_proxy(on_toggle_boss_rounds))
     document.getElementById("weather-variability-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_weather_variability)
     )
@@ -297,6 +320,7 @@ def setup():
     document.getElementById("policy-decline-button").addEventListener(
         "click", create_proxy(on_decline_policy)
     )
+    wire_extras_listeners()  # the newer features' own buttons (grid_extras_handlers.py)
     render()
     _seed_achievement_toast_baseline()
 

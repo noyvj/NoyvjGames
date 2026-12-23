@@ -20,9 +20,19 @@ from grid_rules import (
 )
 from grid_state_round import GridStateRound
 from grid_state_extras import GridStateExtras
+from grid_state_features import GridStateFeatures
+from grid_challenges import GridStateChallenges
+from grid_town import GridStateTown
+from grid_storm import GridStateStorm
+from grid_rnd import GridStateRnd
+from grid_market import GridStateMarket
+from grid_autopilot import GridStateAutopilot
+from grid_campaign import GridStateCampaign
+from grid_custom import GridStateCustom
+from grid_replay import GridStateReplay
 
 
-class GridState(GridStateRound, GridStateExtras):
+class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign, GridStateCustom, GridStateReplay):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -169,6 +179,7 @@ class GridState(GridStateRound, GridStateExtras):
         self.grant_offer = None
         self.grant_effects = {"fossil_surcharge": 0, "breakdown_risk": 0}
         self.last_grant_message = ""
+        self.features_init()  # the newer features' own fields (see grid_state_features.py)
 
     # ---- seeded streams (the Z-1 helper) -------------------------------------------------
     def stream(self, label, round_number=None):
@@ -302,6 +313,7 @@ class GridState(GridStateRound, GridStateExtras):
         decay = RD_GRANT_DECAY if "rd_grant" in self.perks else RENEWABLE_COST_DECAY
         if self.cost_decay_override is not None:
             decay = self.cost_decay_override
+        decay -= self.rnd_decay_bonus(plant_type)  # GC-20: permanent R&D breakthroughs (0 until one lands)
         multiplier = max(MIN_COST_MULTIPLIER, decay ** self.cumulative_built[plant_type])
         return base * multiplier
 
@@ -366,6 +378,8 @@ class GridState(GridStateRound, GridStateExtras):
         )
 
     def disruption_probability(self):
+        if self.campaign_level:  # GC-12: a campaign level is a calm planning puzzle (no random disruptions)
+            return 0.0
         return min(MAX_DISRUPTION_PROBABILITY, self.emissions / DISRUPTION_PROBABILITY_SCALE)
 
     def disruption_severity(self):
@@ -391,7 +405,7 @@ class GridState(GridStateRound, GridStateExtras):
 
     def build_plant(self, plant_type):
         cost = self.plant_cost(plant_type)
-        if self.funds < cost:
+        if self.funds < cost or self.build_block_reason(plant_type):
             return False
         self.plant_name_list(plant_type)  # name the units already standing before the new one
         previous = {
@@ -414,6 +428,7 @@ class GridState(GridStateRound, GridStateExtras):
         self.plant_name_list(plant_type)
         # GC-21: remember this build so it can be taken back free this round (not in Ironman).
         self.undo_record = None if self.ironman else previous
+        self.replay_note("B", plant_type)
         return True
 
     # ---- GC-21 undo last build ---------------------------------------------------------
@@ -441,6 +456,7 @@ class GridState(GridStateRound, GridStateExtras):
         self.plant_age[plant_type] = record["age"]
         self.renewable_unlocked = record["unlocked"]
         self.undo_record = None
+        self.replay_forget_build(plant_type)
         return True
 
     # ---- GC-4 nicknames ----------------------------------------------------------------
@@ -487,6 +503,8 @@ class GridState(GridStateRound, GridStateExtras):
         # money exploit. plant_cost() already equals the base cost for
         # non-renewables, so this changes nothing for fossil/nuclear.
         self.funds += self._learning_curve_cost(plant_type) * REFUND_FRACTION
+        self.replay_note("R", plant_type)
+        self.features_after_retire(plant_type)
         return True
 
     def maintenance_cost(self, plant_type):
@@ -509,6 +527,7 @@ class GridState(GridStateRound, GridStateExtras):
         self.lifetime_maintenance_spend += cost
         self.plant_age[plant_type] = max(0.0, self.plant_age[plant_type] - MAINTENANCE_AGE_REDUCTION)
         self.maintenance_actions_count += 1
+        self.replay_note("M", plant_type)
         return True
 
     def oldest_vulnerable_plant(self):
@@ -521,7 +540,7 @@ class GridState(GridStateRound, GridStateExtras):
 
     def aging_breakdown_probability(self):
         oldest = self.oldest_vulnerable_plant()
-        if oldest is None:
+        if oldest is None or self.campaign_level:
             return 0.0
         probability = _breakdown_probability_for_age(self.plant_age[oldest])
         if self.grant_effects["breakdown_risk"] > 0:

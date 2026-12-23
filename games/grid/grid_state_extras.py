@@ -23,7 +23,7 @@ class GridStateExtras:
 
     # ---- GC-25 surprise grants ---------------------------------------------------------------
     def _maybe_offer_grant(self, round_played):
-        if self.grant_offer is not None or self.policy_lever_available:
+        if self.grant_offer is not None or self.policy_lever_available or self.campaign_level:
             return
         if self.round_number < GRANT_MIN_ROUND:
             return
@@ -150,7 +150,9 @@ class GridStateExtras:
 
         shares = [self.capacity_share(t) for t in GENERATION_TYPES]
         entropy = -sum(x * math.log(x) for x in shares if x > 0)
-        return round(entropy / math.log(len(GENERATION_TYPES)) * 100)
+        score = entropy / math.log(len(GENERATION_TYPES)) * 100
+        # GC-14: once the coal town has been tested, its support moves the score by up to 5 points either way.
+        return max(0, min(100, round(score + self.town_resilience_adjust())))
 
     def projection(self, rounds=PROJECTION_ROUNDS):
         """C25: extrapolates the current fleet unchanged for `rounds` more

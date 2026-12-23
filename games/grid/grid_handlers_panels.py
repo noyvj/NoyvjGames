@@ -260,7 +260,7 @@ def on_finish_run(event=None):
         finish_run()
         render()
 
-    if runstate.sandbox_active or runstate.state.round_number - 1 < CAREER_MIN_ROUNDS:
+    if runstate.sandbox_active or runstate.state.campaign_level or runstate.state.round_number - 1 < CAREER_MIN_ROUNDS:
         return
     points, _ = run_career_points()
     _confirm_dialog_ask(

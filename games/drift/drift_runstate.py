@@ -39,6 +39,8 @@ rewind_armed = False
 round_tools_message = ""
 
 collection_open = False
+dual_open = False  # I-10: the Side by side panel (display only, never saved)
+dual_tab = "region"  # I-10: which column a phone shows
 collection_note = ""
 
 # Perfect Fit streak, Crisis Calendar and Surge Tests, Mayor's Council, Budget
@@ -50,6 +52,8 @@ council_note_text = ""
 summary_note_text = ""
 
 skin_note = ""
+
+archive_selected = []  # I-1: tokens of the archived runs chosen for the comparison chart (display only, never saved)
 
 template_note = ""
 
@@ -101,12 +105,15 @@ LIVE_NAMES = (
     "rewind_armed",
     "round_tools_message",
     "collection_open",
+    "dual_open",
+    "dual_tab",
     "collection_note",
     "calendar_note_text",
     "council_note_text",
     "summary_note_text",
     "skin_choice",
     "skin_note",
+    "archive_selected",
     "template_note",
     "trend_range",
     "load_note_text",

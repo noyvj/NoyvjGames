@@ -10,7 +10,7 @@ from grid_rules import (
     PLANT_CAPACITY, PLANT_TYPES, POLICY_LEVER_INTERVAL, RECORD_CLEAN_SHARE, REGIONAL_DEMAND_FRACTION,
     REGIONAL_REVENUE_PER_UNIT_SHARED, REGIONAL_SHORTFALL_COST_PER_UNIT, RENEWABLE_TYPES,
     SNAPSHOT_MAX, WEATHER_LOG_MAX_ENTRIES, WEATHER_VARIANCE_FRACTION, SCENARIOS, ELECTRIFICATION_EVENTS,
-    ELECTRIFICATION_NOTICE_ROUNDS, incident_ids,
+    ELECTRIFICATION_NOTICE_ROUNDS, incident_ids, BOSS_REWARD_FUNDS, boss_for_round,
 )
 
 
@@ -79,6 +79,19 @@ class GridStateRound:
         elif em["rounds_left"] <= 0:
             em["status"] = "missed"
 
+    def boss_this_round(self):
+        """GC-10: the named boss round being played now, or None (also None while boss rounds are switched off)."""
+        return boss_for_round(self.round_number) if self.boss_rounds_enabled else None
+
+    def boss_next_round(self):
+        """GC-10: the boss round that comes next, for the one-round-ahead preview."""
+        return boss_for_round(self.round_number + 1) if self.boss_rounds_enabled else None
+
+    def boss_spike(self):
+        """GC-10: how much extra demand this round's boss adds for this one round (0 with no boss)."""
+        boss = self.boss_this_round()
+        return round(self.demand * boss["demand_pct"] / 100) if boss else 0
+
     def effective_capacity_for_revenue(self, weather_rng=None):
         """C4: this round's actual output for revenue purposes -- equal to
         total_capacity() unless weather_variability_enabled, in which case
@@ -98,6 +111,18 @@ class GridStateRound:
         the emissions-driven disruption/brownout math at all (see
         PLANT_TYPES' comment on why that's a deliberately separate axis).
         """
+        capacity = self._effective_capacity_before_boss(weather_rng)
+        return self.features_adjust_capacity(self._apply_boss_penalty(capacity))
+
+    def _apply_boss_penalty(self, capacity):
+        """GC-10: a Dry Summer boss cuts Hydro output for its one round (never below 0)."""
+        boss = self.boss_this_round()
+        if not boss or not boss["hydro_penalty_pct"]:
+            return capacity
+        lost = boss["hydro_penalty_pct"] / 100 * self.plant_counts["hydro"] * PLANT_CAPACITY["hydro"]
+        return max(0.0, capacity - lost)
+
+    def _effective_capacity_before_boss(self, weather_rng=None):
         if weather_rng is None:
             weather_rng = self.stream("weather").random
         if not self.weather_variability_enabled:
@@ -153,12 +178,16 @@ class GridStateRound:
         if weather_rng is None:
             weather_rng = self.stream("weather").random
         self.undo_record = None
+        self.features_round_start()
         # GC-25: an offer nobody answered lapses as declined when the round moves on.
         if self.grant_offer is not None:
             self.decline_grant()
         # TODO-C23: run any pre-committed auto-maintenance before this
         # round's own aging/breakdown roll, so a scheduled type actually
         # gets the benefit this round rather than one round late.
+        boss = self.boss_this_round()
+        spike = self.boss_spike()
+        self.demand += spike
         funds_before_round = self.funds
         round_played = self.round_number
         demand_played = self.demand
@@ -166,7 +195,7 @@ class GridStateRound:
 
         effective_capacity = self.effective_capacity_for_revenue(weather_rng)
         met_demand = min(effective_capacity, self.demand)
-        revenue = met_demand * self.revenue_per_unit
+        revenue = met_demand * self.revenue_per_unit * self.features_revenue_multiplier(effective_capacity, self.demand)
         base_revenue = revenue
         # GC-15: the Perfect Round combo's bonus on this round's base revenue (earned by the
         # streak so far, so it applies before this round's own result is known).
@@ -249,6 +278,16 @@ class GridStateRound:
 
         self.funds += revenue
         self.lifetime_revenue += revenue
+        if boss is not None:
+            if effective_capacity >= demand_played:
+                self.funds += BOSS_REWARD_FUNDS
+                self.bosses_beaten += 1
+                self.last_boss_message = f"Boss round beaten: {boss['name']}! +{BOSS_REWARD_FUNDS} funds."
+            else:
+                self.last_boss_message = (
+                    f"Boss round passed: {boss['name']}. Capacity {effective_capacity:g} fell short of demand "
+                    f"{demand_played:g}; no reward, and nothing is lost."
+                )
         if event is not None:
             self.lifetime_disruption_spend += event["revenue_loss"]
         self.emissions += self.emissions_this_round()
@@ -297,6 +336,7 @@ class GridStateRound:
         ):
             self.policy_lever_available = True
 
+        self.demand -= spike  # GC-10: a boss round's demand spike lasts one round
         self.round_number += 1
         # TODO-C7: demand_growth_this_round() is the single source of truth
         # for how much demand rises this round, including any demand-
@@ -374,6 +414,10 @@ class GridStateRound:
             "perfect": perfect_round,
             "immunity": immunity_round,
         }
+        self.features_round_end({
+            "round": round_played, "event": event, "aging": aging_event, "demand": demand_played,
+            "capacity": effective_capacity,
+        })
 
     def renewable_weather_factors(self, round_number=None):
         """The output factor each renewable type gets in a round with weather variability on, in the

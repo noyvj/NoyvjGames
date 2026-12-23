@@ -17,7 +17,7 @@ def finish_run():
     """Bank this run into the career and start a fresh run. Returns the
     points banked, or None if the run is too short to count (nothing
     changes in that case)."""
-    if runstate.sandbox_active:  # Z-18: a sandbox run never counts towards the career
+    if runstate.sandbox_active or runstate.state.campaign_level:  # Z-18 / GC-12: a sandbox or campaign run never counts
         return None
     points, _ = run_career_points()
     if points <= 0 and runstate.state.round_number - 1 < CAREER_MIN_ROUNDS:

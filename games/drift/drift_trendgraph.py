@@ -27,11 +27,11 @@ def _normalize_series(series, height, lo=None, hi=None):
     return [height - ((v - lo) / (hi - lo)) * height for v in series]
 
 
-TREND_LAYER_ORDER = ["strain", "wellbeing", "control", "roi", "events"]
+TREND_LAYER_ORDER = ["strain", "wellbeing", "control", "roi", "events", "rivals"]
 TREND_LAYER_LABEL = {
-    "strain": "Strain", "wellbeing": "Wellbeing", "control": "Passive region", "roi": "ROI", "events": "Events",
+    "strain": "Strain", "wellbeing": "Wellbeing", "control": "Passive region", "roi": "ROI", "events": "Events", "rivals": "Rival regions",
 }
-TREND_LAYER_DEFAULT = {"strain": True, "wellbeing": True, "control": True, "roi": False, "events": True}
+TREND_LAYER_DEFAULT = {"strain": True, "wellbeing": True, "control": True, "roi": False, "events": True, "rivals": False}
 TREND_RANGES = {"10": 10, "25": 25, "all": None}
 TREND_ROI_SCALE = 8.0  # the ROI layer draws 0 to this many funds back per fund invested, or to its own peak if higher
 TREND_TOP_MARGIN = 10  # room above the lines for the event markers
@@ -106,12 +106,14 @@ def trend_legend_text(layers):
     if layers.get("events", True):
         shapes = ", ".join(f"{TREND_EVENT_SYMBOL[kind]} {label}" for kind, label in TREND_EVENT_KINDS.items())
         parts.append(f"Markers along the top: {shapes}.")
+    if layers.get("rivals"):  # GI-6
+        parts.append("Rival regions: long dashes Frugal, dash-dot Builder, short dashes Reactive.")
     return " ".join(parts)
 
 
 def trend_graph_svg(
     strain_history, wellbeing_history, control_wellbeing_history=None,
-    first_round=1, layers=None, events=None, roi_history=None, view_rounds=None,
+    first_round=1, layers=None, events=None, roi_history=None, view_rounds=None, rival_histories=None,
 ):
     """Trend graph: strain (0-100%, rising is worse) vs. composite wellbeing (0-100, rising is better) —
     both already on a 0-100 scale, so they're normalized against that fixed range rather than each other's
@@ -165,6 +167,19 @@ def trend_graph_svg(
             f'<polyline points="{_points(control_ys)}" class="trend-line trend-line--control" />'
         )
 
+    # GI-6: the rival regions' wellbeing, one dash pattern each (CSS), aligned to the left like the passive region.
+    rival_series = []
+    if layers.get("rivals") and rival_histories:
+        for rival_id, name, history in rival_histories:
+            series = list(history[start:start + n]) if len(history) >= n_all else list(history[:n])
+            if len(series) >= 2:
+                ys = _normalize_series(series, TREND_GRAPH_HEIGHT, 0, 100)
+                drawn.append(
+                    f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))}" '
+                    f'class="trend-line trend-line--rival trend-line--rival-{rival_id}" />'
+                )
+                rival_series.append((name.split()[0], series))
+
     # I-12: the ROI layer, right-aligned when an older save has fewer entries than rounds.
     roi_series = [None] * n
     if layers["roi"] and roi_history:
@@ -209,6 +224,9 @@ def trend_graph_svg(
             parts.append(f"wellbeing {wellbeing_series[i]:.0f}")
         if control_series is not None and i < len(control_series):
             parts.append(f"passive region {control_series[i]:.0f}")
+        for short, series in rival_series:  # GI-6
+            if i < len(series):
+                parts.append(f"{short} {series[i]:.0f}")
         if roi_series[i] is not None:
             parts.append(f"ROI {roi_series[i]:.1f}")
         for event in events_by_round.get(i, []):
