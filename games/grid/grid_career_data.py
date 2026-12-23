@@ -13,6 +13,7 @@ from grid_rules import (
     CAREER_GRADE_POINTS, CAREER_HISTORY_MAX, CAREER_SERIES_POINTS, CAREER_STORAGE_KEY, CAREER_TREE,
     CHALLENGES, LOADOUT_NODES, PLANT_TYPES, SCENARIOS, SEED_GAME,
 )
+from grid_campaign import CAMPAIGN_LEVELS
 from grid_sandbox_state import SANDBOX_ALL_PERKS
 from grid_whatif import WHATIF_STRATEGIES
 
@@ -232,6 +233,18 @@ def _validate_challenge_records(raw):
     return out
 
 
+def _validate_campaign_stars(raw):
+    """GC-12: {level id: best stars 1-3} for the known levels only; {} when nothing valid."""
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for level_id in CAMPAIGN_LEVELS:
+        stars = raw.get(level_id)
+        if isinstance(stars, int) and not isinstance(stars, bool) and 1 <= stars <= 3:
+            out[level_id] = stars
+    return out
+
+
 def validate_career(raw):
     """Coerce anything (corrupt JSON, hand-edited save) into a valid career
     dict; every bad field falls back to its default."""
@@ -262,6 +275,9 @@ def validate_career(raw):
         out["history"] = [entry for entry in valid if entry is not None][-CAREER_HISTORY_MAX:]
     out["lifetime"] = _validate_lifetime(raw.get("lifetime"))
     challenge_records = _validate_challenge_records(raw.get("challenges"))
+    campaign_stars = _validate_campaign_stars(raw.get("campaign"))
+    if campaign_stars:  # GC-12: written only once a level is won
+        out["campaign"] = campaign_stars
     if challenge_records:  # GC-27: written only once a challenge was won, so older careers stay as they were
         out["challenges"] = challenge_records
     # Z-3c: the shared best-run ghost. A save from before it existed has none, so it is migrated from the

@@ -23,7 +23,7 @@ class GridStateExtras:
 
     # ---- GC-25 surprise grants ---------------------------------------------------------------
     def _maybe_offer_grant(self, round_played):
-        if self.grant_offer is not None or self.policy_lever_available:
+        if self.grant_offer is not None or self.policy_lever_available or self.campaign_level:
             return
         if self.round_number < GRANT_MIN_ROUND:
             return

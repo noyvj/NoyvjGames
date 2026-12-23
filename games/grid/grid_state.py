@@ -27,9 +27,10 @@ from grid_storm import GridStateStorm
 from grid_rnd import GridStateRnd
 from grid_market import GridStateMarket
 from grid_autopilot import GridStateAutopilot
+from grid_campaign import GridStateCampaign
 
 
-class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot):
+class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateChallenges, GridStateTown, GridStateStorm, GridStateRnd, GridStateMarket, GridStateAutopilot, GridStateCampaign):
     """The grid being played: plants, funds, demand, emissions, wear. Part 1 of 3 (setup, costs, capacity, build, retire,
     maintain); GridStateRound and GridStateExtras hold the rest of the methods."""
     # C-27: the numbers the practice sandbox's balance sliders can move. A real run always uses the defaults
@@ -375,6 +376,8 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
         )
 
     def disruption_probability(self):
+        if self.campaign_level:  # GC-12: a campaign level is a calm planning puzzle (no random disruptions)
+            return 0.0
         return min(MAX_DISRUPTION_PROBABILITY, self.emissions / DISRUPTION_PROBABILITY_SCALE)
 
     def disruption_severity(self):
@@ -531,7 +534,7 @@ class GridState(GridStateRound, GridStateExtras, GridStateFeatures, GridStateCha
 
     def aging_breakdown_probability(self):
         oldest = self.oldest_vulnerable_plant()
-        if oldest is None:
+        if oldest is None or self.campaign_level:
             return 0.0
         probability = _breakdown_probability_for_age(self.plant_age[oldest])
         if self.grant_effects["breakdown_risk"] > 0:

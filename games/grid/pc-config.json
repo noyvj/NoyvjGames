@@ -198,6 +198,15 @@
       ],
       "group": "Game",
       "label": "🤖 Autopilot"
+    },
+    {
+      "id": "pc-campaign-panel",
+      "title": "Campaign",
+      "members": [
+        "#campaign-panel"
+      ],
+      "group": "Game",
+      "label": "🗺️ Campaign"
     }
   ],
   "readouts": [

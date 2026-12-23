@@ -7,7 +7,12 @@ from pyodide.ffi import create_proxy
 
 import grid_runstate as runstate
 from grid_autopilot import AUTOPILOT_CHOICES, AUTOPILOT_RESERVES, AUTOPILOT_RUN_ROUNDS
+from grid_callouts import _confirm_dialog_ask
+from grid_campaign import CAMPAIGN_ORDER
+from grid_campaign_ui import share_text
+from grid_careerpanel import _copy_to_clipboard
 from grid_rules import CHALLENGE_ORDER
+from grid_runs import _start_new_run
 from grid_renderer import render
 from grid_handlers_play import on_auto_advance
 
@@ -91,6 +96,34 @@ def on_autopilot_run(event=None):
     on_auto_advance(None, before_round=runstate.state.autopilot_step, max_rounds=AUTOPILOT_RUN_ROUNDS)
 
 
+def on_cycle_campaign_level(event=None):
+    """GC-12: step none -> level 1 ... level 12 -> none (only before the first build; the level sets its own start)."""
+    options = [""] + list(CAMPAIGN_ORDER)
+    nxt = options[(options.index(runstate.state.campaign_level) + 1) % len(options)]
+    runstate.state.start_campaign_level(nxt)
+    render()
+
+
+def on_leave_campaign(event=None):
+    """GC-12: drop the level and start a fresh ordinary run (asks first: the level's progress is not kept)."""
+    def do_leave():
+        _start_new_run()
+        render()
+
+    _confirm_dialog_ask(
+        action_id="grid-leave-campaign",
+        message="Leave this campaign level? Your grid resets to a fresh ordinary start. Stars you already won are kept.",
+        confirm_label="Leave the level",
+        on_confirm=do_leave,
+    )
+
+
+def on_copy_campaign_result(event=None):
+    text = share_text()
+    if text:
+        _copy_to_clipboard(text)
+
+
 def wire_extras_listeners():
     """Called once from setup() in game.py."""
     document.getElementById("challenge-cycle-button").addEventListener("click", create_proxy(on_cycle_challenge))
@@ -104,5 +137,8 @@ def wire_extras_listeners():
         document.getElementById(f"autopilot-rule-{slot + 1}-plant").addEventListener("click", create_proxy(_make_autopilot_plant_handler(slot)))
         document.getElementById(f"autopilot-rule-{slot + 1}-reserve").addEventListener("click", create_proxy(_make_autopilot_reserve_handler(slot)))
     document.getElementById("autopilot-run-button").addEventListener("click", create_proxy(on_autopilot_run))
+    document.getElementById("campaign-level-button").addEventListener("click", create_proxy(on_cycle_campaign_level))
+    document.getElementById("campaign-leave-button").addEventListener("click", create_proxy(on_leave_campaign))
+    document.getElementById("campaign-copy-button").addEventListener("click", create_proxy(on_copy_campaign_result))
     document.getElementById("town-retrain-button").addEventListener("click", create_proxy(on_fund_retraining))
     document.getElementById("town-phased-button").addEventListener("click", create_proxy(on_toggle_town_phased))
