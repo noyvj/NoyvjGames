@@ -5,6 +5,12 @@ from herd_model import FarmState
 from herd_rules import EVENT_BUY_PRICE, EVENT_SELL_PRICE, EVENT_UNITS, FARM_EVENTS
 
 
+def _roll(value, farm_class=FarmState):
+    """Fixes the card roll in the module FarmState really runs in (conftest reloads herd_model between tests, so a
+    patch by module name could land on a different copy than the one this file imported)."""
+    return patch.dict(farm_class.draw_event.__globals__, {"event_roll": lambda round_number, generation: (value, 0)})
+
+
 def _event(event_id):
     return next(e for e in FARM_EVENTS if e["id"] == event_id)
 
@@ -12,7 +18,7 @@ def _event(event_id):
 def test_draw_event_sets_active_when_chance_met():
     farm = FarmState()
     farm.herd_size = 4
-    with patch("herd_model.event_roll", return_value=(0.1, 0)):
+    with _roll(0.1):
         farm.draw_event()
     assert farm.event_active is True
     assert farm.event_data in FARM_EVENTS
@@ -22,7 +28,7 @@ def test_draw_event_sets_active_when_chance_met():
 def test_draw_event_clears_when_chance_missed():
     farm = FarmState()
     farm.event_active = True
-    with patch("herd_model.event_roll", return_value=(0.9, 0)):
+    with _roll(0.9):
         farm.draw_event()
     assert farm.event_active is False
     assert farm.event_data is None
@@ -32,7 +38,7 @@ def test_selling_event_is_not_drawn_without_enough_herd():
     farm = FarmState()
     farm.herd_size = EVENT_UNITS - 1
     farm.funds = 0
-    with patch("herd_model.event_roll", return_value=(0.1, 0)):
+    with _roll(0.1):
         farm.draw_event()
     assert farm.event_active is False  # nothing the farm can take is on offer
 
@@ -82,7 +88,7 @@ def test_refusing_always_possible_and_changes_nothing():
 def test_card_shows_after_advance_and_buttons_work(game_env):
     farm = game_env.farm
     farm.herd_size = 4
-    with patch("herd_model.event_roll", return_value=(0.0, 0)):
+    with _roll(0.0, type(game_env.farm)):
         game_env.advance_round()
     assert game_env.elements["farm-event-card"].hidden is False
     assert game_env.elements["event-text"].innerText == _event("neighbour_buy")["text"]
@@ -97,7 +103,7 @@ def test_card_shows_after_advance_and_buttons_work(game_env):
 
 def test_refuse_button_closes_the_card_without_a_change(game_env):
     game_env.farm.herd_size = 4
-    with patch("herd_model.event_roll", return_value=(0.0, 0)):
+    with _roll(0.0, type(game_env.farm)):
         game_env.advance_round()
     herd, funds = game_env.farm.herd_size, game_env.farm.funds
     game_env.elements["event-choice-b"].dispatch("click", object())
