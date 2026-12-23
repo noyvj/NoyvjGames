@@ -152,7 +152,7 @@ def tag_loaded_systems():
     """A loaded save that has an optional system on or an advisor hired is tagged too (the tag is saved, but a save made
     before FY-D3 has no tag to read)."""
     if (region.seasons_enabled or region.votes_enabled or region.emergency_enabled or region.grants_enabled
-            or region.advisors):
+            or region.lucky_enabled or region.advisors):
         tag_opt_in_run()
 
 

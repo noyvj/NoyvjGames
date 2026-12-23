@@ -337,3 +337,9 @@ html.high-contrast .dual-row:hover, html.high-contrast .dual-row:focus { border-
 
 /* GI-28: the mentor guide reads faintly, so it never competes with the real numbers. */
 .mentor-guide { opacity: 0.75; font-style: italic; }
+
+/* GI-16: the Lucky Break line twinkles once; still under Reduce Motion (the sentence says everything). */
+.lucky-break { font-weight: 600; animation: lucky-twinkle 1.2s ease-in-out 2; }
+@keyframes lucky-twinkle { 50% { text-shadow: 0 0 8px var(--accent, #7fb8ff); } }
+html.reduce-motion .lucky-break { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lucky-break { animation: none; } }

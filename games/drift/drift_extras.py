@@ -10,10 +10,11 @@ from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
     render_decision_card, votes_state_fields, votes_status_text,
 )
+from drift_rules import LUCKY_FUNDS, LUCKY_SPACING, LUCKY_TEXT, _small_int
 from drift_assist import tag_loaded_systems, tag_opt_in_run
 from drift_dual import dual_action, render_dual
 from drift_grants import grants_state_fields, grants_status_text, load_grants
-from drift_legacy import legacy_action, render_legacy
+from drift_legacy import ROW_HOOKS, legacy_action, render_legacy
 from drift_mentor import follow_mentor
 from drift_seasons import render_seasons, seasons_status_text
 
@@ -55,12 +56,39 @@ def _toggle_emergency():
     )
 
 
+def _toggle_lucky():
+    region.lucky_enabled = not region.lucky_enabled
+    if region.lucky_enabled:
+        tag_opt_in_run()
+    return (
+        f"Lucky Break is on: about once every {LUCKY_SPACING} rounds a small windfall arrives." if region.lucky_enabled
+        else "Lucky Break is off."
+    )
+
+
+def lucky_status_text():
+    if region.lucky_enabled:
+        return "On: a small windfall arrives on rounds set by a fixed schedule."
+    return f"Off. A small windfall ({LUCKY_FUNDS:.0f} funds or a free Housing) about once every {LUCKY_SPACING} rounds."
+
+
+def lucky_row_html():
+    """The sparkle line above the investment buttons, in the round a windfall arrived."""
+    if not region.lucky_enabled or region.lucky_last is None or region.lucky_last[0] != region.round_number:
+        return ""
+    return f'<p class="comparison-message lucky-break" role="status">✨ Lucky Break: {LUCKY_TEXT[region.lucky_last[1]]}.</p>'
+
+
+ROW_HOOKS.append(lucky_row_html)
+
+
 # toggle id -> (label, is it on, status text, toggle function)
 SYSTEMS = {
     "seasons": ("Seasons", lambda: region.seasons_enabled, seasons_status_text, _toggle_seasons),
     "votes": ("Council votes", lambda: region.votes_enabled, votes_status_text, _toggle_votes),
     "emergency": ("Emergency Response", lambda: region.emergency_enabled, emergency_status_text, _toggle_emergency),
     "grants": ("Grant Applications", lambda: region.grants_enabled, grants_status_text, _toggle_grants),
+    "lucky": ("Lucky Break", lambda: region.lucky_enabled, lucky_status_text, _toggle_lucky),
 }
 
 
@@ -127,6 +155,10 @@ def systems_state_fields():
     saved.update(votes_state_fields())
     saved.update(emergency_state_fields())
     saved.update(advisors_state_fields())
+    if region.lucky_enabled:
+        saved["lucky"] = True
+    if region.lucky_homes:
+        saved["lucky_homes"] = region.lucky_homes
     return {"systems": saved} if saved else {}
 
 
@@ -139,4 +171,8 @@ def load_systems(data):
     load_votes(raw.get("votes"))
     load_emergency(raw.get("emergency"))
     load_advisors(raw.get("advisors"))
+    homes = raw.get("lucky_homes")
+    region.lucky_enabled = raw.get("lucky") is True
+    region.lucky_homes = homes if _small_int(homes, 0) else 0
+    region.lucky_last = None
     tag_loaded_systems()

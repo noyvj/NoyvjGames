@@ -445,6 +445,7 @@ Built from `planning/TODO.md` "GI + I. Drift": I-9, I-25, I-3, I-28, I-27, I-29,
 - **GI-10 What-if replay (2026-12-24),** built from the LA-13 spec below, plus: the `community` verb (GI-9), replay copies Seasons, Legacy perks, Hard Mode and the Atlas start, and the panel is a Desktop window. Runs using advisors, votes, emergency responses, grants or the neighbour are refused by the honesty check. Tests `tests/test_whatif_replay.py`, `tests/test_whatif_browser.py`.
 - **GI-28 Mentor guide (2026-12-24).** "Matching or beating" is judged on the Thriving round, because round-50 wellbeing converges near 99 for any sensible plan (see the LA-13 numbers below). The mentor is a copy kept on the region (so a save carries it); following one tags the run. Runs archived before this have no build order and are not offered. Tests `tests/test_mentor.py`.
 - **GI-12 Region of the Week (2026-12-24).** Named so it cannot be confused with the Z-6 weekly challenge card. The "personal best" is the average wellbeing over rounds 1 to 30 (round-50 wellbeing converges near 99, so an average is what separates plans). Assisted runs show a score but do not keep it. Tests prove 104 weeks in a row reach Thriving with a simple balanced plan (`tests/test_region_week.py`).
+- **GI-16 Lucky Break (2026-12-24).** One of the opt-in systems, so it tags the run. The schedule is seeded by the start (home, Atlas region or week) and the 10-round block, so it is learnable and identical on every replay. Tests `tests/test_lucky_break.py`.
 
 ## Design specs (LA-13)
 

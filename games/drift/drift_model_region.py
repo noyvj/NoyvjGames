@@ -18,7 +18,7 @@ from drift_rules import (
     ADVISOR_BY_ID, ADVISOR_CRASH_COURSE_PEOPLE, ADVISOR_MAX, ADVISOR_SALARY, ADVISOR_SUPPLY_RUN_FUNDS,
     ADVISOR_SURGE_BUILD_REBATE, EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
     SECOND_WAVE_TRIGGER_INTEGRATION, SESSION_MILESTONE_INTERVAL, SPEND_KEYS, STARTING_FUNDS,
-    STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, is_week_id, scheduled_event, start_profile,
+    STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, LUCKY_FUNDS, is_week_id, lucky_break_for, scheduled_event, start_profile,
     season_for_round, trend_indicator,
 )
 
@@ -139,6 +139,9 @@ class RegionState:
         # GI-4: the Region Atlas start (None = the home region) and the income per round that start earns.
         self.atlas_region = None
         self.base_income = BASE_REGIONAL_INCOME_PER_ROUND
+        self.lucky_enabled = False  # GI-16
+        self.lucky_homes = 0  # free Housing builds received (not counted as invested)
+        self.lucky_last = None  # [round, kind] of the latest windfall, for the message (not saved)
         self.mentor = None  # GI-28: the past run being followed ({"name", "thriving", "build", "curve"}) or None
         self.decision_log = []  # GI-10: [round, verb, argument, count] per decision, for the What-if replay
         # I1/I7: people pushed on from a neighbouring region in critical
@@ -502,6 +505,18 @@ class RegionState:
         elif len(log) < DECISION_LOG_MAX:
             log.append([self.round_number, verb, arg, 1])
 
+    def _grant_lucky_break(self):
+        """GI-16: the windfall of the round that is starting, when the seeded schedule has one."""
+        kind = lucky_break_for(self.atlas_region, self.round_number) if self.lucky_enabled else None
+        if kind is None:
+            return
+        if kind == "donation":
+            self.funds += LUCKY_FUNDS
+        else:
+            self.capacity["housing"] += CAPACITY_PER_INVESTMENT["housing"]
+            self.lucky_homes += 1
+        self.lucky_last = [self.round_number, kind]
+
     def _record_spend(self, key, amount):
         self.spend_by_type[key] += amount
         self.round_spend[key] += amount
@@ -719,6 +734,7 @@ class RegionState:
         self.rebate = {}  # GI-23: a rebate never carries into the next round
         self.round_discount = {}
         self._update_grants(completed_round)  # GI-7
+        self._grant_lucky_break()  # GI-16
 
         # Iteration Pass 3 — turning-point detection: the first round
         # cumulative integration contribution catches up to what was
@@ -864,7 +880,8 @@ class RegionState:
     # bought at a fixed cost per fixed capacity step, so spend is exactly
     # recoverable from standing capacity -- no separate counter needed.
     def total_invested(self):
-        given = start_profile(self.atlas_region)["capacity"] if self.atlas_region else {}  # GI-4: not bought
+        given = dict(start_profile(self.atlas_region)["capacity"]) if self.atlas_region else {}  # GI-4: not bought
+        given["housing"] = given.get("housing", 0.0) + self.lucky_homes * CAPACITY_PER_INVESTMENT["housing"]  # GI-16
         return sum(
             max(0.0, self.capacity[t] - given.get(t, 0.0)) / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t]
             for t in CAPACITY_TYPES

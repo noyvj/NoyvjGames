@@ -750,3 +750,25 @@ def scheduled_event(start_id, round_number):
         return {"round": round_number, "kind": "boss", "name": WEEK_BOSS_NAME}
     kind = week_profile(start_id)["events"].get(round_number)
     return {"round": round_number, "kind": kind, "name": CALENDAR_KINDS[kind]["label"]} if kind else None
+
+
+# GI-16: Lucky Break (opt-in). One windfall in each block of LUCKY_SPACING rounds, on a round and of a kind taken from
+# a seeded schedule (the same for every region with the same start), so nothing is random while you play.
+LUCKY_SPACING = 10
+LUCKY_FUNDS = 15.0
+LUCKY_KINDS = ("donation", "volunteers")
+LUCKY_TEXT = {
+    "donation": f"a community donation added {LUCKY_FUNDS:.0f} funds",
+    "volunteers": "a volunteer wave built one Housing for free",
+}
+
+
+def lucky_break_for(start_id, round_number):
+    """"donation", "volunteers" or None for the round about to be played (never round 1)."""
+    if round_number < 2:
+        return None
+    block = (round_number - 1) // LUCKY_SPACING
+    rng = seed_lib.Rng(f"noyvj-drift-lucky|{start_id or 'home'}|{block}")
+    if round_number != block * LUCKY_SPACING + 2 + rng.below(LUCKY_SPACING - 1):
+        return None
+    return rng.choice(LUCKY_KINDS)
