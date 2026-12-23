@@ -297,7 +297,7 @@ def skill_helps_text(skill_id, run_state=None):
     if skill_id in founding_silenced():  # GE-10
         return "Your Frontier Charter switches this skill's mitigation off, so buying it would add nothing."
     result = skill_helps_against(skill_id, run_state)
-    if result is not None and run_state.fogged():  # FY-34: the list would name the events still to come
+    if result is not None and run_state.fog_hides_later():  # FY-34: the list would name the events still to come
         return "Helps against: the fog hides the events still to come."
     if result is None:
         if skill_id == "reinforced_infrastructure":

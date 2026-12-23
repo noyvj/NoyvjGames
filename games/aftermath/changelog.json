@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: the fog of war now lets your skills see into it. Early Warning Systems shows the next event and Mutual Aid Network two more (three with both), and the fogged forecast line says which skill would show more. Their damage reduction is unchanged, and hidden events stay hidden everywhere else."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: fog of war, an opt-in hard mode. Every event still to come stays hidden until it arrives, so there is no forecast, damage estimate or upcoming list, and no insurance or bets. No number changes. The scenario picker and the extended-run tick have also moved into one Modifiers menu with the other run options."
   },
   {

@@ -97,6 +97,9 @@ SCENARIOS = {
 }
 DEFAULT_SCENARIO = "classic"
 
+# GE-3: in Fog of War each of these skills shows that many events ahead, counting from the one about to hit.
+FOG_SIGHT_SKILLS = {"early_warning": 1, "mutual_aid_network": 2}
+
 EVENT_LABEL = {
     "flood": "Flood",
     "heatwave": "Heatwave",

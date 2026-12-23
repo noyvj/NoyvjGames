@@ -28,7 +28,7 @@ from aftermath_persist import (
     save_legacy_events, save_run_history, save_run_log_history, skill_tree_strength, societal_memory,
 )
 from aftermath_rules import (
-    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_LABEL, EVENT_SCHEDULE, FLAWLESS_BONUS_KNOWLEDGE, GROWTH_COST,
+    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_LABEL, EVENT_SCHEDULE, FLAWLESS_BONUS_KNOWLEDGE, FOG_SIGHT_SKILLS, GROWTH_COST,
     GROWTH_INCOME_PER_UNIT, MAX_MITIGATION, RESILIENCE_COST, RESILIENCE_MITIGATION_PER_UNIT, SCENARIOS,
     SKILLS, STARTING_RESOURCES, entry_is_flawless, event_severity, flawless_count, severity_label,
 )
@@ -128,7 +128,7 @@ class RunState:
         self.omens = False
         # GE-28: opt-in critical insights (saved only when on).
         self.insight = False
-        # FY-34: opt-in fog of war: every event still to come is hidden until it arrives (saved only when on).
+        # FY-34 / GE-3: opt-in fog of war: events out of sight are hidden until they arrive (saved only when on).
         self.fog = False
         # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
         self.boss = False
@@ -342,14 +342,35 @@ class RunState:
         if not self.can_change_options() or self.normalised:
             return False
         self.fog = bool(flag)
-        if self.fog:
+        if self.fogged():  # GE-3: cover stays when the skills still show the event it was priced from
             self.clear_cover()
         return True
 
+    def fog_sight(self):
+        """GE-3: how many events, counting the one about to hit, a fogged run shows (read from the live tree)."""
+        owned = self._unlocked()
+        return sum(ahead for skill_id, ahead in FOG_SIGHT_SKILLS.items() if skill_id in owned)
+
     def fogged(self, index=None):
-        """FY-34: True when event `index` (the next one by default) must not be shown: the fog is on and it has not arrived."""
+        """FY-34 / GE-3: True when event `index` (the next one by default) must not be shown: the fog is on, it has not
+        arrived and the owned skills do not see that far."""
         index = self.event_index if index is None else index
-        return bool(self.fog and not self.normalised and not self.is_complete() and index >= self.event_index)
+        return bool(self.fog and not self.normalised and not self.is_complete() and index >= self.event_index + self.fog_sight())
+
+    def fog_hides_later(self):
+        """GE-3: True while any event still to come is hidden (for anything that lists or counts them all)."""
+        return self.fogged(len(self.schedule) - 1)
+
+    def fog_hint(self):
+        """GE-3: what would show more of the schedule, or "" once both sight skills are owned."""
+        owned = self._unlocked()
+        missing = [
+            f"{SKILLS[skill_id]['label']} shows {'the next event' if ahead == 1 else str(ahead) + ' more events'}"
+            for skill_id, ahead in FOG_SIGHT_SKILLS.items() if skill_id not in owned
+        ]
+        if not missing:
+            return ""
+        return "To see further in fog: " + "; ".join(missing) + "."
 
     def set_insight(self, flag):
         """GE-28: switches critical insights on or off, under the same rules as set_omens."""

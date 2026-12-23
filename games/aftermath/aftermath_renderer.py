@@ -239,7 +239,8 @@ def render():
             if runstate.run.normalised else severity_tooltip_text(runstate.run.run_number)
         )
         if fogged:
-            expected_el.innerText = FOG_DAMAGE_TEXT
+            hint = runstate.run.fog_hint()  # GE-3
+            expected_el.innerText = FOG_DAMAGE_TEXT + (" " + hint if hint else "")
             expected_el.className = "status-line"
             expected_el.title = ""
         document.getElementById("flawless-hint-display").innerText = flawless_hint_text(runstate.run)  # GE-15

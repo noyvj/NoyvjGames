@@ -77,7 +77,7 @@ def build_run_options():
     body.appendChild(_make("p", "boss-blurb", "comparison-message"))
     _check_row(body, "districts-toggle", "Settlement districts (place every unit in one of nine districts; each event hits three of them)")  # GE-8
     body.appendChild(_make("p", "districts-blurb", "comparison-message"))
-    _check_row(body, "fog-toggle", "Fog of war, hard mode (each event stays hidden until it arrives)")  # FY-34
+    _check_row(body, "fog-toggle", "Fog of war, hard mode (events stay hidden until they arrive, or until your skills see them)")  # FY-34
     body.appendChild(_make("p", "fog-blurb", "comparison-message"))
     group = _make("fieldset", "curses-group", "run-option-group")
     group.appendChild(_make("legend", None, "", "Cursed seasons (optional, up to three)"))
@@ -142,10 +142,11 @@ def _twist_line():
 
 
 FOG_ON_TEXT = (
-    "On: every event still to come is hidden until it arrives, so there is no forecast, damage estimate or "
-    "upcoming list, and no insurance or bets (they are priced from the forecast). Damage and payout are unchanged."
+    "On: events still to come are hidden until they arrive. A hidden event has no forecast, damage estimate, insurance "
+    "or bet (they are priced from the forecast). Early Warning Systems shows the next event and Mutual Aid Network two "
+    "more. Damage and payout are unchanged."
 )
-FOG_OFF_TEXT = "Off. When on, you invest without knowing what comes next. Emergency actions still work."
+FOG_OFF_TEXT = "Off. When on, you invest without knowing what comes next, unless your skills see it. Emergency actions still work."
 FOG_HIDDEN_LINE = "On. Which events carry one is hidden by the fog."
 
 
