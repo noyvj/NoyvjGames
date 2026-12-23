@@ -283,6 +283,21 @@
        "n": "Ac3",
        "text": "**Easy-read uses OpenDyslexic only if it is already installed, otherwise Verdana with wider spacing. Should the font file be added to the site so it looks the same everywhere?** Recommended: not yet, try the spacing version first.",
        "answered": false
+      },
+      {
+       "n": "Gr9",
+       "text": "**Grid's \"Play today's run\" button now starts the new daily grid (weather on, career perks off, today's demand surges). Should it stay as the single daily button?** Recommended: yes, two daily buttons would confuse.",
+       "answered": false
+      },
+      {
+       "n": "Gr10",
+       "text": "**Should Grid's daily grid get an opt-in leaderboard (counting only runs without extras)?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Lo8",
+       "text": "**Should Loop's daily chain get an opt-in leaderboard?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

@@ -255,3 +255,15 @@ Recommended: yes.
 ### Ac3. Easy-read uses OpenDyslexic only if it is already installed, otherwise Verdana with wider spacing. Should the font file be added to the site so it looks the same everywhere?
 
 Recommended: not yet, try the spacing version first.
+
+### Gr9. Grid's "Play today's run" button now starts the new daily grid (weather on, career perks off, today's demand surges). Should it stay as the single daily button?
+
+Recommended: yes, two daily buttons would confuse.
+
+### Gr10. Should Grid's daily grid get an opt-in leaderboard (counting only runs without extras)?
+
+Recommended: yes.
+
+### Lo8. Should Loop's daily chain get an opt-in leaderboard?
+
+Recommended: yes.

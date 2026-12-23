@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 125;
+const SW_VERSION = 128;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -137,6 +137,7 @@ const PRECACHE_URLS = [
   // H-24: the "next up" achievement chip (games show the closest unearned achievement and its progress).
   "shared/next-achievement.js",
   "shared/next-achievement-auto.js",
+  "shared/mobile-dock.js",
   "shared/readability.css",
   "shared/next-achievement.css",
   "games/sol/index.html",
@@ -255,6 +256,10 @@ const PRECACHE_URLS = [
   "games/grid/index.html",
   "games/grid/style.css",
   "games/grid/game.py",
+  "games/grid/grid_daily.py",
+  "games/grid/grid_daily_ui.py",
+  "games/grid/grid_siting.py",
+  "games/grid/grid_siting_ui.py",
   "games/grid/grid_compare.py",
   "games/grid/grid_dispatch.py",
   "games/grid/grid_dispatch_ui.py",
@@ -558,6 +563,11 @@ const PRECACHE_URLS = [
   "games/loop/index.html",
   "games/loop/style.css",
   "games/loop/game.py",
+  "games/loop/loop-daily.js",
+  "games/loop/loop-dock.js",
+  "games/loop/loop_daily.py",
+  "games/loop/loop_juggle.py",
+  "games/loop/loop_landfill.py",
   "games/loop/autopilot.js",
   "games/loop/loop-lab.js",
   "games/loop/loop-levels.js",

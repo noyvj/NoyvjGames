@@ -1050,7 +1050,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
@@ -1232,12 +1232,12 @@
     },
     {
      "path": "games/grid/boot.js",
-     "bytes": 8226,
+     "bytes": 8310,
      "precached": true
     },
     {
      "path": "games/grid/changelog.json",
-     "bytes": 24941,
+     "bytes": 25582,
      "precached": false
     },
     {
@@ -1277,7 +1277,7 @@
     },
     {
      "path": "games/grid/game.py",
-     "bytes": 16375,
+     "bytes": 16455,
      "precached": true
     },
     {
@@ -1322,7 +1322,7 @@
     },
     {
      "path": "games/grid/grid_campaign.py",
-     "bytes": 7866,
+     "bytes": 7973,
      "precached": true
     },
     {
@@ -1337,7 +1337,7 @@
     },
     {
      "path": "games/grid/grid_career_data.py",
-     "bytes": 13929,
+     "bytes": 14089,
      "precached": true
     },
     {
@@ -1376,6 +1376,16 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_daily.py",
+     "bytes": 6273,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_daily_ui.py",
+     "bytes": 5417,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_difficulty.py",
      "bytes": 2947,
      "precached": true
@@ -1392,7 +1402,7 @@
     },
     {
      "path": "games/grid/grid_extras_handlers.py",
-     "bytes": 12651,
+     "bytes": 13181,
      "precached": true
     },
     {
@@ -1412,7 +1422,7 @@
     },
     {
      "path": "games/grid/grid_handlers_panels.py",
-     "bytes": 14027,
+     "bytes": 14750,
      "precached": true
     },
     {
@@ -1422,7 +1432,7 @@
     },
     {
      "path": "games/grid/grid_loading.py",
-     "bytes": 5648,
+     "bytes": 5796,
      "precached": true
     },
     {
@@ -1472,7 +1482,7 @@
     },
     {
      "path": "games/grid/grid_renderer.py",
-     "bytes": 20145,
+     "bytes": 20258,
      "precached": true
     },
     {
@@ -1482,7 +1492,7 @@
     },
     {
      "path": "games/grid/grid_replay_ui.py",
-     "bytes": 9370,
+     "bytes": 9400,
      "precached": true
     },
     {
@@ -1497,12 +1507,12 @@
     },
     {
      "path": "games/grid/grid_rules.py",
-     "bytes": 31479,
+     "bytes": 33454,
      "precached": true
     },
     {
      "path": "games/grid/grid_runs.py",
-     "bytes": 7700,
+     "bytes": 7823,
      "precached": true
     },
     {
@@ -1541,6 +1551,16 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_siting.py",
+     "bytes": 7305,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_siting_ui.py",
+     "bytes": 6041,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_skyline.py",
      "bytes": 4143,
      "precached": true
@@ -1552,12 +1572,12 @@
     },
     {
      "path": "games/grid/grid_state.py",
-     "bytes": 29859,
+     "bytes": 30253,
      "precached": true
     },
     {
      "path": "games/grid/grid_state_extras.py",
-     "bytes": 12401,
+     "bytes": 12577,
      "precached": true
     },
     {
@@ -1567,7 +1587,7 @@
     },
     {
      "path": "games/grid/grid_state_round.py",
-     "bytes": 25487,
+     "bytes": 25568,
      "precached": true
     },
     {
@@ -1607,17 +1627,17 @@
     },
     {
      "path": "games/grid/grid_whatif.py",
-     "bytes": 6336,
+     "bytes": 6418,
      "precached": true
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 70633,
+     "bytes": 70980,
      "precached": true
     },
     {
      "path": "games/grid/pc-config.json",
-     "bytes": 8193,
+     "bytes": 8213,
      "precached": false
     },
     {
@@ -1627,7 +1647,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 77359,
+     "bytes": 77720,
      "precached": true
     },
     {
@@ -1682,7 +1702,7 @@
     },
     {
      "path": "games/grid/style-6-features.css",
-     "bytes": 4504,
+     "bytes": 5367,
      "precached": true
     },
     {
@@ -1697,7 +1717,7 @@
     },
     {
      "path": "games/grid/todays-run.js",
-     "bytes": 748,
+     "bytes": 796,
      "precached": true
     },
     {
@@ -1830,12 +1850,17 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
      "precached": false
+    },
+    {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
     },
     {
      "path": "shared/night-mode.css",
@@ -1985,7 +2010,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15216016,
+   "bytes": 15256561,
    "bytes_complete": true
   },
   "tide": {
@@ -2037,7 +2062,7 @@
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 63459,
+     "bytes": 63529,
      "precached": true
     },
     {
@@ -2052,7 +2077,7 @@
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 67961,
+     "bytes": 68031,
      "precached": true
     },
     {
@@ -2440,12 +2465,17 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
      "precached": false
+    },
+    {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
     },
     {
      "path": "shared/night-mode.css",
@@ -2585,7 +2615,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15139405,
+   "bytes": 15147968,
    "bytes_complete": true
   },
   "aftermath": {
@@ -2995,7 +3025,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
@@ -3812,7 +3842,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59393,
+     "bytes": 59463,
      "precached": true
     },
     {
@@ -3842,7 +3872,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 63704,
+     "bytes": 63774,
      "precached": true
     },
     {
@@ -4178,6 +4208,11 @@
      "precached": false
     },
     {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
      "path": "shared/night-mode.css",
      "bytes": 2951,
      "precached": true
@@ -4310,7 +4345,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15030039,
+   "bytes": 15038602,
    "bytes_complete": true
   },
   "loop": {
@@ -4327,12 +4362,12 @@
     },
     {
      "path": "games/loop/boot.js",
-     "bytes": 4697,
+     "bytes": 5268,
      "precached": true
     },
     {
      "path": "games/loop/changelog.json",
-     "bytes": 20295,
+     "bytes": 21646,
      "precached": false
     },
     {
@@ -4352,12 +4387,22 @@
     },
     {
      "path": "games/loop/game.py",
-     "bytes": 13532,
+     "bytes": 13782,
      "precached": true
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 54195,
+     "bytes": 54528,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-daily.js",
+     "bytes": 1182,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-dock.js",
+     "bytes": 5264,
      "precached": true
     },
     {
@@ -4372,7 +4417,7 @@
     },
     {
      "path": "games/loop/loop_achievements.py",
-     "bytes": 19224,
+     "bytes": 19978,
      "precached": true
     },
     {
@@ -4387,7 +4432,7 @@
     },
     {
      "path": "games/loop/loop_best_ghost.py",
-     "bytes": 7380,
+     "bytes": 7402,
      "precached": true
     },
     {
@@ -4402,12 +4447,17 @@
     },
     {
      "path": "games/loop/loop_career.py",
-     "bytes": 18191,
+     "bytes": 18222,
      "precached": true
     },
     {
      "path": "games/loop/loop_changelog.py",
      "bytes": 3246,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_daily.py",
+     "bytes": 7761,
      "precached": true
     },
     {
@@ -4417,7 +4467,7 @@
     },
     {
      "path": "games/loop/loop_franchise.py",
-     "bytes": 3305,
+     "bytes": 3328,
      "precached": true
     },
     {
@@ -4427,7 +4477,7 @@
     },
     {
      "path": "games/loop/loop_handlers.py",
-     "bytes": 21119,
+     "bytes": 21797,
      "precached": true
     },
     {
@@ -4436,18 +4486,28 @@
      "precached": true
     },
     {
+     "path": "games/loop/loop_juggle.py",
+     "bytes": 13721,
+     "precached": true
+    },
+    {
      "path": "games/loop/loop_lab.py",
      "bytes": 5213,
      "precached": true
     },
     {
+     "path": "games/loop/loop_landfill.py",
+     "bytes": 4525,
+     "precached": true
+    },
+    {
      "path": "games/loop/loop_ledger.py",
-     "bytes": 15729,
+     "bytes": 15951,
      "precached": true
     },
     {
      "path": "games/loop/loop_loading.py",
-     "bytes": 11300,
+     "bytes": 11870,
      "precached": true
     },
     {
@@ -4457,7 +4517,7 @@
     },
     {
      "path": "games/loop/loop_model.py",
-     "bytes": 37220,
+     "bytes": 40616,
      "precached": true
     },
     {
@@ -4472,22 +4532,22 @@
     },
     {
      "path": "games/loop/loop_puzzles.py",
-     "bytes": 10491,
+     "bytes": 10668,
      "precached": true
     },
     {
      "path": "games/loop/loop_readouts.py",
-     "bytes": 19250,
+     "bytes": 19395,
      "precached": true
     },
     {
      "path": "games/loop/loop_renderer.py",
-     "bytes": 22984,
+     "bytes": 23124,
      "precached": true
     },
     {
      "path": "games/loop/loop_rules.py",
-     "bytes": 33533,
+     "bytes": 35864,
      "precached": true
     },
     {
@@ -4497,12 +4557,12 @@
     },
     {
      "path": "games/loop/loop_runstate.py",
-     "bytes": 4163,
+     "bytes": 4290,
      "precached": true
     },
     {
      "path": "games/loop/loop_savegame.py",
-     "bytes": 12453,
+     "bytes": 12870,
      "precached": true
     },
     {
@@ -4512,7 +4572,7 @@
     },
     {
      "path": "games/loop/loop_slots.py",
-     "bytes": 8343,
+     "bytes": 8353,
      "precached": true
     },
     {
@@ -4522,7 +4582,7 @@
     },
     {
      "path": "games/loop/loop_summaries.py",
-     "bytes": 13249,
+     "bytes": 13462,
      "precached": true
     },
     {
@@ -4532,7 +4592,7 @@
     },
     {
      "path": "games/loop/pc-config.json",
-     "bytes": 3788,
+     "bytes": 3811,
      "precached": false
     },
     {
@@ -4542,7 +4602,7 @@
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 57543,
+     "bytes": 57893,
      "precached": true
     },
     {
@@ -4602,7 +4662,7 @@
     },
     {
      "path": "games/loop/style-6-features.css",
-     "bytes": 18212,
+     "bytes": 20963,
      "precached": true
     },
     {
@@ -4728,9 +4788,29 @@
      "precached": true
     },
     {
+     "path": "shared/mobile-dock.js",
+     "bytes": 3392,
+     "precached": true
+    },
+    {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
      "precached": false
+    },
+    {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
+     "path": "shared/next-achievement.css",
+     "bytes": 2668,
+     "precached": true
+    },
+    {
+     "path": "shared/next-achievement.js",
+     "bytes": 9348,
+     "precached": true
     },
     {
      "path": "shared/night-mode.css",
@@ -4780,6 +4860,11 @@
     {
      "path": "shared/save-widget.js",
      "bytes": 106612,
+     "precached": true
+    },
+    {
+     "path": "shared/seed.js",
+     "bytes": 29099,
      "precached": true
     },
     {
@@ -4860,7 +4945,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14946769,
+   "bytes": 15047037,
    "bytes_complete": true
   },
   "drift": {
@@ -5980,7 +6065,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
@@ -6735,7 +6820,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
@@ -7135,7 +7220,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -7919,7 +8004,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
@@ -8369,7 +8454,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
@@ -9293,7 +9378,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",
@@ -16228,7 +16313,7 @@
     {
      "path": "shared/mobile-dock.js",
      "bytes": 3392,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/mobile-hud.js",

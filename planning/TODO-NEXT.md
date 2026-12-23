@@ -361,7 +361,7 @@ Dropped (you said no): CA-15.
 
 - [x] R4-GR-1: (big) Add city growth that includes electrifying transport and heating, so demand jumps are announced as stories ("Bus fleets go electric in 3 rounds"). You learn why clean power matters for more than lights. [local AI: in steps]
 - [ ] R4-GR-2: (small) Announce big new demand a few rounds ahead ("A data centre opens in 3 rounds, +40 demand"). You can plan builds instead of being surprised. [local AI: yes]
-- [ ] R4-GR-3: (big) Add transmission lines: plants far from the city can only deliver fully if you build and pay for lines. You get a planning puzzle about where power is made versus used. [needs you]
+- [x] R4-GR-3: (big) Add transmission lines: plants far from the city can only deliver fully if you build and pay for lines. You get a planning puzzle about where power is made versus used. [needs you]
 - [ ] R4-GR-4: (big) Add a winter and summer split to each round, because summer air conditioning and winter heating create different peaks that different plants cover best. You see why one plant type is never enough. [needs you]
 - [ ] R4-GR-5: (big) Add community consultation when you build: residents voice different views (jobs, noise, safety, view) and you pick a compensation option. You see several points of view on every plant. [Claude: backend]
 - [ ] R4-GR-6: (small) Add repowering: convert an old coal plant into a gas or biomass plant for a fee instead of fully retiring it. You get a middle option and a taste of how real utilities decide. [local AI: yes]

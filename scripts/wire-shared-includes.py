@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXCLUDE_GAMES = set()
 # H-24: games whose folder another session was editing when the next-up chip was wired; remove a slug
 # (and run this script) to give it the chip.
-NEXT_UP_LATER = {"loop", "tide", "thaw", "grid"}
+NEXT_UP_LATER = set()
 # Hub pages that load shared/theme.js and are public (owner pages and the 404 shell are left out).
 HUB_PAGES = ["index.html", "settings.html", "help.html", "credits.html", "achievements.html",
              "map.html", "my-stats.html", "steward.html", "whats-new.html", "roadmap.html", "sources.html", "terms.html",
