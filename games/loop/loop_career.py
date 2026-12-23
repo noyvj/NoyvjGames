@@ -1,5 +1,8 @@
 """The career that survives Start New Chain: founder rank, name plates, secret goods, speed flags, ring themes."""
 
+import json
+import os
+
 from js import document
 
 import loop_runstate as runstate
@@ -27,7 +30,7 @@ FOUNDER_RANKS = (
     ("Director", 220), ("Chief Circularity Officer", 330), ("Founder", 480),
 )
 CAREER_SPEED_FLAGS = ("cycle12", "lean", "no_trade")
-CAREER_BEST_FIELDS = ("fastest_close", "lowest_extraction", "best_score", "best_streak")
+CAREER_BEST_FIELDS = ("fastest_close", "lowest_extraction", "best_score", "best_streak", "best_circular")
 
 
 def founder_stats():
@@ -131,6 +134,10 @@ def _update_career():
             best["best_score"] = score
         if runstate.chain.best_closed_loop_streak > best.get("best_streak", 0):
             best["best_streak"] = runstate.chain.best_closed_loop_streak
+        if runstate.chain.circular_fraction_log:  # GH-22: the best single cycle, for the material cards
+            pct = round(100 * max(runstate.chain.circular_fraction_log), 1)
+            if pct > best.get("best_circular", 0.0):
+                best["best_circular"] = pct
         if runstate.chain.first_loop_closed_cycle is not None:
             fastest = best.get("fastest_close")
             if fastest is None or runstate.chain.first_loop_closed_cycle < fastest:
@@ -233,3 +240,62 @@ def render_ring_themes():
                 settings.applyRingTheme("standard")
         except Exception:  # noqa: BLE001 -- a cosmetic bridge must never break rendering
             pass
+
+
+# GH-22 / FY-36: material cards. Six per goods category, unlocked by the best circular share (in percent) any
+# chain of that goods has reached in one cycle. The facts are Wikipedia's (data/materials.json, dated snapshot,
+# read live when the panel opens).
+CARD_THRESHOLDS = (10, 25, 40, 60, 80, 100)
+CARD_RARITY = ("common", "common", "uncommon", "rare", "epic", "legendary")
+
+
+def read_data_json(window_name, filename):
+    """The JSON text the page put on `window` (boot.js), else the data file next to this module; None if neither parses."""
+    try:
+        import js as _js  # noqa: PLC0415 -- Pyodide / the pytest fake only
+        raw = getattr(_js, window_name, None)
+    except ImportError:
+        raw = None
+    try:
+        if raw is None:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", filename), encoding="utf-8") as handle:
+                raw = handle.read()
+        return json.loads(str(raw))
+    except (ValueError, OSError):
+        return None
+
+
+def load_materials():
+    return read_data_json("MATERIALS_JSON", "materials.json")
+
+
+def material_cards(data, category):
+    """The six cards of one goods category, in file order."""
+    items = [m for m in data.get("materials", []) if m.get("category") == category]
+    return [
+        {"material": m["material"], "fact": m["fact"], "url": m.get("url", ""), "api": m.get("api", ""),
+         "threshold": CARD_THRESHOLDS[i], "rarity": CARD_RARITY[i]}
+        for i, m in enumerate(items[:len(CARD_THRESHOLDS)])
+    ]
+
+
+def best_circular_percent(category):
+    """The best one-cycle circular percent for the goods, counting the chain in play."""
+    value = career_best.get(category, {}).get("best_circular", 0.0)
+    if runstate.chain.picked_category == category and runstate.chain.circular_fraction_log:
+        value = max(value, round(100 * max(runstate.chain.circular_fraction_log), 1))
+    return value
+
+
+def card_unlocked(category, card):
+    return best_circular_percent(category) >= card["threshold"]
+
+
+def card_progress(data):
+    """(cards unlocked, cards in all) over every goods category."""
+    found = total = 0
+    for category in ALL_GOODS:
+        for card in material_cards(data, category):
+            total += 1
+            found += 1 if card_unlocked(category, card) else 0
+    return found, total

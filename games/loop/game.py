@@ -74,6 +74,7 @@ _PART_NAMES = (
     "loop_planner",
     "loop_ghost_codes",
     "loop_narrator",
+    "loop_cards",
     "loop_savegame",
     "loop_renderer",
     "loop_handlers",

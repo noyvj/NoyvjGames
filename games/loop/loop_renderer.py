@@ -17,6 +17,7 @@ from loop_messages import (
     _request_community_comparison, chain_flow_message, circular_trend_message, cycles_to_close_loop_message,
     real_world_comparison_message, render_scorecard, sector_comparison_message, vignette_message,
 )
+from loop_cards import render_cards
 from loop_narrator import render_narrator
 from loop_planner import render_planner
 from loop_readouts import (
@@ -221,6 +222,7 @@ def render():
     # H-22: a live tab title.
     document.title = f"Loop - C{runstate.chain.cycle_number} - {runstate.chain.circular_fraction_this_cycle() * 100:.0f}% circular"
     render_career()
+    render_cards()
     render_ledger_and_past()
     render_ring_themes()
     note_lines = load_note_lines()
