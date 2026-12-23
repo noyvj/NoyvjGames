@@ -20,6 +20,7 @@ Working title: *Le Champ de Mots* ("The Field of Words") — open to renaming.
 - Nothing on the farm runs on a timer or an animation; the arcade minigames (`champ_minigames_*`) are the only timed things. All 23 rows are open from the start (no pacing gate).
 - Every practice or minigame action must feed `record_practice(mode, correct)` so it visibly counts (see "Practice rule" below); the ledger never changes SRS state.
 - Saves: `get_state()`/`load_state()` is the shared save widget's contract; old saves must load unchanged.
+- Randomness: the minigame, drill and question randomness is deliberately unseeded (Le Champ de Mots is a study tool, not a scored seeded run); `shared/tests/test_runtime_random_use.py` lists the Champ files with that reason (Z-1d).
 
 ## 11. Milestone Sequence & Status
 
