@@ -250,3 +250,14 @@ html[data-theme="light"] .founding-skill { background: #ffffff; border-color: #5
 html[data-theme="light"] .founding-skill[data-state="owned"] { border-color: #8a6410; background: #fbf3dc; }
 html[data-high-contrast="true"] .founding-skill { background: #000000; border-color: #ffffff; }
 html[data-high-contrast="true"][data-theme="light"] .founding-skill { background: #ffffff; border-color: #000000; }
+
+/* GE-24 and the run options after it: the Run options panel (a select, optional checkboxes, plain-text status) */
+.run-option-label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; margin: 0.4rem 0; }
+.run-option-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin: 0.3rem 0; }
+.run-option-check input { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
+.run-option-group { border: 1px solid rgba(140, 160, 255, 0.25); border-radius: 8px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; }
+.run-option-group legend { font-size: 0.85rem; padding: 0 0.3rem; }
+@media (pointer: coarse), (max-width: 640px) {
+  .run-option-check { min-height: 44px; }
+  .run-option-check input { width: 1.6rem; height: 1.6rem; }
+}

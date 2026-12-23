@@ -33,6 +33,7 @@ from aftermath_persist import (
 )
 from aftermath_renderer import render
 from aftermath_rules import EVENT_LABEL, GROWTH_COST, RESILIENCE_COST, SCENARIOS, SKILLS
+from aftermath_runoptions import apply_run_options
 from aftermath_runview import _copy_to_clipboard, announce, event_announcement, run_summary_text
 from aftermath_skillmap import note_skill_reveal, render_skill_move, reveal_text, skill_rank_callout_text
 from aftermath_tools import (
@@ -431,6 +432,15 @@ def on_scenario_change(event=None):
     value = document.getElementById("scenario-select").value
     if value in SCENARIOS and runstate.run.event_index == 0 and not runstate.run.is_complete() and not runstate.run.normalised:
         runstate.run = RunState(run_number=runstate.run.run_number, extended=runstate.run.extended, scenario=value)
+        apply_run_options(runstate.run)  # GE-24: a new RunState forgets the Run options, so read them again
+    render()
+
+
+def on_run_options_change(event=None):
+    """GE-24: a change in the Run options panel applies to the run that has not started yet (a run under way
+    keeps what it began with; between runs the controls are read when the next run starts)."""
+    if runstate.run.can_change_options():
+        apply_run_options(runstate.run)
     render()
 
 

@@ -257,6 +257,9 @@ ELEMENT_IDS = [
     "chronicle-copy-button",
     "chronicle-copy-status",
     "chronicle-copy-area",
+    # GE-24: the Run options panel.
+    "run-options-panel",
+    "run-options-body",
 ]
 for _skill in SKILL_IDS:
     ELEMENT_IDS += [

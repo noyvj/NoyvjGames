@@ -7,7 +7,7 @@ from aftermath_achievements import (
     legacy_message, progress_comparison, progress_message, societal_memory_message,
     update_achievements_display,
 )
-from aftermath_bonuses import entry_aid, growth_income_now, render_neighbour_aid
+from aftermath_bonuses import entry_aid, render_neighbour_aid
 from aftermath_challenges import challenge_result_text, render_builder, render_challenge, render_ghost
 from aftermath_chronicle import render_chronicle, render_founding
 from aftermath_codex import (
@@ -33,6 +33,7 @@ from aftermath_rules import (
     EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, EVENT_SCHEDULE, SCENARIOS, SKILLS, adjusted_text,
     severity_label,
 )
+from aftermath_runoptions import render_run_options
 from aftermath_runview import (
     epitaph_hidden, epitaph_text, flawless_hint_text, knowledge_breakdown_lines, knowledge_preview_detail,
     render_damage_popup, render_damage_waterfall, render_run_timer, render_schedule_strip, skill_helps_text,
@@ -86,6 +87,7 @@ def render():
     render_settlement_look()  # GE-25
     render_hit_number()  # GE-14
     render_run_timer()  # GE-23
+    render_run_options()  # GE-24
     render_dock_resources()  # E-26
     render_chronicle()  # E-7
     render_challenge()  # E-4
@@ -93,7 +95,7 @@ def render():
     document.getElementById("resources-display").innerText = f"Resources: {runstate.run.resources:.0f}"
     document.getElementById("resilience-display").innerText = f"Resilience: {runstate.run.resilience_capacity}"
     document.getElementById("growth-display").innerText = (
-        f"Growth: {runstate.run.growth_capacity} (+{growth_income_now(runstate.run.growth_capacity)} resources/event)"
+        f"Growth: {runstate.run.growth_capacity} (+{runstate.run.growth_income()} resources/event)"
     )
     document.getElementById("runs-completed-display").innerText = runs_completed_text()  # E4/E25
     document.getElementById("settlement-badge-toughest").classList.remove("settlement-badge--earned")

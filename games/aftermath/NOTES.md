@@ -1785,3 +1785,8 @@ def test_the_send_button_sends_and_the_line_says_so(game_env):
   "Convoy on the road", click `#undo-allocation-button`, `#convoy-panel` visible again; `page.errors == []`.
 - **Lifetime Stats line** (with the clinic line): after the heading, when `runstate.meta.get("convoys_sent")`, a `<p>`
   "Relief convoys sent: N (X resources)".
+
+## Run variants: starting twists (GE-24, 2026-12-23)
+- `aftermath_variants.py` (after `aftermath_rules`) holds the fixed tables (`TWISTS`) and pure helpers; `aftermath_runoptions.py` (after `aftermath_model_run`) builds the Run options panel's controls in Python (`build_run_options`, so `index.html` only holds the empty `#run-options-panel`/`#run-options-body`, which keeps it under its cap), reads them into a new run (`apply_run_options`) and keeps them in step with the live run (`render_run_options`). A new option control goes in `build_run_options`, its id in `RUN_OPTION_IDS`, and its read/write in `apply_run_options`.
+- Twist: `RunState.twist` (key of `TWISTS`, default `none`), `set_twist(key)` (delta based, never stacks, only while `can_change_options()`), `growth_locked()`, `growth_lost()`, `growth_income()`. `get_state()` writes `twist` only when it is not `none`; `load_state` accepts a missing or unknown value (no twist) and does not re-apply the deltas (the saved numbers already hold them). "Surprise me" is `twist_for_run_number(n)`, a pure function of the run number.
+- Tests: `tests/test_twists.py`.

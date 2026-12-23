@@ -24,6 +24,7 @@ from aftermath_rules import (
     STARTING_RESOURCES, entry_is_flawless, event_severity, flawless_count, severity_label,
 )
 from aftermath_skillmap import record_skill_progress
+from aftermath_variants import DEFAULT_TWIST, TWISTS, clean_twist
 
 
 class RunState:
@@ -95,6 +96,37 @@ class RunState:
         # E-18: how the most recent event's damage was worked out. In memory
         # only (never saved): after a load there is no breakdown to show.
         self.last_breakdown = None
+        # GE-24: the starting twist this run began with (a key of TWISTS). Saved only when it is not "none".
+        self.twist = DEFAULT_TWIST
+
+    def can_change_options(self):
+        """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
+        return self.event_index == 0 and not self.allocation_history and not self.is_complete()
+
+    def set_twist(self, key):
+        """GE-24: begins the run with a quirk, taking back the previous one's changes first, so choosing again never
+        stacks. Returns False (nothing changed) once the run is under way, and for a friend's challenge run."""
+        key = clean_twist(key)
+        if not self.can_change_options() or (self.normalised and key != DEFAULT_TWIST):
+            return False
+        old, new = TWISTS[self.twist], TWISTS[key]
+        self.resources += new["resources"] - old["resources"]
+        self.resilience_capacity += new["resilience"] - old["resilience"]
+        self.growth_capacity += new.get("growth", 0) - old.get("growth", 0)
+        self.starting_resources = self.resources
+        self.twist = key
+        return True
+
+    def growth_locked(self):
+        """GE-24: Rich Start cannot buy growth this run."""
+        return bool(TWISTS[self.twist]["growth_locked"])
+
+    def growth_lost(self):
+        return TWISTS[self.twist]["growth_lost"]
+
+    def growth_income(self):
+        """The resources growth pays at each event (GE-24: some twists make the first units pay nothing)."""
+        return max(0, self.growth_capacity - self.growth_lost()) * GROWTH_INCOME_PER_UNIT
 
     @property
     def aid_given(self):
@@ -140,7 +172,7 @@ class RunState:
         return True
 
     def invest_growth(self, record=True):
-        if self.resources < GROWTH_COST:
+        if self.growth_locked() or self.resources < GROWTH_COST:
             return False
         self.resources -= GROWTH_COST
         self.growth_capacity += 1
@@ -220,6 +252,8 @@ class RunState:
         the original rule (one unit whenever it is affordable); x5 and Max
         stop at the resource limit and, for resilience, at the 85% cap."""
         cost = RESILIENCE_COST if kind == "resilience" else GROWTH_COST
+        if kind == "growth" and self.growth_locked():  # GE-24
+            return 0
         affordable = int(self.resources // cost)
         if step == 1:
             return 1 if affordable >= 1 else 0
@@ -319,7 +353,7 @@ class RunState:
             return False
 
         self._timer_touch()  # GE-23
-        self.resources += self.growth_capacity * GROWTH_INCOME_PER_UNIT
+        self.resources += self.growth_income()  # GE-24: a twist can make the first units pay nothing
         aid = neighbour_aid_due(self)  # R-31: planned, shown beforehand, a fixed function of the run number
         self.resources += aid
 

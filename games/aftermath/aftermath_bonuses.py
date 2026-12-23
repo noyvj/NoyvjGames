@@ -57,19 +57,19 @@ def early_warning_mitigation_bonus(unlocked=None):
     return 0.10 if "early_warning" in tree and "early_warning" not in founding_silenced(tree) else 0.0
 
 
-def growth_income_now(growth_capacity):
-    """E20: the growth payoff the player is actually earning right now."""
-    return growth_capacity * GROWTH_INCOME_PER_UNIT
+def growth_income_now(growth_capacity, lost=0):
+    """E20: the growth payoff the player is actually earning right now (GE-24: `lost` units pay nothing)."""
+    return max(0, growth_capacity - lost) * GROWTH_INCOME_PER_UNIT
 
 
-def growth_button_label(growth_capacity, units=1):
+def growth_button_label(growth_capacity, units=1, lost=0):
     """E20: the button shows the real current payoff and what one more
     unit would make it, instead of a static per-unit number. E-15: with a
     bigger step the label names the units and the total cost."""
     count = f" x{units}" if units > 1 else ""
     return (
-        f"Invest in Growth{count} ({GROWTH_COST * units}) · +{growth_income_now(growth_capacity)}"
-        f" → +{growth_income_now(growth_capacity + units)} resources/event"
+        f"Invest in Growth{count} ({GROWTH_COST * units}) · +{growth_income_now(growth_capacity, lost)}"
+        f" → +{growth_income_now(growth_capacity + units, lost)} resources/event"
     )
 
 

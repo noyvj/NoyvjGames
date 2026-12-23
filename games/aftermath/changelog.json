@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-23",
+    "entry": "New: Run options (a Run options panel, or Menu > Game on the Desktop layout) with starting twists. Before your first event, pick Rich Start (+60 resources, growth locked), Fortified Slum (+2 resilience, your first growth unit pays nothing), Steady Hands (+1 growth unit, -30 resources) or \"Surprise me\", which is fixed by the run number so you can read what it will be beforehand. Choosing again never stacks, the panel locks once the run is under way and says what is active, a friend's challenge run ignores it, and every other run plays exactly as before."
+  },
+  {
     "date": "2026-10-12",
     "entry": "New: a Today's run button in the Run codes window (Menu > Records on the Desktop layout). It starts the classic schedule at the UTC date's seed, so everyone who plays it that day faces the same events and the same severity pattern. Like a friend's challenge, it switches your skill tree and memory off and earns no knowledge, so it never touches your history. It only starts between runs (a run under way is never replaced, and the button tells you how to finish or save it first), and finishing it counts once for the day in the hub's Today strip. A day you skip costs nothing."
   },

@@ -97,6 +97,15 @@
       "label": "🌍 Community"
     },
     {
+      "id": "pc-run-options-panel",
+      "title": "Run options",
+      "members": [
+        "#run-options-panel"
+      ],
+      "group": "Game",
+      "label": "🎲 Run options"
+    },
+    {
       "id": "pc-presets-panel",
       "title": "Allocation presets",
       "members": [

@@ -27,7 +27,7 @@ from aftermath_handlers import (
     on_founding_event, on_import_progress, on_invest_growth, on_invest_resilience, on_neighbour_aid_setting,
     on_past_runs_controls_change, on_past_runs_event, on_preset_apply, on_preset_from_turn,
     on_preset_list_event, on_preset_save, on_preset_select, on_reset_skill_tree, on_resolve_event,
-    on_run_timer_setting, on_save_health_export, on_scenario_change, on_settlement_name_change,
+    on_run_options_change, on_run_timer_setting, on_save_health_export, on_scenario_change, on_settlement_name_change,
     on_skill_filter_clear, on_skill_map_pin, on_skill_map_search, on_skill_map_unlock, on_skill_move,
     on_skill_move_select, on_skill_search, on_toggle_achievements, on_toggle_changelog, on_toggle_chronicle,
     on_toggle_codex, on_toggle_ghost, on_toggle_info_page, on_toggle_mentor, on_toggle_past_runs,
@@ -36,6 +36,7 @@ from aftermath_handlers import (
 from aftermath_pastruns import load_mentor_enabled
 from aftermath_persist import _el, probe_storage
 from aftermath_renderer import _make_step_handler, render
+from aftermath_runoptions import RUN_OPTION_IDS, build_run_options
 from aftermath_rules import SKILLS
 from aftermath_skillmap import build_skill_map, clear_skill_map_selection
 from aftermath_tools import build_skill_filter_chips
@@ -48,6 +49,7 @@ from aftermath_tools import build_skill_filter_chips
 _PART_NAMES = (
     "aftermath_runstate",
     "aftermath_rules",
+    "aftermath_variants",
     "aftermath_persist",
     "aftermath_skilltree",
     "aftermath_bonuses",
@@ -62,6 +64,7 @@ _PART_NAMES = (
     "aftermath_chronicle",
     "aftermath_flourish",
     "aftermath_model_run",
+    "aftermath_runoptions",
     "aftermath_renderer",
     "aftermath_actions",
     "aftermath_savestate",
@@ -118,6 +121,9 @@ def _wire_round3_batch2():
     cached older page that lacks the element)."""
     probe_storage()
     build_skill_filter_chips()
+    build_run_options()  # GE-24 and the options after it: the controls are built here, then wired
+    for _option_id in RUN_OPTION_IDS:
+        _listen(_option_id, "change", on_run_options_change)
     build_library_buttons()
     _listen("skill-search-input", "input", on_skill_search)
     _listen("skill-filter-clear", "click", on_skill_filter_clear)
