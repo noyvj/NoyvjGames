@@ -22,11 +22,12 @@ from drift_handlers import (
     _make_policy_handler, _make_skin_handler, _make_template_apply_handler, _make_template_rename_handler,
     _make_template_save_handler, _make_trend_layer_handler, _make_trend_range_handler, on_advance_round,
     on_autopilot_change, on_autopilot_run, on_brace, on_copy_ledger_csv, on_copy_summary,
-    on_dismiss_load_note, on_ledger_filter, on_ledger_sort, on_open_neighbor, on_play_rounds, on_reallocate,
+    on_dismiss_load_note, on_toggle_ghost, on_ledger_filter, on_ledger_sort, on_open_neighbor, on_play_rounds, on_reallocate,
     on_region_name_input, on_reset_round, on_rewind, on_support_neighbor, on_toggle_accelerated_severity,
     on_toggle_achievements, on_toggle_calendar, on_toggle_changelog, on_toggle_coda, on_toggle_collection,
     on_systems_click, on_toggle_crisis_start, on_toggle_dual, on_toggle_info_page, on_toggle_ledger, setup_batch3,
 )
+from drift_ghost import _ghost_el
 from drift_messages import CODA_LEGACY_CHOICES
 from drift_pages import update_changelog_display
 from drift_plans import TEMPLATE_SLOTS
@@ -61,6 +62,7 @@ _PART_NAMES = (
     "drift_settings",
     "drift_loading",
     "drift_report",
+    "drift_ghost",
     "drift_newsview",
     "drift_seasons",
     "drift_grants",
@@ -68,6 +70,7 @@ _PART_NAMES = (
     "drift_decisions",
     "drift_dual",
     "drift_extras",
+    "drift_weekly",
     "drift_renderer",
     "drift_handlers",
     "drift_savestate",
@@ -213,6 +216,9 @@ def setup():
     document.getElementById("ledger-sort-select").addEventListener("change", create_proxy(on_ledger_sort))
     document.getElementById("ledger-filter-select").addEventListener("change", create_proxy(on_ledger_filter))
     document.getElementById("ledger-copy-area").hidden = True
+    ghost_toggle = _ghost_el("ghost-toggle")  # Z-3e4
+    if ghost_toggle is not None:
+        ghost_toggle.addEventListener("change", create_proxy(on_toggle_ghost))
     setup_batch3()
     _reset_undo_state()
     update_changelog_display()

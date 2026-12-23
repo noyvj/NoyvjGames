@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-23",
+      "entry": "New: the weekly challenge. In weeks when the hub picks SOL, a small card in the corner sets a goal for Earth (a lean, clean Earth, or a green economy) and lists every condition with its current number. Tap Take it on and it is checked about once a second; it says when all of them hold at once. It changes nothing in the game, nothing is timed and you can step back at any time."
+    },
+    {
       "date": "2026-10-12",
       "entry": "Changed: the Ghost Run now reads through the site's shared ghost. Nothing about the race, your recordings or your save changes, and older recordings keep working. A screen reader now also gets one plain sentence about the race (for example: ghost: you are 3 points ahead of your best run at checkpoint 12), refreshed every few checkpoints rather than at every one. The Ghost run switch still turns the whole thing off."
     },

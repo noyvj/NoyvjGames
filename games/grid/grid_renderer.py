@@ -13,6 +13,7 @@ from grid_rules import (
     PLANT_ICON, PLANT_LABEL, PLANT_TYPES, RENEWABLE_SUBSIDY_COST_MULTIPLIER, SCENARIOS,
     STEEP_DEMAND_GROWTH_MULTIPLIER, WEAR_TIER_GLYPH,
 )
+from grid_weekly import sync_weekly
 from grid_whatif import render_career_whatif
 from grid_career_data import career_points_available
 from grid_career_actions import unlock_career_perk
@@ -310,6 +311,7 @@ def render():
         mix_pct = runstate.state.capacity_share(plant_type) * 100
         document.getElementById(f"{plant_type}-mix-bar").style.width = f"{mix_pct:.0f}%"
         document.getElementById(f"{plant_type}-mix-pct").innerText = f"{mix_pct:.0f}%"
+    sync_weekly(render)  # Z-6: the weekly challenge card, when this is Grid's week
 
 
 def update_career_panel():

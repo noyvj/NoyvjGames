@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-23",
+      "entry": "New: the weekly challenge. In weeks when the hub picks Grid, a small card in the corner offers one of three campaign levels (Coal town, Old guard, Net-zero grid). Tap Take it on and, if you have not built anything yet, the level is started for you; the card then tracks it and says when you have won it. It is a campaign run, so it stays unranked, nothing is timed, and you can step back at any time with nothing lost."
+    },
+    {
+      "date": "2026-12-23",
       "entry": "New: Replay codes. A new Replay code panel turns your run into a short checked code (GRIDRP1:...) from its seed, its scenario and the builds, retires and maintenance you did each round. Paste a code, and a read-only viewer replays it on a grid of its own, one round at a time, ending with the grade and clean score. The viewer never touches your game, and says so when a replay differs from what the code claims (policies, demand response, grants and career perks are not in the code)."
     },
     {

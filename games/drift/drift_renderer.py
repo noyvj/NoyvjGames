@@ -7,6 +7,7 @@ from drift_achievements import _ever_reached_critical_strain, update_achievement
 from drift_collection import render_collection_summary, render_skins
 from drift_extras import render_extras
 from drift_ledger import render_ledger
+from drift_ghost import maybe_update_ghost
 from drift_loading import render_load_note
 from drift_messages import (
     ARRIVAL_STREAM_MAX_DOTS, CONTROL_REGION_TOOLTIP, SEVERITY_DENSITY_CALLOUT_TEXT, _render_coda_comparison,
@@ -35,6 +36,7 @@ from drift_rules import (
 from drift_tiers import _maybe_update_tier_best
 from drift_trendgraph import wellbeing_band
 from drift_undo import render_round_tools
+from drift_weekly import sync_weekly
 from drift_visuals import (
     REGION_VISUAL_BUILDING_IDS, _pulse, region_visual_building_count, region_visual_height_scale,
     render_pending_pipeline, scaled_seconds, strain_consequence_message, strain_heartbeat_seconds,
@@ -108,6 +110,7 @@ def render():
     render_learning()
     update_achievements_display()
     _maybe_update_personal_best()
+    maybe_update_ghost()  # Z-3e4
     _maybe_update_tier_best()  # I-25
     render_personal_best()
     document.getElementById("round-display").innerText = f"Round {region.round_number}"
@@ -313,6 +316,7 @@ def render():
 
     # I1: strain/wellbeing trend graph (I-12 layers and event markers, I-16 range and crosshair).
     render_trend_graph()
+    sync_weekly(render)  # Z-6: the weekly challenge card, when this is Drift's week
 
     coda_button = document.getElementById("coda-button")
     coda_button.hidden = not region.has_long_horizon_story()

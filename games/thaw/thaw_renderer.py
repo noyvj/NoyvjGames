@@ -15,6 +15,7 @@ from thaw_mechanics import (
 )
 from thaw_model import SECONDARY_REGIONS, deg, invest_cost, output_income_per_unit, region, region_b, region_c
 from thaw_pace import _maybe_update_pace, ghost_sentence, pace_values, render_pace
+from thaw_weekly import sync_weekly
 from thaw_panels import (
     render_climate_scientist, render_info_page, update_changelog_display, update_community_compare_panel,
 )
@@ -303,3 +304,4 @@ def render():
     render_history_readout()
     record_skin_unlocks()  # GG-18
     render_skins()
+    sync_weekly(render)  # Z-6: the weekly challenge card, when this is Thaw's week

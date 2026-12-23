@@ -386,6 +386,12 @@ button.primary:disabled::after {
   stroke-width: 1.5;
   stroke-dasharray: 1.5 3;
 }
+.trend-line--ghost { stroke: #9aa3b5; stroke-width: 1.5; stroke-dasharray: 7 4; opacity: 0.6; fill: none; pointer-events: none; }
+.trend-ghost-label { font-size: 6px; fill: #9aa3b5; opacity: 0.85; pointer-events: none; }
+html[data-theme="light"] .trend-line--ghost { stroke: #5a6378; }
+html[data-theme="light"] .trend-ghost-label { fill: #4a5268; }
+.ghost-toggle-label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.8rem; cursor: pointer; }
+.ghost-toggle-label input { width: 20px; height: 20px; }
 .trend-line--rival { stroke: var(--text-muted, #9aa3b5); stroke-width: 1.2; fill: none; opacity: 0.85; }
 .trend-line--rival-frugal { stroke-dasharray: 8 3; }
 .trend-line--rival-builder { stroke-dasharray: 6 2 1 2; }

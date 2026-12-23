@@ -159,3 +159,4 @@ Boss rounds (GC-10), ribbon effects (GC-6), challenges (GC-27), town support (GC
 
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
+- **Z-6 Weekly challenge.** `grid_weekly.py` (a `weekly_lib.Adapter` over `shared/weekly.py`, wired in `game.py`, `boot.js` and the renderer): the corner card shows only in this game's hub-picked week, checks only once the player takes it on (`noyvj-weekly-v1`, per device), never touches a save and never says missed. Details in `NOTES.md`; tests `tests/test_weekly.py`.

@@ -105,6 +105,7 @@ _PART_NAMES = (
     "grid_advance",
     "grid_careerpanel",
     "grid_replay_ui",
+    "grid_weekly",
     "grid_renderer",
     "grid_loading",
     "grid_handlers_panels",

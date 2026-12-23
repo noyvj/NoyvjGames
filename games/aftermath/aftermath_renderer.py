@@ -49,6 +49,7 @@ from aftermath_tools import (
     render_presets, render_route_planner, render_save_health, render_schedule_text, render_skill_filters,
 )
 from aftermath_variants import INSIGHT_SPARKLE, cover_text, omen_text
+from aftermath_weekly import sync_weekly
 
 
 # ---- GE-18 / E-15 handlers ---------------------------------------------
@@ -97,6 +98,7 @@ def render():
     render_dock_resources()  # E-26
     render_chronicle()  # E-7
     render_challenge()  # E-4
+    sync_weekly(render)  # Z-6: the weekly challenge card, when this is Aftermath's week
     document.getElementById("curriculum-display").innerText = curriculum_message()
     document.getElementById("resources-display").innerText = f"Resources: {runstate.run.resources:.0f}"
     document.getElementById("resilience-display").innerText = f"Resilience: {runstate.run.resilience_capacity}"

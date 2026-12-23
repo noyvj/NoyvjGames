@@ -17,6 +17,7 @@ from drift_collection import (
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
 from drift_dual import render_dual
 from drift_extras import action_from_event, handle_action
+from drift_ghost import GHOST_PREF_KEY, _ghost_el
 from drift_loading import render_load_note
 from drift_model_region import region
 from drift_newsview import render_trend_graph, trend_layers
@@ -480,6 +481,14 @@ def _make_legacy_handler(choice):
         region.coda_legacy_choice = choice
         render()
     return handler
+
+
+def on_toggle_ghost(event=None):
+    """Z-3e4: the 'Show the ghost of my best region' checkbox: remembered on this device, never in a save."""
+    toggle = _ghost_el("ghost-toggle")
+    on = True if toggle is None else bool(toggle.checked)
+    _write_local_storage_item(GHOST_PREF_KEY, "1" if on else "0")
+    render()
 
 
 def on_dismiss_load_note(event=None):

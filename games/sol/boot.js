@@ -29,14 +29,27 @@ const SOL_PY_MODULES = [
   "sol_ghost.py",
   "sol_scarcity_panel.py",
   "sol_charter_panel.py",
+  "sol_weekly.py",
   "sol_run.py",
   "sol_session.py",
   "sol_handlers.py",
 ];
 
+// Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
+  // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above): SOL's modifiers are snapshot goals read from Earth.
+  const weeklySource = await (await fetch("../../shared/weekly.py")).text();
+  pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
   // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
   await Promise.all(SOL_PY_MODULES.map(async (name) => {
     const moduleSource = await (await fetch(name)).text();
@@ -70,6 +83,7 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  await weeklyReady;
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

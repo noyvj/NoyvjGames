@@ -1292,3 +1292,7 @@ def run_whatif(index, swap):
   times (wait for `#round-display` to change); click `#scrubber-toggle-button`; `#scrubber-panel` visible and
   `#scrubber-round-select option` count is 3; click `#scrubber-run-button`; wait until `#scrubber-result` text starts
   with "What-if:"; `#trend-graph .trend-line--whatif` count is 1; `page.page_errors == []`.
+
+## Z-6 Weekly challenge (2026-12-23)
+
+- **Z-6 Weekly challenge.** `drift_weekly.py` (before `drift_renderer` in `_PART_NAMES` and in `boot.js`; the page also loads `shared/weekly.js` and writes `shared/weekly.py` into Pyodide): the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`; this game implements its own ones: its modifiers are three difficulty tiers with a round limit (`drift_standard_thriving` 16, `drift_rigorous_net_positive` 14, `drift_demanding_thriving` 12): taking it on calls `apply_tier()` where `tier_available()` allows, the check reads `current_tier_id()`, `region.thriving_round` and `region.net_positive_round`. `render()` calls `sync_weekly(render)` right after the trend graph. Tests: `tests/test_weekly.py`. A `weekly_lib.Adapter` shows the corner card only in that game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device), and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal that cannot be met on this run says nothing is lost.
