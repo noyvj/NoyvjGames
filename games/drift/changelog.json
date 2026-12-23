@@ -29,6 +29,10 @@
   },
   {
     "date": "2026-12-23",
+    "entry": "New: Advisors. A new Advisors section under Council and calendar lets you hire up to three specialists: a Housing Planner (+3 coverage; special Surge Build halves every Housing purchase for the rest of the round), a Language Teacher (+8% integration throughput; special Crash Course integrates up to 10 waiting people at once) and a Logistics Chief (+4 funds of income a round; special Supply Run adds 25 funds). Each costs 40 funds to hire and 2 funds a round in salary, and each special has a cooldown counted in rounds. Letting one go gives half the fee back, and the cooldown stays where it was. Everything is visible and nothing is drawn."
+  },
+  {
+    "date": "2026-12-23",
     "entry": "New: Emergency Response (optional). With the Crisis Calendar on, switch Emergency Response on under Optional systems and every surge round (an Arrivals surge or a Surge Test) shows three responses above Advance Round: open temporary shelter (30 funds, +16 coverage), request mutual aid (10 funds, +8 coverage) or ration services (free, +10 coverage, but integration runs at half speed). Each lasts that round and the next. You can still just press Advance Round, Play 5 rounds waits for you to choose, and Reset this round takes the response back."
   },
   {

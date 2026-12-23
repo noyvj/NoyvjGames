@@ -273,3 +273,6 @@ html.high-contrast .region-visual[data-season] { filter: none; }
 }
 html.high-contrast .decision-card { border-left-color: #ffffff; }
 html.high-contrast[data-theme="light"] .decision-card { border-left-color: #000000; }
+.advisor-row { margin: 0 0 0.7rem; }
+.advisor-row .comparison-message { margin: 0 0 0.3rem; }
+.decision-buttons button[disabled] { opacity: 0.6; }

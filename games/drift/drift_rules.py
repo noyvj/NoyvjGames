@@ -594,3 +594,26 @@ EMERGENCY_OPTIONS = {
         "text": "free: +10 coverage for 2 rounds, but integration runs at half speed meanwhile",
     },
 }
+
+
+# GI-3: Advisors. The player may hire up to ADVISOR_MAX specialists (all three exist, so nothing is drawn or random). Each
+# has a one-off hire price, a small salary every round, a small passive bonus while hired and a special move on a
+# cooldown counted in rounds. Firing refunds half the hire price and the cooldown stays put, so hiring and firing can
+# never be used to dodge it. Nothing here is timed.
+ADVISOR_MAX = 3
+ADVISOR_SALARY = 2.0
+ADVISORS = [
+    {"id": "housing_planner", "name": "Housing Planner", "hire": 40.0, "refund": 20.0, "cooldown": 4,
+     "passive": {"coverage": 3.0}, "passive_text": "+3 coverage against strain",
+     "special": "Surge Build", "special_text": "every Housing purchase for the rest of this round costs half"},
+    {"id": "language_teacher", "name": "Language Teacher", "hire": 40.0, "refund": 20.0, "cooldown": 5,
+     "passive": {"throughput": 0.08}, "passive_text": "+8% integration throughput",
+     "special": "Crash Course", "special_text": "up to 10 waiting people are integrated at once"},
+    {"id": "logistics_chief", "name": "Logistics Chief", "hire": 40.0, "refund": 20.0, "cooldown": 6,
+     "passive": {"income": 4.0}, "passive_text": "+4 funds of income a round",
+     "special": "Supply Run", "special_text": "+25 funds right now"},
+]
+ADVISOR_BY_ID = {a["id"]: a for a in ADVISORS}
+ADVISOR_SURGE_BUILD_REBATE = 0.5
+ADVISOR_CRASH_COURSE_PEOPLE = 10.0
+ADVISOR_SUPPLY_RUN_FUNDS = 25.0

@@ -83,3 +83,19 @@ def test_a_surge_round_offers_three_emergency_responses(base):
         assert int(page.inner_text("#funds-display").split(":")[1]) == funds - 30
         assert page.page_errors == []
         browser.close()
+
+
+def test_hiring_an_advisor_and_using_its_special_in_the_page(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.evaluate("document.querySelector('#advisors-body').closest('details').open = true")
+        page.click("button[data-act='advisor:hire:logistics_chief']")
+        assert page.inner_text("#funds-display") == "Funds: 260"
+        page.click("button[data-act='advisor:special:logistics_chief']")
+        assert page.inner_text("#funds-display") == "Funds: 285"
+        assert page.is_disabled("button[data-act='advisor:special:logistics_chief']")
+        assert "ready in 6 rounds" in page.inner_text("#advisors-body")
+        page.click("button[data-act='advisor:fire:logistics_chief']")
+        assert page.inner_text("#funds-display") == "Funds: 305"
+        assert page.page_errors == []
+        browser.close()

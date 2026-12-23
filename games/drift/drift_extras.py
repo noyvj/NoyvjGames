@@ -4,6 +4,7 @@ button and a status line, plus the one click handler that serves every button th
 from js import document
 
 from drift_model_region import region
+from drift_advisors import advisor_action, advisors_state_fields, load_advisors, render_advisors
 from drift_decisions import (
     cast_vote_action, emergency_action, emergency_state_fields, emergency_status_text, load_emergency, load_votes,
     render_decision_card, votes_state_fields, votes_status_text,
@@ -62,6 +63,7 @@ def render_extras():
     document.getElementById("extras-body").innerHTML = "".join(rows)
     render_seasons()
     render_decision_card()
+    render_advisors()
 
 
 def action_from_event(event):
@@ -81,6 +83,8 @@ def handle_action(action):
         return SYSTEMS[arg][3]()
     if kind == "vote":
         return cast_vote_action(arg)
+    if kind == "advisor":
+        return advisor_action(arg)
     if kind == "emergency":
         return emergency_action(arg)
     return ""
@@ -95,6 +99,7 @@ def systems_state_fields():
     saved.update(grants_state_fields())
     saved.update(votes_state_fields())
     saved.update(emergency_state_fields())
+    saved.update(advisors_state_fields())
     return {"systems": saved} if saved else {}
 
 
@@ -106,3 +111,4 @@ def load_systems(data):
     load_grants(raw.get("grants"))
     load_votes(raw.get("votes"))
     load_emergency(raw.get("emergency"))
+    load_advisors(raw.get("advisors"))

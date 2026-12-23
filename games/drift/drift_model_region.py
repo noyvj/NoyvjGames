@@ -14,7 +14,8 @@ from drift_rules import (
     INVEST_COST, LEARNING_INTEGRATION_BONUS, LEARNING_STORAGE_KEY, LEDGER_FIELDS, LEDGER_MAX_ENTRIES,
     PERFECT_FIT_FUNDS_PER_STREAK, PERFECT_FIT_MARGIN, PERFECT_FIT_STREAK_CAP, POLICIES, POLICY_BASE_COST,
     POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_LOSS_FRACTION, REALLOCATION_UNITS,
-    EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
+    ADVISOR_BY_ID, ADVISOR_CRASH_COURSE_PEOPLE, ADVISOR_MAX, ADVISOR_SALARY, ADVISOR_SUPPLY_RUN_FUNDS,
+    ADVISOR_SURGE_BUILD_REBATE, EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, SECOND_WAVE_ARRIVALS_MULTIPLIER, VOTE_CHOICES, VOTE_REBATE_FRACTION, SECOND_WAVE_MIN_ROUND, SECOND_WAVE_ROUNDS,
     SECOND_WAVE_TRIGGER_INTEGRATION, SESSION_MILESTONE_INTERVAL, SPEND_KEYS, STARTING_FUNDS,
     STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE, WELLBEING_FUNDS_SCALE, calendar_event_for_round,
     season_for_round, trend_indicator,
@@ -178,6 +179,11 @@ class RegionState:
         self.votes_enabled = False
         # GI-26: opt-in Emergency Response; emergency is the response chosen ({"round", "choice"}) or None.
         self.emergency_enabled = False
+        # GI-3: hired advisor ids in the order hired, and the round each advisor's special is ready again (kept after a
+        # firing, so a rehire cannot skip the cooldown).
+        self.advisors = []
+        self.advisor_ready = {}
+        self.round_discount = {}  # capacity type -> share of every purchase's cost refunded for the rest of this round
         self.emergency = None
         self.vote = None
         self.rebate = {}
@@ -205,7 +211,7 @@ class RegionState:
     def coverage_bonus(self):
         """Capacity-equivalent units counted against arrivals without being built:
         sponsorship plus whatever the council programs add (or take away)."""
-        bonus = self.policy_effect("sponsorship") + self.program_effect("coverage")
+        bonus = self.policy_effect("sponsorship") + self.program_effect("coverage") + self.advisor_effect("coverage")
         option = self.emergency_active()  # GI-26
         return bonus + (option["coverage"] if option is not None else 0.0)
 
@@ -263,6 +269,50 @@ class RegionState:
         self.round_buys += 1
         return True
 
+    # ---- GI-3: Advisors ----
+    def advisor_effect(self, key):
+        """The summed passive bonus of the hired advisors for one key (coverage, throughput or income)."""
+        return sum(ADVISOR_BY_ID[a]["passive"].get(key, 0.0) for a in self.advisors)
+
+    def advisor_payroll(self):
+        return ADVISOR_SALARY * len(self.advisors)
+
+    def hire_advisor(self, advisor_id):
+        advisor = ADVISOR_BY_ID.get(advisor_id)
+        if advisor is None or advisor_id in self.advisors or len(self.advisors) >= ADVISOR_MAX or self.funds < advisor["hire"]:
+            return False
+        self.funds -= advisor["hire"]
+        self.advisors.append(advisor_id)
+        self.round_buys += 1
+        return True
+
+    def fire_advisor(self, advisor_id):
+        advisor = ADVISOR_BY_ID.get(advisor_id)
+        if advisor is None or advisor_id not in self.advisors:
+            return False
+        self.advisors.remove(advisor_id)
+        self.funds += advisor["refund"]
+        self.round_buys += 1
+        return True
+
+    def advisor_rounds_to_ready(self, advisor_id):
+        return max(0, self.advisor_ready.get(advisor_id, 0) - self.round_number)
+
+    def use_advisor_special(self, advisor_id):
+        """Runs a hired advisor's special move once its cooldown is over. Returns True when it ran."""
+        advisor = ADVISOR_BY_ID.get(advisor_id)
+        if advisor is None or advisor_id not in self.advisors or self.advisor_rounds_to_ready(advisor_id) > 0:
+            return False
+        if advisor_id == "housing_planner":
+            self.round_discount["housing"] = ADVISOR_SURGE_BUILD_REBATE
+        elif advisor_id == "language_teacher":
+            self.integrated_population += min(self.pending_population(), ADVISOR_CRASH_COURSE_PEOPLE)
+        else:
+            self.funds += ADVISOR_SUPPLY_RUN_FUNDS
+        self.advisor_ready[advisor_id] = self.round_number + advisor["cooldown"]
+        self.round_buys += 1
+        return True
+
     # ---- GI-26: Emergency Response ----
     def emergency_available(self):
         """True in a surge round (needs the Crisis Calendar) while Emergency Response is on and no response is chosen."""
@@ -288,12 +338,19 @@ class RegionState:
 
     def round_scoped_snapshot(self):
         """What Reset this round must put back besides funds and capacity: the votes, rebates and responses made this round."""
-        return {"vote": copy.deepcopy(self.vote), "rebate": dict(self.rebate), "emergency": copy.deepcopy(self.emergency)}
+        return {
+            "vote": copy.deepcopy(self.vote), "rebate": dict(self.rebate), "emergency": copy.deepcopy(self.emergency),
+            "advisors": list(self.advisors), "advisor_ready": dict(self.advisor_ready),
+            "round_discount": dict(self.round_discount),
+        }
 
     def restore_round_scoped(self, snap):
         self.vote = copy.deepcopy(snap.get("vote"))
         self.rebate = dict(snap.get("rebate", {}))
         self.emergency = copy.deepcopy(snap.get("emergency"))
+        self.advisors = list(snap.get("advisors", []))
+        self.advisor_ready = dict(snap.get("advisor_ready", {}))
+        self.round_discount = dict(snap.get("round_discount", {}))
 
     # ---- GI-7: Grant Applications ----
     @staticmethod
@@ -379,7 +436,8 @@ class RegionState:
         self.capacity[capacity_type] += CAPACITY_PER_INVESTMENT[capacity_type]
         if capacity_type == "services":
             self.cumulative_services_investment += cost
-        refund = cost * self.rebate.pop(capacity_type, 0.0)  # GI-23: a council rebate on this purchase
+        # GI-23 / GI-3: a council rebate (once) or an advisor's round discount (every purchase) on this purchase
+        refund = cost * max(self.rebate.pop(capacity_type, 0.0), self.round_discount.get(capacity_type, 0.0))
         self.funds += refund
         self._record_spend(capacity_type, cost - refund)
         return True
@@ -430,7 +488,7 @@ class RegionState:
         throughput = (
             self.capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT
             * max(0.1, 1.0 + self.policy_effect("language_access") + (LEARNING_INTEGRATION_BONUS if self.learning_active else 0.0)
-                  + self.program_effect("throughput"))
+                  + self.program_effect("throughput") + self.advisor_effect("throughput"))
         )
         option = self.emergency_active()  # GI-26: rationing slows integration while it is in force
         if option is not None:
@@ -562,6 +620,7 @@ class RegionState:
         income += contribution
         self.cumulative_integration_contribution += contribution
         income += self.program_effect("income")  # GI-1: council programs and their trade-offs
+        income += self.advisor_effect("income") - self.advisor_payroll()  # GI-3
         income += PERFECT_FIT_FUNDS_PER_STREAK * min(self.perfect_fit_streak, PERFECT_FIT_STREAK_CAP)
         event = self.calendar_event(completed_round)  # GI-2 / GI-11
         braced = completed_round in self.braced_rounds
@@ -597,6 +656,7 @@ class RegionState:
             self._finish_calendar_event(event, braced)
         self.round_number += 1
         self.rebate = {}  # GI-23: a rebate never carries into the next round
+        self.round_discount = {}
         self._update_grants(completed_round)  # GI-7
 
         # Iteration Pass 3 — turning-point detection: the first round
