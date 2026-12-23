@@ -594,6 +594,13 @@ allTitleCards.forEach((card) => {
     const actions = document.createElement("div");
     actions.className = "title-card-actions";
     card.insertBefore(actions, button);
+    // Y-6: the game's own info page (rating, achievements, progress), shown with the other card details.
+    const about = document.createElement("a");
+    about.className = "title-card-about";
+    about.href = `game/${encodeURIComponent(widget.dataset.gameSlug)}/`;
+    about.textContent = "About this game";
+    about.setAttribute("aria-label", `About ${(card.querySelector(".title-card-name")?.textContent || "this game").trim()}`);
+    actions.appendChild(about);
   }
 });
 
@@ -818,8 +825,26 @@ function loadSaveCounts() {
 
 // Y-23: a caption under the sort dropdown naming each sort's current leader. "Top rated" comes from
 // the ratings already on the cards; "Most saved" from the same public save counts the sort uses
-// (and, being a community statistic, is skipped while reduce-data is on). There is no per-game
-// "most played" statistic anywhere on the backend, so none is shown rather than inventing one.
+// (and, being a community statistic, is skipped while reduce-data is on). No endpoint counts plays
+// across players, so "You play most" is this device's own play log (shared/last-played.js, the one
+// my-stats.html shows), says so, and is left out while that log is switched off.
+function myMostPlayed() {
+  if (lsGet("play-log:off") === "1") return null;
+  let best = null;
+  allTitleCards.forEach((card) => {
+    let seconds = 0;
+    try {
+      const log = JSON.parse(lsGet(`play-log:${cardSlug(card)}`) || "null");
+      Object.values((log && log.days) || {}).forEach((day) => { seconds += Math.max(0, Number(day && day.s) || 0); });
+    } catch (e) { return; }
+    if (seconds >= 60 && (!best || seconds > best.seconds)) best = { card, seconds };
+  });
+  return best;
+}
+function playedFor(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+}
 const gameSortLeaders = document.getElementById("game-sort-leaders");
 function renderSortLeaders() {
   if (!gameSortLeaders) return;
@@ -840,6 +865,8 @@ function renderSortLeaders() {
       .sort((a, b) => b.n - a.n);
     if (saved.length) parts.push(`Most saved: ${cardDisplayName(saved[0].card)} (${saved[0].n} save${saved[0].n === 1 ? "" : "s"})`);
   }
+  const played = myMostPlayed();
+  if (played) parts.push(`You play most: ${cardDisplayName(played.card)} (${playedFor(played.seconds)} on this device)`);
   gameSortLeaders.textContent = parts.join("  \u00b7  ");
   gameSortLeaders.hidden = parts.length === 0;
 }

@@ -1,0 +1,28 @@
+/* Per-game info pages (game/<slug>/, scripts/generate-game-pages.py). Loaded after style.css. */
+.game-page-card { display: block; width: 100%; height: auto; border-radius: 14px; margin: 0 0 1rem; }
+.game-page-play-row { text-align: center; margin: 0 0 1.25rem; }
+.hub-page-main a.game-page-play {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.85rem 2.4rem;
+  border-radius: 12px;
+  background: #ffd866;
+  color: #1b1500;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.hub-page-main a.game-page-play:hover, .hub-page-main a.game-page-play:focus-visible { text-decoration: underline; }
+html[data-theme="light"] .hub-page-main a.game-page-play { background: #24408f; color: #ffffff; }
+.game-page-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0.6rem 0; }
+.game-page-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0; }
+.game-page-facts div { min-width: 0; }
+.game-page-facts dt { font-size: 0.75rem; opacity: 0.65; }
+.game-page-facts dd { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.game-page-achievements { list-style: none; padding: 0; margin: 0.4rem 0; }
+.game-page-achievements li { display: flex; flex-direction: column; padding: 0.45rem 0; border-top: 1px solid rgba(140, 160, 255, 0.25); }
+.game-page-achievements .game-page-rarity { font-size: 0.75rem; opacity: 0.7; }
+.game-page-achievements .game-page-earned { font-size: 0.75rem; font-weight: 700; }
+#game-progress-bar { width: 100%; height: 0.8rem; accent-color: #ffd866; }
+html[data-theme="light"] #game-progress-bar { accent-color: #24408f; }

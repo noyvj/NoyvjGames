@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Add the site-wide shared includes (lite mode, a11y, touch targets, error boundary, perf marks,
-debug overlay, info footer, report a problem, profile helper) to every game's index.html and to the hub pages. Idempotent: a page
+debug overlay, info footer, report a problem, profile helper, next-up achievement chip) to every game's index.html and to the hub pages. Idempotent: a page
 that already has an include is left alone, so it is safe to run again after adding a new game.
 
     python3 scripts/wire-shared-includes.py            # edit the pages
@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Games another session is editing right now: wired later, listed here and in the test.
 EXCLUDE_GAMES = set()
+# H-24: games whose folder another session was editing when the next-up chip was wired; remove a slug
+# (and run this script) to give it the chip.
+NEXT_UP_LATER = {"loop", "tide", "thaw", "grid"}
 # Hub pages that load shared/theme.js and are public (owner pages and the 404 shell are left out).
 HUB_PAGES = ["index.html", "settings.html", "help.html", "credits.html", "achievements.html",
              "map.html", "my-stats.html", "steward.html", "whats-new.html", "roadmap.html", "sources.html", "terms.html",
@@ -46,7 +49,9 @@ def game_scripts(prefix, slug):
         # it for a Menu > Help entry (scripts/generate-pc-pages.py).
         f'<script src="{prefix}report-problem.js" data-game-id="{slug}" data-mount=".game-toolbar"></script>',
         f'<script src="{prefix}profile.js" data-game-id="{slug}"></script>',
-    ]
+    ] + ([] if slug in NEXT_UP_LATER or not (ROOT / "games" / slug / "achievements.json").exists() else
+         # H-24 next-up achievement chip: needs no code in the game (it reads the panel rows or the Python summary).
+         [f'<script src="{prefix}next-achievement-auto.js" defer></script>'])
 
 
 def game_styles(prefix):

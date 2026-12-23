@@ -76,3 +76,9 @@ button.noyvj-nextup:focus-visible {
   overflow-wrap: anywhere;
 }
 .noyvj-nextup[data-state="done"] { border-left-style: double; }
+
+/* Placed by shared/next-achievement-auto.js. In the Desktop boot it is one short line in the scene's control strip. */
+#next-up-chip[data-noyvj-auto] { max-width: 100%; min-width: 0; }
+#next-up-chip[data-noyvj-auto="pc"] .noyvj-nextup { margin: 0; flex-wrap: nowrap; white-space: nowrap; }
+#next-up-chip[data-noyvj-auto="pc"] .noyvj-nextup-desc { display: none; }
+#next-up-chip[data-noyvj-auto="pc"] .noyvj-nextup-bar { flex: 0 0 4rem; }

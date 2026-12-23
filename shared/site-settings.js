@@ -1,5 +1,5 @@
 /*
- * Account-synced site-wide settings (Y31). For a signed-in player, their theme
+ * Account-synced site-wide settings (Y31), plus the per-device high-contrast and easy-read switches (D-16, below). For a signed-in player, their theme
  * and lite mode (Z-31, shared/lite-mode.js; all pages) and, in the games that have a
  * settings panel (SOL, Continuum, Lexis), text scale and reduced motion follow them between devices via
  * GET/PUT /users/me/settings. Signed-out players are untouched: everything
@@ -19,6 +19,61 @@
   const TOKEN_KEY = "hub_bearer_token";
   const SCRIPT = document.currentScript;
   const GAME_ID = SCRIPT && SCRIPT.dataset.gameId;
+
+  // ---- D-16: high contrast and easy-read text, on every page, signed in or not ----------------
+  // Both are off unless the player turns them on; the choice is this device's (localStorage "high-contrast" and
+  // "easy-read" = "true"; the account settings endpoint does not carry them yet). They set
+  // <html data-contrast="high"> / <html data-easy-read="true"> before first paint, and only then is
+  // shared/readability.css loaded. Any element with data-contrast-toggle or data-easyread-toggle (a checkbox) becomes
+  // the switch, on the hub's Settings page or in a game's own settings panel. API: window.NoyvjReadable.
+  (function readability() {
+    if (window.NoyvjReadable) return;
+    const root = document.documentElement;
+    const OPTIONS = {
+      contrast: { key: "high-contrast", attr: "data-contrast", value: "high", toggle: "data-contrast-toggle" },
+      easyRead: { key: "easy-read", attr: "data-easy-read", value: "true", toggle: "data-easyread-toggle" },
+    };
+    const href = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/site-settings\.js(\?.*)?$/, "readability.css") : "";
+    function chosen(name) {
+      try { return localStorage.getItem(OPTIONS[name].key) === "true"; } catch (e) { return false; }
+    }
+    function apply() {
+      let any = false;
+      Object.keys(OPTIONS).forEach((name) => {
+        const o = OPTIONS[name];
+        const on = chosen(name);
+        any = any || on;
+        if (on) root.setAttribute(o.attr, o.value); else root.removeAttribute(o.attr);
+        document.querySelectorAll(`[${o.toggle}]`).forEach((el) => { el.checked = on; });
+      });
+      if (any && href && !document.querySelector("link[data-noyvj-readability]")) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        link.setAttribute("data-noyvj-readability", "");
+        (document.head || root).appendChild(link);
+      }
+    }
+    function set(name, on) {
+      if (!OPTIONS[name]) return;
+      try {
+        if (on) localStorage.setItem(OPTIONS[name].key, "true"); else localStorage.removeItem(OPTIONS[name].key);
+      } catch (e) { /* convenience only */ }
+      apply();
+      document.dispatchEvent(new CustomEvent("noyvj-readability-change", { detail: { name, on: Boolean(on) } }));
+    }
+    window.NoyvjReadable = { on: chosen, set, refresh: apply };
+    document.addEventListener("change", (event) => {
+      const el = event.target;
+      if (!el || !el.hasAttribute) return;
+      Object.keys(OPTIONS).forEach((name) => { if (el.hasAttribute(OPTIONS[name].toggle)) set(name, el.checked); });
+    });
+    window.addEventListener("storage", (e) => {
+      if (e.key === null || e.key === OPTIONS.contrast.key || e.key === OPTIONS.easyRead.key) apply();
+    });
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
 
   // Games whose settings.js persists these two prefs, and the keys it uses.
   const GAME_KEYS = {
