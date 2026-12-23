@@ -28,12 +28,10 @@ import smoke_support as ss
 # steps per game: more for the fast ones, fewer where one get_state() is slow (Drift, Thaw, Champ).
 STEPS = {"aftermath": 1200, "canopy": 800, "champ-de-mots": 300, "continuum": 600, "drift": 300,
          "grid": 1200, "herd": 1200, "loop": 1000, "sol": 1200, "thaw": 300, "tide": 800, "trade-empire": 800,
-         "signal": 600, "chronicle": 400, "lexis": 400, "heist-committee": 400, "lighthouse": 300, "pocket-bazaar": 600, "dead-reckoning": 300, "logic-gates": 400, "robot-script": 400, "hull-repair": 400, "station-medic": 300, "stranded": 300, "evidence-hunt": 300, "reaction-bench": 300, "rule-finder": 300, "constellations": 300, "mirror-lab": 300, "picture-grid": 300, "teach-the-machine": 300, "zero-g-shift": 300}
+         "signal": 600, "chronicle": 400, "lexis": 400, "heist-committee": 400, "lighthouse": 300, "pocket-bazaar": 600, "dead-reckoning": 300, "logic-gates": 400, "robot-script": 400, "hull-repair": 400, "station-medic": 300, "stranded": 300, "evidence-hunt": 300, "reaction-bench": 300, "rule-finder": 300, "constellations": 300, "mirror-lab": 300, "picture-grid": 300, "teach-the-machine": 300, "zero-g-shift": 300, "slingshot": 200}
 SEEDS = (20261008, 7)
 
-# Extra paths that may legitimately be negative in one game (regex over the state path).
-# Lighthouse: a night's reputation change is a signed delta by design.
-SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$"}
+SIGNED_OK = ss.SIGNED_OK
 
 # The fuzzer must really have played: at least this many handlers fired and this many distinct
 # buttons/actions were used, or the harness is silently doing nothing.

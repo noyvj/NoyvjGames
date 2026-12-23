@@ -139,3 +139,7 @@ Recommended: no, keep it fiction-only.
 ### Zg3. Zero-G Shift: the hub tags are Space and Quick, with a "medium" session (about 20 minutes). Are those right?
 
 Recommended: yes.
+
+### Sl1. Slingshot: the "Double Assist" achievement means finishing two missions that each need a gravity assist (no single mission passes two planets). Should a mission needing two planet passes be built later?
+
+Recommended: no, keep it as two assist missions.

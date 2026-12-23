@@ -138,6 +138,11 @@
        "n": "Zg3",
        "text": "**Zero-G Shift: the hub tags are Space and Quick, with a \"medium\" session (about 20 minutes). Are those right?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "Sl1",
+       "text": "**Slingshot: the \"Double Assist\" achievement means finishing two missions that each need a gravity assist (no single mission passes two planets). Should a mission needing two planet passes be built later?** Recommended: no, keep it as two assist missions.",
+       "answered": false
       }
      ]
     }

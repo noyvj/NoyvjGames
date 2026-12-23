@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 104;
+const SW_VERSION = 105;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1334,6 +1334,34 @@ const PRECACHE_URLS = [
   "games/zero-g-shift/pc.html",
   "games/zero-g-shift/pc.css",
   "games/zero-g-shift/pc.js",
+  "games/slingshot/index.html",
+  "games/slingshot/style.css",
+  "games/slingshot/game.py",
+  "games/slingshot/app.js",
+  "games/slingshot/settings.js",
+  "games/slingshot/changelog.json",
+  "games/slingshot/achievements.json",
+  "games/slingshot/achievements.py",
+  "games/slingshot/atlas.py",
+  "games/slingshot/bodies.py",
+  "games/slingshot/bodies_data.py",
+  "games/slingshot/goals.py",
+  "games/slingshot/hints.py",
+  "games/slingshot/info.py",
+  "games/slingshot/missions.py",
+  "games/slingshot/missions_base.py",
+  "games/slingshot/missions_c1.py",
+  "games/slingshot/missions_c2.py",
+  "games/slingshot/missions_c3.py",
+  "games/slingshot/missions_c4.py",
+  "games/slingshot/missions_c5.py",
+  "games/slingshot/orbit.py",
+  "games/slingshot/plan.py",
+  "games/slingshot/refplans.py",
+  "games/slingshot/sources.json",
+  "games/slingshot/pc.html",
+  "games/slingshot/pc.css",
+  "games/slingshot/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

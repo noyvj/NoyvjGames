@@ -41,12 +41,13 @@ def capture(slug):
     if slug in ss.FAKE_DOM_GAMES:
         with ss.fake_dom_game(slug) as env:
             fresh = json.loads(json.dumps(env.module.get_state()))
-            result = ss.fuzz_fake_dom(env, seed=SEED, steps=steps, check_every=steps)
+            result = ss.fuzz_fake_dom(env, seed=SEED, steps=steps, check_every=steps, signed_ok=ss.SIGNED_OK.get(slug, ""))
             played = json.loads(json.dumps(env.module.get_state()))
     else:
         with ss.engine_game(slug) as (call, get_state, next_request):
             fresh = json.loads(json.dumps(get_state()))
-            result = ss.fuzz_requests(call, get_state, next_request, seed=SEED, steps=steps, check_every=steps)
+            result = ss.fuzz_requests(call, get_state, next_request, seed=SEED, steps=steps, check_every=steps,
+                                      signed_ok=ss.SIGNED_OK.get(slug, ""))
             played = json.loads(json.dumps(get_state()))
     if result["errors"]:
         raise SystemExit("%s: the play-through failed, not writing a fixture: %s" % (slug, result["errors"][0]))

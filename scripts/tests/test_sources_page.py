@@ -229,7 +229,10 @@ def test_the_index_lists_every_game_with_counts_and_filters(harness):
     h.page.wait_for_selector(".src-game")
     cards = h.page.eval_on_selector_all(".src-game", "els => els.map(e => e.dataset.slug)")
     hub = (ROOT / "index.html").read_text(encoding="utf-8")
-    assert cards == list(dict.fromkeys(re.findall(r'data-game-slug="([a-z0-9-]+)"', hub)))
+    lobby = list(dict.fromkeys(re.findall(r'data-game-slug="([a-z0-9-]+)"', hub)))
+    # by design the page also lists a game that has achievements but no lobby card yet (game-manifest.json)
+    extra = [slug for slug in json.loads((ROOT / "game-manifest.json").read_text(encoding="utf-8"))["achievements"] if slug not in lobby]
+    assert cards == lobby + extra
     assert len(cards) >= 24
     hull = h.page.query_selector(".src-game[data-slug=hull-repair]")
     assert [c.inner_text() for c in hull.query_selector_all(".src-count")] == ["2 research", "2 inspiration", "0 other credits"]

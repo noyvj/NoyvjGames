@@ -69,8 +69,8 @@
       "title": "Wikipedia article summaries (read live on each atlas card)",
       "by": "Wikipedia contributors",
       "url": "https://en.wikipedia.org/api/rest_v1/",
-      "read": "read live, dated on screen each time",
-      "note": "When an atlas card is opened the page reads the summary of that destination's article and shows it with the day it was read (text under CC BY-SA). If the read fails the card says so and the dated bundled numbers stand. NASA and JPL pages cannot be read live by a web page (they send no cross-origin header), so About tries them and says plainly what happened."
+      "read": "2026-12-23",
+      "note": "When an atlas card is opened the page reads the summary of that destination's article and shows it with the day it was read (the date here is when the source was checked; text under CC BY-SA). If the read fails the card says so and the dated bundled numbers stand. NASA and JPL pages cannot be read live by a web page (they send no cross-origin header), so About tries them and says plainly what happened."
     }
   ],
   "inspiration": [

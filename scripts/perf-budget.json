@@ -145,6 +145,12 @@
    "pyodide_ms": 1159,
    "total_kb": 5741.8
   },
+  "slingshot": {
+   "first_interactive_ms": 3667,
+   "own_kb": 460.0,
+   "pyodide_ms": 3666,
+   "total_kb": 5904.6
+  },
   "sol": {
    "first_interactive_ms": 1698,
    "own_kb": 413.9,

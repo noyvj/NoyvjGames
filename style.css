@@ -2688,3 +2688,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #f0c24a;
 }
+
+/* Slingshot: registered by scripts/register_game.py; colours from games/slingshot/register.json. */
+.title-card-thumb--slingshot {
+  --thumb-glow: #f1d58a;
+  background: radial-gradient(circle at 50% 45%, #f1d58a33 0 30%, transparent 31%), linear-gradient(160deg, #121a30 0%, #070b16 100%);
+}
+.title-card-thumb--slingshot::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f1d58a;
+}

@@ -29,6 +29,7 @@
     "robot-script": "medium",
     "rule-finder": "medium",
     "signal": "short",
+    "slingshot": "medium",
     "sol": "long",
     "station-medic": "medium",
     "stranded": "medium",

@@ -393,12 +393,12 @@
       ]
     },
     "slingshot": {
-      "commit_count": 26,
-      "last_updated": "2026-10-22",
+      "commit_count": 30,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "slingshot: 6 test files written by the local AI (test-writing tasks T-/EDGE-)",
-        "Local-AI readiness batch D: For-the-local-AI map, helper and example browser test, register.json for Mirror Lab, Picture Grid, Reaction Bench, Constellations, Teach the Machine, Slingshot, Rule Finder (LA-1d, LA-3a); docs and tests only"
+        "Slingshot milestone 7: Desktop boot and wrap-up",
+        "Slingshot milestone 6: Achievements",
+        "Slingshot milestone 5: Standard kit"
       ]
     },
     "sol": {
@@ -508,15 +508,15 @@
       ]
     },
     "zero-g-shift": {
-      "commit_count": 10,
+      "commit_count": 11,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Zero-G Shift registered on the hub (QI-9-R); tick QI-9; FOR-YOU Zg1-Zg3",
         "Zero-G Shift milestone 7: Desktop boot and wrap-up",
-        "Zero-G Shift milestone 6: Achievements",
-        "Zero-G Shift milestone 5: Standard kit"
+        "Zero-G Shift milestone 6: Achievements"
       ]
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 2662
+  "total_commits": 2668
 }

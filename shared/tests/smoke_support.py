@@ -116,6 +116,13 @@ def walk_numbers(obj, path=""):
             yield from walk_numbers(value, "%s/%d" % (path, i))
 
 
+# Extra paths that may legitimately be negative in one game (regex over the state path). Used by the smoke
+# tests and by scripts/generate-save-fixtures.py.
+# Lighthouse: a night's reputation change is a signed delta by design.
+# Slingshot: a burn's pass side is a signed value (which side of the body the craft goes by).
+SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$"}
+
+
 def state_problems(state, signed_ok=(), where=""):
     """Problems in one `get_state()` result: not JSON-clean, NaN or infinity, a negative number
     under a key that is not signed by design. `signed_ok` is an extra regex (string) of paths or
@@ -689,6 +696,11 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, zero_g_shift_request
+        elif slug == "slingshot":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, slingshot_request
         else:
             raise KeyError(slug)
 
@@ -728,9 +740,14 @@ def zero_g_shift_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'bay': 'first-pallet'}, {'action': 'thrust', 'd': 'D'}, {'action': 'thrust', 'd': 'R'}, {'action': 'thrust', 'd': 'D'}, {'action': 'thrust', 'd': 'L'}, {'action': 'back'}, {'action': 'restart'}, {'action': 'back'}, {'action': 'check'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'play_answer'}, {'action': 'pick', 'bay': 'matched-pair'}, {'action': 'thrust', 'd': 'U'}, {'action': 'thrust', 'd': 'L'}, {'action': 'check'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
 
 
+def slingshot_request(rng, last):
+    """Slingshot: one of the requests listed in games/slingshot/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'next'}, {'action': 'pick', 'mission': 'c1m1'}, {'action': 'pick', 'mission': 'c1m2'}, {'action': 'burn_add', 't': 10, 'head': 0, 'dv': 3.2, 'at': 'time'}, {'action': 'burn_add', 't': 40, 'head': 90, 'dv': 0.5, 'at': 'peri'}, {'action': 'burn_set', 'i': 0, 'dv': 2.9}, {'action': 'burn_del', 'i': 0}, {'action': 'pass_set', 'body': 'moon', 'dv': -0.3}, {'action': 'plan_clear'}, {'action': 'undo'}, {'action': 'redo'}, {'action': 'fly'}, {'action': 'scrub', 'n': 5}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint', 'confirm': True}, {'action': 'hint_use'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
