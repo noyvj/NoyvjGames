@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "entry": "The opening screen now shows a badge while Blackout mode is on in your game, and another once you have earned a Dark Run stamp."
+  },
+  {
     "date": "2026-10-12",
     "entry": "New: a ghost of your best charter. When you renew the charter after reaching the endgame, the credits you had at every tick of that charter are kept as a path to race next time (only if it took at least 30 ticks, and a harder charter keeps its own). Under the ledger, a line says in words whether the charter you are playing is ahead of that path, level or behind at the same tick (for example: Ghost: you are 120 credits ahead of your best charter at tick 300), and after the endgame it compares the two times. A charter that started part-way or used Blackout is left out, and the practice sandbox never counts. Settings has a checkbox to hide the line. Nothing about your corporation changes."
   },
