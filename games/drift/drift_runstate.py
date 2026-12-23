@@ -69,6 +69,10 @@ assisted_run = False
 
 confirm_threshold = 0
 
+# Z-3e4: the ghost of your best region (drift_ghost.py): the record kept on this device, and the one raced this session.
+ghost_best = None
+ghost_baseline = None
+
 save_baseline_round = 1
 nudge_snooze_round = 0
 
@@ -129,4 +133,6 @@ LIVE_NAMES = (
     "report_open",
     "report_note_text",
     "band_note_text",
+    "ghost_best",
+    "ghost_baseline",
 )

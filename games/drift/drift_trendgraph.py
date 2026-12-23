@@ -114,6 +114,7 @@ def trend_legend_text(layers):
 def trend_graph_svg(
     strain_history, wellbeing_history, control_wellbeing_history=None,
     first_round=1, layers=None, events=None, roi_history=None, view_rounds=None, rival_histories=None,
+    ghost_values=None, ghost_note=None,
 ):
     """Trend graph: strain (0-100%, rising is worse) vs. composite wellbeing (0-100, rising is better) —
     both already on a 0-100 scale, so they're normalized against that fixed range rather than each other's
@@ -122,7 +123,9 @@ def trend_graph_svg(
     I-12/I-16 add, all optional: `layers` (which lines and the event strip to draw), `events` (see
     trend_events), `roi_history` (right-aligned to the other series), `view_rounds` (only the last N rounds)
     and `first_round` (the round number of the first history entry, for labels). Invisible hit columns carry
-    the exact values per round for the crosshair tooltip (ui.js)."""
+    the exact values per round for the crosshair tooltip (ui.js). Z-3e4: `ghost_values` (the best region's wellbeing,
+    one per round from round 1, see drift_ghost.py) draws a faint dashed labelled line behind the others and
+    `ghost_note` is its sentence, in the line's title."""
     n_all = len(strain_history)
     if n_all < 2:
         return ""
@@ -149,6 +152,17 @@ def trend_graph_svg(
         )
 
     drawn = []
+    ghost_series = list(ghost_values[start:start + n]) if ghost_values else []
+    if len(ghost_series) >= 2 and layers["wellbeing"]:  # Z-3e4: first, so it sits behind the live lines
+        ghost_ys = _normalize_series(ghost_series, TREND_GRAPH_HEIGHT, 0, 100)
+        title = f"<title>{ghost_note}</title>" if ghost_note else ""
+        label_y = max(8.0, min(ghost_ys[-1] - 3, TREND_GRAPH_HEIGHT - 2))
+        drawn.append(
+            f'<g class="ghost-line" data-testid="ghost-line">{title}'
+            f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ghost_ys))}" class="trend-line trend-line--ghost" />'
+            f'<text x="{xs[len(ghost_series) - 1] - 2:.1f}" y="{label_y:.1f}" class="trend-ghost-label" text-anchor="end">'
+            f"Ghost: best region</text></g>"
+        )
     if layers["strain"]:
         drawn.append(f'<polyline points="{_points(strain_ys)}" class="trend-line trend-line--strain" />')
     if layers["wellbeing"]:

@@ -23,6 +23,7 @@ const DRIFT_PY_MODULES = [
   "drift_settings.py",
   "drift_loading.py",
   "drift_report.py",
+  "drift_ghost.py",
   "drift_newsview.py",
   "drift_seasons.py",
   "drift_grants.py",
@@ -44,6 +45,9 @@ async function main() {
   // ENGINE_MODULES loop.
   const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
   pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
+  // Z-3e4: the shared best-run ghost (shared/ghost.py): the trend graph's faint dashed best-region line is built through it.
+  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
+  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
   // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
   await Promise.all(DRIFT_PY_MODULES.map(async (name) => {
     const moduleSource = await (await fetch(name)).text();

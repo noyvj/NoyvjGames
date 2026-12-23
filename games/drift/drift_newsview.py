@@ -4,6 +4,7 @@ from js import document
 
 import drift_runstate as runstate
 from drift_messages import RIVALS, _simulate_control_region, rivals_card_lines, rivals_standings, simulate_rival
+from drift_ghost import ghost_note_text, ghost_values, render_ghost
 from drift_model_region import region
 from drift_trendgraph import (
     TREND_LAYER_DEFAULT, TREND_LAYER_ORDER, TREND_RANGES, trend_events, trend_graph_svg, trend_legend_text,
@@ -73,6 +74,10 @@ def news_headline(region_state):
     return pool[(region_state.round_number - 1) % len(pool)]
 
 
+def _escape_text(text):
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
 # ---- I-24: live tab title ----------------------------------------------------
 trend_layers = dict(TREND_LAYER_DEFAULT)
 
@@ -99,12 +104,18 @@ def render_trend_graph():
         roi_history=region.roi_log,
         view_rounds=TREND_RANGES[runstate.trend_range],
         rival_histories=rivals,
+        ghost_values=ghost_values(len(region.wellbeing_log)),
+        ghost_note=_escape_text(ghost_note_text()),
     )
     document.getElementById("trend-graph").innerHTML = trend_svg
     document.getElementById("trend-graph-message").innerText = (
         "" if trend_svg else "Not enough rounds yet to show a trend."
     )
-    document.getElementById("trend-legend").innerText = trend_legend_text(trend_layers)
+    legend = trend_legend_text(trend_layers)
+    if ghost_values(len(region.wellbeing_log)):
+        legend += " Faint long dashes: your best earlier region (ghost)."
+    document.getElementById("trend-legend").innerText = legend
+    render_ghost()  # Z-3e4
     for key in TREND_RANGES:
         button = document.getElementById(f"trend-range-{key}-button")
         _set_pressed(button, key == runstate.trend_range)

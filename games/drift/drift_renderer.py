@@ -7,6 +7,7 @@ from drift_achievements import _ever_reached_critical_strain, update_achievement
 from drift_collection import render_collection_summary, render_skins
 from drift_extras import render_extras
 from drift_ledger import render_ledger
+from drift_ghost import maybe_update_ghost
 from drift_loading import render_load_note
 from drift_messages import (
     ARRIVAL_STREAM_MAX_DOTS, CONTROL_REGION_TOOLTIP, SEVERITY_DENSITY_CALLOUT_TEXT, _render_coda_comparison,
@@ -108,6 +109,7 @@ def render():
     render_learning()
     update_achievements_display()
     _maybe_update_personal_best()
+    maybe_update_ghost()  # Z-3e4
     _maybe_update_tier_best()  # I-25
     render_personal_best()
     document.getElementById("round-display").innerText = f"Round {region.round_number}"

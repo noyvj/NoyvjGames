@@ -298,6 +298,10 @@ ELEMENT_IDS = [
     "report-print-sheet",
     "band-confetti",
     "band-change-note",
+    # Z-3e4: the ghost of your best region.
+    "ghost-note",
+    "ghost-toggle",
+    "ghost-toggle-wrap",
 ]
 
 
