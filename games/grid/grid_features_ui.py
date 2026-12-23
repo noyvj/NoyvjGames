@@ -9,7 +9,7 @@ import grid_runstate as runstate
 from grid_rules import PLANT_LABEL
 from grid_autopilot import AUTOPILOT_MAX_RULES, AUTOPILOT_RUN_ROUNDS
 from grid_market import CONTRACT_ROUNDS
-from grid_rnd import RND_MAX_LEVEL, RND_TYPES
+from grid_rnd import LAB_PERKS, RND_MAX_LEVEL, RND_TYPES
 from grid_storm import STORM_NOTICE_ROUNDS, STORM_TRACKS
 from grid_town import TOWN_PHASED_FEE, TOWN_RETRAIN_GAIN, town_text
 
@@ -93,6 +93,8 @@ def rnd_text(state):
             f"{state.rnd_odds(plant_type) * 100:.0f}% ({sure})."
         )
     text = " ".join(parts)
+    owned = " then ".join(f"{name} ({'owned' if perk in state.perks else 'not yet'})" for perk, name in LAB_PERKS)
+    text += f" Lab upgrades, in the Career upgrade tree's R&D lab branch: {owned}."
     if state.rnd_message:
         text += " " + state.rnd_message
     return text
@@ -111,7 +113,10 @@ def render_rnd():
             else f"Research {PLANT_LABEL[plant_type]} ({state.rnd_cost(plant_type):.0f}, {state.rnd_odds(plant_type) * 100:.0f}%)"
         )
         button.disabled = not state.can_invest_rnd(plant_type)
-        button.title = "A dead end refunds half the spend and raises the next try's odds."
+        button.title = (
+            "Proven methods: every try is a breakthrough." if "lab_methods" in state.perks
+            else f"A dead end refunds {state.rnd_refund_fraction() * 100:.0f}% of the spend and raises the next try's odds."
+        )
 
 
 def market_text(state):

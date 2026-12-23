@@ -3,6 +3,9 @@ speeds that plant's cost curve (each build then cuts its price a little more); a
 the next try's odds, and after four dead ends in a row the next try is certain, so no luck is ever needed.
 Part of the split of the old single-file game.py: see "File map" in games/grid/CLAUDE.md.
 
+The lab is also a branch of the career upgrade tree (FY-26, grid_rules.py): Lab bench (cheaper tries), Research archive
+(bigger refunds) and Proven methods (no dead ends at a higher price), read here from `perks`. Without them nothing changes.
+
 Which tries succeed comes from the run's seed (`stream("rnd", attempt number)`), so a seed replays the same lab. No page code
 here (see grid_features_ui.py). The effect is read by `_learning_curve_cost` in grid_state.py through `rnd_decay_bonus()`.
 """
@@ -19,6 +22,11 @@ RND_GUARANTEE_AFTER = 4
 RND_REFUND_FRACTION = 0.5
 RND_MAX_LEVEL = 3
 RND_DECAY_STEP = 0.015  # each breakthrough takes this off the cost decay (0.95 -> 0.935 -> 0.92 -> 0.905)
+# FY-26: the R&D lab branch of the career upgrade tree (perk ids in grid_rules.py).
+LAB_BENCH_COST_MULTIPLIER = 0.75
+LAB_ARCHIVE_REFUND_FRACTION = 0.75
+LAB_METHODS_COST_MULTIPLIER = 1.6
+LAB_PERKS = (("lab_bench", "Lab bench"), ("lab_archive", "Research archive"), ("lab_methods", "Proven methods"))
 
 
 def _clean_counts(high):
@@ -45,17 +53,27 @@ class GridStateRnd:
         return RND_DECAY_STEP * self.rnd_levels.get(plant_type, 0)
 
     def rnd_cost(self, plant_type):
-        return RND_BASE_COST + RND_COST_PER_LEVEL * self.rnd_levels[plant_type]
+        cost = RND_BASE_COST + RND_COST_PER_LEVEL * self.rnd_levels[plant_type]
+        if "lab_bench" in self.perks:
+            cost *= LAB_BENCH_COST_MULTIPLIER
+        if "lab_methods" in self.perks:
+            cost *= LAB_METHODS_COST_MULTIPLIER
+        return cost
+
+    def rnd_refund_fraction(self):
+        return LAB_ARCHIVE_REFUND_FRACTION if "lab_archive" in self.perks else RND_REFUND_FRACTION
 
     def rnd_odds(self, plant_type):
         """The chance the next try succeeds: 1.0 once the guarantee counter has run out."""
         dead = self.rnd_dead_ends[plant_type]
-        if dead >= RND_GUARANTEE_AFTER:
+        if "lab_methods" in self.perks or dead >= RND_GUARANTEE_AFTER:
             return 1.0
         return min(1.0, RND_BASE_ODDS + RND_ODDS_PER_DEAD_END * dead)
 
     def rnd_tries_to_guarantee(self, plant_type):
         """Dead ends in a row it would take before the next try is certain (0 = the next try is certain)."""
+        if "lab_methods" in self.perks:
+            return 0
         return max(0, RND_GUARANTEE_AFTER - self.rnd_dead_ends[plant_type])
 
     def can_invest_rnd(self, plant_type):
@@ -83,7 +101,7 @@ class GridStateRnd:
                 f"Breakthrough! {label} research paid off: every {label} plant now gets cheaper a little faster, for good."
             )
             return "breakthrough"
-        refund = cost * RND_REFUND_FRACTION
+        refund = cost * self.rnd_refund_fraction()
         self.funds += refund
         self.rnd_dead_ends[plant_type] += 1
         self.rnd_message = f"Dead end for {label}: {refund:.0f} of the {cost:.0f} came back, and the next try has better odds."

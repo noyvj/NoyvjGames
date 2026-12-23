@@ -322,6 +322,7 @@ CAREER_BRANCHES = [
     {"id": "loadout", "title": "Starting loadout", "blurb": "Buying a loadout makes it a choice for the start of a run. Pick one at the run setup (Difficulty window on Desktop)."},
     {"id": "meteorology", "title": "Meteorology", "blurb": "Pay a small fee to read next round's weather and disruption roll before you commit a build."},
     {"id": "automation", "title": "Automation", "blurb": "Managers that build for you from a priority list you set. They stop at the first disruption, breakdown or offer."},
+    {"id": "research", "title": "R&D lab", "blurb": "Upgrades for the R&D lab panel: cheaper tries, better refunds and, at the top, research with no dead ends."},
 ]
 _CAREER_NODES = [
     # (id, branch, cost, label, effect text, description, requires)
@@ -359,6 +360,12 @@ _CAREER_NODES = [
     ("autopilot_smart", "automation", 5, "Smarter manager", "3 rules, builds only what demand needs, can pick the cheapest renewable",
      "Up to 3 rules; builds as many units as the coming round needs (never more than 3) and can aim at whichever renewable is cheapest right now.",
      ["autopilot_basic"]),
+    ("lab_bench", "research", 2, "Lab bench", "research tries cost 25% less",
+     "A proper workbench: every R&D lab try costs 25% less.", []),
+    ("lab_archive", "research", 3, "Research archive", "a dead end refunds 75% instead of 50%",
+     "Every failed idea is filed and reused: a dead end pays back 75% of the try.", ["lab_bench"]),
+    ("lab_methods", "research", 5, "Proven methods", "no dead ends: every try works, at 1.6x the price",
+     "Research step by step: every try is a certain breakthrough and costs 1.6 times as much.", ["lab_archive"]),
 ]
 CAREER_UNLOCKS = {
     nid: {"label": label, "cost": cost, "effect": effect, "description": desc, "branch": branch, "requires": list(req)}

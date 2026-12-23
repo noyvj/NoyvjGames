@@ -128,3 +128,43 @@ def test_markup_and_pc_config():
         assert f'id="{id_}"' in html
     config = json.loads((Path(__file__).resolve().parents[1] / "pc-config.json").read_text(encoding="utf-8"))
     assert any(c["id"] == "pc-rnd-panel" and "#rnd-panel" in c["members"] for c in config["composites"])
+
+
+# --- FY-26: the R&D lab branch of the career upgrade tree --------------------------------------------
+
+def test_the_lab_branch_is_a_chain_in_the_upgrade_tree(game_env):
+    g = game_env.module
+    nodes = {n["id"]: n for n in g.CAREER_TREE["nodes"]}
+    assert [nodes[i]["branch"] for i in ("lab_bench", "lab_archive", "lab_methods")] == ["research"] * 3
+    assert nodes["lab_archive"]["requires"] == ["lab_bench"] and nodes["lab_methods"]["requires"] == ["lab_archive"]
+    assert g.CAREER_UNLOCKS["lab_bench"]["cost"] == 2 and g.CAREER_UNLOCKS["lab_methods"]["cost"] == 5
+
+
+def test_lab_bench_makes_tries_cheaper_and_the_archive_refunds_more(game_env):
+    s = game_env.state
+    s.funds = 1000
+    s.perks = {"lab_bench"}
+    assert s.rnd_cost("solar") == 80 * 0.75
+    s.perks = {"lab_bench", "lab_archive"}
+    assert s.invest_rnd("solar", roll=0.99) == "dead_end"
+    assert s.funds == 1000 - 60 + 45
+
+
+def test_proven_methods_has_no_dead_ends_at_a_higher_price(game_env):
+    s = game_env.state
+    s.funds = 1000
+    s.perks = {"lab_bench", "lab_archive", "lab_methods"}
+    assert s.rnd_odds("wind") == 1.0 and s.rnd_tries_to_guarantee("wind") == 0
+    assert round(s.rnd_cost("wind"), 2) == 96.0
+    assert s.invest_rnd("wind", roll=0.999) == "breakthrough"
+    assert s.rnd_levels["wind"] == 1 and round(s.funds, 2) == 904.0
+
+
+def test_the_panel_names_the_tree_upgrades(game_env):
+    g = game_env.module
+    g.render()
+    text = game_env.elements["rnd-text"].innerText
+    assert "upgrade tree" in text and "Lab bench (not yet)" in text
+    game_env.state.perks = {"lab_bench"}
+    g.render()
+    assert "Lab bench (owned)" in game_env.elements["rnd-text"].innerText
