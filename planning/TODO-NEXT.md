@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 155/992 items checked off (15.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 164/992 items checked off (16.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,11 +10,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
-| LEMO. Lexis: mobile view | 9/10 | 90% | █████████░ |
-| SIPC. Signal: PC view | 8/10 | 80% | ████████░░ |
-| SIMO. Signal: mobile view | 8/10 | 80% | ████████░░ |
-| PBPC. Pocket Bazaar: PC view | 8/10 | 80% | ████████░░ |
-| PBMO. Pocket Bazaar: mobile view | 8/10 | 80% | ████████░░ |
 | SMPC. Station Medic: PC view | 8/10 | 80% | ████████░░ |
 | SMMO. Station Medic: mobile view | 8/10 | 80% | ████████░░ |
 | LHMO. Lighthouse: mobile view | 7/10 | 70% | ███████░░░ |
@@ -112,8 +107,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 1 sections at 100%** (LEPC) | 10/10 | 100% | ██████████ |
-| **All sections** | **155/992** | **15.6%** | ██░░░░░░░░ |
+| **Done: 6 sections at 100%** (SIPC, SIMO, LEPC, LEMO, PBPC, PBMO) | 60/60 | 100% | ██████████ |
+| **All sections** | **164/992** | **16.5%** | ██░░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -973,8 +968,8 @@ Dropped (you said no): PG-30.
 - [x] R4-SIPC-1: (small) Show a faint preview on hover that lists what a ping on that tile would read for each possible transmitter distance. You pick your pings with more thought and fewer wasted ones.
 - [x] R4-SIPC-2: (small) Let a right-click on a tile toggle a small pencil "maybe" note in the corner that does not count as an answer. You can think on the board the way you do on paper.
 - [x] R4-SIPC-3: (small) Add a readings sheet beside the board that lists each ping's tile and number in sortable rows, with a click that highlights the tile. Your evidence sits in one table.
-- [ ] R4-SIPC-4: (small) Add Ctrl+Z and Ctrl+Y for markers and pencil notes, with a visible history list. You can try theories and step back. [local AI: yes]
-- [ ] R4-SIPC-5: (big) Hold Space to overlay each ping's reach rings across the whole board, so the overlap points show where a transmitter must sit. You can see the logic of the puzzle at a glance. [needs you]
+- [x] R4-SIPC-4: (small) Add Ctrl+Z and Ctrl+Y for markers and pencil notes, with a visible history list. You can try theories and step back. [local AI: yes]
+- [x] R4-SIPC-5: (big) Hold Space to overlay each ping's reach rings across the whole board, so the overlap points show where a transmitter must sit. You can see the logic of the puzzle at a glance. [needs you]
 - [x] R4-SIPC-6: (small) Show the archive as a wide month grid with hover previews of each puzzle's board size and your result. You browse past puzzles like a calendar app.
 - [x] R4-SIPC-7: (small) Add mouse-wheel zoom and drag pan for large practice boards, with a recentre key. Big boards stay comfortable on a monitor.
 - [x] R4-SIPC-8: (small) Hold Shift to draw a ruler line from the cursor tile to the nearest ping showing distance and reading difference. You check the geometry quickly.
@@ -987,11 +982,11 @@ Dropped (you said no): PG-30.
 
 - [x] R4-SIMO-1: (big) Hold a tile to show a magnifier bubble above your finger with the tile's coordinate and a ping preview, so your thumb never hides the target. Precise tapping works on a small screen. [Claude: design]
 - [x] R4-SIMO-2: (small) Put the Ping and Mark tool switch as two big buttons at the bottom edge. The main choice sits under your thumb.
-- [ ] R4-SIMO-3: (small) Let a tap ping the tile and a long-press mark it, as an option in Settings. One finger does both jobs without a tool switch. [local AI: yes]
+- [x] R4-SIMO-3: (small) Let a tap ping the tile and a long-press mark it, as an option in Settings. One finger does both jobs without a tool switch. [local AI: yes]
 - [x] R4-SIMO-4: (small) Add a haptic pulse on each ping that grows stronger with a bigger reading, where the browser allows. You feel how close you are.
 - [x] R4-SIMO-5: (small) Reopen on the exact half-solved board with pings and markers in place. A two-minute visit keeps all your reasoning.
 - [x] R4-SIMO-6: (small) Add a Today shortcut that opens straight into the day's puzzle from the home-screen icon. You get a one-tap start.
-- [ ] R4-SIMO-7: (small) Let you swipe between Today, Archive and Practice as three full-screen tabs. Moving between modes is a flick. [local AI: yes]
+- [x] R4-SIMO-7: (small) Let you swipe between Today, Archive and Practice as three full-screen tabs. Moving between modes is a flick. [local AI: yes]
 - [x] R4-SIMO-8: (small) Add a pure-black dark theme for OLED phones with brighter tile outlines. Bed-time play is easy on the eyes and the battery.
 - [x] R4-SIMO-9: (small) Open a small radial menu with Ping, Mark and Clear next to your finger when you long-press the board. You never travel to a toolbar.
 - [x] R4-SIMO-10: (small) Add pinch to zoom on large boards, with a double-tap to reset. Large practice puzzles remain tappable.
@@ -1062,7 +1057,7 @@ Parked in LATER.md (you said later): PX-25.
 - [x] R4-LEMO-4: (big) Add a portrait sign keyboard at the bottom with your known signs in a grid, tapped to build a message. Composing is a thumb job.
 - [x] R4-LEMO-5: (small) Let you long-press a sign in a scene to copy it into the transmit line. A sign moves from watching to speaking in one gesture.
 - [x] R4-LEMO-6: (small) Resume a scene at the exact frame you paused on. A short visit never loses your place.
-- [ ] R4-LEMO-7: (small) Add a home-screen card with planets contacted, signs decoded and the next goal. You can see progress at a glance. [local AI: yes]
+- [x] R4-LEMO-7: (small) Add a home-screen card with planets contacted, signs decoded and the next goal. You can see progress at a glance. [local AI: yes]
 - [x] R4-LEMO-8: (small) Add a dim night theme with softer glow on the signs. Bed-time puzzling stays gentle.
 - [x] R4-LEMO-9: (small) Turn the crew log into a swipeable card stack, one entry per card. Story beats fit a phone.
 - [x] R4-LEMO-10: (small) In landscape, show the scene on the left and the notebook on the right. Turning the phone gives a work desk.
@@ -1170,13 +1165,13 @@ Parked in LATER.md (you said later): PX-25.
 - [x] R4-PBPC-1: (small) Hover a piece to highlight every piece it can merge with and show what the merge would make. You see good moves before you take them.
 - [x] R4-PBPC-2: (small) Add a right-click menu on a piece with Sell, Hand over to a customer and Pick up. Piece jobs sit at the cursor.
 - [x] R4-PBPC-3: (small) Hover a customer to show their liked goods and patience in beats. You can read the queue without opening anything.
-- [ ] R4-PBPC-4: (big) On wide screens, let you drag decorations around a free-form stall scene to arrange them anywhere. Your stall becomes your own layout. [Claude: design]
+- [x] R4-PBPC-4: (big) On wide screens, let you drag decorations around a free-form stall scene to arrange them anywhere. Your stall becomes your own layout. [Claude: design]
 - [x] R4-PBPC-5: (small) Hold Shift to select several pieces and press D to hand them all to one customer. A big order is one action.
 - [x] R4-PBPC-6: (small) Show a large chain counter on wide screens that grows and changes style as a combo builds. A good combo feels like a moment.
 - [x] R4-PBPC-7: (small) Add a board size slider from 80 percent to 160 percent in Settings. The board fits any monitor.
 - [x] R4-PBPC-8: (small) Hold Alt to show the hotkey number over every crate and tool. You learn the keys by looking.
 - [x] R4-PBPC-9: (small) Add a Controls tab in Settings that rebinds the crate, hand-over, sell and broom keys. The keys fit your hand.
-- [ ] R4-PBPC-10: (small) Add save slots as a file-style list with coins, day and a small stall thumbnail. Loading looks like a real PC menu. [local AI: yes]
+- [x] R4-PBPC-10: (small) Add save slots as a file-style list with coins, day and a small stall thumbnail. Loading looks like a real PC menu. [local AI: yes]
 
 ## PBMO. Pocket Bazaar: mobile view
 
@@ -1189,9 +1184,9 @@ Parked in LATER.md (you said later): PX-25.
 - [x] R4-PBMO-5: (small) Let you pull down the stall banner to peek at the festival and regulars. A glance does not leave the board.
 - [x] R4-PBMO-6: (small) Resume the day on the exact board. A short break never loses a merge.
 - [x] R4-PBMO-7: (small) Show each customer's patience beats as large dots under their card. You never miss that someone is about to leave.
-- [ ] R4-PBMO-8: (small) Let a double-tap on a piece pick it up and a double-tap on a customer hand it over. Frequent actions become gestures. [local AI: yes]
+- [x] R4-PBMO-8: (small) Let a double-tap on a piece pick it up and a double-tap on a customer hand it over. Frequent actions become gestures. [local AI: yes]
 - [x] R4-PBMO-9: (small) Add a mirror switch that moves the tool buttons to the left side. Left-handed play is comfortable.
-- [ ] R4-PBMO-10: (small) Add a dark lantern-lit night market theme with larger pieces. Bed-time play stays easy on the eyes. [local AI: yes]
+- [x] R4-PBMO-10: (small) Add a dark lantern-lit night market theme with larger pieces. Bed-time play stays easy on the eyes. [local AI: yes]
 
 ## DE. Dead Reckoning: general ideas
 
