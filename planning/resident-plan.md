@@ -51,3 +51,8 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: fine for now. Say "review" and I will list the table in plain words.
 - **Re2** Resident (Ohm): Ohm's irrational dislike is "row 5", and the fake player opens on E5, so the dislike fires in almost every game. Keep it, or change it to something rarer (for example sums of 7)?
   Decision: OWNER OVERRIDE (answer: no): Don’t give it an irrational dislike for now. Maybe it can learn “I usually lose if I try row 5 so now I’m scared to even use row 5” or something as it plays | recommendation was: change it to sums of 7, which is rarer and matches the plan. Say "keep" to leave row 5.
+
+## Added by the owner, 2026-12-24
+- **Game catalogue (RES-9).** A summary of all current and planned games, generated from the repo's docs, that residents can read.
+- **Requests (RES-10).** From the catalogue a resident may ask for access to a game, ask for something new, or ask for anything else. The owner approves or dismisses each on `resident.html`. A request never changes code or the site. Playing a game still needs an adapter for it, so an approved access request for a game without one tells the owner what to build.
+- **Own account and saves (RES-11).** Each resident has its own site account and uses the normal save system. This narrows the earlier safety rule: a resident may write its own account's save slots and nothing else on the live backend (still no leaderboards, ratings or community pools). The owner creates the account; the sign-in lives in a gitignored file, never in the repo. Its saves should be marked as test data so they do not skew community statistics.
