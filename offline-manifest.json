@@ -1697,7 +1697,7 @@
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 71265,
+     "bytes": 71478,
      "precached": true
     },
     {
@@ -1712,7 +1712,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 78005,
+     "bytes": 78218,
      "precached": true
     },
     {
@@ -1983,6 +1983,11 @@
      "precached": true
     },
     {
+     "path": "shared/run-code.js",
+     "bytes": 34085,
+     "precached": true
+    },
+    {
      "path": "shared/sandbox-mode.css",
      "bytes": 3817,
      "precached": true
@@ -2095,7 +2100,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15304828,
+   "bytes": 15339339,
    "bytes_complete": true
   },
   "tide": {
@@ -2122,7 +2127,7 @@
     },
     {
      "path": "games/tide/copy-wiring.js",
-     "bytes": 3054,
+     "bytes": 3260,
      "precached": true
     },
     {
@@ -2147,7 +2152,7 @@
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 63965,
+     "bytes": 63957,
      "precached": true
     },
     {
@@ -2162,7 +2167,7 @@
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 68500,
+     "bytes": 68492,
      "precached": true
     },
     {
@@ -2638,6 +2643,11 @@
      "precached": true
     },
     {
+     "path": "shared/run-code.js",
+     "bytes": 34085,
+     "precached": true
+    },
+    {
      "path": "shared/save-widget.js",
      "bytes": 106612,
      "precached": true
@@ -2740,7 +2750,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15234844,
+   "bytes": 15269119,
    "bytes_complete": true
   },
   "aftermath": {
@@ -3254,7 +3264,7 @@
     },
     {
      "path": "shared/run-code.js",
-     "bytes": 31971,
+     "bytes": 34085,
      "precached": true
     },
     {
@@ -3360,7 +3370,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15299779,
+   "bytes": 15301893,
    "bytes_complete": true
   },
   "herd": {
@@ -4092,7 +4102,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59961,
+     "bytes": 59889,
      "precached": true
     },
     {
@@ -4127,7 +4137,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 64309,
+     "bytes": 64237,
      "precached": true
     },
     {
@@ -4332,7 +4342,7 @@
     },
     {
      "path": "games/thaw/thaw_share.py",
-     "bytes": 18410,
+     "bytes": 18576,
      "precached": true
     },
     {
@@ -4558,6 +4568,11 @@
      "precached": true
     },
     {
+     "path": "shared/run-code.js",
+     "bytes": 34085,
+     "precached": true
+    },
+    {
      "path": "shared/sandbox-mode.css",
      "bytes": 3817,
      "precached": true
@@ -4660,7 +4675,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15166872,
+   "bytes": 15200979,
    "bytes_complete": true
   },
   "loop": {
@@ -4707,7 +4722,7 @@
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 54869,
+     "bytes": 55089,
      "precached": true
     },
     {
@@ -4917,7 +4932,7 @@
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 58254,
+     "bytes": 58474,
      "precached": true
     },
     {
@@ -5188,6 +5203,11 @@
      "precached": true
     },
     {
+     "path": "shared/run-code.js",
+     "bytes": 34085,
+     "precached": true
+    },
+    {
      "path": "shared/save-widget.js",
      "bytes": 106612,
      "precached": true
@@ -5290,7 +5310,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15116716,
+   "bytes": 15151241,
    "bytes_complete": true
   },
   "drift": {
