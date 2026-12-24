@@ -1,0 +1,25 @@
+{
+  "tree": {
+    "id": "overclock",
+    "title": "Engineering bay",
+    "currency": "cores",
+    "branches": [
+      {"id": "burst", "title": "Burst", "blurb": "Bigger hits."},
+      {"id": "amplify", "title": "Amplify", "blurb": "Make other modules count for more."},
+      {"id": "cooling", "title": "Cooling", "blurb": "Run hot and get away with it."},
+      {"id": "systems", "title": "Systems", "blurb": "Tricks and new ships."}
+    ],
+    "nodes": [
+      {"id": "missile", "branch": "burst", "cost": 2, "label": "Missile", "effect": "module:missile", "description": "Hits for 9 through armour. Runs warm."},
+      {"id": "capacitor", "branch": "burst", "cost": 2, "label": "Capacitor", "effect": "module:capacitor", "description": "Charges while it waits, then hits hard."},
+      {"id": "lance", "branch": "burst", "cost": 3, "label": "Lance", "effect": "module:lance", "requires": ["missile"], "description": "Hits harder the hotter you are."},
+      {"id": "scanner", "branch": "amplify", "cost": 2, "label": "Scanner", "effect": "module:scanner", "description": "Marks the enemy so every later hit does more."},
+      {"id": "mirror", "branch": "amplify", "cost": 3, "label": "Mirror", "effect": "module:mirror", "requires": ["scanner"], "description": "Repeats what fired last turn."},
+      {"id": "radiator", "branch": "cooling", "cost": 2, "label": "Radiator", "effect": "module:radiator", "description": "Turns heat into damage and cools faster."},
+      {"id": "decoy", "branch": "systems", "cost": 2, "label": "Decoy", "effect": "module:decoy", "description": "Cancels the enemy's next action."},
+      {"id": "presets", "branch": "systems", "cost": 1, "label": "Ring presets", "effect": "tool:presets", "description": "Save three arrangements per ship and load them in one press."},
+      {"id": "skiff", "branch": "systems", "cost": 2, "label": "Skiff", "effect": "ship:skiff", "description": "A 5 slot ship: each module comes round sooner."},
+      {"id": "heron", "branch": "systems", "cost": 3, "label": "Heron", "effect": "ship:heron", "requires": ["skiff"], "description": "An 8 slot ship with 3 swaps a turn."}
+    ]
+  }
+}

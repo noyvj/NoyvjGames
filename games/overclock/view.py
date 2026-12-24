@@ -1,5 +1,6 @@
 """Overclock -- builds the one JSON view the page draws. Reads the game; changes nothing."""
 
+import skill_tree
 from content import CONTENT
 from engine import CHARGE, ID, MELT_LIMIT, OFF, Fight
 from run import COOL_LIMIT, MAX_COPIES, MEDAL_NAMES, MEDALS
@@ -120,7 +121,13 @@ def hangar_view(progress, run):
         "slots": slot_rows([[mid, 0, False, False] for mid in ring]),
         "modules": [{"id": m["id"], "name": m["name"], "kind": m["kind"], "text": m["text"], "oc_heat": m["oc_heat"],
                      "owned": m["id"] in owned, "used": ring.count(m["id"]), "max": MAX_COPIES} for m in CONTENT.module_rows],
+        "presets": [[name_of(m) for m in r] if r else None for r in progress.presets_for(ship_id)] if progress.has_presets() else None,
     }
+
+
+def tree_view(progress):
+    return {"tree": CONTENT.tree, "owned": list(progress.nodes), "earned": progress.cores_earned(), "left": progress.cores_left(),
+            "can_buy": sum(1 for n in CONTENT.tree["nodes"] if skill_tree.can_buy(CONTENT.tree, progress.nodes, n["id"], progress.cores_earned()))}
 
 
 def result_view(run, new_medals, new_best):
@@ -132,4 +139,4 @@ def result_view(run, new_medals, new_best):
             "new_best": new_best}
 
 
-__all__ = ["map_view", "run_view", "hangar_view", "result_view", "name_of"]
+__all__ = ["map_view", "run_view", "hangar_view", "tree_view", "result_view", "name_of"]

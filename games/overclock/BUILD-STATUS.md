@@ -6,9 +6,10 @@ Updated after every milestone. Read `planning/overclock-plan.md`, `CLAUDE.md` he
 - Folder started with `scripts/new_game.py`.
 - M1 Reactor Ring engine: engine.py, content.py, content/{modules,ships,enemies}.json, 26 tests.
 - M2 Sectors, runs and score: content/sectors.json, run.py, game.py, view.py, words.py, progress.py, search.py, tools/solve.py + plans.json (all 36 medals proved on Hard with the starting kit).
+- M3 Skill tree and save: content/tree.json (10 nodes, 22 cores; 36 medals available), presets, get_state/load_state with field-by-field checks.
 
 ## Next
-- M3 skill tree and save.
+- M4 playable page.
 
 ## Open problems / notes
 - (none yet)

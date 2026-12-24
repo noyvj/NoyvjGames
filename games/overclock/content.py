@@ -6,8 +6,12 @@ them; `problems(data)` returns a list of plain sentences (empty when all is well
 import json
 import os
 
+import skill_tree                  # shared/skill_tree.py (the page copies it beside the game's own modules)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = ("modules", "ships", "enemies", "sectors")
+FILES = ("modules", "ships", "enemies", "sectors", "tree")
+TOP_KEYS = {"sectors": "regions"}
+TOOLS = ("presets",)
 KINDS = ("attack", "defence", "support", "heat")
 INTENTS = {"attack": 1, "flare": 1, "jam": 1, "heal": 1, "guard": 1, "charge": 0, "idle": 0}
 
@@ -20,7 +24,7 @@ def read(name, folder=None):
 def load(folder=None):
     data = {}
     for name in FILES:
-        data[name] = read(name, folder)["regions" if name == "sectors" else name]
+        data[name] = read(name, folder)[TOP_KEYS.get(name, name)]
     return data
 
 
@@ -78,6 +82,19 @@ def problems(data):
         for f in s.get("fights", []):
             if f.get("enemy") not in enemies or not _number(f.get("hp"), 1):
                 out.append("sector %s has a bad fight %r" % (s.get("id"), f))
+    out += ["tree: " + e for e in skill_tree.validate(data["tree"])]
+    ships = {s.get("id") for s in data["ships"]}
+    known = {"module": modules, "ship": ships, "tool": TOOLS}
+    unlocked = set()
+    for node in skill_tree.nodes_of(data["tree"]):
+        kind, _, name = skill_tree.effect_of(node).partition(":")
+        if name not in known.get(kind, ()):
+            out.append("tree node %s unlocks nothing real" % node["id"])
+        unlocked.add(skill_tree.effect_of(node))
+    for what, rows in (("module", data["modules"]), ("ship", data["ships"])):
+        for row in rows:
+            if not row.get("starter") and "%s:%s" % (what, row.get("id")) not in unlocked:
+                out.append("%s %s can never be unlocked" % (what, row.get("id")))
     return out
 
 
@@ -95,6 +112,7 @@ class Content:
         self.region_rows = data["sectors"]
         self.sector_rows = [s for region in self.region_rows for s in region["sectors"]]
         self.sectors = {s["id"]: s for s in self.sector_rows}
+        self.tree = data["tree"]
         self.modules = {m["id"]: m for m in self.module_rows}
         self.ships = {s["id"]: s for s in self.ship_rows}
         self.enemies = {e["id"]: e for e in self.enemy_rows}

@@ -16,6 +16,8 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   retry                         back to this fight's refit, hull as it was (free)
   leave                         give up the run (nothing is lost)
   chart                         leave the result screen
+  buy {node}                    spend cores on a skill tree node
+  preset_save {n} / preset_load {n}   ring presets (a skill tree tool)
   difficulty {level}            easy | normal | hard: used by the next run, told to the engine by the page and never saved
   reset                         start over (everything)
 """
@@ -28,6 +30,7 @@ from progress import Progress
 from run import Run, ring_problem
 import view as views
 
+SAVE_VERSION = 1
 difficulty = "normal"
 
 
@@ -141,7 +144,64 @@ class Game:
         return lines
 
     def _note_fight(self, fight):
-        """Hook for the collection and achievements."""
+        """The collection and the one-off deeds, after each turn."""
+        progress = self.progress
+        for slot in fight.ring:
+            if slot[3]:
+                progress.note(progress.fired, slot[0])
+        if fight.outcome == "won":
+            progress.note(progress.beaten, fight.enemy)
+            if fight.meltdowns:
+                progress.note(progress.feats, "survived_meltdown")
+            if all(slot[3] for slot in fight.ring):
+                progress.note(progress.feats, "full_rotation")
+
+    # ---- the skill tree and presets ------------------------------------------------------------------------------------
+    def buy(self, node):
+        got = self.progress.buy(node) if isinstance(node, str) else {"ok": False, "reason": "unknown"}
+        if got["ok"]:
+            label = [n for n in CONTENT.tree["nodes"] if n["id"] == node][0]["label"]
+            return "Unlocked %s." % label
+        return {"points": "Not enough cores yet. Each new medal gives one.", "locked": "Unlock what it needs first.",
+                "owned": "Already unlocked."}.get(got["reason"], "No such unlock.")
+
+    def _open_ring(self):
+        if self.run:
+            return self.run.ship, self.run.ring
+        return self.progress.ship, self.progress.ring_for(self.progress.ship)
+
+    def preset_save(self, number):
+        ship, ring = self._open_ring()
+        if number is None or not self.progress.save_preset(ship, number, ring):
+            return "Unlock Ring presets first."
+        return "Saved preset %d." % (number + 1)
+
+    def preset_load(self, number):
+        ship, _ring = self._open_ring()
+        ring = self.progress.preset(ship, number) if number is not None else None
+        if ring is None:
+            return "That preset is empty."
+        if self.run:
+            if self.run.phase != "refit":
+                return "Presets load between fights."
+            self.run.ring = ring
+        else:
+            self.progress.remember_ring(ship, ring)
+        return "Loaded preset %d." % (number + 1)
+
+    # ---- saving ----------------------------------------------------------------------------------------------------------
+    def to_data(self):
+        return {"version": SAVE_VERSION, "progress": self.progress.to_data(), "run": self.run.to_data() if self.run else None}
+
+    def load(self, data):
+        data = data if isinstance(data, dict) else {}
+        self.__init__()
+        self.progress = Progress.from_data(data.get("progress"))
+        saved = data.get("run")
+        if isinstance(saved, dict):
+            run = Run.from_data(saved, self.progress.owned_modules())
+            if run and run.ship in self.progress.owned_ships() and run.phase != "cleared":
+                self.run = run
 
     def retry(self):
         if not self.run or not self.run.retry():
@@ -164,7 +224,7 @@ class Game:
     def view(self, message=""):
         out = {"phase": self.phase(), "message": message, "difficulty": difficulty,
                "map": views.map_view(self.progress), "hangar": views.hangar_view(self.progress, self.run),
-               "run": None, "result": None, "stats": dict(self.progress.stats)}
+               "tree": views.tree_view(self.progress), "run": None, "result": None, "stats": dict(self.progress.stats)}
         if self.run:
             out["run"] = views.run_view(self.run, self.intents_shown())
             out["result"] = self.result
@@ -208,6 +268,12 @@ def _act(game, request):
             difficulty = level
             return "Difficulty: %s. It applies from the next sector you start." % level
         return "Unknown difficulty."
+    if action == "buy":
+        return game.buy(request.get("node"))
+    if action == "preset_save":
+        return game.preset_save(_int(request.get("n"), 0, 2))
+    if action == "preset_load":
+        return game.preset_load(_int(request.get("n"), 0, 2))
     if action == "reset":
         game.__init__()
         return "Started over."
@@ -223,3 +289,28 @@ def handle(request_json):
         return json.dumps({"error": "bad request"})
     message = _act(GAME, request)
     return json.dumps(GAME.view(message))
+
+
+def get_state():
+    return GAME.to_data()
+
+
+def load_state(data):
+    GAME.load(data)
+    _refresh_page()
+
+
+def share_result():
+    """One line for the save widget's "earlier state" list."""
+    return {"score": GAME.progress.total_score(), "unit": "points"}
+
+
+def _refresh_page():
+    """Ask the page to redraw after a save is loaded (the save widget calls load_state directly). A no-op under plain CPython."""
+    try:
+        import js
+        refresh = getattr(js.window, "overclockRefresh", None)
+        if refresh is not None:
+            refresh()
+    except Exception:
+        pass
