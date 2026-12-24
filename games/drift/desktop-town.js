@@ -21,12 +21,13 @@
     const stage = api.stage;
     const body = stage.parentNode;
     const card = desk.el("section", { id: "desk-building", class: "desk-card", "aria-live": "polite", "aria-label": "Building details" });
+    const menu = desk.el("div", { id: "desk-menu", class: "desk-menu", role: "menu", "aria-label": "Building actions" });
     const compare = desk.el("div", { id: "desk-compare", class: "desk-pop", role: "status" });
-    card.hidden = compare.hidden = true;
+    card.hidden = menu.hidden = compare.hidden = true;
     const wrap = desk.el("div", { class: "desk-stagewrap" });
     body.insertBefore(wrap, stage);
     wrap.append(stage, card);
-    document.body.append(compare);
+    document.body.append(menu, compare);
 
     let openName = null, hover = -1, focused = -1, shift = false, mouse = [0, 0];
     const hitOf = (target) => (target && target.closest ? target.closest(".townview-hit") : null);
@@ -162,6 +163,54 @@
     document.addEventListener("keyup", (e) => { if (e.key === "Shift") { shift = false; updateCompare(); } });
     window.addEventListener("blur", () => { shift = false; compare.hidden = true; });
 
+    // ---- the right-click menu --------------------------------------------------------------
+    let menuFor = -1;
+    function closeMenu(refocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      if (refocus) api.focus(menuFor);
+    }
+    function openMenu(i, at) {
+      const b = api.buildings()[i];
+      if (!b) return;
+      menuFor = i;
+      const items = [];
+      const kind = TYPE[b.type].invest;
+      const button = kind && document.getElementById(BUTTON[kind]);
+      if (button) {
+        items.push(["invest", "Invest: " + button.textContent.trim(), button.disabled || api.isPast(), () => button.click()]);
+      }
+      items.push(["people", "Show people housed", false, () => open(i)]);
+      items.push(["compare", "Compare with neighbour", false, () => { api.focus(i); showCompare(i, below(i)); }]);
+      menu.replaceChildren(desk.el("p", { class: "desk-menu-title", text: b.name }), ...items.map(([id, label, off, run]) => {
+        const item = desk.el("button", { type: "button", role: "menuitem", "data-act": id, text: label });
+        item.disabled = off;
+        item.addEventListener("click", () => { closeMenu(true); run(); });
+        return item;
+      }));
+      menu.hidden = false;
+      place(menu, [at[0] - 14, at[1] - 14]);
+      const first = menu.querySelector("button:not([disabled])");
+      if (first) first.focus();
+    }
+    stage.addEventListener("contextmenu", (e) => {
+      const i = indexOf(hitOf(e.target));
+      if (i < 0) return;
+      e.preventDefault();
+      openMenu(i, [e.clientX, e.clientY]);
+    });
+    menu.addEventListener("keydown", (e) => {
+      const items = [...menu.querySelectorAll("button:not([disabled])")];
+      const at = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") items[(at + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+      else if (e.key === "Tab") closeMenu(true);
+      else if (e.key !== "Enter" && e.key !== " ") return;
+      else return e.stopPropagation();
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    document.addEventListener("pointerdown", (e) => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(false); }, true);
+
     // ---- open with a click or the keyboard -------------------------------------------------
     stage.addEventListener("click", (e) => {
       const i = indexOf(hitOf(e.target));
@@ -171,13 +220,15 @@
     // Escape closes what is on top before the window does.
     window.addEventListener("keydown", (e) => {
       if (api.ui.panel.hidden || e.key !== "Escape") return;
-      if (!card.hidden) closeCard();
+      if (!menu.hidden) closeMenu(true);
+      else if (!card.hidden) closeCard();
       else return;
       e.preventDefault();
       e.stopImmediatePropagation();
     }, true);
     new MutationObserver(() => {
       if (!api.ui.panel.hidden) return;
+      closeMenu(false);
       compare.hidden = true;
       shift = false;
     }).observe(api.ui.panel, { attributes: true, attributeFilter: ["hidden"] });
