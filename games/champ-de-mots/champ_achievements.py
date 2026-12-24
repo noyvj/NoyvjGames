@@ -305,8 +305,8 @@ ACHIEVEMENT_GLYPHS = {
     'row_11': ('🍎', 'apple'),
     'row_23': ('🥖', 'baguette'),
     'hardcore_week': ('🌶️', 'chili'),
-    'market_first': ('🛒', 'shopping trolley'),
-    'market_all': ('🎪', 'fair tent'),
+    'market_first': ('🛒', 'trolley'),
+    'market_all': ('🎪', 'tent'),
 }
 
 

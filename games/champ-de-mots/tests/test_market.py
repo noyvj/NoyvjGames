@@ -13,7 +13,7 @@ def _win(boss, key, special=False):
     while boss.fight["question"] is not None:
         if special and boss.fight["charge"] >= boss.CHARGE_NEEDED:
             assert boss.arm_special()
-        boss.answer(boss.fight["question"]["answer"])
+        boss.answer_stall(boss.fight["question"]["answer"])
         turns += 1
         assert turns < 50
     return turns
@@ -45,10 +45,10 @@ def test_the_special_attack_needs_three_in_a_row_and_hits_harder(game_env):
     boss.start_fight("2")
     assert boss.arm_special() is False
     for _ in range(3):
-        boss.answer(boss.fight["question"]["answer"])
+        boss.answer_stall(boss.fight["question"]["answer"])
     hp = boss.fight["hp"]
     assert boss.arm_special() is True
-    boss.answer(boss.fight["question"]["answer"])
+    boss.answer_stall(boss.fight["question"]["answer"])
     assert boss.fight["hp"] == hp - boss.SPECIAL_DAMAGE and boss.fight["charge"] == 0
     assert _win(boss, "2", special=True) < boss.BOSS_HP
 
@@ -58,7 +58,7 @@ def test_losing_costs_nothing(game_env):
     boss.start_fight("3")
     before = module.get_state()["plots"]
     for _ in range(boss.BOSS_LIVES):
-        assert boss.answer("certainly not the answer") is False
+        assert boss.answer_stall("certainly not the answer") is False
     assert boss.fight["outcome"] == "lost" and boss.fight["question"] is None
     assert module.get_state()["plots"] == before and boss.market_wins == set()
     assert boss.start_fight("3") is True

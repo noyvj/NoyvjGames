@@ -15,9 +15,9 @@ def _play(voyage, index, wrong=0):
         if misses < wrong:
             misses += 1
             voyage.leg["retries"] = 0
-            voyage.answer("certainly not this")
+            voyage.answer_city("certainly not this")
         else:
-            voyage.answer(answer)
+            voyage.answer_city(answer)
     return voyage.leg["right"]
 
 
@@ -53,9 +53,9 @@ def test_perks_unlock_with_cities_and_work(game_env):
     assert voyage.leg["question"]["answer"] not in voyage.leg["hidden"]
     assert 0 < len(voyage.leg["hidden"]) <= 2 and len(choices) - len(voyage.leg["hidden"]) >= 2
     number = voyage.leg["number"]
-    assert voyage.answer("certainly not this") is False
+    assert voyage.answer_city("certainly not this") is False
     assert voyage.leg["number"] == number and voyage.leg["retries"] == 1
-    assert voyage.answer(voyage.leg["question"]["answer"]) is True and voyage.leg["number"] == number + 1
+    assert voyage.answer_city(voyage.leg["question"]["answer"]) is True and voyage.leg["number"] == number + 1
 
 
 def test_progress_is_saved_and_damage_is_ignored(game_env):

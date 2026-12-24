@@ -150,7 +150,7 @@ def build_layout(words, limit=WORDS_MAX):
     return placed, height, width
 
 
-def _words_of(plot_ids):
+def _crossword_words(plot_ids):
     return [crossword_word(state.plots_by_id[pid].items[0]["fr"]) for pid in plot_ids]
 
 
@@ -169,7 +169,7 @@ def layout():
     """The placed entries of the current puzzle, each with its plot."""
     key = tuple(puzzle["plots"])
     if _layout_cache["key"] != key:
-        placed, rows, cols = build_layout(_words_of(puzzle["plots"]), limit=len(puzzle["plots"]))
+        placed, rows, cols = build_layout(_crossword_words(puzzle["plots"]), limit=len(puzzle["plots"]))
         for entry in placed:
             entry["plot_id"] = puzzle["plots"][entry["index"]]
         _layout_cache.update({"key": key, "layout": (placed, rows, cols)})
@@ -371,7 +371,7 @@ def load_crossword(raw):
         return
     good = [p for p in ids[:WORDS_MAX] if isinstance(p, str) and p in state.plots_by_id
             and crossword_word(state.plots_by_id[p].items[0].get("fr", ""))]
-    placed = build_layout(_words_of(good), limit=WORDS_MAX)[0] if good else []
+    placed = build_layout(_crossword_words(good), limit=WORDS_MAX)[0] if good else []
     if not good or len(good) != len(ids) or len(placed) != len(good) or len(set(good)) != len(good):
         return  # anything that does not rebuild exactly is replaced by a fresh puzzle
     puzzle.update({"date": date, "plots": good, "seconds": whole(raw.get("seconds"), 1_000_000)})

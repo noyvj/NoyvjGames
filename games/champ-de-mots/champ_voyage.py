@@ -77,7 +77,7 @@ def use_hint():
     return True
 
 
-def answer(given):
+def answer_city(given):
     """Grade one pick. With a second try in hand a first miss only removes that choice. Returns True, False or None."""
     question = leg["question"]
     if question is None:
@@ -171,7 +171,7 @@ def _render_leg(body):
                                  f"{leg['hints']}, second tries {leg['retries']}.", "dashboard-practice-row"))
         if perk_count("hint"):
             body.appendChild(ui_button("Use a hint", use_hint, "voyage-hint-button", disabled=leg["hints"] <= 0))
-        render_question(body, leg["question"], "voyage", answer, hidden_choices=leg["hidden"])
+        render_question(body, leg["question"], "voyage", answer_city, hidden_choices=leg["hidden"])
     else:
         passed = leg["right"] >= PASS_MARK
         body.appendChild(ui_text("p", f"{leg['right']} of {ROUND_QUESTIONS} right. " + (

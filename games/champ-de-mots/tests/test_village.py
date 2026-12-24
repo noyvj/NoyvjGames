@@ -9,7 +9,7 @@ def _village(env):
 
 def _serve(village, npc):
     assert village.open_request(npc)
-    return village.answer_request(village.visit["question"]["answer"])
+    return village.answer_request(village.village_visit["question"]["answer"])
 
 
 def test_every_neighbour_asks_for_french_and_keeps_the_same_request_all_day(game_env):
@@ -25,8 +25,8 @@ def test_one_request_a_day_and_a_wrong_answer_only_waits(game_env):
     village, module = _village(game_env), game_env.module
     village.open_request("baker")
     assert village.answer_request("not it") is False
-    assert village.points_of("baker") == 0 and village.visit["open"] == "baker"
-    assert village.answer_request(village.visit["question"]["answer"]) is True
+    assert village.points_of("baker") == 0 and village.village_visit["open"] == "baker"
+    assert village.answer_request(village.village_visit["question"]["answer"]) is True
     assert village.points_of("baker") == 1 and village.served_today("baker")
     assert village.open_request("baker") is False
     assert module.practice_ledger["village"]["total"] == 2 and module.practice_ledger["village"]["correct"] == 1
@@ -62,7 +62,7 @@ def test_the_panel_asks_and_answers(game_env):
     village = _village(game_env)
     game_env.elements["village-toggle-button"].dispatch("click", None)
     game_env.elements["village-postman-ask-button"].dispatch("click", None)
-    question = village.visit["question"]
+    question = village.village_visit["question"]
     index = question["choices"].index(question["answer"])
     game_env.elements[f"village-postman-choice-{index}"].dispatch("click", None)
     assert village.points_of("postman") == 1

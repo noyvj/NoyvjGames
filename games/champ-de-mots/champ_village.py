@@ -52,7 +52,7 @@ NEIGHBOURS = {
 }
 NEIGHBOUR_ORDER = tuple(NEIGHBOURS)
 village = {}        # neighbour id -> {"points": n, "day": the in-game day of the last request met}
-visit = {"open": None, "question": None, "key": None, "note": ""}
+village_visit = {"open": None, "question": None, "key": None, "note": ""}
 
 
 def points_of(npc_id):
@@ -97,19 +97,19 @@ def open_request(npc_id):
     question = request_question(npc_id)
     if question is None:
         return False
-    visit.update({"open": npc_id, "question": question, "key": (npc_id, state.current_day), "note": ""})
+    village_visit.update({"open": npc_id, "question": question, "key": (npc_id, state.current_day), "note": ""})
     return True
 
 
 def answer_request(given):
-    npc_id, question = visit["open"], visit["question"]
+    npc_id, question = village_visit["open"], village_visit["question"]
     if npc_id is None or question is None or served_today(npc_id):
         return None
     correct = bool(check_question_answer(question, given))
     record_practice("village", correct)
     name = NEIGHBOURS[npc_id][0]
     if not correct:
-        visit["note"] = f"Not quite. {name} waits while you have another go."
+        village_visit["note"] = f"Not quite. {name} waits while you have another go."
         return False
     before = level_of(points_of(npc_id))[0]
     village[npc_id] = {"points": points_of(npc_id) + 1, "day": state.current_day}
@@ -117,7 +117,7 @@ def answer_request(given):
     note = f"“Merci !” {question['answer']} is just what {name} needed. Friendship +1."
     if number > before:
         note += f" You are now: {level}."
-    visit.update({"open": None, "question": None, "note": note})
+    village_visit.update({"open": None, "question": None, "note": note})
     return True
 
 
@@ -134,7 +134,7 @@ def story_lines(npc_id):
 
 
 def leave_request():
-    visit.update({"open": None, "question": None, "note": ""})
+    village_visit.update({"open": None, "question": None, "note": ""})
 
 
 def village_state():
@@ -166,9 +166,9 @@ def _render_neighbour(body, npc_id):
     if story_on():
         for line in story_lines(npc_id):
             body.appendChild(ui_text("p", line, "row-blurb"))
-    if visit["open"] == npc_id and visit["question"] is not None:
+    if village_visit["open"] == npc_id and village_visit["question"] is not None:
         body.appendChild(ui_text("p", wording, "practice-instruction"))
-        render_question(body, visit["question"], f"village-{npc_id}", answer_request)
+        render_question(body, village_visit["question"], f"village-{npc_id}", answer_request)
         body.appendChild(ui_button("Not now", leave_request, f"village-{npc_id}-leave-button"))
     elif served_today(npc_id):
         body.appendChild(ui_text("p", f"{name} has what they need for today. Press Next day for a new request.", "practice-note"))
@@ -185,8 +185,8 @@ def _render_body(body):
                        "village-story-button")
     toggle.setAttribute("aria-pressed", "true" if story_on() else "false")
     body.appendChild(toggle)
-    if visit["note"]:
-        note = ui_text("p", visit["note"], "status-line")
+    if village_visit["note"]:
+        note = ui_text("p", village_visit["note"], "status-line")
         note.id = "village-note"
         note.setAttribute("role", "status")
         body.appendChild(note)

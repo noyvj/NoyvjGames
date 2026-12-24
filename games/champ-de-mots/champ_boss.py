@@ -86,7 +86,7 @@ def arm_special():
     return True
 
 
-def answer(given):
+def answer_stall(given):
     """Grade one answer. Returns True or False, or None when there is no question."""
     question = fight["question"]
     if question is None:
@@ -176,7 +176,7 @@ def _render_fight(body):
     if fight["outcome"] is None:
         body.appendChild(ui_button("Special attack", arm_special, "market-special-button",
                                    disabled=fight["charge"] < CHARGE_NEEDED or fight["armed"]))
-        render_question(body, fight["question"], "market", answer)
+        render_question(body, fight["question"], "market", answer_stall)
     else:
         won = fight["outcome"] == "won"
         body.appendChild(ui_text(
