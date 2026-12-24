@@ -161,3 +161,9 @@ html[data-theme="light"] #desk-sticky { background: #fbf6ec; }
 html[data-theme="light"] #desk-timeline { background: #fbf6ec; }
 .desk-time-label { flex: 1 1 100%; font-size: 0.8rem; }
 #townview-panel .townview-stage svg { max-height: 46vh; }
+
+/* R4-DRPC-4: sized and tiled windows. */
+.desk-window-tools { display: flex; gap: 0.3rem; margin-left: auto; }
+.desk-window-tools button { margin: 0; padding: 0.2rem 0.55rem; font-size: 0.75rem; cursor: pointer; color: inherit; background: transparent; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); border-radius: 0.4rem; }
+.desk-grip { position: sticky; bottom: 0; align-self: flex-end; flex: 0 0 auto; margin: auto 0 0; padding: 0.1rem 0.35rem; min-height: 0; color: inherit; background: transparent; border: 0; cursor: nwse-resize; touch-action: none; }
+.pc-window-frame.desk-sized > .section, .pc-window-frame.desk-sized > div:not(.pc-window-bar) { flex: 0 0 auto; }

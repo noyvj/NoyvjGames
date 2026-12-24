@@ -86,7 +86,7 @@ document.addEventListener("keydown", (e) => {
 
 // I-7: the Town view (townview.js) is a Desktop-only picture, so only this file loads it, with the other
 // Desktop tools (R4-DRPC). async=false keeps them running in this order.
-["townview.js", "desktop-core.js", "desktop-town.js", "desktop-gauges.js", "desktop-timeline.js"].forEach((name) => {
+["townview.js", "desktop-core.js", "desktop-town.js", "desktop-gauges.js", "desktop-timeline.js", "desktop-windows.js"].forEach((name) => {
   const tag = document.createElement("script");
   tag.src = name;
   tag.async = false;
