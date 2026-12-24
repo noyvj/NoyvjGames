@@ -68,6 +68,7 @@
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="../../shared/ambient-bg.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/time-controls.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
@@ -304,6 +305,8 @@
 
   </div>
   <div class="play-side">
+  <div id="difficulty-slot"></div>
+
   <div id="phase-panels">
     <section id="evening-panel" class="panel phase-panel" hidden aria-labelledby="evening-heading">
       <h2 id="evening-heading">Evening: plan night <span id="evening-night">1</span></h2>
@@ -325,6 +328,7 @@
         <p class="note">One lamp level for each part of the night. Brighter reaches further and helps in fog, and burns more oil.</p>
         <div id="plan-blocks" class="plan-blocks"></div>
         <p id="plan-estimate" class="note" aria-live="polite"></p>
+        <p id="plan-tip" class="note" aria-live="polite" hidden></p>
       </fieldset>
       <div class="settings-row">
         <label for="ration-select">Oil ration for the night</label>
@@ -489,6 +493,7 @@
 <script src="../../shared/story-toggle.js" data-game-id="lighthouse" data-story-selectors="#letters-panel, #letters-toggle-button, #room-panel, #content-note-panel, .sailor-note, .odd-detail, .story-line, #story-chapters"></script>
 <script src="../../shared/time-controls.js" data-game-id="lighthouse" data-container="#time-controls"></script>
 <script src="../../shared/pause-hidden.js" data-game-id="lighthouse"></script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-scene.js"></script>
 <script src="app-3-story.js"></script>

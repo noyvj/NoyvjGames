@@ -142,3 +142,6 @@ html[data-layout="pc"] .panel[aria-hidden="true"] .window-opacity-slider {
 html[data-layout="pc"][data-reduced-motion="true"] .window-opacity-slider {
   transition: none;
 }
+
+/* AN-17: keep the side column's hidden labels inside its own scroll area (the Difficulty panel makes it taller). */
+html[data-layout="pc"] #pc-side { position: relative; }

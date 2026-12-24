@@ -141,7 +141,22 @@
   }
 
   // ---- wiring -----------------------------------------------------------------------------------------
+  // ---- difficulty (AN-17): Easy and Hard only change the help under the lamp plan ----
+  var DIFF_TEXT = {
+    easy: "A suggested lamp level for each part of the night, under the lamp plan.",
+    normal: "The game as designed, with the oil estimate under the lamp plan.",
+    hard: "No oil estimate and no dry-lamp warning: count the burn yourself."
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "lighthouse", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) {
+      if (d.game === "lighthouse" && A.view && A.view.phase === "evening") A.renderEvening(A.view);
+    });
+  }
+
   function wire() {
+    wireDifficulty();
     mountCopyResult();
     mountSeeds();
     guard("light-lamp-button", function () { send({ action: "start_night" }, true); });
