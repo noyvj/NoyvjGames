@@ -11,8 +11,11 @@ Updated after every milestone. Read `planning/ai-mistakes-plan.md`, `CLAUDE.md` 
 - M5: opening screen, tutorial, settings (`settings.js`), About (`info.py`), What's New, keyboard help, `sources.json`, `changelog.json`, `register.json`. Browser tests for keyboard play, panels, 320px and the opening screen.
 - M6: 14 achievements (`achievements.json`, panel, message), reachability test.
 
+- M7: Desktop boot (`pc-config.json`, `pc.css`, `pc.js`, `pc.html`), docs.
+
 ## Next
-- M7 Desktop boot and wrap-up.
+- All seven milestones are done. Not part of this build: hub registration (`python3 scripts/register_game.py ai-mistakes`), which also wires the site-wide lists; `sw.js` precache; a row in the root `CLAUDE.md`.
 
 ## Open problems / notes
-- (none yet)
+- `pc.html` was written with `generate-pc-pages.py`'s `build()` for this game only (running the script's `main()` rewrites every game's page).
+- `pc.js` removes the short phone labels on Desktop so the shared icon buttons get clean names.

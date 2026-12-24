@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "AI Mistakes now has a Desktop layout for wide windows with a mouse. The case fills the window, and a column on the right holds your goals, the verdict, the result and the suggestions. The icons open the Lab Wall, the Field Guide, the achievements and Settings. The Classic layout is unchanged, and both share the same save."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "AI Mistakes now has 14 achievements in a new Achievements panel, each with a number showing how close you are (for example Sharp Eye, Fixed It, All Twelve and Right for the Wrong Reason). None is timed or needs luck, and a small message tells you when one is earned."
     },
     {

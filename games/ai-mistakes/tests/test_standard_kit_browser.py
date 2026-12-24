@@ -99,3 +99,49 @@ def test_an_achievement_message_appears_once_and_the_panel_counts_it(base):
         assert page.inner_text("[data-testid='aim-achievements-count']").startswith("1 of 14")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_desktop_layout_plays_a_case(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 1366, "height": 800}, service_workers="block")
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base + "pc.html#play")
+        page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        page.wait_for_selector("#pc-side #verdict-box")
+        page.click("#mistake-button")
+        page.click("[data-testid='aim-kind-few']")
+        page.wait_for_selector("#pc-side #result-card", state="visible")
+        page.get_by_role("button", name="Lab Wall", exact=True).click()
+        page.wait_for_selector("[data-testid='aim-case-kettle']", state="visible")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("[data-testid='aim-case-kettle']", state="hidden")
+        assert page.evaluate("document.documentElement.scrollWidth") <= 1366
+        assert errors == []
+        browser.close()
+
+
+def test_a_save_taken_by_the_widget_loads_back(base):
+    """The save widget calls get_state()/load_state() on window.pyodide: take a save, start over, load it, reload."""
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.wait_for_selector("#mistake-button:not([disabled])")
+        page.click("#mistake-button")
+        page.click("[data-testid='aim-kind-few']")
+        page.wait_for_selector("#result-card", state="visible")
+        saved = page.evaluate("window.pyodide.globals.get('get_state')().toJs({dict_converter: Object.fromEntries})")
+        assert saved["best"] == {"square-sandwich": 3}
+        page.click("#settings-toggle-button")
+        page.click("#reset-button")
+        page.click("text=Clear it all")
+        page.wait_for_function("document.querySelector('#stat-checked').textContent === '0/36'")
+        page.evaluate("s => window.pyodide.globals.get('load_state')(window.pyodide.toPy(s))", saved)
+        page.wait_for_function("document.querySelector('#stat-checked').textContent === '1/36'")
+        page.reload()
+        page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        assert page.inner_text("#stat-checked") == "1/36"
+        assert page.page_errors == []
+        browser.close()
