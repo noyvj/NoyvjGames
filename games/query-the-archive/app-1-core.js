@@ -14,7 +14,7 @@
     BEFORE_NEW_KEY: "query-the-archive:before-new",     // what was here when New Game was chosen
     CHIPS_KEY: "query-the-archive:chips",
     ENGINE_MODULES: ["vocab.py", "archive.py", "sqltext.py", "explain.py", "guard.py", "slips_1.py", "slips_2.py", "slips_3.py", "slips_4.py", "slips_5.py", "slips_6.py", "slips.py", "check.py", "drawer.py", "hints.py",
-                     "achievements.py", "record.py", "views.py"]
+                     "achievements.py", "info.py", "record.py", "views.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

@@ -1,0 +1,49 @@
+{
+  "game": "query-the-archive",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "SQL",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SQL",
+      "read": "2026-12-24",
+      "note": "Who designed SQL, its first name and when it became a standard, for the About page. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "SQLite",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SQLite",
+      "read": "2026-12-24",
+      "note": "Who made SQLite, the database the game runs, and what kind of thing it is. Also read live when the About panel is opened."
+    },
+    {
+      "title": "SELECT",
+      "by": "sqlite.org",
+      "url": "https://sqlite.org/lang_select.html",
+      "read": "2026-12-24",
+      "note": "That a SELECT statement does not change the database, and the shape of the clauses the game teaches."
+    },
+    {
+      "title": "Compile-Time Authorization Callbacks",
+      "by": "sqlite.org",
+      "url": "https://sqlite.org/c3ref/set_authorizer.html",
+      "read": "2026-12-24",
+      "note": "How the game limits a typed query to reading."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Card catalogues and record drawers",
+      "kind": "other",
+      "note": "The picture of a room of labelled drawers that you ask for one card at a time. The look comes from that habit; nothing else is copied."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules and SQLite in the browser through WebAssembly (version 0.26.4 and its sqlite3 package, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}

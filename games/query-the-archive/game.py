@@ -22,6 +22,7 @@ import archive
 import check
 import drawer
 import guard
+import info
 import record as records
 import slips
 import sqltext
@@ -173,7 +174,7 @@ class Game:
         return {"ok": ok, "message": message, "current": self.current, "slip": views.slip_card(self.record), "editor": self.editor_text(),
                 "result": views.result_table(self.result), "verdict": self.verdict, "stacks": views.stacks(self.record), "index": views.index(),
                 "drawer": cards, "chips": views.chips(self.record), "totals": views.totals(self.record), "hint": views.hint_box(self.record),
-                "achievements": shown, "achievements_summary": summary, "goals": goals}
+                "achievements": shown, "achievements_summary": summary, "goals": goals, "info": info.view()}
 
 
 def _add(record, key, slip_id, words):

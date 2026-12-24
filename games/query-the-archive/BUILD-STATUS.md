@@ -11,8 +11,10 @@ Updated after every milestone. Read `planning/query-the-archive-plan.md`, `CLAUD
 
 - M4 shelves 5-6 (`slips_5.py`, `slips_6.py`): 36 slips, first complete game.
 
+- M5 standard kit: opening screen, tutorial, settings, About (`info.py`, live Wikipedia read), What's New, keyboard help, confirm dialogs, light theme.
+
 ## Next
-- M5 standard kit (info.py, app-4-kit.js, tutorial, changelog, sources).
+- M6 achievements manifest and browser tests.
 
 ## Open problems / notes
 - Pyodide 0.26.4: `sqlite3` is a separate package (`loadPackage("sqlite3")`); verified in headless Chromium (authorizer, step budget).
