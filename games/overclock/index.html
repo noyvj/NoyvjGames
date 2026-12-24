@@ -24,6 +24,14 @@
 <script src="../../shared/next-achievement-auto.js" defer></script>
 <script src="../../shared/site-settings.js" data-game-id="overclock"></script>
 <script src="../../shared/night-mode.js"></script>
+<script>
+  // Story text is off by default in this game. shared/story-toggle.js reads "no choice" as on, so write "off" once, before it runs.
+  try {
+    if (localStorage.getItem("story-text:overclock") === null) localStorage.setItem("story-text:overclock", "off");
+    if (localStorage.getItem("story-text:overclock") === "off") document.documentElement.setAttribute("data-story-text", "off");
+  } catch (e) { /* storage blocked: the story simply stays on */ }
+</script>
+<script src="settings.js"></script>
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
 <link rel="stylesheet" href="../../shared/a11y.css">
@@ -40,6 +48,7 @@
   </div>
   <div class="game-toolbar">
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Unlocks</button>
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">Set your Reactor Ring. See what the enemy will do. Swap, overclock, fire.</p>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
@@ -48,6 +57,29 @@
     <h2 id="tree-heading">Unlocks</h2>
     <p class="note">Every new medal gives one core. There are more cores than the tree costs, so no choice is ever wrong.</p>
     <div id="tree-holder"></div>
+  </section>
+
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change the game or a save.</p>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="animate-checkbox" checked> Ring animation</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="glow-checkbox" checked> Glow</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="shake-checkbox" checked> Screen shake when hit</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (stills everything)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="list-view-checkbox"> Show the ring as a list</label></div>
+    <div class="settings-row" id="sfx-slot"></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="overclock-reset">Start over</button> <span class="note">Erases medals and unlocks. It asks first.</span></div>
   </section>
 
   <section class="stat-strip" aria-label="Your progress">
@@ -65,6 +97,8 @@
     <p class="note">Pick any sector. Each is three fights.</p>
     <div id="chart"></div>
   </section>
+
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty" hidden><div id="difficulty-slot"></div></section>
 
   <section id="mission-panel" class="panel" aria-labelledby="mission-heading" hidden>
     <h2 id="mission-heading">Sector</h2>
@@ -142,12 +176,16 @@
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="overclock"></script>
+<script src="../../shared/story-toggle.js" data-game-id="overclock" data-story-selectors=".story-text"></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/difficulty.js"></script>
+<script src="../../shared/sfx.js"></script>
 <script src="../../shared/skill-tree.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-ring.js"></script>
 <script src="app-3-fight.js"></script>
 <script src="app-4-panels.js"></script>
+<script src="app-5-kit.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

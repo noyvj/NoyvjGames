@@ -89,8 +89,11 @@
       slots.forEach(function (slot, i) {
         var angle = (-90 + i * 360 / n) * Math.PI / 180;
         var b = A.button("slot kind-" + slot.kind, undefined, function () { A.pickSlot(i); });
+        var from = (-90 + (i + 1) * 360 / n) * Math.PI / 180;      // where this module sat before the ring turned
         b.style.left = (50 + 37 * Math.cos(angle)) + "%";
         b.style.top = (50 + 37 * Math.sin(angle)) + "%";
+        b.style.setProperty("--px", (50 + 37 * Math.cos(from)) + "%");
+        b.style.setProperty("--py", (50 + 37 * Math.sin(from)) + "%");
         b.setAttribute("data-key", "slot-" + i);
         b.setAttribute("data-slot", String(i));
         b.setAttribute("data-module", slot.id);

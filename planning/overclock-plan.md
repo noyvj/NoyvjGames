@@ -34,7 +34,7 @@ The random sector map, reward picks, permadeath, the seeded `RunRNG` (there is n
 | 2 | Sectors, runs and score | 12 authored sectors, `handle(json)`, refit and fight flow, fight restore points, score breakdown, medals, a solver and stored reference plans | Done (2026-12-24) |
 | 3 | Skill tree and save | Shared skill-tree rules, cores from medals, `get_state`/`load_state`, loadouts and presets | Done (2026-12-24) |
 | 4 | Playable page | Classic page: sector chart, refit, ring, intents, heat, result, skill tree; save widget. **First complete game** | Done (2026-12-24) |
-| 5 | Settings and confirm | Display settings, effect toggles, difficulty, confirm dialogs, story text off by default | Not started |
+| 5 | Settings and confirm | Display settings, effect toggles, difficulty, confirm dialogs, story text off by default | Done (2026-12-24) |
 | 6 | Achievements and changelog | 15 achievements, What's New, collection page | Not started |
 | 7 | Onboarding | Opening screen, tutorial, About, keyboard help, hints only when asked | Not started |
 | 8 | Mobile, accessibility, performance | 320px, mobile dock, list view, screen-reader turn reports, boot and action timing | Not started |
