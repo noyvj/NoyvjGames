@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 421/992 items checked off (42.4%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 445/992 items checked off (44.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,6 +10,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
+| CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | PX. Lexis: made for you | 6/29 | 21% | ██░░░░░░░░ |
 | LGPC. Logic Gates: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | PU. Signal: made for you | 1/6 | 17% | ██░░░░░░░░ |
@@ -27,8 +28,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
-| CHPC. Le Champ de Mots: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| CHMO. Le Champ de Mots: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | CLPC. Chronicle: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | CLMO. Chronicle: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | UNPC. Undersleep: PC view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -44,7 +43,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | PT. Thaw: made for you | 0/6 | 0% | ░░░░░░░░░░ |
 | PL. Loop: made for you | 0/6 | 0% | ░░░░░░░░░░ |
 | PO. Continuum: made for you | 0/6 | 0% | ░░░░░░░░░░ |
-| CHMG. Le Champ de Mots: minigame ideas by week | 0/5 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -72,8 +70,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 41 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 409/409 | 100% | ██████████ |
-| **All sections** | **421/992** | **42.4%** | ████░░░░░░ |
+| **Done: 43 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 429/429 | 100% | ██████████ |
+| **All sections** | **445/992** | **44.9%** | ████░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -873,40 +871,40 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-CHPC-1: (small) Make Enter submit, Tab move to the next plot and the arrow keys walk the farm, with a keyboard-focus ring on the current plot. You can water the whole farm without the mouse. [local AI: yes]
-- [ ] R4-CHPC-2: (big) Add an accent key layer where holding Alt and a letter types the French accented form (Alt+e gives é), with a small cheat chart in the corner. You type French fast on any PC keyboard. [Claude: design]
-- [ ] R4-CHPC-3: (small) Show a hover card on each plot with the word, its stage, next review date and last three answers. You see a plot's history by pointing. [local AI: yes]
-- [ ] R4-CHPC-4: (small) Add a right-click menu on a plot with Water now, Add a note, Flag a mistake and Show cultural note. Study tools sit at the cursor. [local AI: yes]
-- [ ] R4-CHPC-5: (big) Let you drag the Exam Planner, Phrasebook and Progress dashboard into a three-column study desk that remembers its size. A big monitor becomes a proper study station. [Claude: shared]
-- [ ] R4-CHPC-6: (small) Add a keymap overlay on Shift+F1 that shows where é, è, ç and œ sit on US, UK and AZERTY layouts, with a click to type one. You type French accents without hunting. [local AI: yes]
-- [ ] R4-CHPC-7: (small) Add Ctrl+K as a command palette that jumps to any word in your phrasebook, minigame or week by typing. You find a word in a few letters. [local AI: yes]
-- [ ] R4-CHPC-8: (small) Add a Ctrl+F word search window that filters the farm by word, tag or stage and highlights matches. You find a word without scrolling. [local AI: yes]
-- [ ] R4-CHPC-9: (small) Add a split phrasebook view with the word list on the left and the selected word's full detail on the right, with arrow keys to browse. You read vocabulary like a dictionary app. [local AI: yes]
-- [ ] R4-CHPC-10: (small) Add a pinned side clock showing words due today and a progress ring on wide screens. Your study target stays in view. [local AI: yes]
+- [x] R4-CHPC-1: (small) Make Enter submit, Tab move to the next plot and the arrow keys walk the farm, with a keyboard-focus ring on the current plot. You can water the whole farm without the mouse. [local AI: yes]
+- [x] R4-CHPC-2: (big) Add an accent key layer where holding Alt and a letter types the French accented form (Alt+e gives é), with a small cheat chart in the corner. You type French fast on any PC keyboard. [Claude: design]
+- [x] R4-CHPC-3: (small) Show a hover card on each plot with the word, its stage, next review date and last three answers. You see a plot's history by pointing. [local AI: yes]
+- [x] R4-CHPC-4: (small) Add a right-click menu on a plot with Water now, Add a note, Flag a mistake and Show cultural note. Study tools sit at the cursor. [local AI: yes]
+- [x] R4-CHPC-5: (big) Let you drag the Exam Planner, Phrasebook and Progress dashboard into a three-column study desk that remembers its size. A big monitor becomes a proper study station. [Claude: shared]
+- [x] R4-CHPC-6: (small) Add a keymap overlay on Shift+F1 that shows where é, è, ç and œ sit on US, UK and AZERTY layouts, with a click to type one. You type French accents without hunting. [local AI: yes]
+- [x] R4-CHPC-7: (small) Add Ctrl+K as a command palette that jumps to any word in your phrasebook, minigame or week by typing. You find a word in a few letters. [local AI: yes]
+- [x] R4-CHPC-8: (small) Add a Ctrl+F word search window that filters the farm by word, tag or stage and highlights matches. You find a word without scrolling. [local AI: yes]
+- [x] R4-CHPC-9: (small) Add a split phrasebook view with the word list on the left and the selected word's full detail on the right, with arrow keys to browse. You read vocabulary like a dictionary app. [local AI: yes]
+- [x] R4-CHPC-10: (small) Add a pinned side clock showing words due today and a progress ring on wide screens. Your study target stays in view. [local AI: yes]
 
 ## CHMO. Le Champ de Mots: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-CHMO-1: (big) Make watering a full-screen question card with a big on-screen accent bar and large answer buttons at the bottom. A study round is a one-thumb card. [Claude: design]
-- [ ] R4-CHMO-2: (small) Let a swipe from a plot to the right water it. The farm works by gesture. [Claude: design]
-- [ ] R4-CHMO-3: (small) Lift the question card and accent bar above the on-screen keyboard and add a Done key that closes it. Typing French on a phone never hides the question. [local AI: yes]
-- [ ] R4-CHMO-4: (small) Add a bottom tab bar (Farm, Study, Games, Me) that stays on every screen. Moving round the app is one thumb tap. [local AI: yes]
-- [ ] R4-CHMO-5: (small) Add a home-screen card with words due today, words known and your exam countdown before the farm loads. You can check study status in class. [local AI: yes]
-- [ ] R4-CHMO-6: (small) Make a Five-minute set a single button that picks the right number of due words and ends with a summary card. A short session fits a break. [local AI: yes]
-- [ ] R4-CHMO-7: (small) Add a portrait minigame lobby of large cards, one per minigame, with your best score on each. Practice games feel like a phone arcade. [needs you]
-- [ ] R4-CHMO-8: (small) Add an offline set of the next week's words that you can study fully without a connection. Study works on the bus. [local AI: yes]
-- [ ] R4-CHMO-9: (small) Add a night-study mode that dims the farm, enlarges the cards and shows one question at a time. It suits bed-time play. [local AI: yes]
-- [ ] R4-CHMO-10: (small) Add a landscape typing layout where the question sits above and the keyboard area shrinks to fit. Typing on a phone is less cramped. [local AI: yes]
+- [x] R4-CHMO-1: (big) Make watering a full-screen question card with a big on-screen accent bar and large answer buttons at the bottom. A study round is a one-thumb card. [Claude: design]
+- [x] R4-CHMO-2: (small) Let a swipe from a plot to the right water it. The farm works by gesture. [Claude: design]
+- [x] R4-CHMO-3: (small) Lift the question card and accent bar above the on-screen keyboard and add a Done key that closes it. Typing French on a phone never hides the question. [local AI: yes]
+- [x] R4-CHMO-4: (small) Add a bottom tab bar (Farm, Study, Games, Me) that stays on every screen. Moving round the app is one thumb tap. [local AI: yes]
+- [x] R4-CHMO-5: (small) Add a home-screen card with words due today, words known and your exam countdown before the farm loads. You can check study status in class. [local AI: yes]
+- [x] R4-CHMO-6: (small) Make a Five-minute set a single button that picks the right number of due words and ends with a summary card. A short session fits a break. [local AI: yes]
+- [x] R4-CHMO-7: (small) Add a portrait minigame lobby of large cards, one per minigame, with your best score on each. Practice games feel like a phone arcade. [needs you]
+- [x] R4-CHMO-8: (small) Add an offline set of the next week's words that you can study fully without a connection. Study works on the bus. [local AI: yes]
+- [x] R4-CHMO-9: (small) Add a night-study mode that dims the farm, enlarges the cards and shows one question at a time. It suits bed-time play. [local AI: yes]
+- [x] R4-CHMO-10: (small) Add a landscape typing layout where the question sits above and the keyboard area shrinks to fit. Typing on a phone is less cramped. [local AI: yes]
 
 ## CHMG. Le Champ de Mots: minigame ideas by week
 
 32 ideas on the sheet: 4 yes, 0 no, 0 later, 28 not answered yet.
 
-- [ ] R4-CHMG-29: (small) Cross-week, Gender Garden: sort nouns from all weeks into le and la beds as they grow, tracking your gender accuracy. [local AI: yes]
-- [ ] R4-CHMG-30: (small) Cross-week, Tutorial Remix: replay the question formats your own tutorials use (fill in the blank, matching, sentence rewrite) over words from the weeks you choose. [local AI: yes]
-- [ ] R4-CHMG-31: (small) Cross-week, Pronoun Pinball: send each sentence's noun to the right pronoun slot (le, la, les, lui, en, y) as the ball bounces, calm and untimed. [local AI: yes]
-- [ ] R4-CHMG-32: (small) Cross-week, Semester Map: a drawn map of the whole semester where each week is a town and each minigame played there lights it up, so you can see where you have practised least. [local AI: yes]
+- [x] R4-CHMG-29: (small) Cross-week, Gender Garden: sort nouns from all weeks into le and la beds as they grow, tracking your gender accuracy. [local AI: yes]
+- [x] R4-CHMG-30: (small) Cross-week, Tutorial Remix: replay the question formats your own tutorials use (fill in the blank, matching, sentence rewrite) over words from the weeks you choose. [local AI: yes]
+- [x] R4-CHMG-31: (small) Cross-week, Pronoun Pinball: send each sentence's noun to the right pronoun slot (le, la, les, lui, en, y) as the ball bounces, calm and untimed. [local AI: yes]
+- [x] R4-CHMG-32: (small) Cross-week, Semester Map: a drawn map of the whole semester where each week is a town and each minigame played there lights it up, so you can see where you have practised least. [local AI: yes]
 - [ ] R4-CHMG-add: When you have answered the rest of this section on the ideas sheet (28 ideas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## SI. Signal: general ideas

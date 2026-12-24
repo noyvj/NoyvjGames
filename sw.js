@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 186;
+const SW_VERSION = 187;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,35 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/champ-de-mots/champ-ui.js",
+  "games/champ-de-mots/champ_desk.py",
+  "games/champ-de-mots/champ_gendergarden.py",
+  "games/champ-de-mots/champ_pinball.py",
+  "games/champ-de-mots/champ_remix.py",
+  "games/champ-de-mots/champ_semmap.py",
+  "games/champ-de-mots/mg.css",
+  "games/champ-de-mots/mo-card.js",
+  "games/champ-de-mots/mo-five.js",
+  "games/champ-de-mots/mo-games.js",
+  "games/champ-de-mots/mo-home.js",
+  "games/champ-de-mots/mo-keys.js",
+  "games/champ-de-mots/mo-night.js",
+  "games/champ-de-mots/mo-offline.js",
+  "games/champ-de-mots/mo-swipe.js",
+  "games/champ-de-mots/mo-tabs.js",
+  "games/champ-de-mots/mo.css",
+  "games/champ-de-mots/mo.js",
+  "games/champ-de-mots/pc-accents.js",
+  "games/champ-de-mots/pc-card.js",
+  "games/champ-de-mots/pc-clock.js",
+  "games/champ-de-mots/pc-desk.js",
+  "games/champ-de-mots/pc-farm.js",
+  "games/champ-de-mots/pc-keymap.js",
+  "games/champ-de-mots/pc-menu.js",
+  "games/champ-de-mots/pc-palette.js",
+  "games/champ-de-mots/pc-search.js",
+  "games/champ-de-mots/pc-tools.css",
+  "games/champ-de-mots/pc-words.js",
   "games/continuum/buildingfacts.py",
   "games/continuum/continuum_inspect.py",
   "games/continuum/pc-camera.js",

@@ -6622,7 +6622,12 @@
     },
     {
      "path": "games/champ-de-mots/boot.js",
-     "bytes": 8639,
+     "bytes": 8740,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/champ-ui.js",
+     "bytes": 2207,
      "precached": true
     },
     {
@@ -6647,7 +6652,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_boss.py",
-     "bytes": 8601,
+     "bytes": 8783,
      "precached": true
     },
     {
@@ -6682,12 +6687,17 @@
     },
     {
      "path": "games/champ-de-mots/champ_crossword.py",
-     "bytes": 15898,
+     "bytes": 16007,
      "precached": true
     },
     {
      "path": "games/champ-de-mots/champ_dashboard.py",
      "bytes": 15560,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/champ_desk.py",
+     "bytes": 9740,
      "precached": true
     },
     {
@@ -6716,13 +6726,18 @@
      "precached": true
     },
     {
+     "path": "games/champ-de-mots/champ_gendergarden.py",
+     "bytes": 8179,
+     "precached": true
+    },
+    {
      "path": "games/champ-de-mots/champ_grading.py",
      "bytes": 20988,
      "precached": true
     },
     {
      "path": "games/champ-de-mots/champ_growth.py",
-     "bytes": 9334,
+     "bytes": 10734,
      "precached": true
     },
     {
@@ -6852,12 +6867,17 @@
     },
     {
      "path": "games/champ-de-mots/champ_model.py",
-     "bytes": 13160,
+     "bytes": 13815,
      "precached": true
     },
     {
      "path": "games/champ-de-mots/champ_phrasebook.py",
      "bytes": 5120,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/champ_pinball.py",
+     "bytes": 7565,
      "precached": true
     },
     {
@@ -6877,7 +6897,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_practice.py",
-     "bytes": 19572,
+     "bytes": 20297,
      "precached": true
     },
     {
@@ -6892,7 +6912,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_proficiency.py",
-     "bytes": 13843,
+     "bytes": 13963,
      "precached": true
     },
     {
@@ -6916,8 +6936,13 @@
      "precached": true
     },
     {
+     "path": "games/champ-de-mots/champ_remix.py",
+     "bytes": 13670,
+     "precached": true
+    },
+    {
      "path": "games/champ-de-mots/champ_renderer.py",
-     "bytes": 2877,
+     "bytes": 3256,
      "precached": true
     },
     {
@@ -6932,7 +6957,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_review.py",
-     "bytes": 19748,
+     "bytes": 19880,
      "precached": true
     },
     {
@@ -6942,7 +6967,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_rules.py",
-     "bytes": 7962,
+     "bytes": 8134,
      "precached": true
     },
     {
@@ -6952,7 +6977,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_savegame.py",
-     "bytes": 10680,
+     "bytes": 11337,
      "precached": true
     },
     {
@@ -6963,6 +6988,11 @@
     {
      "path": "games/champ-de-mots/champ_semesters.py",
      "bytes": 9691,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/champ_semmap.py",
+     "bytes": 4618,
      "precached": true
     },
     {
@@ -6992,7 +7022,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_village.py",
-     "bytes": 9345,
+     "bytes": 9520,
      "precached": true
     },
     {
@@ -7002,7 +7032,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_voyage.py",
-     "bytes": 8547,
+     "bytes": 8696,
      "precached": true
     },
     {
@@ -7012,7 +7042,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_watering.py",
-     "bytes": 12366,
+     "bytes": 12415,
      "precached": true
     },
     {
@@ -7022,7 +7052,7 @@
     },
     {
      "path": "games/champ-de-mots/changelog.json",
-     "bytes": 28521,
+     "bytes": 29187,
      "precached": true
     },
     {
@@ -7047,12 +7077,17 @@
     },
     {
      "path": "games/champ-de-mots/game.py",
-     "bytes": 6776,
+     "bytes": 6880,
      "precached": true
     },
     {
      "path": "games/champ-de-mots/index.html",
-     "bytes": 76925,
+     "bytes": 77626,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mg.css",
+     "bytes": 5968,
      "precached": true
     },
     {
@@ -7066,6 +7101,61 @@
      "precached": true
     },
     {
+     "path": "games/champ-de-mots/mo-card.js",
+     "bytes": 1211,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-five.js",
+     "bytes": 2381,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-games.js",
+     "bytes": 3406,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-home.js",
+     "bytes": 4061,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-keys.js",
+     "bytes": 2258,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-night.js",
+     "bytes": 1200,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-offline.js",
+     "bytes": 6171,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-swipe.js",
+     "bytes": 1960,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo-tabs.js",
+     "bytes": 6208,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo.css",
+     "bytes": 15292,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/mo.js",
+     "bytes": 1324,
+     "precached": true
+    },
+    {
      "path": "games/champ-de-mots/oral-exam-guide.html",
      "bytes": 61752,
      "precached": false
@@ -7076,9 +7166,64 @@
      "precached": true
     },
     {
+     "path": "games/champ-de-mots/pc-accents.js",
+     "bytes": 3710,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-card.js",
+     "bytes": 3004,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-clock.js",
+     "bytes": 2453,
+     "precached": true
+    },
+    {
      "path": "games/champ-de-mots/pc-config.json",
-     "bytes": 8113,
+     "bytes": 8575,
      "precached": false
+    },
+    {
+     "path": "games/champ-de-mots/pc-desk.js",
+     "bytes": 10157,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-farm.js",
+     "bytes": 3893,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-keymap.js",
+     "bytes": 3393,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-menu.js",
+     "bytes": 4833,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-palette.js",
+     "bytes": 6306,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-search.js",
+     "bytes": 5103,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-tools.css",
+     "bytes": 9835,
+     "precached": true
+    },
+    {
+     "path": "games/champ-de-mots/pc-words.js",
+     "bytes": 4749,
+     "precached": true
     },
     {
      "path": "games/champ-de-mots/pc.css",
@@ -7087,12 +7232,12 @@
     },
     {
      "path": "games/champ-de-mots/pc.html",
-     "bytes": 84578,
+     "bytes": 85717,
      "precached": true
     },
     {
      "path": "games/champ-de-mots/pc.js",
-     "bytes": 10319,
+     "bytes": 11048,
      "precached": true
     },
     {
@@ -7430,7 +7575,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16212186,
+   "bytes": 16375847,
    "bytes_complete": true
   },
   "continuum": {
