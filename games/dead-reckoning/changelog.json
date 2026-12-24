@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy gives you the helper that allows for the charted currents from your first chart, with a short method tip; Hard switches both steering helpers off. Charts, stars and achievements are the same, and you can change your mind at any time."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Replay: after you sail a chart, open Replay to watch the passage play back move by move, with Play, Pause, Step, Back, three speeds and a slider. \"Copy code for this run\" makes a short REPLAY code that anyone can paste into their own Replay panel to see the same chart and moves (a daily chart that is not yet over for them stays hidden). A replay is read-only: it never changes your save, stars or achievements, sends nothing anywhere, and does not play by itself when reduced motion is on. Runs that used the par plan, and a plan or Watch-by-watch passage resumed after a reload, cannot be coded and the panel says so."
     },
     {

@@ -423,13 +423,22 @@
     setEnabled("undo-button", view.can_undo);
     // helpers
     var h = view.helpers;
+    setEnabled("naive-flag-button", true);
     setEnabled("current-flag-button", h.current);
     setEnabled("current-point-button", h.current && !!view.point);
     setEnabled("naive-point-button", !!view.point);
     var note = "The naive helper steers straight at the target and ignores every current: a starting guess, not the answer.";
     if (!h.current_unlocked) note += " The helper that allows for the chart unlocks after you clear " + h.current_after + " charts.";
     else if (!h.current) note += " Switch on “Allow for the charted currents” to use the helper that allows for the chart.";
+    var hard = level() === "hard";
+    if (hard) {
+      ["naive-flag-button", "current-flag-button", "naive-point-button", "current-point-button"].forEach(function (id) { setEnabled(id, false); });
+      note = "Hard: the steering helpers are switched off, so every heading is your own. You can change the difficulty at any time.";
+    }
     setText($("helper-note"), note);
+    var tip = $("method-tip");
+    tip.hidden = level() !== "easy";
+    tip.textContent = tip.hidden ? "" : "Method: aim straight at the flag first, see where the water would carry you, then turn your heading against that drift and check the plot again.";
     // ruler
     var p = view.point;
     if (p) {
@@ -777,7 +786,9 @@
       lsSet(STORE_KEY, JSON.stringify(obj));
     } catch (e) { /* the save widget is the real save */ }
   }
+  function level() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("dead-reckoning") : "normal"; }
   function send(request) {
+    request.easy = level() === "easy";      // AN-17: the one thing the engine needs to know about the difficulty
     if (window.DeadReckoningDaily) request.today = window.DeadReckoningDaily.today();      // the view passes the date in
     var result = JSON.parse(engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
@@ -819,7 +830,22 @@
     send({ action: "sail" });
   }
 
+  var DIFF_TEXT = {
+    easy: "The helper that allows for the chart works from your first chart, and a short method tip shows under the helpers.",
+    normal: "The game as before: the helper that allows for the chart unlocks after three cleared charts.",
+    hard: "Both steering helpers are off: you work out every heading yourself. The ruler and the par plan stay.",
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", {
+      game: "dead-reckoning", collapsible: true, descriptions: DIFF_TEXT,
+      note: "Normal is the game as designed. Every chart, star and achievement is open at every level, and you can change your mind at any time.",
+    });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "dead-reckoning" && engine && view) send({ action: "open" }); });
+  }
+
   function wire() {
+    wireDifficulty();
     window.deadReckoningRefresh = function () { if (engine) send({ action: "open" }); };
     // Quick leg input (PC only)
     // R4-DEMO-5: swipe-legs.js reports a swipe; the leg is removed through the engine (undoable) and the bar offers Undo until the plan changes

@@ -64,6 +64,7 @@ MAX_PACKS_SAVED = 20
 history = []            # earlier leg lists, for Undo (never saved)
 HISTORY_LIMIT = 40
 CURRENT_HELPER_AFTER = 3   # the "allow for the charted current" helper unlocks after this many charts are cleared
+easy = False                # the difficulty choice on the page is Easy; set by each request that says so
 
 
 # --- helpers -------------------------------------------------------------------------------------
@@ -123,7 +124,7 @@ def _cleared():
 
 
 def current_helper_unlocked():
-    return _cleared() >= CURRENT_HELPER_AFTER
+    return easy or _cleared() >= CURRENT_HELPER_AFTER      # Easy (AN-17) gives this helper from the first chart
 
 
 def _start(chart_id, mode=None, seed=0):
@@ -758,13 +759,15 @@ async def load_settled():
 
 
 def handle(request_json):
-    global run, point, meta, history, note, today, _carry_note
+    global run, point, meta, history, note, today, _carry_note, easy
     note, _carry_note = _carry_note, ""
     try:
         request = json.loads(request_json)
         action = request.get("action")
     except (ValueError, AttributeError):
         return json.dumps({"error": "bad request"})
+    if "easy" in request:
+        easy = request["easy"] is True              # the page's difficulty choice; never saved
     if "today" in request:
         today = request["today"] if daily.valid_date(request["today"]) else None
     if run is not None and daily.is_daily_id(run["chart_id"]) and today is not None and not daily.playable(daily.date_of(run["chart_id"]), today):
