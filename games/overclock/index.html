@@ -70,6 +70,8 @@
 <link rel="stylesheet" href="../../shared/space-bg.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ring.css">
+<link rel="stylesheet" href="card.css">
+<link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/skill-tree.css">
 <link rel="stylesheet" href="../../shared/difficulty.css">
@@ -111,6 +113,7 @@
     <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Unlocks</button>
     <button id="collection-toggle-button" type="button" aria-expanded="false" aria-controls="collection-panel">Collection</button>
+    <button id="catalogue-toggle-button" class="pc-only" type="button" aria-expanded="false" aria-controls="catalogue-panel">Parts</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
@@ -130,6 +133,16 @@
     <p id="collection-summary" class="note strong"></p>
     <span class="meter-track wide" aria-hidden="true"><span id="collection-fill" class="meter-fill"></span></span>
     <div id="collection-holder"></div>
+  </section>
+  <section id="catalogue-panel" class="panel" hidden aria-labelledby="catalogue-heading">
+    <h2 id="catalogue-heading">Parts catalogue</h2>
+    <p id="catalogue-summary" class="note strong" aria-live="polite"></p>
+    <div class="settings-row">
+      <label>Kind <select id="catalogue-kind"><option value="">All kinds</option><option value="attack">Attack</option><option value="defence">Defence</option><option value="support">Support</option><option value="heat">Heat</option></select></label>
+      <label>Show <select id="catalogue-show"><option value="">All modules</option><option value="found">Found</option><option value="missing">Not found yet</option><option value="fired">Fired</option><option value="unfired">Found, not fired</option></select></label>
+    </div>
+    <div id="catalogue-detail" class="catalogue-detail" aria-live="polite" hidden></div>
+    <ul id="catalogue-list" class="cards"></ul>
   </section>
   <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
     <h2 id="ach-heading">Achievements</h2>
@@ -177,6 +190,10 @@
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (stills everything)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast</label></div>
     <div class="settings-row"><label><input type="checkbox" id="list-view-checkbox"> Show the ring as a list</label></div>
+    <div class="settings-row phone-only"><label><input type="checkbox" id="lock-in-checkbox" checked> Swaps wait for Lock in before you can fire</label></div>
+    <div class="settings-row phone-only"><label><input type="checkbox" id="cockpit-checkbox"> Dim cockpit: a darker screen with larger modules</label></div>
+    <div class="settings-row phone-only"><label><input type="checkbox" id="fast-fights-checkbox"> Fast fights: no animation, one line of results</label></div>
+    <div class="settings-row phone-only" id="haptics-row"><label><input type="checkbox" id="haptics-checkbox" checked> Vibration: a thump when a module fires, a buzz that grows with heat</label></div>
     <div class="settings-row" id="sfx-slot"></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
@@ -212,6 +229,7 @@
       <div class="meter meter-enemy"><span class="meter-label">Enemy</span><span class="meter-track"><span id="enemy-fill" class="meter-fill"></span></span><span id="enemy-num" class="meter-num"></span></div>
     </div>
     <ol id="intents" class="intents" aria-label="What the enemy will do, in order"></ol>
+    <div id="intent-preview" class="intent-preview phone-only" aria-live="polite" hidden></div>
     <div class="meter meter-hull"><span class="meter-label">Hull</span><span class="meter-track"><span id="hull-fill" class="meter-fill"></span></span><span id="hull-num" class="meter-num"></span></div>
     <div class="meter meter-heat"><span class="meter-label">Heat</span><span id="heat-cells" class="heat-cells" role="img"></span><span id="heat-num" class="meter-num"></span></div>
     <p id="status-line" class="note"></p>
@@ -220,13 +238,24 @@
   <section id="ring-panel" class="panel" aria-labelledby="ring-heading" tabindex="-1">
     <h2 id="ring-heading">Your ring</h2>
     <p id="ring-help" class="note"></p>
+    <div id="next-strip" class="next-strip pc-only" hidden><span class="next-label">Next to fire</span><ol id="next-three" aria-label="The next three modules to fire"></ol></div>
+    <div id="heat-gauge" class="heat-gauge" role="img" hidden><span class="gauge-title">Heat</span><span id="gauge-cells" class="gauge-cells"></span><span id="gauge-now" class="gauge-num"></span><span id="gauge-after" class="gauge-after"></span></div>
     <div id="ring" class="ring" role="group" aria-labelledby="ring-heading"></div>
     <p id="slot-info" class="note slot-info" aria-live="polite"></p>
   </section>
 
   <section id="action-panel" class="panel action-panel" aria-label="Actions" hidden>
     <div id="action-main">
+      <p id="fast-result" class="fast-result phone-only" role="status" hidden></p>
       <p id="forecast" class="forecast"></p>
+      <div id="dock-row" class="dock-row phone-only" hidden>
+        <div id="lockin-bar" class="lockin-bar" hidden><span id="lockin-text" role="status"></span><button id="undo-swap-button" type="button">Undo</button><button id="lock-button" type="button" class="primary">Lock in</button></div>
+        <div id="oc-slide" class="oc-slide" hidden>
+          <div id="slide-track" class="slide-track"><span id="slide-label" class="slide-label" aria-hidden="true"></span><button id="slide-knob" type="button" class="slide-knob" role="slider" aria-label="Slide to overclock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">»</button></div>
+          <div id="slide-confirm" class="slide-row" hidden><button id="slide-no" type="button">Cancel</button><button id="slide-yes" type="button" class="primary">Confirm overclock</button></div>
+          <div id="slide-armed" class="slide-row" hidden><span>Overclock armed</span><button id="slide-off" type="button">Turn off</button></div>
+        </div>
+      </div>
       <div id="main-row" class="action-row">
         <button id="engage-button" type="button" class="primary" data-testid="overclock-engage">Engage</button>
         <button id="overclock-button" type="button" aria-pressed="false" data-testid="overclock-overclock">Overclock: off</button>
@@ -239,6 +268,7 @@
       <button id="hint-button" type="button" data-testid="overclock-hint">Suggestion?</button>
       <button id="retry-button" type="button" data-testid="overclock-retry">Restart fight</button>
       <button id="leave-button" type="button">Leave</button>
+      <button id="card-button" class="phone-only" type="button">Module card</button>
     </div>
     <div id="hint-text" class="hint-text" hidden></div>
   </section>
@@ -272,6 +302,13 @@
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
 </main>
 
+<div id="hover-card" class="hover-card" role="tooltip" hidden></div>
+<div id="drop-info" class="drop-info" aria-live="polite" hidden></div>
+
+<div id="card-sheet" class="card-sheet" role="dialog" aria-modal="true" aria-label="Module card" hidden>
+  <div class="sheet-box"><div id="sheet-body"></div><button id="sheet-close" type="button" class="primary">Close</button></div>
+</div>
+
 <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
 <div class="ad-bar ad-bar--bottom">
   <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
@@ -301,6 +338,14 @@
 <script src="app-4-panels.js"></script>
 <script src="app-5-kit.js"></script>
 <script src="app-6-help.js"></script>
+<script src="app-7-desk.js"></script>
+<script src="app-8-gauge.js"></script>
+<script src="app-9-card.js"></script>
+<script src="app-10-drag.js"></script>
+<script src="app-11-catalogue.js"></script>
+<script src="app-12-phone.js"></script>
+<script src="app-13-sheet.js"></script>
+<script src="app-14-slide.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="overclock"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -309,6 +354,7 @@
     panels: [
       { toggle: "tree-toggle-button", panel: "tree-panel" },
       { toggle: "collection-toggle-button", panel: "collection-panel" },
+      { toggle: "catalogue-toggle-button", panel: "catalogue-panel" },
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
@@ -319,6 +365,8 @@
       "S: swap the picked slot with the next one",
       "O: overclock on or off, F: fire, U: undo this turn's swaps",
       "E: engage, H: ask for a suggestion",
+      "Desktop layout: arrows pick a slot, Enter swaps it with the next, Space fires, Ctrl+Z undoes a swap",
+      "Desktop layout, between fights: mouse wheel over a slot (or [ and ]) to change its module",
       "Every control is a real button, so Tab and Shift+Tab reach everything",
     ],
   });

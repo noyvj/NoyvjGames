@@ -12,6 +12,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   engage                        start the fight
   swap {slot}                   in a fight: swap slot with the next one round the ring
   reset_turn                    put this turn's swaps back
+  undo_swap                     take back only the last swap of this turn
   fire {overclock}              play the turn
   retry                         back to this fight's refit, hull as it was (free)
   leave                         give up the run (nothing is lost)
@@ -30,6 +31,7 @@ from content import CONTENT
 from engine import DIFFICULTIES
 from goals import goals
 import hints
+import look
 from progress import Progress
 from run import Run, ring_problem
 import view as views
@@ -119,6 +121,9 @@ class Game:
 
     def reset_turn(self):
         return "Swaps put back." if self.run and self.run.reset_turn() else "Nothing to put back."
+
+    def undo_swap(self):
+        return "Last swap taken back." if self.run and self.run.undo_swap() else "No swap to take back."
 
     def fire(self, overclock):
         run = self.run
@@ -282,6 +287,8 @@ def _act(game, request):
         return game.swap(_int(request.get("slot"), 0, 11))
     if action == "reset_turn":
         return game.reset_turn()
+    if action == "undo_swap":
+        return game.undo_swap()
     if action == "fire":
         return game.fire(request.get("overclock") is True)
     if action == "retry":
@@ -315,6 +322,11 @@ def handle(request_json):
         return json.dumps({"error": "bad request"})
     message = _act(GAME, request)
     return json.dumps(GAME.view(message))
+
+
+def peek(request_json):
+    """A read-only question about the fight (look.py): the answer as JSON. Changes nothing."""
+    return look.answer(GAME, request_json)
 
 
 def get_state():

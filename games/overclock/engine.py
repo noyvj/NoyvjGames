@@ -171,6 +171,13 @@ class Fight:
             _note(log, "lost", self.turn)
         return log
 
+    def preview_fire(self, index, overclock, log):
+        """What firing the module in slot `index` would do if it were on top now, on a copy (its neighbours stay the same)."""
+        trial = self.clone()
+        trial.ring = trial.ring[index:] + trial.ring[:index]
+        trial._fire_top(overclock and not trial.ring[0][OFF], log)
+        return trial
+
     def _fire_top(self, overclock, log):
         slot = self.ring[0]
         if slot[OFF]:

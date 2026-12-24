@@ -87,3 +87,27 @@ def test_saved_run_round_trip_and_refusals():
         assert Run.from_data(data, STARTERS) is None, change
     broken = dict(run.to_data(), fight={"junk": 1})
     assert Run.from_data(broken, STARTERS).phase == "refit"
+
+
+def test_undo_takes_back_one_swap_even_after_a_load():
+    run = Run("s01", "wren", RING)
+    run.engage()
+    start = [s[0] for s in run.fight.ring]
+    assert not run.undo_swap()
+    run.swap(0)
+    once = [s[0] for s in run.fight.ring]
+    run.swap(3)
+    loaded = Run.from_data(run.to_data(), STARTERS)
+    assert loaded.undo_swap() and [s[0] for s in loaded.fight.ring] == once and loaded.fight.swaps_used == 1
+    assert loaded.reset_turn() and [s[0] for s in loaded.fight.ring] == start and loaded.fight.swaps_used == 0
+
+
+def test_a_save_without_a_swap_list_still_loads_and_gives_no_swaps_back():
+    run = Run("s01", "wren", RING)
+    run.engage()
+    run.swap(0)
+    data = run.to_data()
+    del data["swapped"]
+    loaded = Run.from_data(data, STARTERS)
+    assert loaded.phase == "fight" and loaded.fight.swaps_used == 1
+    assert not loaded.undo_swap() and not loaded.reset_turn()

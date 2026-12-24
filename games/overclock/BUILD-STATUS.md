@@ -15,6 +15,9 @@ Updated after every milestone. Read `planning/overclock-plan.md`, `CLAUDE.md` he
 
 - M10 Opt-in leaderboard (`overclock/total_score`; reaches players once the backend redeploys). Desktop boot (`pc.html`, part of M11).
 
+- Desktop extras (R4-OCPC-1 to 10) and phone layout (R4-OCMO-1 to 10), 2026-12-25. Saves are unchanged except an optional `swapped`
+  list in an open fight (old saves load; a swap already made in one cannot be taken back).
+
 ## Next
 - Separate steps: hub registration (register.json is ready) and the rest of Pass 2 (more sectors and modules, challenge sectors, training and watch modes).
 - At registration: add `pc.html`, `pc.css`, `pc.js` to the service worker list if the script does not, and "overclock" to the game names in `leaderboards.html`.

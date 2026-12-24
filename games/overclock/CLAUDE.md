@@ -40,9 +40,14 @@ sectors. **No deck, no randomness, no permadeath** (the owner dislikes roguelike
 
 ## For the local AI
 - Read only the file you are changing. Every file is kept small (`shared/tests/test_game_file_sizes.py`).
-- Page: `index.html`, `style.css` (page), `ring.css` (fight and ring), `settings.js` (effect switches), `app.js` (boot),
-  `app-1-core` helpers, `-2-ring`, `-3-fight`, `-4-panels`, `-5-kit` (difficulty, effects, achievements, What's New),
-  `-6-help` (tutorial, keys). A new `.py` module must be listed in `ENGINE_MODULES` in `app-1-core.js`.
+- Page: `index.html`, `style.css` (page), `ring.css` (fight and ring), `card.css` (cards, gauge, drag, sheet), `phone.css`,
+  `settings.js` (switches), `app.js` (boot), `app-1-core` helpers, `-2-ring`, `-3-fight`, `-4-panels`, `-5-kit` (difficulty,
+  effects, achievements, What's New), `-6-help` (tutorial, keys). A new `.py` module goes in `ENGINE_MODULES` (`app-1-core.js`).
+- Desktop only: `app-7-desk` (keys, undo, next three), `-11-catalogue`. Phone only (Classic, 600px or less): `-12-phone`
+  (drag, ring size, intent preview, lock-in, vibration, fast fights), `-13-sheet`, `-14-slide`. Both: `-8-gauge` (heat),
+  `-9-card` (Desktop hover card), `-10-drag` (drag, wheel).
+- `look.py`: read-only questions (`A.peek`: slot, intent, arrange, catalogue). It must never change the game.
+- A drag or swipe may only swap (free between fights, undoable in a fight); Overclock on a phone needs a slide or two presses.
 - Views: `view.py`, `words.py`, `goals.py`, `achievements.py` (+ `achievements.json`), `hints.py`, `search.py`.
 - Browser tests start from `tests/test_example_browser.py`.
 - Numbers and text of modules, enemies, sectors, ships and tree nodes are in `content/*.json`, never in code.
