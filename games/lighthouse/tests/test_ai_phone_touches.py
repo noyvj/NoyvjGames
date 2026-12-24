@@ -16,7 +16,7 @@ APP = app_text()
 CSS = (GAME_DIR / "style.css").read_text(encoding="utf-8")
 PREFS = (GAME_DIR / "mobile-prefs.js").read_text(encoding="utf-8")
 IDS = set(re.findall(r'\sid="([^"]+)"', INDEX))
-MINE = ["mobile-prefs.js", "mobile-lamp.js", "mobile-crank.js", "mobile-letters.js", "swipe-letters.js", "mobile-lamp-rail.js", "mobile-pulse.js"]
+MINE = ["mobile-prefs.js", "mobile-lamp.js", "mobile-crank.js", "mobile-letters.js", "swipe-letters.js", "mobile-lamp-rail.js", "mobile-pulse.js", "mobile-sheet.js"]
 
 
 def src(name):
@@ -68,7 +68,7 @@ def test_app_js_tells_the_phone_scripts_about_every_view_on_document():
 
 def test_every_phone_preference_has_a_control_a_default_and_a_reset():
     controls = re.findall(r'control: "([^"]+)"', PREFS)
-    assert len(controls) == 6
+    assert len(controls) == 7
     for control in controls:
         assert control in IDS, control
     assert "display-reset-button" in PREFS and "display-reset-button" in IDS

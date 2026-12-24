@@ -1,7 +1,8 @@
 /*
- * Lighthouse -- the phone touches' switches (R4-LHMO-1, 2, 3, 4, 6, 8, 9).
+ * Lighthouse -- the phone touches' switches (R4-LHMO-1, 2, 3, 4, 6, 7, 8, 9).
  *
- * Every phone-only extra is optional and off until the player switches it on in Settings ("On a phone"). The choices are
+ * Every phone-only extra is optional and off until the player switches it on in Settings ("On a phone"); only the tall
+ * view (R4-LHMO-7) starts switched on. The choices are
  * per-device display choices, like settings.js's: they live in localStorage, never in get_state()/load_state(), and
  * "Reset display settings" puts them back. Each choice becomes an attribute on <html> that style.css and the other
  * mobile-*.js files read; nothing here touches the engine.
@@ -15,7 +16,8 @@
     cards: { key: "lighthouse-phone-cards", attr: "data-phone-cards", control: "phone-cards-checkbox", kind: "box", dflt: "off" },
     edge: { key: "lighthouse-phone-edge", attr: "data-phone-edge", control: "phone-edge-checkbox", kind: "box", dflt: "off" },
     saver: { key: "lighthouse-battery-saver", attr: "data-battery-saver", control: "battery-saver-checkbox", kind: "box", dflt: "off" },
-    pulse: { key: "lighthouse-phone-pulse", attr: "data-phone-pulse", control: "phone-pulse-checkbox", kind: "box", dflt: "off" }
+    pulse: { key: "lighthouse-phone-pulse", attr: "data-phone-pulse", control: "phone-pulse-checkbox", kind: "box", dflt: "off" },
+    view: { key: "lighthouse-phone-view", attr: "data-phone-view", control: "phone-view-checkbox", kind: "box", dflt: "on" }
   };
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
