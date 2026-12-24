@@ -79,7 +79,7 @@
   $("board").addEventListener("mouseleave", function () { under = null; ghost(); });
   $("board-view").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-cell]");
-    if (!b || !A.armed || e.shiftKey) return;
+    if (!b || !A.armed || e.shiftKey || e.defaultPrevented) return;      // prevented: the end of a drag
     var pad = A.padAt(Number(b.getAttribute("data-cell")));
     if (!pad || pad.tower) return;                                   // a built plinth: select it as usual
     e.stopPropagation();

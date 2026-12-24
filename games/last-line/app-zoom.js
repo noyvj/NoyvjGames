@@ -26,7 +26,7 @@
     clamp();
     stage.style.transform = zoomed ? "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + z.toFixed(3) + ")" : "";
     var hidden = !zoomed || !enabled();
-    var opened = mini.hidden && !hidden;
+    var opened = mini.hasAttribute("hidden") && !hidden;     // an SVG element has no .hidden property
     mini.toggleAttribute("hidden", hidden);
     $("zoom-out-button").disabled = !zoomed;
     $("zoom-fit-button").disabled = !zoomed;
