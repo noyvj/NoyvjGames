@@ -1,7 +1,7 @@
 /* AI Mistakes view, part 3: boots the Python engine, sends requests and wires the buttons and keys. */
 (function () {
   "use strict";
-  var ENGINE_MODULES = ["casekit.py", "models.py", "kinds.py", "rubric.py", "fix.py", "cases_c1.py", "cases_c2.py", "cases_c3.py", "cases_c4.py", "cases.py", "fieldguide.py", "achievements.py", "progress.py", "render.py"];
+  var ENGINE_MODULES = ["casekit.py", "models.py", "kinds.py", "rubric.py", "fix.py", "cases_c1.py", "cases_c2.py", "cases_c3.py", "cases_c4.py", "cases_c5.py", "cases_c6.py", "cases.py", "fieldguide.py", "achievements.py", "progress.py", "render.py"];
   var STORE_KEY = "ai-mistakes:state";
   var BACKUP_KEY = "ai-mistakes:state-backup";
   var BEFORE_NEW_KEY = "ai-mistakes:state-before-new-game";

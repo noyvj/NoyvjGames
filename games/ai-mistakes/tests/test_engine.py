@@ -89,3 +89,18 @@ def test_nothing_reads_a_clock_or_rolls_dice():
 
 def test_the_rubric_has_a_signature_for_every_kind():
     assert [k for k, _f in rubric.CHECKS] == list(kinds.IDS) and len(kinds.IDS) == 12
+
+
+def test_the_whole_lab_is_36_cases_covering_all_twelve_kinds():
+    assert cases.TOTAL == 36 and len(cases.CHAPTERS) == 6
+    counts = {k: sum(1 for c in cases.ALL if c["kind"] == k) for k in kinds.IDS}
+    assert all(v >= 2 for v in counts.values()), counts
+    assert len(cases.FINE) >= 5 and len(cases.FINE) + len(cases.MISTAKES) == 36
+    # enough mistake cases can be flipped to the truth for the "Fixed It" achievement
+    assert sum(1 for c in cases.MISTAKES if c["truth"] != UNSURE and c["kind"] != "right_wrong") >= 10
+
+
+def test_stories_and_titles_are_all_different():
+    for field in ("title", "story", "nudge", "why"):
+        values = [c[field] for c in cases.ALL]
+        assert len(values) == len(set(values)), field
