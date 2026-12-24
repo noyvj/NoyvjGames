@@ -134,6 +134,7 @@
       <button id="market-toggle-button" class="secondary" type="button">🧺 Market day</button>
       <button id="village-toggle-button" class="secondary" type="button">🏘️ The village</button>
       <button id="voyage-toggle-button" class="secondary" type="button">🚂 Voyage</button>
+      <button id="visit-toggle-button" class="secondary" type="button">🚜 Farm visits</button>
       <button id="achievements-toggle-button" class="secondary" type="button">🏆 Achievements</button>
       <!-- What's New panel, filled from changelog.json. -->
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
@@ -817,6 +818,7 @@
     <section id="market-panel" hidden></section>
     <section id="village-panel" hidden></section>
     <section id="voyage-panel" hidden></section>
+    <section id="visit-panel" hidden></section>
     <div id="liaison-panel" class="section practice" hidden>
       <p id="growth-marker-liaison" class="growth-marker"></p>
       <div class="panel-hero panel-hero--liaison" aria-hidden="true">🗣️</div>
@@ -1035,6 +1037,7 @@
 
   <!-- Report button network call: page-hooks.js. -->
   <script src="page-hooks.js"></script>
+  <script src="farm-visit.js"></script>
   <!-- Achievement toast auto-hide: toast-hook.js (Python keeps no timer). -->
   <script src="toast-hook.js"></script>
   <script src="tutorial-steps.js"></script>

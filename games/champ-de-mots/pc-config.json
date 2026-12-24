@@ -191,6 +191,11 @@
       "Voyage"
     ],
     [
+      "visit-panel",
+      "visit-toggle-button",
+      "Farm visits"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -347,6 +352,7 @@
       "#market-toggle-button",
       "#village-toggle-button",
       "#voyage-toggle-button",
+      "#visit-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

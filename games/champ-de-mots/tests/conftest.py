@@ -180,6 +180,8 @@ ELEMENT_IDS = [
     "village-panel",
     "voyage-toggle-button",
     "voyage-panel",
+    "visit-toggle-button",
+    "visit-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",

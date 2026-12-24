@@ -134,6 +134,7 @@ _PART_NAMES = (
     "champ_boss",
     "champ_village",
     "champ_voyage",
+    "champ_visit",
     "champ_practice",
     "champ_wateropts",
     "champ_farm",
