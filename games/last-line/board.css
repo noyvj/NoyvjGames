@@ -80,3 +80,5 @@ html[data-layout="pc"] .board-view.dragging { cursor: grabbing; }
 .mini-gate { fill: var(--gate); stroke: var(--gate-ink); stroke-width: 0.25; }
 .mini-tower { fill: var(--tower-ink); stroke: var(--tower-cell); stroke-width: 0.25; }
 .mini-frame { fill: none; stroke: var(--text); stroke-width: 0.45; }
+.board-view.previewing .board { border-style: dashed; border-color: var(--focus); }
+.preview-note { text-align: center; font-weight: 700; color: var(--text); }
