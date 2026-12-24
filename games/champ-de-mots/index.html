@@ -97,6 +97,7 @@
 <script src="../../shared/mobile-hud.js"></script>
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <script src="visual-style.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -157,6 +158,7 @@
       <!-- Settings: includes the visual-style switcher (visual-style.js). -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
+    <div id="difficulty-slot"></div>
     <!-- First-run visual-style picker (TODO V-AB-1): shown once, desktop only,
          when no style has ever been stored; see visual-style.js. -->
     <div id="visual-style-picker" class="visual-style-picker" role="dialog" aria-modal="true" aria-labelledby="visual-style-picker-title" aria-describedby="visual-style-picker-note" hidden>
@@ -1038,6 +1040,7 @@
   </div>
 
   <!-- Report button network call: page-hooks.js. -->
+  <script src="../../shared/difficulty.js"></script>
   <script src="page-hooks.js"></script>
   <script src="farm-visit.js"></script>
   <!-- Achievement toast auto-hide: toast-hook.js (Python keeps no timer). -->
