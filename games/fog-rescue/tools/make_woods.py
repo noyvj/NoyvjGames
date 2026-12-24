@@ -51,6 +51,7 @@ SPECS = [
      ([F, O, X, L, "t:tam", "t:sefa"], 7, 7, .30, 8, 3, 3, 7, 10), ([F, O, X, L, "t:agathe", "t:corin"], 7, 7, .28, 9, 3, 3, 7, 11)],
 ]
 
+
 def within(ground, source, steps):
     """The open tiles no more than `steps` from source."""
     seen, edge = {source}, [source]
@@ -171,6 +172,15 @@ def judge(data, spec):
     return score, len(route)
 
 
+INTRO = {(0, 0), (0, 1), (1, 0), (3, 0), (3, 1)}     # (chapter, wood): the first lantern of the route must move someone
+
+
+def teaches(data):
+    wd = wood.Wood(data)
+    first = wd.first_state()
+    return wd.light(first, solver.solve(wd)[0])[0][1:] != first[1:]
+
+
 def make(chapter, index, tries=4000, keep=60):
     spec = SPECS[chapter][index]
     rng = random.Random(1000 * (chapter + 1) + index)
@@ -180,7 +190,7 @@ def make(chapter, index, tries=4000, keep=60):
             break
         data = draw(rng, spec)
         result = None if data is None else judge(data, spec)
-        if result is None:
+        if result is None or ((chapter, index) in INTRO and not teaches(data)):
             continue
         found += 1
         if best is None or result[0] > best[0]:

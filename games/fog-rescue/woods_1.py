@@ -6,10 +6,10 @@ Map letters are listed at the top of wood.py. `par` is the fewest lanterns that 
 WOODS = (
     {"id": "c1w1", "name": "The First Lantern", "par": 3, "glow": 3, "reach": 3,
      "names": (),
-     "map": ("#.f..", ".#...", "*.@##", ".*..H")},
+     "map": ("#.##f", "...*.", "H.@.#", ".*...")},
     {"id": "c1w2", "name": "The Tinker's Path", "par": 3, "glow": 3, "reach": 3,
      "names": ("bryn",),
-     "map": ("t...H", ".#@##", "...*.", ".*.#.")},
+     "map": ("#..#t", "...*.", "..*.#", "H#.@.")},
     {"id": "c1w3", "name": "Two Under the Birches", "par": 4, "glow": 3, "reach": 3,
      "names": ("odile",),
      "map": ("*.H.#", "....#", "t#*#.", "@..f.", "#.*..")},
