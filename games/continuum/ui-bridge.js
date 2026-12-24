@@ -122,7 +122,9 @@
     e.__pcMenuOpened = true;
     e.preventDefault();
     e.stopImmediatePropagation();
-    openDialogs[openDialogs.length - 1].close();
+    // A confirm question (shared/confirm-dialog.js) sits on top of our windows: Escape answers it with Cancel.
+    const question = document.querySelector("#confirm-dialog-overlay:not([hidden]) #confirm-dialog-cancel");
+    if (question) question.click(); else openDialogs[openDialogs.length - 1].close();
   }, true);
 
   function flush() {

@@ -98,3 +98,13 @@ def test_palette_index_lists_every_kind_and_the_node_lookup(game_env):
     node_id = next(i["id"] for i in items if i["kind"] == "Research")
     assert json.loads(game_env.module.inspect_node(node_id))[0]["id"] == node_id
     assert game_env.module.inspect_node("nope") == "[]"
+
+
+def test_a_local_slot_round_trips_and_refuses_rubbish(game_env):
+    slot = json.loads(game_env.module.slot_json())
+    assert (slot["era_label"], slot["season"]) == ("Tribal", game_env.state.season)
+    game_env.advance_season(1)
+    assert game_env.module.slot_load(json.dumps(slot["data"])) == ""
+    assert game_env.module.runstate.state.season == slot["season"]
+    assert game_env.module.slot_load("{") != ""
+    assert game_env.module.slot_load(json.dumps({"game": "other"})) != ""

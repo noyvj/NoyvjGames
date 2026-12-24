@@ -14,9 +14,11 @@ import sim
 
 import continuum_runstate as runstate
 from continuum_base import _citizens_on, current_effects
+from continuum_founders import settlement_name
 from continuum_panels import (
     _make_assign_handler, _make_build_handler, _make_research_handler, _make_unassign_handler,
 )
+from continuum_savestate import get_state, load_state
 
 WATCHING = "Watch mode is on. Stop watching to act."
 
@@ -141,3 +143,22 @@ def log_entries_json():
                          "text": f"{spot['name']}: {spot['line']}"})
     rows.sort(key=lambda row: row["season"], reverse=True)
     return json.dumps(rows)
+
+
+def slot_json():
+    """The settlement as a local save slot keeps it: the save itself plus the few facts the load list shows."""
+    data = get_state()
+    city = (data.get("parked_state") or data["current_state"])["city"]   # forward progress, even while looking back
+    return json.dumps({"data": data, "name": settlement_name() or "", "era_label": sim.ERA_LABEL[city["era"]],
+                       "season": city["season"], "population": int(city["population"])})
+
+
+def slot_load(text):
+    """Loads a local slot's save. Returns '' on success, otherwise one sentence saying why not."""
+    if runstate.watch_active:
+        return WATCHING
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return "That slot is damaged and cannot be read."
+    return "" if load_state(data) else "That slot does not hold a Continuum settlement."

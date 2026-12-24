@@ -133,3 +133,26 @@ def test_log_dock_filters_entries_and_is_only_offered_on_a_wide_screen(base):
         assert page.locator("#cx-logdock").is_hidden() and page.locator("#pc-logdock-button").is_hidden()
         assert page.errors == []
         browser.close()
+
+
+def test_local_slots_save_load_and_ask_before_overwriting(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        season = "() => pyodide.runPython('import continuum_runstate as r; r.state.season')"
+        page.click("#pc-slots-button")
+        page.get_by_role("button", name="Save here slot 1").click()
+        row = page.locator(".cx-slot").first.inner_text()
+        assert "Tribal era" in row and "season 1" in row and "people" in row
+        page.keyboard.press("Escape")
+        page.evaluate("() => pyodide.globals.get('on_advance_season')()")
+        assert page.evaluate(season) == 2
+        page.click("#pc-slots-button")
+        page.get_by_role("button", name="Overwrite slot 1").click()
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-slots").is_visible()
+        page.get_by_role("button", name="Load slot 1").click()
+        page.click("#confirm-dialog-confirm")
+        page.wait_for_timeout(400)
+        assert page.evaluate(season) == 1 and page.locator("#cx-slots").is_hidden()
+        assert page.errors == []
+        browser.close()
