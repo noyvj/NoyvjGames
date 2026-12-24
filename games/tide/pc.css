@@ -157,3 +157,17 @@ html[data-theme="light"] #pc-stage > #population-display { color: #1b2233; opaci
 .tide-float .graph-readout { font-size: 0.7rem; }
 .tide-pin { margin: 0; padding: 0.15rem 0.5rem; font-size: 0.75rem; }
 html[data-theme="light"] .tide-float { background: #fbfcff; }
+
+/* R4-TIPC-6: the wipe. "Then" lies under "now"; the now layer is clipped from the divider rightwards. */
+.pc-window-frame:has(> .tide-wipe-panel) { width: min(720px, 92vw); }
+.tide-wipe-pick { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.tide-wipe-stage { position: relative; margin: 0.5rem 0; height: 260px; cursor: ew-resize; touch-action: none; user-select: none; }
+.tide-wipe-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.tide-wipe-grid .coastline-tile { aspect-ratio: auto; min-height: 0; }
+.tide-wipe-grid--now { clip-path: inset(0 0 0 var(--tide-wipe, 50%)); }
+.tide-wipe-line { position: absolute; top: 0; bottom: 0; left: var(--tide-wipe, 50%); width: 3px; margin-left: -1.5px;
+  background: #ffd166; pointer-events: none; }
+.tide-wipe-line span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #ffd166;
+  color: #1b2233; border-radius: 999px; padding: 0.1rem 0.35rem; font-weight: 700; }
+#tide-wipe-slider { width: 100%; }

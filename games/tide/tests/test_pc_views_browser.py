@@ -119,3 +119,25 @@ def test_a_pinned_graph_floats_updates_moves_and_survives_a_reload(base):
         assert not page.is_visible("#pc-menu-panel")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_wipe_compares_then_and_now_by_drag_or_keyboard(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        for _ in range(5):
+            page.click("#advance-season-button")
+        page.click("#tide-open-wipe")
+        assert "Season 1, 6 rows dry" in page.inner_text("#tide-wipe-text")
+        assert "The sea has taken 1 row." in page.inner_text("#tide-wipe-text")
+        box = page.locator("#tide-wipe-stage").bounding_box()
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + 30)
+        page.mouse.down()
+        page.mouse.move(box["x"] + box["width"] * 0.8, box["y"] + 30)
+        page.mouse.up()
+        assert 78 <= int(page.input_value("#tide-wipe-slider")) <= 82
+        page.focus("#tide-wipe-slider")
+        page.keyboard.press("Home")
+        assert page.input_value("#tide-wipe-slider") == "0"
+        page.select_option("#tide-wipe-season", "5")
+        assert page.page_errors == []
+        browser.close()

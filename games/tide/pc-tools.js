@@ -142,5 +142,89 @@
     Object.keys(floats).forEach((key) => floats[key].draw());
   });
 
+  // ---- R4-TIPC-6: then and now on one coast, with a divider that wipes between them --------------------------------
+  const wipe = windowPanel("tide-wipe-panel", "tide-wipe-panel");
+  const pick = el("select", { id: "tide-wipe-season" });
+  wipe.appendChild(el("label", { class: "tide-wipe-pick", for: "tide-wipe-season", text: "Then: the start of " }, []));
+  wipe.firstChild.appendChild(pick);
+  const stage = el("div", { id: "tide-wipe-stage", class: "tide-wipe-stage" });
+  const thenGrid = el("div", { class: "tide-wipe-grid", "aria-hidden": "true" });
+  const nowGrid = el("div", { class: "tide-wipe-grid tide-wipe-grid--now", "aria-hidden": "true" });
+  const line = el("div", { class: "tide-wipe-line", "aria-hidden": "true" }, [el("span", { text: "⇆" })]);
+  stage.append(thenGrid, nowGrid, line);
+  wipe.appendChild(stage);
+  const slider = el("input", { id: "tide-wipe-slider", type: "range", min: "0", max: "100", value: "50",
+    "aria-label": "Divider between then (left) and now (right)" });
+  wipe.appendChild(slider);
+  const wipeText = el("p", { id: "tide-wipe-text", class: "comparison-message", role: "status" });
+  wipe.appendChild(wipeText);
+  let history = [];
+  let picked = null; // season whose start is "then"; null follows the baseline
+
+  function setDivider(percent) {
+    const p = Math.max(0, Math.min(100, Math.round(percent)));
+    slider.value = String(p);
+    stage.style.setProperty("--tide-wipe", p + "%");
+  }
+  slider.addEventListener("input", () => setDivider(Number(slider.value)));
+  let wiping = false;
+  const follow = (e) => {
+    const box = stage.getBoundingClientRect();
+    setDivider(((e.clientX - box.left) / Math.max(1, box.width)) * 100);
+  };
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    wiping = true;
+    try { stage.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
+    follow(e);
+    e.preventDefault();
+  });
+  stage.addEventListener("pointermove", (e) => { if (wiping) follow(e); });
+  stage.addEventListener("pointerup", () => { wiping = false; });
+  stage.addEventListener("pointercancel", () => { wiping = false; });
+
+  // The coast at the start of a season: season 1 is the fixed start, later ones come from the season before.
+  function coastAt(season) {
+    if (season >= T.data.season) return { sea: T.data.sea_level, tier: T.data.tier, retreat: T.data.retreat_rows };
+    if (season <= 1) return { sea: 0, tier: 0, retreat: [] };
+    const row = history.find((h) => h.season === season - 1);
+    return row && row.sea != null ? { sea: row.sea, tier: row.tier, retreat: row.retreat } : null;
+  }
+  function paint(node, coast) {
+    node.textContent = "";
+    let under = 0;
+    T.data.thresholds.forEach((threshold, r) => {
+      const wet = coast.retreat.indexOf(r) >= 0 || coast.sea >= threshold;
+      if (wet) under += 1;
+      for (let c = 0; c < T.NAMES.length; c += 1) {
+        let name = "coastline-tile coastline-" + (wet ? "flooded" : "land");
+        if (coast.tier && r >= T.data.thresholds.length - coast.tier) name += " coastline-seawall coastline-seawall--t" + coast.tier;
+        node.appendChild(el("div", { class: name }));
+      }
+    });
+    return under;
+  }
+  function drawWipe() {
+    if (wipe.hidden || !T.data) return;
+    history = T.json("view_history") || [];
+    const seasons = [1].concat(history.filter((h) => h.sea != null).map((h) => h.season + 1));
+    const baseline = seasons.indexOf(T.data.baseline_season) >= 0 ? T.data.baseline_season : 1;
+    const then = picked != null && seasons.indexOf(picked) >= 0 ? picked : baseline;
+    pick.textContent = "";
+    seasons.forEach((s) => pick.appendChild(el("option", { value: String(s),
+      text: "Season " + s + (s === T.data.baseline_season ? " (your baseline)" : "") })));
+    pick.value = String(then);
+    const before = paint(thenGrid, coastAt(then));
+    const after = paint(nowGrid, coastAt(T.data.season));
+    const taken = after - before;
+    wipeText.textContent = "Left of the divider: Season " + then + ", " + (T.data.thresholds.length - before)
+      + " rows dry. Right: now (Season " + T.data.season + "), " + (T.data.thresholds.length - after) + " rows dry. "
+      + (taken > 0 ? "The sea has taken " + taken + (taken === 1 ? " row." : " rows.") : "The sea has taken no row since then.");
+  }
+  pick.addEventListener("change", () => { picked = Number(pick.value); drawWipe(); });
+  setDivider(50);
+  opener("⇆ Then / now", "tide-open-wipe", wipe, drawWipe);
+  T.onRender(drawWipe);
+
   T.pc = { windowPanel: windowPanel, opener: opener, graphBlocks: graphBlocks, drawGraph: drawGraph };
 })();

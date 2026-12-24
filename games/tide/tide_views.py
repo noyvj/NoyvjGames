@@ -74,6 +74,7 @@ def view_data():
         "thresholds": [row_flood_threshold(r, state.coastline) for r in range(COASTLINE_ROWS)],
         "retreat_rows": list(state.retreat_rows), "rows_dry": state.rows_dry_count(),
         "watch": bool(runstate.watch_active), "scrubbed": runstate.scrub_season,
+        "baseline_season": state.baseline_season, "baseline_sea": state.baseline_sea_level,
     })
 
 

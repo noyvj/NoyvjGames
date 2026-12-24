@@ -59,6 +59,11 @@
       "tide-graphs-panel",
       null,
       "Sea level and acidity graphs"
+    ],
+    [
+      "tide-wipe-panel",
+      null,
+      "Coastline: then and now"
     ]
   ],
   "toolbar": {
