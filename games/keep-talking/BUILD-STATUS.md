@@ -1,18 +1,13 @@
 # Keep Talking build status (handoff file)
 
-Updated after every milestone. Read `planning/keep-talking-plan.md`, `CLAUDE.md` here, then this file. Hub registration is NOT part of this build.
+Read `planning/keep-talking-plan.md`, `CLAUDE.md` here, then this file.
 
 ## Done
-- Folder started with `scripts/new_game.py`.
-- M1 Engine: game name is **Tern Locker** (own name; slug stays keep-talking). Five own module kinds (`kind_*.py`), 36 jobs (`jobs.py`), invite reader,
-  achievements, About text and `game.py` (the whole engine, so M3, M4 and M6 logic already exists). Tests in `tests/`.
-
-- M5 and M6: kit browser tests and achievement tests pass.
-- M2 to M4: `index.html`, `app-1-core.js` (helpers), `app-2-draw.js` (SVG), `app-3-bench.js` (bench), `app-4-kit.js`, `app.js` (boot and invite link),
-  `style.css`, `settings.js`, favicon; browser tests (`tests/test_browser.py`) pass, including two browsers on one invite link and 320px.
+- All 7 folder milestones. The game is named **Tern Locker** (the slug stays keep-talking). Engine, UI, invite links, standard kit, 14 achievements,
+  Desktop boot, `register.json`. Tests in `tests/` (engine and headless Chromium) pass.
 
 ## Next
-- M7 Desktop boot, register.json, docs.
+- Hub registration only (QI-31-R): `python3 scripts/register_game.py keep-talking`.
 
 ## Open problems / notes
-- (none yet)
+- Not yet tried by two real people on two devices; the two-browser test stands in for that.

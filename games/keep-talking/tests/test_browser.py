@@ -113,3 +113,29 @@ def test_a_320px_screen_and_the_keyboard(base):
         assert "c5j2" == page.evaluate("window.KeepTalkingApp.view.job.id")
         assert page.page_errors == [], page.page_errors
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", [(1366, 768), (1920, 1080)])
+def test_the_desktop_boot_plays_and_fits(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + "pc.html?join=C2J1&role=panel#play")
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_function(READY_JOB)
+        assert page.evaluate("window.KeepTalkingApp.view.job.id") == "c2j1"
+        module = jobs.modules("c2j1")[0]
+        _enter(page, module["kind"], module["answer"])
+        assert page.locator("#opened-card").is_visible()
+        page.click('.pc-icon-button[aria-label^="Vault Wall"]')
+        assert page.locator("#wall-holder .locker").first.is_visible()
+        _no_overflow(page)
+        page.keyboard.press("Escape")
+        page.click('[data-seat="pair-manual"]')
+        assert page.input_value("#invite-link").endswith("/index.html?join=C2J1&role=panel#play")
+        assert errors == [], errors
+        browser.close()

@@ -103,6 +103,7 @@ button[aria-pressed="true"]::before { content: "\2713\00a0"; }
 .art text { fill: var(--text); font-size: 12px; font-weight: 700; }
 html[data-glow="on"] .art .lit { filter: drop-shadow(0 0 3px var(--lit)); }
 .glyph { width: 1.15em; height: 1.15em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.named { white-space: nowrap; }
 .parts { margin: 0.3rem 0; padding-left: 1.2rem; font-size: 0.9rem; }
 .manual-page { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0.3rem 0.7rem; margin: 0.4rem 0; }
 .manual-page h4 { margin: 0.2rem 0; }

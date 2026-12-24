@@ -60,8 +60,10 @@
     String(words).split(/(\{\w+\})/).forEach(function (part) {
       var m = part.match(/^\{(\w+)\}$/);
       if (!m) { if (part) node.appendChild(document.createTextNode(part)); return; }
-      node.appendChild(glyph(m[1]));
-      node.appendChild(document.createTextNode("\u00a0" + name(m[1])));
+      var whole = el("span", "named");          // the outline and its name never break onto two lines
+      whole.appendChild(glyph(m[1]));
+      whole.appendChild(document.createTextNode("\u00a0" + name(m[1])));
+      node.appendChild(whole);
     });
     return node;
   };
