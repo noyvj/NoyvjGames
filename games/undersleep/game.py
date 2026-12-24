@@ -80,6 +80,9 @@ def handle(request_json):
     action = ACTIONS.get(req.get("action")) if isinstance(req.get("action"), str) else None
     if action is None:
         return json.dumps({"error": "unknown action %r" % (req.get("action"),)})
+    for key in ("id", "kind", "field", "anchor", "value"):
+        if isinstance(req.get(key), (list, dict)):
+            req[key] = None               # no action takes a list or object, so a bad one is simply "nothing"
     level = req.get("level") if req.get("level") in world.LEVELS else "normal"
     S["level_now"] = level
     del day.LIVED[:]

@@ -1,0 +1,39 @@
+/* Undersleep, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The day is the
+   stage (ring beside the block list); the side column holds ways to play, the story, goals, suggestions, home and the character. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+html[data-layout="pc"] #pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-end; }
+html[data-layout="pc"] #pc-topbar > h1 { font-size: 1.4rem; }
+
+html[data-layout="pc"] #pc-stagebar { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr); gap: 0.6rem; align-items: center; }
+html[data-layout="pc"] #pc-stagebar > #who-strip { margin: 0; }
+html[data-layout="pc"] #pc-stagebar > #who-strip #who-line { display: none; }
+html[data-layout="pc"] #pc-stagebar > #meters { margin: 0; }
+html[data-layout="pc"] #pc-stagebar > #toast { grid-column: 1 / -1; margin: 0; }
+
+html[data-layout="pc"] #pc-stage { overflow-y: auto; }
+html[data-layout="pc"] #pc-stage > * { flex: 0 0 auto; margin-top: 0; }
+
+html[data-layout="pc"] #pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(18rem, 28vw, 25rem); }
+html[data-layout="pc"] #pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+html[data-layout="pc"] #pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage { overflow: visible; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}
+/* The meters stay in view at the top of the day and Run the day stays at the bottom of it, however far the block list is scrolled. */
+html[data-layout="pc"] #pc-stage > #pc-stagebar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-bottom: 0.3rem; }
+html[data-layout="pc"] #pc-stage > #plan-panel { overflow: visible; }
+html[data-layout="pc"] #run-row { position: sticky; bottom: 0; z-index: 4; background: var(--panel); margin: 0.3rem -0.8rem 0; padding: 0.4rem 0.8rem; border-top: 1px solid var(--line); }
+html[data-layout="pc"] #debrief-card .scene-holder { max-width: 22rem; }
+html[data-layout="pc"] .footer-note { font-size: 0.75rem; margin: 0; text-align: center; }

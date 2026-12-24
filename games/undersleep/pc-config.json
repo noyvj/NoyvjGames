@@ -1,0 +1,37 @@
+{
+  "windows": [
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Undersleep"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#who-strip", "#meters", "#toast"],
+    "stage": ["#pending-card", "#debrief-card", "#plan-panel"],
+    "side": ["#difficulty-slot", "#intro-card", "#ways-details", "#challenge-line", "#story-panel", "#roster-row", "#goals", "#hint-box", "#home-panel", "#you-panel"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Ways to play, goals, suggestions and home",
+  "hints": [
+    ["r", "Run the day"],
+    ["h", "Suggestion"],
+    ["← →", "Move a block"],
+    ["Esc", "Menu"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
