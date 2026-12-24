@@ -887,6 +887,7 @@
     await pyodide.runPythonAsync(await (await fetch("game.py", { cache: "no-cache" })).text());
     window.pyodide = pyodide;   // the shared save widget looks for it
     engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state"), needs: pyodide.globals.get("needs") };
+    if (window.StationMedicReplay) window.StationMedicReplay.attach(pyodide);
     var saved = lsGet(STORE_KEY);
     if (saved && saved !== "{}") {
       lsSet(BACKUP_KEY, saved);      // kept until the next good save, so a load problem can never cost the player a game

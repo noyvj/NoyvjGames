@@ -17,6 +17,7 @@ GAME_DIR = Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))
 APP = (GAME_DIR / "app.js").read_text(encoding="utf-8")
 LATER = cases.MODULES[1:]
+CHAPTERS = [p for p in MANIFEST["packs"] if p["id"].startswith("chapter-")]
 
 
 def send(**request):
@@ -52,8 +53,8 @@ def test_the_index_is_not_stale():
 
 def test_modules_json_lists_every_later_chapter():
     assert MANIFEST["game"] == "station-medic"
-    assert [p["id"] for p in MANIFEST["packs"]] == [progress.pack_of(c["shifts"][0]) for c in progress.CHAPTERS[1:]]
-    assert [p["url"] for p in MANIFEST["packs"]] == [name + ".py" for name in LATER]
+    assert [p["id"] for p in CHAPTERS] == [progress.pack_of(c["shifts"][0]) for c in progress.CHAPTERS[1:]]
+    assert [p["url"] for p in CHAPTERS] == [name + ".py" for name in LATER]
     for p in MANIFEST["packs"]:
         real = (GAME_DIR / p["url"]).stat().st_size
         assert real <= p["bytes"] * 3 + 32768 and p["bytes"] <= real * 3, p["id"]

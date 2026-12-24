@@ -8,6 +8,8 @@
     {"id": "chapter-5", "label": "The Cold Room chapter", "kind": "python", "url": "cases_5.py", "bytes": 4379, "modes": "Chapter 5 shifts (The Cold Room)"},
     {"id": "chapter-6", "label": "Steady Hands chapter", "kind": "python", "url": "cases_6.py", "bytes": 4077, "modes": "Chapter 6 shifts (Steady Hands)"},
     {"id": "chapter-7", "label": "Two at Once chapter", "kind": "python", "url": "cases_7.py", "bytes": 3155, "modes": "Chapter 7 shifts (Two at Once)"},
-    {"id": "chapter-8", "label": "The Long Night chapter", "kind": "python", "url": "cases_8.py", "bytes": 4549, "modes": "Chapter 8 shifts (The Long Night)"}
+    {"id": "chapter-8", "label": "The Long Night chapter", "kind": "python", "url": "cases_8.py", "bytes": 4549, "modes": "Chapter 8 shifts (The Long Night)"},
+    {"id": "replay-format", "label": "Replay format", "kind": "python", "url": "../../shared/replay.py", "bytes": 17905, "modes": "Watching a replay"},
+    {"id": "replay", "label": "Replay", "kind": "python", "url": "sm_replay.py", "bytes": 3974, "modes": "Watching a replay", "needs": ["replay-format"]}
   ]
 }

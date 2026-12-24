@@ -552,6 +552,25 @@ def handle(request_json):
     return json.dumps(g.view(message, ok))
 
 
+def run_record():
+    """FY-D4: the shift on screen as the makings of a replay record (JSON), for replay-panel.js. Changes nothing."""
+    g = game
+    done = g.case.done(g.st)
+    cost = g.case.total_cost(g.st)
+    return json.dumps({"shift": g.cur, "mode": difficulty, "tokens": list(g.tokens), "done": done, "cost": cost,
+                       "grade": sh.grade_for(cost, difficulty)})
+
+
+def replay_run(text):
+    """FY-D4: play a replay record back on a fresh copy of its shift (sm_replay.py, a lazy pack); JSON in, JSON out. The
+    player's game is not touched."""
+    try:
+        import sm_replay
+    except ImportError:
+        return json.dumps({"ok": False, "error": "pack", "message": "The replay part of the game has not loaded yet. Try again."})
+    return sm_replay.run(lambda sid: compiled(sid) if progress.loaded(sid) else None, text)
+
+
 def get_state():
     return game.to_dict()
 

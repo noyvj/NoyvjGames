@@ -109,6 +109,7 @@
     <button id="shifts-toggle-button" type="button" aria-expanded="false" aria-controls="shifts-panel">Shifts</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="record-toggle-button" type="button" aria-expanded="false" aria-controls="record-panel">Record</button>
+    <button id="replay-toggle-button" type="button" aria-expanded="false" aria-controls="replay-panel">Replay</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel"><span class="btn-long">What's New</span><span class="btn-short" aria-hidden="true">News</span></button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
@@ -130,6 +131,7 @@
     <p id="record-summary" class="note"></p>
     <div id="record-body" class="record-body"></div>
   </section>
+  <section id="replay-panel" class="panel" hidden aria-labelledby="replay-heading"></section>
   <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
     <h2 id="info-page-heading">About Station Medic</h2>
     <p id="info-page-framing" class="info-page-framing"></p>
@@ -302,6 +304,8 @@
   window.stationMedicTutorialSteps = function (classicSteps) { return window.STATION_MEDIC_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
 <script src="../../shared/lazy-packs.js" data-game-id="station-medic" data-manifest="modules.json"></script>
+<script src="../../shared/replay.js"></script>
+<script src="replay-panel.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="station-medic"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="station-medic"></script>
@@ -312,6 +316,7 @@
       { toggle: "shifts-toggle-button", panel: "shifts-panel" },
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "record-toggle-button", panel: "record-panel" },
+      { toggle: "replay-toggle-button", panel: "replay-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },

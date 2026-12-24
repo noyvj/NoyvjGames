@@ -275,3 +275,12 @@ html[data-theme="light"] ul.shift-grid, html[data-theme="light"] ul.result-beats
 .ach-list li.earned .tick { border-style: double; border-width: 3px; }
 html[data-theme="light"] ul.ach-list { list-style: none; padding-left: 0; margin-left: 0; }
 #undo-button { min-height: 44px; }   /* FY-D2: 44px on every layout, not only under the phone touch rule */
+
+/* FY-D4: the Replay panel (replay-panel.js) */
+.replay-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
+.replay-row button, .replay-row input[type="text"], #replay-scrub { min-height: 44px; }
+.replay-row input[type="text"] { flex: 1 1 14rem; min-width: 0; padding: 0 0.6rem; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.replay-speeds { display: inline-flex; gap: 0.3rem; }
+.replay-speeds button[aria-pressed="true"] { outline: 2px solid var(--focus); }
+.replay-patients { margin: 0.4rem 0; padding-left: 1.3rem; font-size: 0.9rem; }
+#replay-scrub { width: 100%; }
