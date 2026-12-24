@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Desktop layout: a History list of every action on the shift. Press an earlier step to go back to it; the later steps wait there to be run again until you do something different. It is free, and an Ironman shift does not allow it."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Desktop layout: drag a named scan or treatment from the supply cabinet onto a patient's bed to use it. Pressing the chip and then the patient does the same without dragging."
     },
     {

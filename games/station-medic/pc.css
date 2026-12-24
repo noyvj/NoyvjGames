@@ -85,3 +85,12 @@ html[data-layout="pc"] .patient.job-ok, html[data-layout="pc"] .bedside.job-ok {
 html[data-layout="pc"] .patient.job-no { opacity: 0.6; }
 html[data-layout="pc"] .job-mark { font-size: 0.72rem; font-weight: 800; border: 1px solid currentColor; border-radius: 6px; padding: 0 0.35rem; }
 html[data-layout="pc"] .patient.job-no .job-mark { border-style: dashed; }
+
+/* R4-SMPC-6: the history list. The current step has a solid thick border and says so; waiting steps are dashed and say so. */
+html[data-layout="pc"] .history-list { list-style: none; margin: 0.3rem 0 0; padding: 0.15rem; max-height: 14rem; overflow-y: auto; display: grid; gap: 0.25rem; }
+html[data-layout="pc"] .history-step { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%; min-height: 36px; padding: 0.2rem 0.6rem; }
+html[data-layout="pc"] .history-step[aria-current="step"] { border: 3px solid var(--accent); }
+html[data-layout="pc"] .history-step.ahead { border-style: dashed; }
+html[data-layout="pc"] .history-text { font-weight: 700; font-size: 0.85rem; }
+html[data-layout="pc"] .history-note { font-size: 0.75rem; color: var(--muted); }
+html[data-layout="pc"] .history-state { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }

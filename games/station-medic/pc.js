@@ -576,3 +576,61 @@ window.STATION_MEDIC_PC_TUTORIAL_STEPS = [
     }, true);
   });
 })();
+
+(function () {
+  "use strict";
+  var pc = window.StationMedicPc;
+
+  // R4-SMPC-6: every action on this shift as a list in the side column. Press an earlier step to go back to just after it; the
+  // later steps stay in the list, marked "ready to run again", until you do something different. Press one of them to run up
+  // to it. The engine holds the rule (and refuses on an Ironman shift); this only draws view.history.
+  var panel = null, list = null, note = null;
+  function add(parent, tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; parent.appendChild(n); return n; }
+  function ensure() {
+    if (panel && document.body.contains(panel)) return true;
+    var side = document.getElementById("pc-side"), log = document.getElementById("log-panel");
+    if (!side) return false;
+    panel = document.createElement("section");
+    panel.id = "history-panel";
+    panel.className = "panel";
+    panel.setAttribute("aria-labelledby", "history-heading");
+    add(panel, "h2", "History").id = "history-heading";
+    note = add(panel, "p", "", "note");
+    list = add(panel, "ol", "", "history-list");
+    side.insertBefore(panel, log && log.parentNode === side ? log : null);
+    return true;
+  }
+  function go(n, at) {
+    window.stationMedicSend({ action: n < at ? "rewind" : "rerun", to: n });
+    var again = list.querySelector('[data-step="' + n + '"]');     // the list was redrawn: stay on the step that was pressed
+    if (again) again.focus();
+  }
+  function row(n, text, detail, h) {
+    var li = document.createElement("li");
+    var b = add(li, "button", "", "history-step" + (n > h.at ? " ahead" : ""));
+    b.type = "button";
+    b.dataset.step = n;
+    add(b, "span", (n ? n + ". " : "") + text, "history-text");
+    if (detail) add(b, "span", detail, "history-note");
+    var state = n === h.at ? "You are here" : n > h.at ? "Ready to run again" : "";
+    if (state) add(b, "span", state, "history-state");
+    if (n === h.at) b.setAttribute("aria-current", "step");
+    else if (h.why) { b.setAttribute("aria-disabled", "true"); b.title = h.why; }
+    b.addEventListener("click", function () { if (n !== h.at) go(n, h.at); });
+    return li;
+  }
+  function draw() {
+    var v = pc.view();
+    if (!v || !v.history || !ensure()) return;
+    var h = v.history;
+    note.textContent = h.why ? h.why : h.steps.length ? "Press a step to go back to it. It is free." : "Nothing done yet on this shift.";
+    list.textContent = "";
+    list.hidden = !h.steps.length;
+    if (!h.steps.length) return;
+    list.appendChild(row(0, "Start of the shift", "", h));
+    h.steps.forEach(function (s) { list.appendChild(row(s.n, s.text, s.note, h)); });
+    var here = list.querySelector('[aria-current="step"]');
+    if (here) list.scrollTop = Math.max(0, here.offsetTop - list.offsetTop - list.clientHeight / 2);
+  }
+  pc.ready(function () { pc.onRendered(draw); window.addEventListener("load", draw); draw(); });
+})();
