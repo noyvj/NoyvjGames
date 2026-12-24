@@ -169,6 +169,12 @@ def rounds_played():
     return max(0, region.round_number - 1)
 
 
+def _extra_rules(c):
+    """True when a rule beyond the challenge's own is switched on."""
+    allowed = {"a ladder challenge", "the Cold Case"} | ({"a custom difficulty"} if "difficulty" in c["mods"] else set())
+    return bool(set(unranked_reasons()) - allowed)
+
+
 def check_challenge_end():
     """Called once per Advance Round after every region has advanced: the run ends when its last round has been played."""
     c = challenge_def()
@@ -176,8 +182,7 @@ def check_challenge_end():
         return False
     saved = round(average_saved(), 3)
     medal = medal_for(c, saved)
-    allowed = {"a ladder challenge", "the Cold Case"} | ({"a custom difficulty"} if "difficulty" in c["mods"] else set())
-    if set(unranked_reasons()) - allowed:  # an extra rule was switched on during the run: the score stands, the medal does not
+    if _extra_rules(c):  # an extra rule was switched on during the run: the score stands, the medal does not
         medal = "none"
     runstate.challenge["done"] = {"saved": saved, "medal": medal}
     runstate.run_result = {"survived": c["rounds"], "saved": saved, "reason": "limit"}
@@ -243,6 +248,17 @@ def cold_setup_html():
         f'<div class="policy-stance-buttons">{button}</div>'
         + "".join(f'<p class="comparison-message">{_escape(line)}</p>' for line in lines)
     )
+
+
+def _cold_compare_line(saved):
+    """The desk card's community line. The page (community-compare.js, window.thawColdCompare) fills it in when the stats
+    backend has an answer; otherwise it keeps the plain sentence."""
+    if _extra_rules(challenge_def()):
+        return ""
+    ask = getattr(_window(), "thawColdCompare", None)
+    if ask is not None:
+        ask(saved)  # answers later, once the card is on the page
+    return '<p class="comparison-message" id="cold-compare-display">No community comparison to show yet.</p>'
 
 
 def handle_cold_action(action):
@@ -439,7 +455,8 @@ def ladder_desk_html():
     if cold_case_run():
         return (
             f'<div class="desk-card"><p class="meter-label">Case closed</p>'
-            f'<p class="comparison-message">{_escape(challenge_status_text())} A new case opens at midnight UTC.</p></div>'
+            f'<p class="comparison-message">{_escape(challenge_status_text())} A new case opens at midnight UTC.</p>'
+            f'{_cold_compare_line(d["saved"])}</div>'
         )
     nxt = next((n for n, floor in zip(CHALLENGE_MEDALS, c["medals"]) if d["saved"] < floor), None)
     more = f" {deg(c['medals'][CHALLENGE_MEDALS.index(nxt)] - d['saved'])} more saved would earn {nxt}." if nxt else " That is the top medal."
@@ -473,6 +490,9 @@ def export_challenge_state(state):
     c = runstate.challenge
     if c is not None:
         state["challenge"] = {"id": c["id"], "done": dict(c["done"]) if c["done"] else None}
+        # GG-7: a finished Cold Case's result, write-only, for the community comparison (never read back).
+        if cold_case_run() and c["done"] and not _extra_rules(challenge_def()):
+            state["cold_case"] = {"date": c["id"][len(COLD_PREFIX):], "saved": c["done"]["saved"]}
 
 
 def import_challenge_state(data, problems):

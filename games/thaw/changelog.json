@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "Better: a closed Cold Case can now be compared with other players' results. The line under the case result fills in once enough results have been saved; until then it says there is nothing to show yet."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: the daily Cold Case, under Run setup. Each UTC date has one case: the three regions start already warm and one rule is changed, for 14 rounds, scored in degrees saved. It is optional and unranked, and this device remembers your best for each date. It does not count toward personal bests or the climate archive."
   },
   {

@@ -21,6 +21,27 @@
     const el = document.getElementById("community-compare-display");
     if (el && text) el.textContent = text;
   }
+  // GG-7: the daily Cold Case's degrees saved, compared through the same stats endpoint (field `cold_case.saved`,
+  // from the save's write-only `cold_case` block). Until the backend lists that field, or while there are too few
+  // results or no connection, the card keeps its own "nothing to show yet" sentence.
+  const coldCache = new Map();
+  window.thawColdCompare = function (saved) {
+    let answer = coldCache.get(saved);
+    if (!answer) {
+      answer = fetch(`${API_BASE}/stats/games/thaw/percentile?field=cold_case.saved&value=${Number(saved)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (d && !d.suppressed && typeof d.percentile === "number"
+          ? `Your case saved more than ${Math.round(d.percentile)}% of ${d.count} saved Cold Case results (all dates together).`
+          : null))
+        .catch(() => null);
+      coldCache.set(saved, answer);
+    }
+    answer.then((text) => {
+      const el = document.getElementById("cold-compare-display");
+      if (el && text) el.textContent = text;
+    });
+  };
+
   window.thawCompare = function (accelerationFactor) {
     const key = Math.round(accelerationFactor * 100) / 100;
     const hit = cache.get(key);
