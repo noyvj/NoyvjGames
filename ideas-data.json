@@ -373,6 +373,11 @@
        "n": "Oh2",
        "text": "**Resident (Ohm): the learned-only rule is in, but Ohm still starts with a grudge against one Signal corner (A1), as the plan says. Keep that starting grudge?** Recommended: drop it, so every dislike comes from play.",
        "answered": false
+      },
+      {
+       "n": "BB1",
+       "text": "**Binary Bakery (not on the hub yet): serving an order after using the Answer hint still counts, including for the \"Quick Hands\" achievement. Keep it?** Recommended: keep it (you like games that are easy to 100%).",
+       "answered": false
       }
      ]
     }

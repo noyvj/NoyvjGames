@@ -328,3 +328,7 @@ Recommended: do it when you want Ohm to have save files; everything else works w
 
 Recommended: drop it, so every dislike comes from play.
 
+### BB1. Binary Bakery (not on the hub yet): serving an order after using the Answer hint still counts, including for the "Quick Hands" achievement. Keep it?
+
+Recommended: keep it (you like games that are easy to 100%).
+
