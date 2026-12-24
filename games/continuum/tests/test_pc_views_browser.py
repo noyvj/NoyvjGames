@@ -162,7 +162,7 @@ def test_mission_control_tiles_the_three_views_with_keyboard_and_mouse_dividers(
     with sync_playwright() as p:
         browser, page = open_page(p, base)
         page.evaluate("() => pyodide.globals.get('on_advance_season')()")  # the flow diagram needs one season
-        page.click("#pc-mission-button")
+        page.get_by_role("button", name="Council").click()
         page.wait_for_selector("#cx-mission:visible")
         assert page.locator("#cx-mission .views-dash-section").count() > 1
         assert page.locator("#cx-mission .cx-pane--map svg").count() >= 1
@@ -185,3 +185,20 @@ def test_mission_control_tiles_the_three_views_with_keyboard_and_mouse_dividers(
         assert page.errors == []
         browser.close()
 
+
+def test_f1_to_f3_switch_between_builder_council_and_archive(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        page.keyboard.press("F2")
+        page.wait_for_selector("#cx-mission:visible")
+        assert page.get_attribute(".cx-layout-button[data-layout=council]", "aria-pressed") == "true"
+        page.keyboard.press("F3")
+        page.wait_for_selector("#cx-logdock:visible")
+        assert page.locator("#cx-mission").is_hidden()
+        assert page.locator("#revisit").is_visible()
+        page.keyboard.press("F1")
+        page.wait_for_timeout(300)
+        assert page.locator("#cx-logdock").is_hidden() and page.locator("#revisit").is_hidden()
+        assert page.get_attribute(".cx-layout-button[data-layout=builder]", "aria-pressed") == "true"
+        assert fits(page) and page.errors == []
+        browser.close()

@@ -245,6 +245,7 @@
         add(["W", "A", "S", "D"], "move the camera (Shift is faster)");
         add(["Q", "E"], "turn the camera");
         add(["Ctrl", "K"], "search buildings, research, people and eras (Command+K on a Mac)");
+        add(["F1", "F2", "F3"], "window layouts: Builder, Council, Archive");
       }
       add(["Esc"], "close this list");
     }

@@ -1,14 +1,17 @@
 /* Continuum, Desktop page only.
  * R4-COPC-4: "Mission control", a wide layout with the City Views dashboard, civic map and flow diagram as three
  * docked panes. The dividers drag with the mouse and move with the arrow keys; their places are remembered.
+ * R4-COPC-9: three window layouts on F1 to F3, also as buttons: Builder (the scene alone), Council (mission
+ * control), Archive (the Log window and the docked log).
  */
 (function () {
   "use strict";
   if (window.NOYVJ_LAYOUT !== "pc" || !window.ContinuumUI) return;
   const UI = window.ContinuumUI;
   const KEY = "continuum-pc-panes";
+  const LAYOUTS = [["builder", "Builder", "F1"], ["council", "Council", "F2"], ["archive", "Archive", "F3"]];
   const size = { left: 40, top: 55 }; // percent: dashboard width, map height
-  let win = null, grid = null, panes = null;
+  let win = null, grid = null, panes = null, current = "builder";
 
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -64,7 +67,7 @@
 
   function build() {
     if (win) return;
-    win = UI.dialog({ id: "cx-mission", title: "Mission control", className: "cx-overlay--full" });
+    win = UI.dialog({ id: "cx-mission", title: "Mission control", className: "cx-overlay--full", onClose: () => mark("builder") });
     grid = UI.el("div", "cx-mission-grid");
     const dash = pane("Dashboard", "cx-pane--dash");
     const map = pane("Civic map", "cx-pane--map");
@@ -93,17 +96,58 @@
     build();
     win.open();
     draw();
+    mark("council");
   }
 
+  function mark(name) {
+    current = name;
+    document.querySelectorAll(".cx-layout-button").forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.layout === current ? "true" : "false"));
+  }
+
+  function closeAll() {
+    if (win) win.close();
+    document.querySelectorAll(".pc-window-frame:not([hidden]) .pc-window-close").forEach((b) => b.click());
+    const dock = document.getElementById("cx-logdock");
+    if (dock && !dock.hidden) document.getElementById("pc-logdock-button").click();
+  }
+
+  function layout(name) {
+    closeAll();
+    if (name === "council") openMission();
+    else if (name === "archive") {
+      const log = document.getElementById("pc-open-pc-log-panel");
+      if (log) log.click();
+      const button = document.getElementById("pc-logdock-button");
+      if (button && button.getClientRects().length) button.click();
+    }
+    mark(name);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const found = LAYOUTS.find((l) => l[2] === e.key);
+    if (!found || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !window.pyodide) return;
+    e.preventDefault(); // F1 and F3 are the browser's help and find
+    e.stopImmediatePropagation();
+    layout(found[0]);
+  }, true);
+
   UI.ready(() => {
-    const bar = document.querySelector(".game-toolbar");
+    const bar = document.getElementById("pc-stagebar") || document.querySelector(".game-toolbar");
     if (!bar) return;
-    const button = UI.button("\ud83e\udded", openMission, "secondary");
-    button.id = "pc-mission-button";
-    button.title = "Mission control";
-    button.setAttribute("aria-label", "Mission control: dashboard, civic map and flow diagram side by side");
-    bar.appendChild(button);
+    const group = UI.el("div", "cx-layouts");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Window layout");
+    LAYOUTS.forEach(([id, label, key]) => {
+      const b = UI.button(label, () => layout(id), "secondary cx-layout-button");
+      b.dataset.layout = id;
+      b.title = label + " layout (" + key + ")";
+      b.setAttribute("aria-keyshortcuts", key);
+      group.appendChild(b);
+    });
+    bar.appendChild(group);
+    mark("builder");
     UI.onRender(draw);
   });
-  window.ContinuumLayouts = { openMission };
+  window.ContinuumLayouts = { layout, openMission };
 })();

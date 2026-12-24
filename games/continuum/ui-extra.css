@@ -63,7 +63,10 @@ html[data-theme="light"] .cx-logdock { background: #fffaf0; color: #2a1d0a; }
 .cx-slot-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem; }
 .cx-slot-actions button { width: auto; margin: 0; padding: 0.35rem 0.6rem; font-size: 0.8rem; }
 
-/* --- Desktop: mission control (R4-COPC-4) ------------------------------------------- */
+/* --- Desktop: mission control and layouts (R4-COPC-4/9) -------------------------------- */
+.cx-layouts { display: inline-flex; gap: 0.25rem; margin-left: auto; }
+.cx-layouts button { width: auto; margin: 0; padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+.cx-layouts button[aria-pressed="true"] { border-color: #d8a45c; font-weight: 700; box-shadow: inset 0 -3px 0 #d8a45c; }
 .cx-overlay--full { padding: 0.5rem; }
 .cx-overlay--full .cx-dialog { width: 100%; height: 100%; max-height: none; }
 .cx-overlay--full .cx-dialog-head { padding-right: 10rem; } /* the save widget floats over the top right corner */
