@@ -14,6 +14,6 @@ window.KeyboardShortcuts.init({
     "Right arrow (focus on a plant) — build one",
     "Left arrow (focus on a plant) — retire one",
     "Up / Down arrow (focus on a plant) — move between plants",
-    ...(window.NOYVJ_LAYOUT === "pc" ? ["1 to 7 — pick a plant", "Enter — build the picked plant", "Backspace — retire one of it"] : []),
+    ...(window.NOYVJ_LAYOUT === "pc" ? ["1 to 7 — pick a plant", "Enter — build the picked plant", "Backspace — retire one of it", "F1 to F8 — the bar along the bottom (Shift+F1 or F2 saves a window layout)"] : []),
   ],
 });

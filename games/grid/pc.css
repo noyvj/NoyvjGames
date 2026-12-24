@@ -182,3 +182,7 @@ html[data-theme="light"] #plants .plant-row.pc-selected { outline-color: #8a5a00
 .pc-fkeys .pc-fkey::before { content: none; }
 .pc-fkeys kbd { font: 600 0.68rem ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 0.25rem; opacity: 0.75; }
 .pc-fkeys-note { font-size: 0.78rem; margin-left: 0.5rem; }
+
+/* R4-GRPC-6: layout windows sit beside the board instead of over a dimmed one. */
+html[data-grid-layout] #pc-backdrop { display: none !important; }
+.grid-layout-window.pc-window-frame { max-height: 76vh; }

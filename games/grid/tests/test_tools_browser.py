@@ -107,3 +107,22 @@ def test_function_key_bar_works_by_key_and_by_click(base):
         assert page.locator("#weather-log-panel").is_visible()
         assert page.page_errors == []
         browser.close()
+
+
+def test_window_layouts_switch_and_save(base):
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        page.keyboard.press("F1")
+        assert page.locator("#weather-log-panel").is_visible()
+        page.click("#coal-build-button")  # the board behind a layout stays usable
+        assert page.locator("#coal-count").inner_text() == "1"
+        page.keyboard.press("F2")
+        assert page.locator("#weather-log-panel").is_hidden()
+        assert page.locator("#summary-panel").is_visible() and page.locator("#career-panel").is_visible()
+        page.click("#career-panel >> xpath=..//button[contains(@class,'pc-window-close')]")
+        page.keyboard.press("Shift+F2")
+        page.keyboard.press("F1")
+        page.keyboard.press("F2")
+        assert page.locator("#summary-panel").is_visible() and page.locator("#career-panel").is_hidden()
+        assert page.page_errors == []
+        browser.close()

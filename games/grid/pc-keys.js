@@ -55,13 +55,15 @@
     node.type = "button";
     node.id = `pc-fkey-${action.key.toLowerCase()}`;
     node.append(View.el("kbd", null, action.key), View.el("span", null, action.label));
-    node.addEventListener("click", () => action.run());
+    node.addEventListener("click", (event) => action.run(event));
     return node;
   }
 
+  const extras = [];
+
   function render() {
     actions.sort((a, b) => a.key.localeCompare(b.key));
-    bar.replaceChildren(...actions.map(button), note);
+    bar.replaceChildren(...actions.map(button), ...extras, note);
   }
   render();
   game.appendChild(bar);
@@ -79,5 +81,6 @@
   window.GridPcKeys = {
     say,
     add(action) { actions.push(action); render(); },
+    extra(node) { extras.push(node); render(); },
   };
 })();
