@@ -18,6 +18,9 @@
 .plot-grid .plot-tile.plot-tend-queued { border: 2px dashed #9fe0ab; }
 .tend-mark--queued { opacity: 0.9; }
 @media (max-width: 640px) {
+  /* R4-CAMO-4: an open plot sheet sits above the docked action panel, not under it. */
+  .plot-sheet:not([hidden]) { z-index: 200; max-height: 80vh; overflow-y: auto; }
+
   /* The longest toolbar pickers must not push a 320px screen sideways. */
   .grid-size-label, .grid-size-label select { max-width: 100%; min-width: 0; }
 }

@@ -51,7 +51,7 @@ from canopy_levels import (
 )
 from canopy_lifetime import _bank_lifetime
 from canopy_plot import Plot
-from canopy_plotsheet import render_plot_note_input, render_plot_sheet
+from canopy_plotsheet import remember_last_plot, render_plot_note_input, render_plot_sheet
 from canopy_realworld import render_grid_size_select, render_real_world
 from canopy_records import _bank_legacy_value, _personal_best_flashed, load_legacy_bonus
 from canopy_regions import (
@@ -934,5 +934,6 @@ def select_plot(index):
         collect_golden_seedling(index)  # GB-2: clicking the plot the seedling sits on catches it
     drive_off_poacher(index)  # GB-13: clicking the plot a poacher is working on drives it off
     runstate.selected_index = index
+    remember_last_plot()  # R4-CAMO-4
     _announce(selection_announcement(index))  # B-7: say which plot is now selected and what keys act on it
     render()

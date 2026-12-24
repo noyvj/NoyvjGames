@@ -12,7 +12,7 @@ from canopy_helpers import _index_or_none, _number_or
 from canopy_labui import set_lab_values
 from canopy_layout import clean_layout_cells
 from canopy_plot import Plot
-from canopy_plotsheet import set_plot_note
+from canopy_plotsheet import apply_last_plot, set_plot_note
 from canopy_regions import wetland_wildlife_found
 from canopy_renderer import render, reset_session
 from canopy_rules import (
@@ -254,6 +254,7 @@ def load_state(data):
         achievement_ledger.update(item for item in saved_earned if isinstance(item, str) and item in known_ids)
     runstate._previously_earned_ids = _earned_snapshot()
     _story_reach_all(runstate._previously_earned_ids)  # W1: a loaded save's earned chapters come back too
+    apply_last_plot()  # R4-CAMO-4: a phone comes back to the plot it was looking at
 
     render()
     return True

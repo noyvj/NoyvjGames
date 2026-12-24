@@ -1,7 +1,9 @@
 """Plot notes and the phone bottom sheet."""
 
+import json
+
 import canopy_runstate as runstate
-from canopy_helpers import _el, plot_coordinate_label
+from canopy_helpers import _el, _read_local_storage_item, _write_local_storage_item, plot_coordinate_label
 from canopy_rules import STATE_LABEL, VALID_ACTIONS
 from canopy_worldvars import PLOT_NOTE_MAX, plot_notes
 
@@ -51,12 +53,63 @@ def open_plot_sheet():
     if runstate.selected_index is None:
         return
     runstate.plot_sheet_open = True
+    remember_last_plot()
     render_plot_sheet()
 
 
 def close_plot_sheet(event=None):
     runstate.plot_sheet_open = False
+    if runstate.selected_index is not None:
+        remember_last_plot()
     render_plot_sheet()
+
+
+# --- R4-CAMO-4: on a phone, reopen on the plot last looked at (and its sheet) ------------------------------------
+# A per-device note, never part of a save. `_pending_resume` holds what was read at start-up until the player picks a
+# plot, so a save that loads a moment after start-up does not lose it.
+LAST_PLOT_KEY = "canopy-last-plot-v1"
+_pending_resume = {}
+_resumed = []
+
+
+def remember_last_plot():
+    if runstate.selected_index is None or not is_phone_layout():
+        return
+    _pending_resume.clear()
+    record = {"index": runstate.selected_index, "cols": runstate.GRID_COLS, "sheet": bool(runstate.plot_sheet_open)}
+    _write_local_storage_item(LAST_PLOT_KEY, json.dumps(record))
+
+
+def read_last_plot():
+    """Reads the note at start-up (phone width only)."""
+    _pending_resume.clear()
+    del _resumed[:]
+    if not is_phone_layout():
+        return
+    try:
+        record = json.loads(_read_local_storage_item(LAST_PLOT_KEY) or "")
+    except (TypeError, ValueError):
+        return
+    if isinstance(record, dict) and type(record.get("index")) is int:
+        _pending_resume.update(record)
+
+
+def apply_last_plot():
+    """Selects the remembered plot again (and reopens its sheet), if the grid still has it."""
+    index = _pending_resume.get("index")
+    if index is None or _pending_resume.get("cols") != runstate.GRID_COLS:
+        return False
+    if not 0 <= index < len(runstate.plots) or runstate.plots[index].blocked:
+        return False
+    runstate.selected_index = index
+    runstate.plot_sheet_open = _pending_resume.get("sheet") is True
+    _resumed[:] = [index]
+    return True
+
+
+def resumed_plot():
+    """For the page: the plot reopened at start-up, so it can scroll to it; None otherwise."""
+    return _resumed[0] if _resumed else None
 
 
 def plot_sheet_actions():

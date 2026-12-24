@@ -42,5 +42,18 @@
     try { window.navigator.vibrate(25); } catch (e) { /* refused by the browser */ }
   };
 
+  // --- R4-CAMO-4: scroll to the plot the game reopened on -------------------------------------------------------
+  function showResumedPlot() {
+    var fn = window.pyodide && window.pyodide.globals.get("resumed_plot");
+    if (!fn) return false;
+    var index = fn();
+    var tile = typeof index === "number" ? document.getElementById("plot-" + index) : null;
+    if (tile) tile.scrollIntoView({ block: "center", inline: "center" });
+    return true;
+  }
+  var waitForEngine = window.setInterval(function () {
+    if (showResumedPlot()) window.clearInterval(waitForEngine);
+  }, 300);
+
   buzzSetting();
 })();
