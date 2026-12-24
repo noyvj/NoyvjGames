@@ -17,7 +17,7 @@ Run one slightly overcommitted person's day (and, in story mode, the days of the
 |---|-----------|---------|--------|
 | 1 | Circadian sim core | Curve function, meters, day step, sleep debt; text-only harness playable in tests | Done |
 | 2 | Schedule ring UI | 24-hour SVG ring, block placement (drag + keyboard), curve overlay, Run Day and debrief | Done |
-| 3 | Rhythm + entrainment | Rhythm meter, phase shift, chronotypes, multiplier feedback and visible curve change | Not started |
+| 3 | Rhythm + entrainment | Rhythm meter, phase shift, chronotypes, multiplier feedback and visible curve change | Done |
 | 4 | Cozy events | ~40 events written in the cozy tone, soft margin-note voice, chained events, rough-day handling | Not started |
 | 5 | Progression + home scene | Currencies, unlocks, home objects placed in the room scene (environment storytelling), workplaces, seasons | Not started |
 | 6 | Standard kit | Save widget, `settings.js`, changelog, tutorial, mobile dock/HUD, info page, confirm dialogs, achievements v1 | Not started |

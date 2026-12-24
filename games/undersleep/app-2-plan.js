@@ -126,6 +126,26 @@
     $("run-button").setAttribute("aria-disabled", String(Boolean(v.pending)));
   }
 
+  function renderRhythm() {
+    var v = A.view, card = $("rhythm-card");
+    if (A.changed(card, JSON.stringify(v.rhythm_card))) {
+      card.appendChild(el("p", "strong", "\uD83C\uDFB5 Rhythm " + v.rhythm_card.rhythm + ", bonus " + v.rhythm_card.bonus));
+      v.rhythm_card.lines.forEach(function (t) { card.appendChild(el("p", "note", t)); });
+    }
+    var row = $("preset-row");
+    row.hidden = !(v.char === "you" && v.mode === "days" && v.days_done === 0);
+    if (row.hidden) return;
+    if (!A.changed(row, JSON.stringify(v.presets))) return;
+    row.appendChild(el("p", "note", "Start as (you can change it later):"));
+    v.presets.forEach(function (p) {
+      var b = A.button("", p.label, "pr-" + p.id, function () { A.send({ action: "preset", id: p.id }); });
+      b.setAttribute("aria-pressed", String(p.on));
+      b.title = p.blurb;
+      row.appendChild(b);
+    });
+    A.restoreFocus(row);
+  }
+
   function renderPending() {
     var v = A.view, card = $("pending-card");
     var was = card.hidden;
@@ -254,5 +274,5 @@
     });
   };
   A.forgetDebriefOnRun = function () { if (dismissed === null) dismissed = ""; };
-  A.renderers.push(renderWho, renderPalette, renderList, renderDay, renderPending, renderDebrief);
+  A.renderers.push(renderWho, renderPalette, renderList, renderDay, renderRhythm, renderPending, renderDebrief);
 })();

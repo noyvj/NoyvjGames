@@ -93,6 +93,11 @@ input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--bt
 html[data-glow="on"] .us-selected, html[data-glow="on"] .us-mark { filter: drop-shadow(0 0 3px var(--accent)); }
 .us-icon { font-size: 13px; text-anchor: middle; pointer-events: none; }
 
+.us-wake { stroke: var(--focus); stroke-width: 4; }
+.strong { font-weight: 700; margin: 0.3rem 0; }
+.rhythm-card { border: 1px solid var(--line); border-radius: 12px; padding: 0.2rem 0.7rem; margin: 0.4rem 0; background: var(--surface); }
+.preset-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; }
+.preset-row p { flex: 1 0 100%; }
 .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: 0.3rem; }
 .palette button { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; font-size: 0.75rem; padding: 0.25rem; min-width: 0; overflow-wrap: anywhere; }
 .palette .ico { font-size: 1.15rem; }

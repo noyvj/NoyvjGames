@@ -67,6 +67,21 @@ def meters(body):
              "note": "x%.2f bonus" % curve.multiplier(body["rhythm"])}]
 
 
+def rhythm_card(body, person):
+    rhythm = body["rhythm"]
+    peaks = "tall" if rhythm >= 70 else "middling" if rhythm >= 45 else "low and a bit wobbly"
+    usual = people.wake_of(person["chronotype"])
+    drift = curve.signed_gap(curve.wrap(curve.REFERENCE_WAKE + body["shift"]), usual)
+    if abs(drift) < 15:
+        drifted = "Your clock is where a %s would expect it." % curve.CHRONOTYPE_LABELS[person["chronotype"]].lower()
+    else:
+        drifted = "Your clock has wandered %s %s than usual." % (lasting(abs(drift)), "later" if drift > 0 else "earlier")
+    return {"rhythm": rhythm, "bonus": "x%.2f" % curve.multiplier(rhythm),
+            "lines": ["Peaks are %s today." % peaks,
+                      "Days in a row at Rhythm 70 or more: %d (best %d)." % (body["streak"], body["best_streak"]),
+                      drifted + " It moves at most half an hour a day toward the times you keep."]}
+
+
 def build(level="normal", selected=None):
     char, run = planner.active()
     body = run["body"]
@@ -90,6 +105,8 @@ def build(level="normal", selected=None):
         sky = "sunny" if stars == 3 else "soft" if stars == 2 else "rain"
     else:
         sky = "soft"
+    view["rhythm_card"] = rhythm_card(body, person)
+    view["presets"] = [{"id": k, "label": v["label"], "blurb": v["blurb"], "on": S["preset"] == k} for k, v in people.PRESETS.items()]
     view["scene"] = art.room(person["look"], person["name"], [], sky=sky, mood=body["mood"], stars=run["last"]["stars"] if run["last"] else 0)
     for part in parts:
         part(view, char, run)

@@ -75,5 +75,8 @@ def ring(day, phase, rhythm, selected=None, locked_label=True):
         out.append('<circle class="us-mark" cx="%s" cy="%s" r="3"/>' % (x, y))
         tx, ty = point(minutes, 46 if word == "peak" else 34)
         out.append('<text class="us-word" x="%s" y="%s">%s %02d</text>' % (tx, ty + 4, word, minutes // 60))
+    wake = curve.wrap(curve.REFERENCE_WAKE + phase * 60)
+    a, b = point(wake, BLOCK_IN - 10), point(wake, BLOCK_IN - 2)
+    out.append('<line class="us-wake" x1="%s" y1="%s" x2="%s" y2="%s"><title>The clock expects to wake at %s</title></line>' % (a + b + (clock(wake),)))
     out.append("</svg>")
     return "".join(out)

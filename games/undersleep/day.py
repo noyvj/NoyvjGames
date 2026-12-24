@@ -217,5 +217,17 @@ def finish(char, run, nudge_by=None, extra_lines=()):
     return "Day %d done: %d of 3 stars." % (report["day"], report["stars"])
 
 
-ACTIONS = {"add": add, "move": move, "nudge": nudge, "resize": resize, "remove": remove, "clear_plan": clear_plan,
+def preset(req):
+    name = req.get("id")
+    if name not in people.PRESETS:
+        return _refuse("That is not one of the starting presets.")
+    S["preset"] = name
+    wake = runs.usual_wake("you")
+    for key, run in S["runs"].items():
+        if key.endswith(":you") and run["body"]["day"] == 0:
+            S["runs"][key] = runs.fresh_run("you", key.split(":")[0])
+    return "%s it is. The clock starts near %s." % (people.PRESETS[name]["label"], clock(wake))
+
+
+ACTIONS = {"preset": preset, "add": add, "move": move, "nudge": nudge, "resize": resize, "remove": remove, "clear_plan": clear_plan,
            "template": template, "save_template": save_template, "run": run_day}
