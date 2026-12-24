@@ -501,3 +501,19 @@ Recommended: yes, so all five worlds judge answers the same way.
 
 Recommended: yes.
 
+### FR1. Friends: a "hint nudge" from a friend only tells you they are cheering you on; it does not open a hint inside the game. Should it open the next in-game hint instead?
+
+Recommended: no, keep it as a plain nudge.
+
+### FR2. Friends: the items you can give are one "keepsake" per game, unlocked by your own achievements there. Are those the right items?
+
+Recommended: yes.
+
+### FR3. Friends: the shared community bar aims for 300 play days a month. Keep 300?
+
+Recommended: yes, and lower it later if it never fills.
+
+### FR4. Friends: the Terms page gained paragraphs describing board groups, nudges, keepsakes and the community bar. Have you read them and are you happy for them to go live on your next push?
+
+Recommended: read them before pushing.
+
