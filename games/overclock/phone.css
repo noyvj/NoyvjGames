@@ -49,4 +49,9 @@
   body > #action-main .slide-row { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; }
   body > #action-main .slide-row span { font-weight: 800; color: var(--warn); }
   body > #action-main .slide-row button { min-width: 7rem; }
+
+  /* Fast fights: nothing moves, and the turn's list gives way to one line in the thumb bar. */
+  html:not([data-layout="pc"])[data-fast="on"] *, html:not([data-layout="pc"])[data-fast="on"] *::before { animation: none !important; transition: none !important; }
+  html:not([data-layout="pc"]) #game.fast-fights #log-panel { display: none; }
+  body > #action-main .fast-result { margin: 0 0 0.2rem; font-size: 0.85rem; font-weight: 800; color: var(--accent); }
 }

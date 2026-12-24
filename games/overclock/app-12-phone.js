@@ -75,6 +75,28 @@
     try { navigator.vibrate(A.heatBuzz(!before.slots[0].off, heat, melted)); } catch (e) { /* a buzz is only a nicety */ }
   };
   if (!navigator.vibrate) $("haptics-row").hidden = true;
+
+  // ---- fast fights: nothing moves and a turn is told in one line of results, in the thumb bar, instead of the list ----
+  function fast() { return A.isPhone() && document.documentElement.getAttribute("data-fast") === "on"; }
+  var result = null;
+  var buzz = A.onFired;
+  A.onFired = function (before, next) {
+    buzz(before, next);
+    var after = next.phase === "cleared" ? null : next.run;
+    var hit = after && after.fight_no === before.fight_no ? before.enemy.hp - after.enemy.hp : before.enemy.hp;
+    result = next.phase === "cleared" ? "Sector clear, score " + next.result.score + "."
+      : after.fight_no !== before.fight_no ? before.enemy.name + " is down. Next: " + after.enemy.name + "."
+        : "Turn " + after.turns + ": hit " + Math.max(0, hit) + ", took " + Math.max(0, before.hull - after.hull) + ", heat " + after.heat + (next.phase === "lost" ? ". Hull gave out." : ".");
+    renderFast();
+  };
+  function renderFast() {
+    var v = A.view;
+    if (!v.run || v.phase === "map" || v.run.turns === 0 && v.run.fight_no === 1 && v.phase === "refit") result = null;
+    $("game").classList.toggle("fast-fights", fast());
+    $("fast-result").hidden = !fast() || !result || v.phase === "cleared";
+    setText($("fast-result"), result || "");
+  }
+  A.renderers.push(renderFast);
   document.addEventListener("overclock-settings", redraw);
   function fitRing() {
     var ringEl = $("ring");

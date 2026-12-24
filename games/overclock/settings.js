@@ -20,6 +20,7 @@
     "shake": ["data-shake", "shake-checkbox", true, "on", "off"],
     "high-contrast": ["data-high-contrast", "high-contrast-checkbox", false, "true", "false"],
     "list-view": ["data-list-view", "list-view-checkbox", false, "on", "off"],
+    "fast-fights": ["data-fast", "fast-fights-checkbox", false, "on", "off"],
     "haptics": ["data-haptics", "haptics-checkbox", true, "on", "off"],
     "lock-in": ["data-lockin", "lock-in-checkbox", true, "on", "off"],
     "reduced-motion": ["data-reduced-motion", "reduced-motion-checkbox", null, "true", "false"]

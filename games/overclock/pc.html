@@ -196,6 +196,7 @@
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast</label></div>
     <div class="settings-row"><label><input type="checkbox" id="list-view-checkbox"> Show the ring as a list</label></div>
     <div class="settings-row phone-only"><label><input type="checkbox" id="lock-in-checkbox" checked> Swaps wait for Lock in before you can fire</label></div>
+    <div class="settings-row phone-only"><label><input type="checkbox" id="fast-fights-checkbox"> Fast fights: no animation, one line of results</label></div>
     <div class="settings-row phone-only" id="haptics-row"><label><input type="checkbox" id="haptics-checkbox" checked> Vibration: a thump when a module fires, a buzz that grows with heat</label></div>
     <div class="settings-row" id="sfx-slot"></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
@@ -249,6 +250,7 @@
 
   <section id="action-panel" class="panel action-panel" aria-label="Actions" hidden>
     <div id="action-main">
+      <p id="fast-result" class="fast-result phone-only" role="status" hidden></p>
       <p id="forecast" class="forecast"></p>
       <div id="dock-row" class="dock-row phone-only" hidden>
         <div id="lockin-bar" class="lockin-bar" hidden><span id="lockin-text" role="status"></span><button id="undo-swap-button" type="button">Undo</button><button id="lock-button" type="button" class="primary">Lock in</button></div>

@@ -211,3 +211,20 @@ def test_firing_thumps_and_heat_buzzes_longer(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_fast_fights_skip_animation_and_show_one_line_of_results(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        try:
+            page.tap("#settings-toggle-button")
+            page.check("#fast-fights-checkbox")
+            page.tap("#settings-toggle-button")
+            engage(page)
+            page.tap("#fire-button")
+            assert page.inner_text("#fast-result") == "Turn 1: hit 5, took 6, heat 0."
+            assert not page.is_visible("#log-panel")
+            assert page.evaluate("getComputedStyle(document.querySelector('#ring .slot')).animationName") == "none"
+            assert page.page_errors == []
+        finally:
+            browser.close()
