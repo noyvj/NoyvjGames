@@ -146,3 +146,22 @@ html[data-theme="light"] .lever-context-menu { background: #fbf6ec; color: #1b17
   color: #e8e9f0;
 }
 html[data-theme="light"] .context-menu-toast { background: #1b2233; color: #f4f5fa; }
+
+/* --- R4-HEPC-1: paddocks on the farm (pc-desk.js) ------------------------------------------- */
+#pc-stage > .pasture-visual { min-height: clamp(130px, 22vh, 230px); }
+.desk-paddocks { position: absolute; left: 0.35rem; right: 0.35rem; bottom: 0.35rem; z-index: 6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+.pasture-visual button.desk-paddock { margin: 0; width: 100%; min-height: 0; padding: 0.25rem 0.3rem; display: grid; gap: 0; border: 2px dashed rgba(255, 248, 225, 0.85); border-radius: 8px; background: rgba(20, 26, 18, 0.78); color: #fdf8e8; font: inherit; font-size: 0.75rem; line-height: 1.25; cursor: pointer; }
+.pasture-visual button.desk-paddock:hover, .pasture-visual button.desk-paddock:focus-visible { border-style: solid; border-color: #ffd666; background: rgba(20, 26, 18, 0.92); }
+.pasture-visual button.desk-paddock[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.desk-paddock-name { font-weight: 700; }
+.desk-card { position: fixed; z-index: 1200; width: 17rem; padding: 0.55rem 0.7rem; border-radius: 10px; font-size: 0.8rem; background: var(--pc-window-bg, #16151d); border: 1px solid rgba(216, 164, 92, 0.6); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); pointer-events: none; }
+.desk-card[hidden] { display: none !important; }
+.desk-card strong { display: block; }
+.desk-card p { margin: 0.25rem 0 0; }
+html[data-theme="light"] .desk-card { background: #fbf6ec; color: #1b1710; }
+html.desk-farm-levers #grow-herd-button, html.desk-farm-levers #bulk-note:empty,
+html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivot .invest-row { display: none !important; }
+/* The paddocks take the bottom strip, so the cows, barn and fence stand just above it. */
+#pc-stage .pasture-visual-herd { bottom: 2.9rem; }
+#pc-stage .pasture-barn { bottom: calc(30px + 2.9rem); }
+#pc-stage .pasture-fence { bottom: calc(36px + 2.9rem); }
