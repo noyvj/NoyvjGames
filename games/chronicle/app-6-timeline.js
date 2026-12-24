@@ -92,6 +92,87 @@
     box.appendChild(wrap);
   }
 
+  function century(year) { var c = Math.floor(Math.abs(year) / 100) * 100; return c + "s" + (year < 0 ? " BCE" : ""); }
+
+  // the phone: one column to scroll down through time, with a thin ruler of centuries at the edge
+  function drawColumn(box) {
+    var wrap = el("div", "scroll-time");
+    var list = el("ol", "time-column");
+    list.setAttribute("tabindex", "0");
+    list.setAttribute("aria-label", "Found moments, earliest first");
+    var marks = [];                  // [century label, the first row of it]
+    data.rows.forEach(function (r) {
+      var li = el("li", r.lane === SET_LANE ? "main" : "else");
+      var label = century(r.year);
+      if (!marks.length || marks[marks.length - 1][0] !== label) { marks.push([label, li]); li.appendChild(el("h3", "century", label)); }
+      var c = card(r);
+      if (r.lane !== SET_LANE) c.appendChild(el("span", "note", "Elsewhere: " + r.lane));
+      li.appendChild(c);
+      list.appendChild(li);
+    });
+    var ruler = el("div", "ruler");
+    var thumb = el("div", "ruler-thumb");
+    thumb.setAttribute("role", "slider");
+    thumb.setAttribute("tabindex", "0");
+    thumb.setAttribute("aria-label", "Century");
+    thumb.setAttribute("aria-orientation", "vertical");
+    thumb.setAttribute("aria-valuemin", "1");
+    thumb.setAttribute("aria-valuemax", String(marks.length));
+    marks.forEach(function (m, i) {
+      var b = el("button", "ruler-mark", String(parseInt(m[0], 10) / 100));
+      b.type = "button";
+      b.setAttribute("aria-label", "Jump to the " + m[0]);
+      b.style.top = (i + 0.5) * 100 / marks.length + "%";
+      b.addEventListener("click", function () { jump(i); });
+      ruler.appendChild(b);
+    });
+    ruler.appendChild(thumb);
+    var at = 0;
+    function show(i) {
+      at = Math.max(0, Math.min(marks.length - 1, i));
+      thumb.style.top = (at + 0.5) * 100 / marks.length + "%";
+      thumb.textContent = marks[at][0];
+      thumb.setAttribute("aria-valuenow", String(at + 1));
+      thumb.setAttribute("aria-valuetext", marks[at][0]);
+    }
+    function jump(i) {
+      show(i);
+      list.scrollTop = marks[at][1].offsetTop;      // the column is the offset parent
+    }
+    function fromPointer(ev) {
+      var r = ruler.getBoundingClientRect();
+      jump(Math.floor((ev.clientY - r.top) / r.height * marks.length));
+    }
+    var dragging = false;
+    ruler.addEventListener("pointerdown", function (ev) {
+      dragging = true;
+      try { ruler.setPointerCapture(ev.pointerId); } catch (e) { /* ok */ }
+      fromPointer(ev);
+    });
+    ruler.addEventListener("pointermove", function (ev) { if (dragging) fromPointer(ev); });
+    ruler.addEventListener("pointerup", function () { dragging = false; });
+    ruler.addEventListener("pointercancel", function () { dragging = false; });
+    thumb.addEventListener("keydown", function (ev) {
+      var i = { ArrowUp: at - 1, ArrowLeft: at - 1, ArrowDown: at + 1, ArrowRight: at + 1, Home: 0, End: marks.length - 1 }[ev.key];
+      if (i === undefined) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      jump(i);
+    });
+    list.addEventListener("scroll", function () {
+      if (dragging) return;
+      var i = 0;
+      marks.forEach(function (m, n) { if (m[1].offsetTop <= list.scrollTop + 4) i = n; });
+      // near the end the last centuries cannot reach the top, so keep the one that was jumped to
+      var end = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
+      if (!(end && at > i)) show(i);
+    });
+    wrap.appendChild(list);
+    wrap.appendChild(ruler);
+    box.appendChild(wrap);
+    show(0);
+  }
+
   function draw() {
     var panel = $("lanes-panel");
     if (panel.hidden) return;
@@ -99,8 +180,10 @@
     var box = clear($("lanes-body"));
     if (!data) { box.appendChild(el("p", "note", "The archive is still warming up.")); return; }
     if (!data.rows.length) { box.appendChild(el("p", "note", "Nothing here yet. Moments appear as you place them correctly.")); return; }
-    box.appendChild(el("p", "note", data.rows.length + " of " + data.total + " moments found, earliest first. Moments in the same column of the scale happened in that order across lanes."));
-    drawLanes(box);
+    var column = kit.isPhone();
+    box.appendChild(el("p", "note", data.rows.length + " of " + data.total + " moments found, earliest first. " + (column ? "Drag the ruler at the edge to jump between centuries." : "Lanes share one order, so moments further right happened later.")));
+    if (column) drawColumn(box);
+    else drawLanes(box);
   }
 
   $("lanes-toggle-button").addEventListener("click", function () {

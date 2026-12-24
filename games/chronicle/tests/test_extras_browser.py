@@ -315,3 +315,23 @@ def test_on_a_phone_holding_a_claim_opens_its_three_sources(base):
         assert page.locator("#sheet-dialog[open]").count() == 0
         assert page.page_errors == []
         browser.close()
+
+
+def test_on_a_phone_the_timeline_so_far_has_a_century_ruler_that_jumps(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, height=500)
+        for _ in range(10):
+            page.evaluate(SOLVE)
+            page.evaluate("""() => { const A = window.ChronicleApp; A.act({action: 'next'});
+              const s = A.view.sections.find(s => s.unlocked && !s.cleared);
+              if (s && s.id !== A.view.puzzle.section) A.act({action: 'start', section: s.id}); }""")
+        page.tap("#lanes-toggle-button")
+        assert page.locator(".time-column li").count() >= 10
+        marks = page.locator(".ruler-mark").count()
+        assert marks >= 3
+        page.locator(".ruler-thumb").focus()
+        page.keyboard.press("End")
+        assert page.locator(".ruler-thumb").get_attribute("aria-valuenow") == str(marks)
+        assert page.evaluate("document.querySelector('.time-column').scrollTop") > 50
+        assert page.page_errors == []
+        browser.close()
