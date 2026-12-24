@@ -17,7 +17,10 @@
 
   const strip = el("div", { id: "loop-goods-strip", class: "loop-goods-strip", role: "group", "aria-label": "Goods categories" });
   const note = el("p", { class: "loop-goods-note" });
-  after.after(el("div", { class: "loop-goods-box" }, strip, note));
+  after.after(el("div", { id: "loop-goods-box", class: "section loop-goods-box" }, strip, note));
+  // The Desktop shell moves named elements into its columns when the page has loaded: put the chips in the side one.
+  const side = (window.NOYVJ_PC_ZONES || {}).side;
+  if (side) side.splice(side.indexOf("#cycle-note-row") + 1, 0, "#loop-goods-box");
 
   function relabel(category) {
     // Before the first cycle the picker is the real choice; after it, only the words change.
