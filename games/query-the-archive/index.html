@@ -136,6 +136,7 @@
 
   <section id="editor-panel" class="panel" aria-labelledby="editor-heading">
     <h2 id="editor-heading">Your question</h2>
+    <div id="ask-box">
     <button id="chips-button" type="button" aria-expanded="false" aria-controls="chips">Show clause chips</button>
     <div id="chips" class="chips" hidden></div>
     <label for="editor" class="note">Type the query, or place it with the chips. Ctrl or Cmd plus Enter searches.</label>
@@ -144,6 +145,8 @@
       <button id="search-button" type="button" class="primary" data-testid="query-the-archive-search">Search</button>
       <button id="clear-button" type="button">Clear</button>
     </div>
+    </div>
+    <div id="answer-box">
     <div id="verdict-card" class="verdict-card" hidden>
       <p id="verdict-title" class="verdict-title"></p>
       <p id="verdict-text" class="verdict-text"></p>
@@ -154,6 +157,7 @@
     <div id="result-box" hidden>
       <p id="result-count" class="note strong"></p>
       <div id="result-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Search result table"></div>
+    </div>
     </div>
   </section>
 

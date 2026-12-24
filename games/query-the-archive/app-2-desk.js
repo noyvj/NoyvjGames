@@ -205,6 +205,7 @@
     draftTimer = null;
     var result = A.send({ action: "search", text: $("editor").value });
     if (!result || !result.verdict) return;
+    $("verdict-card").scrollIntoView({ block: "nearest" });
     A.sound(result.verdict.kind === "filed" ? "success" : result.verdict.kind === "free" ? "tap" : "soft_error");
   }
 

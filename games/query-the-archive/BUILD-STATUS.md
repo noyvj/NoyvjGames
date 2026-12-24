@@ -1,22 +1,21 @@
 # Query the Archive build status (handoff file)
 
-Updated after every milestone. Read `planning/query-the-archive-plan.md`, `CLAUDE.md` here, then this file. Hub registration is NOT part of this build.
+All seven folder milestones are built (tags `query-the-archive-milestone-01` to `-07`). Read `planning/query-the-archive-plan.md`, `CLAUDE.md` here,
+then this file.
 
 ## Done
-- Folder started with `scripts/new_game.py`.
-- M1 Engine: `archive.py` + `vocab.py` (real and twin), `sqltext.py`, `guard.py`, `explain.py`, `check.py`, `slips.py` + `slips_1.py`; tests for determinism, safety, near misses.
-- M2 Clerk UI: `game.py`, `record.py`, `views.py`, `drawer.py`, `hints.py`, `achievements.py`, page (`index.html`, `app*.js`, two stylesheets), browser test. Drawer, hint ladder, stacks and goals already work.
-
-- M3 shelves 2-4 (`slips_2..4.py`, 18 slips), Clause Drawer, hint ladder, goals: all tested.
-
-- M4 shelves 5-6 (`slips_5.py`, `slips_6.py`): 36 slips, first complete game.
-
-- M5 standard kit: opening screen, tutorial, settings, About (`info.py`, live Wikipedia read), What's New, keyboard help, confirm dialogs, light theme.
-
-- M6 14 achievements, `achievements.json`, reachability test, browser tests.
+- M1 Engine: `archive.py` + `vocab.py` (real and backup), `sqltext.py`, `guard.py`, `explain.py`, `check.py`.
+- M2 Clerk UI: page, editor, chips, result table, stacks, save contract.
+- M3, M4: 36 slips (`slips_1..6.py`), Clause Drawer (20), hint ladder, three goals, free desk.
+- M5 standard kit: opening screen, tutorial, settings, About (live Wikipedia read), What's New, keyboard help, confirm dialogs, light theme.
+- M6: 14 achievements, `achievements.json`, reachability tests.
+- M7: Desktop boot (`pc.html`), `register.json`, docs, changelog.
 
 ## Next
-- M7 Desktop boot, register.json, docs.
+- Hub registration (separate task, QI-35-R): `games/query-the-archive/register.json`, then `scripts/register_game.py query-the-archive`.
+- Not done here: share card and share meta, JSON-LD (written by the hub scripts), service worker precache, root docs and dev logs.
 
-## Open problems / notes
-- Pyodide 0.26.4: `sqlite3` is a separate package (`loadPackage("sqlite3")`); verified in headless Chromium (authorizer, step budget).
+## Notes
+- Pyodide 0.26.4 needs `loadPackage("sqlite3")`; verified in headless Chromium (authorizer refuses writes, step budget stops a runaway join).
+- Offline first load needs that package cached by the service worker's runtime cache (not checked).
+- No difficulty picker (the plan has none). Ideas-list files (`IDEAS.md`, closing task C-2) not written here.
