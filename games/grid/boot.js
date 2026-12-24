@@ -68,6 +68,7 @@ const GRID_PY_MODULES = [
   "grid_daily_ui.py",
   "grid_siting_ui.py",
   "grid_weekly.py",
+  "grid_viewdata.py",
   "grid_renderer.py",
   "grid_loading.py",
   "grid_handlers_panels.py",
@@ -169,12 +170,15 @@ async function startEngine(loading) {
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
   loading.done(); // game.py sets its own button states as it starts
+  // A script that ran Python while the files above were still being written leaves Python with a stale folder listing
+  // ("No module named 'seed'"); forget it before the game imports its modules.
+  pyodide.runPython("import importlib; importlib.invalidate_caches()");
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.GRID_PC_TUTORIAL_STEPS || GRID_TUTORIAL_STEPS, { gameId: "grid" });
   }
-  if (window.MobileHud) {
+  if (window.MobileHud && !window.GridPhoneStrip) { // phones have Grid's own thinner strip (mobile-strip.js)
     // C-20: round and capacity join funds, demand and emissions (the bar scrolls sideways when it is full).
     MobileHud.init([
       { selector: "#round-display", label: "Round" },

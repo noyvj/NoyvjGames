@@ -205,7 +205,7 @@ ELEMENT_IDS += ["plan-table", "plan-body"] + [f"plan-sort-{k}" for k in ("plant"
 # C-14 fleet overview.
 ELEMENT_IDS += ["fleet-body"] + [f"fleet-sort-{k}" for k in ("plant", "count", "wear", "risk", "next", "revenue")]
 
-ELEMENT_IDS += ["electrification-display"]
+ELEMENT_IDS += ["electrification-display", "grid-view-data"]
 ELEMENT_IDS += ["bench-panel", "bench-voltage", "bench-current", "bench-distance", "bench-readout"]
 ELEMENT_IDS += ["autoplan-panel", "autoplan-text", "autoplan-build-button"]
 ELEMENT_IDS += ["scrub-panel", "scrub-slider", "scrub-readout"]

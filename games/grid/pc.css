@@ -137,3 +137,91 @@ html[data-layout="pc"] .ambient-bg { overflow: hidden; }
 #pc-side > .grant-banner:not([hidden]) { display: block; }
 /* C-13: in its window the run-slots panel needs no fold-away summary. */
 #slots-panel > summary { display: none; }
+
+/* R4-GRPC-4: the supply chart in the centre. Narrower desktops show it above the plant board; from 1600px it takes the
+   middle column between the board and the side column. */
+#pc-stage > .supplychart-panel { padding: 0.4rem 0.8rem; }
+@media (min-width: 1600px) {
+  #pc-stage { display: grid; grid-template-columns: minmax(36rem, 1fr) minmax(24rem, 1fr); grid-auto-rows: min-content; align-content: start; column-gap: 0.6rem; }
+  #pc-stage > * { grid-column: 1; }
+  #pc-stage > .supplychart-panel { grid-column: 2; grid-row: 1 / span 12; align-self: stretch; display: flex; flex-direction: column; }
+  #pc-stage > .supplychart-panel::details-content { display: flex; flex-direction: column; flex: 1 1 auto; }
+  #pc-stage > #pc-hintbar { grid-column: 1 / -1; }
+  #supplychart-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 24rem; }
+  #supplychart-body .supplychart-graphic { flex: 1 1 16rem; height: auto; min-height: 16rem; max-height: 34rem; }
+}
+
+/* R4-GRPC-2: the plant hover card. */
+.pc-plant-card { position: fixed; z-index: 800; pointer-events: none; min-width: 16rem; max-width: 22rem; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.5)); background: #16151d; color: #f2f2f7; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-size: 0.8rem; }
+.pc-plant-card[hidden] { display: none; }
+.pc-plant-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.7rem; margin: 0.35rem 0 0; }
+.pc-plant-card dt { opacity: 0.7; }
+.pc-plant-card dd { margin: 0; }
+html[data-theme="light"] .pc-plant-card { background: #fbf6ec; color: #1b1710; }
+
+/* R4-GRPC-3: the plant menu, the row's "more" button, pins and the weather note. */
+.pc-plant-menu { position: fixed; z-index: 1200; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.35rem; min-width: 15rem; max-width: 26rem; border-radius: 10px; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.5)); background: #16151d; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.pc-plant-menu[hidden] { display: none; }
+.pc-plant-menu button { margin: 0; text-align: left; justify-content: flex-start; font-size: 0.82rem; }
+html[data-theme="light"] .pc-plant-menu { background: #fbf6ec; }
+#plants .plant-row-actions button.secondary.pc-row-more { min-width: 0; padding: 0.35rem 0.6rem; }
+#plants .plant-row.pc-pinned { box-shadow: inset 3px 0 0 #ffd666; padding-left: 0.5rem; }
+#plants .plant-row.pc-pinned .plant-name::after { content: " 📌"; }
+tr.pc-pinned th { box-shadow: inset 3px 0 0 #ffd666; }
+.pc-weather-plant { padding: 0.6rem 1.1rem; border-bottom: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); font-size: 0.85rem; }
+.pc-weather-plant p { margin: 0.2rem 0; }
+
+/* R4-GRPC-5: number keys. */
+#plants .pc-row-key { font: 600 0.7rem ui-monospace, monospace; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.5)); border-radius: 4px; padding: 0 0.3rem; opacity: 0.7; }
+#plants .plant-row.pc-selected { outline: 2px solid #ffd666; outline-offset: 1px; border-radius: 8px; }
+html[data-theme="light"] #plants .plant-row.pc-selected { outline-color: #8a5a00; }
+
+/* R4-GRPC-7: the function-key bar. */
+.pc-fkeys { flex: 0 0 auto; display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+.pc-fkeys .pc-fkey { display: inline-flex; flex-direction: row; align-items: center; gap: 0.35rem; margin: 0; padding: 0.2rem 0.6rem; width: auto; min-width: 0; min-height: 0; font-size: 0.78rem; }
+.pc-fkeys .pc-fkey::before { content: none; }
+.pc-fkeys kbd { font: 600 0.68rem ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 0.25rem; opacity: 0.75; }
+.pc-fkeys-note { font-size: 0.78rem; margin-left: 0.5rem; }
+
+/* R4-GRPC-6: layout windows sit beside the board instead of over a dimmed one. */
+html[data-grid-layout] #pc-backdrop { display: none !important; }
+.grid-layout-window.pc-window-frame { max-height: 76vh; }
+
+/* R4-GRPC-8: the Plan Table window. */
+.pc-window-frame:has(> #pc-plantable-panel) { width: min(1100px, 94vw); }
+#pc-plantable-panel #plan-table > summary { display: none; }
+#pc-plantable-panel #plan-table { margin: 0; padding: 0.6rem 1rem 1rem; }
+#pc-plantable-panel .chart-table { width: 100%; font-size: 0.95rem; }
+#pc-plantable-panel #plan-body tr { cursor: pointer; }
+#pc-plantable-panel #plan-body tr:hover { background: rgba(255, 214, 102, 0.14); }
+
+/* R4-GRPC-1: parts bin and grid map. */
+#pc-stage > .pc-view-switch { align-self: flex-start; margin: 0; padding: 0.3rem 0.8rem; font-size: 0.82rem; width: auto; }
+html[data-layout="pc"] #plants.pc-board-off { display: none; }
+.pc-buildmap[hidden] { display: none !important; }
+#pc-stage > .pc-buildmap { display: grid; grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr); gap: 0.5rem 0.8rem; align-items: start; margin: 0; padding: 0.6rem 0.8rem; flex: 1 0 auto; }
+.pc-bin { display: flex; flex-direction: column; gap: 0.3rem; }
+.pc-bin .pc-part { display: flex; flex-direction: row; align-items: center; gap: 0.4rem; margin: 0; padding: 0.35rem 0.6rem; cursor: grab; width: 100%; font-size: 0.82rem; }
+.pc-bin .pc-part::before { content: none; }
+.pc-part-cost { margin-left: auto; font-weight: 700; }
+.pc-part--armed { outline: 2px solid #ffd666; outline-offset: 1px; }
+.pc-part--poor { opacity: 0.55; }
+.pc-map { align-self: stretch; min-height: 17rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.4rem; padding: 0.6rem; border: 2px dashed var(--pc-window-line, rgba(216, 164, 92, 0.5)); border-radius: 10px; background-image: linear-gradient(rgba(140, 160, 255, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 160, 255, 0.12) 1px, transparent 1px); background-size: 28px 28px; }
+.pc-map--over { border-color: #ffd666; background-color: rgba(255, 214, 102, 0.12); }
+.pc-map:focus-visible { outline: 2px solid #ffd666; }
+.pc-map .pc-tile { width: auto; margin: 0; padding: 0.45rem 0.6rem; font-size: 0.8rem; cursor: grab; min-width: 0; }
+.pc-map .pc-tile::before { content: none; }
+.pc-tile--chosen { outline: 2px solid #ffd666; outline-offset: 1px; }
+.pc-map-empty { margin: auto; opacity: 0.7; }
+.pc-map-status { grid-column: 1 / -1; margin: 0; min-height: 1.3em; }
+#pc-buildmap > #pc-map-retire { grid-column: 1 / -1; justify-self: start; width: auto; margin: 0; }
+html[data-theme="light"] .pc-part--armed, html[data-theme="light"] .pc-tile--chosen { outline-color: #8a5a00; }
+
+/* The floating weekly card (shared/weekly.js) sits above the function-key bar instead of over its last keys. */
+html[data-layout="pc"] .noyvj-weekly { bottom: 92px; }
+
+/* Below 1600px the plant board comes first and the chart follows it (F5 or the Chart key scrolls to it). */
+@media (max-width: 1599px) {
+  #pc-stage > .supplychart-panel { order: 1; }
+  #pc-stage > #plant-mix, #pc-stage > #pc-hintbar { order: 2; }
+}

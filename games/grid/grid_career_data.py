@@ -109,7 +109,9 @@ def _validate_run_record(raw):
         return None
     built = raw.get("built") if isinstance(raw.get("built"), dict) else {}
     r90 = raw.get("r90")
+    mix = raw.get("mix") if isinstance(raw.get("mix"), dict) else None
     return {
+        **({"mix": {t: int(_career_number(mix.get(t), 0, 0, 100000)) for t in PLANT_TYPES}} if mix else {}),
         "scenario": scenario,
         "grade": grade,
         "points": int(_career_number(raw.get("points"), 0, 0, 100)),
