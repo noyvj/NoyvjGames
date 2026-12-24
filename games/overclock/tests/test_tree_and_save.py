@@ -74,7 +74,7 @@ def test_save_round_trip_mid_fight_and_no_mutation():
     fresh()
     game.load_state(json.loads(text))
     after = send("open")
-    assert after["run"] == dict(before["run"], log=[])
+    assert after["run"] == dict(before["run"], log=[], log_targets=[])
     assert after["tree"] == before["tree"] and after["map"] == before["map"]
     assert game.get_state() == saved
 

@@ -44,3 +44,12 @@ html[data-layout="pc"] .log-line { width: 100%; min-height: 1.9rem; padding: 0.1
 html[data-layout="pc"] .log-line:hover { border-color: var(--hover-edge); }
 html[data-layout="pc"] .log-line[aria-pressed="true"] { border-color: var(--focus); background: var(--surface); }
 html[data-layout="pc"] .log-lit { outline: 3px dashed var(--focus); outline-offset: 3px; }
+
+/* Short windows: the strip stays on one line and the two help lines give their room to the ring. */
+#next-three li { white-space: nowrap; }
+@media (max-height: 720px) {
+  html[data-layout="pc"] #ring-help, html[data-layout="pc"] #slot-info, html[data-layout="pc"] .next-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; min-height: 0; }
+  html[data-layout="pc"] #next-three .glyph { display: none; }
+  html[data-layout="pc"] #next-three li { padding: 0 0.35rem; font-size: 0.75rem; }
+  html[data-layout="pc"] .ring { width: min(100%, max(12rem, calc(100cqh - 5rem))); }
+}

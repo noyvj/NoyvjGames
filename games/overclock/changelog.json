@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "Desktop: drag modules around the ring, hover cards and damage previews, a next-three strip, a tall heat gauge, a clickable fight log, a parts catalogue, arrow key play and Ctrl+Z. Phone: a one-screen fight, drag to swap, swipeable enemy moves, a heat bar, long-press cards, Lock in, slide to overclock, vibration, fast fights and a dim cockpit."
+    },
+    {
       "date": "2026-12-24",
       "entry": "An opt-in leaderboard (your best score of every sector added up, anonymous unless you choose otherwise) and a Desktop layout for wide windows, with the ring and the enemy side by side."
     },
