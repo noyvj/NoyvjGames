@@ -212,3 +212,19 @@ def test_ctrl_f_searches_and_highlights_the_farm(page):
     page.keyboard.press("Escape")
     page.wait_for_selector("#pc-search", state="hidden")
     assert page.locator("#farm .plot.champ-dim").count() == 0
+
+
+def test_the_phrasebook_is_split_into_a_list_and_a_detail_pane(page):
+    page.evaluate("() => document.querySelector('#phrasebook-toggle-button').click()")
+    page.wait_for_selector("#pc-words", state="visible")
+    page.click("#pc-words >> text=Show all words")
+    first = page.inner_text(".champ-words-detail h3")
+    page.click(".champ-words-item >> nth=0")
+    page.keyboard.press("ArrowDown")
+    second = page.inner_text(".champ-words-detail h3")
+    assert second != first
+    page.click(".champ-words-detail >> text=Save to phrasebook")
+    page.click("#pc-words >> text=Show my phrasebook")
+    assert page.locator(".champ-words-item").count() == 1
+    assert "Next review" in page.inner_text(".champ-words-detail")
+    assert page.is_hidden("#phrasebook-list")

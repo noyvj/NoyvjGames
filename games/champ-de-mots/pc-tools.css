@@ -109,3 +109,19 @@ body.champ-desk-open:not(:has(.pc-window-frame:not([hidden]):not(.champ-desked))
 .champ-search-hit { display: block; width: 100%; margin: 0 0 0.2rem; text-align: left; }
 html[data-layout="pc"] #farm .plot.champ-match { outline: 3px solid #ff7ad9; outline-offset: 1px; }
 html[data-layout="pc"] #farm .plot.champ-dim { opacity: 0.28; }
+
+/* Split phrasebook: word list left, detail right. */
+#phrasebook-panel.champ-split > #phrasebook-list, #phrasebook-panel.champ-split #phrasebook-list { display: none; }
+.champ-words-bar { display: flex; gap: 0.4rem; margin: 0.4rem 0; }
+.champ-words-bar input { flex: 1; min-width: 0; padding: 0.35rem 0.5rem; border-radius: 6px; font: inherit; }
+.champ-words-bar button { margin: 0; flex: none; }
+.champ-words-columns { display: grid; grid-template-columns: minmax(8rem, 2fr) minmax(0, 3fr); gap: 0.7rem; }
+.champ-words-list { list-style: none; margin: 0; padding: 0; max-height: 46vh; overflow: auto; border-right: 1px solid rgba(128, 128, 128, 0.35); }
+.champ-words-item { padding: 0.25rem 0.45rem; border-radius: 6px; cursor: pointer; }
+.champ-words-item[aria-selected="true"] { background: rgba(120, 140, 255, 0.28); font-weight: 700; }
+.champ-words-empty { padding: 0.3rem 0.45rem; opacity: 0.75; font-size: 0.85rem; }
+.champ-words-detail { min-width: 0; max-height: 46vh; overflow: auto; }
+.champ-words-detail h3 { margin: 0 0 0.4rem; color: inherit; }
+.champ-desk-body .champ-words-columns { grid-template-columns: minmax(0, 1fr); }
+.champ-desk-body .champ-words-list { max-height: 30vh; border-right: 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+.champ-desk-body .champ-words-detail { max-height: none; }
