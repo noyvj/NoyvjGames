@@ -4,7 +4,9 @@
 #view-top,
 .view-handle,
 .view-sheet-summary,
-#view-deck { display: none; }
+#view-deck,
+#view-toast,
+.view-swipe-hint { display: none; }
 
 @media (max-width: 640px) {
   /* R4-AFMO-9 */
@@ -205,6 +207,32 @@
     font-weight: 700;
     cursor: pointer;
   }
+  /* The skill's name takes its own line, so it is never squeezed between the two buttons. */
+  html:not([data-layout="pc"]) .view-branch .skill-status { flex: 1 1 calc(100% - 3rem); }
   html:not([data-layout="pc"]) .view-branch > summary::before { content: "\25B8"; }
   html:not([data-layout="pc"]) .view-branch[open] > summary::before { content: "\25BE"; }
+}
+
+/* R4-AFMO-6: swipe to pin. Vertical scrolling stays with the browser. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) #skill-tree .skill-row { touch-action: pan-y; }
+  html:not([data-layout="pc"]) .view-swipe-hint { display: block; margin: 0 0 0.5rem; font-size: 0.8rem; opacity: 0.85; }
+  html:not([data-layout="pc"]) #view-toast:not([hidden]) {
+    position: fixed;
+    left: 0.6rem;
+    right: 0.6rem;
+    top: 42px;
+    z-index: 10001; /* over the floating save button */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid #e0a21a;
+    border-radius: 10px;
+    background: #14131b;
+    color: #f1eee6;
+    font-size: 0.86rem;
+  }
+  html:not([data-layout="pc"]) #view-toast button { flex: none; width: auto; min-height: 40px; margin: 0; }
 }

@@ -412,5 +412,57 @@
     },
   });
 
+  // ---- R4-AFMO-6: swipe a skill to the left to pin it as a goal (the Pin button does the same) -----------
+  let toast = null;
+  let toastTimer = null;
+
+  function say(text, undoLabel, undo) {
+    if (!toast) {
+      toast = V.el("div");
+      toast.id = "view-toast";
+      toast.setAttribute("role", "status");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = "";
+    toast.appendChild(V.el("span", "", text));
+    if (undo) toast.appendChild(V.button("secondary", undoLabel, function () { toast.hidden = true; undo(); }));
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 5000);
+  }
+
+  function skillNode(target) {
+    return target && target.closest ? target.closest(".skill-row, .skill-map-node") : null;
+  }
+
+  parts.push({
+    build: function () {
+      const tree = V.byId("skill-tree");
+      if (!tree) return;
+      let from = null;
+      tree.addEventListener("pointerdown", function (event) {
+        const row = event.target.closest(".skill-row");
+        from = row && !event.target.closest("button, a, input, select, summary") && media.matches
+          ? { row: row, x: event.clientX, y: event.clientY, id: event.pointerId } : null;
+      });
+      tree.addEventListener("pointercancel", function () { from = null; });
+      tree.addEventListener("pointerup", function (event) {
+        if (!from || event.pointerId !== from.id) return;
+        const dx = event.clientX - from.x;
+        const dy = event.clientY - from.y;
+        const id = from.row.getAttribute("data-skill");
+        from = null;
+        if (dx > -60 || Math.abs(dy) > 40) return; // only a clear, level swipe to the left
+        const skill = skillById(id);
+        if (!skill || skill.owned) return;
+        if (skill.pinned) { say(skill.label + " is already a goal."); return; }
+        V.press("skill-" + id + "-pin-button");
+        say("Pinned " + skill.label + " as a goal.", "Undo", function () { V.press("skill-" + id + "-pin-button"); });
+      });
+      const hint = V.el("p", "view-swipe-hint", "Swipe a skill left to pin it (or use Pin).");
+      tree.insertBefore(hint, tree.firstChild);
+    },
+  });
+
   V.onUpdate(start);
 })();
