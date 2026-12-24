@@ -58,3 +58,28 @@ def test_warning_chip_opens_a_sheet_of_fixes(base):
         assert not sheet.is_visible()
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+SWIPE = """([type, dx, dy]) => { const card = document.getElementById(type + '-row'); card.scrollIntoView({block: 'center'});
+  const box = card.getBoundingClientRect(); const x = box.left + 40, y = box.top + 12;
+  const fire = (name, px, py) => card.dispatchEvent(new PointerEvent(name, {bubbles: true, pointerId: 7, isPrimary: true,
+    pointerType: 'touch', clientX: px, clientY: py}));
+  fire('pointerdown', x, y); for (let i = 1; i <= 5; i++) fire('pointermove', x + dx * i / 5, y + dy * i / 5);
+  fire('pointerup', x + dx, y + dy); }"""
+
+
+def test_cards_show_the_price_change_and_swipe_builds_only_when_turned_on(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        assert "after this build 76 (▼4)" in page.locator("#m-price-solar").inner_text()
+        page.evaluate(SWIPE, ["coal", 140, 0])
+        assert page.locator("#coal-count").inner_text() == "0"
+        page.click("#m-swipe-toggle")
+        page.evaluate(SWIPE, ["coal", 140, 0])
+        assert page.locator("#coal-count").inner_text() == "1"
+        page.evaluate(SWIPE, ["coal", -140, 0])  # leftwards never builds
+        page.evaluate(SWIPE, ["coal", 60, 0])  # too short
+        page.evaluate(SWIPE, ["coal", 100, 140])  # a scroll
+        assert page.locator("#coal-count").inner_text() == "1"
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

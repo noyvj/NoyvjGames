@@ -27,4 +27,17 @@
   .m-sheet-body button { display: block; width: 100%; margin: 0.45rem 0 0; min-height: 44px; text-align: left; }
   .m-sheet-body p { margin: 0.5rem 0 0; font-size: 0.9rem; line-height: 1.4; }
   html[data-theme="light"] .m-sheet { background: #fbf6ec; color: #1b1710; }
+
+  /* R4-GRMO-1: large plant cards. */
+  html:not([data-layout="pc"]) #plants .plant-row { display: block; margin: 0.7rem 0 0; padding: 0.8rem; border: 1px solid rgba(140, 160, 255, 0.35); border-radius: 14px; touch-action: pan-y; }
+  html:not([data-layout="pc"]) #plants .plant-row-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+  html:not([data-layout="pc"]) #plants .plant-row-actions button.secondary { width: 100%; min-height: 48px; margin: 0; }
+  html:not([data-layout="pc"]) #plants .plant-row-actions button[id$="-build-button"] { grid-column: 1 / -1; min-height: 56px; font-size: 1.05rem; }
+  html:not([data-layout="pc"]) #plants .maintenance-schedule-label, html:not([data-layout="pc"]) #plants .arbitrage-controls { grid-column: 1 / -1; }
+  .m-price { margin: 0.35rem 0; font-size: 0.82rem; opacity: 0.85; }
+  .m-swipe-bar button { width: 100%; min-height: 44px; margin: 0.4rem 0 0; }
+  html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row { position: relative; }
+  html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row::after { content: "swipe → builds"; position: absolute; top: 0.3rem; right: 0.7rem; font-size: 0.65rem; opacity: 0.55; }
+  html:not([data-layout="pc"]) #plants .plant-row.m-swipe-ready { border-color: #7ddc8a; box-shadow: 0 0 0 2px #7ddc8a; }
+  html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row.m-swipe-ready::after { content: "release to build"; opacity: 1; font-weight: 700; }
 }
