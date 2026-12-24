@@ -5,10 +5,11 @@ Each extra owns one value under `state.rooms[<name>]`, saved only once it holds 
 Nothing here ever changes a planet, a scene or a puzzle of the main game.
 """
 
+import room_bases
 import room_shelf
 import talks
 
-ROOMS = {m.ID: m for m in (room_shelf,)}
+ROOMS = {m.ID: m for m in (room_shelf, room_bases)}
 STORES = {"talks": talks, **{name: m for name, m in ROOMS.items() if hasattr(m, "clean")}}
 
 NEEDS_WORDS = {"pulse": "planet 1", "compound": "planet 2", "bridge": "planet 3"}

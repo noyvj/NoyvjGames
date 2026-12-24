@@ -450,3 +450,12 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .specimen { display: grid; justify-items: center; text-align: center; gap: 0.15rem; border: 1px solid currentColor; border-bottom-width: 4px; border-radius: 6px; padding: 0.4rem; font-size: 0.8rem; }
 .specimen svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .specimen-empty { border-style: dashed; opacity: 0.7; }
+
+/* Cards inside a side room. A finished one is ticked and solid. */
+.room-card { border: 1px dashed currentColor; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 0.6rem 0; }
+.room-card-done { border-style: solid; border-width: 2px; }
+.room-card h4 { margin: 0 0 0.4rem; }
+.tally-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.3rem 0; }
+.tally-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
+.tally-group { fill: none; stroke: currentColor; stroke-width: 1.8; max-width: 100%; border-bottom: 1px solid currentColor; }
+.tally-input { width: 6rem; font: inherit; padding: 0.35rem; }
