@@ -1,5 +1,6 @@
 /* Trade Empire on a phone (up to 640px wide, Classic page). The Desktop page is never touched by these rules. */
 .te-phone-only, #te-radial, #te-sleep { display: none; }
+#te-market-cards { display: contents; }
 @media (max-width: 640px) {
   /* R4-TEMO-2: ships in a strip on top of the docked needs row, within a thumb's reach. */
   html:not([data-layout="pc"]) #te-ship-strip { display: flex; flex: 1 1 0; min-width: 0; gap: 0.35rem; overflow-x: auto; padding: 0 0 0.35rem; }
@@ -11,6 +12,15 @@
   #te-empire-card dt { font-size: 0.72rem; opacity: 0.8; }
   #te-empire-card dd { margin: 0; font-size: 1.05rem; font-weight: 700; }
   #te-empire-card .te-card-wide { grid-column: 1 / -1; }
+  /* R4-TEMO-10: the market as cards */
+  html:not([data-layout="pc"]) #te-market-cards { display: flex; flex-direction: column; gap: 0.6rem; }
+  html:not([data-layout="pc"]) #te-market-cards .market-row { border: 1px solid rgba(140, 160, 255, 0.28); border-radius: 14px; padding: 0.6rem; margin: 0;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  html:not([data-layout="pc"]) #te-market-cards .market-row-body { min-width: 0; }
+  html:not([data-layout="pc"]) #te-market-cards .te-no-market { display: none; }
+  html:not([data-layout="pc"]) #te-market-cards .te-market-extra { display: block; }
+  .te-market-profit { margin: 0.35rem 0; font-size: 0.82rem; font-weight: 700; }
+  .te-history { width: 100%; height: auto; }
   /* R4-TEMO-9: one colony, one card, three views */
   html:not([data-layout="pc"]) #colonies-panel .colony-row { grid-template-columns: 56px minmax(0, 1fr); border: 1px solid rgba(140, 160, 255, 0.28); border-radius: 14px; padding: 0.6rem; margin-bottom: 0.6rem; touch-action: pan-y; }
   html:not([data-layout="pc"]) .colony-row .te-tabs { display: flex; gap: 0.25rem; margin: 0.15rem 0 0.35rem; }

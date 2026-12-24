@@ -240,6 +240,92 @@
     });
   });
 
+  /* ---- R4-TEMO-10: the market as cards, best earner first; hold a card (or press its button) for price history ---- */
+  var marketPanel = document.getElementById("market-panel");
+  var deck = ui.el("div", "te-market-cards", "te-phone-only");
+  var goods = [];
+  Array.prototype.forEach.call(marketPanel ? marketPanel.querySelectorAll(".market-row") : [], function (row) {
+    var price = row.querySelector(".market-price");
+    if (!price) return;
+    var key = price.id.replace(/^market-/, "").replace(/-display$/, "");
+    var home = document.createComment("market-" + key);
+    row.before(home);
+    var extra = ui.el("div", "te-market-" + key, "te-phone-only te-market-extra");
+    extra.innerHTML = "<p class='te-market-profit'></p>" + ui.button("Price history", "history", { good: key });
+    row.querySelector(".market-row-body").appendChild(extra);
+    goods.push({ key: key, row: row, home: home, line: extra.querySelector("p") });
+  });
+  if (goods.length) goods[0].home.before(deck);
+  var holding = null;
+  function money(value) { return Math.round(value * 100) / 100; }
+  function arrange() {
+    var snap = ui.snap;
+    if (!snap || holding) return;
+    if (!phone.matches) {
+      goods.forEach(function (g) { g.row.classList.remove("te-no-market"); if (g.row.parentNode === deck) g.home.after(g.row); });
+      return;
+    }
+    var market = {};
+    snap.market.forEach(function (m) { market[m.key] = m; });
+    goods.forEach(function (g) {
+      var m = market[g.key];
+      g.row.classList.toggle("te-no-market", !m);
+      var text = m ? "Earned " + m.earned + " credits · " + (m.price === null ? "price hidden" : "sells at " + money(m.price)) : "";
+      if (g.line.textContent !== text) g.line.textContent = text;
+    });
+    function rank(g) { var m = market[g.key]; return m ? [m.earned, m.price === null ? m.base : m.price] : [-1, -1]; }
+    var sorted = goods.slice().sort(function (a, b) { var x = rank(a), y = rank(b); return (y[0] - x[0]) || (y[1] - x[1]); });
+    var same = sorted.every(function (g, i) { return deck.children[i] === g.row; });
+    if (same) return;
+    var focused = deck.contains(document.activeElement) ? document.activeElement : null;
+    sorted.forEach(function (g) { deck.appendChild(g.row); });
+    if (focused) focused.focus({ preventScroll: true });
+  }
+  ui.onSnapshot(arrange);
+  if (phone.addEventListener) phone.addEventListener("change", function () { holding = null; arrange(); });
+
+  function chartSvg(history) {
+    var low = Math.min.apply(null, history), high = Math.max.apply(null, history), span = high - low || 1;
+    var points = history.map(function (value, i) {
+      return (history.length < 2 ? 150 : 6 + i * 288 / (history.length - 1)).toFixed(1) + "," + (114 - (value - low) * 108 / span).toFixed(1);
+    }).join(" ");
+    return "<svg class='te-history' viewBox='0 0 300 120' role='img' aria-label='Price from " + money(history[0]) + " to " +
+      money(history[history.length - 1]) + ", lowest " + money(low) + ", highest " + money(high) + "'>" +
+      "<polyline fill='none' stroke='currentColor' stroke-width='3' stroke-linejoin='round' points='" + points + "'/></svg>" +
+      "<p>Now " + money(history[history.length - 1]) + " · lowest " + money(low) + " · highest " + money(high) + "</p>";
+  }
+  ui.openPriceHistory = function (key) {
+    ui.openSheet(function (snap) {
+      var m = snap.market.filter(function (x) { return x.key === key; })[0];
+      if (!m) return null;
+      var body = m.price === null ? "<p>Price history is hidden in Blackout until you buy the price feed.</p>" :
+        m.history.length ? chartSvg(m.history) : "<p>No history yet: it builds up as the game runs.</p>";
+      return { title: m.good + " price history", html: body + "<p>Usual price " + money(m.base) + ". Earned from " + ui.esc(m.good) + " so far: " + m.earned + " credits.</p>" };
+    });
+  };
+  ui.actions.history = function (data) { ui.openPriceHistory(data.good); };
+  function release() {
+    if (!holding) return;
+    window.clearTimeout(holding.timer);
+    holding = null;
+  }
+  deck.addEventListener("pointerdown", function (e) {
+    release();
+    var row = e.target.closest(".market-row");
+    if (!row || e.pointerType === "mouse" || e.target.closest("button, a, input, summary")) return;
+    var key = goods.filter(function (g) { return g.row === row; })[0].key;
+    holding = { x: e.clientX, y: e.clientY, timer: window.setTimeout(function () {
+      ui.openPriceHistory(key);
+      if (navigator.vibrate) navigator.vibrate(10);
+    }, HOLD_MS) };
+  });
+  deck.addEventListener("pointermove", function (e) {
+    if (holding && Math.hypot(e.clientX - holding.x, e.clientY - holding.y) > 10) release();
+  });
+  deck.addEventListener("pointerup", release);
+  deck.addEventListener("pointercancel", release);
+  deck.addEventListener("contextmenu", function (e) { if (phone.matches) e.preventDefault(); });
+
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
 

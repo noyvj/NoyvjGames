@@ -227,3 +227,28 @@ def test_a_colony_card_swipes_to_needs_and_stockpile_without_spending_anything(b
         assert state(page, "s.total_profit") == 0
         assert overflow(page) <= 0
         assert page.errors == []
+
+
+@pytest.mark.parametrize("width", [320, 360])
+def test_market_cards_sort_by_earnings_and_a_long_press_opens_the_price_history(base, width):
+    with phone(base, width) as page:
+        cards = "Array.from(document.querySelectorAll('#te-market-cards .market-row:not(.te-no-market) .market-price')).map(p => p.id.split('-')[1])"
+        assert len(page.evaluate(cards)) == 5
+        page.evaluate("TradeUI.actions.send({ship: '1', to: 'verdant'})")
+        page.wait_for_function("TradeUI.snap.market.some(m => m.earned > 0)", timeout=60000)
+        page.wait_for_function("() => " + cards + "[0] === 'ore'")
+        first = page.locator("#te-market-cards .market-row").first
+        assert "Earned" in first.inner_text() and "sells at" in first.inner_text()
+        title = first.locator(".market-price")
+        title.evaluate("e => e.scrollIntoView({block: 'center'})")
+        page.wait_for_timeout(200)
+        long_press(page, title)
+        sheet = page.locator("#te-sheet:not([hidden])")
+        assert "Ore price history" in sheet.inner_text() and sheet.locator("svg.te-history").count() == 1
+        sheet.locator(".te-sheet-close").tap()
+        first.locator("button", has_text="Price history").tap()
+        assert "Ore price history" in sheet.inner_text()
+        assert overflow(page) <= 0
+        page.set_viewport_size({"width": 900, "height": 700})
+        page.wait_for_function("!document.querySelector('#te-market-cards .market-row')")
+        assert page.errors == []
