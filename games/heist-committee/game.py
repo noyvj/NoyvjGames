@@ -514,6 +514,8 @@ def _view(note=None):
                          "locked": False if is_daily else C.gear[gid].get("min_reputation", 0) > _rep(),
                          "unlock": C.gear[gid].get("min_reputation", 0)} for gid in van]
         view["background_fee"] = BACKGROUND_FEE
+        everyone = list(job["offer"]) + [c for c in job["crew"] if c not in job["offer"]]
+        view["ties"] = plancheck.ties(C, everyone, _relations(), known)
     if phase in ("plan", "playback", "payout"):
         view["crew"] = [_crew_card(cid, known) for cid in job["crew"]]
         view["tray"] = _tray()

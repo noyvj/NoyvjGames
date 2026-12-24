@@ -135,3 +135,39 @@ def test_client_brief_pops_out_and_follows_the_job(base):
         assert panel.is_hidden()
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_ties_hide_unseen_quirks_and_name_rivals():
+    import content
+    C = content.load()
+    rivals = next((a, C.crew[a]["rival_of"][0]) for a in C.crew if C.crew[a].get("rival_of"))
+    found = plancheck.ties(C, rivals, {}, set())
+    assert any(t["kind"] == "clash" for t in found)
+    key = "|".join(sorted(rivals))
+    assert any("are friends" in t["text"] for t in plancheck.ties(C, rivals, {key: "friends"}, set()))
+    everyone = list(C.crew)
+    hidden = plancheck.ties(C, everyone, {}, set())
+    seen = plancheck.ties(C, everyone, {}, set(everyone))
+    assert len(seen) >= len(hidden) and all(t in seen for t in hidden)
+
+
+def test_pointing_at_a_portrait_shows_pairs(base):
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = _open_pc(p, base)
+        _to_plan(page)
+        box = page.locator("#pc-ties-plan")
+        assert "Point at a crew portrait" in box.inner_text()
+        tie = page.evaluate("HC.view.ties.find(t => HC.view.crew_ids.includes(t.a) && HC.view.crew_ids.includes(t.b)) || null")
+        lane = page.evaluate("t => t ? HC.view.crew_ids.indexOf(t.a) : 0", tie)
+        page.locator("#timeline .lane-head").nth(lane).hover()
+        assert "pairs" in box.inner_text().lower()
+        if tie:
+            assert tie["text"] in box.inner_text()
+        page.locator("#timeline .lane-head .glyph").nth(1).focus()
+        short = page.evaluate("HC.view.crew[1].short")
+        assert short.lower() in box.locator("h3").inner_text().lower()
+        assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1
+        assert not page.page_errors, page.page_errors
+        browser.close()

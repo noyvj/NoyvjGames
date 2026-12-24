@@ -140,3 +140,11 @@ html[data-theme="light"] .pc-cell-card { background: #fbf6ec; color: #1b1710; bo
 #pc-playhead { width: 100%; margin: 0.3rem 0; }
 .pc-strip-controls { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .pc-chain { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.8rem; }
+
+/* R4-HCPC-10: crew pairs in the side panel. */
+.pc-ties { font-size: 0.82rem; }
+.pc-ties ul { margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.pc-ties li { display: flex; gap: 0.35rem; align-items: flex-start; margin-bottom: 0.3rem; }
+.pc-ties .glyph { width: 1.5rem; height: 1.5rem; flex: none; }
+.pc-tie-icon { flex: none; width: 1.1rem; font-size: 1rem; text-align: center; }
+.pc-ties p { margin: 0; }

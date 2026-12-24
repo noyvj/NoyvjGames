@@ -790,3 +790,97 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
     });
   });
 })();
+
+/* R4-HCPC-10: hover or focus a crew portrait and the side panel shows who they clash with, get on with or coach,
+   and whether that person is hired and in which lane. The pairs come from the engine (plancheck.ties). */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var HC = window.HC;
+    if (!HC) return;
+    var el = HC.el, shown = null;
+    var ICONS = { clash: "\u26a1", friends: "\u2665", mentor: "\u2605" };
+    var WORDS = { clash: "Clash", friends: "Gets on", mentor: "Coaching" };
+    var boxes = {};
+
+    function box(phase) {
+      if (boxes[phase] && boxes[phase].isConnected) return boxes[phase];
+      var home = phase === "plan" ? document.querySelector(".plan-side") : document.getElementById("recruit-summary");
+      if (!home) return null;
+      var node = el("section", { "class": "panel pc-ties", id: "pc-ties-" + phase, "aria-live": "polite", "aria-label": "Crew pairs" });
+      if (phase === "plan") home.insertBefore(node, home.firstChild);
+      else home.parentNode.insertBefore(node, home);
+      boxes[phase] = node;
+      return node;
+    }
+
+    function crewById(view, id) {
+      return (view.offer || []).concat(view.crew || []).filter(function (c) { return c.id === id; })[0];
+    }
+
+    function paint() {
+      var view = HC.view;
+      if (!view || (view.phase !== "plan" && view.phase !== "recruit")) return;
+      var node = box(view.phase);
+      if (!node) return;
+      node.textContent = "";
+      var who = shown && crewById(view, shown);
+      if (!who) {
+        node.appendChild(el("p", { "class": "note", text: "Point at a crew portrait to see clashes and friendships." }));
+        return;
+      }
+      node.appendChild(el("h3", { text: who.short + "'s pairs" }));
+      var list = el("ul");
+      view.ties.forEach(function (tie) {
+        if (tie.a !== shown && tie.b !== shown) return;
+        var other = crewById(view, tie.a === shown ? tie.b : tie.a);
+        if (!other) return;
+        var lane = view.crew_ids.indexOf(other.id);
+        list.appendChild(el("li", { "data-kind": tie.kind }, [
+          el("span", { "class": "pc-tie-icon", role: "img", "aria-label": WORDS[tie.kind], title: WORDS[tie.kind], text: ICONS[tie.kind] }),
+          HC.glyph(other),
+          el("span", {}, [el("b", { text: other.short + (lane < 0 ? " (not hired)" : " (lane " + (lane + 1) + ")") }), " " + tie.text])]));
+      });
+      if (!list.firstChild) list.appendChild(el("li", { text: "No clashes or friendships that you know of." }));
+      node.appendChild(list);
+    }
+
+    // the portrait in a timeline row, or anywhere on a recruit card
+    function idFor(target) {
+      var view = HC.view;
+      if (!view || !target || !target.closest) return null;
+      if (view.phase === "recruit") {
+        var card = target.closest("#recruit-cards article[data-testid^='heist-crew-']");
+        return card ? card.getAttribute("data-testid").slice("heist-crew-".length) : null;
+      }
+      var head = view.phase === "plan" && target.closest("#timeline .lane-head");
+      if (!head) return null;
+      var row = Array.prototype.indexOf.call(document.getElementById("timeline").children, head.parentNode) - 1;
+      return view.crew[row] ? view.crew[row].id : null;
+    }
+
+    function point(e) {
+      var id = idFor(e.target);
+      if (id && id !== shown) { shown = id; paint(); }
+    }
+    document.addEventListener("mouseover", point);
+    document.addEventListener("focusin", point);
+
+    function focusable() {
+      var view = HC.view;
+      if (!view || view.phase !== "plan") return;
+      Array.prototype.forEach.call(document.querySelectorAll("#timeline .lane-head"), function (head, lane) {
+        var glyph = head.firstChild;
+        if (!glyph || !view.crew[lane] || glyph.hasAttribute("tabindex")) return;
+        glyph.setAttribute("tabindex", "0");
+        glyph.setAttribute("aria-label", view.crew[lane].short + ": show clashes and friendships");
+        glyph.removeAttribute("aria-hidden");
+      });
+    }
+    var timeline = document.getElementById("timeline");
+    if (timeline) new MutationObserver(focusable).observe(timeline, { childList: true });
+    HC.onRender.push(function () { focusable(); paint(); });
+    focusable();
+    paint();
+  });
+})();
