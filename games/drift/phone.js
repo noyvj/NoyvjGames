@@ -401,6 +401,57 @@
     });
   })();
 
+  // --- R4-DRMO-6: a text size picker with a live preview --------------------------------------------------------
+  var TEXT_KEY = "drift-text-scale"; // the same setting the A- and A+ buttons keep
+  var TEXT_SIZES = [{ label: "Small", scale: 0.9 }, { label: "Normal", scale: 1 }, { label: "Large", scale: 1.25 }];
+
+  (function textSize() {
+    var row = null;
+
+    function current() {
+      var value = parseFloat(document.documentElement.getAttribute("data-text-scale"));
+      return isNaN(value) ? 1 : value;
+    }
+
+    function paint() {
+      TEXT_SIZES.forEach(function (size, i) {
+        var choice = row.querySelectorAll("button")[i];
+        choice.setAttribute("aria-pressed", Math.abs(current() - size.scale) < 0.001 ? "true" : "false");
+      });
+    }
+
+    var watcher = new MutationObserver(function () { if (row) paint(); });
+
+    features.push({
+      mount: function () {
+        var panel = document.getElementById("settings-panel");
+        if (!panel || !window.DriftSettings) return;
+        row = el("div", "text-picker");
+        row.appendChild(el("span", "settings-row-label", "Phone text size"));
+        var group = el("div", "text-picker-choices");
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", "Phone text size");
+        TEXT_SIZES.forEach(function (size) {
+          group.appendChild(button("secondary", size.label, function () {
+            window.DriftSettings.applyScale(size.scale); // stored on this device
+            paint();
+          }));
+        });
+        row.appendChild(group);
+        row.appendChild(el("p", "text-picker-preview",
+          "Preview: Integration Services reduces strain and moves waiting arrivals to integrated."));
+        panel.insertBefore(row, panel.firstChild);
+        watcher.observe(document.documentElement, { attributes: true, attributeFilter: ["data-text-scale"] });
+        paint();
+      },
+      unmount: function () {
+        watcher.disconnect();
+        if (row) row.remove();
+        row = null;
+      },
+    });
+  })();
+
   // --- Mounting -----------------------------------------------------------------------------------------------
   var queued = false;
 

@@ -101,3 +101,23 @@ def test_a_gauge_turns_by_button_or_swipe_to_a_graph_and_an_explanation(base):
         assert no_sideways_scroll(page)
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_text_size_picker_previews_and_is_remembered(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        page.click("#settings-toggle-button")
+        size = "parseFloat(getComputedStyle(document.querySelector('.text-picker-preview')).fontSize)"
+        normal = page.evaluate(size)
+        page.click(".text-picker button:text-is('Large')")
+        assert page.evaluate(size) > normal * 1.2
+        assert no_sideways_scroll(page)
+        page.reload()
+        page.wait_for_selector("#region-map")
+        page.click("#settings-toggle-button")
+        assert page.get_attribute(".text-picker button:text-is('Large')", "aria-pressed") == "true"
+        page.click("#text-size-decrease-button")
+        assert page.get_attribute(".text-picker button:text-is('Large')", "aria-pressed") == "false"
+        assert 1.1 < float(page.evaluate("localStorage.getItem('drift-text-scale')")) < 1.2
+        assert page.page_errors == []
+        browser.close()
