@@ -603,7 +603,7 @@
           <p class="comparison-message">A run code holds your goods, cycles, extraction, score and what you bought each cycle (the first 60 cycles). Load a friend's code to draw their run as a dotted ghost line on the Past chains graph and compare it side by side. A code is only a claim: anyone can write one with any numbers, so treat a ghost as a friendly target, not a record.</p>
           <label for="ghost-code-output" class="ghost-label">Your run code</label>
           <textarea id="ghost-code-output" class="ghost-code" rows="3" readonly spellcheck="false" placeholder="Press Copy run code after at least one cycle"></textarea>
-          <button id="ghost-copy-button" class="secondary" type="button">Copy run code</button>
+          <button id="ghost-copy-button" class="secondary" type="button">Copy run code</button><div id="run-share"></div>
           <label for="ghost-code-input" class="ghost-label">Load a ghost</label>
           <input id="ghost-code-input" class="ghost-input" type="text" maxlength="6000" autocomplete="off" spellcheck="false" placeholder="RUN-LOOP-...">
           <div class="planner-actions">
@@ -804,5 +804,7 @@
     field; no backend changes needed here.
   -->
   <script src="feedback.js"></script>
+  <script src="../../shared/run-code.js"></script>
+  <script>window.NoyvjRunCode && NoyvjRunCode.mountShare("#run-share", { game: "loop", py: ["loop_ghost_codes", "build_run_code"] });</script>
 </body>
 </html>
