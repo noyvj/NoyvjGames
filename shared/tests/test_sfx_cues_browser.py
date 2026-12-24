@@ -110,7 +110,7 @@ PAGES = sorted(p for p in (ROOT / "games").glob("*/*.html")
 
 def test_the_rollout_reaches_the_games():
     slugs = {p.parent.name for p in PAGES}
-    assert len(slugs) >= 18
+    assert len(slugs) >= 30
 
 
 @pytest.mark.parametrize("path", PAGES, ids=[f"{p.parent.name}-{p.name}" for p in PAGES])

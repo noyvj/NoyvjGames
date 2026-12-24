@@ -30,9 +30,6 @@ NEXT_UP_LATER = set()
 # AU-3: games whose folder another session was editing when the sound cues were rolled out; remove a slug
 # (and run this script and scripts/generate-pc-pages.py) to give it the achievement and level sounds.
 SFX_LATER = {"aftermath", "thaw"}
-# Games whose About page still promises no sound at all; they are wired in their own change, with the promise reworded.
-SFX_PROMISED_SILENT = {"constellations", "evidence-hunt", "mirror-lab", "picture-grid", "reaction-bench", "robot-repair-shop",
-                       "robot-script", "rule-finder", "slingshot", "station-medic", "stranded", "teach-the-machine", "zero-g-shift"}
 # Hub pages that load shared/theme.js and are public (owner pages and the 404 shell are left out).
 HUB_PAGES = ["index.html", "settings.html", "help.html", "credits.html", "achievements.html",
              "map.html", "my-stats.html", "steward.html", "whats-new.html", "roadmap.html", "sources.html", "terms.html",
@@ -57,7 +54,7 @@ def game_scripts(prefix, slug):
         f'<script src="{prefix}profile.js" data-game-id="{slug}"></script>',
     ] + ([] if slug in NEXT_UP_LATER or not (ROOT / "games" / slug / "achievements.json").exists() else
          # H-24 next-up achievement chip: needs no code in the game (it reads the panel rows or the Python summary).
-         [f'<script src="{prefix}next-achievement-auto.js" defer></script>']) + ([] if slug in SFX_LATER | SFX_PROMISED_SILENT else
+         [f'<script src="{prefix}next-achievement-auto.js" defer></script>']) + ([] if slug in SFX_LATER else
          # AU-3 generated sound (off unless the player turns it on): the synthesizer, then the shared achievement
          # and level-complete cues. No code in the game.
          [f'<script src="{prefix}sfx.js"></script>', f'<script src="{prefix}sfx-cues.js" data-game-id="{slug}"></script>'])

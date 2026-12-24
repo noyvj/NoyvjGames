@@ -18,7 +18,7 @@ PLEDGE = (
     "Nothing can go wrong. Any mark can be cleared, undone or redone, and a hung picture stays hung for good.",
     "No luck and no guessing. Every one of the 60 pictures was proved by a program to have exactly one answer, and to be solvable one row or column at a time.",
     "Help only when you ask. Hints open one rung at a time, each on a press, and Check mistakes, Auto-dot and Row focus are off until you switch them on.",
-    "No sound, no pictures from anywhere else (every picture is a small grid written out by hand), no purchases and no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No pictures from anywhere else (every picture is a small grid written out by hand), no purchases and no leaderboards.",
 )
 
 HOW = (

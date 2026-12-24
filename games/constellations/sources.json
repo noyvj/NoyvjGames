@@ -1,6 +1,6 @@
 {
   "game": "constellations",
-  "updated": "2026-10-12",
+  "updated": "2026-12-24",
   "research": [
     {
       "title": "HYG star database v4.1",
@@ -48,6 +48,11 @@
       "title": "Short constellation notes",
       "by": "this project",
       "note": "The one- or two-sentence note on each atlas card is written for this game from ordinary, well-attested facts about each constellation; it is not copied from any page."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
     }
   ]
 }
