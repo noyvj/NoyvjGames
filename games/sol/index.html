@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-sol.svg">
 <link rel="stylesheet" href="../../shared/space-bg.css">
 <link rel="stylesheet" href="style-1-base.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="style-2-panels.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/time-controls.css">
@@ -132,6 +133,7 @@
     <!-- W-2: pause and 1x/2x/4x, mounted by shared/time-controls.js; game.py hands it the tick. -->
     <div id="time-controls"></div>
     <!-- FY-53: three goals at all times (shared/goals-panel.js); the queue comes from game.py's goals_json(). -->
+    <div id="difficulty-slot"></div>
     <div id="goals"></div>
     <!-- A-2: the next System Anomaly and what it does, in words (off in Settings: Timed anomalies). -->
     <p id="anomaly-strip" class="anomaly-strip" role="status" hidden></p>
@@ -1401,7 +1403,8 @@
        Esc closes whichever panel is open. See shared/keyboard-shortcuts.js. -->
   <script src="../../shared/time-controls.js" data-game-id="sol" data-container="#time-controls"></script>
   <script src="../../shared/pause-hidden.js" data-game-id="sol"></script>
-  <script src="../../shared/goals-panel.js"></script>
+  <script src="../../shared/difficulty.js"></script>
+<script src="../../shared/goals-panel.js"></script>
   <script src="goals-mount.js"></script>
   <script src="../../shared/keyboard-shortcuts.js"></script>
   <script src="shortcuts.js"></script>
