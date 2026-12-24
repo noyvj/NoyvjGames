@@ -119,3 +119,19 @@ def test_installed_app_home_card_shows_the_last_grid_before_the_game(base):
         page.wait_for_function(READY, timeout=90000)
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+def test_weather_log_is_a_row_of_cards_one_per_round(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        for _ in range(3):
+            click(page, "advance-round-button")
+        click(page, "weather-log-toggle-button")
+        cards = page.locator(".m-weather-card")
+        assert cards.count() == 3 and "Round 3" in cards.first.inner_text()
+        page.click("#m-weather-older")
+        page.wait_for_function("document.querySelector('.m-weather-track').scrollLeft > 0")
+        click(page, "weather-log-toggle-button")
+        assert page.locator("#m-weather").is_hidden()
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

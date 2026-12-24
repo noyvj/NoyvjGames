@@ -61,4 +61,14 @@
   .m-home-round { font-size: 1.2rem; font-weight: 700; }
   .m-home-small { font-size: 0.75rem; opacity: 0.7; }
   .m-home-card button { width: 100%; min-height: 48px; margin: 0.8rem 0 0; }
+
+  /* R4-GRMO-8: the weather log as cards in a row. */
+  html:not([data-layout="pc"]) #weather-log-panel.m-weather-replaced { display: none; }
+  html:not([data-layout="pc"]) .m-weather.m-only:not([hidden]) { flex-direction: column; margin: 0.6rem 0; min-width: 0; }
+  .m-weather-track { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; -webkit-overflow-scrolling: touch; }
+  .m-weather-card { flex: 0 0 78%; box-sizing: border-box; scroll-snap-align: start; padding: 0.7rem; border-radius: 12px; border: 1px solid rgba(140, 160, 255, 0.35); text-align: left; }
+  .m-weather-card h3 { margin: 0; font-size: 0.95rem; }
+  .m-weather-card p { margin: 0.35rem 0 0; font-size: 0.85rem; }
+  .m-weather-controls { display: flex; gap: 0.5rem; }
+  .m-weather-controls button { flex: 1 1 0; min-height: 44px; margin: 0; }
 }
