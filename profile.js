@@ -38,6 +38,23 @@
     "slingshot": "Slingshot",
     "radio-decode": "Radio Decode",
     "robot-repair-shop": "Robot Repair Shop",
+    "ai-mistakes": "AI Mistakes",
+    "binary-bakery": "Binary Bakery",
+    "circuit-playground": "Circuit Playground",
+    "last-line": "Last Line",
+    "material-match": "Material Match",
+    "orbit-maths": "Orbit Maths",
+    "overclock": "Overclock",
+    "pattern-match": "Pattern Match",
+    "query-the-archive": "Query the Archive",
+    "repair-the-ships-code": "Repair the Ship's Code",
+    "fog-rescue": "Fog Rescue",
+    "water-works": "Water Works",
+    "derelict-garden": "Derelict Garden",
+    "memory-archivist": "Memory Archivist",
+    "anomaly-catalogue": "Anomaly Catalogue",
+    "food-bank": "Food Bank",
+    "housing-board": "Housing Board",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

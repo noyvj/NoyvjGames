@@ -1,0 +1,65 @@
+{
+ "achievements_earned": [
+  "first_slip",
+  "second_opinion"
+ ],
+ "clauses": [
+  "SELECT",
+  "FROM",
+  "WHERE",
+  "LIKE",
+  "COUNT",
+  "GROUP BY",
+  "HAVING",
+  "IS NULL"
+ ],
+ "clean": [
+  "c1s1",
+  "c1s3"
+ ],
+ "current": "c5s4",
+ "drafts": {
+  "c1s1": "SELECT name FROM crew",
+  "c5s3": "SELECT nmae FROM crew",
+  "c6s3": "SELECT *",
+  "c6s4": "SELECT nmae FROM crew"
+ },
+ "filed": {
+  "c1s1": "SELECT name FROM crew",
+  "c1s3": "SELECT * FROM parts"
+ },
+ "helped": {
+  "c1s3": 3,
+  "c5s3": 2,
+  "c5s4": 1,
+  "c6s3": 3
+ },
+ "miss": {
+  "c1s3": 2,
+  "c5s3": 1,
+  "c6s4": 1
+ },
+ "rungs": {
+  "c1s3": 3,
+  "c5s3": 2,
+  "c5s4": 1,
+  "c6s3": 3
+ },
+ "schema": 1,
+ "searches": 13,
+ "tables": [
+  "crew",
+  "logs",
+  "parts",
+  "bays",
+  "repairs"
+ ],
+ "tidy": [
+  "c1s1",
+  "c1s3"
+ ],
+ "unaided": [
+  "c1s1",
+  "c1s3"
+ ]
+}

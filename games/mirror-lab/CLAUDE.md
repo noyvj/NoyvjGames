@@ -10,7 +10,7 @@ You are the optics technician at Arden Relay, whose light guides were smashed. E
 
 ## Stack
 - Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only (it draws the SVG the engine returns and turns taps, drags and keys into requests). Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code.
-- No audio, no images (the favicon, pieces and bench are code-drawn SVG), no service-worker registration yet (hub registration adds it).
+- No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code). No images (the favicon, pieces and bench are code-drawn SVG), no service-worker registration yet (hub registration adds it).
 
 ## Core constraints (do not violate without asking)
 1. The engine is pure and deterministic: no clock, no randomness (a test scans every engine module). The solver in `tools/` is a dev tool the page never loads.

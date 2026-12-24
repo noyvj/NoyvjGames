@@ -6,13 +6,14 @@ from pyodide.ffi import create_proxy
 import aftermath_runstate as runstate
 from aftermath_bonuses import format_duration, founding_silenced, run_timer_enabled
 from aftermath_boss import BOSS_NAME, boss_phase_of
+from aftermath_custom import tuning_text
 from aftermath_districts import DISTRICTS
 from aftermath_mystery import MYSTERY_NODES, mystery_event_text
 from aftermath_pastruns import expected_next_event_damage
 from aftermath_persist import VERY_BAD_RUN_SCORE, _el, _now
 from aftermath_rules import (
     EVENT_BASE_DAMAGE, EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, FLAWLESS_BONUS_KNOWLEDGE,
-    FLAWLESS_DAMAGE_FRACTION, GROWTH_COST, GROWTH_INCOME_PER_UNIT, MAX_MITIGATION, RESILIENCE_COST,
+    FLAWLESS_DAMAGE_FRACTION, GROWTH_INCOME_PER_UNIT, MAX_MITIGATION, RESILIENCE_COST,
     SCENARIOS, adjusted_text, entry_is_flawless, entry_mitigation, entry_prevented, flawless_count,
     held_streak, severity_label,
 )
@@ -133,6 +134,8 @@ def knowledge_breakdown_lines(run_state):
             f"Custom schedule: {info['schedule_factor'] * 100:.0f}% of the Classic mix's damage, "
             "so the base knowledge is scaled to match"
         )
+    if run_state.tuning:  # E-6
+        lines.append(f"Custom rules: difficulty \u00d7{info['rules_multiplier']:g} on the base knowledge = {info['base']}")
     if info["floor_applied"]:
         lines.append("Minimum of 1 applied: no run ever earns nothing")
     if info["flawless"]:
@@ -152,6 +155,8 @@ def knowledge_breakdown_lines(run_state):
 def knowledge_preview_detail(run_state):
     info = run_state.knowledge_breakdown()
     detail = f"{info['base']} from {info['resources']:.0f} resources"
+    if run_state.tuning:  # E-6
+        detail += f" \u00d7{info['rules_multiplier']:g} custom rules"
     if info["flawless"]:
         detail += f", +{info['flawless_bonus']} Flawless Defense"
     if info["insights"]:  # GE-28
@@ -174,7 +179,8 @@ def run_summary_text(run_state=None):
         + ("" if done else " - in progress")
         + (f" - with neighbour aid +{run_state.aid_given:.0f}" if run_state.aid_given else "")  # R-31
         + (f" - {curse_text(run_state.curses)}" if run_state.curses else "")  # GE-7
-        + (" - fog of war" if run_state.fog else ""),  # FY-34
+        + (" - fog of war" if run_state.fog else "")  # FY-34
+        + (f" - custom rules ({tuning_text(run_state.tuning)}; difficulty \u00d7{run_state.tuning_multiplier():g})" if run_state.tuning else ""),  # E-6
         f"{'Score' if done else 'Resources so far'}: {run_state.run_score():.0f}"
         + (f" ({adjusted_text(run_state.run_score(), run_state.event_log)})" if done else "")
         + (f" | Knowledge earned: {run_state.knowledge_points_earned()}" if done else ""),
@@ -297,7 +303,7 @@ def skill_helps_text(skill_id, run_state=None):
     if skill_id in founding_silenced():  # GE-10
         return "Your Frontier Charter switches this skill's mitigation off, so buying it would add nothing."
     result = skill_helps_against(skill_id, run_state)
-    if result is not None and run_state.fogged():  # FY-34: the list would name the events still to come
+    if result is not None and run_state.fog_hides_later():  # FY-34: the list would name the events still to come
         return "Helps against: the fog hides the events still to come."
     if result is None:
         if skill_id == "reinforced_infrastructure":
@@ -586,7 +592,7 @@ COUNTDOWN_STAGE_1_UNITS = 4
 
 def purchases_left(run_state):
     """How many more single units the current resources could buy at the cheaper price (growth)."""
-    return int(max(0.0, run_state.resources) // min(RESILIENCE_COST, GROWTH_COST))
+    return int(max(0.0, run_state.resources) // min(RESILIENCE_COST, run_state.growth_cost()))
 
 
 def countdown_stage(run_state):

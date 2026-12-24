@@ -18,7 +18,7 @@ PLEDGE = (
     "Nothing can go wrong. A wrong setting only shows what is off in the ledger, and a shelved compound stays on the shelf for good.",
     "No luck and no guessing. Every equation was balanced by a program that finds the one lowest whole-number answer, and checked a second way by trying every setting and by weighing both sides.",
     "Only everyday, textbook-safe chemistry: water, rust, salt, lime, acids and bases, fertiliser and fuels burning. There are no instructions for making anything, only the equations.",
-    "No sound, no pictures from anywhere else (every flask and atom is drawn by code), no purchases and no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No pictures from anywhere else (every flask and atom is drawn by code), no purchases and no leaderboards.",
 )
 
 HOW = (

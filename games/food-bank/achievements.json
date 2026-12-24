@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_box",
+      "label": "First Box",
+      "description": "Pack a box that gives a household everything it needs to get by."
+    },
+    {
+      "id": "covered",
+      "label": "Covered",
+      "description": "Cover a week: every household gets their core food."
+    },
+    {
+      "id": "ten_weeks",
+      "label": "Ten Weeks",
+      "description": "Cover 10 weeks."
+    },
+    {
+      "id": "twenty_weeks",
+      "label": "Twenty Weeks",
+      "description": "Cover 20 weeks."
+    },
+    {
+      "id": "all_weeks",
+      "label": "All Thirty-Six",
+      "description": "Cover all 36 weeks."
+    },
+    {
+      "id": "full_week",
+      "label": "Full Week",
+      "description": "Make 10 Full weeks, where every need and every wish is met."
+    },
+    {
+      "id": "every_season",
+      "label": "Every Season Covered",
+      "description": "Cover at least one week in each of the six seasons."
+    },
+    {
+      "id": "thrifty",
+      "label": "Thrifty",
+      "description": "Make 5 Full weeks with a tenth of the money left over."
+    },
+    {
+      "id": "allergy_safe",
+      "label": "Allergy Safe",
+      "description": "Cover 20 weeks without ever trying to pack something a household cannot eat."
+    },
+    {
+      "id": "neighbours",
+      "label": "Neighbours Book",
+      "description": "Fill in 12 people in the Neighbours Book."
+    },
+    {
+      "id": "whole_book",
+      "label": "Whole Book",
+      "description": "Fill in all 24 people in the Neighbours Book."
+    },
+    {
+      "id": "summer_gap",
+      "label": "Summer Gap Closed",
+      "description": "Cover all six weeks of the Summer Holidays."
+    },
+    {
+      "id": "big_week",
+      "label": "The Big Week",
+      "description": "Cover all six weeks of The Big Week."
+    },
+    {
+      "id": "quiet_hands",
+      "label": "Quiet Hands",
+      "description": "Have 500 meals packed across your best week plans."
+    }
+  ]
+}

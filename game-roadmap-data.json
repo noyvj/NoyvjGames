@@ -1,94 +1,102 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 141,
+      "commit_count": 149,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge small follow-ups (FY-34, 35, 42, 59, 61, 62, 63, 65)",
-        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
-        "FY-35: Aftermath scenario and extended length join the run options in one Modifiers menu"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Aftermath: tidy an unused import and a test import line",
+        "Aftermath GE-19: opt-in Mutation of the Day, picked by UTC date and kept off records"
       ]
     },
     "ai-mistakes": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 7: Desktop boot and wrap-up"
       ]
     },
     "anomaly-catalogue": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 5,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Anomaly Catalogue Desktop boot and wrap-up",
+        "Milestones 5-6: Anomaly Catalogue standard kit and 14 achievements",
+        "Milestones 2-4: Anomaly Catalogue room UI, filing and saves, Field Catalogue binder, hints and goals"
       ]
     },
     "binary-bakery": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 7: Desktop boot and wrap-up"
       ]
     },
     "canopy": {
-      "commit_count": 149,
-      "last_updated": "2026-12-23",
+      "commit_count": 155,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Aftermath batch merged: precache, tick nine items, FOR-YOU Af1-Af4; refresh the inline JSON-LD dateModified in six games to match share/jsonld",
-        "Audit fix R4-CAPC-6-2: season frame loader accepted a space in cells (letters must be only P B R C X); add load-validation and save round-trip wiring tests"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 167,
+      "commit_count": 182,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "FY-62: label the French and Spanish controls beta and keep Le Champ de Mots' controls in English",
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Champ CLAUDE.md under its size limit"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Champ: L batch 4 fixes from the full suite (story chapters for the market achievements, one-word glyph names, no name clashes between modules)"
       ]
     },
     "chronicle": {
-      "commit_count": 27,
-      "last_updated": "2026-12-23",
+      "commit_count": 31,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Audit R4-CLP-23-1: wiring tests for the shelf engine (dispatch, no-puzzle refusal, stored round, replace keeps place, full-shelf replace, reset); no code change needed",
-        "local-ai: R4-CLP-23-1: Puzzle shelf, engine part 1: save and remove. (1) core.py: add `MAX_BOOKMARKS = 20` and `BOOKMARK_NAME_MAX = 30` next to MAX_IDS, and `\"bookmarks\": []` to the dict _blank_state() returns. (2) actions.py: import both from core; add `_act_bookmark(req)` in the style of _act_start: name = _str(req, 'name').strip(); empty -> _Bad('Give the bookmark a name.'); longer than BOOKMARK_NAME_MAX -> _Bad('Names are at most 30 characters.'); sess = S['session'], None -> _Bad('Open a puzzle first.'); entry = {'name': name, 'set': sess['set'], 'section': sess['section'], 'round': sess['round']}; a bookmark with the same name is replaced in place, a new name is appended, and with MAX_BOOKMARKS present a new name raises _Bad('The shelf is full (20). Remove one first.'); return True. Add `_act_unbookmark(req)`: removes the bookmark with that exact name or raises _Bad('No bookmark with that name.'); return True. In game.py add both to the `from actions import (...)` list and to _MUTATORS as 'bookmark' and 'unbookmark'. NEW file tests/test_bookmarks.py (fixtures p, g; p.call(action, **kwargs)): bookmark name='Nice' -> g.S['bookmarks'] == [{'name': 'Nice', 'set': 'presidents-sample', 'section': 's1', 'round': 0}]; the same name again keeps length 1; empty, spaces-only and 31-character names give ok False; with b0..b19 saved, 'b20' gives ok False and the list stays 20; unbookmark removes one, an unknown name gives ok False."
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Merge social batch (FY-55 friend run codes, FY-D5, CH-6 claim reports, Y-11 feed, Z-8 cameos, C-25 Grid grade); tick C-25, Z-8, Y-11, CH-6, FY-D5; FOR-YOU So1-So4",
+        "CH-6: Chronicle claim reports can be sent and marked done on the admin page (anonymous; terms page updated)"
       ]
     },
     "circuit-playground": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 7: Desktop boot and wrap-up"
       ]
     },
     "constellations": {
-      "commit_count": 12,
-      "last_updated": "2026-12-23",
+      "commit_count": 19,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Constellations: registered on the hub (QI-8-R)",
-        "Constellations: split app.js into ordered scripts sharing one namespace object, File map, script-part and size tests; shared size test counts LF bytes (the SOL/Trade Empire failures were CRLF only); SOL and Trade Empire tests read files as utf-8",
-        "22 test files from the 2026-10-12 local-AI review branch"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
       ]
     },
     "continuum": {
-      "commit_count": 121,
-      "last_updated": "2026-12-23",
+      "commit_count": 125,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "dead-reckoning": {
-      "commit_count": 64,
+      "commit_count": 68,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Dead Reckoning: FY-D4 shared replay format: schema, sandboxed replay_run, recorder and a read-only Replay panel",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md"
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
+        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
       ]
     },
     "deep-descent": {
@@ -99,42 +107,48 @@
       ]
     },
     "derelict-garden": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
+        "Derelict Garden: add the shared achievement and level sound cues and say in Sources that they are generated",
+        "Milestone 7: Derelict Garden Desktop boot, register.json and docs (not registered on the hub)"
       ]
     },
     "drift": {
-      "commit_count": 133,
+      "commit_count": 147,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
-        "Merge follow-ups batch (FY-D1 to FY-D3, Z-3d1 Loop ghost, FY-D4 Dead Reckoning replay)",
-        "Drift: FY-D3 opt-in systems (seasons, votes, emergency, grants, advisors) tag the run like Planner assist"
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Merge Drift batch (GI-4, GI-8, GI-9, GI-10, GI-12, GI-16, GI-28, I-2, I-6)",
+        "Drift GI-9: make Hard Mode harder by slowing integration"
       ]
     },
     "evidence-hunt": {
-      "commit_count": 40,
+      "commit_count": 44,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "FY-61: Evidence Hunt optional harder way, infer a spirit's habits from signs in the rooms",
-        "FY-59: Evidence Hunt first trip back to the van is free",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
+        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
       ]
     },
     "fog-rescue": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 8,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
+        "Milestone 7: Fog Rescue Desktop boot, register.json and docs",
+        "Milestone 6: Fog Rescue fourteen achievements with manifest and reachability tests"
       ]
     },
     "food-bank": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 7,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Food Bank Desktop boot and wrap-up",
+        "Milestone 6: Food Bank achievements",
+        "Milestone 5: Food Bank standard kit"
       ]
     },
     "glitch-hunter": {
@@ -145,46 +159,48 @@
       ]
     },
     "grid": {
-      "commit_count": 173,
-      "last_updated": "2026-12-23",
+      "commit_count": 190,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6 weekly pilot and Z-3e4 merged: precache and manifest, Grid CLAUDE.md trimmed under its limit, tick Z-3e4 and Z-6, FOR-YOU Wk1-Wk4",
-        "Z-6: grid weekly challenge adapter (pilot): card, setup, check, tests"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "heist-committee": {
-      "commit_count": 33,
-      "last_updated": "2026-12-23",
+      "commit_count": 39,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "herd": {
-      "commit_count": 142,
-      "last_updated": "2026-12-23",
+      "commit_count": 156,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Herd: F-5 the score to beat is never negative (saves hold no negative numbers; found by the smoke test)"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Herd: correct a comment about the work split's curve",
+        "Herd: fit the work split on a phone and word the missing median honestly"
       ]
     },
     "housing-board": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 6,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Housing Board Desktop boot, register.json, favicon and docs (QI-20-7)",
+        "Milestone 6: Housing Board 14 achievements, manifest and reachability test (QI-20-6)",
+        "Milestone 5: Housing Board standard kit: sources, What's New, kit tests (QI-20-5)"
       ]
     },
     "hull-repair": {
-      "commit_count": 67,
-      "last_updated": "2026-12-23",
+      "commit_count": 73,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "keep-talking": {
@@ -195,29 +211,30 @@
       ]
     },
     "last-line": {
-      "commit_count": 2,
-      "last_updated": "2026-10-22",
+      "commit_count": 13,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "new_game.py: take only the plan's milestone table (skip decision tables and SUPERSEDED tables, prefer a revised one); fix the garbled milestone tables it gave Last Line and Undersleep",
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 10: Onboarding, mobile, performance and Desktop boot"
       ]
     },
     "lexis": {
-      "commit_count": 58,
-      "last_updated": "2026-12-23",
+      "commit_count": 62,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Grid, Drift, Thaw Round 3 batches merged: precache, size-test caps, tick 28 items, FOR-YOU Dr1-3, Th8-9, Gr1; refresh the inline JSON-LD dates in eight more games"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "lighthouse": {
-      "commit_count": 50,
-      "last_updated": "2026-12-23",
+      "commit_count": 58,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "loadout-lab": {
@@ -228,44 +245,48 @@
       ]
     },
     "logic-gates": {
-      "commit_count": 62,
-      "last_updated": "2026-12-23",
+      "commit_count": 68,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-13 design pass, first batch: specs in NOTES.md and local-AI steps for board zoom/pan (Dead Reckoning, Logic Gates, Hull Repair) and Signal's distress-call map; seven owner questions La54-La60 in FOR-YOU.md",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "loop": {
-      "commit_count": 111,
+      "commit_count": 123,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
-        "Merge follow-ups batch (FY-D1 to FY-D3, Z-3d1 Loop ghost, FY-D4 Dead Reckoning replay)",
-        "Loop: Z-3d1 the ghost of your best chain on the shared ghost: circular share per cycle, dashed on the Past chains graph with the shared sentence and an off switch"
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Loop and Grid batch: precache; next-up chip in the last four games; tick GH-7, GH-26, GH-27, H-11, H-24, GC-29, GC-7, R4-GR-3; FOR-YOU Gr9, Gr10, Lo8",
+        "Loop H-24 (Loop part): the shared next-up achievement chip"
       ]
     },
     "material-match": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 7: Desktop boot and wrap-up"
       ]
     },
     "memory-archivist": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 9,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Memory Archivist: difficulty note matches the game (no medals here)",
+        "Milestone 7: Memory Archivist Desktop boot and wrap-up",
+        "Milestone 6: Memory Archivist achievements"
       ]
     },
     "mirror-lab": {
-      "commit_count": 22,
-      "last_updated": "2026-12-23",
+      "commit_count": 29,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Mirror Lab: registered on the hub (QI-10-R)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "mirror-lab: 9 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
       ]
     },
     "night-cameras": {
@@ -276,101 +297,111 @@
       ]
     },
     "orbit-maths": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
-      "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
-      ]
-    },
-    "overclock": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
-      "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
-      ]
-    },
-    "pattern-match": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
-      "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
-      ]
-    },
-    "picture-grid": {
-      "commit_count": 17,
-      "last_updated": "2026-12-23",
-      "recent_commits": [
-        "Picture Grid: registered on the hub (QI-12-R)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch"
-      ]
-    },
-    "pocket-bazaar": {
-      "commit_count": 54,
-      "last_updated": "2026-12-23",
-      "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Local AI runner: fail a step whose new or changed test file is empty, asserts nothing or is all skipped (LA-11 hand-off, test_quality.py); size tests count LF bytes",
-        "Pocket Bazaar: split app.js into ordered scripts sharing one namespace object (LA-1e), File map in CLAUDE.md, script-part and file-size tests; no behaviour change"
-      ]
-    },
-    "query-the-archive": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
-      "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
-      ]
-    },
-    "radio-decode": {
       "commit_count": 10,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
-        "Radio Decode: Late Listener needs 50 knob turns, not 200",
-        "Radio Decode milestone 7: Desktop boot and wrap-up"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 7: Desktop boot and wrap-up"
       ]
     },
-    "reaction-bench": {
-      "commit_count": 16,
-      "last_updated": "2026-12-23",
-      "recent_commits": [
-        "Reaction Bench: registered on the hub (QI-4-R)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch"
-      ]
-    },
-    "repair-the-ships-code": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
-      "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
-      ]
-    },
-    "robot-repair-shop": {
-      "commit_count": 8,
+    "overclock": {
+      "commit_count": 12,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Robot Repair Shop milestone 7: Desktop boot and wrap-up",
-        "Robot Repair Shop milestone 6: Achievements",
-        "Robot Repair Shop milestone 5: Standard kit"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 8: phone layout, accessibility and performance"
       ]
     },
-    "robot-script": {
-      "commit_count": 48,
-      "last_updated": "2026-12-23",
+    "pattern-match": {
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "Local AI runner: fail a step whose new or changed test file is empty, asserts nothing or is all skipped (LA-11 hand-off, test_quality.py); size tests count LF bytes"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 7: Desktop boot, register.json, docs; keyboard focus kept on rebuilt tabs"
       ]
     },
-    "rule-finder": {
+    "picture-grid": {
       "commit_count": 24,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "FY-63: Rule Finder Answer hint rung caps the case at bronze and never earns Quick Eye",
-        "Rule Finder: registered on the hub (QI-5-R)",
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+      ]
+    },
+    "pocket-bazaar": {
+      "commit_count": 61,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+      ]
+    },
+    "query-the-archive": {
+      "commit_count": 10,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Milestone 7: Desktop boot and wrap-up (Query the Archive: pc.html, register.json, docs)"
+      ]
+    },
+    "radio-decode": {
+      "commit_count": 14,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
+        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
+      ]
+    },
+    "reaction-bench": {
+      "commit_count": 23,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+      ]
+    },
+    "repair-the-ships-code": {
+      "commit_count": 13,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "Test line rewrites at 320px and by keyboard"
+      ]
+    },
+    "robot-repair-shop": {
+      "commit_count": 14,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
+        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
+      ]
+    },
+    "robot-script": {
+      "commit_count": 54,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+      ]
+    },
+    "rule-finder": {
+      "commit_count": 29,
+      "last_updated": "2026-12-24",
+      "recent_commits": [
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
+        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
       ]
     },
     "saboteur-puzzle": {
@@ -388,30 +419,30 @@
       ]
     },
     "signal": {
-      "commit_count": 58,
+      "commit_count": 67,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "FY-65: Signal re-checks the open puzzle's readings when a save is loaded",
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)"
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Merge cross-game hub batch (H-24 next-up chip, D-16 readability switches, Y-6 game info pages, Y-7, Y-8, Y-23)",
+        "Accounts batch: tick Y-3, Y-4, Y-17, Y-20, Y-28, Z-2; Signal changelog; FOR-YOU Fr1-Fr3"
       ]
     },
     "slingshot": {
-      "commit_count": 31,
+      "commit_count": 36,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Slingshot registered on the hub (QI-6-R); signed pass values allowed in save checks; sources page test allows manifest-only games; tick QI-6; FOR-YOU Sl1",
-        "Slingshot milestone 7: Desktop boot and wrap-up",
-        "Slingshot milestone 6: Achievements"
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
+        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
       ]
     },
     "sol": {
-      "commit_count": 109,
-      "last_updated": "2026-12-23",
+      "commit_count": 113,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)",
-        "Z-6: sol weekly challenge adapter (pilot): card, setup, check, tests"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "space-museum": {
@@ -422,30 +453,30 @@
       ]
     },
     "station-medic": {
-      "commit_count": 74,
+      "commit_count": 78,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Station Medic: FY-D2 Undo last action is 44px tall on every layout, not only under the phone touch rule",
-        "Station Medic: FY-D2 an Undo last action button beside Restore",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)"
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
+        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
       ]
     },
     "stranded": {
-      "commit_count": 29,
-      "last_updated": "2026-10-22",
+      "commit_count": 35,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "LA-1e: complete the game.py action docstrings (Lighthouse, Lexis, Hull Repair, Robot Script, Signal); file-size tests for 13 more games, all counting LF bytes; three tests fixed for Windows (utf-8 reads, path join)",
-        "22 test files from the 2026-10-12 local-AI review branch",
-        "stranded: 4 test files written by the local AI (test-writing tasks T-/EDGE-)"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
       ]
     },
     "teach-the-machine": {
-      "commit_count": 18,
-      "last_updated": "2026-12-23",
+      "commit_count": 25,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Teach the Machine milestone 7: Desktop boot and wrap-up",
-        "Teach the Machine milestone 6: 14 achievements"
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
       ]
     },
     "terminal-logs": {
@@ -456,12 +487,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 140,
+      "commit_count": 146,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
-        "Thaw: GG-8 Director sandbox on the shared practice-sandbox toggle, AI stewards of three skill levels and Director bumps (real game untouched, nothing saved or scored)",
-        "Thaw: GG-6 survey mode, hidden lean/middling/rich ground per region threaded through feedback and income (opt-in, unchanged when off)"
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
+        "Thaw GG-7 (part): a daily Cold Case with warm start temperatures and one twist",
+        "Thaw G-10: keyboard-only audit; presses never drop focus and every control shows a ring"
       ]
     },
     "the-quiet-program": {
@@ -479,21 +510,21 @@
       ]
     },
     "tide": {
-      "commit_count": 114,
+      "commit_count": 118,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
-        "Merge Tide batch 2 (GD-2 Harbor Charter, GD-10 Harbor Trials, Z-3d2 shared ghost)",
-        "Tide: GD-10 Harbor Trials and GD-2 Harbor Charter (ten proved starts with par and gold on the shared level select; Charter Marks and a skill tree on the shared tree, sandbag start, second monitor, pier styles)"
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "Merge social batch (FY-55 friend run codes, FY-D5, CH-6 claim reports, Y-11 feed, Z-8 cameos, C-25 Grid grade); tick C-25, Z-8, Y-11, CH-6, FY-D5; FOR-YOU So1-So4",
+        "Loop and Grid batch: precache; next-up chip in the last four games; tick GH-7, GH-26, GH-27, H-11, H-24, GC-29, GC-7, R4-GR-3; FOR-YOU Gr9, Gr10, Lo8"
       ]
     },
     "trade-empire": {
-      "commit_count": 111,
+      "commit_count": 114,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "FY-42: Trade Empire shows a Blackout badge on the shared opening screen, added from the game side",
-        "Teach the Machine registered on the hub (QI-7-R): title card, precache, tests, share assets; sync-game-jsonld tool; hub lobby tests no longer depend on row order; tick; FOR-YOU Tm1-Tm3",
-        "Process the owner's 2026-12-23 answers: 122 decisions recorded in the games' NOTES.md and plans, FOR-YOU cleared to 16 open entries, follow-ups added (FY-D1 to D10, RES-2c)"
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
+        "H-24: next-up achievement chip in every game through one shared include",
+        "Robot Repair Shop registered on the hub (QI-14); tick QI-14 and FY follow-ups; FOR-YOU Af7, Af8, Eh9, Rf3; help test reads the split backend file"
       ]
     },
     "undersleep": {
@@ -505,22 +536,24 @@
       ]
     },
     "water-works": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 7,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
+        "Milestone 7: Water Works Desktop boot, register.json, favicon and docs (QI-16-7)",
+        "Milestone 6: Water Works 14 achievements, manifest and reachability test (QI-16-6)"
       ]
     },
     "zero-g-shift": {
-      "commit_count": 12,
+      "commit_count": 17,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Radio Decode registered on the hub (QI-11); registrar precaches every script and stylesheet; missing script files added to the service worker precache",
-        "Zero-G Shift registered on the hub (QI-9-R); tick QI-9; FOR-YOU Zg1-Zg3",
-        "Zero-G Shift milestone 7: Desktop boot and wrap-up"
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
+        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
       ]
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 2723
+  "total_commits": 3000
 }

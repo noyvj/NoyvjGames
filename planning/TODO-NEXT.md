@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 154/925 items checked off (16.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 155/992 items checked off (15.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -35,11 +35,12 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | HEPC. Herd: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | LGPC. Logic Gates: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | PU. Signal: made for you | 1/6 | 17% | ██░░░░░░░░ |
+| GR. Grid: general ideas | 2/15 | 13% | █░░░░░░░░░ |
 | GRMO. Grid: mobile view | 1/10 | 10% | █░░░░░░░░░ |
 | COPC. Continuum: PC view | 1/10 | 10% | █░░░░░░░░░ |
 | COMO. Continuum: mobile view | 1/10 | 10% | █░░░░░░░░░ |
-| GR. Grid: general ideas | 1/15 | 7% | █░░░░░░░░░ |
 | PG. Grid: made for you | 1/29 | 3% | ░░░░░░░░░░ |
+| DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PC. Canopy: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PI. Tide: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
@@ -110,8 +111,9 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OC. Overclock: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
+| Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 1 sections at 100%** (LEPC) | 10/10 | 100% | ██████████ |
-| **All sections** | **154/925** | **16.6%** | ██░░░░░░░░ |
+| **All sections** | **155/992** | **15.6%** | ██░░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1563,3 +1565,110 @@ Parked in LATER.md (you said later): PX-25.
 1 ideas on the sheet: 0 yes, 0 no, 0 later, 1 not answered yet.
 
 - [ ] R4-AU-add: When you have answered the rest of this section on the ideas sheet (1 ideas: 1), read the answers from the owner note and add the yes ones here as items. [needs you]
+
+## DP. Dream game puzzles (you, 2026-12-24: their own section, in this round, like QI)
+
+All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-IDEAS.md`, plan in `planning/DREAM-GAME-PLAN.md`). Each is built as a small standalone game by the usual new-game route (plan, milestones, hub registration) and later reused as its building's puzzle. Start with the builder's workshop, the first building, and check the feel with the owner before the other ten buildings. (Was DG-2 on the current list.)
+
+### Builder's workshop (BU)
+
+- [ ] DP-BU-1: [SMALL] Joinery: fit differently shaped timber pieces into a frame outline with no gaps; each solved frame unlocks a new building type. [Claude: not one game]
+- [ ] DP-BU-2: [SMALL] Blueprint balance: place beams so the load on every support stays under its limit; a good result gives sturdier buildings. [Claude: not one game]
+- [ ] DP-BU-3: [SMALL] Cut list: cut planks from a log to fill a list of orders with the least waste. [Claude: not one game]
+- [ ] DP-BU-4: [SMALL] Scaffold climb: build a path of plank pieces from the ground to a roof gap within a fixed number of planks. [Claude: not one game]
+- [ ] DP-BU-5: [SMALL] Tool tidy: sort tools into a rack by size and use so everything fits; a tidy rack makes building faster. [Claude: not one game]
+- [ ] DP-BU-6: [BIG] Floor plan puzzle: lay out rooms inside a building outline so every room touches the doors and light it needs. [Claude: not one game]
+
+### Sawmill and woodcutters (SA)
+
+- [ ] DP-SA-1: [SMALL] Log stack: stack uneven logs so the pile does not tip, using a simple balance rule. [Claude: not one game]
+- [ ] DP-SA-2: [SMALL] Grain reading: match a cut's ring pattern to the right tool and angle. [Claude: not one game]
+- [ ] DP-SA-3: [SMALL] Sorting belt: route logs by type on a short conveyor with switches. [Claude: not one game]
+- [ ] DP-SA-4: [SMALL] Replanting map: choose where to replant so the forest edge keeps a clear path to the cabin. [Claude: not one game]
+- [ ] DP-SA-5: [SMALL] Sharpening: line up a blade's angle by feel (a dial and a visible sparks gauge, no timer). [Claude: not one game]
+- [ ] DP-SA-6: [BIG] Forest survey: reveal and mark trees on a fog grid using clues from neighbouring counts (a minesweeper-like deduction). [Claude: not one game]
+
+### Mine and bunker (MI)
+
+- [ ] DP-MI-1: [BIG] Vein deduction: numbers on the edges show how much ore lies in each row and column; find the veins (a nonogram-style puzzle). [Claude: not one game]
+- [ ] DP-MI-2: [SMALL] Shoring: place supports so no tunnel span is too long. [Claude: not one game]
+- [ ] DP-MI-3: [SMALL] Cart routing: lay track from the face to the lift with turns and switches. [Claude: not one game]
+- [ ] DP-MI-4: [SMALL] Ventilation: connect fans and shafts so air reaches every working room. [Claude: not one game]
+- [ ] DP-MI-5: [SMALL] Assay: weigh samples on a balance to find the odd one. [Claude: not one game]
+- [ ] DP-MI-6: [BIG] Bunker rooms: open sealed bunker sections by solving each door's lock (logic, symbols or sequences) to unlock a specialisation. [Claude: not one game]
+
+### Library and records (LI)
+
+- [ ] DP-LI-1: [SMALL] Catalogue sort: shelve books by clues about author, colour and subject. [Claude: not one game]
+- [ ] DP-LI-2: [SMALL] Torn page: rejoin torn pieces of a page by edges and content. [Claude: not one game]
+- [ ] DP-LI-3: [SMALL] Cipher margin: decode notes with a key hidden in another book. [Claude: not one game]
+- [ ] DP-LI-4: [SMALL] Reading order: put a set of letters and journals in the order they must have been written, from the details inside them. [Claude: not one game]
+- [ ] DP-LI-5: [BIG] Family tree: fill a tree from scattered records; a completed tree unlocks that family's quest. [Claude: not one game]
+- [ ] DP-LI-6: [SMALL] Map restoration: place map fragments by matching coastlines and roads. [Claude: not one game]
+
+### Workshop and robotics bench (WO)
+
+- [ ] DP-WO-1: [BIG] Circuit bench: build a working circuit from parts to light, move or sense something. [Claude: not one game]
+- [ ] DP-WO-2: [SMALL] Gear train: connect gears so the output turns at the required speed and direction. [Claude: not one game]
+- [ ] DP-WO-3: [SMALL] Part salvage: take apart a broken machine into the right parts in the right order. [Claude: not one game]
+- [ ] DP-WO-4: [SMALL] Calibration: match a gauge reading by adjusting several linked knobs. [Claude: not one game]
+- [ ] DP-WO-5: [BIG] Assembly line: arrange stations on a belt to turn parts into a product at the lowest cost (the production line that leads to robots). [Claude: not one game]
+- [ ] DP-WO-6: [SMALL] Wiring diagram: reconnect a tangled board by following a schematic. [Claude: not one game]
+
+### Farm and greenhouse (FA)
+
+- [ ] DP-FA-1: [SMALL] Crop rotation: plan which crop goes in which bed over seasons so the soil recovers. [Claude: not one game]
+- [ ] DP-FA-2: [SMALL] Watering paths: lay channels to reach every bed with limited pipe. [Claude: not one game]
+- [ ] DP-FA-3: [SMALL] Seed matching: pair seeds to beds by light, soil and season clues. [Claude: not one game]
+- [ ] DP-FA-4: [SMALL] Frost cover: place covers on beds so every tender plant is covered with the fewest sheets. [Claude: not one game]
+- [ ] DP-FA-5: [SMALL] Pollination: guide a few bees through flowers in an order that reaches all of them. [Claude: not one game]
+- [ ] DP-FA-6: [SMALL] Preserving: pack jars into a shelf so they fit and can be reached. [Claude: not one game]
+
+### Apothecary and kitchen (AP)
+
+- [ ] DP-AP-1: [SMALL] Recipe mix: combine ingredients to reach a target taste or effect (add and balance sliders). [Claude: not one game]
+- [ ] DP-AP-2: [SMALL] Label the shelf: deduce which herb is which from smell, colour and use clues. [Claude: not one game]
+- [ ] DP-AP-3: [SMALL] Boil down: reduce a liquid to an exact amount by choosing heat steps. [Claude: not one game]
+- [ ] DP-AP-4: [SMALL] Pantry fit: pack a larder so the most-used items sit in reach. [Claude: not one game]
+- [ ] DP-AP-5: [SMALL] Feast plan: plan courses for guests with likes and dislikes (links to gifting). [Claude: not one game]
+- [ ] DP-AP-6: [BIG] Remedy book: discover recipes by combining clues from keepers about what ails them. [Claude: not one game]
+
+### Observatory and radio tower (OB)
+
+- [ ] DP-OB-1: [SMALL] Star map: connect stars into a named pattern by rules. [Claude: not one game]
+- [ ] DP-OB-2: [SMALL] Tuning: find a station by adjusting two dials against a signal-strength meter. [Claude: not one game]
+- [ ] DP-OB-3: [SMALL] Decode: turn a repeating signal into a message (binary, Morse-like or glyphs). [Claude: not one game]
+- [ ] DP-OB-4: [SMALL] Aiming: line up a dish with a moving source using stepped turns. [Claude: not one game]
+- [ ] DP-OB-5: [SMALL] Lens alignment: stack lenses so a beam reaches a sensor. [Claude: not one game]
+- [ ] DP-OB-6: [BIG] Sky catalogue: match observations from different nights to find what moved. [Claude: not one game]
+
+### Tavern and meeting hall (TA)
+
+- [ ] DP-TA-1: [SMALL] Seating plan: seat guests so likes and dislikes are respected. [Claude: not one game]
+- [ ] DP-TA-2: [SMALL] Story order: arrange a told story's events using clues from several tellers. [Claude: not one game]
+- [ ] DP-TA-3: [SMALL] Who said it: match statements to speakers from a few hints. [Claude: not one game]
+- [ ] DP-TA-4: [SMALL] Table game: a small two-player-style logic game against the keeper, solvable without luck. [Claude: not one game]
+- [ ] DP-TA-5: [SMALL] Song lines: reorder scrambled lines of a verse by rhyme and rhythm marks. [Claude: not one game]
+- [ ] DP-TA-6: [SMALL] Rumour chain: trace which rumour started where from who told whom. [Claude: not one game]
+
+### Smithy and metalwork (SM)
+
+- [ ] DP-SM-1: [SMALL] Heat colours: pick the right heat step for each stage of a piece. [Claude: not one game]
+- [ ] DP-SM-2: [SMALL] Alloy mix: blend metals to hit target numbers. [Claude: not one game]
+- [ ] DP-SM-3: [SMALL] Mould fit: choose a mould that fills without gaps from a few pieces. [Claude: not one game]
+- [ ] DP-SM-4: [SMALL] Forging order: put steps in the right order to avoid cracking (rules shown). [Claude: not one game]
+- [ ] DP-SM-5: [SMALL] Rivet pattern: place rivets so a plate holds with the fewest. [Claude: not one game]
+- [ ] DP-SM-6: [SMALL] Repair puzzle: mend a broken tool by fitting back its fragments. [Claude: not one game]
+
+### Healer's hut and shrine (HE)
+
+- [ ] DP-HE-1: [SMALL] Herb drying: arrange racks so each herb gets the light and air it needs. [Claude: not one game]
+- [ ] DP-HE-2: [SMALL] Symptom match: deduce what ails a visitor from signs (invented conditions, no real medical advice). [Claude: not one game]
+- [ ] DP-HE-3: [SMALL] Bandage wrap: a path puzzle where the wrap must cover a shape without overlap. [Claude: not one game]
+- [ ] DP-HE-4: [SMALL] Candle ritual: light candles in an order that follows a pattern of rules. [Claude: not one game]
+- [ ] DP-HE-5: [SMALL] Garden of remembrance: place stones and plants by clues about those remembered. [Claude: not one game]
+- [ ] DP-HE-6: [SMALL] Dream lines: connect matching symbols in a sleeping visitor's dream without crossing. [Claude: not one game]
+
+## Y8. Carried over: site search listing (you, 2026-12-24: not dealing with it yet)
+
+- [ ] Y-8: Add a script generating sitemap.xml, robots.txt and VideoGame/WebApplication JSON-LD from game-manifest.json; add Search Console verification file once the owner supplies the token (FOR-YOU entry). (needs owner's Search Console token) (Partly done 2026-10-08: scripts/generate-seo.py writes sitemap.xml, robots.txt and per-game JSON-LD in share/jsonld/, hub JSON-LD inlined; still open: your Search Console token and inlining the per-game JSON-LD. Note robots.txt only counts at the domain root, which this project site does not control, so submit the sitemap in Search Console.) (Waits on FOR-YOU Se1, the Search Console token.) [needs you]

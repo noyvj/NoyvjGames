@@ -1,6 +1,6 @@
 {
   "game": "slingshot",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "research": [
     {
       "title": "JPL Solar System Dynamics: Astrodynamic Parameters",
@@ -98,6 +98,11 @@
       "title": "Kestrel Desk, Wren and the notes on each mission",
       "by": "this project",
       "note": "The mission desk, the probe and the short notes are invented for this game."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
     }
   ]
 }

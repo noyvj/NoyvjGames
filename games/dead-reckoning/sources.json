@@ -1,6 +1,6 @@
 {
   "game": "dead-reckoning",
-  "updated": "2026-10-10",
+  "updated": "2026-12-24",
   "research": [
     {
       "title": "Dead reckoning",
@@ -52,6 +52,11 @@
       "by": "The Pyodide project",
       "url": "https://pyodide.org/",
       "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
     }
   ]
 }

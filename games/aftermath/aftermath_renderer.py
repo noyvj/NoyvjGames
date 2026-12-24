@@ -36,6 +36,7 @@ from aftermath_pastruns import (
     toughest_run_yet, toughest_survived_run_badge_earned,
 )
 from aftermath_reel import render_run_reel
+from aftermath_citizens import CITIZENS, fate_lines
 from aftermath_persist import curriculum_message
 from aftermath_rules import (
     EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, EVENT_SCHEDULE, SCENARIOS, SKILLS, adjusted_text,
@@ -136,6 +137,14 @@ def render():
         chip.className = "legacy-history-chip"
         chip.innerText = f"{entry['icon']} {entry['label']} ×{entry['count']}"
         history_panel.appendChild(chip)
+    for key, record in runstate.meta.get("citizens", {}).items():  # GE-9: the people this settlement remembers
+        chip = document.createElement("span")
+        chip.className = "legacy-history-chip"
+        chip.innerText = (
+            f"\U0001F9D1 {CITIZENS[key]['name']}: {record['runs']} run{'s' if record['runs'] != 1 else ''}, "
+            f"{record['deeds']} deed{'s' if record['deeds'] != 1 else ''}"
+        )
+        history_panel.appendChild(chip)
 
     # V-CD-6: legacy weathering scars -- one CSS tier class per category,
     # driven by the same legacy_event_counts as the chip row above.
@@ -174,6 +183,11 @@ def render():
             f"{adjusted_text(runstate.run.run_score(), runstate.run.event_log)}"  # E-9
         )
         run_summary_panel.appendChild(stats)
+        for text in fate_lines(runstate.run.event_log, runstate.run.citizens):  # GE-9
+            fate_el = document.createElement("p")
+            fate_el.className = "comparison-message citizen-fate"
+            fate_el.innerText = "\U0001F9D1 " + text
+            run_summary_panel.appendChild(fate_el)
         render_run_reel(run_summary_panel, runstate.run)  # GE-29: the worst hit and the best save, before the table
         _render_event_breakdown_lines(run_summary_panel, runstate.run.event_log)
         # E-23: where the knowledge points came from.
@@ -239,7 +253,8 @@ def render():
             if runstate.run.normalised else severity_tooltip_text(runstate.run.run_number)
         )
         if fogged:
-            expected_el.innerText = FOG_DAMAGE_TEXT
+            hint = runstate.run.fog_hint()  # GE-3
+            expected_el.innerText = FOG_DAMAGE_TEXT + (" " + hint if hint else "")
             expected_el.className = "status-line"
             expected_el.title = ""
         document.getElementById("flawless-hint-display").innerText = flawless_hint_text(runstate.run)  # GE-15

@@ -37,7 +37,7 @@ from aftermath_persist import (
     _storage_write,
 )
 from aftermath_renderer import render
-from aftermath_rules import EVENT_LABEL, GROWTH_COST, RESILIENCE_COST, SCENARIOS, SKILLS
+from aftermath_rules import EVENT_LABEL, RESILIENCE_COST, SCENARIOS, SKILLS
 from aftermath_runoptions import apply_run_options
 from aftermath_variants import EMERGENCY_ACTIONS
 from aftermath_runview import _copy_to_clipboard, announce, event_announcement, run_summary_text
@@ -389,10 +389,10 @@ def unspent_confirm_message(run_state):
     """The question, naming what the unspent resources could still have bought, or
     None when there is nothing worth asking about (the run is over, or the
     resources cannot buy even one unit)."""
-    if run_state.is_complete() or run_state.resources < min(RESILIENCE_COST, GROWTH_COST):
+    if run_state.is_complete() or run_state.resources < min(RESILIENCE_COST, run_state.growth_cost()):
         return None
     resilience = run_state.step_units("resilience", "max")
-    growth = int(run_state.resources // GROWTH_COST)
+    growth = int(run_state.resources // run_state.growth_cost())
     options = []
     if resilience:
         options.append(f"up to {resilience} resilience")

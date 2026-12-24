@@ -54,6 +54,16 @@
       "id": "hardcore_week",
       "label": "A week under Hardcore",
       "description": "Answer every plot of one week correctly with Hardcore mode on (typed answers, accents counted, no hint cards)."
+    },
+    {
+      "id": "market_first",
+      "label": "A market won",
+      "description": "Win one chapter's Market day stall."
+    },
+    {
+      "id": "market_all",
+      "label": "Every market won",
+      "description": "Win the Market day stall of every chapter."
     }
   ]
 }

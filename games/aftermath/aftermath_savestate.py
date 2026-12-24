@@ -12,10 +12,13 @@ from aftermath_achievements import (
 from aftermath_actions import challenge_run_from_code
 from aftermath_bonuses import TIMER_MAX_SECONDS, run_timer_enabled
 from aftermath_challenges import _load_resources_log, daily_seed_of_code, ghost_run_eligible
+from aftermath_citizens import CITIZEN_MAX, CITIZEN_WAGE, clean_citizens
+from aftermath_mutation import clean_mutation
 from aftermath_districts import clean_layout, layout_to_lists
 from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
 from aftermath_persist import _now, skill_tree_strength
+from aftermath_profiles import sync_profile_storage
 from aftermath_renderer import render
 from aftermath_rules import DEFAULT_SCENARIO, SKILLS
 from aftermath_variants import (
@@ -86,6 +89,12 @@ def get_state():
         **({"omens": True} if runstate.run.omens else {}),
         # GE-28: critical insights, only when switched on.
         **({"insight": True} if runstate.run.insight else {}),
+        # GE-19: the daily mutation this run is played under.
+        **({"mutation": runstate.run.mutation} if runstate.run.mutation else {}),
+        # GE-9: the citizens serving and the wages paid for them (the resources are saved net of them).
+        **({"citizens": {"ids": list(runstate.run.citizens), "wages": runstate.run.citizen_wages}} if runstate.run.citizens else {}),
+        # E-6: the custom sliders, only for a custom-rules run.
+        **({"tuning": dict(runstate.run.tuning)} if runstate.run.tuning else {}),
         # FY-34: fog of war, only when switched on.
         **({"fog": True} if runstate.run.fog else {}),
         # GE-4: the Compound Disaster boss (two more events at the end of the schedule), only when switched on.
@@ -133,6 +142,7 @@ def load_state(data):
     # data.get(...) rather than data["extended"] -- see get_state()'s
     # comment on this one field: it postdates this save contract, and an
     # older save code simply never was an extended run.
+    sync_profile_storage()  # E-10: the save being loaded belongs to the open profile, so its records must be in place
     saved_scenario = data.get("scenario")
     restored = None
     if isinstance(data.get("challenge_code"), str):  # E-4: rebuild the challenge from its code
@@ -152,6 +162,8 @@ def load_state(data):
             custom_name=data.get("custom_name") if isinstance(data.get("custom_name"), str) else None,
         )
     runstate.run = restored
+    if data.get("tuning") is not None:  # E-6: absent from older saves; anything out of range is a standard run
+        runstate.run.set_tuning(data["tuning"], force=True)
     if data.get("boss") is True:  # GE-4: absent from older saves; a challenge or built schedule has no boss
         runstate.run.set_boss(True, force=True)
     runstate.run.event_index = data["event_index"]
@@ -163,6 +175,15 @@ def load_state(data):
     runstate.run.resources_log = _load_resources_log(data.get("resources_log"), runstate.run.event_index)  # Z-3d: absent in older saves
     if not runstate.run.normalised:  # GE-8: absent from older saves; a layout that does not fit the saved units is dropped
         runstate.run.layout = clean_layout(data.get("districts"), runstate.run.resilience_capacity, runstate.run.growth_capacity)
+    if not runstate.run.normalised:  # GE-19: absent from older saves; an unknown name is a normal run
+        runstate.run.mutation = clean_mutation(data.get("mutation"))
+    saved_crew = data.get("citizens")  # GE-9: absent from older saves; unknown names drop out
+    if isinstance(saved_crew, dict) and not runstate.run.normalised:
+        runstate.run.citizens = clean_citizens(saved_crew.get("ids"))
+        paid = saved_crew.get("wages")
+        if runstate.run.citizens and isinstance(paid, int) and not isinstance(paid, bool) and 0 <= paid <= CITIZEN_MAX * CITIZEN_WAGE:
+            runstate.run.citizen_wages = paid
+            runstate.run.starting_resources -= paid
     saved_seconds = data.get("timer_seconds")  # GE-23: absent from older saves; a bad value is ignored
     if (
         isinstance(saved_seconds, (int, float)) and not isinstance(saved_seconds, bool)

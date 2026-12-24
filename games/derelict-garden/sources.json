@@ -1,0 +1,46 @@
+{
+  "game": "derelict-garden",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "GBIF species index (species API)",
+      "by": "GBIF, the Global Biodiversity Information Facility",
+      "url": "https://api.gbif.org/v1/species/match",
+      "read": "2026-12-24",
+      "note": "The scientific name, authorship, family and order on each of the 40 real plant cards, and that GBIF treats the names used for pea and French marigold as synonyms. A card can also read its species again live and shows the day it did."
+    },
+    {
+      "title": "Growing Plants in Space",
+      "by": "NASA",
+      "url": "https://www.nasa.gov/exploration-research-and-technology/growing-plants-in-space/",
+      "read": "2026-12-24",
+      "note": "Which plants NASA says its Veggie garden and Plant Habitat-04 have grown on the space station (lettuce, red Russian kale, zinnia, chile peppers and others), quoted on four cards and the About page."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Unpacking",
+      "by": "Witch Beam",
+      "kind": "game",
+      "note": "The mood of calmly setting things where they belong with no timer. No content is taken from it."
+    }
+  ],
+  "other": [
+    {
+      "title": "Every plant need and neighbour rule",
+      "by": "Derelict Garden",
+      "note": "Made up as puzzle rules for this game. They are not gardening advice and make no claim about real plants. The 20 ship rarities, the ship and Moss are invented."
+    },
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

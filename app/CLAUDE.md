@@ -39,6 +39,7 @@ compared byte for byte before and after).
 | `routes_activity.py` | the hub activity feed `GET /activity` and `/users/me/activity` (Y-11) | 3 |
 | `activity.py` | what the feed may show, its cache and the opt-in switch | 1 |
 | `routes_claim_reports.py` | Chronicle claim reports `/claim-reports` and their triage (CH-6) | 3 |
+| `routes_farm_visits.py`, `farm_visits.py` | Champ de Mots farm visits `/users/me/farm-share`, `/farm-visits/{code}` (L-12): the shared farm picture and care packages | 3, 1 |
 | `routes_friend_runs.py` | run codes shared with friends `/users/me/friend-runs` (FY-55) | 3 |
 | `friend_runs.py` | the run-code check (a strict port of `shared/run_code.py` decode) and the friend-run queries | 1 |
 | `challenges.py` | which games can be challenged (`register_game`), seed and score rules | 1 |

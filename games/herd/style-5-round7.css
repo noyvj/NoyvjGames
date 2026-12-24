@@ -233,3 +233,79 @@ html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop {
 .week-strip li { display: flex; flex-direction: column; align-items: center; min-width: 2.6rem; font-size: 0.75rem; }
 .week-bar { width: 1.1rem; background: currentColor; opacity: 0.6; border-radius: 3px 3px 0 0; }
 .week-strip-score { font-weight: 700; }
+
+/* GF-4: the rival ranches strip. */
+.rival-strip {
+  width: 100%;
+  overflow-x: auto;
+}
+.rival-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.rival-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 2px 0;
+}
+.rival-table th,
+.rival-table td {
+  text-align: left;
+  padding: 2px 4px;
+  border-top: 1px solid rgba(160, 160, 160, 0.4);
+}
+
+/* F-8: the work split (patterns as well as colours, and every number is in the table). */
+.mix-bar-label {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+}
+.mix-bar {
+  display: flex;
+  height: 14px;
+  border: 1px solid rgba(160, 160, 160, 0.6);
+}
+.mix-seg--cattle {
+  background: #a5683f;
+}
+.mix-seg--poultry {
+  background: repeating-linear-gradient(45deg, #e3b341 0 4px, #7a5c12 4px 6px);
+}
+.mix-seg--plant {
+  background: repeating-linear-gradient(90deg, #5fae6a 0 3px, #24572c 3px 5px);
+}
+.mix-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+}
+.mix-scroll {
+  overflow-x: auto;
+}
+.mix-table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.mix-table th,
+.mix-table td {
+  text-align: left;
+  padding: 2px 3px;
+  border-top: 1px solid rgba(160, 160, 160, 0.4);
+}
+.mix-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+.mix-control > span {
+  flex: 1;
+  text-align: left;
+}
+.mix-control .mix-step {
+  width: 2.75rem;
+  flex: none;
+  margin: 0;
+}

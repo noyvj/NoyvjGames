@@ -326,3 +326,11 @@ html[data-lite="true"] .mascot .mascot-face { animation: none; }
 .sensor-cell--cable { font-weight: 700; background: rgba(127, 127, 127, 0.3); }
 .sensor-cell--empty { border-color: rgba(127, 127, 127, 0.7); }
 .sensor-cell:focus-visible { outline: 3px solid #d4a017; outline-offset: 2px; }
+
+/* G-9: the scientist view in the Climate Scientist panel. */
+.scientist-table-wrap { overflow-x: auto; max-width: 100%; }
+.scientist-table { border-collapse: collapse; font-size: 0.75rem; width: 100%; }
+.scientist-table th, .scientist-table td { padding: 0.2rem 0.35rem; border: 1px solid currentColor; text-align: right; }
+.scientist-footnotes { font-size: 0.75rem; line-height: 1.4; padding-left: 1.4rem; text-align: left; }
+.scientist-real-heading { font-size: 0.9rem; margin: 0.6rem 0 0.3rem; }
+.scientist-real blockquote { margin: 0.3rem 0; padding-left: 0.6rem; border-left: 3px solid currentColor; font-size: 0.8rem; }

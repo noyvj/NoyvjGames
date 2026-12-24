@@ -10,7 +10,7 @@ PLEDGE = (
     "Progress is only ever added. Seals only go up, and nothing expires or can be missed.",
     "No randomness anywhere in a case: the same actions in the same case always do the same thing. A practice code always makes the same house.",
     "Hints are free, asked for by you, and never touch a seal. The answer is one tap away whenever you want it.",
-    "No audio, no purchases, no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No purchases, no leaderboards.",
 )
 
 FRAMING = ("Evidence Hunt is a quiet investigator's notebook. Each case is a house drawn as a dark floor plan. You open the client's book of "

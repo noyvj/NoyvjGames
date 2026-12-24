@@ -26,7 +26,7 @@ from thaw_handlers import (
     on_planner_reset, on_rate_inspector_region_change, on_replay_change, on_replay_step,
     on_restore_settings_code, on_routing_change, on_send_convoy, on_settings_reset_click, on_skin_change,
     on_temp_unit_change, on_toggle_achievements, on_toggle_archive, on_toggle_changelog,
-    on_toggle_climate_scientist, on_toggle_community_compare, on_toggle_framing, on_toggle_hard_mode,
+    on_climate_scientist_click, on_toggle_climate_scientist, on_toggle_community_compare, on_toggle_framing, on_toggle_hard_mode,
     on_toggle_hold_the_line, on_toggle_info_page, on_toggle_long_game, on_toggle_worst_case_region, on_undo,
     on_desk_keydown, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
 )
@@ -46,6 +46,7 @@ from thaw_views import BOARD_COLUMNS
 _PART_NAMES = (
     "thaw_runstate",
     "thaw_rules",
+    "thaw_coldcase",
     "thaw_model",
     "thaw_bridge",
     "thaw_sciencelog",
@@ -54,6 +55,7 @@ _PART_NAMES = (
     "thaw_mechanics",
     "thaw_records",
     "thaw_achievements",
+    "thaw_scientist",
     "thaw_panels",
     "thaw_readouts",
     "thaw_runs",
@@ -268,6 +270,7 @@ def setup():
     document.getElementById("climate-scientist-toggle-button").addEventListener(
         "click", create_proxy(on_toggle_climate_scientist)
     )
+    document.getElementById("climate-scientist-panel").addEventListener("click", create_proxy(on_climate_scientist_click))
     # Belt-and-suspenders: the toast starts hidden via the static
     # `hidden` attribute in index.html, but every other stateful element
     # in this file has its shown/hidden state actively driven by code

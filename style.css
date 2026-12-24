@@ -2743,3 +2743,224 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
 .activity-list li { margin: 0.25rem 0; overflow-wrap: anywhere; }
 .activity-opt { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin-top: 0.5rem; }
 .activity-opt[hidden] { display: none; }
+
+/* AI Mistakes: registered by scripts/register_game.py; colours from games/ai-mistakes/register.json. */
+.title-card-thumb--ai-mistakes {
+  --thumb-glow: #ffbe62;
+  background: radial-gradient(circle at 50% 45%, #ffbe6233 0 30%, transparent 31%), linear-gradient(160deg, #1b2030 0%, #0c0e13 100%);
+}
+.title-card-thumb--ai-mistakes::before {
+  content: "A";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffbe62;
+}
+
+/* Binary Bakery: registered by scripts/register_game.py; colours from games/binary-bakery/register.json. */
+.title-card-thumb--binary-bakery {
+  --thumb-glow: #ffc678;
+  background: radial-gradient(circle at 50% 45%, #ffc67833 0 30%, transparent 31%), linear-gradient(160deg, #2a1a12 0%, #140c09 100%);
+}
+.title-card-thumb--binary-bakery::before {
+  content: "B";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffc678;
+}
+
+/* Circuit Playground: registered by scripts/register_game.py; colours from games/circuit-playground/register.json. */
+.title-card-thumb--circuit-playground {
+  --thumb-glow: #8ad0e6;
+  background: radial-gradient(circle at 50% 45%, #8ad0e633 0 30%, transparent 31%), linear-gradient(160deg, #152530 0%, #0b1013 100%);
+}
+.title-card-thumb--circuit-playground::before {
+  content: "C";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #8ad0e6;
+}
+
+/* Last Line: registered by scripts/register_game.py; colours from games/last-line/register.json. */
+.title-card-thumb--last-line {
+  --thumb-glow: #9fe0b0;
+  background: radial-gradient(circle at 50% 45%, #9fe0b033 0 30%, transparent 31%), linear-gradient(160deg, #16241b 0%, #0a100c 100%);
+}
+.title-card-thumb--last-line::before {
+  content: "L";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #9fe0b0;
+}
+
+/* Material Match: registered by scripts/register_game.py; colours from games/material-match/register.json. */
+.title-card-thumb--material-match {
+  --thumb-glow: #f2c078;
+  background: radial-gradient(circle at 50% 45%, #f2c07833 0 30%, transparent 31%), linear-gradient(160deg, #2a231a 0%, #12100d 100%);
+}
+.title-card-thumb--material-match::before {
+  content: "M";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f2c078;
+}
+
+/* Orbit Maths: registered by scripts/register_game.py; colours from games/orbit-maths/register.json. */
+.title-card-thumb--orbit-maths {
+  --thumb-glow: #ffb45c;
+  background: radial-gradient(circle at 50% 45%, #ffb45c33 0 30%, transparent 31%), linear-gradient(160deg, #142046 0%, #070b18 100%);
+}
+.title-card-thumb--orbit-maths::before {
+  content: "O";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffb45c;
+}
+
+/* Overclock: registered by scripts/register_game.py; colours from games/overclock/register.json. */
+.title-card-thumb--overclock {
+  --thumb-glow: #ffb454;
+  background: radial-gradient(circle at 50% 45%, #ffb45433 0 30%, transparent 31%), linear-gradient(160deg, #1d1636 0%, #0b0918 100%);
+}
+.title-card-thumb--overclock::before {
+  content: "O";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffb454;
+}
+
+/* Pattern Match: registered by scripts/register_game.py; colours from games/pattern-match/register.json. */
+.title-card-thumb--pattern-match {
+  --thumb-glow: #a9c1ff;
+  background: radial-gradient(circle at 50% 45%, #a9c1ff33 0 30%, transparent 31%), linear-gradient(160deg, #161b36 0%, #080a14 100%);
+}
+.title-card-thumb--pattern-match::before {
+  content: "P";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #a9c1ff;
+}
+
+/* Query the Archive: registered by scripts/register_game.py; colours from games/query-the-archive/register.json. */
+.title-card-thumb--query-the-archive {
+  --thumb-glow: #8fd0ff;
+  background: radial-gradient(circle at 50% 45%, #8fd0ff33 0 30%, transparent 31%), linear-gradient(160deg, #17202f 0%, #090b10 100%);
+}
+.title-card-thumb--query-the-archive::before {
+  content: "Q";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #8fd0ff;
+}
+
+/* Repair the Ship's Code: registered by scripts/register_game.py; colours from games/repair-the-ships-code/register.json. */
+.title-card-thumb--repair-the-ships-code {
+  --thumb-glow: #7fc4ff;
+  background: radial-gradient(circle at 50% 45%, #7fc4ff33 0 30%, transparent 31%), linear-gradient(160deg, #131c30 0%, #080b12 100%);
+}
+.title-card-thumb--repair-the-ships-code::before {
+  content: "R";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7fc4ff;
+}
+
+/* Fog Rescue: registered by scripts/register_game.py; colours from games/fog-rescue/register.json. */
+.title-card-thumb--fog-rescue {
+  --thumb-glow: #ffd27a;
+  background: radial-gradient(circle at 50% 45%, #ffd27a33 0 30%, transparent 31%), linear-gradient(160deg, #101c1c 0%, #05090a 100%);
+}
+.title-card-thumb--fog-rescue::before {
+  content: "F";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffd27a;
+}
+
+/* Water Works: registered by scripts/register_game.py; colours from games/water-works/register.json. */
+.title-card-thumb--water-works {
+  --thumb-glow: #8fd8f0;
+  background: radial-gradient(circle at 50% 45%, #8fd8f033 0 30%, transparent 31%), linear-gradient(160deg, #12323a 0%, #08141a 100%);
+}
+.title-card-thumb--water-works::before {
+  content: "W";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #8fd8f0;
+}
+
+/* Derelict Garden: registered by scripts/register_game.py; colours from games/derelict-garden/register.json. */
+.title-card-thumb--derelict-garden {
+  --thumb-glow: #9fe0c0;
+  background: radial-gradient(circle at 50% 45%, #9fe0c033 0 30%, transparent 31%), linear-gradient(160deg, #16292a 0%, #0a1110 100%);
+}
+.title-card-thumb--derelict-garden::before {
+  content: "D";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #9fe0c0;
+}
+
+/* Memory Archivist: registered by scripts/register_game.py; colours from games/memory-archivist/register.json. */
+.title-card-thumb--memory-archivist {
+  --thumb-glow: #7fe3d4;
+  background: radial-gradient(circle at 50% 45%, #7fe3d433 0 30%, transparent 31%), linear-gradient(160deg, #141a36 0%, #05060c 100%);
+}
+.title-card-thumb--memory-archivist::before {
+  content: "M";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7fe3d4;
+}
+
+/* Anomaly Catalogue: registered by scripts/register_game.py; colours from games/anomaly-catalogue/register.json. */
+.title-card-thumb--anomaly-catalogue {
+  --thumb-glow: #a9c8ff;
+  background: radial-gradient(circle at 50% 45%, #a9c8ff33 0 30%, transparent 31%), linear-gradient(160deg, #1b2030 0%, #0b0d12 100%);
+}
+.title-card-thumb--anomaly-catalogue::before {
+  content: "A";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #a9c8ff;
+}
+
+/* Food Bank: registered by scripts/register_game.py; colours from games/food-bank/register.json. */
+.title-card-thumb--food-bank {
+  --thumb-glow: #ffcf7a;
+  background: radial-gradient(circle at 50% 45%, #ffcf7a33 0 30%, transparent 31%), linear-gradient(160deg, #2a1f17 0%, #120e0b 100%);
+}
+.title-card-thumb--food-bank::before {
+  content: "F";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffcf7a;
+}
+
+/* Housing Board: registered by scripts/register_game.py; colours from games/housing-board/register.json. */
+.title-card-thumb--housing-board {
+  --thumb-glow: #f0c580;
+  background: radial-gradient(circle at 50% 45%, #f0c58033 0 30%, transparent 31%), linear-gradient(160deg, #2c241d 0%, #14110f 100%);
+}
+.title-card-thumb--housing-board::before {
+  content: "H";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f0c580;
+}

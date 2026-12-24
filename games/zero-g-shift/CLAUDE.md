@@ -7,7 +7,7 @@ In a weightless cargo bay every thrust sends you or a crate gliding until someth
 
 ## Stack
 - Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); the page is four glue-only scripts (`app-1-core.js` helpers, engine list and `send()`; `app-2-bay.js` the bay, swipe, keys, slide animation; `app-3-panels.js` stats and the Bays panel; `app-4-kit.js` About, What's New, difficulty picker, tutorial steps; `app.js` wire and boot). The bay, the pieces and the ship are SVG strings built in Python (`render.py`) so their markup is unit-tested.
-- Runs from any static server. No audio files, and no sound at all in this build. Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code.
+- Runs from any static server. No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code). Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code.
 
 ## Core constraints (do not violate without asking)
 1. Rules, search and hints are pure and deterministic: no clock, no randomness in the engine (a test scans it). `tools/gen.py` uses a seeded `random` to FIND bays; its output is frozen in `bays_*.py`.

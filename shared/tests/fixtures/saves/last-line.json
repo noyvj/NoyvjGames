@@ -1,0 +1,21 @@
+{
+ "achievements_earned": [
+  "first_wave",
+  "own_code"
+ ],
+ "meta": {
+  "best_wave": 2,
+  "counts": {
+   "codes": 3,
+   "runs": 3,
+   "waves": 5
+  }
+ },
+ "run": {
+  "gold": 207,
+  "lives": 9,
+  "seed": "LASTLINE-K7F2Q",
+  "wave": 3
+ },
+ "schema": 1
+}

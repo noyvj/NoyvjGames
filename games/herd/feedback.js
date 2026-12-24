@@ -17,21 +17,6 @@
   let answer = null;
   let decouplingAnswer = null;
 
-  // "sent", "queued" (kept on this device until online, shared/offline-status.js) or "failed".
-  async function sendFeedback(body) {
-    if (window.NoyvjOffline) return window.NoyvjOffline.send({ path: "/ratings", body });
-    try {
-      const res = await fetch(`${RATINGS_API_BASE}/ratings`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      return res.ok ? "sent" : "failed";
-    } catch (err) {
-      return "failed";
-    }
-  }
-
   function updateSubmitState() {
     if (answer && decouplingAnswer) {
       submitButton.disabled = false;
@@ -66,14 +51,21 @@
 
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
-    const result = await sendFeedback({ game_slug: "herd", response });
-    if (result === "sent") {
-      statusEl.textContent = "Thanks for the feedback!";
-      submitButton.textContent = "Submitted — thanks!";
-    } else if (result === "queued") {
-      statusEl.textContent = "Saved on this device. It will be sent when you are back online.";
-      submitButton.textContent = "Saved — thanks!";
-    } else {
+    try {
+      // F-12: shared/offline-status.js keeps it on this device when there is no network and sends it later.
+      const url = `${RATINGS_API_BASE}/ratings`;
+      const payload = { game_slug: "herd", response };
+      let outcome = "sent";
+      if (window.NoyvjOffline) {
+        outcome = await window.NoyvjOffline.submit(url, payload);
+      } else {
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+      }
+      const queued = outcome === "queued";
+      statusEl.textContent = queued ? "Saved on this device. It will be sent when you're back online." : "Thanks for the feedback!";
+      submitButton.textContent = queued ? "Saved for later — thanks!" : "Submitted — thanks!";
+    } catch (err) {
       statusEl.textContent = "Feedback submission failed — try again.";
       submitButton.disabled = false;
       submitButton.textContent = "Submit feedback";

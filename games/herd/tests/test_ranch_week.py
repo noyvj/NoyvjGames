@@ -2,6 +2,7 @@
 
 import datetime
 import json
+import re
 import types
 
 import pytest
@@ -159,3 +160,17 @@ def test_a_click_redraws_the_box_and_announces(week, game_env):
     game_env.elements["week-box"].dispatch("click", types.SimpleNamespace(target=target))
     assert game_env.elements["week-status"].innerText == "Bought."
     assert "have 1" in game_env.elements["week-box"].innerHTML
+
+
+def test_everything_herd_loads_is_precached_for_offline_starts():
+    # A first visit can fetch a file before the service worker is in control; only the precache is sure to hold it.
+    from pathlib import Path
+
+    manifest = json.loads((Path(__file__).resolve().parents[3] / "offline-manifest.json").read_text(encoding="utf-8"))
+    game = manifest["games"]["herd"]
+    assert [e["path"] for e in game["files"] + game["shared"] if not e["precached"]] == []
+
+    boot = (Path(__file__).resolve().parents[1] / "boot.js").read_text(encoding="utf-8")
+    sw = (Path(__file__).resolve().parents[3] / "sw.js").read_text(encoding="utf-8")
+    shared = re.findall(r'"\.\./\.\./(shared/[a-z_]+\.py)"', boot)  # the manifest misses some of these
+    assert shared and [name for name in shared if f'"{name}"' not in sw] == []

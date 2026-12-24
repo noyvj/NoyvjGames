@@ -83,6 +83,32 @@ window.championRecapImage = function (title, linesJson) {
     }, "image/png");
   } catch (e) { /* a picture is a nicety; never break the game */ }
 };
+window.championSvgImage = function (svg, filename) {
+  // L-11: the farm card as a PNG (the SVG is built in Python and uses no outside file or font).
+  try {
+    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+    const image = new Image();
+    image.onload = function () {
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width * 2;
+      canvas.height = image.height * 2;
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        const link = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = link;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(link); }, 1000);
+      }, "image/png");
+    };
+    image.src = url;
+  } catch (e) { /* a picture is a nicety; never break the game */ }
+};
 window.submitAnswerReport = function (jsonPayload) {
   fetch("https://noyvjgames.fastapicloud.dev/answer-reports", {
     method: "POST",

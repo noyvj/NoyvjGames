@@ -1,0 +1,43 @@
+{
+  "name": "Fog Rescue",
+  "working_title": true,
+  "blurb": "A quiet puzzle in a foggy wood: light the lanterns in the right order and lead lost animals and travellers home. Forty woods, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#ffd27a",
+  "bg": [
+    "#101c1c",
+    "#05090a"
+  ],
+  "status": "All 7 folder milestones complete: you keep the lamp on the old road through the Thornwick Wood and lead lost Fawns, Owls, Foxes, Lambs and travellers to a cabin by lighting lanterns in the right order (40 woods in five chapters, each proved solvable with its fewest-lantern par by a breadth-first solver, free Step back and Restore, a Can I still reach home? check, a hint ladder worked from where you are, three goals, a Lost and Found board, forest map and Cast book, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "light", "n": 0},
+    {"action": "light", "n": 1},
+    {"action": "light", "n": 2},
+    {"action": "light", "n": 3},
+    {"action": "light", "n": 4},
+    {"action": "light", "n": 7},
+    {"action": "back"},
+    {"action": "restore"},
+    {"action": "check"},
+    {"action": "hint"},
+    {"action": "route"},
+    {"action": "next"},
+    {"action": "step", "by": 1},
+    {"action": "step", "by": -1},
+    {"action": "wood", "id": "c1w3"},
+    {"action": "wood", "id": "c2w1"},
+    {"action": "wood", "id": "c5w7"},
+    {"action": "difficulty", "level": "easy"},
+    {"action": "difficulty", "level": "hard"},
+    {"action": "difficulty", "level": "normal"}
+  ],
+  "smoke_steps": 300
+}

@@ -7,7 +7,7 @@ Plan a probe's burns on a quiet chart, watch the flight play out exactly as plan
 
 ## Stack
 - Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); the page script (`app-1-core.js`, `app-2-chart.js`, `app-3-panels.js`, `app.js`; see the File map) is glue only (it draws SVG and turns input into requests). Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code. No Node is available in this repo's tooling: check JS in the browser.
-- Runs from any static server. No audio, no image files (every planet, path and chart is drawn as SVG by the page).
+- Runs from any static server. No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code). No image files (every planet, path and chart is drawn as SVG by the page).
 
 ## Core constraints (do not violate without asking)
 1. The engine is pure and deterministic: no clock, no randomness (a test scans every engine module). A flight is a pure function of the mission and the plan: fixed time step, no adaptive step, same plan same path to the last digit.

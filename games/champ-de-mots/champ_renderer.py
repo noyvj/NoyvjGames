@@ -93,6 +93,7 @@ for _name in (
     "champ_mnemonic",
     "champ_practice",
     "champ_wateropts",
+    "champ_visit",
 ):
     sys.modules[_name].render = render
 del _name

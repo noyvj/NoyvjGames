@@ -1,0 +1,28 @@
+"""Housing Board -- round data for chapter 1, written by tools/make_rounds.py. households: (id, need 1-3, months waiting); best: one plan with the highest stamp."""
+
+ROUNDS = (
+    {"name": "Three keys", "star": False,
+     "homes": ["brook_ground", "low_station", "top_foundry"],
+     "households": [("okoro", 3, 12), ("ilves", 2, 12), ("dunn", 1, 3)],
+     "best": {"brook_ground": "dunn", "low_station": "ilves", "top_foundry": "okoro"}},
+    {"name": "Rowan Row morning", "star": True,
+     "homes": ["shop_studio", "family_foundry", "top_foundry"],
+     "households": [("marsh", 2, 13), ("quint", 3, 12), ("ferro", 2, 11)],
+     "best": {"shop_studio": "marsh", "family_foundry": "quint", "top_foundry": "ferro"}},
+    {"name": "The level door", "star": True,
+     "homes": ["family_foundry", "top_foundry", "brook_ground"],
+     "households": [("lowe", 1, 5), ("amani", 1, 4), ("voss", 2, 10)],
+     "best": {"family_foundry": "lowe", "top_foundry": "amani", "brook_ground": "voss"}},
+    {"name": "Near the school gate", "star": True,
+     "homes": ["court_flat", "shop_studio", "brook_ground"],
+     "households": [("castell", 1, 4), ("reyes", 2, 8), ("petrova", 3, 14)],
+     "best": {"court_flat": "reyes", "shop_studio": "castell", "brook_ground": "petrova"}},
+    {"name": "Last train home", "star": True,
+     "homes": ["flat_market", "shop_studio", "court_flat"],
+     "households": [("linbram", 1, 4), ("fairbank", 3, 10), ("sato", 1, 2)],
+     "best": {"flat_market": "linbram", "shop_studio": "fairbank", "court_flat": "sato"}},
+    {"name": "A street of three", "star": True,
+     "homes": ["family_foundry", "brook_ground", "shop_studio"],
+     "households": [("abara", 2, 8), ("quint", 3, 12), ("castell", 1, 6)],
+     "best": {"family_foundry": "quint", "brook_ground": "abara", "shop_studio": "castell"}},
+)

@@ -61,5 +61,5 @@
       "title": "The hard way, one week",
       "text": "You took a whole week the long way round: every plot answered by typing it out, every accent in its place, no little cards to lean on. The scarecrow tips its hat as you cross the last row. Tomorrow you can go back to the easy way, or not; the field does not mind either."
     }
-  ]
+  , {"id": "market_first", "title": "Your first stall", "text": "The square is full of awnings and someone has saved you a table at the end of the row. You sell out of the week's words before the morning is over, and the woman at the next stall asks, quite seriously, whether you will be back."}, {"id": "market_all", "title": "Every market in the valley", "text": "There is no stall in the square you have not tended yourself. They string the festival bunting from your corner this year, and when the lamps come on you realise the whole conversation at your table, the last hour of it, was in French."}]
 }

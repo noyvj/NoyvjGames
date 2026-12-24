@@ -8,7 +8,7 @@ from js import document
 
 import thaw_runstate as runstate
 from thaw_bridge import _num, _read_local_storage_item, _write_local_storage_item
-from thaw_model import deg, region
+from thaw_model import cold_case_run, deg, region
 
 
 # ===========================================================================
@@ -88,7 +88,7 @@ def pace_values(rounds):
 def _maybe_update_pace():
     """Called every render(): when Region A has saved more degrees than the stored best run, store this
     run's path as the new best (the baseline line on screen does not change until next time)."""
-    if runstate.sandbox is not None:  # GG-8: the Director sandbox never banks a record
+    if runstate.sandbox is not None or cold_case_run():  # GG-8 / GG-7
         return
     saved = region.temperature_saved()
     history = region.temperature_history

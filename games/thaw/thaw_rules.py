@@ -278,6 +278,8 @@ STABILISE_MAX_OPEN = 3
 # fixed reference plans, and the tests re-derive them, so a change to the maths cannot leave a medal out of reach.
 CHALLENGE_MEDALS = ("bronze", "silver", "gold")
 CHALLENGE_STORAGE_KEY = "thaw_ladder_v1"
+COLD_CASE_STORAGE_KEY = "thaw_coldcase_v1"  # GG-7: {date: best degrees saved}, this device only
+COLD_CASE_KEEP = 60
 CHALLENGES = (
     {"id": "first_thaw", "title": "First Thaw", "kind": "level", "rounds": 16, "mods": {},
      "blurb": "No twist: sixteen rounds, save as many degrees as you can.", "medals": (1.3, 3.1, 4.9)},

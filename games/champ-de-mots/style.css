@@ -422,3 +422,31 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .matrix-input--again { border-style: dashed; border-width: 2px; }
 .extras-body label { display: block; max-width: 100%; }
 .extras-body select, .extras-body input[type="text"] { max-width: 100%; box-sizing: border-box; }
+
+/* L-6: the daily mots croises grid and clue list. */
+.crossword-grid { display: grid; gap: 2px; width: 100%; }
+.cw-cell { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(128, 128, 128, 0.8); border-radius: 3px; font-weight: 700; }
+.cw-cell[data-number]::before { content: attr(data-number); position: absolute; top: 0; left: 2px; font-size: 0.55rem; font-weight: 400; }
+.cw-blank { aspect-ratio: 1; }
+.cw-clue { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; width: 100%; }
+.cw-clue-text { flex: 1 1 100%; margin: 0; }
+.cw-clue input { flex: 1 1 8rem; min-width: 0; }
+
+/* L-11: the farm layout sandbox (decor squares around a small picture of the farm) and the farm card. */
+.layout-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.layout-tools button[aria-pressed="true"] { outline: 3px solid currentColor; outline-offset: -3px; }
+.layout-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 2.75rem; gap: 2px; width: 100%; max-width: 24rem; }
+.layout-grid .layout-cell { min-width: 0; padding: 0; margin: 0; font-size: 1.4rem; line-height: 1; border: 1px dashed rgba(128, 128, 128, 0.8); }
+.layout-farm { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 4px; border-radius: 6px; background: #b98f64; min-width: 0; }
+.layout-week { display: flex; align-items: center; justify-content: center; border-radius: 3px; font-size: 0.75rem; color: #1d1208; }
+.layout-week--seed { background: #c9ab8c; }
+.layout-week--sprout { background: #9bbf6a; }
+.layout-week--budding { background: #6faa4f; }
+.layout-week--blooming { background: #d98fb0; }
+.layout-week--automated { background: #e3b341; }
+.layout-card { width: 100%; max-width: 22rem; }
+.layout-card svg { display: block; width: 100%; height: auto; }
+
+/* L-2: the two Market day reward skins. */
+#farm[data-skin="market"] .plot { --skin-ring: #c0392b; border-radius: 10px 10px 2px 2px; }
+#farm[data-skin="fete"] .plot { --skin-ring: #2e6fd0; border-radius: 3px 10px; }

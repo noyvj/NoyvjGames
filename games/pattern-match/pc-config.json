@@ -1,0 +1,41 @@
+{
+  "windows": [
+    ["log-panel", "log-toggle-button", "Signal Log"],
+    ["toolbox-panel", "toolbox-toggle-button", "Toolbox"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Pattern Match"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["log-toggle-button", "📓"],
+      ["toolbox-toggle-button", "🧰"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#receiver-panel"],
+    "side": ["#goals", "#sky-panel", "#hint-box", "#practice-panel", ".legend"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Sky map, hints and practice",
+  "hints": [
+    ["/", "Pattern field"],
+    ["Enter", "Mark the lines"],
+    ["[ ]", "Change tape"],
+    ["Esc", "Leave field / Menu"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

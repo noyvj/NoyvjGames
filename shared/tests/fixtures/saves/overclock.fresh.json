@@ -1,0 +1,28 @@
+{
+ "achievements_earned": [],
+ "progress": {
+  "beaten": [],
+  "best": {},
+  "feats": [],
+  "fired": [],
+  "medals": {},
+  "nodes": [],
+  "presets": {},
+  "rings": {},
+  "ship": "wren",
+  "ships_cleared": [],
+  "stats": {
+   "best_hit": 0,
+   "clears": 0,
+   "fights": 0,
+   "hints": 0,
+   "meltdowns": 0,
+   "overclocks": 0,
+   "retries": 0,
+   "runs": 0,
+   "turns": 0
+  }
+ },
+ "run": null,
+ "version": 1
+}

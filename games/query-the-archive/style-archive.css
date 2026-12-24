@@ -1,0 +1,64 @@
+/* Query the Archive: the request slip, the editor, the result table, the verdict, the Archive index and the low-poly stacks. Colours come from
+   style.css. */
+.slip { border-top: 4px solid var(--brass); }
+.slip-where { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; margin: 0; }
+.panel.slip h2 { font-size: 1.1rem; }
+.slip-ask { font-size: 1.1rem; margin: 0.3rem 0; }
+.slip-wants { margin: 0.3rem 0; font-weight: 600; }
+.slip-tables { list-style: none; margin: 0.3rem 0; padding: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+.slip-note { border-left: 4px solid var(--brass); padding: 0.2rem 0 0.2rem 0.6rem; margin: 0.5rem 0; font-style: italic; }
+.slip-buttons, .search-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.search-row .primary { flex: 1 1 10rem; }
+
+#editor { display: block; width: 100%; resize: vertical; background: var(--code-bg); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; line-height: 1.5; }
+#chips-button { margin-bottom: 0.3rem; }
+.chips { display: grid; gap: 0.3rem; margin: 0.2rem 0 0.5rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; }
+.chip-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; min-width: 4.2rem; }
+.chip { min-width: 44px; padding: 0.2rem 0.55rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
+
+.verdict-card { border: 2px solid var(--line); border-radius: 12px; padding: 0.5rem 0.8rem; margin: 0.6rem 0; background: var(--surface); }
+.verdict-card.filed { border-style: double; border-width: 4px; border-color: var(--ok); }
+.verdict-card.wrong, .verdict-card.error { border-style: dashed; border-color: var(--warn); }
+.verdict-title { margin: 0; font-weight: 800; }
+.verdict-text { margin: 0.3rem 0; overflow-wrap: anywhere; }
+.verdict-card .note:empty { display: none; }
+.verdict-card summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; min-height: 44px; display: flex; align-items: center; }
+.raw { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; margin: 0; overflow-wrap: anywhere; }
+
+.table-wrap { overflow: auto; max-height: 24rem; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); }
+.result-table { border-collapse: collapse; width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
+.result-table th, .result-table td { border: 1px solid var(--line); padding: 0.2rem 0.5rem; text-align: left; vertical-align: top; }
+.result-table th { position: sticky; top: 0; background: var(--surface); color: var(--accent); }
+.result-table td.number { text-align: right; font-variant-numeric: tabular-nums; }
+.result-table td.null { color: var(--muted); font-style: italic; }
+
+.index-tables { display: grid; gap: 0.3rem; }
+.index-table { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 0.6rem; }
+.index-table summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.index-table dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.1rem 0.7rem; margin: 0 0 0.5rem; font-size: 0.85rem; }
+.index-table dt { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+.index-table dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+
+/* The stacks: six shelves of faceted drawer fronts. */
+.progress-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.bar.progress-bar { flex: 1 1 10rem; height: 0.8rem; }
+.stacks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.5rem 0; }
+.shelf { border: 1px solid var(--line); border-bottom: 6px solid var(--facet-b); border-radius: 8px 8px 3px 3px; padding: 0.4rem 0.5rem 0.5rem;
+  background: linear-gradient(165deg, var(--facet-c) 0 30%, var(--panel) 30% 100%); min-width: 0; }
+.shelf h3 { margin: 0; font-size: 0.85rem; }
+.shelf-line { font-size: 0.75rem; margin: 0.1rem 0 0.4rem; }
+.drawers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+.drawer { width: 100%; padding: 0.3rem 0; border-radius: 4px; font-variant-numeric: tabular-nums;
+  background: linear-gradient(150deg, var(--facet-b) 0 38%, var(--facet-a) 38% 70%, var(--facet-c) 70%); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.drawer.filed { border-style: double; border-width: 4px; border-color: var(--ok); font-weight: 700; }
+.drawer.current { border-style: solid; border-width: 3px; border-color: var(--focus); }
+html[data-animate="on"][data-reduced-motion="false"] .drawer { transition: transform 0.15s ease-out; }
+html[data-animate="on"][data-reduced-motion="false"] .drawer.current, html[data-animate="on"][data-reduced-motion="false"] .drawer:hover { transform: translateY(2px); }
+.desk-button { width: 100%; }
+.desk-button[aria-pressed="true"] { border-width: 3px; border-color: var(--focus); }
+
+@media (max-width: 420px) {
+  .stacks { grid-template-columns: minmax(0, 1fr); }
+  .chip-label { flex-basis: 100%; }
+}

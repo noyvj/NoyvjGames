@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Circuit Playground",
+  "description": "A quiet workbench: place batteries, resistors, lamps, LEDs, switches and capacitors, wire them up and read the volts and amps on every part, with thirty optional jobs and twenty circuits to discover. Nothing breaks, nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/circuit-playground/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/circuit-playground.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Systems simulation"
+  ],
+  "dateCreated": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "timeRequired": "PT20M"
+}

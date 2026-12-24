@@ -1,29 +1,54 @@
 # Memory Archivist
 
-Seed: `planning/memory-archivist-plan.md`. Personal project, no BCM tag, working title. Started 2026-10-13 with `scripts/new_game.py`.
-Read the plan first: it holds the design every milestone follows. Then `BUILD-STATUS.md` here.
-
-## One-line pitch
-Source: the Quick ideas round (B6), owner-approved: "restore corrupted memories from a damaged AI by putting scraps back in order (dark, quiet, science fiction)." Checked against `PLAYER-PROFILE.md`: computers and AI, dark moody science fiction, a notebook being filled in (lore matters when it is a notebook), quiet tragic-but-gentle characters (the AI is flawed, not a hero), helper and healer role, short wins into one slow story, logic puzzles, no timers, nothing lost, no visual-novel structure (the story is the reward for a puzzle, never a choice tree). Personal project, no BCM tag, working title.
+Seed: `planning/memory-archivist-plan.md`. Personal project, no BCM tag, working title. Built 2026-12-24.
+You are the archivist at Tern Station (invented). Its caretaker AI, HALCY, has forty memories in scraps; you put each one back in the one order that fits.
 
 ## Stack
-- Pyodide Python, plain HTML/CSS, no build step. Engine modules are plain Python with no DOM (the Signal / Lexis
-  pattern): `game.py` is the entry point (`handle(json) -> json`, plus `get_state()` / `load_state()` for the
-  shared save widget); `app.js` is glue only.
-- No audio files. Nothing timed, nothing lost, no luck needed for 100% (the site's standing rules).
+Pyodide Python, plain HTML/CSS/JS, no build step, no audio files. Engine modules are plain Python with no DOM; `game.py` is the entry point
+(`handle(json) -> json`, `get_state()` / `load_state()` for the save widget); the JS is glue only. Nothing timed, lost, random or lucky.
 
 ## Milestones
-| # | Milestone | Content | Status |
-|---|-----------|---------|--------|
-| 1 | Constraint engine and prover | Scrap tags, constraint derivation, permutation counter, propagation solver, bank 1 (8 memories) with proofs | Not started |
-| 2 | Core UI | Scrap slabs, timeline slots, drag and keyboard reordering, Check, Notes pane, save contract. Playable slice | Not started |
-| 3 | Banks 2-3 | 16 more memories, corruption levels and Clean, the Archive corridor | Not started |
-| 4 | Banks 4-5, hints, goals | 16 more memories (40), the timeline view, hint ladder, three-goals strip. First complete game | Not started |
-| 5 | Standard kit | Opening screen, tutorial, About with Sources, What's New, keyboard help, confirm dialogs, light theme, accessibility | Not started |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
-| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
+| # | Milestone | Status |
+|---|-----------|--------|
+| 1 | Constraint engine and prover, bank 1 | Done |
+| 2 | Core UI: strip, loose scraps, drag and keys, Check, Notes, save | Done |
+| 3 | Banks 2-3, corrupted scraps and Clean, the Archive drawers | Done |
+| 4 | Banks 4-5 (40 memories), timeline, suggestion ladder, three goals | Done |
+| 5 | Standard kit | Done |
+| 6 | 14 achievements | Done |
+| 7 | Desktop boot and wrap-up | Done |
 
-## Working conventions
-- Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag memory-archivist-milestone-0N`.
-- Update the Status column as work happens, and `BUILD-STATUS.md` after every milestone.
-- Hub registration is a separate step (`games/memory-archivist/register.json`, then `scripts/register_game.py memory-archivist`).
+Hub registration is a separate step (`register.json`, then `scripts/register_game.py memory-archivist`).
+
+## Design facts that must stay true
+- Every memory has exactly one order that obeys its clues, and `rules.propagate` reaches it with no guessing. `tests/test_memories.py` proves both.
+- Check gives only a number (owner decision 2026-10-12). HALCY's mistake (the frost night, day 291) is small and forgivable, never a disaster (same date).
+- No death, harm or mental-health jokes in any scrap or text (linted). The crew "left"; nobody is lost.
+- Difficulty (easy, normal, hard) changes only the help: which clashes are flagged and whether "Clean all" exists. It is never saved.
+- A bank opens when 5 of 8 of the one before are restored (the plan asks for this).
+- A clean run is a restore with no Check and without opening the Answer. "No hints" is a restore with no suggestion rung open.
+
+## Files
+| File | What is in it |
+|------|---------------|
+| `rules.py` | the tag language, constraints, `count_orders` (exhaustive) and `propagate` (no-guess solver), the fixed scatter and corruption |
+| `memories_1.py` to `memories_5.py`, `memories.py` | the content: eight memories per bank, scraps written in their TRUE order |
+| `game.py` | state, actions, save |
+| `view.py` | state to JSON for the page |
+| `hints.py` | clash sentences and the nudge, hint and answer |
+| `achievements.py`, `goals.py`, `info.py` | achievements (manifest `achievements.json`), three goals, About page |
+| `app-1-core.js`, `app-2-strip.js`, `app-3-panels.js`, `app-4-kit.js`, `app.js` | page glue (strip; stats and Archive; kit; boot) |
+| `settings.js`, `style.css`, `pc.css`, `pc.js`, `pc-config.json` | display settings and the Desktop page (`pc.html` is generated, never edit it) |
+
+## For the local AI
+- Change a memory: edit its `scraps` in the bank file. Tags: `@dawn` (pre dawn morn noon aft dusk eve night late), `name=value` for a track declared in
+  `tracks` as `"cold>hot"` (direction known) or `"off|on"` (once, direction not recorded), `#name[label]` to name a scrap, `>name` comes after it,
+  `+name` comes immediately after it. Then run `/usr/bin/python3 games/memory-archivist/tools/orders.py <id>`: it must report nothing wrong. If it shows
+  two orders, the two neighbouring scraps that swap need a link (a time, a track value, `>` or `+`).
+- Scraps are stored by their shuffled number (`rules.Memory` scatters them). Editing the number of scraps in a memory makes saved strips of that
+  memory be dropped, which is safe.
+- A new engine module must be listed in `ENGINE_MODULES` in `app-1-core.js`, before anything that imports it.
+- A new action: add it to `_dispatch` in `game.py` and to `register.json`'s `smoke_actions`, with a test.
+- After changing `index.html`, rebuild `pc.html` with `scripts/generate-pc-pages.py`'s `build("memory-archivist", cfg)`.
+- Tests: `/usr/bin/python3 -m pytest games/memory-archivist/tests`, then `/usr/bin/python3 local-ai/static_check.py memory-archivist`. A browser test
+  to copy: `tests/test_example_browser.py`.

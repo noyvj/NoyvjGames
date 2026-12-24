@@ -20,6 +20,11 @@ USES = re.compile(
 
 # path (relative to the repo root) -> why it needs no run seed
 EXEMPT = {
+    "games/champ-de-mots/champ_boss.py": "study tool: question draws, not a seeded run",
+    "games/champ-de-mots/champ_crossword.py": "random.Random seeded by the date: one fixed grid a day",
+    "games/champ-de-mots/champ_village.py": "random.Random seeded by neighbour and in-game day",
+    "games/champ-de-mots/champ_visit.py": "study tool: question draws, not a seeded run",
+    "games/champ-de-mots/champ_voyage.py": "study tool: question draws, not a seeded run",
     "games/champ-de-mots/formats.py": "study tool, not a seeded run (Z-1d records the exemption)",
     "games/champ-de-mots/champ_bonus.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",
     "games/champ-de-mots/champ_builder.py": "study tool: question, drill or minigame draws, not a seeded run (Z-1d; moved here by the SP-1j split)",

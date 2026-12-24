@@ -10,11 +10,15 @@ import thaw_runstate as runstate
 from js import document
 from pyodide.ffi import create_proxy
 from thaw_bridge import _escape, _num, _read_local_storage_item, _write_local_storage_item
+from thaw_coldcase import COLD_CASE_ROUNDS, COLD_PREFIX, cold_case, cold_case_for, today_utc
 from thaw_events import add_note
 from thaw_mechanics import unranked_reasons
-from thaw_model import average_saved, challenge_blind_now, challenge_def, deg, region, region_b, region_c, region_d
+from thaw_model import (
+    average_saved, challenge_blind_now, challenge_def, cold_case_run, deg, region, region_b, region_c, region_d,
+)
 from thaw_rules import (
-    CHALLENGE_BY_KEY, CHALLENGE_MEDALS, CHALLENGE_STORAGE_KEY, CHALLENGES, DIFFICULTIES,
+    CHALLENGE_BY_KEY, CHALLENGE_MEDALS, CHALLENGE_STORAGE_KEY, CHALLENGES, COLD_CASE_KEEP, COLD_CASE_STORAGE_KEY,
+    DIFFICULTIES,
 )
 from thaw_runs import record_field_note
 from thaw_sciencelog import _log_action
@@ -112,16 +116,30 @@ def _start_shift(c):
     return mods.get("funds", 0.0) + (DIFFICULTIES[mods["difficulty"]]["funds"] if "difficulty" in mods else 0.0)
 
 
+def _set_start_temperatures(temps):
+    """GG-7: Regions A to C start at `temps` (Region D shadows A). () puts every region back to a start at zero."""
+    for r, start in zip(_ALL, (*temps, temps[0]) if temps else (0.0,) * len(_ALL)):
+        r.start_temperature = start
+
+
+def _warm(temps):
+    _set_start_temperatures(temps)
+    for r in _ALL:
+        r.temperature = r.counterfactual_temperature = r.start_temperature
+
+
 def start_challenge(key):
-    """Chooses a rung and applies its starting changes. Returns True when it took."""
-    c = CHALLENGE_BY_KEY.get(key)
+    """Chooses a rung (or a Cold Case) and applies its starting changes. Returns True when it took."""
+    c = CHALLENGE_BY_KEY.get(key) or cold_case_for(key)
     if c is None or start_problem():
         return False
     runstate.challenge = new_challenge(key)
     if "difficulty" in c["mods"]:
         runstate.difficulty = c["mods"]["difficulty"]
     _shift_funds(_start_shift(c))
-    _log_action("A", f"the ladder challenge {c['title']} was started: {c['rounds']} rounds.")
+    if "start_temps" in c:
+        _warm(c["start_temps"])
+    _log_action("A", f"{_name(c)} was started: {c['rounds']} rounds.")
     return True
 
 
@@ -138,7 +156,13 @@ def drop_challenge():
     if "difficulty" in c["mods"]:
         runstate.difficulty = "standard"
     runstate.challenge = None
+    if "start_temps" in c:
+        _warm(())
     return True
+
+
+def _name(c):
+    return f"the {c['title']}" if "start_temps" in c else f"the ladder challenge {c['title']}"
 
 
 def rounds_played():
@@ -152,19 +176,83 @@ def check_challenge_end():
         return False
     saved = round(average_saved(), 3)
     medal = medal_for(c, saved)
-    allowed = {"a ladder challenge"} | ({"a custom difficulty"} if "difficulty" in c["mods"] else set())
+    allowed = {"a ladder challenge", "the Cold Case"} | ({"a custom difficulty"} if "difficulty" in c["mods"] else set())
     if set(unranked_reasons()) - allowed:  # an extra rule was switched on during the run: the score stands, the medal does not
         medal = "none"
     runstate.challenge["done"] = {"saved": saved, "medal": medal}
     runstate.run_result = {"survived": c["rounds"], "saved": saved, "reason": "limit"}
     runstate.run_over = True
     record_field_note()
-    _remember(c["id"], saved, medal)
-    text = f"the ladder challenge {c['title']} is over: {deg(saved)} saved on average, {MEDAL_MARK[medal]}."
+    if cold_case_run():
+        _remember_cold(c["id"][len(COLD_PREFIX):], saved)
+        text = f"the {c['title']} is closed: {deg(saved)} saved on average."
+    else:
+        _remember(c["id"], saved, medal)
+        text = f"the ladder challenge {c['title']} is over: {deg(saved)} saved on average, {MEDAL_MARK[medal]}."
     _log_action("A", text)
     add_note(text[0].upper() + text[1:])
     sync_ladder()
     return True
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# GG-7: the daily Cold Case. Its best score for each date is kept on this device; it has no medals.
+# ---------------------------------------------------------------------------------------------------------------------
+def cold_records():
+    try:
+        raw = json.loads(_read_local_storage_item(COLD_CASE_STORAGE_KEY) or "{}")
+    except (ValueError, TypeError):
+        return {}
+    if not isinstance(raw, dict):
+        return {}
+    return {d: float(v) for d, v in raw.items() if cold_case(d) is not None and _num(v, -1000000, 1000000000)}
+
+
+def _remember_cold(date_text, saved):
+    records = cold_records()
+    records[date_text] = round(max(saved, records.get(date_text, saved)), 3)
+    kept = dict(sorted(records.items())[-COLD_CASE_KEEP:])
+    _write_local_storage_item(COLD_CASE_STORAGE_KEY, json.dumps(kept))
+
+
+def cold_setup_html():
+    today = cold_case(today_utc())
+    active = runstate.challenge is not None and cold_case_run()
+    shown = challenge_def() if active else today
+    button = ""
+    if active and can_drop():
+        button = '<button type="button" id="setup-cold-drop" class="secondary" data-action="coldcase:drop">Drop the Cold Case</button>'
+    elif not active:
+        off = " disabled" if start_problem() else ""
+        button = f'<button type="button" id="setup-cold-start" class="secondary" data-action="coldcase:start"{off}>Open today\'s Cold Case</button>'
+    temps = ", ".join(f"Region {label} {deg(t)}" for label, t in zip("ABC", shown["start_temps"]))
+    records = cold_records()
+    best = records.get(shown["id"][len(COLD_PREFIX):])
+    lines = [
+        f"{shown['title']}. Starts warm: {temps}. Twist: {rule_text(shown)}. {COLD_CASE_ROUNDS} rounds, scored in degrees saved. "
+        "Everyone gets the same case on the same UTC date. Unranked.",
+        f"Cold Cases closed on this device: {len(records)}." + (f" Best on this one: {deg(best)} saved." if best is not None else ""),
+    ]
+    if active:
+        done = runstate.challenge["done"]
+        lines.insert(0, challenge_status_text() if done else f"Being played: round {min(rounds_played() + 1, COLD_CASE_ROUNDS)} of {COLD_CASE_ROUNDS}.")
+    elif start_problem():
+        lines.append(start_problem())
+    return (
+        '<p class="meter-label">Daily Cold Case (optional)</p>'
+        f'<div class="policy-stance-buttons">{button}</div>'
+        + "".join(f'<p class="comparison-message">{_escape(line)}</p>' for line in lines)
+    )
+
+
+def handle_cold_action(action):
+    """`coldcase:start` and `coldcase:drop`. True when the game changed."""
+    kind, _, value = str(action).partition(":")
+    if kind == "coldcase" and value == "start":
+        return start_challenge(COLD_PREFIX + today_utc())
+    if kind == "coldcase" and value == "drop" and cold_case_run():
+        return drop_challenge()
+    return False
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -290,6 +378,11 @@ def rule_text(c):
 
 def challenge_status_text():
     c = challenge_def()
+    if c is not None and cold_case_run():
+        done = runstate.challenge["done"]
+        if done:
+            return f"{c['title']} is closed: {deg(done['saved'])} saved on average."
+        return f"{c['title']}: round {min(rounds_played() + 1, c['rounds'])} of {c['rounds']}. Rule: {rule_text(c)}."
     if c is None:
         return "No challenge chosen. Open the ladder to pick one before round 1 on a fresh game: a fixed number of rounds with one twist, scored in degrees saved, with bronze, silver and gold medals. A ladder run is unranked."
     if runstate.challenge["done"]:
@@ -317,12 +410,13 @@ def shelf_html():
 
 def ladder_setup_html():
     buttons = '<button type="button" id="setup-ladder-open" class="secondary" data-action="ladder:open">Open the ladder</button>'
-    if can_drop():
+    if can_drop() and not cold_case_run():
         buttons += '<button type="button" id="setup-ladder-drop" class="secondary" data-action="ladder:drop">Drop this challenge</button>'
+    ladder_line = "A Cold Case is the run being played." if cold_case_run() else challenge_status_text()
     return (
         '<p class="meter-label">Challenge ladder (optional)</p>'
         f'<div class="policy-stance-buttons">{buttons}</div>'
-        f'<p class="comparison-message">{_escape(challenge_status_text())}</p>' + shelf_html()
+        f'<p class="comparison-message">{_escape(ladder_line)}</p>' + shelf_html()
     )
 
 
@@ -342,6 +436,11 @@ def ladder_desk_html():
     if not d:
         return ""
     c = challenge_def()
+    if cold_case_run():
+        return (
+            f'<div class="desk-card"><p class="meter-label">Case closed</p>'
+            f'<p class="comparison-message">{_escape(challenge_status_text())} A new case opens at midnight UTC.</p></div>'
+        )
     nxt = next((n for n, floor in zip(CHALLENGE_MEDALS, c["medals"]) if d["saved"] < floor), None)
     more = f" {deg(c['medals'][CHALLENGE_MEDALS.index(nxt)] - d['saved'])} more saved would earn {nxt}." if nxt else " That is the top medal."
     return (
@@ -380,9 +479,11 @@ def import_challenge_state(data, problems):
     """Called by load_state AFTER the run flags are reset: a finished challenge puts the run back to its over state."""
     raw = data.get("challenge")
     runstate.challenge = None
+    _set_start_temperatures(())
     if raw is None:
         return
-    ok = isinstance(raw, dict) and raw.get("id") in CHALLENGE_BY_KEY
+    case = cold_case_for(raw.get("id")) if isinstance(raw, dict) else None
+    ok = isinstance(raw, dict) and isinstance(raw.get("id"), str) and (raw["id"] in CHALLENGE_BY_KEY or case is not None)
     done = raw.get("done") if ok else None
     if ok and done is not None and not (
         isinstance(done, dict) and _num(done.get("saved"), -1000000, 1000000000) and done.get("medal") in _RANK
@@ -392,7 +493,9 @@ def import_challenge_state(data, problems):
         problems.append("challenge ladder run")
         return
     runstate.challenge = new_challenge(raw["id"])
+    if case is not None:
+        _set_start_temperatures(case["start_temps"])  # the temperatures themselves came back with the regions
     if done is not None:
         runstate.challenge["done"] = {"saved": float(done["saved"]), "medal": done["medal"]}
         runstate.run_over = True
-        runstate.run_result = {"survived": CHALLENGE_BY_KEY[raw["id"]]["rounds"], "saved": float(done["saved"]), "reason": "limit"}
+        runstate.run_result = {"survived": challenge_def()["rounds"], "saved": float(done["saved"]), "reason": "limit"}
