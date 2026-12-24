@@ -186,6 +186,11 @@
       "The village"
     ],
     [
+      "voyage-panel",
+      "voyage-toggle-button",
+      "Voyage"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -341,6 +346,7 @@
       "#layout-toggle-button",
       "#market-toggle-button",
       "#village-toggle-button",
+      "#voyage-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

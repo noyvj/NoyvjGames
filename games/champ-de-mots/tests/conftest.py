@@ -178,6 +178,8 @@ ELEMENT_IDS = [
     "market-panel",
     "village-toggle-button",
     "village-panel",
+    "voyage-toggle-button",
+    "voyage-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",
