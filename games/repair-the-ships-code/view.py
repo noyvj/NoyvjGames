@@ -4,6 +4,7 @@ import achievements
 import bestiary
 import check
 import hints
+import info
 import levels
 import tokens
 from levelkit import SHOWN
@@ -80,4 +81,4 @@ def build(state, result, stale, message, ok):
     return {"ok": ok, "message": message, "ship": ship(state), "level": level_view(state, result, stale),
             "hint": hints.view(lv, rung, state["code"].get(lid) == lv["fix"]), "stats": stats(state), "tally": dict(state["tally"]),
             "bestiary": bestiary.view(state["fixed"], levels.BY_ID), "goals": achievements.goals(facts), "achievements": achievements.view(facts),
-            "achievements_summary": achievements.summary(facts)}
+            "achievements_summary": achievements.summary(facts), "info": info.view()}

@@ -1,0 +1,39 @@
+"""Example browser test: copy this file for a new browser test of the page.
+
+It opens the real page (the shared helper starts a server and waits for the Python engine), repairs the first system by typing, runs the tests and checks
+that the ship shows it online and the page threw no script errors."""
+import pytest
+from browser_helpers import open_game  # the `base` fixture comes from conftest.py
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+FIXED = "def fuel_left(full, used):\n    return full - used"
+
+
+def test_the_first_system_can_be_repaired_by_typing(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        assert page.text_content("#level-title") == "Fuel gauge"
+        page.click("#run-button")
+        assert "Fail" in page.inner_text("#test-list")
+        page.fill("#code", FIXED)
+        page.click("#run-button")
+        page.wait_for_selector("#level-online", state="visible")
+        assert page.inner_text("#stat-fixed").startswith("1/")
+        assert page.get_attribute('#ship-map [data-id="n1"]', "class").count("fixed") == 1
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_the_first_system_can_be_repaired_by_tapping_on_a_narrow_screen(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, width=320, height=700)
+        assert page.is_visible("#tap-editor") and not page.is_visible("#type-editor")
+        page.click('#tap-lines button.word:text-is("+")')
+        page.click('#tap-options button:text-is("-")')
+        page.click("#run-button")
+        page.wait_for_selector("#level-online", state="visible")
+        assert page.evaluate("document.documentElement.scrollWidth") <= 320
+        assert page.page_errors == []
+        browser.close()
