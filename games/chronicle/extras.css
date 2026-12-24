@@ -1,0 +1,14 @@
+/* Chronicle: the Desktop and phone extras. Colours are the variables from style.css, so both themes follow. */
+
+/* Timeline so far: lanes */
+.lanes { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; max-width: 100%; }
+.lane { display: grid; gap: 0.4rem; padding: 0.35rem; border-top: 1px solid var(--line); width: max-content; min-width: 100%; align-items: stretch; }
+.lane:first-child { border-top: 0; }
+.lane-main { border-top: 3px double var(--accent-ink); border-bottom: 3px double var(--accent-ink); background: var(--surface); }
+.lane-label { grid-column: 1; grid-row: 1; position: sticky; left: 0; z-index: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.25rem; align-content: flex-start; }
+.lane-label[draggable="true"] { cursor: grab; }
+.lane-label strong { flex: 1 0 100%; font-size: 0.85rem; overflow-wrap: anywhere; }
+.lane-card { grid-row: 1; border: 2px solid var(--edge); border-radius: 8px; background: var(--btn); padding: 0.3rem 0.4rem; font-size: 0.82rem; }
+.lane-date { display: block; font-weight: 800; color: var(--accent-ink); }
+.lane-title { display: block; }
+[data-layout="pc"] .wide-panel:not([hidden]) { width: min(76rem, 94vw); margin-left: 50%; transform: translateX(-50%); }

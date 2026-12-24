@@ -17,6 +17,7 @@ Requests: {"action": ..., ...}. Actions
   archive {set?}                the collectible archive (events, elsewhere, people, places, readings)
   entry {set?, id}              one found entry in full, with its claims and sources
   year {year}                   the moments found from one year, across every set
+  lanes {set?}                  the found moments of a set in date order, each with its lane (Timeline so far)
   view_claim {set?, claim}      record that a claim's sources were opened; returns the claim with its sources
   info {set?}                   the About page data: legend, counts, every found claim with its sources
   report {set?, claim, reason, note}   build a report payload (UI only: NOTHING is sent anywhere)
@@ -49,6 +50,7 @@ Every response: {"ok", "error", "view", "new" (achievements just earned), "dirty
 import json
 import account as ac
 import myth as mq
+import study
 import puzzle as pz
 import review as rv
 import web as wb
@@ -67,7 +69,7 @@ from actions import (_Bad, _act_account_answer, _act_account_check, _act_account
                      _act_web_start, _act_year, _archive, _set_for)
 
 
-READ_ONLY = {"boot", "archive", "info", "report", "entry", "year"}
+READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes"}
 
 
 def handle_dict(req):
@@ -90,6 +92,8 @@ def handle_dict(req):
             _act_entry(req, out)
         elif action == "year":
             _act_year(req, out)
+        elif action == "lanes":
+            out["lanes"] = study.lanes(_set_for(req))
         elif action == "view_claim":
             dirty = _act_view_claim(req, out)
         elif action in _MUTATORS:

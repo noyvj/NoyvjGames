@@ -44,6 +44,7 @@
     }
     renderMethodTip();
     if (A.hintLadder) A.hintLadder.refresh();
+    A.afterRender();
     restoreFocus();
   }
 
