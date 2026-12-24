@@ -174,10 +174,21 @@
       <h2 id="board-heading">The garden</h2>
       <p id="board-sub" class="note"></p>
       <div class="board-wrap">
-        <div id="board" class="board" role="group" aria-label="The garden, seen from above. Plinths are buttons." data-testid="last-line-board"></div>
-        <div id="enemy-layer" class="enemy-layer" aria-hidden="true"></div>
-        <svg id="mark-layer" class="shot-layer mark-layer" aria-hidden="true"></svg>
-        <svg id="shot-layer" class="shot-layer" aria-hidden="true"></svg>
+        <div id="board-view" class="board-view">
+          <div id="board-stage" class="board-stage">
+            <div id="board" class="board" role="group" aria-label="The garden, seen from above. Plinths are buttons." data-testid="last-line-board"></div>
+            <div id="enemy-layer" class="enemy-layer" aria-hidden="true"></div>
+            <svg id="mark-layer" class="shot-layer mark-layer" aria-hidden="true"></svg>
+            <svg id="shot-layer" class="shot-layer" aria-hidden="true"></svg>
+          </div>
+          <svg id="minimap" class="minimap" role="img" aria-label="Minimap of the garden. Click to move the view." data-testid="last-line-minimap" hidden></svg>
+        </div>
+        <div id="zoom-row" class="zoom-row" role="group" aria-label="Zoom the garden">
+          <button type="button" id="zoom-out-button" aria-label="Zoom out" data-testid="last-line-zoom-out">&minus;</button>
+          <button type="button" id="zoom-fit-button" data-testid="last-line-zoom-fit">Fit</button>
+          <button type="button" id="zoom-in-button" aria-label="Zoom in" data-testid="last-line-zoom-in">+</button>
+          <button type="button" id="zoom-tower-button" data-testid="last-line-zoom-tower">Centre tower</button>
+        </div>
       </div>
       <div id="replay-bar" class="replay-bar" role="group" aria-label="Replay" hidden>
         <button type="button" class="speed-btn" data-speed="1" aria-pressed="true" data-testid="last-line-speed-1">1x</button>
@@ -281,6 +292,7 @@
 <script src="app-5-campaign.js"></script>
 <script src="app-6-kit.js"></script>
 <script src="app-marks.js"></script>
+<script src="app-zoom.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="last-line"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
