@@ -10051,12 +10051,22 @@
     },
     {
      "path": "games/dead-reckoning/app.js",
-     "bytes": 55891,
+     "bytes": 50842,
      "precached": true
     },
     {
      "path": "games/dead-reckoning/changelog.json",
-     "bytes": 3425,
+     "bytes": 4152,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/chart-tools.js",
+     "bytes": 15793,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/chart-view.js",
+     "bytes": 8783,
      "precached": true
     },
     {
@@ -10131,6 +10141,16 @@
      "precached": true
     },
     {
+     "path": "games/dead-reckoning/drafts.js",
+     "bytes": 3838,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/extras.css",
+     "bytes": 13610,
+     "precached": true
+    },
+    {
      "path": "games/dead-reckoning/fixes.py",
      "bytes": 2320,
      "precached": true
@@ -10142,7 +10162,7 @@
     },
     {
      "path": "games/dead-reckoning/game.py",
-     "bytes": 51742,
+     "bytes": 51786,
      "precached": true
     },
     {
@@ -10174,7 +10194,7 @@
     },
     {
      "path": "games/dead-reckoning/index.html",
-     "bytes": 24985,
+     "bytes": 30989,
      "precached": true
     },
     {
@@ -10183,8 +10203,18 @@
      "precached": true
     },
     {
+     "path": "games/dead-reckoning/leg-card.js",
+     "bytes": 10010,
+     "precached": true
+    },
+    {
      "path": "games/dead-reckoning/modules.json",
      "bytes": 2043,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/offline-charts.js",
+     "bytes": 6508,
      "precached": true
     },
     {
@@ -10194,8 +10224,18 @@
     },
     {
      "path": "games/dead-reckoning/pc-config.json",
-     "bytes": 2209,
+     "bytes": 2395,
      "precached": false
+    },
+    {
+     "path": "games/dead-reckoning/pc-dock.js",
+     "bytes": 3180,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/pc-files.js",
+     "bytes": 7875,
+     "precached": true
     },
     {
      "path": "games/dead-reckoning/pc.css",
@@ -10204,12 +10244,22 @@
     },
     {
      "path": "games/dead-reckoning/pc.html",
-     "bytes": 27278,
+     "bytes": 33418,
      "precached": true
     },
     {
      "path": "games/dead-reckoning/pc.js",
      "bytes": 7228,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/phone-view.js",
+     "bytes": 7896,
+     "precached": true
+    },
+    {
+     "path": "games/dead-reckoning/plan-table.js",
+     "bytes": 6453,
      "precached": true
     },
     {
@@ -10219,7 +10269,7 @@
     },
     {
      "path": "games/dead-reckoning/render.py",
-     "bytes": 24156,
+     "bytes": 25281,
      "precached": true
     },
     {
@@ -10292,6 +10342,11 @@
      "path": "games/dead-reckoning/tools/textharness.py",
      "bytes": 1275,
      "precached": false
+    },
+    {
+     "path": "games/dead-reckoning/tutorial-steps.js",
+     "bytes": 2566,
+     "precached": true
     }
    ],
    "shared": [
@@ -10573,7 +10628,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14792436,
+   "bytes": 14888125,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -11005,27 +11060,27 @@
     },
     {
      "path": "games/robot-script/app-2-room.js",
-     "bytes": 13094,
+     "bytes": 13378,
      "precached": true
     },
     {
      "path": "games/robot-script/app-3-editor.js",
-     "bytes": 9756,
+     "bytes": 10507,
      "precached": true
     },
     {
      "path": "games/robot-script/app-4-panels.js",
-     "bytes": 15221,
+     "bytes": 15309,
      "precached": true
     },
     {
      "path": "games/robot-script/app.js",
-     "bytes": 11191,
+     "bytes": 11533,
      "precached": true
     },
     {
      "path": "games/robot-script/changelog.json",
-     "bytes": 3695,
+     "bytes": 4071,
      "precached": true
     },
     {
@@ -11035,17 +11090,17 @@
     },
     {
      "path": "games/robot-script/dsl.py",
-     "bytes": 11741,
+     "bytes": 14927,
      "precached": true
     },
     {
      "path": "games/robot-script/editor.py",
-     "bytes": 7486,
+     "bytes": 9330,
      "precached": true
     },
     {
      "path": "games/robot-script/game.py",
-     "bytes": 28466,
+     "bytes": 31760,
      "precached": true
     },
     {
@@ -11070,7 +11125,7 @@
     },
     {
      "path": "games/robot-script/index.html",
-     "bytes": 22239,
+     "bytes": 27248,
      "precached": true
     },
     {
@@ -11079,18 +11134,48 @@
      "precached": true
     },
     {
+     "path": "games/robot-script/pc-compare.js",
+     "bytes": 6842,
+     "precached": true
+    },
+    {
      "path": "games/robot-script/pc-config.json",
-     "bytes": 1503,
+     "bytes": 1652,
      "precached": false
     },
     {
+     "path": "games/robot-script/pc-debug.js",
+     "bytes": 6846,
+     "precached": true
+    },
+    {
+     "path": "games/robot-script/pc-drag.js",
+     "bytes": 6401,
+     "precached": true
+    },
+    {
+     "path": "games/robot-script/pc-keys.js",
+     "bytes": 5631,
+     "precached": true
+    },
+    {
+     "path": "games/robot-script/pc-snippets.js",
+     "bytes": 3989,
+     "precached": true
+    },
+    {
+     "path": "games/robot-script/pc-text.js",
+     "bytes": 3552,
+     "precached": true
+    },
+    {
      "path": "games/robot-script/pc.css",
-     "bytes": 2624,
+     "bytes": 8480,
      "precached": true
     },
     {
      "path": "games/robot-script/pc.html",
-     "bytes": 24442,
+     "bytes": 29614,
      "precached": true
     },
     {
@@ -11433,7 +11518,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14511437,
+   "bytes": 14571049,
    "bytes_complete": true
   },
   "hull-repair": {

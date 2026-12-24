@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 226/992 items checked off (22.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 247/992 items checked off (24.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,9 +10,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
-| DEPC. Dead Reckoning: PC view | 3/10 | 30% | ███░░░░░░░ |
-| DEMO. Dead Reckoning: mobile view | 3/10 | 30% | ███░░░░░░░ |
-| RSPC. Robot Script: PC view | 3/10 | 30% | ███░░░░░░░ |
 | PX. Lexis: made for you | 6/29 | 21% | ██░░░░░░░░ |
 | HEPC. Herd: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | LGPC. Logic Gates: PC view | 2/10 | 20% | ██░░░░░░░░ |
@@ -93,8 +90,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 20 sections at 100%** (CAMO, HEMO, THMO, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, LGMO, RSMO, HRPC, HRMO, SMPC, SMMO) | 200/200 | 100% | ██████████ |
-| **All sections** | **226/992** | **22.8%** | ██░░░░░░░░ |
+| **Done: 23 sections at 100%** (CAMO, HEMO, THMO, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 230/230 | 100% | ██████████ |
+| **All sections** | **247/992** | **24.9%** | ██░░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1191,30 +1188,30 @@ Parked in LATER.md (you said later): PX-25.
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
 - [x] R4-DEPC-1: (small) Let you type a leg as "090 6kn 2h" in a one-line box and press Enter to add it. Planning is fast for keyboard users.
-- [ ] R4-DEPC-2: (small) Add mouse-wheel zoom and drag pan on the chart with a scale bar and a recentre key. You can read a big chart closely. [Claude: design]
-- [ ] R4-DEPC-3: (small) Show the position in nautical miles, the current arrow and the tide at that spot as you hover over the chart. The chart tells you what is under the cursor. [local AI: in steps]
-- [ ] R4-DEPC-4: (small) Add a right-click menu on the chart with Drop a fix mark, Measure from the ship and Add a waypoint. Chart tools sit at the cursor. [Claude: design]
+- [x] R4-DEPC-2: (small) Add mouse-wheel zoom and drag pan on the chart with a scale bar and a recentre key. You can read a big chart closely. [Claude: design]
+- [x] R4-DEPC-3: (small) Show the position in nautical miles, the current arrow and the tide at that spot as you hover over the chart. The chart tells you what is under the cursor. [local AI: in steps]
+- [x] R4-DEPC-4: (small) Add a right-click menu on the chart with Drop a fix mark, Measure from the ship and Add a waypoint. Chart tools sit at the cursor. [Claude: design]
 - [x] R4-DEPC-5: (small) Hold R and drag to measure distance and bearing like parallel rules. You get a real chart tool. [local AI: in steps]
-- [ ] R4-DEPC-6: (small) Add a layers panel to toggle currents, wind, hazards, grid and labels. The chart can be as plain or rich as you like. [local AI: yes]
-- [ ] R4-DEPC-7: (big) Add an editable plan table where every leg is a row with heading, speed and time cells you tab through, and the chart redraws as you type. You can plan like a spreadsheet. [Claude: design]
-- [ ] R4-DEPC-8: (small) Dock the tide table as a window beside the chart and highlight the row for the hour of your current leg. You read tides without hunting. [local AI: yes]
+- [x] R4-DEPC-6: (small) Add a layers panel to toggle currents, wind, hazards, grid and labels. The chart can be as plain or rich as you like. [local AI: yes]
+- [x] R4-DEPC-7: (big) Add an editable plan table where every leg is a row with heading, speed and time cells you tab through, and the chart redraws as you type. You can plan like a spreadsheet. [Claude: design]
+- [x] R4-DEPC-8: (small) Dock the tide table as a window beside the chart and highlight the row for the hour of your current leg. You read tides without hunting. [local AI: yes]
 - [x] R4-DEPC-9: (small) Add a Ctrl+P print layout that produces a clean chart sheet with your plan listed. You get a paper chart to keep.
-- [ ] R4-DEPC-10: (small) Add save slots as a file-style list with chart name, stars and a thumbnail of the track. Loading looks like a real PC menu. [local AI: yes]
+- [x] R4-DEPC-10: (small) Add save slots as a file-style list with chart name, stars and a thumbnail of the track. Loading looks like a real PC menu. [local AI: yes]
 
 ## DEMO. Dead Reckoning: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-DEMO-1: (small) Set speed and time with two large wheel pickers at the bottom of the screen. Entering a leg is a thumb spin. [local AI: yes]
-- [ ] R4-DEMO-2: (small) Let you pinch to zoom the chart and drag to pan. The chart works like a phone map. [Claude: design]
-- [ ] R4-DEMO-3: (small) Long-press the chart to drop a fix mark. A common job becomes a gesture. [Claude: design]
+- [x] R4-DEMO-1: (small) Set speed and time with two large wheel pickers at the bottom of the screen. Entering a leg is a thumb spin. [local AI: yes]
+- [x] R4-DEMO-2: (small) Let you pinch to zoom the chart and drag to pan. The chart works like a phone map. [Claude: design]
+- [x] R4-DEMO-3: (small) Long-press the chart to drop a fix mark. A common job becomes a gesture. [Claude: design]
 - [x] R4-DEMO-4: (small) Add a short buzz when the reveal shows your estimate within one nautical mile, where the browser allows. Accuracy is felt.
 - [x] R4-DEMO-5: (small) Show legs as cards you swipe to delete with an undo bar. Editing a plan is a flick.
-- [ ] R4-DEMO-6: (big) Make the chart fill a portrait screen with the plan as a bottom sheet that peeks up. The chart and plan share a phone. [Claude: design]
+- [x] R4-DEMO-6: (big) Make the chart fill a portrait screen with the plan as a bottom sheet that peeks up. The chart and plan share a phone. [Claude: design]
 - [x] R4-DEMO-7: (small) Resume the plan you were drafting, with every leg kept. Short visits never lose a plan.
-- [ ] R4-DEMO-8: (small) Let the leg editor float as a draggable card over the chart that you can slide to the top or bottom. You keep the part of the chart you are working on in view. [Claude: design]
-- [ ] R4-DEMO-9: (small) In landscape, show the chart full-screen with a floating leg editor. Turning the phone gives a chart table. [Claude: design]
-- [ ] R4-DEMO-10: (small) Make downloaded charts work fully offline with a small list of what is saved. Navigation works on the bus. [local AI: yes]
+- [x] R4-DEMO-8: (small) Let the leg editor float as a draggable card over the chart that you can slide to the top or bottom. You keep the part of the chart you are working on in view. [Claude: design]
+- [x] R4-DEMO-9: (small) In landscape, show the chart full-screen with a floating leg editor. Turning the phone gives a chart table. [Claude: design]
+- [x] R4-DEMO-10: (small) Make downloaded charts work fully offline with a small list of what is saved. Navigation works on the bus. [local AI: yes]
 
 ## CL. Chronicle: general ideas
 
@@ -1445,16 +1442,16 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-RSPC-1: (big) Let you drag instruction blocks from a palette into the list, reorder them by dragging and drop them inside repeat blocks. Building a program feels like a real visual coding tool. [Claude: design]
-- [ ] R4-RSPC-2: (big) Add a step debugger where F10 runs one instruction, the current line is highlighted and a side panel shows the robot's position and what it holds. You can find a mistake by watching it happen. [local AI: yes]
+- [x] R4-RSPC-1: (big) Let you drag instruction blocks from a palette into the list, reorder them by dragging and drop them inside repeat blocks. Building a program feels like a real visual coding tool. [Claude: design]
+- [x] R4-RSPC-2: (big) Add a step debugger where F10 runs one instruction, the current line is highlighted and a side panel shows the robot's position and what it holds. You can find a mistake by watching it happen. [local AI: yes]
 - [x] R4-RSPC-3: (small) Let you click the gutter beside a line to set a breakpoint where a run pauses. You can stop exactly where you want to look.
-- [ ] R4-RSPC-4: (small) Show a hover card on a line with the tiles it visited last run. You can see what each step did. [local AI: yes]
-- [ ] R4-RSPC-5: (big) Add a text view where the same program appears as numbered lines you can edit directly, with Ctrl+Enter to run. Keyboard players can type a whole program. [local AI: in steps]
-- [ ] R4-RSPC-6: (small) Add a snippets drawer where you save a routine and drag it into any room. You can reuse a good routine. [local AI: yes]
+- [x] R4-RSPC-4: (small) Show a hover card on a line with the tiles it visited last run. You can see what each step did. [local AI: yes]
+- [x] R4-RSPC-5: (big) Add a text view where the same program appears as numbered lines you can edit directly, with Ctrl+Enter to run. Keyboard players can type a whole program. [local AI: in steps]
+- [x] R4-RSPC-6: (small) Add a snippets drawer where you save a routine and drag it into any room. You can reuse a good routine. [local AI: yes]
 - [x] R4-RSPC-7: (small) Add a playback slider with the bracket keys for speed and the arrow keys for frame stepping. You control how closely you watch.
 - [x] R4-RSPC-8: (small) Add a medals table window sorting every room by your length against par. You can find rooms to improve.
-- [ ] R4-RSPC-9: (small) Let you run two versions of a program side by side on the same room with a diff of their steps. You can compare approaches directly. [local AI: yes]
-- [ ] R4-RSPC-10: (small) Add a Controls tab in Settings that rebinds F, L, R, G, P, S and Run. The keys fit your hand. [local AI: yes]
+- [x] R4-RSPC-9: (small) Let you run two versions of a program side by side on the same room with a diff of their steps. You can compare approaches directly. [local AI: yes]
+- [x] R4-RSPC-10: (small) Add a Controls tab in Settings that rebinds F, L, R, G, P, S and Run. The keys fit your hand. [local AI: yes]
 
 ## RSMO. Robot Script: mobile view
 
