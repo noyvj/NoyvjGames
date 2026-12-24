@@ -10,6 +10,7 @@ An unknown action returns {"error": ...}. Actions come from the ACTIONS tables o
 import json
 
 import day
+import events
 import view
 import world
 from world import S
@@ -43,6 +44,10 @@ ACTIONS.update({"open": _open, "dismiss_intro": _dismiss_intro, "reset": _reset}
 
 def register(module):
     ACTIONS.update(getattr(module, "ACTIONS", {}))
+
+
+register(events)
+view.parts.append(events.view_part)
 
 
 def handle(request_json):

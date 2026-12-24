@@ -33,7 +33,7 @@ def fresh_run(char, mode):
     body = sim.new_body(person(char)["chronotype"], wake)
     if mode == "jetlag":
         body["shift"] = max(-720, min(719, body["shift"] + 360))
-    return {"body": body, "plan": people.template_plan("gentle", wake), "pending": None, "last": None, "history": [], "streak3": 0}
+    return {"body": body, "plan": people.template_plan("gentle", wake), "pending": None, "last": None, "history": [], "follow": []}
 
 
 def key_for(mode, char):
@@ -123,7 +123,9 @@ def load_runs(data):
         run["last"] = _load_report(raw.get("last"))
         if isinstance(raw.get("history"), list):
             run["history"] = [r for r in (_load_report(x) for x in raw["history"][-HISTORY:]) if r]
-        run["streak3"] = number(raw.get("streak3"), 0, 100000, 0)
+        if isinstance(raw.get("follow"), list):
+            run["follow"] = [list(f) for f in raw["follow"][:40]
+                             if isinstance(f, list) and len(f) == 2 and number(f[0], 0, 10 ** 6) is not None and isinstance(f[1], str) and len(f[1]) < 40]
         runs[key] = run
     return runs
 

@@ -12,7 +12,7 @@
     BACKUP_KEY: "undersleep:state-backup",
     BEFORE_NEW_KEY: "undersleep:before-new",
     SHARED_MODULES: [],
-    ENGINE_MODULES: ["curve.py", "blocks.py", "schedule.py", "sim.py", "people.py", "world.py", "runs.py", "debrief.py", "day.py", "render.py", "art.py", "view.py"]
+    ENGINE_MODULES: ["curve.py", "blocks.py", "schedule.py", "sim.py", "people.py", "world.py", "runs.py", "debrief.py", "day.py", "events_1.py", "events_2.py", "events.py", "render.py", "art.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
