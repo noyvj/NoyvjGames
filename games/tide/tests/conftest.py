@@ -31,6 +31,7 @@ if str(SHARED_DIR) not in sys.path:
 CATEGORIES = ["output", "reduction", "adaptation"]
 
 ELEMENT_IDS = [
+    "easy-tip",  # AN-17
     "season-display",
     "funds-display",
     "acidity-display",

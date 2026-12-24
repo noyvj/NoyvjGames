@@ -495,3 +495,7 @@ html[data-reduced-motion="true"] .catch-net--cast { animation: none; }
 /* GD-10: the Harbor Trials board (the trial map itself is shared/level-select.js). */
 .board-section button { min-height: 44px; }
 .trial-list { margin: 0.4rem 0; padding-left: 1.2rem; font-size: 0.85rem; }
+
+/* AN-17: Hard leaves out the before-you-buy funds line and the affordability list. */
+html[data-tide-difficulty="hard"] #net-funds-chip,
+html[data-tide-difficulty="hard"] .afford-panel { display: none; }

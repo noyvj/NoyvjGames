@@ -182,7 +182,8 @@
     ],
     "stagebar": [
       ".sea-scenario-label",
-      "#forecast-line"
+      "#forecast-line",
+      "#easy-tip"
     ],
     "stage": [
       "#fish-warning-banner",
@@ -198,6 +199,7 @@
       "#sister-display"
     ],
     "side": [
+      "#difficulty-slot",
       "#actions-dock",
       "#adaptation-tier-progress",
       "#programmes-section",

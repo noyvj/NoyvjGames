@@ -1,5 +1,6 @@
 {
   "changelog": [
+    {"date": "2026-12-24", "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy adds a tip under the readouts saying what to watch next season. Hard leaves out the next-season forecast, the before-you-buy funds line and the affordability list. Harder Lag stays its own switch. The settlement, scores, your save and the achievements are the same on all three."},
     {"date": "2026-12-24", "entry": "Achievements are medal cards now: the medal's shape shows the rank (round, six-sided or star), an earned one is filled with a ribbon, a locked one is a dashed outline, and each card says Earned or Locked in words."},
     {"date": "2026-12-24", "entry": "Plain words for the technical ones: under the acidity, fishing yield and adaptation readouts a short line says what acidity, lag and dampening mean, and hovering, focusing or tapping it opens the science (Escape closes it)."},
     {"date": "2026-12-24", "entry": "The living harbour picture now shows your fish: up to six swim in it, as many as your fishing yield allows, and its caption says how many. A screen reader can now read the picture as words. The living scene switch in Settings turns it off."},
