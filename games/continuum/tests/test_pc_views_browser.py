@@ -25,3 +25,35 @@ def test_hovering_or_focusing_a_building_shows_its_card_and_escape_hides_it(base
         assert "foragers working" in page.inner_text("#cx-building-card")
         assert page.errors == []
         browser.close()
+
+
+def test_right_click_and_menu_key_open_the_building_menu_and_its_actions_work(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.state.resources[\"materials\"] = 200')")
+        built = page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.state.buildings[\"granary\"]')")
+        page.click("#hamlet-granary-main", button="right")
+        page.wait_for_selector("#cx-building-menu:visible")
+        menu = page.inner_text("#cx-building-menu")
+        for label in ("Upgrade", "Show its research", "Look back"):
+            assert label in menu
+        page.click("#cx-building-menu [role=menuitem] >> nth=0")
+        assert page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.state.buildings[\"granary\"]')") == built + 1
+        assert page.locator("#cx-building-menu").is_hidden()
+        page.focus("#hamlet-foragers-main")
+        page.keyboard.press("Shift+F10")
+        page.wait_for_selector("#cx-building-menu:visible")
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-building-menu").is_hidden() and page.locator("#pc-menu-panel").is_hidden()
+        page.click("#hamlet-foragers-main", button="right")
+        page.get_by_role("menuitem", name="Show its research").click()
+        assert "Foraging Lore" in page.inner_text("#cx-research-window")
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-research-window").is_hidden()
+        page.click("#hamlet-foragers-main", button="right")
+        page.get_by_role("menuitem", name="Look back").click()
+        page.wait_for_timeout(300)
+        assert "Look back opens once you have left the Tribal era." in page.inner_text(".cx-toast")
+        assert page.errors == []
+        browser.close()

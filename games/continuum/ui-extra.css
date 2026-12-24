@@ -21,6 +21,13 @@
 .cx-card p { margin: 0.25rem 0; }
 .cx-card h3 { margin: 0.45rem 0 0.15rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
 .cx-lines { margin: 0; padding-left: 1.1rem; }
+.cx-menu { position: fixed; z-index: 1450; min-width: 15rem; max-width: 20rem; padding: 0.35rem; border-radius: 10px; background: #1d1b26; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.55); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55); }
+.cx-menu[hidden] { display: none; }
+.cx-menu-title { margin: 0.2rem 0.5rem 0.35rem; font-weight: 600; font-size: 0.85rem; }
+.cx-menu-item { display: block; width: 100%; margin: 0; text-align: left; border: 0; background: transparent; color: inherit; padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+.cx-menu-item:hover, .cx-menu-item:focus-visible { background: rgba(216, 164, 92, 0.25); }
+.cx-menu-item[aria-disabled="true"] { opacity: 0.5; }
+html[data-theme="light"] .cx-menu { background: #fffaf0; color: #2a1d0a; }
 
 html[data-theme="light"] .cx-dialog, html[data-theme="light"] .cx-card { background: #fffaf0; color: #2a1d0a; border-color: rgba(122, 74, 18, 0.55); }
 html[data-theme="light"] .cx-toast { background: #fff4dc; color: #2a1d0a; }

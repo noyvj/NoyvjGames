@@ -346,6 +346,8 @@
   }
 
   window.ContinuumHamlet = {
+    // The 3D building groups, for a pointer view that wants to pick one (pc-menu.js, phone-sheet.js).
+    buildings: function () { return group && group.visible ? group.children : []; },
     // Called by render3d.js once a real WebGL scene exists.
     sceneReady: function () {
       if (registered || !api()) return;
