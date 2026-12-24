@@ -32,6 +32,9 @@
       A.selected = null;
       if (A.view.first_run) act({ action: "ack" }, { render: false });
       render();
+      // the slot keeps focus after a click; if focus was lost, offer the next card
+      var next = document.querySelector("#tray .card");
+      if (next && document.activeElement === document.body) next.focus();
       announce("Placed in slot " + (slot + 1) + ".");
     } else if (resp) render();
   }

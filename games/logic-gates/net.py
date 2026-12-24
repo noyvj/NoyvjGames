@@ -74,10 +74,37 @@ def parse_circuit(text, inputs, outputs, registry):
         if len(args) > len(d["ins"]):
             raise ValueError(f"{ctype} takes {len(d['ins'])} inputs")
         for pin, arg in zip(d["ins"], args):
-            wires[f"{cid}.{pin}"] = source(arg)
+            if arg != "-":          # "-" leaves a pin unwired
+                wires[f"{cid}.{pin}"] = source(arg)
     for out, ref in outs:
         wires["out:" + out] = source(ref)
     return {"chips": chips, "wires": wires}
+
+
+def write_circuit(circuit, registry):
+    """A circuit dict back to the text form, one line a chip and one a wired lamp. parse_circuit reads it back."""
+    order = {chip["id"]: n for n, chip in enumerate(circuit["chips"], 1)}
+    kinds = {chip["id"]: chip["type"] for chip in circuit["chips"]}
+
+    def token(src):
+        if not src:
+            return "-"
+        if src.startswith(("in:", "const:")):
+            return src.split(":", 1)[1]
+        cid, _, pin = src.partition(".")
+        name = f"c{order[int(cid)]}"
+        return name if len(registry[kinds[int(cid)]]["outs"]) == 1 else f"{name}.{pin}"
+
+    lines = []
+    for chip in circuit["chips"]:
+        args = [token(circuit["wires"].get(f"{chip['id']}.{pin}")) for pin in registry[chip["type"]]["ins"]]
+        while args and args[-1] == "-":
+            args.pop()
+        lines.append(f"c{order[chip['id']]} = {chip['type']}({', '.join(args)})")
+    for dest, src in sorted(circuit["wires"].items()):
+        if dest.startswith("out:"):
+            lines.append(f"{dest[4:]} := {token(src)}")
+    return "\n".join(lines) + "\n"
 
 
 def parse_steps(text, inputs, outputs):

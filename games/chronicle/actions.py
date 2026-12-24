@@ -4,6 +4,7 @@ whether anything changed. handle_dict in game.py sends each page message here.
 Split out of game.py on 2026-10-12."""
 
 import report
+import study
 import account as ac
 import myth as mq
 import puzzle as pz
@@ -915,3 +916,38 @@ def _act_unbookmark(req):
             S["bookmarks"].pop(i)
             return True
     raise _Bad("No bookmark with that name.")
+
+
+def _act_note_add(req):
+    error = study.note_add(_set_for(req), req.get("text"), req.get("claim"))
+    if error:
+        raise _Bad(error)
+    return True
+
+
+def _act_note_delete(req):
+    error = study.note_delete(_set_for(req), req.get("n"))
+    if error:
+        raise _Bad(error)
+    return True
+
+
+def _act_mark_add(req):
+    error = study.mark_add(_set_for(req), _str(req, "passage"), req.get("start"), req.get("end"))
+    if error:
+        raise _Bad(error)
+    return True
+
+
+def _act_mark_remove(req):
+    error = study.mark_remove(_set_for(req), _str(req, "passage"), req.get("n"))
+    if error:
+        raise _Bad(error)
+    return True
+
+
+def _act_pin(req):
+    error = study.pin(_set_for(req), req.get("id"))
+    if error:
+        raise _Bad(error)
+    return True

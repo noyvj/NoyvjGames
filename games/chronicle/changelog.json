@@ -1,6 +1,14 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "On a phone: a vertical timeline with a card tray, a century ruler, swipe or tap sorting, long press for sources and bookmarks, double-tap for large text, reading mode, a set saved for offline, and two passages side by side when held sideways."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": "On a computer: Timeline so far in lanes you can reorder, a hover card with sources, a pinboard cause web, a right-click menu with notes, side by side passages with a highlighter, and arrow keys that carry a card."
+    },
+    {
       "date": "2026-12-24",
       "entry": "The hint ladder now works on Cause web, Myth or record, Whose account? and Review too. Hints are free, and nothing shows until you ask."
     },

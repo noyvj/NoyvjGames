@@ -668,10 +668,10 @@
     document.addEventListener("keydown", onKey);
   }
 
-  var GATE_KEYS = { a: "and", o: "or", x: "xor", "n+": "not" };
   function openWindow() { return document.querySelector("[role='dialog']:not([hidden])"); }
 
   function onKey(e) {
+    if (window.LogicGatesKeys) return;       // the Desktop page: desk-keys.js holds every key (and lets you change them)
     if (e.altKey || e.ctrlKey || e.metaKey || !view) return;
     var tag = e.target && e.target.tagName;
     if (/^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(tag)) return;
@@ -679,12 +679,6 @@
     if (key === "u") { e.preventDefault(); if (view.can_undo) send({ action: "undo" }); }
     else if (key === "n") { e.preventDefault(); if (nextOpenLevel()) send({ action: "next" }); }
     else if (key === "escape" && (view.armed || view.target)) { e.preventDefault(); send({ action: "cancel" }); }
-    else if (window.NOYVJ_LAYOUT === "pc" && GATE_KEYS[key + (e.shiftKey ? "+" : "")] && !openWindow()) {
-      // R4-LGPC-7 (Desktop): A, O and X put an AND, OR or XOR chip on the board, Shift+N a NOT (plain N stays "Next level").
-      // The board is laid out by the engine, so a chip lands in its place, not under the cursor.
-      var type = GATE_KEYS[key + (e.shiftKey ? "+" : "")];
-      if (view.palette.some(function (p) { return p.type === type; })) { e.preventDefault(); send({ action: "add", type: type }); }
-    }
   }
 
   function setBusy(busy) {
@@ -714,7 +708,7 @@
     if (window.GameTutorial) window.GameTutorial.init(window.logicGatesTutorialSteps ? window.logicGatesTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "logic-gates" });
   }
 
-  window.LogicGatesPage = { send: send, view: function () { return view; }, announce: announce };
+  window.LogicGatesPage = { send: send, view: function () { return view; }, announce: announce, nextLevel: nextOpenLevel, openWindow: openWindow };
   wire();
   boot().catch(function (err) {
     $("engine-status").textContent = "The workshop could not start (" + err + "). Reload to try again.";

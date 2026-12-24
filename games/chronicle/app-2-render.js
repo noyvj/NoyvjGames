@@ -44,6 +44,7 @@
     }
     renderMethodTip();
     if (A.hintLadder) A.hintLadder.refresh();
+    A.afterRender();
     restoreFocus();
   }
 
@@ -261,6 +262,7 @@
 
   function claimBlock(claim, showText) {
     var box = el("div", "claim");
+    box.chronicleClaim = claim;      // read by the right-click menu and the long-press sheet
     var conf = el("span", "conf " + claim.confidence, claim.symbol + " " + claim.confidence_label);
     conf.setAttribute("title", "How sure the sources are");
     box.appendChild(conf);

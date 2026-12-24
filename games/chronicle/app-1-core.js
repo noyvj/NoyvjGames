@@ -36,7 +36,7 @@
 
   var GAME = "chronicle";
   var PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
-  var ENGINE_MODULES = ["setdata.py", "core.py", "views.py", "actions.py", "puzzle.py", "web.py", "myth.py", "account.py", "decision.py", "review.py", "achievements.py", "report.py"];
+  var ENGINE_MODULES = ["setdata.py", "core.py", "views.py", "actions.py", "puzzle.py", "web.py", "myth.py", "account.py", "decision.py", "review.py", "achievements.py", "report.py", "study.py"];
   var SET_FILES = ["meta", "sources", "entities", "claims", "relations", "sections", "readings"];
   var OPTIONAL_SET_FILES = ["chapters", "accounts", "decisions"];   // chapters, accounts and decision points: a set may have none of them
   var LS_STATE = "chronicle:state";
@@ -62,6 +62,10 @@
   function announce(text) { $("announce").textContent = ""; setTimeout(function () { $("announce").textContent = text; }, 30); }
 
   // ---- difficulty (AN-17, shared/difficulty.js). Page only: no puzzle, grade or save differs between the levels. ----
+  // later parts add a function here; it runs after every redraw
+  var hooks = [];
+  function afterRender() { hooks.forEach(function (fn) { fn(); }); }
+
   function level() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("chronicle") : "normal"; }
   // Easy always shows the earlier / later arrows, Hard never does, Normal follows the player's own saved setting.
   function hintsOn(saved) { return level() === "easy" ? true : (level() === "hard" ? false : !!saved); }
@@ -275,6 +279,8 @@
   A.applyResponse = applyResponse; A.catalog = catalog; A.clear = clear; A.el = el; A.jsonParse = jsonParse;
   A.lsGet = lsGet; A.lsRemove = lsRemove; A.lsSet = lsSet; A.persistState = persistState; A.plural = plural;
   A.renderAchievements = renderAchievements; A.send = send; A.setStatus = setStatus; A.showToast = showToast;
-  A.startEngine = startEngine; A.level = level; A.hintsOn = hintsOn;
+  A.startEngine = startEngine; A.level = level; A.hintsOn = hintsOn; A.hooks = hooks; A.afterRender = afterRender;
+  A.pyodideUrl = PYODIDE_URL; A.engineFiles = ENGINE_MODULES.concat(["game.py"]);
+  A.setFiles = SET_FILES.concat(OPTIONAL_SET_FILES);
   A.hintLadder = null;   // set by app.js wireHints() (QI-54)
 })();

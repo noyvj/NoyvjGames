@@ -9,6 +9,7 @@ import decision as dc
 import myth as mq
 import puzzle as pz
 import review as rv
+import study
 import web as wb
 from setdata import KIND_LABELS, PURPOSES, VANTAGES, format_date, year_of
 from core import (CONFIDENCE_LABELS, HELP, LOAD_PROBLEMS, MODES, MODE_LABELS, S, SETS, SET_ORDER, STRENGTH_LABELS,
@@ -771,7 +772,7 @@ def _picker():
         found, total = _counts(set_id)
         out.append({"id": set_id, "title": cset.title, "status": cset.status, "status_label": cset.status_label,
                     "description": cset.meta.get("description", ""), "found": found, "total": total,
-                    "percent": HELP.percent(set_id)})
+                    "percent": HELP.percent(set_id), "claims": len(cset.claims), "sources": len(cset.sources)})
     return out
 
 
@@ -793,7 +794,7 @@ def _view():
         "web": _web_board(cset), "myth": _myth_board(cset),
         "accounts": _account_chapter_views(cset), "decisions": _decision_chapter_views(cset),
         "account": _account_board(cset), "decision": _decision_board(cset), "review": _review_board(cset),
-        "day": S["day"],
+        "day": S["day"], "notes": study.notes_view(), "marks": study.marks_view(cset), "pins": study.pins_view(),
     }
     view["ladder"] = _mode_ladder(cset, sess)    # after the boards above: they open the mode's session
     return view

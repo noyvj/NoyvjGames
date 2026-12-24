@@ -85,6 +85,9 @@
     }
   }
 
+  // the direct calls (picking a card up) redraw only this board, so tell the later parts too
+  function redrawWeb() { renderWeb(); A.afterRender(); }
+
   // The board as arcs over a line of numbered moments (earliest left): arrowhead at the effect; solid thick line =
   // direct cause, dashed line = contributing cause. aria-hidden: the same facts are written out in the thread list.
   function webSvg(w, threads, numbers) {
@@ -125,8 +128,8 @@
 
   function onWebCard(id) {
     if (!A.view || !A.view.web || A.view.web.status !== "playing") return;
-    if (!A.webPick) { A.webPick = id; renderWeb(); announce("Picked up " + cardTitle(id) + " as the cause. Now pick the moment it led to, or press Escape."); return; }
-    if (A.webPick === id) { A.webPick = null; renderWeb(); announce("Put the card down."); return; }
+    if (!A.webPick) { A.webPick = id; redrawWeb(); announce("Picked up " + cardTitle(id) + " as the cause. Now pick the moment it led to, or press Escape."); return; }
+    if (A.webPick === id) { A.webPick = null; redrawWeb(); announce("Put the card down."); return; }
     var from = A.webPick;
     A.webPick = null;
     var resp = act({ action: "web_link", from: from, to: id });

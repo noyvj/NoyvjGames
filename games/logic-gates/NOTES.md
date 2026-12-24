@@ -229,6 +229,10 @@ The minimap (step 3), index.html directly after the `#board-scroll` div closes:
 ```
 
 ### R4-LGPC-1 (drag a wire pin to pin) and R4-LGPC-4 (chip right-click menu with Open inside): not designed in this pass
+
+Built on 2026-12-25 with the rest of the Desktop items (`desk-*.js`, see CLAUDE.md), so the specs above are history, not
+instructions: the zoom lives in `desk-board.js`, not app.js.
+
 LGPC-1 can follow the zoom: the zoom leaves presses on `[data-pin]` alone on purpose. It needs only the existing `pick`
 action (pick the source on pointerdown, the destination found with `magnetPin` on pointerup), plus a preview line drawn
 in a separate overlay SVG (not inside `#lg-board`, which the engine replaces). LGPC-4 needs an engine view of a chip's

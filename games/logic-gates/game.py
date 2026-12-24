@@ -13,6 +13,7 @@ import levels
 import render
 import state
 import words
+from net import parse_circuit, write_circuit
 from sim import Sim
 
 meta = state.new_meta()
@@ -24,6 +25,7 @@ last_result = None
 probe = {"inputs": {}, "sim": None, "step": None, "prog": None}
 difficulty = "normal"   # AN-17: easy | normal | hard, told to the engine by the page (a per-browser choice, never saved); Normal is the game as it was
 timing_on = False
+looking = None          # (chip type, board chip id or None) while a chip is being looked inside; never saved
 placed = {}             # {level id: {chip id: (x, y)}} chips moved by hand on a phone; the page keeps them, never saved
 
 SIXTEEN = ("FALSE", "A AND B", "A AND NOT B", "A", "NOT A AND B", "B", "A XOR B", "A OR B",
@@ -246,6 +248,64 @@ def _a_remove(req):
     return None
 
 
+def _a_paste(req):
+    """Several chips at once, as one undo step (copy and paste, Duplicate). clip = {"chips": [{"id", "type"}], "wires": {dest: src}}
+    with the copied chips' own ids. Wires between copied chips follow the copies; wires from a switch, a tie or a chip still on
+    the board are kept; anything else is left off."""
+    clip = req.get("clip")
+    chips = clip.get("chips") if isinstance(clip, dict) else None
+    if not isinstance(chips, list) or not chips:
+        return "Nothing to paste."
+    level, circuit = _cur(), _board()
+    allowed = _allowed()
+    if not all(isinstance(c, dict) and type(c.get("id")) is int and c.get("type") in allowed for c in chips):
+        return "Some of those chips are not on your shelf for this level."
+    if len(circuit["chips"]) + len(chips) > level["cap"]:
+        return f"The board holds {level['cap']} chips, so {len(chips)} more will not fit."
+    wires = clip.get("wires")
+    wires = wires if isinstance(wires, dict) else {}
+    snapshot = copy.deepcopy(circuit)
+    top = max([c["id"] for c in circuit["chips"]] + [0])
+    ids = {}
+    for chip in chips:
+        top += 1
+        ids[str(chip["id"])] = top
+        circuit["chips"].append({"id": top, "type": chip["type"]})
+    added = 0
+    for dest, src in sorted(wires.items()):
+        old, _, pin = str(dest).partition(".")
+        if old not in ids or not isinstance(src, str):
+            continue
+        source, _, out = src.partition(".")
+        if not src.startswith(("in:", "const:")) and source in ids:
+            src = f"{ids[source]}.{out}"
+        dest = f"{ids[old]}.{pin}"
+        if state.dest_ok(dest, circuit, level) and state.source_ok(src, circuit, level):
+            circuit["wires"][dest] = src
+            added += 1
+            if not level["loops"] and state.has_loop(circuit, level):
+                del circuit["wires"][dest]
+                added -= 1
+    history.append(snapshot)
+    _trim_history()
+    meta["stats"]["chips"] += len(chips)
+    meta["stats"]["wires"] += added
+    return None
+
+
+def _a_remove_many(req):
+    circuit = _board()
+    ids = req.get("ids")
+    gone = [cid for cid in ids if _chip_by_id(cid) is not None] if isinstance(ids, list) else []
+    if not gone:
+        return "No such chip."
+    _push_history()
+    circuit["chips"] = [c for c in circuit["chips"] if c["id"] not in gone]
+    for cid in gone:
+        _drop_wires_of(circuit, cid)
+    return None
+
+
 def _set_wire(dest, src):
     """Change one wire. Returns an error string or None."""
     level, circuit = _cur(), _board()
@@ -327,13 +387,14 @@ def _a_restore(_req):
 
 
 def _a_start(req):
-    global armed, target
+    global armed, target, looking
     lid = req.get("level")
     if lid != state.SANDBOX and lid not in levels.BY_ID:
         return "Unknown level."
     if not _is_open(lid):
         missing = levels.missing_chips(levels.BY_ID[lid], _solved_ids())
         return "This level is waiting for: " + ", ".join(levels.REGISTRY[c]["label"] for c in missing) + "."
+    looking = None
     meta["current"] = lid
     history.clear()
     armed = target = None
@@ -474,7 +535,57 @@ def _a_timing(req):
     return "NOEVAL"
 
 
-ACTIONS = {"place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
+def _a_inside(req):
+    """Open a built chip up (the Desktop page's window). `id` is a chip on the board (shown with the inputs it has now), `type`
+    a chip on your shelf (all inputs 0); neither closes it. Nothing about the board or the save changes."""
+    global looking
+    cid, ctype = req.get("id"), req.get("type")
+    if cid is None and ctype is None:
+        looking = None
+        return "NOEVAL"
+    if cid is not None:
+        chip = _chip_by_id(cid)
+        ctype = chip["type"] if chip else None
+    elif ctype not in levels.unlocked(_solved_ids()):
+        ctype = None
+    if ctype not in levels.REGISTRY or levels.REGISTRY[ctype]["kind"] != "net":
+        return "Only a chip you built has a circuit inside."
+    looking = (ctype, cid)
+    return "NOEVAL"
+
+
+def _a_load_circuit(req):
+    """A circuit text file (net.py's form) onto the sandbox board, replacing what is there (Undo and Restore bring it back).
+    Lines starting with # are notes. Every chip must be one you have earned."""
+    text = req.get("text")
+    if not isinstance(text, str) or len(text) > 8000:
+        return "That is not a circuit file."
+    text = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+    have = levels.unlocked(_solved_ids())
+    try:
+        circuit = parse_circuit(text, state.SANDBOX_INS, state.SANDBOX_OUTS, levels.REGISTRY)
+    except (ValueError, KeyError, IndexError):
+        return "That file could not be read as a circuit (lines like  p = and(A, B)  and  X := p)."
+    if not circuit["chips"] and not circuit["wires"]:
+        return "That file has no circuit in it."
+    locked = sorted({levels.REGISTRY[c["type"]]["label"] if c["type"] in levels.REGISTRY else c["type"]
+                     for c in circuit["chips"] if c["type"] not in have})
+    if locked:
+        return "It needs chips you have not earned yet: " + ", ".join(locked) + "."
+    if len(circuit["chips"]) > state.SANDBOX_CAP:
+        return f"It has more than the sandbox's {state.SANDBOX_CAP} chips."
+    _a_start({"level": state.SANDBOX})
+    before = copy.deepcopy(_board())
+    history.append(before)
+    if before["chips"] or before["wires"]:
+        meta["backup"][state.SANDBOX] = before
+    meta["work"][state.SANDBOX] = circuit
+    meta["stats"]["chips"] += len(circuit["chips"])
+    meta["stats"]["wires"] += len(circuit["wires"])
+    return None
+
+
+ACTIONS = {"load_circuit": _a_load_circuit, "inside": _a_inside, "paste": _a_paste, "remove_many": _a_remove_many, "place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
            "clear": _a_clear, "restore": _a_restore, "start": _a_start, "next": _a_next, "flip": _a_flip, "script": _a_script,
            "manual": _a_manual, "hint": _a_hint, "answer": _a_place_answer, "difficulty": _a_difficulty, "timing": _a_timing}
 READ_ONLY = ("open", "reset")
@@ -611,9 +722,14 @@ def _timing():
     inputs = {n: 0 for n in level["ins"]}
     switch_bits = {n: [] for n in level["ins"]}
     lamp_bits = {n: [] for n in level["outs"]}
+    pins = [(f"{c['id']}.{pin}", f"{levels.REGISTRY[c['type']]['label']} #{c['id']} {pin}")
+            for c in circuit["chips"] for pin in levels.REGISTRY[c["type"]]["outs"]]
+    pin_bits = {src: [] for src, _name in pins}
     for step in level["steps"]:
         inputs.update(step["set"])
         sim.step(inputs)
+        for src in pin_bits:
+            pin_bits[src].append(sim.top_value(src))
         for name in level["ins"]:
             switch_bits[name].append(1 if inputs.get(name) else 0)
         for name in level["outs"]:
@@ -632,7 +748,34 @@ def _timing():
         rows.append({"name": name, "kind": "switch", "bits": switch_bits[name]})
     for name in level["outs"]:
         rows.append({"name": name, "kind": "lamp", "bits": lamp_bits[name]})
-    return {"steps": len(level["steps"]), "rows": rows}
+    wires = [{"name": name, "kind": "chip", "bits": pin_bits[src]} for src, name in pins]
+    return {"steps": len(level["steps"]), "rows": rows, "wires": wires}
+
+
+def _inside():
+    """The circuit inside the chip being looked at, drawn like a board. Its values are a fresh copy's, on the chip's inputs."""
+    if looking is None:
+        return None
+    ctype, cid = looking
+    d = levels.REGISTRY[ctype]
+    if cid is not None:
+        chip = _chip_by_id(cid)
+        if chip is None or chip["type"] != ctype:
+            return None
+    wires = _board()["wires"]
+    inputs = {pin: _value(wires.get(f"{cid}.{pin}")) if cid is not None else 0 for pin in d["ins"]}
+    level = {"ins": d["ins"], "outs": d["outs"]}
+    sim = Sim(check.build_prog(level, d["net"]))
+    sim.step(inputs)
+
+    def value(src):
+        if src.startswith("in:"):
+            return inputs.get(src[3:], 0)
+        return int(src[6:]) if src.startswith("const:") else sim.top_value(src)
+
+    svg, width = render.draw(level, d["net"], value, inputs)
+    return {"type": ctype, "id": cid, "label": d["label"], "svg": svg, "width": width, "text": words.describe(d["net"], d["outs"]),
+            "inputs": [{"pin": pin, "value": inputs[pin]} for pin in d["ins"]]}
 
 
 def view():
@@ -664,7 +807,7 @@ def view():
         "table": _table(level) if not sandbox else None,
         "sandbox": {"found": len(meta["found"]), "total": 256,
                     "sixteen": [{"name": n, "found": any(code_name(c) == n for c in meta["found"])} for n in SIXTEEN]},
-        "info": info.view(), "timing": _timing(), "difficulty": difficulty,
+        "info": info.view(), "timing": _timing(), "inside": _inside(), "circuit_text": write_circuit(circuit, levels.REGISTRY), "difficulty": difficulty,
         "story": [{"name": lv["name"], "text": lv["log"]} for lv in levels.LEVELS if recs.get(lv["id"], {}).get("solved")],
     }
     if sandbox:
@@ -712,10 +855,10 @@ def handle(request_json):
 
 
 def _reset():
-    global meta, armed, target, last_result
+    global meta, armed, target, last_result, looking
     meta = state.new_meta()
     history.clear()
-    armed = target = None
+    armed = target = looking = None
     last_result = None
     probe.update({"inputs": {}, "sim": None, "step": None, "prog": None})
 
