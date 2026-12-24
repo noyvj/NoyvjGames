@@ -49,6 +49,17 @@ def _setting_flag(name, default=False):
         return default
 
 
+def _notify_rendered():
+    """Tells the page's ring tools (loop-bus.js) that the page was redrawn; silent without it."""
+    window = _window()
+    hook = getattr(window, "loopRendered", None) if window is not None else None
+    if hook is not None:
+        try:
+            hook()
+        except Exception:  # noqa: BLE001 -- a helper must never break the redraw
+            pass
+
+
 def _haptic(pattern):
     """GH-29: a short vibration when the player has switched it on (settings.js decides; silent otherwise)."""
     window = _window()

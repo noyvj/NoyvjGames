@@ -152,3 +152,7 @@ html[data-layout="pc"] #slot-switcher .slot-row { width: min(36rem, 100%); }
 html[data-layout="pc"] #slot-switcher .slot-rename { margin: 0; }
 html[data-layout="pc"] #slot-switcher .slot-rename[open] { position: absolute; left: 0; top: 100%; z-index: 40; min-width: 15rem; padding: 0.4rem 0.8rem 0.7rem; border-radius: 10px; background: var(--pc-window-bg, #16151d); border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); }
 html[data-layout="pc"] #slot-switcher .slot-rename:not([open]) { align-self: center; }
+
+/* Ring tools: the live ring is bigger than the decorative one, and short windows keep it a little smaller. */
+#circularity .loop-ring.loop-ring--live { width: 210px; height: 210px; margin: 1.4rem auto 2.4rem; }
+@media (max-height: 780px) { #circularity .loop-ring.loop-ring--live { width: 180px; height: 180px; margin: 1.2rem auto 2.2rem; } }

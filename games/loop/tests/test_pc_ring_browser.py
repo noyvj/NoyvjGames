@@ -1,0 +1,42 @@
+"""The Desktop ring tools in a real browser (pc.html)."""
+import pytest
+from browser_helpers import READY
+
+sync_api = pytest.importorskip("playwright.sync_api")
+
+
+def open_pc(p, base, width=1280, height=800):
+    browser = p.chromium.launch()
+    ctx = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
+    ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+    page = ctx.new_page()
+    page.page_errors = []
+    page.on("pageerror", lambda error: page.page_errors.append(str(error)))
+    page.goto(base + "pc.html#play")
+    page.wait_for_function(READY, timeout=90000)
+    page.wait_for_selector("#loop-plan-bar")
+    page.evaluate("document.querySelectorAll('#tutorial-overlay').forEach((n) => n.remove())")
+    return browser, page
+
+
+def test_dragging_a_grip_plans_and_only_the_button_buys(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        grip = page.locator(".loop-grip--repair")
+        grip.scroll_into_view_if_needed()
+        box = grip.bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x, y - 45, steps=4)
+        page.mouse.up()
+        assert grip.get_attribute("aria-valuenow") == "3"
+        assert "Plan costs 60" in page.inner_text(".loop-plan-summary")
+        assert page.inner_text("#repair-count") == "0" and page.inner_text("#funds-display") == "Funds: 300"
+        grip.press("ArrowDown")
+        assert grip.get_attribute("aria-valuenow") == "2"
+        page.click("#loop-plan-buy")
+        page.wait_for_function("document.getElementById('repair-count').innerText === '2'")
+        page.wait_for_function("document.querySelector('.loop-grip--repair').getAttribute('aria-valuenow') === '0'")
+        assert page.page_errors == []
+        browser.close()

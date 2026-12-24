@@ -1,0 +1,30 @@
+"""loop_ringtools.py: the reads and purchases behind the ring tools on the Desktop and phone layouts."""
+
+import json
+
+
+def test_a_preview_leaves_the_chain_alone(game_env):
+    game = game_env.module
+    before = game.ring_state()
+    preview = json.loads(game.preview_split(json.dumps({"repair": 3, "recycle": 1})))
+    assert preview["bought"] == {"repair": 3, "recycle": 1}
+    assert preview["cost"] == 90 and preview["funds"] == 210
+    assert preview["fraction"] > preview["before"]["fraction"]
+    assert game.ring_state() == before
+
+
+def test_a_split_buys_by_the_ordinary_rules(game_env):
+    game = game_env.module
+    assert game.apply_split(json.dumps({"repair": 2, "reuse": 1})) == "bought"
+    assert game.chain.circularity_investment == {"repair": 2, "reuse": 1, "recycle": 0}
+    assert game.chain.funds == 300 - 65
+    assert game_env.elements["repair-count"].innerText == "2"
+
+
+def test_a_split_never_overspends_and_junk_is_ignored(game_env):
+    game = game_env.module
+    for junk in ("not json", "[1]", '{"gold": 5}', '{"repair": -2}', '{"repair": true}'):
+        assert game.apply_split(junk) == "nothing"
+    assert game.apply_split(json.dumps({"recycle": 1000})) == "bought"
+    assert game.chain.circularity_investment["recycle"] == 10 and game.chain.funds == 0
+    assert game.apply_split(json.dumps({"repair": 1})) == "nothing"

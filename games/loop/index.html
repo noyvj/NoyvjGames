@@ -73,6 +73,7 @@
 <link rel="stylesheet" href="style-4-maps.css">
 <link rel="stylesheet" href="style-5-options.css">
 <link rel="stylesheet" href="style-6-features.css">
+<link rel="stylesheet" href="style-7-tools.css">
 <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../../shared/theme-light-games.css">
   <script src="../../shared/theme.js" data-floating-toggle></script>
@@ -128,14 +129,9 @@
       <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
       <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your chain runs itself. Yours is not changed.">👁 Watch mode</button>
       <button id="achievements-toggle-button" class="secondary achievements-toggle" type="button">Loading...</button>
-      <!-- K16 (planning/TODO.md "What's New" changelog, site-wide goal):
-           a small in-game highlights panel, same hidden-until-opened idiom
-           as the achievements panel above. -->
+      <!-- What's New changelog panel. -->
       <button id="changelog-toggle-button" class="secondary" type="button">Loading...</button>
-      <!-- Site-wide settings panel (planning/TODO.md, origin A9): consolidated
-           text-scale + reduced-motion controls. See settings.js -- plain JS,
-           independent of Pyodide, same as Continuum's Phase 5
-           accessibility.js/Aftermath+Herd+Thaw's settings.js this pattern is modeled on. -->
+      <!-- Settings panel: settings.js, plain JS. -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
     <div id="next-up-chip"></div>
@@ -391,17 +387,7 @@
       <p id="score-display" class="status-line">Score: 300</p>
       <p id="score-breakdown-display" class="comparison-message">Score = funds (300) + circular bonus (0) = 300</p>
       <details class="info-toggle"><summary>i</summary><p>Score isn't just your funds — it also adds a direct bonus (up to 300) for your lifetime circular share, so closing the loop is rewarded on its own terms even beyond the extraction costs it helps you dodge.</p></details>
-      <!-- UI decluttering pass (planning/TODO.md closing task): these five
-           lines used to trail directly off the Loop-closure meter above
-           with no grouping at all -- a streak counter, a trend read, a
-           projection, and two real-world comparisons all just running
-           together as plain text. None of them are per-click actionable
-           (unlike the meters/investment rows above), so they're grouped
-           under one disclosure, collapsed by default, matching the
-           `.ticker-history-toggle` block-level pattern already used for
-           Tide's expandable ticker history. Purely a markup wrapper --
-           game.py's render() still writes into the same element ids
-           exactly as before, open or closed. -->
+      <!-- Streak, trend and comparisons, collapsed by default (see NOTES.md). -->
       <!-- GH-5 / FY-38: a scripted straight-line rival to race (opt-in; changes nothing for you). -->
       <details id="rival-panel" class="stats-detail-toggle">
         <summary>🏁 Rival Corporation</summary>
@@ -774,12 +760,11 @@
   </script>
   <script src="community-compare.js"></script>
   <script src="../../shared/difficulty.js"></script>
+  <script src="loop-bus.js"></script>
+  <script src="loop-ring.js"></script>
+  <script src="pc-plan.js"></script>
   <script src="boot.js"></script>
-  <!--
-    SAVE-BUTTON-INTEGRATION.md: shared save widget, same pattern as SOL
-    (the reference integration). game.py exposes get_state()/load_state();
-    the widget itself is untouched per-game.
-  -->
+  <!-- Shared save widget: game.py exposes get_state()/load_state(). -->
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="loop"></script>
   <script src="../../shared/opening-screen.js" data-game-id="loop" data-tagline="Close a straight supply chain into a loop." data-game-name="Loop"></script>
@@ -800,13 +785,7 @@
       navigator.serviceWorker.register("../../sw.js");
     }
   </script>
-  <!--
-    Milestone 6 feedback prompt: plain JS, not Pyodide/game.py — same
-    documented exception used across the other games (trivial POST to
-    the shared ratings API, not game state, so no Python/pytest coverage
-    needed). Reuses the schema Canopy already extended with a `response`
-    field; no backend changes needed here.
-  -->
+  <!-- Feedback prompt: plain JS, a POST to the shared ratings API. -->
   <script src="../../shared/offline-status.js" data-game-id="loop"></script>
   <script src="feedback.js"></script>
   <script src="../../shared/run-code.js"></script>
