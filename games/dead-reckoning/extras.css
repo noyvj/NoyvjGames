@@ -11,6 +11,14 @@
 .view-scale i { display: block; height: 0.5rem; border: 2px solid var(--text); border-top: 0; }
 html[data-layout="pc"] #pc-stage > #chart-panel .chart-tools { flex: 0 0 auto; }
 
+/* ---- the chart menu and pencil fix marks -------------------------------------------------------- */
+.chart-menu { position: fixed; z-index: 1200; display: flex; flex-direction: column; gap: 0.2rem; min-width: 14rem; max-width: min(20rem, 92vw); padding: 0.4rem;
+  background: var(--panel); color: var(--text); border: 2px solid var(--edge); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.chart-menu p { margin: 0 0.3rem 0.2rem; font-size: 0.8rem; color: var(--muted); }
+.chart-menu button { text-align: left; min-height: 2.75rem; }
+.dr-pencil-cross { stroke: var(--text); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.dr-pencil-label { font-weight: 700; }
+
 /* ---- the readout under the cursor (chart-tools.js) ---------------------------------------------- */
 .hover-readout { min-height: 3em; margin: 0.3rem 0 0; font-variant-numeric: tabular-nums; }
 html[data-layout="pc"] #pc-stage > #chart-panel .hover-readout { flex: 0 0 auto; }

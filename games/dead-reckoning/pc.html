@@ -211,6 +211,8 @@
         <button type="button" data-view="in" aria-label="Zoom in">+</button>
         <button type="button" data-view="out" aria-label="Zoom out">&minus;</button>
         <button type="button" data-view="centre">Recentre</button>
+        <button id="chart-menu-button" type="button" aria-haspopup="menu" hidden>Chart tools&hellip;</button>
+        <button id="clear-marks-button" type="button" hidden>Clear fix marks</button>
       </div>
       <p id="hover-readout" class="note hover-readout" hidden></p>
       <p id="measure-readout" class="note" aria-live="polite">Hold R and drag on the chart to measure a distance and bearing.</p>
@@ -401,6 +403,7 @@
       "Quick turn buttons change the heading of the selected leg by 5 or 15 degrees",
       "Hold R and drag on the chart: measure distance and bearing",
       "Desktop page: the mouse wheel zooms the chart, dragging pans it, C recentres; a focused chart takes + - arrows and Home",
+      "Desktop page: right click the chart, or Shift+F10 on it, for fix marks, measuring from the ship and waypoints",
     ],
   });
 </script>

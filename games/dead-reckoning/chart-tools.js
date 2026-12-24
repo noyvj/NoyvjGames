@@ -1,7 +1,9 @@
 /* Dead Reckoning -- tools that work on the chart itself. Loaded after chart-view.js.
    Desktop page: a readout of the spot under the cursor, or of the ruler's marked point P for the keyboard (R4-DEPC-3): position in nautical
    miles, the stream there as an arrow and words, and the tide at the clock hour of the selected leg. It reads only what the chart prints
-   (view.sea), never the truth. */
+   (view.sea), never the truth.
+   Fix marks are the player's own pencil crosses, kept on this device per chart and never part of a save. A right click (or the Chart tools
+   button, or Shift+F10 on the focused chart) opens a small menu: drop a fix mark, measure from the ship, add a waypoint (R4-DEPC-4). */
 (function () {
   "use strict";
   var app = window.DeadReckoningApp;
@@ -61,6 +63,176 @@
     if (box.textContent !== text) box.textContent = text;
   }
 
+  // ---- fix marks ------------------------------------------------------------------------------------
+  var MARKS_KEY = "dead-reckoning:marks", MARKS_MAX = 20, CHARTS_MAX = 12;
+  function allMarks() {
+    try {
+      var all = JSON.parse(localStorage.getItem(MARKS_KEY));
+      return Array.isArray(all) ? all.filter(function (e) { return e && typeof e.chart === "string" && Array.isArray(e.marks); }) : [];
+    } catch (e) { return []; }
+  }
+  function marksOf(chartId) {
+    var found = allMarks().filter(function (e) { return e.chart === chartId; })[0];
+    return (found ? found.marks : []).filter(function (m) { return Array.isArray(m) && isFinite(m[0]) && isFinite(m[1]); }).slice(0, MARKS_MAX);
+  }
+  function saveMarks(chartId, marks) {
+    var all = allMarks().filter(function (e) { return e.chart !== chartId; });
+    if (marks.length) all.unshift({ chart: chartId, marks: marks });
+    try { localStorage.setItem(MARKS_KEY, JSON.stringify(all.slice(0, CHARTS_MAX))); } catch (e) { /* pencil marks are a convenience */ }
+  }
+  function drawMarks(view) {
+    var svg = holder.querySelector("svg.dr-chart");
+    if (!svg) return;
+    var old = svg.querySelector(".dr-pencil");
+    if (old) old.remove();
+    var marks = marksOf(view.chart.id);
+    var clear = $("clear-marks-button");
+    if (clear) clear.hidden = !marks.length;
+    if (!marks.length) return;
+    var NS = "http://www.w3.org/2000/svg", f = view.frame;
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "dr-pencil");
+    marks.forEach(function (m, i) {
+      var x = f.left + m[0] * f.s, y = f.top + (f.size - m[1]) * f.s;
+      var cross = document.createElementNS(NS, "path");
+      cross.setAttribute("class", "dr-pencil-cross");
+      cross.setAttribute("d", "M" + (x - 6) + "," + (y - 6) + " L" + (x + 6) + "," + (y + 6) + " M" + (x - 6) + "," + (y + 6) + " L" + (x + 6) + "," + (y - 6));
+      var label = document.createElementNS(NS, "text");
+      label.setAttribute("class", "dr-label dr-pencil-label");
+      label.setAttribute("x", x + 9);
+      label.setAttribute("y", y - 6);
+      label.textContent = "M" + (i + 1);
+      g.appendChild(cross);
+      g.appendChild(label);
+    });
+    svg.appendChild(g);
+  }
+  function addMark(pt) {
+    var view = app.view();
+    if (!view || !pt) return;
+    var marks = marksOf(view.chart.id);
+    marks.push([Math.round(pt.x * 10) / 10, Math.round(pt.y * 10) / 10]);
+    if (marks.length > MARKS_MAX) marks.shift();
+    saveMarks(view.chart.id, marks);
+    drawMarks(view);
+    app.toast("Fix mark M" + marks.length + " at " + fmt(pt.x) + " east, " + fmt(pt.y) + " north.");
+  }
+  function clearMarks() {
+    var view = app.view();
+    saveMarks(view.chart.id, []);
+    drawMarks(view);
+    app.toast("Fix marks cleared.");
+  }
+
+  // ---- what the menu does ---------------------------------------------------------------------------
+  function markPoint(pt) {
+    app.send({ action: "point", x: pt.x, y: pt.y });
+    $("ruler").open = true;
+  }
+  function measureFromShip(pt) {
+    markPoint(pt);
+    var p = app.view().point;
+    if (p) $("measure-readout").textContent = "From the ship (the end of your plot): " + fmt(p.distance) + " nm on " + deg(p.bearing) + ".";
+  }
+  function addWaypoint(pt) {
+    markPoint(pt);
+    app.select(app.view().legs.length);
+    app.send({ action: "helper", kind: "naive", target: "point" });
+  }
+
+  // The middle of what is on screen: where a keyboard-opened menu works when no point is marked.
+  function middle() {
+    var box = holder.getBoundingClientRect();
+    return app.chartXY(box.left + box.width / 2, box.top + box.height / 2);
+  }
+
+  var menu = null, menuFrom = null;
+  function closeMenu(refocus) {
+    if (!menu) return;
+    menu.remove();
+    menu = null;
+    if (refocus && menuFrom && document.contains(menuFrom)) menuFrom.focus({ preventScroll: true });
+  }
+  function openMenu(pt, clientX, clientY, from) {
+    closeMenu(false);
+    var view = app.view();
+    if (!view || view.phase !== "plan" || !pt) return;
+    menuFrom = from || null;
+    menu = document.createElement("div");
+    menu.id = "chart-menu";
+    menu.className = "chart-menu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", "Chart tools at " + fmt(pt.x) + " east, " + fmt(pt.y) + " north");
+    var head = document.createElement("p");
+    head.textContent = "At " + fmt(pt.x) + " east, " + fmt(pt.y) + " north";
+    menu.appendChild(head);
+    var hard = window.NoyvjDifficulty && window.NoyvjDifficulty.get("dead-reckoning") === "hard";
+    var items = [["Drop a fix mark", function () { addMark(pt); }], ["Measure from the ship", function () { measureFromShip(pt); }],
+      ["Add a waypoint (a leg steered straight to it)" + (hard ? ": off on Hard" : ""), function () { addWaypoint(pt); }, hard]];
+    if (marksOf(view.chart.id).length) items.push(["Clear my fix marks", clearMarks]);
+    items.forEach(function (item) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.textContent = item[0];
+      if (item[2]) b.setAttribute("aria-disabled", "true");
+      b.addEventListener("click", function () {
+        if (item[2]) return;
+        closeMenu(true);
+        item[1]();
+      });
+      menu.appendChild(b);
+    });
+    menu.addEventListener("keydown", function (e) {
+      var all = Array.prototype.slice.call(menu.querySelectorAll("button"));
+      var i = all.indexOf(document.activeElement);
+      if (e.key === "Tab") closeMenu(true);
+      else if (e.key === "ArrowDown") all[(i + 1) % all.length].focus();
+      else if (e.key === "ArrowUp") all[(i + all.length - 1) % all.length].focus();
+      else { if (e.key !== "Enter" && e.key !== " ") e.stopPropagation(); return; }
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    document.body.appendChild(menu);
+    menu.style.left = Math.max(4, Math.min(clientX, window.innerWidth - menu.offsetWidth - 4)) + "px";
+    menu.style.top = Math.max(4, Math.min(clientY, window.innerHeight - menu.offsetHeight - 4)) + "px";
+    menu.querySelector("button").focus({ preventScroll: true });
+  }
+  function openMenuAtFocus(from) {
+    var view = app.view();
+    var box = holder.getBoundingClientRect();
+    var pt = view && view.point ? { x: view.point.x, y: view.point.y } : middle();
+    openMenu(pt, box.left + box.width / 2, box.top + box.height / 3, from);
+  }
+
+  if (PC) {
+    holder.addEventListener("contextmenu", function (e) {
+      var pt = app.chartXY(e.clientX, e.clientY);
+      if (!pt || app.view().phase !== "plan") return;
+      e.preventDefault();
+      openMenu(pt, e.clientX, e.clientY, holder);
+    });
+    holder.addEventListener("keydown", function (e) {
+      if (e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey)) {
+        e.preventDefault();
+        openMenuAtFocus(holder);
+      }
+    });
+    // Escape closes the menu only. The Desktop shell also listens for Escape (it opens its own Menu), so mark the key as used first.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !menu) return;
+      e.__pcMenuOpened = true;
+      e.preventDefault();
+      e.stopPropagation();
+      closeMenu(true);
+    }, true);
+    var toolsButton = $("chart-menu-button");
+    toolsButton.hidden = false;
+    toolsButton.addEventListener("click", function () { openMenuAtFocus(toolsButton); });
+    $("clear-marks-button").addEventListener("click", clearMarks);
+    document.addEventListener("pointerdown", function (e) { if (menu && !menu.contains(e.target)) closeMenu(false); });
+  }
+
   if (PC) {
     holder.addEventListener("mousemove", function (e) {
       hover = app.chartXY(e.clientX, e.clientY);
@@ -68,5 +240,10 @@
     });
     holder.addEventListener("mouseleave", function () { hover = null; show(); });
   }
-  app.onRender(show);
+  app.onRender(function (view) {
+    closeMenu(false);
+    drawMarks(view);
+    show();
+  });
+  window.DeadReckoningTools = { addMark: addMark, clearMarks: clearMarks, marks: marksOf, middle: middle };
 })();

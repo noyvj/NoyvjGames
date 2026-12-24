@@ -62,3 +62,29 @@ def test_hovering_reads_the_position_and_the_charted_stream(base):
         assert "true_set" not in str(page.evaluate("DeadReckoningApp.view().sea"))
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_chart_menu_drops_marks_measures_and_adds_a_waypoint(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        box = page.locator("#chart-holder").bounding_box()
+        mx, my = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.mouse.click(mx, my, button="right")
+        page.click("#chart-menu >> text=Drop a fix mark")
+        assert page.locator(".dr-pencil-cross").count() == 1
+        page.mouse.click(mx, my, button="right")
+        page.click("#chart-menu >> text=Measure from the ship")
+        assert "nm on" in page.text_content("#measure-readout")
+        page.mouse.click(mx + 20, my, button="right")
+        page.click("#chart-menu >> text=Add a waypoint")
+        assert page.text_content("#total-legs") == "1"
+        # the keyboard way in: the button, arrows and Escape
+        page.click("#chart-menu-button")
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("Escape")
+        assert page.locator("#chart-menu").count() == 0
+        assert page.evaluate("document.activeElement.id") == "chart-menu-button"
+        page.click("#clear-marks-button")
+        assert page.locator(".dr-pencil-cross").count() == 0
+        assert page.page_errors == []
+        browser.close()
