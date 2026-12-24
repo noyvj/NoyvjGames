@@ -126,3 +126,29 @@ def test_the_poacher_banner_drives_off_with_a_tap_and_swipes_away(base):
         assert page.query_selector(".plot-poacher"), "swiping away must not drive the poacher off"
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_tab_strip_shows_one_card_and_a_flick_moves_along(base):
+    from phone_helpers import touch
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320)
+        page.wait_for_selector("#tab-strip")
+        page.click("#tab-contracts")
+        page.wait_for_selector("#contracts-panel:not([hidden])")
+        assert page.is_hidden("#plot-grid") and page.is_hidden("#action-panel")
+        assert page.get_attribute("#tab-contracts", "aria-current") == "page"
+        assert page.evaluate("document.documentElement.scrollWidth") <= 320
+        x, y = page.eval_on_selector("#game h1", "e => { const r = e.getBoundingClientRect(); return [r.x, r.y + r.height / 2]; }")
+        touch(page, [[(x + 220, y)], [(x + 120, y)], [(x + 40, y)]])
+        page.wait_for_selector("#vault-panel:not([hidden])")
+        assert page.is_hidden("#contracts-panel")
+        page.click("#tab-almanac")
+        page.wait_for_selector("#almanac-panel:not([hidden])")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#plot-grid", state="visible")
+        assert page.get_attribute("#tab-plots", "aria-current") == "page"
+        page.click("#tab-contracts")
+        page.click("#tab-plots")
+        assert page.is_hidden("#contracts-panel") and page.is_visible("#action-panel")
+        assert page.page_errors == []
+        browser.close()

@@ -323,5 +323,115 @@
   }
   new MutationObserver(syncBanner).observe(grid, { childList: true });
 
+  // --- R4-CAMO-9: a bottom tab strip, one card-sized screen at a time -------------------------------------------
+  var TABS = [
+    { id: "plots", icon: "\ud83c\udf33", label: "Plots" },
+    { id: "contracts", icon: "\ud83d\udcdc", label: "Contracts" },
+    { id: "vault", icon: "\ud83c\udf30", label: "Vault" },
+    { id: "almanac", icon: "\ud83d\udcda", label: "Almanac" },
+  ];
+  var strip = null;
+  var activeTab = "plots";
+  var plotsScroll = 0;
+  var game = document.getElementById("game");
+
+  function panelOf(id) { return document.getElementById(id + "-panel"); }
+
+  function paintTabs() {
+    TABS.forEach(function (tab) {
+      document.documentElement.classList.toggle("canopy-tab-" + tab.id, activeTab === tab.id && tab.id !== "plots");
+      var button = strip && strip.querySelector("#tab-" + tab.id);
+      if (!button) return;
+      if (tab.id === activeTab) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
+    });
+    document.documentElement.classList.toggle("canopy-on-card", activeTab !== "plots");
+  }
+
+  function showTab(id) {
+    var from = activeTab;
+    if (id === from) return;
+    if (from === "plots") plotsScroll = window.scrollY;
+    activeTab = id;
+    TABS.forEach(function (tab) {
+      var panel = panelOf(tab.id);
+      var toggle = document.getElementById(tab.id + "-toggle-button");
+      // The panels' open state belongs to the game, so their own buttons open and close them.
+      if (panel && toggle && panel.hidden === (tab.id === id)) toggle.click();
+    });
+    paintTabs();
+    window.scrollTo(0, id === "plots" ? plotsScroll : 0);
+  }
+
+  function stepTab(step) {
+    var at = TABS.findIndex(function (tab) { return tab.id === activeTab; });
+    var next = TABS[at + step];
+    if (next) showTab(next.id);
+  }
+
+  // A sideways flick moves between cards (it only changes the view). The forest keeps its own gestures.
+  var flick = null;
+  function flickStart(e) {
+    flick = null;
+    if (!strip || e.touches.length !== 1 ||
+        e.target.closest("input, select, textarea, .forest-viewport, .vault-tree, .forest-log-list, table")) return;
+    flick = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }
+  function flickEnd(e) {
+    if (!flick) return;
+    var dx = e.changedTouches[0].clientX - flick.x;
+    var dy = e.changedTouches[0].clientY - flick.y;
+    flick = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) stepTab(dx < 0 ? 1 : -1);
+  }
+
+  function mountTabs() {
+    if (strip || window.NOYVJ_LAYOUT === "pc") return;
+    strip = document.createElement("nav");
+    strip.id = "tab-strip";
+    strip.className = "tab-strip";
+    strip.setAttribute("aria-label", "Screens");
+    TABS.forEach(function (tab) {
+      var button = makeButton("tab-" + tab.id, "", tab.label, function () { showTab(tab.id); });
+      button.removeAttribute("title");
+      button.innerHTML = '<span aria-hidden="true">' + tab.icon + "</span><span>" + tab.label + "</span>";
+      strip.appendChild(button);
+    });
+    document.body.appendChild(strip);
+    document.documentElement.classList.add("canopy-has-tabs");
+    paintTabs();
+  }
+
+  function unmountTabs() {
+    if (!strip) return;
+    showTab("plots");
+    strip.remove();
+    strip = null;
+    document.documentElement.classList.remove("canopy-has-tabs");
+  }
+
+  function applyTabs() {
+    if (PHONE.matches) mountTabs(); else unmountTabs();
+  }
+
+  // Closing a card with its own button (or Esc) goes back to the plots.
+  TABS.slice(1).forEach(function (tab) {
+    var panel = panelOf(tab.id);
+    if (!panel) return;
+    new MutationObserver(function () {
+      if (strip && activeTab === tab.id && panel.hidden) { activeTab = "plots"; paintTabs(); }
+    }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+  });
+  if (game) {
+    game.addEventListener("touchstart", flickStart, { passive: true });
+    game.addEventListener("touchend", flickEnd, { passive: true });
+  }
+  PHONE.addEventListener("change", applyTabs);
+  // The panels' buttons work once the engine has loaded.
+  var waitForTabs = window.setInterval(function () {
+    if (!window.pyodide || !window.pyodide.globals.get("get_state")) return;
+    window.clearInterval(waitForTabs);
+    applyTabs();
+  }, 300);
+
   buzzSetting();
 })();

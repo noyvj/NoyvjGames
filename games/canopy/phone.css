@@ -118,3 +118,27 @@
 #poacher-banner button { min-height: 56px; margin: 0; border-radius: 10px; border: 2px solid #ff9a7a; background: #5a1f17; color: #fff; }
 #poacher-drive { flex: 1 1 auto; min-width: 0; font-size: 1rem; font-weight: 600; }
 #poacher-dismiss { flex: 0 0 48px; font-size: 1.1rem; }
+
+/* R4-CAMO-9: the tab strip sits on the ad bar; the dock, pills and arc move up by its height. */
+.tab-strip { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 151; display: flex; height: 52px; background: #14221a; border-top: 1px solid #3c5a46; }
+.tab-strip button {
+  flex: 1 1 0; min-width: 0; margin: 0; padding: 0.15rem; border: 0; border-radius: 0; background: transparent; color: #cfe0d3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.7rem;
+}
+.tab-strip button[aria-current="page"] { background: #24402f; color: #fff; box-shadow: inset 0 3px 0 #9bc873; font-weight: 700; }
+@media (max-width: 640px) {
+  html.canopy-has-tabs #action-panel.mobile-docked { bottom: 102px; }
+  html.canopy-has-tabs #mobile-info-dock.mobile-docked { bottom: calc(var(--action-dock-h, 90px) + 108px); }
+  html.canopy-has-tabs body #story-toggle { bottom: calc(var(--action-dock-h, 90px) + 108px); }
+  html.canopy-has-tabs .thumb-arc { bottom: calc(var(--action-dock-h, 90px) + 154px); }
+  html.canopy-has-tabs body { padding-bottom: calc(var(--action-dock-h, 90px) + 150px); }
+  html.canopy-has-tabs.canopy-has-arc body { padding-bottom: calc(var(--action-dock-h, 90px) + 302px); }
+
+  /* A card tab shows its panel alone. */
+  html.canopy-on-card #game > :not(.hub-back-link):not(h1):not(#contracts-panel):not(#vault-panel):not(#almanac-panel) { display: none !important; }
+  html.canopy-on-card #action-panel, html.canopy-on-card #mobile-info-dock, html.canopy-on-card .thumb-arc,
+  html.canopy-on-card #stakeholder-badge, html.canopy-on-card body #story-toggle { display: none !important; }
+  html.canopy-on-card #contracts-panel:not([hidden]), html.canopy-on-card #vault-panel:not([hidden]),
+  html.canopy-on-card #almanac-panel:not([hidden]) { min-height: 60vh; }
+  html.canopy-on-card.canopy-has-tabs body { padding-bottom: 120px; }
+}
