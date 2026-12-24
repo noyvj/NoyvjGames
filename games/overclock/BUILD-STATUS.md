@@ -4,9 +4,10 @@ Updated after every milestone. Read `planning/overclock-plan.md`, `CLAUDE.md` he
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Reactor Ring engine: engine.py, content.py, content/{modules,ships,enemies}.json, 26 tests.
 
 ## Next
-- M1 Theme.
+- M2 sectors, runs and score.
 
 ## Open problems / notes
 - (none yet)

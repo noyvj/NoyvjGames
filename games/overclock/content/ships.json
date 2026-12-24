@@ -1,0 +1,7 @@
+{
+  "ships": [
+    {"id": "wren", "name": "Wren", "slots": 6, "swaps": 2, "starter": true, "text": "6 slots, 2 swaps a turn.", "default": ["laser", "shield", "laser", "amplifier", "coolant", "repair"]},
+    {"id": "skiff", "name": "Skiff", "slots": 5, "swaps": 2, "starter": false, "text": "5 slots: each module comes round sooner.", "default": ["laser", "shield", "laser", "amplifier", "coolant"]},
+    {"id": "heron", "name": "Heron", "slots": 8, "swaps": 3, "starter": false, "text": "8 slots, 3 swaps a turn.", "default": ["laser", "shield", "laser", "amplifier", "coolant", "repair", "shield", "amplifier"]}
+  ]
+}
