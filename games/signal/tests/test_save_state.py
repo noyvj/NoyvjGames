@@ -28,6 +28,7 @@ def test_state_is_json_safe_and_has_the_documented_keys(g):
     assert set(state) == {
         "schema", "stats", "days", "practice", "practice_stats", "settings", "earned",
         "flags", "onboarding_seen", "session", "achievements_earned",
+        "ledger",          # only once a puzzle has been finished (R4-PU-1)
     }
     assert state["schema"] == 1 and set(state["days"]) == {"2026-09-27:easy", "2026-09-28:easy"}
     assert state["practice"]["code"].startswith("P-E") and len(state["practice"]["pings"]) == 1

@@ -3,6 +3,7 @@
 import json
 
 import signal_runstate as runstate
+from signal_ledger import album, backfill, file_finished
 from signal_puzzle import board_for, daily_puzzle, reading_at
 from signal_records import (
     _finished, _practice_stats, achievements_summary, compute_stats, evaluate_achievements,
@@ -99,6 +100,7 @@ def _finish(rec, won, today_text, gave_up=False):
     board = board_for(rec["mode"])
     preset = PRESETS[rec["mode"]]
     n = board.n
+    file_finished(rec, runstate._cur["date"], puzzle.transmitters)
     truth = set(puzzle.transmitters)
     right = len([1 for r, c in rec["guess"] if r * n + c in truth])
     salt = fnv1a32(puzzle.seed)
@@ -242,6 +244,11 @@ def _ladder():
     return {"id": "%s:%d" % (label, len(pings)), "nudge": nudge, "hint": hint, "answer": answer}
 
 
+def _collection(today_text):
+    """What the collector's panels draw (signal_ledger.py)."""
+    return {"album": album()}
+
+
 def handle_dict(req):
     """Dispatch one request dict; returns the response dict."""
     if not isinstance(req, dict) or not isinstance(req.get("action"), str):
@@ -254,6 +261,7 @@ def handle_dict(req):
         return _response(err is None, err, dirty=True)
     if action == "boot":
         err = _boot(today_text)
+        backfill()
         newly = evaluate_achievements()
         return _response(err is None, err, newly=newly, dirty=bool(newly), extra={"changelog": CHANGELOG})
     if runstate._cur is None:
@@ -284,6 +292,8 @@ def handle_dict(req):
         return _action_settings(req, today_text)
     if action == "stats":
         return _action_stats(today_text)
+    if action == "collection":          # read only: the collector's pages
+        return {"ok": True, "collection": _collection(today_text)}
     if action == "achievements":
         return _response(extra={"achievements": achievements_summary()})
     if action == "ack_onboarding":

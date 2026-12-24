@@ -120,15 +120,8 @@ Until that is deployed, `GET /leaderboards/signal/best_streak` returns 404 and t
 - Flavour lines (`_LINES` in `game.py`, ~40) are a first draft awaiting the user's tone veto.
 - Open: phone timing; whether Wide should become a daily mode; custom practice sizes; a "what if I ping here" hint is deliberately NOT built (it would trivialise the deduction).
 
-## Desktop boot (PC version, 2026-10-07)
-
-`games/signal/pc.html` is the Desktop boot: the same `game.py`, `app.js`, saves and `game_id` as the Classic page, in a full-window layout for wide windows with a mouse. **Never edit it by hand**: it is generated from `index.html` plus `pc-config.json` by `scripts/generate-pc-pages.py` (a test fails if it is stale). No rule, state or save change, and `game.py` and `app.js` are untouched. The only Classic edits are the `shared/layout-pref.js` tag and `GameTutorial.init(window.SIGNAL_PC_TUTORIAL_STEPS || SIGNAL_TUTORIAL_STEPS, ...)`. The static first paint and queued early taps behave exactly as in Classic (verified live: a tap made before the engine is ready is queued and replayed).
-
-- **Layout.** Top bar: back link, title, four icon buttons (Archive, Stats, Achievements, Settings) and the Menu (also opened by Esc). Under it, readout chips mirroring `#session-line` (puzzle), `#pings-text`, `#par-text` and `#marks-text` (the originals move into a hidden holder and keep updating). The stage is the board, the largest square that fits the window height (`pc.css` uses a size container, so Easy/Hard 9x9, Wide 13x13 and Big Sky 15x15 all keep square tiles), with the mode tabs (Easy / Hard / Archive / Practice) and the "receiver warming up" line above it, the message line below it and a hotkey bar (arrows, Enter, Space, D4 jump, ?, Esc). The side column holds the practice controls (only in practice), the Ping/Mark tool toggle, the ping dots, Commit / Clear / Give up, the readings and the result panel with the share button.
-- **Windows.** How to Play, Archive, Stats, Achievements, What's New, Settings and About Signal are windows. Composite windows opened from the Menu: Community leaderboard (the shared opt-in mount) and Was Signal fun? (feedback). The tagline is hidden (it is on the opening screen).
-- **Tutorial.** `pc.js` holds `SIGNAL_PC_TUTORIAL_STEPS` (8 steps: chips, board, readings, tool toggle, commit, Menu). It also replaces `window.MobileDock` with an inert stand-in, so resizing the window below 640px never lifts the answer buttons out of the side column.
-- **Notifications.** `notify` is null: Signal has no log list. Achievement toasts use the game's own top-centre toast.
-- **Known limits.** At 1024x700 the practice controls wrap onto three lines in the narrow side column and Big Sky tiles are about 22px. Shift+click marks as in Classic. On Desktop, right-click (or P on a tile) is a pencil note, not a marker. Phones and narrow windows are meant to use Classic.
+## Desktop boot (PC version)
+`pc.html` is generated from `index.html` + `pc-config.json` (never edit by hand); `pc.js` / `pc.css` hold the Desktop layout. Details in `NOTES.md`.
 
 ## Shared touch targets (Z-23, 2026-10-08)
 
@@ -142,15 +135,8 @@ A new saved setting `show_streaks` (default false, a strict boolean, validated o
 
 - **Seed system (Z-1e, 2026-10-12).** Signal keeps its own code format as the accepted seed system (not `shared/seed.py`): a daily puzzle is a pure function of `(SEED_VERSION, UTC date, mode)` and a practice puzzle of `(preset, code)`, the code written `P-<preset letter><5 characters>` (forgiving about case, spaces, a missing `P-`, and O/I/L look-alikes; see `parse_practice_code`). Changing it means bumping `SEED_VERSION`. `shared/tests/test_runtime_random_use.py` lists its one `random.Random()` (entropy for a new code) as exempt.
 
-## Replay (Z-14, 2026-12-23)
-
-A replay is the SEED plus the player's ACCEPTED REQUESTS, never state (format, caps and code: `shared/replay.py` docstring, `shared/replay.js`). For Signal: `{v:1, game:"signal", seed: "2026-10-05" (a daily or archive date) or "P-E4K7Q2" (a practice code), mode, inputs: [ping/mark {r,c}, clear_marks, commit, give_up], result}`; the share code looks like `REPLAY-SIGNAL-XXXXX-...-CCCC` (about 70 to 200 characters). The engine is deterministic for a seed, so the inputs rebuild every board step by step.
-
-- **Recording.** `app-3-engine.js` `applyResponse` calls `A.replayNote(resp, req)`; only requests with `resp.ok` are kept (a repeated ping or an outer-ring mark is refused by the engine and so never recorded). The record lives in memory; when a puzzle ends the finished run is written to the per-device slot `localStorage["signal:last-run"]` (validated again on read, never in the save). A resumed puzzle is rebuilt from the view (pings in order, then markers).
-- **Watching.** Replay panel (toolbar button, Desktop Menu > Records, or "Watch replay" on a result card): this run, the last finished run, or a pasted code. The page calls `replay_run(json)` once, gets every frame, then Play/Pause/Step/Back, 1x/2x/4x/8x, a scrubber and keys (Space, left and right arrows) only move through the frames; a plain `setTimeout` chain, cleared on pause, at the end, on close and when the tab hides. With reduced motion on, a replay never starts by itself. A replay never calls `applyResponse`, `persistState` or `send`, so it cannot change the save, stats or streak and cannot submit or report anything.
-- **Safety.** The record is validated twice (`NoyvjReplay.decode/validate`, then `shared/replay.py` inside `replay_run`); anything unknown rejects the whole record. A date in the future, a date before launch, a practice code that disagrees with its mode, and TODAY's daily until the viewer has finished it themselves are refused (a crafted code with give_up must not be a free peek at an unfinished answer).
-- **Bug reproduction (no backend).** A player who hits a problem opens Replay > "Copy code for this run" (works mid-puzzle too) and pastes the `REPLAY-SIGNAL-...` code into the bug report text. An admin opens Signal on their own device, Replay > paste > "Watch code": the same puzzle and moves play back read-only (the code carries the puzzle seed and moves, no name, account or text). A past day or practice code reproduces exactly; the admin's own save is untouched. If an engine change makes a move no longer apply, that step shows as "Skipped" and the rest still plays. Changing the generator needs the usual `SEED_VERSION` bump, which also changes what old codes show.
-- **Tests.** `tests/test_replay.py` (fixture days, practice presets, every step equals what the player saw, sandbox restore, refusals), `tests/test_replay_schema.py`, `tests/test_replay_browser.py` (recorder, panel, keyboard, pasted code, Desktop window, 360px); the shared format is in `shared/tests/test_replay.py` and `test_replay_browser.py`.
+## Replay (Z-14)
+Seed plus accepted requests, never state (`signal_replay.py`, `app-4-replay.js`); full write-up in `NOTES.md`.
 
 Challenge links (`shared/challenge.js`, `app.js` `initChallenge`): see `NOTES.md`.
 
@@ -162,3 +148,7 @@ Challenge links (`shared/challenge.js`, `app.js` `initChallenge`): see `NOTES.md
 
 ## Desktop reach rings (R4-SIPC-5, 2026-12-24)
 `pc.js` only. Holding Space (or the `#reach-button` toggle) draws each ping's reach diamonds and, on every inner tile, how many non-zero pings can hear it (crossed out if inside a 0 reading). Built from `A.view.pings` and `board.radius` only, never from the transmitters. On Desktop a Space TAP (under 220 ms) still marks, on release. Test: `tests/test_desktop_tools.py`.
+
+## Collector's pages (R4-PU, 2026-12-25)
+- `signal_ledger.py` (after `signal_records` in the module order) files one entry per FINISHED puzzle in `S["ledger"]` (`D:<date>:<mode>`, `P:<code>`); saved as `ledger` only when non-empty, merged by union, rebuilt from won days for older saves. `{action: "collection"}` is read-only and answers what the panels draw; `app-6-collection.js` draws them.
+- Pattern album: twelve pages (`PATTERNS`); `tests/test_album.py` proves every page turns up on real boards.

@@ -423,3 +423,14 @@ html[data-theme="light"] .replay-controls button[aria-pressed="true"] { backgrou
 .replay-board-wrap { padding: 0.2rem 0; overflow: hidden; }
 #replay-board { max-width: 21rem; margin: 0 auto; min-width: 0; grid-template-columns: 1rem repeat(var(--n, 9), minmax(0, 1fr)); gap: 2px; }
 #replay-board .cell { min-width: 0; font-size: 0.8rem; }
+
+/* Pattern album (R4-PU-1): a met page has a solid edge and filled diamonds, an unmet one a dashed edge and hollow ones. */
+.album-summary { font-weight: 600; margin: 0 0 0.5rem; }
+.album-pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.5rem; }
+.album-page { display: flex; gap: 0.6rem; align-items: flex-start; border: 1px dashed var(--panel-edge); border-radius: 8px; padding: 0.5rem; }
+.album-page--found { border-style: solid; border-color: var(--amber); }
+.album-page p { margin: 0.15rem 0 0; }
+.album-count { font-size: 0.78rem; }
+.album-diagram { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 0.8rem); grid-auto-rows: 0.8rem; place-items: center; font-size: 0.7rem; line-height: 1; border: 1px solid var(--tile-edge); border-radius: 4px; padding: 2px; }
+.album-diagram .on { color: var(--amber); }
+.album-diagram span:not(.on) { color: var(--ink-dim); }

@@ -7,7 +7,8 @@
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Signal"],
-    ["replay-panel", "replay-toggle-button", "Replay"]
+    ["replay-panel", "replay-toggle-button", "Replay"],
+    ["album-panel", "album-toggle-button", "Pattern album"]
   ],
   "toolbar": {
     "icons": [
@@ -19,7 +20,7 @@
     "menu": [
       {"heading": "Game", "ids": []},
       {"heading": "Help", "ids": ["tutorial-restart-button", "howto-toggle-button", "info-page-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["replay-toggle-button", "changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["replay-toggle-button", "album-toggle-button", "changelog-toggle-button"]}
     ]
   },
   "composites": [

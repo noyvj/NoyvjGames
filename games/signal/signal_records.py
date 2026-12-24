@@ -23,6 +23,7 @@ def _fresh_state():
         "earned": {},
         "flags": {"shared": False},
         "onboarding_seen": False,
+        "ledger": {},
         "session": {"type": "daily", "date": None, "mode": "easy", "marks": []},
     }
 

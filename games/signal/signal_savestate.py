@@ -3,6 +3,7 @@
 import json
 
 import signal_runstate as runstate
+from signal_ledger import backfill, clean_ledger, file_entry, ledger
 from signal_puzzle import daily_puzzle, practice_seed, puzzle_for_seed
 from signal_records import (
     _DEFAULT_SETTINGS, _clean_record, _day_key, _finished, _parse_day_key, _verify_against_puzzle,
@@ -28,7 +29,7 @@ def get_state():
     for m in DAILY_MODES:
         st = compute_stats(m, "daily", today)
         derived[m] = st
-    return {
+    data = {
         "schema": SCHEMA,
         "stats": derived,
         "days": _json_copy(runstate.S["days"]),
@@ -41,6 +42,9 @@ def get_state():
         "session": _json_copy(runstate.S["session"]),
         "achievements_earned": achievement_ids_earned(),
     }
+    if ledger():                       # only when something is in it, so an older save's shape is unchanged
+        data["ledger"] = _json_copy(ledger())
+    return data
 
 
 def _rank(rec):
@@ -205,7 +209,10 @@ def load_state(data):
         runstate.S["flags"]["shared"] = True
     if data.get("onboarding_seen") is True:
         runstate.S["onboarding_seen"] = True
+    for key, entry in clean_ledger(data.get("ledger")).items():
+        file_entry(key, entry)
     _prune_days()
+    backfill()
     evaluate_achievements()
     _notify_ui()
     return True
