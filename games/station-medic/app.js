@@ -2,7 +2,8 @@
    and forwards what the player does. No game logic lives here. */
 (function () {
   "use strict";
-  var ENGINE_MODULES = ["lexicon.py", "cast.py", "shift.py", "solver.py", "casekit.py", "cases_1.py", "cases_2.py", "cases_3.py", "cases_4.py", "cases_5.py", "cases_6.py", "cases_7.py", "cases_8.py", "cases.py", "progress.py", "codex.py", "achievements.py", "render.py", "hints.py", "info.py"];
+  var ENGINE_MODULES = ["lexicon.py", "cast.py", "shift.py", "solver.py", "casekit.py", "cases_1.py", "cases_index.py", "cases.py", "progress.py", "codex.py", "achievements.py", "render.py", "hints.py", "info.py"];
+  // chapters 2 to 8 (cases_2.py to cases_8.py) are lazy packs: modules.json + shared/lazy-packs.js, loaded the first time they are opened
   var STORE_KEY = "station-medic:state";
   var DIFF_GAME = "station-medic";
   var DIFF_TEXT = {
@@ -638,8 +639,19 @@
       lsSet(STORE_KEY, JSON.stringify(obj));
     } catch (e) { /* the save widget keeps the real copy */ }
   }
+  // the lazy packs (chapters) a request needs before the engine can answer it
+  function packsFor(request) {
+    return window.NoyvjPacks ? JSON.parse(engine.needs(JSON.stringify(request))) : [];
+  }
   function send(request) {
     if (!engine) return null;
+    var packs = packsFor(request);
+    if (!packs.length) return sendNow(request);
+    // behind the loader's own card; "Not now" or a failed download changes nothing
+    window.NoyvjPacks.requires(packs).then(function () { sendNow(request); }, function (err) { showToast(err.message); });
+    return null;
+  }
+  function sendNow(request) {
     var result = JSON.parse(engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     view = result;
@@ -874,11 +886,16 @@
     }
     await pyodide.runPythonAsync(await (await fetch("game.py", { cache: "no-cache" })).text());
     window.pyodide = pyodide;   // the shared save widget looks for it
-    engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state") };
+    engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state"), needs: pyodide.globals.get("needs") };
     var saved = lsGet(STORE_KEY);
     if (saved && saved !== "{}") {
       lsSet(BACKUP_KEY, saved);      // kept until the next good save, so a load problem can never cost the player a game
-      try { engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
+      try {
+        var data = JSON.parse(saved);
+        var packs = packsFor({ action: "load", save: data });   // the saved shift's chapter first, so it opens straight away
+        if (packs.length) await window.NoyvjPacks.requires(packs, { soft: true });
+        engine.loadState(pyodide.toPy(data));
+      } catch (e) { /* a bad save never blocks play */ }
     }
     $("engine-status").textContent = "";
     sendDifficulty();

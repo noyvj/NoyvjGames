@@ -1,6 +1,7 @@
 """The page is plain files with no build step, so the easy mistakes are a module the page forgets to load or an id
 the script expects that the HTML lacks. Catch both here."""
 
+import json
 import re
 from pathlib import Path
 
@@ -8,7 +9,8 @@ GAME_DIR = Path(__file__).resolve().parent.parent
 HTML = (GAME_DIR / "index.html").read_text(encoding="utf-8")
 APP = (GAME_DIR / "app.js").read_text(encoding="utf-8")
 DEV_ONLY = {"game"}                                    # the entry point is run last
-LOCAL = {p.stem for p in GAME_DIR.glob("*.py") if p.stem not in DEV_ONLY}
+PACKED = {Path(p["url"]).stem for p in json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]}
+LOCAL = {p.stem for p in GAME_DIR.glob("*.py") if p.stem not in DEV_ONLY | PACKED}   # lazy packs load later (test_lazy_packs.py)
 
 
 def _module_list():
