@@ -105,6 +105,7 @@ def build(level="normal", selected=None):
         "day": body["day"] + 1, "days_done": body["day"], "meters": meters(body), "streak": body["streak"], "best_streak": body["best_streak"],
         "clock_words": debrief.clock_words(body["shift"]), "blocks": rows, "hidden": hidden, "palette": palette(),
         "ring": render.ring(composed, phase, body["rhythm"], selected),
+        "strip": render.strip(composed, phase, body["rhythm"], selected),
         "covered": "%s of 24 h planned" % lasting(schedule.covered([[b["kind"], b["start"], b["length"]] for b in composed])),
         "pending": None,
         "recent_stars": [r["stars"] for r in run["history"]], "has_my_plan": bool(S["my_plan"]),

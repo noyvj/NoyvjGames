@@ -36,4 +36,6 @@ html[data-layout="pc"] #pc-stage > #pc-stagebar { position: sticky; top: 0; z-in
 html[data-layout="pc"] #pc-stage > #plan-panel { overflow: visible; }
 html[data-layout="pc"] #run-row { position: sticky; bottom: 0; z-index: 4; background: var(--panel); margin: 0.3rem -0.8rem 0; padding: 0.4rem 0.8rem; border-top: 1px solid var(--line); }
 html[data-layout="pc"] #debrief-card .scene-holder { max-width: 22rem; }
+html[data-layout="pc"] #strip-holder { margin: 0.2rem 0 0.4rem; touch-action: none; }
+html[data-layout="pc"] #strip-holder .us-strip { display: block; width: 100%; height: auto; user-select: none; }
 html[data-layout="pc"] .footer-note { font-size: 0.75rem; margin: 0; text-align: center; }

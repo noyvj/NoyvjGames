@@ -214,12 +214,13 @@
     return { minutes: Math.round(((turn + 1) % 1) * 96) % 96 * 15, radius: radius };
   }
 
-  function wireRing() {
-    var holder = $("ring-holder");
+  // One drag surface for the ring and the Desktop strip: `locate` turns a pointer into a time (and whatever says it is on the track).
+  A.dragSurface = function (holder, locate, onEmpty) {
     holder.addEventListener("pointerdown", function (event) {
+      if (event.button > 0) return;
       var group = event.target.closest ? event.target.closest(".us-block") : null;
       if (!A.view || A.view.pending) return;
-      var at = minutesAt(event);
+      var at = locate(event);
       if (group) {
         var i = Number(group.getAttribute("data-i"));
         if (i < 0) return;
@@ -229,13 +230,13 @@
         A.selected = i;
         holder.setPointerCapture(event.pointerId);
         A.send({ action: "open" });
-      } else if (at.radius > 109 && at.radius < 148) {
-        A.send({ action: "add", kind: chosen, start: at.minutes });
+      } else if (onEmpty) {
+        onEmpty(at, event);
       }
     });
     holder.addEventListener("pointermove", function (event) {
       if (!drag) return;
-      var start = (minutesAt(event).minutes - drag.offset + 1440) % 1440;
+      var start = (locate(event).minutes - drag.offset + 1440) % 1440;
       if (start === drag.start) return;
       var result = A.send({ action: "move", i: drag.i, start: start });
       if (result && result.ok) drag.start = start;
@@ -244,7 +245,14 @@
     function drop() { drag = null; }
     holder.addEventListener("pointerup", drop);
     holder.addEventListener("pointercancel", drop);
+  };
+
+  function wireRing() {
+    A.dragSurface($("ring-holder"), minutesAt, function (at) {
+      if (at.radius > 109 && at.radius < 148) A.send({ action: "add", kind: chosen, start: at.minutes });
+    });
   }
+  A.chosenKind = function () { return chosen; };
 
   A.wirePlan = function () {
     var startSelect = $("add-start");
