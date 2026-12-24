@@ -273,6 +273,8 @@ def _sync_earned_and_toast():
     newly present gets a toast (batched into one message if several land
     in the same render pass, e.g. an Advance Season click that both
     unlocks a tier and crashes fish yield)."""
+    if runstate.watch_active:  # QI-56: the watched copy earns nothing
+        return
     current = _earned_snapshot()
     newly_earned_ids = current - runstate._previously_earned_ids
     runstate._previously_earned_ids = current

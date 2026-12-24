@@ -1,0 +1,39 @@
+{
+  "notes": [
+    {
+      "id": "lag",
+      "title": "Why the fish fall late",
+      "text": "Fishing yield follows the water of a few seasons ago, not today's: three seasons, or six in Harder Lag. By the time yield drops the damage is banked, so start reducing while the fish still look fine."
+    },
+    {
+      "id": "acidity",
+      "title": "Holding the acidity flat",
+      "text": "Each Output unit adds 2 acidity a season and each Reduction unit takes 1.5 away, so you need 4 Reduction for every 3 Output to stand still. Acidity never goes below zero, so extra Reduction is not banked."
+    },
+    {
+      "id": "tiers",
+      "title": "Adaptation comes in steps",
+      "text": "Sea defences only improve at 3, 6, 10 and 15 units invested, cutting damage by 30%, 60%, 90% and 95%. The units in between change nothing until you reach the next step."
+    },
+    {
+      "id": "early",
+      "title": "When to build the walls",
+      "text": "The sea rises every season whatever you do (5 on the moderate scenario) and damage already taken is never undone. The same wall built early saves more than one built late."
+    },
+    {
+      "id": "balance",
+      "title": "A bonus for doing all three",
+      "text": "Invest in Output, Reduction and Adaptation in the same season and that season's income is 10% higher, then 20%, then 30% while you keep it up. Miss one and the streak starts over."
+    },
+    {
+      "id": "mix",
+      "title": "Fishing or industry",
+      "text": "The fishing mix earns less as the fish stock falls. Industry income ignores the fish, but its Output puts 40% more acid in the water; mixed sits halfway."
+    },
+    {
+      "id": "retreat",
+      "title": "Moving back from the sea",
+      "text": "Managed retreat costs 100 funds and cuts all later sea damage by a further fifth of what gets past your walls. It can be done twice, and works best before much of the coast has flooded."
+    }
+  ]
+}

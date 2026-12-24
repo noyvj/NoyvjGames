@@ -95,7 +95,12 @@ def _load_sister(data):
         runstate.state.sister_net_funds = float(net)
 
 
+stop_watching = None  # tide_watch fills this in: loading a save always lands in the real game (QI-56)
+
+
 def load_state(data):
+    if runstate.watch_active:
+        stop_watching()
     if not isinstance(data, dict):
         _autosave_info["load_failed"] = True  # D-11: the restore panel opens itself
         return False
