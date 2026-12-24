@@ -4752,6 +4752,1302 @@
        "answered": false
       }
      ]
+    },
+    {
+     "code": "SM",
+     "title": "Station Medic: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A free clinic mode with generated shifts that the solver proves fair. You keep practising after 60.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A \"what this rules out\" panel that crosses off conditions as scans come back. Your deduction is visible.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Pin a note on a patient card. You keep track of a hunch across the shift.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A recap after each shift showing your path and one cheaper path. You learn better orders.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A restock choice between shifts where you pick which two shelves to fill. Supply planning gets deeper.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A sign and condition handbook that fills as you meet them. You stop memorising.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "New robot helpers beside Tally with one skill each, chosen per shift. You plan your team.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A sickbay drawing where settled crew rest in beds and new ones wait at the door. You see the shift at a glance.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Station events shown a shift ahead, such as a sealed cold room or a late delivery. You plan around them with no luck.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A predicted-cost line before you confirm a treatment, as an optional assist. You avoid surprise penalties.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "An undo for the last action before you file the shift. A mis-tap does not force a restore.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Drag a supply onto a patient as well as tap. Treating feels direct.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A make-a-shift editor with the solver checking fairness. You design your own puzzles.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A follow-up line from a treated crew member in a later shift. Your care has an echo.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Compact patient cards with expandable detail. Small screens are less crowded.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "SMP",
+     "title": "Station Medic: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Tally grows into a silent robot partner whose lights show worry or relief. You get the companion you like.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A recovery ward that fills with plants, blankets and keepsakes from crew you treat. You see your helper work as a picture.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A sticker page per invented condition cured with a percentage. You collect one of each.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A quiet crew member with a hidden hurt who only opens up over many clean shifts, handled gently with no self-harm. It is the broken-saviour style you like.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "An odd-symptom mystery across chapters that ends in a signal from outside the station. You get a deduction story.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"clever cure\" log for one treatment that fixes two conditions. It rewards spotting the combo.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-medic shift where one reads the signs and the other holds the cabinet. You talk it out.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A short-shift button with two patients for a quick visit. It suits under 20 minutes.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Dim sickbay night lighting with large buttons. You can play from bed.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A welcome-back line from a crew member you last helped. It is a friendly return.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RR",
+     "title": "Robot Repair Shop: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A free bench where you wire your own faulty robot and try to fix it. You learn the parts by breaking things.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A seventh shelf with logic parts (only fires when two inputs are on). Puzzles get a new layer.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A probe history table listing what each press did. You do not repeat probes.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Mark a cable as sure so it cannot be moved by accident. Big robots are easier.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Ghost lines showing your best guess that you can draw without moving real cables. You reason first.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Animated robots that move the part you wired, wrong or right. You see the fault with your own eyes.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A side-by-side of what the robot should do and what it did. The problem is clear.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Return visits where a mended friend comes back with a new fault. Old friends stay in the story.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Name each robot yourself. It feels like your shop.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A shop upgrade path with bench tools and new looks earned by repairs. You get long-term goals.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A parts manual page per part with a tiny demo. You learn each part before using it.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A minimum-probe target shown on request. You get an optional challenge.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A tap-two-ends cable mode beside dragging. Phone wiring is easier.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Colour-independent cable patterns that you can choose. Cables are easier to trace.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "big",
+       "text": "An endless queue of generated robots proved to have one right wiring. You keep mending.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RRP",
+     "title": "Robot Repair Shop: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A low-poly shop where mended friends stay, sit and wander. You collect them and see them.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "Friends react to you with posture and lights only. You get robots that show emotion without talk.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A robot designer built from parts your friends give you. You get your character designer.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "One broken robot who was built for a grim job and is not sure it wants fixing, with choices you can revisit. It is a tragic, quiet story.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A friend book with each robot's favourite thing and a percentage. You collect all of it.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"that should not work\" log for odd wirings that pass a probe. It rewards glitch hunting.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "Friends help on later robots in different ways you choose between. You get builds and favourites.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A two-friend bench: one presses commands, the other moves cables without seeing results. You must communicate.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A night-shift shop look with warm lamps and rain on the window, toggleable. It is moody and calm.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A dry work-order note on each robot. You get the humour you like in one line.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "FR",
+     "title": "Fog Rescue: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A wood editor that accepts a wood only when the solver finds a way home. You make your own forests.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A new creature with its own rule, such as a moth that flies away from light. You learn a new behaviour.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A chapter with fallen bridges that can be crossed once. Order matters in a new way.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A tap-on-creature card showing its rule with a small picture. You do not forget who does what.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A trail showing where each creature walked on the last lantern. You understand surprises.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A numbered strip of the lanterns you lit that you can tap to jump back. You retrace your plan.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Save a spot and return to it. You try two routes.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Night, rain and snow looks per chapter with no rule change. The wood feels different.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A replay of everyone's walk home after a clear. The rescue is a small scene.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A count of different routes you have found per wood. There is a reason to return.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "An endless deep wood of solver-proved layouts. You keep guiding.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A reach overlay on the held lantern. You see where the flame can jump.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A one-line story for each named traveller when they arrive. You know who you saved.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "A big forest map you can walk between cleared woods. The chapters feel like one place.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A larger-tile zoom for phones. Small woods are easy to tap.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "FRP",
+     "title": "Fog Rescue: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The cabin fills and changes as more come home, with a chair, a kettle and sleeping animals. You see your helper work.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Fog lifts for good from the map around each cleared wood, revealing landmarks. It is your foggy-forest dream in small.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A lost person who will not trust the light at first and follows only after you choose your words over several woods. You earn trust.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A silent lantern-keeper robot that dims when someone is stuck. You get a wordless friend.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A keepsake left at the porch by each traveller, kept on a shelf. You collect one of each.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A low-poly view from inside the fog, following the flame. It gives a moody scene.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-keeper wood where each can only light some lanterns. You rescue together.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "An under-par journal for any clear beating the stored best count of lanterns or using a strange trick. It rewards clever play.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A calm porch screen with fog drifting, for leaving on. It suits late nights.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A quiet mystery of why people keep getting lost in this wood, pieced from their words. You solve it yourself.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "WW",
+     "title": "Water Works: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A free valley builder, checked so a Fair share plan exists before it saves. You design a valley.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Multi-season valleys where the reservoir carries over from a wet year to a dry one. Planning goes further ahead.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Animated water flowing through your channels with thickness showing amount. You see the plan work.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Compare two plans side by side with each voice's verdict. Trade-offs are clear.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A preview of which voice will change before you turn a dial, as an optional assist. You learn cause and effect.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Number entry and nudge buttons for dials. Setting shares is precise.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A new voice for the river itself and for people downstream in another valley. More views enter.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A water budget bar showing where every unit went. Nothing is a mystery.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Save named plans per valley. You keep several answers.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A linked river chapter where one valley's leftover becomes the next one's supply. Choices travel downstream.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A real river comparison card per chapter with a named source. The invented valley connects to real places.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A cheapest-plan medal separate from Fair share. You get an optimising goal.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A discussion step where you can ask one voice what would change their mind. You plan with their reasons.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A plain list view of the valley graph. Screen readers and phones are easier.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A before-and-after village drawing for each settled valley. Success looks like something.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "WWP",
+     "title": "Water Works: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A low-poly valley where farms green and wild pools fill as you settle each one. You watch a world grow.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A science-fiction chapter on a space station or a Mars settlement with the same voices rules. You get the theme you like.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A survey drone that flies the water route and reports dry spots silently. You get a robot helper.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "Named neighbours who write back after a dry year about what your plan meant for them. You help real-feeling people.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A found-plan log for every different Fair share plan in a valley. You collect solutions.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A two-planner table where each friend speaks for some voices and must agree. Talking is the puzzle.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A water wheel and pipe tech tree of cosmetic and new-part unlocks with many branches. You get a big tree.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A short three-valley evening run with a summary window. It suits a single sitting.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A dusk palette with glowing water lines. It is moody and readable.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A branching tale of one village over many years, told through your settled plans and open to replay. It is your choice-driven story.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "DGA",
+     "title": "Derelict Garden: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "More decks with a new need such as temperature from heaters and cold pipes. The puzzles gain a new layer.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A free greenhouse deck where you place any collected plant and see its needs. You build your own garden.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Tap a plant to highlight the squares that would satisfy each need. You place with less guessing.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Range outlines while dragging a lamp or pipe. You see what a fixture will reach.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A needs checklist across all beds in one panel. You see what is left.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A second-layout counter showing how many of a section's full-bloom layouts you have found. There is a reason to replay.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Save and reload a layout. You experiment safely.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Plants that look different at each stage with drawn leaves and flowers. Growth is worth watching.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Cross two potted plants to get a variety card, with rules shown in advance. You collect by planning.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A name plate on each restored deck. The ship feels yours.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Sort and search the Greenhouse Book by need or family. You find cards quickly.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A \"where on Earth\" note on real species cards with the source. Plants connect to places.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A ship cutaway that turns green deck by deck. The whole job has one picture.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A tidy-count live readout while placing. You aim for tidy without restarting blind.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "big",
+       "text": "An endless overgrown deck proved by the solver. You keep gardening.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "DGAP",
+     "title": "Derelict Garden: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Moss gains small parts and new lamp gestures as beds bloom, never speaking. You get a companion that shows emotion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Old crew logs sprout up with certain plants and tell why the ship was left. You get a notebook story.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A seed shelf with a percentage and a gap for every plant not yet found. You collect one of each.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A quiet watch view of your restored garden with slow drifting light. It suits a second screen.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A low-poly walk through restored decks. You see your work as a scene.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Glowing night flowers that open after 10pm in the decorate view, with nothing missed if you are away. It rewards your late hours without daily pressure.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-gardener deck where each has half the fixtures. You plan together.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "An odd plant that does not follow the rules, which you study by trial to learn its secret need. It is an investigation.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Water-and-glow touch actions that visibly raise a plot, usable half asleep. It is calm and counts.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A gothic overgrowth skin for untouched decks. The dark mood lifts as you work.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "MA",
+     "title": "Memory Archivist: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A new bank with memories that branch into two timelines that you must separate. The logic gets richer.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "Lock a scrap in place once you are sure. You stop moving it by accident.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Highlight which clue mentions which scraps when tapped. Reading clues is faster.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A \"before / after\" marker tool between two scraps. You note reasoning without ordering.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Read a restored memory as one flowing passage with slow reveal. The reward reads like a memory.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A memory map linking restored memories that share people or places. You see how they connect.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A character card for each person mentioned that fills as you restore. You know who they were.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Damaged memories with one missing scrap that you pick from decoys by logic. A new puzzle kind.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Make-your-own memory scraps with a uniqueness check. You write a small puzzle.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A station room drawing that restores with each memory bank. Restoring changes a picture.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Keyboard number keys to move the selected scrap to a slot. Sorting is fast.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A compact one-line scrap view. Long strips fit a phone.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A second reading pass where HALCY comments on what you restored. The AI responds to you.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A timeline filter by person. You follow one story.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "An estimate of how many clues you still have not used, on request. You know where to look.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "MAP",
+     "title": "Memory Archivist: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "HALCY slowly speaks less brokenly and begins to trust you, with a few chosen replies. You earn a quiet character's trust.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A robot body HALCY can use in the station that only gestures. You get a companion you can see.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A final branching choice about what HALCY should keep or forget, with every path revisitable and nothing lost. It is your Lifeline story.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A keepsake drawer: one object per memory. You collect them all.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "Hidden second messages spelled across restored memories that hint you may have been here before. It is the parallel-self idea.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A wrong-order gallery that keeps funny impossible orders you made. It is dry and fun.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Old green terminal styling with a toggle for scan lines. It suits your old-computer mood.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A one-memory quick visit button. It fits short sessions.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A two-archivist memory where each holds half the clues. You solve by talking.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A dark low-poly archive hall where drawers light as memories return. Progress is a scene.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "FB",
+     "title": "Food Bank: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A free pantry where you set households and budget, checked to be solvable. You make your own week.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A drag-a-food-onto-a-box packing mode. Packing is quicker.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A \"pack core needs\" helper for one household that you can then edit. Repetition shrinks.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A spoilage timeline showing what goes off on which day. Waste is easy to plan around.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Warnings on each food chip showing which households cannot take it. Diet rules are visible while packing.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A month view linking four weeks where leftovers carry over. Planning gets deeper.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Copy last week's boxes as a starting plan. You tweak instead of rebuild.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Volunteer drivers with their own limits and strengths. Delivery becomes a richer puzzle.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A saved money total and waste count per week. You get optimising goals.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A recipe card built from a box, using a named source for the dish. The boxes become meals.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A printable shopping list view. The plan reads clearly.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "Community events that add a donation drive you can plan ahead. Seasons feel alive with no luck.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A household note after a Full week. You hear how it went.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A two-pane phone layout that keeps the box and shelf both visible. Less scrolling.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A sourced note on food-bank practice for each season, opened only on request. You learn the real picture.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "FBP",
+     "title": "Food Bank: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A low-poly pantry that fills with shelves, plants and volunteers as weeks are covered. You see what you built.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A small delivery robot you upgrade, which shows its mood when the van is overfull or empty. You get a helper robot.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A recipe collection from boxes you packed, with a percentage. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "Neighbours whose stories move forward over seasons with choices you can revisit, shown from more than one view. It is story with real stakes and no hero.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A science-fiction pantry on a long-haul ship with growing racks and odd diets. The theme fits your taste.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"stretched it\" log for a Full week far under budget. It rewards the clever plan.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-packer mode splitting households with one shared shelf and budget. You must coordinate.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A people-fed counter that only ever goes up, shown big. You see your help.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A three-household short week for a quick visit. It suits under 20 minutes.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A warm evening theme with one-word buttons. It is comfortable from bed.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "HB",
+     "title": "Housing Board: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A town that remembers: households housed in one round stay housed in a linked campaign. Choices build up.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A round editor with the solver checking that a Settlement exists. You design cases.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A who-fits-where grid showing blocked pairs and why. You rule out quickly.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Compare two plans with each voice's verdict side by side. The trade-off is plain.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A pinned draft plan you can return to. You test changes safely.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A preview of verdicts when you hover or hold a household over a home, as an optional assist. You learn the rules faster.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A policy round where you choose which rule carries more weight and see how the plans change. You see that rules are choices.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Small floor-plan drawings for each home with stairs and bedrooms shown. Fit is easy to judge.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A count of distinct plans at each stamp level you have found. There is a reason to replay.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A new board member with a view on the neighbourhood and environment. More sides enter.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A plain-words summary letter per plan. You see how it reads to the people affected.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "A build-a-home round with a limited budget before allocating. Supply becomes a choice.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A real-world comparison card per chapter with several named sources. You can learn more if you wish.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A one-household-at-a-time card view for phones. The screen is less crowded.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A history of each household across rounds in the Case Book. You follow their path.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "HBP",
+     "title": "Housing Board: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A low-poly Linden Reach where windows light as households move in. You see the town change.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A doorstep object for each household housed, on a shelf. You collect one of each.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A household's own view of a round, played as a short branching scene. You get several points of view from inside.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A silent filing robot that nods or droops as verdicts change. You get a companion.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "An off-world colony chapter allocating pods on a station. The space theme fits your taste.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"found a better way\" note when your plan pleases more voices than the stored one. It rewards insight.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-clerk board where each sees only some rules and must talk. You negotiate together.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A three-goals window drawn from different chapters. You pick your order.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A dark civic-office theme with a desk lamp. It is moody and readable.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "An optional mystery in the old files about why some homes are held empty. You investigate quietly.",
+       "answered": false
+      }
+     ]
     }
    ]
   },

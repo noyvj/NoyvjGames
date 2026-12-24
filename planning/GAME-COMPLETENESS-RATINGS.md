@@ -79,3 +79,11 @@ First rating for every quick-idea game that is built and on the hub (TODO C-2). 
 | Mirror Lab | 4 | 15 | 40 proved benches, five piece types beyond mirrors; no free bench |
 | Radio Decode | 4 | 15 | 50 messages, eight decoders; story is short entries only |
 | Picture Grid | 4 | 15 | 60 pictures in six galleries with full assists; extras only |
+| Station Medic | 4 | 15 | 60 shifts, Record and crew stories; polish and extras only |
+| Robot Repair Shop | 4 | 15 | 36 robots with friends and gifts; gifts and friends could do more |
+| Fog Rescue | 4 | 15 | 40 proved woods with three boards; extras only |
+| Water Works | 4 | 15 | 36 valleys, atlas and voices; no free valley |
+| Derelict Garden | 4 | 15 | 12 sections, 60 plant cards and decorate mode |
+| Memory Archivist | 4 | 15 | 40 memories and a timeline; story could answer back more |
+| Food Bank | 4 | 15 | 36 weeks, wall and neighbours; extras only |
+| Housing Board | 4 | 15 | 30 rounds, case book and town map; extras only |

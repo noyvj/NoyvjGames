@@ -393,3 +393,251 @@ Ideas that would fit more than four of these games are in the first section (QG)
 8. **[SMALL]** An unpacking-style frame: solving a picture places the pictured object into a room. You get calm tidy-up satisfaction with a new twist.
 9. **[SMALL]** A dark gallery theme with warm spotlights. It is moody and readable.
 10. **[SMALL]** A "one more picture" prompt that picks a five-minute grid. It suits short sessions.
+
+## SM. Station Medic: general ideas
+
+1. **[BIG]** A free clinic mode with generated shifts that the solver proves fair. You keep practising after 60.
+2. **[SMALL]** A "what this rules out" panel that crosses off conditions as scans come back. Your deduction is visible.
+3. **[SMALL]** Pin a note on a patient card. You keep track of a hunch across the shift.
+4. **[BIG]** A recap after each shift showing your path and one cheaper path. You learn better orders.
+5. **[BIG]** A restock choice between shifts where you pick which two shelves to fill. Supply planning gets deeper.
+6. **[SMALL]** A sign and condition handbook that fills as you meet them. You stop memorising.
+7. **[BIG]** New robot helpers beside Tally with one skill each, chosen per shift. You plan your team.
+8. **[SMALL]** A sickbay drawing where settled crew rest in beds and new ones wait at the door. You see the shift at a glance.
+9. **[BIG]** Station events shown a shift ahead, such as a sealed cold room or a late delivery. You plan around them with no luck.
+10. **[SMALL]** A predicted-cost line before you confirm a treatment, as an optional assist. You avoid surprise penalties.
+11. **[SMALL]** An undo for the last action before you file the shift. A mis-tap does not force a restore.
+12. **[SMALL]** Drag a supply onto a patient as well as tap. Treating feels direct.
+13. **[BIG]** A make-a-shift editor with the solver checking fairness. You design your own puzzles.
+14. **[SMALL]** A follow-up line from a treated crew member in a later shift. Your care has an echo.
+15. **[SMALL]** Compact patient cards with expandable detail. Small screens are less crowded.
+
+## SMP. Station Medic: made for you
+
+1. **[BIG]** Tally grows into a silent robot partner whose lights show worry or relief. You get the companion you like.
+2. **[BIG]** A recovery ward that fills with plants, blankets and keepsakes from crew you treat. You see your helper work as a picture.
+3. **[SMALL]** A sticker page per invented condition cured with a percentage. You collect one of each.
+4. **[BIG]** A quiet crew member with a hidden hurt who only opens up over many clean shifts, handled gently with no self-harm. It is the broken-saviour style you like.
+5. **[BIG]** An odd-symptom mystery across chapters that ends in a signal from outside the station. You get a deduction story.
+6. **[SMALL]** A "clever cure" log for one treatment that fixes two conditions. It rewards spotting the combo.
+7. **[BIG]** A two-medic shift where one reads the signs and the other holds the cabinet. You talk it out.
+8. **[SMALL]** A short-shift button with two patients for a quick visit. It suits under 20 minutes.
+9. **[SMALL]** Dim sickbay night lighting with large buttons. You can play from bed.
+10. **[SMALL]** A welcome-back line from a crew member you last helped. It is a friendly return.
+
+## RR. Robot Repair Shop: general ideas
+
+1. **[BIG]** A free bench where you wire your own faulty robot and try to fix it. You learn the parts by breaking things.
+2. **[BIG]** A seventh shelf with logic parts (only fires when two inputs are on). Puzzles get a new layer.
+3. **[SMALL]** A probe history table listing what each press did. You do not repeat probes.
+4. **[SMALL]** Mark a cable as sure so it cannot be moved by accident. Big robots are easier.
+5. **[SMALL]** Ghost lines showing your best guess that you can draw without moving real cables. You reason first.
+6. **[BIG]** Animated robots that move the part you wired, wrong or right. You see the fault with your own eyes.
+7. **[SMALL]** A side-by-side of what the robot should do and what it did. The problem is clear.
+8. **[BIG]** Return visits where a mended friend comes back with a new fault. Old friends stay in the story.
+9. **[SMALL]** Name each robot yourself. It feels like your shop.
+10. **[BIG]** A shop upgrade path with bench tools and new looks earned by repairs. You get long-term goals.
+11. **[SMALL]** A parts manual page per part with a tiny demo. You learn each part before using it.
+12. **[SMALL]** A minimum-probe target shown on request. You get an optional challenge.
+13. **[SMALL]** A tap-two-ends cable mode beside dragging. Phone wiring is easier.
+14. **[SMALL]** Colour-independent cable patterns that you can choose. Cables are easier to trace.
+15. **[BIG]** An endless queue of generated robots proved to have one right wiring. You keep mending.
+
+## RRP. Robot Repair Shop: made for you
+
+1. **[BIG]** A low-poly shop where mended friends stay, sit and wander. You collect them and see them.
+2. **[SMALL]** Friends react to you with posture and lights only. You get robots that show emotion without talk.
+3. **[BIG]** A robot designer built from parts your friends give you. You get your character designer.
+4. **[BIG]** One broken robot who was built for a grim job and is not sure it wants fixing, with choices you can revisit. It is a tragic, quiet story.
+5. **[SMALL]** A friend book with each robot's favourite thing and a percentage. You collect all of it.
+6. **[SMALL]** A "that should not work" log for odd wirings that pass a probe. It rewards glitch hunting.
+7. **[BIG]** Friends help on later robots in different ways you choose between. You get builds and favourites.
+8. **[BIG]** A two-friend bench: one presses commands, the other moves cables without seeing results. You must communicate.
+9. **[SMALL]** A night-shift shop look with warm lamps and rain on the window, toggleable. It is moody and calm.
+10. **[SMALL]** A dry work-order note on each robot. You get the humour you like in one line.
+
+## FR. Fog Rescue: general ideas
+
+1. **[BIG]** A wood editor that accepts a wood only when the solver finds a way home. You make your own forests.
+2. **[BIG]** A new creature with its own rule, such as a moth that flies away from light. You learn a new behaviour.
+3. **[BIG]** A chapter with fallen bridges that can be crossed once. Order matters in a new way.
+4. **[SMALL]** A tap-on-creature card showing its rule with a small picture. You do not forget who does what.
+5. **[SMALL]** A trail showing where each creature walked on the last lantern. You understand surprises.
+6. **[SMALL]** A numbered strip of the lanterns you lit that you can tap to jump back. You retrace your plan.
+7. **[SMALL]** Save a spot and return to it. You try two routes.
+8. **[BIG]** Night, rain and snow looks per chapter with no rule change. The wood feels different.
+9. **[SMALL]** A replay of everyone's walk home after a clear. The rescue is a small scene.
+10. **[SMALL]** A count of different routes you have found per wood. There is a reason to return.
+11. **[BIG]** An endless deep wood of solver-proved layouts. You keep guiding.
+12. **[SMALL]** A reach overlay on the held lantern. You see where the flame can jump.
+13. **[SMALL]** A one-line story for each named traveller when they arrive. You know who you saved.
+14. **[BIG]** A big forest map you can walk between cleared woods. The chapters feel like one place.
+15. **[SMALL]** A larger-tile zoom for phones. Small woods are easy to tap.
+
+## FRP. Fog Rescue: made for you
+
+1. **[BIG]** The cabin fills and changes as more come home, with a chair, a kettle and sleeping animals. You see your helper work.
+2. **[BIG]** Fog lifts for good from the map around each cleared wood, revealing landmarks. It is your foggy-forest dream in small.
+3. **[BIG]** A lost person who will not trust the light at first and follows only after you choose your words over several woods. You earn trust.
+4. **[SMALL]** A silent lantern-keeper robot that dims when someone is stuck. You get a wordless friend.
+5. **[SMALL]** A keepsake left at the porch by each traveller, kept on a shelf. You collect one of each.
+6. **[BIG]** A low-poly view from inside the fog, following the flame. It gives a moody scene.
+7. **[BIG]** A two-keeper wood where each can only light some lanterns. You rescue together.
+8. **[SMALL]** An under-par journal for any clear beating the stored best count of lanterns or using a strange trick. It rewards clever play.
+9. **[SMALL]** A calm porch screen with fog drifting, for leaving on. It suits late nights.
+10. **[BIG]** A quiet mystery of why people keep getting lost in this wood, pieced from their words. You solve it yourself.
+
+## WW. Water Works: general ideas
+
+1. **[BIG]** A free valley builder, checked so a Fair share plan exists before it saves. You design a valley.
+2. **[BIG]** Multi-season valleys where the reservoir carries over from a wet year to a dry one. Planning goes further ahead.
+3. **[SMALL]** Animated water flowing through your channels with thickness showing amount. You see the plan work.
+4. **[SMALL]** Compare two plans side by side with each voice's verdict. Trade-offs are clear.
+5. **[SMALL]** A preview of which voice will change before you turn a dial, as an optional assist. You learn cause and effect.
+6. **[SMALL]** Number entry and nudge buttons for dials. Setting shares is precise.
+7. **[BIG]** A new voice for the river itself and for people downstream in another valley. More views enter.
+8. **[SMALL]** A water budget bar showing where every unit went. Nothing is a mystery.
+9. **[SMALL]** Save named plans per valley. You keep several answers.
+10. **[BIG]** A linked river chapter where one valley's leftover becomes the next one's supply. Choices travel downstream.
+11. **[SMALL]** A real river comparison card per chapter with a named source. The invented valley connects to real places.
+12. **[SMALL]** A cheapest-plan medal separate from Fair share. You get an optimising goal.
+13. **[BIG]** A discussion step where you can ask one voice what would change their mind. You plan with their reasons.
+14. **[SMALL]** A plain list view of the valley graph. Screen readers and phones are easier.
+15. **[SMALL]** A before-and-after village drawing for each settled valley. Success looks like something.
+
+## WWP. Water Works: made for you
+
+1. **[BIG]** A low-poly valley where farms green and wild pools fill as you settle each one. You watch a world grow.
+2. **[BIG]** A science-fiction chapter on a space station or a Mars settlement with the same voices rules. You get the theme you like.
+3. **[SMALL]** A survey drone that flies the water route and reports dry spots silently. You get a robot helper.
+4. **[BIG]** Named neighbours who write back after a dry year about what your plan meant for them. You help real-feeling people.
+5. **[SMALL]** A found-plan log for every different Fair share plan in a valley. You collect solutions.
+6. **[BIG]** A two-planner table where each friend speaks for some voices and must agree. Talking is the puzzle.
+7. **[BIG]** A water wheel and pipe tech tree of cosmetic and new-part unlocks with many branches. You get a big tree.
+8. **[SMALL]** A short three-valley evening run with a summary window. It suits a single sitting.
+9. **[SMALL]** A dusk palette with glowing water lines. It is moody and readable.
+10. **[BIG]** A branching tale of one village over many years, told through your settled plans and open to replay. It is your choice-driven story.
+
+## DGA. Derelict Garden: general ideas
+
+1. **[BIG]** More decks with a new need such as temperature from heaters and cold pipes. The puzzles gain a new layer.
+2. **[BIG]** A free greenhouse deck where you place any collected plant and see its needs. You build your own garden.
+3. **[SMALL]** Tap a plant to highlight the squares that would satisfy each need. You place with less guessing.
+4. **[SMALL]** Range outlines while dragging a lamp or pipe. You see what a fixture will reach.
+5. **[SMALL]** A needs checklist across all beds in one panel. You see what is left.
+6. **[SMALL]** A second-layout counter showing how many of a section's full-bloom layouts you have found. There is a reason to replay.
+7. **[SMALL]** Save and reload a layout. You experiment safely.
+8. **[BIG]** Plants that look different at each stage with drawn leaves and flowers. Growth is worth watching.
+9. **[BIG]** Cross two potted plants to get a variety card, with rules shown in advance. You collect by planning.
+10. **[SMALL]** A name plate on each restored deck. The ship feels yours.
+11. **[SMALL]** Sort and search the Greenhouse Book by need or family. You find cards quickly.
+12. **[SMALL]** A "where on Earth" note on real species cards with the source. Plants connect to places.
+13. **[BIG]** A ship cutaway that turns green deck by deck. The whole job has one picture.
+14. **[SMALL]** A tidy-count live readout while placing. You aim for tidy without restarting blind.
+15. **[BIG]** An endless overgrown deck proved by the solver. You keep gardening.
+
+## DGAP. Derelict Garden: made for you
+
+1. **[BIG]** Moss gains small parts and new lamp gestures as beds bloom, never speaking. You get a companion that shows emotion.
+2. **[BIG]** Old crew logs sprout up with certain plants and tell why the ship was left. You get a notebook story.
+3. **[SMALL]** A seed shelf with a percentage and a gap for every plant not yet found. You collect one of each.
+4. **[SMALL]** A quiet watch view of your restored garden with slow drifting light. It suits a second screen.
+5. **[BIG]** A low-poly walk through restored decks. You see your work as a scene.
+6. **[SMALL]** Glowing night flowers that open after 10pm in the decorate view, with nothing missed if you are away. It rewards your late hours without daily pressure.
+7. **[BIG]** A two-gardener deck where each has half the fixtures. You plan together.
+8. **[BIG]** An odd plant that does not follow the rules, which you study by trial to learn its secret need. It is an investigation.
+9. **[SMALL]** Water-and-glow touch actions that visibly raise a plot, usable half asleep. It is calm and counts.
+10. **[SMALL]** A gothic overgrowth skin for untouched decks. The dark mood lifts as you work.
+
+## MA. Memory Archivist: general ideas
+
+1. **[BIG]** A new bank with memories that branch into two timelines that you must separate. The logic gets richer.
+2. **[SMALL]** Lock a scrap in place once you are sure. You stop moving it by accident.
+3. **[SMALL]** Highlight which clue mentions which scraps when tapped. Reading clues is faster.
+4. **[SMALL]** A "before / after" marker tool between two scraps. You note reasoning without ordering.
+5. **[SMALL]** Read a restored memory as one flowing passage with slow reveal. The reward reads like a memory.
+6. **[BIG]** A memory map linking restored memories that share people or places. You see how they connect.
+7. **[SMALL]** A character card for each person mentioned that fills as you restore. You know who they were.
+8. **[BIG]** Damaged memories with one missing scrap that you pick from decoys by logic. A new puzzle kind.
+9. **[BIG]** Make-your-own memory scraps with a uniqueness check. You write a small puzzle.
+10. **[SMALL]** A station room drawing that restores with each memory bank. Restoring changes a picture.
+11. **[SMALL]** Keyboard number keys to move the selected scrap to a slot. Sorting is fast.
+12. **[SMALL]** A compact one-line scrap view. Long strips fit a phone.
+13. **[BIG]** A second reading pass where HALCY comments on what you restored. The AI responds to you.
+14. **[SMALL]** A timeline filter by person. You follow one story.
+15. **[SMALL]** An estimate of how many clues you still have not used, on request. You know where to look.
+
+## MAP. Memory Archivist: made for you
+
+1. **[BIG]** HALCY slowly speaks less brokenly and begins to trust you, with a few chosen replies. You earn a quiet character's trust.
+2. **[BIG]** A robot body HALCY can use in the station that only gestures. You get a companion you can see.
+3. **[BIG]** A final branching choice about what HALCY should keep or forget, with every path revisitable and nothing lost. It is your Lifeline story.
+4. **[SMALL]** A keepsake drawer: one object per memory. You collect them all.
+5. **[BIG]** Hidden second messages spelled across restored memories that hint you may have been here before. It is the parallel-self idea.
+6. **[SMALL]** A wrong-order gallery that keeps funny impossible orders you made. It is dry and fun.
+7. **[SMALL]** Old green terminal styling with a toggle for scan lines. It suits your old-computer mood.
+8. **[SMALL]** A one-memory quick visit button. It fits short sessions.
+9. **[BIG]** A two-archivist memory where each holds half the clues. You solve by talking.
+10. **[BIG]** A dark low-poly archive hall where drawers light as memories return. Progress is a scene.
+
+## FB. Food Bank: general ideas
+
+1. **[BIG]** A free pantry where you set households and budget, checked to be solvable. You make your own week.
+2. **[SMALL]** A drag-a-food-onto-a-box packing mode. Packing is quicker.
+3. **[SMALL]** A "pack core needs" helper for one household that you can then edit. Repetition shrinks.
+4. **[SMALL]** A spoilage timeline showing what goes off on which day. Waste is easy to plan around.
+5. **[SMALL]** Warnings on each food chip showing which households cannot take it. Diet rules are visible while packing.
+6. **[BIG]** A month view linking four weeks where leftovers carry over. Planning gets deeper.
+7. **[SMALL]** Copy last week's boxes as a starting plan. You tweak instead of rebuild.
+8. **[BIG]** Volunteer drivers with their own limits and strengths. Delivery becomes a richer puzzle.
+9. **[SMALL]** A saved money total and waste count per week. You get optimising goals.
+10. **[BIG]** A recipe card built from a box, using a named source for the dish. The boxes become meals.
+11. **[SMALL]** A printable shopping list view. The plan reads clearly.
+12. **[BIG]** Community events that add a donation drive you can plan ahead. Seasons feel alive with no luck.
+13. **[SMALL]** A household note after a Full week. You hear how it went.
+14. **[SMALL]** A two-pane phone layout that keeps the box and shelf both visible. Less scrolling.
+15. **[SMALL]** A sourced note on food-bank practice for each season, opened only on request. You learn the real picture.
+
+## FBP. Food Bank: made for you
+
+1. **[BIG]** A low-poly pantry that fills with shelves, plants and volunteers as weeks are covered. You see what you built.
+2. **[BIG]** A small delivery robot you upgrade, which shows its mood when the van is overfull or empty. You get a helper robot.
+3. **[SMALL]** A recipe collection from boxes you packed, with a percentage. You collect them.
+4. **[BIG]** Neighbours whose stories move forward over seasons with choices you can revisit, shown from more than one view. It is story with real stakes and no hero.
+5. **[BIG]** A science-fiction pantry on a long-haul ship with growing racks and odd diets. The theme fits your taste.
+6. **[SMALL]** A "stretched it" log for a Full week far under budget. It rewards the clever plan.
+7. **[BIG]** A two-packer mode splitting households with one shared shelf and budget. You must coordinate.
+8. **[SMALL]** A people-fed counter that only ever goes up, shown big. You see your help.
+9. **[SMALL]** A three-household short week for a quick visit. It suits under 20 minutes.
+10. **[SMALL]** A warm evening theme with one-word buttons. It is comfortable from bed.
+
+## HB. Housing Board: general ideas
+
+1. **[BIG]** A town that remembers: households housed in one round stay housed in a linked campaign. Choices build up.
+2. **[BIG]** A round editor with the solver checking that a Settlement exists. You design cases.
+3. **[SMALL]** A who-fits-where grid showing blocked pairs and why. You rule out quickly.
+4. **[SMALL]** Compare two plans with each voice's verdict side by side. The trade-off is plain.
+5. **[SMALL]** A pinned draft plan you can return to. You test changes safely.
+6. **[SMALL]** A preview of verdicts when you hover or hold a household over a home, as an optional assist. You learn the rules faster.
+7. **[BIG]** A policy round where you choose which rule carries more weight and see how the plans change. You see that rules are choices.
+8. **[SMALL]** Small floor-plan drawings for each home with stairs and bedrooms shown. Fit is easy to judge.
+9. **[SMALL]** A count of distinct plans at each stamp level you have found. There is a reason to replay.
+10. **[BIG]** A new board member with a view on the neighbourhood and environment. More sides enter.
+11. **[SMALL]** A plain-words summary letter per plan. You see how it reads to the people affected.
+12. **[BIG]** A build-a-home round with a limited budget before allocating. Supply becomes a choice.
+13. **[SMALL]** A real-world comparison card per chapter with several named sources. You can learn more if you wish.
+14. **[SMALL]** A one-household-at-a-time card view for phones. The screen is less crowded.
+15. **[SMALL]** A history of each household across rounds in the Case Book. You follow their path.
+
+## HBP. Housing Board: made for you
+
+1. **[BIG]** A low-poly Linden Reach where windows light as households move in. You see the town change.
+2. **[SMALL]** A doorstep object for each household housed, on a shelf. You collect one of each.
+3. **[BIG]** A household's own view of a round, played as a short branching scene. You get several points of view from inside.
+4. **[SMALL]** A silent filing robot that nods or droops as verdicts change. You get a companion.
+5. **[BIG]** An off-world colony chapter allocating pods on a station. The space theme fits your taste.
+6. **[SMALL]** A "found a better way" note when your plan pleases more voices than the stored one. It rewards insight.
+7. **[BIG]** A two-clerk board where each sees only some rules and must talk. You negotiate together.
+8. **[SMALL]** A three-goals window drawn from different chapters. You pick your order.
+9. **[SMALL]** A dark civic-office theme with a desk lamp. It is moody and readable.
+10. **[BIG]** An optional mystery in the old files about why some homes are held empty. You investigate quietly.
