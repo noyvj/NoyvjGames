@@ -3,11 +3,11 @@
 Updated after every milestone. Read `planning/food-bank-plan.md`, `CLAUDE.md` here, then this file. Hub registration is NOT part of this build.
 
 ## Done
-- M1 Rules and planner: `foods.py`, `households.py`, `model.py`, `weeks.py` + `weeks_1..6.py` (all 36 weeks, made by `tools/design.py`, proved by
-  `tools/plan.py`), `tests/test_rules.py`, `tests/test_weeks.py`.
+- All 7 folder milestones: rules, 36 proved weeks and planner; the page; Pantry Wall and Neighbours Book; hints, goals, facts; standard kit;
+  14 achievements; Desktop boot.
 
 ## Next
-- M2 Pantry UI (engine entry, page, save contract).
+- Hub registration (`register.json`, then `scripts/register_game.py food-bank`): TODO QI-19-R.
 
 ## Open problems / notes
-- (none yet)
+- The US household food-security facts are read from the FRAC statement, not from the USDA page (it refused automated fetches).

@@ -1,0 +1,195 @@
+{
+  "name": "Food Bank",
+  "working_title": true,
+  "blurb": "A calm planning puzzle: pack and deliver a week of food boxes for your neighbours on a budget that never quite stretches. Thirty-six weeks, nothing timed. Working title.",
+  "tags": [
+    "economy",
+    "quick"
+  ],
+  "tag_labels": [
+    "Economy",
+    "Quick"
+  ],
+  "glow": "#ffcf7a",
+  "bg": [
+    "#2a1f17",
+    "#120e0b"
+  ],
+  "status": "All 7 folder milestones complete: you run an invented neighbourhood pantry; pack a box for each household (diets, no cooker or fridge, wishes), use donations before they go off, spend money as it arrives and book a van with limited room (36 weeks in six seasons, each proved by a planner to have a Full week within its money, a Pantry Wall, a Neighbours Book of 24 invented people, a suggestion ladder, three goals, 14 achievements, Easy/Normal/Hard, sourced season facts, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "select",
+      "family": "okafor"
+    },
+    {
+      "action": "select",
+      "family": "haddad"
+    },
+    {
+      "action": "select",
+      "family": "nguyen"
+    },
+    {
+      "action": "add",
+      "family": "okafor",
+      "item": "rice"
+    },
+    {
+      "action": "add",
+      "family": "okafor",
+      "item": "beans"
+    },
+    {
+      "action": "add",
+      "family": "okafor",
+      "item": "carrots"
+    },
+    {
+      "action": "add",
+      "family": "okafor",
+      "item": "apples"
+    },
+    {
+      "action": "add",
+      "family": "haddad",
+      "item": "beans"
+    },
+    {
+      "action": "add",
+      "family": "haddad",
+      "item": "cereal"
+    },
+    {
+      "action": "add",
+      "family": "reyes",
+      "item": "babyfood"
+    },
+    {
+      "action": "add",
+      "family": "ada",
+      "item": "bread"
+    },
+    {
+      "action": "add",
+      "family": "bello",
+      "item": "halalchicken"
+    },
+    {
+      "action": "add",
+      "family": "rosa",
+      "item": "pbutter"
+    },
+    {
+      "action": "add",
+      "family": "santos",
+      "item": "soymilk"
+    },
+    {
+      "action": "take",
+      "family": "okafor",
+      "item": "rice"
+    },
+    {
+      "action": "clear",
+      "family": "haddad"
+    },
+    {
+      "action": "clearfrom",
+      "day": 3
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "use"
+    },
+    {
+      "action": "again"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "step",
+      "by": 1
+    },
+    {
+      "action": "step",
+      "by": -1
+    },
+    {
+      "action": "day",
+      "day": 1
+    },
+    {
+      "action": "day",
+      "day": 3
+    },
+    {
+      "action": "day",
+      "day": 5
+    },
+    {
+      "action": "day",
+      "day": 7
+    },
+    {
+      "action": "schedule",
+      "family": "okafor",
+      "day": 1
+    },
+    {
+      "action": "schedule",
+      "family": "okafor",
+      "day": 2
+    },
+    {
+      "action": "schedule",
+      "family": "okafor",
+      "day": 4
+    },
+    {
+      "action": "schedule",
+      "family": "okafor",
+      "day": 6
+    },
+    {
+      "action": "week",
+      "id": "w04"
+    },
+    {
+      "action": "week",
+      "id": "w08"
+    },
+    {
+      "action": "week",
+      "id": "w13"
+    },
+    {
+      "action": "week",
+      "id": "w19"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    }
+  ],
+  "smoke_steps": 300
+}
