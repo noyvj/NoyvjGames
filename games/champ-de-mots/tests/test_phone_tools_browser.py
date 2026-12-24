@@ -113,3 +113,18 @@ def test_the_bottom_tab_bar_moves_round_the_app(page):
     assert abs(card["y"] + card["height"] - bar["y"]) <= 1 and bar["y"] + bar["height"] == 640
     page.click("#champ-tabs [data-tab=farm]")
     page.wait_for_selector("#practice-panel", state="hidden")
+
+
+def test_the_home_card_shows_today_before_and_after_the_farm_loads(page, base):
+    stored = page.evaluate("() => JSON.parse(localStorage.getItem('champ-home-summary'))")
+    assert stored["total"] > 1000 and "due" in stored  # written once the farm was up
+    fresh = page.context.new_page()
+    fresh.route("**/pyodide.js", lambda route: route.abort())  # the farm never loads: the card still shows
+    fresh.add_init_script("localStorage.setItem('champ-home-summary', JSON.stringify({due: 7, known: 42, exam_date: '2099-01-01'}))")
+    fresh.goto(base + "index.html")
+    fresh.wait_for_selector("#champ-home", state="visible")
+    text = fresh.inner_text("#champ-home")
+    assert "7" in text and "42" in text and "days to the exam" in text and "last visit" in text
+    fresh.click("#champ-home >> text=Hide")
+    assert fresh.locator("#champ-home").count() == 0
+    fresh.close()

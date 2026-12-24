@@ -80,3 +80,19 @@ html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:
 html.champ-phone body > :is(#practice-panel, #review-panel):not([hidden]) { bottom: 3.4rem; }
 html.champ-phone .champ-done:not([hidden]) { z-index: 8100; }
 html.champ-phone #theme-toggle-floating { bottom: calc(var(--champ-ad, 0px) + 4rem) !important; }
+
+/* --- home card ---------------------------------------------------------------------------------------------------- */
+.champ-home { display: none; }
+html.champ-phone .champ-home {
+  display: block; box-sizing: border-box; width: 100%; padding: 0.6rem; border-radius: 14px; text-align: center;
+  background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.45);
+}
+html.champ-phone .champ-home--floating {
+  position: fixed; left: 0.6rem; right: 0.6rem; width: auto; bottom: calc(var(--champ-ad, 0px) + 4rem); z-index: 8020;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.champ-home-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.champ-home-stat { display: flex; flex-direction: column; font-size: 0.75rem; }
+.champ-home-number { font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.champ-home-when { margin: 0.35rem 0; font-size: 0.75rem; opacity: 0.8; }
+html.champ-phone .champ-home button.champ-home-close { width: auto; min-height: 2.75rem; margin: 0; padding: 0.4rem 1.2rem; }
