@@ -22,3 +22,5 @@ html[data-layout="pc"] .legend { font-size: 0.85rem; }
 .pad-menu[hidden] { display: none; }
 .pad-menu .menu-title { font-size: 0.82rem; padding: 0 0.2rem; }
 .pad-menu .menu-item { text-align: left; min-height: 2.2rem; font-size: 0.85rem; }
+.tower-palette { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+.palette-btn { min-height: 2.2rem; padding: 0.2rem 0.55rem; font-size: 0.82rem; }
