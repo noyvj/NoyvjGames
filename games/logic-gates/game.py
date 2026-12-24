@@ -13,6 +13,7 @@ import levels
 import render
 import state
 import words
+from net import parse_circuit, write_circuit
 from sim import Sim
 
 meta = state.new_meta()
@@ -553,7 +554,38 @@ def _a_inside(req):
     return "NOEVAL"
 
 
-ACTIONS = {"inside": _a_inside, "paste": _a_paste, "remove_many": _a_remove_many, "place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
+def _a_load_circuit(req):
+    """A circuit text file (net.py's form) onto the sandbox board, replacing what is there (Undo and Restore bring it back).
+    Lines starting with # are notes. Every chip must be one you have earned."""
+    text = req.get("text")
+    if not isinstance(text, str) or len(text) > 8000:
+        return "That is not a circuit file."
+    text = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+    have = levels.unlocked(_solved_ids())
+    try:
+        circuit = parse_circuit(text, state.SANDBOX_INS, state.SANDBOX_OUTS, levels.REGISTRY)
+    except (ValueError, KeyError, IndexError):
+        return "That file could not be read as a circuit (lines like  p = and(A, B)  and  X := p)."
+    if not circuit["chips"] and not circuit["wires"]:
+        return "That file has no circuit in it."
+    locked = sorted({levels.REGISTRY[c["type"]]["label"] if c["type"] in levels.REGISTRY else c["type"]
+                     for c in circuit["chips"] if c["type"] not in have})
+    if locked:
+        return "It needs chips you have not earned yet: " + ", ".join(locked) + "."
+    if len(circuit["chips"]) > state.SANDBOX_CAP:
+        return f"It has more than the sandbox's {state.SANDBOX_CAP} chips."
+    _a_start({"level": state.SANDBOX})
+    before = copy.deepcopy(_board())
+    history.append(before)
+    if before["chips"] or before["wires"]:
+        meta["backup"][state.SANDBOX] = before
+    meta["work"][state.SANDBOX] = circuit
+    meta["stats"]["chips"] += len(circuit["chips"])
+    meta["stats"]["wires"] += len(circuit["wires"])
+    return None
+
+
+ACTIONS = {"load_circuit": _a_load_circuit, "inside": _a_inside, "paste": _a_paste, "remove_many": _a_remove_many, "place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
            "clear": _a_clear, "restore": _a_restore, "start": _a_start, "next": _a_next, "flip": _a_flip, "script": _a_script,
            "manual": _a_manual, "hint": _a_hint, "answer": _a_place_answer, "difficulty": _a_difficulty, "timing": _a_timing}
 READ_ONLY = ("open", "reset")
@@ -775,7 +807,7 @@ def view():
         "table": _table(level) if not sandbox else None,
         "sandbox": {"found": len(meta["found"]), "total": 256,
                     "sixteen": [{"name": n, "found": any(code_name(c) == n for c in meta["found"])} for n in SIXTEEN]},
-        "info": info.view(), "timing": _timing(), "inside": _inside(), "difficulty": difficulty,
+        "info": info.view(), "timing": _timing(), "inside": _inside(), "circuit_text": write_circuit(circuit, levels.REGISTRY), "difficulty": difficulty,
         "story": [{"name": lv["name"], "text": lv["log"]} for lv in levels.LEVELS if recs.get(lv["id"], {}).get("solved")],
     }
     if sandbox:

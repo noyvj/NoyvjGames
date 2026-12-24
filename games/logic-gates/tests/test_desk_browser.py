@@ -313,3 +313,29 @@ def test_timing_window_traces_a_sequence_level_and_steps_the_board(base):
         assert page.is_visible("#timing-panel")
         page.keyboard.press("Escape")
         assert page.is_hidden("#timing-panel")
+
+
+DROP = """(text) => { const dt = new DataTransfer(); dt.items.add(new File([text], 'mine.txt', { type: 'text/plain' }));
+  for (const type of ['dragover', 'drop']) document.body.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt })); }"""
+
+
+def test_drop_or_choose_a_circuit_file_and_save_one(base, tmp_path):
+    with desk(base) as page:
+        page.evaluate(SOLVE_ALL)
+        page.evaluate(DROP, "p = and(A, B)\nX := p\n")
+        assert [c["type"] for c in view(page)["board"]["chips"]] == ["and"], "an empty sandbox is not asked about"
+        page.evaluate(DROP, "p = or(A, B)\nX := p\n")
+        assert page.is_visible("text=What is there now")
+        page.click("button:has-text('Load it')")
+        assert [c["type"] for c in view(page)["board"]["chips"]] == ["or"]
+        page.click(".pc-dropdown-toggle, #pc-menu-button")
+        page.click("#sandbox-toggle-button")
+        with page.expect_download() as info:
+            page.click("#sandbox-file-save")
+        path = tmp_path / info.value.suggested_filename
+        info.value.save_as(path)
+        text = path.read_text()
+        assert path.name == "circuit-sandbox.txt" and "c1 = or(A, B)" in text and "X := c1" in text
+        page.set_input_files("#sandbox-file-input", files=[{"name": "c.txt", "mimeType": "text/plain", "buffer": b"q = xor(A, C)\nY := q\n"}])
+        page.click("button:has-text('Load it')")
+        assert [c["type"] for c in view(page)["board"]["chips"]] == ["xor"]

@@ -134,6 +134,12 @@
     <h2 id="sandbox-heading">Sandbox</h2>
     <p class="note">A free board with every chip you own. Any truth table a lamp makes for the first time is logged here. The Sixteen are all the ways two switches can decide a lamp.</p>
     <button id="sandbox-open-button" type="button" class="primary">Open the sandbox board</button>
+    <div id="sandbox-file-tools" hidden>
+      <p class="note">Circuits are small text files. Drop one anywhere on the page, or choose it here.</p>
+      <label for="sandbox-file-input">Load a circuit file</label> <input id="sandbox-file-input" type="file" accept=".txt,text/plain">
+      <button id="sandbox-file-save" type="button">Save the board on screen as a file</button>
+      <p id="sandbox-file-status" class="note" role="status"></p>
+    </div>
     <p id="sandbox-progress" class="note" aria-live="polite"></p>
     <ul id="sixteen-list" class="sixteen"></ul>
   </section>
@@ -350,6 +356,7 @@
 <script src="desk-menu.js"></script>
 <script src="desk-gates.js"></script>
 <script src="desk-timing.js"></script>
+<script src="desk-file.js"></script>
 <script src="desk-controls.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
@@ -376,6 +383,7 @@
       "Desktop layout: right-click a chip (or M on a picked one, or the button on its card) to open it up, duplicate or delete it",
       "Desktop layout: click a chip or Shift+drag a box to pick chips (Ctrl+A picks all); drag or arrow keys move them; Ctrl+C, Ctrl+V and Delete copy, paste and remove",
       "Desktop layout: T opens the timing diagram on a sequence level",
+      "Desktop layout: drop a circuit text file on the page to load it into the sandbox (the Sandbox window has a file button too)",
       "Desktop layout: Settings, Controls changes any of these keys",
       "Round pins on the drawing are for mouse and touch; the lists in Parts do the same job from the keyboard",
     ],
