@@ -83,7 +83,7 @@
     var c = show(node, id);
     if (c) announce(c.title + ". " + (c.found ? c.date_label + ". " : "Not dated yet. ") + "Publishers: " + c.publishers.join(", ") + ".");
   });
-  document.addEventListener("scroll", function (ev) { if (ev.target !== box) hide(); }, true);
+  document.addEventListener("scroll", function (ev) { if (!box.hidden && ev.target !== box && !box.contains(ev.target)) hide(); }, true);
   document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) hide(); });
   A.hooks.push(function () { if (shownFor && !document.body.contains(shownFor)) hide(); });
 
