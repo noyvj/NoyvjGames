@@ -148,11 +148,30 @@
     apply(found[1]);
   }, true);
 
+  // --- mouse players: middle-click a node buys one, Shift-click buys ten (Enter and Shift+Enter from the keyboard) ----
+  function buy(m, count) {
+    bus.call("apply_split", JSON.stringify({ [m]: count }));
+  }
+
+  function wireNode(m) {
+    const node = ring.node(m);
+    node.title = "Middle-click: buy 1. Shift-click: buy 10. Enter and Shift+Enter do the same.";
+    node.addEventListener("mousedown", (e) => { if (e.button === 1 || e.shiftKey) e.preventDefault(); });
+    node.addEventListener("auxclick", (e) => { if (e.button === 1) { e.preventDefault(); buy(m, 1); } });
+    node.addEventListener("click", (e) => { if (e.shiftKey) { e.preventDefault(); buy(m, 10); } });
+    node.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); // Space on a node must not also advance the cycle
+      e.stopPropagation();
+      if (!e.repeat) buy(m, e.shiftKey ? 10 : 1);
+    });
+  }
+
   function build() {
     if (bar) return true;
     const host = ring.build();
     if (!host) return false;
-    MEASURES.forEach((m) => { grips[m] = grip(m); host.append(grips[m]); });
+    MEASURES.forEach((m) => { grips[m] = grip(m); host.append(grips[m]); wireNode(m); });
     const rows = MEASURES.map((m) => el("span", { class: "loop-plan-row" },
       el("span", { text: m.charAt(0).toUpperCase() + m.slice(1) }),
       el("button", { type: "button", class: "secondary", "data-step": m + "-less", "aria-label": "Plan one less " + m, text: "−", onclick: () => set(m, plan[m] - 1) }),

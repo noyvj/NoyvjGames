@@ -55,3 +55,20 @@ def test_shift_and_a_digit_applies_a_saved_split(base):
         assert page.inner_text("#repair-count") == "0" and page.inner_text("#funds-display") == "Funds: 275"
         assert page.page_errors == []
         browser.close()
+
+
+def test_middle_click_buys_one_and_shift_click_buys_ten(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        node = page.locator("#loop-ring-node-repair")
+        node.click(button="middle")
+        page.wait_for_function("document.getElementById('repair-count').innerText === '1'")
+        node.click(modifiers=["Shift"])
+        page.wait_for_function("document.getElementById('repair-count').innerText === '11'")
+        page.locator("#loop-ring-node-reuse").press("Enter")
+        page.wait_for_function("document.getElementById('reuse-count').innerText === '1'")
+        page.locator("#loop-ring-node-reuse").press("Space")
+        page.wait_for_function("document.getElementById('reuse-count').innerText === '2'")
+        assert page.inner_text("#cycle-display") == "Cycle 1"
+        assert page.page_errors == []
+        browser.close()
