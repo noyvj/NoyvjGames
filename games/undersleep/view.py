@@ -43,6 +43,8 @@ def block_rows(char, run, level, selected):
         elif level == "normal":
             row["fit"] = fit
             row["fit_words"] = fit_words(block["kind"], fit)
+        if block["i"] >= 0 and runs.pinned(run, run["plan"][block["i"]]):
+            row["pinned"] = block["pinned"] = True
         rows.append(row)
     hidden_words = ["%s at %s" % (BLOCKS[b[0]]["label"], clock(b[1])) for b in hidden]
     return composed, rows, hidden_words

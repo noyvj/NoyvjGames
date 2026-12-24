@@ -78,6 +78,9 @@ def _refuse(text):
     return False, text
 
 
+LOCKED = "That block is locked. Unlock it from its menu first."
+
+
 def _block_index(run, req):
     return number(req.get("i"), 0, len(run["plan"]) - 1)
 
@@ -123,6 +126,8 @@ def _change(req, start_by=0, length_by=0, start_to=None):
     if _busy(run) or i is None:
         return _refuse("That block is not there to move.")
     kind, start, length = run["plan"][i]
+    if runs.pinned(run, run["plan"][i]):
+        return _refuse(LOCKED)
     start = schedule.snap(start_to) if start_to is not None else (start + start_by) % 1440
     block = [kind, start, length + length_by]
     problem = _try(run, block, i)
@@ -152,6 +157,8 @@ def remove(req):
     i = _block_index(run, req)
     if _busy(run) or i is None:
         return _refuse("That block is not there to remove.")
+    if runs.pinned(run, run["plan"][i]):
+        return _refuse(LOCKED)
     kind = run["plan"].pop(i)[0]
     return "%s removed." % BLOCKS[kind]["label"]
 
@@ -160,8 +167,17 @@ def clear_plan(_req):
     _char, run = active()
     if _busy(run):
         return _refuse("Answer the question first.")
-    run["plan"] = []
-    return "The ring is empty. Plenty of room."
+    run["plan"] = [b for b in run["plan"] if runs.pinned(run, b)]
+    return "Cleared, except the locked blocks." if run["plan"] else "The ring is empty. Plenty of room."
+
+
+def _keep_locked(run, plan):
+    """A starting day replaces everything except the locked blocks, and only adds what fits around them."""
+    kept = [b for b in run["plan"] if runs.pinned(run, b)]
+    for block in plan:
+        if len(kept) < schedule.MAX_BLOCKS and not schedule.clash(kept, block):
+            kept.append(block)
+    return kept
 
 
 def template(req):
@@ -172,12 +188,12 @@ def template(req):
     if name == "mine":
         if not S["my_plan"]:
             return _refuse("You have not saved a day of your own yet.")
-        run["plan"] = [list(b) for b in S["my_plan"] if b[0] in allowed()]
+        run["plan"] = _keep_locked(run, [list(b) for b in S["my_plan"] if b[0] in allowed()])
         return "Your saved day is on the ring."
     if name not in people.TEMPLATES:
         return _refuse("That starting day does not exist.")
     wake = (curve.REFERENCE_WAKE + run["body"]["shift"]) % 1440 // STEP * STEP
-    run["plan"] = people.template_plan(name, wake, allowed())
+    run["plan"] = _keep_locked(run, people.template_plan(name, wake, allowed()))
     return "%s, fitted around your clock." % people.TEMPLATES[name][0]
 
 

@@ -3,6 +3,7 @@
 import json
 
 import game
+from world import S
 
 
 def call(**request):
@@ -35,3 +36,47 @@ def test_the_hover_card_is_only_worked_out_when_asked_and_hides_hints_on_hard():
     assert "Meal" in card["neighbours"][1] and "15 min later" in card["neighbours"][1]
     hard = call(action="open", want=["cards"], level="hard")["cards"]["600"]
     assert hard["fit"] == "" and hard["effects"] == [] and hard["neighbours"]
+
+
+def test_duplicate_starts_a_weekly_routine_that_turns_over_with_the_days():
+    fresh()
+    call(action="add", kind="walk", start=480)
+    assert "weekday" in call(action="duplicate", i=0)["message"]
+    call(action="add", kind="meal", start=720)          # only today's ring gets this one
+    out = call(action="run")
+    if out["pending"]:
+        out = call(action="choose", i=0)
+    assert [r["kind"] for r in out["blocks"]] == ["walk"]
+    saved = game.get_state()
+    call(action="reset")
+    game.load_state(json.loads(json.dumps(saved)))
+    assert S["runs"]["days:you"]["week"]["0"] == [["walk", 480, 30], ["meal", 720, 45]]
+
+
+def test_a_locked_block_stays_put_until_unlocked():
+    fresh()
+    call(action="add", kind="work", start=600, length=240)
+    call(action="lock", i=0)
+    assert not call(action="nudge", i=0, by=1)["ok"] and not call(action="remove", i=0)["ok"]
+    assert not call(action="split", i=0)["ok"]
+    out = call(action="template", id="gentle")
+    assert any(r["time"] == "10:00 to 14:00" and r["pinned"] for r in out["blocks"])
+    assert [r["time"] for r in call(action="clear_plan")["blocks"]] == ["10:00 to 14:00"]
+    for _ in range(3):
+        call(action="hint")
+    call(action="apply_hint")
+    assert S["runs"]["days:you"]["plan"][0] == ["work", 600, 240]
+    saved = game.get_state()
+    call(action="reset")
+    game.load_state(json.loads(json.dumps(saved)))
+    assert call(action="lock", i=0)["message"] == "Work is unlocked."
+    assert call(action="nudge", i=0, by=1)["ok"]
+
+
+def test_split_makes_two_blocks_that_cover_the_same_time():
+    fresh()
+    call(action="add", kind="work", start=600, length=255)
+    out = call(action="split", i=0)
+    assert [r["time"] for r in out["blocks"]] == ["10:00 to 12:00", "12:00 to 14:15"]
+    call(action="add", kind="meal", start=900, length=15)
+    assert not call(action="split", i=2)["ok"]

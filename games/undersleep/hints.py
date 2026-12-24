@@ -2,6 +2,7 @@
 
 import curve
 import day as planner
+import runs
 import schedule
 import sim
 from blocks import BLOCKS, clock
@@ -51,10 +52,11 @@ def idea(char, run):
     if sleep_min < 420:
         return ("Sleep is the short side of this day.",
                 "Around seven and a half hours, ending near %s, would sit well with your clock." % clock(wake),
-                _sleep(plan, fixed, wake))
+                _sleep(run, fixed, wake))
     worst = None
     for i, block in enumerate(plan):
-        if block[0] in ("work", "deep", "meeting", "sleep", "exercise", "hobby") and not schedule.clash([f[:3] for f in fixed], block):
+        if (block[0] in ("work", "deep", "meeting", "sleep", "exercise", "hobby") and not runs.pinned(run, block)
+                and not schedule.clash([f[:3] for f in fixed], block)):
             fit = sim.block_fit(dict(kind=block[0], start=block[1], length=block[2]), body)
             found = best_start(plan, fixed, i, body)
             if found and found[1] - fit >= 12 and (worst is None or found[1] - fit > worst[0]):
@@ -77,11 +79,15 @@ def idea(char, run):
     return ("This day already looks good.", "Keep the same times and Rhythm will climb on its own.", None)
 
 
-def _sleep(plan, fixed, wake):
+def _sleep(run, fixed, wake):
+    plan = run["plan"]
+
     def change():
         start = (wake - 480) % 1440 // 15 * 15
-        keep = [b for b in plan if b[0] != "sleep" and not schedule.cells(b) & schedule.cells(["sleep", start, 480])]
-        if schedule.clash([f[:3] for f in fixed], ["sleep", start, 480]):
+        night = schedule.cells(["sleep", start, 480])
+        locked = [b for b in plan if runs.pinned(run, b)]
+        keep = [b for b in plan if runs.pinned(run, b) or (b[0] != "sleep" and not schedule.cells(b) & night)]
+        if schedule.clash([f[:3] for f in fixed] + locked, ["sleep", start, 480]):
             spot = schedule.free_start(keep + [f[:3] for f in fixed], 450, wake)
             if spot is None:
                 return "There is no gap long enough for a full night. Shorten something first."

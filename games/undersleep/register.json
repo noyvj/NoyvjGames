@@ -189,6 +189,18 @@
     },
     {
       "action": "keepsake"
+    },
+    {
+      "action": "duplicate",
+      "i": 0
+    },
+    {
+      "action": "lock",
+      "i": 1
+    },
+    {
+      "action": "split",
+      "i": 0
     }
   ],
   "smoke_steps": 200

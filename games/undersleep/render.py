@@ -73,7 +73,7 @@ def strip(day, phase, rhythm, selected=None):
                 out.append('<rect x="%s" y="48" width="%s" height="34" fill="url(#st-%s)" class="us-pattern"/>' % (x, width, info["pattern"]))
         low, high = max(pieces, key=lambda p: p[1] - p[0])
         if _strip_x(high) - _strip_x(low) >= 14:
-            glyph = "\U0001f512" if block["i"] < 0 else info["icon"]
+            glyph = "\U0001f512" if block["i"] < 0 else "\U0001f4cc" if block.get("pinned") else info["icon"]
             out.append('<text class="us-icon" x="%s" y="70">%s</text>' % (_strip_x((low + high) / 2.0), glyph))
         out.append("</g>")
     wake = _strip_x(curve.wrap(curve.REFERENCE_WAKE + phase * 60))
@@ -111,13 +111,14 @@ def ring(day, phase, rhythm, selected=None, locked_label=True):
         info = BLOCKS[block["kind"]]
         attrs = 'data-i="%d" data-start="%d"' % (block["i"], block["start"])
         classes = "us-block" + (" us-locked" if block["i"] < 0 else "") + (" us-selected" if block["i"] == selected else "")
+        classes += " us-pinned" if block.get("pinned") else ""
         path = sector(block["start"], block["length"], BLOCK_IN, BLOCK_OUT)
         title = "%s %s to %s" % (info["label"], clock(block["start"]), clock(block["start"] + block["length"]))
         out.append('<g class="%s" %s><title>%s</title><path d="%s" fill="%s"/>' % (classes, attrs, title, path, info["colour"]))
         if info["pattern"] != "plain":
             out.append('<path d="%s" fill="url(#us-%s)" class="us-pattern"/>' % (path, info["pattern"]))
         x, y = point(block["start"] + block["length"] / 2.0, (BLOCK_IN + BLOCK_OUT) / 2)
-        glyph = "\U0001f512" if block["i"] < 0 and locked_label else info["icon"]
+        glyph = "\U0001f512" if block["i"] < 0 and locked_label else "\U0001f4cc" if block.get("pinned") else info["icon"]
         out.append('<text class="us-icon" x="%s" y="%s">%s</text></g>' % (x, y + 5, glyph))
     high, low = extremes(phase, rhythm)
     for (value, minutes), word in ((high, "peak"), (low, "low")):

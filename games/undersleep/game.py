@@ -10,6 +10,7 @@ An unknown action returns {"error": ...}. Actions come from the ACTIONS tables o
 import json
 
 import achievements
+import blockjobs
 import cards
 import day
 import events
@@ -60,6 +61,7 @@ register(hints)
 register(modes)
 register(story)
 register(personal)
+register(blockjobs)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
 view.parts.append(achievements.view_part)

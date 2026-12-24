@@ -74,6 +74,7 @@
       main.appendChild(el("span", "block-time", b.time + " (" + b.lasting + ")"));
       if (b.fit_words) main.appendChild(el("span", "block-fit", b.fit_words));
       if (locked) main.appendChild(el("span", "block-fit", "\uD83D\uDD12 " + b.note));
+      if (b.pinned) main.appendChild(el("span", "block-fit", "\uD83D\uDCCC Locked in place"));
       row.appendChild(main);
       if (!locked) {
         row.tabIndex = 0;
@@ -88,6 +89,12 @@
         tools.appendChild(tool("\u2212", "Shorten " + name, "s-" + n, act({ action: "resize", by: -1 })));
         tools.appendChild(tool("+", "Lengthen " + name, "g-" + n, act({ action: "resize", by: 1 })));
         tools.appendChild(tool("\u2715", "Remove " + name, "x-" + n, function () { A.selected = null; A.send({ action: "remove", i: b.i }); }));
+        if (window.NOYVJ_LAYOUT === "pc") {
+          var more = tool("\u22EF", "More for " + name, "m-" + n, null);
+          more.className = "more-button";
+          more.setAttribute("aria-haspopup", "menu");
+          tools.appendChild(more);
+        }
         row.appendChild(tools);
       }
       list.appendChild(row);

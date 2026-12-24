@@ -47,6 +47,22 @@ def fresh_run(char, mode):
     return {"body": body, "plan": plan, "pending": None, "history": [], "follow": []}
 
 
+def pinned(run, block):
+    """A locked block stays put until it is unlocked (by the Desktop block menu)."""
+    return block in run.get("locks", ())
+
+
+WEEKDAYS = 7
+
+
+def load_week(data):
+    """A weekly routine is seven plans keyed "0" to "6", or nothing."""
+    if not isinstance(data, dict):
+        return None
+    week = {str(d): schedule.clean_plan(data.get(str(d))) for d in range(WEEKDAYS)}
+    return week if any(week.values()) else None
+
+
 def key_for(mode, char):
     if mode in ("shift", "jetlag"):
         return mode
@@ -127,6 +143,13 @@ def load_runs(data):
         if isinstance(raw.get("follow"), list):
             run["follow"] = [list(f) for f in raw["follow"][:40]
                              if isinstance(f, list) and len(f) == 2 and number(f[0], 0, 10 ** 6) is not None and isinstance(f[1], str) and len(f[1]) < 40]
+        week = load_week(raw.get("week"))
+        if week:
+            run["week"] = week
+        if isinstance(raw.get("locks"), list):
+            locks = [b for b in (schedule.valid_block(x) for x in raw["locks"][:200]) if b]
+            if locks:
+                run["locks"] = locks
         runs[key] = run
     return runs
 
