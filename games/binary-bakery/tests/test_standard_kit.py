@@ -76,7 +76,7 @@ def test_the_keyboard_help_lists_every_panel_toggle():
     for toggle, panel in pairs:
         assert re.search(r'id="%s"[^>]*aria-controls="%s"' % (toggle, panel), HTML)
         assert re.search(r'<section id="%s"[^>]*\bhidden\b' % panel, HTML)
-    assert {p for _t, p in pairs} >= set(re.findall(r'<section id="([^"]+-panel)"[^>]*\bhidden\b', HTML)) - {"achievements-panel"}
+    assert {p for _t, p in pairs} >= set(re.findall(r'<section id="([^"]+-panel)"[^>]*\bhidden\b', HTML))
     for key_text in ("1 to 8", "B rings", "Esc", "Tab"):
         assert key_text in block
 

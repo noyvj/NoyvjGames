@@ -129,6 +129,11 @@ def goals(state):
     return achievements.next_goals(state.facts())
 
 
+def achievement_rows(state):
+    values = state.facts()
+    return {"achievements": achievements.view(values), "achievements_summary": achievements.summary(values)}
+
+
 def practice_box(state):
     p = state.practice
     return {"on": state.practising, "seed": p["seed"] if p else "", "trays": p["trays"] if p else 4, "served": state.practice_count(),

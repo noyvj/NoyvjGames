@@ -36,6 +36,7 @@ game = states.State()
 def view(message="", ok=True, **extra):
     out = {"ok": ok, "message": message, "counter": views.counter(game), "spike": views.spike(game), "totals": totals(), "tally": dict(game.tally),
            "hint": views.hint_box(game), "book": views.book(game), "goals": views.goals(game), "practice": views.practice_box(game), "info": info.view()}
+    out.update(views.achievement_rows(game))
     out.update(extra)
     return out
 

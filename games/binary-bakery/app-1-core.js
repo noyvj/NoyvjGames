@@ -7,6 +7,8 @@
     view: null,                // the last whole view the engine returned
     engine: null,
     renderers: [],             // functions each part registers; render() calls them all after every reply
+    knownEarned: null,         // achievement ids earned in the last view (null until the first view, so loading never toasts)
+    unlocked: [],              // labels unlocked by the last reply
     STORE_KEY: "binary-bakery:state",
     BACKUP_KEY: "binary-bakery:state-backup",
     BEFORE_NEW_KEY: "binary-bakery:before-new",     // what was here when New Game was chosen
@@ -70,11 +72,14 @@
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
+    A.unlocked = [];
     A.render();
     var quiet = request.action === "open";
     // A flip is heard from the switch itself (its pressed state and label), so only a change the screen reader would miss is announced or shown.
-    A.showToast(!quiet && (request.action !== "flip" || !result.ok) ? result.message : "");
-    if (!quiet && result.message && (request.action !== "flip" || !result.ok)) A.announce(result.message);
+    var parts = !quiet && (request.action !== "flip" || !result.ok) && result.message ? [result.message] : [];
+    if (A.unlocked.length) parts.push("Achievement unlocked: " + A.unlocked.join(", ") + ".");
+    A.showToast(parts.join(" "));
+    A.announce(parts.join(" "));
     if (!quiet) A.persist();
     return result;
   };

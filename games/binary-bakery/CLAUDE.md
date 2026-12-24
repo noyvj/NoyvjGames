@@ -20,7 +20,7 @@ Source: the Quick ideas round (G4), owner-approved: "a calm game where you build
 | 3 | Chapters 3-5, Bake Book, hints | 21 more slips, Bake Book, shop front, hint ladder, three-goals strip | Done |
 | 4 | Chapter 6 and Practice Counter | 7 more slips (42 in all), letter cakes and hex icing, seeded practice. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources, What's New, keyboard help, light theme, accessibility pass | Done |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 
 ## Working conventions

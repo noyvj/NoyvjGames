@@ -14,8 +14,10 @@ Updated after every milestone. Read `planning/binary-bakery-plan.md`, `CLAUDE.md
 
 - M5: `info.py`, `app-4-kit.js`, `sources.json`, `changelog.json`; opening screen, tutorial, About with live Wikipedia reads, keyboard help, light theme.
 
+- M6: `achievements.json` (14), panel, unlock message, reachability test.
+
 ## Next
-- M6 Achievements.
+- M7 Desktop boot and wrap-up.
 
 ## Open problems / notes
 - (none yet)

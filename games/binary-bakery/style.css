@@ -159,6 +159,14 @@ html[data-glow="on"] .bk-lamp.lit { filter: drop-shadow(0 0 5px #ffd075); }
 .info-page-sources { list-style: none; padding: 0; }
 input[type="text"] { width: 100%; max-width: 18rem; font-family: ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; }
 
+/* Achievements. */
+.ach-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border-color: var(--ok); border-width: 2px; }
+.ach-list .tick { display: inline-block; min-width: 4rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
+.ach-list li.earned .tick { border-style: double; border-width: 3px; }
+.achievements-count { font-weight: 700; }
+
 /* The helper switches (settings.js sets these attributes). */
 html[data-helper-sum="off"] .helper-sum { display: none !important; }
 html[data-helper-binary="off"] .helper-binary { display: none !important; }
