@@ -20,6 +20,7 @@ from trade_loadparts import (
     _load_blackout, _load_blueprints, _load_captains, _load_cartel, _load_charter, _load_exchange,
     _load_expedition, _load_ghost, _load_guild, _load_hub, _load_meridian, _load_records, _load_weather,
 )
+from trade_orders import orders_reset
 from trade_market import (
     SEED_GAME, STOCKPILE_CAPACITY, good_profit_recent, good_profit_total, good_trip_count,
     market_crash_ever, market_multiplier, need_history, price_history, price_memory, stockpile,
@@ -286,6 +287,7 @@ def _apply_state(data):
     # achievements don't all fire toasts on load.
     runstate._previously_earned_ids = _earned_snapshot()
 
+    orders_reset()  # the session's trip history belongs to the game that was just replaced
     render()
     return True
 

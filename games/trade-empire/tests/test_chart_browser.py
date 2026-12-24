@@ -1,0 +1,83 @@
+"""The interactive chart and the ship-order sheets in a real browser (R4-TEPC and R4-TEMO)."""
+import contextlib
+
+import pytest
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+from browser_helpers import READY, open_game  # noqa: E402
+
+
+@contextlib.contextmanager
+def desktop(base, width=1280, height=800):
+    """The Desktop page (pc.html), ready to play."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_context(viewport={"width": width, "height": height}).new_page()
+        page.errors = []
+        page.on("pageerror", lambda error: page.errors.append(str(error)))
+        page.goto(base + "pc.html#play")
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_function("!!TradeUI.snap")
+        yield page
+        browser.close()
+
+
+def node(page, colony):
+    """Screen position of a colony on the chart."""
+    page.locator("#map-canvas").scroll_into_view_if_needed()
+    page.wait_for_function("id => !!TradeChart.view.layout.nodes[id]", arg=colony)
+    return page.evaluate("id => TradeChart.toClient(TradeChart.view.layout.nodes[id])", colony)
+
+
+def drag(page, start, end):
+    page.mouse.move(*start)
+    page.mouse.down()
+    page.mouse.move(*end, steps=8)
+    page.mouse.up()
+
+
+def state(page, expression):
+    return page.evaluate("() => { const s = window.pyodide.globals.get('get_state')().toJs({dict_converter: Object.fromEntries});"
+                         " return " + expression + "; }")
+
+
+def test_dragging_between_colonies_offers_a_route_and_only_the_button_sends(base):
+    with desktop(base) as page:
+        drag(page, node(page, "aurum"), node(page, "ferrum"))
+        sheet = page.locator("#te-sheet:not([hidden])")
+        assert "Aurum Station to Ferrum Forge" in sheet.inner_text()
+        assert state(page, "s.ships['1'].location") == "aurum"
+        sheet.locator("button", has_text="Send Ship 1 now").click()
+        assert state(page, "s.ships['1'].destination") == "ferrum"
+        page.keyboard.press("Escape")
+        assert page.locator("#te-sheet:not([hidden])").count() == 0
+        assert page.errors == []
+
+
+def test_the_wheel_zooms_dragging_space_pans_and_full_window_covers_it(base):
+    with desktop(base) as page:
+        page.locator("#map-canvas").hover()
+        page.mouse.wheel(0, -600)
+        page.wait_for_function("TradeChart.view.zoom > 1.5")
+        before = page.evaluate("TradeChart.view.midX")
+        box = page.locator("#map-canvas").bounding_box()
+        drag(page, (box["x"] + 20, box["y"] + 20), (box["x"] + 140, box["y"] + 20))
+        page.wait_for_function("x => TradeChart.view.midX < x", arg=before)
+        page.keyboard.press("f")
+        page.wait_for_function("document.querySelector('#map-canvas').getBoundingClientRect().width > 1200")
+        page.keyboard.press("Escape")
+        page.wait_for_function("document.querySelector('#map-canvas').getBoundingClientRect().width < 1000")
+        assert page.errors == []
+
+
+def test_colony_buttons_set_up_a_route_with_the_keyboard_and_the_line_is_kept(base):
+    with desktop(base) as page:
+        page.focus("#te-colonies [data-colony=verdant]")
+        page.keyboard.press("Enter")
+        page.focus("#te-colonies [data-colony=aurum]")
+        page.keyboard.press("Enter")
+        page.locator("#te-sheet button", has_text="Keep this route").click()
+        assert page.evaluate("JSON.parse(localStorage['te-lanes'])") == [["verdant", "aurum"]]
+        assert page.errors == []

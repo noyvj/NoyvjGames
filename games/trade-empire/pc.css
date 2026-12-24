@@ -160,3 +160,12 @@ html[data-theme="light"] #ledger-ribbon { color: #1b2033; }
 /* Market Desk and Fleet Lab rows (TODO batch 2): keep the small buttons their natural size. */
 .cartel-row { display: grid; grid-template-columns: 1fr auto auto; gap: 0.4rem; }
 .cartel-row button, .exchange-order-row button, .bp-design-row button, .lab-actions button, .chain-ship-buttons button { width: auto; flex: 0 0 auto; }
+
+/* --- the interactive chart (R4-TEPC-1): the canvas takes all the room the stage has ------------------------------ */
+html[data-layout="pc"] #map-panel > #map-canvas.te-chart { width: 100%; height: auto; aspect-ratio: auto; align-self: stretch; }
+html[data-layout="pc"] #map-panel > .te-route-hint:not([hidden]) { display: block; margin: 0; font-size: 0.82rem; }
+#map-panel > .te-chart-controls { margin: 0; flex: 0 0 auto; gap: 0.25rem 0.6rem; }
+html[data-layout="pc"] #map-panel .te-btn { min-height: 30px; min-width: 32px; padding: 0.15rem 0.55rem; font-size: 0.74rem; }
+html[data-layout="pc"] #map-panel.te-full { position: fixed !important; inset: 0; z-index: 90; margin: 0; border-radius: 0; background: #070914; max-height: none; }
+html[data-layout="pc"][data-theme="light"] #map-panel.te-full { background: #f4f1e8; }
+html[data-layout="pc"] .te-sheet { left: auto; right: 0.8rem; bottom: 4rem; transform: none; }
