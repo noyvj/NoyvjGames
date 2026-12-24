@@ -83,3 +83,21 @@ def test_cards_show_the_price_change_and_swipe_builds_only_when_turned_on(base):
         assert page.locator("#coal-count").inner_text() == "1"
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+def test_card_density_setting_changes_the_cards_and_is_remembered(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        height = lambda: page.locator("#coal-row").bounding_box()["height"]
+        normal = height()
+        click(page, "settings-toggle-button")
+        page.select_option("#pref-card-density", "compact")
+        compact = height()
+        page.select_option("#pref-card-density", "roomy")
+        assert compact < normal < height()
+        assert page.locator("#coal-build-button").bounding_box()["height"] >= 44
+        assert page.evaluate("localStorage.getItem('grid-card-density')") == "roomy"
+        click(page, "settings-reset-button")
+        assert page.locator("#pref-card-density").input_value() == "normal"
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

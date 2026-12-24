@@ -40,4 +40,16 @@
   html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row::after { content: "swipe → builds"; position: absolute; top: 0.3rem; right: 0.7rem; font-size: 0.65rem; opacity: 0.55; }
   html:not([data-layout="pc"]) #plants .plant-row.m-swipe-ready { border-color: #7ddc8a; box-shadow: 0 0 0 2px #7ddc8a; }
   html:not([data-layout="pc"]) #plants.m-swipe-on .plant-row.m-swipe-ready::after { content: "release to build"; opacity: 1; font-weight: 700; }
+
+  /* R4-GRMO-5: card density (Normal is the rules above). Buttons never drop below 44px. */
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row { margin-top: 0.35rem; padding: 0.4rem 0.5rem; border-radius: 10px; }
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row-actions { grid-template-columns: 1fr 1fr 1fr; gap: 0.25rem; }
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row-actions button.secondary { min-height: 44px; padding: 0.2rem; font-size: 0.72rem; }
+  html[data-card-density="compact"]:not([data-layout="pc"]) #plants .plant-row-actions button[id$="-build-button"] { grid-column: auto; min-height: 44px; font-size: 0.78rem; }
+  html[data-card-density="compact"] #plants .plant-icon, html[data-card-density="compact"] #plants .plant-nicknames { display: none; }
+  html[data-card-density="compact"] #plants .m-price { margin: 0.15rem 0; font-size: 0.72rem; }
+  html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row { margin-top: 1.1rem; padding: 1.1rem 0.9rem; }
+  html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row-actions { grid-template-columns: 1fr; gap: 0.6rem; }
+  html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row-actions button.secondary { min-height: 60px; font-size: 1.1rem; }
+  html[data-card-density="roomy"] #plants .m-price { font-size: 1rem; }
 }

@@ -85,3 +85,40 @@
     }
   });
 })();
+
+// R4-GRMO-5: how big the plant cards are, chosen in Settings (phone layout). A browser preference, never part of a save.
+(function () {
+  "use strict";
+  const View = window.GridView;
+  const panel = document.getElementById("settings-panel");
+  if (!View || View.isPc || !panel) return;
+  const KEY = "grid-card-density";
+  const CHOICES = [["compact", "Compact"], ["normal", "Normal"], ["roomy", "Roomy"]];
+
+  const row = View.el("div", "settings-row m-density-row m-only");
+  const label = View.el("label", "settings-label", "Plant card size");
+  label.htmlFor = "pref-card-density";
+  const select = View.el("select");
+  select.id = "pref-card-density";
+  for (const [value, text] of CHOICES) {
+    const option = View.el("option", null, text);
+    option.value = value;
+    select.appendChild(option);
+  }
+  row.append(label, select);
+  const reset = document.getElementById("settings-reset-button");
+  panel.insertBefore(row, reset ? reset.closest(".settings-row") : null);
+
+  function apply(value) {
+    const chosen = CHOICES.some(([key]) => key === value) ? value : "normal";
+    select.value = chosen;
+    document.documentElement.dataset.cardDensity = chosen;
+    try { localStorage.setItem(KEY, chosen); } catch (error) { /* this visit only */ }
+  }
+
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (error) { stored = null; }
+  apply(stored);
+  select.addEventListener("change", () => apply(select.value));
+  if (reset) reset.addEventListener("click", () => apply("normal"));
+})();
