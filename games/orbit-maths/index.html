@@ -54,6 +54,7 @@
     <div class="stat"><span class="stat-label">Stages lit</span><span id="stat-stages" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Notebook pages</span><span id="stat-pages" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Hints</span><span id="stat-hints" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Practice sheets</span><span id="stat-practice" class="stat-value">0</span></div>
   </section>
 
   <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
@@ -118,6 +119,22 @@
     <div id="difficulty-slot"></div>
   </section>
 
+  <section id="practice-panel" class="panel" aria-labelledby="practice-heading">
+    <h2 id="practice-heading">Practice Pad</h2>
+    <p class="note">Fresh numbers for each stage, as often as you like. Every one you solve counts.</p>
+    <div id="practice-list" class="practice-list" role="group" aria-label="Practise a stage"></div>
+    <p id="practice-summary" class="note strong"></p>
+    <details><summary>Practice seed</summary>
+      <p id="practice-seed" class="note"></p>
+      <form id="seed-form" class="seed-form" autocomplete="off">
+        <label for="seed-input" class="sr-only">Practice seed</label>
+        <input type="text" id="seed-input" placeholder="ORBITMATHS-K7F2Q">
+        <button type="submit" id="seed-use">Use it</button>
+        <button type="button" id="seed-new">New seed</button>
+      </form>
+    </details>
+  </section>
+
   <section id="list-panel" class="panel" aria-labelledby="list-heading">
     <h2 id="list-heading">Launch checklist</h2>
     <p class="note">Every item is open. Go in any order.</p>
@@ -129,6 +146,8 @@
     <div id="pad-view" class="pad-view"></div>
     <p id="pad-summary" class="note strong"></p>
     <div class="total-bar" aria-hidden="true"><span id="pad-bar" class="bar-fill"></span></div>
+    <p id="launch-note" class="note strong" hidden>Every stage is lit. The launch begins when you press the button.</p>
+    <button id="launch-button" type="button" class="primary" data-testid="orbit-maths-launch" hidden>Launch</button>
   </section>
 
   <div class="panel tools-row"><button id="reset-button" type="button" data-testid="orbit-maths-reset">Start the checklist over</button> <span class="note">It asks first.</span></div>
@@ -151,6 +170,7 @@
 <script src="../../shared/save-widget.js" data-game-id="orbit-maths"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/difficulty.js"></script>
+<script src="../../shared/seed.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-sheet.js"></script>
 <script src="app-3-panels.js"></script>

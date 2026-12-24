@@ -69,7 +69,7 @@ def test_three_goals_show_and_move_on():
     assert [g["id"] for g in view["goals"]] == ["first", "ten", "stage"]
     view = call({"action": "answer", "text": "45"})
     assert [g["id"] for g in view["goals"]] == ["ten", "stage", "first_tries"] and view["pages"] == 1
-    assert goals.next_goals({"ticked": 99, "best_stage": 8, "first": 99, "pages": 99, "stages_lit": 9}) == []
+    assert goals.next_goals({"ticked": 99, "best_stage": 8, "first": 99, "pages": 99, "stages_lit": 9, "practice": 99, "launched": 1}) == []
 
 
 def test_notebook_pages_fill_from_ticked_sheets():
@@ -77,7 +77,7 @@ def test_notebook_pages_fill_from_ticked_sheets():
     page = next(p for p in view["notebook"] if p["id"] == "ratio")
     assert page["filled"] and page["lines"]
     other = next(p for p in view["notebook"] if p["id"] == "orbit")
-    assert not other["filled"] and not other["lines"] and other["where"] == "Orbit"
+    assert not other["filled"] and not other["lines"] and other["where"] == "Orbit, Transfer"
 
 
 def test_hints_are_saved_and_cleaned():

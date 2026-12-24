@@ -142,3 +142,17 @@ summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
 .card.filled { border-style: solid; border-color: var(--ok); border-width: 2px; }
 .card-name { margin: 0; font-weight: 700; }
 .card-how { margin: 0.2rem 0; font-size: 0.9rem; }
+
+/* Practice Pad and the launch. */
+.practice-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.practice-btn { flex: 1 1 9rem; }
+.practice-btn.current { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.seed-form { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#seed-input { flex: 1 1 12rem; }
+.om-rocket.flown { transform: translateY(-20px); }
+.om-flame { transform-origin: 90px 236px; }
+html:not([data-reduced-motion="true"]) .om-rocket.flown { animation: lift 3.2s ease-in both; }
+html:not([data-reduced-motion="true"]) .om-rocket.flown .om-flame { animation: flicker 0.25s ease-in-out 12 alternate; }
+@keyframes lift { 0% { transform: translateY(0); } 15% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
+@keyframes flicker { to { transform: scaleY(1.25); } }
+@media (prefers-reduced-motion: reduce) { html:not([data-reduced-motion="false"]) .om-rocket.flown, html:not([data-reduced-motion="false"]) .om-rocket.flown .om-flame { animation: none; } }

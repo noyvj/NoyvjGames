@@ -69,7 +69,8 @@
     }
     setText($("ticked-note"), s.ticked ? "\u2713 Ticked: " + s.answer_text : "");
     $("ticked-note").hidden = !s.ticked;
-    setText($("next-button"), s.ticked ? "Next item" : "Skip to the next item");
+    var next = s.practice ? (s.ticked ? "Next practice sheet" : "Another practice sheet") : (s.ticked ? "Next item" : "Skip to the next item");
+    setText($("next-button"), next);
   }
 
   function renderCalc() {
@@ -110,6 +111,10 @@
     $("pad-bar").style.width = t.percent + "%";
     A.bumpStat("stat-ticked", t.ticked);
     A.bumpStat("stat-stages", t.stages_lit);
+    var launch = A.view.launch;
+    $("launch-button").hidden = !launch.available;
+    setText($("launch-button"), launch.launched ? "Watch the launch again" : "Launch");
+    $("launch-note").hidden = !launch.available || launch.launched;
   }
 
   function sendAnswer(request) {
@@ -172,7 +177,8 @@
     });
     $("peek-button").addEventListener("click", function () { A.send({ action: "peek" }); });
     $("next-button").addEventListener("click", function () {
-      var result = A.send({ action: "next" });
+      var s = A.view.sheet;
+      var result = A.send(s.practice ? { action: "practice_next", stage: s.stage } : { action: "next" });
       if (result && !result.ok) setFeedback(result.message, "");
       else $("sheet-panel").focus();
     });
@@ -188,6 +194,27 @@
       $("answer-input").value = $("calc-use").getAttribute("data-value");
       $("answer-input").focus();
     });
+    $("launch-button").addEventListener("click", function () {
+      $("pad-view").dataset.sig = "";      // redraw, so the flight plays again
+      var result = A.send({ action: "launch" });
+      if (result && result.ok) { setFeedback(result.message, "right"); A.sound("level_complete"); }
+    });
+    $("practice-list").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-practice]");
+      if (!btn) return;
+      A.send({ action: "practice", stage: Number(btn.getAttribute("data-practice")) });
+      $("sheet-panel").focus();
+    });
+    $("seed-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var result = A.send({ action: "practice_seed", text: $("seed-input").value });
+      if (result) setFeedback(result.message, "");
+      if (result && result.ok) $("seed-input").value = "";
+    });
+    $("seed-new").addEventListener("click", function () {
+      var result = A.send({ action: "practice_new" });
+      if (result) setFeedback(result.message, "");
+    });
     $("stage-list").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-sheet]");
       if (!btn) return;
@@ -195,5 +222,21 @@
       $("sheet-panel").focus();
     });
   };
-  A.renderers.push(renderSheet, renderCalc, renderList, renderPad);
+  function renderPractice() {
+    var p = A.view.practice;
+    var list = $("practice-list");
+    setText($("practice-seed"), "Seed: " + p.seed);
+    setText($("practice-summary"), p.solved + " practice " + (p.solved === 1 ? "sheet" : "sheets") + " solved.");
+    A.bumpStat("stat-practice", p.solved);
+    if (window.NoyvjSeed) window.NoyvjSeed.set(p.seed);
+    if (!changed(list, p.stages.map(function (s) { return s.sheet + (s.done ? "d" : "") + (s.current ? "c" : ""); }).join(","))) return;
+    p.stages.forEach(function (stage) {
+      var btn = el("button", "practice-btn" + (stage.current ? " current" : ""), stage.name + " (sheet " + stage.sheet + (stage.done ? " \u2713" : "") + ")");
+      btn.type = "button";
+      btn.setAttribute("data-practice", String(stage.number));
+      if (stage.current) btn.setAttribute("aria-current", "true");
+      list.appendChild(btn);
+    });
+  }
+  A.renderers.push(renderSheet, renderCalc, renderList, renderPad, renderPractice);
 })();

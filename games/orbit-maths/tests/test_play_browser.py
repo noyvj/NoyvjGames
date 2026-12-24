@@ -41,3 +41,42 @@ def test_the_hint_ladder_notebook_and_fill_in(base):
         assert "circle" in page.inner_text("#sheet-reminders").lower()
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_practice_and_seed(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, 900, 900)
+        page.click('[data-practice="2"]')
+        assert "Practice Pad" in page.inner_text("#sheet-label")
+        page.click("#hint-button")
+        page.click("#hint-button")
+        page.click("#hint-button")
+        page.click("#hint-fill")
+        page.click("#check-button")
+        page.wait_for_selector("#ticked-note:visible")
+        assert page.inner_text("#stat-practice") == "1" and page.inner_text("#stat-ticked") == "0"
+        page.click("#next-button")
+        assert "sheet 2" in page.inner_text("#sheet-label")
+        assert not page.page_errors, page.page_errors
+        browser.close()
+
+
+def test_launch_once_every_stage_is_lit(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, 900, 900)
+        assert page.locator("#launch-button").is_hidden()
+        page.evaluate("""() => {
+          const A = window.OrbitMathsApp, g = window.pyodide.globals;
+          g.get('handle')(JSON.stringify({action: 'reset'}));
+          window.pyodide.runPython(`
+for s in catalog.ALL:
+    handle(__import__('json').dumps({"action": "sheet", "id": s["id"]}))
+    handle(__import__('json').dumps({"action": "answer", "option": catalog.winner(s)} if s["kind"] == "pick" else {"action": "answer", "text": s["answer"]}))
+`);
+          A.send({action: 'open'});
+        }""")
+        assert page.inner_text("#stat-stages") == "5"
+        page.click("#launch-button")
+        assert page.locator(".om-flame").count() == 1 and "again" in page.inner_text("#launch-button")
+        assert not page.page_errors, page.page_errors
+        browser.close()

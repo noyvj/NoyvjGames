@@ -11,6 +11,10 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   peek                 show the first line of the method (offered after a wrong answer)
   hint                 open the next rung of this sheet's hint ladder (nudge, hint, answer); free
   difficulty {level}   easy | normal | hard, told to the engine by the page (a per-browser choice, never saved)
+  practice {stage}     open the current Practice Pad sheet of a stage (1 to 5)
+  practice_next {stage}   the next practice sheet (the old one is put away)
+  practice_seed {text}    use a typed seed; practice_new picks a new one
+  launch               once every stage is lit: watch Heron go (again as often as you like)
   calc {text}          the calculator panel: exact arithmetic
   reset                start over (everything)
 """
@@ -20,9 +24,11 @@ import json
 import calc
 import catalog
 import check
+import gen
 import goals
 import hints
 import notebook
+import practice as practice_pad
 import rocket
 import sheet_view
 import units
@@ -58,13 +64,25 @@ class Game:
         self.peeked = []          # ids whose first method line was asked for
         self.rungs = {}           # id -> hint rungs opened (1 to 3)
         self.hints_used = 0       # presses of the hint button, shown in the tally
+        self.practice = practice_pad.Practice()
+        self.practice_first = 0   # practice sheets answered right first time
+        self.launched = False
         self.calc_result = None   # the last calculation (not saved)
 
     # ---- sheets ------------------------------------------------------------------------------------------------------
     def sheet(self):
-        return catalog.BY_ID[self.current]
+        if self.current in catalog.BY_ID:
+            return catalog.BY_ID[self.current]
+        return self.practice.sheet(int(self.current.split(":")[1]))
+
+    def is_ticked(self, sheet):
+        if sheet.get("practice"):
+            return self.practice.is_done(sheet["stage"])
+        return sheet["id"] in self.ticked
 
     def label_of(self, sheet):
+        if sheet.get("practice"):
+            return "Practice Pad, %s, sheet %d (seed %s)" % (catalog.STAGES[sheet["stage"]]["name"], sheet["number"], self.practice.seed)
         return "Stage %d %s, item %d of %d" % (sheet["stage"] + 1, catalog.STAGES[sheet["stage"]]["name"], sheet["number"], catalog.PER_STAGE)
 
     def open_sheet(self, sid):
@@ -73,6 +91,41 @@ class Game:
         self.current = sid
         self.calc_result = None
         return self.view("%s: %s" % (self.label_of(self.sheet()), self.sheet()["title"]))
+
+    def open_practice(self, stage, advance=False):
+        number = _int(stage, 1, len(catalog.STAGES))
+        if number is None:
+            return self.view("There is no such stage.", ok=False)
+        index = number - 1
+        if advance:
+            self._forget(gen.practice_id(index, self.practice.number[index]))
+            self.practice.advance(index)
+        self.current = gen.practice_id(index, self.practice.number[index])
+        self.calc_result = None
+        return self.view("%s: %s" % (self.label_of(self.sheet()), self.sheet()["title"]))
+
+    def _forget(self, sid):
+        """Drop the marks of a practice sheet that is put away."""
+        self.tries.pop(sid, None)
+        self.rungs.pop(sid, None)
+        if sid in self.peeked:
+            self.peeked.remove(sid)
+
+    def _reseed(self, message, ok=True):
+        """After a seed change, a practice sheet on show is replaced by the new seed's first one."""
+        for sid in [k for k in list(self.tries) + list(self.rungs) + list(self.peeked) if k.startswith("x:")]:
+            self._forget(sid)
+        if ok and self.current.startswith("x:"):
+            index = int(self.current.split(":")[1])
+            self.current = gen.practice_id(index, 1)
+            self.calc_result = None
+        return self.view(message, ok=ok)
+
+    def launch(self):
+        if self.facts()["stages_lit"] < len(catalog.STAGES):
+            return self.view("Heron launches when every stage of the checklist is lit.", ok=False)
+        self.launched = True
+        return self.view("Liftoff. Heron is away, and every number on the checklist holds. Nicely done, numbers clerk.")
 
     def next_sheet(self):
         ids = [s["id"] for s in catalog.ALL]
@@ -86,7 +139,7 @@ class Game:
     def answer(self, request):
         sheet = self.sheet()
         sid = sheet["id"]
-        if sid in self.ticked:
+        if self.is_ticked(sheet):
             return self.view("This item is already ticked.", ok=False)
         if sheet["kind"] == "pick":
             option = _int(request.get("option"), 0, len(sheet["options"]) - 1)
@@ -105,18 +158,26 @@ class Game:
     def tick(self, sheet):
         sid = sheet["id"]
         first_go = not self.tries.get(sid) and self.rungs.get(sid, 0) < 3
-        self.ticked.append(sid)
-        if first_go:
-            self.first.append(sid)
+        if sheet.get("practice"):
+            self.practice.record(sheet["stage"])
+            self.practice_first += 1 if first_go else 0
+        else:
+            self.ticked.append(sid)
+            if first_go:
+                self.first.append(sid)
         self.tries.pop(sid, None)
         if sid in self.peeked:
             self.peeked.remove(sid)
-        return self.view("Ticked. %s Part of the rocket lights up." % (
-            "That is %s." % (sheet["answer"] if sheet["kind"] == "pick" else units.with_word(sheet["answer"], sheet["unit"]))))
+        said = sheet["answer"] if sheet["kind"] == "pick" else units.with_word(sheet["answer"], sheet["unit"])
+        if sheet.get("practice"):
+            return self.view("Right: %s. Practice sheets solved: %d." % (said, self.practice.solved))
+        lit = sum(1 for s in catalog.in_stage(sheet["stage"]) if s["id"] in self.ticked) == catalog.PER_STAGE
+        tail = "The whole %s stage is lit." % catalog.STAGES[sheet["stage"]]["name"] if lit else "Part of the rocket lights up."
+        return self.view("Ticked. That is %s. %s" % (said, tail))
 
     def peek(self):
         sid = self.current
-        if sid in self.ticked:
+        if self.is_ticked(self.sheet()):
             return self.view("The whole method is on the sheet.", ok=False)
         if sid not in self.peeked:
             self.peeked.append(sid)
@@ -126,7 +187,7 @@ class Game:
         """Open the next rung of this sheet's ladder. Free, counted once per press."""
         sheet = self.sheet()
         sid = sheet["id"]
-        if sid in self.ticked:
+        if self.is_ticked(sheet):
             return self.view("This item is already ticked.", ok=False)
         rung = min(self.rungs.get(sid, 0), hints.rung_cap(difficulty))
         new = hints.next_rung(rung, difficulty)
@@ -149,7 +210,8 @@ class Game:
         """The numbers the goals and the achievements are read from."""
         counts = self.stage_counts()
         return {"ticked": len([i for i in self.ticked if i in catalog.BY_ID]), "best_stage": max(counts),
-                "stages_lit": sum(1 for c in counts if c >= catalog.PER_STAGE), "first": len(self.first), "pages": len(self.pages())}
+                "stages_lit": sum(1 for c in counts if c >= catalog.PER_STAGE), "first": len(self.first) + self.practice_first, "practice": self.practice.solved,
+                "launched": 1 if self.launched else 0, "pages": len(self.pages())}
 
     # ---- save --------------------------------------------------------------------------------------------------------
     def to_dict(self):
@@ -170,6 +232,13 @@ class Game:
             data["rungs"] = rungs
         if self.hints_used:
             data["hints_used"] = self.hints_used
+        practice = self.practice.to_dict()
+        if practice:
+            data["practice"] = practice
+        if self.practice_first:
+            data["practice_first"] = self.practice_first
+        if self.launched:
+            data["launched"] = True
         if data:
             data["schema"] = SCHEMA
         return data
@@ -179,17 +248,22 @@ class Game:
         data = data if isinstance(data, dict) else {}
         self.__init__()
         known = catalog.BY_ID
+        self.practice.load(data.get("practice"))
+        live = {gen.practice_id(i, n) for i, n in enumerate(self.practice.number)}
         current = data.get("current")
-        if isinstance(current, str) and current in known:
+        if isinstance(current, str) and (current in known or current in live):
             self.current = current
         self.ticked = _ids(data.get("ticked"), known)
         self.first = [i for i in _ids(data.get("first"), known) if i in self.ticked]
         raw = data.get("tries") if isinstance(data.get("tries"), dict) else {}
-        self.tries = {k: _int(v, 1) for k, v in raw.items() if k in known and k not in self.ticked and _int(v, 1)}
-        self.peeked = [i for i in _ids(data.get("peeked"), known) if i not in self.ticked]
+        open_ids = (set(known) - set(self.ticked)) | {i for i in live if not self.practice.is_done(int(i.split(":")[1]))}
+        self.tries = {k: _int(v, 1) for k, v in raw.items() if k in open_ids and _int(v, 1)}
+        self.peeked = _ids(data.get("peeked"), open_ids)
         raw = data.get("rungs") if isinstance(data.get("rungs"), dict) else {}
-        self.rungs = {k: _int(v, 1, 3) for k, v in raw.items() if k in known and _int(v, 1, 3)}
+        self.rungs = {k: _int(v, 1, 3) for k, v in raw.items() if (k in known or k in live) and _int(v, 1, 3)}
         self.hints_used = _int(data.get("hints_used"), default=0)
+        self.practice_first = _int(data.get("practice_first"), default=0)
+        self.launched = data.get("launched") is True and self.facts()["stages_lit"] >= len(catalog.STAGES)
 
     # ---- the view ----------------------------------------------------------------------------------------------------
     def stage_counts(self):
@@ -218,14 +292,21 @@ class Game:
                 stage_of[s["page"]].append(name)
         return notebook.view(set(self.pages()), stage_of)
 
+    def _practice(self):
+        stages = [{"number": i + 1, "name": s["name"], "sheet": self.practice.number[i], "done": self.practice.is_done(i),
+                   "current": self.current == gen.practice_id(i, self.practice.number[i])} for i, s in enumerate(catalog.STAGES)]
+        return {"seed": self.practice.seed, "solved": self.practice.solved, "stages": stages}
+
     def view(self, message="", ok=True):
         sheet = self.sheet()
+        ticked = self.is_ticked(sheet)
         return {"ok": ok, "message": message,
-                "sheet": sheet_view.view(sheet, sheet["id"] in self.ticked, self.tries.get(sheet["id"], 0), sheet["id"] in self.peeked,
+                "sheet": sheet_view.view(sheet, ticked, self.tries.get(sheet["id"], 0), sheet["id"] in self.peeked,
                                          catalog.STAGES[sheet["stage"]]["name"], self.label_of(sheet)),
-                "stages": self._stages(), "totals": self._totals(), "pad": rocket.pad_svg(self.stage_counts()),
+                "stages": self._stages(), "totals": self._totals(), "pad": rocket.pad_svg(self.stage_counts(), launched=self.launched),
+                "practice": self._practice(), "launch": {"available": self.facts()["stages_lit"] >= len(catalog.STAGES), "launched": self.launched},
                 "calc": self.calc_result, "goals": goals.next_goals(self.facts()), "notebook": self._notebook(), "difficulty": difficulty,
-                "hint": hints.view(sheet, sheet["id"] in self.ticked, self.rungs.get(sheet["id"], 0), difficulty),
+                "hint": hints.view(sheet, ticked, self.rungs.get(sheet["id"], 0), difficulty),
                 "hints_used": self.hints_used, "pages": len(self.pages())}
 
 
@@ -250,6 +331,17 @@ def _dispatch(g, action, request):
         result, note = calc.calculate(request.get("text"))
         g.calc_result = {"result": result, "note": note}
         return g.view("Calculator: " + (result or note), ok=bool(result))
+    if action == "practice":
+        return g.open_practice(request.get("stage"))
+    if action == "practice_next":
+        return g.open_practice(request.get("stage"), advance=True)
+    if action == "practice_seed":
+        ok, message = g.practice.set_seed(request.get("text") if isinstance(request.get("text"), str) else "")
+        return g._reseed(message, ok)
+    if action == "practice_new":
+        return g._reseed(g.practice.new_seed())
+    if action == "launch":
+        return g.launch()
     if action == "hint":
         return g.hint()
     if action == "difficulty":

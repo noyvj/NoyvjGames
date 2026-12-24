@@ -11,6 +11,8 @@ GOALS = (
     ("rocket", "Rocket standing", "Finish every stage", "stages_lit", 5),
     ("notebook_full", "Notebook full", "Fill all 20 notebook pages", "pages", 20),
     ("all", "All items", "Tick every checklist item", "ticked", 40),
+    ("practice", "Practice", "Solve 20 practice sheets", "practice", 20),
+    ("launch", "Launch", "Watch Heron launch", "launched", 1),
 )
 
 

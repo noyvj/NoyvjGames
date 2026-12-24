@@ -1,0 +1,56 @@
+"""Orbit Maths, stage 5, Transfer: two earlier ideas in one sheet."""
+
+from sheets_base import num
+
+T = "1 tonne = 1000 kilograms"
+KM = "1 kilometre = 1000 metres"
+MIN = "1 minute = 60 seconds"
+
+SHEETS = [
+    num("t1", "Just the fuel part", "The second engine drinks a ready-mixed flow. The fuel log only wants the fuel half.",
+        [("r", "Mixture burned each second", "300", "kg/s"), ("t", "Burn time", "100", "s"), ("fp", "Fuel parts in the mix", "1", "parts"),
+         ("op", "Oxidiser parts in the mix", "2", "parts")],
+        "How many tonnes of fuel (not oxidiser) does the burn use?", "t", "10", "r * t * fp / (fp + op)", "two-steps",
+        ["The burn uses 300 x 100 = 30000 kg of mixture.", "Fuel is 1 part of 1 + 2 = 3.", "30000 / 3 = 10000 kg, which is 10 tonnes."],
+        "All four: the burn gives the whole, the mix gives the share.", "First find the whole mass the burn uses.", reminders=[T], scene="engine"),
+    num("t2", "The long coast", "Engines off, Heron coasts along a long arc. The crew wants a time for tea.",
+        [("p", "Length of the coast", "60000", "km"), ("v", "Average speed on the coast", "8", "km/s")],
+        "How many minutes does the coast take?", "min", "125", "p / v", "orbit",
+        ["Time = distance / speed: 60000 / 8 = 7500 seconds.", "A minute is 60 seconds.", "7500 / 60 = 125 minutes."],
+        "Both numbers.", "Find the time in seconds, then change to minutes.", reminders=[MIN], scene="transfer"),
+    num("t3", "Climb distance", "In this stretch the speed rises evenly, so the middle speed will do.",
+        [("v0", "Speed at the start", "2000", "m/s"), ("v1", "Speed at the end", "3000", "m/s"), ("t", "Time between them", "100", "s")],
+        "How far does Heron travel, in kilometres?", "km", "250", "(v0 + v1) / 2 * t", "average",
+        ["The speed rises evenly, so the average is (2000 + 3000) / 2 = 2500 m/s.", "Distance = 2500 x 100 = 250000 metres.",
+         "That is 250 km."],
+        "All three numbers.", "Take the average of the two speeds.", reminders=[KM], scene="climb"),
+    num("t4", "A burn to gain speed", "The guidance note asks for more speed. Tam wants to know the fuel it costs.",
+        [("dv", "Extra speed needed", "240", "m/s"), ("a", "Speed gained each second", "4", "m/s2"), ("r", "Fuel burned each second", "50", "kg/s")],
+        "How many kilograms of fuel does the burn use?", "kg", "3000", "dv / a * r", "two-steps",
+        ["Burn time = speed needed / speed gained each second.", "240 / 4 = 60 seconds.", "60 x 50 = 3000 kg."],
+        "All three: the first two give the burn time.", "Work out how long the burn lasts.", scene="engine"),
+    num("t5", "Half a loop", "Halfway around the transfer loop is the next checkpoint.",
+        [("p", "Length of half the loop", "69000", "km"), ("v", "Average speed", "7.5", "km/s")],
+        "How many minutes to the checkpoint, to 1 decimal place?", "min", "153.3", "p / v", "orbit",
+        ["69000 / 7.5 = 9200 seconds.", "9200 / 60 = 153.333 and so on.", "To 1 decimal place that is 153.3 minutes."],
+        "Both numbers.", "Divide distance by speed, then change seconds to minutes.", places=1, reminders=[MIN], scene="transfer"),
+    num("t6", "Catching up", "A target capsule is ahead on the same path. Heron is a little faster.",
+        [("gap", "Distance to the target", "12", "km"), ("us", "Heron's speed", "7650", "m/s"), ("them", "Target's speed", "7600", "m/s")],
+        "How many minutes until Heron catches up?", "min", "4", "gap / (us - them)", "two-steps",
+        ["Heron gains 7650 - 7600 = 50 metres each second.", "12 km is 12000 metres, so 12000 / 50 = 240 seconds.", "240 / 60 = 4 minutes."],
+        "All three, but only the difference of the speeds counts.", "Find how much faster Heron is.", reminders=[KM, MIN], scene="transfer"),
+    num("t7", "Read the table first", "The pad table gives a speed factor for a few mass ratios. Find your ratio, then use its factor.",
+        [("full", "Mass when full", "50", "t"), ("burn", "Fuel the burn uses", "30", "t"), ("ve", "Exhaust speed", "3500", "m/s"),
+         ("k1", "Table row 1: mass ratio", "2", ""), ("f1", "Table row 1: factor", "0.69", ""), ("k2", "Table row 2: mass ratio", "2.5", ""),
+         ("f2", "Table row 2: factor", "0.92", ""), ("k3", "Table row 3: mass ratio", "3", ""), ("f3", "Table row 3: factor", "1.1", "")],
+        "How much speed does the burn add?", "m/s", "3220", "ve * table(full / (full - burn), k1, f1, k2, f2, k3, f3)", "speed-gain",
+        ["The empty mass is 50 - 30 = 20 tonnes.", "Mass ratio = 50 / 20 = 2.5, so the factor is 0.92.", "3500 x 0.92 = 3220 metres per second."],
+        "The two masses pick the table row; the exhaust speed uses its factor.", "Find the empty mass, then the mass ratio.", scene="scales"),
+    num("t8", "The last item", "One line left before launch: is the push enough for the whole rocket?",
+        [("dry", "Heron with empty tanks", "6", "t"), ("fuel", "Fuel loaded", "8", "t"), ("fp", "Fuel parts in the mix", "1", "parts"),
+         ("op", "Oxidiser parts in the mix", "2.5", "parts"), ("w", "Weight of each tonne", "10", "kN/t"), ("thrust", "Engine push", "510", "kN")],
+        "How many times bigger is the push than the weight, to 1 decimal place?", "", "1.5",
+        "thrust / ((dry + fuel + fuel / fp * op) * w)", "thrust",
+        ["Oxidiser = 8 x 2.5 = 20 tonnes.", "Full mass = 6 + 8 + 20 = 34 tonnes, weighing 34 x 10 = 340 kN.", "510 / 340 = 1.5."],
+        "All six: the mix gives the oxidiser, which adds to the mass.", "Find the oxidiser mass first.", places=1, scene="pad"),
+]

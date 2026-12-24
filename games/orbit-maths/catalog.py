@@ -5,14 +5,16 @@ import sheets_s1
 import sheets_s2
 import sheets_s3
 import sheets_s4
+import sheets_s5
 
 STAGES = (
     {"name": "Pad", "blurb": "Ratios, proportions and mixing: getting the tanks and fittings right."},
     {"name": "Liftoff", "blurb": "Speed, distance, time and changing units, from the crawl to the climb."},
     {"name": "Burn", "blurb": "Fuel use, masses, push against weight, and one speed step with the factor given."},
     {"name": "Orbit", "blurb": "Laps: how long the circle is, how fast, how often, and a few averages."},
+    {"name": "Transfer", "blurb": "Two ideas at once, and the last checks before launch."},
 )
-_GROUPS = (sheets_s1.SHEETS, sheets_s2.SHEETS, sheets_s3.SHEETS, sheets_s4.SHEETS)
+_GROUPS = (sheets_s1.SHEETS, sheets_s2.SHEETS, sheets_s3.SHEETS, sheets_s4.SHEETS, sheets_s5.SHEETS)
 
 
 def _stamp():

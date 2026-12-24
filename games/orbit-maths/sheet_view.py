@@ -16,7 +16,8 @@ def view(sheet, ticked, tries, peeked, stage_name, label):
            "reminders": list(sheet["reminders"]), "ask": sheet["ask"], "places": sheet["places"],
            "unit_word": units.word(sheet["unit"]) if sheet["unit"] else "", "ticked": ticked, "tries": tries,
            "options": [o[0] for o in sheet["options"]] if sheet["kind"] == "pick" else [], "scene": render.scene(sheet["scene"]),
-           "first_line": sheet["method"][0] if (peeked and not ticked) else "", "method": list(sheet["method"]) if ticked else [], "answer_text": ""}
+           "first_line": sheet["method"][0] if (peeked and not ticked) else "", "method": list(sheet["method"]) if ticked else [], "answer_text": "",
+           "practice": bool(sheet.get("practice")), "stage": sheet["stage"] + 1}
     if ticked:
         out["answer_text"] = sheet["answer"] if sheet["kind"] == "pick" else units.with_word(sheet["answer"], sheet["unit"])
     return out

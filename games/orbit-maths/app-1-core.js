@@ -11,8 +11,8 @@
     STORE_KEY: "orbit-maths:state",
     BACKUP_KEY: "orbit-maths:state-backup",
     BEFORE_NEW_KEY: "orbit-maths:before-new",     // what was here when New Game was chosen
-    ENGINE_MODULES: ["units.py", "check.py", "calc.py", "sheets_base.py", "sheets_s1.py", "sheets_s2.py", "sheets_s3.py", "sheets_s4.py", "catalog.py", "render.py", "rocket.py", "sheet_view.py", "notebook.py", "hints.py", "goals.py"],
-    SHARED_MODULES: []         // files from ../../shared/ the engine imports
+    ENGINE_MODULES: ["units.py", "check.py", "calc.py", "sheets_base.py", "sheets_s1.py", "sheets_s2.py", "sheets_s3.py", "sheets_s4.py", "sheets_s5.py", "catalog.py", "gen.py", "practice.py", "render.py", "rocket.py", "sheet_view.py", "notebook.py", "hints.py", "goals.py"],
+    SHARED_MODULES: ["seed.py"]         // files from ../../shared/ the engine imports
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
