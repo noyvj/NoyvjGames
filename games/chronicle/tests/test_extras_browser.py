@@ -211,3 +211,31 @@ def test_printing_lays_out_the_found_timeline_as_a_poster(base):
         page.evaluate("window.dispatchEvent(new Event('afterprint'))")
         assert page.locator("#game").is_visible() and page.page_errors == []
         browser.close()
+
+
+def phone(p, base, width=375, height=740):
+    browser = p.chromium.launch()
+    ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=True, is_mobile=True,
+                              service_workers="block")
+    ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+    page = ctx.new_page()
+    page.page_errors = []
+    page.on("pageerror", lambda error: page.page_errors.append(str(error)))
+    page.goto(base + "index.html#play")
+    page.wait_for_selector("#tray .card", timeout=90000)
+    page.evaluate("document.querySelectorAll('.tutorial-overlay, .gt-overlay').forEach(n => n.remove())")
+    return browser, page
+
+
+def test_on_a_phone_the_timeline_runs_down_and_an_empty_place_opens_a_card_tray(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        boxes = [page.locator("#slots .slot").nth(i).bounding_box() for i in range(2)]
+        assert boxes[1]["y"] > boxes[0]["y"] + 30 and abs(boxes[1]["x"] - boxes[0]["x"]) < 2
+        page.tap("#slots .slot[data-slot='1']")
+        title = page.inner_text("#sheet-body .card >> nth=0")
+        page.tap("#sheet-body .card >> nth=0")
+        assert page.inner_text("#slots .slot[data-slot='1'] .slot-card") == title
+        assert page.locator("#sheet-dialog[open]").count() == 0
+        assert page.page_errors == []
+        browser.close()
