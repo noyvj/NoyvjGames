@@ -11,7 +11,7 @@ import re
 import signal_runstate as runstate
 from signal_puzzle import board_for
 from signal_records import _parse_day_key
-from signal_rules import PRESETS, parse_date
+from signal_rules import PRESETS, PRESET_ORDER, fnv1a32, parse_date
 
 MAX_LEDGER = 1500
 
@@ -221,6 +221,65 @@ def goals():
     ]
     return [{"id": i, "name": name, "how": how, "have": min(have, need), "need": need, "done": have >= need, "note": note}
             for i, name, how, have, need, note in rows]
+
+
+# ---- distress calls (R4-PU-4) ----------------------------------------------
+# Every solve finds the next lost probe. Five probes clear a sector and open the next one.
+
+SECTOR_SIZE = 5
+SECTORS = (
+    ("Harbour Shallows", ("Wren", "Sorrel", "Pipit", "Tansy", "Bramble")),
+    ("The Long Sands", ("Curlew", "Marram", "Dunlin", "Samphire", "Plover")),
+    ("Cold Shelf", ("Petrel", "Lichen", "Skua", "Campion", "Fulmar")),
+    ("Iron Drift", ("Magpie", "Yarrow", "Jackdaw", "Teasel", "Rook")),
+    ("The Quiet Belt", ("Nightjar", "Heather", "Dormouse", "Vetch", "Shrew")),
+    ("Glass Reef", ("Tern", "Thrift", "Gannet", "Kelpie", "Shearwater")),
+    ("Far Ridge", ("Merlin", "Juniper", "Raven", "Gorse", "Ousel")),
+    ("Last Light", ("Lantern", "Ember", "Compass", "Anchor", "Homecoming")),
+)
+PROBE_LINES = (
+    "Still here. Battery low, spirits fair.", "I counted the stars while I waited.", "My aerial is bent. My mood is not.",
+    "Thank you. I had started talking to a rock.", "Logs intact. Snacks were never on board.",
+    "I kept your frequency open the whole time.", "Drifted a little. Nothing broken that matters.",
+    "Heard three echoes before yours. Glad yours was real.", "Send my regards to the radio room.",
+    "I saved the last reading for whoever came.",
+)
+
+
+def solves():
+    """Wins of every kind. It never goes down."""
+    won = sum(1 for rec in runstate.S["days"].values() if rec["result"] == "won")
+    return won + sum(runstate.S["practice_stats"][m]["won"] for m in PRESET_ORDER)
+
+
+def _probe(sector, index, found):
+    name = SECTORS[sector][1][index]
+    seed = fnv1a32("probe:%d:%d" % (sector, index))
+    # One column of the map each, so no two marks sit on top of each other.
+    probe = {"x": 10 + index * 20 + seed % 7 - 3, "y": 12 + (seed >> 8) % 70, "found": found}
+    if found:
+        probe["name"] = name
+        probe["line"] = PROBE_LINES[seed % len(PROBE_LINES)]
+    return probe
+
+
+def distress():
+    """The sector map. A probe's name and message are only sent once it is found; a shut sector sends neither."""
+    total = SECTOR_SIZE * len(SECTORS)
+    found = min(solves(), total)
+    sectors = []
+    for s, (name, _probes) in enumerate(SECTORS):
+        here = max(0, min(SECTOR_SIZE, found - s * SECTOR_SIZE))
+        opened = found >= s * SECTOR_SIZE
+        sectors.append({
+            "name": name, "open": opened, "found": here, "size": SECTOR_SIZE,
+            "probes": [_probe(s, i, i < here) for i in range(SECTOR_SIZE)] if opened else [],
+        })
+    latest = None
+    if found:
+        s, i = divmod(found - 1, SECTOR_SIZE)
+        latest = {"name": SECTORS[s][1][i], "sector": SECTORS[s][0]}
+    return {"found": found, "total": total, "sectors": sectors, "latest": latest}
 
 
 # ---- the album -----------------------------------------------------------

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-25",
+      "entry": "Distress calls: every puzzle you solve now locates a lost probe on a sector map, and finding all five in a sector opens the next."
+    },
+    {
+      "date": "2026-12-25",
       "entry": "Three goals sit under the board, to finish in any order: ten Hard solves at par, six filled album pages and three archive weeks."
     },
     {

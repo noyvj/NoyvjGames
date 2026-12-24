@@ -441,3 +441,15 @@ html[data-theme="light"] .replay-controls button[aria-pressed="true"] { backgrou
 .goals-list .goal--done { border-style: solid; border-color: var(--amber); }
 .goals-list progress { grid-column: 1 / -1; width: 100%; height: 0.5rem; accent-color: var(--amber); }
 .goals-list p { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; }
+
+/* Distress calls (R4-PU-4): found probes are filled diamonds with a name, waiting ones dashed rings with "?". */
+.sector-buttons { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
+.sector-buttons button[aria-pressed="true"] { border-width: 2px; border-color: var(--amber); font-weight: 700; text-decoration: underline; }
+.sector-buttons button:disabled { opacity: 0.6; border-style: dashed; cursor: default; }
+.sector-map svg { display: block; width: 100%; max-height: 16rem; border: 1px solid var(--tile-edge); border-radius: 8px; }
+.map-ring { fill: none; stroke: var(--tile-edge); stroke-width: 0.5; }
+.map-probe { fill: var(--amber); stroke: var(--ink); stroke-width: 0.4; }
+.map-call { fill: none; stroke: var(--ink-dim); stroke-width: 0.8; stroke-dasharray: 2 1.5; }
+.map-name { fill: var(--ink); font-size: 4.5px; text-anchor: middle; }
+.probe-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.25rem; font-size: 0.82rem; }
+.probe:not(.probe--found) { color: var(--ink-dim); }

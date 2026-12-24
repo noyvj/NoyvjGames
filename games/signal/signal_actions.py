@@ -3,7 +3,7 @@
 import json
 
 import signal_runstate as runstate
-from signal_ledger import album, backfill, file_finished
+from signal_ledger import album, backfill, distress, file_finished
 from signal_puzzle import board_for, daily_puzzle, reading_at
 from signal_records import (
     _finished, _practice_stats, achievements_summary, compute_stats, evaluate_achievements,
@@ -246,7 +246,7 @@ def _ladder():
 
 def _collection(today_text):
     """What the collector's panels draw (signal_ledger.py)."""
-    return {"album": album()}
+    return {"album": album(), "distress": distress()}
 
 
 def handle_dict(req):

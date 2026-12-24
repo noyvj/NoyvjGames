@@ -152,4 +152,5 @@ Challenge links (`shared/challenge.js`, `app.js` `initChallenge`): see `NOTES.md
 ## Collector's pages (R4-PU, 2026-12-25)
 - `signal_ledger.py` (after `signal_records` in the module order) files one entry per FINISHED puzzle in `S["ledger"]` (`D:<date>:<mode>`, `P:<code>`); saved as `ledger` only when non-empty, merged by union, rebuilt from won days for older saves. `{action: "collection"}` is read-only and answers what the panels draw; `app-6-collection.js` draws them.
 - Pattern album: twelve pages (`PATTERNS`); `tests/test_album.py` proves every page turns up on real boards.
+- Distress calls (`distress()`): wins of every kind find probes, five to a sector; nothing saved for it.
 - Three goals (`goals()`, `view.goals`, `#goals-panel`): ten Hard solves at par, six album pages, three archive weeks (a week = three archive wins in it).
