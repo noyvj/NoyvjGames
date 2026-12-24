@@ -107,6 +107,8 @@ class LexisState:
     # Small one-way facts achievements need ("a Check where every ticked entry was right", "a signal the
     # world could not understand"). Only ever set to True.
     flags: dict = field(default_factory=dict)
+    # Crew talks and side rooms (rooms.py), by name; saved by game.py only once something is in them.
+    rooms: dict = field(default_factory=dict)
 
     def see_next_scene(self, total):
         self.scenes_seen = min(self.scenes_seen + 1, total)

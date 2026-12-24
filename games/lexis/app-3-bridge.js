@@ -233,6 +233,44 @@
     var count = story.beats.length;
     if (knownBeats !== null && count > knownBeats) showToast("New crew log entry: " + story.beats[0].title + ".");
     knownBeats = count;
+    renderTalks();
+  }
+
+  // R4-PX-3: a talk waits here until answered. Replies change what the crew say, never a puzzle.
+  var talkKey = "";
+  function renderTalks() {
+    var talks = A.view.talks || [];
+    var key = talks.map(function (t) { return t.id + (t.reply ? "+" : "?"); }).join(",");
+    if (key === talkKey) return;
+    talkKey = key;
+    var holder = $("crew-talks");
+    holder.textContent = "";
+    talks.forEach(function (talk) {
+      var card = storyEntry(talk);
+      card.classList.add("crew-talk");
+      card.id = "talk-" + talk.id;
+      card.tabIndex = -1;
+      if (talk.replies) {
+        var row = el("div", "", "token-buttons");
+        row.setAttribute("role", "group");
+        row.setAttribute("aria-label", "Your reply");
+        talk.replies.forEach(function (reply) {
+          var button = el("button", reply.text);
+          button.type = "button";
+          button.addEventListener("click", function () {
+            A.send({ action: "talk", talk: talk.id, reply: reply.id });
+            $("talk-" + talk.id).focus();
+          });
+          row.appendChild(button);
+        });
+        card.appendChild(row);
+      } else {
+        card.appendChild(el("p", "You: " + talk.reply, "talk-you"));
+        talk.response.forEach(function (line) { card.appendChild(el("p", line.speaker + ": " + line.text)); });
+        card.appendChild(el("p", "Log: " + talk.log, "note"));
+      }
+      holder.appendChild(card);
+    });
   }
 
   var knownReport = null;

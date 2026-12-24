@@ -28,6 +28,7 @@ Every request carries `"planet"` (default "pulse"). Actions:
                              The answer is the view plus `sender_result` {case, right, text}
   tune_star {id}             tune in a star signal by its star_map.STAR_MAP id: the answer is the view plus
                              `tuned_star` {id, x, y, strength, label}; an unknown id answers {"error": "unknown signal"}
+  talk {talk, reply}         answer a crew talk (talks.py); changes only what the crew say
   hint                       {"ladder": {id, nudge, hint, answer}} for that planet (shared/hint-ladder.js); read only
   reset                      start over (everything)
 """
@@ -45,6 +46,8 @@ import hail
 import info
 import museum
 import report
+import rooms
+import talks
 import senders
 import star_map
 import story
@@ -298,6 +301,7 @@ def _view(planet):
     view["home"] = _home_view()
     view["goals"] = _goals_view(view["planets"])
     view["hail"] = hail.view(planet)
+    view["talks"] = talks.view(state)
     view["museum"] = museum.get_museum_data(state)
     view["evidence"] = _evidence_view()
     view["senders"] = senders.view(state.flags, *_case_gates())
@@ -535,6 +539,8 @@ def handle(request_json):
         if result:
             view["sender_result"] = result
         return json.dumps(view)
+    elif action == "talk":
+        talks.answer(state, str(request.get("talk", "")), str(request.get("reply", "")))
     elif action == "name_pin":
         pin, text = request.get("pin"), request.get("text", "")
         if isinstance(pin, int) and not isinstance(pin, bool) and 0 <= pin < state.scenes_seen and isinstance(text, str):
@@ -565,6 +571,9 @@ def get_state():
     # A write-only projection for the hub's achievements dashboard, recomputed here, never read back.
     data["achievements_earned"] = achievements.earned(state, station, tray)
     far.save_into(data)
+    extras = rooms.saved(state)
+    if extras:
+        data["rooms"] = json.loads(json.dumps(extras))
     disc = getattr(state, "discovered_stars", None)
     if disc:
         data["discovered_stars"] = list(disc)
@@ -600,6 +609,7 @@ def load_state(data):
         if incoming.contact.get(planet):
             state.contact[planet] = True
     far.load_from(state, incoming, data)
+    rooms.load(state, data.get("rooms") if isinstance(data, dict) else None)
     state.flags.update(incoming.flags)
     try:
         station = Station.from_dict((data or {}).get("station"))

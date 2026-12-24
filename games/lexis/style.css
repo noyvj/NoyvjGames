@@ -421,3 +421,8 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .hail summary { cursor: pointer; min-height: 2rem; }
 .hail-signs { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.4rem 0; }
 .hail-word { display: inline-flex; flex-wrap: wrap; gap: 0.15rem; padding: 0.2rem 0.35rem; border: 1px dotted currentColor; border-radius: 6px; }
+
+/* R4-PX-3: crew talks. */
+.crew-talk { border-left: 3px double currentColor; padding-left: 0.6rem; margin-bottom: 0.8rem; }
+.crew-talk .token-buttons button { text-align: left; }
+.talk-you { font-style: italic; }
