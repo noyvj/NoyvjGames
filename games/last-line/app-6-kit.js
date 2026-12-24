@@ -1,4 +1,4 @@
-/* Last Line, part 6: the standard kit pieces of the page: achievements and What's New. Glue only. */
+/* Last Line, part 6: the standard kit pieces of the page: About, achievements, What's New and the tutorial. Glue only. */
 (function () {
   "use strict";
 
@@ -7,6 +7,7 @@
   A.knownEarned = null;          // achievement ids earned in the last view (null until the first view, so loading never toasts)
 
   function renderAchievements() {
+    if (A.replay) return;                      // a toast now would give the wave's result away; the end of the replay renders again
     var v = A.view;
     var list = $("achievements-list");
     var earnedNow = [];
@@ -58,8 +59,45 @@
     }).catch(function () { renderChangelog([]); });
   };
 
-  A.wireKit = function () {
-    ["achievements", "changelog"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+  function fillList(list, lines) {
+    list.textContent = "";
+    lines.forEach(function (t) { list.appendChild(el("li", null, t)); });
+  }
+
+  function renderInfo() {
+    var info = A.view.info;
+    if ($("info-page-sources").dataset.built === "1") return;
+    $("info-page-sources").dataset.built = "1";
+    setText($("info-page-framing"), info.framing);
+    setText($("how-heading"), info.how_heading);
+    setText($("pledge-heading"), info.pledge_heading);
+    fillList($("how-list"), info.how);
+    fillList($("pledge-list"), info.pledge);
+    info.inspiration.forEach(function (item) {
+      var li = el("li", "info-page-source");
+      li.appendChild(el("strong", null, item.title));
+      li.appendChild(el("p", "info-page-framing", item.note));
+      $("info-page-sources").appendChild(li);
+    });
+  }
+
+  var TUTORIAL_STEPS = [
+    { title: "Welcome to the garden", text: "Your tower stands in the middle of a hedge maze. Enemies walk in from the gates, and you stop them with towers. Nothing is timed. Skip any time; the Tutorial button brings this back." },
+    { selector: "#board", title: "The garden", text: "The castle mark is your tower. Numbered arrows are gates. Leafy squares are hedge, pale ones are paths, and lettered stones are plinths, the only places you can build. Towers never block the way." },
+    { selector: "#marker-key", title: "The hedge is alive: read the forecast", text: "Before each wave the board marks what will change. A dashed square with a solid middle is budding: hedge grows there when you send. A crossed hedge square is withering: it dies back. So the way in changes." },
+    { selector: "#forecast-text", title: "The way they will walk", text: "The dots on the board show the path enemies will take after the change, and this line says what is coming. Plan your towers against the dots, not against the board as it is now." },
+    { selector: "#pad-panel", title: "Plinths", text: "Choose a plinth here or on the board. The number is how much of the coming way a bow there can reach. Build with 1, 2 or 3: bows for single targets, slings for crowds, lanterns to slow." },
+    { selector: "#stats", title: "Gold and lives", text: "Defeating enemies and getting through waves earn gold. Each enemy that reaches your tower costs lives. A tower bought this turn sells back in full." },
+    { selector: "#send-dock", title: "Send the wave", text: "When ready, send it. The result is decided at once and replayed: change the speed, pause or skip. Then the hedge has moved and a new forecast appears." },
+    { title: "Campaign and endless", text: "The Campaign button holds twelve gardens with three stars each. Endless runs go as long as you can, and the garden code lets you replay or share one. You are ready." }
+  ];
+  A.TUTORIAL_STEPS = TUTORIAL_STEPS;
+  A.initTutorial = function () {
+    if (window.GameTutorial) window.GameTutorial.init(TUTORIAL_STEPS, { gameId: "last-line" });
   };
-  A.renderers.push(renderAchievements);
+
+  A.wireKit = function () {
+    ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+  };
+  A.renderers.push(renderInfo, renderAchievements);
 })();

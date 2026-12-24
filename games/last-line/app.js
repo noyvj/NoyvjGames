@@ -49,6 +49,7 @@
     $("engine-status").textContent = "";
     send({ action: "open" });
     await changelog;
+    A.initTutorial();
     if (window.MobileDock) window.MobileDock.init("#send-dock");
     if (window.MobileHud) window.MobileHud.init([{ selector: "#stat-wave", label: "Wave" }, { selector: "#stat-gold", label: "Gold" }, { selector: "#stat-lives", label: "Lives" }]);
   }

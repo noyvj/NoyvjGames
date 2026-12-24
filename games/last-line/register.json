@@ -1,0 +1,22 @@
+{
+  "name": "Last Line",
+  "working_title": true,
+  "blurb": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, so read the forecast, set towers on stone plinths and send the wave. Endless runs with shareable garden codes and a twelve-garden campaign. Nothing timed. Working title.",
+  "tags": ["quick", "puzzle"],
+  "tag_labels": ["Quick", "Puzzle"],
+  "glow": "#9fe0b0",
+  "bg": ["#16241b", "#0a100c"],
+  "status": "Milestones 1 to 7, 9 and 10 complete: turn-based tower defense where a tower stands in a hedge maze that grows and dies back between waves; a seeded generator with a forecast of every change, three towers and four enemies, endless runs with garden codes and a 12-garden campaign with three stars each (all proved without luck), 18 achievements, Desktop boot. Nothing is timed. Leaderboard not yet wired.",
+  "session": "medium",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "level", "level": "first-bed"},
+    {"action": "build", "pad": 1, "kind": "thorn"},
+    {"action": "upgrade", "pad": 1},
+    {"action": "sell", "pad": 1},
+    {"action": "send"},
+    {"action": "new", "code": "LASTLINE-K7F2Q"}
+  ],
+  "smoke_steps": 200
+}

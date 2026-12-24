@@ -49,3 +49,5 @@
 html[data-reduced-motion="true"] .enemy { transition: none; }
 .hp-number { position: absolute; top: 96%; font-size: calc(36cqw / var(--n, 21)); line-height: 1; color: var(--enemy-ink); background: var(--enemy); border-radius: 2px; padding: 0 1px; }
 .hp-number:empty { display: none; }
+/* The forecast key under the board uses the same two marks as the board itself. */
+.key-cell { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.3rem; height: 1.3rem; flex: none; }

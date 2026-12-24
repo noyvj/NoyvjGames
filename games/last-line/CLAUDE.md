@@ -24,9 +24,16 @@ Classic tower defense: place and upgrade defenses along a winding path against e
 | 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Done: 12 gardens in `levels.json` (twin gates at 5, raised plinths at 10), stars by lives kept, `shared/level-select.js`; every level three-star proved by `tools/solve_campaign.py` plans replayed in tests |
 | 8 | Leaderboard | Register the board in `app/leaderboards.py`, `shared/leaderboard.js` include, run-end report, opt-in copy | Not started |
 | 9 | Achievements + changelog | As baseline milestone 5 | Done: 18 achievements (`achievements.py`, `achievements.json`), panel, toast, `changelog.json` and What's New |
-| 10 | Onboarding + mobile + perf | As baseline milestone 6; the tutorial must teach the forecast markers | Not started |
+| 10 | Onboarding + mobile + perf | As baseline milestone 6; the tutorial must teach the forecast markers | Done: tutorial teaching the forecast marks, About, opening screen, keyboard help, mobile dock and HUD, 320px check, Desktop boot (`pc.html`), worst-case perf tests, browser tests. Feedback uses the shared Report a problem and opening-screen Feedback |
 | 11 | Hub integration + ship | As baseline milestone 7 | Not started |
 | 12 | Pass 2 | Prune verb, more towers and enemies, scouting upgrade, second growth style, optional weekly seed board, visual pass | Not started |
+
+## File map
+- Engine (no DOM): `grid.py`, `maze.py`, `pads.py`, `hedge.py`, `waves.py`, `sim.py`, `run.py`, `campaign.py`, `progress.py`, `achievements.py`, `info.py`, `view.py`, `content.py`; `game.py` is the entry point. Seeds come from `shared/seed.py`, loaded into Pyodide by `app.js`.
+- Data: `towers.json`, `enemies.json`, `waves.json`, `levels.json` (flat in this folder, not `content/`, so the hub's precache picks them up).
+- Page: `index.html`, `style.css`, `board.css`, `settings.js`, `app-1-core.js` ... `app-6-kit.js`, `app.js`. `pc.html` is generated from `index.html` + `pc-config.json` (never edit by hand).
+- Tools: `tools/bot.py` (greedy player, balance), `tools/solve_campaign.py` (writes `tests/plans.json`, the three-star proofs: re-run after any change to towers, enemies, levels, the generator or the simulator), `tools/mapdump.py`.
+- Tests: `/usr/bin/python3 -m pytest -q games/last-line/tests`; `LASTLINE_FULL=1` runs the 10,000-seed and 1,000 x 200 property runs (about 6 minutes).
 
 ## Working conventions
 - Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag last-line-milestone-0N`.

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="last-line" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Last Line - NoyvjGames</title>
 <meta name="description" content="Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, you read the forecast and place towers on stone plinths, then send the wave. Nothing is timed. Working title.">
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-last-line.svg">
@@ -38,10 +39,12 @@
     <h1>Last Line</h1>
   </div>
   <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="campaign-button" type="button" aria-haspopup="dialog">Campaign</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
   <p class="tagline">Your tower stands in a hedge maze that grows and dies back between waves. Read the forecast, set towers on the stone plinths, then send the wave. Nothing is timed.</p>
 
@@ -81,6 +84,17 @@
     <div id="changelog-entries"></div>
   </section>
 
+  <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
+    <h2 id="info-page-heading">About Last Line</h2>
+    <p id="info-page-framing" class="info-page-framing"></p>
+    <h3 id="how-heading"></h3>
+    <ul id="how-list" class="how-list"></ul>
+    <h3 id="facts-heading">Where the ideas come from</h3>
+    <ul id="info-page-sources" class="info-page-sources"></ul>
+    <h3 id="pledge-heading"></h3>
+    <ul id="pledge-list" class="pledge-list"></ul>
+  </section>
+
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
   <section id="stats" class="stat-strip" aria-label="This run">
@@ -106,6 +120,10 @@
         <button type="button" id="pause-button" aria-pressed="false" data-testid="last-line-pause">Pause</button>
         <button type="button" id="skip-button" data-testid="last-line-skip">Skip to end</button>
       </div>
+      <p id="marker-key" class="marker-key note">
+        <span class="key-item"><span class="key-cell c-bud" aria-hidden="true"></span> Budding: hedge grows there next</span>
+        <span class="key-item"><span class="key-cell c-wither" aria-hidden="true"></span> Withering: it dies back next</span>
+      </p>
       <p id="board-message" class="note board-message"></p>
       <div id="result-card" class="result-card" hidden>
         <h3 id="result-title"></h3>
@@ -176,8 +194,10 @@
        data-ad-slot="XXXXXXXXXX"></ins>
 </div>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="last-line"></script>
+<script src="../../shared/opening-screen.js" data-game-id="last-line" data-game-name="Last Line" data-tagline="Read the hedge, set your towers, send the wave."></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/mobile-hud.js"></script>
@@ -190,5 +210,23 @@
 <script src="app-6-kit.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="last-line"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "achievements-toggle-button", panel: "achievements-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "Plinths: [ and ] choose one; on the board the arrow keys move between them",
+      "1, 2, 3 build a Thorn Bow, Stone Sling or Frost Lantern; U upgrades; X sells",
+      "N sends the next wave; during a replay P pauses and K skips to the end",
+      "Every control is a real button, so Tab and Shift+Tab reach everything",
+      "Esc: close the open panel or the campaign screen",
+    ],
+  });
+</script>
 </body>
 </html>

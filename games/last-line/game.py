@@ -20,6 +20,7 @@ import seed as noyvj_seed
 
 import achievements
 import campaign
+import info
 import progress
 import run as run_mod
 import view as view_mod
@@ -78,7 +79,8 @@ class Game:
                "run": {"mode": run.mode, "seed": run.seed, "wave": run.wave, "gold": run.gold, "lives": run.lives, "max_lives": run.max_lives,
                        "over": run.over, "built": len(run.towers)},
                "best_wave": self.meta.best_wave, "counts": dict(self.meta.counts), "campaign": self._campaign_view(),
-               "achievements": achievements.view(self.meta), "achievements_summary": achievements.summary(self.meta)}
+               "achievements": achievements.view(self.meta), "achievements_summary": achievements.summary(self.meta),
+               "info": info.view()}
         if replay:
             out["replay"] = replay
         return out
