@@ -8,6 +8,7 @@
     engine: null,
     renderers: [],
     selected: null,            // the plan index of the block in hand
+    afterSend: [],             // f(request, result, previous view): features that react to what just changed
     want: {},                  // extra parts of the view a feature asks for (only what is on screen is worked out)
     STORE_KEY: "undersleep:state",
     BACKUP_KEY: "undersleep:state-backup",
@@ -99,6 +100,7 @@
     if (A.selected !== null && request.selected === undefined) request.selected = A.selected;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
+    var previous = A.view;
     A.view = result;
     A.lastAction = request.action;
     A.showToast("");
@@ -110,6 +112,7 @@
       }
       A.persist();
     }
+    A.afterSend.forEach(function (fn) { fn(request, result, previous); });
     return result;
   };
 })();
