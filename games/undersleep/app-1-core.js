@@ -8,11 +8,12 @@
     engine: null,
     renderers: [],
     selected: null,            // the plan index of the block in hand
+    want: {},                  // extra parts of the view a feature asks for (only what is on screen is worked out)
     STORE_KEY: "undersleep:state",
     BACKUP_KEY: "undersleep:state-backup",
     BEFORE_NEW_KEY: "undersleep:before-new",
     SHARED_MODULES: [],
-    ENGINE_MODULES: ["curve.py", "blocks.py", "schedule.py", "sim.py", "people.py", "world.py", "runs.py", "debrief.py", "day.py", "events_1.py", "events_2.py", "events.py", "shop.py", "achievements.py", "hints.py", "info.py", "modes.py", "threads_1.py", "threads_2.py", "story.py", "personal.py", "render.py", "art.py", "view.py"]
+    ENGINE_MODULES: ["curve.py", "blocks.py", "schedule.py", "sim.py", "people.py", "world.py", "runs.py", "debrief.py", "day.py", "events_1.py", "events_2.py", "events.py", "shop.py", "achievements.py", "hints.py", "info.py", "modes.py", "threads_1.py", "threads_2.py", "story.py", "personal.py", "cards.py", "render.py", "art.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
@@ -93,6 +94,7 @@
   A.send = function (request) {
     if (!A.engine) return null;
     request.level = A.level();
+    request.want = Object.keys(A.want).filter(function (k) { return A.want[k]; });
     if (A.selected !== null && request.selected === undefined) request.selected = A.selected;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }

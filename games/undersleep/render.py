@@ -64,7 +64,7 @@ def strip(day, phase, rhythm, selected=None):
         end = block["start"] + block["length"]
         pieces = [(block["start"], min(end, curve.DAY))] + ([(0, end - curve.DAY)] if end > curve.DAY else [])
         title = "%s %s to %s" % (info["label"], clock(block["start"]), clock(end))
-        out.append('<g class="%s" data-i="%d"><title>%s</title>' % (classes, block["i"], title))
+        out.append('<g class="%s" data-i="%d" data-start="%d"><title>%s</title>' % (classes, block["i"], block["start"], title))
         for low, high in pieces:
             x = _strip_x(low)
             width = round(max(1.0, _strip_x(high) - x), 2)
@@ -109,7 +109,7 @@ def ring(day, phase, rhythm, selected=None, locked_label=True):
             out.append('<text class="us-hour" x="%s" y="%s">%02d</text>' % (x, y + 4, hour))
     for block in day:
         info = BLOCKS[block["kind"]]
-        attrs = 'data-i="%d"' % block["i"]
+        attrs = 'data-i="%d" data-start="%d"' % (block["i"], block["start"])
         classes = "us-block" + (" us-locked" if block["i"] < 0 else "") + (" us-selected" if block["i"] == selected else "")
         path = sector(block["start"], block["length"], BLOCK_IN, BLOCK_OUT)
         title = "%s %s to %s" % (info["label"], clock(block["start"]), clock(block["start"] + block["length"]))

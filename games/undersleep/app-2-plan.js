@@ -67,6 +67,8 @@
     v.blocks.forEach(function (b, n) {
       var locked = b.i < 0;
       var row = el("li", "block-row" + (locked ? " locked" : "") + (b.i === A.selected ? " selected" : ""));
+      row.dataset.start = String(b.start);
+      row.dataset.i = String(b.i);
       var main = el("div", "block-main");
       main.appendChild(el("strong", null, b.icon + " " + b.label));
       main.appendChild(el("span", "block-time", b.time + " (" + b.lasting + ")"));

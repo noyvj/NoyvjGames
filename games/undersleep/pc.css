@@ -38,4 +38,6 @@ html[data-layout="pc"] #run-row { position: sticky; bottom: 0; z-index: 4; backg
 html[data-layout="pc"] #debrief-card .scene-holder { max-width: 22rem; }
 html[data-layout="pc"] #strip-holder { margin: 0.2rem 0 0.4rem; touch-action: none; }
 html[data-layout="pc"] #strip-holder .us-strip { display: block; width: 100%; height: auto; user-select: none; }
+html[data-layout="pc"] #hover-card { position: fixed; z-index: 1200; max-width: 19rem; pointer-events: none; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 0.45rem 0.7rem; font-size: 0.85rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+html[data-layout="pc"] #hover-card p { margin: 0.2rem 0; }
 html[data-layout="pc"] .footer-note { font-size: 0.75rem; margin: 0; text-align: center; }

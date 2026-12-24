@@ -10,6 +10,7 @@ An unknown action returns {"error": ...}. Actions come from the ACTIONS tables o
 import json
 
 import achievements
+import cards
 import day
 import events
 import hints
@@ -67,6 +68,7 @@ view.parts.append(info.view_part)
 view.parts.append(modes.view_part)
 view.parts.append(story.view_part)
 view.parts.append(personal.view_part)
+view.parts.append(cards.view_part)
 view.home_of = shop.placed_for
 
 
@@ -85,6 +87,8 @@ def handle(request_json):
             req[key] = None               # no action takes a list or object, so a bad one is simply "nothing"
     level = req.get("level") if req.get("level") in world.LEVELS else "normal"
     S["level_now"] = level
+    want = req.get("want")
+    S["want"] = tuple(w for w in want if isinstance(w, str)) if isinstance(want, list) else ()
     del day.LIVED[:]
     result = action(req)
     ok = True
