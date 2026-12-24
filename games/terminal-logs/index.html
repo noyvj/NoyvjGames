@@ -183,6 +183,7 @@
     <ul id="goals-list" class="goals-list"></ul></div>
 
   <section id="terminal-panel" class="panel terminal-panel" aria-label="Terminal" tabindex="-1">
+    <div class="term-output">
     <div id="ending-card" class="ending-card" hidden tabindex="-1" data-testid="terminal-logs-ending">
       <p id="ending-title" class="ending-title"></p>
       <div id="ending-text"></div>
@@ -197,6 +198,8 @@
       <datalist id="command-list"></datalist>
       <button type="submit" id="command-button">Enter</button>
     </form>
+    </div>
+    <div class="term-palette">
 
     <h3 class="palette-title">list</h3>
     <div id="dir-row" class="dir-row" role="group" aria-label="Directories"></div>
@@ -210,6 +213,7 @@
       <div id="word-row" class="word-row" role="group" aria-label="Search words"></div>
       <div class="nav-row"><button id="help-button" type="button">help</button></div>
     </details>
+    </div>
   </section>
 
   <section id="hint-box" class="panel hint-box" tabindex="-1" aria-labelledby="hints-heading">

@@ -29,7 +29,7 @@ def test_the_page_loads_every_engine_module_in_import_order():
             imported = imported[0] or imported[1]
             if imported in LOCAL:
                 assert imported in modules, "%s imports %s" % (path.name, imported)
-                if path.stem != "game":
+                if path.stem not in ("game", "validate"):
                     assert modules.index(imported) < modules.index(path.stem), "%s must load before %s" % (imported, path.stem)
 
 

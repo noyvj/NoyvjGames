@@ -16,6 +16,18 @@ def line(text, kind=""):
     return [kind, text]
 
 
+def reflow(text):
+    """Files are wrapped by hand near 75 characters; join those wraps so a narrow screen wraps them once, not twice."""
+    out, joinable = [], False
+    for row in text.split("\n"):
+        if joinable and row and not row[0].isspace() and not row.startswith(("#", "tendd:", "VARGA:", "BRASK:", "To ")):
+            out[-1] += " " + row
+        else:
+            out.append(row)
+        joinable = len(row) >= 60
+    return out
+
+
 class World:
     def __init__(self):
         self.read = set()       # paths read in this run of history
@@ -123,7 +135,7 @@ class World:
             return False, False, [line("%s is locked: %s. needs: a code you have not used yet." % (path, DOORS[door][0]), "warn")]
         changed = path not in self.read
         self.read.add(path)
-        return True, changed, [line("--- %s ---" % path, "head")] + [line(t) for t in FILES[path]["text"].split("\n")]
+        return True, changed, [line("--- %s ---" % path, "head")] + [line(t) for t in reflow(FILES[path]["text"])]
 
     def _search(self, args):
         word = args[0].lower() if len(args) == 1 else ""
