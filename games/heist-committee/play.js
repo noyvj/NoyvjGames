@@ -18,6 +18,23 @@
 
   function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
 
+  // R4-HCMO-5: the beat on show is kept on this device, so coming back (after a pause, a reload or a closed tab)
+  // picks the story up exactly there. The beats already revealed are part of the save itself.
+  var PLACE_KEY = "heist-playback-place";
+  function heistKey(view) { return [view.target.id, view.seed, view.playback.attempt].join(":"); }
+  function savePlace(view) {
+    try { localStorage.setItem(PLACE_KEY, JSON.stringify({ heist: heistKey(view), at: viewAt })); } catch (e) { /* convenience only */ }
+  }
+  function savedPlace(view) {
+    try {
+      var place = JSON.parse(localStorage.getItem(PLACE_KEY));
+      if (place && place.heist === heistKey(view) && typeof place.at === "number" && place.at >= 0 && place.at < view.playback.cursor) {
+        return Math.floor(place.at);
+      }
+    } catch (e) { /* a damaged entry just means the newest beat */ }
+    return null;
+  }
+
   var TAGS = {
     crit: ["★", "Perfect"], success: ["✓", "Success"], partial: ["~", "Messy"], fail: ["✗", "Failed"]
   };
@@ -134,7 +151,10 @@
     ensureSkeleton();
     var pb = view.playback;
     if (lastCursor === -1 || pb.cursor < lastCursor) {
-      playing = !!(window.HeistSettings && window.HeistSettings.autoplay());
+      // coming back to a job already under way starts paused, so nothing runs ahead before you are reading
+      var resuming = lastCursor === -1 && pb.cursor > 0;
+      if (resuming) viewAt = savedPlace(view);
+      playing = !resuming && !!(window.HeistSettings && window.HeistSettings.autoplay());
     }
     var shown = shownBeats(pb);
     var results = {};
@@ -170,6 +190,7 @@
       if (firstFresh && firstFresh.scrollIntoView) firstFresh.scrollIntoView({ block: "nearest" });
     }
     lastCursor = pb.cursor;
+    savePlace(view);
     updateButtons();
     changeListeners.forEach(function (fn) { fn(view, shown); });
     schedule();
@@ -178,6 +199,10 @@
 
   HC.onRender.push(function (view) {
     if (view.phase !== "playback") { clearTimer(); playing = false; lastCursor = -1; viewAt = null; }
+  });
+  // R4-HCMO-5: switching away pauses auto-play; pressing Play carries on from the same beat.
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && playing) { playing = false; clearTimer(); updateButtons(); redraw(); }
   });
   document.addEventListener("heist-autoplay-change", function () {
     var view = HC.view;

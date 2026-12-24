@@ -15,11 +15,9 @@ SWIPE = """([selector, dx, dy]) => {
 }"""
 
 
-def open_at(p, base, width=320, height=680, page_name="index.html"):
+def open_at(p, base, width=320, height=680):
+    """A fresh browser context, so there is no saved career yet; a reload keeps what the test has done."""
     browser, page = open_game(p, base, width, height)
-    page.context.add_init_script("if (!sessionStorage.getItem('hc-fresh')) { localStorage.clear(); "
-                                 "sessionStorage.setItem('hc-fresh', '1'); }")
-    page.goto(base + page_name + "#play")
     page.wait_for_function("window.HC && window.HC.view", timeout=90000)
     return browser, page
 
@@ -128,5 +126,35 @@ def test_no_story_cards_on_a_wide_screen(base):
         page.evaluate("HC.send({action: 'start_heist'})")
         assert page.locator("#story-cards:visible").count() == 0
         assert not page.is_visible("[data-testid=heist-cards-open]")
+        assert not page.page_errors, page.page_errors
+        browser.close()
+
+
+def test_playback_comes_back_to_the_same_beat(base):
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = open_at(p, base)
+        to_plan(page, [(0, 0, "sweet_talk")])
+        page.evaluate("HC.send({action: 'start_heist'})")
+        for _ in range(3):
+            page.click("[data-testid=heist-cards-next]")
+        page.click("[data-testid=heist-cards-back]")
+        assert "Beat 2 of" in page.inner_text("#story-cards")
+        page.evaluate("HC.playback.toggle()")
+        assert page.evaluate("HC.playback.playing()")
+        page.evaluate("""() => { Object.defineProperty(document, 'hidden', {configurable: true, get: () => true});
+          document.dispatchEvent(new Event('visibilitychange')); }""")
+        assert not page.evaluate("HC.playback.playing()")   # a pause never runs ahead
+        page.evaluate("HC.playback.seek(2)")
+        page.reload()
+        page.wait_for_function("window.HC && window.HC.view && window.HC.view.phase === 'playback'", timeout=90000)
+        page.wait_for_selector("#story-cards:visible")
+        assert "Beat 2 of" in page.inner_text("#story-cards")
+        assert page.evaluate("HC.view.playback.cursor") == 3 and not page.evaluate("HC.playback.playing()")
+        page.evaluate("localStorage.setItem('heist-playback-place', 'not json')")
+        page.reload()
+        page.wait_for_selector("#story-cards:visible", timeout=90000)
+        assert "Beat 3 of" in page.inner_text("#story-cards")
         assert not page.page_errors, page.page_errors
         browser.close()
