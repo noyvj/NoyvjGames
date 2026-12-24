@@ -1,0 +1,29 @@
+{
+  "game": "fog-rescue",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Will-o'-the-wisp",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Will-o%27-the-wisp",
+      "read": "2026-12-24",
+      "note": "The About page note on the ghost light of folklore that is said to mislead or guide travellers. The game turns it into a lamp that only helps."
+    },
+    {
+      "title": "Owl",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Owl",
+      "read": "2026-12-24",
+      "note": "The About page note that most owls are nocturnal and fly almost silently, which suggested the Owl that crosses over the trees. The distance it glides is a game rule."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}
