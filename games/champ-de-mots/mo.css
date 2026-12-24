@@ -1,0 +1,181 @@
+/* Phone layout tools. Every rule is scoped to html.champ-phone (set by mo.js). */
+
+/* --- the full-screen question card ----------------------------------------------------------------------------- */
+html.champ-phone body > #practice-panel:not([hidden]),
+html.champ-phone body > #review-panel:not([hidden]) {
+  position: fixed; inset: 0; z-index: 8000; margin: 0; max-width: none; max-height: none; border-radius: 0; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem; overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(3.4rem + env(safe-area-inset-top, 0px)) 0.8rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  background: #f7f3e6; color: #2b2418;
+}
+html.champ-phone[data-theme="dark"] body > :is(#practice-panel, #review-panel):not([hidden]),
+html.champ-phone:not([data-theme="light"]) body > :is(#practice-panel, #review-panel):not([hidden]) { background: #171a14; color: #eef0ea; }
+html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])),
+html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])) body { overflow: hidden; }
+html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden]))
+  :is(#mobile-hud-bar, #theme-toggle-floating, #noyvj-menu-button, #save-widget, .noyvj-report-button) { display: none !important; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > * { flex: 0 0 auto; order: 2; margin-top: 0; margin-bottom: 0; }
+html.champ-phone body > :is(#practice-panel, #review-panel) .panel-hero { display: none; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .growth-marker { order: 1; font-size: 0.7rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .question-card { order: 1; }
+html.champ-phone body > :is(#practice-panel, #review-panel) .practice-prompt { font-size: 1.5rem; line-height: 1.35; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-feedback { order: 3; font-size: 1.05rem; }
+/* The answer area sits at the bottom. */
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-choices { order: 10; margin-top: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-choices button { width: 100%; min-height: 3.4rem; margin: 0; font-size: 1.1rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-input { order: 11; width: 100%; box-sizing: border-box; min-height: 3rem; margin: 0; font-size: 1.15rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .accent-bar:not([hidden]) { order: 12; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.25rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) .accent-key { min-width: 0; min-height: 2.75rem; margin: 0; padding: 0; font-size: 1.2rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > :is(#practice-submit-button, #review-submit-button, #practice-next-button, #review-next-button) { order: 13; width: 100%; min-height: 3.2rem; margin: 0; font-size: 1.1rem; }
+/* Help, reports and the rest come after the answer area. */
+html.champ-phone body > :is(#practice-panel, #review-panel) > :is(details.info-toggle, .practice-report, .practice-bookmark, .practice-deepdive-toggle, .practice-deepdive, .practice-confidence, #practice-confidence-stats) { order: 20; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-close {
+  position: fixed; top: calc(0.5rem + env(safe-area-inset-top, 0px)); right: 0.6rem; z-index: 2; width: auto; min-height: 2.75rem; margin: 0;
+}
+
+/* --- swipe a plot to water it ----------------------------------------------------------------------------------- */
+html.champ-phone #farm .plot { touch-action: pan-y; }
+html.champ-phone #farm .plot.champ-swiping { outline: 3px solid #3da5ff; }
+.champ-drop { position: fixed; z-index: 7000; pointer-events: none; font-size: 1.4rem; opacity: 0.55; }
+.champ-drop[hidden] { display: none; }
+.champ-drop--ready { opacity: 1; font-size: 1.9rem; }
+
+/* --- the on-screen keyboard: the card takes only the visible part of the screen, and Done closes the keyboard ----- */
+html.champ-phone.champ-typing body > :is(#practice-panel, #review-panel):not([hidden]) {
+  bottom: auto; top: var(--champ-view-top, 0px); height: var(--champ-view-height, 100%);
+}
+.champ-done { display: none; }
+html.champ-phone .champ-done:not([hidden]) {
+  display: block; position: fixed; right: 0.5rem; bottom: calc(var(--champ-keyboard, 0px) + 0.5rem); z-index: 8100;
+  min-width: 4.5rem; min-height: 2.75rem; margin: 0; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+/* Outside the card (other panels with a text box), the page leaves room to scroll above the keyboard. */
+html.champ-phone.champ-typing body { padding-bottom: calc(var(--champ-keyboard, 0px) + var(--champ-ad, 0px) + 4rem); }
+
+/* --- bottom tab bar and its sheets ------------------------------------------------------------------------------ */
+.champ-tabs, .champ-sheet { display: none; }
+html.champ-phone .champ-tabs {
+  display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: var(--champ-ad, 0px); z-index: 8050;
+  height: 3.4rem; background: #16151f; border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+html.champ-phone .champ-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-width: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: transparent; color: #f2f2f7; font-size: 0.75rem; box-shadow: none;
+}
+html.champ-phone .champ-tab[aria-current] { background: rgba(255, 213, 74, 0.2); font-weight: 700; }
+html.champ-phone .champ-tab::after, html.champ-phone .champ-tab::before { display: none; }
+.champ-tab-icon { font-size: 1.15rem; line-height: 1; }
+html.champ-phone body { padding-bottom: calc(var(--champ-ad, 0px) + 4rem); }
+html.champ-phone.champ-typing .champ-tabs { display: none; }
+html.champ-phone .champ-sheet:not([hidden]) {
+  display: block; position: fixed; inset: 0; bottom: calc(var(--champ-ad, 0px) + 3.4rem); z-index: 8040; overflow-y: auto;
+  padding: 0.8rem 0.8rem 1.2rem; box-sizing: border-box; background: #f7f3e6; color: #2b2418;
+}
+html.champ-phone:not([data-theme="light"]) .champ-sheet:not([hidden]) { background: #171a14; color: #eef0ea; }
+html.champ-phone .champ-sheet h2 { margin: 2.6rem 0 0.6rem; font-size: 1.2rem; color: inherit; }
+.champ-sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.champ-sheet-item { min-width: 0; min-height: 3.4rem; margin: 0; white-space: normal; }
+/* The full-screen card ends above the bar, which then sits at the very bottom. */
+html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])) .champ-tabs { bottom: 0; }
+html.champ-phone body > :is(#practice-panel, #review-panel):not([hidden]) { bottom: 3.4rem; }
+html.champ-phone .champ-done:not([hidden]) { z-index: 8100; }
+html.champ-phone #theme-toggle-floating { bottom: calc(var(--champ-ad, 0px) + 4rem) !important; }
+
+/* --- home card ---------------------------------------------------------------------------------------------------- */
+.champ-home { display: none; }
+html.champ-phone .champ-home {
+  display: block; box-sizing: border-box; width: 100%; padding: 0.6rem; border-radius: 14px; text-align: center;
+  background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.45);
+}
+html.champ-phone .champ-home--floating {
+  position: fixed; left: 0.6rem; right: 0.6rem; width: auto; top: calc(3.4rem + env(safe-area-inset-top, 0px)); z-index: 7800;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.champ-home-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.champ-home-stat { display: flex; flex-direction: column; font-size: 0.75rem; }
+.champ-home-number { font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.champ-home-when { margin: 0.35rem 0; font-size: 0.75rem; opacity: 0.8; }
+html.champ-phone .champ-home button.champ-home-close { width: auto; min-height: 2.75rem; margin: 0; padding: 0.4rem 1.2rem; }
+
+/* --- five-minute set summary -------------------------------------------------------------------------------------- */
+.champ-summary { display: none; }
+html.champ-phone .champ-summary:not([hidden]) {
+  display: flex; align-items: center; justify-content: center; position: fixed; inset: 0; z-index: 8060; padding: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+}
+.champ-summary-card { width: min(20rem, 100%); padding: 1rem; border-radius: 16px; text-align: center; background: #1b1a26; color: #f2f2f7; }
+.champ-summary-card h2 { margin: 0 0 0.5rem; color: inherit; font-size: 1.3rem; }
+html.champ-phone .champ-summary-card button { width: 100%; min-height: 3rem; margin: 0.3rem 0 0; }
+
+/* --- minigame lobby ------------------------------------------------------------------------------------------------ */
+html.champ-phone .champ-sheet-grid--games { grid-template-columns: 1fr; }
+html.champ-phone button.champ-game-card {
+  display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 5.5rem; margin: 0; padding: 0.7rem 0.9rem; text-align: left;
+  border-radius: 16px; background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.4); white-space: normal;
+}
+html.champ-phone button.champ-game-card:disabled { opacity: 0.55; }
+.champ-game-icon { font-size: 2.2rem; line-height: 1; }
+.champ-game-words { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.champ-game-what { font-size: 0.8rem; opacity: 0.8; }
+.champ-game-best { font-size: 0.85rem; font-weight: 700; color: #ffd54a; }
+@media (orientation: landscape) { html.champ-phone .champ-sheet-grid--games { grid-template-columns: 1fr 1fr; } }
+
+/* --- offline set --------------------------------------------------------------------------------------------------- */
+.champ-offline { display: none; }
+html.champ-phone .champ-offline:not([hidden]) {
+  display: block; position: fixed; inset: 0; z-index: 2147483002; overflow-y: auto; box-sizing: border-box; text-align: center;
+  padding: 0.8rem 0.8rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); background: #171a14; color: #eef0ea;
+}
+.champ-offline h2 { color: inherit; font-size: 1.2rem; }
+html.champ-phone .champ-offline button { display: block; width: 100%; min-height: 3rem; margin: 0.5rem 0 0; white-space: normal; }
+html.champ-phone .champ-offline button.champ-offline-close { width: auto; margin: 0 0 0 auto; }
+.champ-offline-pick { display: block; margin-top: 1rem; text-align: left; }
+.champ-offline-pick select { display: block; width: 100%; min-height: 2.75rem; margin-top: 0.3rem; }
+.champ-offline-prompt { font-size: 2rem; font-weight: 700; margin: 0.8rem 0; }
+.champ-offline-note { font-size: 0.8rem; opacity: 0.8; }
+.champ-offline-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; text-align: left; }
+.champ-offline-list dt { font-weight: 700; }
+.champ-offline-list dd { margin: 0; }
+
+/* --- night study: a dimmed farm, a bigger card, one question and nothing else -------------------------------------- */
+.champ-night-chip { display: none; }
+html.champ-phone.champ-night .champ-night-chip:not([hidden]) {
+  display: block; position: fixed; left: 0.5rem; bottom: calc(var(--champ-ad, 0px) + 4rem); z-index: 7900; width: auto; min-height: 2.75rem;
+  margin: 0; background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.45); border-radius: 999px;
+}
+html.champ-phone.champ-night body { background: #0b0c10; }
+html.champ-phone.champ-night body > :not(.champ-tabs, .champ-sheet, .champ-night-chip, .ad-bar, .champ-overlay, #practice-panel, #review-panel, #opening-screen) {
+  filter: brightness(0.35) saturate(0.6);
+}
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel):not([hidden]) { background: #07080b; color: #d9d4c4; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) .practice-prompt { font-size: 2.1rem; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) > .practice-choices button { min-height: 4rem; font-size: 1.35rem; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) > .practice-input { font-size: 1.5rem; min-height: 3.6rem; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) :is(button, input, .question-card) { filter: brightness(0.75); }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) > :is(
+  details.info-toggle, .practice-confidence, #practice-confidence-stats, #gender-accuracy-display, .growth-marker, .practice-report, .practice-bookmark, .practice-deepdive-toggle
+) { display: none !important; }
+html.champ-phone.champ-night:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])) :is(.champ-tabs, .champ-night-chip) { display: none; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel):not([hidden]) { bottom: 0; }
+
+/* --- landscape typing: the question above, a compact keyboard area that shrinks to fit ------------------------------ */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.champ-phone body > :is(#practice-panel, #review-panel):not([hidden]) {
+    flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 0.3rem; bottom: 0;
+    padding: 0.4rem calc(0.6rem + env(safe-area-inset-right, 0px)) 0.4rem calc(0.6rem + env(safe-area-inset-left, 0px));
+  }
+  html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])) .champ-tabs { display: none; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > * { flex: 1 1 100%; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > .growth-marker { display: none; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > .question-card { padding: 0.3rem 0.6rem; margin-right: 8rem; min-height: 2.75rem; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) .question-card p { margin: 0; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) .practice-prompt { font-size: 1.15rem; line-height: 1.25; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-input { flex: 1 1 55%; min-height: 2.6rem; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > :is(#practice-submit-button, #review-submit-button) { order: 11; flex: 1 1 6rem; min-height: 2.6rem; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > .accent-bar:not([hidden]) { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.25rem; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) .accent-key { flex: 1 0 2.4rem; min-height: 2.5rem; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-choices { flex-direction: row; flex-wrap: wrap; margin-top: 0.3rem; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-choices button { flex: 1 1 45%; width: auto; min-height: 2.75rem; }
+  html.champ-phone body > :is(#practice-panel, #review-panel) > :is(#practice-next-button, #review-next-button) { min-height: 2.75rem; }
+}
+html.champ-phone .champ-summary-card button.champ-summary-again[hidden] { display: none; }

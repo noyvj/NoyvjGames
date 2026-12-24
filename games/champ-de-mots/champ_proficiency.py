@@ -8,7 +8,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import champ_runstate as runstate
-from champ_model import state
+from champ_model import note_answer, state
 from champ_questions import generate_question
 from champ_grading import check_answer, grading_tier
 from champ_labels import (
@@ -146,6 +146,8 @@ def submit_proficiency_answer(given):
         plot = state.plots_by_id.get(question.get("plot_id"))
         if plot is not None:
             credit_review_plot(plot, "proficiency")
+    else:
+        note_answer(question.get("plot_id"), False)  # a miss changes no schedule, only the card
     render()
     return runstate.proficiency_result
 

@@ -171,6 +171,26 @@
       "Daily mots croisés"
     ],
     [
+      "gg-panel",
+      "gg-toggle-button",
+      "Gender Garden"
+    ],
+    [
+      "remix-panel",
+      "remix-toggle-button",
+      "Tutorial Remix"
+    ],
+    [
+      "pinball-panel",
+      "pinball-toggle-button",
+      "Pronoun Pinball"
+    ],
+    [
+      "semmap-panel",
+      "semmap-toggle-button",
+      "Semester Map"
+    ],
+    [
       "layout-panel",
       "layout-toggle-button",
       "Farm layout"
@@ -349,6 +369,10 @@
       "#cloze-toggle-button",
       "#matrix-toggle-button",
       "#crossword-toggle-button",
+      "#gg-toggle-button",
+      "#remix-toggle-button",
+      "#pinball-toggle-button",
+      "#semmap-toggle-button",
       "#layout-toggle-button",
       "#market-toggle-button",
       "#village-toggle-button",

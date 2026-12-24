@@ -1,0 +1,144 @@
+/* Desktop study tools (pc.html only; linked by pc.js). */
+html[data-layout="pc"] #farm .plot:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; position: relative; z-index: 2; }
+html[data-layout="pc"] #farm .plot--current { box-shadow: 0 0 0 2px #ffd54a; }
+
+/* Accent keys chart (bottom left, only while a text box is in use). */
+.champ-altchart {
+  position: fixed; left: 0.6rem; bottom: 0.6rem; z-index: 1200; pointer-events: none;
+  padding: 0.45rem 0.65rem; border-radius: 10px; font-size: 0.78rem;
+  background: rgba(18, 18, 30, 0.95); color: #f2f2f7; border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.champ-altchart[hidden] { display: none; }
+.champ-altchart-title { margin: 0 0 0.25rem; font-weight: 700; }
+.champ-altchart-list { margin: 0; }
+.champ-altchart-list div { display: flex; gap: 0.6rem; }
+.champ-altchart-list dt { min-width: 3.2rem; opacity: 0.8; }
+.champ-altchart-list dd { margin: 0; letter-spacing: 0.15em; }
+
+/* Plot card (hover or keyboard focus). */
+.champ-card {
+  position: fixed; z-index: 1150; pointer-events: none; width: min(20rem, 90vw); padding: 0.6rem 0.75rem;
+  border-radius: 10px; font-size: 0.82rem; line-height: 1.35; text-align: left;
+  background: #16151f; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.55); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.champ-card[hidden] { display: none; }
+.champ-card-word { margin: 0 0 0.35rem; font-weight: 700; font-size: 0.95rem; }
+.champ-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.7rem; margin: 0; }
+.champ-facts dt { opacity: 0.75; }
+.champ-facts dd { margin: 0; }
+
+/* Right-click menu on a plot. */
+.champ-menu {
+  position: fixed; z-index: 1160; width: min(17rem, 90vw); display: flex; flex-direction: column; gap: 0.25rem; padding: 0.55rem;
+  border-radius: 10px; font-size: 0.85rem; background: #16151f; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+.champ-menu[hidden] { display: none; }
+.champ-menu .champ-card-word { margin: 0 0.2rem 0.2rem; }
+.champ-menu button { margin: 0; text-align: left; }
+.champ-menu input { width: 100%; box-sizing: border-box; padding: 0.4rem; border-radius: 6px; font: inherit; }
+.champ-menu-row { display: flex; gap: 0.4rem; }
+.champ-menu-message, .champ-menu-text { margin: 0.2rem; }
+
+/* Study desk: three columns over the farm; question windows still open above it. */
+.champ-desk {
+  position: fixed; z-index: 890; left: 2vw; top: 5vh; width: 96vw; height: 90vh; min-width: 40rem; min-height: 20rem;
+  max-width: 98vw; max-height: 94vh; resize: both; overflow: hidden; display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 0.7rem; box-sizing: border-box; border-radius: 14px; background: #14131c; color: #f2f2f7;
+  border: 1px solid rgba(216, 164, 92, 0.45); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.champ-desk[hidden] { display: none; }
+.champ-desk-top { display: flex; align-items: center; gap: 0.6rem; }
+.champ-desk-top h2 { margin: 0; font-size: 1.05rem; color: inherit; }
+.champ-desk-hint { flex: 1; font-size: 0.75rem; opacity: 0.75; }
+.champ-desk-top button, .champ-desk-head button { margin: 0; flex: none; }
+.champ-desk-tray { display: flex; gap: 0.4rem; }
+.champ-desk-tray:empty { display: none; }
+.champ-desk-chip { cursor: grab; }
+.champ-desk-grid { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+.champ-desk-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-radius: 10px; border: 1px solid rgba(140, 160, 255, 0.25); }
+.champ-desk-col.is-over { border-color: #ffd54a; border-style: dashed; }
+.champ-desk-head { display: flex; align-items: center; gap: 0.25rem; padding: 0.3rem 0.5rem; cursor: grab; border-bottom: 1px solid rgba(140, 160, 255, 0.25); }
+.champ-desk-head h3 { flex: 1; margin: 0; font-size: 0.9rem; color: inherit; min-width: 0; }
+.champ-desk-body { flex: 1; min-height: 0; overflow: auto; }
+.champ-desk-body > div.dashboard-panel { margin: 0; border-radius: 0 0 10px 10px; max-width: none; background: #fbf7ee; color: #33291f; }
+html[data-visual-style="highdef"]:not([data-theme="light"]) .champ-desk-body :is(.dashboard-health-row, .achievements-hub-link) { color: #33291f; }
+.champ-desk-empty { margin: auto; opacity: 0.7; font-size: 0.85rem; }
+.champ-desk-divider { cursor: col-resize; border-radius: 4px; margin: 1rem 0.2rem; background: rgba(140, 160, 255, 0.25); }
+.champ-desk-divider:focus-visible { outline: 2px solid #ffd54a; }
+.pc-window-frame.champ-desked { display: none !important; }
+body.champ-desk-open:not(:has(.pc-window-frame:not([hidden]):not(.champ-desked))) #pc-backdrop { display: none; }
+
+/* Shared box for the small Desktop dialogs (keymap, search, command palette). */
+.champ-keymap, .champ-find {
+  position: fixed; z-index: 1170; left: 50%; top: 8vh; transform: translateX(-50%); width: min(46rem, 94vw); max-height: 82vh;
+  overflow: auto; box-sizing: border-box; padding: 0.9rem 1.1rem; border-radius: 14px; font-size: 0.88rem;
+  background: #16151f; color: #f2f2f7; border: 1px solid rgba(216, 164, 92, 0.5); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.champ-keymap[hidden], .champ-find[hidden] { display: none; }
+.champ-keymap h2, .champ-find h2 { margin: 0 0 0.5rem; font-size: 1.05rem; color: inherit; }
+.champ-keymap-type { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.champ-keymap-type button { min-width: 2.4rem; margin: 0; font-size: 1.1rem; }
+.champ-keymap-status { min-height: 1.2em; margin: 0.3rem 0; color: #ffd54a; }
+.champ-keymap-table { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
+.champ-keymap-table th, .champ-keymap-table td { padding: 0.3rem 0.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); text-align: left; }
+.champ-keymap kbd { font-family: ui-monospace, monospace; }
+.champ-keymap-note { margin: 0.2rem 0 0.6rem; opacity: 0.8; }
+
+/* Command palette and search. */
+.champ-find-input { width: 100%; box-sizing: border-box; padding: 0.55rem 0.7rem; border-radius: 8px; font: inherit; }
+.champ-palette-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.champ-palette-item { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0.5rem; border-radius: 8px; cursor: pointer; }
+.champ-palette-item[aria-selected="true"], .champ-palette-item:hover { background: rgba(255, 213, 74, 0.18); }
+.champ-palette-kind { min-width: 5.5rem; font-size: 0.72rem; opacity: 0.7; text-transform: uppercase; }
+.champ-palette-detail { opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#farm .plot.champ-found { outline: 3px solid #ffd54a; outline-offset: 3px; }
+
+/* Word search: docked at the side so the highlighted farm stays in view. */
+.champ-search {
+  position: fixed; z-index: 880; right: 0.6rem; top: 5rem; bottom: 0.6rem; width: min(21rem, 90vw); display: flex;
+  flex-direction: column; gap: 0.45rem; box-sizing: border-box; padding: 0.8rem; border-radius: 14px; font-size: 0.85rem;
+  background: #16151f; color: #f2f2f7; border: 1px solid rgba(216, 164, 92, 0.5); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.champ-search[hidden] { display: none; }
+.champ-search-row { display: flex; gap: 0.35rem; }
+.champ-search-row select { flex: 1; min-width: 0; }
+.champ-search-row button { margin: 0; flex: none; }
+.champ-search-count { margin: 0; opacity: 0.8; }
+.champ-search-list { list-style: none; margin: 0; padding: 0; overflow: auto; }
+.champ-search-hit { display: block; width: 100%; margin: 0 0 0.2rem; text-align: left; }
+html[data-layout="pc"] #farm .plot.champ-match { outline: 3px solid #ff7ad9; outline-offset: 1px; }
+html[data-layout="pc"] #farm .plot.champ-dim { opacity: 0.28; }
+
+/* Split phrasebook: word list left, detail right. */
+#phrasebook-panel.champ-split > #phrasebook-list, #phrasebook-panel.champ-split #phrasebook-list { display: none; }
+.champ-words-bar { display: flex; gap: 0.4rem; margin: 0.4rem 0; }
+.champ-words-bar input { flex: 1; min-width: 0; padding: 0.35rem 0.5rem; border-radius: 6px; font: inherit; }
+.champ-words-bar button { margin: 0; flex: none; }
+.champ-words-columns { display: grid; grid-template-columns: minmax(8rem, 2fr) minmax(0, 3fr); gap: 0.7rem; }
+.champ-words-list { list-style: none; margin: 0; padding: 0; max-height: 46vh; overflow: auto; border-right: 1px solid rgba(128, 128, 128, 0.35); }
+.champ-words-item { padding: 0.25rem 0.45rem; border-radius: 6px; cursor: pointer; }
+.champ-words-item[aria-selected="true"] { background: rgba(120, 140, 255, 0.28); font-weight: 700; }
+.champ-words-empty { padding: 0.3rem 0.45rem; opacity: 0.75; font-size: 0.85rem; }
+.champ-words-detail { min-width: 0; max-height: 46vh; overflow: auto; }
+.champ-words-detail h3 { margin: 0 0 0.4rem; color: inherit; }
+.champ-desk-body .champ-words-columns { grid-template-columns: minmax(0, 1fr); }
+.champ-desk-body .champ-words-list { max-height: 30vh; border-right: 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+.champ-desk-body .champ-words-detail { max-height: none; }
+
+/* Pinned side clock, wide screens only. */
+.champ-clock { display: none; }
+@media (min-width: 1200px) {
+  html[data-layout="pc"] #pc-side > .champ-clock {
+    display: flex; grid-column: 1 / -1; position: sticky; top: -0.5rem; z-index: 3; align-items: center; gap: 0.7rem;
+    padding: 0.5rem 0.7rem; border-radius: 12px; background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.35);
+  }
+}
+.champ-clock svg { flex: none; }
+.champ-clock-track { stroke: rgba(255, 255, 255, 0.18); }
+.champ-clock-arc { stroke: #7ed46a; }
+.champ-clock text { fill: #f2f2f7; font-size: 14px; font-weight: 700; }
+.champ-clock-words p { margin: 0; }
+.champ-clock-time { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.champ-clock-due { font-weight: 700; }
+.champ-clock-sub { font-size: 0.75rem; opacity: 0.8; }

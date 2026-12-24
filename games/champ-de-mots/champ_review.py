@@ -10,7 +10,7 @@ from pyodide.ffi import create_proxy
 
 import champ_runstate as runstate
 from champ_rules import STAGE_RANK, STAGE_SEED
-from champ_model import state
+from champ_model import note_answer, state
 from champ_qbuild import V_GENDER_TAG, variants_for
 from champ_questions import TYPED_BLANK_VARIANTS, TYPED_VARIANTS, generate_question
 from champ_grading import check_answer, grading_tier
@@ -202,6 +202,8 @@ def submit_review_answer(given):
         plot = state.plots_by_id.get(runstate.review_question["plot_id"])
         if plot is not None:
             runstate.review_water_kind = credit_review_plot(plot, "review")
+    else:
+        note_answer(runstate.review_question["plot_id"], False)  # a miss changes no schedule, only the card
     render()
     return runstate.review_result
 
