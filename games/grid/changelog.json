@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "The difficulty preset now says which is which: Relaxed (Easy), Standard (Normal, the default) and Operator (Hard). Choose one before you start building. What each preset does is unchanged, and saves load as before."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Siting map (optional): turn it on before your first build and every power plant goes on a tile of a small regional map. Ridges suit wind, deserts solar, rivers hydro; far tiles need a power line; coal or nuclear next to the city costs a little each round."
     },
     {
