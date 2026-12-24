@@ -156,6 +156,15 @@
     while (list.children.length > goals.length) list.removeChild(list.lastChild);
   }
 
+  // R4-PX-22: one bar for signs, transmissions and achievements.
+  function renderCompletion() {
+    var c = A.view.completion;
+    if (!c) return;
+    $("completion-bar").value = c.percent;
+    setText($("completion-percent"), c.percent + "%");
+    setText($("completion-parts"), c.parts.map(function (p) { return p.label + " " + p.done + "/" + p.total; }).join(" · "));
+  }
+
   var knownUnlocked = { pulse: null, compound: null, bridge: null, tally: null, turning: null };
   var PLANET_IDS = ["pulse", "compound", "bridge", "tally", "turning"];
   function tabLabel(n, info) {
@@ -209,6 +218,7 @@
       $("planet-" + id).hidden = A.currentPlanet !== id;
     });
     renderGoals();
+    renderCompletion();
     renderHail();
     var goal = A.view.goal || "";
     var done = planets[A.currentPlanet].contact;

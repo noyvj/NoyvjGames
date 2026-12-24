@@ -26,7 +26,7 @@
   "adopt": [],
   "zones": {
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
-    "stagebar": ["#planet-tabs", "#recap", "#contact-goals", "#hail-panel", "#difficulty-slot", "#goal-line", "#method-tip", "#toast", "#engine-status"],
+    "stagebar": ["#planet-tabs", "#recap", ".completion", "#contact-goals", "#hail-panel", "#difficulty-slot", "#goal-line", "#method-tip", "#toast", "#engine-status"],
     "stage": ["#planet-pulse", "#planet-compound", "#planet-bridge", "#planet-tally", "#planet-turning"],
     "side": [],
     "hidden": [".tagline", "#contact-line"]

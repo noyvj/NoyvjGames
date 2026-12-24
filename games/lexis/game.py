@@ -282,6 +282,19 @@ def _home_view():
     }
 
 
+def _completion_view():
+    """One percentage across signs decoded, transmissions received and achievements (R4-PX-22). Every part of
+    it can be reached, and it reads 100 only when all of it is done."""
+    home = _home_view()
+    ach = achievements.earned(state, station, tray)
+    totals = [len(SCENES), len(CSCENES), len(BSCENES), *far.scene_totals().values()]
+    parts = [("Signs decoded", home["signs"], home["signs_total"]),
+             ("Transmissions", sum(_seen_counts(p)[0] for p in PLANETS), sum(totals)),
+             ("Achievements", len(ach), len(achievements.ACHIEVEMENTS))]
+    done, total = sum(p[1] for p in parts), sum(p[2] for p in parts)
+    return {"percent": done * 100 // total, "parts": [{"label": l, "done": d, "total": t} for l, d, t in parts]}
+
+
 def _goals_view(planets):
     """The open contact goals (R4-PX-5): every world in view, in any order, with where each one stands."""
     known = PLANETS if _both_contacted() else PLANETS[:3]
@@ -302,6 +315,7 @@ def _view(planet):
     view["home"] = _home_view()
     view["goals"] = _goals_view(view["planets"])
     view["hail"] = hail.view(planet)
+    view["completion"] = _completion_view()
     view["talks"] = talks.view(state)
     view["museum"] = museum.get_museum_data(state)
     view["evidence"] = _evidence_view()
