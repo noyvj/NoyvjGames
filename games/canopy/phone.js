@@ -61,10 +61,10 @@
   var arc = null;
   var forestInView = true;
 
-  function makeButton(id, label, name, onClick) {
+  function makeButton(spec, label, name, onClick) {
     var el = document.createElement("button");
     el.type = "button";
-    el.id = id;
+    el.id = spec.id;
     el.textContent = label;
     el.setAttribute("aria-label", name);
     el.title = name;
@@ -92,13 +92,13 @@
     arc.className = "thumb-arc";
     arc.setAttribute("role", "group");
     arc.setAttribute("aria-label", "Quick actions");
-    arc.appendChild(makeButton("arc-tend", "\ud83c\udf3f Tend", "Tend the selected plot", function () { press("tend-button"); }));
-    arc.appendChild(makeButton("arc-golden", "\u2728 Golden", "Catch the golden seedling", function () {
+    arc.appendChild(makeButton({ id: "arc-tend" }, "\ud83c\udf3f Tend", "Tend the selected plot", function () { press("tend-button"); }));
+    arc.appendChild(makeButton({ id: "arc-golden" }, "\u2728 Golden", "Catch the golden seedling", function () {
       var tile = goldenTile();
       if (tile) tile.click();
     }));
-    arc.appendChild(makeButton("arc-replant", "\ud83c\udf31 Replant", "Replant the selected plot", function () { press("replant-button"); }));
-    arc.appendChild(makeButton("arc-swap", "\u21c4", "Move these buttons to the other side", function () {
+    arc.appendChild(makeButton({ id: "arc-replant" }, "\ud83c\udf31 Replant", "Replant the selected plot", function () { press("replant-button"); }));
+    arc.appendChild(makeButton({ id: "arc-swap" }, "\u21c4", "Move these buttons to the other side", function () {
       var side = arc.getAttribute("data-side") === "right" ? "left" : "right";
       store(SIDE_KEY, side);
       setSide(side);
@@ -259,7 +259,7 @@
   }
 
   function addNightButton(tools) {
-    var button = makeButton("night-forest-button", "\ud83c\udf19 Night", "Night forest: a calm view to fall asleep to", openNight);
+    var button = makeButton({ id: "night-forest-button" }, "\ud83c\udf19 Night", "Night forest: a calm view to fall asleep to", openNight);
     button.className = "secondary";
     tools.appendChild(button);
   }
@@ -279,12 +279,12 @@
     banner.setAttribute("role", "group");
     banner.setAttribute("aria-label", "Poacher alert");
     banner.hidden = true;
-    var drive = makeButton("poacher-drive", "", "Drive the poacher off", function () {
+    var drive = makeButton({ id: "poacher-drive" }, "", "Drive the poacher off", function () {
       var fn = window.pyodide && window.pyodide.globals.get("hotkey_drive_off_poacher");
       if (fn) fn();
       syncBanner();
     });
-    var away = makeButton("poacher-dismiss", "\u2715", "Hide this alert", dismissBanner);
+    var away = makeButton({ id: "poacher-dismiss" }, "\u2715", "Hide this alert", dismissBanner);
     banner.appendChild(drive);
     banner.appendChild(away);
     // Swiping the banner sideways only puts it away: driving off stays a tap.
@@ -391,7 +391,7 @@
     strip.className = "tab-strip";
     strip.setAttribute("aria-label", "Screens");
     TABS.forEach(function (tab) {
-      var button = makeButton("tab-" + tab.id, "", tab.label, function () { showTab(tab.id); });
+      var button = makeButton({ id: "tab-" + tab.id }, "", tab.label, function () { showTab(tab.id); });
       button.removeAttribute("title");
       button.innerHTML = '<span aria-hidden="true">' + tab.icon + "</span><span>" + tab.label + "</span>";
       strip.appendChild(button);

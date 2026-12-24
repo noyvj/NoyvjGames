@@ -527,6 +527,7 @@
   })();
 
   // --- R4-DRMO-8: a bar that stays at the top: who arrives next, and which way that is going -------------------
+  var HUD = { id: "mobile-hud-bar" }; // written by shared/mobile-hud.js
   var TRENDS = {
     up: { arrow: "▲", words: "rising" },
     down: { arrow: "▼", words: "falling" },
@@ -538,7 +539,7 @@
 
     function place() {
       if (!bar) return;
-      var hud = document.getElementById("mobile-hud-bar");
+      var hud = document.getElementById(HUD.id);
       bar.style.top = (hud ? Math.round(hud.getBoundingClientRect().height) : 0) + "px";
     }
 
