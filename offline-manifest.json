@@ -592,7 +592,7 @@
     },
     {
      "path": "games/canopy/boot.js",
-     "bytes": 24958,
+     "bytes": 25224,
      "precached": true
     },
     {
@@ -638,6 +638,11 @@
     {
      "path": "games/canopy/canopy_contracts.py",
      "bytes": 13142,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/canopy_desktop.py",
+     "bytes": 12744,
      "precached": true
     },
     {
@@ -727,7 +732,7 @@
     },
     {
      "path": "games/canopy/canopy_loading.py",
-     "bytes": 16030,
+     "bytes": 16112,
      "precached": true
     },
     {
@@ -757,7 +762,7 @@
     },
     {
      "path": "games/canopy/canopy_renderer.py",
-     "bytes": 45509,
+     "bytes": 45581,
      "precached": true
     },
     {
@@ -772,7 +777,7 @@
     },
     {
      "path": "games/canopy/canopy_savestate.py",
-     "bytes": 16008,
+     "bytes": 16139,
      "precached": true
     },
     {
@@ -837,7 +842,7 @@
     },
     {
      "path": "games/canopy/changelog.json",
-     "bytes": 24983,
+     "bytes": 25196,
      "precached": true
     },
     {
@@ -866,13 +871,63 @@
      "precached": false
     },
     {
+     "path": "games/canopy/desktop-card.js",
+     "bytes": 2589,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-core.js",
+     "bytes": 3132,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-graphs.js",
+     "bytes": 2325,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-keys.js",
+     "bytes": 8762,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-map.js",
+     "bytes": 7344,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-menu.js",
+     "bytes": 7090,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-scrub.js",
+     "bytes": 4505,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-side.js",
+     "bytes": 6834,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-spots.js",
+     "bytes": 5400,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/desktop-trail.js",
+     "bytes": 1934,
+     "precached": true
+    },
+    {
      "path": "games/canopy/feedback.js",
      "bytes": 2283,
      "precached": true
     },
     {
      "path": "games/canopy/game.py",
-     "bytes": 3425,
+     "bytes": 3447,
      "precached": true
     },
     {
@@ -887,22 +942,22 @@
     },
     {
      "path": "games/canopy/pc-config.json",
-     "bytes": 4286,
+     "bytes": 4401,
      "precached": false
     },
     {
      "path": "games/canopy/pc.css",
-     "bytes": 5673,
+     "bytes": 17452,
      "precached": true
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 64413,
+     "bytes": 64512,
      "precached": true
     },
     {
      "path": "games/canopy/pc.js",
-     "bytes": 5195,
+     "bytes": 5751,
      "precached": true
     },
     {
@@ -1335,7 +1390,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15477633,
+   "bytes": 15553627,
    "bytes_complete": true
   },
   "grid": {
@@ -5507,12 +5562,42 @@
     },
     {
      "path": "games/drift/boot.js",
-     "bytes": 5757,
+     "bytes": 5779,
      "precached": true
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 24438,
+     "bytes": 24684,
+     "precached": true
+    },
+    {
+     "path": "games/drift/desktop-core.js",
+     "bytes": 1733,
+     "precached": true
+    },
+    {
+     "path": "games/drift/desktop-data.js",
+     "bytes": 4085,
+     "precached": true
+    },
+    {
+     "path": "games/drift/desktop-gauges.js",
+     "bytes": 5201,
+     "precached": true
+    },
+    {
+     "path": "games/drift/desktop-timeline.js",
+     "bytes": 5563,
+     "precached": true
+    },
+    {
+     "path": "games/drift/desktop-town.js",
+     "bytes": 15753,
+     "precached": true
+    },
+    {
+     "path": "games/drift/desktop-windows.js",
+     "bytes": 6738,
      "precached": true
     },
     {
@@ -5548,6 +5633,11 @@
     {
      "path": "games/drift/drift_decisions.py",
      "bytes": 7906,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_desktop.py",
+     "bytes": 2914,
      "precached": true
     },
     {
@@ -5607,7 +5697,7 @@
     },
     {
      "path": "games/drift/drift_model_region.py",
-     "bytes": 49817,
+     "bytes": 50287,
      "precached": true
     },
     {
@@ -5657,7 +5747,7 @@
     },
     {
      "path": "games/drift/drift_savestate.py",
-     "bytes": 14469,
+     "bytes": 14625,
      "precached": true
     },
     {
@@ -5702,7 +5792,7 @@
     },
     {
      "path": "games/drift/drift_visuals.py",
-     "bytes": 8169,
+     "bytes": 8291,
      "precached": true
     },
     {
@@ -5717,12 +5807,12 @@
     },
     {
      "path": "games/drift/game.py",
-     "bytes": 11066,
+     "bytes": 11087,
      "precached": true
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 56745,
+     "bytes": 56935,
      "precached": true
     },
     {
@@ -5732,22 +5822,22 @@
     },
     {
      "path": "games/drift/pc-config.json",
-     "bytes": 3177,
+     "bytes": 3249,
      "precached": false
     },
     {
      "path": "games/drift/pc.css",
-     "bytes": 6036,
+     "bytes": 12123,
      "precached": true
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 60676,
+     "bytes": 60962,
      "precached": true
     },
     {
      "path": "games/drift/pc.js",
-     "bytes": 6428,
+     "bytes": 6671,
      "precached": true
     },
     {
@@ -5777,7 +5867,7 @@
     },
     {
      "path": "games/drift/shortcuts.js",
-     "bytes": 1552,
+     "bytes": 1611,
      "precached": true
     },
     {
@@ -5817,7 +5907,7 @@
     },
     {
      "path": "games/drift/townview.js",
-     "bytes": 23667,
+     "bytes": 26839,
      "precached": true
     },
     {
@@ -6110,7 +6200,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15179586,
+   "bytes": 15232719,
    "bytes_complete": true
   },
   "champ-de-mots": {

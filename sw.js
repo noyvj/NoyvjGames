@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 177;
+const SW_VERSION = 178;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,24 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/canopy/canopy_desktop.py",
+  "games/canopy/desktop-keys.js",
+  "games/canopy/desktop-core.js",
+  "games/canopy/desktop-card.js",
+  "games/canopy/desktop-map.js",
+  "games/canopy/desktop-menu.js",
+  "games/canopy/desktop-spots.js",
+  "games/canopy/desktop-side.js",
+  "games/canopy/desktop-scrub.js",
+  "games/canopy/desktop-graphs.js",
+  "games/canopy/desktop-trail.js",
+  "games/drift/drift_desktop.py",
+  "games/drift/desktop-core.js",
+  "games/drift/desktop-town.js",
+  "games/drift/desktop-gauges.js",
+  "games/drift/desktop-timeline.js",
+  "games/drift/desktop-windows.js",
+  "games/drift/desktop-data.js",
   "games/dead-reckoning/extras.css",
   "games/dead-reckoning/tutorial-steps.js",
   "games/dead-reckoning/drafts.js",

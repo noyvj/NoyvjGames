@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 247/992 items checked off (24.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 267/992 items checked off (26.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -31,7 +31,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | SOPC. SOL: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| CAPC. Canopy: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | GRPC. Grid: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TIPC. Tide: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TIMO. Tide: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -41,7 +40,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | LOPC. Loop: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | LOMO. Loop: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
-| DRPC. Drift: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TEPC. Trade Empire: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TEMO. Trade Empire: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | CHPC. Le Champ de Mots: PC view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -90,8 +88,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 23 sections at 100%** (CAMO, HEMO, THMO, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 230/230 | 100% | ██████████ |
-| **All sections** | **247/992** | **24.9%** | ██░░░░░░░░ |
+| **Done: 25 sections at 100%** (CAPC, CAMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 250/250 | 100% | ██████████ |
+| **All sections** | **267/992** | **26.9%** | ███░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -309,16 +307,16 @@ Dropped (you said no): CA-15.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-CAPC-1: (small) Show a hover card on a plot with its tree age, income per tick, recovery stage and what a click would do. You read a plot without clicking it. [local AI: yes]
-- [ ] R4-CAPC-2: (big) Add mouse-wheel zoom, drag panning and a corner minimap that shows plot health on big forests. You can manage a large grid from one screen. [Claude: zoom and pan]
-- [ ] R4-CAPC-3: (small) Add a right-click menu on a plot with Tend, Golden seedling, Clear, Replant, Adopt and Inspect, each showing its hotkey. You learn the keys by using the mouse. [local AI: yes]
-- [ ] R4-CAPC-4: (small) Let Ctrl+1 to Ctrl+4 save named cursor spots (for example "the poacher edge") and 1 to 4 jump back to them. You can hop between trouble areas in one key. [local AI: yes]
-- [ ] R4-CAPC-5: (small) Pin the Ranger contracts as a permanent right-hand tray whose lines jump the cursor to the requested plot when clicked. Contracts stay in view while you work. [local AI: yes]
-- [ ] R4-CAPC-6: (big) Add a seasons scrub bar under the forest that you drag to replay how the grid changed over the last 20 seasons. You see your forest grow back like a time-lapse. [local AI: in steps]
-- [ ] R4-CAPC-7: (small) Add a Controls tab in Settings that lists all twelve Canopy keys and lets you rebind each one. You can move the cursor and tend plots with your own layout. [local AI: yes]
-- [ ] R4-CAPC-8: (small) Let you drag a plot onto the Seed Vault tray to store its seedling and drag a stored seed back to a bare plot. Moving seeds feels like handling real objects. [Claude: drag UI]
-- [ ] R4-CAPC-9: (small) When the window is wider than 1700px, show income, biodiversity and relations as three stacked live graphs in the side column. Big screens show trends at a glance. [local AI: yes]
-- [ ] R4-CAPC-10: (small) Show a faint ring on the grid cursor with an arrow-key trail of where it has been this minute. You can see which plots you keep missing. [local AI: yes]
+- [x] R4-CAPC-1: (small) Show a hover card on a plot with its tree age, income per tick, recovery stage and what a click would do. You read a plot without clicking it. [local AI: yes]
+- [x] R4-CAPC-2: (big) Add mouse-wheel zoom, drag panning and a corner minimap that shows plot health on big forests. You can manage a large grid from one screen. [Claude: zoom and pan]
+- [x] R4-CAPC-3: (small) Add a right-click menu on a plot with Tend, Golden seedling, Clear, Replant, Adopt and Inspect, each showing its hotkey. You learn the keys by using the mouse. [local AI: yes]
+- [x] R4-CAPC-4: (small) Let Ctrl+1 to Ctrl+4 save named cursor spots (for example "the poacher edge") and 1 to 4 jump back to them. You can hop between trouble areas in one key. [local AI: yes]
+- [x] R4-CAPC-5: (small) Pin the Ranger contracts as a permanent right-hand tray whose lines jump the cursor to the requested plot when clicked. Contracts stay in view while you work. [local AI: yes]
+- [x] R4-CAPC-6: (big) Add a seasons scrub bar under the forest that you drag to replay how the grid changed over the last 20 seasons. You see your forest grow back like a time-lapse. [local AI: in steps]
+- [x] R4-CAPC-7: (small) Add a Controls tab in Settings that lists all twelve Canopy keys and lets you rebind each one. You can move the cursor and tend plots with your own layout. [local AI: yes]
+- [x] R4-CAPC-8: (small) Let you drag a plot onto the Seed Vault tray to store its seedling and drag a stored seed back to a bare plot. Moving seeds feels like handling real objects. [Claude: drag UI]
+- [x] R4-CAPC-9: (small) When the window is wider than 1700px, show income, biodiversity and relations as three stacked live graphs in the side column. Big screens show trends at a glance. [local AI: yes]
+- [x] R4-CAPC-10: (small) Show a faint ring on the grid cursor with an arrow-key trail of where it has been this minute. You can see which plots you keep missing. [local AI: yes]
 
 ## CAMO. Canopy: mobile view
 
@@ -725,16 +723,16 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-DRPC-1: (big) Make the district view pannable and zoomable with the mouse wheel and a drag, with a click on a building showing who lives there and its strain. The region becomes a place you explore. [Claude: design]
-- [ ] R4-DRPC-2: (small) Show a hover card on each gauge (capacity, strain, integration, wellbeing, pending) with the last five rounds and the biggest change. You see why a number moved. [local AI: yes]
-- [ ] R4-DRPC-3: (small) Add a right-click menu on a building with Invest, Show people housed and Compare with neighbour. Common jobs sit at the cursor. [local AI: yes]
-- [ ] R4-DRPC-4: (big) Let you resize and tile the Round Ledger, Region Collection and Long-Horizon Outcomes windows side by side, remembering the arrangement. You can study the long story across three views. [Claude: shared]
-- [ ] R4-DRPC-5: (small) Add Ctrl+F on the district map that highlights buildings by name or type. You find a building without scanning the map. [needs you]
-- [ ] R4-DRPC-6: (small) Keep a sticky bar with the current band, strain and a mini trend line that stays put as you pan the map. Your key numbers never leave the screen. [Claude: shared]
-- [ ] R4-DRPC-7: (small) Add Tab order and focus rings through the district's buildings, with Enter to open one. You can browse the region without a mouse. [local AI: yes]
-- [ ] R4-DRPC-8: (small) Add a mouse-wheel timeline strip along the bottom where scrolling steps back through rounds and shows the district as it was. You can see the region change over time. [local AI: yes]
-- [ ] R4-DRPC-9: (small) Hold Shift while hovering a building to compare it with the neighbouring region's matching building. You see what the other side has. [local AI: yes]
-- [ ] R4-DRPC-10: (small) Add a Data window with every round's numbers in a sortable table and a Copy as CSV button. You can inspect your region like a modder. [local AI: yes]
+- [x] R4-DRPC-1: (big) Make the district view pannable and zoomable with the mouse wheel and a drag, with a click on a building showing who lives there and its strain. The region becomes a place you explore. [Claude: design]
+- [x] R4-DRPC-2: (small) Show a hover card on each gauge (capacity, strain, integration, wellbeing, pending) with the last five rounds and the biggest change. You see why a number moved. [local AI: yes]
+- [x] R4-DRPC-3: (small) Add a right-click menu on a building with Invest, Show people housed and Compare with neighbour. Common jobs sit at the cursor. [local AI: yes]
+- [x] R4-DRPC-4: (big) Let you resize and tile the Round Ledger, Region Collection and Long-Horizon Outcomes windows side by side, remembering the arrangement. You can study the long story across three views. [Claude: shared]
+- [x] R4-DRPC-5: (small) Add Ctrl+F on the district map that highlights buildings by name or type. You find a building without scanning the map. [needs you]
+- [x] R4-DRPC-6: (small) Keep a sticky bar with the current band, strain and a mini trend line that stays put as you pan the map. Your key numbers never leave the screen. [Claude: shared]
+- [x] R4-DRPC-7: (small) Add Tab order and focus rings through the district's buildings, with Enter to open one. You can browse the region without a mouse. [local AI: yes]
+- [x] R4-DRPC-8: (small) Add a mouse-wheel timeline strip along the bottom where scrolling steps back through rounds and shows the district as it was. You can see the region change over time. [local AI: yes]
+- [x] R4-DRPC-9: (small) Hold Shift while hovering a building to compare it with the neighbouring region's matching building. You see what the other side has. [local AI: yes]
+- [x] R4-DRPC-10: (small) Add a Data window with every round's numbers in a sortable table and a Copy as CSV button. You can inspect your region like a modder. [local AI: yes]
 
 ## DRMO. Drift: mobile view
 
