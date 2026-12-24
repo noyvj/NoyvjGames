@@ -61,9 +61,14 @@
     var digit = /^(?:Digit|Numpad)([1-6])$/.exec(event.code || "");
     if (!digit || !A.view || button.hidden || event.ctrlKey || event.metaKey || event.altKey) return;
     var target = event.target;
-    if (/INPUT|SELECT|TEXTAREA/.test(target.tagName) || (target.closest && target.closest("#block-menu, .pc-window-frame:not([hidden]) > :not(#compare-panel)"))) return;
+    var other = target.closest && target.closest(".pc-window-frame");
+    if (/INPUT|SELECT|TEXTAREA/.test(target.tagName) || (other && !other.contains(panel)) || (target.closest && target.closest("#block-menu"))) return;
     event.preventDefault();
-    if (panel.hidden) button.click();
+    if (panel.hidden) {
+      button.click();
+      A.want.compare = true;
+      A.send({ action: "open" });
+    }
     var who = A.view.compare && A.view.compare[Number(digit[1]) - 1];
     if (!who) return;
     sides[event.shiftKey ? 0 : 1] = who.id;
