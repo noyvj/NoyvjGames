@@ -86,6 +86,7 @@
 <script src="../../shared/site-settings.js" data-game-id="signal"></script>
 <script src="../../shared/night-mode.js"></script>
 <script src="../../shared/calm-mode.js"></script>
+<link rel="stylesheet" href="../../shared/hint-ladder.css">
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
 <script src="../../shared/tutorial.js"></script>
@@ -217,6 +218,7 @@
     <div id="challenge-banner" hidden></div>
     <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Signal board"></div></div>
     <p id="message-line" class="message-line" role="status" aria-live="polite">Tap a tile to ping it.</p>
+    <div id="hint-slot"></div>
 
     <div id="waterfall-section">
       <p class="panel-note" style="margin:0">Readings, in the order pinged:</p>
@@ -306,6 +308,7 @@
     if (window.MobileDock) MobileDock.init("#action-bar");
   </script>
   <script src="../../shared/offline-status.js" data-game-id="signal"></script>
+  <script src="../../shared/hint-ladder.js"></script>
   <script src="app-1-core.js"></script>
   <script src="app-2-render.js"></script>
   <script src="app-3-engine.js"></script>

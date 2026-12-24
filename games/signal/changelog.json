@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Stuck? A new hint ladder under the board gives a nudge, then a hint, then the answer, only when you ask. On today's puzzle the answer names one transmitter."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "New: challenge links. After a finished board you can send a friend a link to the same puzzle with your score to beat."
     },
     {

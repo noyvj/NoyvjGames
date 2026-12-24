@@ -166,3 +166,6 @@ A replay is the SEED plus the player's ACCEPTED REQUESTS, never state (format, c
 - **Tests.** `tests/test_replay.py` (fixture days, practice presets, every step equals what the player saw, sandbox restore, refusals), `tests/test_replay_schema.py`, `tests/test_replay_browser.py` (recorder, panel, keyboard, pasted code, Desktop window, 360px); the shared format is in `shared/tests/test_replay.py` and `test_replay_browser.py`.
 
 Challenge links (`shared/challenge.js`, `app.js` `initChallenge`): see `NOTES.md`.
+
+## QI-54 (2026-12-24): hint ladder
+- `shared/hint-ladder.js` mounted in `#hint-slot` under the board (`wireHints` in app.js; refreshed at the end of `render()`). The rungs come from `{action: "ladder"}` (`signal_actions._ladder`): read-only, reset after each ping, hidden once finished. Today's daily answer names one transmitter only (it counts for the streak); archive and practice name all. Using a hint does not change records, streaks or share text. Tests: `tests/test_hint_ladder.py`, `tests/test_hint_ladder_browser.py`.

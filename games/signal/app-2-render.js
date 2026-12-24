@@ -238,6 +238,7 @@
     renderStatus();
     renderWaterfall();
     renderResult();
+    if (A.hintLadder) A.hintLadder.refresh();
     var panel = $("archive-panel");
     if (!panel.hidden) renderCalendar();
   }
