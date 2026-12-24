@@ -41,6 +41,7 @@ from routes_friend_runs import router as routes_friend_runs_router
 from routes_claim_reports import router as routes_claim_reports_router
 from routes_activity import router as routes_activity_router
 from routes_farm_visits import router as routes_farm_visits_router
+from routes_groups import router as routes_groups_router
 
 
 logger = logging.getLogger(__name__)
@@ -129,6 +130,7 @@ app.include_router(routes_friend_runs_router)
 app.include_router(routes_claim_reports_router)
 app.include_router(routes_activity_router)
 app.include_router(routes_farm_visits_router)
+app.include_router(routes_groups_router)
 
 
 # --- Compatibility names. The old single-file main.py exposed all of these, and tests and scripts use

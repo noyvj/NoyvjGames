@@ -564,3 +564,31 @@ class ActivitySetting(Base):
     user_id = Column(String, ForeignKey("users.id"), primary_key=True)
     show_name = Column(Boolean, nullable=False, default=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class BoardGroup(Base):
+    """QI-46: a private leaderboard group, joined with an invite code (groups.py). `name` is two words the server
+    picks from fixed lists (players type no text). A new table, so create_all builds it and patch_schema() needs no
+    statement."""
+
+    __tablename__ = "board_groups"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    owner_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    code = Column(String, nullable=False, unique=True, index=True)
+    name = Column(String, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class BoardGroupMember(Base):
+    """QI-46: one account in one group. `hide_score` keeps this account's scores out of what the others are sent.
+    Removed with either the group or the account. A new table, so create_all builds it."""
+
+    __tablename__ = "board_group_members"
+    __table_args__ = (UniqueConstraint("group_id", "user_id", name="uq_board_group_member"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    group_id = Column(String, ForeignKey("board_groups.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    hide_score = Column(Boolean, nullable=False, default=False, server_default=false())
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())

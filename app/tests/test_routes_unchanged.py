@@ -119,6 +119,14 @@ EXPECTED_ROUTES = [
     ("DELETE", "/users/me/farm-share/packages/{package_id}"),
     ("GET", "/farm-visits/{code}"),
     ("POST", "/farm-visits/{code}/care-package"),
+    ("GET", "/users/me/groups"),
+    ("POST", "/users/me/groups"),
+    ("POST", "/users/me/groups/join"),
+    ("PUT", "/users/me/groups/{group_id}"),
+    ("DELETE", "/users/me/groups/{group_id}"),
+    ("POST", "/users/me/groups/{group_id}/code"),
+    ("DELETE", "/users/me/groups/{group_id}/members/{username}"),
+    ("GET", "/users/me/groups/{group_id}/board/{game_id}/{board}"),
 ]
 
 

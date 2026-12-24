@@ -33,6 +33,7 @@ compared byte for byte before and after).
 | `routes_votes.py` | What's New "was this helpful?" votes + `GET /admin/whats-new-votes` | 3 |
 | `routes_bug_reports.py` | in-game "Report a problem" (`/bug-reports`) + admin triage | 3 |
 | `routes_profiles.py` | player profiles (`/users/me/profile...`, public `GET /profiles/{username}`) | 3 |
+| `routes_groups.py`, `groups.py` | private board groups `/users/me/groups...` (QI-46): invite code, members only, "hide my score" applied on the server | 3, 1 |
 | `routes_friends.py` | the friends list `/users/me/friends...` (Y-4; off until switched on, mutual accept, no messages) | 3 |
 | `friends.py` | the friends rules: switches, pairs, the last-played record (only while sharing is on) | 1 |
 | `routes_challenges.py` | challenge links `POST/GET /challenges` (Z-2) | 3 |
@@ -182,6 +183,8 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_friends.py** (session): GET /users/me/friends -> `settings`, `friends`, `incoming`, `outgoing`; PUT /users/me/friends/settings: `accept_requests?`, `share_activity?`, `profile_friends?` -> `settings`; POST /users/me/friends: `username` -> `status` ("sent"/"friends"; one 404 for no-such-name and not-accepting); POST /users/me/friends/{username}/accept; DELETE /users/me/friends/{username} (unfriend, decline or cancel)
 
+**routes_groups.py** (session): GET /users/me/groups -> `groups`, `max_groups`, `max_members`; POST /users/me/groups: `opt_in`, `hide_score?`; POST /users/me/groups/join: `code`, `opt_in`, `hide_score?` (one 404 for a wrong code and a full group); PUT /users/me/groups/{group_id}: `hide_score`; DELETE same (leave); POST .../code and DELETE .../members/{username} (owner); GET .../board/{game_id}/{board}?window (members only, hiding members left out for others)
+
 **routes_challenges.py**: POST /challenges: `game`, `seed`, `score`, `opt_in`, `audience?` ("friends" default, or "link") -> the challenge with its `code`; session. GET /challenges -> `created` (with results), `notes` (unread "beat you"); session. POST /challenges/seen: `ids` -> `seen`; session. GET /challenges/{code} -> game, seed, score, `from` (friends only unless audience is link), `can_answer`; session?. POST /challenges/{code}/results: `score`, `opt_in` -> `recorded`, `beat`; session (friends only unless "link"). DELETE /challenges/{code}; session
 
 **routes_activity.py**: GET /activity (public) -> `days`, `lines` ({kind:"saves", game, count>=3} or, opted-in only, {kind:"player", username, game, day, achievements, profile}); GET/PUT /users/me/activity `show_username` (session)
@@ -194,7 +197,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 ### Models and tables (`models.py`)
 
-`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins, `FriendRun`=friend_runs, `ClaimReport`=claim_reports, `ActivitySetting`=activity_settings. Passwords are never stored: only `password_hash` (`salt$digest`).
+`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins, `FriendRun`=friend_runs, `ClaimReport`=claim_reports, `ActivitySetting`=activity_settings, `BoardGroup`=board_groups, `BoardGroupMember`=board_group_members. Passwords are never stored: only `password_hash` (`salt$digest`).
 
 ### Test conventions (`tests/`)
 

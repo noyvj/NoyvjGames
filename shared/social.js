@@ -1,0 +1,250 @@
+/*
+ * The social cards (TODO QI-46 to QI-49), self-contained. A page asks for them with
+ *   <div id="social-mount" data-parts="groups"></div>
+ *   <script src="shared/hub-auth.js"></script> <script src="shared/social.js"></script>
+ *   groups     private board groups joined with an invite code (signed in)
+ * Everything here is opt-in, nothing a player types is ever shown to another player (an invite code is the only
+ * thing typed), and every name or line from the server is written with textContent. A card stays hidden when the
+ * server cannot answer it (asleep or not updated yet), so the page around it is never broken.
+ */
+(function () {
+  "use strict";
+  const API_BASE = "https://noyvjgames.fastapicloud.dev";
+  const mount = document.getElementById("social-mount");
+  if (!mount) return;
+  const wanted = String(mount.dataset.parts || "").split(",").map((p) => p.trim()).filter(Boolean);
+  let games = [];
+
+  const token = () => { try { return typeof hubGetBearerToken === "function" ? hubGetBearerToken() : null; } catch (e) { return null; } };
+
+  async function api(method, path, body) {
+    const headers = {};
+    if (token()) headers.Authorization = "Bearer " + token();
+    if (body) headers["Content-Type"] = "application/json";
+    try {
+      const res = await fetch(API_BASE + path, { method, headers, cache: "no-store", body: body ? JSON.stringify(body) : undefined });
+      let data = null;
+      try { data = await res.json(); } catch (e) { data = null; }
+      return { ok: res.ok, status: res.status, data };
+    } catch (e) {
+      return { ok: false, status: 0, data: null };
+    }
+  }
+
+  function failText(res) {
+    if (res.status === 401) return "You have been signed out. Sign in on the hub and try again.";
+    if (res.data && typeof res.data.detail === "string" && res.data.detail !== "Not Found") return res.data.detail;
+    return "That did not work (the server may be asleep or not updated yet).";
+  }
+
+  function gameName(slug) {
+    const found = games.find((g) => g.slug === slug);
+    return found ? found.name : String(slug).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(text, label, onClick) {
+    const b = el("button", "sc-button", text);
+    b.type = "button";
+    if (label) b.setAttribute("aria-label", label);
+    if (onClick) b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function tick(text, checked) {
+    const label = el("label", "sc-switch");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = Boolean(checked);
+    label.append(input, el("span", "", text));
+    return { label, input };
+  }
+
+  function card(id, title) {
+    const section = el("section", "hub-card sc-card");
+    section.id = id;
+    section.hidden = true;
+    const h = el("h2", "", title);
+    h.id = id + "-h";
+    section.setAttribute("aria-labelledby", h.id);
+    section.append(h);
+    mount.append(section);
+    return section;
+  }
+
+  function statusLine() {
+    const p = el("p", "settings-status sc-status");
+    p.setAttribute("role", "status");
+    return p;
+  }
+
+  function style() {
+    const s = document.createElement("style");
+    s.textContent = [
+      ".sc-card[hidden], .sc-card [hidden] { display: none !important; }",
+      ".sc-button { width: auto; min-height: 44px; padding: 0 1rem; font: inherit; font-size: 0.9rem; color: inherit;",
+      "  background: transparent; border: 1px solid rgba(160, 175, 215, 0.55); border-radius: 8px; cursor: pointer; }",
+      ".sc-button:hover { border-style: dashed; }",
+      ".sc-button:disabled { opacity: 0.55; cursor: default; }",
+      ".sc-switch { display: flex; gap: 0.7rem; align-items: flex-start; min-height: 44px; padding: 0.3rem 0; cursor: pointer; }",
+      ".sc-switch input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; }",
+      ".sc-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; margin: 0.4rem 0; }",
+      ".sc-row label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; min-width: 0; }",
+      ".sc-row input, .sc-row select { min-height: 44px; min-width: 0; max-width: 100%; padding: 0 0.6rem; font: inherit; }",
+      ".sc-item { border: 1px solid rgba(160, 175, 215, 0.3); border-radius: 8px; padding: 0.55rem 0.7rem; margin: 0 0 0.5rem; overflow-wrap: anywhere; }",
+      ".sc-item h3 { margin: 0 0 0.25rem; font-size: 1rem; }",
+      ".sc-list { list-style: none; margin: 0.3rem 0; padding: 0; font-size: 0.9rem; }",
+      ".sc-list li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.2rem 0; overflow-wrap: anywhere; }",
+      ".sc-code { font-family: monospace; font-size: 1.05rem; letter-spacing: 0.05em; }",
+      ".sc-bar { height: 1.1rem; border: 1px solid rgba(160, 175, 215, 0.55); border-radius: 999px; overflow: hidden; }",
+      ".sc-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #6f8fe0, #a9c3ff); }",
+    ].join("\n");
+    document.head.append(s);
+  }
+
+  // ---- QI-46: board groups ----------------------------------------------------------------
+  async function groupsPart() {
+    if (!token()) return;
+    const section = card("sc-groups", "Board groups");
+    section.append(el("p", "hub-note", "A private score table for people you give a code to. Members see each other's usernames and the scores each has posted on a game's opt-in board. You can hide your score in any group."));
+    const agree = tick("I am happy for members of a group I make or join to see my username and board scores");
+    const hide = tick("Hide my score from the other members");
+    const make = button("Make a group", "", null);
+    const joinForm = el("form", "sc-row");
+    const codeLabel = el("label", "", "Invite code ");
+    const code = document.createElement("input");
+    code.type = "text";
+    code.maxLength = 40;
+    code.autocomplete = "off";
+    code.spellcheck = false;
+    code.setAttribute("autocapitalize", "characters");
+    codeLabel.append(code);
+    const join = button("Join group");
+    join.type = "submit";
+    joinForm.append(codeLabel, join);
+    const status = statusLine();
+    const list = el("div", "");
+    const makeRow = el("div", "sc-row");
+    makeRow.append(make);
+    section.append(agree.label, hide.label, makeRow, joinForm, status, list);
+
+    let boards = [];
+
+    async function act(method, path, body, okText) {
+      const res = await api(method, path, body);
+      status.textContent = res.ok ? okText : failText(res);
+      if (res.ok) await load();
+      return res;
+    }
+
+    function needAgree() {
+      if (agree.input.checked) return false;
+      status.textContent = "Tick the first box to make or join a group.";
+      agree.input.focus();
+      return true;
+    }
+
+    make.addEventListener("click", () => {
+      if (!needAgree()) act("POST", "/users/me/groups", { opt_in: true, hide_score: hide.input.checked }, "Group made. Give the code only to people you trust.");
+    });
+    joinForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!code.value.trim() || needAgree()) return;
+      const res = await act("POST", "/users/me/groups/join", { code: code.value.trim(), opt_in: true, hide_score: hide.input.checked }, "You are in.");
+      if (res.ok) code.value = "";
+    });
+
+    function boardPicker(group, box) {
+      if (!boards.length) return;
+      const row = el("div", "sc-row");
+      const label = el("label", "", "Board ");
+      const select = document.createElement("select");
+      boards.forEach((b, i) => {
+        const opt = el("option", "", gameName(b.game_id) + ": " + b.label);
+        opt.value = String(i);
+        select.append(opt);
+      });
+      label.append(select);
+      const rows = el("ol", "sc-table");
+      const note = el("p", "hub-note");
+      row.append(label, button("Show table", "Show the table for " + group.name, async () => {
+        const b = boards[Number(select.value)];
+        const res = await api("GET", "/users/me/groups/" + encodeURIComponent(group.id) + "/board/" + b.game_id + "/" + b.board);
+        rows.textContent = "";
+        if (!res.ok || !res.data || !Array.isArray(res.data.entries)) { note.textContent = failText(res); return; }
+        res.data.entries.forEach((e) => {
+          const li = el("li", "", e.username + (e.you ? " (you)" : "") + ": " + Math.round(e.score * 100) / 100 + (res.data.unit ? " " + res.data.unit : ""));
+          li.value = e.rank;
+          rows.append(li);
+        });
+        note.textContent = (res.data.entries.length ? "All members who have posted a score (" + res.data.window + ")." : "No scores here yet. A score appears once a member joins that board inside the game.")
+          + (res.data.hidden ? " Your score is hidden from the others." : "");
+      }));
+      box.append(row, note, rows);
+    }
+
+    function renderGroup(group) {
+      const base = "/users/me/groups/" + encodeURIComponent(group.id);
+      const box = el("div", "sc-item");
+      box.append(el("h3", "", group.name));
+      if (group.owner && group.code) {
+        const p = el("p", "", "Invite code: ");
+        p.append(el("span", "sc-code", group.code));
+        box.append(p);
+      }
+      const members = el("ul", "sc-list");
+      group.members.forEach((m) => {
+        const li = el("li", "", m.username + (m.you ? " (you)" : "") + (m.owner ? ", runs the group" : ""));
+        if (group.owner && !m.you) {
+          li.append(button("Remove", "Remove " + m.username + " from " + group.name, () => {
+            if (window.confirm("Remove " + m.username + "? The invite code will change.")) act("DELETE", base + "/members/" + encodeURIComponent(m.username), null, "Removed. The code has changed.");
+          }));
+        }
+        members.append(li);
+      });
+      box.append(members);
+      const mine = tick("Hide my score in this group", group.hide_score);
+      mine.input.addEventListener("change", () => act("PUT", base, { hide_score: mine.input.checked }, "Saved."));
+      box.append(mine.label);
+      const actions = el("div", "sc-row");
+      if (group.owner) actions.append(button("New code", "New invite code for " + group.name, () => act("POST", base + "/code", null, "New code made. The old one no longer works.")));
+      actions.append(button("Leave group", "Leave " + group.name, () => {
+        if (window.confirm("Leave " + group.name + "?")) act("DELETE", base, null, "You left the group.");
+      }));
+      box.append(actions);
+      boardPicker(group, box);
+      return box;
+    }
+
+    async function load() {
+      const res = await api("GET", "/users/me/groups");
+      if (!res.ok || !res.data || !Array.isArray(res.data.groups)) return false;
+      section.hidden = false;
+      list.textContent = "";
+      res.data.groups.forEach((g) => list.append(renderGroup(g)));
+      return true;
+    }
+
+    const registry = await api("GET", "/leaderboard");
+    boards = registry.ok && registry.data && Array.isArray(registry.data.boards) ? registry.data.boards : [];
+    await load();
+  }
+
+  const PARTS = { groups: groupsPart };
+
+  async function start() {
+    style();
+    const loaded = window.HubGames ? window.HubGames.load() : Promise.resolve([]);
+    games = (await loaded.catch(() => [])) || [];
+    for (const name of wanted) {
+      if (PARTS[name]) await PARTS[name]().catch(() => {});
+    }
+  }
+  start();
+})();
