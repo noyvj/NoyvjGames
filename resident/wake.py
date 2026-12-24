@@ -7,7 +7,7 @@
 One wake: load the state, pick a mode from the moods and the style fit (or take --mode), play ONE game with the chosen
 model (model.py: fake, ollama or claude) under the caps, fold the session into the state (moods, biases, history, one memory), save it, append one
 diary entry and one usage record. Everything is a local file in --state-dir (default resident/data/, git-ignored):
-state.json, diary.md, dreams.json, usage.jsonl. Nothing is posted anywhere: the game is a local copy of the engine.
+state.json, diary.md, dreams.json, wishes.json, usage.jsonl. Nothing is posted anywhere: the game is a local copy of the engine.
 
 Caps (resident/caps.py), all enforced here:
   40 moves per game (every pick counts, legal or not)
@@ -33,7 +33,7 @@ import zlib
 if __package__ in (None, ""):  # run as a script: make `import resident` work
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from resident import diary, dreams, fit, memory, prompts, state as st  # noqa: E402
+from resident import diary, dreams, fit, memory, prompts, state as st, wishes  # noqa: E402
 from resident.caps import Caps  # noqa: E402
 from resident.games.signal_adapter import MODES, SignalGame  # noqa: E402
 from resident.model import PROVIDERS, Calls, ModelError, Request, load_settings, make_model  # noqa: E402
@@ -47,7 +47,8 @@ STATE_FILE = "state.json"
 DAILY_MODES = ("daily_easy", "daily_hard")
 DIARY_CALLS = 1  # model calls reserved for writing the diary entry
 DIARY_LIMIT = 1500  # characters of model prose kept in one entry
-RESERVE = DIARY_CALLS + dreams.ATTEMPTS  # calls the game may not use: the diary and the dream
+WISH_CALLS = 1
+RESERVE = DIARY_CALLS + dreams.ATTEMPTS + WISH_CALLS  # calls the game may not use: diary, dream and wish
 GAME = "signal"
 
 
@@ -136,12 +137,18 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     weights = style_weights(state["style"])
 
     chosen_by_user = mode is not None
+    wish_list = wishes.load(state_dir)
+    noticed = wishes.notice(wish_list, wishes.owner_answers(state_dir, "wishes"))
+    if mode is None and noticed["mode"]:
+        mode = noticed["mode"]
     scores = {}
     if mode is None:
         played_today = set(state["history"]["days_played"].get(puzzle_date, []))
         mode, scores = fit.pick_mode(state, weights, GAME, list(MODES), seed=seed,
                                      exclude=[m for m in DAILY_MODES if m in played_today])
     reason = _pick_reason(state, scores, mode, chosen_by_user)
+    if noticed["mode"] == mode:
+        reason = "It is what I wished for."
 
     try:
         model = make_model(settings, seed=seed, player_factory=FakePlayer)
@@ -171,10 +178,17 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
         label_by_key[grudge_key] = state["biases"]["grudge"]["label"]
     kept = [st.add_memory(state, text, GAME, [mode, result["verdict"]] + facts["triggers"], now=now.isoformat())
             for text in memory.moments(signals, label_by_key, facts["triggers"])]
-    news = []
-    dream, dreams_rejected = dreams.dream(calls, state, state_dir, seed, day, wake_of_day, keep=DIARY_CALLS)
+    news = list(noticed["news"])
+    if noticed["mode"] == mode:
+        news.append(wishes.reaction(noticed["built"], signals, result["verdict"]))
+    dream, dreams_rejected = dreams.dream(calls, state, state_dir, seed, day, wake_of_day, keep=DIARY_CALLS + WISH_CALLS)
     if dream:
         news.append("I had a dream. It is in the dream journal.")
+    wish = None
+    if not noticed["closed"]:   # a wish that was just answered gets a wake to itself
+        wish = wishes.make(calls, state, wish_list, seed, day, wake_of_day, now.isoformat(), keep=DIARY_CALLS)
+    if wish:
+        news.append("I made a wish. It is on the wish list.")
 
     ctx = {
         "day": day, "wake_of_day": wake_of_day, "max_wakes": caps.max_wakes_per_day, "mode": mode,
@@ -188,6 +202,8 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     diary_path = diary.append_entry(state_dir, entry)
     diary.append_record(state_dir, day, wake_of_day, entry, state["moods"], mode=mode)
     st.save_state(state_path, state)
+    if wish_list:
+        wishes.save(state_dir, wish_list)
     seconds = round(max(0.0, timer() - started), 3)
     record = {"kind": "wake", "at": now.isoformat(), "day": day, "date": puzzle_date, "mode": mode, "seed": seed,
               "wake_of_day": wake_of_day, "calls": len(calls.log), "moves": info["moves"], "seconds": seconds,
@@ -203,17 +219,31 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
         "moves": info["moves"], "seconds": seconds, "capped": info["capped"], "diary_entry": entry,
         "transcript": transcript.render(), "state": state, "notes": notes, "wake_of_day": wake_of_day,
         "paths": {"state": state_path, "diary": diary_path, "usage": log.path}, "provider": model.name,
-        "model_errors": list(calls.errors), "memories": kept, "dream": dream, "news": news,
+        "model_errors": list(calls.errors), "memories": kept, "dream": dream, "wish": wish, "wishes": wish_list, "news": news,
     }
 
 
-def sync_after_wake(state_dir, url=None):
+def pull_before_wake(state_dir, url=None):
+    """For --sync: fetch the owner's answers first; the wake goes on with what it has if that fails. Returns the line to
+    show afterwards, or None."""
+    try:
+        from resident import sync
+        admin, owner = sync.load_tokens(state_dir)
+        result = sync.pull_for_wake(state_dir, base_url=url, admin_token=admin, owner_token=owner)
+        return None if result.ok else result.line
+    except Exception as exc:  # a sync problem must never crash a wake
+        return "could not fetch the owner's answers: %s" % exc.__class__.__name__
+
+
+def sync_after_wake(state_dir, url=None, pull_problem=None):
     """Publish the wake to the owner notes store (only ever called for --sync). One line out, never an exception, never an exit code."""
     try:
         from resident import sync  # imported here so a wake without --sync never loads a network library
         admin, owner = sync.load_tokens(state_dir)
         result = sync.sync_resident(state_dir, base_url=url, admin_token=admin, owner_token=owner)
         (sys.stdout if result.ok else sys.stderr).write(result.line + "\n")
+        if pull_problem and result.ok:   # a failed publish already says why, in its own line
+            sys.stderr.write(pull_problem + "\n")
     except Exception as exc:  # a sync problem must never crash a wake
         sys.stderr.write("sync failed: %s\n" % exc.__class__.__name__)
 
@@ -240,6 +270,7 @@ def main(argv=None):
         "provider": None if args.provider == "settings" else args.provider, "ollama_host": args.ollama_host})
     if args.model:
         settings["claude_model" if settings["provider"] == "claude" else "ollama_model"] = args.model
+    problem = pull_before_wake(args.state_dir, args.sync_url) if args.sync else None
     try:
         res = run_wake(args.state_dir, fake=args.fake, mode=args.mode, date=args.date, seed=args.seed, settings=settings)
     except WakeRefused as exc:
@@ -253,7 +284,7 @@ def main(argv=None):
         res["wake_of_day"], res["mode"], res["date"], "won" if res["signals"]["won"] else "lost", res["calls"], res["moves"],
         res["seconds"], res["paths"]["state"]))
     if args.sync:
-        sync_after_wake(args.state_dir, args.sync_url)
+        sync_after_wake(args.state_dir, args.sync_url, problem)
     return 0
 
 

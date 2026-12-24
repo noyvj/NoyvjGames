@@ -9,9 +9,9 @@
 <!-- Deliberately not linked from the hub nav or listed anywhere except the owner-only menu that
      shared/owner-links.js builds for the signed-in owner (same as the other owner pages), and not in
      sitemap.xml. Reads three owner notes written by resident/sync.py on the owner's Mac
-     (GET /owner/notes/resident-state, resident-diary, resident-usage and resident-dreams, with the owner's session token) and
-     shows them as plain text: moods, biases, the diary, memories and a usage line. Nothing is written from
-     here yet (the wish buttons are RES-7). Text only: no art, no animation. -->
+     (GET /owner/notes/resident-state, resident-diary, resident-usage, resident-dreams and resident-wish, with the owner's session token) and
+     shows them as plain text: wishes, moods, biases, dreams, the diary, memories and a usage line. The only
+     thing written from here is the owner's button answers (PUT resident-owner). Text only: no art, no animation. -->
 <link rel="icon" href="icons/icon-192.png">
 <script src="shared/theme.js"></script>
 <link rel="stylesheet" href="resident.css">
@@ -56,10 +56,10 @@
       <p id="usage-line"></p>
     </section>
 
-    <section id="wishes" aria-labelledby="h-wishes" data-step="RES-7">
-      <h2 id="h-wishes">Wishes</h2>
-      <p class="muted" id="wishes-note">No wish buttons yet.</p>
-      <!-- RES-7: the single active wish and its finish / dismiss buttons go inside this container. -->
+    <section id="wishes" aria-labelledby="h-wishes">
+      <h2 id="h-wishes">Wish</h2>
+      <p class="muted">Ohm keeps one wish at a time. It only asks: nothing changes until you build it. It reads your answer at its next wake with <code>--sync</code>.</p>
+      <p id="answer-status" role="status" aria-live="polite"></p>
       <div id="wishes-body"></div>
     </section>
 

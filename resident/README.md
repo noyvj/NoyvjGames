@@ -48,7 +48,18 @@ folder installs nothing. No live model has been called yet: the tests use stub s
 | `diary.md` | one entry per wake, newest at the bottom | plain markdown |
 | `diary.jsonl` | the same diary entries as structured records (id, date, wake, text, mood numbers); what the sync reads | one JSON line per wake, written next to `diary.md` |
 | `dreams.json` | the dream journal (the newest 200); every dream cites the memory ids it used | a model dream without two real citations is rejected, retried once, then dropped |
+| `wishes.json` | every wish, one `active` at most | see Wishes below |
+| `owner.json` | the owner's button answers, fetched by `--sync` | never written by the resident itself |
 | `usage.jsonl` | one JSON line per wake: provider, calls, each call's seconds, moves, mode, seed | also what the wakes-per-day cap reads |
+
+## Wishes
+
+Ohm keeps **one wish at a time**: a new Signal mode or a door into a game that has no adapter. The wish names what to
+look for, so code can tell when it exists (`games/registry.py`). On `resident.html` press "I built it" or "Set it
+aside"; the next wake with `--sync` reads the answer. When a wished Signal mode is really there the wake plays it and
+reacts. "I built it" for something the code cannot find is said honestly, and it keeps looking. A dismissed wish is
+never asked again. A wish only asks: nothing changes code or the site. (Playing a second *game*, not just a new Signal
+mode, would also need wake and diary support for that game.)
 
 ## Sync to the owner page (RES-4)
 
@@ -65,6 +76,8 @@ private notes in the owner notes store (`GET/PUT /owner/notes/<key>`, 1 MB each;
 | `resident-diary` | newest diary entries (id, date, wake, text, mood snapshot); oldest dropped first when too big; each text cut at 4,000 chars |
 | `resident-usage` | the newest 200 usage records |
 | `resident-dreams` | the dream journal |
+| `resident-wish` | the wishes |
+| `resident-owner` | the answers, written only by `resident.html`; the resident reads it before a wake and never writes it |
 
 Merge, so a second machine does not wipe the first: diary and usage are unions by id/record; state takes the scalars from
 the side with the newer `updated`, unions the memories and never overwrites `wish`/`wishes` (the owner page's keys). The

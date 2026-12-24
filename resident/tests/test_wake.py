@@ -56,7 +56,7 @@ def test_a_wake_writes_state_diary_and_usage(tmp_path):
     records = UsageLog(str(tmp_path)).read()
     assert len(records) == 1 and records[0]["kind"] == "wake"
     rec = records[0]
-    assert rec["calls"] == res["calls"] == res["moves"] + 2  # every pick is a call, plus the dream and the diary
+    assert rec["calls"] == res["calls"] == res["moves"] + 2  # every pick is a call, plus the dream and the diary (a wish needs 3 memories)
     assert rec["moves"] == res["moves"] and rec["provider"] == "fake" and rec["wake_of_day"] == 1
     assert len(rec["call_log"]) == rec["calls"] and rec["call_log"][-1] == ["diary", 0.25]   # every call and its seconds
     assert rec["seconds"] == 0.25 * (2 * rec["calls"] + 1)

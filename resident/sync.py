@@ -42,8 +42,10 @@ NOTE_STATE = "resident-state"
 NOTE_DIARY = "resident-diary"
 NOTE_USAGE = "resident-usage"
 NOTE_DREAMS = "resident-dreams"
+NOTE_WISH = "resident-wish"
+NOTE_OWNER = "resident-owner"       # the owner's button answers: written only by resident.html, only read here
 # Notes that hold a list of records with ids: (note, local file, list name)
-ITEM_NOTES = ((NOTE_DREAMS, "dreams.json", "dreams"),)
+ITEM_NOTES = ((NOTE_DREAMS, "dreams.json", "dreams"), (NOTE_WISH, "wishes.json", "wishes"))
 NOTE_VERSION = 1
 SERVER_NOTE_LIMIT = 1000000          # the backend's cap per note (app/routes_owner.py), counted on ASCII-escaped JSON
 NOTE_SIZE_CAP = 600000               # what this module keeps a note under, well below the server's limit
@@ -173,6 +175,8 @@ def fetch_note(opener, base, key, admin, owner):
 
 
 def put_note(opener, base, key, value, admin, owner):
+    if key == NOTE_OWNER:
+        raise SyncError("%s: only the owner's page writes this note" % key)
     text = note_json(value)
     if len(text.encode("utf-8")) > SERVER_NOTE_LIMIT:
         raise SyncError("%s: the note is too big to send (%d bytes)" % (key, len(text)))
@@ -339,6 +343,32 @@ def _describe(key, value):
     if key == NOTE_USAGE:
         return "usage %d records" % len(_list((value or {}).get("records")))
     return "state %d memories" % len(_list((value or {}).get("memories")))
+
+
+def pull_for_wake(state_dir, base_url=None, admin_token="", owner_token=""):
+    """Before a wake: fetch the owner's answers into owner.json and fold the published lists into the local ones (so a
+    second machine knows about the active wish). Never raises; returns a SyncResult with one line."""
+    tokens = (admin_token or "", owner_token or "")
+    try:
+        base = base_url_from(base_url)
+        check_base_url(base)
+        if not any(tokens):
+            raise SyncError("no token: set NOYVJ_ADMIN_TOKEN or keep .ai-admin-token in the repo")
+        opener = _opener(base)
+        answers = fetch_note(opener, base, NOTE_OWNER, *tokens)
+        if answers is not None:
+            books.write_json(state_dir, "owner.json", answers)
+        for note, name, list_key in ITEM_NOTES:
+            remote = fetch_note(opener, base, note, *tokens)
+            local = {list_key: books.read_items(state_dir, name, list_key)}
+            merged = merge_items(remote, local, list_key)[list_key]
+            if merged:
+                books.write_items(state_dir, name, list_key, merged)
+    except SyncError as exc:
+        return SyncResult(False, "could not fetch the owner's answers: %s" % _scrub(exc, tokens))
+    except Exception as exc:  # never stop a wake
+        return SyncResult(False, "could not fetch the owner's answers: unexpected %s" % exc.__class__.__name__)
+    return SyncResult(True, "sync: fetched the owner's answers")
 
 
 def sync_resident(state_dir, base_url=None, admin_token="", owner_token="", machine=None, size_cap=NOTE_SIZE_CAP):

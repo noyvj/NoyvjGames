@@ -149,7 +149,7 @@ def test_a_new_wake_updates_the_notes(stub, tmp_path):
     run_sync(stub, str(tmp_path))
     wake.run_wake(str(tmp_path), fake=True, date="2026-12-24", seed=3)
     res = run_sync(stub, str(tmp_path))
-    assert res.ok and res.wrote == 4
+    assert res.ok and res.wrote == 5
     assert len(stub.notes["resident-diary"]["entries"]) == 2
     assert len(stub.notes["resident-usage"]["records"]) == 2
 

@@ -1,7 +1,7 @@
 /*
  * resident.html: Ohm's page for the owner. Reads three owner notes (written by resident/sync.py on the owner's Mac)
  * with the owner's session token, the same way ideas.html reads its notes, and shows them as plain text.
- * Read-only for now; the wish buttons are RES-7 (the empty #wishes-body container is theirs).
+ * The only writes are the owner's button answers, into the resident-owner note (which the resident only reads).
  *
  *   GET /owner/notes/resident-state  { moods, biases, memories, history, wish, ... }
  *   GET /owner/notes/resident-diary  { entries: [{ id, date, wake, text, mood }] }
@@ -14,7 +14,7 @@
   "use strict";
   const API = "https://noyvjgames.fastapicloud.dev";
   const TOKEN_KEY = "hub_bearer_token";
-  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage", dreams: "resident-dreams" };
+  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage", dreams: "resident-dreams", wish: "resident-wish", owner: "resident-owner" };
   const PAGE = 20;
   const MOODS = [
     ["boredom", "Boredom", "how much it wants a change"],
@@ -26,6 +26,8 @@
   const $ = (id) => document.getElementById(id);
   let shown = PAGE;
   let diaryEntries = [];
+  let wishNote = null;
+  let ownerNote = null;
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -195,6 +197,83 @@
     }
   }
 
+  // ---- the owner's answers -------------------------------------------------------------------------
+
+  const answerFor = (section, id) => {
+    const map = isObj(ownerNote) && isObj(ownerNote[section]) ? ownerNote[section] : {};
+    return isObj(map[id]) ? str(map[id].status, 20) : "";
+  };
+
+  function say(text) { $("answer-status").textContent = text; }
+
+  // Save one answer: read the note again, add this answer, write it back.
+  async function sendAnswer(section, id, status, button) {
+    const bearer = token();
+    if (!bearer) { say("You are not signed in, so the answer was not saved."); return; }
+    button.disabled = true;
+    say("Saving…");
+    try {
+      const fresh = await loadNote(NOTES.owner, bearer);
+      if (!fresh.ok) throw new Error(fresh.reason);
+      const value = isObj(fresh.value) ? fresh.value : {};
+      value.version = 1;
+      if (!isObj(value[section])) value[section] = {};
+      value[section][id] = { status: status, at: new Date().toISOString() };
+      const res = await fetch(API + "/owner/notes/" + NOTES.owner, {
+        method: "PUT", headers: { Authorization: "Bearer " + bearer, "Content-Type": "application/json" },
+        body: JSON.stringify({ value: value }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      ownerNote = value;
+      renderWishes();
+      say("Answer saved. Ohm reads it at its next wake with --sync.");
+    } catch (e) {
+      button.disabled = false;
+      say("The answer was not saved. Check your connection and try again.");
+    }
+  }
+
+  function answerButtons(section, id, choices, subject) {
+    const row = el("div", "answers");
+    for (const [status, label] of choices) {
+      const b = el("button", null, label);
+      b.type = "button";
+      b.setAttribute("aria-label", label + ": " + subject);
+      b.addEventListener("click", () => sendAnswer(section, id, status, b));
+      row.appendChild(b);
+    }
+    return row;
+  }
+
+  const STATUS_WORDS = { active: "waiting for your answer", done: "done", dismissed: "set aside", open: "waiting for your answer", approved: "approved" };
+
+  function renderWishes() {
+    const box = $("wishes-body");
+    box.replaceChildren();
+    const wishes = isObj(wishNote) ? arr(wishNote.wishes).filter((w) => isObj(w) && typeof w.text === "string" && typeof w.id === "string") : [];
+    const current = wishes.find((w) => w.status === "active");
+    if (!current) {
+      box.appendChild(el("p", "muted", "No wish waiting."));
+    } else {
+      const art = el("article", "entry");
+      art.append(el("h3", null, str(current.label, 120) || "A wish"), el("p", "text", str(current.text, 500)));
+      const answered = answerFor("wishes", current.id);
+      if (answered) art.appendChild(el("p", "entry-mood", "You answered: " + (STATUS_WORDS[answered] || answered) + ". Ohm has not read it yet."));
+      else art.appendChild(answerButtons("wishes", current.id, [["done", "I built it"], ["dismissed", "Set it aside"]], str(current.label, 120)));
+      box.appendChild(art);
+    }
+    const past = wishes.filter((w) => w !== current).reverse();
+    if (past.length) {
+      const ul = el("ul", "memories");
+      for (const w of past.slice(0, PAGE)) {
+        const li = el("li", null, str(w.label, 120));
+        li.appendChild(el("span", "meta", [str(w.date, 10), STATUS_WORDS[w.status] || ""].filter(Boolean).join(", ")));
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+  }
+
   function sortedDiary(note) {
     const entries = isObj(note) ? arr(note.entries).filter((e) => isObj(e) && typeof e.text === "string") : [];
     return entries.sort((a, b) => {
@@ -223,7 +302,7 @@
       return;
     }
     const results = await Promise.all(Object.values(NOTES).map((key) => loadNote(key, bearer)));
-    const [state, diary, usage, dreams] = results;
+    const [state, diary, usage, dreams, wish, owner] = results;
     const failed = results.filter((r) => !r.ok).map((r) => r.reason);
     if (failed.length === results.length) {
       $("problem-text").textContent = "The server did not answer for " + failed.join(", ") + ". Nothing is shown rather than something out of date.";
@@ -239,6 +318,10 @@
     renderMoods(stateValue);
     renderLikes(stateValue);
     renderUsage(usage.ok ? usage.value : null);
+    wishNote = wish.ok ? wish.value : null;
+    ownerNote = owner.ok ? owner.value : null;
+    say("");
+    renderWishes();
     renderDreams(dreams.ok ? dreams.value : null);
     renderDiary();
     renderMemories(stateValue);
