@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: Mutation of the Day. Tick it in the Modifiers panel to play today's named change (for example High Water: floods hit harder and growth is a little cheaper) on the Classic mix. Everyone gets the same one on the same UTC date. Left unticked it is a normal run, and a mutated run is kept off records and the leaderboard."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "New: citizens. In the Modifiers panel, choose up to three named people from the shown pool before a run: specialists take a small wage and soften one kind of event, and the Gambler raises growth income but fails on every third event. Their deeds and setbacks are remembered; three deeds make a specialist a veteran who asks no wage. A run with citizens is kept off records and the leaderboard."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "New: up to three named profiles, each with its own skill tree, history, pinned skills, achievements and save code. Open the save button, then Profile. The first profile is what you already had. Settings stay shared by the whole browser, and signed-in players keep the three account save slots instead."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "New: custom rules in the Modifiers menu. Tick the box and set your own number of events (3 to 14), starting resources, damage scale and growth income. The difficulty multiplier on knowledge is shown as you move the sliders: it compares what a plain growth-first line ends with under your settings and on a standard run, so a custom run played well pays about what a standard one does. Custom runs are tagged in Past Runs and kept off records, ghosts, run codes and the leaderboard; easier-than-standard ones earn no achievement from their numbers."
+  },
+  {
+    "date": "2026-12-24",
+    "entry": "New: the fog of war now lets your skills see into it. Early Warning Systems shows the next event and Mutual Aid Network two more (three with both), and the fogged forecast line says which skill would show more. Their damage reduction is unchanged, and hidden events stay hidden everywhere else."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: fog of war, an opt-in hard mode. Every event still to come stays hidden until it arrives, so there is no forecast, damage estimate or upcoming list, and no insurance or bets. No number changes. The scenario picker and the extended-run tick have also moved into one Modifiers menu with the other run options."
   },
   {

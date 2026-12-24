@@ -8,14 +8,17 @@ import aftermath_runstate as runstate
 from aftermath_bonuses import (
     DEFAULT_LOOK, entry_look, entry_seconds, fastest_run_number, format_duration, look_label,
 )
+from aftermath_citizens import CITIZENS, clean_citizens
+from aftermath_custom import clean_tuning, tuning_text
+from aftermath_mutation import MUTATIONS, clean_mutation
 from aftermath_persist import (
     RUN_NOTES_MAX, RUN_NOTE_MAX_CHARS, SETTLEMENT_NAME_MAX, run_log_history, save_meta, skill_tree_strength,
 )
 from aftermath_rules import (
-    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, GROWTH_COST,
-    GROWTH_INCOME_PER_UNIT, RESILIENCE_COST, SCENARIOS, SEVERITY_LIFETIME_RANGE_CAP,
-    SEVERITY_VARIATION_RANGE_PER_SKILL, SKILLS, adjusted_score, adjusted_text, severity_bounds,
-    severity_label,
+    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL,
+    RESILIENCE_COST, SCENARIOS, SEVERITY_LIFETIME_RANGE_CAP,
+    SEVERITY_VARIATION_RANGE_PER_SKILL, SKILLS, adjusted_score, adjusted_text, comparable_score,
+    severity_bounds, severity_label,
 )
 from aftermath_variants import EMERGENCY_ACTIONS, cover_text, curse_text, omen_text
 
@@ -124,7 +127,7 @@ def mentor_suggestion(run_state):
     if run_state.event_index == 0 and run_state.resilience_capacity == 0 and run_state.growth_capacity == 0:
         return (
             f"Start by choosing a balance. Resilience ({resilience_cost} resources) cuts the damage of every shock; "
-            f"growth ({GROWTH_COST} resources) earns {GROWTH_INCOME_PER_UNIT} more each round. "
+            f"growth ({run_state.growth_cost()} resources) earns {run_state.growth_income_per_unit()} more each round. "
             f"A {label} is coming first."
         )
     if expected >= run_state.resources:
@@ -142,10 +145,10 @@ def mentor_suggestion(run_state):
             f"You have no resilience yet, so the {label} lands at full force (about {expected:.0f}). "
             f"One resilience purchase would already soften every shock after it."
         )
-    if run_state.growth_capacity == 0 and run_state.event_index >= 2 and run_state.resources >= GROWTH_COST:
+    if run_state.growth_capacity == 0 and run_state.event_index >= 2 and run_state.resources >= run_state.growth_cost():
         return (
             "You have no growth: every event drains a pool that never refills. One growth unit "
-            f"pays back {GROWTH_INCOME_PER_UNIT} each round."
+            f"pays back {run_state.growth_income_per_unit()} each round."
         )
     events_left = len(run_state.schedule) - run_state.event_index
     return (
@@ -162,8 +165,8 @@ def _fog_mentor_suggestion(run_state):
             f"The fog hides what is coming. A unit of resilience ({RESILIENCE_COST} resources) softens every kind of "
             "shock, so it is never wasted."
         )
-    if run_state.growth_capacity == 0 and run_state.resources >= GROWTH_COST:
-        return f"The fog hides what is coming. One growth unit pays back {GROWTH_INCOME_PER_UNIT} each round if you can spare it."
+    if run_state.growth_capacity == 0 and run_state.resources >= run_state.growth_cost():
+        return f"The fog hides what is coming. One growth unit pays back {run_state.growth_income_per_unit()} each round if you can spare it."
     return f"The fog hides what is coming; {events_left} event(s) remain, so keep some resources in reserve."
 
 
@@ -199,6 +202,14 @@ def _render_event_breakdown_lines(container, event_log, show_category=False):
         container.appendChild(line)
 
 
+_CHANGED_RULES_KEYS = ("neighbour_aid", "boss", "districts", "tuning", "citizens", "mutation")
+
+
+def _changed_rules(entry):
+    """True for a logged run played by different numbers: it is never a record and sets no bar."""
+    return any(entry.get(key) for key in _CHANGED_RULES_KEYS)
+
+
 def new_record_run_indexes():
     """E16: indexes into run_log_history of runs whose score beat every
     earlier run's (the first run is never a 'record' -- nothing to beat).
@@ -208,7 +219,7 @@ def new_record_run_indexes():
     for index, entry in enumerate(run_log_history):
         if not isinstance(entry, dict):
             continue  # a damaged stored entry never breaks the list
-        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts"):  # R-31 / GE-4 / GE-8: aided, boss and districts runs are never a record and set no bar
+        if _changed_rules(entry):  # R-31 / GE-4 / GE-8 / E-6 / GE-9: a changed run is never a record and sets no bar
             continue
         score = entry.get("score", 0)
         if best is not None and score > best:
@@ -229,6 +240,8 @@ def run_mode(entry):
     no scenario field): the scenario whose schedule it matches (or None) and whether it
     is an Extended Run (the schedule twice over)."""
     types = [e.get("type") for e in (entry.get("event_log") or []) if isinstance(e, dict)]
+    if entry.get("tuning"):  # E-6: its own tag; the events are the scenario's repeated or cut, so none is matched
+        return {"scenario": None, "extended": False, "custom": "custom rules", "tuned": True}
     custom = entry.get("custom_schedule")  # E-13: runs on a built schedule are tagged when logged
     if isinstance(custom, str) and custom:
         return {"scenario": None, "extended": False, "custom": custom}
@@ -243,6 +256,14 @@ def run_mode(entry):
 
 def run_mode_label(entry):
     mode = run_mode(entry)
+    if mode.get("tuned"):
+        settings = clean_tuning(entry.get("tuning"), 0)
+        multiplier = entry.get("comparable", 0) / entry["score"] if entry.get("score") else None
+        return (
+            "Custom rules" + (f": {tuning_text(settings)}" if settings else "")
+            + (f", difficulty \u00d7{multiplier:.2g}" if multiplier else "")
+            + (", Compound Disaster" if entry.get("boss") else "") + (", Districts" if entry.get("districts") else "")
+        )
     if mode.get("custom"):
         return f"Custom schedule: {mode['custom']}"
     label = SCENARIOS[mode["scenario"]]["label"] if mode["scenario"] else "Custom schedule"
@@ -410,7 +431,7 @@ def render_past_run_compare():
 def streak_log_indexes():
     """GE-22: positions in run_log_history that belong to the current improvement streak
     (empty below STREAK_MIN)."""
-    scores = [e.get("score", 0) for e in run_log_history if isinstance(e, dict)]
+    scores = [comparable_score(e) for e in run_log_history if isinstance(e, dict)]
     streak = improvement_streak(scores)
     if streak < STREAK_MIN:
         return set()
@@ -434,6 +455,8 @@ def _past_run_card(index, entry, is_record):
         f" · {run_mode_label(entry)}"
         + (f" · neighbour aid +{entry['neighbour_aid']:.0f}" if entry.get("neighbour_aid") else "")  # R-31
         + (f" · {look_label(entry_look(entry))}" if entry_look(entry) != DEFAULT_LOOK else "")  # GE-25
+        + (f" · {MUTATIONS[entry['mutation']]['name']}" if clean_mutation(entry.get("mutation")) else "")  # GE-19
+        + (" · with " + ", ".join(CITIZENS[k]["name"] for k in clean_citizens(entry.get("citizens"))) if clean_citizens(entry.get("citizens")) else "")  # GE-9
         + (" · fog of war" if entry.get("fog") else "")  # FY-34
         + (f" · \U0001F525 {curse_text(entry['curses'])}" if curse_text(entry.get("curses")) else "")  # GE-7: bragging rights
         + (f" · \u23f1 {format_duration(entry_seconds(entry))}{' (fastest)' if run_number == fastest_run_number() else ''}" if entry_seconds(entry) is not None else "")  # GE-23
@@ -576,8 +599,8 @@ def expected_damage_range(run_state):
         # E-4: the draw is fixed, so the number is exact.
         exact = EVENT_BASE_DAMAGE[event_type] * run_state.severity_at(run_state.event_index) * (1 - run_state.mitigation_for(event_type))
         return exact, exact
-    if run_state.run_number <= 1:
-        exact = EVENT_BASE_DAMAGE[event_type] * (1 - run_state.mitigation_for(event_type))
+    if run_state.run_number <= 1:  # run 1's severity is 1.0 apart from what an option multiplies in (curse, boss, E-6)
+        exact = EVENT_BASE_DAMAGE[event_type] * run_state.severity_at(run_state.event_index) * (1 - run_state.mitigation_for(event_type))
         return exact, exact
     low_sev, high_sev = severity_bounds(skill_tree_strength())
     base = EVENT_BASE_DAMAGE[event_type] * (1 - run_state.mitigation_for(event_type))
@@ -627,7 +650,7 @@ def toughest_run_sequence():
     if toughest is None:
         return None
     for entry in run_log_history:
-        if abs(entry.get("score", -1) - toughest[1]) < 1e-9 and entry.get("event_log"):
+        if abs(comparable_score(entry) - toughest[1]) < 1e-9 and entry.get("event_log"):
             return entry["event_log"]
     return None
 
@@ -679,7 +702,7 @@ def toughest_survived_run_badge_earned():
     resources -- a personal-best-style marker for surviving a genuinely
     tough schedule, separate from the per-skill badges."""
     for entry in run_log_history:
-        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts"):  # R-31 / GE-4 / GE-8: does not count
+        if _changed_rules(entry):  # R-31 / GE-4 / GE-8: does not count
             continue
         if entry.get("score", 0) > 0 and severity_label(average_severity(entry.get("event_log", []))) == "severe":
             return True
@@ -690,7 +713,7 @@ def toughest_badge_title():
     """E-9: the badge's tooltip. Earned: names the run and shows the raw and adjusted score;
     not yet: says what earns it."""
     for entry in run_log_history:
-        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts"):  # R-31 / GE-4 / GE-8
+        if _changed_rules(entry):  # R-31 / GE-4 / GE-8 / E-6
             continue
         if entry.get("score", 0) > 0 and severity_label(average_severity(entry.get("event_log", []))) == "severe":
             return (

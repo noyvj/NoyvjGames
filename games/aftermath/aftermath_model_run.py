@@ -15,7 +15,12 @@ from aftermath_bonuses import (
     record_societal_memory, run_timer_enabled, starting_resilience_bonus, starting_resources_bonus,
 )
 from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
-from aftermath_chronicle import _chronicle_payout_notes
+from aftermath_chronicle import _chronicle_payout_notes, chronicle_note
+from aftermath_citizens import (
+    CITIZENS, GAMBLER_BONUS_PER_UNIT, GAMBLER_LOSS, citizen_bonus, clean_citizens, fates, remember, wage,
+)
+from aftermath_mutation import MUTATIONS, clean_mutation
+from aftermath_custom import clean_tuning, cycled, knowledge_multiplier
 from aftermath_districts import (
     DEFAULT_DISTRICT, DISTRICT_HITS, DISTRICT_MITIGATION_PER_UNIT, DISTRICT_ORDER, auto_layout, income_units, placed, resilience_part,
 )
@@ -25,10 +30,10 @@ from aftermath_monuments import earn_monument
 from aftermath_pastruns import _report_hardest_schedule, expected_damage_range
 from aftermath_persist import (
     _now, note_curriculum_run, run_log_history, save_highest_awarded_run, save_legacy_event_counts,
-    save_legacy_events, save_run_history, save_run_log_history, skill_tree_strength, societal_memory,
+    save_legacy_events, save_meta, save_run_history, save_run_log_history, skill_tree_strength, societal_memory,
 )
 from aftermath_rules import (
-    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_LABEL, EVENT_SCHEDULE, FLAWLESS_BONUS_KNOWLEDGE, GROWTH_COST,
+    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_LABEL, EVENT_SCHEDULE, FLAWLESS_BONUS_KNOWLEDGE, FOG_SIGHT_SKILLS, GROWTH_COST,
     GROWTH_INCOME_PER_UNIT, MAX_MITIGATION, RESILIENCE_COST, RESILIENCE_MITIGATION_PER_UNIT, SCENARIOS,
     SKILLS, STARTING_RESOURCES, entry_is_flawless, event_severity, flawless_count, severity_label,
 )
@@ -59,8 +64,7 @@ class RunState:
         # E17a: which scenario's schedule this run follows (unknown names
         # fall back to the classic mix).
         self.scenario = scenario if isinstance(scenario, str) and scenario in SCENARIOS else DEFAULT_SCENARIO
-        base_schedule = SCENARIOS[self.scenario]["schedule"]
-        self.schedule = base_schedule * 2 if extended else base_schedule
+        self.schedule = self._scenario_schedule()
         # E-13: a player-built schedule replaces the scenario's (never extended).
         self.custom_events = None
         self.custom_name = None
@@ -128,7 +132,14 @@ class RunState:
         self.omens = False
         # GE-28: opt-in critical insights (saved only when on).
         self.insight = False
-        # FY-34: opt-in fog of war: every event still to come is hidden until it arrives (saved only when on).
+        # E-6: opt-in custom rules ({"events", "resources", "damage", "income"}); None is a standard run (saved only when set).
+        self.tuning = None
+        # GE-19: the Mutation of the Day this run plays under ("" for a normal run), fixed once chosen.
+        self.mutation = ""
+        # GE-9: the named citizens serving this run and the wages paid for them (saved only when there are any).
+        self.citizens = ()
+        self.citizen_wages = 0
+        # FY-34 / GE-3: opt-in fog of war: events out of sight are hidden until they arrive (saved only when on).
         self.fog = False
         # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
         self.boss = False
@@ -140,8 +151,50 @@ class RunState:
 
     @property
     def off_records(self):
-        """A boss run (GE-4) or a districts run (GE-8) plays by different numbers, so it is kept off records, ghosts and codes."""
-        return bool(self.boss or self.layout is not None)
+        """A boss (GE-4), districts (GE-8), custom-rules (E-6), citizens (GE-9) or mutation (GE-19) run plays by different
+        numbers, so it is kept off records, ghosts, codes and the leaderboard."""
+        return bool(self.boss or self.layout is not None or self.tuning or self.citizens or self.mutation)
+
+    def _scenario_schedule(self):
+        """The scenario's own list of events (twice over for an Extended Run)."""
+        base = SCENARIOS[self.scenario]["schedule"]
+        return base * 2 if self.extended else base
+
+    # ---- E-6: custom rules -----------------------------------------------------------------------
+    def set_tuning(self, value, force=False):
+        """Applies (or with None removes) the custom sliders, taking the previous settings back first. Same rules as
+        set_omens, and a built schedule or a friend's challenge has none. `force` is for load_state, whose saved
+        resources already include the starting-resources change."""
+        if self.normalised or self.custom_events or not (force or self.can_change_options()):
+            return False
+        tuning = clean_tuning(value, len(self._scenario_schedule()))
+        had_boss = self.boss
+        if had_boss:
+            self.set_boss(False, force=True)
+        before = self.tuning["resources"] - STARTING_RESOURCES if self.tuning else 0
+        after = tuning["resources"] - STARTING_RESOURCES if tuning else 0
+        self.tuning = tuning
+        schedule = self._scenario_schedule()
+        self.schedule = cycled(schedule, tuning["events"]) if tuning else schedule
+        if force:
+            self.starting_resources += after - before
+        else:
+            self.resources += after - before
+            self.starting_resources = self.resources
+        if had_boss:
+            self.set_boss(True, force=True)
+        return True
+
+    def tuning_multiplier(self):
+        """E-6: the difficulty multiplier on knowledge (1.0 for a standard run). Boss phases are not part of it."""
+        if not self.tuning:
+            return 1.0
+        events = self.schedule[:-len(BOSS_PHASES)] if self.boss else self.schedule
+        return knowledge_multiplier(events, self.tuning)
+
+    def easier_than_standard(self):
+        """E-6: True when the custom rules pay less than standard: such a run earns no playstyle achievement or skill rank."""
+        return self.tuning_multiplier() < 1.0
 
     def can_change_options(self):
         """GE-24: a run's twist (and the other run options) can be chosen only before anything is bought or faced."""
@@ -161,6 +214,40 @@ class RunState:
         self.twist = key
         if self.layout is not None:  # GE-8: the starting units follow the twist
             self.layout = auto_layout(self.resilience_capacity, self.growth_capacity)
+        return True
+
+    # ---- GE-19: the Mutation of the Day ------------------------------------------------------------
+    def set_mutation(self, key):
+        """Plays (or with "" stops playing) a daily mutation. Classic mix only, so every row has its event in it."""
+        key = clean_mutation(key)
+        if self.normalised or not self.can_change_options():
+            return False
+        if key and (self.scenario != DEFAULT_SCENARIO or self.custom_events):
+            key = ""
+        self.mutation = key
+        return True
+
+    def growth_cost(self):
+        return MUTATIONS[self.mutation]["growth_cost"] if self.mutation else GROWTH_COST
+
+    # ---- GE-9: citizens ----------------------------------------------------------------------------
+    def set_citizens(self, keys):
+        """Takes up to three citizens, paying their wages now and refunding the previous ones first. Same rules as
+        set_omens. A citizen who cannot be paid is left out."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        records = runstate.meta.get("citizens", {})
+        purse = self.resources + self.citizen_wages
+        chosen, paid = [], 0
+        for key in clean_citizens(keys):
+            if paid + wage(key, records) <= purse:
+                chosen.append(key)
+                paid += wage(key, records)
+        if tuple(chosen) == self.citizens and paid == self.citizen_wages:
+            return True
+        self.citizens, self.citizen_wages = tuple(chosen), paid
+        self.resources = purse - paid
+        self.starting_resources = self.resources
         return True
 
     # ---- GE-8: settlement districts -------------------------------------------------------------
@@ -342,14 +429,35 @@ class RunState:
         if not self.can_change_options() or self.normalised:
             return False
         self.fog = bool(flag)
-        if self.fog:
+        if self.fogged():  # GE-3: cover stays when the skills still show the event it was priced from
             self.clear_cover()
         return True
 
+    def fog_sight(self):
+        """GE-3: how many events, counting the one about to hit, a fogged run shows (read from the live tree)."""
+        owned = self._unlocked()
+        return sum(ahead for skill_id, ahead in FOG_SIGHT_SKILLS.items() if skill_id in owned)
+
     def fogged(self, index=None):
-        """FY-34: True when event `index` (the next one by default) must not be shown: the fog is on and it has not arrived."""
+        """FY-34 / GE-3: True when event `index` (the next one by default) must not be shown: the fog is on, it has not
+        arrived and the owned skills do not see that far."""
         index = self.event_index if index is None else index
-        return bool(self.fog and not self.normalised and not self.is_complete() and index >= self.event_index)
+        return bool(self.fog and not self.normalised and not self.is_complete() and index >= self.event_index + self.fog_sight())
+
+    def fog_hides_later(self):
+        """GE-3: True while any event still to come is hidden (for anything that lists or counts them all)."""
+        return self.fogged(len(self.schedule) - 1)
+
+    def fog_hint(self):
+        """GE-3: what would show more of the schedule, or "" once both sight skills are owned."""
+        owned = self._unlocked()
+        missing = [
+            f"{SKILLS[skill_id]['label']} shows {'the next event' if ahead == 1 else str(ahead) + ' more events'}"
+            for skill_id, ahead in FOG_SIGHT_SKILLS.items() if skill_id not in owned
+        ]
+        if not missing:
+            return ""
+        return "To see further in fog: " + "; ".join(missing) + "."
 
     def set_insight(self, flag):
         """GE-28: switches critical insights on or off, under the same rules as set_omens."""
@@ -380,9 +488,17 @@ class RunState:
             factor *= CURSE_FLOOD_FACTOR
         if self.boss_phase_at(index):  # GE-4
             factor *= BOSS_SEVERITY_FACTOR
+        if self.tuning:  # E-6
+            factor *= self.tuning["damage"] / 100.0
+        if self.mutation and self.schedule[index] == MUTATIONS[self.mutation]["event"]:  # GE-19
+            factor *= MUTATIONS[self.mutation]["severity"]
         if "lucky_break" in self.mystery_hits(index):  # GE-17: a fixed one event in ten has its damage halved
             factor *= MYSTERY_NODES["lucky_break"]["damage_factor"]
         return factor
+
+    def growth_income_per_unit(self):
+        """What one growth unit pays at each event in this run, for sentences."""
+        return f"{GROWTH_INCOME_PER_UNIT * self.growth_scale():g}"
 
     def growth_locked(self):
         """GE-24: Rich Start cannot buy growth this run."""
@@ -398,8 +514,12 @@ class RunState:
         return int(max(0, units - self.growth_lost()) * GROWTH_INCOME_PER_UNIT * self.growth_scale())
 
     def growth_scale(self):
-        """GE-7: 0.5 under the Famine curse, else 1."""
-        return CURSE_GROWTH_FACTOR if "famine" in self.curses else 1.0
+        """What a growth unit pays compared with the standard: GE-7's Famine curse halves it, E-6 can set it."""
+        curse = CURSE_GROWTH_FACTOR if "famine" in self.curses else 1.0
+        income = self.tuning["income"] if self.tuning else GROWTH_INCOME_PER_UNIT
+        if "gambler" in self.citizens:  # GE-9
+            income += GAMBLER_BONUS_PER_UNIT
+        return curse * income / GROWTH_INCOME_PER_UNIT
 
     @property
     def aid_given(self):
@@ -452,9 +572,9 @@ class RunState:
         return True
 
     def invest_growth(self, record=True):
-        if self.growth_locked() or self.resources < GROWTH_COST:
+        if self.growth_locked() or self.resources < self.growth_cost():
             return False
-        self.resources -= GROWTH_COST
+        self.resources -= self.growth_cost()
         self.growth_capacity += 1
         if self.layout is not None:
             self.layout["grow"][self.district_cursor] += 1
@@ -509,10 +629,10 @@ class RunState:
             self.resilience_capacity -= units[0]
             self.resources += RESILIENCE_COST * units[0]
             self.growth_capacity -= units[1]
-            self.resources += GROWTH_COST * units[1]
+            self.resources += self.growth_cost() * units[1]
         else:
             self.growth_capacity -= units
-            self.resources += GROWTH_COST * units
+            self.resources += self.growth_cost() * units
         if self.layout is not None:
             self._trim_layout(district)  # GE-8
         return True
@@ -539,7 +659,7 @@ class RunState:
         """Units one click buys at this step size: 1, 5 or "max". x1 keeps
         the original rule (one unit whenever it is affordable); x5 and Max
         stop at the resource limit and, for resilience, at the 85% cap."""
-        cost = RESILIENCE_COST if kind == "resilience" else GROWTH_COST
+        cost = RESILIENCE_COST if kind == "resilience" else self.growth_cost()
         if kind == "growth" and self.growth_locked():  # GE-24
             return 0
         affordable = int(self.resources // cost)
@@ -604,7 +724,8 @@ class RunState:
         """Total damage reduction for one event: the general mitigation
         plus any category-specific specialization bonus, still capped at
         MAX_MITIGATION so nothing ever reaches full immunity."""
-        return min(MAX_MITIGATION, self.mitigation_fraction(event_type) + self.category_bonus(event_type) + self.emergency_bonus())
+        return min(MAX_MITIGATION, self.mitigation_fraction(event_type) + self.category_bonus(event_type) + self.emergency_bonus()
+                   + citizen_bonus(self.citizens, event_type))  # GE-9
 
     def damage_breakdown(self, event_type, severity):
         """E-18: base damage, the severity change, each mitigation source (in
@@ -621,10 +742,11 @@ class RunState:
             ("Category skill", category_skill_bonus(event_type, self._unlocked())),
             ("Societal memory", category_memory_bonus(event_type, self._memory())),
             ("Emergency action", self.emergency_bonus()),  # GE-6
+            ("Citizens", citizen_bonus(self.citizens, event_type)),  # GE-9
         ]
         general_raw = sources[0][1] + sources[1][1] + sources[2][1]
         general = min(MAX_MITIGATION, general_raw)
-        total = min(MAX_MITIGATION, general + sources[3][1] + sources[4][1] + sources[5][1])
+        total = min(MAX_MITIGATION, general + sum(amount for _, amount in sources[3:]))
         raw_total = sum(amount for _, amount in sources)
         return {
             "type": event_type,
@@ -672,17 +794,25 @@ class RunState:
             **({"aid": aid} if aid else {}), **({"omen": omen} if omen else {}), **({"mystery": hits} if hits else {}),
             **({"hit": list(DISTRICT_HITS[event_type])} if self.layout is not None else {}), **extras,
         })
+        if self.tuning and self.tuning["damage"] < 100:
+            self.event_log[-1]["scale"] = self.tuning["damage"] / 100.0  # E-6: flawless is judged against the scaled base
+        fate = fates(self.citizens, self.event_log[-1], self.event_index) if self.citizens else {}  # GE-9
+        if fate:
+            self.event_log[-1]["citizens"] = fate
+            if fate.get("gambler") == "lost":
+                self.resources = max(0.0, self.resources - GAMBLER_LOSS)
         if insight and entry_is_flawless(self.event_log[-1]):
             self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double
         self.event_index += 1
         self.resources_log.append(self.resources)  # Z-3d
         self.allocation_history = []  # GE-18: nothing to undo after Resolve
         self._alloc_districts = []
-        if entry_is_flawless(self.event_log[-1]):
+        easier = self.easier_than_standard()  # E-6
+        if entry_is_flawless(self.event_log[-1]) and not easier:
             _note_achievement_progress(ever_flawless_defense=True)  # GE-15
 
         _note_achievement_progress(ever_faced_event=True)
-        if severity_label(severity) == "severe" and self.resources > 0:
+        if severity_label(severity) == "severe" and self.resources > 0 and not easier:
             _note_achievement_progress(ever_survived_severe_event=True)
 
         if self.is_complete() and self.gauntlet:
@@ -694,10 +824,12 @@ class RunState:
             if self.run_number > runstate.highest_awarded_run:
                 runstate.skill_tree.add_knowledge(self.knowledge_points_earned())
                 runstate.skill_tree.save()
-                runstate.run_history.append(self.run_score())
+                multiplier = self.tuning_multiplier()  # E-6: history compares runs on the Classic scale
+                comparable = self.run_score() * multiplier if self.tuning else self.run_score()
+                runstate.run_history.append(comparable)
                 save_run_history(runstate.run_history)
                 runstate.memory_just_formed = record_societal_memory(self.event_log, self.run_score())  # E29
-                runstate.curriculum_just_completed = None if self.custom_events else note_curriculum_run(self)  # E19
+                runstate.curriculum_just_completed = None if self.custom_events or self.tuning else note_curriculum_run(self)  # E19
                 runstate.legacy_events.update(entry["type"] for entry in self.event_log)
                 save_legacy_events(runstate.legacy_events)
                 # E4: build out the legacy system beyond its original
@@ -734,10 +866,14 @@ class RunState:
                         **({"twist": self.twist} if self.twist != DEFAULT_TWIST else {}),
                         **({"omens": True} if self.omens else {}),
                         **({"insight": True} if self.insight else {}),
+                        **({"citizens": list(self.citizens)} if self.citizens else {}),  # GE-9
+                        **({"mutation": self.mutation} if self.mutation else {}),  # GE-19
                         **({"fog": True} if self.fog else {}),  # FY-34
                         **({"curses": list(self.curses)} if self.curses else {}),
                         **({"boss": True} if self.boss else {}),
                         **({"districts": True} if self.layout is not None else {}),
+                        # E-6: a custom-rules run keeps its settings and its score on the Classic scale.
+                        **({"tuning": dict(self.tuning), "comparable": comparable} if self.tuning else {}),
                         # GE-23: the run's time, only when the timer was on for the whole run. Never affects a score.
                         **({"seconds": int(self.elapsed)} if self.timed and self.elapsed >= 1 else {}),
                     }
@@ -745,12 +881,23 @@ class RunState:
                 save_run_log_history(run_log_history)
                 runstate.highest_awarded_run = self.run_number
                 save_highest_awarded_run(runstate.highest_awarded_run)
+                if self.citizens and not easier:  # GE-9: their fates carry into later runs
+                    records, veterans = remember(runstate.meta.get("citizens", {}), self.event_log, self.citizens)
+                    runstate.meta["citizens"] = records
+                    save_meta()
+                    for key in veterans:
+                        person = CITIZENS[key]
+                        chronicle_note(
+                            "citizen", f"{person['name']} became a veteran {person['role'].lower()} and now asks no wage.",
+                            after=self.run_number,
+                        )
                 file_run_ghost(self)  # Z-3d
                 _chronicle_payout_notes(self)  # E-7: a memory that formed and a lesson that was finished
                 earn_monument(self)  # GE-30: a top-three score leaves a monument
-                record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
+                if not easier:
+                    record_skill_progress(self)  # E-11: proven use of the skills owned, once per paid-out run
                 _season_run_finished(self.resources)
-                if not self.custom_events and not self.off_records:  # E-13 / GE-4 / GE-8: a hand-built or boss schedule never competes on the board
+                if not self.custom_events and not self.off_records:  # E-13 / GE-4 / GE-8 / E-6: a changed run never competes on the board
                     _report_hardest_schedule(self)  # E23
 
                 # Playstyle achievements -- only recorded the first time a
@@ -758,7 +905,9 @@ class RunState:
                 # knowledge/history/legacy payout above), so reloading a
                 # stale pre-completion save and re-resolving it can't
                 # re-trigger these either.
-                if self.resources > self.starting_resources:
+                if easier:  # E-6: an easier-than-standard run earns no achievement from its numbers
+                    return True
+                if self.resources > self.starting_resources + self.citizen_wages:  # GE-9: wages do not lower the bar
                     _note_achievement_progress(ever_profitable_run=True)
                 if self.growth_capacity >= 3 and self.growth_capacity > self.resilience_capacity:
                     _note_achievement_progress(ever_growth_heavy_run=True)
@@ -797,10 +946,17 @@ class RunState:
         factor = self.custom_knowledge_factor()
         if factor < 1.0:
             base = max(1, round(base * factor))
+        multiplier_rules = self.tuning_multiplier()  # E-6
+        if self.tuning:
+            base = max(1, round(max(0, raw) * multiplier_rules))
         flawless = flawless_count(self.event_log)
         insights = self.insight_count()  # GE-28
         _faced, boss_held, boss_bonus = boss_knowledge(self.event_log)  # GE-4
         bonus = flawless * FLAWLESS_BONUS_KNOWLEDGE + insights * INSIGHT_BONUS_KNOWLEDGE + boss_bonus
+        flawless_bonus = bonus - insights * INSIGHT_BONUS_KNOWLEDGE - boss_bonus
+        if multiplier_rules < 1.0:  # E-6: easier rules scale the flawless points too (a soft damage scale makes them easy)
+            scaled = round(flawless_bonus * multiplier_rules)
+            bonus, flawless_bonus = bonus - flawless_bonus + scaled, scaled
         before_curses = base + bonus
         multiplier = curse_multiplier(self.curses)  # GE-7: never below 1, so a curse can only add
         total = max(before_curses, int(before_curses * multiplier + 0.5))
@@ -813,7 +969,8 @@ class RunState:
             "base": base,
             "floor_applied": raw < 1,
             "flawless": flawless,
-            "flawless_bonus": bonus - insights * INSIGHT_BONUS_KNOWLEDGE - boss_bonus,
+            "flawless_bonus": flawless_bonus,
+            "rules_multiplier": multiplier_rules,
             "boss_bonus": boss_bonus,
             "boss_held": boss_held,
             "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
