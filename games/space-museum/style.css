@@ -178,3 +178,6 @@ html[data-motes="on"][data-reduced-motion="false"] .m-room.lit .m-lamp-glass { a
 html[data-motes="off"] .m-mote { display: none; }
 html[data-motes="on"][data-reduced-motion="false"] .m-mote { animation: m-drift 14s ease-in-out infinite alternate; }
 @keyframes m-drift { to { transform: translate(10px, 18px); } }
+.how-list, .pledge-list { padding-left: 1.2rem; font-size: 0.9rem; }
+.changelog-date { font-size: 0.75rem; color: var(--muted); }
+.changelog-text { margin: 0.1rem 0 0.5rem; }

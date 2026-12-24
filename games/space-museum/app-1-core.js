@@ -13,7 +13,7 @@
     BACKUP_KEY: "space-museum:state-backup",
     BEFORE_NEW_KEY: "space-museum:before-new",     // what was here when New Game was chosen
     ENGINE_MODULES: ["catalogue.py", "briefs.py", "rooms_1.py", "rooms_2.py", "rooms_3.py", "rooms.py", "layout.py", "solver.py", "progress.py", "hints.py",
-      "reader.py", "state.py", "render.py", "view.py"]
+      "reader.py", "state.py", "render.py", "info.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
@@ -103,6 +103,7 @@
   var QUIET = ["open", "difficulty", "catalogue", "extend", "read"];
   A.send = function (request) {
     if (!A.engine) return null;
+    var before = A.view ? A.view.totals.lit + A.view.totals.arranged : null;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
@@ -110,6 +111,10 @@
     var quiet = QUIET.indexOf(request.action) !== -1;
     if (!quiet || result.message) A.showToast(result.message);
     A.render();
+    // shared/sfx-cues.js plays the "level complete" cue (only if sound is switched on) when a brief or arrangement is newly met.
+    if (!quiet && request.action !== "reset" && before !== null && result.totals.lit + result.totals.arranged === before + 1) {
+      document.dispatchEvent(new CustomEvent("noyvj-level-complete"));
+    }
     if (!quiet || result.message) A.announce(result.message);
     if (!quiet || request.action === "read") A.persist();
     return result;

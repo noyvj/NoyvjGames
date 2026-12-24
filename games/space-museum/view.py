@@ -2,6 +2,7 @@
 
 import briefs
 import hints
+import info
 import layout
 import progress
 import render
@@ -75,4 +76,5 @@ def build(state, cat, difficulty, message="", ok=True):
         "words": {"sign_first": rooms.SIGN_FIRST, "sign_second": rooms.SIGN_SECOND, "card": rooms.CARD_WORDS, "looks": rooms.LOOKS},
         "objects": objects_of(state, cat, helpful),
         "shapes": render.SHAPES,
+        "info": info.INFO,
     }

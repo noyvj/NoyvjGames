@@ -86,4 +86,3 @@ def view(state, cat):
                 out["answer"] = ["%s: %s" % (slot_names[n], cat.get(o)["name"] if o else "leave empty") for n, o in enumerate(found)]
                 ghost = {n: cat.get(o) for n, o in enumerate(found) if o}
     return out, ghost
-

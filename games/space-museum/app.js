@@ -29,6 +29,7 @@
     A.wireTray();
     A.wirePanels();
     A.wireDifficulty();
+    A.wireKit();
     $("reset-button").addEventListener("click", function () {
       A.askThen("space-museum-reset", "Start over? Every layout, lamp and find will be cleared.", "Clear them", function () {
         A.selected = "";
@@ -62,6 +63,7 @@
   }
 
   async function boot() {
+    var changelog = A.loadChangelog();
     var listPromise = source("catalogue.json").catch(function () { return ""; });
     var pyodide = await window.loadPyodide();
     var sources = await Promise.all(A.ENGINE_MODULES.map(function (n) { return source(n); }));
@@ -84,6 +86,8 @@
     }
     A.sendDifficulty();
     if (choice === "new" && progress) offerEmptyMuseum(saved);
+    await changelog;
+    A.initTutorial();
     A.readOthers();
   }
 

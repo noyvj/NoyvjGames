@@ -32,6 +32,7 @@ def slot_names(room):
         out.append("%s %d" % (SLOT_NAMES[kind], seen[kind]))
     return out
 
+
 # A room's sign: two words from short lists. A case can also carry one card word. Both are only names; they never change a brief.
 SIGN_FIRST = ("Quiet", "Long", "Small", "Late", "Lower", "Borrowed", "Odd", "Kept")
 SIGN_SECOND = ("Corner", "Gallery", "Shelf", "Drawer", "Watch", "Harbour", "Collection", "Room")

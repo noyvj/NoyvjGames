@@ -1,4 +1,4 @@
-/* Space Museum, part 4: difficulty. Glue only. */
+/* Space Museum, part 4: the stats, goals, floor plan, signs, suggestion ladder, difficulty, About, What's New and the tutorial. Glue only. */
 (function () {
   "use strict";
 
@@ -138,6 +138,66 @@
     $("again-button").addEventListener("click", function () { A.send({ action: "again" }); $("hint-button").focus(); });
   };
 
+  // ---- About, What's New and the tutorial ----
+  function fillList(list, lines) {
+    list.textContent = "";
+    lines.forEach(function (t) { list.appendChild(el("li", null, t)); });
+  }
+  function renderInfo() {
+    var info = A.view.info, body = $("info-page-panel");
+    if (!info || body.dataset.built === "1") return;
+    body.dataset.built = "1";
+    setText($("info-page-framing"), info.framing);
+    setText($("made-up"), info.made_up);
+    setText($("how-heading"), info.how_heading);
+    setText($("reads-heading"), info.reads_heading);
+    setText($("pledge-heading"), info.pledge_heading);
+    fillList($("how-list"), info.how);
+    fillList($("reads-list"), info.reads);
+    fillList($("pledge-list"), info.pledge);
+  }
+
+  // The page sets window.CHANGELOG_JSON (the raw text of changelog.json) for shared/whats-new-banner.js.
+  function renderChangelog(entries) {
+    var holder = $("changelog-entries");
+    holder.textContent = "";
+    entries.forEach(function (entry) {
+      var row = el("article", "changelog-entry");
+      row.appendChild(el("div", "changelog-date", entry.date));
+      row.appendChild(el("p", "changelog-text", entry.entry));
+      holder.appendChild(row);
+    });
+    $("changelog-toggle-button").textContent = "What's New (" + entries.length + ")";
+  }
+  A.loadChangelog = function () {
+    return fetch("changelog.json").then(function (r) { return r.text(); }).then(function (text) {
+      window.CHANGELOG_JSON = text;
+      var data = JSON.parse(text);
+      var list = Array.isArray(data) ? data : (data && data.changelog) || [];
+      renderChangelog(list.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }));
+    }).catch(function () { renderChangelog([]); });
+  };
+
+  var TUTORIAL_STEPS = [
+    { title: "The curator", text: "You arrange a quiet museum. Nothing is timed and nothing is lost. Skip any time and reopen this from the Tutorial button." },
+    { selector: "#tray-list", title: "The tray", text: "Pick an object here. Each one has a theme, a size and a source." },
+    { selector: "#room-holder", title: "The room", text: "Then choose a place for it. Tap a filled place to pick its object up again." },
+    { selector: "#jobs-list", title: "The brief", text: "Meet the brief to light the lamp. The two arrangements are optional, and each brings a find." },
+    { selector: "#room-tabs", title: "Twelve rooms", text: "Walk anywhere: every room is open from the start." },
+    { selector: "#hint-button", title: "Suggestions are free", text: "A nudge, two objects, then a whole answer. Only when you press." },
+    { selector: "#floor-toggle-button", title: "The floor plan", text: "The whole ring, and the Donations shelf of objects from other games." },
+    { selector: "#difficulty-slot", title: "Difficulty", text: "Normal is the game as designed. Easy and Hard only change the help you get." },
+    { title: "You are ready", text: "Set three things in the Atrium. It saves as you go." }
+  ];
+  A.initTutorial = function () {
+    if (window.GameTutorial) window.GameTutorial.init(window.spaceMuseumTutorialSteps(TUTORIAL_STEPS), { gameId: "space-museum" });
+  };
+  A.wireKit = function () {
+    ["changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+    if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
+  };
+
+  A.renderers.push(renderInfo);
   A.renderers.push(renderStats, renderGoals, renderFloor, renderLabels, renderHints);
 
   // ---- difficulty (shared/difficulty.js keeps the choice; the engine is told) ----
