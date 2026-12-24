@@ -50,6 +50,34 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// AN-17 (shared/difficulty.js): Hard is the game's own hard mode (GG-23, which only hides previews and locks at round 1);
+// Easy writes the next-round preview out on the page (thaw_renderer.py). No number, medal bar or save field changes.
+function thawWatchDifficulty() {
+  const api = window.NoyvjDifficulty;
+  const button = document.getElementById("hard-mode-toggle-button");
+  if (!api || !button) return;
+  const ui = api.mount("#difficulty-slot", {
+    game: "thaw", collapsible: true,
+    descriptions: {
+      easy: "The next-round preview is written out under Advance Round.",
+      normal: "The game as designed. Hard mode is your own choice.",
+      hard: "Hard mode: no next-round preview, forecast numbers or forecast planner. It can only change before round 1, so mid-run it waits for a new game.",
+    },
+    note: "Easy and Hard change only the help you see: no number, medal or achievement changes. " +
+      "The presets under Run setup are separate and do change the rules.",
+  });
+  if (window.NOYVJ_LAYOUT === "pc" && ui) ui.element.querySelector("details").open = false; // the Desktop page does not scroll
+  function setHardMode(want) {
+    if (!button.disabled && (button.textContent === "Hard mode: on") !== want) button.click();
+  }
+  api.onChange(function (d) {
+    if (d.game !== "thaw") return;
+    if (d.level === "hard" || d.previous === "hard") setHardMode(d.level === "hard");
+    window.pyodide.globals.get("render")();
+  });
+  if (api.get("thaw") === "hard") setHardMode(true);
+}
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
@@ -93,6 +121,7 @@ async function main() {
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+  thawWatchDifficulty();
 
   if (window.GameTutorial) {
     GameTutorial.init(window.THAW_PC_TUTORIAL_STEPS || THAW_TUTORIAL_STEPS, { gameId: "thaw" });

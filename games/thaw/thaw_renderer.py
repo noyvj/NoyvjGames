@@ -52,6 +52,18 @@ from thaw_timeline import outlook_lines, render_planner, render_replay, render_u
 from thaw_views import render_board, render_focus
 
 
+def _render_easy_preview(tooltip):
+    """AN-17: on Easy the next-round preview in the Advance Round tooltip is also written out on the page."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        level = str(window.NoyvjDifficulty.get("thaw"))
+    except (ImportError, AttributeError):
+        level = "normal"
+    lines = tooltip.split("\n")
+    document.getElementById("easy-preview").innerText = f"{lines[0]}: {'; '.join(lines[1:])}" if level == "easy" else ""
+
+
 def render():
     runstate._roll_token += 1  # GG-19: whatever is written below is final; a roll in flight must not overwrite it
     sync_station()  # GG-3: before any dampening is read
@@ -283,6 +295,7 @@ def render():
     # with its projected temperature after the coming round.
     if previews_hidden():  # GG-23 (or a ladder challenge's blind stretch): no preview at all
         document.getElementById("advance-round-button").title = "Hard mode: no preview of the next round."
+        document.getElementById("easy-preview").innerText = ""
     else:
         document.getElementById("advance-round-button").title = "\n".join(
             ["Next round preview"]
@@ -293,6 +306,7 @@ def render():
             ]
             + [outlook_lines()]  # G-5: the 10-round outlook beside the next-round numbers
         )
+        _render_easy_preview(document.getElementById("advance-round-button").title)
 
     _maybe_update_personal_best()
     _maybe_update_climate_archive()

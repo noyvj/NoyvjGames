@@ -101,6 +101,7 @@
 <script src="../../shared/copy-result.js" data-game-id="thaw"></script>
 <script src="../../shared/achievement-share.js" data-game-id="thaw" data-game-name="Thaw"></script>
 <link rel="stylesheet" href="../../shared/print-summary.css" media="print">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -552,6 +553,7 @@
 
     <div id="run-report" class="section run-report"></div>
 
+    <div id="difficulty-slot"></div>
     <details id="run-setup" class="section tool-section"><summary>Run setup: difficulty and extras</summary><div id="run-setup-body"></div></details>
     <details id="share-run" class="section tool-section"><summary>Challenge a friend (run codes)</summary>
       <p id="share-status" class="comparison-message"></p>
@@ -827,6 +829,7 @@
     </div>
 
     <button id="advance-round-button" class="primary">Advance Round</button>
+    <p id="easy-preview" class="comparison-message"></p>
 
     <!-- GG-17: one rewind per run (see game.py). -->
     <div id="undo" class="section undo">
@@ -877,6 +880,7 @@
   </div>
 
   <script src="tutorial-steps.js"></script>
+  <script src="../../shared/difficulty.js"></script>
   <script src="boot.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
