@@ -380,3 +380,19 @@ Recommended: yes.
 ### Th10. May Thaw's research item GG-3 come off hold, with 1 credit per finished ladder run or Cold Case and upgrades costing 1, 2, 2 and 3?
 
 Recommended: yes.
+
+### Au1. Thirteen games had promised "no sound". They now have the optional chimes too, off by default, and the wording says no sound unless you turn it on. Keep them?
+
+Recommended: yes.
+
+### He9. Should Herd runs that use the new work split still count on the leaderboard?
+
+Recommended: yes, the effect is small and the even split changes nothing.
+
+### He10. The rival ranches (GF-4) are built even though He8 was unanswered, using the existing community numbers. Keep them?
+
+Recommended: yes.
+
+### He11. Should Herd's Ranch of the Week (GF-6) be a local weekly challenge with your own history only, until a backend board exists?
+
+Recommended: yes.

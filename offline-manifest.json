@@ -62,7 +62,7 @@
     },
     {
      "path": "games/sol/index.html",
-     "bytes": 85193,
+     "bytes": 85309,
      "precached": true
     },
     {
@@ -77,7 +77,7 @@
     },
     {
      "path": "games/sol/pc.html",
-     "bytes": 89514,
+     "bytes": 89630,
      "precached": true
     },
     {
@@ -247,7 +247,7 @@
     },
     {
      "path": "games/sol/sources.json",
-     "bytes": 652,
+     "bytes": 959,
      "precached": false
     },
     {
@@ -453,6 +453,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -530,7 +545,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15058051,
+   "bytes": 15089984,
    "bytes_complete": true
   },
   "canopy": {
@@ -822,7 +837,7 @@
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 59139,
+     "bytes": 59258,
      "precached": true
     },
     {
@@ -842,7 +857,7 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 63855,
+     "bytes": 63974,
      "precached": true
     },
     {
@@ -867,7 +882,7 @@
     },
     {
      "path": "games/canopy/sources.json",
-     "bytes": 3548,
+     "bytes": 3875,
      "precached": false
     },
     {
@@ -1039,7 +1054,7 @@
     },
     {
      "path": "shared/level-select.js",
-     "bytes": 28868,
+     "bytes": 29222,
      "precached": true
     },
     {
@@ -1138,6 +1153,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -1230,7 +1260,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15344219,
+   "bytes": 15376532,
    "bytes_complete": true
   },
   "grid": {
@@ -1642,7 +1672,7 @@
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 70980,
+     "bytes": 71097,
      "precached": true
     },
     {
@@ -1657,7 +1687,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 77720,
+     "bytes": 77837,
      "precached": true
     },
     {
@@ -1677,7 +1707,7 @@
     },
     {
      "path": "games/grid/sources.json",
-     "bytes": 1800,
+     "bytes": 2107,
      "precached": false
     },
     {
@@ -1943,6 +1973,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -2020,7 +2065,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15259392,
+   "bytes": 15291327,
    "bytes_complete": true
   },
   "tide": {
@@ -2072,7 +2117,7 @@
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 63604,
+     "bytes": 63721,
      "precached": true
     },
     {
@@ -2087,7 +2132,7 @@
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 68106,
+     "bytes": 68223,
      "precached": true
     },
     {
@@ -2107,7 +2152,7 @@
     },
     {
      "path": "games/tide/sources.json",
-     "bytes": 1625,
+     "bytes": 1932,
      "precached": false
     },
     {
@@ -2464,7 +2509,7 @@
     },
     {
      "path": "shared/level-select.js",
-     "bytes": 28868,
+     "bytes": 29222,
      "precached": true
     },
     {
@@ -2558,6 +2603,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -2635,7 +2695,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15159522,
+   "bytes": 15191811,
    "bytes_complete": true
   },
   "aftermath": {
@@ -2862,7 +2922,7 @@
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 58046,
+     "bytes": 58168,
      "precached": true
     },
     {
@@ -2877,7 +2937,7 @@
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 62411,
+     "bytes": 62533,
      "precached": true
     },
     {
@@ -2912,7 +2972,7 @@
     },
     {
      "path": "games/aftermath/sources.json",
-     "bytes": 3794,
+     "bytes": 4101,
      "precached": false
     },
     {
@@ -3163,6 +3223,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -3225,7 +3300,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15235085,
+   "bytes": 15267030,
    "bytes_complete": true
   },
   "herd": {
@@ -3242,17 +3317,22 @@
     },
     {
      "path": "games/herd/boot.js",
-     "bytes": 4001,
+     "bytes": 4038,
      "precached": true
     },
     {
      "path": "games/herd/changelog.json",
-     "bytes": 27901,
+     "bytes": 28405,
      "precached": false
     },
     {
      "path": "games/herd/community-compare.js",
      "bytes": 2938,
+     "precached": true
+    },
+    {
+     "path": "games/herd/community-rival.js",
+     "bytes": 3192,
      "precached": true
     },
     {
@@ -3266,13 +3346,18 @@
      "precached": true
     },
     {
+     "path": "games/herd/farm-card.js",
+     "bytes": 5097,
+     "precached": true
+    },
+    {
      "path": "games/herd/feedback.js",
-     "bytes": 2834,
+     "bytes": 3280,
      "precached": true
     },
     {
      "path": "games/herd/game.py",
-     "bytes": 15224,
+     "bytes": 15259,
      "precached": true
     },
     {
@@ -3307,7 +3392,7 @@
     },
     {
      "path": "games/herd/herd_explain.py",
-     "bytes": 9032,
+     "bytes": 9620,
      "precached": true
     },
     {
@@ -3322,7 +3407,7 @@
     },
     {
      "path": "games/herd/herd_handlers_modes.py",
-     "bytes": 5013,
+     "bytes": 5770,
      "precached": true
     },
     {
@@ -3361,23 +3446,28 @@
      "precached": true
     },
     {
+     "path": "games/herd/herd_mix.py",
+     "bytes": 4544,
+     "precached": true
+    },
+    {
      "path": "games/herd/herd_mixer.py",
      "bytes": 2307,
      "precached": true
     },
     {
      "path": "games/herd/herd_model.py",
-     "bytes": 42427,
+     "bytes": 43048,
      "precached": true
     },
     {
      "path": "games/herd/herd_modes.py",
-     "bytes": 11273,
+     "bytes": 14008,
      "precached": true
     },
     {
      "path": "games/herd/herd_modes_state.py",
-     "bytes": 3808,
+     "bytes": 4432,
      "precached": true
     },
     {
@@ -3421,8 +3511,13 @@
      "precached": true
     },
     {
+     "path": "games/herd/herd_rivals.py",
+     "bytes": 8300,
+     "precached": true
+    },
+    {
      "path": "games/herd/herd_round.py",
-     "bytes": 10631,
+     "bytes": 10709,
      "precached": true
     },
     {
@@ -3437,7 +3532,7 @@
     },
     {
      "path": "games/herd/herd_runstate.py",
-     "bytes": 5867,
+     "bytes": 5997,
      "precached": true
     },
     {
@@ -3467,7 +3562,7 @@
     },
     {
      "path": "games/herd/herd_summary.py",
-     "bytes": 5007,
+     "bytes": 7029,
      "precached": true
     },
     {
@@ -3482,7 +3577,7 @@
     },
     {
      "path": "games/herd/index.html",
-     "bytes": 58433,
+     "bytes": 58831,
      "precached": true
     },
     {
@@ -3492,7 +3587,7 @@
     },
     {
      "path": "games/herd/pc-config.json",
-     "bytes": 3451,
+     "bytes": 3473,
      "precached": false
     },
     {
@@ -3502,7 +3597,7 @@
     },
     {
      "path": "games/herd/pc.html",
-     "bytes": 62154,
+     "bytes": 62568,
      "precached": true
     },
     {
@@ -3522,7 +3617,7 @@
     },
     {
      "path": "games/herd/sources.json",
-     "bytes": 1370,
+     "bytes": 1677,
      "precached": false
     },
     {
@@ -3537,7 +3632,7 @@
     },
     {
      "path": "games/herd/style-2-panels.css",
-     "bytes": 15205,
+     "bytes": 15343,
      "precached": true
     },
     {
@@ -3552,7 +3647,7 @@
     },
     {
      "path": "games/herd/style-5-round7.css",
-     "bytes": 15626,
+     "bytes": 17025,
      "precached": true
     },
     {
@@ -3693,6 +3788,11 @@
      "precached": true
     },
     {
+     "path": "shared/offline-status.js",
+     "bytes": 6547,
+     "precached": true
+    },
+    {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
      "precached": false
@@ -3750,6 +3850,21 @@
     {
      "path": "shared/save-widget.js",
      "bytes": 106612,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
      "precached": true
     },
     {
@@ -3835,7 +3950,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15011410,
+   "bytes": 15081739,
    "bytes_complete": true
   },
   "thaw": {
@@ -3897,7 +4012,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59551,
+     "bytes": 59668,
      "precached": true
     },
     {
@@ -3932,7 +4047,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 63862,
+     "bytes": 63979,
      "precached": true
     },
     {
@@ -3962,7 +4077,7 @@
     },
     {
      "path": "games/thaw/sources.json",
-     "bytes": 2586,
+     "bytes": 2893,
      "precached": false
     },
     {
@@ -4264,7 +4379,7 @@
     },
     {
      "path": "shared/level-select.js",
-     "bytes": 28868,
+     "bytes": 29222,
      "precached": true
     },
     {
@@ -4358,6 +4473,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -4420,7 +4550,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15064901,
+   "bytes": 15097190,
    "bytes_complete": true
   },
   "loop": {
@@ -4467,7 +4597,7 @@
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 54528,
+     "bytes": 54645,
      "precached": true
     },
     {
@@ -4677,7 +4807,7 @@
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 57893,
+     "bytes": 58010,
      "precached": true
     },
     {
@@ -4702,7 +4832,7 @@
     },
     {
      "path": "games/loop/sources.json",
-     "bytes": 1734,
+     "bytes": 2041,
      "precached": false
     },
     {
@@ -4849,7 +4979,7 @@
     },
     {
      "path": "shared/level-select.js",
-     "bytes": 28868,
+     "bytes": 29222,
      "precached": true
     },
     {
@@ -4943,6 +5073,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -5020,7 +5165,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15049884,
+   "bytes": 15082173,
    "bytes_complete": true
   },
   "drift": {
@@ -5257,7 +5402,7 @@
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 55867,
+     "bytes": 55985,
      "precached": true
     },
     {
@@ -5277,7 +5422,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 59644,
+     "bytes": 59762,
      "precached": true
     },
     {
@@ -5307,7 +5452,7 @@
     },
     {
      "path": "games/drift/sources.json",
-     "bytes": 4042,
+     "bytes": 4369,
      "precached": false
     },
     {
@@ -5449,7 +5594,7 @@
     },
     {
      "path": "shared/level-select.js",
-     "bytes": 28868,
+     "bytes": 29222,
      "precached": true
     },
     {
@@ -5520,6 +5665,21 @@
     {
      "path": "shared/save-widget.js",
      "bytes": 106612,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
      "precached": true
     },
     {
@@ -5600,7 +5760,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15050463,
+   "bytes": 15082774,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -6042,7 +6202,7 @@
     },
     {
      "path": "games/champ-de-mots/index.html",
-     "bytes": 76564,
+     "bytes": 76690,
      "precached": true
     },
     {
@@ -6077,7 +6237,7 @@
     },
     {
      "path": "games/champ-de-mots/pc.html",
-     "bytes": 84197,
+     "bytes": 84323,
      "precached": true
     },
     {
@@ -6102,7 +6262,7 @@
     },
     {
      "path": "games/champ-de-mots/sources.json",
-     "bytes": 1360,
+     "bytes": 1667,
      "precached": false
     },
     {
@@ -6323,6 +6483,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -6390,7 +6565,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16144442,
+   "bytes": 16176395,
    "bytes_complete": true
   },
   "continuum": {
@@ -6712,7 +6887,7 @@
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 67068,
+     "bytes": 67190,
      "precached": true
     },
     {
@@ -6767,7 +6942,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 71737,
+     "bytes": 71859,
      "precached": true
     },
     {
@@ -6842,7 +7017,7 @@
     },
     {
      "path": "games/continuum/sources.json",
-     "bytes": 17697,
+     "bytes": 18004,
      "precached": false
     },
     {
@@ -7093,6 +7268,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -7170,7 +7360,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16256110,
+   "bytes": 16288055,
    "bytes_complete": true
   },
   "signal": {
@@ -7217,7 +7407,7 @@
     },
     {
      "path": "games/signal/index.html",
-     "bytes": 21066,
+     "bytes": 21181,
      "precached": true
     },
     {
@@ -7232,7 +7422,7 @@
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 24031,
+     "bytes": 24146,
      "precached": true
     },
     {
@@ -7292,7 +7482,7 @@
     },
     {
      "path": "games/signal/sources.json",
-     "bytes": 392,
+     "bytes": 699,
      "precached": false
     },
     {
@@ -7473,6 +7663,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -7504,7 +7709,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 720188,
+   "bytes": 752119,
    "bytes_complete": true
   },
   "lexis": {
@@ -7606,7 +7811,7 @@
     },
     {
      "path": "games/lexis/index.html",
-     "bytes": 24104,
+     "bytes": 24218,
      "precached": true
     },
     {
@@ -7646,7 +7851,7 @@
     },
     {
      "path": "games/lexis/pc.html",
-     "bytes": 26726,
+     "bytes": 26840,
      "precached": true
     },
     {
@@ -7676,7 +7881,7 @@
     },
     {
      "path": "games/lexis/sources.json",
-     "bytes": 3176,
+     "bytes": 3483,
      "precached": false
     },
     {
@@ -7847,6 +8052,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -7909,7 +8129,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14443496,
+   "bytes": 14475425,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -8021,7 +8241,7 @@
     },
     {
      "path": "games/heist-committee/index.html",
-     "bytes": 18193,
+     "bytes": 18317,
      "precached": true
     },
     {
@@ -8046,7 +8266,7 @@
     },
     {
      "path": "games/heist-committee/pc.html",
-     "bytes": 20399,
+     "bytes": 20523,
      "precached": true
     },
     {
@@ -8081,7 +8301,7 @@
     },
     {
      "path": "games/heist-committee/sources.json",
-     "bytes": 401,
+     "bytes": 708,
      "precached": false
     },
     {
@@ -8262,6 +8482,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -8324,7 +8559,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14626785,
+   "bytes": 14658734,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -8416,7 +8651,7 @@
     },
     {
      "path": "games/lighthouse/index.html",
-     "bytes": 35030,
+     "bytes": 35105,
      "precached": true
     },
     {
@@ -8471,7 +8706,7 @@
     },
     {
      "path": "games/lighthouse/pc.html",
-     "bytes": 37438,
+     "bytes": 37513,
      "precached": true
     },
     {
@@ -8722,6 +8957,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -8809,7 +9049,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14714492,
+   "bytes": 14720806,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -8896,7 +9136,7 @@
     },
     {
      "path": "games/pocket-bazaar/index.html",
-     "bytes": 21569,
+     "bytes": 21691,
      "precached": true
     },
     {
@@ -8936,7 +9176,7 @@
     },
     {
      "path": "games/pocket-bazaar/pc.html",
-     "bytes": 23541,
+     "bytes": 23663,
      "precached": true
     },
     {
@@ -8976,7 +9216,7 @@
     },
     {
      "path": "games/pocket-bazaar/sources.json",
-     "bytes": 399,
+     "bytes": 726,
      "precached": false
     },
     {
@@ -9147,6 +9387,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -9209,7 +9464,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14498921,
+   "bytes": 14530886,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -9349,7 +9604,7 @@
     },
     {
      "path": "games/dead-reckoning/index.html",
-     "bytes": 24522,
+     "bytes": 24645,
      "precached": true
     },
     {
@@ -9379,7 +9634,7 @@
     },
     {
      "path": "games/dead-reckoning/pc.html",
-     "bytes": 26795,
+     "bytes": 26918,
      "precached": true
     },
     {
@@ -9425,7 +9680,7 @@
     },
     {
      "path": "games/dead-reckoning/sources.json",
-     "bytes": 2508,
+     "bytes": 2815,
      "precached": false
     },
     {
@@ -9651,6 +9906,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -9713,7 +9983,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14713553,
+   "bytes": 14745500,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -9765,7 +10035,7 @@
     },
     {
      "path": "games/logic-gates/index.html",
-     "bytes": 19211,
+     "bytes": 19287,
      "precached": true
     },
     {
@@ -9810,7 +10080,7 @@
     },
     {
      "path": "games/logic-gates/pc.html",
-     "bytes": 21547,
+     "bytes": 21623,
      "precached": true
     },
     {
@@ -10016,6 +10286,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -10088,7 +10363,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14453794,
+   "bytes": 14460110,
    "bytes_complete": true
   },
   "robot-script": {
@@ -10175,12 +10450,12 @@
     },
     {
      "path": "games/robot-script/index.html",
-     "bytes": 22085,
+     "bytes": 22206,
      "precached": true
     },
     {
      "path": "games/robot-script/info.py",
-     "bytes": 1806,
+     "bytes": 1917,
      "precached": true
     },
     {
@@ -10195,7 +10470,7 @@
     },
     {
      "path": "games/robot-script/pc.html",
-     "bytes": 24288,
+     "bytes": 24409,
      "precached": true
     },
     {
@@ -10270,7 +10545,7 @@
     },
     {
      "path": "games/robot-script/sources.json",
-     "bytes": 636,
+     "bytes": 963,
      "precached": false
     },
     {
@@ -10456,6 +10731,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -10518,7 +10808,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14462535,
+   "bytes": 14494609,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -10590,7 +10880,7 @@
     },
     {
      "path": "games/hull-repair/index.html",
-     "bytes": 18448,
+     "bytes": 18524,
      "precached": true
     },
     {
@@ -10615,7 +10905,7 @@
     },
     {
      "path": "games/hull-repair/pc.html",
-     "bytes": 20625,
+     "bytes": 20701,
      "precached": true
     },
     {
@@ -10826,6 +11116,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -10898,7 +11193,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14453033,
+   "bytes": 14459349,
    "bytes_complete": true
   },
   "station-medic": {
@@ -11000,12 +11295,12 @@
     },
     {
      "path": "games/station-medic/index.html",
-     "bytes": 20898,
+     "bytes": 21020,
      "precached": true
     },
     {
      "path": "games/station-medic/info.py",
-     "bytes": 2002,
+     "bytes": 2113,
      "precached": true
     },
     {
@@ -11025,7 +11320,7 @@
     },
     {
      "path": "games/station-medic/pc.html",
-     "bytes": 23005,
+     "bytes": 23127,
      "precached": true
     },
     {
@@ -11060,7 +11355,7 @@
     },
     {
      "path": "games/station-medic/sources.json",
-     "bytes": 399,
+     "bytes": 726,
      "precached": false
     },
     {
@@ -11241,6 +11536,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -11303,7 +11613,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14475526,
+   "bytes": 14507602,
    "bytes_complete": true
   },
   "stranded": {
@@ -11345,12 +11655,12 @@
     },
     {
      "path": "games/stranded/index.html",
-     "bytes": 19091,
+     "bytes": 19208,
      "precached": true
     },
     {
      "path": "games/stranded/info.py",
-     "bytes": 3568,
+     "bytes": 3679,
      "precached": true
     },
     {
@@ -11375,7 +11685,7 @@
     },
     {
      "path": "games/stranded/pc.html",
-     "bytes": 21102,
+     "bytes": 21219,
      "precached": true
     },
     {
@@ -11395,7 +11705,7 @@
     },
     {
      "path": "games/stranded/sources.json",
-     "bytes": 1286,
+     "bytes": 1613,
      "precached": false
     },
     {
@@ -11591,6 +11901,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -11653,7 +11978,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14394994,
+   "bytes": 14427060,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -11750,12 +12075,12 @@
     },
     {
      "path": "games/evidence-hunt/index.html",
-     "bytes": 22002,
+     "bytes": 22124,
      "precached": true
     },
     {
      "path": "games/evidence-hunt/info.py",
-     "bytes": 2616,
+     "bytes": 2727,
      "precached": true
     },
     {
@@ -11775,7 +12100,7 @@
     },
     {
      "path": "games/evidence-hunt/pc.html",
-     "bytes": 24189,
+     "bytes": 24311,
      "precached": true
     },
     {
@@ -11805,7 +12130,7 @@
     },
     {
      "path": "games/evidence-hunt/sources.json",
-     "bytes": 647,
+     "bytes": 974,
      "precached": false
     },
     {
@@ -12001,6 +12326,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -12063,7 +12403,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14516740,
+   "bytes": 14548816,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -12120,12 +12460,12 @@
     },
     {
      "path": "games/reaction-bench/index.html",
-     "bytes": 19995,
+     "bytes": 20118,
      "precached": true
     },
     {
      "path": "games/reaction-bench/info.py",
-     "bytes": 6842,
+     "bytes": 6953,
      "precached": true
     },
     {
@@ -12140,7 +12480,7 @@
     },
     {
      "path": "games/reaction-bench/pc.html",
-     "bytes": 22311,
+     "bytes": 22434,
      "precached": true
     },
     {
@@ -12190,7 +12530,7 @@
     },
     {
      "path": "games/reaction-bench/sources.json",
-     "bytes": 3043,
+     "bytes": 3370,
      "precached": true
     },
     {
@@ -12366,6 +12706,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -12423,7 +12778,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418585,
+   "bytes": 14450663,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -12505,12 +12860,12 @@
     },
     {
      "path": "games/rule-finder/index.html",
-     "bytes": 21275,
+     "bytes": 21395,
      "precached": true
     },
     {
      "path": "games/rule-finder/info.py",
-     "bytes": 2695,
+     "bytes": 2806,
      "precached": true
     },
     {
@@ -12530,7 +12885,7 @@
     },
     {
      "path": "games/rule-finder/pc.html",
-     "bytes": 23282,
+     "bytes": 23402,
      "precached": true
     },
     {
@@ -12560,7 +12915,7 @@
     },
     {
      "path": "games/rule-finder/sources.json",
-     "bytes": 902,
+     "bytes": 1229,
      "precached": true
     },
     {
@@ -12726,6 +13081,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -12788,7 +13158,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14376593,
+   "bytes": 14408665,
    "bytes_complete": true
   },
   "constellations": {
@@ -12885,12 +13255,12 @@
     },
     {
      "path": "games/constellations/index.html",
-     "bytes": 20186,
+     "bytes": 20309,
      "precached": true
     },
     {
      "path": "games/constellations/info.py",
-     "bytes": 5805,
+     "bytes": 5916,
      "precached": true
     },
     {
@@ -12905,7 +13275,7 @@
     },
     {
      "path": "games/constellations/pc.html",
-     "bytes": 22430,
+     "bytes": 22553,
      "precached": true
     },
     {
@@ -12930,7 +13300,7 @@
     },
     {
      "path": "games/constellations/sources.json",
-     "bytes": 2609,
+     "bytes": 2936,
      "precached": true
     },
     {
@@ -13121,6 +13491,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -13178,7 +13563,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14609092,
+   "bytes": 14641170,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -13260,12 +13645,12 @@
     },
     {
      "path": "games/mirror-lab/index.html",
-     "bytes": 18125,
+     "bytes": 18244,
      "precached": true
     },
     {
      "path": "games/mirror-lab/info.py",
-     "bytes": 5516,
+     "bytes": 5624,
      "precached": true
     },
     {
@@ -13290,7 +13675,7 @@
     },
     {
      "path": "games/mirror-lab/pc.html",
-     "bytes": 20346,
+     "bytes": 20465,
      "precached": true
     },
     {
@@ -13320,7 +13705,7 @@
     },
     {
      "path": "games/mirror-lab/sources.json",
-     "bytes": 1863,
+     "bytes": 2190,
      "precached": true
     },
     {
@@ -13491,6 +13876,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -13553,7 +13953,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14385376,
+   "bytes": 14417443,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -13600,12 +14000,12 @@
     },
     {
      "path": "games/picture-grid/index.html",
-     "bytes": 19673,
+     "bytes": 19794,
      "precached": true
     },
     {
      "path": "games/picture-grid/info.py",
-     "bytes": 4948,
+     "bytes": 5059,
      "precached": true
     },
     {
@@ -13625,7 +14025,7 @@
     },
     {
      "path": "games/picture-grid/pc.html",
-     "bytes": 21727,
+     "bytes": 21848,
      "precached": true
     },
     {
@@ -13680,7 +14080,7 @@
     },
     {
      "path": "games/picture-grid/sources.json",
-     "bytes": 1573,
+     "bytes": 1900,
      "precached": true
     },
     {
@@ -13856,6 +14256,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -13913,7 +14328,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14407969,
+   "bytes": 14440043,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -13960,12 +14375,12 @@
     },
     {
      "path": "games/teach-the-machine/index.html",
-     "bytes": 21506,
+     "bytes": 21632,
      "precached": true
     },
     {
      "path": "games/teach-the-machine/info.py",
-     "bytes": 7144,
+     "bytes": 7255,
      "precached": true
     },
     {
@@ -14020,7 +14435,7 @@
     },
     {
      "path": "games/teach-the-machine/pc.html",
-     "bytes": 23645,
+     "bytes": 23771,
      "precached": true
     },
     {
@@ -14040,7 +14455,7 @@
     },
     {
      "path": "games/teach-the-machine/sources.json",
-     "bytes": 2935,
+     "bytes": 3262,
      "precached": true
     },
     {
@@ -14226,6 +14641,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -14283,7 +14713,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14524297,
+   "bytes": 14556381,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -14385,12 +14815,12 @@
     },
     {
      "path": "games/zero-g-shift/index.html",
-     "bytes": 18460,
+     "bytes": 18581,
      "precached": true
     },
     {
      "path": "games/zero-g-shift/info.py",
-     "bytes": 3145,
+     "bytes": 3253,
      "precached": true
     },
     {
@@ -14415,7 +14845,7 @@
     },
     {
      "path": "games/zero-g-shift/pc.html",
-     "bytes": 20437,
+     "bytes": 20558,
      "precached": true
     },
     {
@@ -14455,7 +14885,7 @@
     },
     {
      "path": "games/zero-g-shift/sources.json",
-     "bytes": 920,
+     "bytes": 1247,
      "precached": true
     },
     {
@@ -14621,6 +15051,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -14683,7 +15128,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14366382,
+   "bytes": 14398453,
    "bytes_complete": true
   },
   "slingshot": {
@@ -14765,12 +15210,12 @@
     },
     {
      "path": "games/slingshot/index.html",
-     "bytes": 21526,
+     "bytes": 21644,
      "precached": true
     },
     {
      "path": "games/slingshot/info.py",
-     "bytes": 9048,
+     "bytes": 9156,
      "precached": true
     },
     {
@@ -14825,7 +15270,7 @@
     },
     {
      "path": "games/slingshot/pc.html",
-     "bytes": 23762,
+     "bytes": 23880,
      "precached": true
     },
     {
@@ -14855,7 +15300,7 @@
     },
     {
      "path": "games/slingshot/sources.json",
-     "bytes": 4853,
+     "bytes": 5180,
      "precached": true
     },
     {
@@ -15226,6 +15671,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -15283,7 +15743,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14523457,
+   "bytes": 14555522,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -15375,7 +15835,7 @@
     },
     {
      "path": "games/radio-decode/index.html",
-     "bytes": 19876,
+     "bytes": 19953,
      "precached": true
     },
     {
@@ -15425,7 +15885,7 @@
     },
     {
      "path": "games/radio-decode/pc.html",
-     "bytes": 21955,
+     "bytes": 22032,
      "precached": true
     },
     {
@@ -15450,7 +15910,7 @@
     },
     {
      "path": "games/radio-decode/sources.json",
-     "bytes": 2226,
+     "bytes": 2570,
      "precached": true
     },
     {
@@ -15616,6 +16076,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -15688,7 +16153,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14393926,
+   "bytes": 14400588,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -15765,12 +16230,12 @@
     },
     {
      "path": "games/robot-repair-shop/index.html",
-     "bytes": 19622,
+     "bytes": 19748,
      "precached": true
     },
     {
      "path": "games/robot-repair-shop/info.py",
-     "bytes": 4015,
+     "bytes": 4123,
      "precached": true
     },
     {
@@ -15785,7 +16250,7 @@
     },
     {
      "path": "games/robot-repair-shop/pc.html",
-     "bytes": 21758,
+     "bytes": 21884,
      "precached": true
     },
     {
@@ -15865,7 +16330,7 @@
     },
     {
      "path": "games/robot-repair-shop/sources.json",
-     "bytes": 1386,
+     "bytes": 1713,
      "precached": true
     },
     {
@@ -16031,6 +16496,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -16093,7 +16573,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14370465,
+   "bytes": 14402546,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -16185,12 +16665,12 @@
     },
     {
      "path": "games/ai-mistakes/index.html",
-     "bytes": 19837,
+     "bytes": 19957,
      "precached": true
     },
     {
      "path": "games/ai-mistakes/info.py",
-     "bytes": 5049,
+     "bytes": 5094,
      "precached": true
     },
     {
@@ -16215,7 +16695,7 @@
     },
     {
      "path": "games/ai-mistakes/pc.html",
-     "bytes": 22042,
+     "bytes": 22162,
      "precached": true
     },
     {
@@ -16250,7 +16730,7 @@
     },
     {
      "path": "games/ai-mistakes/sources.json",
-     "bytes": 3674,
+     "bytes": 4491,
      "precached": true
     },
     {
@@ -16426,6 +16906,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -16483,7 +16978,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14414327,
+   "bytes": 14446823,
    "bytes_complete": true
   },
   "binary-bakery": {
@@ -16555,7 +17050,7 @@
     },
     {
      "path": "games/binary-bakery/index.html",
-     "bytes": 17884,
+     "bytes": 17962,
      "precached": true
     },
     {
@@ -16610,7 +17105,7 @@
     },
     {
      "path": "games/binary-bakery/pc.html",
-     "bytes": 20055,
+     "bytes": 20133,
      "precached": true
     },
     {
@@ -16655,7 +17150,7 @@
     },
     {
      "path": "games/binary-bakery/sources.json",
-     "bytes": 1824,
+     "bytes": 2131,
      "precached": true
     },
     {
@@ -16811,6 +17306,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -16883,7 +17383,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14382274,
+   "bytes": 14388901,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -16980,7 +17480,7 @@
     },
     {
      "path": "games/circuit-playground/index.html",
-     "bytes": 17190,
+     "bytes": 17273,
      "precached": true
     },
     {
@@ -17025,7 +17525,7 @@
     },
     {
      "path": "games/circuit-playground/pc.html",
-     "bytes": 19256,
+     "bytes": 19339,
      "precached": true
     },
     {
@@ -17060,7 +17560,7 @@
     },
     {
      "path": "games/circuit-playground/sources.json",
-     "bytes": 1486,
+     "bytes": 1793,
      "precached": true
     },
     {
@@ -17231,6 +17731,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -17298,7 +17803,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14379954,
+   "bytes": 14386591,
    "bytes_complete": true
   },
   "last-line": {
@@ -17395,12 +17900,12 @@
     },
     {
      "path": "games/last-line/index.html",
-     "bytes": 17894,
+     "bytes": 18012,
      "precached": true
     },
     {
      "path": "games/last-line/info.py",
-     "bytes": 2563,
+     "bytes": 2608,
      "precached": true
     },
     {
@@ -17430,7 +17935,7 @@
     },
     {
      "path": "games/last-line/pc.html",
-     "bytes": 19664,
+     "bytes": 19782,
      "precached": true
     },
     {
@@ -17460,7 +17965,7 @@
     },
     {
      "path": "games/last-line/sources.json",
-     "bytes": 782,
+     "bytes": 1167,
      "precached": true
     },
     {
@@ -17572,7 +18077,7 @@
     },
     {
      "path": "shared/level-select.js",
-     "bytes": 28868,
+     "bytes": 29222,
      "precached": true
     },
     {
@@ -17651,6 +18156,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -17708,7 +18228,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14361510,
+   "bytes": 14393924,
    "bytes_complete": true
   },
   "material-match": {
@@ -17815,7 +18335,7 @@
     },
     {
      "path": "games/material-match/index.html",
-     "bytes": 16935,
+     "bytes": 17014,
      "precached": true
     },
     {
@@ -17845,7 +18365,7 @@
     },
     {
      "path": "games/material-match/pc.html",
-     "bytes": 18819,
+     "bytes": 18898,
      "precached": true
     },
     {
@@ -17880,7 +18400,7 @@
     },
     {
      "path": "games/material-match/sources.json",
-     "bytes": 13496,
+     "bytes": 13803,
      "precached": true
     },
     {
@@ -18041,6 +18561,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -18113,7 +18638,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14458960,
+   "bytes": 14465589,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -18195,7 +18720,7 @@
     },
     {
      "path": "games/orbit-maths/index.html",
-     "bytes": 19220,
+     "bytes": 19296,
      "precached": true
     },
     {
@@ -18220,7 +18745,7 @@
     },
     {
      "path": "games/orbit-maths/pc.html",
-     "bytes": 21197,
+     "bytes": 21273,
      "precached": true
     },
     {
@@ -18295,7 +18820,7 @@
     },
     {
      "path": "games/orbit-maths/sources.json",
-     "bytes": 1834,
+     "bytes": 2141,
      "precached": true
     },
     {
@@ -18456,6 +18981,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -18528,7 +19058,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14429773,
+   "bytes": 14436396,
    "bytes_complete": true
   },
   "overclock": {
@@ -18635,7 +19165,7 @@
     },
     {
      "path": "games/overclock/index.html",
-     "bytes": 18442,
+     "bytes": 18516,
      "precached": true
     },
     {
@@ -18670,7 +19200,7 @@
     },
     {
      "path": "games/overclock/sources.json",
-     "bytes": 590,
+     "bytes": 897,
      "precached": true
     },
     {
@@ -18831,6 +19361,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -18918,7 +19453,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14376506,
+   "bytes": 14383051,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -18985,7 +19520,7 @@
     },
     {
      "path": "games/pattern-match/index.html",
-     "bytes": 17873,
+     "bytes": 17951,
      "precached": true
     },
     {
@@ -19010,7 +19545,7 @@
     },
     {
      "path": "games/pattern-match/pc.html",
-     "bytes": 19917,
+     "bytes": 19995,
      "precached": true
     },
     {
@@ -19035,7 +19570,7 @@
     },
     {
      "path": "games/pattern-match/sources.json",
-     "bytes": 1330,
+     "bytes": 1637,
      "precached": true
     },
     {
@@ -19221,6 +19756,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -19288,7 +19828,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14358181,
+   "bytes": 14364808,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -19370,7 +19910,7 @@
     },
     {
      "path": "games/query-the-archive/index.html",
-     "bytes": 18216,
+     "bytes": 18298,
      "precached": true
     },
     {
@@ -19390,7 +19930,7 @@
     },
     {
      "path": "games/query-the-archive/pc.html",
-     "bytes": 20236,
+     "bytes": 20318,
      "precached": true
     },
     {
@@ -19450,7 +19990,7 @@
     },
     {
      "path": "games/query-the-archive/sources.json",
-     "bytes": 1812,
+     "bytes": 2119,
      "precached": true
     },
     {
@@ -19611,6 +20151,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -19683,7 +20228,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14365685,
+   "bytes": 14372320,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -19760,7 +20305,7 @@
     },
     {
      "path": "games/repair-the-ships-code/index.html",
-     "bytes": 17813,
+     "bytes": 17899,
      "precached": true
     },
     {
@@ -19820,7 +20365,7 @@
     },
     {
      "path": "games/repair-the-ships-code/pc.html",
-     "bytes": 19750,
+     "bytes": 19836,
      "precached": true
     },
     {
@@ -19865,7 +20410,7 @@
     },
     {
      "path": "games/repair-the-ships-code/sources.json",
-     "bytes": 2006,
+     "bytes": 2313,
      "precached": true
     },
     {
@@ -20021,6 +20566,11 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
      "path": "shared/sfx.css",
      "bytes": 1039,
      "precached": true
@@ -20088,7 +20638,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14391516,
+   "bytes": 14398159,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -20120,7 +20670,7 @@
     },
     {
      "path": "games/trade-empire/index.html",
-     "bytes": 109818,
+     "bytes": 109943,
      "precached": true
     },
     {
@@ -20135,7 +20685,7 @@
     },
     {
      "path": "games/trade-empire/pc.html",
-     "bytes": 113232,
+     "bytes": 113357,
      "precached": true
     },
     {
@@ -20155,7 +20705,7 @@
     },
     {
      "path": "games/trade-empire/sources.json",
-     "bytes": 398,
+     "bytes": 725,
      "precached": false
     },
     {
@@ -20492,7 +21042,7 @@
     },
     {
      "path": "shared/level-select.js",
-     "bytes": 28868,
+     "bytes": 29222,
      "precached": true
     },
     {
@@ -20586,6 +21136,21 @@
      "precached": true
     },
     {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
      "path": "shared/site-settings.js",
      "bytes": 11224,
      "precached": false
@@ -20668,7 +21233,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15079876,
+   "bytes": 15112201,
    "bytes_complete": true
   }
  }

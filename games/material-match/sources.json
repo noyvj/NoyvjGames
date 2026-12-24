@@ -385,6 +385,11 @@
       "by": "Pyodide contributors",
       "url": "https://pyodide.org/",
       "note": "Runs the game's Python in the browser."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
     }
   ]
 }

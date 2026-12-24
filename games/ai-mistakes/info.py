@@ -18,7 +18,7 @@ PLEDGE = (
     "Nothing is lost. A wrong pick only means look again, the best mark is kept, and every case can be checked again.",
     "No luck. Pip's answer is worked out from the examples you can see, the same every time. A program proves every case: each mistake "
     "has one change that shows its cause, and only one kind of mistake fits.",
-    "No sound, no pictures from anywhere else, no purchases, no leaderboards and no ads inside a case.",
+    "No sound unless you switch it on in the site settings, no pictures from anywhere else, no purchases, no leaderboards and no ads inside a case.",
 )
 
 HOW = (

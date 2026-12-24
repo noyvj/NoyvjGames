@@ -21,7 +21,7 @@ HOW = (
 PLEDGE = (
     "Nothing is timed. Every decision is made between waves, and you can take as long as you like.",
     "No luck is needed for any achievement or star: the campaign gardens have been checked to be holdable without losing a life.",
-    "No sound, no ads inside the game, no purchases, no energy. State is always shown in shapes and words as well as colour.",
+    "No sound unless you switch it on in the site settings, no ads inside the game, no purchases, no energy. State is always shown in shapes and words as well as colour.",
     "Effects can be switched off: the replay itself, shot lines, smooth movement, and the board markers.",
 )
 

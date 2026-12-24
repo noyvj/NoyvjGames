@@ -3,10 +3,28 @@
   "updated": "2026-12-24",
   "research": [],
   "inspiration": [
-    {"title": "Tower defence games", "kind": "other", "note": "The genre of placing defences by a path and holding it against waves. Last Line borrows the genre, not any one game's maps, towers or art."},
-    {"title": "Recursive backtracker mazes", "kind": "other", "note": "A well-known maze generation algorithm; the game then opens some dead ends so there are loops, and changes the walls from wave to wave."}
+    {
+      "title": "Tower defence games",
+      "kind": "other",
+      "note": "The genre of placing defences by a path and holding it against waves. Last Line borrows the genre, not any one game's maps, towers or art."
+    },
+    {
+      "title": "Recursive backtracker mazes",
+      "kind": "other",
+      "note": "A well-known maze generation algorithm; the game then opens some dead ends so there are loops, and changes the walls from wave to wave."
+    }
   ],
   "other": [
-    {"title": "Pyodide", "by": "The Pyodide project", "url": "https://pyodide.org/", "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."}
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
   ]
 }

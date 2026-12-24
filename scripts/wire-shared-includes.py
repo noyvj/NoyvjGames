@@ -29,7 +29,7 @@ EXCLUDE_GAMES = set()
 NEXT_UP_LATER = set()
 # AU-3: games whose folder another session was editing when the sound cues were rolled out; remove a slug
 # (and run this script and scripts/generate-pc-pages.py) to give it the achievement and level sounds.
-SFX_LATER = {"aftermath", "thaw"}
+SFX_LATER = set()
 # Hub pages that load shared/theme.js and are public (owner pages and the 404 shell are left out).
 HUB_PAGES = ["index.html", "settings.html", "help.html", "credits.html", "achievements.html",
              "map.html", "my-stats.html", "steward.html", "whats-new.html", "roadmap.html", "sources.html", "terms.html",
