@@ -59,6 +59,22 @@
     $("fire-button").focus({ preventScroll: true });
   });
   A.renderers.push(renderLockin);
+
+  // ---- vibration, where the browser allows it: a thump as the module fires, then pulses that grow longer and more the hotter the reactor is ----
+  A.heatBuzz = function (fired, heat, melted) {
+    var pattern = [fired ? 35 : 10];
+    if (melted) return pattern.concat([50, 60, 40, 100, 40, 160]);
+    for (var k = 1; k <= Math.min(5, Math.ceil(heat / 2)); k++) pattern.push(k === 1 ? 70 : 30, 8 + k * 9);
+    return pattern;
+  };
+  A.onFired = function (before, next) {
+    var root = document.documentElement;
+    if (!A.isPhone() || !navigator.vibrate || root.getAttribute("data-haptics") === "off" || root.getAttribute("data-reduced-motion") === "true") return;
+    var heat = next.run && next.phase !== "cleared" ? next.run.heat : 0;
+    var melted = Boolean(next.run && next.run.log.some(function (line) { return line.indexOf("Meltdown") === 0; }));
+    try { navigator.vibrate(A.heatBuzz(!before.slots[0].off, heat, melted)); } catch (e) { /* a buzz is only a nicety */ }
+  };
+  if (!navigator.vibrate) $("haptics-row").hidden = true;
   document.addEventListener("overclock-settings", redraw);
   function fitRing() {
     var ringEl = $("ring");

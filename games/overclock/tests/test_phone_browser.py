@@ -189,3 +189,25 @@ def test_overclock_needs_a_slide_or_two_presses(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_firing_thumps_and_heat_buzzes_longer(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        try:
+            engage(page)
+            page.tap("#fire-button")
+            assert page.evaluate("window.__buzz") == [[35]]
+            page.evaluate("window.OverclockApp.toggleOverclock()")
+            page.tap("#fire-button")
+            hot = page.evaluate("window.__buzz[1]")
+            assert hot[0] == 35 and len(hot) > 1
+            assert page.evaluate("window.OverclockApp.heatBuzz(true, 10, false).length > window.OverclockApp.heatBuzz(true, 3, false).length")
+            page.tap("#settings-toggle-button")
+            page.uncheck("#haptics-checkbox")
+            page.evaluate("window.__buzz.length = 0")
+            page.tap("#fire-button")
+            assert page.evaluate("window.__buzz") == []
+            assert page.page_errors == []
+        finally:
+            browser.close()

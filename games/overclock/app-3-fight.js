@@ -187,6 +187,7 @@
     var next = A.send({ action: "fire", overclock: overclock });
     if (!next) return;
     var after = next.run;
+    if (A.onFired) A.onFired(before, next);
     A.sound(next.phase === "cleared" ? "success" : overclock ? "confirm" : "tap");
     if (window.OverclockFx && after) window.OverclockFx.turned(before, after, next.phase);
     // The Fire button may have gone: keep a keyboard or screen reader player on the next thing to press.
