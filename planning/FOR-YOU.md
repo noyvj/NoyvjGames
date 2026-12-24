@@ -428,16 +428,3 @@ Recommended: yes, otherwise doing little often passes.
 ### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
 
 Recommended: yes.
-
-### SS1. Shared Station (not on the hub yet): 12 older games keep no local save, so their rooms only fill in when you are signed in or have used an in-game Save. Is that acceptable?
-
-Recommended: yes, as long as the room says why it is empty.
-
-### TE1. Difficulty: in Trade Empire, Hard switches on the existing Blackout mode (and it is locked during a Dark Run). OK?
-
-Recommended: yes.
-
-### PB1. Difficulty: Pocket Bazaar's Daily Market keeps Normal star bars whatever you choose. OK?
-
-Recommended: yes, so everyone's daily is scored the same way.
-

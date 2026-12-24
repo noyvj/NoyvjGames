@@ -488,21 +488,6 @@
        "n": "Hb2",
        "text": "**Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?** Recommended: yes.",
        "answered": false
-      },
-      {
-       "n": "SS1",
-       "text": "**Shared Station (not on the hub yet): 12 older games keep no local save, so their rooms only fill in when you are signed in or have used an in-game Save. Is that acceptable?** Recommended: yes, as long as the room says why it is empty.",
-       "answered": false
-      },
-      {
-       "n": "TE1",
-       "text": "**Difficulty: in Trade Empire, Hard switches on the existing Blackout mode (and it is locked during a Dark Run). OK?** Recommended: yes.",
-       "answered": false
-      },
-      {
-       "n": "PB1",
-       "text": "**Difficulty: Pocket Bazaar's Daily Market keeps Normal star bars whatever you choose. OK?** Recommended: yes, so everyone's daily is scored the same way.",
-       "answered": false
       }
      ]
     }
