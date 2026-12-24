@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Under the Timeline chart you can now tick Compare with the site median: a dotted line showing the middle of other players' best normal-settings sessions, tick by tick. It appears only once at least three saved sessions reach that far."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy switches the Coach hints on; Hard is the Forest ranger rule you already had in the menu, which starts a new forest and asks first if yours has been played."
     },
     {

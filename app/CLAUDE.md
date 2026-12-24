@@ -161,7 +161,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_admin_users.py** (admin): GET /admin/users?include_test -> list of `AdminUserOut` (`id`, `username`, `email`, `is_test`, `created_at`, `save_count`); PATCH /admin/users/{user_id}: `UserTestFlagIn` (`is_test`) -> `AdminUserOut`
 
-**routes_stats.py** (public, read-only, groups smaller than `MIN_BUCKET` suppressed): GET /stats/games -> `min_bucket`, `games`; GET /stats/games/{game_id}; GET /stats/games/{game_id}/percentile?field&value -> `game_id`, `field`, `suppressed`, `min_bucket`, `count`, `percentile`; GET /stats/achievements -> `min_bucket`, `games`
+**routes_stats.py** (public, read-only, groups smaller than `MIN_BUCKET` suppressed): GET /stats/games -> `min_bucket`, `games`; GET /stats/games/{game_id}; GET /stats/games/{game_id}/percentile?field&value -> `game_id`, `field`, `suppressed`, `min_bucket`, `count`, `percentile`; GET /stats/achievements -> `min_bucket`, `games`; GET /stats/games/{game_id}/ghost?series -> `series`, `suppressed`, `min_bucket`, `count`, `trace` (Z-3f site-median ghost from the traces inside saves: canopy, grid, trade-empire; one per account)
 
 **routes_leaderboards.py**: GET /leaderboards/{game_id}/{board} -> `game_id`, `board`, `label`, `order`, `entries`, `mine`; session?. PUT same path: `LeaderboardSubmit` (`score`, `detail?`) -> `accepted`, `improved`, `score`, `rank` (or `accepted`, `reason`); session. DELETE same path -> `removed`; session
 

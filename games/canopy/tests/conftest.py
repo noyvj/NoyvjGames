@@ -208,6 +208,7 @@ ELEMENT_IDS = [
     "timeline-chart",
     "timeline-legend",
     "ghost-note",
+    "site-median-note",
     "ghost-toggle",
     "forest-frame-select",
     "forest-palette-select",

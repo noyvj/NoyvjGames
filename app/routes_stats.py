@@ -3,6 +3,8 @@
 Read-only, small groups suppressed; see stats.py.
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
@@ -86,6 +88,56 @@ def stats_game_percentile(
         "min_bucket": stats.MIN_BUCKET,
         "count": len(values),
         "percentile": stats.percentile_of(values, value),
+    }
+
+
+def _game_traces(db: Session, game_id: str, series: str) -> list:
+    """Z-3f: one best-run trace per account (the newest save that has one), plus one per anonymous save."""
+    key = f"trace:{game_id}:{series}"
+    cached = stats.cache_get(key)
+    if cached is not None:
+        return cached
+    rows = (
+        db.query(Save.user_id, Save.save_data)
+        .filter(Save.game_id == game_id)
+        .filter(or_(Save.user_id.is_(None), ~Save.user_id.in_(_test_user_ids(db))))
+        .order_by(Save.updated_at.desc())
+        .limit(stats.MAX_SAVES_SCANNED)
+        .all()
+    )
+    path = stats.STATS_TRACES[game_id][series]
+    seen, traces = set(), []
+    for user_id, save_data in rows:
+        if user_id is not None and user_id in seen:
+            continue
+        trace = stats.read_trace(save_data, path)
+        if trace is None:
+            continue
+        seen.add(user_id)
+        traces.append(trace)
+    stats.cache_put(key, traces)
+    return traces
+
+
+@router.get("/stats/games/{game_id}/ghost")
+def stats_game_ghost(game_id: str, response: Response, series: Optional[str] = None, db: Session = Depends(get_db)):
+    """Z-3f: the site-median ghost line (stats.py, "the site-median ghost")."""
+    available = stats.STATS_TRACES.get(game_id)
+    if available is None:
+        raise HTTPException(status_code=404, detail="No ghost line for this game")
+    series = series if series is not None else next(iter(available))
+    if series not in available:
+        raise HTTPException(status_code=404, detail="Unknown ghost series")
+    response.headers["Cache-Control"] = STATS_CACHE_CONTROL
+    traces = _game_traces(db, game_id, series)
+    median = stats.median_trace(traces)
+    return {
+        "game_id": game_id,
+        "series": series,
+        "suppressed": median is None,
+        "min_bucket": stats.MIN_BUCKET,
+        "count": None if median is None else len(traces),
+        "trace": median,
     }
 
 

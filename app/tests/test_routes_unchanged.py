@@ -53,6 +53,7 @@ EXPECTED_ROUTES = [
     ("GET", "/stats/games"),
     ("GET", "/stats/games/{game_id}"),
     ("GET", "/stats/games/{game_id}/percentile"),
+    ("GET", "/stats/games/{game_id}/ghost"),
     ("GET", "/stats/achievements"),
     ("GET", "/leaderboards/{game_id}/{board}"),
     ("PUT", "/leaderboards/{game_id}/{board}"),
