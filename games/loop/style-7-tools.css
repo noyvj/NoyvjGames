@@ -93,3 +93,22 @@ body.loop-phone .loop-goods-cards { display: block; }
 .loop-goods-card button { min-height: 44px; min-width: 44px; margin: 0; }
 .loop-goods-ask { flex: 1 1 100%; order: 2; font-weight: 700; }
 .loop-goods-ask ~ button { order: 3; flex: 1 1 0; }
+.loop-print-row { display: none; }
+body.loop-phone .loop-print-row { display: flex; }
+/* Large print: names and numbers about twice the size, in two lines so the ring still fits a 320px screen. */
+body.loop-phone.loop-large-print .loop-ring.loop-ring--live { width: 236px; height: 236px; margin: 3.6rem auto 4rem; }
+body.loop-phone.loop-large-print .loop-ring--live .loop-ring-node { width: 56px; height: 56px; font-size: 1.6rem; }
+body.loop-phone.loop-large-print .loop-ring-label { font-size: 1.15rem; line-height: 1.2; white-space: pre; text-align: center; }
+body.loop-phone.loop-large-print .loop-ring-label::before { content: attr(data-name) "\A"; }
+body.loop-phone.loop-large-print .loop-ring-node--repair .loop-ring-label { top: auto; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); }
+body.loop-phone.loop-large-print .loop-mini-units { font-size: 12px; }
+body.loop-phone.loop-large-print .loop-mini-percent { font-size: 18px; }
+body.loop-phone.loop-large-print .loop-compare figcaption { font-size: 1.1rem; }
+body.loop-phone.loop-large-print #chain-flow-section { font-size: 1.15rem; }
+body.loop-phone.loop-large-print #chain-flow .chain-label { font-size: 1.2rem; }
+body.loop-phone.loop-large-print #chain-flow-message,
+body.loop-phone.loop-large-print #trade-network-display { font-size: 1.15rem; }
+/* The four stages go two by two, so the bigger words are not broken. */
+body.loop-phone.loop-large-print #chain-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.4rem 0.2rem; }
+body.loop-phone.loop-large-print #chain-flow > .chain-stage { min-width: 0; }
+body.loop-phone.loop-large-print #chain-flow > :nth-child(4) { display: none; }

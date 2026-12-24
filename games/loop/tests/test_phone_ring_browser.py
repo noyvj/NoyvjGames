@@ -121,3 +121,25 @@ def test_a_left_swipe_on_a_goods_card_asks_and_then_relabels(base):
         page.wait_for_selector('.loop-goods-card--current[data-goods="furniture"]')
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
         browser.close()
+
+
+def test_large_print_enlarges_the_ring_and_keeps_it_on_one_screen(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320, height=640)
+        size = "parseFloat(getComputedStyle(document.querySelector('#loop-ring-node-recycle .loop-ring-label')).fontSize)"
+        small = page.evaluate(size)
+        page.evaluate("document.getElementById('loop-large-print-checkbox').click()")
+        assert page.evaluate(size) >= small * 1.4
+        for measure in ("repair", "reuse", "recycle"):
+            box = page.locator("#loop-ring-node-%s .loop-ring-label" % measure).bounding_box()
+            assert box["x"] >= 0 and box["x"] + box["width"] <= 320
+        tops = [page.locator("#loop-ring-node-%s .loop-ring-label" % m).bounding_box() for m in ("repair", "recycle")]
+        assert tops[1]["y"] + tops[1]["height"] - tops[0]["y"] < 640 - 92 - 176  # names, numbers and ring fit between the bars
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.reload()
+        page.wait_for_selector("#loop-ring-view", state="attached", timeout=90000)
+        assert page.evaluate("document.body.classList.contains('loop-large-print')")
+        page.evaluate("document.getElementById('settings-reset-button').click()")
+        assert not page.evaluate("document.body.classList.contains('loop-large-print')")
+        assert page.page_errors == []
+        browser.close()
