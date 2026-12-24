@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "minutes-panel", "toggle": "minutes-toggle-button", "title": "Minutes of the Committee"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "How it works"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#difficulty-slot", "#method-tip", "#toast", "#engine-status"], "stage": ["#main-stage"], "side": [], "hidden": [".tagline", "#hud"]}; window.NOYVJ_PC_HINTS = [["←↑↓→", "Move over the timeline"], ["Enter", "Place the armed action"], ["1-9", "Arm an action"], ["Del", "Clear a cell"], ["S", "Standby"], ["Ctrl+Z", "Undo"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["Ctrl+C", "Copy selected actions"], ["Ctrl+V", "Paste to target row"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["minutes-toggle-button", "📜"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": []}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = [[".plan-controls", ".plan-side"]]; window.NOYVJ_PC_READOUTS = [["#hud-cash", "💰", "Cash"], ["#hud-rep", "⭐", "Reputation"], ["#hud-status", "🎬", "Now"]]; window.NOYVJ_PC_SIDE_LABEL = "Crew and checks";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "minutes-panel", "toggle": "minutes-toggle-button", "title": "Minutes of the Committee"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "How it works"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#difficulty-slot", "#method-tip", "#toast", "#engine-status"], "stage": ["#main-stage"], "side": [], "hidden": [".tagline", "#hud"]}; window.NOYVJ_PC_HINTS = [["J K L", "Playback: back, play or pause, forward"], ["←↑↓→", "Move over the timeline"], ["Enter", "Place the armed action"], ["1-9", "Arm an action"], ["Del", "Clear a cell"], ["S", "Standby"], ["Ctrl+Z", "Undo"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["Ctrl+C", "Copy selected actions"], ["Ctrl+V", "Paste to target row"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["minutes-toggle-button", "📜"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": []}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = [[".plan-controls", ".plan-side"]]; window.NOYVJ_PC_READOUTS = [["#hud-cash", "💰", "Cash"], ["#hud-rep", "⭐", "Reputation"], ["#hud-status", "🎬", "Now"]]; window.NOYVJ_PC_SIDE_LABEL = "Crew and checks";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="heist-committee" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Heist Committee - NoyvjGames (Desktop)</title>
@@ -188,6 +188,11 @@
     </section>
     <div id="board-cards" class="card-row"></div>
     <div id="board-standing" class="panel"></div>
+    <section id="past-jobs" class="panel past-jobs" aria-labelledby="past-jobs-heading" hidden>
+      <h3 id="past-jobs-heading">Past jobs</h3>
+      <p class="note">Swipe a job sideways, or press Replay, to watch it again.</p>
+      <ul id="past-jobs-list"></ul>
+    </section>
   </section>
 
   <section id="phase-scout" class="phase" hidden aria-labelledby="scout-heading">
@@ -288,6 +293,9 @@
 <script src="app.js"></script>
 <script src="plan.js"></script>
 <script src="play.js"></script>
+<script src="mobile-plan.js"></script>
+<script src="story-cards.js"></script>
+<script src="past-jobs.js"></script>
 <script src="daily.js"></script>
 <script src="timeline-zoom.js"></script>
 <script src="../../shared/last-played.js" data-game-id="heist-committee"></script>
@@ -306,6 +314,7 @@
       "Plan: arrow keys move over the timeline, Enter places the armed action, Delete clears a cell, S puts a crew member on Standby",
       "Plan: 1 to 9 pick an action from the tray, Escape puts it down, Ctrl+Z undoes and Ctrl+Shift+Z redoes",
       "Playback: Next beat reveals one beat at a time, Play only auto-advances if you want it to",
+      "Desktop playback: J looks back a beat, K plays or pauses, L goes forward, S changes the speed",
     ],
   });
 </script>

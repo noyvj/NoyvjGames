@@ -117,25 +117,13 @@
       <button id="howto-toggle-button" class="secondary" type="button">📖 How to Play</button>
       <button id="achievements-toggle-button" class="secondary" type="button">Loading...</button>
       <button id="sandbox-toggle-button" class="secondary" type="button" data-sandbox-toggle title="Direct the background while AI stewards run the regions. Your real game is untouched and nothing is saved.">🧪 Director sandbox</button>
-      <!-- K16 (planning/TODO.md "What's New" changelog, site-wide goal):
-           a small in-game highlights panel, same hidden-until-opened idiom
-           as the achievements panel above. -->
+      <!-- K16: What's New. -->
       <button id="changelog-toggle-button" class="secondary" type="button">Loading...</button>
-      <!-- G11 (planning/TODO.md, needs Z1): cross-player "average
-           acceleration factor" comparison, same hidden-until-opened idiom
-           as the achievements/changelog panels above. See game.py's
-           update_community_compare_panel()/_request_community_comparison()
-           and this file's own window.thawCompare hook below -- follows
-           Grid's C15 architecture exactly. -->
+      <!-- G11: cross-player average acceleration factor (community-compare.js). -->
       <button id="community-compare-toggle-button" class="secondary" type="button">Loading...</button>
-      <!-- G7: an optional "deeper data view" alongside the in-game graph --
-           real published atmospheric methane data, same hidden-until-opened
-           idiom as the panels above. -->
+      <!-- G7: the deeper data view. -->
       <button id="climate-scientist-toggle-button" class="secondary" type="button">Loading...</button>
-      <!-- Site-wide settings panel (planning/TODO.md, origin A9): consolidated
-           text-scale + reduced-motion controls. See settings.js -- plain JS,
-           independent of Pyodide, same as Continuum's Phase 5
-           accessibility.js/Aftermath+Herd's settings.js this pattern is modeled on. -->
+      <!-- Settings panel (settings.js). -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
     <div id="howto-panel" class="section" hidden></div>
@@ -401,7 +389,7 @@
         <p id="archive-row-c" class="archive-row"></p>
       </div>
       <details id="science-log-details" class="science-log">
-        <summary>📓 Scientist's log (<span id="science-log-count">0</span>)</summary>
+        <summary>📓 Scientist's log (<span id="science-log-count">0</span>)<span id="science-log-unread" class="log-unread"></span></summary>
         <!-- G-18 / G-19: filter chips, search, plain-text export and pinning. -->
         <div class="log-tools">
           <div class="log-chips" role="group" aria-label="Filter the log">
@@ -413,6 +401,9 @@
           </div>
           <input id="log-search" class="log-search" type="search" maxlength="60" placeholder="Search the log" aria-label="Search the log">
           <button type="button" id="log-export-button" class="secondary">Copy log as text</button>
+          <!-- R4-THMO-3: phone only (log-inbox.js). -->
+          <button type="button" id="log-mark-all-read" class="secondary log-inbox-button">Mark all read</button>
+          <button type="button" id="log-show-read" class="secondary log-inbox-button" aria-pressed="false">Show read entries</button>
         </div>
         <p id="log-pin-note" class="comparison-message"></p>
         <p id="log-status" class="comparison-message" role="status"></p>
@@ -595,8 +586,7 @@
         <span class="invest-forecast" id="monitor-forecast"></span>
       </div>
 
-      <!-- R4-THMO-2: phones only (style.css): plan how to split Region A's funds with a draggable bar and big plus and minus
-           buttons, then press one button to make the investments through the normal Invest buttons above. Nothing is spent until then. -->
+      <!-- R4-THMO-2: phone split planner (mobile-invest.js). -->
       <details id="mobile-invest-details" class="mobile-invest-details">
         <summary>Plan a split with a bar</summary>
         <div id="mobile-invest-bar" class="mobile-invest-bar">
@@ -640,14 +630,6 @@
           </div>
         </div>
       </details>
-    </div>
-
-    <!-- R4-THMO-7: one-region focus mode for phones (CSS shows the buttons under 600px). "All" is the normal view. -->
-    <div id="focus-mode-dots" class="focus-mode-dots" role="group" aria-label="Show one region at a time">
-      <button type="button" id="focus-dot-all" class="secondary focus-dot focus-dot--active" aria-pressed="true" aria-label="Show every region">All</button>
-      <button type="button" id="focus-dot-a" class="secondary focus-dot" aria-pressed="false" aria-label="Focus on Region A">A</button>
-      <button type="button" id="focus-dot-b" class="secondary focus-dot" aria-pressed="false" aria-label="Focus on Region B">B</button>
-      <button type="button" id="focus-dot-c" class="secondary focus-dot" aria-pressed="false" aria-label="Focus on Region C">C</button>
     </div>
 
     <div id="region-comparison" class="section region-comparison">
@@ -842,28 +824,29 @@
         <button id="feedback-yes-button" class="secondary">Yes</button>
         <button id="feedback-no-button" class="secondary">No</button>
       </div>
-      <!--
-        Iteration Pass 3: Thaw is the most doom-prone game in the hub, so
-        this second question checks the specific risk that pass targets —
-        whether the intervention lever read as actually working, not just
-        the game's message landing in general.
-      -->
+      <!-- Iteration Pass 3: did the intervention lever read as working? -->
       <p class="feedback-question">Did your preservation/monitoring investments feel like they were actually working?</p>
       <div class="feedback-buttons">
         <button id="feedback-intervention-yes-button" class="secondary">Yes</button>
         <button id="feedback-intervention-no-button" class="secondary">No</button>
       </div>
-      <!-- G20: a dedicated optional free-text field for the intervention
-           question specifically, separate from the general comment box
-           below — lets a player elaborate on *why* it did or didn't feel
-           like it was working without that detail getting mixed into a
-           more general closing thought. -->
+      <!-- G20: optional free text for the intervention question. -->
       <textarea id="feedback-intervention-comment" class="feedback-comment" placeholder="Optional: what specifically felt like it was (or wasn't) working?"></textarea>
       <textarea id="feedback-comment" class="feedback-comment" placeholder="One more thought? (optional)"></textarea>
       <button id="feedback-submit-button" class="secondary" disabled>Select Yes or No for both questions first</button>
       <p id="feedback-status" class="feedback-status"></p>
     </div>
   </div>
+
+  <!-- R4-THMO-1: phone tab bar (focus-mode.js, log-inbox.js); outside #game so it can be fixed. -->
+  <nav id="focus-mode-dots" class="focus-mode-dots" aria-label="Show one region at a time">
+    <button type="button" id="focus-dot-all" class="secondary focus-dot focus-dot--active" data-region="all" aria-pressed="true" aria-label="Show every region">All</button>
+    <button type="button" id="focus-dot-a" class="secondary focus-dot" data-region="a" aria-pressed="false" aria-label="Focus on Region A">A</button>
+    <button type="button" id="focus-dot-b" class="secondary focus-dot" data-region="b" aria-pressed="false" aria-label="Focus on Region B">B</button>
+    <button type="button" id="focus-dot-c" class="secondary focus-dot" data-region="c" aria-pressed="false" aria-label="Focus on Region C">C</button>
+    <button type="button" id="focus-dot-d" class="secondary focus-dot" data-region="d" aria-pressed="false" aria-label="Focus on Region D, the worst case">D</button>
+    <button type="button" id="focus-dot-log" class="secondary focus-dot log-tab" aria-label="Open the scientist's log">📓<span id="log-tab-badge" class="log-tab-badge" hidden></span></button>
+  </nav>
 
   <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
   <div class="ad-bar ad-bar--bottom">
@@ -910,13 +893,15 @@
   <script src="../../shared/offline-status.js" data-game-id="thaw"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="thaw"></script>
   <script src="../../shared/achievement-stats.js" data-game-id="thaw"></script>
-  <!-- Z4 (site-wide goal): "?" shows a keyboard-shortcuts help overlay,
-       Esc closes whichever panel is open. See shared/keyboard-shortcuts.js. -->
+  <!-- Z4: keyboard shortcuts help. -->
   <script src="../../shared/keyboard-shortcuts.js"></script>
   <script src="shortcuts.js"></script>
   <script src="mobile-invest.js"></script>
   <script src="haptic-feedback.js"></script>
   <script src="focus-mode.js"></script>
+  <script src="log-inbox.js"></script>
+  <script src="region-compare.js"></script>
+  <script src="skip-ahead.js"></script>
   <script src="landscape-grid.js"></script>
   <script src="info-page-swipe.js"></script>
   <script src="archive-swipe.js"></script>

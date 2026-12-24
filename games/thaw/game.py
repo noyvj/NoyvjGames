@@ -28,9 +28,10 @@ from thaw_handlers import (
     on_temp_unit_change, on_toggle_achievements, on_toggle_archive, on_toggle_changelog,
     on_climate_scientist_click, on_toggle_climate_scientist, on_toggle_community_compare, on_toggle_framing, on_toggle_hard_mode,
     on_toggle_hold_the_line, on_toggle_info_page, on_toggle_long_game, on_toggle_worst_case_region, on_undo,
-    on_desk_keydown, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
+    on_desk_keydown, skip_ahead, skip_plan_text, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
 )
 from thaw_challenge import set_start_hook
+from thaw_graphs import region_overlay_html  # noqa: F401  (region-compare.js calls it)
 from thaw_model import SECONDARY_REGIONS
 from thaw_presets import PRESET_WEIGHTS, load_confirm_threshold, preset_tooltip_text
 from thaw_renderer import render

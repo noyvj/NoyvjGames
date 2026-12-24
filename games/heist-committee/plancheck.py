@@ -115,6 +115,73 @@ def check(content, target_id, crew_ids, plan, gear_ids=(), relations=None, hidde
     return messages, preview, pairs
 
 
+_WHEN = {"same_beat": "working the same beat", "neighbour_lane": "in neighbouring lanes in the same beat",
+         "adjacent_beat": "in beats next to each other"}
+
+
+def ties(content, crew_ids, relations, known_quirks):
+    """R4-HCPC-10: every clash, friendship and coaching pair among these crew, for seating them. A pair that only
+    exists because of a quirk nobody has seen yet is left out, so nothing hidden is given away."""
+    out = []
+
+    def seen(cid, selector):
+        kind, _, value = selector.partition(":")
+        member = content.crew[cid]
+        return kind != "trait" or value == member.get("trait") or (value == member.get("quirk") and cid in known_quirks)
+
+    def add(a, b, kind, text):
+        out.append({"a": a, "b": b, "kind": kind, "text": text})
+
+    ids = list(crew_ids)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            first, second = content.crew[a], content.crew[b]
+            names = (first["short"], second["short"])
+            relation = relations.get("|".join(sorted((a, b))))
+            if relation == "friends":
+                add(a, b, "friends", "%s and %s are friends: a little better working the same beat." % names)
+            elif relation == "feud" or b in first.get("rival_of", []) or a in second.get("rival_of", []):
+                add(a, b, "clash", "%s and %s do not get along: worse, and noisy, working the same beat." % names)
+            for x, y in ((a, b), (b, a)):
+                member, other = content.crew[x], content.crew[y]
+                if y in member.get("mentor_of", []):
+                    add(x, y, "mentor", "%s coaches %s: a little better working the same or the next beat."
+                        % (member["short"], other["short"]))
+                for rule in content.pair_rules:
+                    if engine._matches(content, member, rule["a"]) and engine._matches(content, other, rule["b"]) \
+                            and seen(x, rule["a"]) and seen(y, rule["b"]):
+                        effect = rule["effect"]
+                        bad = effect.get("margin", 0) < 0 or "noise" in effect.get("emits", [])
+                        line = rule["line"].replace("{a}", member["short"]).replace("{b}", other["short"])
+                        add(x, y, "clash" if bad else "friends", "%s Only when %s." % (line, _WHEN[rule["geometry"]]))
+    return out
+
+
+def chain_notes(content, action, start, span, known_ids):
+    """R4-HCPC-1: what this action could set off, as plain sentences. Only trouble the player already knows about
+    (scouted or met before) is named, so the card never gives away more than the case file."""
+    good = list(action.get("emits_success", []))
+    bad = list(action.get("emits_fail", []))
+    noise = int(action.get("noise", 0))
+    if noise >= 2 and "noise" not in good:
+        good.append("noise")
+    if noise >= 1 and "noise" not in bad:
+        bad.append("noise")
+    out = []
+    for when, tags in (("Doing it", good), ("If it goes badly", [t for t in bad if t not in good])):
+        for tag in tags:
+            names = []
+            for cid in known_ids:
+                comp = content.complications[cid]
+                wanted = list(comp.get("requires", [])) + list(comp.get("requires_any", []))
+                lo, hi = comp["beats"]
+                if tag in wanted and hi >= start + 1 and lo <= start + span + 1:
+                    names.append(comp["name"])
+            if names:
+                out.append("%s raises %s, which could set off: %s." % (when, content.tag_label(tag).lower(), ", ".join(names)))
+    return out
+
+
 def _sketch(content, crew_ids, plan):
     """A plan in words, one sentence per crew member with anything to do."""
     out = []

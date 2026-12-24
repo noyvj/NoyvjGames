@@ -109,21 +109,42 @@ html[data-layout="pc"] .pc-readout { color: var(--text); }
 #pc-playback-log h3 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--accent); }
 #pc-playback-log-content { flex: 1; overflow-y: auto; margin-top: 0.5rem; font-family: monospace; white-space: pre-wrap; line-height: 1.4; }
 #pc-log-popout-button, #pc-log-close-button { margin-top: 0.5rem; align-self: flex-end; background: var(--btn-bg); border: 1px solid var(--btn-border); padding: 0.3rem 0.6rem; cursor: pointer; font-size: 0.85rem; }
-/* R4-HCPC-8: Client brief panel */
-#pc-brief-panel {
-  position: fixed; top: 3rem; left: 1rem; width: 24vw; max-width: 20rem; height: 70vh;
-  background: var(--bg); border: 2px solid var(--accent); border-radius: 8px; padding: 1rem;
-  display: none; flex-direction: column; z-index: 90; font-size: 0.95rem; overflow-y: auto;
-}
-#pc-brief-panel.visible { display: flex; }
-#pc-brief-panel h3 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--accent); }
-#pc-brief-panel .brief-section { margin-bottom: 0.8rem; }
-#pc-brief-panel .brief-section h4 { margin: 0 0 0.3rem; font-size: 0.9rem; color: var(--text-secondary, #aaa); }
+/* R4-HCPC-8: the client brief, shown on the page when a second window is not allowed. */
+#pc-brief-panel { position: fixed; top: 3rem; left: 1rem; width: 24vw; min-width: 17rem; max-width: 22rem; max-height: 80vh; overflow-y: auto; box-sizing: border-box; padding: 0.8rem 1rem; z-index: 90; font-size: 0.85rem; background: #10131f; color: #e8e9f0; border: 2px solid #8fd8ff; border-radius: 8px; }
+#pc-brief-panel[hidden] { display: none; }
+#pc-brief-panel h3 { margin: 0.5rem 0; font-size: 1rem; }
+#pc-brief-panel h4 { margin: 0.8rem 0 0.2rem; }
 #pc-brief-panel ul { margin: 0; padding-left: 1.2rem; }
-#pc-brief-panel li { margin-bottom: 0.2rem; }
+html[data-theme="light"] #pc-brief-panel { background: #fbf6ec; color: #1b1710; border-color: #2c5a86; }
 /* R4-HCPC-9: Controls tab in Settings */
 #controls-tab { margin-top: 1rem; padding-top: 0.5rem; border-top: 1px solid var(--panel-border, rgba(0,0,0,0.1)); }
 #controls-tab h3 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--accent); }
 #controls-tab .settings-row { margin-bottom: 0.4rem; }
 #controls-tab input[type="text"] { width: 60%; padding: 0.3rem; font-family: monospace; font-size: 0.9rem; background: var(--bg-input, #fff); border: 1px solid var(--input-border, #ccc); border-radius: 4px; }
 html[data-theme="light"][data-layout="pc"] #controls-tab input[type="text"] { background: #fff; color: var(--text); }
+
+/* R4-HCPC-1: the hover card on a timeline cell. */
+.pc-cell-card { position: fixed; z-index: 9000; width: 17rem; max-height: 70vh; overflow: hidden; box-sizing: border-box; padding: 0.55rem 0.7rem; font-size: 0.8rem; line-height: 1.35; background: #161a2b; color: #e8e9f0; border: 1px solid #8fd8ff; border-radius: 10px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5); pointer-events: none; }
+.pc-cell-card h4 { margin: 0 0 0.2rem; font-size: 0.88rem; }
+.pc-cell-card h5 { margin: 0.4rem 0 0.1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.8; }
+.pc-cell-card p { margin: 0.1rem 0; }
+.pc-cell-card[hidden] { display: none; }
+html[data-theme="light"] .pc-cell-card { background: #fbf6ec; color: #1b1710; border-color: #2c5a86; }
+
+/* R4-HCPC-5: the playback film strip. */
+.pc-filmstrip { margin: 0.5rem 0; }
+.pc-frames { display: flex; gap: 0.25rem; touch-action: none; user-select: none; }
+.pc-frame { flex: 1 1 0; min-width: 0; min-height: 3.2rem; padding: 0.2rem 0.3rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.72rem; text-align: left; border: 1px solid rgba(140, 160, 255, 0.35); border-top: 4px double rgba(140, 160, 255, 0.55); border-radius: 4px; overflow: hidden; }
+.pc-frame:disabled { opacity: 0.45; border-top-style: dotted; }
+.pc-frame[aria-current="true"] { border-color: #8fd8ff; border-width: 4px 3px 3px; border-top-style: solid; }
+#pc-playhead { width: 100%; margin: 0.3rem 0; }
+.pc-strip-controls { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.pc-chain { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.8rem; }
+
+/* R4-HCPC-10: crew pairs in the side panel. */
+.pc-ties { font-size: 0.82rem; }
+.pc-ties ul { margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.pc-ties li { display: flex; gap: 0.35rem; align-items: flex-start; margin-bottom: 0.3rem; }
+.pc-ties .glyph { width: 1.5rem; height: 1.5rem; flex: none; }
+.pc-tie-icon { flex: none; width: 1.1rem; font-size: 1rem; text-align: center; }
+.pc-ties p { margin: 0; }

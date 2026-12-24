@@ -85,10 +85,10 @@ def test_ids_built_with_an_attribute_object_or_joined_names_are_known(tmp_path):
 
 
 def test_real_games_have_no_unexplained_findings():
-    """Every game in the repo passes, except the one known open item (Heist Committee's brief toggle, R4-HCPC-8)."""
+    """Every game in the repo passes."""
     checker = load_checker(REPO)
     findings = []
     for game_dir in sorted((REPO / "games").iterdir()):
         if game_dir.is_dir() and list(game_dir.glob("*.js")):
             findings.extend(checker.check_game(game_dir.name))
-    assert [f for f in findings if "brief-toggle-button" not in f] == []
+    assert findings == []

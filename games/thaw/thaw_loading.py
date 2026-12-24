@@ -152,7 +152,8 @@ def load_state(data):
     if isinstance(saved_log, list):
         science_log[:] = [
             {"region": str(e.get("region", "A"))[:3], "round": int(e.get("round", 0)),
-             "text": str(e.get("text", "")), **({"pinned": True} if e.get("pinned") is True else {})}
+             "text": str(e.get("text", "")), **({"pinned": True} if e.get("pinned") is True else {}),
+             **({"read": True} if e.get("read") is True else {})}
             for e in saved_log
             if isinstance(e, dict) and isinstance(e.get("round", 0), (int, float))
         ]
