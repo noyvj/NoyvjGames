@@ -1,7 +1,7 @@
 // Desktop plot cards: pointing at (or focusing) a plot shows its word, stage, next review and last three answers.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   let card = null;
   let shownFor = null; // the plot cell the card belongs to
   let title = "";

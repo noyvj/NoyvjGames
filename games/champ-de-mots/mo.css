@@ -1,0 +1,34 @@
+/* Phone layout tools. Every rule is scoped to html.champ-phone (set by mo.js). */
+
+/* --- the full-screen question card ----------------------------------------------------------------------------- */
+html.champ-phone body > #practice-panel:not([hidden]),
+html.champ-phone body > #review-panel:not([hidden]) {
+  position: fixed; inset: 0; z-index: 8000; margin: 0; max-width: none; max-height: none; border-radius: 0; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.45rem; overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(3.4rem + env(safe-area-inset-top, 0px)) 0.8rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  background: #f7f3e6; color: #2b2418;
+}
+html.champ-phone[data-theme="dark"] body > :is(#practice-panel, #review-panel):not([hidden]),
+html.champ-phone:not([data-theme="light"]) body > :is(#practice-panel, #review-panel):not([hidden]) { background: #171a14; color: #eef0ea; }
+html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])),
+html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])) body { overflow: hidden; }
+html.champ-phone:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden]))
+  :is(#mobile-hud-bar, #theme-toggle-floating, #noyvj-menu-button, #save-widget, .noyvj-report-button) { display: none !important; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > * { flex: 0 0 auto; order: 2; margin-top: 0; margin-bottom: 0; }
+html.champ-phone body > :is(#practice-panel, #review-panel) .panel-hero { display: none; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .growth-marker { order: 1; font-size: 0.7rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .question-card { order: 1; }
+html.champ-phone body > :is(#practice-panel, #review-panel) .practice-prompt { font-size: 1.5rem; line-height: 1.35; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-feedback { order: 3; font-size: 1.05rem; }
+/* The answer area sits at the bottom. */
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-choices { order: 10; margin-top: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-choices button { width: 100%; min-height: 3.4rem; margin: 0; font-size: 1.1rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-input { order: 11; width: 100%; box-sizing: border-box; min-height: 3rem; margin: 0; font-size: 1.15rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .accent-bar:not([hidden]) { order: 12; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.25rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) .accent-key { min-width: 0; min-height: 2.75rem; margin: 0; padding: 0; font-size: 1.2rem; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > :is(#practice-submit-button, #review-submit-button, #practice-next-button, #review-next-button) { order: 13; width: 100%; min-height: 3.2rem; margin: 0; font-size: 1.1rem; }
+/* Help, reports and the rest come after the answer area. */
+html.champ-phone body > :is(#practice-panel, #review-panel) > :is(details.info-toggle, .practice-report, .practice-bookmark, .practice-deepdive-toggle, .practice-deepdive, .practice-confidence, #practice-confidence-stats) { order: 20; }
+html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-close {
+  position: fixed; top: calc(0.5rem + env(safe-area-inset-top, 0px)); right: 0.6rem; z-index: 2; width: auto; min-height: 2.75rem; margin: 0;
+}

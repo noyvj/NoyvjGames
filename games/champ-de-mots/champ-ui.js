@@ -1,11 +1,11 @@
-// Le Champ de Mots, Desktop tools (loaded by pc.js on pc.html only): shared helpers for pc-farm.js, pc-accents.js,
-// pc-find.js and pc-desk.js. Python (champ_desk.py) supplies the facts; these files only draw them.
+// Le Champ de Mots: shared helpers for the Desktop tools (pc-*.js, loaded by pc.js) and the phone tools (mo-*.js,
+// loaded by mo.js). Python (champ_desk.py) supplies the facts; those files only draw them.
 (function () {
   "use strict";
   const ready = [];
   const redraws = [];
   let loaded = false;
-  const api = window.ChampPC = {
+  const api = window.ChampUI = {
     // fn runs once, after the page and the Python game are both there.
     ready(fn) { if (loaded) fn(); else ready.push(fn); },
     // fn runs after every redraw of the game.

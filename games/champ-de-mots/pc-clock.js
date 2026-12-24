@@ -1,7 +1,7 @@
 // Desktop side clock (wide screens): the time, the words due today and a ring that fills as today's reviews get done.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   const R = 26, ROUND = 2 * Math.PI * R;
   let time = null, due = null, sub = null, arc = null, ring = null;
 

@@ -2,7 +2,7 @@
 // key (or Shift+F10) opens it on the focused plot; arrows move through it; Escape closes it.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   let menu = null;
   let cell = null;
 

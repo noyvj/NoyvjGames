@@ -14,7 +14,7 @@ def desk(base):
         page.goto(base + "pc.html#play")
         page.wait_for_function(READY, timeout=90000)
         page.wait_for_selector("#farm .plot")
-        page.wait_for_function("() => !!window.ChampPC && !!document.querySelector('#pc-side')")
+        page.wait_for_function("() => !!window.ChampUI && !!document.querySelector('#pc-side')")
         yield page
         browser.close()
 
@@ -90,7 +90,7 @@ def test_pointing_at_a_plot_shows_its_history(page):
     text = page.inner_text("#pc-plot-card")
     assert "Stage" in text and "Next review" in text and "Last answers" in text
     plot = cell.get_attribute("id")[5:]
-    page.evaluate("(id) => { window.ChampPC.py('desk_water', id); }", plot)
+    page.evaluate("(id) => { window.ChampUI.py('desk_water', id); }", plot)
     page.wait_for_selector("#practice-panel", state="visible")
     if page.is_visible("#practice-answer-input"):
         page.fill("#practice-answer-input", "zzz")
@@ -119,7 +119,7 @@ def test_right_click_menu_waters_notes_flags_and_shows_culture(page):
     page.keyboard.press("Enter")
     page.wait_for_selector("#pc-plot-menu", state="hidden")
     plot = cell.get_attribute("id")[5:]
-    assert page.evaluate("(id) => window.ChampPC.json('desk_plot_card', id).note", plot) == "my hook"
+    assert page.evaluate("(id) => window.ChampUI.json('desk_plot_card', id).note", plot) == "my hook"
     cell.click(button="right")
     page.click("#pc-plot-menu >> text=Flag a mistake")
     assert "Flag sent" in page.inner_text("#pc-plot-menu")

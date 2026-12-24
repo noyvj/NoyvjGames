@@ -2,7 +2,7 @@
 // "All words" turns it into a dictionary of the whole farm.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   const LIMIT = 200;
   let split = null, list = null, detail = null, filter = null, all = false, chosen = "", rows = [], shownKey = "";
 

@@ -2,7 +2,7 @@
 // press it again while Alt is still held for è, ê, ë). Shift gives the capital. A small chart sits in the corner.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   const LAYER = { a: ["à", "â", "æ"], c: ["ç"], e: ["é", "è", "ê", "ë"], i: ["î", "ï"], o: ["ô", "œ"], u: ["ù", "û", "ü"], y: ["ÿ"] };
   let last = null; // {key, box, start, end, index}: the letter just typed, so a repeat cycles it
   let field = null; // the text box last used, for the clickable charts

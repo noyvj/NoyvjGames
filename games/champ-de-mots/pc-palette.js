@@ -2,7 +2,7 @@
 // practice game or a week.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   const GAMES = ["blitz", "sprint", "racer", "boutique", "cafe", "pairs", "gaps", "listenpick", "wordorder", "amis",
     "liaison", "gg", "remix", "pinball", "semmap"];
   const LIMIT = 12;

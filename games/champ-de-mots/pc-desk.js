@@ -2,7 +2,7 @@
 // (or use its arrow buttons) into any column, drag the dividers or the desk's corner to size it; all of it is kept.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   const KEY = "champ-desk";
   const PANELS = {
     planner: { title: "📅 Exam planner", panel: "planner-panel", toggle: "planner-toggle-button" },

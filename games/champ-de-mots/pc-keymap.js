@@ -1,7 +1,7 @@
 // Desktop keymap (Shift+F1): where é, è, ç and œ sit on US, UK and AZERTY keyboards, with a click to type one.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   // Only well-established keys. Alt codes are typed on the number pad with Num Lock on (Windows, any layout).
   const CHARS = ["é", "è", "ç", "œ"];
   const LAYOUTS = [

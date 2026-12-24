@@ -2,7 +2,7 @@
 // number keys pick a choice; Enter again goes to the next plot).
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   let current = null; // plot id last focused
 
   const cells = () => [...document.querySelectorAll("#farm .plot")].filter((c) => !c.hidden && !c.disabled && c.getClientRects().length);

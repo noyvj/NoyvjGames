@@ -2,7 +2,7 @@
 // listed. Pressing Ctrl+F again inside the window leaves it to the browser's own find.
 (function () {
   "use strict";
-  const api = window.ChampPC;
+  const api = window.ChampUI;
   const TAGS = [["", "Any tag"], ["vocab", "Vocabulary"], ["phrase", "Phrases"], ["grammar", "Grammar"],
     ["phonetic", "Sounds and letters"], ["phrasebook", "In my phrasebook"], ["due", "Ready for water"],
     ["wilting", "Drooping"], ["weeds", "Weeds (mix-ups)"]];
