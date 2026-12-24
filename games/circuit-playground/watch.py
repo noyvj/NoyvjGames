@@ -1,0 +1,35 @@
+"""Circuit Playground -- what the bench notices after every change: parts met, boards that carried a current, a lamp lit and the
+"would burn out" story. Each one feeds a number on the page, so playing always counts toward something."""
+
+import zlib
+
+import readings
+import state
+
+
+def signature(board):
+    """A fingerprint of what is on the board: the parts, their values and the wires (not the switches or charges)."""
+    text = ";".join("%d%s%s%d" % (p.slot, p.kind, p.value, p.flip) for p in board.sorted_parts())
+    text += "|" + ",".join(sorted("%s-%s" % w for w in board.wires))
+    return zlib.crc32(text.encode("utf-8"))
+
+
+def observe(bench, sol):
+    board = bench.board
+    bench.met |= {p.kind for p in board.parts.values()}
+    if board.wires:
+        bench.met.add("wire")
+    loads = board.of("lamp", "led", "buzzer", "resistor", "pot", "diode", "ammeter")
+    flowing = any(abs(float(sol.current[p.slot])) >= readings.DARK_AMPS for p in loads)
+    if flowing and board.of("battery"):
+        mark = signature(board)
+        if mark not in bench.built and len(bench.built) < state.MAX_SIGNATURES:
+            bench.built.append(mark)
+    if any(readings.level(p, sol) >= 1 for p in board.of("lamp")):
+        bench.flags.add("lamp_lit")
+    burning = any(w.get("burn") for w in readings.warnings(board, sol))
+    if burning:
+        bench.flags |= {"too_much_seen", "too_much_pending"}
+    elif flowing and "too_much_pending" in bench.flags:
+        bench.flags.discard("too_much_pending")
+        bench.flags.add("too_much_fixed")

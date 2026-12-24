@@ -5,8 +5,10 @@ Updated after every milestone. Read `planning/circuit-playground-plan.md`, `CLAU
 ## Done
 - M1 Engine: `parts.py`, `board.py` (compact text), `solver.py` (exact nodal analysis, diode search, capacitor Step), `readings.py`; reference and Kirchhoff tests.
 
+- M2 Bench UI (sandbox playable): `render.py`, `symbols.py`, `view.py`, `state.py`, `watch.py`, `game.py`, `app*.js`, save contract, browser tests.
+
 ## Next
-- M2 Bench UI.
+- M3 Jobs and Discoveries.
 
 ## Open problems / notes
 - (none yet)

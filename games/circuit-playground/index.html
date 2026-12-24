@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Playground - NoyvjGames</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-circuit-playground.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="circuit-playground"></script>
+<script src="../../shared/perf-mark.js" data-game-id="circuit-playground"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="circuit-playground"></script>
+<script src="../../shared/report-problem.js" data-game-id="circuit-playground" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="circuit-playground"></script>
+<script src="../../shared/site-settings.js" data-game-id="circuit-playground"></script>
+<script src="../../shared/night-mode.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#bench-panel">Skip to the bench</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Circuit Playground</h1>
+  </div>
+  <div class="game-toolbar">
+  </div>
+  <p class="tagline">A quiet workbench at Lowfield Station. Add parts, join their ends with wires, and read the volts and amps. Nothing breaks and nothing is timed.</p>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Parts met</span><span id="stat-met" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Boards built</span><span id="stat-built" class="stat-value">0</span></div>
+  </section>
+
+  <section id="bench-panel" class="panel" tabindex="-1" aria-labelledby="bench-heading">
+    <h2 id="bench-heading">The board</h2>
+    <p class="note">Click an end, then another end, to wire them (or drag). Click a part to read it.</p>
+    <p id="board-prompt" class="board-prompt" aria-live="polite"></p>
+    <div id="board-holder"></div>
+    <p id="board-count" class="note"></p>
+    <ul id="warnings-list" class="warnings-list" aria-live="polite"></ul>
+    <div class="bench-buttons">
+      <button id="undo-button" type="button" data-testid="circuit-playground-undo" disabled>Undo</button>
+      <button id="step-button" type="button" data-testid="circuit-playground-step" disabled>Step</button>
+      <button id="clear-button" type="button" data-testid="circuit-playground-clear" disabled>Clear board</button>
+    </div>
+  </section>
+
+  <section id="drawer-panel" class="panel" aria-labelledby="drawer-heading">
+    <h2 id="drawer-heading">Parts</h2>
+    <p class="note">Press one to put it on the board. Wires are drawn between ends.</p>
+    <ul id="drawer-list" class="drawer-list"></ul>
+  </section>
+
+  <section id="part-card" class="panel" aria-labelledby="card-heading">
+    <h2 id="card-heading">No part chosen</h2>
+    <div id="card-body"></div>
+  </section>
+
+  <details id="readings" class="panel">
+    <summary>All readings</summary>
+    <ul id="readings-list" class="readings-list"></ul>
+  </details>
+  <details id="how-bench" class="panel legend">
+    <summary>How the bench works</summary>
+    <ul>
+      <li>The circuit is worked out the moment anything changes. There is no run button.</li>
+      <li>Each end shows its voltage, measured from the Ground part, or from the battery's minus end when there is none.</li>
+      <li>Wires only join at their ends. An end with two or more wires has a bigger dot.</li>
+      <li>Capacitors move on only when you press Step: one Step is half a second of circuit time.</li>
+      <li>Nothing breaks. A short circuit or an overloaded lamp is shown in words, and the part stays whole.</li>
+    </ul>
+  </details>
+  <p><button id="reset-button" type="button" data-testid="circuit-playground-reset">Start the whole bench over</button></p>
+  <p id="engine-status" class="note" role="status">Opening the bench...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="circuit-playground"></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-board.js"></script>
+<script src="app-3-panels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

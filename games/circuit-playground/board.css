@@ -1,0 +1,48 @@
+/* Circuit Playground: the drawn board (the SVG the engine returns). Variables come from style.css. */
+.cp-board { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.cp-board text { fill: var(--text); font-family: system-ui, sans-serif; pointer-events: none; }
+.cp-board .cp-name { font-size: 12.5px; font-weight: 600; }
+.cp-board .cp-read { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cp-board .cp-volt { font-size: 12px; fill: var(--accent); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--board); stroke-width: 3px; }
+.cp-board .cp-plus { font-size: 22px; fill: var(--muted); }
+.cp-board .cp-mark { font-size: 15px; font-weight: 700; }
+.cp-board .cp-meterletter { font-size: 20px; font-weight: 800; }
+.cp-board .cp-bang { font-size: 20px; font-weight: 900; fill: var(--bad); }
+.cp-lead, .cp-plate, .cp-thin, .cp-arm, .cp-zig, .cp-ray, .cp-wiredemo { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; fill: none; }
+.cp-plate { stroke: var(--text); }
+.cp-thick { stroke-width: 7; }
+.cp-thin { stroke-width: 1.5; }
+.cp-arm { stroke: var(--text); stroke-width: 4; }
+.cp-zig { stroke: var(--text); stroke-linejoin: round; }
+.cp-ray { stroke: var(--lamp); }
+.cp-wiredemo { stroke: var(--wire); stroke-width: 5; }
+.cp-dot { fill: var(--text); }
+.cp-bulb, .cp-arrow, .cp-meter, .cp-track { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; }
+.cp-l1 { fill: color-mix(in srgb, var(--lamp) 20%, var(--surface)); }
+.cp-l2 { fill: color-mix(in srgb, var(--lamp) 40%, var(--surface)); }
+.cp-l3 { fill: color-mix(in srgb, var(--lamp) 70%, var(--surface)); }
+.cp-l4, .cp-l5 { fill: var(--lamp); }
+.cp-charge { fill: var(--lamp); }
+.cp-danger { fill: var(--surface); stroke: var(--bad); stroke-width: 2.5; }
+.cp-wire { fill: none; stroke: var(--wire); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; }
+.cp-wire.lit { stroke: var(--lamp); stroke-width: 6; }
+.cp-wire:hover { stroke-dasharray: 8 5; }
+.cp-slot, .cp-part, .cp-end { cursor: pointer; outline: none; }
+.cp-slot rect { fill: transparent; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.cp-slot.selected rect { stroke: var(--lamp); stroke-width: 3; stroke-dasharray: none; }
+.moving .cp-slot rect { stroke: var(--lamp); }
+.cp-hitbox { fill: transparent; stroke: transparent; stroke-width: 2.5; }
+.cp-part.selected .cp-hitbox { stroke: var(--lamp); stroke-dasharray: 7 4; }
+.cp-end { touch-action: none; }
+.cp-hit { fill: transparent; }
+.cp-pin { fill: var(--board); stroke: var(--edge); stroke-width: 3; }
+.cp-end.wired .cp-pin { fill: var(--wire); stroke: var(--text); stroke-width: 2; }
+.cp-end.lit .cp-pin { stroke: var(--lamp); stroke-width: 4; }
+.cp-end.picked .cp-pin { stroke: var(--lamp); stroke-width: 5; stroke-dasharray: 3 2; }
+.cp-slot:focus-visible rect, .cp-part:focus-visible .cp-hitbox { stroke: var(--focus); stroke-width: 4; stroke-dasharray: none; }
+.cp-end:focus-visible .cp-hit { stroke: var(--focus); stroke-width: 3.5; }
+.cp-ghost { opacity: 0.75; border: 1px dashed var(--line); border-radius: 10px; }
+.cp-ghost .cp-wire { stroke-dasharray: 2 7; cursor: default; }
+.cp-icon .cp-lead, .cp-icon .cp-plate, .cp-icon .cp-arm, .cp-icon .cp-zig, .cp-icon .cp-ray, .cp-icon .cp-wiredemo, .cp-icon .cp-thin { stroke-width: 3; }
+.cp-icon .cp-thick { stroke-width: 7; }
+.cp-icon text { fill: var(--text); font: 700 18px system-ui, sans-serif; }

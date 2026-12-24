@@ -1,0 +1,51 @@
+"""Browser tests: the real page builds a circuit with the keyboard and the mouse, saves it and finds it again after a reload."""
+import pytest
+from browser_helpers import open_game  # the `base` fixture comes from conftest.py
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+WIRES = (("0a", "1a"), ("1b", "2a"), ("2b", "0b"))
+
+
+def add(page, *kinds):
+    for kind in kinds:
+        page.click('[data-testid="circuit-playground-add-%s"]' % kind)
+
+
+def test_build_a_lamp_circuit_with_the_keyboard_then_reload(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        add(page, "battery", "switch", "lamp")
+        for a, b in WIRES:
+            page.focus('[data-t="%s"]' % a)
+            page.keyboard.press("Enter")
+            page.focus('[data-t="%s"]' % b)
+            page.keyboard.press("Enter")
+        page.focus('.cp-part[data-slot="1"]')
+        page.keyboard.press("Enter")
+        assert "closed (on)" in page.inner_text("#card-body")
+        assert "Lamp 1: bright, 9.00 V across, 30 mA" in page.text_content("#readings-list")
+        page.reload()
+        page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        assert "Lamp 1: bright" in page.text_content("#readings-list")
+        assert page.inner_text("#stat-built") == "1"
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_drag_to_wire_move_and_fit_a_phone(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 320, 700)
+        add(page, "battery", "lamp")
+        page.drag_and_drop('[data-t="0a"]', '[data-t="1a"]')
+        assert "1 wire." in page.inner_text("#board-count")
+        page.dispatch_event('[data-w="0a-1a"]', "click")
+        assert "0 wires." in page.inner_text("#board-count")
+        page.click('.cp-part[data-slot="1"]')
+        page.click('[data-testid="circuit-playground-move"]')
+        page.click('.cp-slot[data-slot="4"]')
+        assert page.query_selector('.cp-part[data-slot="4"]')
+        assert page.evaluate("document.documentElement.scrollWidth") <= 320
+        assert page.page_errors == []
+        browser.close()
