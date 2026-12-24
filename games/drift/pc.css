@@ -143,3 +143,13 @@ html[data-theme="light"] .desk-menu, html[data-theme="light"] .desk-pop { backgr
 #desk-gauge-card th { text-align: left; font-weight: 400; }
 #desk-gauge-card td { text-align: right; font-variant-numeric: tabular-nums; }
 #desk-gauge-card p { margin: 0.2rem 0 0; }
+
+/* R4-DRPC-6: the Town view's key numbers stay under the window's title bar. */
+#desk-sticky { position: sticky; top: 2.9rem; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; margin-bottom: 0.4rem;
+  padding: 0.35rem 0.6rem; border-radius: 0.5rem; border: 1px solid rgba(127, 127, 127, 0.45); background: var(--pc-window-bg, #16151d); font-size: 0.85rem; }
+html[data-theme="light"] #desk-sticky { background: #fbf6ec; }
+#desk-sticky svg { width: 9rem; height: 1.75rem; }
+#desk-sticky polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.desk-trend-wellbeing { stroke: #2e9e5b; }
+.desk-trend-strain { stroke: #c2552f; stroke-dasharray: 4 3; }
+.desk-sticky-key { font-size: 0.72rem; opacity: 0.75; }

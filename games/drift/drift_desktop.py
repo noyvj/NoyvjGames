@@ -4,6 +4,7 @@ changes nothing."""
 import json
 
 import drift_runstate as runstate
+from drift_ledger import strain_label
 from drift_model_region import region
 from drift_regional import neighbor_available
 from drift_rules import CAPACITY_TYPES, LEDGER_MAX_ENTRIES, _finite_number
@@ -39,7 +40,7 @@ def desk_json():
         frame = built.get(row["round"])
         capacities = {f"cap_{kind}": frame[kind] if frame else None for kind in CAPACITY_TYPES}
         rows.append({
-            **row, **capacities,
+            **row, **capacities, "level": strain_label(row["strain"]),
             "community": frame["community"] if frame else None,
             "capacity": sum(frame[k] for k in CAPACITY_TYPES) + frame["community"] if frame else None,
             "total_arrivals": frame["total_arrivals"] if frame else None,
