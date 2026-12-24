@@ -62,6 +62,9 @@ GAMES: dict = {
     "trade-empire": "a trade token",
     "water-works": "a tin watering can",
     "zero-g-shift": "a floating crate",
+    "keep-talking": "a locker key",
+    "terminal-logs": "a printed log line",
+    "undersleep": "a soft pillow",
 }
 
 
