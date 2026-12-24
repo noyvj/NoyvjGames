@@ -445,3 +445,46 @@ Recommended: yes, 30 days is a long grind for one badge.
 
 Recommended: yes.
 
+### DS1. Dream game: open the building spike (planning/dg-spike/) on your iPhone, tap Measure and tell me the numbers. Done?
+
+Recommended: do it when you have a minute; only simulated timing exists so far.
+
+### DK1. Dream game: keep the keeper names Bram, Sorrel, Odile, Teasel, Fitch and Wenna, and Tend for the caretaker?
+
+Recommended: yes.
+
+### DK2. Dream game: the settlers left because they asked too much of the caretaker. Is that the reason you want?
+
+Recommended: yes; it ties the leaving to the character you bring back.
+
+### DK3. Dream game: at the end, should the caretaker get its own choice (tend again, join the town or rest) instead of simply mending?
+
+Recommended: yes.
+
+### DK4. Dream game: Fitch opens the caretaker without asking, which touches consent. Swap it for a gentler mistake (losing one of its parts)?
+
+Recommended: yes.
+
+### DH1. Dream game: keep fight medals on a separate optional shelf, so 100% never needs a fight?
+
+Recommended: yes.
+
+### DH2. Dream game: in a fight, do the keepers help you (rather than you going alone with tools they make)?
+
+Recommended: yes.
+
+### DH3. Dream game: is switching a machine off enough of a fight (no breaking machines for extra parts)?
+
+Recommended: yes.
+
+### DM1. Dream game: mines keep producing for 72 hours while you are away. Generous enough?
+
+Recommended: yes.
+
+### DM2. Dream game: you can swap a building specialisation later for a small cost. OK?
+
+Recommended: yes.
+
+### DM3. Dream game: Insight does not come from endless practice, so the skill tree stays finite and completable. OK?
+
+Recommended: yes.
