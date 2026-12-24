@@ -114,13 +114,15 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
   /* Letters window: two-pane mail reader --------------------------------------------------- */
   (function () {
     "use strict";
-    var panel = document.getElementById("letters-panel");
-    var list = document.getElementById("letters-list");
+    var panel = null;              // looked up in init: this script runs in the head, before the page exists
+    var list = null;
     var wrapper = null;
     var reader = null;
     var activeIdx = -1;
 
     function init() {
+      panel = document.getElementById("letters-panel");
+      list = document.getElementById("letters-list");
       if (!panel || !list) return;
       
       wrapper = document.createElement("div");
@@ -224,7 +226,7 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
     var MAX_SCALE = 1.5;
     var STEP = 0.05;
     var IDLE_TIMEOUT = 3000;
-    var hud = document.getElementById("hud");
+    var hud = null;                // the Desktop readouts, built by the shell (looked up once the page exists)
     var root = document.documentElement;
 
     function get(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
@@ -262,7 +264,8 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
     function startIdle() { resetIdle(); }
     function stopIdle() { clearTimeout(idleTimer); hud.classList.remove("idle"); }
 
-    document.addEventListener("DOMContentLoaded", function () {
+    window.addEventListener("load", function () {
+      hud = document.getElementById("pc-readouts") || document.getElementById("hud");
       if (!hud) return;
       var panel = document.getElementById("settings-panel");
       if (!panel) return;

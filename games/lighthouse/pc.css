@@ -51,28 +51,15 @@ html[data-theme="light"][data-layout="pc"] .pc-readout { background: var(--panel
 html[data-layout="pc"] .pc-readout { color: var(--text); }
 
 /* --- HUD scale and fade ------------------------------------------------------- */
-html[data-layout="pc"] #hud {
+html[data-layout="pc"] #pc-readouts {
   transform-origin: top left;
   transform: scale(var(--hud-scale, 1));
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
-html[data-layout="pc"] #hud.idle {
+html[data-layout="pc"] #pc-readouts.idle {
   opacity: var(--hud-fade, 0);
 }
-html[data-layout="pc"][data-reduced-motion="true"] #hud {
-  transition: none;
-}
-
-/* --- HUD scale and fade ------------------------------------------------------- */
-html[data-layout="pc"] #hud {
-  transform-origin: top left;
-  transform: scale(var(--hud-scale, 1));
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-html[data-layout="pc"] #hud.idle {
-  opacity: var(--hud-fade, 0);
-}
-html[data-layout="pc"][data-reduced-motion="true"] #hud {
+html[data-layout="pc"][data-reduced-motion="true"] #pc-readouts {
   transition: none;
 }
 
