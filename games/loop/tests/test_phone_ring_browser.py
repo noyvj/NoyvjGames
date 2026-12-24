@@ -35,3 +35,20 @@ def test_tapping_a_node_opens_a_sheet_with_one_slider_and_only_buy_spends(base):
         assert not page.is_visible("#loop-sheet")
         assert page.page_errors == []
         browser.close()
+
+
+def test_advance_is_a_wide_bar_with_the_circular_share_round_it(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320, height=640)
+        bar = page.locator("#loop-dock-advance")
+        page.wait_for_selector(".loop-bar-ring", state="attached")
+        assert "0% circular" in bar.inner_text()
+        assert bar.bounding_box()["width"] > 290
+        page.tap("#repair-invest-button")
+        page.wait_for_function("document.querySelector('.loop-bar-label').textContent.includes('6% circular')")
+        assert page.evaluate("document.querySelector('.loop-bar-fill').style.strokeDasharray").startswith("6")
+        bar.tap()
+        page.wait_for_function("document.getElementById('cycle-display').innerText.includes('2')")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.page_errors == []
+        browser.close()

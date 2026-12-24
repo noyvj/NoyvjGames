@@ -41,3 +41,16 @@ body.loop-phone .loop-sheet:not([hidden]) { display: block; position: fixed; lef
 .loop-sheet-result { font-size: 0.9rem; }
 html[data-theme="light"] body.loop-phone .loop-sheet:not([hidden]) { background: #f4f6ff; color: #1b2140; }
 body.loop-phone .loop-ring-view { position: relative; touch-action: pan-y; }
+@media (max-width: 640px) {
+  #loop-dock.mobile-docked { flex-wrap: wrap; }
+  #loop-dock #loop-dock-advance { position: relative; order: 2; flex: 1 1 100%; min-height: 52px; border: 0; border-radius: 14px; }
+  .loop-bar-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .loop-bar-ring rect { width: calc(100% - 4px); height: calc(100% - 4px); fill: none; stroke-width: 3; }
+  .loop-bar-track { stroke: rgba(255, 255, 255, 0.28); }
+  .loop-bar-fill { stroke: #7ff0ae; }
+  .loop-bar-label { position: relative; }
+  body.loop-tabs { padding-bottom: 176px; }
+  body.loop-tabs #story-toggle { bottom: calc(176px + 0.4rem); }
+  body.loop-tabs #theme-toggle-floating { bottom: calc(176px + 3.2rem) !important; }
+  body.loop-tabs .achievement-toast { bottom: 184px; }
+}
