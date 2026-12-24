@@ -67,6 +67,11 @@ def place_pads(maze):
     want = maze.params["pads"]
     _pick(maze, ring, cover, weight, min(RING_PADS, want), chosen, hits)
     _pick(maze, candidates, cover, weight, want, chosen, hits)
+    if len(chosen) < want:                                    # a small map whose routes crowd one side: fill from the other corridors
+        everywhere = dict.fromkeys(maze.rooms + sorted(maze.base_open), 1)
+        for c, n in weight.items():
+            everywhere[c] = everywhere.get(c, 0) + n * 4
+        _pick(maze, candidates, {pad: _near(size, pad, everywhere) for pad in candidates}, everywhere, want, chosen, hits)
     maze.pads = sorted(chosen)
     maze.finish()
     for _ in range(3):
@@ -81,6 +86,8 @@ def place_pads(maze):
             for c in cover.get(pad, ()):
                 hits[c] = hits.get(c, 0) + 1
         _pick(maze, [c for c in candidates if c not in bad], cover, weight, want, keep, hits)
+        if len(keep) < want:
+            break                                             # nothing better exists: keep the pads as they were
         maze.pads = sorted(keep)
         maze.finish()
     cx_cy = xy(size, maze.centre)
