@@ -68,6 +68,22 @@ def farm_card_json():
     })
 
 
+def _report_stack(score, methane, funds, herd):
+    """R4-HEMO-9: the lines in four groups. A phone shows one group per screen (swipe or the two buttons); on a wide
+    screen the wrappers and headings vanish (style-5-round7.css) and it reads as one list."""
+    pages = []
+    for title, lines in (("Score", score), ("Methane", methane), ("Funds", funds), ("Herd", herd)):
+        body = "".join(f'<p class="status-line summary-line">{line}</p>' for line in lines if line)
+        pages.append(f'<section class="report-page"><h3 class="report-page-title">{title}</h3>{body}</section>')
+    return (
+        '<div class="report-stack" tabindex="0" role="group" aria-label="Report cards: score, methane, funds and herd">'
+        + "".join(pages) + '</div><div class="report-nav">'
+        '<button type="button" class="secondary" data-report-step="-1">Previous card</button>'
+        '<span class="report-count" aria-live="polite">Card 1 of 4</span>'
+        '<button type="button" class="secondary" data-report-step="1">Next card</button></div>'
+    )
+
+
 def report_card_html():
     """F3 — an on-demand end-of-session report card. Reuses the exact
     same counterfactual numbers as the live comparison (F1) and the
@@ -76,36 +92,38 @@ def report_card_html():
     own always-visible readouts."""
     gap = runstate.farm.score() - runstate.farm.counterfactual_score()
     methane_avoided = max(0.0, runstate.farm.counterfactual_methane - runstate.farm.methane)
+    herd_line = f"Herd size: {runstate.farm.herd_size}, round {runstate.farm.round_number}."
     if blind_hidden():
-        lines = [
-            f"Round {runstate.farm.round_number} — your score: {runstate.farm.score():.0f}. The comparison with the pure-growth baseline is hidden during your blind run; reveal it from the Baseline Farm card whenever you like.",
-            investment_summary_message(),
-            policy_report_line(),
-            mixer_stats_message(),
-            real_world_comparison_message(),
-        ]
-        lines.insert(1, rating_message())
-        body = "".join(f'<p class="status-line summary-line">{line}</p>' for line in lines)
+        body = _report_stack(
+            [f"Round {runstate.farm.round_number} — your score: {runstate.farm.score():.0f}. The comparison with the pure-growth baseline is hidden during your blind run; reveal it from the Baseline Farm card whenever you like.",
+             rating_message()],
+            [real_world_comparison_message()],
+            [investment_summary_message()],
+            [herd_line, policy_report_line(), mixer_stats_message()],
+        )
         return body + f'<p id="report-card-compare" class="status-line summary-line">{unranked_compare_note() if rules_unranked() else COMPARE_FALLBACK}</p>' + highlights_html() + FARM_CARD_BUTTON
-    lines = [
-        f"Round {runstate.farm.round_number} — your score: {runstate.farm.score():.0f} vs. pure-growth baseline: {runstate.farm.counterfactual_score():.0f}",
-        f"Same herd size ({runstate.farm.herd_size}), but your methane is {runstate.farm.methane:.0f} vs. the baseline's {runstate.farm.counterfactual_methane:.0f} — {methane_avoided:.0f} avoided.",
-        f"Your funds: {runstate.farm.funds:.0f} vs. baseline funds: {runstate.farm.counterfactual_funds:.0f} (baseline never spent on decoupling, but also never avoided any pressure).",
-        (
-            f"Net: decoupling investment is worth {gap:.0f} points to your score right now."
-            if gap >= 0
-            else f"Net: your score is currently {abs(gap):.0f} points behind the baseline — invest more in decoupling to close the gap."
-        ),
-        beat_percentage_message(),
-        investment_summary_message(),
-        policy_report_line(),
-        mixer_stats_message(),
-        real_world_comparison_message(),
-    ]
-    lines.insert(1, rating_message())
-    if runstate.farm.audits_done:
-        lines.insert(2, audit_report_line())
-    body = "".join(f'<p class="status-line summary-line">{line}</p>' for line in lines)
+    body = _report_stack(
+        [
+            f"Round {runstate.farm.round_number} — your score: {runstate.farm.score():.0f} vs. pure-growth baseline: {runstate.farm.counterfactual_score():.0f}",
+            rating_message(),
+            (
+                f"Net: decoupling investment is worth {gap:.0f} points to your score right now."
+                if gap >= 0
+                else f"Net: your score is currently {abs(gap):.0f} points behind the baseline — invest more in decoupling to close the gap."
+            ),
+            beat_percentage_message(),
+        ],
+        [
+            f"Same herd size ({runstate.farm.herd_size}), but your methane is {runstate.farm.methane:.0f} vs. the baseline's {runstate.farm.counterfactual_methane:.0f} — {methane_avoided:.0f} avoided.",
+            audit_report_line() if runstate.farm.audits_done else "",
+            real_world_comparison_message(),
+        ],
+        [
+            f"Your funds: {runstate.farm.funds:.0f} vs. baseline funds: {runstate.farm.counterfactual_funds:.0f} (baseline never spent on decoupling, but also never avoided any pressure).",
+            investment_summary_message(),
+        ],
+        [herd_line, policy_report_line(), mixer_stats_message()],
+    )
     # F7: filled in by index.html's window.herdCompare() when the shared
     # stats endpoint (planning/TODO.md Z1) is reachable; otherwise this
     # fallback text simply stays.

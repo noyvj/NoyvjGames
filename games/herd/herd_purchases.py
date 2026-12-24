@@ -5,6 +5,7 @@ Part of the split of the old single-file game.py: see "File map" in games/herd/C
 from pyodide.ffi import create_proxy
 
 import herd_runstate as runstate
+from herd_buyundo import tracked
 from herd_util import _read_local_storage_item
 
 
@@ -42,6 +43,12 @@ def _guarded_purchase(label, cost, action):
     """Runs `action` straight away, or after the shared confirm dialog when the F-18 setting says
     this purchase is big. The dialog has no "don't ask again" box (the setting itself is the way
     to turn it off)."""
+    buy = action
+
+    def action():
+        tracked(buy)
+        _buy_bar_changed()
+
     if purchase_needs_confirm(cost):
         _confirm_dialog_ask(
             action_id="herd-big-purchase",
@@ -52,6 +59,17 @@ def _guarded_purchase(label, cost, action):
         )
     else:
         action()
+
+
+def _buy_bar_changed():
+    """Tells the phone view's undo bar to look again (the purchase has already redrawn the page)."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+        refresh = getattr(window, "herdPhoneRefresh", None)
+        if refresh is not None:
+            refresh()
+    except ImportError:
+        pass
 
 
 def _confirm_dialog_ask(action_id, message, confirm_label, on_confirm, allow_skip=True):

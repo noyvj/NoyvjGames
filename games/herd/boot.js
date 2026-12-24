@@ -9,6 +9,7 @@ const HERD_PY_MODULES = [
   "herd_paddocks.py",
   "herd_mix.py",
   "herd_model.py",
+  "herd_buyundo.py",
   "herd_purchases.py",
   "herd_blind.py",
   "herd_visuals.py",

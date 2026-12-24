@@ -1,0 +1,48 @@
+/* Logic Gates phone controls (phone.js, phone-extra.js). Classic page only; nothing here shows on the Desktop page. */
+@media (max-width: 600px), (pointer: coarse) {
+  html:not([data-layout="pc"]) .lg-mobile-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+  .lg-mobile-tools button { min-height: 44px; min-width: 44px; font-size: 0.85rem; }
+  .lg-mobile-tools button[aria-pressed="true"] { background: var(--btn-primary); color: var(--on-primary); border-color: var(--hover-edge); }
+  .lg-zoom-level { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+  html:not([data-layout="pc"]) #board-scroll { max-height: 70vh; overflow: auto; touch-action: pan-x pan-y; }
+  #board-holder.lg-fit { width: 100%; }
+  #board-holder.lg-fit .lg-board { margin: 0 auto; }
+}
+
+/* Move chips (phone-move.js) */
+.lg-move-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+.lg-move-panel p { flex: 1 1 100%; margin: 0; }
+.lg-move-panel button { min-height: 44px; min-width: 44px; }
+.lg-move-panel button[aria-pressed="true"] { background: var(--btn-primary); color: var(--on-primary); border-color: var(--hover-edge); }
+.lg-move-panel select { min-height: 44px; }
+.lg-chip.lg-picked-chip rect { stroke: var(--focus); stroke-width: 3.5; stroke-dasharray: 7 3; }
+
+/* the result sheet (phone-sheet.js): sits on top of the chip drawer's handle and under the open drawer */
+.lg-sheet { display: none; }
+@media (max-width: 600px), (pointer: coarse) {
+  html:not([data-layout="pc"]) .lg-sheet { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; max-height: 45vh;
+    background: var(--panel); border-top: 2px solid var(--accent); border-radius: 14px 14px 0 0; padding: 0.5rem 0.7rem; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35); }
+  .lg-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+  .lg-sheet-head p { margin: 0 0 0.4rem; font-weight: 600; font-size: 0.9rem; }
+  .lg-sheet-head button { min-height: 44px; min-width: 44px; }
+  .lg-sheet-table { overflow: auto; min-height: 0; position: relative; }
+  .lg-sheet-table table.truth { min-width: 100%; }
+  .lg-sheet-table table.truth tr.wrong td { background: rgba(255, 120, 100, 0.2); }
+  .lg-sheet-table table.truth tr.lg-first-wrong { outline: 3px solid var(--bad); outline-offset: -3px; }
+  body.lg-sheet-open #game { padding-bottom: 60vh !important; }
+  body.lg-sheet-open #story-toggle { display: none; }
+}
+@media (max-width: 600px) { html:not([data-layout="pc"]) .lg-sheet { bottom: 3.5rem; } }
+
+/* R4-LGMO-7: a phone turned sideways is a bench: the board on the left, the truth table on the right, the rest below */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  html:not([data-layout="pc"]) #game { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 0.8rem; align-content: start; }
+  html:not([data-layout="pc"]) #game > * { grid-column: 1 / -1; min-width: 0; }
+  html:not([data-layout="pc"]) .play { display: contents; }
+  html:not([data-layout="pc"]) #board-panel { grid-column: 1; order: 1; align-self: start; margin: 0.5rem 0; }
+  html:not([data-layout="pc"]) #check-panel { grid-column: 2; order: 1; align-self: start; margin: 0.5rem 0; position: sticky; top: 0; max-height: 100vh; overflow: auto; }
+  html:not([data-layout="pc"]) #check-panel table.truth { min-width: 100%; }
+  html:not([data-layout="pc"]) #parts-panel, html:not([data-layout="pc"]) #hints-panel,
+  html:not([data-layout="pc"]) #engine-status, html:not([data-layout="pc"]) #announce { order: 2; }
+  html:not([data-layout="pc"]) #board-scroll { max-height: 75vh; overflow: auto; }
+}
