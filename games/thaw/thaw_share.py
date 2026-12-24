@@ -359,6 +359,11 @@ def selected_round():
     return int(raw) if raw.isdigit() and int(raw) in rounds else suggested_round()
 
 
+def share_run_code():
+    """(code, "") or ("", why) for the "Share with friends" button (shared/run-code.js mountShare)."""
+    return make_code(selected_round())
+
+
 def render_share():
     document.getElementById("share-status").innerText = share_status_text()
     rounds = handover_rounds()

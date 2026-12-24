@@ -331,12 +331,12 @@
       <label class="library-overlay-label" for="library-overlay-select">Also show a saved session as dashed lines on the main graph
         <select id="library-overlay-select"></select></label>
 
-      <!-- D-3: share this run as a code, or view a friend's run as a read-only ghost. Nothing here changes your own run or save. -->
+      <!-- D-3: run codes and friend ghosts. -->
       <div class="run-code-box" id="run-code-box">
         <h3 class="run-code-heading">Share this run</h3>
         <label for="run-code-output">Your run code (select it, or use the copy button)</label>
         <textarea id="run-code-output" class="run-code-text" rows="3" readonly spellcheck="false"></textarea>
-        <div id="run-code-copy" class="run-code-copy"></div>
+        <div id="run-code-copy" class="run-code-copy"></div><div id="run-share"></div>
         <p id="run-code-status" class="comparison-message" role="status"></p>
         <h3 class="run-code-heading">View a friend's run</h3>
         <label for="run-code-input">Paste a run code</label>
@@ -846,6 +846,7 @@
   <script src="../../shared/skill-tree.js"></script>
   <script src="../../shared/copy-result.js" data-game-id="tide"></script>
   <script src="../../shared/achievement-share.js" data-game-id="tide" data-game-name="Tide"></script>
+  <script src="../../shared/run-code.js"></script>
   <script src="copy-wiring.js"></script>
 <!-- wiring-oct8:end -->
   <script src="../../shared/community-index.js" data-game-id="tide" data-target="#community-index" data-template="Community seawall pace, median season each tier was first reached: [sandbag berms {tier_first_season.t1:p50}] [ · seawalls {tier_first_season.t2:p50}] [ · reinforced seawalls {tier_first_season.t3:p50}] [ · storm-surge barriers {tier_first_season.t4:p50}]."></script>

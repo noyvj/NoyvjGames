@@ -22,6 +22,7 @@
  *   describe(decoded[, {prefix, unit, stats, modes}]) -> "Their run: 4,210 pts, 3 storms, hard mode"
  *   mountCopy(el, opts)    "Copy run code" for a run-end screen
  *   mountPaste(el, opts)   "Paste a run code" field that shows the friend's ghost summary
+ *   mountShare is that button alone, for games with their own code box (Grid, Loop, Thaw, Tide).
  *   Signed-in players (FY-55) also get "Share with friends" on mountCopy and a "Friends' runs" list on mountPaste, for
  *   the games in SHARE_GAMES. Nothing is sent until Share is pressed; signed out or offline, neither appears.
  * Text is only ever written with textContent. Nothing here calls the network.
@@ -461,6 +462,60 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
       .catch(() => ({ ok: false, status: 0, data: null }));
   }
   const shareRun = (code) => friendsApi("PUT", "/users/me/friend-runs", { code });
+  function shareInto(status, code) {
+    status.textContent = "Sharing...";
+    shareRun(code).then((res) => {
+      status.textContent = res.ok ? "✓ Your accepted friends can now see this run (Friends page)."
+        : res.status === 401 ? "Sign in on the hub again to share."
+          : res.status === 429 ? "Too many actions just now. Try again later."
+            : "Sharing did not work just now. You can still copy the code.";
+    });
+  }
+
+  // For a game with its own run-code box: call py = [module, function] in Pyodide, which returns (code, reason).
+  function pythonCode(py) {
+    let mod = null;
+    let out = null;
+    try {
+      mod = window.pyodide.pyimport(py[0]);
+      const fn = mod[py[1]];
+      out = fn();
+      if (fn.destroy) fn.destroy();
+      const pair = out.toJs ? out.toJs() : out;
+      return { code: String(pair[0] || ""), reason: String(pair[1] || "") };
+    } catch (e) {
+      return { code: "", reason: "The game is not ready yet. Try again in a moment." };
+    } finally {
+      if (out && out.destroy) out.destroy();
+      if (mod && mod.destroy) mod.destroy();
+    }
+  }
+
+  /**
+   * mountShare(container, { game, py: [module, function] })
+   * Only the "Share with friends" button and its status line, for a game that already shows its run code itself.
+   * The code is built at click time, so a friend's code pasted on the page is never shared as yours.
+   * Mounts nothing for a signed-out player. Returns { destroy(), element } or null.
+   */
+  function mountShare(container, opts) {
+    opts = opts || {};
+    const host = target(container);
+    if (!host || !canShare(opts.game)) return null;
+    injectStyle();
+    const root = el("div", "noyvj-rc noyvj-rc-sharebox");
+    const row = el("div", "noyvj-rc-row");
+    const btn = el("button", "noyvj-rc-btn noyvj-rc-share", "Share with friends", { type: "button" });
+    const status = el("p", "noyvj-rc-status", "", { role: "status", "aria-live": "polite" });
+    row.append(btn);
+    root.append(row, el("p", "noyvj-rc-hint", "Optional: shows this run's code to your accepted friends on the Friends page."), status);
+    host.appendChild(root);
+    btn.addEventListener("click", () => {
+      const r = pythonCode(opts.py);
+      if (r.code) shareInto(status, r.code);
+      else status.textContent = r.reason || "There is no run code to share yet.";
+    });
+    return { destroy() { root.remove(); }, element: root };
+  }
 
   // ---- "Copy run code" (run-end screen) -----------------------------------------------------------
   /**
@@ -543,14 +598,7 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
       share.addEventListener("click", () => {
         const r = build(source());
         paint(r);
-        if (!r.code) return;
-        status.textContent = "Sharing...";
-        shareRun(r.code).then((res) => {
-          status.textContent = res.ok ? "✓ Your accepted friends can now see this run (Friends page)."
-            : res.status === 401 ? "Sign in on the hub again to share."
-              : res.status === 429 ? "Too many actions just now. Try again later."
-                : "Sharing did not work just now. You can still copy the code.";
-        });
+        if (r.code) shareInto(status, r.code);
       });
     }
     update();
@@ -657,6 +705,6 @@ label.noyvj-rc-label{display:block;margin-bottom:.4rem}
   window.NoyvjRunCode = {
     FORMAT_VERSION, MAX_VALUE, MAX_STATS, MAX_MODE, B32,
     encode, decode, validate, isValid, normalize, describe,
-    mountCopy, mountPaste, copyText,
+    mountCopy, mountPaste, mountShare, copyText,
   };
 })();
