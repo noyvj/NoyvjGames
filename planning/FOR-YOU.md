@@ -433,3 +433,11 @@ Recommended: yes.
 
 Recommended: yes, as long as the room says why it is empty.
 
+### TE1. Difficulty: in Trade Empire, Hard switches on the existing Blackout mode (and it is locked during a Dark Run). OK?
+
+Recommended: yes.
+
+### PB1. Difficulty: Pocket Bazaar's Daily Market keeps Normal star bars whatever you choose. OK?
+
+Recommended: yes, so everyone's daily is scored the same way.
+
