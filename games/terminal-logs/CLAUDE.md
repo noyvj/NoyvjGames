@@ -16,9 +16,9 @@ Source: the Quick ideas round (D6), owner-approved: "a choose-your-own-adventure
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
 | 1 | Engine | File system, command rules, graph validator, first two directories (about 30 files) with tests | Done |
-| 2 | Terminal UI | Terminal frame, command palette, file list, rewind, ship map, save contract. Playable slice | Not started |
-| 3 | The ship fills in | Remaining directories, scripts, forks, Archive Index, hint ladder, three-goals strip | Not started |
-| 4 | Endings | The five endings, par paths, final polish of the logs. First complete game | Not started |
+| 2 | Terminal UI | Terminal frame, command palette, file list, rewind, ship map, save contract. Playable slice | Done |
+| 3 | The ship fills in | Remaining directories, scripts, forks, Archive Index, hint ladder, three-goals strip | Done |
+| 4 | Endings | The five endings, par paths, final polish of the logs. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources and fiction notice, What's New, keyboard help, light theme, accessibility pass | Not started |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
