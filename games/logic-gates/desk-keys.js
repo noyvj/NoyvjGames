@@ -14,7 +14,7 @@
   function add(id, label, keys, run, first) {     // `first`: asked before the others that share a key (an open menu closes first)
     actions[first ? "unshift" : "push"]({ id: id, label: label, keys: keys.slice(), defaults: keys.slice(), run: run });
   }
-  function dialogOpen() { return document.querySelector("[role='dialog']:not([hidden])"); }
+  function dialogOpen() { return window.LogicGatesPage.openWindow(); }   // hidden Desktop window frames do not count
 
   function onKey(e) {
     if (e.defaultPrevented) return;

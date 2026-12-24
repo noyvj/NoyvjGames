@@ -210,3 +210,27 @@ def test_right_click_menu_opens_inside_duplicates_and_deletes(base):
         assert page.is_visible("#lg-chip-menu")
         page.keyboard.press("Escape")
         assert page.locator("#lg-chip-menu").count() == 0
+
+
+def test_gate_keys_put_the_chip_under_the_mouse(base):
+    with desk(base) as page:
+        page.evaluate(SOLVE_ALL)
+        box = page.locator("#lg-board").bounding_box()
+        x, y = box["x"] + 300, box["y"] + 90
+        page.mouse.move(x, y)
+        for key, kind in (("a", "and"), ("o", "or"), ("n", "not"), ("x", "xor")):
+            page.keyboard.press(key)
+            chips = view(page)["board"]["chips"]
+            assert chips[-1]["type"] == kind, key
+        r = page.locator("#lg-board [data-chip='4'] rect").bounding_box()
+        assert abs(r["x"] + 50 - x) < 25 and abs(r["y"] + 12 - y) < 25, "it lands under the mouse"
+        page.keyboard.press("u")
+        page.keyboard.press("u")
+        count = len(view(page)["board"]["chips"])
+        assert count < 4
+        page.mouse.move(5, 5)
+        page.keyboard.press("Shift+N")
+        assert view(page)["board"]["chips"][-1]["type"] == "not"
+        now = view(page)["level"]["id"]
+        page.keyboard.press("n")                      # off the board N means "next level"; everything is solved, so nothing happens
+        assert view(page)["level"]["id"] == now and len(view(page)["board"]["chips"]) == count + 1
