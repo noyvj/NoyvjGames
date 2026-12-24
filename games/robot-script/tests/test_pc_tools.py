@@ -111,3 +111,29 @@ def test_the_text_view_types_a_program_and_ctrl_enter_runs_it(base):
         assert page.locator("#program .node[data-a]").count() == 2
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_saved_routine_is_dragged_into_another_room(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        first = room_with_repeat(page)
+        for kind in ("F", "L"):
+            engine(page, action="insert", kind=kind)
+        page.click("#snippets-drawer summary")
+        page.fill("#snippet-name", "Corner")
+        page.click("#snippet-save-button")
+        assert "F L" in page.text_content("#snippet-list")
+        later = [r["id"] for c in engine(page, action="open")["rooms"] for r in c["rooms"]]
+        engine(page, action="pick", room=later[later.index(first["room"]["id"]) + 1])
+        engine(page, action="clear")
+        drag(page, "#snippet-list .snippet-chip", "#program .gap")
+        assert text_of(page) == "main:\n  F\n  L"
+        page.click("[aria-label='Insert Corner at the marked gap']")
+        assert text_of(page) == "main:\n  F\n  L\n  F\n  L"
+        engine(page, action="undo")
+        assert text_of(page) == "main:\n  F\n  L"                       # one snippet is one edit
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        assert "Corner" in page.text_content("#snippet-list")
+        assert page.page_errors == []
+        browser.close()

@@ -65,3 +65,13 @@ html[data-layout="pc"] #text-gutter, html[data-layout="pc"] #text-program { marg
 html[data-layout="pc"] #text-gutter { min-width: 2.4rem; text-align: right; color: var(--muted); border-right: 1px solid var(--line); overflow: hidden; user-select: none; }
 html[data-layout="pc"] #text-program { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--text); resize: none; white-space: pre; }
 html[data-layout="pc"] #text-program[aria-invalid="true"] { outline: 3px dashed var(--bad); outline-offset: -3px; }
+
+/* R4-RSPC-6: the snippets drawer. */
+html[data-layout="pc"] .snippets { margin-bottom: 0.4rem; }
+html[data-layout="pc"] .snippets[hidden] { display: none; }
+html[data-layout="pc"] .snippet-list { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.3rem; max-height: 11rem; overflow-y: auto; }
+html[data-layout="pc"] .snippet-list li { display: flex; gap: 0.3rem; align-items: center; }
+html[data-layout="pc"] .snippet-chip { flex: 1 1 auto; min-width: 0; display: flex; gap: 0.5rem; align-items: baseline; padding: 0.3rem 0.5rem; border: 1px solid var(--edge); border-radius: 8px; background: var(--btn); cursor: grab; user-select: none; }
+html[data-layout="pc"] .snippet-chip code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--muted); }
+html[data-layout="pc"] .snippet-save { display: flex; gap: 0.3rem; align-items: center; }
+html[data-layout="pc"] .snippet-save input { flex: 1 1 auto; min-width: 0; }

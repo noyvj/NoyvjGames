@@ -276,6 +276,17 @@
     <h2 id="editor-heading">Your list</h2>
     <p id="size-line" class="size-line" aria-live="polite"></p>
     <div id="routine-tabs" class="routine-tabs" role="group" aria-label="Which list you are editing"></div>
+    <details id="snippets-drawer" class="snippets" hidden>
+      <summary>Snippets</summary>
+      <p class="note">Save the list you are editing (a routine or Main) and use it again in any room. Drag a snippet onto a gap, or press Insert to put it at the marked gap.</p>
+      <ul id="snippet-list" class="snippet-list"></ul>
+      <div class="snippet-save">
+        <label for="snippet-name">Name</label>
+        <input id="snippet-name" type="text" maxlength="30" autocomplete="off">
+        <button id="snippet-save-button" type="button">Save this list</button>
+      </div>
+      <p id="snippet-message" class="note" role="status" aria-live="polite"></p>
+    </details>
     <button id="text-view-button" type="button" aria-pressed="false" hidden>Text view</button>
     <div id="text-view" class="text-view" hidden>
       <div class="text-wrap">
@@ -356,6 +367,7 @@
 <script src="pc-drag.js"></script>
 <script src="pc-debug.js"></script>
 <script src="pc-text.js"></script>
+<script src="pc-snippets.js"></script>
 <script src="../../shared/last-played.js" data-game-id="robot-script"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="robot-script"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
