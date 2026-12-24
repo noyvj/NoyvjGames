@@ -1,0 +1,6 @@
+{
+  "enemies": [
+    {"id": "beetle", "name": "Rust Beetle", "plural": "Rust Beetles", "letter": "B", "shape": "circle", "blurb": "The everyday pest.",
+     "hp": 30, "speed": 12, "gold": 5, "leak": 1, "armour": 0}
+  ]
+}

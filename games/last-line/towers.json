@@ -1,0 +1,6 @@
+{
+  "towers": [
+    {"id": "thorn", "name": "Thorn Bow", "letter": "T", "blurb": "Quick single shots at the enemy closest to the tower.",
+     "levels": [{"cost": 50, "damage": 7, "cooldown": 5, "range": 260}]}
+  ]
+}
