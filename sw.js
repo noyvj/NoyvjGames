@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 185;
+const SW_VERSION = 186;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,29 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/continuum/buildingfacts.py",
+  "games/continuum/continuum_inspect.py",
+  "games/continuum/pc-camera.js",
+  "games/continuum/pc-cards.js",
+  "games/continuum/pc-data.js",
+  "games/continuum/pc-logdock.js",
+  "games/continuum/pc-menu.js",
+  "games/continuum/pc-palette.js",
+  "games/continuum/pc-panes.js",
+  "games/continuum/pc-slots.js",
+  "games/continuum/phone-eras.js",
+  "games/continuum/phone-firstrun.js",
+  "games/continuum/phone-flat.js",
+  "games/continuum/phone-pull.js",
+  "games/continuum/phone-quality.js",
+  "games/continuum/phone-scene.js",
+  "games/continuum/phone-sheet.js",
+  "games/continuum/phone-sleep.js",
+  "games/continuum/phone-tabs.js",
+  "games/continuum/phone-views.js",
+  "games/continuum/phone.css",
+  "games/continuum/ui-bridge.js",
+  "games/continuum/ui-extra.css",
   "games/trade-empire/trade_orders.py",
   "games/trade-empire/trade_bridge.py",
   "games/trade-empire/chart.js",

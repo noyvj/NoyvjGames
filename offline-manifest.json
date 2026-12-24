@@ -7467,7 +7467,12 @@
     },
     {
      "path": "games/continuum/boot.js",
-     "bytes": 9388,
+     "bytes": 9799,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/buildingfacts.py",
+     "bytes": 9980,
      "precached": true
     },
     {
@@ -7487,7 +7492,7 @@
     },
     {
      "path": "games/continuum/changelog.json",
-     "bytes": 19898,
+     "bytes": 20380,
      "precached": true
     },
     {
@@ -7527,7 +7532,7 @@
     },
     {
      "path": "games/continuum/continuum_base.py",
-     "bytes": 13769,
+     "bytes": 13876,
      "precached": true
     },
     {
@@ -7572,7 +7577,7 @@
     },
     {
      "path": "games/continuum/continuum_hamlet.py",
-     "bytes": 28010,
+     "bytes": 28078,
      "precached": true
     },
     {
@@ -7583,6 +7588,11 @@
     {
      "path": "games/continuum/continuum_infopanels.py",
      "bytes": 8425,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/continuum_inspect.py",
+     "bytes": 11005,
      "precached": true
     },
     {
@@ -7677,7 +7687,7 @@
     },
     {
      "path": "games/continuum/continuum_views.py",
-     "bytes": 12801,
+     "bytes": 13379,
      "precached": true
     },
     {
@@ -7732,7 +7742,7 @@
     },
     {
      "path": "games/continuum/game.py",
-     "bytes": 4565,
+     "bytes": 4590,
      "precached": true
     },
     {
@@ -7742,7 +7752,7 @@
     },
     {
      "path": "games/continuum/hamlet.js",
-     "bytes": 14745,
+     "bytes": 16038,
      "precached": true
     },
     {
@@ -7757,7 +7767,7 @@
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 68271,
+     "bytes": 69113,
      "precached": true
     },
     {
@@ -7801,9 +7811,49 @@
      "precached": true
     },
     {
+     "path": "games/continuum/pc-camera.js",
+     "bytes": 4256,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/pc-cards.js",
+     "bytes": 4168,
+     "precached": true
+    },
+    {
      "path": "games/continuum/pc-config.json",
      "bytes": 5090,
      "precached": false
+    },
+    {
+     "path": "games/continuum/pc-data.js",
+     "bytes": 4240,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/pc-logdock.js",
+     "bytes": 3802,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/pc-menu.js",
+     "bytes": 7822,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/pc-palette.js",
+     "bytes": 5032,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/pc-panes.js",
+     "bytes": 6299,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/pc-slots.js",
+     "bytes": 4670,
+     "precached": true
     },
     {
      "path": "games/continuum/pc.css",
@@ -7812,7 +7862,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 73024,
+     "bytes": 73866,
      "precached": true
     },
     {
@@ -7828,6 +7878,61 @@
     {
      "path": "games/continuum/peers.py",
      "bytes": 11817,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-eras.js",
+     "bytes": 2895,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-firstrun.js",
+     "bytes": 2773,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-flat.js",
+     "bytes": 6764,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-pull.js",
+     "bytes": 2857,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-quality.js",
+     "bytes": 2778,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-scene.js",
+     "bytes": 5121,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-sheet.js",
+     "bytes": 5554,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-sleep.js",
+     "bytes": 2487,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-tabs.js",
+     "bytes": 3240,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone-views.js",
+     "bytes": 2705,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/phone.css",
+     "bytes": 10648,
      "precached": true
     },
     {
@@ -7847,7 +7952,7 @@
     },
     {
      "path": "games/continuum/render3d.js",
-     "bytes": 33369,
+     "bytes": 36202,
      "precached": true
     },
     {
@@ -7872,7 +7977,7 @@
     },
     {
      "path": "games/continuum/settings.js",
-     "bytes": 19670,
+     "bytes": 20365,
      "precached": true
     },
     {
@@ -7948,6 +8053,16 @@
     {
      "path": "games/continuum/tutorial-steps.js",
      "bytes": 5398,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/ui-bridge.js",
+     "bytes": 6431,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/ui-extra.css",
+     "bytes": 8949,
      "precached": true
     },
     {
@@ -8265,7 +8380,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16359142,
+   "bytes": 16491794,
    "bytes_complete": true
   },
   "signal": {

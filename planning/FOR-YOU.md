@@ -545,3 +545,7 @@ Recommended: yes, so nothing is bought by an accidental swipe.
 
 Recommended: yes, they differ only in how they look, so no balance changes.
 
+### CN1. Continuum's new low-power flat map on phones uses simple placeholder drawings. Is that good enough for now, or do you want them restyled?
+
+Recommended: good enough for now; say restyle if the look matters for the assessment.
+

@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 403/992 items checked off (40.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 421/992 items checked off (42.4%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -14,8 +14,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | LGPC. Logic Gates: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | PU. Signal: made for you | 1/6 | 17% | ██░░░░░░░░ |
 | GR. Grid: general ideas | 2/15 | 13% | █░░░░░░░░░ |
-| COPC. Continuum: PC view | 1/10 | 10% | █░░░░░░░░░ |
-| COMO. Continuum: mobile view | 1/10 | 10% | █░░░░░░░░░ |
 | PG. Grid: made for you | 1/29 | 3% | ░░░░░░░░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PC. Canopy: made for you | 0/30 | 0% | ░░░░░░░░░░ |
@@ -74,8 +72,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 39 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 389/389 | 100% | ██████████ |
-| **All sections** | **403/992** | **40.6%** | ████░░░░░░ |
+| **Done: 41 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 409/409 | 100% | ██████████ |
+| **All sections** | **421/992** | **42.4%** | ████░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -805,30 +803,30 @@ Dropped (you said no): PG-30.
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
 - [x] R4-COPC-1: (big) Add mouse-wheel zoom, middle-drag orbit and right-drag pan on the 3D settlement, with the 1 to 4 camera presets kept as shortcuts. The scene becomes a proper strategy-game view. [local AI: in steps]
-- [ ] R4-COPC-2: (small) Show a hover card on every building in the 3D scene with its output, workers and the next upgrade. You read the settlement by pointing. [local AI: yes]
-- [ ] R4-COPC-3: (small) Add a right-click menu on a building with Upgrade, Assign workers, Show its research and Look back. Common jobs sit at the cursor. [local AI: yes]
-- [ ] R4-COPC-4: (big) Add a wide mission-control layout that tiles the City Views dashboard, the civic map and the flow diagram as three docked panes with resizable dividers. A big monitor holds the whole city. [Claude: shared]
-- [ ] R4-COPC-5: (small) Add WASD and edge-of-screen camera movement in the 3D scene with Q and E to rotate and Shift for speed. The camera moves like in a city builder. [local AI: yes]
-- [ ] R4-COPC-6: (small) Add a Ctrl+K command palette to jump to a research node, building, citizen, heritage site or era by name. You find things by typing. [local AI: yes]
-- [ ] R4-COPC-7: (small) Let the log sit as a docked, scrollable side panel with filter chips for events, research and citizens on a wide screen. History stays in view. [local AI: yes]
-- [ ] R4-COPC-8: (small) Add save slots as a file-style list with era, population and a small 3D snapshot of each settlement. Loading looks like a real PC game menu. [local AI: yes]
-- [ ] R4-COPC-9: (small) Add window layouts such as "Builder", "Council" and "Archive", switched with F1 to F3. Each sitting gets the screen it needs. [local AI: yes]
-- [ ] R4-COPC-10: (small) Add a mod-style Data window that lists every building, tech and citizen in sortable tables with a Copy button. You can study the game's numbers. [local AI: yes]
+- [x] R4-COPC-2: (small) Show a hover card on every building in the 3D scene with its output, workers and the next upgrade. You read the settlement by pointing. [local AI: yes]
+- [x] R4-COPC-3: (small) Add a right-click menu on a building with Upgrade, Assign workers, Show its research and Look back. Common jobs sit at the cursor. [local AI: yes]
+- [x] R4-COPC-4: (big) Add a wide mission-control layout that tiles the City Views dashboard, the civic map and the flow diagram as three docked panes with resizable dividers. A big monitor holds the whole city. [Claude: shared]
+- [x] R4-COPC-5: (small) Add WASD and edge-of-screen camera movement in the 3D scene with Q and E to rotate and Shift for speed. The camera moves like in a city builder. [local AI: yes]
+- [x] R4-COPC-6: (small) Add a Ctrl+K command palette to jump to a research node, building, citizen, heritage site or era by name. You find things by typing. [local AI: yes]
+- [x] R4-COPC-7: (small) Let the log sit as a docked, scrollable side panel with filter chips for events, research and citizens on a wide screen. History stays in view. [local AI: yes]
+- [x] R4-COPC-8: (small) Add save slots as a file-style list with era, population and a small 3D snapshot of each settlement. Loading looks like a real PC game menu. [local AI: yes]
+- [x] R4-COPC-9: (small) Add window layouts such as "Builder", "Council" and "Archive", switched with F1 to F3. Each sitting gets the screen it needs. [local AI: yes]
+- [x] R4-COPC-10: (small) Add a mod-style Data window that lists every building, tech and citizen in sortable tables with a Copy button. You can study the game's numbers. [local AI: yes]
 
 ## COMO. Continuum: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-COMO-1: (big) Make the 3D scene full-screen in portrait with a one-finger orbit, a pinch to zoom, and a bottom sheet that opens when you tap a building. The settlement is something you touch. [Claude: design]
-- [ ] R4-COMO-2: (small) Keep the camera presets as four large buttons along the bottom edge, with a fifth for "my last view". Camera changes are one tap. [local AI: yes]
-- [ ] R4-COMO-3: (small) Add a bottom tab bar (City, Research, Look back, Log) so the main areas are one thumb tap apart. The big game fits four tabs. [local AI: yes]
+- [x] R4-COMO-1: (big) Make the 3D scene full-screen in portrait with a one-finger orbit, a pinch to zoom, and a bottom sheet that opens when you tap a building. The settlement is something you touch. [Claude: design]
+- [x] R4-COMO-2: (small) Keep the camera presets as four large buttons along the bottom edge, with a fifth for "my last view". Camera changes are one tap. [local AI: yes]
+- [x] R4-COMO-3: (small) Add a bottom tab bar (City, Research, Look back, Log) so the main areas are one thumb tap apart. The big game fits four tabs. [local AI: yes]
 - [x] R4-COMO-4: (small) Reset the camera to the last preset with a two-finger tap on the 3D scene. A lost camera is fixed in one gesture. [local AI: in steps]
-- [ ] R4-COMO-5: (small) Add a first-run picker for text size and 3D detail (small, standard, large) that sets phone-friendly defaults. The game starts comfortable instead of cramped. [Claude: backend]
-- [ ] R4-COMO-6: (big) Add a low-power 2D view for old phones that replaces the 3D scene with a flat illustrated map and the same tap sheet. Weak phones still get a full game. [needs you]
-- [ ] R4-COMO-7: (small) Add swipeable era cards in the Look Back panel with a tap to open each era's snapshot. History is a card flick. [local AI: yes]
-- [ ] R4-COMO-8: (small) Let a pull-down on the scene advance one season with a confirm tick. A one-gesture turn suits short sessions. [local AI: yes]
-- [ ] R4-COMO-9: (small) Add a half-asleep mode that dims the city, shows a single suggested action and a Next season button. A tired player can still make progress. [local AI: yes]
-- [ ] R4-COMO-10: (small) Add a settings option to cap the 3D frame rate and pixel density on phones. The game stays smooth and cool. [local AI: yes]
+- [x] R4-COMO-5: (small) Add a first-run picker for text size and 3D detail (small, standard, large) that sets phone-friendly defaults. The game starts comfortable instead of cramped. [Claude: backend]
+- [x] R4-COMO-6: (big) Add a low-power 2D view for old phones that replaces the 3D scene with a flat illustrated map and the same tap sheet. Weak phones still get a full game. [needs you]
+- [x] R4-COMO-7: (small) Add swipeable era cards in the Look Back panel with a tap to open each era's snapshot. History is a card flick. [local AI: yes]
+- [x] R4-COMO-8: (small) Let a pull-down on the scene advance one season with a confirm tick. A one-gesture turn suits short sessions. [local AI: yes]
+- [x] R4-COMO-9: (small) Add a half-asleep mode that dims the city, shows a single suggested action and a Next season button. A tired player can still make progress. [local AI: yes]
+- [x] R4-COMO-10: (small) Add a settings option to cap the 3D frame rate and pixel density on phones. The game stays smooth and cool. [local AI: yes]
 
 ## CH. Le Champ de Mots: general ideas
 

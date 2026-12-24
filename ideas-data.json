@@ -633,6 +633,11 @@
        "n": "TD1",
        "text": "**Tide on phones: you can now drag either a seawall or a wetland onto the coast, and both count the same as one Adaptation unit. Is that all right?** Recommended: yes, they differ only in how they look, so no balance changes.",
        "answered": false
+      },
+      {
+       "n": "CN1",
+       "text": "**Continuum's new low-power flat map on phones uses simple placeholder drawings. Is that good enough for now, or do you want them restyled?** Recommended: good enough for now; say restyle if the look matters for the assessment.",
+       "answered": false
       }
      ]
     }
