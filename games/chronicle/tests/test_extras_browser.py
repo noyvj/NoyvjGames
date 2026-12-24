@@ -406,3 +406,16 @@ def test_on_a_phone_a_long_press_bookmarks_a_card_and_the_tab_names_its_set(base
         assert "No bookmarks yet" in page.inner_text("#pins-list")
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_phone_held_sideways_shows_two_passages_side_by_side(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, width=740, height=375)
+        to_myth(page)
+        page.evaluate("window.ChronicleApp.act({action: 'mode', mode: 'account'})")
+        cols = [page.locator("#compare-view .compare-col").nth(i).bounding_box() for i in range(2)]
+        assert abs(cols[0]["y"] - cols[1]["y"]) < 2 and cols[1]["x"] > cols[0]["x"] + 200
+        page.set_viewport_size({"width": 375, "height": 740})
+        page.wait_for_function("document.getElementById('compare-view').hidden")
+        assert page.page_errors == []
+        browser.close()

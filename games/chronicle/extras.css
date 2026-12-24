@@ -134,3 +134,10 @@ dialog.zoom-dialog { width: 94vw; max-width: 40rem; touch-action: manipulation; 
 
 /* bookmarked cards carry a mark in words for the eye as well as a border */
 .bookmarked::after { content: " \2605"; color: var(--accent-ink); font-weight: 700; }
+
+/* a phone held sideways: the two passages stay side by side */
+@media (orientation: landscape) {
+  [data-layout="phone"] .compare-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-layout="phone"] .compare-scroll { height: 55vh; font-size: 1rem; }
+  [data-layout="phone"] #compare-view input { font-size: 16px; }
+}

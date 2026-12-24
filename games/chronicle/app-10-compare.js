@@ -1,15 +1,18 @@
 /* Chronicle, extra part 10: two passages of Whose account? side by side, scrolling together, with a highlighter for the
- * phrases that show a point of view. Select words and press Highlight (or H), or type the phrase. */
+ * phrases that show a point of view. Select words and press Highlight (or H), or type the phrase. On a phone held
+ * sideways it opens by itself. */
 (function () {
   "use strict";
 
   var A = window.ChronicleApp;
   var $ = A.$, el = A.el, clear = A.clear, act = A.act, announce = A.announce, kit = A.kit,
       currentMode = A.currentMode;
-  var picks = [0, 1], open = false;
+  var picks = [0, 1], choice = null;          // null: closed on a computer, open on a phone held sideways
 
   function board() { return A.view && A.view.account && !A.view.account.locked ? A.view.account : null; }
-  function available() { return kit.isPC() && !!board(); }
+  function sideways() { return kit.isPhone() && window.matchMedia("(orientation: landscape)").matches; }
+  function available() { return (kit.isPC() || sideways()) && !!board(); }
+  function isOpen() { return choice === null ? sideways() : choice; }
   function passageKey(p) { return board().account + "/" + p.id; }
 
   // the passage as text nodes and <mark>s; offsets always count characters of the passage itself
@@ -66,7 +69,7 @@
     var select = el("select");
     select.setAttribute("data-fk", "compare-select-" + side);
     passages.forEach(function (p, i) {
-      var o = el("option", null, "Passage " + p.letter);
+      var o = el("option", null, "Passage " + p.letter + (p.focus ? " \u25c6 asked about" : ""));
       o.value = String(i);
       select.appendChild(o);
     });
@@ -119,6 +122,7 @@
     var button = $("compare-button"), view = $("compare-view");
     var can = currentMode() === "account" && available() && board().passages.length > 1;
     button.hidden = !can;
+    var open = isOpen();
     button.textContent = open ? "Close side by side" : "Compare side by side";
     button.setAttribute("aria-expanded", String(can && open));
     var keep = Array.prototype.map.call(view.querySelectorAll(".compare-scroll"), function (b) { return b.scrollTop; });
@@ -144,9 +148,9 @@
     sync(view);
   }
 
-  $("compare-button").addEventListener("click", function () { open = !open; draw(); });
+  $("compare-button").addEventListener("click", function () { choice = !isOpen(); draw(); });
   document.addEventListener("keydown", function (ev) {
-    if (!open || ev.ctrlKey || ev.metaKey || ev.altKey || (ev.key !== "h" && ev.key !== "H")) return;
+    if (!isOpen() || ev.ctrlKey || ev.metaKey || ev.altKey || (ev.key !== "h" && ev.key !== "H")) return;
     if (!ev.target.closest || !ev.target.closest("#compare-view") || ev.target.tagName === "INPUT") return;
     ev.preventDefault();
     highlightSelection();
