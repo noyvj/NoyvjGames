@@ -203,3 +203,26 @@ def test_three_goals_of_your_own_stay_pinned(base):
         assert page.locator(".loop-goal-input").nth(0).input_value() == "5"
         assert page.page_errors == []
         browser.close()
+
+
+def test_f1_and_f2_switch_between_saved_window_layouts(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.keyboard.press("F1")
+        assert "Nothing saved as Planning" in page.inner_text("#loop-layout-toast")
+        open_from_menu(page, "Split view")
+        page.wait_for_selector("#loop-split-panel:visible")
+        page.click("#loop-split-panel >> xpath=.. >> .pc-window-close")
+        open_from_menu(page, "Layouts")
+        page.click('button[aria-label="Save this layout as Review"]')  # nothing open
+        page.keyboard.press("Escape")
+        open_from_menu(page, "Split view")
+        page.evaluate("document.getElementById('loop-layout-panel-button').click()")
+        page.click('button[aria-label="Save this layout as Planning"]')  # split view open
+        page.keyboard.press("F2")
+        page.wait_for_selector("#loop-split-panel", state="hidden")
+        page.wait_for_selector("#loop-layout-panel", state="hidden")
+        page.keyboard.press("F1")
+        page.wait_for_selector("#loop-split-panel:visible")
+        assert page.page_errors == []
+        browser.close()

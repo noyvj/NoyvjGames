@@ -224,3 +224,9 @@ html[data-theme="light"] #pc-side > #loop-goal-bar { background: #fbf6ec; color:
 }
 /* A narrow desktop window: the "Next up" card gets its own row instead of being squeezed into a sliver. */
 @media (max-width: 1180px) { #pc-topbar > #next-up-chip { grid-column: 1 / -1; justify-self: start; width: min(30rem, 100%); margin: 0; } }
+#loop-layout-panel { padding: 0.8rem 1rem; }
+.loop-layout-row { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; }
+.loop-layout-row b { flex: 1 1 auto; }
+.loop-layout-row button { margin: 0; }
+.loop-layout-toast { position: fixed; left: 50%; bottom: 4.5rem; transform: translateX(-50%); z-index: 1300; margin: 0; padding: 0.45rem 0.9rem;
+  border-radius: 8px; background: #16151d; color: #f0ede4; border: 1px solid rgba(216, 164, 92, 0.6); pointer-events: none; font-size: 0.85rem; }
