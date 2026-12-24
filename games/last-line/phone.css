@@ -9,4 +9,5 @@
   .sheet-body .pad-detail h3 { display: none; }
   .sheet-body .pad-detail button { min-height: 48px; }
   .sheet-body .shop-row button { width: 100%; }
+  html:not([data-layout="pc"]) .board-view { touch-action: pan-y; }
 }

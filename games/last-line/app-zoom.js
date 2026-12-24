@@ -151,6 +151,48 @@
     });
   }
 
+  // ---- touch (phone): pinch zooms, two fingers move the view, a double tap on empty garden fits it again. One finger stays the page's ----
+  var pinch = null, lastTap = null;
+  function spread(t) {
+    var r = view.getBoundingClientRect();
+    return { d: Math.max(1, Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY)),
+      x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top };
+  }
+  view.addEventListener("touchstart", function (e) {
+    if (!A.isPhone() || e.touches.length !== 2) return;
+    e.preventDefault();
+    pinch = spread(e.touches);
+    lastTap = null;
+  }, { passive: false });
+  view.addEventListener("touchmove", function (e) {
+    if (!pinch || e.touches.length < 2) return;
+    e.preventDefault();
+    var now = spread(e.touches);
+    panBy(now.x - pinch.x, now.y - pinch.y);
+    zoomTo(z * now.d / pinch.d, now.x, now.y);
+    pinch = now;
+  }, { passive: false });
+  ["touchend", "touchcancel"].forEach(function (name) {
+    view.addEventListener(name, function (e) {
+      if (!pinch || e.touches.length >= 2) return;
+      pinch = null;
+      A.swallowClick();
+    });
+  });
+  function doubleTap() {
+    fit();
+  }
+  view.addEventListener("click", function (e) {
+    if (!A.isPhone() || e.defaultPrevented || e.target.closest("button[data-cell], #minimap") || A.nearestPad(e.clientX, e.clientY) !== null) return;
+    var tap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+    if (lastTap && tap.t - lastTap.t < 350 && Math.hypot(tap.x - lastTap.x, tap.y - lastTap.y) < 40) {
+      lastTap = null;
+      doubleTap();
+    } else {
+      lastTap = tap;
+    }
+  });
+
   $("zoom-in-button").addEventListener("click", function () { zoomTo(z * 1.4); });
   $("zoom-out-button").addEventListener("click", function () { zoomTo(z / 1.4); });
   $("zoom-fit-button").addEventListener("click", fit);
