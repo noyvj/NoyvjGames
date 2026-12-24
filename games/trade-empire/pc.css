@@ -179,3 +179,11 @@ html[data-layout="pc"] .te-sheet { left: auto; right: 0.8rem; bottom: 4rem; tran
 html[data-theme="light"] .te-menu { background: #ffffff; color: #1b2033; }
 html[data-layout="pc"] #pc-side .te-orders-button { min-height: 28px; margin-left: auto; font-size: 0.7rem; padding: 0.1rem 0.5rem; }
 html[data-layout="pc"] #pc-side .ship-header { display: flex; align-items: center; }
+
+/* R4-TEPC-4: the fleet list above the chart and the label that follows a dragged ship */
+.te-roster { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; flex: 0 0 auto; }
+.te-roster-title { font-size: 0.72rem; font-weight: 700; opacity: 0.8; margin-right: 0.2rem; }
+.te-chip-wrap .te-btn { cursor: grab; touch-action: none; user-select: none; }
+.te-ghost { position: fixed; z-index: 710; pointer-events: none; max-width: 18rem; background: #141726; color: #eaeaf0; font-size: 0.78rem;
+  border: 1px solid #9fe0ff; border-radius: 10px; padding: 0.35rem 0.6rem; }
+.te-ghost[hidden] { display: none; }

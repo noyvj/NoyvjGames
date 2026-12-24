@@ -136,6 +136,129 @@
     ui.openShipMenu(id, at[0], at[1]);
   };
 
+  /* ---- R4-TEPC-4: the fleet list; drag a ship onto a route (or a colony) to assign it, with a profit preview ---- */
+  var mapPanel = document.getElementById("map-panel");
+  var roster = ui.el("div", "te-roster", "te-roster");
+  roster.setAttribute("role", "group");
+  roster.setAttribute("aria-label", "Fleet list: drag a ship onto a route, or press it to pick a route");
+  var mapCanvas = document.getElementById("map-canvas");
+  if (mapPanel && mapCanvas) mapCanvas.before(roster);
+  var ghost = ui.el("div", "te-ghost", "te-ghost");
+  ghost.hidden = true;
+  document.body.appendChild(ghost);
+  var chipDrag = null, rosterHtml = "";
+  ui.selected = [];
+  function chipLabel(ship) {
+    return ship.name + (ship.captain ? " · " + ship.captain : "") + (ui.priority(ship.id) === "high" ? " ▲" : "");
+  }
+  function drawRoster() {
+    if (!ui.snap || chipDrag) return;
+    var html = ui.snap.ships.map(function (s) {
+      var title = s.automated ? "automated" : ui.routeText(ui.assigned(s.id));
+      return "<span class='te-chip-wrap' data-ship-menu='" + s.id + "'>" + ui.button(chipLabel(s), "chip", { ship: s.id },
+        ' title="' + ui.esc(title) + '" aria-pressed="' + (ui.selected.indexOf(s.id) !== -1) + '"') + "</span>";
+    }).join("");
+    html = "<span class='te-roster-title'>Fleet list</span>" + html;
+    if (html === rosterHtml) return;
+    var key = roster.contains(document.activeElement) && document.activeElement.getAttribute("data-key");
+    rosterHtml = html;
+    roster.innerHTML = html;
+    if (key) {
+      var again = Array.prototype.filter.call(roster.querySelectorAll("[data-key]"), function (n) { return n.getAttribute("data-key") === key; })[0];
+      if (again) again.focus({ preventScroll: true });
+    }
+  }
+  ui.drawRoster = drawRoster;
+  ui.onSnapshot(drawRoster);
+  ui.actions.chip = function (data, event) {
+    if (ui.chipClick && ui.chipClick(data.ship, event)) return;
+    ui.openAssign(data.ship);
+  };
+  /* The keyboard way to assign: pick a start and a destination from two lists. */
+  ui.openAssign = function (id) {
+    ui.openSheet(function (snap) {
+      var ship = ui.ship(id);
+      if (!ship) return null;
+      function select(name, chosen) {
+        return "<select name='" + name + "' data-key='pick-" + name + "'>" + snap.colonies.map(function (c) {
+          return "<option value='" + c.id + "'" + (c.id === chosen ? " selected" : "") + ">" + ui.esc(c.name) + "</option>";
+        }).join("") + "</select>";
+      }
+      var route = ui.assigned(id) || [ship.location || ship.destination, snap.colonies[2].id];
+      return { title: "Route for " + ship.name, html:
+        "<p>Now: " + ui.esc(ui.routeText(ui.assigned(id))) + ".</p><form class='te-form' data-te-form='pick' data-ship='" + id + "'>" +
+        "<label>From " + select("from", route[0]) + "</label> <label>To " + select("to", route[1]) + "</label> " +
+        "<button type='submit' class='secondary te-btn' data-key='pick-go'>Preview route</button></form>" +
+        (ui.assigned(id) ? "<p>" + ui.button("Remove its route", "unassign", { ship: id }) + "</p>" : "") };
+    });
+  };
+  ui.forms.pick = function (form) {
+    var from = form.elements.from.value, to = form.elements.to.value;
+    if (from === to) { ui.say("Pick two different colonies"); return; }
+    ui.openRoute([from, to], form.getAttribute("data-ship"));
+    ui.redrawSheet();
+  };
+  ui.actions.unassign = function (data) { ui.assign(data.ship, null); ui.redrawSheet(); };
+
+  function dropTarget(shipId, x, y) {
+    if (document.elementFromPoint(x, y) !== mapCanvas) return null;
+    var ship = ui.ship(shipId);
+    var hit = chart.hit(x, y);
+    if (hit.node) {
+      var from = ship.location || ship.destination;
+      return from && from !== hit.node ? { from: from, to: hit.node } : null;
+    }
+    return chart.hitLane(x, y, ui.snap.lanes.concat(ui.lanes().map(function (l) { return { from: l[0], to: l[1] }; })));
+  }
+  roster.addEventListener("pointerdown", function (e) {
+    var button = e.target.closest("[data-te-act='chip']");
+    if (!button || e.button !== 0) return;
+    chipDrag = { ship: button.getAttribute("data-ship"), x: e.clientX, y: e.clientY, moved: false, target: null, key: "" };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!chipDrag) return;
+    if (!chipDrag.moved && Math.hypot(e.clientX - chipDrag.x, e.clientY - chipDrag.y) < 6) return;
+    chipDrag.moved = true;
+    e.preventDefault();
+    var ship = ui.ship(chipDrag.ship);
+    var target = dropTarget(chipDrag.ship, e.clientX, e.clientY);
+    var key = target ? target.from + ">" + target.to : "";
+    if (key !== chipDrag.key || ghost.hidden) {
+      chipDrag.key = key;
+      chipDrag.target = target;
+      var est = target && ui.call("estimate", { ship: ship.id, from: target.from, to: target.to });
+      ghost.textContent = target ? ship.name + ": " + ui.colonyName(target.from) + " → " + ui.colonyName(target.to) + ", " +
+        ui.money(est && est.credits) + " a trip" : ship.name + ": drop on a route or a colony";
+      chart.dropLane = target;
+      chart.redraw();
+    }
+    ghost.hidden = false;
+    ghost.style.left = Math.min(e.clientX + 14, window.innerWidth - ghost.offsetWidth - 6) + "px";
+    ghost.style.top = (e.clientY + 14) + "px";
+  });
+  function endChipDrag(e, cancelled) {
+    if (!chipDrag) return;
+    var done = chipDrag;
+    chipDrag = null;
+    ghost.hidden = true;
+    chart.dropLane = null;
+    chart.redraw();
+    if (!done.moved) return;
+    // Swallow the click a drag ends with; nothing is assigned until a button on the sheet is pressed.
+    var swallow = function (ev) { ev.stopPropagation(); ev.preventDefault(); };
+    document.addEventListener("click", swallow, true);
+    window.setTimeout(function () { document.removeEventListener("click", swallow, true); }, 0);
+    if (!cancelled && done.target) ui.openRoute([done.target.from, done.target.to], done.ship);
+    drawRoster();
+  }
+  document.addEventListener("pointerup", function (e) { endChipDrag(e, false); });
+  document.addEventListener("pointercancel", function (e) { endChipDrag(e, true); });
+  ui.escape.push(function () {
+    if (!chipDrag || !chipDrag.moved) return false;
+    endChipDrag(null, true);
+    return true;
+  });
+
   /* ---- R4-TEPC-1: the chart over the whole window ---- */
   var panel = document.getElementById("map-panel");
   var zoomGroup = panel && panel.querySelector(".te-zoom");

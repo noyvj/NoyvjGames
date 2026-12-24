@@ -120,3 +120,29 @@ def test_right_clicking_a_ship_offers_send_priority_rename_and_history(base):
         menu.locator("button", has_text="history").click()
         assert "History of Ship 2" in page.locator("#te-sheet:not([hidden])").inner_text()
         assert page.errors == []
+
+
+def test_dragging_a_ship_from_the_fleet_list_previews_a_route_and_assigns_only_on_the_button(base):
+    with desktop(base) as page:
+        chip = page.locator("#te-roster [data-ship='1']")
+        box = chip.bounding_box()
+        a, b = node(page, "aurum"), node(page, "ferrum")
+        chip_box = chip.bounding_box()
+        page.mouse.move(chip_box["x"] + box["width"] / 2, chip_box["y"] + box["height"] / 2)
+        page.mouse.down()
+        page.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, steps=10)
+        assert "Aurum Station → Ferrum Forge, about " in page.locator("#te-ghost").inner_text()
+        page.mouse.up()
+        sheet = page.locator("#te-sheet:not([hidden])")
+        assert "Ship 1 on this route" in sheet.inner_text()
+        assert page.evaluate("localStorage['te-assigned'] || null") is None
+        sheet.locator("button", has_text="Assign").click()
+        assert page.evaluate("JSON.parse(localStorage['te-assigned'])") == {"1": ["aurum", "ferrum"]}
+        page.keyboard.press("Escape")
+        page.focus("#te-roster [data-ship='2']")
+        page.keyboard.press("Enter")
+        page.select_option("#te-sheet select[name=from]", "verdant")
+        page.select_option("#te-sheet select[name=to]", "cryo")
+        page.locator("#te-sheet button", has_text="Preview route").click()
+        assert "Verdant Reach to Cryo" in sheet.inner_text()
+        assert page.errors == []

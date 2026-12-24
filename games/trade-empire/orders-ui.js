@@ -6,7 +6,7 @@ window.TradeUI = (function () {
   "use strict";
 
   var chart = window.TradeChart;
-  var ui = { snap: null, actions: {}, listeners: [], routeStart: null };
+  var ui = { snap: null, actions: {}, forms: {}, listeners: [], routeStart: null };
   var functions = {};
   var queued = false;
 
@@ -159,6 +159,31 @@ window.TradeUI = (function () {
     });
     return "<ul class='te-list'>" + lines.join("") + "</ul>";
   }
+  /* A route is assigned per browser: "Send" and "Send all idle ships" then fly it there and back. */
+  ui.assigned = function (id) { return ui.get("assigned", {})[id] || null; };
+  ui.assign = function (id, route) {
+    var all = ui.get("assigned", {});
+    if (route) all[id] = route; else delete all[id];
+    ui.set("assigned", all);
+    ui.say(route ? "Route assigned" : "Route removed");
+    ui.refresh();
+  };
+  ui.routeText = function (route) { return route ? ui.colonyName(route[0]) + " ⇄ " + ui.colonyName(route[1]) : "no route assigned"; };
+  function assignForm(snap, from, to, preferred) {
+    var options = snap.ships.filter(function (s) { return !s.automated; }).map(function (s) {
+      return "<option value='" + ui.esc(s.id) + "'" + (s.id === preferred ? " selected" : "") + ">" + ui.esc(s.name) + " (" +
+        ui.esc(ui.routeText(ui.assigned(s.id))) + ")</option>";
+    }).join("");
+    if (!options) return "";
+    return "<h3>Assign a ship to this route</h3><form class='te-form' data-te-form='assign' data-from='" + from + "' data-to='" + to + "'>" +
+      "<label>Ship <select name='ship' data-key='assign-ship'>" + options + "</select></label> " +
+      "<button type='submit' class='secondary te-btn' data-key='assign-go'>Assign</button></form>";
+  }
+  ui.forms.assign = function (form) {
+    var id = form.elements.ship.value;
+    ui.assign(id, [form.getAttribute("data-from"), form.getAttribute("data-to")]);
+    ui.redrawSheet();
+  };
   ui.openRoute = function (stops, preferred) {
     ui.openSheet(function (snap) {
       if (snap.chainActive) return { title: "Route", html: "<p>Your corporation is set aside while you play the Chain Builder.</p>" };
@@ -176,7 +201,7 @@ window.TradeUI = (function () {
         html += "<p class='te-preview'>" + ui.esc(ship.name) + " on this route: " + ui.money(est && est.credits) + " a trip, " +
           (est && est.qty) + " " + ui.esc(est && est.good) + " in " + (est && est.ticks) + " ticks.</p>";
       }
-      html += "<h3>Fly it</h3>" + shipLines(snap, from, to);
+      html += "<h3>Fly it</h3>" + shipLines(snap, from, to) + assignForm(snap, from, to, preferred);
       var kept = laneIndex(from, to) !== -1;
       html += "<p>" + ui.button(kept ? "Remove this line from the chart" : "Keep this route on the chart", "lane",
         { stops: stops.join(","), on: kept ? "0" : "1" }) + "</p>";
@@ -224,13 +249,11 @@ window.TradeUI = (function () {
         "<p>" + ui.button("Restore the default name", "resetName", { ship: id }) + "</p>" };
     });
   };
-  ui.forms = {
-    rename: function (form) {
-      if (!ui.call("rename", { ship: form.getAttribute("data-ship"), name: form.elements.name.value })) return;
-      ui.closeSheet();
-      ui.refresh();
-      ui.say("Ship renamed");
-    }
+  ui.forms.rename = function (form) {
+    if (!ui.call("rename", { ship: form.getAttribute("data-ship"), name: form.elements.name.value })) return;
+    ui.closeSheet();
+    ui.refresh();
+    ui.say("Ship renamed");
   };
   ui.actions.resetName = function (data) {
     ui.call("reset_name", { ship: data.ship });
@@ -293,6 +316,9 @@ window.TradeUI = (function () {
       ctx.textAlign = "center";
       ctx.fillText(level === "high" ? "▲" : "▼", at[0], at[1] - 10);
     });
+    if (chart.dropLane && nodes[chart.dropLane.from] && nodes[chart.dropLane.to]) {
+      line(ctx, nodes[chart.dropLane.from], nodes[chart.dropLane.to], "#ffffff", 5);
+    }
     var start = ui.routeStart && nodes[ui.routeStart];
     if (start) {
       ctx.strokeStyle = "#ffffff";
