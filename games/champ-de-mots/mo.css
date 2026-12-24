@@ -96,3 +96,13 @@ html.champ-phone .champ-home--floating {
 .champ-home-number { font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .champ-home-when { margin: 0.35rem 0; font-size: 0.75rem; opacity: 0.8; }
 html.champ-phone .champ-home button.champ-home-close { width: auto; min-height: 2.75rem; margin: 0; padding: 0.4rem 1.2rem; }
+
+/* --- five-minute set summary -------------------------------------------------------------------------------------- */
+.champ-summary { display: none; }
+html.champ-phone .champ-summary:not([hidden]) {
+  display: flex; align-items: center; justify-content: center; position: fixed; inset: 0; z-index: 8060; padding: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+}
+.champ-summary-card { width: min(20rem, 100%); padding: 1rem; border-radius: 16px; text-align: center; background: #1b1a26; color: #f2f2f7; }
+.champ-summary-card h2 { margin: 0 0 0.5rem; color: inherit; font-size: 1.3rem; }
+html.champ-phone .champ-summary-card button { width: 100%; min-height: 3rem; margin: 0.3rem 0 0; }

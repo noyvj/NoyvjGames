@@ -10,15 +10,16 @@ import champ_runstate as runstate
 from champ_catalog import CULTURAL_NOTES_BY_SEQUENCE
 from champ_labels import REPORT_GAME_ID, STAGE_ICON, STAGE_LABEL
 from champ_model import answer_log, is_due, is_wilting, state
-from champ_points import study_buddy_overdue_count
+from champ_points import STUDY_BUDDY_SECONDS_PER_REVIEW, record_practice, study_buddy_overdue_count
 from champ_reportlog import _record_report_log_entry
 from champ_rules import STAGE_SEED
 from champ_reports import _dispatch_report
 from champ_phrasebook import in_phrasebook, toggle_phrasebook
 from champ_mnemonic import get_sticker, set_sticker
 from champ_planner import exam_days_left
-from champ_watering import water_today_text, _water_today_tally
-from champ_practice import open_practice
+from champ_watering import WATER_FULL, water_today_text, _water_today_tally
+from champ_practice import answer_listeners, open_practice, session_hooks
+from champ_practice_base import close_practice
 from champ_renderer import render
 
 FLAG_MARKER = "[flagged as a mistake from the farm]"
@@ -128,3 +129,75 @@ def desk_summary():
         "exam_date": runstate.exam_date or "",
         "exam_days": days,
     })
+
+
+# --- the Five-minute set (phone): as many due words as fit in five minutes, then a summary --------------------------
+FIVE_MINUTE_WORDS = 5 * 60 // STUDY_BUDDY_SECONDS_PER_REVIEW
+five_set = {"queue": [], "index": 0, "right": {}, "watered": 0, "active": False, "done": False}  # changed in place
+
+
+def five_minute_plots():
+    """Due reviews first (longest overdue first), topped up with new plots in course order."""
+    due = sorted(
+        (p for p in state.due_plots() if p.last_reviewed is not None), key=lambda p: p.next_due or 0
+    )[:FIVE_MINUTE_WORDS]
+    fresh = [p for p in state.due_plots() if p.last_reviewed is None]
+    return due + fresh[:FIVE_MINUTE_WORDS - len(due)]
+
+
+def _five_current():
+    """The plot id the set is on, or None when the set is over or has been left."""
+    if not five_set["active"]:
+        return None
+    plot_id = five_set["queue"][five_set["index"]]
+    question = runstate.current_question
+    if not runstate.practice_open or question is None or question["plot_id"] != plot_id:
+        five_set["active"] = False  # closed, or another plot was opened: the set is left, nothing is lost
+        return None
+    return plot_id
+
+
+def _five_answered(plot_id, correct):
+    if _five_current() != plot_id:
+        return
+    five_set["right"][plot_id] = bool(correct)
+    if correct and runstate.current_water_kind == WATER_FULL:
+        five_set["watered"] += 1
+    record_practice("fiveminute", bool(correct), count_study=False)
+
+
+def _five_next():
+    if _five_current() is None:
+        return False
+    five_set["index"] += 1
+    if five_set["index"] >= len(five_set["queue"]):
+        five_set.update(active=False, done=True)
+        close_practice()
+    else:
+        open_practice(five_set["queue"][five_set["index"]])
+    return True
+
+
+def desk_five_start():
+    plots = five_minute_plots()
+    five_set.update(queue=[p.plot_id for p in plots], index=0, right={}, watered=0, active=bool(plots), done=False)
+    if plots:
+        open_practice(five_set["queue"][0])
+    return len(plots)
+
+
+def desk_five_state():
+    _five_current()
+    return json.dumps({
+        "active": five_set["active"], "done": five_set["done"], "at": five_set["index"] + 1,
+        "total": len(five_set["queue"]), "answered": len(five_set["right"]),
+        "right": sum(five_set["right"].values()), "watered": five_set["watered"],
+    })
+
+
+def desk_five_dismiss():
+    five_set.update(done=False, active=False)
+
+
+answer_listeners.append(_five_answered)
+session_hooks["next"] = _five_next

@@ -43,6 +43,11 @@ from champ_mnemonic import render_sticker_box
 # loads (see the end of champ_renderer.py). Calls below find it at run time.
 render = None
 
+# A study set (champ_desk's Five-minute set) listens here: each of answer_listeners is called as
+# listener(plot_id, correct) after a farm answer, and next_override (when set) may take over the Next plot button.
+answer_listeners = []  # changed in place only
+session_hooks = {"next": None}  # "next": a function that returns True once it has handled the Next button
+
 
 def _make_choice_handler(choice):
     def handler(event=None):
@@ -393,6 +398,8 @@ def submit_answer(given):
             combo=runstate.combo_count,
             confidence=runstate.current_confidence,
         )
+    for listener in answer_listeners:
+        listener(runstate.current_question["plot_id"], runstate.current_result)
     render()
     return runstate.current_result
 
@@ -422,6 +429,8 @@ def on_next_practice_plot(event=None):
     on_water_next() simply does nothing when there's no next plot, which
     would leave this button visible over a stale answered question with a
     click that does nothing, so this closes the panel instead."""
+    if session_hooks["next"] is not None and session_hooks["next"]():
+        return
     plot = state.next_due_plot()
     if plot is None:
         close_practice()

@@ -128,3 +128,20 @@ def test_the_home_card_shows_today_before_and_after_the_farm_loads(page, base):
     fresh.click("#champ-home >> text=Hide")
     assert fresh.locator("#champ-home").count() == 0
     fresh.close()
+
+
+def test_the_five_minute_set_button_runs_ten_words_and_shows_a_summary(page):
+    page.click("#champ-tabs [data-tab=study]")
+    page.click("#champ-sheet >> text=Five-minute set")
+    page.wait_for_selector("#practice-panel", state="visible")
+    for _ in range(10):
+        if page.is_visible("#practice-answer-input"):
+            page.fill("#practice-answer-input", "x")
+            page.click("#practice-submit-button")
+        else:
+            page.click("#practice-choices button >> nth=0")
+        page.click("#practice-next-button")
+    page.wait_for_selector("#champ-five-summary", state="visible")
+    assert "of 10 right" in page.inner_text("#champ-five-summary")
+    page.click("#champ-five-summary >> text=Done")
+    page.wait_for_selector("#champ-five-summary", state="hidden")

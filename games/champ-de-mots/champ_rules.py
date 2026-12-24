@@ -92,6 +92,7 @@ PRACTICE_MODES = {
     "boutique": "Boutique Dash",
     "cafe": "Café Rush",
     "quick": "Quick water",
+    "fiveminute": "Five-minute set",
     "wateropts": "Water options",
     "pairs": "Word Match",
     "gaps": "Grammar Gaps",
