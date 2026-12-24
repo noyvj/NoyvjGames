@@ -102,3 +102,10 @@ html[data-layout="pc"] .lg-chip-menu { position: fixed; display: flex; flex-dire
 html[data-layout="pc"] .lg-chip-menu button { text-align: left; }
 html[data-layout="pc"] .lg-inside-board { overflow: auto; max-height: 55vh; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 html[data-layout="pc"] .lg-inside-board svg { display: block; }
+
+/* Settings, Controls tab (R4-LGPC-10, desk-controls.js) */
+html[data-layout="pc"] .settings-tabs { display: flex; gap: 0.3rem; margin-bottom: 0.6rem; }
+html[data-layout="pc"] .settings-tabs [aria-selected="true"] { background: var(--btn-primary); border-color: var(--hover-edge); color: var(--on-primary); font-weight: 600; }
+html[data-layout="pc"] .lg-keys-list { list-style: none; margin: 0; padding: 0; }
+html[data-layout="pc"] .lg-keys-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.6rem; align-items: center; margin: 0.2rem 0; }
+html[data-layout="pc"] .lg-keys-list button { padding: 0.1rem 0.6rem; }

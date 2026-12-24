@@ -234,3 +234,61 @@ def test_gate_keys_put_the_chip_under_the_mouse(base):
         now = view(page)["level"]["id"]
         page.keyboard.press("n")                      # off the board N means "next level"; everything is solved, so nothing happens
         assert view(page)["level"]["id"] == now and len(view(page)["board"]["chips"]) == count + 1
+
+
+SETTINGS_ICON = ".pc-icon-button[aria-label='Settings']"
+
+
+def test_settings_controls_tab_rebinds_keys_and_keeps_them(base):
+    with desk(base) as page:
+        page.evaluate(SOLVE_ALL)
+        page.click(SETTINGS_ICON)
+        page.click("#settings-tab-controls")
+        assert page.is_visible("#lg-keys-list") and page.is_hidden("#text-size-label")
+        assert page.locator("#lg-keys-list li").count() >= 18
+        page.click("#lg-key-gate-and")
+        page.keyboard.press("q")
+        assert "now Q" in page.inner_text("#lg-keys-status")
+        page.click("#lg-key-gate-or")
+        page.keyboard.press("q")                       # taking Q from AND says so
+        assert "Add an AND gate no longer uses it" in page.inner_text("#lg-keys-status")
+        page.click("#lg-key-gate-and")
+        page.keyboard.press("w")
+        page.click("#lg-key-undo")
+        page.keyboard.press("k")
+        assert "K" in page.inner_text("#pc-hintbar")
+        page.click("#lg-key-zoom-in")
+        page.keyboard.press("Escape")
+        assert "Kept" in page.inner_text("#lg-keys-status") and page.is_visible("#settings-panel")
+        page.keyboard.press("Escape")
+        assert page.is_hidden("#settings-panel")
+        page.evaluate("document.activeElement.blur()")
+        page.keyboard.press("a")
+        assert view(page)["board"]["count"] == 0, "the old key is free"
+        page.keyboard.press("w")
+        page.keyboard.press("q")
+        assert [c["type"] for c in view(page)["board"]["chips"]] == ["and", "or"]
+        page.keyboard.press("k")
+        assert view(page)["board"]["count"] == 1
+        page.reload()
+        page.wait_for_selector("#lg-board")
+        page.wait_for_function("window.LogicGatesKeys.actions.some(a => a.id === 'undo' && a.keys[0] === 'k')")
+        page.click(SETTINGS_ICON)
+        page.click("#settings-tab-controls")
+        page.click("#lg-keys-reset")
+        assert page.evaluate("localStorage.getItem('logic-gates:keys')") is None
+        page.click("#settings-tab-display")
+        assert page.is_visible("#text-size-label")
+
+
+def test_the_classic_page_has_no_desktop_extras(base):
+    from playwright.sync_api import sync_playwright
+    from browser_helpers import open_game
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.click("#settings-toggle-button")
+        assert page.is_hidden("#settings-tabs") and page.is_hidden("#settings-controls") and page.is_visible("#text-size-label")
+        assert page.locator("#lg-zoom-bar, #lg-minimap").count() == 0
+        assert page.evaluate("window.LogicGatesKeys === undefined")
+        assert not page.page_errors
+        browser.close()

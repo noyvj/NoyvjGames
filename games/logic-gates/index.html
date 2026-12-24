@@ -152,6 +152,11 @@
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
+    <div id="settings-tabs" class="settings-tabs" role="tablist" aria-label="Settings sections" hidden>
+      <button id="settings-tab-display" type="button" role="tab" aria-selected="true" aria-controls="settings-display">Display and sound</button>
+      <button id="settings-tab-controls" type="button" role="tab" aria-selected="false" aria-controls="settings-controls">Controls</button>
+    </div>
+    <div id="settings-display">
     <p class="note">Display choices stay on this device. They never change a level or a save.</p>
     <div class="settings-row">
       <span id="text-size-label">Text size</span>
@@ -169,6 +174,13 @@
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <h3 class="settings-sub">Sound</h3>
     <div id="sfx-setting-slot" class="sfx-setting-slot"></div>
+    </div>
+    <div id="settings-controls" role="tabpanel" aria-labelledby="settings-tab-controls" hidden>
+      <p class="note">Press Change, then the key you want. Escape, Tab and ? stay as they are. These stay on this device.</p>
+      <ul id="lg-keys-list" class="lg-keys-list"></ul>
+      <p id="lg-keys-status" class="note" role="status"></p>
+      <button id="lg-keys-reset" type="button">Put every key back</button>
+    </div>
   </section>
   <section id="inside-panel" class="panel" hidden aria-labelledby="inside-heading">
     <h2 id="inside-heading">Inside a chip</h2>
@@ -326,6 +338,7 @@
 <script src="desk-select.js"></script>
 <script src="desk-menu.js"></script>
 <script src="desk-gates.js"></script>
+<script src="desk-controls.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -350,6 +363,7 @@
       "Desktop layout: drag from a pin to a pin to draw a wire",
       "Desktop layout: right-click a chip (or M on a picked one, or the button on its card) to open it up, duplicate or delete it",
       "Desktop layout: click a chip or Shift+drag a box to pick chips (Ctrl+A picks all); drag or arrow keys move them; Ctrl+C, Ctrl+V and Delete copy, paste and remove",
+      "Desktop layout: Settings, Controls changes any of these keys",
       "Round pins on the drawing are for mouse and touch; the lists in Parts do the same job from the keyboard",
     ],
   });
