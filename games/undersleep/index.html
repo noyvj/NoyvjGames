@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="undersleep" data-pc-page="pc.html" data-classic-page="index.html"></script>
+<title>Undersleep - NoyvjGames</title>
+<meta name="description" content="Plan one small person’s day on a 24-hour ring, keep a gentle body clock happy and fill a cosy home with the things that make them feel like you. Nothing timed. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-undersleep.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="undersleep"></script>
+<script src="../../shared/perf-mark.js" data-game-id="undersleep"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="undersleep"></script>
+<script src="../../shared/report-problem.js" data-game-id="undersleep" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="undersleep"></script>
+<script src="../../shared/next-achievement-auto.js" defer></script>
+<script src="../../shared/site-settings.js" data-game-id="undersleep"></script>
+<script src="../../shared/night-mode.js"></script>
+<script src="../../shared/difficulty.js"></script>
+<script src="settings.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<script src="../../shared/achievement-share.js" data-game-id="undersleep" data-game-name="Undersleep"></script>
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#plan-panel">Skip to the day</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Undersleep</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+  </div>
+  <p class="tagline">One small person, one day at a time. Fill the ring, keep a gentle routine and watch the home fill up. Nothing is timed and nothing is lost.</p>
+
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change a day or a save.</p>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="story-text-checkbox" checked> Show the gentle margin notes after each day</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="sky-checkbox" checked> Slow sky colours behind the page</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="glow-checkbox" checked> Soft glow on the ring</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
+    <div class="settings-row" id="sfx-slot"></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="undersleep-reset">Start over</button> <span class="note">Erases every day, the home and the stories. It asks first.</span></div>
+  </section>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+  <div id="difficulty-slot"></div>
+
+  <section id="intro-card" class="panel intro-card" hidden aria-labelledby="intro-heading">
+    <h2 id="intro-heading">First time? Three steps</h2>
+    <ol>
+      <li><strong>Look at the ring.</strong> It is one whole day, midnight at the top. The pale wave shows when your person is brightest.</li>
+      <li><strong>Move blocks around.</strong> Work likes the high parts of the wave. Sleep likes the low parts. A day is already laid out for you.</li>
+      <li><strong>Run the day.</strong> Similar days in a row build Rhythm, and Rhythm makes the peaks taller. There is no wrong way to have a day.</li>
+    </ol>
+    <button id="intro-close" type="button" data-testid="undersleep-intro-close">Got it</button>
+  </section>
+
+  <section id="who-strip" class="who-strip" aria-label="Who and when">
+    <div id="who-portrait" class="who-portrait"></div>
+    <div class="who-text">
+      <p class="who-name"><strong id="who-name">...</strong> <span id="day-label" class="note"></span></p>
+      <p id="who-line" class="note"></p>
+    </div>
+  </section>
+  <section id="meters" class="meters" aria-label="Meters"></section>
+
+  <section id="pending-card" class="panel pending-card" hidden aria-labelledby="pending-title" tabindex="-1">
+    <h2 id="pending-title">Something came up</h2>
+    <p id="pending-text" class="story"></p>
+    <div id="pending-choices" class="choice-row"></div>
+  </section>
+
+  <section id="debrief-card" class="panel debrief-card" hidden aria-labelledby="debrief-title" tabindex="-1" data-testid="undersleep-debrief">
+    <h2 id="debrief-title">How the day went</h2>
+    <p id="debrief-stars" class="stars"></p>
+    <div id="debrief-scene" class="scene-holder"></div>
+    <ul id="debrief-numbers" class="chips"></ul>
+    <div id="debrief-lines" class="debrief-lines"></div>
+    <div id="debrief-meanwhile" class="meanwhile" hidden></div>
+    <button id="debrief-close" type="button" class="primary" data-testid="undersleep-next-day">Plan the next day</button>
+  </section>
+
+  <section id="plan-panel" class="panel" aria-labelledby="plan-heading" tabindex="-1">
+    <h2 id="plan-heading">Today</h2>
+    <p id="clock-words" class="note"></p>
+    <div class="plan-columns">
+      <div class="ring-column">
+        <div id="ring-holder" class="ring-holder" data-testid="undersleep-ring"></div>
+        <p id="covered-line" class="note center"></p>
+      </div>
+      <div class="list-column">
+        <div id="palette" class="palette" role="group" aria-label="Choose a block to add"></div>
+        <div class="add-row">
+          <label>Start <select id="add-start"></select></label>
+          <button id="add-button" type="button" class="primary" data-testid="undersleep-add">Add block</button>
+        </div>
+        <ul id="block-list" class="block-list" aria-label="Today's blocks" data-testid="undersleep-blocks"></ul>
+        <p id="hidden-note" class="note"></p>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button id="run-button" type="button" class="primary" data-testid="undersleep-run">Run the day</button>
+      <button id="clear-button" type="button">Clear the ring</button>
+    </div>
+    <details id="starts-details" class="starts"><summary>Starting days and my own day</summary>
+      <div id="template-row" class="nav-row"></div>
+      <div class="nav-row"><button id="save-template-button" type="button">Save this day as my own</button></div>
+    </details>
+  </section>
+
+  <p id="engine-status" class="note" role="status">Warming up the kettle...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+  <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="undersleep"></script>
+<script src="../../shared/opening-screen.js" data-game-id="undersleep" data-game-name="Undersleep" data-tagline="Plan a gentle day. Fill a cosy home. Nothing is timed."></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/sfx.js"></script>
+<script src="../../shared/sfx-cues.js" data-game-id="undersleep"></script>
+<script>
+  // pc.js (the Desktop boot only) defines window.UNDERSLEEP_PC_TUTORIAL_STEPS, because the Classic walkthrough points at buttons the Desktop layout
+  // turns into icons and windows. app-4-kit.js asks this function which steps to run.
+  window.undersleepTutorialSteps = function (classicSteps) { return window.UNDERSLEEP_PC_TUTORIAL_STEPS || classicSteps; };
+</script>
+<script src="app-1-core.js"></script>
+<script src="app-2-plan.js"></script>
+<script src="app.js"></script>
+<script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+    ],
+    extra: [
+      "On a block in the list: Left and Right move it, Up and Down change its length, Delete removes it",
+      "r : run the day",
+      "Esc: close the open panel",
+    ],
+  });
+</script>
+</body>
+</html>

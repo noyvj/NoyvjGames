@@ -1,0 +1,82 @@
+"""Undersleep -- the engine's single entry point.
+
+The view (app*.js) never reads engine objects: it sends one JSON string to `handle` and draws the JSON that comes back. `get_state()` /
+`load_state()` are the shared save widget's contract (planning/SAVE-BUTTON-INTEGRATION.md). Nothing here reads a clock or a random source.
+
+Every request is {"action": ..., "level": "easy"|"normal"|"hard"?, ...}; every reply is the whole view plus "message" and "ok".
+An unknown action returns {"error": ...}. Actions come from the ACTIONS tables of the modules imported below.
+"""
+
+import json
+
+import day
+import view
+import world
+from world import S
+
+ACTIONS = dict(day.ACTIONS)
+
+
+def _intro_seen(value):
+    return value if isinstance(value, bool) else None
+
+
+world.keep("intro_seen", lambda: False, _intro_seen)
+
+
+def _open(_req):
+    return ""
+
+
+def _dismiss_intro(_req):
+    S["intro_seen"] = True
+    return ""
+
+
+def _reset(_req):
+    world.reset()
+    return "Started over."
+
+
+ACTIONS.update({"open": _open, "dismiss_intro": _dismiss_intro, "reset": _reset})
+
+
+def register(module):
+    ACTIONS.update(getattr(module, "ACTIONS", {}))
+
+
+def handle(request_json):
+    try:
+        req = json.loads(request_json) if isinstance(request_json, str) else dict(request_json)
+    except (TypeError, ValueError):
+        return json.dumps({"error": "bad request"})
+    if not isinstance(req, dict):
+        return json.dumps({"error": "bad request"})
+    action = ACTIONS.get(req.get("action")) if isinstance(req.get("action"), str) else None
+    if action is None:
+        return json.dumps({"error": "unknown action %r" % (req.get("action"),)})
+    level = req.get("level") if req.get("level") in world.LEVELS else "normal"
+    S["level_now"] = level
+    result = action(req)
+    ok = True
+    if isinstance(result, tuple):
+        ok, result = result
+    selected = world.number(req.get("selected"), 0, 30)
+    out = view.build(level, selected)
+    out["ok"], out["message"] = ok, result
+    return json.dumps(out)
+
+
+def get_state():
+    return world.save()
+
+
+def load_state(data):
+    if hasattr(data, "to_py"):
+        data = data.to_py()
+    world.load(data)
+    try:
+        import js                        # the page redraws after the save widget loads a save
+        js.window.undersleepRefresh()
+    except Exception:                    # noqa: BLE001 -- not running in a browser
+        pass
