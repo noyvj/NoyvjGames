@@ -437,3 +437,11 @@ Recommended: yes.
 
 Recommended: yes, so nobody needs a second person to reach 100%.
 
+### US1. Undersleep (not on the hub yet): you can retire a character after 14 days, not the 30 the plan said. Keep 14?
+
+Recommended: yes, 30 days is a long grind for one badge.
+
+### US2. Undersleep: a story hands over to the next person only after two of your own days. Keep that?
+
+Recommended: yes.
+
