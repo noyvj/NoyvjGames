@@ -63,6 +63,14 @@ FARM_SHARE_LIMITER = FailureLimiter(max_failures=60, window_seconds=3600)
 CARE_PACKAGE_LIMITER = FailureLimiter(max_failures=20, window_seconds=3600)
 FARM_LOOKUP_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
 
+# QI-46: board groups. Writes and join tries per ACCOUNT, wrong invite codes per address.
+GROUP_WRITE_LIMITER = FailureLimiter(max_failures=60, window_seconds=3600)
+GROUP_JOIN_LIMITER = FailureLimiter(max_failures=20, window_seconds=3600)
+GROUP_JOIN_MISS_LIMITER = FailureLimiter(max_failures=30, window_seconds=15 * 60)
+
+# QI-47 and QI-48: nudges and gifts, per ACCOUNT.
+SOCIAL_WRITE_LIMITER = FailureLimiter(max_failures=60, window_seconds=3600)
+
 
 WRITE_LIMITERS = (
     SIGNUP_LIMITER, RATING_LIMITER, SAVE_CREATE_LIMITER, ANSWER_REPORT_LIMITER, PAGEVIEW_LIMITER, SNAPSHOT_LIMITER,
@@ -70,6 +78,8 @@ WRITE_LIMITERS = (
     CHALLENGE_LIMITER, CHALLENGE_RESULT_LIMITER, CHALLENGE_LOOKUP_LIMITER,
     UPDATE_PIN_LIMITER, CLAIM_REPORT_LIMITER, ACTIVITY_LIMITER, ACTIVITY_SETTING_LIMITER,
     FARM_SHARE_LIMITER, CARE_PACKAGE_LIMITER, FARM_LOOKUP_LIMITER,
+    GROUP_WRITE_LIMITER, GROUP_JOIN_LIMITER, GROUP_JOIN_MISS_LIMITER,
+    SOCIAL_WRITE_LIMITER,
 )
 
 
