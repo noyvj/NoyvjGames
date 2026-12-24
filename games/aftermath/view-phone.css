@@ -1,7 +1,9 @@
 /* Aftermath, narrow Classic page only: what view-phone.js adds. All of it is hidden on wider screens and on the
    Desktop page. */
 #view-strip,
-#view-top { display: none; }
+#view-top,
+.view-handle,
+.view-sheet-summary { display: none; }
 
 @media (max-width: 640px) {
   /* R4-AFMO-9 */
@@ -40,4 +42,61 @@
   }
   html:not([data-layout="pc"]) #view-home p { margin: 0 0 0.3rem; }
   html:not([data-layout="pc"]) .view-home-next { width: 100%; min-height: 44px; margin: 0; }
+}
+
+/* R4-AFMO-3 (and the large Invest buttons of R4-AFMO-1): the docked controls as a bottom sheet. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked {
+    left: 0.5rem;
+    right: 0.5rem;
+    max-height: 75vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 0.4rem;
+    padding: 0 0.4rem 0.4rem;
+    border: 1px solid rgba(216, 164, 92, 0.45);
+    border-radius: 16px 16px 8px 8px;
+    background: #14131b;
+    color: #f1eee6;
+  }
+  html[data-theme="light"]:not([data-layout="pc"]) #actions-dock.mobile-docked { background: #fbf6ec; color: #1b1710; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked > .view-handle {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex: 1 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.3rem;
+    border: 0;
+    border-bottom: 1px solid rgba(216, 164, 92, 0.3);
+    border-radius: 0;
+    box-shadow: none;
+    background: inherit;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    touch-action: none;
+    cursor: grab;
+  }
+  html:not([data-layout="pc"]) .view-grip { width: 3rem; height: 5px; border-radius: 3px; background: currentColor; opacity: 0.5; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked #resilience-invest-button,
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked #growth-invest-button { min-height: 4rem; font-size: 1rem; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] > #actions,
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] > .dock-resources { display: none; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="half"] .info-toggle { display: none; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] { min-height: 70vh; align-content: flex-start; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] > .view-sheet-summary {
+    display: block;
+    flex: 1 0 100%;
+    order: -1;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] > .view-handle { order: -2; }
 }

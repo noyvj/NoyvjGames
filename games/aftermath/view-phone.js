@@ -88,5 +88,85 @@
     },
   });
 
+  // ---- R4-AFMO-3: the docked controls are a bottom sheet with three heights (peek, half, full) -----------
+  const SNAPS = ["peek", "half", "full"];
+  const SNAP_WORDS = { peek: "Small", half: "Half", full: "Full" };
+  const SNAP_KEY = "aftermath-sheet-snap";
+  let dock = null;
+  let handle = null;
+  let summary = null;
+  let snap = SNAPS.indexOf(V.read(SNAP_KEY)) !== -1 ? V.read(SNAP_KEY) : "half";
+
+  function setSnap(value, remember) {
+    snap = value;
+    if (remember) V.write(SNAP_KEY, value);
+    if (!dock) return;
+    dock.setAttribute("data-snap", value);
+    handle.setAttribute("aria-expanded", String(value !== "peek"));
+    handle.setAttribute("aria-label", "Investment sheet: " + SNAP_WORDS[value]
+      + " height. Tap or drag to change it; up and down arrows work too.");
+    handle.lastChild.textContent = value === "full" ? "Invest \u25BE" : "Invest \u25B4";
+  }
+
+  function stepSnap(steps) {
+    const at = Math.max(0, Math.min(SNAPS.length - 1, SNAPS.indexOf(snap) + steps));
+    setSnap(SNAPS[at], true);
+  }
+
+  parts.push({
+    build: function () {
+      dock = V.byId("actions-dock");
+      if (!dock) return;
+      handle = V.button("view-handle", undefined);
+      handle.id = "view-sheet-handle";
+      handle.appendChild(V.el("span", "view-grip"));
+      handle.appendChild(V.el("span", "view-handle-words"));
+      summary = V.el("p", "view-sheet-summary");
+      dock.insertBefore(summary, dock.firstChild);
+      dock.insertBefore(handle, dock.firstChild);
+
+      let drag = null;
+      let dragged = false;
+      handle.addEventListener("pointerdown", function (event) {
+        drag = { y: event.clientY, height: dock.getBoundingClientRect().height, id: event.pointerId };
+        dragged = false;
+        try { handle.setPointerCapture(event.pointerId); } catch (e) { /* synthetic events have no active pointer */ }
+      });
+      handle.addEventListener("pointermove", function (event) {
+        if (!drag || event.pointerId !== drag.id) return;
+        const up = drag.y - event.clientY;
+        if (!dragged && Math.abs(up) < 10) return;
+        dragged = true;
+        dock.style.height = Math.max(96, Math.min(window.innerHeight * 0.75, drag.height + up)) + "px";
+      });
+      const release = function (event) {
+        if (!drag || event.pointerId !== drag.id) return;
+        const up = drag.y - event.clientY;
+        drag = null;
+        dock.style.height = "";
+        if (dragged && Math.abs(up) > 30) stepSnap((up > 0 ? 1 : -1) * (Math.abs(up) > window.innerHeight * 0.3 ? 2 : 1));
+      };
+      handle.addEventListener("pointerup", release);
+      handle.addEventListener("pointercancel", function () { drag = null; dock.style.height = ""; });
+      handle.addEventListener("click", function () {
+        if (dragged) { dragged = false; return; } // the drag already chose a height
+        setSnap(SNAPS[(SNAPS.indexOf(snap) + 1) % SNAPS.length], true);
+      });
+      handle.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        event.preventDefault();
+        stepSnap(event.key === "ArrowUp" ? 1 : -1);
+      });
+      setSnap(snap, false);
+    },
+    update: function (state) {
+      if (!summary) return;
+      const next = state.cards.find(function (c) { return c.state === "next"; });
+      summary.textContent = !next ? "Run complete."
+        : next.fogged ? "Next: hidden by the fog."
+          : "Next: " + next.icon + " " + next.label + ", about " + next.damage + " damage (" + next.severity + ").";
+    },
+  });
+
   V.onUpdate(start);
 })();
