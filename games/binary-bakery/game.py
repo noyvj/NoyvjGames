@@ -16,6 +16,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   practice_start {seed, trays}
                           open the Practice Counter on a seed code with 4, 6 or 8 trays
   practice_stop           back to the order slips
+  difficulty {level}      easy | normal | hard (never saved; only changes the suggestion ladder)
   reset                   start the whole bakery over
 """
 
@@ -31,11 +32,12 @@ import state as states
 import view as views
 
 game = states.State()
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
 
 
 def view(message="", ok=True, **extra):
     out = {"ok": ok, "message": message, "counter": views.counter(game), "spike": views.spike(game), "totals": totals(), "tally": dict(game.tally),
-           "hint": views.hint_box(game), "book": views.book(game), "goals": views.goals(game), "practice": views.practice_box(game), "info": info.view()}
+           "hint": views.hint_box(game, hints.TOP_RUNG[difficulty]), "difficulty": difficulty, "book": views.book(game), "goals": views.goals(game), "practice": views.practice_box(game), "info": info.view()}
     out.update(views.achievement_rows(game))
     out.update(extra)
     return out
@@ -109,16 +111,17 @@ def hint():
     if game.work_of(order)["done"]:
         return view("This order is already in the drawer.", ok=False)
     rung = game.rung_of(order)
-    if rung >= hints.RUNGS:
-        return view("That is every hint there is for this slip.", ok=False)
-    game.open_rung(order, rung + 1)
-    return view(["Nudge opened.", "Hint opened: the bigger trays to turn on are marked.", "Answer opened."][rung])
+    if rung >= hints.TOP_RUNG[difficulty]:
+        return view("Hard has no answer step: the nudge and the hint are all there is." if difficulty == "hard" else "That is every hint there is for this slip.", ok=False)
+    rung = 2 if difficulty == "easy" and rung == 0 else rung + 1
+    game.open_rung(order, rung)
+    return view(["Nudge opened.", "Hint opened: the bigger trays to turn on are marked.", "Answer opened."][rung - 1])
 
 
 def set_answer():
     order = game.order
     work = game.touch(order)
-    if work["done"] or game.rung_of(order) < hints.RUNGS:
+    if work["done"] or min(game.rung_of(order), hints.TOP_RUNG[difficulty]) < hints.RUNGS:
         return view("Open the answer step first.", ok=False)
     answer = solver.nearest(order, work["switches"])
     moved = solver.flips(order, work["switches"], answer)
@@ -150,7 +153,17 @@ def next_slip():
     return view("Slip %d: %s." % (game.order["number"], views.title(game.order)))
 
 
+def set_difficulty(level):
+    global difficulty
+    if level not in hints.TOP_RUNG:
+        return view("That is not a difficulty.", ok=False)
+    difficulty = level
+    return view("")
+
+
 def _dispatch(action, request):
+    if action == "difficulty":
+        return set_difficulty(request.get("level"))
     if action == "open":
         return view()
     if action == "reset":

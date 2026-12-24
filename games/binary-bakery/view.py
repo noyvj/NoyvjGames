@@ -107,10 +107,10 @@ def spike(state):
     return {"chapters": chapters, "slips": slips, "blurb": chapter["blurb"], "title": chapter["title"]}
 
 
-def hint_box(state):
+def hint_box(state, top=hints.RUNGS):
     order = state.order
     work = state.work_of(order)
-    return hints.view(order, work["switches"], state.rung_of(order), work["done"])
+    return hints.view(order, work["switches"], state.rung_of(order), work["done"], top)
 
 
 def book(state):
