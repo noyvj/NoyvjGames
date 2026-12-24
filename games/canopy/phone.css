@@ -13,6 +13,10 @@
 .forest-viewport > .plot-grid { margin: 0; touch-action: pan-y; }
 .forest-viewport .plot-tile { min-height: 0; min-width: 0; touch-action: pan-y; }
 .forest-viewport--zoomed { border-top: 1px solid rgba(140, 160, 255, 0.25); border-bottom: 1px solid rgba(140, 160, 255, 0.25); }
+/* R4-CAMO-2: plots under the finger, and plots waiting their turn (dashed edge and an hourglass, never colour alone). */
+.plot-grid .plot-tile.plot-swiped { outline: 3px solid #e0c24c; outline-offset: -3px; }
+.plot-grid .plot-tile.plot-tend-queued { border: 2px dashed #9fe0ab; }
+.tend-mark--queued { opacity: 0.9; }
 @media (max-width: 640px) {
   /* The longest toolbar pickers must not push a 320px screen sideways. */
   .grid-size-label, .grid-size-label select { max-width: 100%; min-width: 0; }

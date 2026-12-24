@@ -85,6 +85,21 @@
     return el;
   }
 
+  function python(name, arg) {
+    var fn = window.pyodide && window.pyodide.globals.get(name);
+    if (!fn) return undefined;
+    return arg === undefined ? fn() : fn(arg);
+  }
+
+  // The "Stop queue" button only shows while something is waiting.
+  function syncQueueButton() {
+    if (!tools) return;
+    var waiting = grid.querySelectorAll(".plot-tend-queued").length;
+    var stop = tools.querySelector("#tend-queue-stop");
+    stop.hidden = waiting === 0;
+    stop.textContent = "Stop queue (" + waiting + ")";
+  }
+
   // --- touch gestures -------------------------------------------------------------------------------------------
   // game.py rebuilds the tiles every second and a removed tile keeps receiving its own touch events (which no longer
   // bubble to the viewport), so the move and end listeners go on the touched element itself.
@@ -117,11 +132,73 @@
     pair.y = mid.y;
   }
 
+  // R4-CAMO-2: a left-to-right swipe along one row queues Tend on each plot the finger crosses. Only that
+  // direction commits (scrolling and leftward drags never do), and coming back to the start cancels it.
+  var swipe = null;
+
+  function tileAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    var found = el && el.closest ? el.closest(".plot-tile") : null;
+    if (!found || found.parentNode !== grid) return null;
+    var match = /^plot-(\d+)$/.exec(found.id);
+    return match ? Number(match[1]) : null;
+  }
+
+  function paintSwipe() {
+    Array.prototype.forEach.call(grid.children, function (el) { el.classList.remove("plot-swiped"); });
+    if (!swipe || !swipe.active) return;
+    for (var i = swipe.first; i <= swipe.last; i += 1) {
+      var el = document.getElementById("plot-" + i);
+      if (el) el.classList.add("plot-swiped");
+    }
+  }
+
+  function swipeMove(t) {
+    var dx = t.clientX - swipe.x;
+    var dy = t.clientY - swipe.y;
+    if (!swipe.active) {
+      if (dx < -14 || Math.abs(dy) > 14) swipe = null; // scrolling or a leftward drag: not a watering swipe
+      else if (dx > 14 && dx > 1.5 * Math.abs(dy)) swipe.active = true;
+      if (!swipe || !swipe.active) return;
+    }
+    var index = tileAt(t.clientX, swipe.y);
+    var cols = columns();
+    if (index !== null && Math.floor(index / cols) === Math.floor(swipe.first / cols) && index >= swipe.first) {
+      swipe.last = index;
+    }
+    paintSwipe();
+  }
+
+  function swipeEnd(t) {
+    var done = swipe;
+    swipe = null;
+    paintSwipe();
+    if (!done || !done.active) return;
+    swallowClick();
+    if (!t || t.clientX - done.x < 14) return;
+    var list = [];
+    for (var i = done.first; i <= done.last; i += 1) list.push(i);
+    python("queue_tend", list.join(","));
+  }
+
+  // A swipe must not also select the plot it started on.
+  function swallowClick() {
+    function stop(ev) { ev.stopPropagation(); ev.preventDefault(); }
+    viewport.addEventListener("click", stop, true);
+    window.setTimeout(function () { if (viewport) viewport.removeEventListener("click", stop, true); }, 350);
+  }
+
   function onTouchStart(e) {
     var target = e.target;
     if (e.touches.length > 1) {
       pair = null;
+      swipe = null;
+      paintSwipe();
       if (e.touches.length === 2) pinch(e);
+    } else {
+      var touched = e.touches[0];
+      var index = tileAt(touched.clientX, touched.clientY);
+      swipe = index === null ? null : { x: touched.clientX, y: touched.clientY, first: index, last: index, active: false };
     }
     if (target.canopyWatched) return;
     target.canopyWatched = true;
@@ -130,10 +207,14 @@
       if (ev.touches.length === 2) {
         if (ev.cancelable) ev.preventDefault(); // a second finger must not start the browser's own scroll
         pinch(ev);
+      } else if (swipe && ev.touches.length === 1) {
+        swipeMove(ev.touches[0]);
+        if (swipe && swipe.active && ev.cancelable) ev.preventDefault();
       }
     }
     function end(ev) {
       if (ev.touches.length < 2) pair = null;
+      if (ev.touches.length === 0) swipeEnd(ev.type === "touchend" ? ev.changedTouches[0] : null);
       target.canopyWatched = false;
       target.removeEventListener("touchmove", move);
       target.removeEventListener("touchend", end);
@@ -154,6 +235,12 @@
     tools.appendChild(button("\u2212", "Zoom out", function () { zoomTo(tileSize() / 1.25); }));
     tools.appendChild(button("Fit", "Fit the whole forest", function () { zoomTo(fitTile()); }));
     tools.appendChild(button("+", "Zoom in", function () { zoomTo(tileSize() * 1.25); }));
+    var row = button("\ud83c\udf3f Tend row", "Queue Tend on the selected plot's row", function () { python("queue_tend_row"); });
+    var stop = button("Stop queue", "Empty the Tend queue", function () { python("clear_tend_queue"); });
+    stop.id = "tend-queue-stop";
+    stop.hidden = true;
+    tools.appendChild(row);
+    tools.appendChild(stop);
     viewport = document.createElement("div");
     viewport.id = "forest-viewport";
     viewport.className = "forest-viewport";
@@ -182,7 +269,7 @@
     if (PHONE.matches) mount(); else unmount();
   }
 
-  new MutationObserver(resize).observe(grid, { childList: true });
+  new MutationObserver(function () { resize(); syncQueueButton(); paintSwipe(); }).observe(grid, { childList: true });
   window.addEventListener("resize", resize);
   PHONE.addEventListener("change", apply);
   apply();

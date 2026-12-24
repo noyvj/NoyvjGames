@@ -6,7 +6,7 @@ from canopy_helpers import _el, _gb_hash, _gb_toast, _log_event, _neighbour_indi
 from canopy_rules import ACCRUING_STATES, BARE, DIFFICULTY_RANGER, REPLANTING, STAKEHOLDER_KIND_CLEAR
 from canopy_worldvars import (
     GOLDEN_SEEDLING_GAP_SPREAD, GOLDEN_SEEDLING_MIN_GAP, GOLDEN_SEEDLING_RECOVERY_TICKS,
-    GOLDEN_SEEDLING_TICKS, HEART_TREE_MIN_MATURE_NEIGHBOURS, UNDO_WINDOW_TICKS, _pending_golden_bursts,
+    GOLDEN_SEEDLING_TICKS, HEART_TREE_MIN_MATURE_NEIGHBOURS, UNDO_WINDOW_TICKS, _pending_golden_bursts, tend_queue,
 )
 
 
@@ -71,12 +71,16 @@ def _tendable(plot):
     return plot.state in ACCRUING_STATES or plot.state == REPLANTING
 
 
+def _queued_note():
+    return f" Queued next: {len(tend_queue)}." if tend_queue else ""
+
+
 def tend_status_text():
     tended = _tended_plot()
     if tended is not None:
-        return f"Tending {_plot_ref(tended.index)}: {tended.tend_ticks_left} more ticks of faster growth."
+        return f"Tending {_plot_ref(tended.index)}: {tended.tend_ticks_left} more ticks of faster growth." + _queued_note()
     if runstate.tend_cooldown_ticks > 0:
-        return f"Tend is recharging: {runstate.tend_cooldown_ticks} ticks."
+        return f"Tend is recharging: {runstate.tend_cooldown_ticks} ticks." + _queued_note()
     return runstate._tend_message or "Tend is ready: hover a plot and press T, or select one and press Tend."
 
 

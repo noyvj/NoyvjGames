@@ -20,7 +20,9 @@ from canopy_survey import _leave_survey_mode, _survey_find, survey_can_queue, su
 from canopy_tend import (
     _arm_undo, _clean_name, _event_value, _tendable, _tended_plot, render_tend_panel, render_undo_chip,
 )
-from canopy_worldvars import CHALLENGE_NONE, FOREST_NAME_MAX, NICKNAME_MAX, PACE_NORMAL, TEND_DURATION_TICKS
+from canopy_worldvars import (
+    CHALLENGE_NONE, FOREST_NAME_MAX, NICKNAME_MAX, PACE_NORMAL, TEND_DURATION_TICKS, tend_queue,
+)
 
 
 def on_highland_clear(event=None):
@@ -95,13 +97,83 @@ def tend_plot(index=None):
         runstate._tend_message = "A bare plot has nothing to tend yet: replant it first."
         render_tend_panel()
         return False
-    plot.tend_ticks_left = TEND_DURATION_TICKS
+    _start_tend(index)
+    render()
+    return True
+
+
+def _start_tend(index):
+    """Starts Tend on a plot that is ready for it (no redraw)."""
+    if index in tend_queue:
+        tend_queue.remove(index)
+    runstate.plots[index].tend_ticks_left = TEND_DURATION_TICKS
     relieve_blight(index)  # GB-7
     runstate.tends_done += 1  # GB-9: counts toward a Ranger contract
     runstate._tend_message = ""
     _log_event("tend", f"Tended {_plot_ref(index)}", index)
+
+
+# --- R4-CAMO-2 / R4-CAMO-10: the Tend queue (a swipe, a row or the whole forest) --------------------------------
+# Tend keeps its one-plot-at-a-time rule and its rest; the queue only starts the next one for you.
+
+def _queueable(index):
+    if not 0 <= index < len(runstate.plots):
+        return False
+    plot = runstate.plots[index]
+    return not plot.blocked and _tendable(plot) and plot.tend_ticks_left == 0 and index not in tend_queue
+
+
+def process_tend_queue():
+    """Starts Tend on the next queued plot when Tend is free. Returns True when it started one."""
+    if not tend_queue or runstate.survey_mode or _tended_plot() is not None or runstate.tend_cooldown_ticks > 0:
+        return False
+    while tend_queue:
+        index = tend_queue.pop(0)
+        if _queueable(index):
+            _start_tend(index)
+            return True
+    return False
+
+
+def queue_tend(indices):
+    """Queues Tend on these plots in order (a list, or "3,4,5" from the page). Returns how many were added."""
+    if isinstance(indices, str):
+        indices = [int(part) for part in indices.split(",") if part.strip().isdigit()]
+    added = 0
+    for index in indices:
+        if _queueable(index):
+            tend_queue.append(index)
+            added += 1
+    if added:
+        process_tend_queue()
+        _announce(f"Tend queued for {added} plot{'s' if added != 1 else ''}.")
     render()
-    return True
+    return added
+
+
+def queue_tend_row(index=None):
+    """Queues the whole row of a plot (the selected one by default), left to right."""
+    if index is None:
+        index = runstate.selected_index
+    if index is None or not 0 <= index < len(runstate.plots):
+        runstate._tend_message = "Select a plot to choose its row."
+        render_tend_panel()
+        return 0
+    first = index - index % runstate.GRID_COLS
+    return queue_tend(range(first, min(first + runstate.GRID_COLS, len(runstate.plots))))
+
+
+def clear_tend_queue():
+    """Empties the queue; a Tend already running carries on."""
+    had = len(tend_queue)
+    del tend_queue[:]
+    if had:
+        render()
+    return had
+
+
+def tend_queue_length():
+    return len(tend_queue)
 
 
 def on_tend(event=None):

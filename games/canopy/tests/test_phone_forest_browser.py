@@ -47,3 +47,41 @@ def test_wide_screens_keep_the_plain_grid(base):
         browser, page = open_phone(p, base, width=1100, height=800)
         assert page.query_selector("#forest-viewport") is None
         browser.close()
+
+
+def test_swiping_right_along_a_row_queues_tend_and_a_left_swipe_does_nothing(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        page.eval_on_selector("#forest-viewport", "e => e.scrollIntoView({block: 'center'})")
+        x0, y0, w, h = box(page, "#plot-6")
+        y = y0 + h / 2
+        right = box(page, "#plot-9")[0] + w / 2
+
+        def queued():
+            return page.evaluate("window.pyodide.globals.get('tend_queue_length')()")
+
+        # Right to left: nothing is committed.
+        touch(page, [[(right, y)], [(right - 60, y)], [(x0 + w / 2, y)]])
+        assert queued() == 0 and page.query_selector(".plot-tended") is None
+        # Left to right across four plots: one is tended at once, the rest wait their turn.
+        touch(page, [[(x0 + w / 2, y)], [(x0 + 80, y)], [(right, y)]])
+        assert queued() == 3
+        assert page.get_attribute("#plot-6", "class").count("plot-tended") == 1
+        assert page.query_selector("#plot-9.plot-tend-queued")
+        assert page.query_selector(".plot-selected") is None, "a swipe must not also select a plot"
+        page.click("#tend-queue-stop")
+        assert queued() == 0
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_tend_row_button_is_the_tap_and_keyboard_way(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        page.click("#plot-14", force=True)
+        page.focus("#forest-tools button[aria-label=\"Queue Tend on the selected plot's row\"]")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(300)
+        assert page.evaluate("window.pyodide.globals.get('tend_queue_length')()") == 5
+        assert page.page_errors == []
+        browser.close()
