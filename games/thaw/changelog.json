@@ -1,10 +1,6 @@
 [
   {
     "date": "2026-12-24",
-    "entry": "New: the daily Cold Case (Run setup, before round 1 on a fresh game). One scenario per UTC day, the same for everyone: your regions start already warm at fixed temperatures and one twist changes the rules for 14 rounds. Your score is the average degrees saved, also shown as a percent of the day's reference plan, with bronze, silver and gold medals. If enough scores have been saved it is compared with other players. A Cold Case is unranked, never timed, and can be replayed."
-  },
-  {
-    "date": "2026-12-24",
     "entry": "New: challenge codes (under Challenge a friend). Make a code from an earlier round of your run and send it to a friend: they take over from that round and try to save more degrees than you had. Their own game is set aside while they play and comes back unchanged. The code holds numbers only, is not verified, and nothing is sent anywhere."
   },
   {

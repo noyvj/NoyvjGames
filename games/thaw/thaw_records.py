@@ -8,7 +8,7 @@ from pyodide.ffi import create_proxy
 
 import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
-from thaw_model import cold_active, deg, region, region_b, region_c
+from thaw_model import deg, region, region_b, region_c
 
 
 # G19: a per-browser "best run" — the highest temperature_saved()
@@ -53,7 +53,7 @@ personal_best = load_personal_best()
 def _maybe_update_personal_best():
     """Called every render(); bumps + persists personal_best whenever the
     live session exceeds it."""
-    if runstate.sandbox is not None or cold_active():  # GG-8 sandbox and GG-7 Cold Case (hot start) never bank a record
+    if runstate.sandbox is not None:  # GG-8: the Director sandbox never banks a record
         return
     # G22: consider all three player-managed regions and remember which
     # one earned the record.
@@ -157,7 +157,7 @@ climate_archive = load_climate_archive()
 def _maybe_update_climate_archive():
     """Called every render(); raises and persists any record the live
     session has beaten."""
-    if runstate.sandbox is not None or cold_active():  # GG-8 / GG-7
+    if runstate.sandbox is not None:  # GG-8
         return
     changed = False
     for label, r in (("A", region), ("B", region_b), ("C", region_c)):

@@ -46,7 +46,6 @@ from thaw_views import BOARD_COLUMNS
 _PART_NAMES = (
     "thaw_runstate",
     "thaw_rules",
-    "thaw_coldrules",
     "thaw_model",
     "thaw_bridge",
     "thaw_sciencelog",
@@ -67,7 +66,6 @@ _PART_NAMES = (
     "thaw_events",
     "thaw_stabilise",
     "thaw_challenge",
-    "thaw_coldcase",
     "thaw_survey",
     "thaw_director",
     "thaw_share",

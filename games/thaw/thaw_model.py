@@ -1,7 +1,6 @@
 """RegionState (one region: funds, temperature, melt feedback, restoration, rescue), the three managed regions and Region D, and the helpers that read the run mode."""
 
 import thaw_runstate as runstate
-from thaw_coldrules import COLD_PREFIX, cold_case
 from thaw_rules import (
     ACCEL_HISTORY_MAX, BASE_TEMP_RISE_PER_ROUND, CATEGORIES, CATEGORY_LABEL, CHALLENGE_BY_KEY, CRITICAL_ACCELERATION_FACTOR,
     DAMPENING_PER_MONITOR_UNIT, DIFFICULTIES, DAMPENING_PER_PRESERVE_UNIT, FEEDBACK_RATE_PER_DEGREE_OVER,
@@ -40,17 +39,9 @@ def feedback_rate():
 
 
 def challenge_def():
-    """GG-9: the table row of the ladder challenge (or GG-7 Cold Case) now being played, or None."""
+    """GG-9: the table row of the ladder challenge now being played, or None."""
     c = runstate.challenge
-    if not c:
-        return None
-    return CHALLENGE_BY_KEY.get(c["id"]) or cold_case(c["id"])
-
-
-def cold_active():
-    """True while the game in play is a daily Cold Case (GG-7)."""
-    c = runstate.challenge
-    return bool(c and c["id"].startswith(COLD_PREFIX))
+    return CHALLENGE_BY_KEY.get(c["id"]) if c else None
 
 
 def challenge_blind_now():
@@ -300,8 +291,7 @@ class RegionState:
     def temperature_trend(self):
         """G16: "up"/"down"/"flat" comparing the most recent round's rise to
         the one before it, or None until at least one round has elapsed."""
-        # a Cold Case starts hot, so its first round has no "rise from zero" to compare against
-        series = ([] if cold_active() else [0.0]) + list(self.temperature_history)
+        series = [0.0] + list(self.temperature_history)
         if len(series) < 3:
             return None
         last = series[-1] - series[-2]
