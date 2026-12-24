@@ -150,3 +150,11 @@ html[data-layout="pc"] .ambient-bg { overflow: hidden; }
   #supplychart-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 24rem; }
   #supplychart-body .supplychart-graphic { flex: 1 1 16rem; height: auto; min-height: 16rem; max-height: 34rem; }
 }
+
+/* R4-GRPC-2: the plant hover card. */
+.pc-plant-card { position: fixed; z-index: 800; pointer-events: none; min-width: 16rem; max-width: 22rem; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.5)); background: #16151d; color: #f2f2f7; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-size: 0.8rem; }
+.pc-plant-card[hidden] { display: none; }
+.pc-plant-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.7rem; margin: 0.35rem 0 0; }
+.pc-plant-card dt { opacity: 0.7; }
+.pc-plant-card dd { margin: 0; }
+html[data-theme="light"] .pc-plant-card { background: #fbf6ec; color: #1b1710; }

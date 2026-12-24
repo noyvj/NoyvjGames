@@ -41,3 +41,16 @@ def test_the_last_run_ghost_appears_after_a_run_is_finished(base):
         assert page.locator(".lastrun-column").count() == 6
         assert page.page_errors == []
         browser.close()
+
+
+def test_hover_card_shows_the_price_after_the_next_build(base):
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        page.hover("#solar-row .plant-row-top")
+        card = page.locator("#pc-plant-card")
+        assert card.is_visible() and "Price after next build" in card.inner_text() and "learning curve" in card.inner_text()
+        page.keyboard.press("Escape")
+        assert not card.is_visible()
+        assert page.locator("#pc-menu-panel").is_hidden()
+        assert page.page_errors == []
+        browser.close()
