@@ -384,7 +384,7 @@
       setTimeout(function () { openChallengePuzzle(dare.challenge.seed); }, 0);
     }
     var res = resp.view.result;
-    dare.result(res ? { seed: seedOfView(resp.view), won: !!res.won, score: res.pings_used } : null);
+    dare.result(res && !resp.view.session.seat ? { seed: seedOfView(resp.view), won: !!res.won, score: res.pings_used } : null);
   }
 
   function init() {

@@ -1,6 +1,6 @@
 """The collector's pages, all worked out from a ledger of finished puzzles: the pattern album (R4-PU-1).
 
-The ledger is one small entry per finished puzzle, `{board id: {"p": [pattern ids], "won": bool, "par": bool,
+The ledger is one small entry per finished puzzle ("L:<code>:<seat>" for a two-listener run), `{board id: {"p": [pattern ids], "won": bool, "par": bool,
 "mode": preset}}`, saved under "ledger" only when something is in it. Board ids are "D:<date>:<mode>" for a daily
 or archive puzzle and "P:<code>" for practice. An older save has no ledger: won days (whose guess IS the answer)
 and a won practice puzzle are filed again from what it does hold.
@@ -32,7 +32,7 @@ PATTERNS = (
 )
 PATTERN_IDS = tuple(p[0] for p in PATTERNS)
 
-_KEY = re.compile(r"^(D:\d{4}-\d{2}-\d{2}:(easy|hard)|P:P-[EHWB][0-9A-Z]{5})$")
+_KEY = re.compile(r"^(D:\d{4}-\d{2}-\d{2}:(easy|hard)|P:P-[EHWB][0-9A-Z]{5}|L:P-[EHWB][0-9A-Z]{5}:[ab])$")
 
 
 def _sq(a, b):
@@ -132,6 +132,8 @@ def file_entry(key, entry):
 
 
 def key_for(rec, date_text=None):
+    if rec.get("seat"):
+        return "L:%s:%s" % (rec["code"], rec["seat"])
     if rec["kind"] == "practice":
         return "P:" + rec["code"]
     return "D:%s:%s" % (date_text, rec["mode"])
@@ -142,7 +144,7 @@ def _entry_for(rec, points):
     par = rec.get("par")
     return {
         "p": patterns_of(points), "won": won, "mode": rec["mode"],
-        "par": bool(won and par is not None and rec["pings_used"] <= par),
+        "par": bool(won and par is not None and rec["pings_used"] <= par and not rec.get("seat")),
     }
 
 
@@ -249,7 +251,8 @@ PROBE_LINES = (
 def solves():
     """Wins of every kind. It never goes down."""
     won = sum(1 for rec in runstate.S["days"].values() if rec["result"] == "won")
-    return won + sum(runstate.S["practice_stats"][m]["won"] for m in PRESET_ORDER)
+    together = sum(1 for key, entry in ledger().items() if key.startswith("L:") and entry["won"])
+    return won + sum(runstate.S["practice_stats"][m]["won"] for m in PRESET_ORDER) + together
 
 
 def _probe(sector, index, found):

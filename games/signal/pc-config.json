@@ -9,7 +9,8 @@
     ["info-page-panel", "info-page-toggle-button", "About Signal"],
     ["replay-panel", "replay-toggle-button", "Replay"],
     ["album-panel", "album-toggle-button", "Pattern album"],
-    ["distress-panel", "distress-toggle-button", "Distress calls"]
+    ["distress-panel", "distress-toggle-button", "Distress calls"],
+    ["listen-panel", "listen-toggle-button", "Two listeners"]
   ],
   "toolbar": {
     "icons": [
@@ -21,7 +22,7 @@
     "menu": [
       {"heading": "Game", "ids": []},
       {"heading": "Help", "ids": ["tutorial-restart-button", "howto-toggle-button", "info-page-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["replay-toggle-button", "album-toggle-button", "distress-toggle-button", "changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["replay-toggle-button", "album-toggle-button", "distress-toggle-button", "listen-toggle-button", "changelog-toggle-button"]}
     ]
   },
   "composites": [

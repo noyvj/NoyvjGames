@@ -11,7 +11,7 @@ from signal_puzzle import (
 from signal_records import _day_key, _new_record, _verify_against_puzzle, compute_stats
 from signal_rules import (
     ACHIEVEMENTS, DAILY_MODES, EPOCH, MAX_DAYS, PRESETS, PRESET_ORDER, cell_label, parse_date,
-    puzzle_number, utc_today,
+    puzzle_number, seat_budget, utc_today,
 )
 from signal_share import glyph_for, reading_fill, reading_level
 
@@ -99,7 +99,9 @@ def _open_daily(date_text, mode, today_text):
     return None
 
 
-def _open_practice(mode, code, today_text):
+def _open_practice(mode, code, today_text, seat=None):
+    if seat not in (None, "a", "b"):
+        return "A listener is A or B."
     if code is None:
         if not isinstance(mode, str) or mode not in PRESETS:
             return "Unknown preset."
@@ -110,10 +112,10 @@ def _open_practice(mode, code, today_text):
             return "That practice code is not valid."
         mode, code = parsed
     puzzle = puzzle_for_seed(mode, practice_seed(mode, code))
-    runstate._cur = {"type": "practice", "date": None, "mode": mode, "puzzle": puzzle, "code": code}
+    runstate._cur = {"type": "practice", "date": None, "mode": mode, "puzzle": puzzle, "code": code, "seat": seat}
     rec = runstate.S["practice"]
-    if rec is None or rec.get("code") != code:
-        runstate.S["practice"] = _new_record("practice", mode, code)
+    if rec is None or rec.get("code") != code or rec.get("seat") != seat:
+        runstate.S["practice"] = _new_record("practice", mode, code, seat)
     else:
         _verify_against_puzzle(rec, puzzle)
     runstate.S["session"] = {"type": "practice", "date": None, "mode": mode, "marks": []}
@@ -123,6 +125,8 @@ def _open_practice(mode, code, today_text):
 
 def _label_for_cur():
     p = PRESETS[runstate._cur["mode"]]
+    if runstate._cur.get("seat"):
+        return "Two listeners %s · %s · listener %s" % (runstate._cur["code"], p["label"], runstate._cur["seat"].upper())
     if runstate._cur["type"] == "practice":
         return "Practice %s · %s" % (runstate._cur["code"], p["label"])
     kind = "Daily" if runstate._cur["type"] == "daily" else "Archive"
@@ -135,7 +139,8 @@ def _boot(today_text):
     mode = session["mode"] if session["mode"] in PRESETS else "easy"
     err = None
     if session["type"] == "practice" and runstate.S["practice"] is not None:
-        err = _open_practice(runstate.S["practice"]["mode"], runstate.S["practice"]["code"], today_text)
+        held = runstate.S["practice"]
+        err = _open_practice(held["mode"], held["code"], today_text, held.get("seat"))
     elif session["type"] == "archive" and session["date"] and EPOCH <= session["date"] < today_text and mode in DAILY_MODES:
         err = _open_daily(session["date"], mode, today_text)
     else:
@@ -154,6 +159,7 @@ def _view():
     preset = PRESETS[mode]
     board = board_for(mode)
     puzzle = runstate._cur["puzzle"]
+    budget = seat_budget(mode, runstate._cur.get("seat"))
     rec = _current_record()
     pings = rec["pings"] if rec is not None else []
     marks = _marks()
@@ -183,7 +189,7 @@ def _view():
         used = rec["pings_used"]
         won = result == "won"
         result_view = {
-            "won": won, "pings_used": used, "budget": preset["budget"], "par": puzzle.par,
+            "won": won, "pings_used": used, "budget": budget, "par": puzzle.par,
             "under_par": won and used < puzzle.par, "at_par": won and used <= puzzle.par,
             "share_ready": True,
         }
@@ -195,17 +201,17 @@ def _view():
     return {
         "session": {
             "type": runstate._cur["type"], "date": runstate._cur["date"], "mode": mode, "label": _label_for_cur(),
-            "number": number, "code": runstate._cur.get("code"),
+            "number": number, "code": runstate._cur.get("code"), "seat": runstate._cur.get("seat"),
         },
         "board": {
-            "n": board.n, "k": board.k, "radius": board.radius, "budget": preset["budget"],
+            "n": board.n, "k": board.k, "radius": board.radius, "budget": budget,
             "par": puzzle.par, "top": preset["top"], "assist": preset["assist"],
             "spacing": board.spacing, "mode_label": preset["label"],
         },
         "pings": ping_views,
         "marks": [list(m) for m in marks],
         "status": result,
-        "pings_left": preset["budget"] - len(pings),
+        "pings_left": budget - len(pings),
         "can_commit": (not finished) and len(marks) == board.k,
         "possible": possible,
         "truth": truth,

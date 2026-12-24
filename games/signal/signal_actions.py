@@ -3,14 +3,15 @@
 import json
 
 import signal_runstate as runstate
-from signal_ledger import album, backfill, distress, file_finished
+from signal_ledger import album, backfill, distress, file_finished, solves
 from signal_puzzle import board_for, daily_puzzle, reading_at
 from signal_records import (
     _finished, _practice_stats, achievements_summary, compute_stats, evaluate_achievements,
     overall_best_streak, reset_engine,
 )
 from signal_rules import (
-    CHANGELOG, GAME_ID, PRESETS, PRESET_ORDER, _is_int, cell_label, fnv1a32, puzzle_number, utc_today,
+    CHANGELOG, GAME_ID, PRESETS, PRESET_ORDER, _is_int, cell_label, fnv1a32, puzzle_number, seat_budget,
+    utc_today,
 )
 from signal_session import (
     _boot, _current_record, _ensure_record, _marks, _open_daily, _open_practice, _response, _today,
@@ -31,14 +32,14 @@ def _cell_from(req, board):
 
 def _action_ping(req, today_text):
     board = board_for(runstate._cur["mode"])
-    preset = PRESETS[runstate._cur["mode"]]
+    budget = seat_budget(runstate._cur["mode"], runstate._cur.get("seat"))
     cell_rc = _cell_from(req, board)
     if cell_rc is None:
         return _response(False, "That tile is not on the board.")
     rec = _current_record()
     if rec is not None and _finished(rec):
         return _response(False, "This puzzle is finished.")
-    if rec is not None and len(rec["pings"]) >= preset["budget"]:
+    if rec is not None and len(rec["pings"]) >= budget:
         return _response(False, "Out of pings. Mark your answer and commit.")
     r, c = cell_rc
     if rec is not None and any(p[0] == r and p[1] == c for p in rec["pings"]):
@@ -91,7 +92,7 @@ def _finish(rec, won, today_text, gave_up=False):
     rec["pings_used"] = len(rec["pings"])
     rec["par"] = puzzle.par
     events = []
-    if rec["kind"] == "practice":
+    if rec["kind"] == "practice" and not rec.get("seat"):     # two-listener runs stay out of the solo counts
         stats = runstate.S["practice_stats"][rec["mode"]]
         stats["played"] += 1
         if won:
@@ -105,7 +106,7 @@ def _finish(rec, won, today_text, gave_up=False):
     right = len([1 for r, c in rec["guess"] if r * n + c in truth])
     salt = fnv1a32(puzzle.seed)
     if won:
-        if rec["pings_used"] == preset["budget"]:
+        if rec["pings_used"] == seat_budget(rec["mode"], rec.get("seat")):
             line = _pick("win_last", salt)
         elif rec["pings_used"] <= puzzle.par:
             line = _pick("win_par", salt)
@@ -157,6 +158,8 @@ def _action_share(req):
     rec = _current_record()
     if rec is None or not _finished(rec):
         return _response(False, "Finish the puzzle before sharing.")
+    if rec.get("seat"):
+        return _response(False, "A two-listener run has no share text: your partner already knows.")
     if "ascii" in req and isinstance(req["ascii"], bool):
         runstate.S["settings"]["ascii_share"] = req["ascii"]
     number = puzzle_number(runstate._cur["date"]) if runstate._cur["date"] else 0
@@ -192,19 +195,13 @@ def _action_settings(req, today_text=None):
 
 def _action_stats(today_text):
     modes = {}
-    total_solved = 0
     for m in PRESET_ORDER:
         entry = {"label": PRESETS[m]["label"], "daily_mode": PRESETS[m]["daily"], "practice": _practice_stats(m)}
         if PRESETS[m]["daily"]:
             entry["daily"] = compute_stats(m, "daily", today_text)
             entry["archive"] = compute_stats(m, "archive", today_text)
         modes[m] = entry
-    for key, rec in runstate.S["days"].items():
-        if rec["result"] == "won":
-            total_solved += 1
-    for m in PRESET_ORDER:
-        total_solved += runstate.S["practice_stats"][m]["won"]
-    return _response(extra={"stats": modes, "best_streak": overall_best_streak(today_text) if runstate.S["settings"].get("show_streaks") else None, "total_solved": total_solved})
+    return _response(extra={"stats": modes, "best_streak": overall_best_streak(today_text) if runstate.S["settings"].get("show_streaks") else None, "total_solved": solves()})
 
 
 def _ladder():
@@ -274,7 +271,7 @@ def handle_dict(req):
         err = _open_daily(req.get("date"), req.get("mode"), today_text)
         return _response(err is None, err, dirty=err is None)
     if action == "practice":
-        err = _open_practice(req.get("mode"), req.get("code"), today_text)
+        err = _open_practice(req.get("mode"), req.get("code"), today_text, req.get("seat"))
         return _response(err is None, err, dirty=err is None)
     if action == "ping":
         return _action_ping(req, today_text)

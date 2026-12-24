@@ -453,3 +453,8 @@ html[data-theme="light"] .replay-controls button[aria-pressed="true"] { backgrou
 .map-name { fill: var(--ink); font-size: 4.5px; text-anchor: middle; }
 .probe-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.25rem; font-size: 0.82rem; }
 .probe:not(.probe--found) { color: var(--ink-dim); }
+
+/* Two listeners (R4-PU-5). */
+.listen-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; }
+.listen-row select, .listen-row input, #listen-text { font: inherit; background: var(--tile); color: var(--ink); border: 1px solid var(--tile-edge); border-radius: 6px; padding: 0.35rem 0.45rem; max-width: 100%; }
+#listen-text { width: 100%; font-size: 0.8rem; }

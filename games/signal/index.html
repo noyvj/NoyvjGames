@@ -117,6 +117,7 @@
       <button id="info-page-toggle-button" class="secondary" type="button">ℹ️ About Signal</button>
       <button id="replay-toggle-button" class="secondary" type="button">📼 Replay</button>
       <button id="album-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="album-panel">📒 Pattern album</button>
+      <button id="listen-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="listen-panel">🎧 Two listeners</button>
       <button id="distress-toggle-button" class="secondary" type="button" aria-expanded="false" aria-controls="distress-panel">🛰️ Distress calls</button>
     </div>
 
@@ -193,6 +194,34 @@
       <div id="sector-buttons" class="sector-buttons" role="group" aria-label="Sectors"></div>
       <div id="sector-map" class="sector-map" role="img"></div>
       <ul id="probe-list" class="probe-list"></ul>
+    </div>
+
+    <div id="listen-panel" class="section" hidden>
+      <h2 class="panel-heading">Two listeners</h2>
+      <p class="panel-note">Two people, one hidden board. Each has half the pings and sees only their own readings. Tell each other what you hear, by voice or any app you like, then each mark and commit your own answer. Solo stats and streaks are not touched.</p>
+      <div class="listen-row">
+        <label for="listen-preset">Preset</label>
+        <select id="listen-preset">
+          <option value="easy">Easy 9x9 (4 pings each)</option>
+          <option value="hard">Hard 9x9 (5 and 4 pings)</option>
+          <option value="wide">Wide 13x13 (6 each)</option>
+          <option value="bigsky">Big Sky 15x15 (7 each)</option>
+        </select>
+        <button id="listen-start-button" class="secondary" type="button">Start as listener A</button>
+      </div>
+      <div class="listen-row">
+        <input id="listen-code" type="text" maxlength="12" placeholder="P-XXXXXX" aria-label="Code from your partner" autocomplete="off" spellcheck="false">
+        <select id="listen-seat" aria-label="Which listener you are"><option value="b">Listener B</option><option value="a">Listener A</option></select>
+        <button id="listen-join-button" class="secondary" type="button">Join</button>
+      </div>
+      <div id="listen-live" hidden>
+        <p id="listen-you" class="album-summary" role="status"></p>
+        <div class="listen-row">
+          <button id="listen-invite-button" class="secondary" type="button">Copy invite link for your partner</button>
+          <button id="listen-readings-button" class="secondary" type="button">Copy my readings</button>
+        </div>
+        <textarea id="listen-text" rows="3" readonly aria-label="Text to send to your partner"></textarea>
+      </div>
     </div>
 
     <div id="achievement-toast" class="achievement-toast" hidden role="status"><p id="achievement-toast-text"></p></div>
@@ -335,6 +364,7 @@
   <script src="app-4-replay.js"></script>
   <script src="app-5-phone.js"></script>
   <script src="app-6-collection.js"></script>
+  <script src="app-7-listeners.js"></script>
   <script src="app.js"></script>
   <script src="../../shared/last-played.js" data-game-id="signal"></script>
   <script src="../../shared/whats-new-banner.js" data-game-id="signal"></script>
