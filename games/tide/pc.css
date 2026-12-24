@@ -171,3 +171,14 @@ html[data-theme="light"] .tide-float { background: #fbfcff; }
 .tide-wipe-line span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #ffd166;
   color: #1b2233; border-radius: 999px; padding: 0.1rem 0.35rem; font-weight: 700; }
 #tide-wipe-slider { width: 100%; }
+
+/* R4-TIPC-8: the filmstrip. */
+#pc-stage > .coastline-scene > .tide-film { flex: 0 0 auto; }
+.tide-film { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0.5rem; }
+.tide-frame { flex: 0 0 46px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin: 0; padding: 3px; min-height: 56px; }
+.tide-frame[aria-pressed="true"] { border: 2px solid #ffd166; }
+.tide-frame-picture { display: flex; flex-direction: column; gap: 1px; }
+.tide-frame-row { height: 4px; background: #4c9c6e; }
+.tide-frame-row--wet { background: repeating-linear-gradient(90deg, #2f6f9e 0 4px, #8fc4e8 4px 6px); }
+.tide-frame-name { font-size: 0.68rem; line-height: 1; }
+#pc-stage #scrub-section { padding-top: 0; }

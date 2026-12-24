@@ -141,3 +141,20 @@ def test_the_wipe_compares_then_and_now_by_drag_or_keyboard(base):
         page.select_option("#tide-wipe-season", "5")
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_filmstrip_frame_shows_that_season_read_only(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        for _ in range(4):
+            page.click("#advance-season-button")
+        assert page.locator(".tide-frame").count() == 5
+        page.click(".tide-frame[data-season='2']")
+        assert page.evaluate("window.TideViews.data.scrubbed") == 2
+        page.keyboard.press("ArrowRight")
+        assert page.evaluate("window.TideViews.data.scrubbed") == 3
+        page.keyboard.press("End")
+        assert page.evaluate("window.TideViews.data.scrubbed") is None
+        assert page.evaluate("window.TideViews.data.season") == 5
+        assert page.page_errors == []
+        browser.close()

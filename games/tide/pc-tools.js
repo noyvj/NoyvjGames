@@ -226,5 +226,59 @@
   opener("⇆ Then / now", "tide-open-wipe", wipe, drawWipe);
   T.onRender(drawWipe);
 
+  // ---- R4-TIPC-8: the season filmstrip under the scene; a frame shows the harbour as it was (read-only) ------------
+  const film = el("div", { id: "tide-film", class: "tide-film", role: "group",
+    "aria-label": "Season filmstrip. Each frame shows the harbour at the start of that season; arrow keys move between frames." });
+  T.grid.parentNode.appendChild(film);
+  let filmStamp = "";
+  function drawFilm() {
+    const data = T.data;
+    if (!data) return;
+    const rows = T.json("view_history") || [];
+    const stamp = JSON.stringify([data.season, rows.map((h) => [h.season, h.sea]), data.thresholds, data.sea_level]);
+    const shown = data.scrubbed == null ? data.season : data.scrubbed;
+    if (stamp !== filmStamp) {
+      filmStamp = stamp;
+      const focusedSeason = film.contains(document.activeElement) ? document.activeElement.dataset.season : null;
+      film.textContent = "";
+      const frames = [{ season: 1, sea: 0, retreat: [] }].concat(rows.filter((h) => h.sea != null)
+        .map((h) => ({ season: h.season + 1, sea: h.sea, retreat: h.retreat })));
+      // A frame only for seasons the game can still show, plus the live one.
+      frames.filter((f) => f.season < data.season).concat([{ season: data.season, sea: data.sea_level,
+        retreat: data.retreat_rows, live: true }]).forEach((f) => {
+        const picture = el("span", { class: "tide-frame-picture", "aria-hidden": "true" });
+        let dry = 0;
+        data.thresholds.forEach((threshold, r) => {
+          const wet = f.retreat.indexOf(r) >= 0 || f.sea >= threshold;
+          if (!wet) dry += 1;
+          picture.appendChild(el("span", { class: wet ? "tide-frame-row tide-frame-row--wet" : "tide-frame-row" }));
+        });
+        const frame = button("", { class: "secondary tide-frame", "data-season": String(f.season), tabindex: "-1",
+          "aria-label": (f.live ? "Now, Season " : "Season ") + f.season + ": " + dry + " rows dry" },
+          () => { T.py("scrub_to", f.season); });
+        frame.appendChild(picture);
+        frame.appendChild(el("span", { class: "tide-frame-name", text: f.live ? "Now" : "S" + f.season }));
+        film.appendChild(frame);
+      });
+      film.scrollLeft = film.scrollWidth;
+      if (focusedSeason) { const again = film.querySelector('[data-season="' + focusedSeason + '"]'); if (again) again.focus(); }
+    }
+    film.querySelectorAll(".tide-frame").forEach((frame) => {
+      const on = Number(frame.dataset.season) === shown;
+      frame.setAttribute("aria-pressed", on ? "true" : "false");
+      frame.tabIndex = on ? 0 : -1;
+    });
+  }
+  film.addEventListener("keydown", (e) => {
+    const frames = Array.from(film.children);
+    const at = frames.indexOf(document.activeElement);
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: frames.length - 1 }[e.key];
+    if (at < 0 || to === undefined || !frames[to]) return;
+    e.preventDefault();
+    frames[to].focus();
+    T.py("scrub_to", Number(frames[to].dataset.season));
+  });
+  T.onRender(drawFilm);
+
   T.pc = { windowPanel: windowPanel, opener: opener, graphBlocks: graphBlocks, drawGraph: drawGraph };
 })();
