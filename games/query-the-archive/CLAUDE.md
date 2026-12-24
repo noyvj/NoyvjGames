@@ -20,7 +20,7 @@ Source: the Quick ideas round (G2), owner-approved: "learn simple database queri
 | 3 | Chapters 2-4, drawer, hints | 18 more slips, Clause Drawer, hint ladder, three-goals strip | Done |
 | 4 | Chapters 5-6 | 12 more slips (36 in all), grouping and joins. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources, What's New, keyboard help, light theme, accessibility pass | Done |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 
 ## Working conventions

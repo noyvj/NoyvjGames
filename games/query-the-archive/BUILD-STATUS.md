@@ -13,8 +13,10 @@ Updated after every milestone. Read `planning/query-the-archive-plan.md`, `CLAUD
 
 - M5 standard kit: opening screen, tutorial, settings, About (`info.py`, live Wikipedia read), What's New, keyboard help, confirm dialogs, light theme.
 
+- M6 14 achievements, `achievements.json`, reachability test, browser tests.
+
 ## Next
-- M6 achievements manifest and browser tests.
+- M7 Desktop boot, register.json, docs.
 
 ## Open problems / notes
 - Pyodide 0.26.4: `sqlite3` is a separate package (`loadPackage("sqlite3")`); verified in headless Chromium (authorizer, step budget).
