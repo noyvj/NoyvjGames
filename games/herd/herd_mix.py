@@ -15,7 +15,7 @@ SEGMENT_LABELS = {"cattle": "Beef and dairy", "poultry": "Poultry", "plant": "Pl
 MIX_EVEN = [34, 33, 33]  # the split a farm starts with
 MIX_STEP = 5  # points moved by one button press
 MIX_MIN_SHARE = 10  # no segment is ever left with less
-MIX_OUTPUT_SWING = 0.15  # output multiplier is 1 + this x (sqrt(share / one third) - 1)
+MIX_OUTPUT_SWING = 0.15  # output multiplier is 1 + this x (sqrt(share / starting share) - 1)
 MIX_CARE_POINTS = 10.0  # the care level shown per segment moves by this x the same curve
 
 
