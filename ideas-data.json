@@ -6048,6 +6048,1200 @@
        "answered": false
       }
      ]
+    },
+    {
+     "code": "AC",
+     "title": "Anomaly Catalogue: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "New floors with rooms whose changes build on the room before. The station gets stranger in order.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A free surveyor mode that generates rooms from the drawn objects and checks each change is visible. You keep looking after 105.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A side-by-side or flip toggle between the two frames. You choose how you compare.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A slider that wipes between Last Survey and Now, offered after filing the room. You admire the changes you found.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Mark \"I have checked this area\" on the frame. You search in order.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Subtle motion anomalies, such as something that moves once when you look away, with a text cue and a reduced-motion form. There is a new kind to watch for.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Sort the Field Catalogue by kind, floor or object. You browse your finds.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A sketch thumbnail on every catalogue entry. You remember each anomaly.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A \"rarest in your catalogue\" line from how many hints you needed. You see which ones you truly spotted.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "Sound Mark anomalies drawn as visible ripple patterns that you compare. That kind becomes its own puzzle.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A floor plan of the station showing surveyed rooms. You see where you are.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "A room editor where you set the changes for a friend or yourself. You make your own surveys.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A tap-miss ripple so you know the tap registered. Searching feels responsive.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A recall drill that shows a room you finished and asks what was there. Looking becomes a skill.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A short note from the previous surveyor on some entries. The catalogue hints at a story.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "ACP",
+     "title": "Anomaly Catalogue: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A walkable low-poly version of a few rooms where you turn the view to find changes. It gives you the creepy look and a real scene.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A quiet drone that took the Last Survey frames and whose own record starts to differ. It is a companion with a mystery.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A story of who else is surveying Ninefold, told through entries you have filed, ending in a choice. It is your radio-stranger sketch.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A sticker-book page per kind with a percentage. You collect them all.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A foggy outdoor deck where anomalies appear as the fog thins. It is your fog liking.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A two-surveyor mode where one sees the old frame and the other sees the new one. You describe rooms to each other.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A slow survey screen that cycles rooms for a second monitor. It suits late watching.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A dry surveyor's remark when you file an Impossible entry. It gives your humour.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A one-room night visit button. It suits short sessions.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A deep-blue night theme with a torch circle that follows your finger, toggleable. It is moody and easy to control.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "ST",
+     "title": "Stranded: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A second season on a new moon with its own days and endings, carrying your choices forward. There is more story.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A trust, supplies and hope picture, such as Ines's lamp and pack, instead of bars. You see her state at a glance.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A \"since last time\" recap on returning mid-story. You remember where she was.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Ending cards that show a drawn scene for each ending you reach. Endings are worth collecting.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Mark on the branch map which choices lead to unseen scenes, on request. Completing the map is easier.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Side calls between days that are optional and deepen one thread such as her brother. You learn more if you care.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A moon map that fills as Ines explores. Her journey has a shape.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A few replies where you sketch or pick a diagram to send her. Helping takes a new form.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Search the archive by word or item. You find a line again.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A conversation view with timestamps in story days. It reads like a real log.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Skip-to-next-choice on replayed scenes. Replays are quick.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "Ines's own notebook, readable after an ending, showing what she thought at key choices. You see the other side.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A content note screen listing the themes before you start. You know what is in it.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "A small repair diagram puzzle at a few scenes, always skippable. You solve something for her.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A marker on messages where your choice changed something later. You notice consequences.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "STP",
+     "title": "Stranded: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A tiny rover travels with Ines and shows feelings with its lights in scene pictures. It is your quiet robot.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A later thread where a second signal claims to be Ines and you decide whom to trust. It is your parallel-self idea.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Low-poly dark pictures of each day's camp. You get scenes over text.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A keepsake shelf of everything she found, with a percentage. You collect all of it.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A short-line setting that breaks every message into brief bullets. There is never a wall of text.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A two-friend version where each is a different voice on the line and Ines hears both. You argue and help together.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A bedtime view with large reply buttons. You play from bed.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A dry, dark quip option in some replies that she answers in kind. It is your humour.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A story where the engineer is not alone in being at fault: you made a call earlier that you must own. It keeps the helper flawed.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A narrator voice card between days with one calm line, on by choice. It gives you the narrator you like.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "EH",
+     "title": "Evidence Hunt: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Two new equipment types and a few new invented spirit kinds with their own case chapter. There is more to deduce.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A kind grid that crosses kinds off as you record readings, filled by you or by the game. Your reasoning is visible.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Reading history per room. You never re-check a room by mistake.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A route path on the floor plan showing where you have been. You plan your walk.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A packing preset you name and reuse. Starting a case is quicker.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A case editor with the solver checking it is fair. You build a haunting.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A closing scene that shows the spirit's room as it was in life. The ending lands.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Multi-floor houses with stairs that cost a trip. Layout planning matters.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Illustrations for each spirit kind in the guide. The guide is a collection worth seeing.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A \"what is still possible\" list, as an optional assist. You see the remaining kinds.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Tap the client's account lines to mark them used. You track testimony.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "Recurring clients whose houses connect across a chapter. Cases tell a larger story.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A summary of your fewest readings per case. You get a clean goal.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A zoomable floor plan with larger room labels. Phones are easier.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A hand-written style notebook view of your notes. It feels like an investigator's book.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "EHP",
+     "title": "Evidence Hunt: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The co-op by invite link you parked: one walks the house, one reads the guide, talking in your own app. It is Phasmophobia with a friend.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A low-poly torch-lit view of each room with fog. You see the haunting as a scene.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "An agency room that fills with keepsakes, photos and equipment skins. You collect.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A silent camera robot that shivers in cold rooms. It is your wordless companion.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A spirit who is partly to blame for what happened to it, over several linked cases, with choices about how to lay it to rest. It is your tragic-character taste.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "An equipment tree with many cosmetic branches earned from seals. You get a big tree.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A \"read it wrong on purpose\" log when a fooling feature spoils a reading and you catch it. It rewards learning the tricks.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A half-asleep mode with automatic packing and large room buttons. You can investigate from bed.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A radio that picks up a voice across cases, and whether it is one of the spirits or someone like you stays open until the end. It is your signal story.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A dry note from the agency on each Rough seal. It keeps a poor result light.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "TL",
+     "title": "Terminal Logs: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A second ship with its own file tree that answers questions the first left. There is more to explore.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A search command across files you have read. You find a name fast.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A file tree sidebar with unread marks. You see what is left.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A notes file you can write in from the terminal. You keep theories.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A connections board that links people, events and files as you read. The story assembles.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Small script-fixing moments where you change one line to unlock a log. You do a little coding.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Tab completion and history keys for typed commands. Typing feels like a real terminal.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Terminal colour themes such as amber, green and white. You pick the look.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A ship map that shows which room each log came from. Events get a place.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A timeline view of dated logs. Order becomes clear.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "Ending summaries listing the choices that led there. You plan a different run.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "Corrupted files you rebuild from other files. There is a puzzle inside the story.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A plain reader mode with larger text and no frame. Long files are comfortable.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Bookmark files. You return to key evidence.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "big",
+       "text": "A make-your-own log set where you write a small file tree and share it as a file. You tell your own story.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "TLP",
+     "title": "Terminal Logs: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The ship's AI speaks only in short system messages that slowly turn personal, and you choose whether to keep it running. It is your tragic quiet character.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A live line appears from someone still out there who sounds like you. It is your parallel-self story.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A maintenance bot you can command that shows feelings through status lights. You get a robot companion.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A found-commands collection of hidden and joke commands with a percentage. It rewards poking at the system.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Glitch entries for odd command orders that do something unexpected and harmless. It is build-breaking fun.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A low-poly window beside the terminal showing the room you are reading about. Pictures join the text.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-operator run where each has access to half the directories. You swap what you know.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Tap chips for every command so typing is never needed. It works from bed.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A one-log night visit that shows a single unread file. It suits a short stop.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "An overlay window layout with files, map and index as movable panes. It feels like a PC game.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "KT",
+     "title": "Keep Talking: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "New module kinds such as a tone grid, a valve panel and a star chart. The manual and panel get fresh problems.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Three-player jobs where the information is split three ways. More friends can join.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A module practice room for one kind at a time. New players learn before a job.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Markers and ticks on the manual pages. The reader keeps their place.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Search and jump tabs in the manual. Finding a section is quick.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"say it like this\" glossary of names for every symbol, shown to both. Talking gets less ambiguous on request.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A debrief after each locker showing both halves side by side. You laugh at what was misread.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Jobs where the roles swap halfway. Both players learn both sides.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A QR code for the invite link. Joining across devices is easier.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A short shared word after a job, picked from a list. It is a friendly finish without chat.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "A job builder where you pick modules and difficulty. You make a session for friends.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "A vault story where each chapter's lockers hold pieces of what Tern Locker was guarding. There is a reason to open the next.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A per-module tally of which you have opened in each role. You see what you have not tried.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Larger wire and symbol targets for touch. The panel is easier on a phone.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A second medal for opening with no rejected answer. Careful talking is rewarded.",
+       "answered": false
+      },
+      {
+       "n": 16,
+       "tag": "small",
+       "text": "A first-time two-player walkthrough with one practice module. Friends start without reading.",
+       "answered": false
+      },
+      {
+       "n": 17,
+       "tag": "small",
+       "text": "A colour-theme per chapter for the panel. Chapters feel different.",
+       "answered": false
+      },
+      {
+       "n": 18,
+       "tag": "big",
+       "text": "A spectator seat that sees both halves. A third friend can watch the chaos.",
+       "answered": false
+      },
+      {
+       "n": 19,
+       "tag": "small",
+       "text": "A rejoin button that restores your seat after a closed tab. A phone lock does not end the job.",
+       "answered": false
+      },
+      {
+       "n": 20,
+       "tag": "small",
+       "text": "A record of the jobs you did with each friend's chosen nickname, kept on your device. You remember who helped.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "KTP",
+     "title": "Keep Talking: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Pim becomes a little robot partner that acts out what it sees with gestures when you play solo. It is your companion, and fun to misread.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A low-poly vault room that opens a bit with each module. You watch progress as a scene.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A locker-contents shelf, one odd object per locker. You collect all 36.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A helper seat that only gives hints by choosing picture cards, for a friend who joins late. It gives a support role.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A space-station rescue where the vault holds air or water someone needs, with no clock. You help together.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "An \"Impostor job\" option where one manual page is wrong and you find which. It is your Among Us fun.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A dry vault-computer remark on each wrong answer. It gives your humour.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A one-hand reader view of the manual for a phone in bed. It is comfortable to hold.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A long branching log from the vault's last keeper, revealed by chapters. It is optional story.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "Weekend pick of one job that both friends have not opened, with no penalty for skipping. It is an easy way to start a session.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "SS",
+     "title": "Shared Station: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Walk a small figure between rooms instead of jumping. The station feels like a place.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Each lit room gets a small animation tied to its game. Lighting a room has a payoff.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A direct link on every dark room to the game and level that lights it. You go straight there.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A \"newly lit since last visit\" tour. You see your recent wins.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Filter and search rooms by game or ring. You find a room quickly.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Choose décor for lit rooms from several looks. The station becomes yours.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A second tier for rooms, a gold light for finishing the game fully. There is more after all 60.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Name your station and rings. It feels personal.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A full-station overview picture at a glance with ring percentages. You see the whole.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A friends list of saved station cards you can revisit. Visiting does not need a new link each time.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A compare view between your station and a visited one, showing only rooms they lit and you have not. It gives ideas, not a ranking.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Room-by-room keyboard and swipe movement. Exploring is comfortable.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A save-as-picture button for your station. You have a keepsake.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "Ring goals where lighting a whole ring changes the outside of the station. Big goals are visible.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A plaque showing the date each room lit. It becomes a history.",
+       "answered": false
+      },
+      {
+       "n": 16,
+       "tag": "small",
+       "text": "A quiet drifting view that tours lit rooms by itself. You can leave it on.",
+       "answered": false
+      },
+      {
+       "n": 17,
+       "tag": "big",
+       "text": "A visitor gift: leave one small object from your own lit rooms in a friend's guest shelf. It is a friend tie.",
+       "answered": false
+      },
+      {
+       "n": 18,
+       "tag": "small",
+       "text": "A count of games you have not tried, with a one-tap suggestion. The station leads you somewhere new.",
+       "answered": false
+      },
+      {
+       "n": 19,
+       "tag": "small",
+       "text": "A zoom level for phones that shows one ring at a time. Rooms are easy to tap.",
+       "answered": false
+      },
+      {
+       "n": 20,
+       "tag": "big",
+       "text": "A community room that lights from everyone's combined deeds. You add to something shared.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "SSP",
+     "title": "Shared Station: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Low-poly 3D rooms you can turn and look around. Your collection becomes a place.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A station caretaker robot that walks to newly lit rooms and reacts without words. It is your companion.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A sticker-book page per ring with a percentage. It matches your shelf taste.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A skill-tree view of rooms where lit ones open branches of cosmetic modules. You get a big tree.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A mystery in the dark rooms: short logs appear as rings light, about why the station went dark. It is a story that grows with play.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Three nearest rooms shown as goals on the front. You pick freely.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-friend room that lights only when both have done their half of a deed. It is co-op without a chat.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Night-side lighting after 10pm with stars outside. It suits your hours.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A short kind note a visitor can pick from a list and leave on a door. It is your notes-from-friends taste.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A fog that fills unlit sectors and lifts ring by ring. It is your exploration and fog liking.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "SB",
+     "title": "Saboteur Puzzle: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A new chapter with a role that flips between truth and lies in a shown pattern. The logic is fresh.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A case builder with the solver checking for exactly one answer. You make your own crew mystery.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A \"suppose this is true\" mode that shades what follows from one marked statement, as an optional assist. You test ideas cleanly.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Link statements to the room or crew they mention with a highlight. Reading is faster.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Portraits drawn for each crew member with a clear shape per person. Cases are easier to hold in mind.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A door log drawn on the deck plan as paths. Evidence becomes a picture.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A campaign where one crew carries over and their habits matter across cases. Cases connect.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A free-text theory line per case. You keep your reasoning.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "An interrogation case type where you choose which of several questions each person answers. You choose your evidence.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A step-by-step solution walkthrough after closing a case. You learn technique.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A choice of Endless size, such as four, six or eight crew. Short and long cases both exist.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Swipe on a statement to mark true, false or unknown. Marking is quick on phones.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A crew file page layout with a timeline. Lore reads well.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "An undo for notebook marks. Experiments are easy to back out.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A final reveal scene showing what happened in the room. Solving has a payoff.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "SBP",
+     "title": "Saboteur Puzzle: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A party table version: the case is read on one screen and friends argue it out, each holding one crew member's notes. It is your Among Us night.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A ship robot that witnessed things but can only show pictures. It is a wordless character and a new clue type.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A saboteur with an understandable reason, and a choice about what to do with them that you can revisit. No one is all good.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A crew portrait shelf that fills with a percentage. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A low-poly cutaway of the Pallas where rooms light as cases close. Progress is a scene.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"solved in one leap\" record when you name correctly with very few marks. It rewards the clever jump.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A story thread across cases about a signal someone aboard is answering. It is your radio mystery.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A short four-crew case button. It suits under 20 minutes.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A dark red-alert theme with shape-coded statements. It is moody and readable.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "Dry ship-computer lines on wrong accusations. They keep misses light.",
+       "answered": false
+      }
+     ]
     }
    ]
   },

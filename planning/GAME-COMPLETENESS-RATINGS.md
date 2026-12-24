@@ -87,3 +87,10 @@ First rating for every quick-idea game that is built and on the hub (TODO C-2). 
 | Memory Archivist | 4 | 15 | 40 memories and a timeline; story could answer back more |
 | Food Bank | 4 | 15 | 36 weeks, wall and neighbours; extras only |
 | Housing Board | 4 | 15 | 30 rounds, case book and town map; extras only |
+| Anomaly Catalogue | 4 | 15 | 24 rooms, 105 anomalies, binder; extras only |
+| Stranded | 4 | 15 | 12 days, ten endings, branch map and archive; extras only |
+| Evidence Hunt | 4 | 15 | 40 cases and practice mode; co-op parked |
+| Terminal Logs | 4 | 15 | 140 files, five endings; extras only |
+| Keep Talking | 3 | 20 | Complete, but never tried by two real people and the two-player side is its whole point |
+| Shared Station | 3 | 20 | 60 rooms and visitor mode; little to do inside the station and friend ties are link-only |
+| Saboteur Puzzle | 4 | 15 | 40 proved cases and endless; extras only |

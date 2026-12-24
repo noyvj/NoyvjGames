@@ -641,3 +641,230 @@ Ideas that would fit more than four of these games are in the first section (QG)
 8. **[SMALL]** A three-goals window drawn from different chapters. You pick your order.
 9. **[SMALL]** A dark civic-office theme with a desk lamp. It is moody and readable.
 10. **[BIG]** An optional mystery in the old files about why some homes are held empty. You investigate quietly.
+
+## AC. Anomaly Catalogue: general ideas
+
+1. **[BIG]** New floors with rooms whose changes build on the room before. The station gets stranger in order.
+2. **[BIG]** A free surveyor mode that generates rooms from the drawn objects and checks each change is visible. You keep looking after 105.
+3. **[SMALL]** A side-by-side or flip toggle between the two frames. You choose how you compare.
+4. **[SMALL]** A slider that wipes between Last Survey and Now, offered after filing the room. You admire the changes you found.
+5. **[SMALL]** Mark "I have checked this area" on the frame. You search in order.
+6. **[BIG]** Subtle motion anomalies, such as something that moves once when you look away, with a text cue and a reduced-motion form. There is a new kind to watch for.
+7. **[SMALL]** Sort the Field Catalogue by kind, floor or object. You browse your finds.
+8. **[SMALL]** A sketch thumbnail on every catalogue entry. You remember each anomaly.
+9. **[SMALL]** A "rarest in your catalogue" line from how many hints you needed. You see which ones you truly spotted.
+10. **[BIG]** Sound Mark anomalies drawn as visible ripple patterns that you compare. That kind becomes its own puzzle.
+11. **[SMALL]** A floor plan of the station showing surveyed rooms. You see where you are.
+12. **[BIG]** A room editor where you set the changes for a friend or yourself. You make your own surveys.
+13. **[SMALL]** A tap-miss ripple so you know the tap registered. Searching feels responsive.
+14. **[SMALL]** A recall drill that shows a room you finished and asks what was there. Looking becomes a skill.
+15. **[SMALL]** A short note from the previous surveyor on some entries. The catalogue hints at a story.
+
+## ACP. Anomaly Catalogue: made for you
+
+1. **[BIG]** A walkable low-poly version of a few rooms where you turn the view to find changes. It gives you the creepy look and a real scene.
+2. **[BIG]** A quiet drone that took the Last Survey frames and whose own record starts to differ. It is a companion with a mystery.
+3. **[BIG]** A story of who else is surveying Ninefold, told through entries you have filed, ending in a choice. It is your radio-stranger sketch.
+4. **[SMALL]** A sticker-book page per kind with a percentage. You collect them all.
+5. **[BIG]** A foggy outdoor deck where anomalies appear as the fog thins. It is your fog liking.
+6. **[BIG]** A two-surveyor mode where one sees the old frame and the other sees the new one. You describe rooms to each other.
+7. **[SMALL]** A slow survey screen that cycles rooms for a second monitor. It suits late watching.
+8. **[SMALL]** A dry surveyor's remark when you file an Impossible entry. It gives your humour.
+9. **[SMALL]** A one-room night visit button. It suits short sessions.
+10. **[SMALL]** A deep-blue night theme with a torch circle that follows your finger, toggleable. It is moody and easy to control.
+
+## ST. Stranded: general ideas
+
+1. **[BIG]** A second season on a new moon with its own days and endings, carrying your choices forward. There is more story.
+2. **[SMALL]** A trust, supplies and hope picture, such as Ines's lamp and pack, instead of bars. You see her state at a glance.
+3. **[SMALL]** A "since last time" recap on returning mid-story. You remember where she was.
+4. **[SMALL]** Ending cards that show a drawn scene for each ending you reach. Endings are worth collecting.
+5. **[SMALL]** Mark on the branch map which choices lead to unseen scenes, on request. Completing the map is easier.
+6. **[BIG]** Side calls between days that are optional and deepen one thread such as her brother. You learn more if you care.
+7. **[SMALL]** A moon map that fills as Ines explores. Her journey has a shape.
+8. **[BIG]** A few replies where you sketch or pick a diagram to send her. Helping takes a new form.
+9. **[SMALL]** Search the archive by word or item. You find a line again.
+10. **[SMALL]** A conversation view with timestamps in story days. It reads like a real log.
+11. **[SMALL]** Skip-to-next-choice on replayed scenes. Replays are quick.
+12. **[BIG]** Ines's own notebook, readable after an ending, showing what she thought at key choices. You see the other side.
+13. **[SMALL]** A content note screen listing the themes before you start. You know what is in it.
+14. **[BIG]** A small repair diagram puzzle at a few scenes, always skippable. You solve something for her.
+15. **[SMALL]** A marker on messages where your choice changed something later. You notice consequences.
+
+## STP. Stranded: made for you
+
+1. **[BIG]** A tiny rover travels with Ines and shows feelings with its lights in scene pictures. It is your quiet robot.
+2. **[BIG]** A later thread where a second signal claims to be Ines and you decide whom to trust. It is your parallel-self idea.
+3. **[SMALL]** Low-poly dark pictures of each day's camp. You get scenes over text.
+4. **[SMALL]** A keepsake shelf of everything she found, with a percentage. You collect all of it.
+5. **[SMALL]** A short-line setting that breaks every message into brief bullets. There is never a wall of text.
+6. **[BIG]** A two-friend version where each is a different voice on the line and Ines hears both. You argue and help together.
+7. **[SMALL]** A bedtime view with large reply buttons. You play from bed.
+8. **[SMALL]** A dry, dark quip option in some replies that she answers in kind. It is your humour.
+9. **[BIG]** A story where the engineer is not alone in being at fault: you made a call earlier that you must own. It keeps the helper flawed.
+10. **[SMALL]** A narrator voice card between days with one calm line, on by choice. It gives you the narrator you like.
+
+## EH. Evidence Hunt: general ideas
+
+1. **[BIG]** Two new equipment types and a few new invented spirit kinds with their own case chapter. There is more to deduce.
+2. **[BIG]** A kind grid that crosses kinds off as you record readings, filled by you or by the game. Your reasoning is visible.
+3. **[SMALL]** Reading history per room. You never re-check a room by mistake.
+4. **[SMALL]** A route path on the floor plan showing where you have been. You plan your walk.
+5. **[SMALL]** A packing preset you name and reuse. Starting a case is quicker.
+6. **[BIG]** A case editor with the solver checking it is fair. You build a haunting.
+7. **[SMALL]** A closing scene that shows the spirit's room as it was in life. The ending lands.
+8. **[BIG]** Multi-floor houses with stairs that cost a trip. Layout planning matters.
+9. **[SMALL]** Illustrations for each spirit kind in the guide. The guide is a collection worth seeing.
+10. **[SMALL]** A "what is still possible" list, as an optional assist. You see the remaining kinds.
+11. **[SMALL]** Tap the client's account lines to mark them used. You track testimony.
+12. **[BIG]** Recurring clients whose houses connect across a chapter. Cases tell a larger story.
+13. **[SMALL]** A summary of your fewest readings per case. You get a clean goal.
+14. **[SMALL]** A zoomable floor plan with larger room labels. Phones are easier.
+15. **[SMALL]** A hand-written style notebook view of your notes. It feels like an investigator's book.
+
+## EHP. Evidence Hunt: made for you
+
+1. **[BIG]** The co-op by invite link you parked: one walks the house, one reads the guide, talking in your own app. It is Phasmophobia with a friend.
+2. **[BIG]** A low-poly torch-lit view of each room with fog. You see the haunting as a scene.
+3. **[BIG]** An agency room that fills with keepsakes, photos and equipment skins. You collect.
+4. **[SMALL]** A silent camera robot that shivers in cold rooms. It is your wordless companion.
+5. **[BIG]** A spirit who is partly to blame for what happened to it, over several linked cases, with choices about how to lay it to rest. It is your tragic-character taste.
+6. **[SMALL]** An equipment tree with many cosmetic branches earned from seals. You get a big tree.
+7. **[SMALL]** A "read it wrong on purpose" log when a fooling feature spoils a reading and you catch it. It rewards learning the tricks.
+8. **[SMALL]** A half-asleep mode with automatic packing and large room buttons. You can investigate from bed.
+9. **[BIG]** A radio that picks up a voice across cases, and whether it is one of the spirits or someone like you stays open until the end. It is your signal story.
+10. **[SMALL]** A dry note from the agency on each Rough seal. It keeps a poor result light.
+
+## TL. Terminal Logs: general ideas
+
+1. **[BIG]** A second ship with its own file tree that answers questions the first left. There is more to explore.
+2. **[SMALL]** A search command across files you have read. You find a name fast.
+3. **[SMALL]** A file tree sidebar with unread marks. You see what is left.
+4. **[SMALL]** A notes file you can write in from the terminal. You keep theories.
+5. **[BIG]** A connections board that links people, events and files as you read. The story assembles.
+6. **[BIG]** Small script-fixing moments where you change one line to unlock a log. You do a little coding.
+7. **[SMALL]** Tab completion and history keys for typed commands. Typing feels like a real terminal.
+8. **[SMALL]** Terminal colour themes such as amber, green and white. You pick the look.
+9. **[SMALL]** A ship map that shows which room each log came from. Events get a place.
+10. **[SMALL]** A timeline view of dated logs. Order becomes clear.
+11. **[SMALL]** Ending summaries listing the choices that led there. You plan a different run.
+12. **[BIG]** Corrupted files you rebuild from other files. There is a puzzle inside the story.
+13. **[SMALL]** A plain reader mode with larger text and no frame. Long files are comfortable.
+14. **[SMALL]** Bookmark files. You return to key evidence.
+15. **[BIG]** A make-your-own log set where you write a small file tree and share it as a file. You tell your own story.
+
+## TLP. Terminal Logs: made for you
+
+1. **[BIG]** The ship's AI speaks only in short system messages that slowly turn personal, and you choose whether to keep it running. It is your tragic quiet character.
+2. **[BIG]** A live line appears from someone still out there who sounds like you. It is your parallel-self story.
+3. **[SMALL]** A maintenance bot you can command that shows feelings through status lights. You get a robot companion.
+4. **[SMALL]** A found-commands collection of hidden and joke commands with a percentage. It rewards poking at the system.
+5. **[SMALL]** Glitch entries for odd command orders that do something unexpected and harmless. It is build-breaking fun.
+6. **[BIG]** A low-poly window beside the terminal showing the room you are reading about. Pictures join the text.
+7. **[BIG]** A two-operator run where each has access to half the directories. You swap what you know.
+8. **[SMALL]** Tap chips for every command so typing is never needed. It works from bed.
+9. **[SMALL]** A one-log night visit that shows a single unread file. It suits a short stop.
+10. **[BIG]** An overlay window layout with files, map and index as movable panes. It feels like a PC game.
+
+## KT. Keep Talking: general ideas
+
+1. **[BIG]** New module kinds such as a tone grid, a valve panel and a star chart. The manual and panel get fresh problems.
+2. **[BIG]** Three-player jobs where the information is split three ways. More friends can join.
+3. **[SMALL]** A module practice room for one kind at a time. New players learn before a job.
+4. **[SMALL]** Markers and ticks on the manual pages. The reader keeps their place.
+5. **[SMALL]** Search and jump tabs in the manual. Finding a section is quick.
+6. **[SMALL]** A "say it like this" glossary of names for every symbol, shown to both. Talking gets less ambiguous on request.
+7. **[SMALL]** A debrief after each locker showing both halves side by side. You laugh at what was misread.
+8. **[BIG]** Jobs where the roles swap halfway. Both players learn both sides.
+9. **[SMALL]** A QR code for the invite link. Joining across devices is easier.
+10. **[SMALL]** A short shared word after a job, picked from a list. It is a friendly finish without chat.
+11. **[BIG]** A job builder where you pick modules and difficulty. You make a session for friends.
+12. **[BIG]** A vault story where each chapter's lockers hold pieces of what Tern Locker was guarding. There is a reason to open the next.
+13. **[SMALL]** A per-module tally of which you have opened in each role. You see what you have not tried.
+14. **[SMALL]** Larger wire and symbol targets for touch. The panel is easier on a phone.
+15. **[SMALL]** A second medal for opening with no rejected answer. Careful talking is rewarded.
+16. **[SMALL]** A first-time two-player walkthrough with one practice module. Friends start without reading.
+17. **[SMALL]** A colour-theme per chapter for the panel. Chapters feel different.
+18. **[BIG]** A spectator seat that sees both halves. A third friend can watch the chaos.
+19. **[SMALL]** A rejoin button that restores your seat after a closed tab. A phone lock does not end the job.
+20. **[SMALL]** A record of the jobs you did with each friend's chosen nickname, kept on your device. You remember who helped.
+
+## KTP. Keep Talking: made for you
+
+1. **[BIG]** Pim becomes a little robot partner that acts out what it sees with gestures when you play solo. It is your companion, and fun to misread.
+2. **[BIG]** A low-poly vault room that opens a bit with each module. You watch progress as a scene.
+3. **[SMALL]** A locker-contents shelf, one odd object per locker. You collect all 36.
+4. **[BIG]** A helper seat that only gives hints by choosing picture cards, for a friend who joins late. It gives a support role.
+5. **[BIG]** A space-station rescue where the vault holds air or water someone needs, with no clock. You help together.
+6. **[SMALL]** An "Impostor job" option where one manual page is wrong and you find which. It is your Among Us fun.
+7. **[SMALL]** A dry vault-computer remark on each wrong answer. It gives your humour.
+8. **[SMALL]** A one-hand reader view of the manual for a phone in bed. It is comfortable to hold.
+9. **[BIG]** A long branching log from the vault's last keeper, revealed by chapters. It is optional story.
+10. **[SMALL]** Weekend pick of one job that both friends have not opened, with no penalty for skipping. It is an easy way to start a session.
+
+## SS. Shared Station: general ideas
+
+1. **[BIG]** Walk a small figure between rooms instead of jumping. The station feels like a place.
+2. **[BIG]** Each lit room gets a small animation tied to its game. Lighting a room has a payoff.
+3. **[SMALL]** A direct link on every dark room to the game and level that lights it. You go straight there.
+4. **[SMALL]** A "newly lit since last visit" tour. You see your recent wins.
+5. **[SMALL]** Filter and search rooms by game or ring. You find a room quickly.
+6. **[BIG]** Choose décor for lit rooms from several looks. The station becomes yours.
+7. **[BIG]** A second tier for rooms, a gold light for finishing the game fully. There is more after all 60.
+8. **[SMALL]** Name your station and rings. It feels personal.
+9. **[SMALL]** A full-station overview picture at a glance with ring percentages. You see the whole.
+10. **[BIG]** A friends list of saved station cards you can revisit. Visiting does not need a new link each time.
+11. **[SMALL]** A compare view between your station and a visited one, showing only rooms they lit and you have not. It gives ideas, not a ranking.
+12. **[SMALL]** Room-by-room keyboard and swipe movement. Exploring is comfortable.
+13. **[SMALL]** A save-as-picture button for your station. You have a keepsake.
+14. **[BIG]** Ring goals where lighting a whole ring changes the outside of the station. Big goals are visible.
+15. **[SMALL]** A plaque showing the date each room lit. It becomes a history.
+16. **[SMALL]** A quiet drifting view that tours lit rooms by itself. You can leave it on.
+17. **[BIG]** A visitor gift: leave one small object from your own lit rooms in a friend's guest shelf. It is a friend tie.
+18. **[SMALL]** A count of games you have not tried, with a one-tap suggestion. The station leads you somewhere new.
+19. **[SMALL]** A zoom level for phones that shows one ring at a time. Rooms are easy to tap.
+20. **[BIG]** A community room that lights from everyone's combined deeds. You add to something shared.
+
+## SSP. Shared Station: made for you
+
+1. **[BIG]** Low-poly 3D rooms you can turn and look around. Your collection becomes a place.
+2. **[BIG]** A station caretaker robot that walks to newly lit rooms and reacts without words. It is your companion.
+3. **[SMALL]** A sticker-book page per ring with a percentage. It matches your shelf taste.
+4. **[BIG]** A skill-tree view of rooms where lit ones open branches of cosmetic modules. You get a big tree.
+5. **[BIG]** A mystery in the dark rooms: short logs appear as rings light, about why the station went dark. It is a story that grows with play.
+6. **[SMALL]** Three nearest rooms shown as goals on the front. You pick freely.
+7. **[BIG]** A two-friend room that lights only when both have done their half of a deed. It is co-op without a chat.
+8. **[SMALL]** Night-side lighting after 10pm with stars outside. It suits your hours.
+9. **[SMALL]** A short kind note a visitor can pick from a list and leave on a door. It is your notes-from-friends taste.
+10. **[BIG]** A fog that fills unlit sectors and lifts ring by ring. It is your exploration and fog liking.
+
+## SB. Saboteur Puzzle: general ideas
+
+1. **[BIG]** A new chapter with a role that flips between truth and lies in a shown pattern. The logic is fresh.
+2. **[BIG]** A case builder with the solver checking for exactly one answer. You make your own crew mystery.
+3. **[SMALL]** A "suppose this is true" mode that shades what follows from one marked statement, as an optional assist. You test ideas cleanly.
+4. **[SMALL]** Link statements to the room or crew they mention with a highlight. Reading is faster.
+5. **[SMALL]** Portraits drawn for each crew member with a clear shape per person. Cases are easier to hold in mind.
+6. **[SMALL]** A door log drawn on the deck plan as paths. Evidence becomes a picture.
+7. **[BIG]** A campaign where one crew carries over and their habits matter across cases. Cases connect.
+8. **[SMALL]** A free-text theory line per case. You keep your reasoning.
+9. **[BIG]** An interrogation case type where you choose which of several questions each person answers. You choose your evidence.
+10. **[SMALL]** A step-by-step solution walkthrough after closing a case. You learn technique.
+11. **[SMALL]** A choice of Endless size, such as four, six or eight crew. Short and long cases both exist.
+12. **[SMALL]** Swipe on a statement to mark true, false or unknown. Marking is quick on phones.
+13. **[SMALL]** A crew file page layout with a timeline. Lore reads well.
+14. **[SMALL]** An undo for notebook marks. Experiments are easy to back out.
+15. **[SMALL]** A final reveal scene showing what happened in the room. Solving has a payoff.
+
+## SBP. Saboteur Puzzle: made for you
+
+1. **[BIG]** A party table version: the case is read on one screen and friends argue it out, each holding one crew member's notes. It is your Among Us night.
+2. **[BIG]** A ship robot that witnessed things but can only show pictures. It is a wordless character and a new clue type.
+3. **[BIG]** A saboteur with an understandable reason, and a choice about what to do with them that you can revisit. No one is all good.
+4. **[SMALL]** A crew portrait shelf that fills with a percentage. You collect them.
+5. **[BIG]** A low-poly cutaway of the Pallas where rooms light as cases close. Progress is a scene.
+6. **[SMALL]** A "solved in one leap" record when you name correctly with very few marks. It rewards the clever jump.
+7. **[BIG]** A story thread across cases about a signal someone aboard is answering. It is your radio mystery.
+8. **[SMALL]** A short four-crew case button. It suits under 20 minutes.
+9. **[SMALL]** A dark red-alert theme with shape-coded statements. It is moody and readable.
+10. **[SMALL]** Dry ship-computer lines on wrong accusations. They keep misses light.
