@@ -138,6 +138,7 @@
     </div>
     <div id="next-up-chip"></div>
     <div id="slot-switcher" class="slot-switcher"></div>
+    <div id="difficulty-slot"></div>
     <div id="howto-panel" class="section" hidden></div>
     <div id="achievements-panel" class="section achievements-panel" hidden></div>
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
@@ -510,6 +511,7 @@
         </select>
         <p id="assist-status" class="comparison-message"></p>
         <p id="assist-hint" class="assist-hint" role="note" hidden></p>
+        <p id="easy-tip" class="assist-hint" hidden></p>
       </div>
       <div class="invest-row invest-row--repair">
         <span id="repair-name" class="invest-name">🔧 Repair Networks</span>
@@ -769,6 +771,7 @@
     function loopTutorialSteps() { return window.LOOP_PC_TUTORIAL_STEPS || LOOP_TUTORIAL_STEPS; }
   </script>
   <script src="community-compare.js"></script>
+  <script src="../../shared/difficulty.js"></script>
   <script src="boot.js"></script>
   <!--
     SAVE-BUTTON-INTEGRATION.md: shared save widget, same pattern as SOL

@@ -35,7 +35,7 @@ import regulars
 import renown
 import shop
 from board import Board
-from day import Day
+from day import STAR_BARS, Day
 from days import CAMPAIGN_DAYS, WINDOW, spec
 from goods import FAMILY_INFO, good_label
 from orders import ARCHETYPES, make_queue
@@ -289,8 +289,8 @@ class Stall:
         day = self.day
         if day.board.has_shelf:
             self.shelf = day.board.cells[day.board.shelf_index]
-        self.last = day.summary()
-        gain = renown.gain(day.served, self.last["stars"])
+        self.last = day.summary(_level)
+        gain = renown.gain(day.served, day.summary()["stars"])      # AN-17: renown is the same on every level
         unlocks = renown.newly_unlocked(self.renown, self.renown + gain)
         self.renown += gain
         self.last["renown_gain"] = gain
@@ -352,6 +352,7 @@ def _festival_view(number):
 
 
 _today = None     # the view's UTC date, runtime only (never saved, never read from a clock)
+_level = "normal"  # AN-17: the view's difficulty choice, runtime only; it moves the day's star bars and nothing else
 
 
 def _market_view():
@@ -482,7 +483,9 @@ def handle(request_json):
         action = request.get("action")
     except (ValueError, AttributeError):
         return json.dumps({"error": "bad request"})
-    global _today
+    global _today, _level
+    if request.get("difficulty") in STAR_BARS:
+        _level = request["difficulty"]
     if "today" in request:
         _today = request["today"] if market.valid_date(request["today"]) else None
     if action == "open":

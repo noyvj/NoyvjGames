@@ -136,6 +136,7 @@
       "#trade-network"
     ],
     "side": [
+      "#difficulty-slot",
       "#advance-cycle-button",
       "#cycle-note-row",
       "#goods-category-picker",

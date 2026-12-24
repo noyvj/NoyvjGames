@@ -68,6 +68,25 @@ window.loopNextUp = function (text) {
   if (window.NoyvjNextUp) window.NoyvjNextUp.show("#next-up-chip", JSON.parse(text), { opens: "#achievements-toggle-button" });
 };
 
+// AN-17: the difficulty choice (shared/difficulty.js). Page only: the chain, scores and records are the same on all three.
+const LOOP_DIFFICULTY_TEXT = {
+  easy: "A tip under Assist says how much new material this cycle still needs and what it costs. It does not tag your chain.",
+  normal: "The game as designed.",
+  hard: "No funds-per-unit and supply lines under the investments: work out the best buy yourself.",
+};
+
+function loopApplyDifficulty() {
+  document.documentElement.setAttribute("data-loop-difficulty", window.NoyvjDifficulty.get("loop"));
+  const render = window.pyodide && window.pyodide.globals.get("render");
+  if (render) render();
+}
+
+if (window.NoyvjDifficulty) {
+  window.NoyvjDifficulty.mount("#difficulty-slot", { game: "loop", collapsible: true, descriptions: LOOP_DIFFICULTY_TEXT });
+  window.NoyvjDifficulty.onChange(function (change) { if (change.game === "loop") loopApplyDifficulty(); });
+  document.documentElement.setAttribute("data-loop-difficulty", window.NoyvjDifficulty.get("loop"));
+}
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below

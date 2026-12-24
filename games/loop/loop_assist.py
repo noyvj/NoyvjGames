@@ -87,7 +87,32 @@ def assist_status_text():
     return "Assist is on. This chain is tagged as assisted and will not count toward your records, speed flags or bests."
 
 
+def difficulty_level():
+    """AN-17: "easy", "normal" or "hard" (shared/difficulty.js, page only; nothing about the chain reads it)."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        return str(window.NoyvjDifficulty.get("loop"))
+    except (ImportError, AttributeError):
+        return "normal"
+
+
+def easy_tip_text():
+    """Easy only: what this cycle still lacks. It ranks no purchase, so it never tags the chain as assisted."""
+    if difficulty_level() != "easy" or runstate.chain.is_loop_closed():
+        return ""
+    need = runstate.chain.new_extraction_needed()
+    bill = need * EXTRACTION_COST_PER_UNIT * runstate.chain.price_multiplier()
+    return (
+        f"Tip: this cycle still needs {need:.0f} units of new material, about {bill:.0f} funds. Anything repair, reuse, "
+        "recycling or a partner supplies comes off that."
+    )
+
+
 def render_assist():
+    tip = document.getElementById("easy-tip")
+    tip.innerText = easy_tip_text()
+    tip.hidden = tip.innerText == ""
     select = document.getElementById("assist-select")
     select.value = runstate.chain.assist
     document.getElementById("assist-status").innerText = assist_status_text()

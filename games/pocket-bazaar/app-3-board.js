@@ -57,7 +57,8 @@
   function renderBoard() {
     var b = A.view.board;
     ensureGrid(b);
-    var partners = A.selected !== null && A.view.partners[String(A.selected)] ? A.view.partners[String(A.selected)] : [];
+    var hard = A.difficulty() === "hard";      // AN-17: Hard marks no merge partners (the merges themselves are unchanged)
+    var partners = !hard && A.selected !== null && A.view.partners[String(A.selected)] ? A.view.partners[String(A.selected)] : [];
     if (A.selected !== null && !cellAt(A.selected)) A.selected = null;
     b.cells.forEach(function (cell, i) {
       var btn = cellButton(i);
@@ -127,6 +128,15 @@
     try { navigator.vibrate(pattern); } catch (e) { /* a buzz is a nicety */ }
   }
 
+  // AN-17, Easy only: what the first waiting order costs to build from crates.
+  function easyTip() {
+    var first = (A.view.customers || [])[0];
+    var want = first && first.items.filter(function (i) { return !i.done; })[0];
+    if (!want) return "";
+    var n = Math.pow(2, want.tier - 1);
+    return " Tip: the first in line wants " + want.label + (want.tier_text ? "" : ", which takes " + n + (n === 1 ? " crate" : " crates at most (three alike jump two tiers)")) + ".";
+  }
+
   function renderInfo() {
     var info = $("selection-info");
     var cell = A.selected !== null ? cellAt(A.selected) : null;
@@ -137,9 +147,11 @@
       text = "Broom ready: tap a good to sweep it away for free. Esc puts the broom down.";
     } else if (cell) {
       text = cell.label + " picked up.";
-      if (cell.family !== "wild" && cell.tier < 5) {
+      if (A.difficulty() !== "hard" && cell.family !== "wild" && cell.tier < 5) {
         var has = (A.view.partners[String(A.selected)] || []).length > 0;
         text += has ? " Tap a marked match (+) to merge it into " + cell.next + "." : " No match yet: it needs another " + cell.name + " to become " + cell.next + ".";
+      } else if (A.difficulty() === "hard") {
+        /* AN-17: no merge advice */
       } else if (cell.family === "wild") {
         text += " A wildcard merges with any good below a showpiece.";
       } else {
@@ -149,6 +161,7 @@
       text += " Sells for " + cell.sell + (cell.sell === 1 ? " coin." : " coins.");
     } else {
       text = A.view.full ? "The counter is full. Merge, sell or sweep something to make room." : "Open a crate to put a basic good on the counter. Two identical goods merge into a better one.";
+      if (A.difficulty() === "easy") text += easyTip();
     }
     setText(info, text);
     var sell = $("sell-button");

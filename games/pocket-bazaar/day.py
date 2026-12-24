@@ -22,6 +22,10 @@ def _line(lines, day_number, name):
     return lines[(day_number * 7 + sum(ord(c) for c in name)) % len(lines)]
 
 
+# AN-17: percent of the day's customers to serve for (three stars, two stars).
+STAR_BARS = {"easy": (80, 50), "normal": (90, 60), "hard": (100, 75)}
+
+
 class Day:
     def __init__(self, number, board, queue, rng, rules=None):
         self.number = number
@@ -247,9 +251,11 @@ class Day:
                 found[cell] = takers
         return found
 
-    def summary(self):
+    def summary(self, level="normal"):
+        """`level` (AN-17) moves only the share of customers served that earns two and three stars."""
         fraction = self.served * 100 // self.total if self.total else 100
-        stars = 3 if fraction >= 90 else 2 if fraction >= 60 else 1
+        three, two = STAR_BARS.get(level, STAR_BARS["normal"])
+        stars = 3 if fraction >= three else 2 if fraction >= two else 1
         return {"number": self.number, "served": self.served, "left": self.left, "total": self.total,
                 "coins": self.coins, "beats": self.beat, "best_chain": self.best_chain, "stars": stars,
                 "festival": self.festival, "streak": self.best_streak, "chain_coins": self.chain_coins,

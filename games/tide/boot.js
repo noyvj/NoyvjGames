@@ -45,6 +45,26 @@ const TIDE_PY_MODULES = [
   "tide_handlers.py",
 ];
 
+// AN-17: the difficulty choice (shared/difficulty.js). Page only: the settlement, scores and achievements are the same on
+// all three. Harder Lag stays its own switch, since it changes a rule.
+const TIDE_DIFFICULTY_TEXT = {
+  easy: "A tip under the readouts says what to watch next season.",
+  normal: "The game as designed.",
+  hard: "No next-season forecast, no before-you-buy funds line and no affordability list. For a longer delay too, see Harder Lag.",
+};
+
+function tideApplyDifficulty() {
+  document.documentElement.setAttribute("data-tide-difficulty", window.NoyvjDifficulty.get("tide"));
+  const render = window.pyodide && window.pyodide.globals.get("render");
+  if (render) render();
+}
+
+if (window.NoyvjDifficulty) {
+  window.NoyvjDifficulty.mount("#difficulty-slot", { game: "tide", collapsible: true, descriptions: TIDE_DIFFICULTY_TEXT });
+  window.NoyvjDifficulty.onChange(function (change) { if (change.game === "tide") tideApplyDifficulty(); });
+  document.documentElement.setAttribute("data-tide-difficulty", window.NoyvjDifficulty.get("tide"));
+}
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below

@@ -99,9 +99,13 @@
       lsSet(STORE_KEY, JSON.stringify(obj));
     } catch (e) { /* the save is a convenience until the save widget is wired */ }
   }
+  // AN-17: "easy", "normal" or "hard" (shared/difficulty.js).
+  function difficulty() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("pocket-bazaar") : "normal"; }
+
   function send(request) {
     if (!A.engine) return null;
     if (window.PocketBazaarMarket) request.today = window.PocketBazaarMarket.today();     // the view passes the date in
+    request.difficulty = difficulty();
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
@@ -129,6 +133,7 @@
   A.askThen = askThen;
   A.BACKUP_KEY = BACKUP_KEY;
   A.DRAG_THRESHOLD = DRAG_THRESHOLD;
+  A.difficulty = difficulty;
   A.el = el;
   A.ENGINE_MODULES = ENGINE_MODULES;
   A.goodNode = goodNode;

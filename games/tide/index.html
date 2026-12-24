@@ -141,6 +141,7 @@
       <button id="dashboard-show-all" class="secondary" type="button" hidden>Show all panels</button>
     </div>
     <div id="dashboard-panel" class="section dashboard-panel" hidden></div>
+    <div id="difficulty-slot"></div>
     <div id="howto-panel" class="section" hidden></div>
     <!-- Settings panel (site-wide goal, planning/TODO.md): text-scale + reduced-motion,
          consolidated into one panel per settings.js. A browser preference, not game
@@ -457,6 +458,7 @@
       <p id="foresight-display" data-mview="meters" class="comparison-message foresight-display"></p>
       <!-- GN-9: the readouts one season on if you invest nothing more (a projection on a copy; Settings can hide it). -->
       <p id="forecast-line" data-mview="meters" class="forecast-line" hidden></p>
+      <p id="easy-tip" data-mview="meters" class="forecast-line" hidden></p>
       <p id="funds-display" data-mview="meters" class="status-line">Funds: 300</p>
       <button id="why-funds-button" data-mview="meters" class="secondary why-button" type="button" aria-expanded="false" aria-controls="delta-popover" title="Where did last season's funds change come from?">? Funds</button>
       <p id="acidity-display" data-mview="meters" class="status-line">Ocean acidity: 0.0</p>
@@ -817,6 +819,7 @@
   </div>
 
   <script src="tutorial-steps.js"></script>
+  <script src="../../shared/difficulty.js"></script>
   <script src="boot.js"></script>
   <!--
     SAVE-BUTTON-INTEGRATION.md: game.py exposes get_state()/load_state()
