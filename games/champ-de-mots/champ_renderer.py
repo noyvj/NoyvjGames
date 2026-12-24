@@ -60,6 +60,18 @@ def render():
     render_mascot()
     render_extras()
     minigames.render()
+    _after_render()
+
+
+def _after_render():
+    """Lets the page's own scripts (the Desktop and phone tools) redraw what they add; a no-op under pytest."""
+    try:
+        from js import window  # noqa: PLC0415 — Pyodide-only, deliberately lazy
+    except ImportError:
+        return
+    hook = getattr(window, "champAfterRender", None)
+    if hook is not None:
+        hook()
 
 
 # Hand render() to every earlier module that calls it before this file exists (see the `render = None` lines).

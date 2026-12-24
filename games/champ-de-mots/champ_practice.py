@@ -9,7 +9,7 @@ from pyodide.ffi import create_proxy
 import champ_runstate as runstate
 from champ_rules import DEFAULT_EASE, STAGE_RANK, STAGE_SEED
 from champ_catalog import PRONUNCIATION_RISK_NOTES
-from champ_model import _plot_record, state
+from champ_model import _plot_record, answer_log, state
 from champ_qbuild import V_GENDER_TAG
 from champ_questions import generate_question
 from champ_grading import (
@@ -91,6 +91,8 @@ def forgive_slip(event=None):
     snap = runstate._slip_snapshot
     plot = state.plots_by_id[snap["plot_id"]]
     _restore_plot(plot, snap["record"])
+    if plot.plot_id in answer_log:  # the forgiven answer leaves the card too
+        answer_log[plot.plot_id] = answer_log[plot.plot_id][:-1]
     runstate.combo_count = snap["combo"]
     pattern = snap["pattern"]
     if runstate.error_pattern_counts.get(pattern, 0) > 1:

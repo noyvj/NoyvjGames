@@ -65,6 +65,7 @@ const CHAMP_PY_MODULES = [
   "champ_wateropts.py",
   "champ_farm.py",
   "champ_renderer.py",
+  "champ_desk.py",
   "champ_setup.py",
   "champ_savegame.py",
   "champ_minigames_rules.py",

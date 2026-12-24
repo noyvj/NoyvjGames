@@ -139,6 +139,7 @@ _PART_NAMES = (
     "champ_wateropts",
     "champ_farm",
     "champ_renderer",
+    "champ_desk",
     "champ_setup",
     "champ_savegame",
 )
