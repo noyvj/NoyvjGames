@@ -15,6 +15,36 @@
   if (narrow.addEventListener) narrow.addEventListener("change", redraw);
   else if (narrow.addListener) narrow.addListener(redraw);
 
+  // The ring takes the whole width when there is height for it, and shrinks only as far as needed for the fight to fit the screen. It is sized once per fight
+  // and screen size, so it never moves under a finger in the middle of a turn.
+  var sized = "";
+  function fitRing() {
+    var ringEl = $("ring");
+    if (!A.view || !A.isPhone() || A.view.phase !== "fight" || document.documentElement.getAttribute("data-list-view") === "on") {
+      ringEl.style.width = "";
+      sized = "";
+      return;
+    }
+    var run = A.view.run;
+    var key = [run.sector.id, run.fight_no, window.innerWidth, window.innerHeight, document.documentElement.getAttribute("data-text-scale")].join();
+    if (key === sized) return;
+    var ad = document.querySelector(".ad-bar");
+    var dock = $("action-main").offsetHeight + (ad ? ad.offsetHeight : 0);
+    var room = window.innerHeight - 52 - $("mission-panel").offsetHeight - dock - 16;
+    var width = $("ring-panel").clientWidth;
+    ringEl.style.width = Math.max(Math.min(240, width), Math.min(width, room)) + "px";
+    sized = key;
+  }
+  var pending = false;
+  function fitSoon() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(function () { pending = false; fitRing(); });
+  }
+  A.fitRing = fitSoon;
+  window.addEventListener("resize", fitSoon);
+  A.renderers.push(fitSoon);
+
   A.renderers.push(function () {
     $("game").setAttribute("data-phone", String(A.isPhone()));
     if (!A.isPhone() || A.view.phase === "cleared") return;

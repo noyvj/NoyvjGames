@@ -1,0 +1,14 @@
+/* Overclock on a phone (the Classic page no wider than 600px). A fight fits one portrait screen: the enemy and its next moves on top, the ring as wide as
+   the height allows, and the actions in a bar at thumb height. app-12-phone.js sizes the ring to the room that is left. */
+@media (max-width: 600px) {
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .panel { padding: 0.35rem 0.45rem; margin: 0.3rem 0; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #mission-panel { scroll-margin-top: 52px; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #mission-heading { margin: 0 0 0.15rem; font-size: 0.72rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .enemy-card .enemy-name { font-size: 0.9rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .intents { margin: 0.25rem 0; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .meter { margin: 0.1rem 0; font-size: 0.78rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #status-line { margin: 0; font-size: 0.74rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #ring-panel { background: transparent; border: 0; padding: 0; margin: 0; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .ring { margin: 0.15rem auto; max-width: 100%; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #slot-info { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
+}

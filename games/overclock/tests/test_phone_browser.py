@@ -59,3 +59,23 @@ def test_swap_by_tapping_or_by_dragging(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_a_fight_fits_one_portrait_screen(base):
+    with sync_playwright() as p:
+        for width, height in ((390, 844), (375, 667)):
+            browser, page = open_phone(p, base, width, height)
+            try:
+                engage(page)
+                page.wait_for_timeout(300)
+                mission = page.locator("#mission-panel").bounding_box()
+                box = page.locator("#ring").bounding_box()
+                dock = page.locator("#action-main").bounding_box()
+                intents = page.locator("#intents").bounding_box()
+                assert mission["y"] >= 0 and intents["y"] + intents["height"] <= box["y"]
+                assert box["y"] + box["height"] <= dock["y"] + 2, (width, box, dock)
+                assert box["width"] >= (340 if height > 800 else 260)
+                assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 0
+                assert page.page_errors == []
+            finally:
+                browser.close()
