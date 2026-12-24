@@ -97,7 +97,7 @@ The old single `game.py` (420 KB), `minigames.py` (144 KB), `index.html` and `st
 | `champ_growth.py` | 9 KB | Plot-growth credit: which practice surfaces grow plots, the 'Plot growth credited' lines and the markers on each panel. |
 | `champ_practice_base.py` | 4 KB | State shared by the practice panel and its helpers (the plot cells, the confidence tally, the per-row clean-run badge) and close_practice(). |
 | `champ_reports.py` | 6 KB | The 'I think this should count' and pronunciation-concern reports for the practice panel, and the helpers every other mode's report buttons reuse (payload shapes and the dispatch to the page). |
-| `champ_leech.py` | 9 KB | Stubborn plots (leeches): detecting and resting them, the re-teach lines, the session highlights (the quickest right answer is timed by `page-hooks.js`, shown on results screens only, never saved or graded) and the weak-items CSV and Anki exports. |
+| `champ_leech.py` | 9 KB | Stubborn plots (leeches): detecting and resting them, the re-teach lines, the session highlights and the weak-items CSV and Anki exports. |
 | `champ_semesters.py` | 10 KB | Semester bands on the farm: grouping the weeks under FREN151 and FREN152 headings, their progress and collapsing. |
 | `champ_arrange.py` | 9 KB | Farm filter and sort: which plots and weeks are shown, in what order, and the CSS classes and tooltip each plot cell gets. |
 | `champ_legend.py` | 15 KB | 'What the colours and icons mean': the list of every indicator on the farm and how a sample of each is drawn. |
