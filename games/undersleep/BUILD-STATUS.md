@@ -1,12 +1,7 @@
 # Undersleep build status (handoff file)
 
-Updated after every milestone. Read `planning/undersleep-plan.md`, `CLAUDE.md` here, then this file. Hub registration is NOT part of this build.
-
 ## Done
-- Folder started with `scripts/new_game.py`.
+- M1 sim core: `curve.py`, `blocks.py`, `schedule.py`, `sim.py`, `tests/test_sim.py`.
 
 ## Next
-- M3 Tracker hidden at first run?.
-
-## Open problems / notes
-- (none yet)
+- M2 page (game.py, ring, debrief), then 3-10 and 12 polish. Milestone 11 (check-in) is NOT to be built.
