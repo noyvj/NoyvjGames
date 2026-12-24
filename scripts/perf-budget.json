@@ -7,6 +7,24 @@
    "pyodide_ms": 1173,
    "total_kb": 5807.3
   },
+  "ai-mistakes": {
+   "first_interactive_ms": 3904,
+   "own_kb": 456.3,
+   "pyodide_ms": 3899,
+   "total_kb": 5901.0
+  },
+  "anomaly-catalogue": {
+   "first_interactive_ms": 4019,
+   "own_kb": 555.2,
+   "pyodide_ms": 4008,
+   "total_kb": 5999.9
+  },
+  "binary-bakery": {
+   "first_interactive_ms": 4353,
+   "own_kb": 551.8,
+   "pyodide_ms": 4343,
+   "total_kb": 5996.4
+  },
   "canopy": {
    "first_interactive_ms": 1512,
    "own_kb": 491.2,
@@ -24,6 +42,12 @@
    "own_kb": 605.9,
    "pyodide_ms": 1324,
    "total_kb": 6045.9
+  },
+  "circuit-playground": {
+   "first_interactive_ms": 3741,
+   "own_kb": 542.9,
+   "pyodide_ms": 3737,
+   "total_kb": 5987.5
   },
   "constellations": {
    "first_interactive_ms": 3675,
@@ -43,6 +67,12 @@
    "pyodide_ms": 4349,
    "total_kb": 5899.4
   },
+  "derelict-garden": {
+   "first_interactive_ms": 3845,
+   "own_kb": 542.3,
+   "pyodide_ms": 3844,
+   "total_kb": 5987.0
+  },
   "drift": {
    "first_interactive_ms": 1409,
    "own_kb": 338.7,
@@ -54,6 +84,18 @@
    "own_kb": 342.3,
    "pyodide_ms": 1704,
    "total_kb": 5782.4
+  },
+  "fog-rescue": {
+   "first_interactive_ms": 4199,
+   "own_kb": 512.3,
+   "pyodide_ms": 4187,
+   "total_kb": 5952.8
+  },
+  "food-bank": {
+   "first_interactive_ms": 3992,
+   "own_kb": 589.3,
+   "pyodide_ms": 3991,
+   "total_kb": 6034.1
   },
   "grid": {
    "first_interactive_ms": 1492,
@@ -73,11 +115,23 @@
    "pyodide_ms": 1264,
    "total_kb": 5788.0
   },
+  "housing-board": {
+   "first_interactive_ms": 3886,
+   "own_kb": 539.5,
+   "pyodide_ms": 3866,
+   "total_kb": 5979.7
+  },
   "hull-repair": {
    "first_interactive_ms": 1556,
    "own_kb": 329.0,
    "pyodide_ms": 1544,
    "total_kb": 5769.1
+  },
+  "last-line": {
+   "first_interactive_ms": 3847,
+   "own_kb": 530.5,
+   "pyodide_ms": 3842,
+   "total_kb": 5975.3
   },
   "lexis": {
    "first_interactive_ms": 1237,
@@ -103,11 +157,41 @@
    "pyodide_ms": 1209,
    "total_kb": 5797.5
   },
+  "material-match": {
+   "first_interactive_ms": 3814,
+   "own_kb": 545.1,
+   "pyodide_ms": 3803,
+   "total_kb": 5989.7
+  },
+  "memory-archivist": {
+   "first_interactive_ms": 3704,
+   "own_kb": 547.5,
+   "pyodide_ms": 3697,
+   "total_kb": 5987.9
+  },
   "mirror-lab": {
    "first_interactive_ms": 3684,
    "own_kb": 495.3,
    "pyodide_ms": 3676,
    "total_kb": 5935.7
+  },
+  "orbit-maths": {
+   "first_interactive_ms": 4832,
+   "own_kb": 598.6,
+   "pyodide_ms": 4830,
+   "total_kb": 6043.3
+  },
+  "overclock": {
+   "first_interactive_ms": 5996,
+   "own_kb": 592.0,
+   "pyodide_ms": 5980,
+   "total_kb": 6032.3
+  },
+  "pattern-match": {
+   "first_interactive_ms": 4945,
+   "own_kb": 525.1,
+   "pyodide_ms": 4930,
+   "total_kb": 5965.6
   },
   "picture-grid": {
    "first_interactive_ms": 3541,
@@ -121,6 +205,12 @@
    "pyodide_ms": 3564,
    "total_kb": 5788.5
   },
+  "query-the-archive": {
+   "first_interactive_ms": 5504,
+   "own_kb": 526.3,
+   "pyodide_ms": 5491,
+   "total_kb": 6494.8
+  },
   "radio-decode": {
    "first_interactive_ms": 3679,
    "own_kb": 517.2,
@@ -132,6 +222,12 @@
    "own_kb": 447.9,
    "pyodide_ms": 3610,
    "total_kb": 5892.5
+  },
+  "repair-the-ships-code": {
+   "first_interactive_ms": 4132,
+   "own_kb": 552.4,
+   "pyodide_ms": 4121,
+   "total_kb": 5990.4
   },
   "robot-repair-shop": {
    "first_interactive_ms": 3640,
@@ -204,6 +300,12 @@
    "own_kb": 423.9,
    "pyodide_ms": 1672,
    "total_kb": 5864.0
+  },
+  "water-works": {
+   "first_interactive_ms": 3732,
+   "own_kb": 548.2,
+   "pyodide_ms": 3714,
+   "total_kb": 5992.9
   },
   "zero-g-shift": {
    "first_interactive_ms": 3879,

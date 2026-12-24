@@ -1,0 +1,41 @@
+/* Water Works, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The valley table is the stage;
+   the side column holds the Works list, the voices, the suggestions, the goals and the difficulty. The frame, windows and Menu come from
+   shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #toast { margin: 0; align-self: center; }
+
+#pc-stage > #table-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+/* The map beside the words, so the whole valley, both years and the stamp stay in view without scrolling. */
+html[data-layout="pc"] #table-panel { display: grid; grid-template-columns: minmax(14rem, 2fr) minmax(0, 3fr); column-gap: 0.9rem; align-content: start; align-items: start; grid-auto-rows: max-content; }
+html[data-layout="pc"] #table-panel > * { grid-column: 1; min-width: 0; }
+html[data-layout="pc"] #table-panel > #chapter-tabs, html[data-layout="pc"] #table-panel > #valley-row { grid-column: 1 / -1; }
+html[data-layout="pc"] #table-panel > #map-holder { grid-column: 2; grid-row: 3 / span 12; max-width: none; margin: 0.5rem 0 0; }
+html[data-layout="pc"] .ww-map { max-height: calc(100vh - 19rem); }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(19rem, 30vw, 27rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+/* The difficulty's screen-reader line is absolutely placed; without a placed parent inside this scrolling column it would stretch the whole page. */
+#pc-side .noyvj-diff { position: relative; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #table-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #table-panel { display: block; }
+  html[data-layout="pc"] .ww-map { max-height: none; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

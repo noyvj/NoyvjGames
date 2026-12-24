@@ -1,0 +1,16 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "All 36 systems are aboard: Numbers, Choices, Repeats, Lists, Words and Systems, ending with the Home Run. Each has its own tests, a hint ladder that goes from a nudge to the answer, and a page in the Bug Bestiary."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "The Wren has a front door and a manual: an opening screen with a short tutorial you can skip, an About page with three famous real software bugs, this What's New list, a keyboard help card (press ?), optional soft sounds and a light theme."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "First repairs aboard: read a system's failing tests, fix its code by typing or by tapping words, and watch it come back online. Nothing is timed and a failed run costs nothing."
+    }
+  ]
+}

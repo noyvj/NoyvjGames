@@ -1,11 +1,15 @@
-"""The end-of-run report card and the copy-result fields.
+"""The end-of-run report card, the copy-result fields and the numbers for the shareable farm card (farm-card.js).
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
+
+import json
 
 from js import document
 
 import herd_runstate as runstate
 from herd_model import rules_unranked
+from herd_rules import BASE_COUPLING_RATIO, SUPPLY_CHAIN_MAX_UNITS
+from herd_achievements import achievement_ids_earned, achievements_summary
 from herd_blind import blind_hidden
 from herd_messages import (
     COMPARE_FALLBACK, _request_comparison, beat_percentage_message, investment_summary_message,
@@ -34,6 +38,36 @@ def copy_result_fields():
     return {"game": "Herd (practice sandbox)" if runstate.sandbox_active else "Herd", "score": round(runstate.farm.score()), "unit": "score", "stats": stats}
 
 
+FARM_CARD_HISTORY_POINTS = 100  # the sparkline on the farm card is thinned to at most this many rounds
+
+FARM_CARD_BUTTON = (
+    '<p class="farm-card-row"><button type="button" class="secondary" data-farm-card="1">Save farm card (PNG)</button> '
+    '<span id="farm-card-status" role="status"></span></p>'
+)
+
+
+def farm_card_json():
+    """F-4: what farm-card.js draws. A blind run keeps the baseline hidden here too (baseline is null)."""
+    farm = runstate.farm
+    history = list(farm.methane_history) or [0.0]
+    step = max(1, -(-len(history) // FARM_CARD_HISTORY_POINTS))
+    thinned = history[::step]
+    if thinned[-1] != history[-1]:
+        thinned.append(history[-1])
+    note = "practice sandbox" if runstate.sandbox_active else ("custom rules, unranked" if rules_unranked() else "")
+    levers = [["Feed additives", farm.decoupling_investment["feed"]], ["Herd caps", farm.decoupling_investment["caps"]],
+              ["Capture systems", farm.decoupling_investment["capture"]], ["Plant-based", f"{farm.plant_based_fraction() * 100:.0f}%"],
+              ["Breeding", farm.genetics_active], ["Supply chain", f"{farm.supply_chain_investment}/{SUPPLY_CHAIN_MAX_UNITS}"],
+              ["Birds", farm.poultry_size], ["Second farm", farm.satellite_size]]
+    return json.dumps({
+        "title": RATING_TITLES[rating_index()][0], "round": farm.round_number, "note": note, "herd": farm.herd_size,
+        "funds": farm.funds, "methane": farm.methane, "history": thinned, "coupling": farm.coupling_ratio(),
+        "base_coupling": BASE_COUPLING_RATIO, "score": farm.score(),
+        "baseline": None if blind_hidden() else farm.counterfactual_score(),
+        "levers": levers, "achievements": [len(achievement_ids_earned()), len(achievements_summary())],
+    })
+
+
 def report_card_html():
     """F3 — an on-demand end-of-session report card. Reuses the exact
     same counterfactual numbers as the live comparison (F1) and the
@@ -52,7 +86,7 @@ def report_card_html():
         ]
         lines.insert(1, rating_message())
         body = "".join(f'<p class="status-line summary-line">{line}</p>' for line in lines)
-        return body + f'<p id="report-card-compare" class="status-line summary-line">{unranked_compare_note() if rules_unranked() else COMPARE_FALLBACK}</p>' + highlights_html()
+        return body + f'<p id="report-card-compare" class="status-line summary-line">{unranked_compare_note() if rules_unranked() else COMPARE_FALLBACK}</p>' + highlights_html() + FARM_CARD_BUTTON
     lines = [
         f"Round {runstate.farm.round_number} — your score: {runstate.farm.score():.0f} vs. pure-growth baseline: {runstate.farm.counterfactual_score():.0f}",
         f"Same herd size ({runstate.farm.herd_size}), but your methane is {runstate.farm.methane:.0f} vs. the baseline's {runstate.farm.counterfactual_methane:.0f} — {methane_avoided:.0f} avoided.",
@@ -76,7 +110,7 @@ def report_card_html():
     # stats endpoint (planning/TODO.md Z1) is reachable; otherwise this
     # fallback text simply stays.
     compare_text = unranked_compare_note() if rules_unranked() else COMPARE_FALLBACK
-    return body + f'<p id="report-card-compare" class="status-line summary-line">{compare_text}</p>' + highlights_html()
+    return body + f'<p id="report-card-compare" class="status-line summary-line">{compare_text}</p>' + highlights_html() + FARM_CARD_BUTTON
 
 
 def on_toggle_report_card(event=None):

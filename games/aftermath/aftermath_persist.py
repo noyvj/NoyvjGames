@@ -9,6 +9,7 @@ from js import document, localStorage
 import aftermath_runstate as runstate
 from aftermath_gauntlet import GAUNTLET_ORDER
 from aftermath_mystery import clean_mystery_owned
+from aftermath_citizens import sanitize_records
 from aftermath_rules import (
     AWARDED_RUN_STORAGE_KEY, EVENT_LABEL, LEGACY_COUNTS_STORAGE_KEY, LEGACY_STORAGE_KEY,
     RUN_HISTORY_STORAGE_KEY, RUN_LOG_HISTORY_STORAGE_KEY, SCENARIOS, SKILLS, SKILL_TREE_STORAGE_KEY,
@@ -453,7 +454,7 @@ def _sanitize_custom_schedules(value):
 # disaster, new best score, first Flawless Defense), so every old save already has a chronicle. The few things the
 # history cannot know (a skill adopted, a point moved, a memory formed, a lesson finished, a Second Founding) are
 # stored here: `after` = how many runs had been paid out when it happened, `kind` one of CHRONICLE_KINDS, `text` the line.
-CHRONICLE_KINDS = {"skill": "\U0001f9e0", "move": "\U0001f501", "memory": "\U0001f56f", "lesson": "\U0001f393", "founding": "\u2b50"}
+CHRONICLE_KINDS = {"skill": "\U0001f9e0", "move": "\U0001f501", "memory": "\U0001f56f", "lesson": "\U0001f393", "founding": "\u2b50", "citizen": "\U0001f9d1"}
 CHRONICLE_MAX = 300
 CHRONICLE_TEXT_MAX = 160
 CHRONICLE_AFTER_MAX = 1_000_000
@@ -664,6 +665,9 @@ def _sanitize_meta(data):
     monuments = _sanitize_monuments(data.get("monuments"))  # GE-30: the key exists only once a monument does
     if monuments:
         meta["monuments"] = monuments
+    citizens = sanitize_records(data.get("citizens"))  # GE-9: the key exists only once a citizen has served
+    if citizens:
+        meta["citizens"] = citizens
     mystery = clean_mystery_owned(data.get("mystery"))  # GE-17: the key exists only once a mystery node is owned
     if mystery:
         meta["mystery"] = mystery

@@ -1,0 +1,126 @@
+{
+  "name": "Query the Archive",
+  "working_title": true,
+  "blurb": "A quiet database puzzle: you are the records clerk of Cinder Station, every request is a question for the Archive, and the answer is a query you write. Thirty-six slips, nothing timed, nothing can be deleted. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#8fd0ff",
+  "bg": [
+    "#17202f",
+    "#090b10"
+  ],
+  "status": "All 7 folder milestones complete: you are the records clerk of Cinder Station and answer request slips by writing SQL queries against a read-only archive (36 slips on six shelves from SELECT to joins and grouping, each proved against a backup copy and against near-miss answers, a free desk, a Clause Drawer of 20 words, a hint ladder, three goals, 14 achievements, live Wikipedia facts, Desktop boot). Nothing is timed or lost, nothing can be deleted and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "search",
+      "text": "SELECT name FROM crew"
+    },
+    {
+      "action": "search",
+      "text": "SELECT role FROM crew"
+    },
+    {
+      "action": "search",
+      "text": "SELECT nmae FROM crew"
+    },
+    {
+      "action": "search",
+      "text": "DELETE FROM crew"
+    },
+    {
+      "action": "search",
+      "text": ""
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "use"
+    },
+    {
+      "action": "fresh"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "slip",
+      "id": "c1s3"
+    },
+    {
+      "action": "draft",
+      "text": "SELECT *"
+    },
+    {
+      "action": "search",
+      "text": "SELECT * FROM parts"
+    },
+    {
+      "action": "slip",
+      "id": "c2s1"
+    },
+    {
+      "action": "search",
+      "text": "SELECT name FROM crew WHERE deck = 3"
+    },
+    {
+      "action": "slip",
+      "id": "c3s3"
+    },
+    {
+      "action": "search",
+      "text": "SELECT DISTINCT role FROM crew"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "slip",
+      "id": "c5s3"
+    },
+    {
+      "action": "search",
+      "text": "SELECT system, COUNT(*) FROM repairs GROUP BY system HAVING COUNT(*) >= 8"
+    },
+    {
+      "action": "slip",
+      "id": "c6s3"
+    },
+    {
+      "action": "search",
+      "text": "SELECT bay, purpose FROM bays WHERE keeper_id IS NULL"
+    },
+    {
+      "action": "slip",
+      "id": "desk"
+    },
+    {
+      "action": "search",
+      "text": "SELECT COUNT(*) FROM logs WHERE text LIKE '%hiss%'"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "next"
+    }
+  ],
+  "smoke_steps": 200
+}

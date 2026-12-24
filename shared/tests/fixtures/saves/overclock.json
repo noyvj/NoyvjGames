@@ -1,0 +1,125 @@
+{
+ "achievements_earned": [],
+ "progress": {
+  "beaten": [],
+  "best": {},
+  "feats": [],
+  "fired": [
+   "repair",
+   "shield"
+  ],
+  "medals": {},
+  "nodes": [],
+  "presets": {},
+  "rings": {
+   "wren": [
+    "repair",
+    "shield",
+    "coolant",
+    "amplifier",
+    "coolant",
+    "laser"
+   ]
+  },
+  "ship": "wren",
+  "ships_cleared": [],
+  "stats": {
+   "best_hit": 0,
+   "clears": 0,
+   "fights": 0,
+   "hints": 0,
+   "meltdowns": 0,
+   "overclocks": 0,
+   "retries": 0,
+   "runs": 5,
+   "turns": 2
+  }
+ },
+ "run": {
+  "difficulty": "hard",
+  "fight": {
+   "best_hit": 0,
+   "decoy": 0,
+   "difficulty": "hard",
+   "enemy": "bulwark",
+   "enemy_hp": 58,
+   "enemy_hp_max": 58,
+   "enemy_shield": 8,
+   "heat": 0,
+   "hull": 29,
+   "hull_max": 30,
+   "last": [
+    [
+     "shield",
+     8
+    ]
+   ],
+   "mark": 0,
+   "meltdowns": 0,
+   "outcome": "",
+   "overclocks": 0,
+   "peak_heat": 0,
+   "ring": [
+    [
+     "coolant",
+     0,
+     false,
+     false
+    ],
+    [
+     "amplifier",
+     0,
+     false,
+     false
+    ],
+    [
+     "coolant",
+     0,
+     false,
+     false
+    ],
+    [
+     "laser",
+     0,
+     false,
+     false
+    ],
+    [
+     "repair",
+     0,
+     false,
+     true
+    ],
+    [
+     "shield",
+     0,
+     false,
+     true
+    ]
+   ],
+   "script_i": 2,
+   "shield": 0,
+   "swaps_max": 2,
+   "swaps_used": 0,
+   "turn": 2
+  },
+  "hull": 30,
+  "index": 0,
+  "meltdowns": 0,
+  "overclocks": 0,
+  "peak_heat": 0,
+  "phase": "fight",
+  "ring": [
+   "repair",
+   "shield",
+   "coolant",
+   "amplifier",
+   "coolant",
+   "laser"
+  ],
+  "sector": "s12",
+  "ship": "wren",
+  "turns": 0
+ },
+ "version": 1
+}

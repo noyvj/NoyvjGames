@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Query the Archive",
+  "description": "A quiet database puzzle: you are the records clerk of Cinder Station, every request is a question for the Archive, and the answer is a query you write. Thirty-six slips, nothing timed, nothing can be deleted. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/query-the-archive/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/query-the-archive.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Short session"
+  ],
+  "dateCreated": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "timeRequired": "PT5M"
+}

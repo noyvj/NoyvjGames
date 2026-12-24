@@ -1,6 +1,6 @@
 {
   "game": "champ-de-mots",
-  "updated": "2026-10-10",
+  "updated": "2026-12-24",
   "research": [
     {
       "title": "Annexe:Faux-amis anglais-français",
@@ -27,6 +27,11 @@
       "title": "FREN151 and FREN152 course workbook and lecture slides",
       "by": "The courses' teacher and workbook",
       "note": "The farm's words, grammar points and their order come from the workbook, cross-checked against the teacher's own lecture slides for FREN151 and for FREN152 weeks 1 to 7 plus week 13."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
     }
   ]
 }

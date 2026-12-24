@@ -7,7 +7,7 @@ Switch features on and off for a small, patient learning machine, press Train, a
 
 ## Stack
 - Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only (it draws text, switches and lists and turns clicks and keys into requests). Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code. No Node in this repo's tooling: check JS in the browser.
-- No audio, no image files. Pip (a faceted low-poly head with a lamp) is an inline SVG in `index.html`; everything else is text.
+- No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code). No image files. Pip (a faceted low-poly head with a lamp) is an inline SVG in `index.html`; everything else is text.
 
 ## Core constraints (do not violate without asking)
 1. The engine is pure and deterministic: no clock, no random source (a test scans every engine module). Same switches on the same fixed tables always grow the same tree. The only seeded generator is in `tools/build_lessons.py` and its output is frozen.

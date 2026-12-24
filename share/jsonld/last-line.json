@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Last Line",
+  "description": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, so read the forecast, set towers on stone plinths and send the wave. Endless runs with shareable garden codes and a twelve-garden campaign. Nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/last-line/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/last-line.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Short session"
+  ],
+  "dateCreated": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "timeRequired": "PT20M"
+}

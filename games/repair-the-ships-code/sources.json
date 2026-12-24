@@ -1,0 +1,61 @@
+{
+  "game": "repair-the-ships-code",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Ariane flight V88",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88",
+      "read": "2026-12-24",
+      "note": "The 1996 Ariane 5 failure and its number conversion overflow. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "Mars Climate Orbiter",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter",
+      "read": "2026-12-24",
+      "note": "The 1999 loss of the orbiter through a units mix-up. Also read live when the About panel is opened."
+    },
+    {
+      "title": "Year 2000 problem",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Year_2000_problem",
+      "read": "2026-12-24",
+      "note": "Two-digit years and what happened on 1 January 2000. Also read live when the About panel is opened."
+    },
+    {
+      "title": "An informal introduction to Python",
+      "by": "Python documentation",
+      "url": "https://docs.python.org/3/tutorial/introduction.html",
+      "read": "2026-12-24",
+      "note": "What / and // give."
+    },
+    {
+      "title": "Built-in functions: round",
+      "by": "Python documentation",
+      "url": "https://docs.python.org/3/library/functions.html#round",
+      "read": "2026-12-24",
+      "note": "How round() treats a value exactly halfway."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Debugging exercises",
+      "kind": "other",
+      "note": "The classroom habit of being given code that is almost right and finding the one thing that is not."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

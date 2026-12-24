@@ -121,3 +121,56 @@ def test_scenario_and_length_sit_inside_the_one_modifiers_menu():
     assert "<summary>🎲 Modifiers</summary>" in menu
     for element_id in ("scenario-select", "extended-run-toggle", "run-options-body"):
         assert f'id="{element_id}"' in menu
+
+
+# ---- GE-3: Early Warning and Mutual Aid see into the fog ------------------------------------------
+def _own(game_env, *skills):
+    game_env.module.skill_tree.unlocked.update(skills)
+
+
+def test_ge3_each_sight_skill_reveals_its_own_count_ahead(game_env):
+    m = game_env.module
+    for owned, visible in (((), 0), (("early_warning",), 1), (("mutual_aid_network",), 2), (("early_warning", "mutual_aid_network"), 3)):
+        m.skill_tree.unlocked.clear()
+        _own(game_env, *owned)
+        state = m.RunState(run_number=3)
+        assert state.set_fog(True)
+        assert [state.fogged(i) for i in range(len(state.schedule))] == [i >= visible for i in range(len(state.schedule))]
+        state.resolve_next_event()
+        assert [state.fogged(i) for i in range(len(state.schedule))] == [i >= visible + 1 for i in range(len(state.schedule))]
+
+
+def test_ge3_hint_names_what_is_still_missing_and_goes_once_both_are_owned(game_env):
+    m = game_env.module
+    _fog(game_env)
+    text = game_env.elements["expected-damage-display"].innerText
+    assert "Early Warning Systems shows the next event" in text and "Mutual Aid Network shows 2 more events" in text
+    _own(game_env, "early_warning")
+    m.render()
+    assert _named_events(m, game_env.elements["next-event-display"].innerText)
+    assert m.run.fog_hint() == "To see further in fog: Mutual Aid Network shows 2 more events."
+    assert m.run.fog_hides_later() is True
+    _own(game_env, "mutual_aid_network")
+    assert m.run.fog_hint() == ""
+
+
+def test_ge3_insurance_is_offered_for_a_visible_event_and_later_events_stay_out_of_lists(game_env):
+    m = game_env.module
+    _own(game_env, "early_warning")
+    resources = m.run.resources
+    assert m.run.set_cover("insurance")
+    _fog(game_env)
+    assert m.run.cover is not None and m.run.resources < resources
+    chips = game_env.elements["schedule-strip"].children
+    assert "Hidden" not in chips[0].innerText
+    assert all("Hidden" in chip.innerText for chip in chips[1:])
+    assert "fog hides" in m.skill_helps_text("civic_preparedness")
+
+
+def test_ge3_blindfold_takes_the_early_warning_sight_away(game_env):
+    m = game_env.module
+    _own(game_env, "early_warning")
+    state = m.RunState(run_number=2)
+    assert state.set_curses(["blindfold"])
+    assert state.set_fog(True)
+    assert state.fogged()

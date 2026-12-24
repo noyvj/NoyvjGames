@@ -21,7 +21,7 @@ PLEDGE = (
     "and reached the goal with fuel to spare.",
     "Nothing is locked. All 36 missions are open from the start, in any order. The chapters are only a suggested order.",
     "Help is free and only on request. The suggestion button asks first, opens one step at a time, and never touches an achievement.",
-    "No sound and no pictures from anywhere else: every planet, path and chart is drawn by the page. No purchases, no leaderboards, no accounts needed.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No pictures from anywhere else: every planet, path and chart is drawn by the page. No purchases, no leaderboards, no accounts needed.",
 )
 
 HOW = (

@@ -336,7 +336,8 @@ def unranked_reasons():
     if runstate.survey["on"]:
         reasons.append("survey mode")  # GG-6
     if runstate.challenge is not None:
-        reasons.append("a ladder challenge")  # GG-9
+        cold = str(runstate.challenge.get("id")).startswith("cold:")
+        reasons.append("the Cold Case" if cold else "a ladder challenge")  # GG-9 / GG-7
     if runstate.stabilise["on"]:
         reasons.append("sensor routing")  # GG-10
     if runstate.boon_in_run or runstate.boon_monitor_discount > 0:

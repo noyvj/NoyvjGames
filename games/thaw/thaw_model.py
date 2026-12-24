@@ -1,6 +1,7 @@
 """RegionState (one region: funds, temperature, melt feedback, restoration, rescue), the three managed regions and Region D, and the helpers that read the run mode."""
 
 import thaw_runstate as runstate
+from thaw_coldcase import COLD_PREFIX, cold_case_for
 from thaw_rules import (
     ACCEL_HISTORY_MAX, BASE_TEMP_RISE_PER_ROUND, CATEGORIES, CATEGORY_LABEL, CHALLENGE_BY_KEY, CRITICAL_ACCELERATION_FACTOR,
     DAMPENING_PER_MONITOR_UNIT, DIFFICULTIES, DAMPENING_PER_PRESERVE_UNIT, FEEDBACK_RATE_PER_DEGREE_OVER,
@@ -41,7 +42,13 @@ def feedback_rate():
 def challenge_def():
     """GG-9: the table row of the ladder challenge now being played, or None."""
     c = runstate.challenge
-    return CHALLENGE_BY_KEY.get(c["id"]) if c else None
+    return (CHALLENGE_BY_KEY.get(c["id"]) or cold_case_for(c["id"])) if c else None
+
+
+def cold_case_run():
+    """GG-7: True while today's (or a loaded) Cold Case is the run being played."""
+    c = runstate.challenge
+    return bool(c and str(c.get("id")).startswith(COLD_PREFIX))
 
 
 def challenge_blind_now():
@@ -122,6 +129,8 @@ class RegionState:
         self.funds = STARTING_FUNDS
         self.capacity = {c: 0 for c in CATEGORIES}
         self.temperature = 0.0
+        # GG-7: where this region started (a Cold Case starts warm). Derived from the run's case, never saved.
+        self.start_temperature = 0.0
         self.melt_started_round = None
         # One-tick flag: true only for the single render right after the
         # feedback loop crosses its tipping threshold — the visual cue
@@ -291,7 +300,7 @@ class RegionState:
     def temperature_trend(self):
         """G16: "up"/"down"/"flat" comparing the most recent round's rise to
         the one before it, or None until at least one round has elapsed."""
-        series = [0.0] + list(self.temperature_history)
+        series = [self.start_temperature] + list(self.temperature_history)
         if len(series) < 3:
             return None
         last = series[-1] - series[-2]

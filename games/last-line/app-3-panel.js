@@ -159,7 +159,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || !A.view) return;
     var tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    var open = Array.prototype.some.call(document.querySelectorAll('[role="dialog"], [role="alertdialog"]'), function (d) { return d.getClientRects().length > 0; });
+    var open = Array.prototype.some.call(document.querySelectorAll('[role="dialog"]:not([hidden]), [role="alertdialog"]:not([hidden])'), function (d) { return d.getClientRects().length > 0; });
     if (open) return;
     var k = e.key.toLowerCase();
     var pads = A.view.pads;

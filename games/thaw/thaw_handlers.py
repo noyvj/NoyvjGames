@@ -6,6 +6,7 @@ import info_page
 from js import document
 
 import thaw_runstate as runstate
+from thaw_scientist import set_scientist_view
 from thaw_achievements import (
     _check_new_achievements_for_toast, render_skins, set_skin, update_achievements_display,
 )
@@ -260,6 +261,15 @@ def on_toggle_community_compare(event=None):
 def on_toggle_climate_scientist(event=None):
     runstate.climate_scientist_open = not runstate.climate_scientist_open
     render_climate_scientist()
+
+
+def on_climate_scientist_click(event=None):
+    """G-9: the panel is rebuilt on every redraw, so its scientist-view toggle is heard on the panel itself."""
+    closest = getattr(getattr(event, "target", None), "closest", None)
+    if closest is None or closest('[data-action="scientist-view"]') is None:
+        return
+    set_scientist_view(not runstate.scientist_view)
+    render()
 
 
 def on_routing_change(event=None):

@@ -1,0 +1,69 @@
+{
+  "game": "water-works",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "1 in 4 people globally still lack access to safe drinking water",
+      "by": "WHO and UNICEF Joint Monitoring Programme",
+      "url": "https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef",
+      "read": "2026-12-24",
+      "note": "The 2.1 billion people without safely managed drinking water and the 106 million drinking untreated surface water, in the chapter 1 facts."
+    },
+    {
+      "title": "washdata.org",
+      "by": "WHO and UNICEF Joint Monitoring Programme",
+      "url": "https://washdata.org/",
+      "read": "2026-12-24",
+      "note": "The 2025 figure for school-age children with no basic drinking water service at school, in the chapter 1 facts."
+    },
+    {
+      "title": "AQUASTAT: water use",
+      "by": "Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html",
+      "read": "2026-12-24",
+      "note": "The shares of water withdrawals by farming, towns and industry, and how they differ by region, in the chapter 2 and 4 facts."
+    },
+    {
+      "title": "Groundwater: What is Groundwater?",
+      "by": "USGS Water Science School",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/science/groundwater-what-groundwater",
+      "read": "2026-12-24",
+      "note": "How much fresh water is in the ground and how it feeds rivers and wells, in the chapter 3, 4 and 5 facts."
+    },
+    {
+      "title": "How Much Water is There on Earth?",
+      "by": "USGS Water Science School",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+      "read": "2026-12-24",
+      "note": "Salt water and frozen fresh water, in the chapter 5 facts."
+    },
+    {
+      "title": "Water resources",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Water_resources",
+      "read": "2026-12-24",
+      "note": "Read live when the About panel is opened, and shown with the day it was read."
+    },
+    {
+      "title": "Wetland",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wetland",
+      "read": "2026-12-24",
+      "note": "Read live when the About panel is opened."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

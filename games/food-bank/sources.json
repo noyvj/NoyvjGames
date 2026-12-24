@@ -1,0 +1,55 @@
+{
+  "game": "food-bank",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "UN report: Global hunger levels ease for third consecutive year as regional disparities persist",
+      "by": "Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en",
+      "read": "2026-12-24",
+      "note": "World hunger, food insecurity, the cost of a healthy diet and the Africa and Asia figures, in the season 1, 4 and 6 facts."
+    },
+    {
+      "title": "USDA Food Security Report Reveals 47.9 Million Americans Facing Hunger",
+      "by": "Food Research & Action Center",
+      "url": "https://frac.org/news/usdafoodsecurityreportdec2025",
+      "read": "2026-12-24",
+      "note": "The US Department of Agriculture's 2024 household food security figures, as reported in this statement, in the season 2, 3 and 6 facts."
+    },
+    {
+      "title": "Hunger and Undernourishment",
+      "by": "Our World in Data",
+      "url": "https://ourworldindata.org/hunger-and-undernourishment",
+      "read": "2026-12-24",
+      "note": "Nearly one in ten people not getting enough to eat, and what the calorie measure leaves out, in the season 5 facts."
+    },
+    {
+      "title": "Food bank",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Food_bank",
+      "read": "2026-12-24",
+      "note": "Read live when the About panel is opened, and shown with the day it was read."
+    },
+    {
+      "title": "Food security",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Food_security",
+      "read": "2026-12-24",
+      "note": "Read live when the About panel is opened."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

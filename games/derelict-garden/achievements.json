@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_sprout",
+      "label": "First Sprout",
+      "description": "Grow your first sprout."
+    },
+    {
+      "id": "ten_sprouts",
+      "label": "Ten Sprouts",
+      "description": "Grow 10 beds to sprout or more."
+    },
+    {
+      "id": "first_section",
+      "label": "First Section",
+      "description": "Restore a section: every bed in full bloom at once."
+    },
+    {
+      "id": "six_sections",
+      "label": "Six Sections",
+      "description": "Restore 6 sections."
+    },
+    {
+      "id": "twelve_sections",
+      "label": "Twelve Sections",
+      "description": "Restore all 12 sections."
+    },
+    {
+      "id": "full_bloom",
+      "label": "Full Bloom",
+      "description": "Bring 30 beds to full bloom."
+    },
+    {
+      "id": "greenhouse_book",
+      "label": "Greenhouse Book",
+      "description": "Fill 30 cards in the Greenhouse Book."
+    },
+    {
+      "id": "whole_book",
+      "label": "Whole Book",
+      "description": "Fill all 60 cards."
+    },
+    {
+      "id": "herb_shelf",
+      "label": "Herb Shelf",
+      "description": "Fill every herb card (12)."
+    },
+    {
+      "id": "salad_bar",
+      "label": "Salad Bar",
+      "description": "Fill every salad leaf card (8)."
+    },
+    {
+      "id": "rarities",
+      "label": "Rarities",
+      "description": "Fill all 20 ship rarity cards."
+    },
+    {
+      "id": "tidy_beds",
+      "label": "Tidy Beds",
+      "description": "Restore a section within its tidy number of placements (Empty the section lets you try again)."
+    },
+    {
+      "id": "moved_things",
+      "label": "Moved Things",
+      "description": "Rearrange a section twice after something has grown. Nothing is lost."
+    },
+    {
+      "id": "moss_approves",
+      "label": "Moss Approves",
+      "description": "Place 1,000 fixtures. Moss keeps count."
+    }
+  ]
+}

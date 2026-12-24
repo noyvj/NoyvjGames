@@ -1,0 +1,98 @@
+{
+  "name": "Repair the Ship's Code",
+  "working_title": true,
+  "blurb": "Learn a little Python by repairing a starship's broken functions: read the failing tests, fix the code and watch the Wren's lights come back. 36 repairs, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#7fc4ff",
+  "bg": [
+    "#131c30",
+    "#080b12"
+  ],
+  "status": "All 7 folder milestones complete: you repair the starship Wren's broken functions in a small locked-down Python of the game's own; 36 repairs in six chapters (numbers, choices, loops, lists, words, tables) ending with the Home Run, each proved fixable with shown and hidden tests, a tap-a-word editor for phones, a hint ladder with an Apply button, a Bug Bestiary of 12 bug kinds, three goals, 14 achievements, Desktop boot. Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "restart"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "run"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "apply"
+    },
+    {
+      "action": "run"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "level",
+      "id": "n1"
+    },
+    {
+      "action": "level",
+      "id": "c3"
+    },
+    {
+      "action": "level",
+      "id": "s6"
+    },
+    {
+      "action": "reset"
+    },
+    {
+      "action": "read",
+      "test": 0
+    },
+    {
+      "action": "swap",
+      "token": 0,
+      "option": "-"
+    },
+    {
+      "action": "swap",
+      "token": 1,
+      "option": ">="
+    },
+    {
+      "action": "line",
+      "key": 0,
+      "option": "    return (front + back) / 2"
+    },
+    {
+      "action": "edit",
+      "code": "def fuel_left(full, used):\n    return full - used"
+    },
+    {
+      "action": "edit",
+      "code": "def battery_light(charge):\n    while True:\n        pass"
+    },
+    {
+      "action": "run",
+      "code": "def fuel_left(full, used):\n    return full - used"
+    },
+    {
+      "action": "level",
+      "id": "n3"
+    }
+  ],
+  "smoke_steps": 300
+}
