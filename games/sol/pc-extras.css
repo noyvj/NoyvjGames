@@ -46,3 +46,13 @@ html.sol-stage-narrow #pc-stage > [id$="-view"] { flex: 0 0 auto; overflow: visi
 #sol-context-menu button:hover, #sol-context-menu button:focus-visible { background: #2a3a6c; }
 #sol-hover-card[hidden], #sol-context-menu[hidden] { display: none; }
 .chain-card.sol-chain-hit { outline: 3px solid #6fb3ff; outline-offset: 2px; }
+
+/* Command palette (pc-palette.js). */
+#sol-palette { position: fixed; inset: 0; z-index: 10003; background: rgba(6, 7, 12, 0.6); display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh; }
+#sol-palette[hidden] { display: none; }
+.sol-palette-card { width: min(34rem, 92vw); background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0; border-radius: 14px; padding: 0.6rem; }
+#sol-palette-input { width: 100%; box-sizing: border-box; font: inherit; padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid #5a6fb0; background: #0f1220; color: inherit; }
+#sol-palette-list { list-style: none; margin: 0.4rem 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+#sol-palette-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0.7rem; border-radius: 6px; cursor: pointer; }
+#sol-palette-list li[aria-selected="true"] { background: #2a3a6c; }
+#sol-palette-list small { opacity: 0.75; }
