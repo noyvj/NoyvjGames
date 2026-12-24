@@ -29,6 +29,7 @@ def active():
 
 
 char_sources = []
+LIVED = []                  # the day finished by the request being answered: (character, report). Never saved.
 
 
 def _load_plan(data):
@@ -216,7 +217,7 @@ def finish(char, run, nudge_by=None, extra_lines=()):
     for hook in after_run:
         hook(char, run, before, day, report)
     run["pending"] = None
-    run["last"] = report
+    LIVED[:] = [(char, report)]
     run["history"] = (run["history"] + [{k: report[k] for k in runs.REPORT_KEYS}])[-runs.HISTORY:]
     return "Day %d done: %d of 3 stars." % (report["day"], report["stars"])
 

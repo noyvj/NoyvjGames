@@ -63,4 +63,4 @@ def test_the_question_survives_a_save_and_blocks_editing():
     game.load_state(state)
     assert call(action="open")["pending"]
     assert not call(action="add", kind="rest")["ok"]
-    assert call(action="choose", i=0)["last"]["day"] == 1
+    assert call(action="choose", i=0)["debrief"]["report"]["day"] == 1

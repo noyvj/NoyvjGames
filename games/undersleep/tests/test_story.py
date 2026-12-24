@@ -92,3 +92,12 @@ def test_no_story_text_has_a_token_left_unfilled():
                 texts.append(choice["block"][4] if "block" in choice else "")
             for text in texts:
                 assert "{" not in story.fill(text)
+
+
+def test_the_debrief_belongs_to_whoever_lived_the_day():
+    call(action="reset")
+    call(action="story_begin", anchor="homebody")
+    call(action="story_choose", i=0)
+    out = call(action="run")
+    assert out["debrief"]["name"] == "Sunny" and out["who"]["name"] == "Bram"      # tomorrow is somebody else
+    assert out["debrief"]["report"]["day"] == 1 and call(action="open")["debrief"] is None

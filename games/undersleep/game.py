@@ -82,6 +82,7 @@ def handle(request_json):
         return json.dumps({"error": "unknown action %r" % (req.get("action"),)})
     level = req.get("level") if req.get("level") in world.LEVELS else "normal"
     S["level_now"] = level
+    del day.LIVED[:]
     result = action(req)
     ok = True
     if isinstance(result, tuple):

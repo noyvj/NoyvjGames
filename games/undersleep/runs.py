@@ -44,7 +44,7 @@ def fresh_run(char, mode):
         body["shift"] = max(-720, min(719, body["shift"] + 360))
     if mode == "shift":
         plan = [["sleep", 420, 480], ["meal", 915, 45], ["walk", 975, 30], ["hobby", 1050, 90], ["meal", 1200, 45]]
-    return {"body": body, "plan": plan, "pending": None, "last": None, "history": [], "follow": []}
+    return {"body": body, "plan": plan, "pending": None, "history": [], "follow": []}
 
 
 def key_for(mode, char):
@@ -91,20 +91,11 @@ def _load_body(data, body):
 
 
 def _load_report(data):
+    """One line of the recent-days history."""
     if not isinstance(data, dict):
         return None
-    out = {}
-    for key, value in data.items():
-        if value is None or isinstance(value, bool) or (isinstance(value, (int, float)) and -MAX_REPORT <= value <= MAX_REPORT):
-            out[key] = value
-        elif key in ("lines", "meanwhile") and isinstance(value, list):
-            out[key] = [v for v in value if isinstance(v, str)][:12]
-        elif key in ("best", "worst") and isinstance(value, list) and len(value) == 3 and isinstance(value[0], str):
-            out[key] = list(value)
-    return out if "day" in out and "stars" in out else None
-
-
-MAX_REPORT = 10 ** 6
+    out = {k: data[k] for k in REPORT_KEYS if isinstance(data.get(k), int) and not isinstance(data[k], bool) and -10 ** 6 <= data[k] <= 10 ** 6}
+    return out if "day" in out and number(out.get("stars"), 1, 3) else None
 
 
 def load_runs(data):
@@ -131,7 +122,6 @@ def load_runs(data):
         pending = raw.get("pending")
         if isinstance(pending, str) and len(pending) < 40:
             run["pending"] = pending
-        run["last"] = _load_report(raw.get("last"))
         if isinstance(raw.get("history"), list):
             run["history"] = [r for r in (_load_report(x) for x in raw["history"][-HISTORY:]) if r]
         if isinstance(raw.get("follow"), list):

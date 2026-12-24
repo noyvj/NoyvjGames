@@ -83,6 +83,15 @@ def rhythm_card(body, usual):
                       drifted + " It moves at most half an hour a day toward the times you keep."]}
 
 
+def debrief_of(char, report):
+    """The picture and words for the day just lived, which may belong to somebody other than tomorrow's character."""
+    person = runs.person(char)
+    stars = report["stars"]
+    scene = art.room(person["look"], person["name"], home_of(char), pet=pet_of(char), sky="sunny" if stars == 3 else "soft" if stars == 2 else "rain",
+                     mood=80 if stars == 3 else 55 if stars == 2 else 40, owned=S.get("owned", []), stars=stars)
+    return {"report": report, "scene": scene, "name": person["name"]}
+
+
 def build(level="normal", selected=None):
     char, run = planner.active()
     body = run["body"]
@@ -97,25 +106,20 @@ def build(level="normal", selected=None):
         "clock_words": debrief.clock_words(body["shift"]), "blocks": rows, "hidden": hidden, "palette": palette(),
         "ring": render.ring(composed, phase, body["rhythm"], selected),
         "covered": "%s of 24 h planned" % lasting(schedule.covered([[b["kind"], b["start"], b["length"]] for b in composed])),
-        "pending": None, "last": run["last"], "history": run["history"], "has_my_plan": bool(S["my_plan"]),
+        "pending": None,
+        "recent_stars": [r["stars"] for r in run["history"]], "has_my_plan": bool(S["my_plan"]),
         "templates": [{"id": k, "label": v[0]} for k, v in people.TEMPLATES.items()],
         "intro_seen": S["intro_seen"],
     }
-    if run["last"]:
-        stars = run["last"]["stars"]
-        sky = "sunny" if stars == 3 else "soft" if stars == 2 else "rain"
-    else:
-        sky = "soft"
+    placed = home_of(char)
+    pet = pet_of(char)
+    owned = S.get("owned", [])
+    view["debrief"] = debrief_of(*planner.LIVED[0]) if planner.LIVED else None
     view["roster"] = [{"id": c, "name": runs.name_of(c), "on": c == char, "blurb": runs.person(c)["blurb"],
                        "portrait": art.portrait(look_of(c), runs.name_of(c)),
                        "day": (runs.peek(c, "days") or {"body": {"day": 0}})["body"]["day"]} for c in people.ORDER]
     view["rhythm_card"] = rhythm_card(body, runs.usual_wake(char))
     view["presets"] = [{"id": k, "label": v["label"], "blurb": v["blurb"], "on": S["preset"] == k} for k, v in people.PRESETS.items()]
-    placed = home_of(char)
-    pet = pet_of(char)
-    owned = S.get("owned", [])
-    view["scene"] = art.room(person["look"], person["name"], placed, pet=pet, sky=sky, mood=body["mood"], owned=owned,
-                             stars=run["last"]["stars"] if run["last"] else 0)
     view["room"] = art.room(person["look"], person["name"], placed, pet=pet, owned=owned, mood=body["mood"],
                             sky="winter" if S.get("season") == "winter" else "soft")
     for part in parts:

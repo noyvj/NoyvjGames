@@ -5,7 +5,7 @@
   var A = window.UndersleepApp;
   var $ = A.$, el = A.el, setText = A.setText;
   var chosen = "work";
-  var dismissed = null;      // the day number of the debrief that has been read
+  var held = null;           // the debrief on screen until it is closed
   var drag = null;
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -129,9 +129,10 @@
 
   function renderRhythm() {
     var v = A.view, card = $("rhythm-card");
-    if (A.changed(card, JSON.stringify(v.rhythm_card))) {
+    if (A.changed(card, JSON.stringify(v.rhythm_card) + v.recent_stars.join())) {
       card.appendChild(el("p", "strong", "\uD83C\uDFB5 Rhythm " + v.rhythm_card.rhythm + ", bonus " + v.rhythm_card.bonus));
       v.rhythm_card.lines.forEach(function (t) { card.appendChild(el("p", "note", t)); });
+      if (v.recent_stars.length) card.appendChild(el("p", "note", "Recent days: " + v.recent_stars.map(function (n) { return "\u2605\u2605\u2605".slice(0, n); }).join("  ")));
     }
     var row = $("preset-row");
     row.hidden = !(v.char === "you" && v.mode === "days" && v.days_done === 0);
@@ -168,15 +169,15 @@
   }
 
   function renderDebrief() {
-    var v = A.view, card = $("debrief-card"), r = v.last;
-    var key = r ? v.mode + v.char + r.day : null;
-    if (dismissed === null) dismissed = key || "";
-    var show = Boolean(r) && key !== dismissed && !v.pending;
+    var v = A.view, card = $("debrief-card");
+    if (v.debrief) held = v.debrief;          // only the reply that finished a day carries it
     var was = card.hidden;
-    card.hidden = !show;
-    if (!show) return;
+    card.hidden = !held;
+    if (!held || !v.debrief) return;
+    var r = held.report;
+    setText($("debrief-title"), held.name + ": how the day went");
     setText($("debrief-stars"), "\u2605\u2605\u2605".slice(0, r.stars) + "\u2606\u2606\u2606".slice(0, 3 - r.stars) + "  " + r.stars + " of 3 stars, day " + r.day);
-    A.svg($("debrief-scene"), v.scene);
+    A.svg($("debrief-scene"), held.scene);
     var chips = $("debrief-numbers");
     chips.textContent = "";
     function chip(text) { chips.appendChild(el("li", null, text)); }
@@ -197,13 +198,12 @@
   }
 
   function closeDebrief() {
-    var v = A.view;
-    dismissed = v.last ? v.mode + v.char + v.last.day : "";
+    held = null;
     $("debrief-card").hidden = true;
     $("plan-panel").focus({ preventScroll: true });
     $("plan-panel").scrollIntoView({ block: "start" });
   }
-  A.forgetDebrief = function () { dismissed = null; };      // the next view's debrief counts as already read
+  A.forgetDebrief = function () { held = null; };
 
   // ---- the ring: press a block to pick it up, drag it round; press empty ring to add the chosen block there ----------------------
   function minutesAt(event) {
@@ -261,7 +261,7 @@
       if (startSelect.value !== "") request.start = Number(startSelect.value);
       A.send(request);
     });
-    $("run-button").addEventListener("click", function () { A.selected = null; A.forgetDebriefOnRun(); A.send({ action: "run" }); });
+    $("run-button").addEventListener("click", function () { A.selected = null; A.send({ action: "run" }); });
     $("clear-button").addEventListener("click", function () {
       A.askThen("undersleep-clear", "Take every block off today's ring?", "Clear it", function () { A.selected = null; A.send({ action: "clear_plan" }); });
     });
@@ -274,6 +274,5 @@
       }
     });
   };
-  A.forgetDebriefOnRun = function () { if (dismissed === null) dismissed = ""; };
   A.renderers.push(renderWho, renderPalette, renderList, renderDay, renderRhythm, renderPending, renderDebrief);
 })();
