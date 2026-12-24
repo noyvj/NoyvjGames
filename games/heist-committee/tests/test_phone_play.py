@@ -88,3 +88,45 @@ def test_one_crew_row_swipes_and_the_cell_sheet(base):
         assert page.locator("#cell-sheet").count() == 0
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_story_cards_play_the_job_with_taps(base):
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = open_at(p, base)
+        to_plan(page, [(0, 0, "sweet_talk"), (1, 1, "lockpick")])
+        page.evaluate("HC.send({action: 'start_heist'})")
+        cards = page.locator("#story-cards")
+        assert cards.is_visible() and "The crew are in position" in cards.inner_text()
+        page.mouse.click(160, 300)                        # a tap anywhere
+        assert page.evaluate("HC.view.playback.cursor") == 1 and "Beat 1 of" in cards.inner_text()
+        page.mouse.click(160, 300)
+        assert "Beat 2 of" in cards.inner_text()
+        page.evaluate(SWIPE, ["#story-cards .story-card", 120, 0])
+        assert "Beat 1 of" in cards.inner_text() and page.evaluate("HC.view.playback.cursor") == 2
+        page.keyboard.press("ArrowRight")
+        assert "Beat 2 of" in cards.inner_text()
+        assert no_sideways_scroll(page)
+        page.click("[data-testid=heist-cards-close]")
+        assert cards.is_hidden() and page.is_visible("#pb-log")
+        page.click("[data-testid=heist-cards-open]")
+        assert cards.is_visible()
+        page.click("[data-testid=heist-cards-skip]")
+        page.click("[data-testid=heist-cards-finish]")
+        assert page.evaluate("HC.view.phase") == "payout" and cards.is_hidden()
+        assert not page.page_errors, page.page_errors
+        browser.close()
+
+
+def test_no_story_cards_on_a_wide_screen(base):
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = open_at(p, base, 1280, 800)
+        to_plan(page)
+        page.evaluate("HC.send({action: 'start_heist'})")
+        assert page.locator("#story-cards:visible").count() == 0
+        assert not page.is_visible("[data-testid=heist-cards-open]")
+        assert not page.page_errors, page.page_errors
+        browser.close()

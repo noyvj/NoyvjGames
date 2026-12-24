@@ -89,6 +89,8 @@ def drive(page, width):
     assert "Lockpick" in page.get_attribute("[data-testid=heist-cell-1-1]", "aria-label")
     page.click("[data-testid=heist-start]")
     page.click("[data-testid=confirm-dialog-confirm]")
+    if width <= 640:   # a phone plays the job as story cards first; close them to use the list
+        page.click("[data-testid=heist-cards-close]")
     page.click("[data-testid=heist-next-beat]")
     assert overflow(page) <= 1, "playback overflows horizontally"
     page.click("[data-testid=heist-skip]")
