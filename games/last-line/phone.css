@@ -29,3 +29,8 @@
   html:not([data-layout="pc"]) .ff-chip:not([hidden]) { display: block; position: fixed; right: 0.5rem; bottom: calc(50px + 4.6rem); z-index: 896;
     min-width: 4.5rem; min-height: 48px; border-radius: 999px; font-weight: 800; border: 2px solid var(--focus); }
 }
+.sheet-range { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .sheet-range { display: block; flex: none; margin: 0.3rem 0 0; font-size: 0.85rem; }
+  html:not([data-layout="pc"]) .board-view { -webkit-touch-callout: none; }
+}
