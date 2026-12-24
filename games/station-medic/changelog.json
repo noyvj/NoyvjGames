@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "On a phone, pull down to open the Condition Sheet: from the top of the page, or from the strip above the ward (tapping the strip works too, and so does the tab at the bottom)."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "An optional Ironman switch, off unless you turn it on: no Undo and no Restore on a shift you start with it on, and a Clean finish earns that shift its own Ironman badge."
     },
     {

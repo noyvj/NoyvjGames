@@ -158,6 +158,7 @@ html[data-reduced-motion="true"] .stat-value.bump, html[data-effects="off"] .sta
 .borrow { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
 .sheet { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.35rem; }
 .sheet-tab, .sheet-close, .notes-banner, .notes-tab { display: none; }
+.sheet-pull { display: none; }
 .sheet li { border: 1px solid var(--line); border-radius: 10px; padding: 0.3rem 0.6rem; background: var(--surface); }
 .sheet li.ruled-out { opacity: 0.55; border-style: dashed; }
 html[data-narrow="on"] .sheet li.ruled-out .cname { text-decoration: line-through; }
@@ -226,6 +227,11 @@ html[data-narrow="off"] .sheet li.ruled-out { opacity: 1; border-style: solid; }
   }
   html:not([data-layout="pc"]) #sheet-panel[data-open="true"] { transform: translateY(0); visibility: visible; transition: transform 0.2s ease-out; }
   html[data-reduced-motion="true"]:not([data-layout="pc"]) #sheet-panel, html[data-effects="off"]:not([data-layout="pc"]) #sheet-panel { transition: none; }
+
+  /* R4-SMMO-4 (pull down): the strip above the ward, and no browser pull-to-refresh under the pull from the top */
+  html:not([data-layout="pc"]), html:not([data-layout="pc"]) body { overscroll-behavior-y: contain; }
+  html:not([data-layout="pc"]) .sheet-pull { display: block; width: 100%; min-height: 44px; margin: 0 0 0.3rem; border-style: dashed; font-size: 0.85rem; color: var(--muted); touch-action: none; }
+  html:not([data-layout="pc"]) #sheet-panel { overscroll-behavior: contain; }
 
   /* R4-SMMO-9: bigger buttons in the dim infirmary night mode */
   html[data-dim-night="on"] button, html[data-dim-night="on"] select { min-height: 48px; padding: 0.6rem 1rem; font-size: 1.05rem; }
