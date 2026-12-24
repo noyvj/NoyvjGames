@@ -202,3 +202,24 @@ def test_f1_to_f3_switch_between_builder_council_and_archive(base):
         assert page.get_attribute(".cx-layout-button[data-layout=builder]", "aria-pressed") == "true"
         assert fits(page) and page.errors == []
         browser.close()
+
+
+def test_data_window_sorts_and_copies(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        page.click("#pc-data-button")
+        first = "() => document.querySelector('.cx-table tbody tr td').textContent"
+        page.get_by_role("button", name="Building", exact=True).click()
+        ascending = page.evaluate(first)
+        page.get_by_role("button", name="Building ▲").click()
+        assert page.evaluate(first) != ascending
+        assert page.get_attribute(".cx-table th", "aria-sort") == "descending"
+        page.click(".cx-copy")
+        page.wait_for_timeout(200)
+        copied = page.evaluate("() => navigator.clipboard.readText()")
+        assert copied.startswith("Building\tEra\tBuilt") and "Shelter\tTribal" in copied
+        page.locator("#cx-data [data-table=research]").click()
+        assert "Foraging Lore" in page.inner_text("#cx-data")
+        assert page.errors == []
+        browser.close()

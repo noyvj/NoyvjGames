@@ -162,3 +162,40 @@ def slot_load(text):
     except ValueError:
         return "That slot is damaged and cannot be read."
     return "" if load_state(data) else "That slot does not hold a Continuum settlement."
+
+
+def data_tables():
+    """Every building, research node and citizen as plain tables for the Data window: columns plus rows of
+    text and numbers (numbers sort as numbers)."""
+    state, tree, ui = runstate.state, runstate.tree, runstate.campaign.ui
+    effects = current_effects()
+    buildings = []
+    for station in hamlet.STATIONS:
+        if station["kind"] == "town":
+            continue
+        role, building = station["role"], station["building"]
+        card = buildingfacts.card(station["id"], state, tree, effects)
+        buildings.append([
+            station["label"], sim.ERA_LABEL[station["era"]],
+            state.buildings[building] if building else "", state.allocation[role] if role else "",
+            sim.BUILDING_COST[building] if building else "",
+            "; ".join(card["output"]) if card else "Not reached yet",
+        ])
+    research_list = []
+    for node in tree.nodes.values():
+        row = buildingfacts.research_row(tree, state.resources, node)
+        research_list.append([node.name, row["era"], node.tier, row["cost"], row["status"], row["effect"]])
+    people = []
+    if _citizens_on():
+        for citizen in citizens.get(ui)["roster"]:
+            stage = citizens.stage_of(citizen, state.era)
+            people.append([citizen["name"], sim.ERA_LABEL[citizen["born"]], stage["stage"], stage["title"],
+                           citizens.bonus_text(stage["bonus"]) or "none"])
+    return json.dumps([
+        {"id": "buildings", "title": "Buildings", "rows": buildings,
+         "columns": ["Building", "Era", "Built", "Workers", "Materials each", "Output now"]},
+        {"id": "research", "title": "Research", "rows": research_list,
+         "columns": ["Research", "Era", "Tier", "Knowledge cost", "Status", "Effect"]},
+        {"id": "citizens", "title": "Citizens", "rows": people,
+         "columns": ["Citizen", "Born in", "Stage", "Role", "Bonus"]},
+    ])

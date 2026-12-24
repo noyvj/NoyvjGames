@@ -108,3 +108,14 @@ def test_a_local_slot_round_trips_and_refuses_rubbish(game_env):
     assert game_env.module.runstate.state.season == slot["season"]
     assert game_env.module.slot_load("{") != ""
     assert game_env.module.slot_load(json.dumps({"game": "other"})) != ""
+
+
+def test_data_tables_list_every_building_and_research_node(game_env):
+    buildings, research_table, people = json.loads(game_env.module.data_tables())
+    assert len(buildings["rows"]) == len(hamlet.STATIONS) - 1
+    assert len(research_table["rows"]) == len(game_env.module.runstate.tree.nodes)
+    for table in (buildings, research_table, people):
+        assert all(len(row) == len(table["columns"]) for row in table["rows"])
+    game_env.module.runstate.state.season = 3
+    game_env.module.on_toggle_citizens()
+    assert json.loads(game_env.module.data_tables())[2]["rows"]
