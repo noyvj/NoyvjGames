@@ -51,6 +51,7 @@
     <button id="archive-toggle-button" type="button" aria-expanded="false" aria-controls="archive-panel">Archive</button>
     <button id="lanes-toggle-button" type="button" aria-expanded="false" aria-controls="lanes-panel">Timeline so far</button>
     <button id="palette-toggle-button" type="button" aria-haspopup="dialog">Find (Ctrl+K)</button>
+    <button id="reading-toggle-button" type="button" aria-pressed="false">Reading mode</button>
     <button id="notes-toggle-button" type="button" aria-expanded="false" aria-controls="notes-panel">Notes</button>
     <button id="year-toggle-button" type="button" aria-expanded="false" aria-controls="year-panel">Same year</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
@@ -114,6 +115,7 @@
     </div>
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (no sliding or fading; follows your system setting until you choose)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="effects-checkbox" checked> Effects (the glow on a newly found entry)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="reading-checkbox"> Reading mode (larger text and a quiet background for sources)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><label><input type="checkbox" id="hints-checkbox" checked> Earlier / later hints after a check (saved with your progress)</label></div>
@@ -371,6 +373,7 @@
 <script src="app-16-link.js"></script>
 <script src="app-17-swipe.js"></script>
 <script src="app-18-press.js"></script>
+<script src="app-19-reading.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>

@@ -335,3 +335,18 @@ def test_on_a_phone_the_timeline_so_far_has_a_century_ruler_that_jumps(base):
         assert page.evaluate("document.querySelector('.time-column').scrollTop") > 50
         assert page.page_errors == []
         browser.close()
+
+
+def test_reading_mode_makes_claims_larger_and_is_remembered(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        page.evaluate(SOLVE)
+        size = "parseFloat(getComputedStyle(document.querySelector('#result-body .claim p')).fontSize)"
+        before = page.evaluate(size)
+        page.tap("#reading-toggle-button")
+        assert page.evaluate(size) > before * 1.15
+        page.reload()
+        page.wait_for_selector("#tray .card, #result-body .claim", timeout=90000)
+        assert page.evaluate("document.documentElement.getAttribute('data-reading')") == "true"
+        assert page.page_errors == []
+        browser.close()

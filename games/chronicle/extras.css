@@ -120,3 +120,9 @@ dialog.sheet h2 { margin-top: 0; font-size: 1rem; }
 .ruler { flex: none; width: 2rem; position: relative; border-left: 2px solid var(--edge); touch-action: none; }
 .ruler-mark { position: absolute; left: 0; width: 100%; transform: translateY(-50%); padding: 0; font-size: 0.75rem; min-height: 1.6rem; }
 .ruler-thumb { position: absolute; right: -2px; transform: translateY(-50%); z-index: 1; background: var(--btn-primary); color: var(--on-primary); border: 2px solid var(--hover-edge); border-radius: 8px; padding: 0.5rem 0.3rem; font-size: 0.75rem; font-weight: 700; cursor: grab; white-space: nowrap; }
+
+/* reading mode */
+html[data-reading="true"] body { background: var(--bg); }
+html[data-reading="true"] .claim, html[data-reading="true"] .reading, html[data-reading="true"] .passages, html[data-reading="true"] .compare-scroll, html[data-reading="true"] .source-list, html[data-reading="true"] dialog.sheet { font-size: 1.25rem; line-height: 1.7; }
+html[data-reading="true"] .source-meta, html[data-reading="true"] .alts { font-size: 1.05rem; }
+html[data-reading="true"] .reveal, html[data-reading="true"] .reading { background: var(--bg); box-shadow: none; animation: none; }
