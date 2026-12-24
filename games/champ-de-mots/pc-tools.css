@@ -68,3 +68,19 @@ html[data-visual-style="highdef"]:not([data-theme="light"]) .champ-desk-body :is
 .champ-desk-divider:focus-visible { outline: 2px solid #ffd54a; }
 .pc-window-frame.champ-desked { display: none !important; }
 body.champ-desk-open:not(:has(.pc-window-frame:not([hidden]):not(.champ-desked))) #pc-backdrop { display: none; }
+
+/* Shared box for the small Desktop dialogs (keymap, search, command palette). */
+.champ-keymap, .champ-find {
+  position: fixed; z-index: 1170; left: 50%; top: 8vh; transform: translateX(-50%); width: min(46rem, 94vw); max-height: 82vh;
+  overflow: auto; box-sizing: border-box; padding: 0.9rem 1.1rem; border-radius: 14px; font-size: 0.88rem;
+  background: #16151f; color: #f2f2f7; border: 1px solid rgba(216, 164, 92, 0.5); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.champ-keymap[hidden], .champ-find[hidden] { display: none; }
+.champ-keymap h2, .champ-find h2 { margin: 0 0 0.5rem; font-size: 1.05rem; color: inherit; }
+.champ-keymap-type { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.champ-keymap-type button { min-width: 2.4rem; margin: 0; font-size: 1.1rem; }
+.champ-keymap-status { min-height: 1.2em; margin: 0.3rem 0; color: #ffd54a; }
+.champ-keymap-table { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
+.champ-keymap-table th, .champ-keymap-table td { padding: 0.3rem 0.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); text-align: left; }
+.champ-keymap kbd { font-family: ui-monospace, monospace; }
+.champ-keymap-note { margin: 0.2rem 0 0.6rem; opacity: 0.8; }

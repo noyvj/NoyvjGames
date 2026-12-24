@@ -158,3 +158,23 @@ def test_the_study_desk_holds_three_panels_drags_them_and_remembers(page):
     page.keyboard.press("Escape")
     page.wait_for_selector("#pc-desk", state="hidden")
     assert page.is_hidden("#planner-panel") and page.is_hidden("#dashboard-panel") and page.is_hidden("#pc-backdrop")
+
+
+def test_shift_f1_shows_the_keymap_and_types_a_letter(page):
+    page.click("#water-options-toggle-button")
+    page.click("#water-opt-typed-button")
+    page.wait_for_selector("#review-answer-input", state="visible")
+    page.fill("#review-answer-input", "")
+    page.focus("#review-answer-input")
+    page.keyboard.press("Shift+F1")
+    page.wait_for_selector("#pc-keymap", state="visible")
+    text = page.inner_text("#pc-keymap")
+    assert "AZERTY" in text and "US-International" in text and "UK" in text
+    page.click("#pc-keymap button[aria-label='Type œ']")
+    page.wait_for_selector("#pc-keymap", state="hidden")
+    assert page.input_value("#review-answer-input") == "œ"
+    page.keyboard.press("Shift+F1")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#pc-keymap", state="hidden")
+    assert page.is_visible("#review-answer-input")
+    page.click("#review-close-button")
