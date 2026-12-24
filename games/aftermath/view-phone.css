@@ -341,3 +341,6 @@
   html:not([data-layout="pc"]) .view-lessons-panel p { margin: 0.1rem 0; font-size: 0.9rem; line-height: 1.4; }
   html:not([data-layout="pc"]) .view-lessons-panel button { width: 100%; min-height: 48px; margin: 0.8rem 0 0; }
 }
+
+/* The opening screen covers the game; the top strip must not sit over it. */
+html.opening-screen-open #view-strip { visibility: hidden; }
