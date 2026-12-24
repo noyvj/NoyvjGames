@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const pc = window.NOYVJ_LAYOUT === "pc";
-  const names = ["ui-common"].concat(!pc ? ["mo-carousel", "mo-sheet", "mo-pull"] : ["pc-keys", "pc-docks", "pc-tools", "pc-palette", "pc-map", "pc-log", "pc-layouts", "pc-files"]);
+  const names = ["ui-common"].concat(!pc ? ["mo-carousel", "mo-sheet", "mo-pull", "mo-plan-swipe"] : ["pc-keys", "pc-docks", "pc-tools", "pc-palette", "pc-map", "pc-log", "pc-layouts", "pc-files"]);
   const styles = [pc ? "pc-extras.css" : "mo.css"];
   styles.forEach((href) => {
     const link = document.createElement("link");

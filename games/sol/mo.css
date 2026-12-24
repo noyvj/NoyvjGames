@@ -60,3 +60,12 @@ html[data-carousel="on"] .achievement-toast { bottom: 135px; }
 #sol-pull-hint { position: fixed; top: 3.2rem; left: 50%; transform: translateX(-50%); z-index: 10001; width: max-content; max-width: 90vw; background: #171a29; color: #eaeaf0;
   border: 1px solid #5a6fb0; border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.82rem; pointer-events: none; }
 #sol-pull-hint[hidden] { display: none; }
+
+/* Swipe a research card right to plan it. */
+.sol-plan-button { display: none; }
+@media (max-width: 700px) {
+  #research-node-list .research-node { touch-action: pan-y; }
+  .sol-plan-button { display: inline-block; margin: 0.3rem 0 0 0.3rem; min-height: 44px; min-width: 44px; padding: 0 0.8rem; border-radius: 10px; cursor: pointer;
+    border: 1px solid rgba(90, 111, 176, 0.6); background: transparent; color: inherit; }
+}
+.research-node.sol-swipe-ready { outline: 3px solid #5ad18a; }
