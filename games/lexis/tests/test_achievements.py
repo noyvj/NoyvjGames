@@ -97,6 +97,8 @@ def test_every_achievement_is_reachable():
         call(action="write", planet="bridge", form=letter, gloss=role)
     call(action="speak", planet="bridge", message="tu p 0101")
     call(action="speak", planet="bridge", message="tu q")
+    call(action="identify", case="compound", sender="hungry")     # the Evidence board's two senders
+    call(action="identify", case="bridge", sender="caretaker")
     assert earned() == {a[0] for a in ACHIEVEMENTS} - far_four
     # planets 4 and 5: the same easy shape, write what each sign means and meet the request
     for letter, value in DIGITS.items():
