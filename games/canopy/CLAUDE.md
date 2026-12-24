@@ -70,6 +70,7 @@ The old 499 KB `game.py`, the 95 KB `index.html` and the 92 KB `style.css` were 
 | `canopy_labui.py` | 5 KB | The Forest Lab panel (B-5): sliders, saved variants and renders. |
 | `canopy_achievements.py` | 19 KB | Achievements (catalog, checks, progress, toast, grove wall). Ask for it to add or change an achievement or the toast. |
 | `canopy_infopanels.py` | 11 KB | The What's New changelog, the example playthrough and The Real Story info page. |
+| `coop.js` | - | Z-16 pilot: the Shared forest (co-op) panel, built by the script under Community plot; all rules are server-side (`app/coop.py`, `app/COOP-MERGE-RULES.md`). |
 | `canopy_ghost.py` | 7 KB | The best-session ghost (Z-3e): recording, banking and comparison. Also the site-median line (Z-3f): the save carries `best_trace` (write-only), `site-median.js` fetches `/stats/games/canopy/ghost` only when the box is ticked. |
 | `canopy_charts.py` | 12 KB | The report card and timeline charts, the forest log panels and the ghost toggle. |
 | `canopy_realworld.py` | 7 KB | The sourced real-world note, the grid-size select render and the badge source copy. |

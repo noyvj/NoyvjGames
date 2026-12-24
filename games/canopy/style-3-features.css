@@ -742,3 +742,14 @@ html[data-season="winter"] .ambient-bg { filter: hue-rotate(35deg) saturate(0.55
   .forest-visual.forest-pulse::after { animation: none; opacity: 0.35; }
   .plot-chain-bloom .leaf-burst { animation: none; opacity: 0; }
 }
+
+/* Z-16: the shared (co-op) forest. State is written in words on every plot; the border style only repeats it. */
+.coop-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; max-width: 26rem; margin: 0.5rem 0; }
+.coop-grid .coop-plot { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 44px; margin: 0; padding: 0.25rem 0.1rem; font-size: 0.75rem; border: 2px solid currentColor; }
+.coop-grid .coop-plot--bare { border-style: dotted; }
+.coop-grid .coop-plot--replanting { border-style: dashed; }
+.coop-grid .coop-plot[aria-pressed="true"] { outline: 3px solid currentColor; outline-offset: 1px; }
+.coop-actions { border: 1px solid currentColor; border-radius: 6px; max-width: 26rem; }
+.coop-actions label { display: block; min-height: 44px; }
+.coop-code { overflow-wrap: anywhere; }
+.coop-join input { max-width: 100%; }

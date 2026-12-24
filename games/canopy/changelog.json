@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A pilot: Shared forest (co-op). Signed in, start a small forest, give one person the code, and each of you sends one turn a day (tend, replant or clear). It is separate from your own forest. You will find it in the session summary, under Community plot."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Under the Timeline chart you can now tick Compare with the site median: a dotted line showing the middle of other players' best normal-settings sessions, tick by tick. It appears only once at least three saved sessions reach that far."
     },
     {
