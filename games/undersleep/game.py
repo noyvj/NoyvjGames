@@ -11,6 +11,7 @@ import json
 
 import day
 import events
+import shop
 import view
 import world
 from world import S
@@ -47,7 +48,10 @@ def register(module):
 
 
 register(events)
+register(shop)
 view.parts.append(events.view_part)
+view.parts.append(shop.view_part)
+view.home_of = shop.placed_for
 
 
 def handle(request_json):

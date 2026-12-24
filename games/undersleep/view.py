@@ -13,6 +13,7 @@ from blocks import BLOCKS, ORDER, clock, lasting
 from world import S
 
 parts = []          # f(view, char, run): later features add their own keys
+home_of = lambda char: []          # replaced by shop: what stands in a character's room
 
 
 def look_of(char):
@@ -107,7 +108,13 @@ def build(level="normal", selected=None):
         sky = "soft"
     view["rhythm_card"] = rhythm_card(body, person)
     view["presets"] = [{"id": k, "label": v["label"], "blurb": v["blurb"], "on": S["preset"] == k} for k, v in people.PRESETS.items()]
-    view["scene"] = art.room(person["look"], person["name"], [], sky=sky, mood=body["mood"], stars=run["last"]["stars"] if run["last"] else 0)
+    placed = home_of(char)
+    pet = S.get("pet_of", {}).get(char, "none")
+    owned = S.get("owned", [])
+    view["scene"] = art.room(person["look"], person["name"], placed, pet=pet, sky=sky, mood=body["mood"], owned=owned,
+                             stars=run["last"]["stars"] if run["last"] else 0)
+    view["room"] = art.room(person["look"], person["name"], placed, pet=pet, owned=owned, mood=body["mood"],
+                            sky="winter" if S.get("season") == "winter" else "soft")
     for part in parts:
         part(view, char, run)
     return view

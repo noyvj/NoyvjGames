@@ -133,6 +133,29 @@
     </details>
   </section>
 
+  <section id="home-panel" class="panel" aria-labelledby="home-heading">
+    <h2 id="home-heading">Home</h2>
+    <div id="room-holder" class="room-holder" data-testid="undersleep-room"></div>
+    <p id="wallet-line" class="note strong center"></p>
+    <details id="things-details"><summary>Arrange the room</summary>
+      <p class="note">Six spots. Tap a thing to put it out or put it away.</p>
+      <div id="things-row" class="things-row"></div>
+    </details>
+    <details id="shop-details"><summary>Shop: things, jobs and new blocks</summary>
+      <div id="shop-goods" class="goods"></div>
+      <h3>Where to work</h3>
+      <div id="shop-jobs" class="goods"></div>
+    </details>
+    <details id="more-details"><summary>Season, habits and retiring</summary>
+      <div id="season-row" class="nav-row" role="group" aria-label="Season"></div>
+      <h3>Habits (kept for everyone)</h3>
+      <p id="legacy-line" class="note"></p>
+      <div id="habit-row" class="goods"></div>
+      <div class="nav-row"><button id="retire-button" type="button">Retire this character</button></div>
+      <p id="retire-note" class="note"></p>
+    </details>
+  </section>
+
   <p id="engine-status" class="note" role="status">Warming up the kettle...</p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
@@ -163,6 +186,7 @@
 </script>
 <script src="app-1-core.js"></script>
 <script src="app-2-plan.js"></script>
+<script src="app-3-home.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
