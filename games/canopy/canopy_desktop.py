@@ -8,6 +8,7 @@ import json
 
 import canopy_runstate as runstate
 from canopy_clearcut import soil_dip_text
+from canopy_contracts import _contract_progress, contract_text
 from canopy_expedition import expedition_payout_multiplier
 from canopy_hazards import fires
 from canopy_helpers import plot_coordinate_label
@@ -15,7 +16,9 @@ from canopy_rules import (
     ACCRUING_STATES, BARE, MATURITY_TICKS, REPLANTING, STATE_LABEL, VALID_ACTIONS,
 )
 from canopy_tend import _heart_tree_aura, _tendable, _tended_plot
-from canopy_worldvars import HEART_TREE_AURA_BONUS, plot_notes, rival_claims
+from canopy_worldvars import (
+    CHALLENGE_NONE, HEART_TREE_AURA_BONUS, contract_board, plot_notes, rival_claims,
+)
 
 
 def desk_index(index):
@@ -135,3 +138,53 @@ def desk_menu_json(index):
         "replant": "replant" in VALID_ACTIONS[plot.state],
         "adopted": runstate.adopted_plot_index == index,
     })
+
+
+# --- R4-CAPC-5: the contracts tray --------------------------------------------------------------
+
+def desk_contract_plot(type_id):
+    """(plot index or None, a few words saying why that plot) for a contract of this type."""
+    plots = [p for p in runstate.plots if not p.blocked]
+    standing = [p for p in plots if p.state in ACCRUING_STATES]
+    pick, why = None, "No single plot for this one"
+    if type_id in ("replant", "standing"):
+        pick, why = next((p for p in plots if p.state == BARE), None), "a bare plot to plant"
+    elif type_id == "mature":
+        young = [p for p in standing if p.maturity_fraction() < 1.0]
+        pick, why = max(young, key=lambda p: (p.maturity_fraction(), -p.index), default=None), "closest to maturity"
+    elif type_id == "wildlife":
+        quiet = [p for p in standing if not p.has_wildlife()]
+        pick, why = max(quiet, key=lambda p: (p.biodiversity, -p.index), default=None), "closest to having wildlife"
+    elif type_id == "tend":
+        ready = [p for p in plots if _tendable(p)]
+        pick, why = min(ready, key=lambda p: (p.maturity_fraction(), p.index), default=None), "a young plot to tend"
+    elif type_id == "seedling":
+        seedling = runstate.golden_seedling
+        pick = None if seedling is None else runstate.plots[seedling["plot"]]
+        why = "the golden seedling is here" if pick else "No golden seedling right now"
+    elif type_id in ("decline", "accept", "trust"):
+        request = runstate.pending_stakeholder_request
+        pick = None if request is None else runstate.plots[request["plot_index"]]
+        why = "the plot the community is asking about" if pick else "No request waiting"
+    if pick is None:
+        if type_id in ("replant", "standing"):
+            why = "No bare plot to plant"
+        return None, why if why.startswith("No ") else "No plot fits right now"
+    return pick.index, why
+
+
+def desk_contract_tray_json():
+    if runstate.current_challenge != CHALLENGE_NONE:
+        return json.dumps({"closed": True, "rows": []})
+    rows = []
+    for contract in contract_board:
+        index, why = desk_contract_plot(contract["type"])
+        rows.append({
+            "text": contract_text(contract),
+            "progress": max(0, min(contract["target"], _contract_progress(contract))),
+            "target": contract["target"],
+            "plot": index,
+            "label": None if index is None else plot_coordinate_label(index),
+            "why": why,
+        })
+    return json.dumps({"closed": False, "rows": rows})
