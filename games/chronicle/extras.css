@@ -71,3 +71,19 @@ dialog.palette { width: min(32rem, 94vw); margin-top: 8vh; }
 .shelf-percent { font-size: 0.82rem; }
 .shelf-counts { font-size: 0.8rem; color: var(--muted); visibility: hidden; }
 .shelf-card:hover .shelf-counts, .shelf-card:focus-visible .shelf-counts { visibility: visible; }
+
+/* the printed poster */
+#poster { display: none; }
+@media print {
+  body.printing-poster { background: #fff; color: #000; padding: 0; }
+  body.printing-poster > * { display: none !important; }
+  body.printing-poster > #poster { display: block !important; font-family: Georgia, serif; color: #000; }
+  #poster h1 { color: #000; text-align: center; margin: 0; }
+  .poster-sub { text-align: center; margin: 0.2rem 0 1rem; }
+  .poster-line { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 3px solid #000; }
+  .poster-line li { position: relative; padding: 0.35rem 0 0.35rem 0.8rem; break-inside: avoid; }
+  .poster-line li::before { content: ""; position: absolute; left: -1.45rem; top: 0.7rem; width: 0.55rem; height: 0.55rem; border: 2px solid #000; border-radius: 50%; background: #000; }
+  .poster-line li.else::before { background: #fff; border-radius: 0; transform: rotate(45deg); }
+  .poster-line strong { display: block; }
+  .poster-line small { display: block; font-size: 0.75rem; }
+}

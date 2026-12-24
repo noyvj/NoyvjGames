@@ -72,6 +72,8 @@
   <section id="lanes-panel" class="panel wide-panel" hidden aria-labelledby="lanes-heading">
     <h2 id="lanes-heading">Timeline so far</h2>
     <div id="lanes-body"></div>
+    <div class="builder"><button id="poster-button" type="button">Print as a poster (Ctrl+P)</button></div>
+    <p id="poster-message" class="note" role="status"></p>
   </section>
 
   <section id="notes-panel" class="panel" hidden aria-labelledby="notes-heading">
@@ -281,6 +283,7 @@
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
 </main>
+<div id="poster" aria-hidden="true"></div>
 
 <dialog id="report-dialog" class="report-dialog" aria-labelledby="report-heading">
   <form method="dialog" id="report-form">
@@ -355,6 +358,7 @@
 <script src="app-11-notes.js"></script>
 <script src="app-12-palette.js"></script>
 <script src="app-13-shelf.js"></script>
+<script src="app-14-poster.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -379,6 +383,7 @@
       "Arrow keys on a card: carry it along the timeline, then Enter puts it in that place",
       "Number keys 1 to 6 with a card picked up: put it in that slot",
       "Right-click a claim (or press the menu key or Shift+F10 on it): sources, note, report",
+      "Ctrl+P (Cmd+P): print the timeline you have found as a poster",
       "Ctrl+K (Cmd+K): jump to a set, a found moment or a found person",
       "I on a focused moment: show its evidence card (on a computer, pointing at it does the same)",
       "Delete or Backspace on a filled slot: return its card to the tray",

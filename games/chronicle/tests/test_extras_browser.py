@@ -197,3 +197,17 @@ def test_the_set_shelf_shows_a_ring_and_counts_on_pointing(base):
         assert card.locator(".shelf-counts").is_visible()
         assert page.page_errors == []
         browser.close()
+
+
+def test_printing_lays_out_the_found_timeline_as_a_poster(base):
+    with sync_playwright() as p:
+        browser, page = start(p, base)
+        page.evaluate(SOLVE)
+        page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+        page.emulate_media(media="print")
+        assert page.locator("#poster li").count() >= 3
+        assert page.locator("#poster").is_visible() and not page.locator("#game").is_visible()
+        page.emulate_media(media="screen")
+        page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+        assert page.locator("#game").is_visible() and page.page_errors == []
+        browser.close()
