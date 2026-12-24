@@ -166,3 +166,28 @@ def test_calm_harbour_shows_one_word_and_no_numbers(base):
         assert not page.is_visible("#tide-calm")
         assert page.page_errors == []
         browser.close()
+
+
+def test_holding_a_season_on_a_graph_opens_what_was_decided(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        page.click("#adaptation-invest-button")
+        for _ in range(4):
+            page.click("#advance-season-button")
+        graph = page.locator("#acidity-fish-graph svg")
+        page.evaluate("document.querySelector('#acidity-fish-graph').scrollIntoView({block: 'center'})")
+        page.wait_for_timeout(400)  # a scroll still in flight would rightly cancel the press
+        box = graph.bounding_box()
+        page.mouse.move(box["x"] + 1, box["y"] + box["height"] / 2)
+        page.mouse.down()
+        page.wait_for_selector("#tide-sheet", state="visible")
+        page.mouse.up()
+        assert "Season 1: what you decided" in page.inner_text("#tide-sheet")
+        assert "You bought: 1 Adaptation." in page.inner_text("#tide-sheet")
+        page.click("#tide-sheet-close")
+        graph.focus()
+        page.keyboard.press("Home")
+        page.keyboard.press("Enter")
+        assert page.is_visible("#tide-sheet")
+        assert page.page_errors == []
+        browser.close()

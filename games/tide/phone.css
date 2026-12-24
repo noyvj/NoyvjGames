@@ -125,3 +125,8 @@ html[data-reduced-motion="true"] .tide-calm-waves span, html[data-lite="true"] .
 html.tide-phone .tide-calm .tide-calm-actions button { background: #141d36 !important; color: #c3cde8 !important;
   border: 1px solid #2c3a63 !important; box-shadow: none; }
 html.tide-phone .tide-calm .tide-calm-actions button:disabled { opacity: 0.4; }
+
+/* R4-TIMO-8: holding a graph opens the sheet, so the press must not select text or show the callout. The sheet sits
+   above an open meter card. */
+html.tide-phone svg[data-crosshair] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.tide-sheet:not([hidden]) { z-index: 10002; }

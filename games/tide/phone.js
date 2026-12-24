@@ -511,6 +511,41 @@
   }));
   T.onRender(fillCalm);
 
+  // ---- R4-TIMO-8: press and hold a season on a graph to see what you decided then -----------------------------------------
+  // ui.js already tracks which point is under the finger (svg.__crosshairIndex, one line of text per point).
+  function seasonAt(svg) {
+    const lines = svg.__crosshairLines;
+    const at = svg.__crosshairIndex;
+    const match = lines && at != null && /Season (\d+)/.exec(lines[at] || "");
+    return match ? Number(match[1]) : null;
+  }
+  function openDecisions(svg) {
+    const season = seasonAt(svg);
+    if (season == null) return;
+    const row = (T.json("view_history") || []).find((h) => h.season === season);
+    if (!row) { openSheet("Season " + season, [el("p", { text: "This season is not finished yet, so there is nothing to look back on." })], svg); return; }
+    openSheet("Season " + season + ": what you decided", seasonFacts(row).concat([viewThen(season)]), svg);
+  }
+  let hold = null;
+  const cancelHold = () => { if (hold) { window.clearTimeout(hold.timer); hold = null; } };
+  const graphOf = (node) => (node && node.closest ? node.closest("svg[data-crosshair]") : null);
+  document.addEventListener("pointerdown", (e) => {
+    cancelHold();
+    const svg = graphOf(e.target);
+    if (!svg || !T.isPhone() || e.button !== 0) return;
+    hold = { x: e.clientX, y: e.clientY, timer: window.setTimeout(() => { hold = null; openDecisions(svg); }, 500) };
+  });
+  document.addEventListener("pointermove", (e) => { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) cancelHold(); });
+  ["pointerup", "pointercancel", "scroll"].forEach((name) => document.addEventListener(name, cancelHold, true));
+  // A long press on a phone also asks for the context menu; the sheet is the answer here.
+  document.addEventListener("contextmenu", (e) => { if (T.isPhone() && graphOf(e.target)) e.preventDefault(); });
+  document.addEventListener("keydown", (e) => {
+    const svg = graphOf(e.target);
+    if (e.key !== "Enter" || !svg || !T.isPhone()) return;
+    e.preventDefault();
+    openDecisions(svg);
+  });
+
   T.phone = { overlay: overlay, quick: quick, openSheet: openSheet, closeSheet: closeSheet, seasonFacts: seasonFacts, viewThen: viewThen,
     sheet: sheet, read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
