@@ -112,3 +112,27 @@ body.loop-phone.loop-large-print #trade-network-display { font-size: 1.15rem; }
 body.loop-phone.loop-large-print #chain-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.4rem 0.2rem; }
 body.loop-phone.loop-large-print #chain-flow > .chain-stage { min-width: 0; }
 body.loop-phone.loop-large-print #chain-flow > :nth-child(4) { display: none; }
+/* Sideways: the workshop. The bench is the left half, the page (investments only) the right. */
+#loop-bench, #loop-bench-back { display: none; }
+body.loop-workshop #loop-bench { display: flex; flex-direction: column; align-items: center; position: fixed; top: 0; bottom: 50px; left: 0; width: 45%; z-index: 50;
+  overflow-y: auto; box-sizing: border-box; padding: 0.3rem 0.5rem; background: #12131d; color: #eaeaf0; border-right: 1px solid rgba(169, 195, 255, 0.4); }
+html[data-theme="light"] body.loop-workshop #loop-bench { background: #f4f6ff; color: #1b2140; }
+.loop-bench-numbers { margin: 0; font-size: 0.82rem; font-weight: 700; text-align: center; }
+body.loop-workshop #loop-bench .loop-ring-view { width: 100%; }
+body.loop-workshop.loop-phone #loop-bench .loop-ring.loop-ring--live { width: clamp(110px, calc(100vh - 220px), 230px); height: clamp(110px, calc(100vh - 220px), 230px); margin: 1.1rem auto 1.5rem; }
+body.loop-workshop.loop-phone.loop-large-print #loop-bench .loop-ring.loop-ring--live { margin: 3.4rem auto 3.4rem; }
+.loop-bench-actions { display: flex; gap: 0.4rem; width: 100%; margin-top: auto; position: sticky; bottom: 0; }
+.loop-bench-actions button { min-height: 44px; margin: 0; }
+.loop-bench-actions .primary { flex: 1 1 auto; }
+body.loop-workshop #loop-compare-button { margin-top: 0; }
+body.loop-workshop { padding: 0 !important; display: block; }
+body.loop-workshop #game { margin: 0 0 0 45% !important; width: 55% !important; max-width: none !important; box-sizing: border-box; padding-bottom: 60px; }
+body.loop-workshop:not(:has(#tutorial-overlay:not([hidden]))) #game [data-loop-tab]:not([data-loop-tab="invest"]) { display: none !important; }
+body.loop-workshop #loop-dock, body.loop-workshop #loop-pin, body.loop-workshop #mobile-hud-bar,
+body.loop-workshop #theme-toggle-floating, body.loop-workshop #story-toggle { display: none !important; }
+body.loop-workshop.loop-phone #save-widget { --save-widget-top: 6px; top: 6px; }
+body.loop-workshop.loop-phone .loop-sheet:not([hidden]) { left: 45%; max-height: calc(100vh - 56px); bottom: 50px; border-radius: 16px 0 0 0; }
+body.loop-phone #loop-bench-back:not([hidden]) { display: block; position: fixed; right: 8px; top: 56px; z-index: 60; min-height: 44px; margin: 0; }
+/* The three-column investment rows do not fit half a small screen. */
+@media (max-width: 700px) { body.loop-workshop #game .invest-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; } }
+body.loop-workshop #game .section { padding-left: 0.5rem; padding-right: 0.5rem; }

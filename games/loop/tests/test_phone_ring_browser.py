@@ -143,3 +143,30 @@ def test_large_print_enlarges_the_ring_and_keeps_it_on_one_screen(base):
         assert not page.evaluate("document.body.classList.contains('loop-large-print')")
         assert page.page_errors == []
         browser.close()
+
+
+def test_sideways_the_diagram_is_on_the_left_and_the_investments_on_the_right(base):
+    with sync_api.sync_playwright() as p:
+        for width, height in ((568, 320), (844, 390)):
+            browser, page = open_phone(p, base, width=width, height=height, tab=None)
+            page.wait_for_selector("#loop-bench:visible")
+            ring = page.locator("#loop-bench .loop-ring").bounding_box()
+            invest = page.locator("#repair-invest-button")
+            invest.scroll_into_view_if_needed()
+            assert ring["x"] + ring["width"] < width * 0.45 < invest.bounding_box()["x"]
+            assert ring["y"] + ring["height"] <= height - 50
+            assert not page.is_visible("#chain-flow-section") and not page.is_visible("#loop-dock")
+            invest.tap()
+            page.wait_for_function("document.querySelector('.loop-bench-numbers').textContent.includes('6% circular')")
+            page.locator("#loop-bench-advance").tap()
+            page.wait_for_function("document.querySelector('.loop-bench-numbers').textContent.startsWith('Cycle 2')")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.tap("#loop-bench-leave")
+            assert page.is_visible("#chain-flow-section") or width <= 640
+            assert page.is_visible("#loop-bench-back")
+            page.tap("#loop-bench-back")
+            page.set_viewport_size({"width": 360, "height": 740})  # upright again
+            page.wait_for_selector("#loop-bench", state="hidden")
+            assert page.evaluate("document.getElementById('circularity').contains(document.getElementById('loop-ring-view'))")
+            assert page.page_errors == []
+            browser.close()
