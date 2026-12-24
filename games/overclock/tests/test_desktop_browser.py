@@ -196,3 +196,21 @@ def test_pressing_a_log_line_rings_what_happened(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_parts_catalogue_filters_and_shows_a_card(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            page.click('[aria-label="Parts"]')
+            assert page.locator("#catalogue-list .part").count() == 12
+            assert "5 of 12 modules found" in page.inner_text("#catalogue-summary")
+            page.select_option("#catalogue-show", "missing")
+            assert page.locator("#catalogue-list .part").count() == 7
+            page.click('[data-part="mirror"]')
+            assert "Unlocked in Unlocks for 3 cores, after Scanner." in page.inner_text("#catalogue-detail")
+            page.keyboard.press("Escape")
+            assert not page.is_visible("#catalogue-panel")
+            assert page.page_errors == []
+        finally:
+            browser.close()

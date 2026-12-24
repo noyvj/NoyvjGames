@@ -65,3 +65,11 @@ def test_every_log_line_has_a_target():
     for _ in range(4):
         game.fire(False)
         assert len(turn_targets(game.run.log)) == len(turn_lines(game.run.log))
+
+
+def test_the_catalogue_lists_every_module_and_how_to_get_it():
+    data = ask(Game(), about="catalogue")
+    assert data["total"] == 12 and data["found"] == 5
+    by_id = {m["id"]: m for m in data["modules"]}
+    assert by_id["laser"]["how"] == "Aboard from the start." and "Damage 5" in by_id["laser"]["figures"]
+    assert by_id["mirror"]["how"] == "Unlocked in Unlocks for 3 cores, after Scanner." and not by_id["mirror"]["found"]

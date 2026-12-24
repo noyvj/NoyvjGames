@@ -112,6 +112,7 @@
     <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Unlocks</button>
     <button id="collection-toggle-button" type="button" aria-expanded="false" aria-controls="collection-panel">Collection</button>
+    <button id="catalogue-toggle-button" class="pc-only" type="button" aria-expanded="false" aria-controls="catalogue-panel">Parts</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
@@ -131,6 +132,16 @@
     <p id="collection-summary" class="note strong"></p>
     <span class="meter-track wide" aria-hidden="true"><span id="collection-fill" class="meter-fill"></span></span>
     <div id="collection-holder"></div>
+  </section>
+  <section id="catalogue-panel" class="panel" hidden aria-labelledby="catalogue-heading">
+    <h2 id="catalogue-heading">Parts catalogue</h2>
+    <p id="catalogue-summary" class="note strong" aria-live="polite"></p>
+    <div class="settings-row">
+      <label>Kind <select id="catalogue-kind"><option value="">All kinds</option><option value="attack">Attack</option><option value="defence">Defence</option><option value="support">Support</option><option value="heat">Heat</option></select></label>
+      <label>Show <select id="catalogue-show"><option value="">All modules</option><option value="found">Found</option><option value="missing">Not found yet</option><option value="fired">Fired</option><option value="unfired">Found, not fired</option></select></label>
+    </div>
+    <div id="catalogue-detail" class="catalogue-detail" aria-live="polite" hidden></div>
+    <ul id="catalogue-list" class="cards"></ul>
   </section>
   <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
     <h2 id="ach-heading">Achievements</h2>
@@ -311,6 +322,7 @@
 <script src="app-8-gauge.js"></script>
 <script src="app-9-card.js"></script>
 <script src="app-10-drag.js"></script>
+<script src="app-11-catalogue.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="overclock"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -319,6 +331,7 @@
     panels: [
       { toggle: "tree-toggle-button", panel: "tree-panel" },
       { toggle: "collection-toggle-button", panel: "collection-panel" },
+      { toggle: "catalogue-toggle-button", panel: "catalogue-panel" },
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },

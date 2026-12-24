@@ -2,6 +2,7 @@
   "windows": [
     ["tree-panel", "tree-toggle-button", "Unlocks"],
     ["collection-panel", "collection-toggle-button", "Collection"],
+    ["catalogue-panel", "catalogue-toggle-button", "Parts catalogue"],
     ["achievements-panel", "achievements-toggle-button", "Achievements"],
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["settings-panel", "settings-toggle-button", "Settings"],
@@ -11,6 +12,7 @@
     "icons": [
       ["tree-toggle-button", "🌳"],
       ["collection-toggle-button", "📚"],
+      ["catalogue-toggle-button", "🧩"],
       ["achievements-toggle-button", "🏆"],
       ["settings-toggle-button", "⚙️"]
     ],

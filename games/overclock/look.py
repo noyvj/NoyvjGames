@@ -135,6 +135,33 @@ def arrange(game, a, b, module):
     return {"title": "If you drop it here", "lines": lines, "amp": amp, "cheap": cheap}
 
 
+FIGURES = (("damage", "Damage"), ("shield", "Shield"), ("cool", "Cools"), ("heal", "Mends hull"), ("per_charge", "Damage per charge"),
+           ("max_charge", "Most charge"), ("mark", "Mark per firing"), ("max_mark", "Most mark"), ("vent", "Vents up to"), ("per_heat", "Damage per heat vented"),
+           ("self_heat", "Heat it adds itself"), ("oc_heat", "Overclock heat"))
+
+
+def catalogue(game):
+    """Every module: its figures, whether you have found (unlocked) it, whether it has fired, where it sits and how to get it."""
+    from content import CONTENT
+    progress = game.progress
+    owned = progress.owned_modules()
+    ring = game.run.ring if game.run else progress.ring_for(progress.ship)
+    nodes = {n["effect"].partition(":")[2]: n for n in CONTENT.tree["nodes"] if n["effect"].startswith("module:")}
+    labels = {n["id"]: n["label"] for n in CONTENT.tree["nodes"]}
+    rows = []
+    for m in CONTENT.module_rows:
+        node = nodes.get(m["id"])
+        if node is None:
+            how = "Aboard from the start."
+        else:
+            needs = ", after " + " and ".join(labels[r] for r in node.get("requires", [])) if node.get("requires") else ""
+            how = "Unlocked in Unlocks for %d cores%s." % (node["cost"], needs)
+        rows.append({"id": m["id"], "name": m["name"], "kind": m["kind"], "text": m["text"], "found": m["id"] in owned,
+                     "fired": m["id"] in progress.fired, "on_ring": ring.count(m["id"]), "how": how,
+                     "figures": ["%s %d" % (label, m[key]) for key, label in FIGURES if key in m]})
+    return {"modules": rows, "found": sum(1 for r in rows if r["found"]), "total": len(rows)}
+
+
 def answer(game, request_json):
     try:
         request = json.loads(request_json)
@@ -143,6 +170,8 @@ def answer(game, request_json):
         return json.dumps(None)
     if about == "arrange":
         return json.dumps(arrange(game, request.get("a"), request.get("b"), request.get("module")))
+    if about == "catalogue":
+        return json.dumps(catalogue(game))
     if about == "slot":
         return json.dumps(slot(game, request.get("i")))
     if about == "intent":
