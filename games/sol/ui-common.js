@@ -76,6 +76,23 @@
     toastTimer = setTimeout(() => { box.hidden = true; }, actionLabel ? 6000 : 3000);
   }
 
+  // A checkbox row in the Settings panel for a per-device preference; "Reset to Default" resets it too.
+  function addSetting(key, label, fallback, apply, note) {
+    const panel = byId("settings-panel");
+    const field = el("input", { type: "checkbox", id: key + "-checkbox" });
+    field.checked = get(key, fallback);
+    const text = el("label", { class: "settings-checkbox-label", for: key + "-checkbox" }, [field, " " + label]);
+    const row = el("div", { class: "settings-row" }, [text]);
+    if (note) row.append(el("span", { class: "sol-setting-note", text: note }));
+    panel.insertBefore(row, byId("settings-reset-button").closest(".settings-row"));
+    field.addEventListener("change", () => { set(key, field.checked); apply(field.checked); });
+    byId("settings-reset-button").addEventListener("click", () => {
+      field.checked = fallback;
+      set(key, fallback);
+      apply(fallback);
+    });
+  }
+
   const commands = []; // extra entries for the Desktop command palette
-  window.SolUI = { commands, el, byId, get, set, call, data, ready, modalOpen, typing, openPanel, toast, pc: window.NOYVJ_LAYOUT === "pc" };
+  window.SolUI = { commands, el, byId, get, set, call, data, ready, modalOpen, typing, openPanel, toast, addSetting, pc: window.NOYVJ_LAYOUT === "pc" };
 })();

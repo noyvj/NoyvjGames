@@ -1,0 +1,40 @@
+/* SOL phone views (loaded by extras.js on the Classic page). */
+.sol-setting-note { display: block; font-size: 0.75rem; opacity: 0.75; }
+#sol-toast { position: fixed; left: 50%; bottom: 9rem; transform: translateX(-50%); z-index: 10005; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 10px; padding: 0.5rem 0.9rem; font-size: 0.85rem; width: max-content; max-width: 86vw; }
+#sol-toast[hidden] { display: none; }
+#sol-toast button { margin-left: 0.5rem; min-height: 44px; min-width: 44px; cursor: pointer; }
+
+/* World carousel. */
+#sol-pager, #sol-buy-bar { display: none; }
+html[data-carousel="on"] #game { display: flex; flex-direction: column; }
+html[data-carousel="on"] #game > .hub-back-link { order: -6; }
+html[data-carousel="on"] #game > h1 { order: -5; margin: 0.2rem 0; font-size: 1.4rem; }
+html[data-carousel="on"] #sol-pager { order: -4; display: flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0; }
+html[data-carousel="on"] #game > [id$="-panel"], html[data-carousel="on"] #game > #captains-log[open] { order: -2; }
+html[data-carousel="on"] #game > #away-report, html[data-carousel="on"] #game > #win-banner { order: -3; }
+html[data-carousel="on"] #game > [id$="-view"] { order: -1; min-height: calc(100vh - 230px); min-height: calc(100dvh - 230px); }
+html[data-carousel="on"] #game > .game-toolbar { display: none; order: -3; }
+html[data-carousel="on"].sol-menu-open #game > .game-toolbar { display: flex; }
+#sol-pager button { min-height: 44px; min-width: 44px; margin: 0; width: auto; border-radius: 10px; border: 1px solid rgba(90, 111, 176, 0.6);
+  background: rgba(40, 50, 90, 0.85); color: #fff; font-size: 1rem; cursor: pointer; padding: 0 0.6rem; }
+#sol-pager button:disabled { opacity: 0.4; }
+.sol-pager-middle { flex: 1; min-width: 0; text-align: center; display: grid; }
+#sol-world-dots { font-size: 0.5rem; letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 360px) { #sol-pager { gap: 0.25rem !important; } #sol-pager button { padding: 0 0.4rem; font-size: 0.85rem; } }
+html[data-carousel="on"] #sol-buy-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.35rem; position: fixed; left: 0; right: 0; bottom: 50px;
+  z-index: 800; padding: 0.4rem; background: rgba(14, 16, 28, 0.96); border-top: 1px solid rgba(90, 111, 176, 0.5); }
+#sol-buy-bar button { min-height: 58px; min-width: 0; margin: 0; padding: 0.2rem; border-radius: 12px; border: 1px solid #5a6fb0; background: #2a3a6c;
+  color: #fff; font: inherit; font-weight: 700; font-size: 0.86rem; line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-wrap: anywhere; }
+#sol-buy-bar button small { font-weight: 400; font-size: 0.74rem; }
+#sol-buy-bar button:active { background: #1b2650; }
+#sol-buy-bar button.sol-cannot { opacity: 0.55; }
+html[data-carousel="on"] body { padding-bottom: 130px; }
+html[data-carousel="on"] #story-toggle { bottom: 130px; }
+html[data-carousel="on"] .achievement-toast { bottom: 135px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) .sol-slide-next { animation: sol-slide-next 180ms ease-out; }
+  html:not([data-reduced-motion="true"]) .sol-slide-prev { animation: sol-slide-prev 180ms ease-out; }
+}
+@keyframes sol-slide-next { from { transform: translateX(40px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes sol-slide-prev { from { transform: translateX(-40px); opacity: 0.3; } to { transform: none; opacity: 1; } }

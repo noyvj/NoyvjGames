@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   const pc = window.NOYVJ_LAYOUT === "pc";
-  const names = ["ui-common"].concat(pc ? ["pc-keys", "pc-docks", "pc-tools", "pc-palette", "pc-map", "pc-log", "pc-layouts", "pc-files"] : []);
-  const styles = pc ? ["pc-extras.css"] : [];
+  const names = ["ui-common"].concat(!pc ? ["mo-carousel"] : ["pc-keys", "pc-docks", "pc-tools", "pc-palette", "pc-map", "pc-log", "pc-layouts", "pc-files"]);
+  const styles = [pc ? "pc-extras.css" : "mo.css"];
   styles.forEach((href) => {
     const link = document.createElement("link");
     link.rel = "stylesheet";
