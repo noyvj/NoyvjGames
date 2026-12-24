@@ -201,3 +201,26 @@ html[data-theme="light"] .loop-pop { background: #fbf6ec; color: #1b1710; }
 .loop-history-list button { width: 100%; margin: 0.15rem 0; text-align: left; }
 .loop-history-list [aria-current] { border-width: 2px; font-weight: 700; }
 .loop-history-undone { opacity: 0.65; text-decoration: line-through; }
+/* The goal bar stays under Advance Cycle while the column scrolls. */
+#pc-side > #loop-goal-bar { position: sticky; top: 3.7rem; z-index: 4; padding: 0.45rem 0.6rem 0.4rem; border-radius: 10px;
+  border: 1px solid rgba(127, 214, 163, 0.5); background: #15161f; color: #eaeaf0; font-size: 0.8rem; }
+html[data-theme="light"] #pc-side > #loop-goal-bar { background: #fbf6ec; color: #1b1710; }
+.loop-goal-title { display: block; font-weight: 700; }
+.loop-goal-track { position: relative; height: 0.7rem; margin: 0.35rem 0.4rem 1rem; border-radius: 5px; background: rgba(140, 150, 180, 0.3); }
+.loop-goal-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: #4c9c6e; }
+.loop-goal-mark { position: absolute; top: 0.55rem; transform: translateX(-50%); font-size: 0.75rem; line-height: 1; }
+.loop-goal-mark::before { content: ""; position: absolute; left: 50%; top: -0.55rem; width: 2px; height: 0.7rem; background: currentColor; }
+.loop-goal-mark--reached { font-weight: 700; }
+.loop-goal-rows { display: flex; justify-content: space-between; gap: 0.4rem; }
+.loop-goal { display: inline-flex; align-items: center; gap: 0.2rem; }
+.loop-goal-input { width: 3.4rem; font: inherit; padding: 0.1rem 0.25rem; border-radius: 6px; border: 1px solid rgba(140, 160, 255, 0.45); background: transparent; color: inherit; }
+#pc-side { scroll-padding-top: 10rem; }
+@media (max-height: 780px) {
+  #pc-side > #loop-goal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; padding: 0.25rem 0.5rem; }
+  .loop-goal-title { display: none; }
+  .loop-goal-track { flex: 1 1 100%; margin: 0.15rem 0.4rem 0.85rem; }
+  .loop-goal-rows { flex: 1 1 100%; }
+  #pc-side { scroll-padding-top: 8.5rem; }
+}
+/* A narrow desktop window: the "Next up" card gets its own row instead of being squeezed into a sliver. */
+@media (max-width: 1180px) { #pc-topbar > #next-up-chip { grid-column: 1 / -1; justify-self: start; width: min(30rem, 100%); margin: 0; } }

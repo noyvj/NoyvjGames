@@ -186,3 +186,20 @@ def test_ctrl_z_and_ctrl_y_step_through_this_cycle(base):
         page.wait_for_function("document.querySelectorAll('#loop-history-panel .loop-history-undone').length === 2")
         assert page.page_errors == []
         browser.close()
+
+
+def test_three_goals_of_your_own_stay_pinned(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        inputs = page.locator(".loop-goal-input")
+        assert [inputs.nth(i).input_value() for i in range(3)] == ["40", "60", "80"]
+        inputs.nth(0).fill("5")
+        inputs.nth(0).press("Tab")
+        page.click("#repair-invest-button")
+        page.wait_for_function("document.querySelector('.loop-goal-state').textContent === '✓'")
+        assert page.evaluate("document.getElementById('pc-side').contains(document.getElementById('loop-goal-bar'))")
+        page.reload()
+        page.wait_for_selector("#loop-goal-bar")
+        assert page.locator(".loop-goal-input").nth(0).input_value() == "5"
+        assert page.page_errors == []
+        browser.close()
