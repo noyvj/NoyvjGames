@@ -1,0 +1,54 @@
+"""R4-DRMO: the phone view (phone.js, phone.css) on the real page at 320px."""
+import pytest
+from browser_helpers import open_game  # the `base` fixture comes from conftest.py
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+
+def phone(p, base, width=320):
+    browser, page = open_game(p, base, width=width, height=700)
+    page.wait_for_selector("#region-map")
+    return browser, page
+
+
+def no_sideways_scroll(page):
+    return page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+
+def test_a_tap_on_a_building_opens_a_sheet_that_invests(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        assert page.is_hidden("#region-visual")
+        assert page.is_hidden("#region-sheet")
+        page.click("#region-map [data-key='housing']")
+        assert page.get_attribute("#region-sheet", "data-size") == "peek"
+        assert "Invest: Housing (20)" in page.inner_text(".region-sheet-invest")
+        page.click(".region-sheet-invest")
+        page.wait_for_function("document.querySelector('.region-sheet-count').textContent.startsWith('10 built')")
+        assert page.inner_text("#funds-display") == "Funds: 280"
+        page.focus(".region-sheet-handle")
+        page.keyboard.press("ArrowUp")
+        assert page.get_attribute("#region-sheet", "data-size") == "full"
+        assert "Total capacity: 10" in page.inner_text(".region-sheet-more")
+        page.keyboard.press("Escape")
+        assert page.is_hidden("#region-sheet")
+        assert page.evaluate("document.activeElement.getAttribute('data-key')") == "housing"
+        page.click("#region-map [data-key='sponsorship']")
+        assert "Fund (60)" in page.inner_text(".region-sheet-invest")
+        assert no_sideways_scroll(page)
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_a_wide_window_has_no_phone_view(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, width=1000, height=800)
+        page.wait_for_timeout(800)
+        assert page.query_selector("#region-map") is None and page.is_visible("#region-visual")
+        page.set_viewport_size({"width": 360, "height": 700})
+        page.wait_for_selector("#region-map")
+        page.set_viewport_size({"width": 1000, "height": 800})
+        page.wait_for_selector("#region-map", state="detached")
+        assert page.page_errors == []
+        browser.close()
