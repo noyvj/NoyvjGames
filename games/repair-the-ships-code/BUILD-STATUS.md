@@ -11,8 +11,11 @@ Updated after every milestone. Read `planning/repair-the-ships-code-plan.md`, `C
 - M2 Editor UI: `game.py`, `view.py`, `state.py`, `tokens.py` (tap mode), `index.html`, `app-1..3`, `style.css`, `settings.js`.
   The engine already has hints, bestiary and the achievement facts.
 
+- M3 hints and Bug Bestiary (`app-4-panels.js`). M4 all 36 playable and saved, proved in the real browser Python.
+- M5 standard kit: `app-5-kit.js`, `info.py`, `sources.json`, `changelog.json`.
+
 ## Next
-- M3: `app-4-panels.js` (hint ladder, Bug Bestiary). M5: `app-5-kit.js`, `info.py`, sources, changelog. M6 panel and manifest. M7 Desktop.
+- M6 `achievements.json` + tests (engine and panel already work). M7 Desktop, CLAUDE.md local-AI notes, register.json.
 
 ## Open problems / notes
-- Level ids: n1-n6, c1-c6, r1-r6, l1-l6, w1-w6, s1-s6. Scripts: `/usr/bin/python3` is 3.9, so no newer syntax.
+- Level ids: n1-n6, c1-c6, r1-r6, l1-l6, w1-w6, s1-s6. `/usr/bin/python3` is 3.9, so no newer syntax in the engine.

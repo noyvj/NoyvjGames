@@ -60,6 +60,7 @@ def level_view(state, result, stale):
            "code": code, "changed": code != lv["code"], "lines": tokens.segments(code, helpers), "blocks": tokens.blocks(code, lv["choices"]),
            "helpers": helpers, "fixed": lid in state["fixed"], "note": lv["note"] if lid in state["fixed"] else "",
            "bug": bestiary.NAMES[lv["bug"]] if lid in state["fixed"] else "", "stale": bool(result) and stale,
+           "afterward": info.afterward(lid) if lid in state["fixed"] else None,
            "syntax": result["error"] if result else None, "output": result["output"] if result else ""}
     out.update(tests_view(lv, result))
     return out

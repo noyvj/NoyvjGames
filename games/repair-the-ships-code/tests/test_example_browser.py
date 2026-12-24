@@ -72,3 +72,25 @@ def test_every_system_can_be_repaired_in_the_page(base):
         page.wait_for_function("document.querySelector('#ship-percent').textContent === '100% online'", timeout=10000)
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_panels_the_tutorial_and_the_keyboard_work(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        for name in ("achievements", "changelog", "settings", "info-page", "bestiary"):
+            page.click("#%s-toggle-button" % name)
+            assert page.is_visible("#%s-panel" % name)
+            page.click("#%s-toggle-button" % name)
+        assert page.text_content("#info-page-framing") and "Ariane" in page.text_content("#info-page-sources")
+        page.click("#tutorial-restart-button")
+        assert page.is_visible("text=The Wren needs you")
+        page.keyboard.press("Escape")
+        page.click("#code")
+        page.keyboard.press("Control+Enter")
+        assert "tests pass" in page.text_content("#run-message")
+        page.focus('#ship-map [data-id="n1"]')
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("Enter")
+        assert page.text_content("#level-title") == "Airlock sensor"
+        assert page.page_errors == []
+        browser.close()
