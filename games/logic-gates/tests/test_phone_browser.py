@@ -97,3 +97,18 @@ def test_a_flip_ticks_a_solve_buzzes_and_the_box_turns_it_off(base):
         page.evaluate("document.getElementById('haptics-checkbox').click()")
         page.click("#switch-A")
         assert page.evaluate("window.__buzz.length") == 2
+
+
+def test_reopening_shows_the_level_as_it_was_left(base):
+    with phone(base) as page:
+        page.evaluate("() => { const p = window.LogicGatesPage; p.send({action: 'pick', pin: 's:in:A'}); p.send({action: 'pick', pin: 'd:out:Y'}); }")
+        page.click("#switch-A")
+        page.click("#zoom-in-button")
+        before = page.evaluate("window.LogicGatesPage.view()")
+        flips = before["stats"]["flips"]
+        page.reload()
+        page.wait_for_function("window.LogicGatesPage.view() && window.LogicGatesPage.view().probe.inputs.A === 1")
+        page.wait_for_function("document.getElementById('zoom-level').textContent === '125%'")
+        after = page.evaluate("window.LogicGatesPage.view()")
+        assert after["level"]["id"] == before["level"]["id"] and after["board"] == before["board"]
+        assert after["stats"]["flips"] == flips

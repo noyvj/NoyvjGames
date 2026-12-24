@@ -382,6 +382,24 @@ def _a_manual(_req):
     return "NOEVAL"
 
 
+def _a_resume(req):
+    """Put the switches (or the script step) back as the last visit left them. Not a flip: no counter moves."""
+    level = _cur()
+    step = req.get("step")
+    if level.get("kind") == "seq" and isinstance(step, int) and not isinstance(step, bool) and 0 <= step < len(level["steps"]):
+        probe["step"] = step
+        _run_script(step)
+        return "NOEVAL"
+    inputs = req.get("inputs")
+    if not isinstance(inputs, dict):
+        return "NOEVAL"
+    probe["step"] = None
+    probe["inputs"] = {n: 1 for n in level["ins"] if inputs.get(n) == 1}
+    probe["sim"] = Sim(probe["prog"])
+    probe["sim"].step(probe["inputs"])
+    return "NOEVAL"
+
+
 def _a_hint(_req):
     level = _cur()
     if meta["current"] == state.SANDBOX:
@@ -456,7 +474,7 @@ def _a_timing(req):
     return "NOEVAL"
 
 
-ACTIONS = {"place": _a_place, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
+ACTIONS = {"place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
            "clear": _a_clear, "restore": _a_restore, "start": _a_start, "next": _a_next, "flip": _a_flip, "script": _a_script,
            "manual": _a_manual, "hint": _a_hint, "answer": _a_place_answer, "difficulty": _a_difficulty, "timing": _a_timing}
 READ_ONLY = ("open", "reset")

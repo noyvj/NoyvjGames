@@ -366,3 +366,12 @@ def test_place_moves_a_chip_on_the_drawing_only():
     assert '<rect x="200" y="100"' in out["svg"]
     assert game.get_state() == before               # the layout is never part of a save
     assert '<rect x="200" y="100"' not in call("place", layout={})["svg"]
+
+
+def test_resume_sets_the_switches_without_counting_a_flip():
+    from tests.helpers import call, fresh
+    fresh()
+    v = call("resume", inputs={"A": 1, "Z": 1})
+    assert v["probe"]["inputs"] == {"A": 1} and v["stats"]["flips"] == 0
+    assert call("resume", inputs="junk", step=3)["probe"]["inputs"] == {"A": 1}
+    assert call("resume", inputs={"A": "1"})["probe"]["inputs"] == {"A": 0}
