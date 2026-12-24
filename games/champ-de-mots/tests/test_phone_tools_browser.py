@@ -161,3 +161,28 @@ def test_the_games_tab_is_a_lobby_of_large_cards_with_best_scores(page):
     page.wait_for_selector("#pairs-panel", state="visible")
     page.click("#champ-tabs [data-tab=farm]")
     page.wait_for_selector("#pairs-panel", state="hidden")
+
+
+def test_the_offline_set_is_saved_studied_and_counted(page, base):
+    page.click("#champ-tabs [data-tab=study]")
+    page.click("#champ-sheet >> text=Offline set")
+    page.wait_for_selector("#champ-offline", state="visible")
+    page.click("#champ-offline >> text=Save this week for offline")
+    assert "saved on this device" in page.inner_text("#champ-offline")
+    stored = page.evaluate("() => JSON.parse(localStorage.getItem('champ-offline-set'))")
+    assert len(stored["words"]) >= 10
+    page.click("#champ-offline .champ-offline-close")
+    before = page.evaluate("() => JSON.parse(window.pyodide.globals.get('desk_ledger')()).offlineset[1]")
+    fresh = page.context.new_page()
+    fresh.route("**/pyodide.js", lambda route: route.abort())  # no farm: the set still works
+    fresh.goto(base + "index.html")
+    fresh.click("#champ-home >> text=Study offline set")
+    fresh.click("#champ-offline >> text=Quiz me")
+    fresh.click("#champ-offline .champ-offline-choice >> nth=0")
+    assert fresh.inner_text("#champ-offline .champ-offline-feedback")
+    fresh.close()
+    page.click("#champ-tabs [data-tab=study]")
+    page.click("#champ-sheet >> text=Offline set")  # the queued answer is counted when the set is opened
+    after = page.evaluate("() => JSON.parse(window.pyodide.globals.get('desk_ledger')()).offlineset[1]")
+    assert after == before + 1
+    page.click("#champ-offline .champ-offline-close")

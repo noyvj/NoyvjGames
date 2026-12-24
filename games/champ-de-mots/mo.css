@@ -88,7 +88,7 @@ html.champ-phone .champ-home {
   background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.45);
 }
 html.champ-phone .champ-home--floating {
-  position: fixed; left: 0.6rem; right: 0.6rem; width: auto; bottom: calc(var(--champ-ad, 0px) + 4rem); z-index: 8020;
+  position: fixed; left: 0.6rem; right: 0.6rem; width: auto; top: calc(3.4rem + env(safe-area-inset-top, 0px)); z-index: 8020;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 .champ-home-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
@@ -119,3 +119,20 @@ html.champ-phone button.champ-game-card:disabled { opacity: 0.55; }
 .champ-game-what { font-size: 0.8rem; opacity: 0.8; }
 .champ-game-best { font-size: 0.85rem; font-weight: 700; color: #ffd54a; }
 @media (orientation: landscape) { html.champ-phone .champ-sheet-grid--games { grid-template-columns: 1fr 1fr; } }
+
+/* --- offline set --------------------------------------------------------------------------------------------------- */
+.champ-offline { display: none; }
+html.champ-phone .champ-offline:not([hidden]) {
+  display: block; position: fixed; inset: 0; z-index: 2147483002; overflow-y: auto; box-sizing: border-box; text-align: center;
+  padding: 0.8rem 0.8rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); background: #171a14; color: #eef0ea;
+}
+.champ-offline h2 { color: inherit; font-size: 1.2rem; }
+html.champ-phone .champ-offline button { display: block; width: 100%; min-height: 3rem; margin: 0.5rem 0 0; white-space: normal; }
+html.champ-phone .champ-offline button.champ-offline-close { width: auto; margin: 0 0 0 auto; }
+.champ-offline-pick { display: block; margin-top: 1rem; text-align: left; }
+.champ-offline-pick select { display: block; width: 100%; min-height: 2.75rem; margin-top: 0.3rem; }
+.champ-offline-prompt { font-size: 2rem; font-weight: 700; margin: 0.8rem 0; }
+.champ-offline-note { font-size: 0.8rem; opacity: 0.8; }
+.champ-offline-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; text-align: left; }
+.champ-offline-list dt { font-weight: 700; }
+.champ-offline-list dd { margin: 0; }

@@ -208,3 +208,46 @@ def desk_ledger():
     return json.dumps({
         mode: [entry["correct"], entry["total"]] for mode, entry in runstate.practice_ledger.items()
     })
+
+
+# --- the offline set (phone): next week's words kept on the device --------------------------------------------------
+def desk_weeks():
+    """Every week as {seq, label}, and the week after the furthest one that has been watered."""
+    weeks = {}
+    reached = 0
+    for plot in state.plots:
+        weeks.setdefault(plot.sequence, f"{plot.course} wk {plot.week} · {plot.topic_title}")
+        if plot.last_reviewed is not None:
+            reached = max(reached, plot.sequence)
+    later = [seq for seq in sorted(weeks) if seq > reached]
+    return json.dumps({
+        "weeks": [{"seq": seq, "label": weeks[seq]} for seq in sorted(weeks)],
+        "next": later[0] if later else max(weeks),
+    })
+
+
+def desk_week_words(seq):
+    """The French and English pairs of one week, without repeats."""
+    words = {}
+    label = ""
+    for plot in state.plots:
+        if plot.sequence != int(seq):
+            continue
+        label = label or f"{plot.course} wk {plot.week} · {plot.topic_title}"
+        if plot.topic_type == "grammar":
+            pairs = [(item.get("fr"), item.get("en")) for item in plot.items]
+        else:
+            pairs = [plot_meaning(plot)]
+        for fr, en in pairs:
+            if fr and en:
+                words.setdefault(str(fr), str(en))
+    return json.dumps({"seq": int(seq), "label": label, "words": [{"fr": fr, "en": en} for fr, en in words.items()]})
+
+
+def desk_offline_results(right, total):
+    """Answers given on the offline set, possibly without the farm loaded, counted now."""
+    total = max(0, min(int(total), 500))
+    right = max(0, min(int(right), total))
+    for number in range(total):
+        record_practice("offlineset", number < right)
+    render()

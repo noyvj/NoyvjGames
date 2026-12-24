@@ -93,6 +93,7 @@ PRACTICE_MODES = {
     "cafe": "Café Rush",
     "quick": "Quick water",
     "fiveminute": "Five-minute set",
+    "offlineset": "Offline set",
     "wateropts": "Water options",
     "pairs": "Word Match",
     "gaps": "Grammar Gaps",
