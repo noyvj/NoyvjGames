@@ -97,3 +97,19 @@ def test_intents_are_a_swipeable_row_that_opens_into_a_damage_preview(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_heat_is_a_thick_bar_down_the_screen_edge(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        try:
+            engage(page)
+            page.wait_for_timeout(300)
+            bar = page.locator("#heat-gauge").bounding_box()
+            dock = page.locator("#action-main").bounding_box()
+            assert bar["x"] + bar["width"] >= 385 and bar["width"] >= 16 and bar["height"] > 500
+            assert bar["y"] + bar["height"] <= dock["y"]
+            assert page.evaluate("getComputedStyle(document.querySelector('#heat-gauge')).pointerEvents") == "none"
+            assert page.page_errors == []
+        finally:
+            browser.close()

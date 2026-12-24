@@ -29,6 +29,7 @@
     var key = [run.sector.id, run.fight_no, window.innerWidth, window.innerHeight, document.documentElement.getAttribute("data-text-scale")].join();
     if (key === sized) return;
     var ad = document.querySelector(".ad-bar");
+    document.documentElement.style.setProperty("--dock-h", $("action-main").offsetHeight + "px");
     var dock = $("action-main").offsetHeight + (ad ? ad.offsetHeight : 0);
     var room = window.innerHeight - 52 - $("mission-panel").offsetHeight - dock - 16;
     var width = $("ring-panel").clientWidth;
