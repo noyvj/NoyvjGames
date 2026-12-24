@@ -73,6 +73,12 @@
     menu.setAttribute("aria-expanded", String(open));
     window.scrollTo(0, 0);
   });
+  // Choosing something from the raised menu puts it back below the card.
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".game-toolbar button")) return;
+    root.classList.remove("sol-menu-open");
+    menu.setAttribute("aria-expanded", "false");
+  });
 
   let start = null;
   document.addEventListener("touchstart", (e) => {

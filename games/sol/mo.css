@@ -14,8 +14,8 @@ html[data-carousel="on"] #sol-pager { order: -4; display: flex; align-items: cen
 html[data-carousel="on"] #game > [id$="-panel"], html[data-carousel="on"] #game > #captains-log[open] { order: -2; }
 html[data-carousel="on"] #game > #away-report, html[data-carousel="on"] #game > #win-banner { order: -3; }
 html[data-carousel="on"] #game > [id$="-view"] { order: -1; min-height: calc(100vh - 230px); min-height: calc(100dvh - 230px); }
-html[data-carousel="on"] #game > .game-toolbar { display: none; order: -3; }
-html[data-carousel="on"].sol-menu-open #game > .game-toolbar { display: flex; }
+/* The toolbar sits below the world card; the pager's Menu button brings it up top. */
+html[data-carousel="on"].sol-menu-open #game > .game-toolbar { order: -3; }
 #sol-pager button { min-height: 44px; min-width: 44px; margin: 0; width: auto; border-radius: 10px; border: 1px solid rgba(90, 111, 176, 0.6);
   background: rgba(40, 50, 90, 0.85); color: #fff; font-size: 1rem; cursor: pointer; padding: 0 0.6rem; }
 #sol-pager button:disabled { opacity: 0.4; }
