@@ -1,0 +1,12 @@
+{
+  "start": {"gold": 150, "lives": 20},
+  "hp": {"per_wave": 9, "square_tenths": 7},
+  "bonus": {"base": 24, "per_wave": 3, "cap_wave": 30},
+  "max_per_kind": 40,
+  "kinds": [
+    {"kind": "beetle", "first_wave": 1, "count": 5, "per_wave_halves": 2, "gap": 8},
+    {"kind": "hare", "first_wave": 3, "count": 2, "per_wave_halves": 2, "gap": 7},
+    {"kind": "moth", "first_wave": 4, "count": 5, "per_wave_halves": 2, "gap": 3},
+    {"kind": "boar", "first_wave": 6, "count": 1, "per_wave_halves": 1, "gap": 18}
+  ]
+}

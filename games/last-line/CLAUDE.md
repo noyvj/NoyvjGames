@@ -20,7 +20,7 @@ Classic tower defense: place and upgrade defenses along a winding path against e
 | 3 | Wave resolver | `resolve_wave` (fixed-step sim inside), one placeholder tower and enemy, event log. Tests: determinism, bounded log | Done: `sim.py` (whole-number fixed steps, event log with a frame every 2 ticks), `content.py` + `towers.json` / `enemies.json` |
 | 4 | Board UI + replay | DOM grid, pads, build/sell, forecast display, Send wave, log replay with 1x/2x/4x/pause/skip | Done: `index.html`, `board.css`, `app-*.js`, `run.py`, `view.py`, `game.py`; replay with 1x/2x/4x, pause, skip |
 | 5 | Endless run + save | Rosters (3 towers, 4 enemies), economy, lives, endless scaling, `{meta, run}` save with seed + wave, shared save widget. **First complete, playable game** | Done: 3 towers and 4 enemies, economy, endless scaling, `{meta, run}` save, shared save widget, mobile dock and HUD, `tools/bot.py` (balance). **First complete playable game** |
-| 6 | Settings + confirm + content JSON | As baseline milestone 4 | Not started |
+| 6 | Settings + confirm + content JSON | As baseline milestone 4 | Done: settings (text size, board and replay toggles, replay speed, health numbers, motion, contrast, theme), confirm dialogs for sell / new run / erase, `towers.json`, `enemies.json`, `waves.json` checked on load |
 | 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Not started |
 | 8 | Leaderboard | Register the board in `app/leaderboards.py`, `shared/leaderboard.js` include, run-end report, opt-in copy | Not started |
 | 9 | Achievements + changelog | As baseline milestone 5 | Not started |

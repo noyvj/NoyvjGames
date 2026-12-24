@@ -4,52 +4,40 @@ A wave is {"groups": [{"kind", "count", "gap", "delay"}], "hp": percent, "bonus"
 
 import seed as noyvj_seed
 
-from content import ENEMIES
+from content import ENEMIES, WAVES
 
-FIRST_WAVE = {"beetle": 1, "hare": 3, "moth": 4, "boar": 6}
-MAX_PER_KIND = 40
 THEMES = ("mixed", "rush", "swarm", "brute")
-START_GOLD = 150
-START_LIVES = 20
+FAVOURED = {"rush": "hare", "swarm": "moth", "brute": "boar"}
+START_GOLD = WAVES["start"]["gold"]
+START_LIVES = WAVES["start"]["lives"]
 
 
 def endless_hp(wave):
     """Health grows with a gentle curve, so towers must keep improving."""
     over = max(0, wave - 1)
-    return 100 + 9 * over + over * over * 7 // 10
+    return 100 + WAVES["hp"]["per_wave"] * over + over * over * WAVES["hp"]["square_tenths"] // 10
 
 
 def wave_bonus(wave):
-    return 24 + 3 * min(wave, 30)
-
-
-def _counts(wave):
-    return {
-        "beetle": 4 + wave,
-        "hare": 2 + (wave - 3),
-        "moth": 5 + (wave - 4),
-        "boar": 1 + (wave - 6) // 2,
-    }
+    return WAVES["bonus"]["base"] + WAVES["bonus"]["per_wave"] * min(wave, WAVES["bonus"]["cap_wave"])
 
 
 def endless_wave(seed_text, wave):
+    """The kinds unlocked by this wave, in a seeded order, one of them favoured from wave four on."""
     rng = noyvj_seed.Rng("%s/wave/%d" % (seed_text, wave))
-    kinds = [k for k, first in FIRST_WAVE.items() if k in ENEMIES and wave >= first]
+    rows = {r["kind"]: r for r in WAVES["kinds"] if wave >= r["first_wave"] and r["kind"] in ENEMIES}
     theme = THEMES[rng.below(len(THEMES))] if wave >= 4 else "mixed"
-    favoured = {"rush": "hare", "swarm": "moth", "brute": "boar"}.get(theme)
-    counts = _counts(wave)
+    favoured = FAVOURED.get(theme) if FAVOURED.get(theme) in rows else None
     groups = []
     delay = 0
-    for kind in rng.shuffled(kinds):
-        count = counts[kind]
-        if favoured and kind != favoured:
-            count = count * 2 // 3
-        elif favoured:
-            count = count * 3 // 2
-        count = max(1, min(MAX_PER_KIND, count))
-        gap = {"beetle": 8, "hare": 7, "moth": 3, "boar": 18}[kind]
-        groups.append({"kind": kind, "count": count, "gap": gap, "delay": delay})
-        delay += 15 + count * gap // 2
+    for kind in rng.shuffled(list(rows)):
+        row = rows[kind]
+        count = row["count"] + (wave - row["first_wave"]) * row["per_wave_halves"] // 2
+        if favoured:
+            count = count * 3 // 2 if kind == favoured else count * 2 // 3
+        count = max(1, min(WAVES["max_per_kind"], count))
+        groups.append({"kind": kind, "count": count, "gap": row["gap"], "delay": delay})
+        delay += 15 + count * row["gap"] // 2
     return {"groups": groups, "hp": endless_hp(wave), "bonus": wave_bonus(wave)}
 
 

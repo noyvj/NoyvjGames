@@ -10,9 +10,10 @@
 
   var PREFIX = "last-line-";
   var MIN_SCALE = 0.85, MAX_SCALE = 1.5, STEP = 0.1, DEFAULT_SCALE = 1.0;
-  var BOXES = [["route", "route-checkbox"], ["forecast", "forecast-checkbox"], ["shots", "shots-checkbox"], ["animate", "animate-checkbox"]];
+  var BOXES = [["route", "route-checkbox"], ["forecast", "forecast-checkbox"], ["replay", "replay-checkbox"], ["shots", "shots-checkbox"], ["animate", "animate-checkbox"]];
+  var SPEEDS = [1, 2, 4];
   var root = document.documentElement;
-  var values = { route: true, forecast: true, shots: true, animate: true, contrast: false, reducedMotion: false };
+  var values = { route: true, forecast: true, replay: true, shots: true, animate: true, numbers: false, speed: 1, contrast: false, reducedMotion: false };
 
   function get(key) { try { return window.localStorage.getItem(PREFIX + key); } catch (e) { return null; } }
   function set(key, value) { try { window.localStorage.setItem(PREFIX + key, String(value)); } catch (e) { /* not worth breaking the control */ } }
@@ -33,6 +34,9 @@
   function read() {
     BOXES.forEach(function (b) { values[b[0]] = get(b[0]) !== "false"; });
     values.contrast = get("contrast") === "true";
+    values.numbers = get("numbers") === "true";
+    var speed = parseInt(get("speed"), 10);
+    values.speed = SPEEDS.indexOf(speed) >= 0 ? speed : 1;
     var motion = get("reduced-motion");
     values.reducedMotion = motion === "true" ? true : motion === "false" ? false : systemMotion();
     apply();
@@ -56,6 +60,8 @@
       BOXES.forEach(function (b) { if ($(b[1])) $(b[1]).checked = values[b[0]]; });
       motionBox.checked = values.reducedMotion;
       contrastBox.checked = values.contrast;
+      $("numbers-checkbox").checked = values.numbers;
+      $("speed-select").value = String(values.speed);
     }
     sync();
     toggle.addEventListener("click", function () {
@@ -65,6 +71,8 @@
     BOXES.forEach(function (b) {
       $(b[1]).addEventListener("change", function () { values[b[0]] = $(b[1]).checked; set(b[0], values[b[0]]); changed(); });
     });
+    $("numbers-checkbox").addEventListener("change", function () { values.numbers = $("numbers-checkbox").checked; set("numbers", values.numbers); changed(); });
+    $("speed-select").addEventListener("change", function () { values.speed = Number($("speed-select").value); set("speed", values.speed); changed(); });
     motionBox.addEventListener("change", function () { values.reducedMotion = motionBox.checked; set("reduced-motion", values.reducedMotion); changed(); });
     contrastBox.addEventListener("change", function () { values.contrast = contrastBox.checked; set("contrast", values.contrast); changed(); });
     $("text-size-decrease-button").addEventListener("click", function () { scale = applyScale(scale - STEP); });
@@ -83,6 +91,8 @@
       scale = applyScale(DEFAULT_SCALE);
       BOXES.forEach(function (b) { remove(b[0]); });
       remove("contrast");
+      remove("numbers");
+      remove("speed");
       remove("reduced-motion");
       read();
       sync();

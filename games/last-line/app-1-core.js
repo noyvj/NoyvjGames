@@ -12,7 +12,7 @@
     STORE_KEY: "last-line:state",
     BACKUP_KEY: "last-line:state-backup",
     ENGINE_MODULES: ["grid.py", "content.py", "maze.py", "hedge.py", "pads.py", "waves.py", "sim.py", "progress.py", "run.py", "view.py"],
-    DATA_FILES: ["towers.json", "enemies.json"],
+    DATA_FILES: ["towers.json", "enemies.json", "waves.json"],
     SHARED_MODULES: ["seed.py"]
   };
 

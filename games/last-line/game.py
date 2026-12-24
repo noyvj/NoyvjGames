@@ -10,6 +10,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   sell {pad}              take a tower down (full refund if it was bought since the last wave)
   send                    send the next wave: it is resolved at once and the reply carries its event log for the replay
   new {code?}             a new endless run, with a fresh garden or the one a code names
+  reset                   erase the run and everything remembered
 """
 
 import json
@@ -152,6 +153,9 @@ class Game:
             return self.send()
         if action == "new":
             return self.new_endless(request.get("code"))
+        if action == "reset":
+            self.load({})
+            return self.view("Everything has been erased.")
         return self.view("Unknown action.", ok=False)
 
 

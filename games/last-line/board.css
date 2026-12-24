@@ -47,3 +47,5 @@
   font-weight: 900; font-size: calc(90cqw / var(--n, 21)); text-shadow: 0 0 3px #000; z-index: 4; }
 .pop-leak { color: var(--bad); font-size: calc(140cqw / var(--n, 21)); }
 html[data-reduced-motion="true"] .enemy { transition: none; }
+.hp-number { position: absolute; top: 96%; font-size: calc(36cqw / var(--n, 21)); line-height: 1; color: var(--enemy-ink); background: var(--enemy); border-radius: 2px; padding: 0 1px; }
+.hp-number:empty { display: none; }

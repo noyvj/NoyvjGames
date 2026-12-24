@@ -1,4 +1,4 @@
-"""Last Line -- the data files (towers.json, enemies.json), loaded once and checked, so a bad edit fails with a plain message."""
+"""Last Line -- the data files (towers.json, enemies.json, waves.json), loaded once and checked, so a bad edit fails with a plain message."""
 
 import json
 import os
@@ -56,5 +56,28 @@ def check_enemies(data):
     return out
 
 
+def check_waves(data, enemies):
+    where = "waves.json"
+    for key in ("gold", "lives"):
+        _number(data["start"], key, where, 1)
+    for key in ("per_wave", "square_tenths"):
+        _number(data["hp"], key, where)
+    for key in ("base", "per_wave", "cap_wave"):
+        _number(data["bonus"], key, where)
+    _number(data, "max_per_kind", where, 1)
+    seen = set()
+    for row in data["kinds"]:
+        if row.get("kind") not in enemies or row["kind"] in seen:
+            raise ValueError(where + ": each kind must be a new enemy id, not %r" % row.get("kind"))
+        seen.add(row["kind"])
+        for key in ("first_wave", "count", "gap"):
+            _number(row, key, where, 1)
+        _number(row, "per_wave_halves", where)
+    if not any(row["first_wave"] == 1 for row in data["kinds"]):
+        raise ValueError(where + ": something has to come in the first wave")
+    return data
+
+
 TOWERS = check_towers(read_json("towers.json"))
 ENEMIES = check_enemies(read_json("enemies.json"))
+WAVES = check_waves(read_json("waves.json"), ENEMIES)

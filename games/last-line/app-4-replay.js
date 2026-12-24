@@ -33,6 +33,7 @@
     var bar = el("span", "hp");
     bar.appendChild(el("span", "hp-fill"));
     node.appendChild(bar);
+    node.appendChild(el("span", "hp-number"));
     node.style.width = node.style.height = (100 / rp.size) + "%";
     rp.nodes[id] = node;
     $("enemy-layer").appendChild(node);
@@ -69,6 +70,7 @@
       var node = enemyNode(rp, e[0]);
       place(node, e[1], e[2], rp.size);
       node.querySelector(".hp-fill").style.width = e[3] + "%";
+      setText(node.querySelector(".hp-number"), A.settings().numbers ? String(e[3]) : "");
       node.classList.toggle("slowed", e[4] === 1);
       alive[e[0]] = true;
     });
@@ -114,6 +116,15 @@
   A.startReplay = function (view) {
     var data = view.replay;
     var kindInfo = A.kindInfo || {};
+    speed = A.settings().speed;
+    Array.prototype.forEach.call(document.querySelectorAll(".speed-btn"), function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.speed) === speed)); });
+    if (!A.settings().replay) {
+      A.render();
+      setText($("board-message"), view.message);
+      A.announce(view.message);
+      if (A.afterWave) A.afterWave(view);
+      return;
+    }
     A.replay = { data: data, size: view.board.size, index: 0, paused: false, nodes: {}, timer: null, kindInfo: kindInfo };
     clearLayers();
     $("replay-bar").hidden = false;

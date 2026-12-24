@@ -53,12 +53,16 @@
     </div>
     <div class="settings-row"><label><input type="checkbox" id="route-checkbox" checked> Show the way the next wave will walk</label></div>
     <div class="settings-row"><label><input type="checkbox" id="forecast-checkbox" checked> Show what will grow and die back</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="replay-checkbox" checked> Play the replay (off jumps straight to the result)</label></div>
+    <div class="settings-row"><label for="speed-select">Replay starts at</label> <select id="speed-select"><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option></select></div>
     <div class="settings-row"><label><input type="checkbox" id="shots-checkbox" checked> Show shot lines and pop marks in the replay</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="numbers-checkbox"> Show each enemy's health as a number</label></div>
     <div class="settings-row"><label><input type="checkbox" id="animate-checkbox" checked> Smooth movement in the replay</label></div>
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="last-line-reset">Erase all progress</button> <span class="note">Erases the run, best wave and records. It asks first.</span></div>
   </section>
 
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>

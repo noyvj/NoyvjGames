@@ -141,6 +141,13 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { A.showToast("The code is " + code); });
       else A.showToast("The code is " + code);
     });
+    $("reset-button").addEventListener("click", function () {
+      A.askThen("last-line-reset", "Erase the run, your best wave and every record? This cannot be undone.", "Erase it all", function () {
+        if (A.replay) A.endReplay();
+        A.selected = null;
+        send({ action: "reset" });
+      }, false);
+    });
     document.addEventListener("keydown", onKey);
   };
 
