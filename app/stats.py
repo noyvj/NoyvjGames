@@ -75,6 +75,7 @@ STATS_FIELDS: dict[str, tuple[str, ...]] = {
     "thaw": (
         "region.round_number", "region.funds", "region.temperature",
         "region.average_acceleration_factor",
+        "cold_case.saved",  # GG-7: degrees saved on the daily Cold Case
     ),
     "loop": (
         "cycle_number", "funds", "total_extracted", "total_produced",

@@ -433,3 +433,15 @@ Recommended: yes.
 
 Recommended: yes.
 
+### TU1. Thaw Station upgrades: research credits are kept per device and are not given for runs you finished before this. OK?
+
+Recommended: yes.
+
+### TU2. Thaw Station upgrades: using the starter dampening (4%) makes a run unranked and switches off run codes for it. OK?
+
+Recommended: yes, so shared comparisons stay fair.
+
+### TU3. Thaw Station upgrades: the fourth preset splits Output and Preservation 50/50. OK?
+
+Recommended: yes.
+

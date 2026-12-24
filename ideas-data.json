@@ -493,6 +493,21 @@
        "n": "SB1",
        "text": "**Saboteur Puzzle (not on the hub yet): the contradiction check only judges the items you have marked, so it can never reveal an answer. OK?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "TU1",
+       "text": "**Thaw Station upgrades: research credits are kept per device and are not given for runs you finished before this. OK?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "TU2",
+       "text": "**Thaw Station upgrades: using the starter dampening (4%) makes a run unranked and switches off run codes for it. OK?** Recommended: yes, so shared comparisons stay fair.",
+       "answered": false
+      },
+      {
+       "n": "TU3",
+       "text": "**Thaw Station upgrades: the fourth preset splits Output and Preservation 50/50. OK?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

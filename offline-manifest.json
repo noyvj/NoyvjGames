@@ -3987,17 +3987,17 @@
     },
     {
      "path": "games/thaw/boot.js",
-     "bytes": 4772,
+     "bytes": 4793,
      "precached": true
     },
     {
      "path": "games/thaw/changelog.json",
-     "bytes": 25855,
+     "bytes": 26478,
      "precached": false
     },
     {
      "path": "games/thaw/community-compare.js",
-     "bytes": 3357,
+     "bytes": 4412,
      "precached": true
     },
     {
@@ -4017,7 +4017,7 @@
     },
     {
      "path": "games/thaw/game.py",
-     "bytes": 13985,
+     "bytes": 14005,
      "precached": true
     },
     {
@@ -4032,7 +4032,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59668,
+     "bytes": 59755,
      "precached": true
     },
     {
@@ -4067,7 +4067,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 63979,
+     "bytes": 64066,
      "precached": true
     },
     {
@@ -4099,6 +4099,11 @@
      "path": "games/thaw/sources.json",
      "bytes": 2893,
      "precached": false
+    },
+    {
+     "path": "games/thaw/station.js",
+     "bytes": 2746,
+     "precached": true
     },
     {
      "path": "games/thaw/style-1-base.css",
@@ -4137,7 +4142,7 @@
     },
     {
      "path": "games/thaw/thaw_challenge.py",
-     "bytes": 21479,
+     "bytes": 22650,
      "precached": true
     },
     {
@@ -4162,12 +4167,12 @@
     },
     {
      "path": "games/thaw/thaw_graphs.py",
-     "bytes": 17260,
+     "bytes": 17385,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_handlers.py",
-     "bytes": 22851,
+     "bytes": 23160,
      "precached": true
     },
     {
@@ -4177,12 +4182,12 @@
     },
     {
      "path": "games/thaw/thaw_mechanics.py",
-     "bytes": 19951,
+     "bytes": 20083,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_model.py",
-     "bytes": 28663,
+     "bytes": 28836,
      "precached": true
     },
     {
@@ -4197,12 +4202,12 @@
     },
     {
      "path": "games/thaw/thaw_presets.py",
-     "bytes": 14906,
+     "bytes": 15899,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_readouts.py",
-     "bytes": 20144,
+     "bytes": 20166,
      "precached": true
     },
     {
@@ -4212,7 +4217,7 @@
     },
     {
      "path": "games/thaw/thaw_renderer.py",
-     "bytes": 14362,
+     "bytes": 14551,
      "precached": true
     },
     {
@@ -4232,7 +4237,7 @@
     },
     {
      "path": "games/thaw/thaw_runstate.py",
-     "bytes": 4905,
+     "bytes": 5038,
      "precached": true
     },
     {
@@ -4262,17 +4267,22 @@
     },
     {
      "path": "games/thaw/thaw_setup.py",
-     "bytes": 17745,
+     "bytes": 18132,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_share.py",
-     "bytes": 18212,
+     "bytes": 18410,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_stabilise.py",
      "bytes": 17374,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/thaw_station.py",
+     "bytes": 7159,
      "precached": true
     },
     {
@@ -4513,6 +4523,16 @@
      "precached": true
     },
     {
+     "path": "shared/skill-tree.css",
+     "bytes": 5340,
+     "precached": true
+    },
+    {
+     "path": "shared/skill-tree.js",
+     "bytes": 23289,
+     "precached": true
+    },
+    {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
      "precached": true
@@ -4570,7 +4590,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15102372,
+   "bytes": 15146631,
    "bytes_complete": true
   },
   "loop": {
@@ -5212,7 +5232,7 @@
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 23188,
+     "bytes": 23767,
      "precached": false
     },
     {
@@ -5337,7 +5357,7 @@
     },
     {
      "path": "games/drift/drift_renderer.py",
-     "bytes": 21689,
+     "bytes": 21754,
      "precached": true
     },
     {
@@ -5402,7 +5422,7 @@
     },
     {
      "path": "games/drift/drift_visuals.py",
-     "bytes": 6251,
+     "bytes": 7333,
      "precached": true
     },
     {
@@ -5422,7 +5442,7 @@
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 55985,
+     "bytes": 56380,
      "precached": true
     },
     {
@@ -5432,22 +5452,22 @@
     },
     {
      "path": "games/drift/pc-config.json",
-     "bytes": 3043,
+     "bytes": 3157,
      "precached": false
     },
     {
      "path": "games/drift/pc.css",
-     "bytes": 5142,
+     "bytes": 6036,
      "precached": true
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 59762,
+     "bytes": 60291,
      "precached": true
     },
     {
      "path": "games/drift/pc.js",
-     "bytes": 6206,
+     "bytes": 6428,
      "precached": true
     },
     {
@@ -5467,7 +5487,7 @@
     },
     {
      "path": "games/drift/shortcuts.js",
-     "bytes": 1340,
+     "bytes": 1552,
      "precached": true
     },
     {
@@ -5503,6 +5523,11 @@
     {
      "path": "games/drift/terms.js",
      "bytes": 6251,
+     "precached": true
+    },
+    {
+     "path": "games/drift/townview.js",
+     "bytes": 23667,
      "precached": true
     },
     {
@@ -5780,7 +5805,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15087956,
+   "bytes": 15115715,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -19390,17 +19415,17 @@
     {
      "path": "games/overclock/pc.css",
      "bytes": 2316,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/pc.html",
      "bytes": 21469,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/pc.js",
      "bytes": 1950,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/progress.py",
