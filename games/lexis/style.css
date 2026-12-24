@@ -131,6 +131,14 @@ button[aria-disabled="true"]:hover { border-color: var(--edge); }
 .settings-row input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--btn-primary); vertical-align: middle; }
 .text-size-control { display: inline-flex; gap: 0.3rem; }
 
+/* Planet 4's wall: a lit tile is solid-edged and dotted, an unlit one dashed, so it never rests on colour. */
+.tile-wall { display: flex; flex-wrap: wrap; gap: 0.3rem; min-height: 1.4rem; }
+.tile { width: 1.4rem; height: 1.4rem; border: 2px dashed var(--line); border-radius: 4px; box-sizing: border-box; display: inline-block; }
+.tile.lit { border: 2px solid var(--edge); background: radial-gradient(circle, var(--text) 35%, var(--surface) 40%); }
+.glyph.number { border-bottom: 3px double var(--edge); }
+.message .glyph { margin-right: 0.5rem; }
+.placed { display: inline-flex; gap: 0.3rem; align-items: center; min-width: 7rem; }
+
 /* Two columns on a wide window, one column in the Classic layout. The wrappers do nothing until pc.css styles them. */
 .planet-cols, .planet-col { display: block; }
 

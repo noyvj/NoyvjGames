@@ -276,7 +276,7 @@
       var item = el("li", undefined, "info-page-source");
       if (fact.locked) {
         item.appendChild(el("strong", "Locked"));
-        item.appendChild(el("p", "Make contact with planet " + ({ pulse: 1, compound: 2, bridge: 3 })[fact.unlock] + " to read this one.", "info-page-source-note"));
+        item.appendChild(el("p", "Make contact with planet " + ({ pulse: 1, compound: 2, bridge: 3, tally: 4, turning: 5 })[fact.unlock] + " to read this one.", "info-page-source-note"));
         list.appendChild(item);
         return;
       }
@@ -333,5 +333,6 @@
   A.addToMessage = addToMessage; A.loadChangelog = loadChangelog; A.renderAchievements = renderAchievements;
   A.renderBridge = renderBridge; A.renderInfo = renderInfo; A.renderReport = renderReport;
   A.renderStory = renderStory; A.setToggleState = setToggleState; A.showToast = showToast;
+  A.stockDiff = stockDiff;
   A.tokenOfMessage = tokenOfMessage; A.wirePanelToggle = wirePanelToggle;
 })();
