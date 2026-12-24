@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A hint ladder on the timeline: a nudge, then where one moment belongs, then the answer (which works like Show the answer). Nothing shows until you ask."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy adds a short method tip for each way to play and keeps the earlier / later arrows on; Hard leaves the arrows off. Puzzles, sources and achievements are the same, and you can change your mind at any time."
     },
     {

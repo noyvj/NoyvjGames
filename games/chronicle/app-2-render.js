@@ -43,6 +43,7 @@
       hints.disabled = A.level() !== "normal";     // Easy and Hard decide this one; the saved setting is left alone
     }
     renderMethodTip();
+    if (A.hintLadder) A.hintLadder.refresh();
     restoreFocus();
   }
 

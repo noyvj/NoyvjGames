@@ -322,8 +322,19 @@
     window.NoyvjDifficulty.onChange(function (d) { if (d.game === "chronicle") render(); });
   }
 
+  // QI-54: the shared hint ladder for the timeline puzzle; its answer rung is the game's own "Show the answer"
+  function wireHints() {
+    if (!window.NoyvjHints) return;
+    A.hintLadder = window.NoyvjHints.mount("#hint-slot", {
+      game: "chronicle",
+      getPuzzle: function () { return A.view && !A.view.empty ? A.view.ladder : null; },
+      onReveal: function (rung) { if (rung === "answer") act({ action: "show_answer" }); }
+    });
+  }
+
   function init() {
     wire();
+    wireHints();
     wireDifficulty();
     mountCopyResult();
     var cached = jsonParse(lsGet(LS_VIEW) || "null");
