@@ -40,3 +40,7 @@ html[data-layout="pc"] .legend { font-size: 0.85rem; }
 .order-row { display: flex; gap: 0.3rem; align-items: center; font-size: 0.82rem; }
 .order-name { flex: 1 1 auto; min-width: 0; }
 .order-row button { min-height: 2.1rem; padding: 0.2rem 0.55rem; }
+.board-view.placing .pad-btn { cursor: crosshair; }
+.ghost-body { fill: var(--tower-cell); fill-opacity: 0.75; stroke: var(--focus); stroke-width: 0.18; stroke-dasharray: 0.4 0.2; }
+.ghost-body.short { fill: var(--bad); }
+.ghost-letter { font: 800 1.1px system-ui, sans-serif; fill: var(--tower-ink); }

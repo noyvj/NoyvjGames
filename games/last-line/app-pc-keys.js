@@ -58,9 +58,46 @@
     A.arm(null);
   }, true);
 
+  // ---- the ghost: the picked tower and its reach on the plinth under the mouse; a click places it, a right click puts it down ----
+  var under = null;
+  function ghost() {
+    var g = A.marks("ghost");
+    var pad = under === null ? null : A.padAt(under);
+    $("board-view").classList.toggle("placing", Boolean(A.armed) && !A.replay);
+    if (!A.armed || !pad || pad.tower || A.replay || A.view.run.over) return;
+    var item = A.view.shop.filter(function (s) { return s.id === A.armed; })[0];
+    var short = item.cost > A.view.run.gold;
+    A.drawRing(g, pad, pad.reach[A.armed]);
+    A.svg(g, "circle", { cx: pad.x + 0.5, cy: pad.y + 0.5, r: 0.75, class: "ghost-body" + (short ? " short" : "") });
+    A.svg(g, "text", { x: pad.x + 0.5, y: pad.y + 0.9, class: "ghost-letter", "text-anchor": "middle" }, short ? "×" : item.letter);
+  }
+  $("board").addEventListener("mouseover", function (e) {
+    var b = e.target.closest("button[data-cell]");
+    under = b ? Number(b.getAttribute("data-cell")) : null;
+    ghost();
+  });
+  $("board").addEventListener("mouseleave", function () { under = null; ghost(); });
+  $("board-view").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cell]");
+    if (!b || !A.armed || e.shiftKey) return;
+    var pad = A.padAt(Number(b.getAttribute("data-cell")));
+    if (!pad || pad.tower) return;                                   // a built plinth: select it as usual
+    e.stopPropagation();
+    A.buildArmed(pad.cell);
+  }, true);
+  $("board-view").addEventListener("contextmenu", function (e) {
+    if (!A.armed) return;                                            // nothing in hand: the plinth menu opens instead
+    e.preventDefault();
+    e.stopPropagation();
+    A.arm(null);
+  }, true);
+
+  A.renderers.push(ghost);
   A.renderers.push(function () {
     var holder = $("tower-palette");
     holder.textContent = "";
+    $("keys-note").textContent = "Keys: 1 2 3 pick a tower, Q and E step through plinths, Enter builds, U upgrades, X sells, N sends. " +
+      "Right click or Esc puts a picked tower down.";
     A.view.shop.forEach(function (s, n) {
       var b = A.button("palette-btn", "", function () { A.arm(A.armed === s.id ? null : s.id); });
       b.appendChild(el("kbd", null, String(n + 1)));
