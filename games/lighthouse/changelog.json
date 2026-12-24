@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "On the big screen you can now click the lamp, the clockwork or a trouble spot in the picture itself; drop a round storm scope anywhere (O); move a camera between the sea, the gallery and the lantern room (C); and frame the scene like a film, with grain if you like. The mail reader and the readout size sliders, which never appeared before, now do."
+    },
+    {
       "date": "2026-12-24",
       "entry": "A phone held upright now has a tall view: the rock on top, and your panels in a bottom sheet you can drag, tap or move with the arrow keys. A night summary strip in the header shows where you are with oil and repair; tap it for the full report. Settings can give you the long page back, and can also add a soft pulse once per beam sweep where the phone can vibrate."
     },

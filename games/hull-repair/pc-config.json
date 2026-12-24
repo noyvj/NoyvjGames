@@ -34,9 +34,12 @@
     ["Arrows", "Move the cursor"],
     ["Enter", "Pick up / put down a line"],
     ["Bksp", "Take a cell back"],
+    ["Ctrl+K", "Find a room by name"],
     ["Z", "Undo"],
+    ["Ctrl+Z / Ctrl+Y", "Undo / redo (or click the history list)"],
     ["Tab", "Pick up the next unjoined line (Shift+Tab: previous)"],
     ["C", "Pulse the open cells (board focused)"],
+    ["L", "Lock or unlock a finished line (or right-click it)"],
     ["F", "Focus: hide the side panels"],
     ["Esc", "Let go / menu / close window"],
     ["?", "All shortcuts"]
