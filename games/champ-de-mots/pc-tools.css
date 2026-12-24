@@ -93,3 +93,19 @@ body.champ-desk-open:not(:has(.pc-window-frame:not([hidden]):not(.champ-desked))
 .champ-palette-kind { min-width: 5.5rem; font-size: 0.72rem; opacity: 0.7; text-transform: uppercase; }
 .champ-palette-detail { opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 #farm .plot.champ-found { outline: 3px solid #ffd54a; outline-offset: 3px; }
+
+/* Word search: docked at the side so the highlighted farm stays in view. */
+.champ-search {
+  position: fixed; z-index: 880; right: 0.6rem; top: 5rem; bottom: 0.6rem; width: min(21rem, 90vw); display: flex;
+  flex-direction: column; gap: 0.45rem; box-sizing: border-box; padding: 0.8rem; border-radius: 14px; font-size: 0.85rem;
+  background: #16151f; color: #f2f2f7; border: 1px solid rgba(216, 164, 92, 0.5); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.champ-search[hidden] { display: none; }
+.champ-search-row { display: flex; gap: 0.35rem; }
+.champ-search-row select { flex: 1; min-width: 0; }
+.champ-search-row button { margin: 0; flex: none; }
+.champ-search-count { margin: 0; opacity: 0.8; }
+.champ-search-list { list-style: none; margin: 0; padding: 0; overflow: auto; }
+.champ-search-hit { display: block; width: 100%; margin: 0 0 0.2rem; text-align: left; }
+html[data-layout="pc"] #farm .plot.champ-match { outline: 3px solid #ff7ad9; outline-offset: 1px; }
+html[data-layout="pc"] #farm .plot.champ-dim { opacity: 0.28; }

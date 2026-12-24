@@ -196,3 +196,19 @@ def test_ctrl_k_jumps_to_a_word_a_week_or_a_game(page):
     page.keyboard.type("verb racer")
     page.keyboard.press("Enter")
     page.wait_for_selector("#racer-panel", state="visible")
+
+
+def test_ctrl_f_searches_and_highlights_the_farm(page):
+    page.keyboard.press("Control+f")
+    page.wait_for_selector("#pc-search", state="visible")
+    page.fill("#pc-search-input", "boulangerie")
+    found = page.locator("#farm .plot.champ-match").count()
+    assert found >= 1 and page.locator("#farm .plot.champ-dim").count() > 500
+    page.click("#pc-search .champ-search-hit >> nth=0")
+    assert focused(page).startswith("plot-")
+    page.fill("#pc-search-input", "")
+    page.select_option("#pc-search select[aria-label='Tag']", "grammar")
+    assert "match" in page.inner_text("#pc-search .champ-search-count")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#pc-search", state="hidden")
+    assert page.locator("#farm .plot.champ-dim").count() == 0
