@@ -1,0 +1,41 @@
+{
+  "windows": [
+    ["catalogue-panel", "catalogue-toggle-button", "Field Catalogue"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Anomaly Catalogue"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["catalogue-toggle-button", "📓"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#room-panel"],
+    "side": ["#station-panel", "#difficulty-panel", "#goals", "#hint-box", "#notes-panel"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "The station, hints and notes",
+  "hints": [
+    ["Arrows", "Move the crosshair"],
+    ["Enter", "Tap"],
+    ["C", "Flip frames"],
+    ["L", "Look closer"],
+    ["1-7", "Name the kind"],
+    ["[ ]", "Change room"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
