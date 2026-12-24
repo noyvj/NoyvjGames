@@ -563,6 +563,8 @@
     render();
     soundFor(request, previous);
     persist();
+    // phone.js and phone-extra.js redraw their own parts from this
+    document.dispatchEvent(new CustomEvent("lg:view", { detail: { view: result, previous: previous, request: request } }));
     return result;
   }
   function guard(id, handler) {
@@ -605,32 +607,6 @@
       if (d < bestDist) { bestDist = d; best = pins[i]; }
     }
     return best;
-  }
-
-  // ---- mobile fit (R4-LGMO-10) -----------------------------------------------------------------------------
-  // "Fit" scales the board drawing to the width of the board panel (and back). The chips are laid out by the engine, so there is nothing
-  // to snap on a grid: the idea's snap toggle is not built. The choice is per device (localStorage), applied on load, and a class on the
-  // holder, so it survives every re-render of the SVG.
-  var FIT_KEY = "logic-gates:fit-board";
-  function fitOn() { return lsGet(FIT_KEY) === "1"; }
-  function applyFit() {
-    var on = fitOn();
-    var holder = $("board-holder");
-    if (holder) holder.classList.toggle("lg-fit", on);
-    var b = $("lg-fit-btn");
-    if (b) b.setAttribute("aria-pressed", String(on));
-    var scroller = $("board-scroll");
-    if (on && scroller) scroller.scrollLeft = 0;
-  }
-  function initMobileTools() {
-    var b = $("lg-fit-btn");
-    if (!b) return;
-    b.addEventListener("click", function () {
-      lsSet(FIT_KEY, fitOn() ? "0" : "1");
-      applyFit();
-      announce(fitOn() ? "Board fitted to the screen." : "Board at full size, scroll sideways to see all of it.");
-    });
-    applyFit();
   }
 
   function wire() {
@@ -679,7 +655,7 @@
       else if (e.touches.length === 1 && tap2) tap2 = null;
     }, { passive: true });
     document.addEventListener("touchmove", function (e) {
-      if (tap2 && Math.hypot(e.touches[0].clientX - tap2.x, e.touches[0].clientY - tap2.y) > 12) tap2.moved = true;
+      if (tap2 && (Math.hypot(e.touches[0].clientX - tap2.x, e.touches[0].clientY - tap2.y) > 12 || (window.LogicGatesZoom && window.LogicGatesZoom.pinching()))) tap2.moved = true;
     }, { passive: true });
     document.addEventListener("touchend", function (e) {
       if (!tap2 || e.touches.length > 0) return;       // wait until every finger is up
@@ -689,7 +665,6 @@
     }, { passive: true });
     document.addEventListener("touchcancel", function () { tap2 = null; }, { passive: true });
 
-    initMobileTools();
     document.addEventListener("keydown", onKey);
   }
 
@@ -739,6 +714,7 @@
     if (window.GameTutorial) window.GameTutorial.init(window.logicGatesTutorialSteps ? window.logicGatesTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "logic-gates" });
   }
 
+  window.LogicGatesPage = { send: send, view: function () { return view; }, announce: announce };
   wire();
   boot().catch(function (err) {
     $("engine-status").textContent = "The workshop could not start (" + err + "). Reload to try again.";

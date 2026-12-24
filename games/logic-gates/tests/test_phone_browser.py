@@ -1,0 +1,54 @@
+"""The phone controls in a real browser at 320px: zoom (R4-LGMO-3)."""
+
+import contextlib
+
+from browser_helpers import open_game
+
+# A synthetic two-finger gesture on the board box: fingers start `a` apart and end `b` apart.
+PINCH = """([a, b]) => {
+  const sc = document.getElementById('board-scroll'), r = sc.getBoundingClientRect(), y = r.top + 30, x = r.left + r.width / 2;
+  const t = (id, px) => new Touch({ identifier: id, target: sc, clientX: px, clientY: y });
+  const fire = (type, list) => sc.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: list, changedTouches: list }));
+  fire('touchstart', [t(1, x - a / 2), t(2, x + a / 2)]);
+  fire('touchmove', [t(1, x - b / 2), t(2, x + b / 2)]);
+  fire('touchend', []);
+}"""
+
+
+@contextlib.contextmanager
+def phone(base, width=320, height=640):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.wait_for_selector("#lg-board")
+        yield page
+        assert not page.page_errors, page.page_errors
+        browser.close()
+
+
+def no_sideways_scroll(page):
+    return page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+
+def level(page):
+    return page.inner_text("#zoom-level")
+
+
+def test_zoom_buttons_keys_pinch_and_double_tap(base):
+    with phone(base) as page:
+        assert level(page) == "100%"
+        page.click("#zoom-in-button")
+        assert level(page) == "125%"
+        page.click("#switch-A")                      # a redraw keeps the zoom
+        assert level(page) == "125%"
+        page.evaluate("document.activeElement.blur()")
+        page.keyboard.press("-")
+        assert level(page) == "100%"
+        page.evaluate(PINCH, [60, 120])
+        assert level(page) == "200%"
+        assert page.evaluate("document.getElementById('board-scroll').scrollWidth > document.getElementById('board-scroll').clientWidth")
+        assert no_sideways_scroll(page)
+        for _ in range(2):
+            page.click("#board-scroll", position={"x": 140, "y": 8})
+        assert page.get_attribute("#lg-fit-btn", "aria-pressed") == "true"
+        assert page.evaluate("document.getElementById('board-scroll').scrollWidth <= document.getElementById('board-scroll').clientWidth + 1")

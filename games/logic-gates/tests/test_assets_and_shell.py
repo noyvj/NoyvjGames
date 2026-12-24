@@ -33,6 +33,16 @@ def test_every_id_app_js_uses_exists_in_the_page():
     assert used <= ids, f"app.js uses ids the page lacks: {sorted(used - ids)}"
 
 
+def test_every_id_the_phone_scripts_use_exists_in_both_pages():
+    for name in sorted(p.name for p in GAME_DIR.glob("phone*.js")):
+        used = set(re.findall(r'\$\("([^"]+)"\)', (GAME_DIR / name).read_text(encoding="utf-8")))
+        for page in ("index.html", "pc.html"):
+            html = (GAME_DIR / page).read_text(encoding="utf-8")
+            ids = set(re.findall(r'\bid="([^"]+)"', html))
+            assert f'<script src="{name}"></script>' in html, (page, name)
+            assert used - {"lg-board"} <= ids, f"{name} uses ids {page} lacks: {sorted(used - ids)}"
+
+
 def test_the_page_has_the_standard_shared_includes_in_the_usual_order():
     order = ["layout-pref.js", "theme-light-games.css", "style.css", "info-page.css", "theme.js", "lite-mode.js", "error-boundary.js",
              "perf-mark.js", "debug-overlay.js", "info-footer.js", "site-settings.js", "settings.js", "ad-bar.css", "achievement-share.js",

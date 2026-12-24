@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-logic-gates.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/personal-best.css">
 <link rel="stylesheet" href="../../shared/difficulty.css">
@@ -201,7 +202,10 @@
     <section id="board-panel" class="panel" aria-labelledby="board-heading">
       <h2 id="board-heading">Board</h2>
       <p id="wiring-status" class="note" aria-live="polite"></p>
-      <div class="lg-mobile-tools"><button type="button" id="lg-fit-btn" aria-pressed="false" title="Scale the whole circuit to the width of the screen">Fit board to screen</button></div>
+      <div class="lg-mobile-tools">
+        <button type="button" id="zoom-out-button" aria-label="Zoom out">&minus;</button><span id="zoom-level" class="lg-zoom-level" aria-live="polite">100%</span><button type="button" id="zoom-in-button" aria-label="Zoom in">+</button>
+        <button type="button" id="lg-fit-btn" aria-pressed="false" title="Scale the whole circuit to the width of the screen (or double-tap the board)">Fit board to screen</button>
+      </div>
       <div id="board-scroll" class="board-scroll" tabindex="0" role="group" aria-label="Circuit drawing (scrolls sideways when it is wide)">
         <div id="board-holder"></div>
       </div>
@@ -290,6 +294,7 @@
 </div>
 <script src="chip-drawer.js"></script>
 <script src="app.js"></script>
+<script src="phone.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -310,6 +315,7 @@
       "On the board (focus not in a field): U undoes the last edit, N goes to the next level",
       "Desktop layout: A, O and X add an AND, OR or XOR chip, Shift+N adds a NOT (a gate you have not earned yet is ignored)",
       "Click a row of the truth table, or press Enter on it, to set the switches to that row",
+      "Board zoom: + and - zoom in and out, 0 fits the whole board (on a touch screen: pinch, two-finger drag, double-tap)",
       "Round pins on the drawing are for mouse and touch; the lists in Parts do the same job from the keyboard",
     ],
   });

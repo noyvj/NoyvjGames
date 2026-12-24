@@ -176,7 +176,7 @@ td.want-differs { font-weight: 700; }
 .changelog-date { font-size: 0.8rem; color: var(--muted); }
 .changelog-entry { margin: 0.5rem 0; }
 
-/* --- phone extras (R4-LGMO-1, -2, -8, -10): all behind max-width 600px; none of it shows on Desktop ------------------------- */
+/* --- phone extras (R4-LGMO-1, -2, -8, -10): all behind max-width 600px; none of it shows on Desktop (zoom and fit: phone.css) ------------------------- */
 .chapter-cards-container, .chip-drawer, .lg-mobile-tools { display: none; }
 .chapter-card {
   flex: 0 0 85%; scroll-snap-align: center; box-sizing: border-box;
@@ -220,13 +220,6 @@ td.want-differs { font-weight: 700; }
   .chip-drawer:not(.open) .chip-drawer-content { visibility: hidden; }
   .chip-drawer-content button { flex-shrink: 0; min-height: 44px; }
   html:not([data-layout="pc"]) #game { padding-bottom: 5rem; }
-
-  /* fit the board to the screen width */
-  .lg-mobile-tools { display: flex; gap: 0.4rem; margin: 0 0 0.5rem; }
-  .lg-mobile-tools button { min-height: 44px; font-size: 0.85rem; }
-  .lg-mobile-tools button[aria-pressed="true"] { background: var(--btn-primary); color: var(--on-primary); border-color: var(--hover-edge); }
-  #board-holder.lg-fit { width: 100%; }
-  #board-holder.lg-fit .lg-board { width: 100%; height: auto; }
 
   /* a wire is armed: the pins read as bigger targets (taps near a pin also count, see magnetPin in app.js) */
   #board-holder.lg-wiring .lg-pin { r: 10px; }

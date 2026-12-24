@@ -1,0 +1,10 @@
+/* Logic Gates phone controls (phone.js, phone-extra.js). Classic page only; nothing here shows on the Desktop page. */
+@media (max-width: 600px), (pointer: coarse) {
+  html:not([data-layout="pc"]) .lg-mobile-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+  .lg-mobile-tools button { min-height: 44px; min-width: 44px; font-size: 0.85rem; }
+  .lg-mobile-tools button[aria-pressed="true"] { background: var(--btn-primary); color: var(--on-primary); border-color: var(--hover-edge); }
+  .lg-zoom-level { min-width: 3.4em; text-align: center; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+  html:not([data-layout="pc"]) #board-scroll { max-height: 70vh; overflow: auto; touch-action: pan-x pan-y; }
+  #board-holder.lg-fit { width: 100%; }
+  #board-holder.lg-fit .lg-board { margin: 0 auto; }
+}
