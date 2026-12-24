@@ -219,3 +219,9 @@ html[data-theme="light"] .pc-part--armed, html[data-theme="light"] .pc-tile--cho
 
 /* The floating weekly card (shared/weekly.js) sits above the function-key bar instead of over its last keys. */
 html[data-layout="pc"] .noyvj-weekly { bottom: 92px; }
+
+/* Below 1600px the plant board comes first and the chart follows it (F5 or the Chart key scrolls to it). */
+@media (max-width: 1599px) {
+  #pc-stage > .supplychart-panel { order: 1; }
+  #pc-stage > #plant-mix, #pc-stage > #pc-hintbar { order: 2; }
+}
