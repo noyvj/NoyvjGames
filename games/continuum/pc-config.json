@@ -254,6 +254,8 @@
       "#speed-controls"
     ],
     "stagebar": [
+      "#difficulty-slot",
+      "#method-tip",
       "#camera-preset-buttons"
     ],
     "stage": [
