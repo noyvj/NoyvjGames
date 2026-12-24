@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Orbit Maths",
+  "description": "Short maths puzzles in a rocket-launch frame: ratios, speeds, fuel and orbits. Work through the launch checklist and light up the rocket, with nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/orbit-maths/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/orbit-maths.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Short session"
+  ],
+  "dateCreated": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "timeRequired": "PT5M"
+}

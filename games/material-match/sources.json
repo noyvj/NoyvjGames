@@ -370,12 +370,12 @@
   "inspiration": [
     {
       "title": "Ashby plots",
-      "kind": "method",
+      "kind": "other",
       "note": "Charts that set one material property against another. The shelf's sort and filter is a small, friendly version of that comparison."
     },
     {
       "title": "Workshop and logic puzzles",
-      "kind": "genre",
+      "kind": "other",
       "note": "Puzzles whose answer can be reasoned out from the clues, with no timer. No characters, art, levels or music are taken from any game."
     }
   ],

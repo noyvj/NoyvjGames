@@ -76,6 +76,16 @@ THEMES = {
     "slingshot": (["#121a30", "#070b16"], "stars", "#f1d58a", "#141a24", ("letter", "S", "#ffffff")),
     "radio-decode": (["#11242a", "#070c0d"], "stars", "#6ff0c2", "#141a24", ("letter", "R", "#ffffff")),
     "robot-repair-shop": (["#16262a", "#0b1012"], "stars", "#6fb9ac", "#141a24", ("letter", "R", "#ffffff")),
+    "ai-mistakes": (["#1b2030", "#0c0e13"], "stars", "#ffbe62", "#141a24", ("letter", "A", "#ffffff")),
+    "binary-bakery": (["#2a1a12", "#140c09"], "stars", "#ffc678", "#141a24", ("letter", "B", "#ffffff")),
+    "circuit-playground": (["#152530", "#0b1013"], "stars", "#8ad0e6", "#141a24", ("letter", "C", "#ffffff")),
+    "last-line": (["#16241b", "#0a100c"], "stars", "#9fe0b0", "#141a24", ("letter", "L", "#ffffff")),
+    "material-match": (["#2a231a", "#12100d"], "stars", "#f2c078", "#141a24", ("letter", "M", "#ffffff")),
+    "orbit-maths": (["#142046", "#070b18"], "stars", "#ffb45c", "#141a24", ("letter", "O", "#ffffff")),
+    "overclock": (["#1d1636", "#0b0918"], "stars", "#ffb454", "#141a24", ("letter", "O", "#ffffff")),
+    "pattern-match": (["#161b36", "#080a14"], "stars", "#a9c1ff", "#141a24", ("letter", "P", "#ffffff")),
+    "query-the-archive": (["#17202f", "#090b10"], "stars", "#8fd0ff", "#141a24", ("letter", "Q", "#ffffff")),
+    "repair-the-ships-code": (["#131c30", "#080b12"], "stars", "#7fc4ff", "#141a24", ("letter", "R", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))
