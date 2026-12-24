@@ -112,9 +112,9 @@ Recommended: yes.
 
 Recommended: no, keep Review untimed; the reel can use the practice screens only.
 
-### Cm5. Champ: should the farm layout sandbox's decor (L-11) be earned by achievements (coin-free, matching your answer to La3)?
+### Cm5. Champ: the farm decor (L-11) is now built as bought with watering coins, following your La3 answer. Is that right, or should it be earned by achievements instead?
 
-Recommended: yes.
+Recommended: yes, keep it coin-bought.
 
 ### Tm1. Teach the Machine: the shelves still unlock when you clear any five of the eight on the previous shelf (as the plan said). Should every lesson be open from the start instead, as with the other games?
 
@@ -360,3 +360,23 @@ Recommended: keep 30 (you like games that are easy to 100%).
 
 Recommended: yes, as long as the shown answer is enough to clear the tape.
 
+
+### Cm6. Champ: should a right answer in the village also water its plot, as Market day and Voyage do? (Now it only adds to the practice score, like the crossword.)
+
+Recommended: yes.
+
+### Af9. Aftermath: an Extended Run pays far more knowledge than a 7-event run (about 10 times the resources). Scale its knowledge down with the custom-rules multiplier?
+
+Recommended: yes.
+
+### Af10. Aftermath's Mutation of the Day uses gentler numbers than the TODO example (the example paid about 46% more than a normal run). Keep the gentler ones?
+
+Recommended: yes.
+
+### Th9. May the backend keep a "degrees saved" field for the daily Cold Case, so Thaw can show how you compare (GG-7)?
+
+Recommended: yes.
+
+### Th10. May Thaw's research item GG-3 come off hold, with 1 credit per finished ladder run or Cold Case and upgrades costing 1, 2, 2 and 3?
+
+Recommended: yes.

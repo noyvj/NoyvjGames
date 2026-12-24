@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 140;
+const SW_VERSION = 143;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -403,6 +403,11 @@ const PRECACHE_URLS = [
   "games/aftermath/index.html",
   "games/aftermath/style.css",
   "games/aftermath/game.py",
+  "games/aftermath/aftermath_citizens.py",
+  "games/aftermath/aftermath_custom.py",
+  "games/aftermath/aftermath_mutation.py",
+  "games/aftermath/aftermath_profiles.py",
+  "games/aftermath/profiles.js",
   "games/aftermath/aftermath_boss.py",
   "games/aftermath/aftermath_districts.py",
   "games/aftermath/aftermath_districtsui.py",
@@ -520,6 +525,10 @@ const PRECACHE_URLS = [
   "games/thaw/settings.js",
   "games/thaw/style.css",
   "games/thaw/game.py",
+  "games/thaw/keyboard-focus.js",
+  "games/thaw/scientist-view.js",
+  "games/thaw/thaw_coldcase.py",
+  "games/thaw/thaw_scientist.py",
   "games/thaw/thaw_share.py",
   "games/thaw/thaw_challenge.py",
   "games/thaw/thaw_director.py",
@@ -681,6 +690,15 @@ const PRECACHE_URLS = [
   "games/champ-de-mots/index.html",
   "games/champ-de-mots/style.css",
   "games/champ-de-mots/game.py",
+  "games/champ-de-mots/champ_boss.py",
+  "games/champ-de-mots/champ_crossword.py",
+  "games/champ-de-mots/champ_layout.py",
+  "games/champ-de-mots/champ_minigames_reel.py",
+  "games/champ-de-mots/champ_quiz.py",
+  "games/champ-de-mots/champ_village.py",
+  "games/champ-de-mots/champ_visit.py",
+  "games/champ-de-mots/champ_voyage.py",
+  "games/champ-de-mots/farm-visit.js",
   "games/champ-de-mots/champ_cloze.py",
   "games/champ-de-mots/champ_cloze_data.py",
   "games/champ-de-mots/champ_detective.py",
