@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy adds a tip saying how much more capacity would cover everyone expected, without tagging your run. Hard leaves out the capacity planning forecast and the investment return box. No numbers change, every achievement stays open and old saves load as they were. Difficulty tiers and Legacy's Hard Mode are separate."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New on Desktop: the Town view (button beside the decisions, or press T). Your homes, learning centres and works depots stand on streets, dots (each a group of people) travel from the arrival point to the homes that house them, and anyone beyond Housing capacity waits at the reception hall. Pan and zoom by mouse or keyboard, and the light moves from morning to night with the rounds (or pick one). With Reduce Motion, lite mode or animations off, the dots simply stand at their doors. The Classic page keeps its simple skyline."
   },
   {

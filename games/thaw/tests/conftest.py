@@ -33,6 +33,7 @@ CATEGORIES = ["output", "preserve", "monitor"]
 PRESET_NAMES = ["growth", "preservation", "balanced"]
 
 ELEMENT_IDS = [
+    "easy-preview",
     "game",
     "round-display",
     "funds-display",
