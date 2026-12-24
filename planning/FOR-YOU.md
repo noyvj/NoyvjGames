@@ -303,3 +303,15 @@ Recommended: fine as it is unless it feels unfair to you.
 ### LL2. Last Line: "New Game" on the opening screen keeps a run in progress; only "New endless run" starts over. Should "New Game" reset the run instead?
 
 Recommended: keep it, so nobody loses a run by accident.
+
+### MM1. Material Match (not on the hub yet): the cheap / fair / dear price tags are invented for the game. Keep them?
+
+Recommended: keep them, as long as the game says they are invented.
+
+### MM2. Material Match: some strength figures are single-fibre values (cotton, wool, bamboo) and the About page says so. Is that acceptable?
+
+Recommended: yes, since it is labelled.
+
+### MM3. Material Match: the griddle brief asks for strength "at most" 200 MPa so that only cast iron fits. Is that acceptable?
+
+Recommended: yes unless the wording reads oddly when you play it.
