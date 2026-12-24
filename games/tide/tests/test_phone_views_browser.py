@@ -191,3 +191,21 @@ def test_holding_a_season_on_a_graph_opens_what_was_decided(base):
         assert page.is_visible("#tide-sheet")
         assert page.page_errors == []
         browser.close()
+
+
+def test_battery_saver_stops_every_animation_and_is_remembered(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        moving = "document.getAnimations().filter(a => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).length"
+        assert page.evaluate(moving) > 0
+        page.click("#tide-battery")
+        assert page.evaluate(moving) == 0
+        page.click("#advance-season-button")
+        assert page.evaluate(moving) == 0
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_function("document.documentElement.hasAttribute('data-tide-battery')")
+        page.set_viewport_size({"width": 900, "height": 700})
+        page.wait_for_function("!document.documentElement.hasAttribute('data-tide-battery')")
+        assert page.page_errors == []
+        browser.close()

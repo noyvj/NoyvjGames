@@ -130,3 +130,8 @@ html.tide-phone .tide-calm .tide-calm-actions button:disabled { opacity: 0.4; }
    above an open meter card. */
 html.tide-phone svg[data-crosshair] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .tide-sheet:not([hidden]) { z-index: 10002; }
+
+/* R4-TIMO-9: battery saver. No animation or transition anywhere, and the drifting backdrop is not painted at all. */
+html[data-tide-battery] *, html[data-tide-battery] *::before, html[data-tide-battery] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html[data-tide-battery] .ambient-bg-blobs, html[data-tide-battery] .ambient-bg-accent { display: none !important; }

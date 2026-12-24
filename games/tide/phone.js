@@ -546,6 +546,24 @@
     openDecisions(svg);
   });
 
+  // ---- R4-TIMO-9: battery saver: the water and sky hold still, and the screen only changes when you act ----------------------
+  // Every redraw in Tide already follows an action, so stopping the CSS animation is all it takes.
+  let saver = read("tide-battery-saver", "off") === "on";
+  const saverButton = button("🔋 Battery saver", { id: "tide-battery", class: "secondary" }, () => {
+    saver = !saver;
+    write("tide-battery-saver", saver ? "on" : "off");
+    applySaver();
+    say(saver ? "Battery saver on: waves and clouds hold still." : "Battery saver off.");
+  });
+  function applySaver() {
+    root.toggleAttribute("data-tide-battery", saver && T.isPhone());
+    saverButton.setAttribute("aria-pressed", saver ? "true" : "false");
+    saverButton.textContent = saver ? "🔋 Battery saver: on" : "🔋 Battery saver: off";
+  }
+  quick.appendChild(saverButton);
+  applySaver();
+  if (T.phoneQuery && T.phoneQuery.addEventListener) T.phoneQuery.addEventListener("change", applySaver);
+
   T.phone = { overlay: overlay, quick: quick, openSheet: openSheet, closeSheet: closeSheet, seasonFacts: seasonFacts, viewThen: viewThen,
     sheet: sheet, read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
