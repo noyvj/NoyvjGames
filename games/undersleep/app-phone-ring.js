@@ -49,12 +49,30 @@
     });
     setText($("picker-title"), at === null ? "Add a block" : "Add a block at " + A.hhmm(at));
     sheet.hidden = false;
+    sheet.classList.toggle("no-scroll", sheet.scrollHeight <= sheet.clientHeight);
     box.querySelector("button").focus({ preventScroll: true });
   };
   A.closePicker = close;
   $("picker-button").addEventListener("click", function () { A.openPicker(null); });
   $("picker-close").addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) close(); });
+
+  // ---- a swipe down closes it. A swipe only opens or closes the sheet; nothing is placed by it. ----------------------------------
+  var SWIPE = 50;
+  var from = null;
+  sheet.addEventListener("pointerdown", function (event) {
+    // the header always; the rest only when the sheet is not scrolling, so a scroll is never mistaken for a swipe
+    var inHead = event.target.closest(".sheet-head") && !event.target.closest("button");
+    from = inHead || sheet.scrollHeight <= sheet.clientHeight ? { x: event.clientX, y: event.clientY } : null;
+    sheet.classList.toggle("no-scroll", sheet.scrollHeight <= sheet.clientHeight);
+  });
+  sheet.addEventListener("pointerup", function (event) {
+    if (!from) return;
+    var down = event.clientY - from.y;
+    if (down > SWIPE && down > Math.abs(event.clientX - from.x)) close();
+    from = null;
+  });
+  sheet.addEventListener("pointercancel", function () { from = null; });
 
   // ---- a tap on an empty arc ------------------------------------------------------------------------------------------------
   var holder = $("ring-holder");
@@ -68,8 +86,10 @@
     if (!press) return;
     var start = press;
     press = null;
-    var tapped = Math.abs(event.clientX - start.x) < 10 && Math.abs(event.clientY - start.y) < 10;
+    var across = event.clientX - start.x, down = event.clientY - start.y;
+    var tapped = Math.abs(across) < 10 && Math.abs(down) < 10;
     if (tapped && start.where.radius > 104 && start.where.radius < 156) A.openPicker(start.where.minutes);
+    else if (down < -SWIPE && Math.abs(down) > Math.abs(across)) A.openPicker(null);       // swipe up from the ring
   });
   holder.addEventListener("pointercancel", function () { press = null; });
   // The tap that opened the sheet also fires a click where the finger was; keep it from pressing something in the sheet.
