@@ -1,4 +1,4 @@
-// R4-THPC, Desktop only: the round details window (THPC-9). Reads desk_data(); changes nothing in the run.
+// R4-THPC, Desktop only: the round details (THPC-9) and science log (THPC-10) windows. Reads desk_data(); changes nothing in the run.
 (function () {
   "use strict";
   const desk = window.ThawDesk;
@@ -85,4 +85,42 @@
     if (i !== null) desk.openRound(i + 1);
   });
   desk.onRender(() => { if (!panel.hidden) show(); });
+
+  // --- THPC-10: the science log, filtered ---------------------------------------------------------------------------
+  const KINDS = [["all", "Every type"], ["tipping", "Tipping"], ["milestone", "Milestones"], ["invest", "Invest"],
+    ["other", "Other"], ["pinned", "Pinned"]];
+  function select(label, options) {
+    const box = el("select", { "aria-label": label }, ...options.map(([v, t]) => el("option", { value: v, text: t })));
+    return box;
+  }
+  const regionPick = select("Region", [["all", "Every region"], ["A", "Region A"], ["B", "Region B"], ["C", "Region C"]]);
+  const kindPick = select("Event type", KINDS);
+  const search = el("input", { type: "search", maxlength: "60", placeholder: "Search the log", "aria-label": "Search the log" });
+  const count = el("p", { class: "desk-hint", role: "status" });
+  const list = el("ul", { class: "desk-list desk-log" });
+  const logPanel = desk.windowPanel("desk-log-panel", "Science log", "\u{1F4DC} Science log window", "Records", () => showLog());
+  logPanel.append(el("div", { class: "desk-tools" }, el("label", null, "Region ", regionPick), el("label", null, "Type ", kindPick), search), count, list);
+
+  function showLog() {
+    const d = desk.data();
+    if (!d) return;
+    const words = search.value.trim().toLowerCase();
+    const rows = d.log.filter((e) => (regionPick.value === "all" || e.region === regionPick.value)
+      && (kindPick.value === "all" || (kindPick.value === "pinned" ? e.pinned : e.kind === kindPick.value))
+      && (!words || `round ${e.round} region ${e.region} ${e.text}`.toLowerCase().includes(words))).reverse();
+    list.textContent = "";
+    rows.forEach((e) => list.append(el("li", null,
+      el("button", { type: "button", class: "desk-link", text: "Round " + e.round, title: "Open round " + e.round, onclick: () => desk.openRound(e.round) }),
+      ` Region ${e.region}: ${e.text}${e.pinned ? " (pinned)" : ""}`)));
+    count.textContent = d.log.length ? `${rows.length} of ${d.log.length} entries, newest first.` : "No key moments recorded yet.";
+  }
+  [regionPick, kindPick].forEach((box) => box.addEventListener("change", showLog));
+  search.addEventListener("input", showLog);
+  desk.openLog = function (regionLetter) {
+    regionPick.value = regionLetter || "all";
+    kindPick.value = "all";
+    search.value = "";
+    if (logPanel.hidden) logPanel.hidden = false; else showLog();
+  };
+  desk.onRender(() => { if (!logPanel.hidden) showLog(); });
 })();
