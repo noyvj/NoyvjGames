@@ -7,6 +7,7 @@ from js import document
 
 import herd_runstate as runstate
 import herd_modifiers as mods
+from herd_mix import MIX_EVEN, shift
 from herd_achievements import _display_milestone_toast
 from herd_crate import open_crate
 from herd_paddocks import PLOT_KINDS, clear_plot, place_plot
@@ -30,16 +31,33 @@ def pick_daily(boon_id):
 
 
 def set_mode(name, on):
-    """Turns the opt-in commodity or disaster mode on or off for this farm. True when it changed."""
+    """Turns the opt-in commodity, disaster, rival or work-split mode on or off for this farm. True when it changed."""
     farm = runstate.farm
-    if runstate.sandbox_active or name not in ("commodities", "disasters"):
+    if name == "mix":  # F-8: offered once poultry is unlocked
+        if runstate.sandbox_active or bool(on) == (farm.mix is not None) or (on and not farm.poultry_unlocked()):
+            return False
+        farm.mix = list(MIX_EVEN) if on else None
+        return True
+    if runstate.sandbox_active or name not in ("commodities", "disasters", "rivals"):
         return False
-    attr = "commodities_enabled" if name == "commodities" else "disasters_enabled"
+    attr = f"{name}_enabled"
     if getattr(farm, attr) == bool(on):
         return False
     setattr(farm, attr, bool(on))
     if name == "commodities" and not on:
         farm.contracts = {}
+    return True
+
+
+def move_work(segment, direction):
+    """F-8: one button press on the work split. True when it changed."""
+    farm = runstate.farm
+    if runstate.sandbox_active or farm.mix is None:
+        return False
+    new = shift(farm.mix, segment, direction)
+    if new is None:
+        return False
+    farm.mix = new
     return True
 
 
@@ -87,6 +105,9 @@ def on_modes_click(event=None):
             runstate.map_tool = arg
     elif kind == "plot":
         changed = on_map_plot(arg)
+    elif kind == "mix":
+        segment, _, step = arg.partition(":")
+        changed = step in ("+1", "-1") and move_work(segment, int(step))
     elif kind == "contract":
         changed = mods.sign_contract(runstate.farm, arg)
     else:

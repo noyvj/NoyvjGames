@@ -7,7 +7,7 @@ PLEDGE = (
     "Progress is only ever added. A named case stays named, a Codex page stays filled, and nothing expires or can be missed.",
     "No randomness anywhere: every case has one hidden rule, the same gate gives the same answer every time, and every case was checked by machine to be solvable from its starting examples and your own tests.",
     "Hints are free, only appear when you ask, and open one rung at a time. The answer is one tap away whenever you want it, and using it is never hidden or shamed: a case named with the answer showing simply holds at a bronze medal.",
-    "No audio, no ads inside the game, no purchases, and no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No ads inside the game, no purchases, and no leaderboards.",
 )
 
 FRAMING = ("Rule Finder is a small invented place: an old relay in a quiet signal room, a gate that lets some things through and stops "

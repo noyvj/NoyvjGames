@@ -22,7 +22,7 @@ PLEDGE = (
     "Nothing is timed. There is no clock, no energy, no waiting and no streak: a chart takes as long as you like and never changes while you think.",
     "Nothing can go wrong. Any line can be erased, undone or redone, and a constellation in your atlas stays there for good.",
     "No luck and no guessing. Every chart was proved by a program to have exactly one answer, and to be finished by following the numbers and the lines (one what-if at most).",
-    "No sound, no pictures from anywhere else (every star and line is drawn by the page), no purchases and no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No pictures from anywhere else (every star and line is drawn by the page), no purchases and no leaderboards.",
 )
 
 HOW = (

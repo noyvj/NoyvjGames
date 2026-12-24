@@ -16,7 +16,7 @@ PLEDGE = (
     "Progress is only ever added. Rewinding never takes away an ending, a collectable or a path you have tried.",
     "No randomness anywhere: the same choices always lead to the same place.",
     "Hints are free, only appear when you ask, and the answer is one tap away.",
-    "No audio, no purchases, no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No purchases, no leaderboards.",
 )
 
 HOW = (

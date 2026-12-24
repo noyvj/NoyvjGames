@@ -8,6 +8,7 @@ from js import document, setTimeout
 from pyodide.ffi import create_proxy
 
 import herd_runstate as runstate
+from herd_mix import herd_methane_factor
 from herd_rules import (
     DECOUPLING_MEASURES, DELTA_FADE_MS, DELTA_KEYS, MIN_COUPLING_RATIO, SAVE_NUDGE_EVERY, UNDO_PENALTY_FUNDS,
 )
@@ -41,7 +42,7 @@ def bulk_note_message():
     if units == 0:
         return "Grow Herd: nothing is affordable (or the cap blocks it) at this step size."
     before = runstate.farm.methane_this_round()
-    after = before + units * runstate.farm.coupling_ratio()
+    after = before + units * runstate.farm.coupling_ratio() * herd_methane_factor(runstate.farm)
     return (
         f"Grow Herd x{units} costs {total:g} in total; methane/round {before:.2f} → {after:.2f} ↑ "
         f"(herd {runstate.farm.herd_size} → {runstate.farm.herd_size + units})."

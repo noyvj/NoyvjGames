@@ -6,7 +6,7 @@ Seed: `planning/station-medic-plan.md` (Quick ideas round B1, TODO QI-13). Perso
 You are the only medic on Lowlight Station. Each shift a handful of crew arrive with signs; you choose scans and treatments from a small cabinet that restocks between shifts. A deduction and resource puzzle, never a race. Nobody dies on screen; a bad call costs a seal, and you can always restore the shift.
 
 ## Stack
-- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only. No audio, ever.
+- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only. No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code).
 - Fiction notice: every condition, scan and treatment is invented. No real medicine, drug or disease names, no dosing, no death words (a lint test enforces it).
 
 ## Core constraints (do not violate without asking)

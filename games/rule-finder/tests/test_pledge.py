@@ -49,7 +49,7 @@ def test_the_engine_reads_no_clock_and_no_random_source():
 def test_the_page_only_uses_one_cosmetic_timeout_and_no_interval_and_no_audio():
     uses = re.findall(r"(setInterval|setTimeout)\(", APP)
     assert uses == ["setTimeout"]                                  # the screen-reader announcement
-    assert "<audio" not in HTML and "new Audio" not in APP and "AudioContext" not in APP and "sfx" not in HTML.lower()
+    assert "<audio" not in HTML and "new Audio" not in APP and "AudioContext" not in APP and re.findall(r"shared/(sfx[a-z-]*)\.js", HTML) == ["sfx", "sfx-cues"]   # AU-3: only the shared chimes, off by default
 
 
 def test_the_sorters_answer_is_a_pure_function_of_the_case_and_the_item():

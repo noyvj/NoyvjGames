@@ -43,7 +43,7 @@ def test_no_banned_words_in_anything_the_player_reads():
 def test_the_page_uses_only_cosmetic_timeouts_and_no_interval_and_no_audio():
     uses = re.findall(r"(setInterval|setTimeout)\(", APP)
     assert set(uses) == {"setTimeout"} and len(uses) == 1                  # the screen-reader announcement only
-    assert "<audio" not in HTML and "new Audio" not in APP and "AudioContext" not in APP and "sfx" not in HTML.lower()
+    assert "<audio" not in HTML and "new Audio" not in APP and "AudioContext" not in APP and re.findall(r"shared/(sfx[a-z-]*)\.js", HTML) == ["sfx", "sfx-cues"]   # AU-3: only the shared chimes, off by default
     assert "Date.now" not in APP and "Math.random" not in APP and "performance.now" not in APP
     assert APP.count("new Date()") == 1                                    # only to name the day of the live About read
 

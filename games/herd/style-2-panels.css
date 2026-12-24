@@ -496,3 +496,10 @@ button.secondary:disabled::after {
     transform: none;
   }
 }
+
+/* F-4: the farm card button is not part of the printed report. */
+@media print {
+  .farm-card-row {
+    display: none !important;
+  }
+}

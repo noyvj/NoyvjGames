@@ -7,11 +7,11 @@ Give a maintenance robot a short list of instructions to clear a room (Lightbot 
 
 ## Stack
 - Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); the page script (`app-1-core.js` ... `app.js`) is glue only. Room and robot are SVG strings built in Python (`render.py`) so their markup is unit-tested.
-- Runs from any static server. No audio, ever. The playback animation is cosmetic and skippable; a run is computed instantly.
+- Runs from any static server. No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code). The playback animation is cosmetic and skippable; a run is computed instantly.
 
 ## Core constraints (do not violate without asking)
 1. `run.run(layout, program)` is a pure deterministic function of its inputs: no clock, no randomness (a test scans the engine).
-2. No timers, energy, grinding or progress loss; no roguelike, deck or card mechanics; no audio; no mandatory leaderboard; no all-good hero.
+2. No timers, energy, grinding or progress loss; no roguelike, deck or card mechanics; no audio files (optional shared chimes only); no mandatory leaderboard; no all-good hero.
 3. A failed run is never a dead end: the robot stops where it went wrong, says why in plain words, the list stays editable.
 4. Every room has a reference solution (`ref`, text form of `dsl.py`) whose length is its par; tests run every one. Flat rooms (no loops) are also checked against the breadth-first solver (`tools/solver.py`) so par is the true minimum.
 5. Medals: gold at or under par, silver within par plus a third (at least 2), bronze for a clear. Hints never touch a medal.

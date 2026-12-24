@@ -83,6 +83,8 @@
   <script src="../../shared/report-problem.js" data-game-id="herd" data-mount=".game-toolbar"></script>
   <script src="../../shared/profile.js" data-game-id="herd"></script>
   <script src="../../shared/next-achievement-auto.js" defer></script>
+  <script src="../../shared/sfx.js"></script>
+  <script src="../../shared/sfx-cues.js" data-game-id="herd"></script>
   <script src="../../shared/site-settings.js" data-game-id="herd"></script>
   <script src="../../shared/night-mode.js"></script>
 <link rel="stylesheet" href="../../ad-bar.css">
@@ -431,6 +433,7 @@
       <button id="delta-chip-pressure" class="delta-chip" type="button" aria-pressed="false" hidden></button>
     </div>
     <p id="advisor-bubble" class="advisor-bubble" role="status" hidden></p>
+    <div id="rival-strip" class="rival-strip" hidden></div>
 
     <details id="explain-panel" class="section farm-extras explain-panel">
       <summary>Why this number?</summary>
@@ -692,7 +695,7 @@
       <div id="round-replay" class="collection-block"><p class="meter-label">Round replay</p><label class="settings-checkbox-label" for="round-replay-slider">Round <input type="range" id="round-replay-slider" min="0" max="0" step="1" value="0"></label><p id="round-replay-readout" class="comparison-message" role="status"></p><div id="round-replay-gauge" aria-hidden="true"></div><ul id="round-replay-markers" class="lever-history-list"></ul></div>
     </details>
 
-    <details id="modes-panel" class="section farm-extras modes-panel"><summary>Daily perk, crate, challenges and modes</summary><div id="daily-box"></div><div id="crate-box"></div><div id="ladder-box"></div><div id="market-box"></div><div id="disaster-box"></div><div id="map-box"></div><div id="snapshot-box"><p class="meter-label">Farm snapshot</p><p id="challenge-line" class="comparison-message"></p><textarea id="snapshot-code-box" rows="2" aria-label="Snapshot code"></textarea><button id="snapshot-make-button" class="secondary" type="button">Make a challenge code</button><button id="snapshot-load-button" class="secondary" type="button">Load a code</button><p id="snapshot-status" class="comparison-message" role="status"></p></div></details>
+    <details id="modes-panel" class="section farm-extras modes-panel"><summary>Daily perk, crate, challenges and modes</summary><div id="rivals-box"></div><div id="mix-box"></div><div id="daily-box"></div><div id="crate-box"></div><div id="ladder-box"></div><div id="market-box"></div><div id="disaster-box"></div><div id="map-box"></div><div id="snapshot-box"><p class="meter-label">Farm snapshot</p><p id="challenge-line" class="comparison-message"></p><textarea id="snapshot-code-box" rows="2" aria-label="Snapshot code"></textarea><button id="snapshot-make-button" class="secondary" type="button">Make a challenge code</button><button id="snapshot-load-button" class="secondary" type="button">Load a code</button><p id="snapshot-status" class="comparison-message" role="status"></p></div></details>
 
     <div id="sandbox-panel" class="section sandbox-panel" hidden>
       <p class="meter-label">Practice sandbox</p>
@@ -772,7 +775,7 @@
   <script src="../../shared/save-widget.js" data-game-id="herd"></script>
   <script src="../../shared/sandbox-mode.js" data-game-id="herd"></script>
   <script src="../../shared/opening-screen.js" data-game-id="herd" data-tagline="Grow a farm and decouple herd size from methane." data-game-name="Herd"></script>
-  <script src="../../shared/story-toggle.js" data-game-id="herd" data-story-selectors="#vignette-display, #story-chapters, #family-story, #advisor-bubble"></script>
+  <script src="../../shared/story-toggle.js" data-game-id="herd" data-story-selectors="#vignette-display, #story-chapters, #family-story, #advisor-bubble, #rival-bubble"></script>
   <script src="../../shared/story-chapters.js" data-game-id="herd" data-story="story.json"></script>
   <script src="../../shared/cameos.js" data-game-id="herd" defer></script>
   <script src="../../shared/last-played.js" data-game-id="herd"></script>
@@ -792,10 +795,13 @@
       navigator.serviceWorker.register("../../sw.js");
     }
   </script>
+<script src="../../shared/offline-status.js" data-game-id="herd"></script>
 <script src="feedback.js"></script>
 <script src="../../shared/skill-tree.js"></script>
 <script src="legacy-tree.js"></script>
 <script src="community-stat.js"></script>
 <script src="community-compare.js"></script>
+<script src="farm-card.js"></script>
+<script src="community-rival.js"></script>
 </body>
 </html>
