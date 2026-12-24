@@ -106,3 +106,16 @@ html.champ-phone .champ-summary:not([hidden]) {
 .champ-summary-card { width: min(20rem, 100%); padding: 1rem; border-radius: 16px; text-align: center; background: #1b1a26; color: #f2f2f7; }
 .champ-summary-card h2 { margin: 0 0 0.5rem; color: inherit; font-size: 1.3rem; }
 html.champ-phone .champ-summary-card button { width: 100%; min-height: 3rem; margin: 0.3rem 0 0; }
+
+/* --- minigame lobby ------------------------------------------------------------------------------------------------ */
+html.champ-phone .champ-sheet-grid--games { grid-template-columns: 1fr; }
+html.champ-phone button.champ-game-card {
+  display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 5.5rem; margin: 0; padding: 0.7rem 0.9rem; text-align: left;
+  border-radius: 16px; background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.4); white-space: normal;
+}
+html.champ-phone button.champ-game-card:disabled { opacity: 0.55; }
+.champ-game-icon { font-size: 2.2rem; line-height: 1; }
+.champ-game-words { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.champ-game-what { font-size: 0.8rem; opacity: 0.8; }
+.champ-game-best { font-size: 0.85rem; font-weight: 700; color: #ffd54a; }
+@media (orientation: landscape) { html.champ-phone .champ-sheet-grid--games { grid-template-columns: 1fr 1fr; } }

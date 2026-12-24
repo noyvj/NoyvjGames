@@ -201,3 +201,10 @@ def desk_five_dismiss():
 
 answer_listeners.append(_five_answered)
 session_hooks["next"] = _five_next
+
+
+def desk_ledger():
+    """{practice mode: [right, answered]} for the phone's game lobby."""
+    return json.dumps({
+        mode: [entry["correct"], entry["total"]] for mode, entry in runstate.practice_ledger.items()
+    })

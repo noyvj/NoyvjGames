@@ -20,7 +20,7 @@
   query.addEventListener("change", apply);
   window.addEventListener("orientationchange", () => setTimeout(apply, 200));
   apply();
-  ["champ-ui.js", "mo-home.js", "mo-card.js", "mo-swipe.js", "mo-keys.js", "mo-tabs.js", "mo-five.js"].forEach((src) => {
+  ["champ-ui.js", "mo-home.js", "mo-card.js", "mo-swipe.js", "mo-keys.js", "mo-tabs.js", "mo-five.js", "mo-games.js"].forEach((src) => {
     const script = document.createElement("script");
     script.src = src;
     script.async = false; // keep this order

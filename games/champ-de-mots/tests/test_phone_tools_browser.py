@@ -145,3 +145,19 @@ def test_the_five_minute_set_button_runs_ten_words_and_shows_a_summary(page):
     assert "of 10 right" in page.inner_text("#champ-five-summary")
     page.click("#champ-five-summary >> text=Done")
     page.wait_for_selector("#champ-five-summary", state="hidden")
+
+
+def test_the_games_tab_is_a_lobby_of_large_cards_with_best_scores(page):
+    page.click("#champ-tabs [data-tab=games]")
+    cards = page.locator("#champ-sheet .champ-game-card")
+    assert cards.count() == 14
+    assert cards.nth(0).bounding_box()["height"] >= 80 and cards.nth(0).bounding_box()["width"] > 270
+    page.click("#champ-tabs [data-tab=farm]")
+    page.evaluate("() => { document.getElementById('blitz-score-display').innerText = 'Score: 240'; }")
+    page.wait_for_timeout(50)
+    page.click("#champ-tabs [data-tab=games]")
+    assert "Best score: 240" in page.inner_text("#champ-sheet [data-for=blitz-toggle-button]")
+    page.click("#champ-sheet [data-for=pairs-toggle-button]")
+    page.wait_for_selector("#pairs-panel", state="visible")
+    page.click("#champ-tabs [data-tab=farm]")
+    page.wait_for_selector("#pairs-panel", state="hidden")
