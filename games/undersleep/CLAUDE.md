@@ -15,20 +15,46 @@ Run one slightly overcommitted person's day (and, in story mode, the days of the
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Circadian sim core | Curve function, meters, day step, sleep debt; text-only harness playable in tests | Not started |
-| 2 | Schedule ring UI | 24-hour SVG ring, block placement (drag + keyboard), curve overlay, Run Day and debrief | Not started |
-| 3 | Rhythm + entrainment | Rhythm meter, phase shift, chronotypes, multiplier feedback and visible curve change | Not started |
-| 4 | Cozy events | ~40 events written in the cozy tone, soft margin-note voice, chained events, rough-day handling | Not started |
-| 5 | Progression + home scene | Currencies, unlocks, home objects placed in the room scene (environment storytelling), workplaces, seasons | Not started |
-| 6 | Standard kit | Save widget, `settings.js`, changelog, tutorial, mobile dock/HUD, info page, confirm dialogs, achievements v1 | Not started |
-| 7 | Single-character ship | Sandbox and challenge modes, copy lint (incl. the journal/tracker ban), colorblind audit, hub integration. **First complete, playable game** | Not started |
-| 8 | Roster | Schema 2 with per-character state and migration, character switching, 5 authored characters, per-character home scenes | Not started |
-| 9 | Story mode | Anchor preset choice (3 presets), roles, thread engine (invitation, ripple, shared object, both sides), 4 launch threads, hand-off rules, bond values, story achievements, story toggle wiring | Not started |
-| 10 | Make it you | Personal touches (name, portrait, home objects, favourites, pet, usual wake), preset customisation, "Personal Touch" achievements | Not started |
-| 11 | Check-in (optional, hidden by default) | Quick check-in, backfill, default tags only, export/delete, pause, not-medical footer, mirror mode and capped Rhythm import behind toggles, separability tests. No sync | Not started |
-| 12 | Polish + hub update | Thread balance, more threads, copy lint pass, colorblind and 375px audit, dev logs, tag | Not started |
+| 1 | Circadian sim core | Curve function, meters, day step, sleep debt; text-only harness playable in tests | Done |
+| 2 | Schedule ring UI | 24-hour SVG ring, block placement (drag + keyboard), curve overlay, Run Day and debrief | Done |
+| 3 | Rhythm + entrainment | Rhythm meter, phase shift, chronotypes, multiplier feedback and visible curve change | Done |
+| 4 | Cozy events | ~40 events written in the cozy tone, soft margin-note voice, chained events, rough-day handling | Done |
+| 5 | Progression + home scene | Currencies, unlocks, home objects placed in the room scene (environment storytelling), workplaces, seasons | Done |
+| 6 | Standard kit | Save widget, `settings.js`, changelog, tutorial, mobile dock/HUD, info page, confirm dialogs, achievements v1 | Done |
+| 7 | Single-character ship | Sandbox and challenge modes, copy lint (incl. the journal/tracker ban), colorblind audit, hub integration. **First complete, playable game** | Done |
+| 8 | Roster | Schema 2 with per-character state and migration, character switching, 5 authored characters, per-character home scenes | Done |
+| 9 | Story mode | Anchor preset choice (3 presets), roles, thread engine (invitation, ripple, shared object, both sides), 4 launch threads, hand-off rules, bond values, story achievements, story toggle wiring | Done |
+| 10 | Make it you | Personal touches (name, portrait, home objects, favourites, pet, usual wake), preset customisation, "Personal Touch" achievements | Done |
+| 11 | Check-in (optional, hidden by default) | Quick check-in, backfill, default tags only, export/delete, pause, not-medical footer, mirror mode and capped Rhythm import behind toggles, separability tests. No sync | Not built (by instruction) |
+| 12 | Polish + hub update | Thread balance, more threads, copy lint pass, colorblind and 375px audit, dev logs, tag | Done |
 
 ## Working conventions
 - Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag undersleep-milestone-0N`.
 - Update the Status column as work happens, and `BUILD-STATUS.md` after every milestone.
 - Hub registration is a separate step (`games/undersleep/register.json`, then `scripts/register_game.py undersleep`).
+
+## For the local AI (exact names; checked against the code)
+- File map: `game.py` (entry point, merges each module's `ACTIONS`), `world.py` (state `S`, save/load; a module adds a key with
+  `world.keep(key, default, loader)`), `runs.py` (one character's days), `day.py` (planning actions and Run the day; hook lists
+  `fixed_sources`, `bonus_sources`, `before_run`, `after_run`, `char_sources`, `allowed_sources`), `sim.py` (one day), `curve.py`,
+  `blocks.py`, `schedule.py`, `people.py` (cast, presets, starting days), `events.py` + `events_1.py` / `events_2.py`, `shop.py`,
+  `modes.py`, `story.py` + `threads_1.py` / `threads_2.py`, `personal.py`, `achievements.py`, `hints.py`, `info.py`, `debrief.py`,
+  `view.py` (the whole reply; modules append to `view.parts`), `render.py` (ring SVG), `art.py` (faces and room SVG).
+  Page: `index.html`, `app-1-core.js` (`window.UndersleepApp`, `send()`, `ENGINE_MODULES`), `app-2-plan.js` ... `app-6-you.js`, `app.js`,
+  `settings.js`, `style.css`; Desktop: `pc-config.json`, `pc.css`, `pc.js`, `pc.html` (generated, rebuild with `build("undersleep", cfg)`
+  from `scripts/generate-pc-pages.py`).
+- Actions: `open`, `dismiss_intro`, `reset`; `add {kind,start?,length?}`, `move {i,start}`, `nudge {i,by}`, `resize {i,by}`,
+  `remove {i}`, `clear_plan`, `template {id}`, `save_template`, `run`, `choose {i}`, `preset {id}`, `set_character {id}`;
+  `buy {id}`, `place {id}`, `season {id}`, `workplace {id}`, `habit {id}`, `retire`; `set_mode {id}`, `restart`;
+  `story_begin {anchor}`, `story_choose {i}`; `touch {field,value}`, `keepsake`; `hint`, `apply_hint`. A refusal is a normal view with
+  `"ok": false`; an unknown action is `{"error": ...}`. Times are minutes, in steps of 15; `i` is an index into the editable plan.
+- The reply carries `debrief` only when that request finished a day (it may belong to a different character than the next one).
+- Add an event: a tuple in `events_2.py` (follow-ups need `when="chain"`). Add an achievement: `achievements.LIST` AND
+  `achievements.json`. Add a thread beat: keep four beats per thread (`story.ORDER` assumes it).
+- Rules: no clock, no randomness, nothing timed or lost; no medical words and never "journal" or "tracker" (`tests/test_copy.py`).
+- Tests: `/usr/bin/python3 -m pytest -q games/undersleep/tests`. Browser tests copy `tests/test_example_browser.py`.
+
+## Choices made while building (where the plan was open)
+- A character can retire after 14 days (plan said 30), to keep every achievement easy to reach.
+- Story mode leaves two days of your own between days spent as somebody else.
+- Milestone 11 (check-in) is not built, so there is no check-in data, export or sync. "Data Owner" became "Keepsake".

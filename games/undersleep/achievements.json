@@ -1,0 +1,99 @@
+{
+  "achievements": [
+    {
+      "id": "lights_out",
+      "label": "Lights Out",
+      "description": "Sleep through your first night."
+    },
+    {
+      "id": "predictable",
+      "label": "Predictable",
+      "description": "Three days in a row with Rhythm 70 or more."
+    },
+    {
+      "id": "metronome",
+      "label": "Metronome",
+      "description": "Ten days in a row with Rhythm 70 or more."
+    },
+    {
+      "id": "off_hours",
+      "label": "Wrong Sort of Bird",
+      "description": "Earn two stars while waking at least three hours away from your usual time."
+    },
+    {
+      "id": "power_nap",
+      "label": "Power Nap",
+      "description": "Take a short nap right in the early afternoon dip."
+    },
+    {
+      "id": "doomscroller",
+      "label": "Just One More",
+      "description": "Doomscroll five days in a row. We will say nothing."
+    },
+    {
+      "id": "full_ring",
+      "label": "Full Ring",
+      "description": "Fill all 24 hours of a day."
+    },
+    {
+      "id": "rough_day",
+      "label": "Still Kind",
+      "description": "Finish a rough day and still earn some Goodwill."
+    },
+    {
+      "id": "jet_lagged",
+      "label": "Home Time",
+      "description": "Finish the jet lag challenge."
+    },
+    {
+      "id": "shift_worker",
+      "label": "Night Owl Hours",
+      "description": "Finish the night shift week."
+    },
+    {
+      "id": "home_improvement",
+      "label": "Home Improvement",
+      "description": "Buy every home upgrade."
+    },
+    {
+      "id": "legacy",
+      "label": "Legacy",
+      "description": "Retire a character."
+    },
+    {
+      "id": "event_collector",
+      "label": "Event Collector",
+      "description": "Meet 25 different small events."
+    },
+    {
+      "id": "personal_touch",
+      "label": "Personal Touch",
+      "description": "Add your first personal touch."
+    },
+    {
+      "id": "made_it_mine",
+      "label": "Made It Mine",
+      "description": "Name them, change their look and put out three things that matter."
+    },
+    {
+      "id": "keepsake",
+      "label": "Keepsake",
+      "description": "Copy a keepsake card of your character."
+    },
+    {
+      "id": "good_neighbour",
+      "label": "Good Neighbour",
+      "description": "Say yes to a plan in story mode."
+    },
+    {
+      "id": "compromise",
+      "label": "Meet in the Middle",
+      "description": "Finish a story with its compromise ending."
+    },
+    {
+      "id": "both_sides",
+      "label": "Both Sides",
+      "description": "Finish a story, seeing it from both people."
+    }
+  ]
+}

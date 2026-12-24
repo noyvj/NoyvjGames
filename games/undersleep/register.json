@@ -1,0 +1,195 @@
+{
+  "name": "Undersleep",
+  "working_title": true,
+  "blurb": "A cozy puzzle about fitting a day together: fill a 24-hour ring, keep a gentle body clock and make a home that feels like you. Nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#f2c078",
+  "bg": [
+    "#2c2545",
+    "#17131f"
+  ],
+  "session": "short",
+  "status": "All 11 built folder milestones complete (milestone 11, a real-life check-in, was left out on purpose): fill a 24-hour ring for a small character, keep a gentle made-up body clock, meet 40+ small events and make a cozy home; six characters, a story mode with four threads (three endings each) seen from both sides, a sandbox and two challenges, a Make it you panel, a suggestion ladder, 19 achievements, Easy/Normal/Hard, Desktop boot. Nothing is timed or lost and no luck is needed.",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "dismiss_intro"
+    },
+    {
+      "action": "run"
+    },
+    {
+      "action": "choose",
+      "i": 0
+    },
+    {
+      "action": "choose",
+      "i": 1
+    },
+    {
+      "action": "add",
+      "kind": "rest"
+    },
+    {
+      "action": "add",
+      "kind": "nap",
+      "start": 810
+    },
+    {
+      "action": "nudge",
+      "i": 0,
+      "by": 1
+    },
+    {
+      "action": "resize",
+      "i": 1,
+      "by": -1
+    },
+    {
+      "action": "move",
+      "i": 2,
+      "start": 600
+    },
+    {
+      "action": "remove",
+      "i": 0
+    },
+    {
+      "action": "clear_plan"
+    },
+    {
+      "action": "template",
+      "id": "gentle"
+    },
+    {
+      "action": "template",
+      "id": "mine"
+    },
+    {
+      "action": "save_template"
+    },
+    {
+      "action": "preset",
+      "id": "owl"
+    },
+    {
+      "action": "set_character",
+      "id": "juno"
+    },
+    {
+      "action": "set_character",
+      "id": "you"
+    },
+    {
+      "action": "buy",
+      "id": "kettle"
+    },
+    {
+      "action": "buy",
+      "id": "office"
+    },
+    {
+      "action": "workplace",
+      "id": "office"
+    },
+    {
+      "action": "workplace",
+      "id": "home"
+    },
+    {
+      "action": "place",
+      "id": "bear"
+    },
+    {
+      "action": "season",
+      "id": "winter"
+    },
+    {
+      "action": "habit",
+      "id": "nap"
+    },
+    {
+      "action": "retire"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "apply_hint"
+    },
+    {
+      "action": "set_mode",
+      "id": "sandbox"
+    },
+    {
+      "action": "set_mode",
+      "id": "shift"
+    },
+    {
+      "action": "set_mode",
+      "id": "jetlag"
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "set_mode",
+      "id": "days"
+    },
+    {
+      "action": "set_mode",
+      "id": "story"
+    },
+    {
+      "action": "story_begin",
+      "anchor": "homebody"
+    },
+    {
+      "action": "story_choose",
+      "i": 0
+    },
+    {
+      "action": "story_choose",
+      "i": 2
+    },
+    {
+      "action": "touch",
+      "field": "name",
+      "value": "Robin"
+    },
+    {
+      "action": "touch",
+      "field": "hair",
+      "value": 2
+    },
+    {
+      "action": "touch",
+      "field": "pet",
+      "value": "dog"
+    },
+    {
+      "action": "touch",
+      "field": "wake",
+      "value": 480
+    },
+    {
+      "action": "touch",
+      "field": "comfort",
+      "value": "bear"
+    },
+    {
+      "action": "keepsake"
+    }
+  ],
+  "smoke_steps": 200
+}

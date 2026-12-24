@@ -1,12 +1,15 @@
 # Undersleep build status (handoff file)
 
-Updated after every milestone. Read `planning/undersleep-plan.md`, `CLAUDE.md` here, then this file. Hub registration is NOT part of this build.
+Read `planning/undersleep-plan.md` (the Decisions section wins), `CLAUDE.md` here, then this file.
 
 ## Done
-- Folder started with `scripts/new_game.py`.
+Milestones 1-10 and the polish of 12: ring day planner, rhythm and body clock, 40+ events, shop and home, standard kit, 19 achievements,
+sandbox and two challenges, six characters, story mode (4 threads, 3 endings each), Make it you, Desktop boot, `register.json`.
 
-## Next
-- M3 Tracker hidden at first run?.
+## Not done
+- Milestone 11 (check-in): left out by instruction. No journal or tracker of any kind.
+- Hub registration: `scripts/register_game.py undersleep` (share card, JSON-LD, hub card, manifests, service worker).
+- Not yet played by a person: economy (about three weeks of days buys everything), star bars and wording are unproven.
 
-## Open problems / notes
-- (none yet)
+## Run the tests
+`/usr/bin/python3 -m pytest -q games/undersleep/tests` (browser tests need the Pyodide CDN).
