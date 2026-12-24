@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_entry",
+      "label": "First Entry",
+      "description": "File your first entry."
+    },
+    {
+      "id": "ten_entries",
+      "label": "Ten Entries",
+      "description": "File 10 entries."
+    },
+    {
+      "id": "fifty_entries",
+      "label": "Fifty Entries",
+      "description": "File 50 entries."
+    },
+    {
+      "id": "full_catalogue",
+      "label": "Full Catalogue",
+      "description": "File all 105 entries."
+    },
+    {
+      "id": "lobby_done",
+      "label": "Lobby Done",
+      "description": "Survey all four rooms of the Lobby."
+    },
+    {
+      "id": "canteen_done",
+      "label": "Canteen Done",
+      "description": "Survey all four rooms of the Canteen."
+    },
+    {
+      "id": "control_done",
+      "label": "Control Done",
+      "description": "Survey all four rooms of the Control floor."
+    },
+    {
+      "id": "dormitory_done",
+      "label": "Dormitory Done",
+      "description": "Survey all four rooms of the Dormitory."
+    },
+    {
+      "id": "greenhouse_done",
+      "label": "Greenhouse Done",
+      "description": "Survey all four rooms of the Greenhouse."
+    },
+    {
+      "id": "sublevel_done",
+      "label": "The Sublevel",
+      "description": "Survey all four rooms of The Sublevel."
+    },
+    {
+      "id": "seven_kinds",
+      "label": "Seven Kinds",
+      "description": "File at least one entry of each of the seven kinds."
+    },
+    {
+      "id": "sharp_eyes",
+      "label": "Sharp Eyes",
+      "description": "Survey a whole room without opening a hint in it."
+    },
+    {
+      "id": "lens_out",
+      "label": "Lens Out",
+      "description": "Use Look closer 10 times."
+    },
+    {
+      "id": "floor_walker",
+      "label": "Floor Walker",
+      "description": "File an entry on all six floors."
+    }
+  ]
+}

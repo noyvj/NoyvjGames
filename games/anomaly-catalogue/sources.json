@@ -1,0 +1,45 @@
+{
+  "game": "anomaly-catalogue",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Change blindness",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Change_blindness",
+      "read": "2026-12-24",
+      "note": "The About page's short note on change blindness and its link to the limits of attention, reworded here. The page can also read Wikipedia's current summary live."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Spot-the-difference puzzles",
+      "by": "a long-standing puzzle form",
+      "kind": "other",
+      "note": "Comparing two pictures to find what changed. No pictures or content are taken from any of them."
+    },
+    {
+      "title": "Anomaly-spotting games",
+      "by": "a game genre",
+      "kind": "game",
+      "note": "The idea of walking familiar rooms and noticing what is wrong. No rooms, characters, art or names are taken from any game."
+    }
+  ],
+  "other": [
+    {
+      "title": "Station Ninefold, every room and every field note",
+      "by": "Anomaly Catalogue",
+      "note": "Made up for this game. The drawings are generated in code."
+    },
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}
