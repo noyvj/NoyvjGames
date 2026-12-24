@@ -112,6 +112,7 @@
     "saboteur-puzzle": { scale: "saboteur-puzzle-text-scale", motion: "saboteur-puzzle-reduced-motion" },
     "keep-talking": { scale: "keep-talking-text-scale", motion: "keep-talking-reduced-motion" },
     "undersleep": { scale: "undersleep-text-scale", motion: "undersleep-reduced-motion" },
+    "terminal-logs": { scale: "terminal-logs-text-scale", motion: "terminal-logs-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

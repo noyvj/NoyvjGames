@@ -301,6 +301,12 @@
    "pyodide_ms": 4137,
    "total_kb": 5863.7
   },
+  "terminal-logs": {
+   "first_interactive_ms": 3574,
+   "own_kb": 531.2,
+   "pyodide_ms": 3574,
+   "total_kb": 5975.8
+  },
   "thaw": {
    "first_interactive_ms": 1656,
    "own_kb": 314.7,

@@ -3016,3 +3016,16 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #f2c078;
 }
+
+/* Terminal Logs: registered by scripts/register_game.py; colours from games/terminal-logs/register.json. */
+.title-card-thumb--terminal-logs {
+  --thumb-glow: #7ee8b2;
+  background: radial-gradient(circle at 50% 45%, #7ee8b233 0 30%, transparent 31%), linear-gradient(160deg, #0d211b 0%, #050b09 100%);
+}
+.title-card-thumb--terminal-logs::before {
+  content: "T";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7ee8b2;
+}

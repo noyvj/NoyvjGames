@@ -59,6 +59,7 @@
     "saboteur-puzzle": "Saboteur Puzzle",
     "keep-talking": "Tern Locker",
     "undersleep": "Undersleep",
+    "terminal-logs": "Terminal Logs",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 165;
+const SW_VERSION = 167;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,7 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "icons/favicon-terminal-logs.svg",
   "games/lexis/app-5-far.js",
   "games/lexis/tally.py",
   "games/lexis/tally_scenes.py",
@@ -2271,6 +2272,37 @@ const PRECACHE_URLS = [
   "games/undersleep/pc.html",
   "games/undersleep/pc.css",
   "games/undersleep/pc.js",
+  "games/terminal-logs/index.html",
+  "games/terminal-logs/style.css",
+  "games/terminal-logs/game.py",
+  "games/terminal-logs/app.js",
+  "games/terminal-logs/settings.js",
+  "games/terminal-logs/changelog.json",
+  "games/terminal-logs/achievements.json",
+  "games/terminal-logs/achievements.py",
+  "games/terminal-logs/allfiles.py",
+  "games/terminal-logs/endings.py",
+  "games/terminal-logs/files_bin.py",
+  "games/terminal-logs/files_crew.py",
+  "games/terminal-logs/files_log.py",
+  "games/terminal-logs/files_mail.py",
+  "games/terminal-logs/files_tech.py",
+  "games/terminal-logs/fs.py",
+  "games/terminal-logs/hints.py",
+  "games/terminal-logs/info.py",
+  "games/terminal-logs/plan.py",
+  "games/terminal-logs/render.py",
+  "games/terminal-logs/scripts.py",
+  "games/terminal-logs/shell.py",
+  "games/terminal-logs/validate.py",
+  "games/terminal-logs/app-1-core.js",
+  "games/terminal-logs/app-2-term.js",
+  "games/terminal-logs/app-3-panels.js",
+  "games/terminal-logs/app-4-kit.js",
+  "games/terminal-logs/sources.json",
+  "games/terminal-logs/pc.html",
+  "games/terminal-logs/pc.css",
+  "games/terminal-logs/pc.js",
   "games/signal/pc.html",
   "games/signal/pc.css",
   "games/signal/pc.js",

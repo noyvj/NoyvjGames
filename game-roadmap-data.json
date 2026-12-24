@@ -206,12 +206,12 @@
       ]
     },
     "keep-talking": {
-      "commit_count": 5,
+      "commit_count": 6,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Tern Locker and Undersleep; tick L-27 and QI-31-R; note F-12; owner question PY1",
         "Milestone 7: Desktop boot, register.json and docs",
-        "Milestone 5: Standard kit (and Milestone 6 achievements), with tests",
-        "Milestone 2: Solo UI (with the M3 modules, hints and wall, and M4 invite links)"
+        "Milestone 5: Standard kit (and Milestone 6 achievements), with tests"
       ]
     },
     "last-line": {
@@ -224,12 +224,12 @@
       ]
     },
     "lexis": {
-      "commit_count": 63,
+      "commit_count": 66,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Lexis: Easy/Normal/Hard choice, page only (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+        "Lexis FY-13: planets 4 and 5 on the page and Desktop boot; browser test, changelog, docs",
+        "Lexis FY-13: planets 4 and 5 in the engine (views, saves, story, report, museum, achievements)",
+        "Lexis FY-13: engine, scenes and deducibility checkers for planets 4 and 5"
       ]
     },
     "lighthouse": {
@@ -490,10 +490,12 @@
       ]
     },
     "terminal-logs": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 5,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Desktop boot, register.json and docs for Terminal Logs",
+        "Milestone 5: Standard kit (also milestone 6: achievements tests and manifest)",
+        "Milestone 2: Terminal UI (also covers milestone 3 and 4: index, hints, goals, endings)"
       ]
     },
     "thaw": {
@@ -538,12 +540,12 @@
       ]
     },
     "undersleep": {
-      "commit_count": 14,
+      "commit_count": 15,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Tern Locker and Undersleep; tick L-27 and QI-31-R; note F-12; owner question PY1",
         "Milestone 12: polish, Desktop boot, register.json and notes",
-        "Give the debrief its own reply so hand-off days keep it",
-        "Milestone 10: make it you"
+        "Give the debrief its own reply so hand-off days keep it"
       ]
     },
     "water-works": {
@@ -566,5 +568,5 @@
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 3151
+  "total_commits": 3162
 }

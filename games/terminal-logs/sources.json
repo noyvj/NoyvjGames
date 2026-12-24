@@ -7,7 +7,7 @@
     {"title": "cat (Unix)", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cat_(Unix)", "read": "2026-12-24", "note": "Background for the read command. Read live when About is opened."}
   ],
   "inspiration": [
-    {"title": "Text adventures told through a device", "by": "the genre", "note": "Stories told through a terminal or a message log are an old form. This ship, its crew, files and endings are original."}
+    {"title": "Text adventures told through a device", "kind": "game", "note": "Stories told through a terminal or a message log are an old form. This ship, its crew, files and endings are original."}
   ],
   "other": [
     {"title": "Pyodide", "by": "The Pyodide project", "url": "https://pyodide.org/", "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN)."},
