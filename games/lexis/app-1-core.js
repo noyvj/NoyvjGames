@@ -26,7 +26,7 @@
   A.currentBenchB = 0;
   A.benchTarget = null;
 
-  var ENGINE_MODULES = ["lang.py", "pulse.py", "parse.py", "world.py", "scenes.py", "deduce.py", "notebook.py", "compound.py", "compound_scenes.py", "deduce_compound.py", "glyphs.py", "achievements.py", "bridge.py", "bridge_scenes.py", "deduce_bridge.py", "story.py", "report.py", "info.py", "museum.py", "bench.py", "globes.py", "star_map.py", "tally.py", "tally_scenes.py", "deduce_tally.py", "turning.py", "turning_scenes.py", "deduce_turning.py", "answers.py", "far.py"];
+  var ENGINE_MODULES = ["lang.py", "pulse.py", "parse.py", "world.py", "scenes.py", "deduce.py", "notebook.py", "compound.py", "compound_scenes.py", "deduce_compound.py", "glyphs.py", "achievements.py", "bridge.py", "bridge_scenes.py", "deduce_bridge.py", "story.py", "report.py", "info.py", "museum.py", "bench.py", "globes.py", "star_map.py", "tally.py", "tally_scenes.py", "deduce_tally.py", "turning.py", "turning_scenes.py", "deduce_turning.py", "answers.py", "far.py", "senders.py", "deduce_senders.py"];
   var STORE_KEY = "lexis:state";
   var BRIEF_KEY = "lexis:brief-seen";
   var RESUME_KEY = "lexis:resume-frame";
@@ -237,7 +237,7 @@
   }
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.$ = $; A.BRIEF_KEY = BRIEF_KEY; A.ENGINE_MODULES = ENGINE_MODULES; A.MAX_MESSAGE = MAX_MESSAGE;
+  A.announce = announce; A.$ = $; A.BRIEF_KEY = BRIEF_KEY; A.ENGINE_MODULES = ENGINE_MODULES; A.MAX_MESSAGE = MAX_MESSAGE;
   A.MAX_OUT = MAX_OUT; A.NIGHT_KEY = NIGHT_KEY; A.STORE_KEY = STORE_KEY; A.TOKEN_LEN = TOKEN_LEN;
   A.applyNight = applyNight; A.attachLongPress = attachLongPress; A.describeMarks = describeMarks;
   A.fillOnce = fillOnce; A.guard = guard; A.initCrewLogSwipe = initCrewLogSwipe;

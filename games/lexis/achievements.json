@@ -75,6 +75,12 @@
     {"id": "fourth_contact", "label": "Fourth Contact", "description": "Make contact with planet 4.", "riddle": "A wall of light says you were heard."},
     {"id": "five_signs", "label": "Five Signs", "description": "Have all five of planet 4's number signs written down correctly.", "riddle": "Five marks, and every amount between."},
     {"id": "fifth_contact", "label": "Fifth Contact", "description": "Make contact with planet 5.", "riddle": "The farthest voice answers last."},
-    {"id": "both_places", "label": "Both Places", "description": "Have all six of planet 5's shape meanings written down correctly.", "riddle": "Stand in front, stand behind, be twice yourself."}
+    {"id": "both_places", "label": "Both Places", "description": "Have all six of planet 5's shape meanings written down correctly.", "riddle": "Stand in front, stand behind, be twice yourself."},
+    {
+      "id": "who_is_calling",
+      "label": "Who Is Calling",
+      "description": "Name both senders on the Evidence board.",
+      "riddle": "Two callers with no mouths, and you know them both."
+    }
   ]
 }
