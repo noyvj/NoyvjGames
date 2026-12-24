@@ -68,6 +68,7 @@
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/difficulty.css">
 <script src="../../shared/theme.js"></script>
@@ -277,6 +278,13 @@
   <p id="engine-status" class="note" role="status">Growing the hedge...</p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <div id="hover-card" class="hover-card" role="tooltip" hidden></div>
+  <div id="pad-sheet" class="pad-sheet" role="region" aria-label="Build on a plinth" hidden>
+    <div class="sheet-head">
+      <strong id="sheet-title">Plinth</strong>
+      <button type="button" id="sheet-close-button" data-testid="last-line-sheet-close">Close</button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </div>
   <div id="pad-menu" class="pad-menu" role="menu" aria-label="Plinth actions" hidden></div>
 </main>
 
@@ -315,6 +323,7 @@
 <script src="app-pc-group.js"></script>
 <script src="app-pc-notes.js"></script>
 <script src="app-pc-orders.js"></script>
+<script src="app-phone-sheet.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="last-line"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

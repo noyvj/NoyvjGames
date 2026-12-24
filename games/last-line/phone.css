@@ -1,0 +1,12 @@
+/* Last Line, phone layout only (a narrow window of the Classic page; the Desktop page never matches). */
+.pad-sheet { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .pad-sheet:not([hidden]) { display: flex; flex-direction: column; position: fixed; left: 0; right: 0;
+    bottom: calc(50px + 4rem); z-index: 890; max-height: 46vh; background: var(--panel); border: 1px solid var(--edge); border-bottom: 0;
+    border-radius: 14px 14px 0 0; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35); padding: 0.4rem 0.5rem; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .sheet-body { overflow-y: auto; min-height: 0; }
+  .sheet-body .pad-detail h3 { display: none; }
+  .sheet-body .pad-detail button { min-height: 48px; }
+  .sheet-body .shop-row button { width: 100%; }
+}
