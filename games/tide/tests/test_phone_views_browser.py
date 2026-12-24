@@ -209,3 +209,26 @@ def test_battery_saver_stops_every_animation_and_is_remembered(base):
         page.wait_for_function("!document.documentElement.hasAttribute('data-tide-battery')")
         assert page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width", [320, 390])
+def test_the_thumb_rail_invests_and_flips_to_the_left(base, width):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=width, height=640)
+        box = page.locator("#tide-rail").bounding_box()
+        assert box["x"] + box["width"] >= width - 4
+        page.click("[data-rail='adaptation']")
+        assert owned(page) == 1
+        page.click("#tide-rail-flip")
+        assert page.locator("#tide-rail").bounding_box()["x"] <= 4
+        assert page.locator("#tide-gauge").bounding_box()["x"] >= width - 16
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        grid = page.locator("#coastline-grid").bounding_box()
+        assert grid["x"] >= 54, grid
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_selector("html.tide-rail-left #tide-rail", state="visible")
+        page.set_viewport_size({"width": 1280, "height": 800})
+        page.wait_for_selector("#tide-rail", state="hidden")
+        assert page.page_errors == []
+        browser.close()

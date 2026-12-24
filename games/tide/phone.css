@@ -135,3 +135,24 @@ html.tide-phone svg[data-crosshair] { -webkit-touch-callout: none; -webkit-user-
 html[data-tide-battery] *, html[data-tide-battery] *::before, html[data-tide-battery] *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 html[data-tide-battery] .ambient-bg-blobs, html[data-tide-battery] .ambient-bg-accent { display: none !important; }
+
+/* R4-TIMO-10: the thumb rail. It sits above the Advance dock; the page keeps clear of it, and the gauge takes the
+   opposite edge. */
+.tide-rail { display: none; }
+html.tide-phone .tide-rail { display: flex; flex-direction: column; gap: 6px; position: fixed; right: 2px; bottom: 190px; z-index: 155; }
+html.tide-phone .tide-rail button { margin: 0; width: 52px; min-width: 0; min-height: 56px; padding: 3px 1px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; gap: 1px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+html.tide-phone .tide-rail .tide-rail-flip { min-height: 44px; font-size: 1.1rem; }
+.tide-rail-icon { font-size: 1.25rem; line-height: 1; }
+.tide-rail-word, .tide-rail-cost { font-size: 0.66rem; line-height: 1.1; }
+html.tide-phone #game { padding-right: 58px; padding-left: 1.1rem; }
+html.tide-phone.tide-rail-left .tide-rail { right: auto; left: 2px; }
+html.tide-phone.tide-rail-left #game { padding-left: 58px; padding-right: 1.1rem; }
+html.tide-phone.tide-rail-left .tide-gauge { left: auto; right: 0; border-radius: 8px 0 0 8px; }
+html.tide-phone.tide-rail-left .tide-gauge::after { left: auto; right: 0; }
+html.tide-phone.tide-rail-left .tide-gauge-line { left: auto; right: 0; }
+html.tide-phone.tide-rail-left .tide-gauge-text:not([hidden]) { left: auto; right: 20px; }
+html.tide-phone.tide-rail-left #theme-toggle-floating, html.tide-phone.tide-rail-left #story-toggle { left: auto !important;
+  right: 10px !important; }
+/* The narrower column (rail on one side) lets the longest forecast wrap. */
+html.tide-phone .forecast-chip { white-space: normal; }

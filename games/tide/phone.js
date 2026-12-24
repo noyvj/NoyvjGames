@@ -377,7 +377,7 @@
     document.body.appendChild(node);
     let from = null;
     // Everything behind goes inert, so Tab and a screen reader stay inside the overlay.
-    const behind = () => ["game", "actions-dock", "tide-gauge"].map((n) => document.getElementById(n)).filter(Boolean);
+    const behind = () => ["game", "actions-dock", "tide-gauge", "tide-rail"].map((n) => document.getElementById(n)).filter(Boolean);
     node.open = (opener) => {
       from = opener || null;
       node.hidden = false;
@@ -563,6 +563,42 @@
   quick.appendChild(saverButton);
   applySaver();
   if (T.phoneQuery && T.phoneQuery.addEventListener) T.phoneQuery.addEventListener("change", applySaver);
+
+  // ---- R4-TIMO-10: the three investments as a thumb rail on one edge, with a flip for left-handers ----------------------
+  const rail = el("div", { id: "tide-rail", class: "tide-rail tide-phone-only", role: "group", "aria-label": "Invest" });
+  const railButtons = [["output", "🎣", "Output"], ["reduction", "🌿", "Acidity"], ["adaptation", "🧱", "Coast"]].map((spec) => {
+    const real = document.getElementById(spec[0] + "-invest-button");
+    const cost = el("span", { class: "tide-rail-cost" });
+    const node = button("", { class: "secondary tide-rail-button", "data-rail": spec[0] }, () => real.click());
+    node.append(el("span", { class: "tide-rail-icon", "aria-hidden": "true", text: spec[1] }),
+      el("span", { class: "tide-rail-word", text: spec[2] }), cost);
+    rail.appendChild(node);
+    return { real: real, node: node, cost: cost, word: spec[2] };
+  });
+  let railSide = read("tide-rail-side", "right") === "left" ? "left" : "right";
+  const flipSide = button("⇆", { id: "tide-rail-flip", class: "secondary tide-rail-flip" }, () => {
+    railSide = railSide === "right" ? "left" : "right";
+    write("tide-rail-side", railSide);
+    applySide();
+  });
+  function applySide() {
+    root.classList.toggle("tide-rail-left", railSide === "left");
+    const other = railSide === "right" ? "left" : "right";
+    flipSide.setAttribute("aria-label", "Move these buttons to the " + other + " edge");
+    flipSide.title = "Move to the " + other + " edge";
+  }
+  rail.appendChild(flipSide);
+  document.body.appendChild(rail);
+  applySide();
+  T.onRender(() => {
+    railButtons.forEach((entry) => {
+      const price = /\d+/.exec(entry.real.textContent || "");
+      const words = price ? price[0] : "";
+      entry.node.disabled = entry.real.disabled;
+      entry.cost.textContent = words;
+      entry.node.setAttribute("aria-label", "Invest in " + entry.word + (words ? ", " + words + " funds" : ""));
+    });
+  });
 
   T.phone = { overlay: overlay, quick: quick, openSheet: openSheet, closeSheet: closeSheet, seasonFacts: seasonFacts, viewThen: viewThen,
     sheet: sheet, read: read, write: write, scene: scene, say: say, get armed() { return armed; },
