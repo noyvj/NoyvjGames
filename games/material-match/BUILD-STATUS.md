@@ -4,9 +4,18 @@ Updated after every milestone. Read `planning/material-match-plan.md`, `CLAUDE.m
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Engine: `materials.py` + `materials.json` (30 materials, 153 sourced values, 12 flags), `rules.py`, `check.py`,
+  `briefs.py` + `brief_kit.py` + `briefs_c1.py` (chapter 1, Tools), `tools/build_materials.py` + `tools/sheet.py` +
+  `tools/sources_sheet.json`, `tools/solver.py`, tests (data guard, engine, fairness).
 
 ## Next
-- M1 Engine.
+- M2 Shelf UI.
+
+## Data notes
+- No number is typed by hand: `tools/sheet.py` names the page, row and column; `build_materials.py` reads them. Refresh with
+  `python3 tools/build_materials.py`; `--check` lists values that moved more than 10% without writing.
+- A figure the sources do not give is left out ("not listed") and a brief asking for it is not met.
+- Price words and shape codes are the game's own (the price word is labelled on screen as made up).
 
 ## Open problems / notes
 - (none yet)
