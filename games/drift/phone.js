@@ -26,6 +26,11 @@
     return node;
   }
 
+  function view() {
+    var fn = window.pyodide && window.pyodide.globals.get("phone_view_json");
+    return fn ? JSON.parse(fn()) : null;
+  }
+
   // Writes only on a real change, so the observer below never chases its own work.
   function setText(node, text) {
     if (node && node.textContent !== text) node.textContent = text;
@@ -292,6 +297,106 @@
       refresh: function () {
         groups.forEach(paint);
         stick();
+      },
+    });
+  })();
+
+  // --- R4-DRMO-5: each gauge is a three-sided card (value, last ten rounds, what it means) ---------------------
+  var GAUGES = [
+    { key: "service", card: "wellbeing-gauge--service", name: "Service quality",
+      about: "Service quality falls when arrivals outrun the capacity you have built, and it remembers strain from " +
+        "earlier rounds. Build before the pressure arrives." },
+    { key: "economy", card: "wellbeing-gauge--economy", name: "Economic health",
+      about: "Economic health is your funds against a fixed mark of 1000. Integrated people add funds back each round." },
+    { key: "cohesion", card: "wellbeing-gauge--cohesion", name: "Social cohesion",
+      about: "Social cohesion is the share of everyone who has arrived that is now integrated. Only Integration " +
+        "Services moves people across." },
+  ];
+  var SIDES = ["value", "last ten rounds", "what it means"];
+
+  function sideways(node, onStep) {
+    var start = null;
+    node.addEventListener("touchstart", function (e) {
+      start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    node.addEventListener("touchend", function (e) {
+      if (!start) return;
+      var dx = e.changedTouches[0].clientX - start.x;
+      var dy = e.changedTouches[0].clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      e.preventDefault();
+      onStep(dx < 0 ? 1 : -1);
+    });
+    node.addEventListener("touchcancel", function () { start = null; });
+  }
+
+  (function gaugeCards() {
+    var cards = [];
+
+    function show(c, side) {
+      c.side = (side + SIDES.length) % SIDES.length;
+      c.faces.forEach(function (face, i) { face.hidden = i !== c.side; });
+      setText(c.turn, "↻ " + (c.side + 1) + " of 3");
+      c.turn.setAttribute("aria-label", c.gauge.name + ": showing " + SIDES[c.side] + ". Turn the card");
+      if (c.side === 1) graph(c);
+    }
+
+    function graph(c) {
+      var now = view();
+      var values = now ? now.history[c.gauge.key] : [];
+      var chart = c.faces[1];
+      var summary = values.length ? c.gauge.name + " over the last " + values.length + " rounds: " + values.join(", ")
+        : "No rounds played yet, so there is nothing to draw.";
+      if (chart.getAttribute("data-summary") === summary) return;
+      chart.setAttribute("data-summary", summary);
+      chart.textContent = "";
+      var bars = el("div", "gauge-bars");
+      bars.setAttribute("role", "img");
+      bars.setAttribute("aria-label", summary);
+      values.forEach(function (value) {
+        var bar = el("span", "gauge-bar");
+        bar.style.height = Math.max(3, Math.min(100, value)) + "%";
+        bars.appendChild(bar);
+      });
+      if (values.length) chart.appendChild(bars);
+      chart.appendChild(el("p", "gauge-caption", values.length
+        ? "Last " + values.length + " rounds: " + values[0] + " to " + values[values.length - 1] : summary));
+    }
+
+    features.push({
+      mount: function () {
+        cards = GAUGES.map(function (gauge) {
+          var box = document.querySelector("." + gauge.card);
+          var front = el("div", "gauge-face gauge-face--value");
+          while (box.firstChild) front.appendChild(box.firstChild);
+          var chart = el("div", "gauge-face gauge-face--graph");
+          var about = el("div", "gauge-face gauge-face--about");
+          about.appendChild(el("p", "gauge-caption", gauge.name + ". " + gauge.about));
+          var c = { gauge: gauge, box: box, faces: [front, chart, about], side: 0 };
+          c.turn = button("secondary gauge-turn", "", function () { show(c, c.side + 1); });
+          c.faces.forEach(function (face) { box.appendChild(face); });
+          box.appendChild(c.turn);
+          if (!box.__swipes) { // the listeners stay with the card across a rotation
+            sideways(box, function (step) { if (box.__step) box.__step(step); });
+            box.__swipes = true;
+          }
+          box.__step = function (step) { show(c, c.side + step); };
+          show(c, 0);
+          return c;
+        });
+      },
+      unmount: function () {
+        cards.forEach(function (c) {
+          while (c.faces[0].firstChild) c.box.insertBefore(c.faces[0].firstChild, c.faces[0]);
+          c.faces.forEach(function (face) { face.remove(); });
+          c.turn.remove();
+          c.box.__step = null;
+        });
+        cards = [];
+      },
+      refresh: function () {
+        cards.forEach(function (c) { if (c.side === 1) graph(c); });
       },
     });
   })();

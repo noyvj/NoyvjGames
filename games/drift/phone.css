@@ -46,3 +46,16 @@ html[data-theme="light"] .region-sheet:not([hidden]) { background: #ffffff; colo
 .invest-group-body[hidden] { display: none; }
 .invest-group-body > .meter-label:first-child { display: none; }
 html[data-theme="light"] .invest-group-header { background: #dfe4fb; color: #1b2033; }
+
+/* R4-DRMO-5: three-sided gauge cards. A sideways swipe or the turn button changes the side; nothing else. */
+html.drift-phone .wellbeing-gauge { touch-action: pan-y; }
+.gauge-face { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 100%; min-height: 6.5rem; text-align: center; }
+.gauge-face[hidden] { display: none; }
+.gauge-bars { display: flex; align-items: flex-end; gap: 3px; width: 100%; height: 5rem; justify-content: center; }
+.gauge-bar { display: block; flex: 0 1 1.2rem; background: #7f95e0; border-radius: 3px 3px 0 0; }
+.gauge-caption { margin: 0; font-size: 0.8rem; line-height: 1.35; }
+.gauge-turn { min-height: 44px; min-width: 6rem; margin: 0; }
+/* One card per row: three across did not fit a phone (the third was cut off). */
+html.drift-phone .wellbeing-trio { display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; }
+html.drift-phone .wellbeing-trio::before { display: none; }
+html.drift-phone .wellbeing-trio .wellbeing-gauge { width: 100%; min-width: 0; box-sizing: border-box; }

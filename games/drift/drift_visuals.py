@@ -8,6 +8,7 @@ from pyodide.ffi import create_proxy
 import drift_runstate as runstate
 from drift_model_region import region
 from drift_rules import pending_age_bands, pending_pipeline_text
+from drift_trendgraph import wellbeing_band
 
 
 def render_pending_pipeline():
@@ -163,3 +164,17 @@ def _set_pressed(button, on):
         button.classList.add("active")
     else:
         button.classList.remove("active")
+
+
+def phone_view_json():
+    """R4-DRMO: what the phone view (phone.js) cannot read off the page: the last ten rounds of the three gauges,
+    how many people arrive next compared with last round, and the one word for how the region feels."""
+    logged = [entry for entry in region.subscore_log[-10:] if isinstance(entry, dict)]
+    arriving = round(region.arrivals_this_round())
+    before = round(region.arrivals_log[-1]) if region.arrivals_log else arriving
+    return json.dumps({
+        "history": {key: [round(entry.get(key, 0)) for entry in logged] for key in ("service", "economy", "cohesion")},
+        "arriving": arriving,
+        "trend": "up" if arriving > before else "down" if arriving < before else "steady",
+        "word": wellbeing_band(region.wellbeing_score()),
+    })

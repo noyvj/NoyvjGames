@@ -75,3 +75,29 @@ def test_the_investment_groups_fold_show_a_total_and_stay_in_view(base):
         assert no_sideways_scroll(page)
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_gauge_turns_by_button_or_swipe_to_a_graph_and_an_explanation(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        card = ".wellbeing-gauge--service"
+        turn = card + " .gauge-turn"
+        page.click(turn)
+        assert "No rounds played yet" in page.inner_text(card)
+        for _ in range(3):
+            page.click("#advance-round-button")
+        page.wait_for_function("document.querySelectorAll('.wellbeing-gauge--service .gauge-bar').length === 3")
+        page.click(turn)
+        assert "arrivals outrun the capacity" in page.inner_text(card)
+        page.click(turn)
+        assert page.is_visible("#service-quality-display")
+        page.eval_on_selector(card, "e => e.scrollIntoView({block: 'center'})")
+        x, y = page.eval_on_selector(card, "e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + 30]; }")
+        cdp = page.context.new_cdp_session(page)
+        for kind, points in (("touchStart", [(x + 60, y)]), ("touchMove", [(x - 40, y)]), ("touchEnd", [])):
+            cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": a, "y": b} for a, b in points]})
+        page.wait_for_timeout(200)
+        assert page.is_visible(card + " .gauge-face--graph")
+        assert no_sideways_scroll(page)
+        assert page.page_errors == []
+        browser.close()
