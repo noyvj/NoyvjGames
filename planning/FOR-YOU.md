@@ -537,3 +537,7 @@ Recommended: yes.
 
 Recommended: yes, it works like the existing community comparisons; say no if you want an opt-in switch.
 
+### HE1. Herd on phones: swiping a lever card to buy it is built but switched off until you turn it on in the game. Should it stay that way?
+
+Recommended: yes, so nothing is bought by an accidental swipe.
+

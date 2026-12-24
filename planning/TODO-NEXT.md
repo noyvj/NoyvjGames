@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 186/992 items checked off (18.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 197/992 items checked off (19.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -13,8 +13,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | LHPC. Lighthouse: PC view | 6/10 | 60% | ██████░░░░ |
 | HRPC. Hull Repair: PC view | 6/10 | 60% | ██████░░░░ |
 | HRMO. Hull Repair: mobile view | 6/10 | 60% | ██████░░░░ |
-| HEMO. Herd: mobile view | 5/10 | 50% | █████░░░░░ |
-| LGMO. Logic Gates: mobile view | 4/10 | 40% | ████░░░░░░ |
 | DRMO. Drift: mobile view | 3/10 | 30% | ███░░░░░░░ |
 | DEPC. Dead Reckoning: PC view | 3/10 | 30% | ███░░░░░░░ |
 | DEMO. Dead Reckoning: mobile view | 3/10 | 30% | ███░░░░░░░ |
@@ -100,8 +98,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 13 sections at 100%** (THMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHMO, PBPC, PBMO, RSMO, SMPC, SMMO) | 130/130 | 100% | ██████████ |
-| **All sections** | **186/992** | **18.8%** | ██░░░░░░░░ |
+| **Done: 15 sections at 100%** (HEMO, THMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHMO, PBPC, PBMO, LGMO, RSMO, SMPC, SMMO) | 150/150 | 100% | ██████████ |
+| **All sections** | **197/992** | **19.9%** | ██░░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -599,16 +597,16 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-HEMO-1: (big) Make the farm a portrait scene with levers as large cards below it, where a swipe on a card buys it and a long-press shows the cost over time. A round plays with one thumb. [Claude: design]
+- [x] R4-HEMO-1: (big) Make the farm a portrait scene with levers as large cards below it, where a swipe on a card buys it and a long-press shows the cost over time. A round plays with one thumb. [Claude: design]
 - [x] R4-HEMO-2: (small) Pin round, funds and methane in a thin sticky top strip that gently changes label when methane crosses a band. The main trade-off stays in sight.
 - [x] R4-HEMO-3: (small) Put levers in a sideways shelf of large tiles above Advance, grouped as feed, herd and capture. You pick a lever without scrolling the page. [local AI: yes]
 - [x] R4-HEMO-4: (small) Show methane as a tall thermometer on the screen edge that opens its breakdown sheet when tapped. The key risk stays in view.
-- [ ] R4-HEMO-5: (small) Make the baseline-farm comparison a flip card where a tap turns your farm into the unchecked-growth farm. You compare with one tap. [local AI: yes]
-- [ ] R4-HEMO-6: (small) Let a pull-down on the farm advance one round with a confirm tick. A one-gesture turn suits tired thumbs. [local AI: yes]
+- [x] R4-HEMO-5: (small) Make the baseline-farm comparison a flip card where a tap turns your farm into the unchecked-growth farm. You compare with one tap. [local AI: yes]
+- [x] R4-HEMO-6: (small) Let a pull-down on the farm advance one round with a confirm tick. A one-gesture turn suits tired thumbs. [local AI: yes]
 - [x] R4-HEMO-7: (big) Add a calm barn mode that dims the pasture, slows the animals, and shows only a single "healthy farm" word and the advance button. It suits bed-time play.
 - [x] R4-HEMO-8: (small) Add a herd-size slider with a big handle and live methane and income numbers above it. A herd decision feels direct.
-- [ ] R4-HEMO-9: (small) Show the Report Card as a swipeable stack of cards (score, methane, funds, herd), one per screen. A report fits a phone. [local AI: yes]
-- [ ] R4-HEMO-10: (small) Add an undo bar for the last lever bought, kept until you advance. A mis-tap costs nothing. [local AI: yes]
+- [x] R4-HEMO-9: (small) Show the Report Card as a swipeable stack of cards (score, methane, funds, herd), one per screen. A report fits a phone. [local AI: yes]
+- [x] R4-HEMO-10: (small) Add an undo bar for the last lever bought, kept until you advance. A mis-tap costs nothing. [local AI: yes]
 
 ## TH. Thaw: general ideas
 
@@ -1439,14 +1437,14 @@ Parked in LATER.md (you said later): PX-25.
 
 - [x] R4-LGMO-1: (small) Make pin hit areas grow when a wire is armed, with a gentle magnet toward the nearest pin. Wiring on a small screen stops missing.
 - [x] R4-LGMO-2: (small) Put the chip tray in a bottom drawer you pull up and tap to place. Chips are always in thumb reach.
-- [ ] R4-LGMO-3: (big) Add pinch to zoom and two-finger pan on the board with a double-tap to fit it to the screen. Big circuits work on a phone. [Claude: design]
-- [ ] R4-LGMO-4: (small) Add a light haptic tick when a switch flips and a longer buzz when a level solves, where the browser allows. The circuit feels alive. [local AI: yes]
-- [ ] R4-LGMO-5: (small) Reopen on the exact wiring of the level you were in. A short visit never loses a circuit. [local AI: yes]
-- [ ] R4-LGMO-6: (small) Show the result as a bottom sheet with a scrolling truth table and the failing row highlighted. You can see what is wrong without leaving the board. [local AI: yes]
-- [ ] R4-LGMO-7: (small) In landscape, put the board on the left and the truth table on the right. Turning the phone gives a bench view. [local AI: yes]
+- [x] R4-LGMO-3: (big) Add pinch to zoom and two-finger pan on the board with a double-tap to fit it to the screen. Big circuits work on a phone. [Claude: design]
+- [x] R4-LGMO-4: (small) Add a light haptic tick when a switch flips and a longer buzz when a level solves, where the browser allows. The circuit feels alive. [local AI: yes]
+- [x] R4-LGMO-5: (small) Reopen on the exact wiring of the level you were in. A short visit never loses a circuit. [local AI: yes] (2026-12-25: built; for a signed-in player the autoloaded account save can still replace the local wiring.)
+- [x] R4-LGMO-6: (small) Show the result as a bottom sheet with a scrolling truth table and the failing row highlighted. You can see what is wrong without leaving the board. [local AI: yes]
+- [x] R4-LGMO-7: (small) In landscape, put the board on the left and the truth table on the right. Turning the phone gives a bench view. [local AI: yes]
 - [x] R4-LGMO-8: (small) Show levels as swipeable chapter cards with a progress ring and chip count for each. Choosing a level fits a phone.
 - [x] R4-LGMO-9: (small) Undo with a two-finger tap. A common fix is a gesture.
-- [ ] R4-LGMO-10: (small) Add a fit-and-centre button and a snap-to-grid toggle for placing chips. Placement stays precise with a thumb. [local AI: yes]
+- [x] R4-LGMO-10: (small) Add a fit-and-centre button and a snap-to-grid toggle for placing chips. Placement stays precise with a thumb. [local AI: yes]
 
 ## RSPC. Robot Script: PC view
 
