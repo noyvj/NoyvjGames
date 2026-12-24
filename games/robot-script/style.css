@@ -322,3 +322,13 @@ html[data-layout="pc"] .speed-chip { display: none; }
   html:not([data-layout="pc"]) .undo-bar, html:not([data-layout="pc"]) #story-toggle { bottom: var(--keypad-stack); }
   html:not([data-layout="pc"]) #program .node-glyph { touch-action: none; min-width: 2.2rem; min-height: 2rem; line-height: 2rem; border-right: 2px dotted var(--edge); }
 }
+
+/* R4-RSMO-3: the upright phone split (split.js): room on top, list below, a divider between. */
+.split-bar { display: flex; gap: 0.4rem; align-items: stretch; margin: 0.3rem 0; }
+.split-bar button { min-height: 2.75rem; min-width: 4rem; padding: 0.2rem 0.4rem; font-size: 0.8rem; }
+.split-divider { flex: 1 1 auto; min-height: 2.75rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: row-resize; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-top: 3px solid var(--edge); border-bottom: 3px solid var(--edge); border-radius: 6px; color: var(--muted); font-size: 0.75rem; }
+.split-divider::before, .split-divider::after { content: "\2195"; }
+.split-divider:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+html[data-split] .room-holder { height: var(--split-room); max-width: none; margin-bottom: 0; }
+html[data-split] .room-holder svg { height: calc(100% * var(--room-zoom, 1)); max-height: none; }
+html[data-split] #program { height: var(--split-list); min-height: 0; max-height: none; }
