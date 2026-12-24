@@ -23,7 +23,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#stats", "#goals"],
     "stage": ["#work-panel"],
-    "side": ["#ship-panel", "#hint-box", ".legend"],
+    "side": ["#ship-panel", "#hint-box", ".legend", "#difficulty-panel"],
     "hidden": [".tagline"]
   },
   "readouts": [],

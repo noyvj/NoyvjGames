@@ -142,6 +142,7 @@
   }
 
   A.scrollTo = function (id) {
+    if (window.NOYVJ_LAYOUT === "pc") return;          // the Desktop layout has no page to scroll: every panel is in view
     var node = $(id);
     if (node && !node.hidden && node.scrollIntoView) node.scrollIntoView({ block: "start" });
   };

@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-repair-the-ships-code.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -152,6 +153,10 @@
     <div class="settings-row"><button id="restart-button" type="button" data-testid="repair-the-ships-code-restart">Start the voyage over</button> <span class="note">Erases your repairs. It asks first.</span></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty">
+    <div id="difficulty-slot"></div>
+  </section>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Systems fixed</span><span id="stat-fixed" class="stat-value">0</span></div>
@@ -265,6 +270,7 @@
   // into icons and windows. app-4-kit.js asks this function which steps to run.
   window.shipCodeTutorialSteps = function (classicSteps) { return window.SHIP_CODE_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-ship.js"></script>
 <script src="app-3-bench.js"></script>
@@ -291,5 +297,6 @@
     ],
   });
 </script>
+  <script src="../../shared/last-played.js" data-game-id="repair-the-ships-code"></script>
 </body>
 </html>

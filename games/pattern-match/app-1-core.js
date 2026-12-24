@@ -75,7 +75,7 @@
     A.lastAction = request.action;      // the status line shows the engine's sentence only for actions on the pattern itself
     A.showToast("");
     A.render();
-    if (request.action !== "open") {
+    if (request.action !== "open" && request.action !== "difficulty") {
       if (!quiet && result.message) A.announce(result.message);
       A.persist();
     }

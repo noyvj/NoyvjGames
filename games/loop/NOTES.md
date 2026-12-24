@@ -737,3 +737,6 @@ A level flag (`bottleneck`), never a save field: cap 12 units a cycle per intern
 
 ## GH-9 Autopilot (2026-12-24)
 Opens at the first closed loop. Tiers 60 s (free), 30 s (500 funds), 15 s (1500). `floor(elapsed / interval)` cycles, at most 200 per catch-up and never past cycle 1000 (the cycle log is saved); extra time is dropped, and a clock set back owes nothing. A chain with a tier sets no bests, speed flags, franchise or best ghost and pays 1 patent at most; achievements still count. Time spent inside a puzzle is made up on leaving it.
+
+## FY-36 (2026-12-24)
+- FY-36 is the GH-22 Material cards, already built. Added: each open card links its article (CC BY-SA), cards drawn as cards (`#cards-list`, `style-6-features.css`), and a partly failed live read says "N of 24 read live" rather than calling all of them live.

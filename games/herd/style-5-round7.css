@@ -228,6 +228,12 @@ html[data-reduced-motion="true"] .mobile-strip-label, html[data-reduced-motion="
 @media (prefers-reduced-motion: reduce) { .crate-pop { animation: none; } }
 html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop { animation: none; }
 
+/* GF-6 Ranch of the Week: the personal history strip. */
+.week-strip { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; list-style: none; margin: 0.3rem 0; padding: 0; }
+.week-strip li { display: flex; flex-direction: column; align-items: center; min-width: 2.6rem; font-size: 0.75rem; }
+.week-bar { width: 1.1rem; background: currentColor; opacity: 0.6; border-radius: 3px 3px 0 0; }
+.week-strip-score { font-weight: 700; }
+
 /* GF-4: the rival ranches strip. */
 .rival-strip {
   width: 100%;

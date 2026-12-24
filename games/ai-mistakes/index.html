@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-ai-mistakes.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/goals-panel.css">
 <link rel="stylesheet" href="../../shared/hint-ladder.css">
@@ -174,6 +175,8 @@
   </section>
 
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <div id="difficulty-slot"></div>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Cases checked</span><span id="stat-checked" class="stat-value" data-testid="aim-stat-checked">0</span></div>
@@ -304,6 +307,7 @@
   // layout turns into icons and windows. app.js asks this function which steps to run.
   window.aiMistakesTutorialSteps = function (classicSteps) { return window.AI_MISTAKES_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-case.js"></script>
 <script src="app-panels.js"></script>
 <script src="app.js"></script>

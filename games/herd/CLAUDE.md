@@ -80,6 +80,7 @@ The old single `game.py` (300 KB) and the big `index.html` and `style.css` were 
 | `herd_summary.py` | 6 KB | The end-of-run report card, the copy-result fields and `farm_card_json()` (F-4). |
 | `herd_rivals.py` | 7 KB | GF-4/GF-26 rival ranches: two strategies replayed to your round (cached, no daily perk, no randomness), standings, wins, one-liners, the strip. The median row is `community-rival.js`. |
 | `herd_mix.py` | 5 KB | F-8 work split `farm.mix` [cattle, poultry, plant] (None = off): output factors (and the animals' methane) 1 at the even start; the coupling ratio is unchanged; care is display only. |
+| `herd_week.py` | 14 KB | Ranch of the Week (GF-6): handicap rotation, seeded events, the private week farm (`week_world` isolates it from the player's rules, perks and daily boon), replay, weekly history and the `#week-box` panel. `week.js` adds the opt-in `herd/ranch_week` board (registered in `app/herd_ranch_week.py`). Stored only in `localStorage["herd-week-v1"]`, never in a save. |
 | `herd_renderer.py` | 9 KB | render(): the one function that redraws the whole page from the farm. |
 | `herd_loading.py` | 8 KB | load_state() and _apply_state(): putting a saved game back, then redrawing. |
 | `herd_handlers_play.py` | 11 KB | Click handlers for playing: buying (herd, levers, poultry, genetics, supply chain, pivot), advancing and undoing a round, handing the farm over, the bulk stepper and the satellite and policy buttons. |

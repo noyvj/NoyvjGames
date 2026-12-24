@@ -334,11 +334,18 @@ def update_achievements_display():
         glyph.setAttribute("aria-hidden", "true")
         glyph.innerText = ACHIEVEMENT_GLYPH_EARNED if entry["earned"] else ACHIEVEMENT_GLYPH_LOCKED
         card.appendChild(glyph)
+        # FY-23: the glyph is drawn as a medal (stylesheet); its shape says the rank, and the words below say the state.
+        glyph.className += f" achievement-medal achievement-medal--{entry['rank'] or 'plain'}"
 
         label = document.createElement("p")
         label.className = "achievement-card-label"
         label.innerText = f"\U0001F3C6 {entry['label']}" if entry["earned"] else entry["label"]
         card.appendChild(label)
+
+        status = document.createElement("p")
+        status.className = "achievement-card-state"
+        status.innerText = "\u2713 Earned" if entry["earned"] else "Locked"
+        card.appendChild(status)
 
         description = document.createElement("p")
         description.className = "achievement-card-description"

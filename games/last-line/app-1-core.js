@@ -69,11 +69,25 @@
     } catch (e) { /* the save widget keeps the real copy */ }
   };
 
+  // The leaderboard (shared/leaderboard.js) hears about an endless run once, when it ends: the tower falls, or another run takes its place.
+  // It keeps the best here and sends nothing unless the player ticked the box.
+  A.reportRun = function (action, before, after) {
+    if (!window.NoyvjLeaderboard) return;
+    var fell = action === "send" && after.over === "lost" ? after : null;
+    var replaced = (action === "new" || action === "level") && before && !before.over && A.view.ok ? before : null;
+    var done = fell || replaced;
+    if (!done || done.mode !== "endless" || done.survived < 1) return;
+    var level = done.difficulty.charAt(0).toUpperCase() + done.difficulty.slice(1);
+    window.NoyvjLeaderboard.report("last-line", "endless_best_wave", done.survived, done.seed + ", " + level);
+  };
+
   A.send = function (request) {
     if (!A.engine) return null;
+    var before = A.view && A.view.run;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
+    A.reportRun(request.action, before, result.run);
     A.showToast("");
     if (request.action !== "open") A.persist();
     if (!result.ok) A.showToast(result.message);

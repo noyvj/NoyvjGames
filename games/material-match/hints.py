@@ -6,6 +6,7 @@ import materials
 import rules
 
 RUNGS = 3
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}   # AN-17: the highest rung the ladder opens at each difficulty (Hard has no answer step)
 LABELS = ("Nudge", "Hint", "Answer")
 
 

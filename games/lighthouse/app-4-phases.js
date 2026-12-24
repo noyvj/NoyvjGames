@@ -58,6 +58,26 @@
     return { total: Math.round(total), dryAt: dryAt };
   }
 
+  // AN-17 (shared/difficulty.js): page only. Easy adds a lamp suggestion, Hard leaves out the oil estimate; the night is the same.
+  function difficulty() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("lighthouse") : "normal"; }
+  /* The lowest level for each part of the night that still reaches every listed ship if the weather is as bad as the glass allows. */
+  function lampTip(v) {
+    var names = ["dusk", "deep night", "dawn"];
+    var parts = names.map(function (name, b) {
+      var need = 0;
+      v.notice.forEach(function (n) { if (n.block === b && n.need > need) need = n.need; });
+      var fit = need ? v.level_options.filter(function (o) { return o.reach >= need + v.forecast.hi; })[0] : v.level_options[0];
+      return name + " " + (fit || v.level_options[v.level_options.length - 1]).label;
+    });
+    return "Easy tip: " + parts.join(", ") + " would cover the listed ships even in the worst weather the glass shows (a cracked lantern takes more).";
+  }
+  function renderHelp(v) {
+    var level = difficulty();
+    $("plan-estimate").hidden = level === "hard";
+    $("plan-tip").hidden = level !== "easy";
+    setText($("plan-tip"), level === "easy" ? lampTip(v) : "");
+  }
+
   function renderEvening(v) {
     setText($("evening-night"), String(v.night));
     setText($("evening-note"), (v.festival ? "Tonight is the Lamplighters' Supper: every boat stays in harbour. " : "") + v.season + ", night " + v.night_in_season + " of 10. The night is " + (v.length * v.tick_minutes / 60).toFixed(1).replace(".0", "") + " hours long.");
@@ -101,6 +121,7 @@
     var msg = "About " + est.total + " measures of oil if the plan holds (you have " + Math.round(v.oil) + ").";
     if (est.dryAt !== null) msg += " That is not enough: the lamp would go out about " + clockLabel(v.start_min, v.tick_minutes, est.dryAt) + ".";
     setText($("plan-estimate"), msg);
+    renderHelp(v);
     $("ration-select").value = String(v.plan.ration);
     if ($("ration-select").value !== String(v.plan.ration)) {
       var opt = el("option", v.plan.ration + " measures"); opt.value = String(v.plan.ration); $("ration-select").appendChild(opt); $("ration-select").value = String(v.plan.ration);

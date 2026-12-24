@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "cases-panel", "toggle": "cases-toggle-button", "title": "Lab Wall"}, {"panel": "guide-panel", "toggle": "guide-toggle-button", "title": "Field Guide"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About AI Mistakes"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", "#stats", ".game-toolbar"], "stagebar": [], "stage": ["#case-panel"], "side": ["#goals", "#verdict-box", "#status-line", "#result-card", "#after-box", "#hint-box"], "hidden": [".tagline", ".keys-note"]}; window.NOYVJ_PC_HINTS = [["F", "Say Fine"], ["M", "Say Mistake"], ["1-4", "Pick the kind of mistake"], ["W", "Pip's working"], ["H", "Ask for a suggestion"], ["R", "Put the pile back"], ["N / P", "Next or previous case"], ["Esc", "Menu / close window"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["cases-toggle-button", "📌"], ["guide-toggle-button", "📖"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Goals, your verdict, the result and suggestions";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "cases-panel", "toggle": "cases-toggle-button", "title": "Lab Wall"}, {"panel": "guide-panel", "toggle": "guide-toggle-button", "title": "Field Guide"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About AI Mistakes"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", "#stats", ".game-toolbar"], "stagebar": [], "stage": ["#case-panel"], "side": ["#goals", "#verdict-box", "#status-line", "#result-card", "#after-box", "#hint-box", "#difficulty-slot"], "hidden": [".tagline", ".keys-note"]}; window.NOYVJ_PC_HINTS = [["F", "Say Fine"], ["M", "Say Mistake"], ["1-4", "Pick the kind of mistake"], ["W", "Pip's working"], ["H", "Ask for a suggestion"], ["R", "Put the pile back"], ["N / P", "Next or previous case"], ["Esc", "Menu / close window"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["cases-toggle-button", "📌"], ["guide-toggle-button", "📖"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Goals, your verdict, the result and suggestions";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="ai-mistakes" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>AI Mistakes - NoyvjGames (Desktop)</title>
@@ -72,6 +72,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/pc-shell.css">
 <link rel="stylesheet" href="pc.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/goals-panel.css">
 <link rel="stylesheet" href="../../shared/hint-ladder.css">
@@ -179,6 +180,8 @@
   </section>
 
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <div id="difficulty-slot"></div>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Cases checked</span><span id="stat-checked" class="stat-value" data-testid="aim-stat-checked">0</span></div>
@@ -309,6 +312,7 @@
   // layout turns into icons and windows. app.js asks this function which steps to run.
   window.aiMistakesTutorialSteps = function (classicSteps) { return window.AI_MISTAKES_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-case.js"></script>
 <script src="app-panels.js"></script>
 <script src="app.js"></script>

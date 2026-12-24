@@ -11,6 +11,7 @@
    D-27  Each <details> panel remembers its open/closed state across reloads (this browser only).
    D-12  Dashboard: choose, pin and reorder the main panels (Standard, Compact, Analyst and Postcard presets),
          remembered in localStorage. Classic page only.
+   FY-22 Plain words under the technical readouts (acidity, lag, dampening), the science in a tooltip.
    D-26  Phone view: a Coast / Meters / Log switch (All is the default and hides nothing) that a swipe left
          or right also moves, and a tap on a coastline tile writes that row's note under the grid. */
 (function () {
@@ -652,7 +653,65 @@
     }).observe(grid, { childList: true });
   }
 
-  function initPage() { restoreDetails(); initDashboard(); initMobileViews(); watchTileNote(); }
+  // ---- FY-22 plain words for the technical ones, the science in a tooltip -------------------------
+  // [term id, the readout it sits under, the plain label, the science]. The facts are the game's own
+  // (its monitoring reports and info page); the numbers are its own rules.
+  const TERMS = [
+    ["acidity", "acidity-display", "Acidity means how sour the sea is",
+      "The ocean takes up carbon dioxide from the air. That lowers its pH (makes it more acidic) and leaves less carbonate, the raw material shellfish build shells from. The number here is the game's own score, not pH."],
+    ["lag", "fish-yield-display", "Lag means the effect arrives late",
+      "A cause now, an effect later. In the standard rules the fish feel today's acidity about 3 seasons on (6 with Harder Lag). Real seas are slow too: today's emissions cause damage that takes years to show."],
+    ["dampening", "adaptation-tier-display", "Dampening means damage your defences stop",
+      "The share of each season's sea damage that your defences soak up. It never stops the sea rising; it only softens what the water does to the settlement."],
+  ];
+  let openTerm = null;
+
+  function buildTerm(term) {
+    const anchor = document.getElementById(term[1]);
+    if (!anchor || document.getElementById("term-" + term[0])) return;
+    const box = document.createElement("div");
+    box.id = "term-" + term[0];
+    box.className = "term-help";
+    if (anchor.hasAttribute("data-mview")) box.setAttribute("data-mview", anchor.getAttribute("data-mview"));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "term-help-button";
+    button.textContent = term[2] + " \u24d8";
+    button.setAttribute("aria-expanded", "false");
+    const tip = document.createElement("p");
+    tip.id = box.id + "-tip";
+    tip.className = "term-help-tip";
+    tip.setAttribute("role", "tooltip");
+    tip.hidden = true;
+    tip.textContent = term[3];
+    button.setAttribute("aria-describedby", tip.id);
+    let pinned = false;
+    function show(open) {
+      if (open && openTerm && openTerm !== close) openTerm();
+      tip.hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) openTerm = close;
+    }
+    function close() { pinned = false; show(false); }
+    button.addEventListener("click", function () { pinned = !pinned; show(pinned); });
+    button.addEventListener("focus", function () { if (button.matches(":focus-visible")) show(true); });
+    button.addEventListener("blur", close);
+    // Mouse only: a tap on a touch screen goes through the click above.
+    box.addEventListener("pointerenter", function (event) { if (event.pointerType === "mouse") show(true); });
+    box.addEventListener("pointerleave", function (event) { if (event.pointerType === "mouse" && !pinned) show(false); });
+    box.appendChild(button);
+    box.appendChild(tip);
+    anchor.insertAdjacentElement("afterend", box);
+  }
+
+  function initTerms() {
+    TERMS.forEach(buildTerm);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && openTerm) openTerm();
+    });
+  }
+
+  function initPage() { restoreDetails(); initDashboard(); initMobileViews(); watchTileNote(); initTerms(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPage);
   else initPage();
 })();

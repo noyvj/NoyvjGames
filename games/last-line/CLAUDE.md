@@ -22,11 +22,15 @@ Classic tower defense: place and upgrade defenses along a winding path against e
 | 5 | Endless run + save | Rosters (3 towers, 4 enemies), economy, lives, endless scaling, `{meta, run}` save with seed + wave, shared save widget. **First complete, playable game** | Done: 3 towers and 4 enemies, economy, endless scaling, `{meta, run}` save, shared save widget, mobile dock and HUD, `tools/bot.py` (balance). **First complete playable game** |
 | 6 | Settings + confirm + content JSON | As baseline milestone 4 | Done: settings (text size, board and replay toggles, replay speed, health numbers, motion, contrast, theme), confirm dialogs for sell / new run / erase, `towers.json`, `enemies.json`, `waves.json` checked on load |
 | 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Done: 12 gardens in `levels.json` (twin gates at 5, raised plinths at 10), stars by lives kept, `shared/level-select.js`; every level three-star proved by `tools/solve_campaign.py` plans replayed in tests |
-| 8 | Leaderboard | Register the board in `app/leaderboards.py`, `shared/leaderboard.js` include, run-end report, opt-in copy | Not started |
+| 8 | Leaderboard | Register the board in `app/boards.py`, `shared/leaderboard.js` include, run-end report, opt-in copy | Done: `last-line/endless_best_wave` (weekly, all-time), posted when an endless run ends (tower falls, or another run replaces it), only if the box is ticked. Plus Easy/Normal/Hard (`shared/difficulty.js`): starting lives only |
 | 9 | Achievements + changelog | As baseline milestone 5 | Done: 18 achievements (`achievements.py`, `achievements.json`), panel, toast, `changelog.json` and What's New |
 | 10 | Onboarding + mobile + perf | As baseline milestone 6; the tutorial must teach the forecast markers | Done: tutorial teaching the forecast marks, About, opening screen, keyboard help, mobile dock and HUD, 320px check, Desktop boot (`pc.html`), worst-case perf tests, browser tests. Feedback uses the shared Report a problem and opening-screen Feedback |
 | 11 | Hub integration + ship | As baseline milestone 7 | Not started |
 | 12 | Pass 2 | Prune verb, more towers and enemies, scouting upgrade, second growth style, optional weekly seed board, visual pass | Not started |
+
+## Difficulty
+Easy, Normal, Hard (`shared/difficulty.js`, remembered by the page; the `difficulty` action tells the engine). It changes the starting lives and nothing else (`run.lives_for`), so
+the stored three-star plans hold on every level (tested). A run that has not started takes the choice at once; a run under way keeps its own, saved as `difficulty`.
 
 ## File map
 - Engine (no DOM): `grid.py`, `maze.py`, `pads.py`, `hedge.py`, `waves.py`, `sim.py`, `run.py`, `campaign.py`, `progress.py`, `achievements.py`, `info.py`, `view.py`, `content.py`; `game.py` is the entry point. Seeds come from `shared/seed.py`, loaded into Pyodide by `app.js`.

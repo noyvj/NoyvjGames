@@ -154,3 +154,10 @@ html[data-theme="light"] #pc-hintbar { opacity: 1; color: #2a3350; }
 #pc-stagebar > #goals .noyvj-goals-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 #pc-stagebar > #goals .noyvj-goals-text { font-size: 0.8rem; }
 @media (max-height: 860px) { #pc-stagebar > #goals .noyvj-goals-reward { display: none; } }
+
+/* AN-17: the Difficulty choice is open until made; on the Desktop its three levels sit side by side in the strip. */
+html[data-layout="pc"] #pc-stagebar > #difficulty-slot { flex: 1 1 100%; min-width: 0; }
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-body { max-height: 26vh; overflow: auto; }
+html[data-layout="pc"] #difficulty-slot fieldset.noyvj-diff-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-legend { grid-column: 1 / -1; }
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-opt { margin: 0; }

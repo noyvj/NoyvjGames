@@ -12,6 +12,7 @@ import models
 from casekit import UNSURE
 
 SCHEMA = 1
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}   # AN-17: the highest rung the ladder opens at each difficulty (Hard has no answer step)
 TALLY_KEYS = ("fixes", "hints", "verdicts")
 MAX_COUNT = 10 ** 9
 MARKS = {3: "Clean", 2: "Steady", 1: "Rough"}
@@ -134,19 +135,21 @@ class Progress:
         return True, text
 
     # ---- suggestions -------------------------------------------------------------------------------------------------
-    def hint(self, rung):
+    def hint(self, rung, difficulty="normal"):
         number = {"nudge": 1, "hint": 2, "answer": 3}.get(rung)
-        if number is None or number > self.attempt["rung"] + 1:
+        if number is None or number > min(self.attempt["rung"] + 1, TOP_RUNG[difficulty]):
             return False
+        if difficulty == "easy" and number == 1:
+            number = 2                       # AN-17: on Easy the nudge and the hint open together
         self.attempt["rung"] = max(self.attempt["rung"], number)
         if number > self.rungs.get(self.current, 0):
             self.rungs[self.current] = number
             self.tally["hints"] += 1
         return True
 
-    def show_me(self):
+    def show_me(self, difficulty="normal"):
         fx = fix.stored(self.case)
-        if self.attempt["rung"] < 3 or fx is None:
+        if min(self.attempt["rung"], TOP_RUNG[difficulty]) < 3 or fx is None:
             return False, "Open the answer first."
         self.attempt["change"] = fx
         return True, "Shown: " + fix.describe(self.case, fx) + "."

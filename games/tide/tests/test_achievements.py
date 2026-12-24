@@ -437,3 +437,18 @@ def test_achievements_earned_is_never_read_back_on_load(game_env):
     # recomputed earned list must still be empty regardless of what the
     # (fabricated) save's achievements_earned claimed.
     assert m.achievement_ids_earned() == []
+
+
+def test_every_card_is_a_medal_with_its_state_in_words(game_env):
+    m = game_env.module
+    game_env.state.season = 2  # earns "Underway"
+    m.on_toggle_achievements()
+    cards = [c for c in game_env.elements["achievements-panel"].children if "achievement-card" in c.className]
+    assert len(cards) == len(m.ACHIEVEMENTS)
+    for card in cards:
+        medal = card.children[0].className
+        words = [child.innerText for child in card.children]
+        rank = getattr(card.dataset, "achievementRank", "") or "plain"
+        assert f"achievement-medal achievement-medal--{rank}" in medal
+        assert ("\u2713 Earned" if "--earned" in card.className else "Locked") in words
+    assert any("\u2713 Earned" in [child.innerText for child in card.children] for card in cards)

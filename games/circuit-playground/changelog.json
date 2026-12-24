@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy opens the nudge and half a working board together; Hard never draws the whole board (the Second Opinion achievement needs all three hint steps, so earn it on Easy or Normal). The jobs, Discoveries and the Wall are the same, and you can change your mind at any time."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A Desktop layout for wide windows: the board fills the stage, the parts drawer, job card and readings stand in a column beside it, and Jobs, the Wall, Achievements and Settings open as windows. It is the same game and the same save as the Classic layout."
     },
     {

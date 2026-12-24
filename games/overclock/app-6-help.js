@@ -20,7 +20,7 @@
   ];
   A.TUTORIAL_STEPS = TUTORIAL_STEPS;
   A.initTutorial = function () {
-    if (window.GameTutorial) window.GameTutorial.init(TUTORIAL_STEPS, { gameId: "overclock" });
+    if (window.GameTutorial) window.GameTutorial.init(window.OVERCLOCK_PC_TUTORIAL_STEPS || TUTORIAL_STEPS, { gameId: "overclock" });
   };
 
   // A key does nothing while the game is not ready or something is in front of it, and never steals keys from a text field or a browser shortcut.
@@ -28,7 +28,7 @@
     if (!A.engine || !A.view || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return true;
     var t = event.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return true;
-    return Array.prototype.some.call(document.querySelectorAll('#tutorial-overlay, #opening-screen, [aria-modal="true"]'), function (node) {
+    return Array.prototype.some.call(document.querySelectorAll('#tutorial-overlay, #opening-screen, [aria-modal="true"], .pc-window-frame'), function (node) {
       return node.getClientRects().length > 0;
     });
   }

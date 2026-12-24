@@ -300,3 +300,11 @@ html[data-theme="light"] #loop-dock.mobile-docked { background: #eef1fb; border-
 html[data-theme="light"] #loop-dock button { color: #1b2140; border-color: #8c97c4; }
 html[data-theme="light"] #loop-dock .loop-dock-tab[aria-pressed="true"] { border-color: #2f4a9a; box-shadow: inset 0 3px 0 #2f4a9a; }
 html[data-theme="light"] #loop-dock #loop-dock-advance { color: #fff; }
+
+/* FY-36: the material cards as trading cards. The rarity is written on each card; the heavier border only echoes it. */
+#cards-list { list-style: none; padding-left: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.material-card { min-width: 0; padding: 0.55rem 0.7rem; border: 2px solid rgba(140, 160, 200, 0.65); border-radius: 10px; line-height: 1.4; overflow-wrap: break-word; }
+.material-card--rare, .material-card--epic { border-width: 3px; }
+.material-card--legendary { border-width: 5px; border-style: double; }
+.material-card--locked { border-style: dashed; border-width: 2px; }
+.material-card-link { display: block; margin-top: 0.3rem; padding: 0.3rem 0; color: inherit; text-decoration: underline; }

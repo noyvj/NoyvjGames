@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A new Replay panel: watch any shift play back action by action, or copy a short code that shows someone else the same shift and moves. Replays are read-only and never change your seals, Record or save."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "An Undo last action button now sits next to Restore the shift, so a phone can step back one action too. It is free, works exactly like the Z key on a keyboard, and does nothing (with a short sentence) when there is nothing to take back or the shift is finished."
     },
     {

@@ -44,7 +44,7 @@
   // QI-58: the hub's "Pick up where you stopped" strip also shows the exact thing the player was doing.
   // A game opts in by either calling window.NoyvjResume.set("Day 14, 3 events in") whenever it likes, or by
   // defining a Python function `resume_note()` that returns a short string; the page asks for it when it
-  // is hidden or left (never on a timer). The note is one short plain-text line (80 characters at most),
+  // is hidden or left (never on a timer). A game with neither has its note read off the screen (SCREEN below). The note is one short plain-text line (80 characters at most),
   // kept per browser in localStorage["resume-note:<slug>"] as {t, text}, and never part of a save.
   const NOTE_KEY = "resume-note:" + GAME_ID;
   const NOTE_MAX = 80;
@@ -59,12 +59,89 @@
     } catch (err) { /* storage blocked: the strip just shows no note */ }
     return value;
   }
+  // QI-58, games with no resume_note() of their own: the note is read off the screen, from the headings the
+  // game itself uses to name what is open. Each entry is a list of parts, [selector, words before]. The first
+  // part must be on screen or nothing is written (an older note is better than a wrong one); later parts are
+  // added while the line stays within the limit. A game's own resume_note() or NoyvjResume.set wins.
+  const SCREEN = {
+    "sol": [["#generator-info"]],
+    "grid": [["#round-display"], ["#fossil-share-display"]],
+    "aftermath": [["#progress-display"], ["#next-event-display"]],
+    "herd": [["#round-display"], ["#herd-display"]],
+    "thaw": [["#round-display"], ["#temperature-display"]],
+    "loop": [["#cycle-display"], ["#circular-fraction-display"]],
+    "drift": [["#round-display"], ["#wellbeing-display"]],
+    "trade-empire": [["#ship-1-status", "Ship 1: "]],
+    "continuum": [["#era-display"], ["#season-display"], ["#population-display"]],
+    "signal": [["#mode-tabs button[aria-pressed='true']", "Puzzle: "]],
+    "lexis": [["#station-heading"], ["#scene-status"]],
+    "heist-committee": [["#hud-status"], ["#hud-job"]],
+    "lighthouse": [["#hud-season"], ["#hud-night", "night "]],
+    "pocket-bazaar": [["#stat-day", "Day "], ["#stat-coins", "coins "]],
+    "dead-reckoning": [["#chart-title"]],
+    "logic-gates": [["#level-title"], ["#level-chapter"]],
+    "robot-script": [["#room-heading"]],
+    "hull-repair": [["#board-heading"]],
+    "station-medic": [["#shift-heading"], ["#shift-chapter"]],
+    "stranded": [["#stat-day-value", "Day "], ["#comms-heading"]],
+    "evidence-hunt": [["#case-heading"], ["#room-name"]],
+    "reaction-bench": [["#bench-heading"], ["#bench-kicker"]],
+    "rule-finder": [["#case-heading"], ["#case-drawer"]],
+    "constellations": [["#chart-heading"], ["#chart-kicker"]],
+    "mirror-lab": [["#bench-heading"]],
+    "picture-grid": [["#frame-heading"], ["#frame-kicker"]],
+    "teach-the-machine": [["#lesson-heading"], ["#lesson-kicker"]],
+    "zero-g-shift": [["#bay-heading"]],
+    "slingshot": [["#mission-heading-main"], ["#mission-kicker"]],
+    "radio-decode": [["#khz"], ["#bench-heading"]],
+    "robot-repair-shop": [["#bench-heading", "Repairing "]],
+    "ai-mistakes": [["#case-title"], ["#case-kicker"]],
+    "binary-bakery": [["#slip-number"], ["#counter-heading"]],
+    "circuit-playground": [["#job-heading"]],
+    "last-line": [["#stat-wave", "Next wave "], ["#stat-lives", "lives "]],
+    "material-match": [["#brief-heading"]],
+    "orbit-maths": [["#sheet-title"]],
+    "overclock": [["#mission-heading"], ["#enemy-name"]],
+    "pattern-match": [["#tape-title"], ["#tape-kicker"]],
+    "query-the-archive": [["#slip-heading"], ["#slip-where"]],
+    "repair-the-ships-code": [["#level-title"], ["#level-kicker"]],
+    "fog-rescue": [["#wood-title"], ["#wood-kicker"]],
+    "water-works": [["#valley-title"], ["#valley-kicker"]],
+    "derelict-garden": [["#section-title"], ["#section-kicker"]],
+    "memory-archivist": [["#memory-title"], ["#memory-kicker"]],
+    "anomaly-catalogue": [["#room-title"], ["#room-kicker"]],
+    "food-bank": [["#week-title"], ["#week-kicker"]],
+    "housing-board": [["#round-title"], ["#round-kicker"]],
+  };
+  // Headings that only name the panel, not anything in it.
+  const PLAIN_HEADINGS = ["Decoder bench"];
+  // Set by the first tap or key press: a page that was only opened says nothing about where you stopped.
+  let touched = false;
+  ["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, () => { touched = true; }, true));
+  function shownText(selector) {
+    const node = document.querySelector(selector);
+    if (!node || !node.getClientRects().length || getComputedStyle(node).visibility === "hidden") return "";
+    const text = clean(node.textContent);
+    return PLAIN_HEADINGS.indexOf(text) >= 0 ? "" : text;
+  }
+  function readScreen() {
+    const parts = SCREEN[GAME_ID];
+    if (!parts || !touched || !window.pyodide || document.getElementById("opening-screen")) return;
+    let note = "";
+    for (let i = 0; i < parts.length; i += 1) {
+      const text = shownText(parts[i][0]);
+      if (!text) { if (i === 0) return; continue; }
+      const next = (note ? note + ", " : "") + (parts[i][1] || "") + text;
+      if (note && next.length > NOTE_MAX) continue;
+      note = next;
+    }
+    if (note) setNote(note);
+  }
   function pullFromGame() {
     try {
       const py = window.pyodide;
-      if (!py || !py.globals || typeof py.globals.get !== "function") return;
-      const fn = py.globals.get("resume_note");
-      if (typeof fn !== "function") return;
+      const fn = py && py.globals && typeof py.globals.get === "function" ? py.globals.get("resume_note") : undefined;
+      if (typeof fn !== "function") { readScreen(); return; }
       const result = fn();
       setNote(result);
       if (result && typeof result.destroy === "function") result.destroy();

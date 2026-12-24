@@ -13,6 +13,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   hint              open the next rung of this slip's hint ladder (nudge, hint, answer); free
   use               put the answer in the editor (only once the answer rung is open)
   fresh             a filed slip: clear the page for another attempt (nothing filed is lost)
+  difficulty {level}  easy | normal | hard (never saved; only changes the suggestion ladder)
   reset             start over (everything)
 """
 
@@ -22,6 +23,7 @@ import archive
 import check
 import drawer
 import guard
+import hints
 import info
 import record as records
 import slips
@@ -29,6 +31,9 @@ import sqltext
 import views
 
 DESK = records.DESK
+
+
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
 
 
 class Game:
@@ -144,14 +149,15 @@ class Game:
         if self.slip is None:
             return self.view("Hints belong to a slip. Pick one from the stacks.", ok=False)
         rung = self.record["helped"].get(self.current, 0)
-        if rung >= 3:
-            return self.view("That is every hint there is for this slip.", ok=False)
-        self.record["helped"][self.current] = rung + 1
-        self.record["rungs"][self.current] = max(rung + 1, self.record["rungs"].get(self.current, 0))
-        return self.view(("Nudge opened.", "Hint opened.", "Answer opened.")[rung])
+        if rung >= hints.TOP_RUNG[difficulty]:
+            return self.view("Hard has no answer step: the nudge and the hint are all there is." if difficulty == "hard" else "That is every hint there is for this slip.", ok=False)
+        rung = 2 if difficulty == "easy" and rung == 0 else rung + 1
+        self.record["helped"][self.current] = rung
+        self.record["rungs"][self.current] = max(rung, self.record["rungs"].get(self.current, 0))
+        return self.view(("Nudge opened.", "Hint opened.", "Answer opened.")[rung - 1])
 
     def use(self):
-        if self.slip is None or self.record["helped"].get(self.current, 0) < 3:
+        if self.slip is None or min(self.record["helped"].get(self.current, 0), hints.TOP_RUNG[difficulty]) < 3:
             return self.view("Open the answer first.", ok=False)
         self.record["drafts"][self.current] = self.slip["ref"]
         return self.view("The answer is in the editor. Press Search to see what it finds.")
@@ -173,7 +179,7 @@ class Game:
         cards, _chips = drawer.view(self.record["clauses"], 6)
         return {"ok": ok, "message": message, "current": self.current, "slip": views.slip_card(self.record), "editor": self.editor_text(),
                 "result": views.result_table(self.result), "verdict": self.verdict, "stacks": views.stacks(self.record), "index": views.index(),
-                "drawer": cards, "chips": views.chips(self.record), "totals": views.totals(self.record), "hint": views.hint_box(self.record),
+                "drawer": cards, "chips": views.chips(self.record), "totals": views.totals(self.record), "hint": views.hint_box(self.record, hints.TOP_RUNG[difficulty]), "difficulty": difficulty,
                 "achievements": shown, "achievements_summary": summary, "goals": goals, "info": info.view()}
 
 
@@ -191,7 +197,17 @@ def _collected(new):
 game = Game()
 
 
+def set_difficulty(level):
+    global difficulty
+    if level not in hints.TOP_RUNG:
+        return game.view("That is not a difficulty.", ok=False)
+    difficulty = level
+    return game.view("")
+
+
 def _dispatch(g, action, request):
+    if action == "difficulty":
+        return set_difficulty(request.get("level"))
     if action == "open":
         return g.view()
     if action == "reset":
