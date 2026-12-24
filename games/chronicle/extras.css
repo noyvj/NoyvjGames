@@ -126,3 +126,8 @@ html[data-reading="true"] body { background: var(--bg); }
 html[data-reading="true"] .claim, html[data-reading="true"] .reading, html[data-reading="true"] .passages, html[data-reading="true"] .compare-scroll, html[data-reading="true"] .source-list, html[data-reading="true"] dialog.sheet { font-size: 1.25rem; line-height: 1.7; }
 html[data-reading="true"] .source-meta, html[data-reading="true"] .alts { font-size: 1.05rem; }
 html[data-reading="true"] .reveal, html[data-reading="true"] .reading { background: var(--bg); box-shadow: none; animation: none; }
+
+/* large reading size */
+[data-layout="phone"] .card, [data-layout="phone"] .slot, [data-layout="phone"] .web-card, [data-layout="phone"] .myth-text, [data-layout="phone"] .passage, [data-layout="phone"] .claim p { touch-action: manipulation; }
+dialog.zoom-dialog { width: 94vw; max-width: 40rem; touch-action: manipulation; }
+#zoom-text { font-size: 2rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }

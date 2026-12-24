@@ -350,3 +350,24 @@ def test_reading_mode_makes_claims_larger_and_is_remembered(base):
         assert page.evaluate("document.documentElement.getAttribute('data-reading')") == "true"
         assert page.page_errors == []
         browser.close()
+
+
+def test_on_a_phone_a_double_tap_shows_a_card_large_and_another_goes_back(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        title = page.inner_text("#tray .card >> nth=0")
+        page.tap("#tray .card >> nth=0")
+        page.tap("#tray .card >> nth=0")
+        page.wait_for_selector("#zoom-dialog[open]")
+        assert page.inner_text("#zoom-text") == title
+        assert page.locator("#tray .card[aria-pressed='true']").count() == 0
+        page.tap("#zoom-text")
+        page.tap("#zoom-text")
+        assert page.locator("#zoom-dialog[open]").count() == 0
+        page.locator("#tray .card").first.focus()
+        page.keyboard.press("z")
+        assert page.locator("#zoom-dialog[open]").count() == 1
+        page.keyboard.press("z")
+        assert page.locator("#zoom-dialog[open]").count() == 0
+        assert page.page_errors == []
+        browser.close()

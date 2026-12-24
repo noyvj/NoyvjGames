@@ -339,6 +339,12 @@
   <button id="sheet-close-button" type="button">Close</button>
 </dialog>
 
+<dialog id="zoom-dialog" class="report-dialog zoom-dialog" aria-label="Large text">
+  <p id="zoom-text"></p>
+  <p class="note">Double-tap to go back.</p>
+  <button id="zoom-close-button" type="button">Close</button>
+</dialog>
+
 <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
 <div class="ad-bar ad-bar--bottom">
   <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
@@ -374,6 +380,7 @@
 <script src="app-17-swipe.js"></script>
 <script src="app-18-press.js"></script>
 <script src="app-19-reading.js"></script>
+<script src="app-20-zoom.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -398,6 +405,7 @@
       "Arrow keys on a card: carry it along the timeline, then Enter puts it in that place",
       "Number keys 1 to 6 with a card picked up: put it in that slot",
       "Right-click a claim (or press the menu key or Shift+F10 on it): sources, note, report",
+      "Z on a focused card: show its text very large (on a phone, double-tap it)",
       "Ctrl+P (Cmd+P): print the timeline you have found as a poster",
       "Ctrl+K (Cmd+K): jump to a set, a found moment or a found person",
       "I on a focused moment: show its evidence card (on a computer, pointing at it does the same)",
