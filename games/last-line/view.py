@@ -124,6 +124,22 @@ def wave_preview(run):
     return {"number": run.wave, "of": len(run.plan) if run.plan is not None else None, "kinds": kinds}
 
 
+def notes(run, keep=30):
+    """The wave notes, newest first: what each wave sent so far was made of, and what is coming (counts only where they are already known)."""
+    out = []
+    coming = wave_preview(run)
+    if coming:
+        out.append({"wave": run.wave, "coming": True, "kinds": [{"id": k["id"], "name": k["name"], "plural": k["plural"], "count": k["count"],
+                                                               "blurb": k["blurb"]} for k in coming["kinds"]]})
+    for wave in range(run.wave - 1, max(0, run.wave - 1 - keep), -1):
+        kinds = []
+        for kind, count in waves.contents(run.wave_spec(wave)):
+            info = content.ENEMIES[kind]
+            kinds.append({"id": kind, "name": info["name"], "plural": info.get("plural", info["name"]), "count": count, "blurb": info["blurb"]})
+        out.append({"wave": wave, "coming": False, "kinds": kinds})
+    return out
+
+
 def board(run):
     """The board as it stands before the next wave: the hedge now, what will change, and the way the enemies will take."""
     maze = run.maze

@@ -188,6 +188,10 @@
           <button type="button" id="routes-button" class="pc-only" aria-pressed="false" data-testid="last-line-routes">Gate routes</button>
         </div>
       </div>
+      <details id="wave-notes" class="wave-notes pc-only" open>
+        <summary>Wave notes</summary>
+        <ol id="wave-notes-list" reversed></ol>
+      </details>
       <div id="replay-bar" class="replay-bar" role="group" aria-label="Replay" hidden>
         <button type="button" class="speed-btn" data-speed="1" aria-pressed="true" data-testid="last-line-speed-1">1x</button>
         <button type="button" class="speed-btn" data-speed="2" aria-pressed="false" data-testid="last-line-speed-2">2x</button>
@@ -304,6 +308,7 @@
 <script src="app-pc-keys.js"></script>
 <script src="app-pc-routes.js"></script>
 <script src="app-pc-group.js"></script>
+<script src="app-pc-notes.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="last-line"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

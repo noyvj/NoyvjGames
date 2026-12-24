@@ -82,6 +82,7 @@ class Game:
         board, paths = view_mod.board(run)
         rows = view_mod.pad_rows(run, paths)
         out = {"ok": ok, "message": message, "board": board, "pads": rows, "shop": view_mod.shop(run), "wave": view_mod.wave_preview(run),
+               "notes": view_mod.notes(run),
                "words": view_mod.words(run, board, rows), "last": self.last,
                "run": {"mode": run.mode, "seed": run.seed, "wave": run.wave, "gold": run.gold, "lives": run.lives, "max_lives": run.max_lives,
                        "over": run.over, "built": len(run.towers), "survived": run.survived(), "difficulty": run.difficulty},

@@ -137,3 +137,15 @@ def test_upgrade_many_goes_as_far_as_the_gold_does_cheapest_first():
     assert out["ok"] and "1 of 2" in out["message"] and sorted(t[1] for t in g.run.towers.values()) == [1, 2]
     assert not ask(g, action="upgrade_many", pads=cells)["ok"] and g.meta.counts["upgraded"] == 1
     assert not ask(g, action="upgrade_many", pads=None)["ok"] and not ask(g, action="upgrade_many", pads=[])["ok"]
+
+
+def test_wave_notes_hold_what_walked_and_what_is_coming():
+    g = fresh()
+    assert [r["wave"] for r in ask(g, action="open")["notes"]] == [1]
+    ask(g, action="send")
+    ask(g, action="send")
+    notes = ask(g, action="open")["notes"]
+    assert [r["wave"] for r in notes] == [3, 2, 1] and notes[0]["coming"]
+    assert all(k["count"] is None for k in notes[0]["kinds"]) and all(k["count"] > 0 for r in notes[1:] for k in r["kinds"])
+    level = ask(g, action="level", level="first-bed")["notes"]
+    assert all(k["count"] > 0 for k in level[0]["kinds"])
