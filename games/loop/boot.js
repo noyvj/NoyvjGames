@@ -34,10 +34,12 @@ const LOOP_PY_MODULES = [
   "loop_juggle.py",
   "loop_savegame.py",
   "loop_renderer.py",
+  "loop_history.py",
   "loop_handlers.py",
   "loop_loading.py",
   "loop_slotactions.py",
   "loop_watch.py",
+  "loop_ringtools.py",
 ];
 
 // GH-22: when the Material cards panel is first opened, read each material's summary from Wikipedia (CORS open) and

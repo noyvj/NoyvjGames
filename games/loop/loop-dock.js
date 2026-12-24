@@ -36,7 +36,7 @@
   // A swipe that starts on a control or inside something that scrolls sideways belongs to that thing.
   function ownsGesture(node, root) {
     for (let n = node; n && n !== root; n = n.parentElement) {
-      if (/^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName)) return true;
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) || n.hasAttribute("data-loop-gesture")) return true;
       if (n.scrollWidth > n.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true;
     }
     return false;

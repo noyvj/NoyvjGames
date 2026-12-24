@@ -5,6 +5,7 @@ from js import document
 import loop_runstate as runstate
 from loop_achievements import _check_new_achievements_for_toast, _seed_achievement_toast_baseline
 from loop_bridge import _confirm_dialog_ask, _copy_to_clipboard, _haptic, _setting_number, _window
+from loop_history import history_begin, history_end
 from loop_career import _update_career, career_franchise, new_chain, secret_unlocked
 from loop_effects import (
     LOOP_CLOSED_BANNER_DURATION_MS, _invest_juice, _milestone_step, _show_loop_closed_banner,
@@ -450,11 +451,13 @@ def _run_action(mutate_fn):
     step_before = _milestone_step(runstate.chain.circular_fraction_this_cycle())
     supply_before = runstate.chain.imported_supply() + runstate.chain.exportable_surplus()
 
+    token = history_begin()
     mutate_fn()
     # GH-20: the chain's first close is noted BEFORE the render, so the career panel and
     # the achievements count the render shows already include it.
     loop_just_closed = runstate.chain.is_loop_closed() and not was_closed
     first_close = runstate.chain.note_loop_closed() if loop_just_closed else False
+    history_end(token)
     _update_career()
     render()
 
