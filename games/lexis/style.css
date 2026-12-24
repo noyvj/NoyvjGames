@@ -426,3 +426,6 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .crew-talk { border-left: 3px double currentColor; padding-left: 0.6rem; margin-bottom: 0.8rem; }
 .crew-talk .token-buttons button { text-align: left; }
 .talk-you { font-style: italic; }
+
+/* R4-PX-9: the dry line in the margin of a log entry. */
+.log-aside { margin: 0.3rem 0 0 0.8rem; font-style: italic; font-size: 0.82rem; opacity: 0.85; }

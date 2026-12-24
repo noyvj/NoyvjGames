@@ -129,6 +129,19 @@ BEATS = (
 )
 
 
+# R4-PX-9: one dry line in the margin of each entry. Dark in places, never about anyone's mind or health.
+ASIDES = {
+    "brief": "Margin note: the survey budget covers one ship, one officer and, pointedly, no spare.",
+    "planet1": "Margin note: the beacon waited centuries for a visitor and got a committee.",
+    "planet2": "Margin note: Dov has offered to trade the captain for two crates. No takers yet.",
+    "planet3": "Margin note: the station keeps exact records. Ours are mostly coffee rings.",
+    "closing": "Margin note: we have now greeted more strangers than the galley has clean cups.",
+    "planet4": "Margin note: the moon is very precise about tiles and says nothing about the food here.",
+    "planet5": "Margin note: a world that reuses everything. Our quartermaster wept.",
+    "home": "Margin note: the long way home, so there is time to get the paperwork properly wrong.",
+}
+
+
 def unlocked_beats(contact, bridge_first=False):
     """The beats earned so far, oldest first. `contact` maps planet key to bool; `bridge_first` says the
     player reached planet 3 before planet 2, which changes their order and what the crew say (R4-PX-7)."""
@@ -143,7 +156,8 @@ def _entry(beat, bridge_first=False):
     lines = beat["lines"]
     if bridge_first:
         lines = beat.get("first" if beat.get("id") == "planet3" else "second", lines)
-    return {"id": beat.get("id", "brief"), "title": beat["title"],
+    beat_id = beat.get("id", "brief")
+    return {"id": beat_id, "title": beat["title"], "aside": ASIDES[beat_id],
             "lines": [{"speaker": speaker, "text": text} for speaker, text in lines]}
 
 

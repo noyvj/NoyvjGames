@@ -216,6 +216,7 @@
       p.appendChild(document.createTextNode(line.text));
       wrap.appendChild(p);
     });
+    if (entry.aside) wrap.appendChild(el("p", entry.aside, "log-aside"));
     return wrap;
   }
   var knownBeats = null;

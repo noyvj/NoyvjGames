@@ -2,7 +2,7 @@
   "changelog": [
     {
       "date": "2026-12-25",
-      "entry": "All the contact goals now stay in view under the planet tabs, each showing whether it is open, done or still out of range. Pressing one goes to that planet. Planets 2 and 3 now open together after planet 1, so you choose which to visit first, and the crew react to your order. Each tab says Gentle, Medium or Hard, and every world now opens with the same short hail in its own writing. The crew now talk with you after each world answers: pick one of two or three replies in the Crew log. Replies change only what they say, never a puzzle, and the captain makes real mistakes."
+      "entry": "All the contact goals now stay in view under the planet tabs, each showing whether it is open, done or still out of range. Pressing one goes to that planet. Planets 2 and 3 now open together after planet 1, so you choose which to visit first, and the crew react to your order. Each tab says Gentle, Medium or Hard, and every world now opens with the same short hail in its own writing. The crew now talk with you after each world answers: pick one of two or three replies in the Crew log. Replies change only what they say, never a puzzle, and the captain makes real mistakes. Each crew log entry now ends with a dry note in the margin."
     },
     {
       "date": "2026-12-24",
