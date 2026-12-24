@@ -151,7 +151,7 @@
     });
   }
 
-  // ---- touch (phone): pinch zooms, two fingers move the view, a double tap on empty garden fits it again. One finger stays the page's ----
+  // ---- touch (phone): pinch zooms, two fingers move the view, a double tap on empty garden centres the tower, then fits. One finger stays the page's ----
   var pinch = null, lastTap = null;
   function spread(t) {
     var r = view.getBoundingClientRect();
@@ -197,8 +197,16 @@
   });
   view.addEventListener("touchcancel", function () { swipe = null; });
 
+  // Zoomed in: the first double tap brings the tower to the middle; with the tower already there, it fits the whole garden.
   function doubleTap() {
-    fit();
+    if (z <= 1.001) return;
+    if (towerCentred()) {
+      fit();
+      A.announce("The whole garden.");
+    } else {
+      centreTower();
+      A.announce("Centred on the tower. Double tap again to see the whole garden.");
+    }
   }
   view.addEventListener("click", function (e) {
     if (!A.isPhone() || e.defaultPrevented || e.target.closest("button[data-cell], #minimap") || A.nearestPad(e.clientX, e.clientY) !== null) return;
