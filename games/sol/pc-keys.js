@@ -137,7 +137,34 @@
   register({ id: "slower", label: "Slower", def: "[", shared: true, run: () => step(-1) });
   register({ id: "faster", label: "Faster", def: "]", shared: true, run: () => step(1) });
 
+  // Worlds in unlock order. Tab only cycles when nothing has the focus, so keyboard users keep normal Tab
+  // movement once they are on a control (F6 puts the focus on the first control).
+  const travel = (world) => {
+    if (!world.unlocked) ui.toast(world.name + " is still locked");
+    else if (!world.current) ui.call("ui_travel", world.key);
+  };
+  const jump = (index) => {
+    const world = ui.data().worlds[index];
+    if (world) travel(world);
+  };
+  const cycle = (by) => {
+    const open = ui.data().worlds.filter((w) => w.unlocked);
+    const at = open.findIndex((w) => w.current);
+    travel(open[(at + by + open.length) % open.length]);
+  };
+  const onMain = (e) => (e.target === document.body || e.target === document.documentElement) &&
+    ui.data().worlds.filter((w) => w.unlocked).length > 1;
+
   ui.ready.then(() => {
+    register({ id: "next-world", label: "Next world", def: "Tab", guard: onMain, run: () => cycle(1) });
+    register({ id: "previous-world", label: "Previous world", def: "Shift+Tab", guard: onMain, run: () => cycle(-1) });
+    register({ id: "focus-controls", label: "Move focus to the controls", def: "F6", run: () => {
+      const first = document.querySelector("#pc-topbar button:not([hidden]):not([disabled])");
+      if (first) first.focus();
+    } });
+    ui.data().worlds.forEach((world, index) => register({
+      id: "world:" + world.key, label: "World " + (index + 1) + ": " + world.name, def: String(index + 1), run: () => jump(index),
+    }));
     // One action per window (no key until you give it one).
     const windows = (window.NOYVJ_PC_WINDOWS || []).map((w) => ({ id: w.panel, title: w.title, toggle: w.toggle }))
       .concat((window.NOYVJ_PC_COMPOSITES || []).map((c) => ({ id: c.id, title: c.title, toggle: "pc-open-" + c.id, composite: true })));
