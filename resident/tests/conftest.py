@@ -14,3 +14,4 @@ def no_real_world(monkeypatch, tmp_path_factory):
     nowhere = tmp_path_factory.mktemp("nowhere")
     from resident import sync
     monkeypatch.setattr(sync, "ADMIN_TOKEN_FILE", str(nowhere / "no-admin-token"))
+    monkeypatch.setenv("RESIDENT_ACCOUNT_FILE", str(nowhere / "no-account"))   # never the owner's real sign-in

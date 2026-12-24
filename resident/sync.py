@@ -17,11 +17,10 @@ the first. The merge works on the published copy only; the local state.json is n
   * usage:  union of identical records, newest 200 kept.
 A failure (no token, offline, a refusal, a note too big) is reported as ONE line and never raises, so it never stops a wake.
 
-AUTH (see backend app/routes_owner.py). Reading a note accepts the admin token (header X-Admin-Token) or the owner's
-session token (Authorization: Bearer). WRITING a note accepts ONLY the owner's session token: the backend deliberately
-refuses the AI admin token for PUT. So a write needs the owner token in the env var NOYVJ_OWNER_TOKEN or in the file
-<state-dir>/owner-token (git-ignored, private); the admin token (env NOYVJ_ADMIN_TOKEN or the repo's .ai-admin-token)
-is sent as well, so the sync works unchanged if the backend later lets the admin token write resident-* notes.
+AUTH (see backend app/routes_owner.py). Reading or writing a ``resident-*`` note works with the AI admin token (header
+X-Admin-Token: env NOYVJ_ADMIN_TOKEN, else the repo's .ai-admin-token) or with the owner's session token
+(Authorization: Bearer: env NOYVJ_OWNER_TOKEN, else <state-dir>/owner-token). Whatever is set is sent. The admin token
+can write nothing else in the notes store, and this module never writes the ``resident-owner`` note (the page's).
 Tokens are never printed, logged or put in a URL; any message that could contain one is scrubbed first.
 """
 
@@ -185,7 +184,7 @@ def put_note(opener, base, key, value, admin, owner):
     body = json.dumps({"value": value}, separators=(",", ":"), sort_keys=True).encode("utf-8")
     status, _raw = _call(opener, "PUT", "%s/owner/notes/%s" % (base, key), _headers(admin, owner, True), body)
     if status in (401, 403):
-        raise SyncError("%s: the server refused the write (%d): writing needs the owner's session token, see resident/README.md" % (key, status))
+        raise SyncError("%s: the server refused the write (%d): check the admin token or use the owner's session token, see resident/README.md" % (key, status))
     if status == 413:
         raise SyncError("%s: the server said the note is too big (413)" % key)
     if status != 200:
@@ -195,7 +194,7 @@ def put_note(opener, base, key, value, admin, owner):
 # ------------------------------------------------------------------------------------------------ local snapshots
 
 def local_snapshots(state_dir, machine):
-    """The three notes as this machine would publish them, or None for a note with nothing to say yet.
+    """The notes as this machine would publish them, or None for a note with nothing to say yet.
     Returns {"state": dict|None, "diary": dict|None, "usage": dict|None}."""
     from resident.usage import UsageLog
     out = {"state": None, "diary": None, "usage": None}

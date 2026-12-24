@@ -49,6 +49,7 @@ folder installs nothing. No live model has been called yet: the tests use stub s
 | `diary.jsonl` | the same diary entries as structured records (id, date, wake, text, mood numbers); what the sync reads | one JSON line per wake, written next to `diary.md` |
 | `dreams.json` | the dream journal (the newest 200); every dream cites the memory ids it used | a model dream without two real citations is rejected, retried once, then dropped |
 | `wishes.json` | every wish, one `active` at most | see Wishes below |
+| `signal-save.json` | its own copy of the Signal save | see Its own account below |
 | `requests.json` | every request and its answer | see Requests below |
 | `owner.json` | the owner's button answers, fetched by `--sync` | never written by the resident itself |
 | `usage.jsonl` | one JSON line per wake: provider, calls, each call's seconds, moves, mode, seed | also what the wakes-per-day cap reads |
@@ -76,13 +77,35 @@ wake, two wakes apart. Approve or dismiss them on `resident.html`; the next wake
 so in the diary and remembers it. Approved access to a game with no door means the adapter is yours to build. A request
 never changes code.
 
+## Its own account and saves
+
+Ohm keeps its Signal save with the normal save system, so a daily it has finished stays finished. A copy is always in
+`resident/data/signal-save.json`; with an account it is also in that account's slot 1.
+
+To turn the account on (your steps, the code does none of them):
+
+1. Create a separate account on the site with a name starting **`aitest`** (the server marks those as test data, so its
+   saves stay out of community statistics). Any other name needs flagging in `admin.html` first.
+2. In the repo folder make `.resident-account` (git-ignored):
+
+       username=aitest-ohm
+       password=<its password>
+
+   For another name, add `test_account=yes` after you have flagged it.
+
+The code only signs in, lists its own saves and writes its own slot 1 of a game it can play. It never creates an account,
+writes no password or token anywhere, and never touches leaderboards, ratings or pools. It refuses the account named
+`noyvj`. If signing in or reading fails it writes nothing to the site, says so in one line and plays anyway. Without the
+file nothing changes and no network library is loaded.
+
 ## Sync to the owner page (RES-4)
 
     /usr/bin/python3 -m resident.wake --fake --sync         # wake, then publish
     /usr/bin/python3 -m resident.wake --fake --sync --sync-url http://127.0.0.1:8000   # another server (settings: NOYVJ_API_BASE)
 
-`--sync` is OFF by default; plain wakes and every test do no network I/O (a test pins that, and `resident/sync.py` is the
-only module that imports `urllib`, loaded only with `--sync`). After a successful wake it pulls, merges and pushes three
+`--sync` is OFF by default; with the fake model and no `.resident-account` a plain wake does no network I/O, and tests never
+leave this machine. (Only `sync.py`, `model_http.py` and `account.py` import `urllib`; a test pins that.) With `--sync`
+the wake first fetches your answers; after a successful wake it pulls, merges and pushes the
 private notes in the owner notes store (`GET/PUT /owner/notes/<key>`, 1 MB each; this module keeps each under 600 KB):
 
 | Note | Holds |
@@ -100,21 +123,19 @@ the side with the newer `updated`, unions the memories and never overwrites `wis
 local files are never changed by a sync. A failure (no token, offline, refused, too big) is ONE line on stderr and never
 fails the wake. The page that shows the notes is `resident.html` (owner-gated, linked from the owner-only menu as "Resident (Ohm)").
 
-**Tokens (never printed, logged or put in a URL; a plain-http address is refused unless it is localhost).** Reading a note
-works with the admin token (env `NOYVJ_ADMIN_TOKEN`, else the repo's `.ai-admin-token`). **Writing a note does NOT work
-with the admin token: the backend (`app/routes_owner.py`) only accepts the owner's session token for PUT**, on purpose.
-So a write needs that token in env `NOYVJ_OWNER_TOKEN` or in the file `<state-dir>/owner-token` (git-ignored with the rest
-of `resident/data/`). Both are sent; if the backend is ever changed to let the admin token write `resident-*` notes the
-sync works unchanged.
+**Tokens (never printed, logged or put in a URL; a plain-http address is refused unless it is localhost).** Reading or
+writing a `resident-*` note works with the AI admin token (env `NOYVJ_ADMIN_TOKEN`, else the repo's `.ai-admin-token`);
+the backend lets that token write no other note. The owner's session token (env `NOYVJ_OWNER_TOKEN`, or the file
+`<state-dir>/owner-token`, git-ignored) also works and is not needed.
 
-**What is private:** everything in `resident/data/`, the three notes, and both tokens. The repo holds code only.
+**What is private:** everything in `resident/data/`, the notes, the tokens and `.resident-account`. The repo holds code only.
 
 ## The caps (enforced in code, tested)
 
 | Cap | Limit | What counts |
 |-----|-------|-------------|
 | Moves per game | 40 | every pick the player submits, legal or not; at the cap the puzzle is ended as lost and the diary says so |
-| Model calls per wake | 80 | every player pick plus the diary writer (1 call is reserved for the diary); real or fake |
+| Model calls per wake | 80 | picks, dream, wish, request and diary (5 are kept back from the game); real or fake |
 | Wakes per day | 2 | counted from `usage.jsonl` by the real UTC day the wake happens; a refused wake changes nothing |
 
 The caps are counts, not money: the fake model is free and the later local model is free too. There is deliberately no
@@ -137,14 +158,16 @@ command-line switch to raise them.
   by at most 0.05 a session), the memory store, and the mood and bias rules (documented in the module).
 - `affordances.py`: the authored table of how much each Signal mode rewards each style. `fit.py`: the style fit, its
   effect on moods, and mode choice (mood plus fit, seeded tie-break).
-- `diary.py`: Ohm's templated diary voice. `usage.py`: the usage log. `caps.py`: the numbers above.
+- `memory.py`, `dreams.py`, `wishes.py`, `asks.py`, `catalog.py`, `account.py`: what their names say (each documented).
+- `diary.py`: Ohm's diary voice. `usage.py`: the usage log. `caps.py`: the numbers above.
 
 Memory pruning: at most 200 memories; when full the oldest unpinned one goes first (pinned ones go last).
 
 ## Rules the code keeps
 
-- Nothing is posted: the game is a local copy of the engine, so no backend, leaderboard, rating or community pool is
-  touched (a test checks that no network module is imported, in a real wake).
+- The game is a local copy of the engine. No leaderboard, rating or community pool is ever touched; the only things sent
+  are the private notes (`--sync`) and its own save slot (only with `.resident-account`). A test checks that a plain wake
+  imports no network module.
 - The player never sees the hidden answer before the puzzle ends (a test pins the exact set of view keys).
 - The diary never mentions the owner being away or streaks, and moods have no input for time away (tested).
-- No secrets are stored or printed: this folder holds no keys or tokens; `sync.py` reads them from the environment or git-ignored files only, and scrubs them from any message.
+- No secrets are stored or printed: this folder holds no keys or tokens; they are read from the environment or git-ignored files only, and kept out of every message.

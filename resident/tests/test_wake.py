@@ -305,7 +305,7 @@ NETWORK_MODULES = ["socket", "ssl", "http", "http.client", "http.server", "urlli
                    "xmlrpc", "requests", "httpx", "aiohttp", "websockets", "asyncio", "socketserver", "telnetlib", "poplib", "imaplib"]
 
 
-NETWORK_FILES = ("sync.py", "model_http.py")   # owner notes (--sync) and the real model providers
+NETWORK_FILES = ("sync.py", "model_http.py", "account.py")   # owner notes, real model providers, its own save
 
 
 def test_fake_mode_imports_no_network_modules(tmp_path):
