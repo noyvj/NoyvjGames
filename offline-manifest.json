@@ -310,12 +310,12 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -355,12 +355,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -385,7 +385,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -405,7 +405,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pause-hidden.js",
@@ -470,7 +470,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/space-bg.css",
@@ -480,17 +480,17 @@
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/time-controls.css",
@@ -510,12 +510,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -965,7 +965,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -1000,7 +1000,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -1035,12 +1035,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -1075,7 +1075,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -1095,7 +1095,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pause-hidden.js",
@@ -1120,12 +1120,12 @@
     {
      "path": "shared/personal-best.css",
      "bytes": 1617,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/print-summary.css",
      "bytes": 5853,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -1170,7 +1170,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -1185,22 +1185,22 @@
     {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/time-controls.css",
@@ -1220,7 +1220,7 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/unlocks.json",
@@ -1230,7 +1230,7 @@
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -1815,7 +1815,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -1830,7 +1830,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -1865,12 +1865,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -1895,7 +1895,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -1915,7 +1915,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -1935,7 +1935,7 @@
     {
      "path": "shared/print-summary.css",
      "bytes": 5853,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -1955,12 +1955,12 @@
     {
      "path": "shared/sandbox-mode.css",
      "bytes": 3817,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/sandbox-mode.js",
      "bytes": 9559,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/save-widget.js",
@@ -1990,7 +1990,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -2005,22 +2005,22 @@
     {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -2030,12 +2030,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -2425,7 +2425,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -2460,7 +2460,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -2495,12 +2495,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -2530,7 +2530,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -2550,7 +2550,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -2570,12 +2570,12 @@
     {
      "path": "shared/personal-best.css",
      "bytes": 1617,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/print-summary.css",
      "bytes": 5853,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -2620,7 +2620,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -2635,17 +2635,17 @@
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -2655,7 +2655,7 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/unlocks.json",
@@ -2665,7 +2665,7 @@
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -3045,7 +3045,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -3065,7 +3065,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -3100,12 +3100,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -3135,7 +3135,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -3155,7 +3155,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -3175,7 +3175,7 @@
     {
      "path": "shared/print-summary.css",
      "bytes": 5853,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -3240,22 +3240,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -3265,12 +3265,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -3308,7 +3308,7 @@
     {
      "path": "games/herd/achievements.json",
      "bytes": 2668,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/herd/app.js",
@@ -3317,17 +3317,17 @@
     },
     {
      "path": "games/herd/boot.js",
-     "bytes": 4038,
+     "bytes": 4056,
      "precached": true
     },
     {
      "path": "games/herd/changelog.json",
-     "bytes": 28405,
-     "precached": false
+     "bytes": 28620,
+     "precached": true
     },
     {
      "path": "games/herd/community-compare.js",
-     "bytes": 2938,
+     "bytes": 3110,
      "precached": true
     },
     {
@@ -3337,7 +3337,7 @@
     },
     {
      "path": "games/herd/community-stat.js",
-     "bytes": 1582,
+     "bytes": 1654,
      "precached": true
     },
     {
@@ -3357,7 +3357,7 @@
     },
     {
      "path": "games/herd/game.py",
-     "bytes": 15259,
+     "bytes": 15438,
      "precached": true
     },
     {
@@ -3576,8 +3576,13 @@
      "precached": true
     },
     {
+     "path": "games/herd/herd_week.py",
+     "bytes": 13932,
+     "precached": true
+    },
+    {
      "path": "games/herd/index.html",
-     "bytes": 58831,
+     "bytes": 59085,
      "precached": true
     },
     {
@@ -3587,8 +3592,8 @@
     },
     {
      "path": "games/herd/pc-config.json",
-     "bytes": 3473,
-     "precached": false
+     "bytes": 3494,
+     "precached": true
     },
     {
      "path": "games/herd/pc.css",
@@ -3597,7 +3602,7 @@
     },
     {
      "path": "games/herd/pc.html",
-     "bytes": 62568,
+     "bytes": 62837,
      "precached": true
     },
     {
@@ -3618,12 +3623,12 @@
     {
      "path": "games/herd/sources.json",
      "bytes": 1677,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/herd/story.json",
      "bytes": 5582,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/herd/style-1-base.css",
@@ -3647,7 +3652,7 @@
     },
     {
      "path": "games/herd/style-5-round7.css",
-     "bytes": 17025,
+     "bytes": 17471,
      "precached": true
     },
     {
@@ -3658,6 +3663,11 @@
     {
      "path": "games/herd/tutorial-steps.js",
      "bytes": 3408,
+     "precached": true
+    },
+    {
+     "path": "games/herd/week.js",
+     "bytes": 1939,
      "precached": true
     }
    ],
@@ -3670,7 +3680,7 @@
     {
      "path": "icons/favicon-herd.svg",
      "bytes": 303,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -3690,7 +3700,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -3705,7 +3715,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -3740,12 +3750,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -3770,7 +3780,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -3795,7 +3805,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -3815,12 +3825,12 @@
     {
      "path": "shared/personal-best.css",
      "bytes": 1617,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/print-summary.css",
      "bytes": 5853,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -3840,12 +3850,12 @@
     {
      "path": "shared/sandbox-mode.css",
      "bytes": 3817,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/sandbox-mode.js",
      "bytes": 9559,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/save-widget.js",
@@ -3870,7 +3880,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -3885,22 +3895,22 @@
     {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -3910,7 +3920,7 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/unlocks.json",
@@ -3920,7 +3930,7 @@
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -3950,7 +3960,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15082439,
+   "bytes": 15099956,
    "bytes_complete": true
   },
   "thaw": {
@@ -4320,7 +4330,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -4330,7 +4340,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -4365,12 +4375,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -4395,7 +4405,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -4415,7 +4425,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -4435,12 +4445,12 @@
     {
      "path": "shared/personal-best.css",
      "bytes": 1617,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/print-summary.css",
      "bytes": 5853,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -4460,12 +4470,12 @@
     {
      "path": "shared/sandbox-mode.css",
      "bytes": 3817,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/sandbox-mode.js",
      "bytes": 9559,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/save-widget.js",
@@ -4490,22 +4500,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -4515,12 +4525,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -4915,7 +4925,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -4930,7 +4940,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -4965,12 +4975,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -5000,7 +5010,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -5030,7 +5040,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -5090,7 +5100,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -5105,22 +5115,22 @@
     {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -5130,12 +5140,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -5525,7 +5535,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -5545,7 +5555,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -5580,12 +5590,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -5610,7 +5620,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -5630,7 +5640,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -5685,7 +5695,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -5700,22 +5710,22 @@
     {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -5725,12 +5735,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -6340,7 +6350,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -6360,7 +6370,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -6390,12 +6400,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -6420,7 +6430,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -6440,7 +6450,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pause-hidden.js",
@@ -6500,27 +6510,27 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -6530,12 +6540,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -7115,7 +7125,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/ambient-bg.css",
@@ -7125,7 +7135,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -7160,7 +7170,7 @@
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -7190,7 +7200,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -7210,7 +7220,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pause-hidden.js",
@@ -7250,12 +7260,12 @@
     {
      "path": "shared/sandbox-mode.css",
      "bytes": 3817,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/sandbox-mode.js",
      "bytes": 9559,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/save-widget.js",
@@ -7285,7 +7295,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -7300,17 +7310,17 @@
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -7320,12 +7330,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -7520,7 +7530,7 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/calm-mode.css",
@@ -7540,7 +7550,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -7570,12 +7580,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -7620,7 +7630,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -7680,17 +7690,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -7700,12 +7710,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [],
@@ -7974,12 +7984,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -8014,7 +8024,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -8069,22 +8079,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -8094,12 +8104,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -8354,7 +8364,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -8389,12 +8399,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -8419,7 +8429,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -8439,7 +8449,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -8499,22 +8509,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -8524,12 +8534,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -8824,7 +8834,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -8859,12 +8869,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -8889,7 +8899,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -8909,7 +8919,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pause-hidden.js",
@@ -8974,22 +8984,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/time-controls.css",
@@ -9009,7 +9019,7 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/unlocks.json",
@@ -9019,7 +9029,7 @@
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -9269,7 +9279,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -9299,12 +9309,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -9339,7 +9349,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -9359,7 +9369,7 @@
     {
      "path": "shared/personal-best.css",
      "bytes": 1617,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -9404,22 +9414,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -9429,12 +9439,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -9763,7 +9773,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -9798,12 +9808,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -9838,7 +9848,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -9858,7 +9868,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -9923,22 +9933,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -9948,12 +9958,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -10163,7 +10173,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -10203,12 +10213,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -10243,7 +10253,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -10263,7 +10273,7 @@
     {
      "path": "shared/personal-best.css",
      "bytes": 1617,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/profile.js",
@@ -10303,22 +10313,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -10328,12 +10338,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -10613,7 +10623,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -10653,12 +10663,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -10693,7 +10703,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -10748,22 +10758,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -10773,12 +10783,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -10998,7 +11008,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -11038,12 +11048,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -11078,7 +11088,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -11133,22 +11143,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -11158,12 +11168,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -11418,7 +11428,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -11458,12 +11468,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -11498,7 +11508,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -11553,22 +11563,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -11578,12 +11588,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -11783,7 +11793,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -11823,12 +11833,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -11863,7 +11873,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -11918,22 +11928,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -11943,12 +11953,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -12203,7 +12213,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -12243,12 +12253,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -12283,7 +12293,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -12343,22 +12353,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -12368,12 +12378,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -12578,7 +12588,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -12628,12 +12638,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -12668,7 +12678,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -12723,17 +12733,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -12743,12 +12753,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -12973,7 +12983,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -13003,12 +13013,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -13043,7 +13053,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -13098,22 +13108,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -13123,12 +13133,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -13363,7 +13373,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -13413,12 +13423,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -13453,7 +13463,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -13508,17 +13518,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -13528,12 +13538,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -13763,7 +13773,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -13803,7 +13813,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -13838,7 +13848,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -13893,22 +13903,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -13918,12 +13928,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -14128,7 +14138,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -14178,12 +14188,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -14218,7 +14228,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -14273,17 +14283,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -14293,12 +14303,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -14523,7 +14533,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -14563,12 +14573,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -14603,7 +14613,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -14658,17 +14668,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -14678,12 +14688,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -14938,7 +14948,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -14978,7 +14988,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -15013,7 +15023,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -15068,22 +15078,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -15093,12 +15103,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -15543,7 +15553,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -15593,12 +15603,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -15633,7 +15643,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -15688,17 +15698,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -15708,12 +15718,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -15963,7 +15973,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -16003,7 +16013,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -16038,7 +16048,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -16093,22 +16103,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -16118,12 +16128,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -16383,7 +16393,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -16423,7 +16433,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -16458,7 +16468,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -16513,22 +16523,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -16538,12 +16548,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -16778,7 +16788,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -16828,12 +16838,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -16868,7 +16878,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -16923,17 +16933,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -16943,12 +16953,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -17198,7 +17208,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -17228,7 +17238,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -17263,7 +17273,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -17323,22 +17333,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -17348,12 +17358,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -17628,7 +17638,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -17658,7 +17668,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -17693,7 +17703,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -17748,17 +17758,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -17768,12 +17778,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -18038,7 +18048,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -18068,7 +18078,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -18098,7 +18108,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -18118,7 +18128,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -18173,17 +18183,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -18193,12 +18203,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -18463,7 +18473,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -18488,7 +18498,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -18523,7 +18533,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -18578,22 +18588,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -18603,12 +18613,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -18863,7 +18873,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -18903,7 +18913,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -18938,7 +18948,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -18998,22 +19008,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -19023,12 +19033,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -19258,7 +19268,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -19298,7 +19308,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/lite-mode.css",
@@ -19333,7 +19343,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/perf-mark.js",
@@ -19378,7 +19388,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/skill-tree.css",
@@ -19398,17 +19408,17 @@
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -19418,12 +19428,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -19653,7 +19663,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -19683,7 +19693,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -19718,7 +19728,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -19773,17 +19783,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -19793,12 +19803,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -20048,7 +20058,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -20078,7 +20088,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -20113,7 +20123,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -20168,22 +20178,22 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -20193,12 +20203,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -20463,7 +20473,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -20493,7 +20503,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -20528,7 +20538,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -20583,17 +20593,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -20603,12 +20613,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -20833,7 +20843,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -20873,7 +20883,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -20908,7 +20918,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -20963,17 +20973,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -20983,12 +20993,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -21233,7 +21243,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -21273,7 +21283,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -21308,7 +21318,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -21363,17 +21373,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -21383,12 +21393,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -21618,7 +21628,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -21658,7 +21668,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -21693,7 +21703,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -21748,17 +21758,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -21768,12 +21778,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -21988,7 +21998,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -22028,7 +22038,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -22063,7 +22073,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -22118,17 +22128,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -22138,12 +22148,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -22388,7 +22398,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -22428,7 +22438,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -22463,7 +22473,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -22518,17 +22528,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -22538,12 +22548,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -22793,7 +22803,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -22833,7 +22843,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -22868,7 +22878,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -22923,17 +22933,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -22943,12 +22953,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -23193,7 +23203,7 @@
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/debug-overlay.js",
@@ -23233,7 +23243,7 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -23268,7 +23278,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pc-shell.css",
@@ -23323,17 +23333,17 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/touch-targets.css",
@@ -23343,12 +23353,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [
@@ -23733,12 +23743,12 @@
     {
      "path": "shared/achievement-stats.js",
      "bytes": 12523,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/confirm-dialog.js",
      "bytes": 10900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/copy-result.js",
@@ -23768,12 +23778,12 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/last-played.js",
      "bytes": 6774,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/layout-pref.js",
@@ -23803,7 +23813,7 @@
     {
      "path": "shared/mobile-hud.js",
      "bytes": 4491,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/next-achievement-auto.js",
@@ -23823,7 +23833,7 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/pause-hidden.js",
@@ -23863,12 +23873,12 @@
     {
      "path": "shared/sandbox-mode.css",
      "bytes": 3817,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/sandbox-mode.js",
      "bytes": 9559,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/save-widget.js",
@@ -23893,7 +23903,7 @@
     {
      "path": "shared/site-settings.js",
      "bytes": 11924,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/space-bg.css",
@@ -23903,22 +23913,22 @@
     {
      "path": "shared/story-chapters.js",
      "bytes": 6153,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/story-toggle.js",
      "bytes": 3247,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/theme.js",
      "bytes": 3651,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/time-controls.css",
@@ -23938,12 +23948,12 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/whats-new-banner.js",
      "bytes": 8822,
-     "precached": false
+     "precached": true
     }
    ],
    "cdn": [

@@ -14,7 +14,7 @@
   const MIN_SAMPLE_SIZE = 3;
   const statEl = document.getElementById("community-stat-display");
 
-  fetch(`${RATINGS_API_BASE}/ratings/herd`)
+  const load = () => fetch(`${RATINGS_API_BASE}/ratings/herd`)
     .then((res) => (res.ok ? res.json() : []))
     .then((ratings) => {
       const responses = ratings
@@ -30,4 +30,6 @@
       // Silent failure -- an optional community stat, never worth
       // surfacing an error over.
     });
+  load();
+  window.addEventListener("online", load);
 })();

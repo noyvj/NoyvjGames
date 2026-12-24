@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 152;
+const SW_VERSION = 153;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -470,6 +470,34 @@ const PRECACHE_URLS = [
   "games/herd/herd_modes.py",
   "games/herd/herd_modes_state.py",
   "games/herd/herd_modifiers.py",
+  "games/herd/herd_week.py",
+  "games/herd/week.js",
+  // F-12: everything else Herd loads, so it opens offline even when these were fetched before the worker took control.
+  "games/herd/achievements.json",
+  "games/herd/changelog.json",
+  "games/herd/pc-config.json",
+  "games/herd/sources.json",
+  "games/herd/story.json",
+  "icons/favicon-herd.svg",
+  "shared/achievement-stats.js",
+  "shared/confirm-dialog.js",
+  "shared/keyboard-shortcuts.js",
+  "shared/last-played.js",
+  "shared/mobile-hud.js",
+  "shared/opening-screen.js",
+  "shared/personal-best.css",
+  "shared/print-summary.css",
+  "shared/sandbox-mode.css",
+  "shared/sandbox-mode.js",
+  "shared/site-settings.js",
+  "shared/story-chapters.js",
+  "shared/story-toggle.js",
+  "shared/theme-light-games.css",
+  "shared/theme.js",
+  "shared/tutorial.js",
+  "shared/whats-new-banner.js",
+  "shared/comparison_chart.py",
+  "shared/export_progress.py",
   "games/herd/herd_paddocks.py",
   "games/herd/herd_mix.py",
   "games/herd/herd_snapshot.py",

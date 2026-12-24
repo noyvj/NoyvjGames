@@ -697,6 +697,8 @@
 
     <details id="modes-panel" class="section farm-extras modes-panel"><summary>Daily perk, crate, challenges and modes</summary><div id="rivals-box"></div><div id="mix-box"></div><div id="daily-box"></div><div id="crate-box"></div><div id="ladder-box"></div><div id="market-box"></div><div id="disaster-box"></div><div id="map-box"></div><div id="snapshot-box"><p class="meter-label">Farm snapshot</p><p id="challenge-line" class="comparison-message"></p><textarea id="snapshot-code-box" rows="2" aria-label="Snapshot code"></textarea><button id="snapshot-make-button" class="secondary" type="button">Make a challenge code</button><button id="snapshot-load-button" class="secondary" type="button">Load a code</button><p id="snapshot-status" class="comparison-message" role="status"></p></div></details>
 
+    <details id="ranch-week" class="section farm-extras"><summary>Ranch of the Week</summary><p id="week-status" class="comparison-message" role="status"></p><div id="week-box"></div><div id="week-board"></div></details>
+
     <div id="sandbox-panel" class="section sandbox-panel" hidden>
       <p class="meter-label">Practice sandbox</p>
       <p class="comparison-message">Set the herd, the methane and the levers freely and watch the gauge, the pressure and the income react. Funds are unlimited; the buy buttons and Advance Round also work. Nothing here is scored, saved or compared with other farms.</p>
@@ -790,6 +792,7 @@
   <script src="../../shared/leaderboard.js" data-game-id="herd" data-board="decoupling_gap" data-order="desc" data-title="best decoupling gap" data-unit="pts" data-mount="#leaderboard-mount"></script>
   <script src="../../shared/keyboard-shortcuts.js"></script>
 <script src="shortcuts.js"></script>
+<script src="week.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("../../sw.js");
