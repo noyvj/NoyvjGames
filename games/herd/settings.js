@@ -771,6 +771,34 @@
     checkVisibility();
   }
 
+  // AN-17: the start-of-game difficulty choice (shared/difficulty.js) is a front door to the play style above, so
+  // the two are kept in step. The play style stays the source of truth; nothing else differs between the levels.
+  const LEVEL_PROFILES = { easy: "beginner", normal: "standard", hard: "expert" };
+  const DIFFICULTY_TEXT = {
+    easy: "The Beginner play style: a suggested next move under the levers.",
+    normal: "The Standard play style: the game as designed.",
+    hard: "The Expert play style: no suggestion, previews, efficiency lines or \"i\" notes. For a harder run still, see Blind run.",
+  };
+
+  function initDifficulty() {
+    const api = window.NoyvjDifficulty;
+    const select = document.getElementById("profile-select");
+    if (!api || !select) return;
+    function follow() {
+      const profile = readProfile();
+      const level = Object.keys(LEVEL_PROFILES).filter(function (l) { return LEVEL_PROFILES[l] === profile; })[0];
+      if (level !== "normal" || api.has("herd")) api.set("herd", level, { force: true });
+    }
+    follow();
+    api.mount("#difficulty-slot", { game: "herd", collapsible: true, descriptions: DIFFICULTY_TEXT });
+    api.onChange(function (change) {
+      if (change.game !== "herd" || readProfile() === LEVEL_PROFILES[change.level]) return;
+      select.value = LEVEL_PROFILES[change.level];
+      select.dispatchEvent(new Event("change"));
+    });
+    new MutationObserver(follow).observe(document.documentElement, { attributes: true, attributeFilter: ["data-profile"] });
+  }
+
   function init() {
     initDisplayPrefs();
     initConfirmThreshold();
@@ -778,6 +806,7 @@
     initChaChing();
     initTactile();
     initProfile();
+    initDifficulty();
     initMixer();
     initGlossary();
     let scale = readStoredScale();

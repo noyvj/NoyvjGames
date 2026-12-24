@@ -72,6 +72,7 @@
     "side": [
       "#pinned-strip",
       "#save-recovery-panel",
+      "#difficulty-slot",
       "#sandbox-panel",
       "#advance-round-button",
       "#round-delta-strip",
