@@ -216,6 +216,15 @@
       const i = indexOf(hitOf(e.target));
       if (i >= 0) open(i);
     });
+    api.svg.addEventListener("keydown", (e) => {
+      const i = indexOf(hitOf(e.target));
+      if (i < 0) return;
+      if (e.key === "Enter" || e.key === " ") open(i);
+      else if (e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey)) openMenu(i, below(i));
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    });
 
     // ---- Ctrl+F: find a building -----------------------------------------------------------
     const input = desk.el("input", { type: "search", id: "desk-find-input", placeholder: "home, school, depot, Home 2…", autocomplete: "off" });
