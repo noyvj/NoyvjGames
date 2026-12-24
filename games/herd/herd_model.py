@@ -155,6 +155,7 @@ class FarmState:
         self.disaster_hits = 0
         self.disaster_blunts = 0
         self.commodities_enabled = False
+        self.rivals_enabled = False  # GF-4: the opt-in rival ranches
         self.contracts = {}  # kind -> [locked price, rounds left]
         self.crate_taken = False
         self.map_plots = {}  # GF-9: "row,col" -> plot kind

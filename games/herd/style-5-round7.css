@@ -227,3 +227,25 @@ html[data-reduced-motion="true"] .mobile-strip-label, html[data-reduced-motion="
 @keyframes crate-pop { 0% { transform: scale(0.3) rotate(-20deg); opacity: 0; } 60% { transform: scale(1.4) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .crate-pop { animation: none; } }
 html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop { animation: none; }
+
+/* GF-4: the rival ranches strip. */
+.rival-strip {
+  width: 100%;
+  overflow-x: auto;
+}
+.rival-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.rival-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 2px 0;
+}
+.rival-table th,
+.rival-table td {
+  text-align: left;
+  padding: 2px 4px;
+  border-top: 1px solid rgba(160, 160, 160, 0.4);
+}

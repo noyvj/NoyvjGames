@@ -1,5 +1,5 @@
 """Save and load for the optional modes (daily perk, crate and shelf, challenge medals, disasters, commodity contracts,
-snapshot score to beat). Each key is written only when it is not the default, and every value is checked on load, so an
+snapshot score to beat, rival ranches). Each key is written only when it is not the default, and every value is checked on load, so an
 old save loads unchanged. Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
 
@@ -11,6 +11,7 @@ from herd_modifiers import COMMODITIES, CONTRACT_ROUNDS, DAILY_BOONS
 from herd_crate import clean_shelf
 from herd_ladder import clean_medals
 from herd_snapshot import clean_challenge_beat
+from herd_rivals import clean_beaten
 from herd_paddocks import clean_plots
 
 _DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -41,6 +42,10 @@ def modes_save_fields():
         state["contracts"] = {kind: list(value) for kind, value in farm.contracts.items()}
     if farm.map_plots:
         state["map_plots"] = dict(farm.map_plots)
+    if farm.rivals_enabled:
+        state["rivals_enabled"] = True
+    if runstate.rivals_beaten:
+        state["rivals_beaten"] = list(runstate.rivals_beaten)
     if farm.challenge_beat is not None:
         state["challenge_beat"] = list(farm.challenge_beat)
     return state
@@ -86,3 +91,6 @@ def modes_load(data):
     farm.contracts = _clean_contracts(data.get("contracts")) if farm.commodities_enabled else {}
     farm.map_plots = clean_plots(data.get("map_plots"))
     farm.challenge_beat = clean_challenge_beat(data.get("challenge_beat"))
+    farm.rivals_enabled = data.get("rivals_enabled") is True
+    # Kept for good, like the medals: a save can add a beaten rival but never take one away.
+    runstate.rivals_beaten = clean_beaten(runstate.rivals_beaten + clean_beaten(data.get("rivals_beaten")))

@@ -30,11 +30,11 @@ def pick_daily(boon_id):
 
 
 def set_mode(name, on):
-    """Turns the opt-in commodity or disaster mode on or off for this farm. True when it changed."""
+    """Turns the opt-in commodity, disaster or rival mode on or off for this farm. True when it changed."""
     farm = runstate.farm
-    if runstate.sandbox_active or name not in ("commodities", "disasters"):
+    if runstate.sandbox_active or name not in ("commodities", "disasters", "rivals"):
         return False
-    attr = "commodities_enabled" if name == "commodities" else "disasters_enabled"
+    attr = f"{name}_enabled"
     if getattr(farm, attr) == bool(on):
         return False
     setattr(farm, attr, bool(on))

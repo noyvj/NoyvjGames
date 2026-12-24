@@ -460,6 +460,8 @@ const PRECACHE_URLS = [
   "games/herd/herd_crate.py",
   "games/herd/herd_handlers_modes.py",
   "games/herd/herd_ladder.py",
+  "games/herd/herd_rivals.py",
+  "games/herd/community-rival.js",
   "games/herd/herd_modes.py",
   "games/herd/herd_modes_state.py",
   "games/herd/herd_modifiers.py",

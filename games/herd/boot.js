@@ -23,6 +23,7 @@ const HERD_PY_MODULES = [
   "herd_succession.py",
   "herd_crate.py",
   "herd_ladder.py",
+  "herd_rivals.py",
   "herd_snapshot.py",
   "herd_modes_state.py",
   "herd_extras.py",

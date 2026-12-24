@@ -78,6 +78,7 @@ _PART_NAMES = (
     "herd_succession",
     "herd_crate",
     "herd_ladder",
+    "herd_rivals",
     "herd_snapshot",
     "herd_modes_state",
     "herd_extras",

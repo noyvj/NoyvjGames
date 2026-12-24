@@ -16,6 +16,7 @@ from herd_achievements import _display_milestone_toast
 from herd_crate import COSMETIC_ORDER, CRATE_PRIZES, crate_offer, crate_ready, shelf_summary
 from herd_ladder import CHALLENGES, MEDALS, MEDAL_GLYPHS, challenge_status, ladder_counts, ladder_eligible, update_medals
 from herd_snapshot import challenge_line
+from herd_rivals import render_rivals, update_rival_wins
 from herd_paddocks import (
     MAP_COLS, MAP_ROWS, PLOT_KINDS, PLOT_ORDER, cleaned_sheds, housed_units, kind_at, linked_paddocks, map_income_bonus,
     map_methane_cut,
@@ -185,9 +186,12 @@ def map_html():
 
 
 def render_modes():
-    """Redraws every box in #modes-panel and files any new challenge medal. Runs from render()."""
+    """Redraws every box in #modes-panel, the rival strip and any new medal or rival win. Runs from render()."""
     for medal_text in update_medals():
         _display_milestone_toast("\U0001F3C6 " + medal_text)
+    for name in update_rival_wins():
+        _display_milestone_toast(f"\U0001F3C1 You are ahead of {name} on funds and methane.")
+    render_rivals()
     document.getElementById("daily-box").innerHTML = daily_html()
     document.getElementById("crate-box").innerHTML = crate_html()
     document.getElementById("ladder-box").innerHTML = ladder_html()
