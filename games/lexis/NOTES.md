@@ -24,3 +24,9 @@ Not done:
 - No About-page facts for planets 4 and 5 (each must be read live from a named source).
 - La53 (planets 2 and 3 in either order) is a separate item.
 - Already there before this work: on the Desktop page at about 1024x700 the Notebook panel overlaps Transmit (seen on planet 3 too).
+
+## FY-D8: stray messages on the Evidence board (built 2026-12-24)
+
+Done: cases for planets 2 and 3, checker, page, changelog, one achievement, tests (tests/test_senders.py, test_senders_browser.py). Design is in CLAUDE.md. The sender names, habits and closing lines are Claude's drafts for the owner to read over.
+
+Not done: sw.js needs senders.py and deduce_senders.py (the main session edits sw.js).

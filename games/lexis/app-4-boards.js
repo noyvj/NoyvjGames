@@ -1,4 +1,4 @@
-/* Lexis, part 4 of 5: number bench, star map, glyph museum, globe, evidence board, sign keyboard, transmission cards and render(). */
+/* Lexis, part 4 of 5: number bench, star map, glyph museum, globe, evidence board and its stray messages, sign keyboard, transmission cards and render(). */
 (function () {
   "use strict";
 
@@ -175,6 +175,112 @@
     });
   }
 
+  // ---- evidence board, planets 2 and 3: stray messages and who sends them (FY-D8) ----------------
+  // The fragments, the senders and the judging all come from the engine (senders.py); this only draws them.
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function strayPart(code, paths) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "part");
+    svg.setAttribute("aria-hidden", "true");
+    svg.dataset.sign = code;
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", paths[code] || "");
+    svg.appendChild(path);
+    return svg;
+  }
+  function strayToken(token, paths) {
+    if (token.kind === "number") return tokenNode(token.code);
+    var span = el("span", token.kind === "marker" ? "glyph marker" : "glyph");
+    span.dataset.sign = token.code;
+    span.setAttribute("role", "img");
+    span.setAttribute("aria-label", token.label);
+    token.code.split("").forEach(function (code) { span.appendChild(strayPart(code, paths)); });
+    return span;
+  }
+  function senderChoices(entry) {
+    var box = el("div", "sender-choices"), field = el("fieldset");
+    field.appendChild(el("legend", "", "Who is sending these?"));
+    entry.senders.forEach(function (sender) {
+      var label = el("label", "sender-choice"), radio = el("input");
+      radio.type = "radio";
+      radio.name = "sender-" + entry.id;
+      radio.value = sender.id;
+      var words = el("span");
+      words.appendChild(el("strong", "", sender.name + ". "));
+      words.appendChild(document.createTextNode(sender.habit));
+      label.appendChild(radio);
+      label.appendChild(words);
+      field.appendChild(label);
+    });
+    var button = el("button", "", "Name the sender"), result = el("p", "sender-result");
+    button.type = "button";
+    result.setAttribute("role", "status");
+    button.addEventListener("click", function () {
+      var picked = field.querySelector("input:checked");
+      result.textContent = "";
+      if (!picked) { result.textContent = "Choose a sender first."; return; }
+      A.send({ action: "identify", "case": entry.id, sender: picked.value });
+    });
+    box.appendChild(field);
+    box.appendChild(button);
+    box.appendChild(result);
+    return box;
+  }
+  function senderCase(entry, paths) {
+    var box = el("section", "sender-case" + (entry.solved ? " solved" : ""));
+    box.dataset.case = entry.id;
+    var heading = el("h3", "", entry.ready ? entry.title : "A stray message");
+    heading.tabIndex = -1;
+    box.appendChild(heading);
+    if (!entry.ready) {
+      box.appendChild(el("p", "note", "Receive every transmission on planet " + (entry.id === "compound" ? 2 : 3) +
+        " and something else turns up here."));
+      return box;
+    }
+    box.appendChild(el("p", "note", entry.intro));
+    var list = el("ol", "sender-fragments");
+    entry.fragments.forEach(function (fragment) {
+      var item = el("li"), signs = el("span", "message");
+      fragment.forEach(function (token) { signs.appendChild(strayToken(token, paths)); });
+      item.appendChild(signs);
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+    if (entry.solved) {
+      box.appendChild(el("p", "sender-answer", "Named: " + entry.answer.name + ". " + entry.answer.habit));
+      box.appendChild(el("p", "", entry.reveal));
+    } else {
+      box.appendChild(senderChoices(entry));
+    }
+    return box;
+  }
+  function renderSenders() {
+    var data = A.view.senders || { cases: [] }, holder = $("sender-cases");
+    setText($("senders-count"), data.cases.length ? "Senders named: " + data.named + " of " + data.total + "." : "");
+    $("evidence-pins-heading").hidden = !data.cases.length;
+    var signature = data.cases.map(function (c) { return c.id + ":" + c.ready + ":" + c.solved; }).join(",");
+    fillOnce(holder, signature, function () {
+      data.cases.forEach(function (entry) { holder.appendChild(senderCase(entry, data.paths)); });
+    });
+    var result = A.view.sender_result;
+    if (!result) return;
+    delete A.view.sender_result;
+    var box = holder.querySelector('[data-case="' + result.case + '"]');
+    if (!box) return;
+    if (result.right) {                      // the choices are gone, so keep focus on this case and read the ending
+      box.querySelector("h3").focus();
+      A.announce(result.text);
+    } else {
+      box.querySelector(".sender-result").textContent = result.text;
+    }
+  }
+
   // ---- sign keyboard (R4-LEMO-4, phones only: the CSS hides it on wider screens) -----------------------
   // The signs you know, as a grid at the bottom. Names are ordinals, never the internal letters.
   function signKeyboardItems() {
@@ -307,6 +413,7 @@
     renderStarMap();
     renderMuseum();
     renderEvidenceBoard();
+    renderSenders();
     renderSceneCardToggle();
     renderSignKeyboard();
     if (A.currentPlanet === "bridge") { renderBridge(); return; }

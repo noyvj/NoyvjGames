@@ -237,7 +237,7 @@
   }
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.$ = $; A.BRIEF_KEY = BRIEF_KEY; A.ENGINE_MODULES = ENGINE_MODULES; A.MAX_MESSAGE = MAX_MESSAGE;
+  A.announce = announce; A.$ = $; A.BRIEF_KEY = BRIEF_KEY; A.ENGINE_MODULES = ENGINE_MODULES; A.MAX_MESSAGE = MAX_MESSAGE;
   A.MAX_OUT = MAX_OUT; A.NIGHT_KEY = NIGHT_KEY; A.STORE_KEY = STORE_KEY; A.TOKEN_LEN = TOKEN_LEN;
   A.applyNight = applyNight; A.attachLongPress = attachLongPress; A.describeMarks = describeMarks;
   A.fillOnce = fillOnce; A.guard = guard; A.initCrewLogSwipe = initCrewLogSwipe;
