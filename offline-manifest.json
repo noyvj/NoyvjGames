@@ -7976,7 +7976,7 @@
     },
     {
      "path": "games/lexis/app.js",
-     "bytes": 18153,
+     "bytes": 18691,
      "precached": true
     },
     {
@@ -7996,7 +7996,7 @@
     },
     {
      "path": "games/lexis/changelog.json",
-     "bytes": 2838,
+     "bytes": 3032,
      "precached": true
     },
     {
@@ -8046,7 +8046,7 @@
     },
     {
      "path": "games/lexis/game.py",
-     "bytes": 22586,
+     "bytes": 27373,
      "precached": true
     },
     {
@@ -8061,7 +8061,7 @@
     },
     {
      "path": "games/lexis/index.html",
-     "bytes": 29513,
+     "bytes": 29654,
      "precached": true
     },
     {
@@ -8101,7 +8101,7 @@
     },
     {
      "path": "games/lexis/pc.html",
-     "bytes": 32206,
+     "bytes": 32347,
      "precached": true
     },
     {
@@ -8239,6 +8239,16 @@
     {
      "path": "shared/error-boundary.js",
      "bytes": 9714,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.css",
+     "bytes": 4383,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.js",
+     "bytes": 14380,
      "precached": true
     },
     {
@@ -8414,7 +8424,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14571553,
+   "bytes": 14596117,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -8436,12 +8446,12 @@
     },
     {
      "path": "games/heist-committee/bots.py",
-     "bytes": 3865,
+     "bytes": 3897,
      "precached": true
     },
     {
      "path": "games/heist-committee/changelog.json",
-     "bytes": 1773,
+     "bytes": 1983,
      "precached": true
     },
     {
@@ -8511,7 +8521,7 @@
     },
     {
      "path": "games/heist-committee/game.py",
-     "bytes": 45223,
+     "bytes": 45316,
      "precached": true
     },
     {
@@ -8526,7 +8536,7 @@
     },
     {
      "path": "games/heist-committee/index.html",
-     "bytes": 18509,
+     "bytes": 18658,
      "precached": true
     },
     {
@@ -8551,7 +8561,7 @@
     },
     {
      "path": "games/heist-committee/pc.html",
-     "bytes": 20750,
+     "bytes": 20899,
      "precached": true
     },
     {
@@ -8561,12 +8571,12 @@
     },
     {
      "path": "games/heist-committee/plan.js",
-     "bytes": 25408,
+     "bytes": 25786,
      "precached": true
     },
     {
      "path": "games/heist-committee/plancheck.py",
-     "bytes": 6453,
+     "bytes": 9024,
      "precached": true
     },
     {
@@ -8664,6 +8674,16 @@
     {
      "path": "shared/error-boundary.js",
      "bytes": 9714,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.css",
+     "bytes": 4383,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.js",
+     "bytes": 14380,
      "precached": true
     },
     {
@@ -8854,7 +8874,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14684327,
+   "bytes": 14706672,
    "bytes_complete": true
   },
   "lighthouse": {
