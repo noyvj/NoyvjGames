@@ -31,9 +31,10 @@
   "readouts": [],
   "side_label": "Actions and modules",
   "hints": [
-    ["1-8", "Pick a slot"],
-    ["S", "Swap"],
-    ["O / F", "Overclock / Fire"],
+    ["Arrows / 1-8", "Pick a slot"],
+    ["Enter / S", "Swap"],
+    ["O", "Overclock"],
+    ["Space / F", "Fire"],
     ["E", "Engage"],
     ["H", "Suggestion"],
     ["Esc", "Menu / close window"],
