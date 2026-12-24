@@ -54,8 +54,10 @@
     list.textContent = "";
     rooms.forEach(function (room) {
       var item = el("li", room.story ? "story-room" : "");
-      var open = button(room.title + " (" + room.done + " of " + room.total + ")", "open-" + room.id, function () { openRoom(room.id); });
-      if (room.locked) open.disabled = true;
+      var open = button(room.title + " (" + room.done + " of " + room.total + ")", "open-" + room.id, function () {
+        if (!room.locked) openRoom(room.id);
+      });
+      if (room.locked) open.setAttribute("aria-disabled", "true");
       item.appendChild(open);
       item.appendChild(el("span", "note", room.locked || room.blurb));
       list.appendChild(item);
@@ -77,7 +79,7 @@
     if (roomViews[room.id]) roomViews[room.id](room, body, call, result.result);
     if (focusKey) {
       var again = body.querySelector("[data-key='" + focusKey + "']");
-      if (again && !again.disabled) again.focus();
+      if (again) again.focus();
     }
   }
 

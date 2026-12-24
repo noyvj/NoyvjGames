@@ -444,6 +444,7 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .rooms-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .rooms-list li { display: grid; gap: 0.15rem; }
 .rooms-list button { text-align: left; }
+.rooms-list button[aria-disabled="true"] { opacity: 0.6; cursor: default; border-style: dashed; }
 .rooms-list[hidden], #room-view[hidden] { display: none; }
 #room-body { max-width: 100%; overflow-x: auto; }
 .shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.5rem; }
@@ -465,3 +466,15 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .tile-cell { aspect-ratio: 1; min-width: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 3px; font-size: 1rem; line-height: 1; overflow: hidden; }
 .tile-wall { background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 6px); opacity: 0.55; }
 .tile-sign { border-width: 2px; border-color: currentColor; font-size: clamp(0.5rem, 2.2vw, 0.68rem); font-weight: 700; }
+
+/* R4-PX-18: path panels. Start is ringed, finish double-framed, a path cell shows its step number. */
+.path-grid { display: grid; gap: 3px; max-width: 22rem; margin: 0.5rem 0; }
+.path-cell { position: relative; aspect-ratio: 1; min-width: 0; min-height: 0; padding: 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; overflow: hidden; }
+.path-cell .glyph .part { width: 1.6rem; height: 1.6rem; }
+.path-cell .token { transform: scale(0.7); }
+.path-start { border-radius: 50%; border-width: 3px; }
+.path-end { border-style: double; border-width: 5px; }
+.path-on { outline: 3px solid currentColor; outline-offset: -5px; font-weight: 700; }
+.path-off { visibility: hidden; }
+.path-dot { position: absolute; top: 0; right: 0.25rem; font-size: 1.3rem; line-height: 1; }
+.path-step { position: absolute; bottom: 0; left: 0.25rem; font-size: 0.65rem; }

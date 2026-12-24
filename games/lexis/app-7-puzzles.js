@@ -127,4 +127,64 @@
     body.appendChild(roomEl("p", "note", "A thing sign with a property sign just right of it or below it makes a rule. " +
       "◉ is your probe, ● a stone, ▲ a beacon. Arrow keys, Backspace to undo and R to restart work while the board is selected."));
   };
+  // ---- path panels (R4-PX-18) ------------------------------------------------------------------
+  var panelNow = 0, drawn = {};        // the path drawn on each panel this visit
+
+  roomViews.paths = function (room, body, call, result) {
+    var index = result ? result.panel : panelNow;
+    panelNow = index;
+    var panel = room.panels[index];
+    var path = drawn[index] = drawn[index] || [];
+    function redraw(key) { call("", {}, key); }
+
+    var picker = roomEl("div", "token-buttons");
+    picker.setAttribute("role", "group");
+    picker.setAttribute("aria-label", "Panels");
+    room.panels.forEach(function (p, i) {
+      var pick = roomButton((p.done ? "✔ " : "") + (i + 1), "path-panel" + i, function () { panelNow = i; redraw(); });
+      pick.setAttribute("aria-label", "Panel " + (i + 1) + (p.done ? ", done" : ""));
+      pick.setAttribute("aria-pressed", String(i === index));
+      picker.appendChild(pick);
+    });
+    body.appendChild(picker);
+
+    var grid = roomEl("div", "path-grid");
+    grid.style.gridTemplateColumns = "repeat(" + panel.width + ", minmax(0, 1fr))";
+    var buttons = [];
+    panel.cells.forEach(function (cell, i) {
+      var at = path.indexOf(i);
+      var square = roomButton("", "path-cell" + i, function () {
+        if (path.length && path[path.length - 1] === i) path.pop();
+        else if (path.indexOf(i) === -1) {
+          var last = path[path.length - 1], w = panel.width;
+          var beside = path.length && Math.abs(Math.floor(last / w) - Math.floor(i / w)) + Math.abs(last % w - i % w) === 1;
+          if (beside || (!path.length && cell.start)) path.push(i);
+        }
+        redraw("path-cell" + i);
+      }, "path-cell" + (cell.start ? " path-start" : "") + (cell.end ? " path-end" : "") + (at > -1 ? " path-on" : "") + (cell.off ? " path-off" : ""));
+      if (cell.off) { square.tabIndex = -1; square.setAttribute("aria-hidden", "true"); }
+      if (cell.marks) square.appendChild(A.tokenNode(cell.marks));
+      else if (cell.paths.length) square.appendChild(A.roomSign(cell.paths, cell.label));
+      if (cell.dot) square.appendChild(roomEl("span", "path-dot", "•"));
+      if (at > -1) square.appendChild(roomEl("span", "path-step", String(at + 1)));
+      square.setAttribute("aria-label", cell.label + ", row " + (Math.floor(i / panel.width) + 1) + " column " + (i % panel.width + 1) +
+        (cell.start ? ", start" : "") + (cell.end ? ", finish" : "") + (cell.dot ? ", dotted" : "") + (at > -1 ? ", step " + (at + 1) : ""));
+      square.addEventListener("keydown", function (e) {
+        var move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -panel.width, ArrowDown: panel.width }[e.key];
+        if (move && buttons[i + move]) { e.preventDefault(); e.stopPropagation(); buttons[i + move].focus(); }
+      });
+      buttons.push(square);
+      grid.appendChild(square);
+    });
+    body.appendChild(grid);
+
+    var row = roomEl("div", "builder");
+    row.appendChild(roomButton("Back one", "path-back", function () { path.pop(); redraw(); }));
+    row.appendChild(roomButton("Clear", "path-clear", function () { path.length = 0; redraw(); }));
+    row.appendChild(roomButton("Check path", "path-check", function () { call("draw", { panel: index, path: path }); }));
+    body.appendChild(row);
+    var status = roomEl("p", "station-text", result && result.text ? result.text : (panel.done ? "Panel finished." : "Start at the ringed cell and press the cells in order."));
+    status.setAttribute("role", "status");
+    body.appendChild(status);
+  };
 })();
