@@ -98,5 +98,31 @@ def test_the_night_forest_shows_one_number_and_leaves_on_escape(base):
         page.keyboard.press("Escape")
         assert page.query_selector("#night-forest") is None
         assert page.evaluate("document.activeElement.id") == "night-forest-button"
+        page.click("#night-forest-button")
+        # Nothing with numbers (the sticky bar, the save pill) may show over the night view.
+        assert page.evaluate("document.getElementById('night-forest').contains(document.elementFromPoint(30, 10))")
+        assert page.page_errors == []
+        browser.close()
+
+
+def _poacher_level(page):
+    page.evaluate("window.pyodide.globals.get('start_level')('poacher_patrol', true)")
+    page.wait_for_selector("#poacher-banner:not([hidden])", timeout=60000)
+
+
+def test_the_poacher_banner_drives_off_with_a_tap_and_swipes_away(base):
+    from phone_helpers import touch
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320)
+        _poacher_level(page)
+        assert "Poacher at" in page.inner_text("#poacher-drive")
+        assert page.eval_on_selector("#poacher-drive", "e => e.getBoundingClientRect().height") >= 56
+        page.click("#poacher-drive")
+        page.wait_for_selector("#poacher-banner", state="hidden")
+        page.wait_for_selector("#poacher-banner:not([hidden])", timeout=40000)
+        x, y = page.eval_on_selector("#poacher-drive", "e => { const r = e.getBoundingClientRect(); return [r.x + 20, r.y + 20]; }")
+        touch(page, [[(x, y)], [(x + 60, y)], [(x + 150, y)]])
+        assert page.is_hidden("#poacher-banner")
+        assert page.query_selector(".plot-poacher"), "swiping away must not drive the poacher off"
         assert page.page_errors == []
         browser.close()

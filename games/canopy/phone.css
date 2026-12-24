@@ -67,7 +67,7 @@
 
 /* R4-CAMO-6: the installed app's summary card (only ever built on a phone). */
 .summary-card:not([hidden]) {
-  position: fixed; inset: 0; z-index: 9995;
+  position: fixed; inset: 0; z-index: 10001;
   display: flex; align-items: center; justify-content: center; padding: 1rem;
   background: rgba(6, 14, 10, 0.88);
 }
@@ -79,7 +79,7 @@
 
 /* R4-CAMO-7: the bed-time forest: a slow, dim canopy, one number and the season. No motion under reduced motion. */
 .night-forest {
-  position: fixed; inset: 0; z-index: 9996; overflow: hidden;
+  position: fixed; inset: 0; z-index: 10001; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
   background: #050b08; color: #9fb4a6; text-align: center;
 }
@@ -107,3 +107,14 @@
   html[data-reduced-motion="true"] .night-tree, html.lite-mode .night-tree { animation: none; }
 }
 @keyframes night-sway { from { transform: translate(0, 0) scale(1); } to { transform: translate(14px, -10px) scale(1.08); } }
+
+/* R4-CAMO-8: the poacher banner along the top edge. Words and an axe, not colour alone. */
+.poacher-banner:not([hidden]) {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10000;
+  display: flex; gap: 0.4rem; align-items: stretch;
+  padding: calc(0.4rem + env(safe-area-inset-top, 0px)) 0.4rem 0.4rem;
+  background: #3a1410; border-bottom: 3px solid #ff9a7a; touch-action: pan-y;
+}
+#poacher-banner button { min-height: 56px; margin: 0; border-radius: 10px; border: 2px solid #ff9a7a; background: #5a1f17; color: #fff; }
+#poacher-drive { flex: 1 1 auto; min-width: 0; font-size: 1rem; font-weight: 600; }
+#poacher-dismiss { flex: 0 0 48px; font-size: 1.1rem; }

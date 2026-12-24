@@ -459,6 +459,19 @@ def _advance_poachers():
     _log_event("poacher", f"A poacher is working on {_plot_ref(index)}: click it (or press P) within {run['ticks_left']} ticks", index)
 
 
+def poacher_alert_json():
+    """R4-CAMO-8: the poacher at work right now, for the phone's banner; "" when there is none. `key` changes with
+    every new poacher, so a banner the player swiped away stays away only for that one."""
+    index = _active_poacher_plot()
+    if index is None:
+        return ""
+    return json.dumps({
+        "key": f"{poacher_run['driven']}-{poacher_run['missed']}-{index}",
+        "plot": _plot_ref(index),
+        "ticks": poacher_run["ticks_left"],
+    })
+
+
 def drive_off_poacher(index=None):
     """Clicking the poacher's plot (or P) drives it off. `index` is the clicked plot; P passes nothing."""
     run = poacher_run

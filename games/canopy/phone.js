@@ -268,5 +268,60 @@
   if (mountedTools) addNightButton(mountedTools);
   PHONE.addEventListener("change", function () { if (!PHONE.matches) closeNight(); });
 
+  // --- R4-CAMO-8: the poacher alert as a banner at the screen's edge ---------------------------------------------
+  var banner = null;
+  var dismissedPoacher = "";
+
+  function buildBanner() {
+    banner = document.createElement("div");
+    banner.id = "poacher-banner";
+    banner.className = "poacher-banner";
+    banner.setAttribute("role", "group");
+    banner.setAttribute("aria-label", "Poacher alert");
+    banner.hidden = true;
+    var drive = makeButton("poacher-drive", "", "Drive the poacher off", function () {
+      var fn = window.pyodide && window.pyodide.globals.get("hotkey_drive_off_poacher");
+      if (fn) fn();
+      syncBanner();
+    });
+    var away = makeButton("poacher-dismiss", "\u2715", "Hide this alert", dismissBanner);
+    banner.appendChild(drive);
+    banner.appendChild(away);
+    // Swiping the banner sideways only puts it away: driving off stays a tap.
+    var startX = null;
+    banner.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    banner.addEventListener("touchend", function (e) {
+      if (startX !== null && Math.abs(e.changedTouches[0].clientX - startX) > 60) {
+        e.preventDefault();
+        dismissBanner();
+      }
+      startX = null;
+    });
+    document.body.appendChild(banner);
+  }
+
+  function dismissBanner() {
+    dismissedPoacher = banner.getAttribute("data-key") || "";
+    banner.hidden = true;
+  }
+
+  function syncBanner() {
+    var fn = window.pyodide && window.pyodide.globals.get("poacher_alert_json");
+    if (!fn) return;
+    var raw = PHONE.matches ? fn() : "";
+    if (!raw) {
+      if (banner) banner.hidden = true;
+      return;
+    }
+    var alert = JSON.parse(raw);
+    if (!banner) buildBanner();
+    banner.setAttribute("data-key", alert.key);
+    var drive = banner.querySelector("#poacher-drive");
+    drive.textContent = "\ud83e\ude93 Poacher at " + alert.plot + ": tap to drive off (" + alert.ticks + ")";
+    drive.setAttribute("aria-label", "Drive the poacher off " + alert.plot);
+    banner.hidden = alert.key === dismissedPoacher;
+  }
+  new MutationObserver(syncBanner).observe(grid, { childList: true });
+
   buzzSetting();
 })();
