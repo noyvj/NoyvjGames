@@ -1,0 +1,90 @@
+"""The Desktop page (pc.html) in a real browser: zoom, pan and the minimap (R4-LGPC-2) and the other mouse and key extras."""
+
+import contextlib
+
+from browser_helpers import READY
+
+# Put a row of NOT chips on the sandbox board, each fed by the one before: a wide circuit like the big computer levels.
+CHAIN = """(n) => { const p = window.LogicGatesPage;
+  p.send({action: 'start', level: 'sandbox'});
+  for (let i = 1; i <= n; i++) { p.send({action: 'add', type: 'not'});
+    p.send({action: 'wire', dest: i + '.A', src: i === 1 ? 'in:A' : (i - 1) + '.Y'}); } }"""
+
+UNLOCK = """() => { const p = window.LogicGatesPage;
+  p.send({action: 'wire', dest: 'out:Y', src: 'in:A'}); p.send({action: 'next'}); }"""
+
+
+@contextlib.contextmanager
+def desk(base, width=1280, height=800):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": width, "height": height}, service_workers="block", accept_downloads=True)
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base + "pc.html#play")
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_selector("#lg-board")
+        page.evaluate("() => window.GameTutorial && document.querySelectorAll('[class*=tutorial]').forEach(n => n.remove())")
+        yield page
+        assert not errors, errors
+        browser.close()
+
+
+def view(page):
+    return page.evaluate("window.LogicGatesPage.view()")
+
+
+def unlock_not(page):
+    page.evaluate(UNLOCK)
+    assert "not" in [c["type"] for c in view(page)["shelf"] if c["unlocked"]]
+
+
+def centre(page, selector):
+    box = page.locator(selector).bounding_box()
+    return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+
+
+def empty_spot(page):
+    """A point on the board box with no chip, pin, switch or minimap under it."""
+    box = page.locator("#board-scroll").bounding_box()
+    return box["x"] + box["width"] / 2, box["y"] + box["height"] - 40
+
+
+def scroll_left(page):
+    return page.evaluate("document.getElementById('board-scroll').scrollLeft")
+
+
+def test_wheel_zoom_keys_drag_pan_and_minimap(base):
+    with desk(base) as page:
+        unlock_not(page)
+        page.evaluate(CHAIN, 8)
+        assert page.inner_text("#lg-desk-zoom") == "100%"
+        x, y = empty_spot(page)
+        page.mouse.move(x, y)
+        page.mouse.wheel(0, -100)
+        page.wait_for_function("document.getElementById('lg-desk-zoom').textContent === '125%'")
+        page.mouse.wheel(0, -100)
+        page.wait_for_function("document.getElementById('lg-desk-zoom').textContent === '156%'")
+        assert page.is_visible("#lg-minimap")
+        before = scroll_left(page)
+        wires = view(page)["board"]["wires"]
+        page.mouse.down()
+        page.mouse.move(x - 120, y, steps=4)
+        page.mouse.up()
+        assert scroll_left(page) > before, "dragging empty space pans"
+        assert view(page)["board"]["wires"] == wires
+        at = scroll_left(page)
+        box = page.locator("#lg-minimap").bounding_box()
+        page.mouse.click(box["x"] + box["width"] - 8, box["y"] + box["height"] / 2)
+        assert scroll_left(page) > at, "a press on the right of the minimap goes right"
+        page.keyboard.press("0")
+        assert page.evaluate("document.getElementById('board-scroll').scrollWidth <= document.getElementById('board-scroll').clientWidth + 1")
+        assert page.is_hidden("#lg-minimap")
+        page.keyboard.press("+")
+        fitted = page.inner_text("#lg-desk-zoom")
+        page.click("#lg-desk-zoom-out")
+        assert page.inner_text("#lg-desk-zoom") != fitted
+        assert page.locator("#lg-board").count() == 1, "the minimap copy has no duplicate id"
