@@ -10,7 +10,7 @@
     $("toast").addEventListener("click", function () { A.showToast(""); });
     A.wireBrief();
     A.wireShelf();
-    if (A.wirePanels) A.wirePanels();
+    A.wireExtras();
     if (A.wireKit) A.wireKit();
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.materialMatchRefresh = function () { if (A.engine) { A.knownEarned = null; A.resetChapter(); send({ action: "open" }); } };

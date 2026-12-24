@@ -2,6 +2,8 @@
 
 import briefs
 import check
+import extras
+import hints
 import materials
 import render
 import rules
@@ -53,12 +55,13 @@ def cards(game, brief):
     relevant = brief_props(brief)
     front = [p for p in materials.PROP_IDS if p in relevant or p == game.sort] or ["density"]
     picks = game.picks_of(brief["id"])
+    dim = hints.greyed(brief, game.part, game.hints.get(brief["id"], 0))
     out = []
     for mid in shelf.ordered(game.sort, game.descending, game.filter):
         m = materials.BY_ID[mid]
         flags = [w for k, w in (("clear", "See-through"), ("insulator", "Insulator")) if materials.flag(mid, k)]
         out.append({"id": mid, "name": m["name"], "family": m["family"], "family_name": materials.FAMILIES[m["family"]][0],
-                    "price": m["price"], "flags": flags, "rows": _rows(mid, front, relevant), "known": mid in game.known,
+                    "price": m["price"], "flags": flags, "rows": _rows(mid, front, relevant), "known": mid in game.known, "greyed": mid in dim,
                     "on": [p["name"] for p in brief["parts"] if picks.get(p["id"]) == mid]})
     return out
 
@@ -79,7 +82,9 @@ def brief_view(game, brief):
     return {"id": bid, "title": brief["title"], "story": brief["story"], "chapter": chapter["id"],
             "number": [b["id"] for b in chapter["briefs"]].index(bid) + 1, "pair": [check.pair_words(r, brief["parts"]) for r in brief.get("pair", ())],
             "parts": parts, "cleared": bid in game.cleared, "tries": game.tries.get(bid, 0), "ready": len(picks) == len(brief["parts"]),
-            "made": [materials.name(game.best[bid][p["id"]]) for p in brief["parts"]] if bid in game.cleared else []}
+            "made": [materials.name(game.best[bid][p["id"]]) for p in brief["parts"]] if bid in game.cleared else [],
+            "notes": extras.notes(game, brief), "hints": hints.shown(brief, game.part, game.hints.get(bid, 0)),
+            "hint_level": game.hints.get(bid, 0)}
 
 
 def chapters(game):
@@ -107,7 +112,8 @@ def floor(game):
 def totals(game):
     parts = sum(len(briefs.BY_ID[b]["parts"]) for b in game.cleared)
     return {"cleared": len(game.cleared), "briefs": briefs.TOTAL, "parts": parts, "parts_total": sum(len(b["parts"]) for b in briefs.ALL),
-            "known": len(game.known), "materials": materials.TOTAL, "percent": int(round(100.0 * len(game.cleared) / briefs.TOTAL))}
+            "known": len(game.known), "materials": materials.TOTAL,
+            "notes": len(game.notes), "notes_total": len(extras.ALL_NOTES), "percent": int(round(100.0 * len(game.cleared) / briefs.TOTAL))}
 
 
 def build(game):
@@ -115,4 +121,5 @@ def build(game):
     shelf_cards = cards(game, brief)
     return {"brief": brief_view(game, brief), "shelf": shelf_cards, "hidden": materials.TOTAL - len(shelf_cards),
             "sort": game.sort, "descending": game.descending, "filter": dict(game.filter), "verdict": game.verdict,
-            "chapters": chapters(game), "floor": floor(game), "totals": totals(game)}
+            "chapters": chapters(game), "floor": floor(game), "totals": totals(game),
+            "book": extras.book(game), "goals": extras.goals(game)}

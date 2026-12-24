@@ -31,7 +31,7 @@ BRIEFS = (
     brief("t6", "A drill body", "A metal casing that keeps its shape, and weighs as little as a metal can.",
           [part("body", "Casing", [family("metal"), at_least("stiffness", 30)], best=("density", "low"), art="block")],
           {"body": "magnesium"}, "Among the metals that are stiff enough, density decides it.",
-          views=[view("The recycler", "Aluminium is a little heavier, but recycling it takes about 5% of the energy of making it new.", "wp_alurec")]),
+          views=[view("The recycler", "Aluminium is about half as heavy again, but recycling it takes about 5% of the energy of making it new.", "wp_alurec")]),
     brief("t7", "A plumb bob", "To hang a true vertical line: very dense, and soft enough to reshape if it gets knocked.",
           [part("bob", "Weight", [at_least("density", 10000), at_most("hardness", 2)], art="drop")],
           {"bob": "lead"}, "Very dense AND soft: two limits pull in different directions, and one material sits in both.",

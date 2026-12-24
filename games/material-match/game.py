@@ -14,6 +14,8 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   check                         judge the picks; a wrong one costs nothing
   sort {by, descending}         order the shelf by name or by a property
   filter {family, clear, insulator, prop, op, limit}     show only some materials; clearfilter shows them all
+  note {index}                  hear one point of view on this brief
+  hint                          the next rung of the hint ladder; useanswer puts the answer on the parts
   reset                         start over (everything)
 """
 
@@ -21,6 +23,8 @@ import json
 
 import briefs
 import check
+import extras
+import hints
 import materials
 import shelf
 import views
@@ -61,6 +65,8 @@ class Game:
         self.tries = {}          # brief id -> times checked
         self.known = []          # materials that have been part of a working pick
         self.filtered = []       # briefs on which a filter was used
+        self.notes = []          # points of view heard, as "brief:number"
+        self.hints = {}          # brief id -> rungs of the hint ladder asked for
         self.sort = "name"
         self.descending = False
         self.filter = dict(shelf.NO_FILTER)
@@ -152,6 +158,33 @@ class Game:
         count = len(shelf.ordered(self.sort, self.descending, self.filter))
         return self.view("Showing %d of %d materials." % (count, materials.TOTAL))
 
+    # ---- notes and hints -----------------------------------------------------------------------------------------
+    def note(self, index):
+        key = "%s:%s" % (self.brief, index)
+        if isinstance(index, bool) or not isinstance(index, int) or key not in extras.ALL_NOTES:
+            return self.view("There is no such note here.", ok=False)
+        if key not in self.notes:
+            self.notes.append(key)
+        view = briefs.BY_ID[self.brief]["views"][index]
+        return self.view("%s says: %s" % (view["who"], view["says"]))
+
+    def hint(self):
+        level = self.hints.get(self.brief, 0)
+        if level >= hints.RUNGS:
+            return self.view("Every rung is already showing.", ok=False)
+        self.hints[self.brief] = level + 1
+        brief = briefs.BY_ID[self.brief]
+        said = hints.shown(brief, self.part, level + 1)[-1]
+        return self.view("%s: %s" % (said["label"], said["text"]))
+
+    def use_answer(self):
+        if self.hints.get(self.brief, 0) < hints.RUNGS:
+            return self.view("Ask for the answer first.", ok=False)
+        brief = briefs.BY_ID[self.brief]
+        self.picks[self.brief] = dict(brief["answer"])
+        self.verdict = None
+        return self.view("On the parts: %s. Check the pick when you are ready." % hints.answer_words(brief))
+
     # ---- save ------------------------------------------------------------------------------------------------------
     def to_dict(self):
         """Only what differs from a fresh game is written, so old and new saves stay compatible. A fresh game saves as {}."""
@@ -164,11 +197,12 @@ class Game:
         if self.cleared:
             data["cleared"] = list(self.cleared)
             data["best"] = {b: dict(self.best[b]) for b in self.cleared}
-        for key in ("first", "known", "filtered"):
+        for key in ("first", "known", "filtered", "notes"):
             if getattr(self, key):
                 data[key] = list(getattr(self, key))
-        if self.tries:
-            data["tries"] = dict(sorted(self.tries.items()))
+        for key in ("tries", "hints"):
+            if getattr(self, key):
+                data[key] = dict(sorted(getattr(self, key).items()))
         if self.sort != "name" or self.descending:
             data["sort"] = [self.sort, self.descending]
         if shelf.active(self.filter):
@@ -197,6 +231,9 @@ class Game:
         self.picks = {b: _picks(b, p) for b, p in raw.items() if b in briefs.BY_ID}
         raw = data.get("tries") if isinstance(data.get("tries"), dict) else {}
         self.tries = {b: _count(n) for b, n in raw.items() if b in briefs.BY_ID and _count(n)}
+        self.notes = _ids(data.get("notes"), extras.ALL_NOTES)
+        raw = data.get("hints") if isinstance(data.get("hints"), dict) else {}
+        self.hints = {b: min(_count(n), hints.RUNGS) for b, n in raw.items() if b in briefs.BY_ID and _count(n)}
         sort = data.get("sort")
         if isinstance(sort, list) and len(sort) == 2 and sort[0] in shelf.SORTS:
             self.sort, self.descending = sort[0], sort[1] is True
@@ -245,6 +282,12 @@ def _dispatch(g, action, request):
         return g.take(text("part"))
     if action == "check":
         return g.check()
+    if action == "note":
+        return g.note(request.get("index"))
+    if action == "hint":
+        return g.hint()
+    if action == "useanswer":
+        return g.use_answer()
     if action == "sort":
         return g.set_sort(text("by"), request.get("descending"))
     if action == "filter":

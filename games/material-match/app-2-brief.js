@@ -160,6 +160,7 @@
     A.bumpStat("stat-cleared", t.cleared);
     A.bumpStat("stat-parts", t.parts);
     A.bumpStat("stat-known", t.known);
+    A.bumpStat("stat-notes", t.notes);
   }
 
   function check() {

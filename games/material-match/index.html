@@ -33,6 +33,7 @@
     <h1>Material Match</h1>
   </div>
   <div class="game-toolbar">
+    <button id="book-toggle-button" type="button" aria-expanded="false" aria-controls="book-panel">Materials Book</button>
   </div>
   <p class="tagline">You run the supply shelf at Rook Workshop. A brief comes in; the shelf holds thirty materials; their figures say which one will do. Nothing is timed and nothing is lost.</p>
 
@@ -42,6 +43,14 @@
     <div class="stat"><span class="stat-label">Briefs cleared</span><span id="stat-cleared" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Parts made</span><span id="stat-parts" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Materials known</span><span id="stat-known" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Views heard</span><span id="stat-notes" class="stat-value">0</span></div>
+  </section>
+  <ul id="goals" class="goals" aria-label="Three goals"></ul>
+
+  <section id="book-panel" class="panel" hidden aria-labelledby="book-heading">
+    <h2 id="book-heading">Materials Book</h2>
+    <p id="book-summary" class="note"></p>
+    <ul id="book-list" class="book-list"></ul>
   </section>
 
   <section id="brief-panel" class="panel" aria-labelledby="brief-heading">
@@ -56,10 +65,17 @@
     <div class="brief-actions">
       <button id="check-button" type="button" class="primary" data-testid="material-match-check">Check the pick</button>
       <button id="next-button" type="button" data-testid="material-match-next">Next brief to do</button>
+      <button id="hint-button" type="button" data-testid="material-match-hint">Would you like a suggestion?</button>
+      <button id="use-answer-button" type="button" data-testid="material-match-use-answer" hidden>Put it on the parts</button>
     </div>
+    <ol id="hint-list" class="hint-list" aria-label="Hints asked for"></ol>
     <div id="verdict" class="verdict" tabindex="-1" hidden>
       <p id="verdict-title" class="verdict-title"></p>
       <div id="verdict-body"></div>
+    </div>
+    <div id="notes" class="notes" hidden>
+      <h3>Other ways to see it</h3>
+      <div id="note-list"></div>
     </div>
   </section>
 
@@ -125,6 +141,7 @@
 <script src="app-1-core.js"></script>
 <script src="app-2-brief.js"></script>
 <script src="app-3-shelf.js"></script>
+<script src="app-4-extras.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

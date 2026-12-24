@@ -64,6 +64,7 @@
     li.appendChild(rows);
     if (data.flags.length) li.appendChild(el("p", "card-flags", data.flags.join(" · ")));
     li.appendChild(el("p", "card-on"));
+    li.appendChild(el("p", "card-grey note"));
     var put = button("card-put", "", function () { A.send({ action: "put", material: data.id }); });
     put.setAttribute("data-testid", "material-match-put-" + data.id);
     li.appendChild(put);
@@ -95,7 +96,9 @@
     v.shelf.forEach(function (c, i) {
       var li = nodes[i];
       li.classList.toggle("chosen", c.on.length > 0);
+      li.classList.toggle("greyed", c.greyed);
       setText(li.querySelector(".card-on"), c.on.length ? "✓ On the " + c.on.join(" and ").toLowerCase() : "");
+      setText(li.querySelector(".card-grey"), c.greyed ? "Misses the first limit" : "");
       var put = li.querySelector(".card-put");
       setText(put, "Put on the " + active.name.toLowerCase());
       put.setAttribute("aria-label", "Put " + c.name + " on the " + active.name.toLowerCase());

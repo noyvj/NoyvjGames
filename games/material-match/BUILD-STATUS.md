@@ -12,8 +12,11 @@ Updated after every milestone. Read `planning/material-match-plan.md`, `CLAUDE.m
   parts), `index.html`, `style.css`, `app-1-core.js`, `app-2-brief.js`, `app-3-shelf.js`, `app.js`, favicon, save tests.
   Played in headless Chromium at 1280px and 320px: miss, clear, reload keeps the clear.
 
+- M3: chapters 2 to 4 (32 briefs so far, all proved by `tools/solver.py`), points of view (`extras.py`, hidden until
+  heard), hint ladder (`hints.py`), Materials Book, three goals.
+
 ## Next
-- M3 chapters 2-4, Materials Book, notes, hints, goals.
+- M4 chapter 5.
 
 ## Data notes
 - No number is typed by hand: `tools/sheet.py` names the page, row and column; `build_materials.py` reads them. Refresh with
