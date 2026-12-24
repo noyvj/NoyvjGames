@@ -34,8 +34,10 @@ from aftermath_handlers import (
     on_toggle_stats, on_undo_allocation,
 )
 from aftermath_monuments import build_trophy_shelf
+from aftermath_model_run import RunState
 from aftermath_pastruns import load_mentor_enabled
 from aftermath_persist import _el, probe_storage
+from aftermath_profiles import sync_profile_storage
 from aftermath_renderer import _make_step_handler, render
 from aftermath_eventactions import EVENT_ACTION_BUTTON_IDS, build_event_actions
 from aftermath_gauntletui import GAUNTLET_BUTTON_IDS
@@ -83,6 +85,7 @@ _PART_NAMES = (
     "aftermath_eventactions",
     "aftermath_weekly",
     "aftermath_renderer",
+    "aftermath_profiles",
     "aftermath_actions",
     "aftermath_savestate",
     "aftermath_handlers",
@@ -189,7 +192,17 @@ def _wire_round3_batch2():
     _listen("chronicle-copy-button", "click", on_copy_chronicle)
 
 
+def _adopt_open_profile():
+    """E-10: a switch cut short by a closed tab is finished before anything is drawn."""
+    try:
+        if sync_profile_storage():
+            runstate.run = RunState(run_number=runstate.highest_awarded_run + 1)
+    except RuntimeError:
+        pass  # storage is full: the badge already says nothing new can be saved
+
+
 def setup():
+    _adopt_open_profile()
     document.getElementById("resilience-invest-button").addEventListener(
         "click", create_proxy(on_invest_resilience)
     )

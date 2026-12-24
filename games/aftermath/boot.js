@@ -34,6 +34,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_eventactions.py",
   "aftermath_weekly.py",
   "aftermath_renderer.py",
+  "aftermath_profiles.py",
   "aftermath_actions.py",
   "aftermath_savestate.py",
   "aftermath_handlers.py",

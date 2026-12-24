@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: up to three named profiles, each with its own skill tree, history, pinned skills, achievements and save code. Open the save button, then Profile. The first profile is what you already had. Settings stay shared by the whole browser, and signed-in players keep the three account save slots instead."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: custom rules in the Modifiers menu. Tick the box and set your own number of events (3 to 14), starting resources, damage scale and growth income. The difficulty multiplier on knowledge is shown as you move the sliders: it compares what a plain growth-first line ends with under your settings and on a standard run, so a custom run played well pays about what a standard one does. Custom runs are tagged in Past Runs and kept off records, ghosts, run codes and the leaderboard; easier-than-standard ones earn no achievement from their numbers."
   },
   {

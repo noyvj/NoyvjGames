@@ -16,6 +16,7 @@ from aftermath_districts import clean_layout, layout_to_lists
 from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
 from aftermath_persist import _now, skill_tree_strength
+from aftermath_profiles import sync_profile_storage
 from aftermath_renderer import render
 from aftermath_rules import DEFAULT_SCENARIO, SKILLS
 from aftermath_variants import (
@@ -135,6 +136,7 @@ def load_state(data):
     # data.get(...) rather than data["extended"] -- see get_state()'s
     # comment on this one field: it postdates this save contract, and an
     # older save code simply never was an extended run.
+    sync_profile_storage()  # E-10: the save being loaded belongs to the open profile, so its records must be in place
     saved_scenario = data.get("scenario")
     restored = None
     if isinstance(data.get("challenge_code"), str):  # E-4: rebuild the challenge from its code
