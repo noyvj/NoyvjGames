@@ -118,9 +118,9 @@
   };
   ui.actions.filesClose = close;
   openButton.addEventListener("click", open);
-  ui.escape.push(function () {
-    var confirm = document.querySelector("#confirm-dialog-overlay:not([hidden])");
-    if (confirm) { confirm.hidden = true; return true; }
+  ui.escape.unshift(function () { // first: a question on screen is what Escape answers
+    var confirm = document.querySelector("#confirm-dialog-overlay:not([hidden]) #confirm-dialog-cancel");
+    if (confirm) { confirm.click(); return true; }
     return close();
   });
 })();

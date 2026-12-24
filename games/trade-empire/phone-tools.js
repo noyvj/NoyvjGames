@@ -125,6 +125,13 @@
     return true;
   }
   ui.escape.push(closeSleep);
+  sleep.addEventListener("keydown", function (e) { // Tab stays on the two buttons while the screen is covered
+    if (e.key !== "Tab") return;
+    var buttons = Array.prototype.filter.call(sleep.querySelectorAll("button"), function (b) { return !b.hidden && !b.disabled; });
+    var at = buttons.indexOf(document.activeElement);
+    e.preventDefault();
+    if (buttons.length) buttons[(at + (e.shiftKey ? buttons.length - 1 : 1)) % buttons.length].focus();
+  });
   ui.actions.sleepOpen = function (data, event, target) {
     sleepOpener = target;
     sleepShown = "";
