@@ -32,3 +32,10 @@ html.champ-phone body > :is(#practice-panel, #review-panel) > :is(details.info-t
 html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-close {
   position: fixed; top: calc(0.5rem + env(safe-area-inset-top, 0px)); right: 0.6rem; z-index: 2; width: auto; min-height: 2.75rem; margin: 0;
 }
+
+/* --- swipe a plot to water it ----------------------------------------------------------------------------------- */
+html.champ-phone #farm .plot { touch-action: pan-y; }
+html.champ-phone #farm .plot.champ-swiping { outline: 3px solid #3da5ff; }
+.champ-drop { position: fixed; z-index: 7000; pointer-events: none; font-size: 1.4rem; opacity: 0.55; }
+.champ-drop[hidden] { display: none; }
+.champ-drop--ready { opacity: 1; font-size: 1.9rem; }
