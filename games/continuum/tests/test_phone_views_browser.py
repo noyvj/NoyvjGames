@@ -236,3 +236,29 @@ def test_a_returning_player_is_not_asked(base):
         browser, page = phone(p, base, storage={"last-played:continuum": "1"})
         assert page.locator("#cx-firstrun").count() == 0
         browser.close()
+
+
+def test_low_power_flat_map_replaces_3d_and_uses_the_same_sheet(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, width=320, height=640, storage={
+            "continuum-first-run": "done", "continuum-render-v1": '{"lowPower": true}'})
+        page.wait_for_selector("#cx-flatmap:visible")
+        assert page.evaluate("() => window.ContinuumScene.ready()") is False, "the 3D engine is not started"
+        assert page.locator("#cx-views").is_hidden() and page.locator("#visual3d-container").is_hidden()
+        assert page.locator(".cx-station").count() == 7
+        page.locator(".cx-station[data-station=shelter] circle").first.click()
+        assert "Shelter" in page.inner_text("#cx-sheet")
+        page.keyboard.press("Escape")
+        page.focus(".cx-station[data-station=foragers]")
+        page.keyboard.press("Enter")
+        assert "Foragers" in page.inner_text("#cx-sheet")
+        page.click("#cx-sheet-close")
+        assert fits(page)
+        page.click("#cx-scene-town")
+        page.click("#settings-toggle-button")
+        page.uncheck("#low-power-checkbox")
+        page.wait_for_function("() => window.ContinuumScene.ready()", timeout=30000)
+        page.wait_for_timeout(400)
+        assert page.locator("#cx-flatmap").is_hidden()
+        assert page.errors == []
+        browser.close()

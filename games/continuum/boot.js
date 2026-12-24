@@ -215,7 +215,9 @@ async function main() {
   // self-contained about failing gracefully (see render3d.js) --
   // Three.js not loading, or WebGL not being available, must never
   // stop the game from reaching this point already playable.
-  if (window.ContinuumVisual) {
+  const flatMap = window.matchMedia("(max-width: 640px)").matches && window.NOYVJ_LAYOUT !== "pc" &&
+    window.ContinuumQuality && window.ContinuumQuality.get().lowPower; // R4-COMO-6: old phones skip WebGL
+  if (window.ContinuumVisual && !flatMap) {
     window.ContinuumVisual.init(pyodide);
   }
   // The pointer and touch views (ui-bridge.js) start once the game is playable.

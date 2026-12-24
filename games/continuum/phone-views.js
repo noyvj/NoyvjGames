@@ -55,8 +55,9 @@
         setTimeout(() => { if (Scene.on() && snapshot() !== was) remember(); }, 0);
       });
     }
-    Scene.onChange((on) => { bar.hidden = !on; });
-    bar.hidden = !Scene.on();
+    const hide = (on) => { bar.hidden = !on || !!(window.ContinuumFlat && window.ContinuumFlat.on()); };
+    Scene.onChange(hide);
+    hide(Scene.on());
   }
 
   UI.ready(build);

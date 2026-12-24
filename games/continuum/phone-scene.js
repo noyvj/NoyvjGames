@@ -15,6 +15,7 @@
   let bar = null;
   let toggle = null;
   let framed = false;
+  let shownKey = "";
   const listeners = [];
 
   try { if (localStorage.getItem(VIEW_KEY) === "town") view = "town"; } catch (err) { /* default */ }
@@ -54,6 +55,9 @@
     if (!stage()) return;
     const want = view === "scene" && possible() && Phone.tab() === "city" && !Phone.tutorialOpen();
     const changed = want !== on;
+    const key = String(want) + String(flat());
+    const redraw = key !== shownKey;
+    shownKey = key;
     if (changed) {
       on = want;
       if (on) enter(); else { leave(); if (window.ContinuumSheet) window.ContinuumSheet.hide(); }
@@ -62,7 +66,7 @@
     if (bar) bar.hidden = !on;
     if (toggle) toggle.hidden = !(possible() && !on);
     stations();
-    if (changed) {
+    if (redraw) {
       if (window.ContinuumScene) window.ContinuumScene.resize();
       if (on && !framed && !flat() && window.ContinuumCamera) { framed = true; window.ContinuumCamera.preset("hamlet"); }
       listeners.forEach((fn) => fn(on));
