@@ -76,3 +76,17 @@ def test_right_click_menu_pins_retires_and_shows_the_weather_log(base):
         assert page.locator("#weather-log-panel").is_hidden()
         assert page.page_errors == []
         browser.close()
+
+
+def test_number_keys_enter_and_backspace_play_from_the_keyboard(base):
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        page.keyboard.press("4")
+        assert "pc-selected" in page.locator("#solar-row").get_attribute("class")
+        page.keyboard.press("Enter")
+        page.keyboard.press("Enter")
+        assert page.locator("#solar-count").inner_text() == "2"
+        page.keyboard.press("Backspace")
+        assert page.locator("#solar-count").inner_text() == "1"
+        assert page.page_errors == []
+        browser.close()

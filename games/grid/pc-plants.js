@@ -232,5 +232,70 @@
   }
   View.on(() => { if (noteType) fillWeatherNote(); });
 
-  window.GridPcPlants = { TYPES, plant, row, hideCard, showInWeatherLog, togglePin };
+  // ---- R4-GRPC-5 number keys pick a plant, Enter builds it, Backspace retires one ------------------------------
+  let selected = null;
+  const announcer = View.el("div", "sr-only");
+  announcer.id = "pc-select-announcer";
+  announcer.setAttribute("aria-live", "polite");
+  document.body.appendChild(announcer);
+
+  function select(type) {
+    if (selected) {
+      row(selected).classList.remove("pc-selected");
+      row(selected).removeAttribute("aria-current");
+    }
+    selected = type;
+    if (!type) return;
+    const item = plant(type);
+    row(type).classList.add("pc-selected");
+    row(type).setAttribute("aria-current", "true");
+    row(type).tabIndex = -1;
+    row(type).focus({ preventScroll: true });
+    row(type).scrollIntoView({ block: "nearest" });
+    announcer.textContent = item ? `${item.label} selected, costs ${money(item.cost)}. Enter builds, Backspace retires.` : "";
+  }
+
+  // True when a key press belongs to something else: a text box, a window, a dialog or the menu above.
+  function busy(event) {
+    const target = event.target;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return true;
+    if (target.closest && target.closest("input, textarea, select, [contenteditable], .pc-window-frame, .pc-plant-menu")) return true;
+    if (!menu.hidden) return true;
+    if (document.querySelector('[aria-modal="true"]:not([hidden]), #confirm-dialog-overlay:not([hidden])')) return true;
+    const backdrop = document.getElementById("pc-backdrop");
+    return !!backdrop && !backdrop.hidden && !document.documentElement.dataset.gridLayout;
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (busy(event)) return;
+    const number = Number(event.key);
+    if (Number.isInteger(number) && number >= 1 && number <= TYPES.length) {
+      event.preventDefault();
+      select(TYPES[number - 1]);
+      return;
+    }
+    if (!selected) return;
+    if (event.key === "Enter") {
+      // A focused button, link or disclosure keeps its own Enter.
+      if (event.target.closest("button, a, summary")) return;
+      event.preventDefault();
+      if (!event.repeat) View.press(`${selected}-build-button`);
+    } else if (event.key === "Backspace") {
+      event.preventDefault();
+      if (!event.repeat) View.press(`${selected}-retire-button`);
+    } else if (event.key === "Escape") {
+      select(null);
+      event.__pcMenuOpened = true;
+      event.stopPropagation();
+    }
+  }, true);
+  TYPES.forEach((type, index) => {
+    const badge = View.el("kbd", "pc-row-key", String(index + 1));
+    badge.title = `Press ${index + 1} to pick this plant`;
+    row(type).querySelector(".plant-row-top").prepend(badge);
+    // Clicking a row's name area picks it too, so Enter and Backspace follow the mouse.
+    row(type).querySelector(".plant-row-top").addEventListener("click", () => select(type));
+  });
+
+  window.GridPcPlants = { TYPES, plant, row, hideCard, showInWeatherLog, togglePin, select, get selected() { return selected; } };
 })();
