@@ -1,5 +1,6 @@
 """RES-4: the owner-notes sync, tested against a stub HTTP server on 127.0.0.1 (nothing leaves the machine)."""
 
+import datetime
 import json
 import os
 import subprocess
@@ -225,7 +226,8 @@ def test_merge_diary_and_usage_are_unions_without_duplicates():
 
 def test_the_diary_note_is_capped_and_the_oldest_entries_go_first(stub, tmp_path):
     folder = str(tmp_path)
-    wake.run_wake(folder, fake=True, date="2026-12-23", seed=2)
+    newest = datetime.datetime(2026, 12, 23, 10, tzinfo=datetime.timezone.utc)   # a fixed day, so the order is known
+    wake.run_wake(folder, fake=True, date="2026-12-23", seed=2, clock=lambda: newest)
     big = "x" * 3900
     with open(os.path.join(folder, diary.RECORDS_FILE), "a", encoding="utf-8") as handle:
         for i in range(400):

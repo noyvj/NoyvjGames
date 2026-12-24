@@ -2,9 +2,8 @@
 
 A small AI character, **Ohm** (the Optimizer: a careful, literal, slightly apologetic repair robot), who plays
 Signal on a local copy of the game engine, remembers what happened, has moods and writes a plain-text diary.
-This folder is steps RES-1 to RES-4 of `planning/resident-plan.md`: everything here runs on the owner's Mac with the
-**fake model** (templates) and costs nothing. A wake needs no network unless you add `--sync` (RES-4, below). Real model
-providers and the schedule come in later steps.
+It runs on the owner's Mac with the **fake model** (templates), which costs nothing and needs no network. A local
+Ollama model or the paid Claude API can be chosen instead (see Models). The plan is `planning/resident-plan.md`.
 
 Python 3.9+, standard library only (no `pip install`). Nothing in here is imported by the site; nothing here edits
 `games/`, `shared/`, `app/` or any hub file.
@@ -17,10 +16,27 @@ Python 3.9+, standard library only (no `pip install`). Nothing in here is import
     /usr/bin/python3 -m pytest -q resident/tests -p no:cacheprovider                   # the tests
     /usr/bin/python3 -m flake8 --extend-ignore=E501 resident
 
-`wake.py` options: `--fake` (required for now), `--mode daily_easy|daily_hard|practice` (otherwise the moods and the
+`wake.py` options: `--fake` or `--provider fake|ollama|claude|settings` (one is required), `--ollama-host`, `--model`, `--mode daily_easy|daily_hard|practice` (otherwise the moods and the
 style fit choose), `--date YYYY-MM-DD` (the puzzle day; default today, UTC), `--seed N` (default derived from the day
 and the wake number, so a wake is reproducible), `--state-dir DIR` (default `resident/data/`), `--quiet`.
-Exit codes: 0 done, 2 bad arguments, 3 the 2-wakes-a-day cap is reached.
+Exit codes: 0 done, 2 bad arguments (or a provider that may not be used), 3 the 2-wakes-a-day cap is reached,
+4 the model did not answer (nothing changed, no wake used up).
+
+## Models
+
+One interface (`model.py`), three providers. The model only suggests: moves are checked against the legal list, and
+any prose must pass the voice guard (`prompts.voice_ok`: no guilt, no "you were away", no streaks) or the template is used.
+
+| Provider | Cost | Turn it on |
+|----------|------|------------|
+| `fake` | free | `--fake` |
+| `ollama` | free | `--provider ollama --ollama-host http://<laptop>:11434 --model <name>` |
+| `claude` | **paid** | off by default: set `RESIDENT_CLAUDE_ENABLED=1` and `ANTHROPIC_API_KEY`, then `--provider claude` |
+
+Lasting settings go in `<state-dir>/settings.json` (keys `provider`, `ollama_host`, `ollama_model`, `claude_model`,
+`claude_enabled`, `timeout`); use it with `--provider settings`. `claude_model` defaults to `claude-opus-5-6`
+(`claude-haiku-5-5` is far cheaper). The API key is only read from the environment. The calls are plain HTTP because this
+folder installs nothing. No live model has been called yet: the tests use stub servers.
 
 ## Where things are saved
 
@@ -31,7 +47,7 @@ Exit codes: 0 done, 2 bad arguments, 3 the 2-wakes-a-day cap is reached.
 | `state.json` | moods, biases, memories, history | versioned (`schema`), written atomically; a corrupt file is copied to `state.json.corrupt` and the defaults are used, never a crash |
 | `diary.md` | one entry per wake, newest at the bottom | plain markdown |
 | `diary.jsonl` | the same diary entries as structured records (id, date, wake, text, mood numbers); what the sync reads | one JSON line per wake, written next to `diary.md` |
-| `usage.jsonl` | one JSON line per wake: calls, moves, seconds, mode, seed | also what the wakes-per-day cap reads |
+| `usage.jsonl` | one JSON line per wake: provider, calls, each call's seconds, moves, mode, seed | also what the wakes-per-day cap reads |
 
 ## Sync to the owner page (RES-4)
 

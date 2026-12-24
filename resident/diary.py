@@ -37,6 +37,39 @@ def _plural(n, word):
     return "%d %s%s" % (n, word, "" if n == 1 else "s")
 
 
+def tally_line(ctx):
+    """The numbers of the day, always written by code so they are right whoever writes the prose."""
+    sig, hist = ctx["signals"], ctx["history"]
+    return "Tallies: pings %d, par %d, moves %d, mistakes today %d, mistakes so far %d, wins %d, losses %d." % (
+        sig["pings_used"], sig["par"], ctx["moves"], ctx["mistakes_today"], hist["mistakes_total"], hist["wins"], hist["losses"])
+
+
+def facts_lines(ctx):
+    """The same wake as plain facts, for a real model to write from."""
+    sig = ctx["signals"]
+    mode_text = MODE_WORDS.get(ctx["mode"], ctx["mode"])
+    how = "solved it" if sig["won"] else ("gave up" if sig["gave_up"] else "got it wrong")
+    out = ["You chose %s. Reason: %s" % (mode_text, ctx["pick_reason"]),
+           "You %s after %s (par %d)." % (how, _plural(sig["pings_used"], "ping"), sig["par"]),
+           "How well it suited careful play (0 to 1): %.2f." % ctx["fit"]["fit"]]
+    out += ["You met %s (your %s)." % (label, kind) for label, kind in ctx["triggers"]]
+    if ctx.get("memory_text"):
+        out.append("You will remember: %s" % ctx["memory_text"])
+    out += ctx.get("news") or []
+    out.append("Mood now: boredom %s, curiosity %s, attachment %s." % tuple(
+        mood_word(ctx["moods"][k]) for k in ("boredom", "curiosity", "attachment")))
+    return out
+
+
+def model_entry(ctx, body):
+    """An entry around prose a model wrote: the heading, the prose, then the news and tallies that code vouches for."""
+    lines = ["## %s, wake %d of %d" % (ctx["day"], ctx["wake_of_day"], ctx["max_wakes"]), "", body]
+    lines.extend(ctx.get("news") or [])
+    lines.append(tally_line(ctx))
+    lines.append("")
+    return "\n".join(lines)
+
+
 def build_entry(ctx, seed=0):
     """The diary entry text (markdown) for one wake. ``ctx`` keys: day, wake_of_day, max_wakes, mode, pick_reason, signals,
     fit (a fit.session_fit result), triggers (a list of (label, "dislike"|"grudge")), moods, history, memory_text, mistakes_today, calls, moves."""
@@ -44,7 +77,6 @@ def build_entry(ctx, seed=0):
     sig = ctx["signals"]
     fit = ctx["fit"]
     moods = ctx["moods"]
-    hist = ctx["history"]
     mode_text = MODE_WORDS.get(ctx["mode"], ctx["mode"])
     lines = ["## %s, wake %d of %d" % (ctx["day"], ctx["wake_of_day"], ctx["max_wakes"]), ""]
 
@@ -75,8 +107,7 @@ def build_entry(ctx, seed=0):
         right = int(round(sig["fraction_solved"] * 100))
         lines.append("I was wrong. %d percent of my markers were right. It is in the tally. Sorry." % right)
 
-    lines.append("Tallies: pings %d, par %d, moves %d, mistakes today %d, mistakes so far %d, wins %d, losses %d." % (
-        used, par, ctx["moves"], ctx["mistakes_today"], hist["mistakes_total"], hist["wins"], hist["losses"]))
+    lines.append(tally_line(ctx))
 
     verdict = fit["verdict"]
     if verdict == "flow":
@@ -98,6 +129,7 @@ def build_entry(ctx, seed=0):
 
     if ctx.get("memory_text"):
         lines.append("I kept this: %s" % ctx["memory_text"])
+    lines.extend(ctx.get("news") or [])
 
     lines.append("Mood: boredom %s, curiosity %s, attachment %s." % (
         mood_word(moods["boredom"]), mood_word(moods["curiosity"]), mood_word(moods["attachment"])))

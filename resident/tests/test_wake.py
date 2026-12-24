@@ -57,7 +57,9 @@ def test_a_wake_writes_state_diary_and_usage(tmp_path):
     assert len(records) == 1 and records[0]["kind"] == "wake"
     rec = records[0]
     assert rec["calls"] == res["calls"] == res["moves"] + 1  # every pick is a call, plus one for the diary
-    assert rec["moves"] == res["moves"] and rec["seconds"] == 0.25 and rec["provider"] == "fake" and rec["wake_of_day"] == 1
+    assert rec["moves"] == res["moves"] and rec["provider"] == "fake" and rec["wake_of_day"] == 1
+    assert len(rec["call_log"]) == rec["calls"] and rec["call_log"][-1] == ["diary", 0.25]   # every call and its seconds
+    assert rec["seconds"] == 0.25 * (2 * rec["calls"] + 1)
     assert rec["day"] == "2026-12-23" and rec["date"] == "2026-12-23" and rec["mode"] == res["mode"]
 
 
@@ -303,6 +305,9 @@ NETWORK_MODULES = ["socket", "ssl", "http", "http.client", "http.server", "urlli
                    "xmlrpc", "requests", "httpx", "aiohttp", "websockets", "asyncio", "socketserver", "telnetlib", "poplib", "imaplib"]
 
 
+NETWORK_FILES = ("sync.py", "model_http.py")   # owner notes (--sync) and the real model providers
+
+
 def test_fake_mode_imports_no_network_modules(tmp_path):
     code = (
         "import sys, json\n"
@@ -332,7 +337,7 @@ def test_no_resident_source_file_imports_a_network_module():
                     names = [a.name for a in node.names]
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     names = [node.module]
-                if name == "sync.py":  # RES-4: the one module allowed to talk to the owner notes (only urllib, never socket/http); a wake loads it only with --sync
+                if name in NETWORK_FILES:  # only urllib, never socket/http; each is loaded only when its feature is chosen
                     names = [n for n in names if n.split(".")[0] != "urllib"]
                 offenders += ["%s: %s" % (name, n) for n in names if n.split(".")[0] in banned]
     assert offenders == []

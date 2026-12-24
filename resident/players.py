@@ -6,6 +6,9 @@ A player gets the game object but may only use what a person at the page could u
 
 import random
 
+from resident import prompts
+from resident.model import Request
+
 
 class FakePlayer:
     """A seeded, plain Signal player: pings the middle first, then the tile that best splits the transmitter layouts
@@ -85,3 +88,21 @@ class FakePlayer:
         if "commit" in legal:
             return "commit"
         return None
+
+
+class ModelPlayer:
+    """Asks a model (through model.Calls) for one move. The answer is only a suggestion: the adapter checks it against
+    the legal list, and a rejected pick is mentioned in the next prompt."""
+
+    def __init__(self, calls, state):
+        self._calls = calls
+        self._state = state
+        self._note = None
+
+    def choose(self, game):
+        real = self._calls.model.name != "fake"   # building the text view is only needed for a real model
+        system, prompt = prompts.play_request(self._state, game.text_view(), self._note) if real else ("", "")
+        text = self._calls.run(Request("play", system, prompt, {"game": game}, max_tokens=60))
+        move = prompts.parse_move(text)
+        self._note = None if move in game.legal_moves() else "Your last answer %r was not a legal move." % move[:40]
+        return move

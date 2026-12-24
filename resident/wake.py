@@ -1,11 +1,12 @@
-"""The manual "wake up now" command: one wake of the resident, with the fake model.
+"""The manual "wake up now" command: one wake of the resident.
 
     /usr/bin/python3 resident/wake.py --fake
+    /usr/bin/python3 resident/wake.py --provider ollama --ollama-host http://<laptop>:11434 --model llama3.2
     /usr/bin/python3 resident/wake.py --fake --mode daily_hard --date 2026-12-23 --seed 7 --state-dir /tmp/ohm
 
-One wake: load the state, pick a mode from the moods and the style fit (or take --mode), play ONE game with the fake
-player under the caps, fold the session into the state (moods, biases, history, one memory), save it, append one
-templated diary entry and one usage record. Everything is a local file in --state-dir (default resident/data/, git-ignored):
+One wake: load the state, pick a mode from the moods and the style fit (or take --mode), play ONE game with the chosen
+model (model.py: fake, ollama or claude) under the caps, fold the session into the state (moods, biases, history, one memory), save it, append one
+diary entry and one usage record. Everything is a local file in --state-dir (default resident/data/, git-ignored):
 state.json, diary.md, usage.jsonl. Nothing is posted anywhere: the game is a local copy of the engine.
 
 Caps (resident/caps.py), all enforced here:
@@ -13,7 +14,8 @@ Caps (resident/caps.py), all enforced here:
   80 model calls per wake (every player pick and the diary writer; 1 call is reserved for the diary)
   2 wakes per day (counted from usage.jsonl by the real UTC day the wake happens)
 
-Exit codes: 0 done, 2 bad arguments (or a mode that is not available), 3 the daily wake cap is reached.
+Exit codes: 0 done, 2 bad arguments (or a provider or mode that is not available), 3 the daily wake cap is reached,
+4 the model did not answer during the game (nothing is changed; the failed calls are logged and no wake is used up).
 
 --sync (off by default; run_wake() never syncs, so tests and plain wakes do no network I/O) publishes the state, diary and
 usage to the owner notes store after a successful wake, see resident/sync.py. A failed sync prints one line and does not
@@ -31,10 +33,11 @@ import zlib
 if __package__ in (None, ""):  # run as a script: make `import resident` work
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from resident import diary, fit, state as st  # noqa: E402
-from resident.caps import CallBudget, Caps  # noqa: E402
+from resident import diary, fit, prompts, state as st  # noqa: E402
+from resident.caps import Caps  # noqa: E402
 from resident.games.signal_adapter import MODES, SignalGame  # noqa: E402
-from resident.players import FakePlayer  # noqa: E402
+from resident.model import PROVIDERS, Calls, ModelError, Request, load_settings, make_model  # noqa: E402
+from resident.players import FakePlayer, ModelPlayer  # noqa: E402
 from resident.runner import play_game  # noqa: E402
 from resident.styles import style_weights  # noqa: E402
 from resident.usage import UsageLog  # noqa: E402
@@ -43,6 +46,7 @@ DEFAULT_STATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "da
 STATE_FILE = "state.json"
 DAILY_MODES = ("daily_easy", "daily_hard")
 DIARY_CALLS = 1  # model calls reserved for writing the diary entry
+DIARY_LIMIT = 1500  # characters of model prose kept in one entry
 GAME = "signal"
 
 
@@ -95,14 +99,31 @@ def _memory_text(signals, label_by_key, triggers):
     return "Played %s and used %d pings." % (mode, signals["pings_used"])
 
 
-def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, clock=None, timer=None, quiet=True, out=None):
+def _write_entry(calls, state, ctx, seed):
+    """The diary entry: templated by the fake model, otherwise the model's prose if it is usable, else the template."""
+    facts = {"fake": lambda: diary.build_entry(ctx, seed=seed)}
+    request = Request("diary", "", "", facts)
+    if calls.model.name != "fake":
+        request.system, request.prompt = prompts.diary_request(state, diary.facts_lines(ctx))
+    text = calls.ask(request)
+    if calls.model.name == "fake" and text is not None:
+        return text
+    body = prompts.tidy(text or "", DIARY_LIMIT)
+    if prompts.voice_ok(body):
+        return diary.model_entry(ctx, body)
+    return diary.build_entry(ctx, seed=seed)
+
+
+def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, clock=None, timer=None, settings=None):
     """One wake. Returns a dict (mode, date, seed, signals, fit, calls, moves, seconds, diary_entry, transcript, paths).
-    Raises WakeRefused if a cap or an argument stops it before anything is written."""
+    ``fake`` forces the fake model; otherwise ``settings`` (model.load_settings) names the provider.
+    Raises WakeRefused if a cap, an argument or a silent model stops it before anything is written."""
     caps = caps or Caps()
     clock = clock or _utcnow
     timer = timer or time.monotonic
-    if not fake:
-        raise WakeRefused("Only --fake exists so far: the real model providers come in a later step.", 2)
+    if not fake and not settings:
+        raise WakeRefused("Say which model to use: fake=True, or settings with a provider.", 2)
+    settings = dict(settings or {}, provider="fake") if fake else dict(settings)
     if mode is not None and mode not in MODES:
         raise WakeRefused("Unknown mode %r. Use one of: %s." % (mode, ", ".join(MODES)), 2)
     now = clock()
@@ -138,9 +159,20 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
                                      exclude=[m for m in DAILY_MODES if m in played_today])
     reason = _pick_reason(state, scores, mode, chosen_by_user)
 
+    try:
+        model = make_model(settings, seed=seed, player_factory=FakePlayer)
+    except ModelError as exc:
+        raise WakeRefused("Cannot use that model: %s." % exc, 2)
+    calls = Calls(model, caps.max_calls, timer)
+
     game = SignalGame(mode, date=puzzle_date, seed=seed)
-    budget = CallBudget(max(0, caps.max_calls - DIARY_CALLS))
-    transcript, info = play_game(game, FakePlayer(seed=seed), max_moves=caps.max_moves, budget=budget)
+    try:
+        transcript, info = play_game(game, ModelPlayer(calls, state), max_moves=caps.max_moves,
+                                     budget=calls.reserved(DIARY_CALLS))
+    except ModelError as exc:
+        log.append({"kind": "failed", "at": now.isoformat(), "day": day, "provider": model.name, "reason": str(exc),
+                    "calls": len(calls.log), "call_log": calls.log})
+        raise WakeRefused("The model did not answer (%s). Nothing was changed." % exc, 4)
     signals = game.signals()
 
     facts = st.session_facts(signals, state)
@@ -156,28 +188,32 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     memory = st.add_memory(state, _memory_text(signals, label_by_key, facts["triggers"]), GAME,
                            [mode, result["verdict"]] + facts["triggers"], now=now.isoformat())
 
-    diary_budget_ok = budget.max_calls + DIARY_CALLS <= caps.max_calls
-    calls = budget.used + (DIARY_CALLS if diary_budget_ok else 0)
-    entry = diary.build_entry({
+    ctx = {
         "day": day, "wake_of_day": wake_of_day, "max_wakes": caps.max_wakes_per_day, "mode": mode,
         "pick_reason": reason, "signals": signals, "fit": result,
         "triggers": [(label_by_key[k], "grudge" if grudge_key == k else "dislike") for k in facts["triggers"] if k in label_by_key],
         "moods": state["moods"], "history": state["history"], "memory_text": memory["text"],
         "mistakes_today": st.mistakes_in(signals), "moves": info["moves"],
-    }, seed=seed)
+    }
+    entry = _write_entry(calls, state, ctx, seed)
 
     diary_path = diary.append_entry(state_dir, entry)
     diary.append_record(state_dir, day, wake_of_day, entry, state["moods"], mode=mode)
     st.save_state(state_path, state)
     seconds = round(max(0.0, timer() - started), 3)
-    log.append({"kind": "wake", "at": now.isoformat(), "day": day, "date": puzzle_date, "mode": mode, "seed": seed,
-                "wake_of_day": wake_of_day, "calls": calls, "moves": info["moves"], "seconds": seconds,
-                "provider": "fake", "won": signals["won"], "capped": info["capped"]})
+    record = {"kind": "wake", "at": now.isoformat(), "day": day, "date": puzzle_date, "mode": mode, "seed": seed,
+              "wake_of_day": wake_of_day, "calls": len(calls.log), "moves": info["moves"], "seconds": seconds,
+              "provider": model.name, "model": model.detail, "call_log": calls.log, "won": signals["won"],
+              "capped": info["capped"]}
+    if calls.errors:
+        record["model_errors"] = calls.errors[:5]
+    log.append(record)
     return {
-        "mode": mode, "date": puzzle_date, "seed": seed, "signals": signals, "fit": result, "calls": calls,
+        "mode": mode, "date": puzzle_date, "seed": seed, "signals": signals, "fit": result, "calls": len(calls.log),
         "moves": info["moves"], "seconds": seconds, "capped": info["capped"], "diary_entry": entry,
         "transcript": transcript.render(), "state": state, "notes": notes, "wake_of_day": wake_of_day,
-        "paths": {"state": state_path, "diary": diary_path, "usage": log.path},
+        "paths": {"state": state_path, "diary": diary_path, "usage": log.path}, "provider": model.name,
+        "model_errors": list(calls.errors),
     }
 
 
@@ -194,7 +230,11 @@ def sync_after_wake(state_dir, url=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Wake Ohm once: play one Signal game, update its state, write one diary entry.")
-    parser.add_argument("--fake", action="store_true", help="use the fake model (the only provider so far)")
+    parser.add_argument("--fake", action="store_true", help="use the fake model (free templates, no network)")
+    parser.add_argument("--provider", default=None, choices=PROVIDERS + ("settings",),
+                        help="which model to use; 'settings' takes it from <state-dir>/settings.json or RESIDENT_PROVIDER")
+    parser.add_argument("--ollama-host", default=None, help="Ollama server, e.g. http://192.168.1.20:11434")
+    parser.add_argument("--model", default=None, help="model name for ollama or claude")
     parser.add_argument("--mode", default=None, choices=MODES, help="force a mode instead of letting the moods pick")
     parser.add_argument("--date", default=None, help="UTC puzzle date YYYY-MM-DD (default: today)")
     parser.add_argument("--seed", type=int, default=None, help="seed for the fake player and tie-breaks (default: derived from the day and wake number)")
@@ -203,11 +243,15 @@ def main(argv=None):
     parser.add_argument("--sync-url", default=None, help="the notes server (default: NOYVJ_API_BASE or the live backend)")
     parser.add_argument("--quiet", action="store_true", help="print only the summary line, not the transcript and entry")
     args = parser.parse_args(argv)
-    if not args.fake:
-        sys.stderr.write("Only --fake exists so far. Run again with --fake.\n")
+    if not args.fake and not args.provider:
+        sys.stderr.write("Say which model to use: --fake, or --provider ollama|claude|settings.\n")
         return 2
+    settings = load_settings(args.state_dir, overrides={
+        "provider": None if args.provider == "settings" else args.provider, "ollama_host": args.ollama_host})
+    if args.model:
+        settings["claude_model" if settings["provider"] == "claude" else "ollama_model"] = args.model
     try:
-        res = run_wake(args.state_dir, fake=True, mode=args.mode, date=args.date, seed=args.seed)
+        res = run_wake(args.state_dir, fake=args.fake, mode=args.mode, date=args.date, seed=args.seed, settings=settings)
     except WakeRefused as exc:
         sys.stderr.write(str(exc) + "\n")
         return exc.code
