@@ -1,0 +1,13 @@
+/* Dead Reckoning: the chart tools, the Desktop extras and the phone chart table. Colours come from style.css's variables. */
+
+/* ---- zoom and pan (chart-view.js) --------------------------------------------------------------- */
+.chart-tools { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+.chart-tools button { min-width: 2.75rem; min-height: 2.75rem; padding: 0.2rem 0.6rem; }
+#chart-holder { position: relative; }
+#chart-holder.view-on { overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#chart-holder.view-on.zoomed { touch-action: none; cursor: grab; }
+.view-scale { position: absolute; left: 0.4rem; bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; padding: 0.1rem 0.4rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-size: 0.75rem; line-height: 1.4; pointer-events: none; }
+.view-scale i { display: block; height: 0.5rem; border: 2px solid var(--text); border-top: 0; }
+html[data-layout="pc"] #pc-stage > #chart-panel .chart-tools { flex: 0 0 auto; }
+@media print { .chart-tools, .view-scale { display: none !important; } }

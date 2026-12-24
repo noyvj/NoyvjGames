@@ -47,68 +47,6 @@
   function hideLegUndo() { legUndoSig = null; $("leg-undo-bar").hidden = true; }
   function syncLegUndo() { if (legUndoSig !== null && (view.phase !== "plan" || legsSignature() !== legUndoSig)) hideLegUndo(); }
 
-  // ---- draft plans (R4-DEMO-7) -----------------------------------------------------------------------
-  // A plan being drafted on a chart is kept on this device (localStorage, per chart, newest 12 charts; never part of a save), so leaving a
-  // chart for another and coming back offers the legs again. The offer appears only when the chart opens with an empty plan; Resume refills
-  // the plan through the engine (every leg is cleaned there), Discard drops the draft. Plan mode on one-ship charts only.
-  var DRAFTS_KEY = "dead-reckoning:drafts";
-  var DRAFTS_MAX = 12;
-  var draftPrev = { chart: null, n: 0 };      // the previous render: a plan emptied during a visit is not offered back
-  var draftHidden = null;                      // the chart whose offer was discarded or resumed in this visit
-  var resuming = false;
-  function draftsGet() {
-    try {
-      var all = JSON.parse(lsGet(DRAFTS_KEY));
-      return Array.isArray(all) ? all.filter(function (d) { return d && typeof d.chart === "string" && cleanDraftLegs(d.legs).length > 0; }) : [];
-    } catch (e) { return []; }
-  }
-  function cleanDraftLegs(legs) {
-    if (!Array.isArray(legs)) return [];
-    return legs.slice(0, 30).filter(function (l) {
-      return l && isFinite(l.heading) && isFinite(l.speed) && isFinite(l.hours) && typeof l.heading === "number" && typeof l.speed === "number" && typeof l.hours === "number";
-    }).map(function (l) { return { heading: l.heading, speed: l.speed, hours: l.hours }; });
-  }
-  function draftFor(chartId) {
-    var found = draftsGet().filter(function (d) { return d.chart === chartId; })[0];
-    return found ? cleanDraftLegs(found.legs) : [];
-  }
-  function draftSet(chartId, legs) {
-    var all = draftsGet().filter(function (d) { return d.chart !== chartId; });
-    if (legs.length) all.unshift({ chart: chartId, legs: legs });
-    lsSet(DRAFTS_KEY, JSON.stringify(all.slice(0, DRAFTS_MAX)));
-  }
-  function draftable() { return view && view.phase === "plan" && !view.fleet && view.chart.mode !== "watch"; }
-  function renderDraft() {
-    var box = $("draft-indicator");
-    if (!draftable() || resuming) { box.hidden = true; return; }
-    var id = view.chart.id;
-    var n = view.legs.length;
-    if (draftPrev.chart !== id) draftHidden = null;      // arriving on a chart: its offer is fresh again
-    if (draftPrev.chart === id && draftPrev.n > 0 && n === 0) { draftSet(id, []); draftHidden = id; }      // the player emptied the plan
-    draftPrev = { chart: id, n: n };
-    if (n > 0) { draftSet(id, view.legs.map(function (l) { return { heading: l.heading, speed: l.speed, hours: l.hours }; })); box.hidden = true; return; }
-    var draft = draftFor(id);
-    if (!draft.length || draftHidden === id) { box.hidden = true; return; }
-    setText($("draft-text"), "You left a plan of " + draft.length + " leg" + (draft.length === 1 ? "" : "s") + " on this chart.");
-    box.hidden = false;
-  }
-  function resumeDraft() {
-    var id = view.chart.id;
-    var draft = draftFor(id);
-    if (!draft.length || view.legs.length) return;
-    resuming = true;
-    try {
-      draft.forEach(function (l) { send({ action: "add_leg", heading: l.heading, speed: l.speed, hours: l.hours }); });
-    } finally { resuming = false; }
-    draftHidden = id;
-    render();
-  }
-  function discardDraft() {
-    draftHidden = view.chart.id;
-    draftSet(view.chart.id, []);
-    $("draft-indicator").hidden = true;
-  }
-
   // ---- lazy content packs ----------------------------------------------------------------------------
   // The engine says which packs a request needs (engine.needs); the missing ones are fetched first, behind the loader's loading card, then
   // the request is sent. A pack that cannot be loaded changes nothing: the player keeps the screen, the plan and the save, and can retry.
@@ -334,7 +272,7 @@
       selected = i;
       send(req);
     });
-    input.addEventListener("focus", function () { selected = i; markSelected(); });
+    input.addEventListener("focus", function () { window.DeadReckoningApp.select(i); });
     box.appendChild(down); box.appendChild(input); box.appendChild(up);
     wrap.appendChild(lab); wrap.appendChild(box);
     return wrap;
@@ -732,19 +670,6 @@
     }).catch(function () { renderChangelog([]); });
   }
 
-  var TUTORIAL_STEPS = [
-    { title: "Welcome, navigator", text: "You know your speed, your heading and the time, and nothing else about where the ship is. Plot a course, sail it, then see how far the sea moved you from your estimate. Skip any time and reopen this from the Tutorial button." },
-    { selector: "#chart-goal", title: "The goal", text: "Reach the flag, within its ring, before the deadline. The deadline is in hours of sailing, never real time: nothing here is timed. On a two-ship chart each ship has its own flag and deadline, and the two must stay at least a mile apart: choose which ship you are planning with the Ship A and Ship B buttons (keys 1 and 2)." },
-    { selector: "#chart-holder", title: "The chart", text: "Hazards are hatched or dotted shapes with names. A stream is a dashed zone with an arrow and a range in knots; the truth lies somewhere in the range. Tap the chart to mark a point for the ruler." },
-    { selector: "#planner-panel", title: "Your plan", text: "A plan is a list of legs: a heading in degrees, a speed in knots and a time in hours. The dashed line on the chart is your plot of where you think each leg takes you." },
-    { selector: "#allow-checkbox", title: "Allow for the chart", text: "With this on, your plot adds the middle of every range the chart prints (streams, wind, compass error). Off, it is plain dead reckoning: heading, speed and time only." },
-    { selector: "#naive-flag-button", title: "Helpers", text: "Steering straight at the flag ignores every current: a starting guess, not the answer. A second helper that allows for the chart unlocks after you clear three charts." },
-    { selector: "#sail-button", title: "Sail", text: "Sail shows the real track as a solid line, with the gap to your plot marked each hour, and tells you exactly how the stars were earned. You may retry with the same plan and tune it." },
-    { selector: "#picker-toggle-button", title: "Charts and practice", text: "Seven chapters of charts, the last with two ships to plan at once, and a practice mode that makes a fresh chart on demand (tick Two ships for a pair). A chapter opens once you have cleared four charts of the one before." },
-    { selector: "#info-page-toggle-button", title: "About", text: "The real ideas behind the game, each with its source named. The game itself is a simplified game, not a simulator." },
-    { title: "You are ready", text: "Fair weather. Take your time." },
-  ];
-
   function mountCopyResult() {
     if (!window.NoyvjCopyResult || !$("result-copy")) return;
     window.NoyvjCopyResult.mountButton("#result-copy", {
@@ -783,10 +708,28 @@
     if (view.note) showToast(view.note);
     if (view.phase === "plan") renderPlanner();
     syncLegUndo();
-    renderDraft();
     renderResult();
     if (ladder) ladder.refresh();
+    hooks.forEach(function (fn) { fn(view); });
   }
+
+  // What the page's other scripts (drafts.js, chart-view.js and friends) may use. They register a drawing hook and send requests like the
+  // controls here do; the rules stay in the engine.
+  var hooks = [];
+  window.DeadReckoningApp = {
+    view: function () { return view; }, send: send, render: render, needsOf: needsOf, withPacks: withPacks, chartXY: chartXY,
+    toast: showToast, hasPlan: hasPlan,
+    measureHeld: function () { return measure.held; },
+    state: function () {
+      var proxy = engine.getState();
+      var obj = proxy.toJs({ dict_converter: Object.fromEntries });
+      if (proxy.destroy) proxy.destroy();
+      return obj;
+    },
+    selected: function () { return selected; },
+    select: function (i) { selected = i; markSelected(); hooks.forEach(function (fn) { fn(view); }); },
+    onRender: function (fn) { hooks.push(fn); if (view) fn(view); }
+  };
 
   // ---- talking to the engine -----------------------------------------------------------------------
   function persist() {
@@ -871,8 +814,6 @@
       setText($("leg-undo-text"), "Leg " + (i + 1) + " removed.");
       $("leg-undo-bar").hidden = false;
     });
-    guard("draft-resume-button", resumeDraft);
-    guard("draft-discard-button", discardDraft);
     $("leg-undo-button").addEventListener("click", function () {
       var ok = legUndoSig !== null && legUndoSig === legsSignature() && view.can_undo;
       hideLegUndo();
@@ -1028,7 +969,7 @@
     if (window.MobileHud) window.MobileHud.init([{ selector: "#total-hours", label: "Hours" }, { selector: "#total-legs", label: "Legs" }]);
     if (window.MobileDock) window.MobileDock.init("#sail-dock");
     await changelog;
-    if (window.GameTutorial) window.GameTutorial.init(window.deadReckoningTutorialSteps ? window.deadReckoningTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "dead-reckoning" });
+    if (window.GameTutorial) window.GameTutorial.init(window.deadReckoningTutorialSteps(window.DEAD_RECKONING_TUTORIAL_STEPS), { gameId: "dead-reckoning" });
   }
 
   wire();

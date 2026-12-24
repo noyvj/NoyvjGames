@@ -1,0 +1,43 @@
+"""The Desktop page's chart tools (R4-DEPC-2 onward), driven in a real browser."""
+import pytest
+from browser_helpers import READY, open_game  # noqa: F401  (the `base` fixture comes from conftest.py)
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+
+def open_pc(p, base):
+    browser, page = open_game(p, base)
+    page.goto(base + "pc.html#play")
+    page.wait_for_function(READY, timeout=90000)
+    page.wait_for_selector("#chart-holder svg", state="attached")
+    return browser, page
+
+
+def test_wheel_zooms_drag_pans_and_c_recentres(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        view_box = lambda: page.get_attribute("#dr-chart", "viewBox")
+        whole = view_box()
+        box = page.locator("#chart-holder").bounding_box()
+        mx, my = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.mouse.move(mx, my)
+        page.mouse.wheel(0, -400)
+        page.wait_for_function("document.querySelector('#chart-holder').classList.contains('zoomed')")
+        zoomed = view_box()
+        assert zoomed != whole
+        assert "nm" in page.text_content(".view-scale")
+        page.mouse.down()
+        page.mouse.move(mx + 90, my + 30, steps=5)
+        page.mouse.up()
+        assert view_box() != zoomed
+        assert page.text_content("#ruler-readout") == "No point marked."      # a drag is not a click
+        page.keyboard.press("c")
+        assert view_box() == whole
+        page.click("#chart-tools [data-view=in]")
+        assert view_box() != whole
+        page.focus("#chart-holder")
+        page.keyboard.press("Home")
+        assert view_box() == whole
+        assert page.page_errors == []
+        browser.close()

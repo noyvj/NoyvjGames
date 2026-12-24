@@ -72,6 +72,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/pc-shell.css">
 <link rel="stylesheet" href="pc.css">
+<link rel="stylesheet" href="extras.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -206,6 +207,11 @@
   <div class="play">
     <section id="chart-panel" class="panel" aria-label="Chart">
       <div id="chart-holder"></div>
+      <div id="chart-tools" class="chart-tools" role="group" aria-label="Chart view" hidden>
+        <button type="button" data-view="in" aria-label="Zoom in">+</button>
+        <button type="button" data-view="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-view="centre">Recentre</button>
+      </div>
       <p id="measure-readout" class="note" aria-live="polite">Hold R and drag on the chart to measure a distance and bearing.</p>
       <ul class="legend" aria-label="Key to the chart">
         <li><svg viewBox="0 0 40 12" aria-hidden="true"><path class="dr-est-track" d="M2,6 L38,6"/></svg>Your plot (dashed)</li>
@@ -364,9 +370,12 @@
 <script src="daily.js"></script>
 <script src="swipe-legs.js"></script>
 <script src="replay-panel.js"></script>
+<script src="tutorial-steps.js"></script>
 <script src="../../shared/difficulty.js"></script>
 <script src="../../shared/hint-ladder.js"></script>
 <script src="app.js"></script>
+<script src="drafts.js"></script>
+<script src="chart-view.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -389,6 +398,7 @@
       "In a heading, speed or time field: Up and Down step the value, or type a number and press Tab",
       "Quick turn buttons change the heading of the selected leg by 5 or 15 degrees",
       "Hold R and drag on the chart: measure distance and bearing",
+      "Desktop page: the mouse wheel zooms the chart, dragging pans it, C recentres; a focused chart takes + - arrows and Home",
     ],
   });
 </script>
