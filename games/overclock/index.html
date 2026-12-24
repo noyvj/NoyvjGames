@@ -255,6 +255,7 @@
       <button id="hint-button" type="button" data-testid="overclock-hint">Suggestion?</button>
       <button id="retry-button" type="button" data-testid="overclock-retry">Restart fight</button>
       <button id="leave-button" type="button">Leave</button>
+      <button id="card-button" class="phone-only" type="button">Module card</button>
     </div>
     <div id="hint-text" class="hint-text" hidden></div>
   </section>
@@ -291,6 +292,10 @@
 <div id="hover-card" class="hover-card" role="tooltip" hidden></div>
 <div id="drop-info" class="drop-info" aria-live="polite" hidden></div>
 
+<div id="card-sheet" class="card-sheet" role="dialog" aria-modal="true" aria-label="Module card" hidden>
+  <div class="sheet-box"><div id="sheet-body"></div><button id="sheet-close" type="button" class="primary">Close</button></div>
+</div>
+
 <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
 <div class="ad-bar ad-bar--bottom">
   <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
@@ -326,6 +331,7 @@
 <script src="app-10-drag.js"></script>
 <script src="app-11-catalogue.js"></script>
 <script src="app-12-phone.js"></script>
+<script src="app-13-sheet.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="overclock"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

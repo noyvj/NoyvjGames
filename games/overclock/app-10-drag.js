@@ -55,6 +55,7 @@
   var swallowClick = false;
 
   A.dragAllowed = function () { return PC; };
+  A.cancelDrag = function () { finish(false); };
 
   function canDrop(from, to) {
     var n = A.ringSize();

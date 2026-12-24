@@ -113,3 +113,26 @@ def test_heat_is_a_thick_bar_down_the_screen_edge(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_a_long_press_or_a_button_opens_the_module_card(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        try:
+            engage(page)
+            page.wait_for_timeout(300)
+            before = ring(page)
+            touch(page, [centre(page, '#ring [data-slot="4"]')], hold=700)
+            assert page.is_visible("#card-sheet") and "Slot 5: Coolant" in page.inner_text("#sheet-body")
+            assert ring(page) == before and page.locator("#ring .slot[aria-pressed='true']").count() == 0
+            page.tap("#sheet-close")
+            assert not page.is_visible("#card-sheet")
+            page.tap('#ring [data-slot="1"]')
+            page.locator("#card-button").scroll_into_view_if_needed()
+            page.tap("#card-button")
+            assert "Slot 2: Shield" in page.inner_text("#sheet-body")
+            page.keyboard.press("Escape")
+            assert not page.is_visible("#card-sheet")
+            assert page.page_errors == []
+        finally:
+            browser.close()
