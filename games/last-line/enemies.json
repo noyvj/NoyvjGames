@@ -1,6 +1,12 @@
 {
   "enemies": [
     {"id": "beetle", "name": "Rust Beetle", "plural": "Rust Beetles", "letter": "B", "shape": "circle", "blurb": "The everyday pest.",
-     "hp": 30, "speed": 12, "gold": 5, "leak": 1, "armour": 0}
+     "hp": 30, "speed": 12, "gold": 5, "leak": 1, "armour": 0},
+    {"id": "hare", "name": "Clover Hare", "plural": "Clover Hares", "letter": "H", "shape": "triangle", "blurb": "Fast and light: it spends little time in reach.",
+     "hp": 20, "speed": 22, "gold": 5, "leak": 1, "armour": 0},
+    {"id": "moth", "name": "Dusk Moth", "plural": "Dusk Moths", "letter": "M", "shape": "diamond", "blurb": "Weak, but they come in clouds. Stones like a cloud.",
+     "hp": 10, "speed": 16, "gold": 2, "leak": 1, "armour": 0},
+    {"id": "boar", "name": "Root Boar", "plural": "Root Boars", "letter": "R", "shape": "square", "blurb": "Slow and tough: its hide takes 4 off every hit, and it costs 3 lives.",
+     "hp": 110, "speed": 8, "gold": 14, "leak": 3, "armour": 4}
   ]
 }

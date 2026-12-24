@@ -11,6 +11,13 @@
     A.wirePanel();
     A.wireReplay();
     A.settingsChanged = function () { if (A.view) A.render(); };
+    // The save widget loads a save straight into the engine; this redraws afterwards.
+    window.lastLineRefresh = function () {
+      if (!A.engine) return;
+      if (A.replay) A.endReplay();
+      A.selected = null;
+      send({ action: "open" });
+    };
   }
 
   async function fetchText(url) {
@@ -29,9 +36,16 @@
     JSON.parse(texts[files.findIndex(function (f) { return f[1] === "enemies.json"; })]).enemies.forEach(function (e) { A.kindInfo[e.id] = e; });
     await pyodide.runPythonAsync(await fetchText("game.py"));
     window.pyodide = pyodide;
-    A.engine = { handle: pyodide.globals.get("handle") };
+    A.engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state") };
+    var saved = A.lsGet(A.STORE_KEY);
+    if (saved && saved !== "{}") {
+      A.lsSet(A.BACKUP_KEY, saved);      // kept until the next good save, so a load problem can never cost the player a game
+      try { A.engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
+    }
     $("engine-status").textContent = "";
     send({ action: "open" });
+    if (window.MobileDock) window.MobileDock.init("#send-dock");
+    if (window.MobileHud) window.MobileHud.init([{ selector: "#stat-wave", label: "Wave" }, { selector: "#stat-gold", label: "Gold" }, { selector: "#stat-lives", label: "Lives" }]);
   }
 
   wire();

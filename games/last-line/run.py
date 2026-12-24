@@ -3,11 +3,14 @@
 Towers never block the way (they stand on pads); the way changes only because the hedge changes. Everything is deterministic: the same seed, the
 same towers and the same wave number give the same wave, so a run needs no luck."""
 
+import seed as noyvj_seed
+
 import content
 import hedge
 import pads
 import sim
 import waves
+from progress import whole
 
 SELL_PERCENT = 70
 DEFAULT_SEED = "LASTLINE-START"
@@ -33,7 +36,7 @@ class Run:
         self.level = level
         self.plan = plan                  # authored wave list for a campaign level, None for endless
         self.wave = 1                     # the wave that will be sent next
-        self.gold = gold
+        self.gold = self.start_gold = gold
         self.lives = self.max_lives = lives
         self.towers = {}                  # pad cell -> [tower id, level]
         self.fresh = {}                   # pad cell -> gold spent on it since the last wave (refunded in full if sold now)
@@ -144,3 +147,52 @@ class Run:
         elif self.plan is not None and self.wave > len(self.plan):
             self.over = "won"
         return log
+
+    # ---- save -----------------------------------------------------------------------------------------------------
+    def to_dict(self):
+        """Only what differs from a fresh practice run is written, so a fresh game saves as {}."""
+        data = {}
+        if self.mode != "endless":
+            data["mode"], data["level"] = self.mode, self.level
+        if self.seed != DEFAULT_SEED and self.mode == "endless":
+            data["seed"] = self.seed
+        if self.wave != 1:
+            data["wave"] = self.wave
+        if self.towers:
+            data["towers"] = {str(p): list(t) for p, t in sorted(self.towers.items())}
+        if self.fresh:
+            data["fresh"] = {str(p): g for p, g in sorted(self.fresh.items())}
+        if data or self.gold != self.start_gold or self.lives != self.max_lives:
+            data["gold"], data["lives"] = self.gold, self.lives
+        if self.over:
+            data["over"] = self.over
+        if self.types_used:
+            data["types"] = sorted(self.types_used)
+        return data
+
+    def restore(self, data):
+        """Take a saved run, checking every field on its own; a bad field falls back to the fresh value."""
+        self.wave = whole(data.get("wave"), 1, 100000, 1)
+        self.gold = whole(data.get("gold"), 0, default=self.start_gold)
+        self.lives = whole(data.get("lives"), 0, self.max_lives, self.max_lives)
+        maze = self.maze
+        towers = data.get("towers") if isinstance(data.get("towers"), dict) else {}
+        fresh = data.get("fresh") if isinstance(data.get("fresh"), dict) else {}
+        for key, row in towers.items():
+            pad = int(key) if isinstance(key, str) and key.isdigit() else -1
+            if pad in maze.pads and isinstance(row, list) and len(row) == 2 and row[0] in content.TOWERS:
+                level = whole(row[1], 1, len(content.TOWERS[row[0]]["levels"]))
+                if level:
+                    self.towers[pad] = [row[0], level]
+                    spent = whole(fresh.get(key), 1)
+                    if spent:
+                        self.fresh[pad] = spent
+        types = data.get("types") if isinstance(data.get("types"), list) else []
+        self.types_used = {t for t in types if isinstance(t, str) and t in content.TOWERS}
+        over = data.get("over") if data.get("over") in ("lost", "won") else None
+        self.over = "lost" if self.lives <= 0 else (over if over == "won" else None)
+
+
+def code_from_save(value):
+    checked = noyvj_seed.validate(value, "last-line") if isinstance(value, str) else {"ok": False}
+    return checked["seed"] if checked["ok"] else DEFAULT_SEED

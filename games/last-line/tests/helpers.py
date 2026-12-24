@@ -25,7 +25,7 @@ def defend(g, kind="thorn"):
     view = ask(g, action="open")
     while True:
         cost = next(s["cost"] for s in view["shop"] if s["id"] == kind)
-        if view["run"]["gold"] >= cost and best_pad(view, kind)["cover"][kind] > 0:
+        if view["run"]["gold"] >= cost and any(p["tower"] is None and p["cover"][kind] > 0 for p in view["pads"]):
             view = ask(g, action="build", pad=best_pad(view, kind)["cell"], kind=kind)
             continue
         ups = [p for p in view["pads"] if p["tower"] and p["tower"]["upgrade_cost"] is not None and p["tower"]["upgrade_cost"] <= view["run"]["gold"]]

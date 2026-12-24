@@ -10,7 +10,7 @@
     setText($("stat-wave"), String(r.wave));
     setText($("stat-gold"), String(r.gold));
     setText($("stat-lives"), r.lives + "/" + r.max_lives);
-    setText($("stat-towers"), String(r.built));
+    setText($("stat-best"), String(A.view.best_wave));
   }
 
   function waveSentence() {

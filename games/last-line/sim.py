@@ -80,7 +80,7 @@ def resolve_wave(size, routes, guns, spawns, enemies_data, lives, hp_pct=100, re
     paths = [path_points(size, r) for r in routes]
     alive, frames, kinds = [], [], []
     shots, died, leaked = [], [], []
-    totals = {"kills": 0, "leaked": 0, "lost": 0, "gold": 0, "slowed": 0, "by_kind": {}}
+    totals = {"kills": 0, "leaked": 0, "lost": 0, "gold": 0, "slowed": 0, "by_kind": {}, "depth": 0}
     start_lives = lives
     spawned, tick = 0, 0
     while tick < MAX_TICKS and lives > 0 and (alive or spawned < len(spawns)):
@@ -99,6 +99,7 @@ def resolve_wave(size, routes, guns, spawns, enemies_data, lives, hp_pct=100, re
             if e.p >= e.end:
                 lives = max(0, lives - e.leak)
                 totals["leaked"] += 1
+                totals["depth"] += 100 + e.hp * 100 // e.max_hp
                 leaked.append(e.id)
                 continue
             e.place()
@@ -130,6 +131,7 @@ def resolve_wave(size, routes, guns, spawns, enemies_data, lives, hp_pct=100, re
                     if e.hp <= 0:
                         totals["kills"] += 1
                         totals["gold"] += e.gold
+                        totals["depth"] += e.p * 100 // e.end
                         totals["by_kind"][e.kind] = totals["by_kind"].get(e.kind, 0) + 1
                         died.append([e.id, e.x, e.y])
                 alive = [e for e in alive if e.hp > 0]

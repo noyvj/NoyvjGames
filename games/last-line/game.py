@@ -16,10 +16,12 @@ import json
 
 import seed as noyvj_seed
 
+import progress
 import run as run_mod
 import view as view_mod
 
 GAME_SLUG = "last-line"
+SCHEMA = 1
 
 
 def _cell(value):
@@ -29,7 +31,31 @@ def _cell(value):
 class Game:
     def __init__(self):
         self.run = run_mod.Run()
+        self.meta = progress.Meta()
         self.last = None              # the summary of the last wave sent (not saved)
+
+    # ---- save ------------------------------------------------------------------------------------------------------
+    def to_dict(self):
+        data = {}
+        meta = self.meta.to_dict()
+        if meta:
+            data["meta"] = meta
+        run = self.run.to_dict()
+        if run:
+            data["run"] = run
+        if data:
+            data["schema"] = SCHEMA
+        return data
+
+    def load(self, data):
+        data = data if isinstance(data, dict) else {}
+        self.meta = progress.Meta()
+        self.meta.load(data.get("meta"))
+        raw = data.get("run") if isinstance(data.get("run"), dict) else {}
+        self.run = run_mod.Run(run_mod.code_from_save(raw.get("seed")) if raw else run_mod.DEFAULT_SEED)
+        if raw:
+            self.run.restore(raw)
+        self.last = None
 
     def view(self, message="", ok=True, replay=None):
         run = self.run
@@ -38,7 +64,8 @@ class Game:
         out = {"ok": ok, "message": message, "board": board, "pads": rows, "shop": view_mod.shop(run), "wave": view_mod.wave_preview(run),
                "words": view_mod.words(run, board, rows), "last": self.last,
                "run": {"mode": run.mode, "seed": run.seed, "wave": run.wave, "gold": run.gold, "lives": run.lives, "max_lives": run.max_lives,
-                       "over": run.over, "built": len(run.towers)}}
+                       "over": run.over, "built": len(run.towers)},
+               "best_wave": self.meta.best_wave, "counts": dict(self.meta.counts)}
         if replay:
             out["replay"] = replay
         return out
@@ -46,10 +73,18 @@ class Game:
     # ---- actions ---------------------------------------------------------------------------------------------------
     def build(self, pad, kind):
         ok, message = self.run.build(_cell(pad), kind if isinstance(kind, str) else "")
+        if ok:
+            self.meta.bump("built")
+            self.meta.raise_to("top_level", 1)
+            if len(self.run.types_used) == 3:
+                self.meta.raise_to("three_types", 1)
         return self.view(message, ok)
 
     def upgrade(self, pad):
         ok, message = self.run.upgrade(_cell(pad))
+        if ok:
+            self.meta.bump("upgraded")
+            self.meta.raise_to("top_level", self.run.towers[pad][1])
         return self.view(message, ok)
 
     def sell(self, pad):
@@ -65,6 +100,7 @@ class Game:
         walked = view_mod.cell_codes(run.maze, run_mod.hedge.state(run.maze, wave))
         log = run.send()
         self.last = log["summary"]
+        self._count(log["summary"])
         replay = {"frames": log["frames"], "kinds": log["kinds"], "cells": walked, "routes": [list(r) for r in log["routes"]],
                   "lives": before["lives"], "gold": before["gold"], "wave": wave}
         s = self.last
@@ -74,6 +110,18 @@ class Game:
         elif run.over == "won":
             message += " The garden is safe."
         return self.view(message, replay=replay)
+
+    def _count(self, s):
+        meta = self.meta
+        meta.bump("kills", s["kills"])
+        meta.bump("boars", s["by_kind"].get("boar", 0))
+        meta.bump("slowed", s["slowed"])
+        if s["lives"] > 0:
+            meta.bump("waves")
+            if not s["leaked"]:
+                meta.bump("perfect")
+            if self.run.mode == "endless":
+                meta.best_wave = max(meta.best_wave, s["wave"])
 
     def new_endless(self, code=None):
         if code:
@@ -85,6 +133,9 @@ class Game:
             seed_text = noyvj_seed.new_seed(GAME_SLUG)
         self.run = run_mod.Run(seed_text)
         self.last = None
+        self.meta.bump("runs")
+        if code:
+            self.meta.bump("codes")
         return self.view("A new garden, code %s." % seed_text)
 
     def dispatch(self, request):
@@ -105,6 +156,22 @@ class Game:
 
 
 _game = Game()
+
+
+def get_state():
+    """The shared save widget's contract: a plain JSON-safe dict."""
+    return _game.to_dict()
+
+
+def load_state(data):
+    if hasattr(data, "to_py"):
+        data = data.to_py()
+    _game.load(data)
+    try:
+        from js import window
+        window.lastLineRefresh()
+    except ImportError:
+        pass
 
 
 def handle(text):
