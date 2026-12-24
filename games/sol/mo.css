@@ -54,3 +54,9 @@ html[data-carousel="on"] .achievement-toast { bottom: 135px; }
 .sol-sheet-card p { margin: 0.2rem 0; }
 .sol-sheet-card button { min-height: 48px; border-radius: 12px; border: 1px solid #5a6fb0; background: #2a3a6c; color: #fff; font: inherit; cursor: pointer; }
 #sol-sheet-close { background: transparent; }
+
+/* Pull down for the Governor Report. The browser's own pull-to-refresh would take the gesture. */
+@media (max-width: 700px) { html, body { overscroll-behavior-y: contain; } }
+#sol-pull-hint { position: fixed; top: 3.2rem; left: 50%; transform: translateX(-50%); z-index: 10001; width: max-content; max-width: 90vw; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.82rem; pointer-events: none; }
+#sol-pull-hint[hidden] { display: none; }
