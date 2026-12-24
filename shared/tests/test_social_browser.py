@@ -90,3 +90,31 @@ def test_gifts_give_and_shelf(harness):
                        ("POST", "/users/me/gifts", {"username": "mara", "game": "sol"})]
     assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert h.errors == []
+
+
+BAR = {"month": "2026-12", "goal": 300, "total": 30, "percent": 10, "reached": False,
+       "last_month": {"month": "2026-11", "total": 0, "reached": False}}
+
+
+def test_the_community_bar_and_joining(harness):
+    h = open_page(harness, {("GET", "/community"): BAR, ("GET", "/users/me/community"): {"joined": False, "mine_this_month": 0},
+                            ("PUT", "/users/me/community"): {"joined": True, "mine_this_month": 2}}, size=(360, 740))
+    card = h.page.locator("#sc-community")
+    card.wait_for()
+    assert "30 of 300 this month." in card.inner_text()
+    assert card.locator("[role=progressbar]").get_attribute("aria-valuenow") == "30"
+    card.locator("input[type=checkbox]").check()
+    h.page.wait_for_function("document.querySelector('#sc-community').textContent.includes('You have added 2')")
+    assert sent(h) == [("PUT", "/users/me/community", {"joined": True})]
+    assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert h.errors == []
+
+
+def test_the_leaderboards_page_shows_the_bar_signed_out(harness):
+    h = harness()
+    h.api_responses[("GET", "/community")] = (200, BAR)
+    h.goto("/leaderboards.html")
+    card = h.page.locator("#sc-community")
+    card.wait_for()
+    assert "30 of 300" in card.inner_text() and card.locator("input").count() == 0
+    assert not [c for c in h.api_calls if c[1].startswith("/users/me/community")] and h.errors == []

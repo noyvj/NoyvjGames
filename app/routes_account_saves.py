@@ -11,6 +11,7 @@ from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+import community
 import snapshots
 from auth import get_current_user
 from constants import ID_MAX_LENGTH
@@ -146,6 +147,7 @@ def put_slot_save(
         # the wrong slot: bump the timestamp explicitly.
         row.updated_at = func.now()
         db.commit()
+        community.record_deed(db, current_user.id, game_id)   # no-op unless joined (QI-49)
         db.refresh(row)
         return row
     for _ in range(SAVE_CODE_GENERATION_ATTEMPTS):
@@ -159,6 +161,7 @@ def put_slot_save(
         except IntegrityError:
             db.rollback()
             continue
+        community.record_deed(db, current_user.id, game_id)
         db.refresh(row)
         return row
     raise HTTPException(status_code=500, detail="Could not generate a unique save code — try again")

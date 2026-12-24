@@ -643,3 +643,27 @@ class KeepsakeGift(Base):
     game_id = Column(String, nullable=False)
     day = Column(String, nullable=False)  # "YYYY-MM-DD" (UTC)
     dismissed = Column(Boolean, nullable=False, default=False, server_default=false())
+
+
+class CommunityMember(Base):
+    """QI-49: the accounts that chose to add their play days to the community bar (community.py). No row means no.
+    A new table, so create_all builds it."""
+
+    __tablename__ = "community_members"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class CommunityDeed(Base):
+    """QI-49: one "this account played this game on this day" light on the bar, kept for members only. Deleted on
+    leaving, with the account, and once it is older than the bar it counts for. A new table, so create_all builds
+    it."""
+
+    __tablename__ = "community_deeds"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", "day", name="uq_community_deed"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False, index=True)  # "YYYY-MM-DD" (UTC)

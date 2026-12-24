@@ -1,8 +1,9 @@
 /*
  * The social cards (TODO QI-46 to QI-49), self-contained. A page asks for them with
- *   <div id="social-mount" data-parts="groups"></div>
+ *   <div id="social-mount" data-parts="community,groups"></div>
  *   <script src="shared/hub-auth.js"></script> <script src="shared/social.js"></script>
  *   groups     private board groups joined with an invite code (signed in)
+ *   community  one monthly bar everyone who joins fills together (the bar is shown signed out too)
  *   gifts      one keepsake a day to a friend who accepts them, and your shelf (signed in)
  *   nudges     "I am stuck on <game>" for friends, and the one-tap nudge they can send back (signed in)
  * Everything here is opt-in, nothing a player types is ever shown to another player (an invite code is the only
@@ -361,7 +362,53 @@
     render(res.data);
   }
 
-  const PARTS = { groups: groupsPart, nudges: nudgesPart, gifts: giftsPart };
+  // ---- QI-49: community bar ---------------------------------------------------------------
+  async function communityPart() {
+    const section = card("sc-community", "Community bar");
+    section.append(el("p", "hub-note", "One bar for the whole site. Each day a player who joined plays a game adds one step (up to three games a day). Only the total is ever shown: no names and no ranking."));
+    const text = el("p", "sc-total");
+    const bar = el("div", "sc-bar");
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-label", "This month's community goal");
+    bar.setAttribute("aria-valuemin", "0");
+    const fill = el("span");
+    bar.append(fill);
+    const last = el("p", "hub-note");
+    section.append(text, bar, last);
+
+    async function loadBar() {
+      const res = await api("GET", "/community");
+      const d = res.data;
+      if (!res.ok || !d || typeof d.total !== "number" || typeof d.goal !== "number") return false;
+      text.textContent = d.total + " of " + d.goal + " this month." + (d.reached ? " The goal is reached. Thank you, everyone." : "");
+      bar.setAttribute("aria-valuemax", String(d.goal));
+      bar.setAttribute("aria-valuenow", String(Math.min(d.total, d.goal)));
+      fill.style.width = Math.max(0, Math.min(100, Number(d.percent) || 0)) + "%";
+      last.textContent = d.last_month && d.last_month.total ? "Last month: " + d.last_month.total + (d.last_month.reached ? ", goal reached." : ".") : "";
+      section.hidden = false;
+      return true;
+    }
+    if (!(await loadBar()) || !token()) return;
+
+    const join = tick("Add my play days to the bar");
+    const own = el("p", "hub-note");
+    const status = statusLine();
+    section.append(join.label, own, status);
+    const show = (d) => {
+      join.input.checked = Boolean(d.joined);
+      own.textContent = d.joined ? "You have added " + d.mine_this_month + " this month. Only you see this number. Unticking removes what you added." : "";
+    };
+    const res = await api("GET", "/users/me/community");
+    if (!res.ok || !res.data || typeof res.data.joined !== "boolean") { join.label.hidden = true; return; }
+    show(res.data);
+    join.input.addEventListener("change", async () => {
+      const out = await api("PUT", "/users/me/community", { joined: join.input.checked });
+      status.textContent = out.ok ? "Saved." : failText(out);
+      if (out.ok && out.data) { show(out.data); loadBar(); } else join.input.checked = !join.input.checked;
+    });
+  }
+
+  const PARTS = { community: communityPart, groups: groupsPart, nudges: nudgesPart, gifts: giftsPart };
 
   async function start() {
     style();

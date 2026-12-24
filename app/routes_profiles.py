@@ -5,6 +5,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
+import community
 import friends
 import profiles
 from auth import _normalize_username, get_current_user, get_current_user_optional
@@ -46,6 +47,7 @@ def put_my_profile(
     row = profiles.apply_put(db, current_user, payload)
     if payload.progress is not None:
         friends.record_activity(db, current_user.id, payload.progress.game)   # no-op unless sharing is on
+        community.record_deed(db, current_user.id, payload.progress.game)     # no-op unless joined (QI-49)
         db.refresh(row)
     return profiles.summarize(current_user, row, viewer="owner")
 

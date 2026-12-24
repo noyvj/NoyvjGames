@@ -135,6 +135,9 @@ EXPECTED_ROUTES = [
     ("PUT", "/users/me/gifts/settings"),
     ("POST", "/users/me/gifts"),
     ("DELETE", "/users/me/gifts/{gift_id}"),
+    ("GET", "/community"),
+    ("GET", "/users/me/community"),
+    ("PUT", "/users/me/community"),
 ]
 
 
