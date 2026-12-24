@@ -108,3 +108,23 @@ def test_a_double_tap_zooms_into_the_stretch(base):
         assert page.evaluate(shown) == total * 3 // 8
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_season_strip_opens_a_season(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320)
+        for _ in range(9):
+            page.click("#advance-season-button")
+        assert page.locator(".tide-season").count() == 9
+        assert page.evaluate("(() => { const s = document.getElementById('tide-strip'); return s.scrollWidth > s.clientWidth && s.scrollLeft > 0; })()")
+        page.click(".tide-season[data-season='3']")
+        text = page.inner_text("#tide-sheet")
+        assert "You bought: nothing." in text and "Income: 0" in text
+        page.keyboard.press("a")  # game keys wait while the sheet is open
+        assert page.evaluate("window.TideViews.data.season") == 10
+        page.click(".tide-sheet-view")
+        assert page.evaluate("window.TideViews.data.scrubbed") == 4
+        assert not page.is_visible("#tide-sheet")
+        assert page.evaluate("document.documentElement.scrollWidth") <= 320
+        assert page.page_errors == []
+        browser.close()

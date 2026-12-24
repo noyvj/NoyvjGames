@@ -365,6 +365,9 @@ class SettlementSeasonMixin:
         if bonus > 0 and multiplier > 1.0:
             self._log_ticker(f"Balanced seasons x{multiplier:.1f}: +{bonus:.0f} income from investing in all three.")
         self.funds += (income + tourism_income + aquaculture_income) * multiplier
+        self.income_log = (self.income_log + [
+            [self.season, round((income + tourism_income + aquaculture_income) * multiplier, 1)]
+        ])[-LEDGER_LIMIT:]
         if self.domino_seasons_left > 0:  # GD-28: the comeback discount runs down one season at a time
             self.domino_seasons_left -= 1
         rows_flooded_before = flooded_row_count(self.sea_level, self.coastline)

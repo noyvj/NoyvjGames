@@ -273,6 +273,101 @@
   });
   T.onRender(applyZoom);
 
-  T.phone = { read: read, write: write, scene: scene, say: say, get armed() { return armed; },
+  // ---- A bottom sheet, shared by the season strip (R4-TIMO-5) and the graph press (R4-TIMO-8) ---------------------------
+  const sheetTitle = el("h2", { id: "tide-sheet-title", tabindex: "-1" });
+  const sheetBody = el("div", { class: "tide-sheet-body" });
+  const sheetClose = button("✕ Close", { id: "tide-sheet-close" }, () => closeSheet());
+  const sheet = el("div", { id: "tide-sheet", class: "tide-sheet tide-phone-only", role: "dialog", "aria-labelledby": "tide-sheet-title" },
+    [sheetTitle, sheetBody, sheetClose]);
+  sheet.hidden = true;
+  document.body.appendChild(sheet);
+  let sheetFrom = null;
+  function openSheet(title, nodes, from) {
+    sheetTitle.textContent = title;
+    sheetBody.textContent = "";
+    nodes.forEach((node) => sheetBody.appendChild(node));
+    sheetFrom = from || null;
+    sheet.hidden = false;
+    sheetTitle.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    if (sheetFrom && document.contains(sheetFrom)) sheetFrom.focus({ preventScroll: true });
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { e.preventDefault(); closeSheet(); } });
+
+  // What happened in one resolved season, as sheet paragraphs.
+  function seasonFacts(row) {
+    const names = ["Output", "Acidity Reduction", "Adaptation"];
+    const bought = row.bought && names.map((name, i) => (row.bought[i] ? row.bought[i] + " " + name : "")).filter(Boolean);
+    const lines = [
+      "You bought: " + (bought ? bought.join(", ") || "nothing" : "not recorded") + ".",
+      "Income: " + (row.income == null ? "not recorded" : Math.round(row.income)) + ". Funds at the end: " + Math.round(row.funds) + ".",
+      "Sea level " + (row.sea == null ? "not recorded" : Math.round(row.sea)) + ", acidity " + row.acidity.toFixed(1)
+        + ", fishing yield " + Math.round(row.fish_yield * 100) + "%, rows dry " + row.rows_dry + ".",
+    ];
+    return lines.map((text) => el("p", { text: text }));
+  }
+  // The coast after season N is the coast at the start of N + 1; the newest one is simply the live game.
+  function viewThen(season) {
+    return button("🌊 See the harbour after this season", { class: "secondary tide-sheet-view" }, () => {
+      T.py("scrub_to", season + 1);
+      closeSheet();
+      grid.scrollIntoView({ block: "center" });
+      say(season + 1 >= T.data.season ? "This is the harbour now."
+        : "Looking back: the harbour after season " + season + ". Use Back to live to return.");
+    });
+  }
+
+  // ---- R4-TIMO-5: a swipeable season strip at the top, tiny bars for income and sea level ------------------------------
+  const strip = el("div", { id: "tide-strip", class: "tide-strip tide-phone-only", role: "group",
+    "aria-label": "Season history: the left bar is income, the right bar is sea level. Arrow keys move between seasons." });
+  const game = document.getElementById("game");
+  const heading = game && game.querySelector("h1");
+  if (heading) heading.parentNode.insertBefore(strip, heading.nextSibling);
+  let stripStamp = "";
+  let stripRows = [];
+  function drawStrip() {
+    stripRows = T.json("view_history") || [];
+    const stamp = stripRows.length + ":" + (stripRows.length ? JSON.stringify(stripRows[stripRows.length - 1]) : "");
+    if (stamp === stripStamp) return;
+    stripStamp = stamp;
+    strip.textContent = "";
+    if (!stripRows.length) { strip.appendChild(el("p", { class: "tide-strip-empty", text: "Each season you finish appears here." })); return; }
+    const most = (key) => Math.max.apply(null, stripRows.map((r) => r[key] || 0).concat([1]));
+    const topIncome = most("income");
+    const topSea = most("sea");
+    stripRows.forEach((row, index) => {
+      const bar = (name, value, top) => el("span", { class: "tide-bar tide-bar--" + name,
+        style: "height:" + (value == null ? 0 : Math.max(2, Math.round((value / top) * 26))) + "px" });
+      const chip = button("", { class: "secondary tide-season", "data-season": String(row.season),
+        tabindex: index === stripRows.length - 1 ? "0" : "-1",
+        "aria-label": "Season " + row.season + ": income " + (row.income == null ? "not recorded" : Math.round(row.income))
+          + ", sea level " + (row.sea == null ? "not recorded" : Math.round(row.sea)) + ". Open." },
+        () => openSheet("Season " + row.season, seasonFacts(row).concat([viewThen(row.season)]), chip));
+      chip.appendChild(el("span", { class: "tide-bars", "aria-hidden": "true" },
+        [bar("income", row.income, topIncome), bar("sea", row.sea, topSea)]));
+      chip.appendChild(el("span", { class: "tide-season-name", text: "S" + row.season }));
+      strip.appendChild(chip);
+    });
+    strip.scrollLeft = strip.scrollWidth;
+  }
+  strip.addEventListener("keydown", (e) => {
+    const chips = Array.from(strip.querySelectorAll(".tide-season"));
+    const at = chips.indexOf(document.activeElement);
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: chips.length - 1 }[e.key];
+    if (at < 0 || to === undefined || !chips[to]) return;
+    e.preventDefault();
+    chips[at].tabIndex = -1;
+    chips[to].tabIndex = 0;
+    chips[to].focus();
+  });
+  T.onRender(drawStrip);
+  // A strip built while hidden (a wide window) has nowhere to scroll: go to the newest season on turning phone.
+  if (T.phoneQuery && T.phoneQuery.addEventListener) T.phoneQuery.addEventListener("change", () => { strip.scrollLeft = strip.scrollWidth; });
+
+  T.phone = { openSheet: openSheet, closeSheet: closeSheet, seasonFacts: seasonFacts, viewThen: viewThen,
+    sheet: sheet, read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
 })();

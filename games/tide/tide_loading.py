@@ -399,6 +399,15 @@ def load_state(data):
         if isinstance(now, list) and len(now) == 3:
             runstate.state.buys_now = [_clamped_int(n, 0, 10**4) for n in now]
 
+    saved_income = data.get("income_log")  # absent in older saves: those seasons read "not recorded"
+    runstate.state.income_log = []
+    if isinstance(saved_income, list):
+        runstate.state.income_log = [
+            [_clamped_int(row[0], 1, 10**6), float(row[1])] for row in saved_income[-LEDGER_LIMIT:]
+            if isinstance(row, list) and len(row) == 2 and isinstance(row[1], (int, float))
+            and not isinstance(row[1], bool) and 0 <= row[1] < 1e12
+        ]
+
     # D8's flash-tracking global and the achievements toast-diffing
     # baseline both need to resync to the just-loaded state before
     # render() below draws anything or checks for newly-earned

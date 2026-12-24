@@ -61,3 +61,21 @@ html.tide-phone #coastline-grid.tide-zoomed { grid-template-columns: repeat(3, m
 html.tide-phone #coastline-grid.tide-zoomed .coastline-tile { min-height: 64px; }
 html.tide-phone #coastline-grid.tide-zoomed .coastline-tile.tide-zoom-out { display: none !important; }
 html.tide-phone #coastline-grid.tide-zoomed .tide-unit { font-size: 1.6rem; }
+
+/* R4-TIMO-5 and -8: the bottom sheet and the season strip. */
+.tide-sheet:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10000; max-height: 70vh; overflow: auto;
+  padding: 0.8rem 1rem 1.2rem; border-radius: 16px 16px 0 0; background: #1b2233; color: #f2f5ff; text-align: left;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6); }
+html[data-theme="light"] .tide-sheet:not([hidden]) { background: #f4f7fd; color: #1b2233; }
+.tide-sheet h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.tide-sheet p { margin: 0.35rem 0; font-size: 0.9rem; }
+.tide-sheet button { margin: 0.4rem 0.4rem 0 0; min-height: 44px; }
+.tide-strip { display: flex; gap: 4px; overflow-x: auto; margin: 0 0 0.5rem; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; }
+.tide-strip-empty { margin: 0; font-size: 0.78rem; opacity: 0.8; }
+.tide-strip .tide-season { flex: 0 0 44px; margin: 0; padding: 3px 2px; min-height: 50px; min-width: 44px; display: flex;
+  flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; }
+.tide-bars { display: flex; align-items: flex-end; gap: 3px; height: 26px; }
+.tide-bar { display: inline-block; width: 7px; }
+.tide-bar--income { background: #ffd166; border: 1px solid #8a6400; }
+.tide-bar--sea { background: repeating-linear-gradient(#2f6f9e 0 3px, #8fc4e8 3px 5px); }
+.tide-season-name { font-size: 0.66rem; line-height: 1; }

@@ -94,3 +94,16 @@ def test_named_plans_save_load_compare_and_delete_without_spending(game_env):
     store["tide-plans-v1"] = '[{"name": 5}, "x", {"name": "a", "plan": [[1]]}]'
     assert json.loads(module.view_plan_names()) == []
     planner_plan[0]["adaptation"] = 0
+
+
+def test_income_is_recorded_per_season_and_old_saves_load_without_it(game_env):
+    module = game_env.module
+    game_env.state.capacity["output"] = 2
+    module.on_advance_season(None)
+    row = json.loads(module.view_history())[-1]
+    assert row["season"] == 1 and row["income"] > 0
+    saved = module.get_state()
+    assert saved["income_log"] == [[1, row["income"]]]
+    del saved["income_log"]
+    module.load_state(saved)
+    assert json.loads(module.view_history())[-1]["income"] is None

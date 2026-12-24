@@ -139,6 +139,7 @@ def season_history():
     """One dict per resolved season the ledger holds, oldest first."""
     state = runstate.state
     snaps = {x[0]: x for x in state.season_snapshots}
+    incomes = {row[0]: row[1] for row in state.income_log}
     out = []
     for entry in state.season_ledger:
         season = entry["season"]
@@ -151,6 +152,7 @@ def season_history():
             entry, sea=sea, rise=None if sea is None or previous is None else round(sea - previous, 1),
             acidity_change=round(history[index] - (history[index - 1] if index else 0.0), 2) if index < len(history) else None,
             bought=_bought(season), in_force=_in_force(season), retreat=list(snap[3]) if snap else [],
+            income=incomes.get(season),
         ))
     return out
 
