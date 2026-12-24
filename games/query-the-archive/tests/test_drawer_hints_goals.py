@@ -12,8 +12,7 @@ def test_twenty_clauses_and_every_one_is_used_by_some_model_answer():
     used = set()
     for slip in slips.ALL:
         used.update(drawer.used(slip["ref"]))
-    missing = set(drawer.NAMES) - used
-    assert not (missing - {"JOIN", "GROUP BY", "HAVING", "IS NULL", "IN"}), missing      # shelves 5 and 6 bring the rest
+    assert used == set(drawer.NAMES), set(drawer.NAMES) - used
 
 
 def test_clauses_are_read_from_words_not_from_quoted_text():

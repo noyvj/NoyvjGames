@@ -18,7 +18,7 @@ Source: the Quick ideas round (G2), owner-approved: "learn simple database queri
 | 1 | Engine | Seeded archive and twin, read-only guard, checker, chapter 1 (6 slips) with near-miss and safety proofs | Done |
 | 2 | Clerk UI | Editor, clause chips, result table, slip stamp, save contract. Playable slice | Done |
 | 3 | Chapters 2-4, drawer, hints | 18 more slips, Clause Drawer, hint ladder, three-goals strip | Done |
-| 4 | Chapters 5-6 | 12 more slips (36 in all), grouping and joins. First complete game | Not started |
+| 4 | Chapters 5-6 | 12 more slips (36 in all), grouping and joins. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources, What's New, keyboard help, light theme, accessibility pass | Not started |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |

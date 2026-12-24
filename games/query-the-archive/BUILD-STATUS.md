@@ -9,8 +9,10 @@ Updated after every milestone. Read `planning/query-the-archive-plan.md`, `CLAUD
 
 - M3 shelves 2-4 (`slips_2..4.py`, 18 slips), Clause Drawer, hint ladder, goals: all tested.
 
+- M4 shelves 5-6 (`slips_5.py`, `slips_6.py`): 36 slips, first complete game.
+
 ## Next
-- M4 shelves 5-6.
+- M5 standard kit (info.py, app-4-kit.js, tutorial, changelog, sources).
 
 ## Open problems / notes
 - Pyodide 0.26.4: `sqlite3` is a separate package (`loadPackage("sqlite3")`); verified in headless Chromium (authorizer, step budget).
