@@ -1,0 +1,28 @@
+/* Phone layout (phone-*.js). Loaded before style.css so the light-theme section there stays last. */
+.cx-tabbar { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 160; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #16151d; border-top: 1px solid rgba(216, 164, 92, 0.45); }
+.cx-tabbar[hidden] { display: none; }
+body.screensaver-on .cx-tabbar { display: none; }
+.cx-tabbar .cx-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; width: 100%; min-height: 52px; margin: 0; padding: 0.25rem 0.1rem; border: 0; border-radius: 0; background: transparent; color: #f2e8d6; font-size: 0.72rem; }
+.cx-tab-icon { font-size: 1.1rem; line-height: 1; }
+.cx-tabbar .cx-tab[aria-selected="true"] { background: rgba(216, 164, 92, 0.22); box-shadow: inset 0 3px 0 #d8a45c; font-weight: 700; }
+
+@media (max-width: 640px) {
+  /* each tab shows its own section; City is everything else */
+  body.cx-phone[data-cx-tab="city"] #research, body.cx-phone[data-cx-tab="city"] #revisit, body.cx-phone[data-cx-tab="city"] #log { display: none; }
+  body.cx-phone[data-cx-tab="research"] #game > :not(#research):not(h1),
+  body.cx-phone[data-cx-tab="lookback"] #game > :not(#revisit):not(h1),
+  body.cx-phone[data-cx-tab="log"] #game > :not(#log):not(h1) { display: none !important; }
+
+  /* the season clock sits above the tabs, in two short rows */
+  body.cx-phone #speed-controls.mobile-docked { bottom: 106px; left: 0.5rem; right: 0.5rem; margin: 0 auto; padding: 0.35rem 0.5rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.4rem; align-items: center; }
+  body.cx-phone #speed-controls.mobile-docked .speed-buttons { margin: 0; }
+  body.cx-phone #speed-controls.mobile-docked .rewind-button { width: auto; margin: 0; }
+  body.cx-phone #speed-controls.mobile-docked .meter, body.cx-phone #speed-controls.mobile-docked #season-clock-display { grid-column: 1 / -1; margin: 0.25rem 0 0; }
+  body.cx-phone #speed-controls.mobile-docked #season-clock-display { font-size: 0.72rem; }
+  html body.cx-phone { padding-bottom: 230px; }
+  body.cx-phone .cx-toast { bottom: 220px; }
+  /* the shared Story pill would otherwise sit on the tab bar */
+  html body.cx-phone #story-toggle { bottom: 224px !important; }
+}
+html[data-theme="light"] .cx-tabbar { background: #fffaf0; }
+html[data-theme="light"] .cx-tabbar .cx-tab { color: #2a1d0a; }
