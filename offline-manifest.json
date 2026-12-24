@@ -62,7 +62,7 @@
     },
     {
      "path": "games/sol/index.html",
-     "bytes": 85456,
+     "bytes": 85532,
      "precached": true
     },
     {
@@ -77,7 +77,7 @@
     },
     {
      "path": "games/sol/pc.html",
-     "bytes": 89797,
+     "bytes": 89873,
      "precached": true
     },
     {
@@ -309,7 +309,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -410,6 +410,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -555,7 +560,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15115929,
+   "bytes": 15123515,
    "bytes_complete": true
   },
   "canopy": {
@@ -974,7 +979,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -1285,7 +1290,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15410748,
+   "bytes": 15411415,
    "bytes_complete": true
   },
   "grid": {
@@ -1839,7 +1844,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -2100,7 +2105,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15339339,
+   "bytes": 15340006,
    "bytes_complete": true
   },
   "tide": {
@@ -2459,7 +2464,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -2750,7 +2755,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15269119,
+   "bytes": 15269786,
    "bytes_complete": true
   },
   "aftermath": {
@@ -3099,7 +3104,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -3370,7 +3375,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15301893,
+   "bytes": 15302560,
    "bytes_complete": true
   },
   "herd": {
@@ -3769,7 +3774,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -4040,7 +4045,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15124029,
+   "bytes": 15124696,
    "bytes_complete": true
   },
   "thaw": {
@@ -4077,7 +4082,7 @@
     },
     {
      "path": "games/thaw/feedback.js",
-     "bytes": 4048,
+     "bytes": 4494,
      "precached": true
     },
     {
@@ -4102,7 +4107,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59889,
+     "bytes": 59966,
      "precached": true
     },
     {
@@ -4137,7 +4142,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 64237,
+     "bytes": 64314,
      "precached": true
     },
     {
@@ -4419,7 +4424,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -4520,6 +4525,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -4675,7 +4685,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15200979,
+   "bytes": 15209013,
    "bytes_complete": true
   },
   "loop": {
@@ -5039,7 +5049,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -5310,7 +5320,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15151241,
+   "bytes": 15151908,
    "bytes_complete": true
   },
   "drift": {
@@ -5537,7 +5547,7 @@
     },
     {
      "path": "games/drift/feedback.js",
-     "bytes": 2058,
+     "bytes": 2504,
      "precached": true
     },
     {
@@ -5547,7 +5557,7 @@
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 56591,
+     "bytes": 56669,
      "precached": true
     },
     {
@@ -5567,7 +5577,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 60522,
+     "bytes": 60600,
      "precached": true
     },
     {
@@ -5674,7 +5684,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -5785,6 +5795,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -5920,7 +5935,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15136263,
+   "bytes": 15144299,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -6499,7 +6514,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -6740,7 +6755,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16211519,
+   "bytes": 16212186,
    "bytes_complete": true
   },
   "continuum": {
@@ -7289,7 +7304,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -7550,7 +7565,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16321716,
+   "bytes": 16322383,
    "bytes_complete": true
   },
   "signal": {
@@ -7709,7 +7724,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -7914,7 +7929,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 787170,
+   "bytes": 787837,
    "bytes_complete": true
   },
   "lexis": {
@@ -18364,7 +18379,7 @@
     },
     {
      "path": "games/last-line/index.html",
-     "bytes": 18696,
+     "bytes": 18778,
      "precached": true
     },
     {
@@ -18399,7 +18414,7 @@
     },
     {
      "path": "games/last-line/pc.html",
-     "bytes": 20466,
+     "bytes": 20548,
      "precached": true
     },
     {
@@ -18600,6 +18615,11 @@
      "precached": true
     },
     {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
+     "precached": true
+    },
+    {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
      "precached": true
@@ -18712,7 +18732,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14450965,
+   "bytes": 14457896,
    "bytes_complete": true
   },
   "material-match": {
@@ -19669,7 +19689,7 @@
     },
     {
      "path": "games/overclock/index.html",
-     "bytes": 19312,
+     "bytes": 19394,
      "precached": true
     },
     {
@@ -19684,7 +19704,7 @@
     },
     {
      "path": "games/overclock/pc.html",
-     "bytes": 21469,
+     "bytes": 21551,
      "precached": true
     },
     {
@@ -19870,6 +19890,11 @@
      "precached": true
     },
     {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
+     "precached": true
+    },
+    {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
      "precached": true
@@ -20002,7 +20027,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14478066,
+   "bytes": 14484997,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -26306,7 +26331,7 @@
     },
     {
      "path": "shared/achievement-stats.js",
-     "bytes": 12523,
+     "bytes": 13190,
      "precached": true
     },
     {
@@ -26557,7 +26582,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15137822,
+   "bytes": 15138489,
    "bytes_complete": true
   }
  }
