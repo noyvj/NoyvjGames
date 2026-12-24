@@ -15,8 +15,10 @@
     "constellations": "medium",
     "continuum": "long",
     "dead-reckoning": "medium",
+    "derelict-garden": "medium",
     "drift": "medium",
     "evidence-hunt": "medium",
+    "fog-rescue": "short",
     "grid": "medium",
     "heist-committee": "medium",
     "herd": "medium",
@@ -49,6 +51,7 @@
     "thaw": "medium",
     "tide": "medium",
     "trade-empire": "long",
+    "water-works": "short",
     "zero-g-shift": "medium"
   }
 }

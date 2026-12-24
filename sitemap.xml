@@ -589,6 +589,42 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/fog-rescue/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/fog-rescue/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/water-works/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/water-works/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/derelict-garden/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/derelict-garden/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/trade-empire/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>

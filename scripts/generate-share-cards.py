@@ -86,6 +86,9 @@ THEMES = {
     "pattern-match": (["#161b36", "#080a14"], "stars", "#a9c1ff", "#141a24", ("letter", "P", "#ffffff")),
     "query-the-archive": (["#17202f", "#090b10"], "stars", "#8fd0ff", "#141a24", ("letter", "Q", "#ffffff")),
     "repair-the-ships-code": (["#131c30", "#080b12"], "stars", "#7fc4ff", "#141a24", ("letter", "R", "#ffffff")),
+    "fog-rescue": (["#101c1c", "#05090a"], "stars", "#ffd27a", "#141a24", ("letter", "F", "#ffffff")),
+    "water-works": (["#12323a", "#08141a"], "stars", "#8fd8f0", "#141a24", ("letter", "W", "#ffffff")),
+    "derelict-garden": (["#16292a", "#0a1110"], "stars", "#9fe0c0", "#141a24", ("letter", "D", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

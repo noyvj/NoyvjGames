@@ -48,6 +48,9 @@
     "pattern-match": "Pattern Match",
     "query-the-archive": "Query the Archive",
     "repair-the-ships-code": "Repair the Ship's Code",
+    "fog-rescue": "Fog Rescue",
+    "water-works": "Water Works",
+    "derelict-garden": "Derelict Garden",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

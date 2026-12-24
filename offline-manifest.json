@@ -469,7 +469,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -545,7 +545,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15089984,
+   "bytes": 15090275,
    "bytes_complete": true
   },
   "canopy": {
@@ -1169,7 +1169,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -1260,7 +1260,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15376532,
+   "bytes": 15376823,
    "bytes_complete": true
   },
   "grid": {
@@ -1989,7 +1989,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -2065,7 +2065,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15291327,
+   "bytes": 15291618,
    "bytes_complete": true
   },
   "tide": {
@@ -2619,7 +2619,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -2695,7 +2695,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15191811,
+   "bytes": 15192102,
    "bytes_complete": true
   },
   "aftermath": {
@@ -3239,7 +3239,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -3300,7 +3300,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15267030,
+   "bytes": 15267321,
    "bytes_complete": true
   },
   "herd": {
@@ -3869,7 +3869,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -3950,7 +3950,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15081739,
+   "bytes": 15082030,
    "bytes_complete": true
   },
   "thaw": {
@@ -4489,7 +4489,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -4550,7 +4550,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15097190,
+   "bytes": 15097481,
    "bytes_complete": true
   },
   "loop": {
@@ -5089,7 +5089,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -5165,7 +5165,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15082173,
+   "bytes": 15082464,
    "bytes_complete": true
   },
   "drift": {
@@ -5684,7 +5684,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -5760,7 +5760,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15082774,
+   "bytes": 15083065,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -6499,7 +6499,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -6565,7 +6565,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16176395,
+   "bytes": 16176686,
    "bytes_complete": true
   },
   "continuum": {
@@ -7284,7 +7284,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -7360,7 +7360,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16288055,
+   "bytes": 16288346,
    "bytes_complete": true
   },
   "signal": {
@@ -7679,7 +7679,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -7709,7 +7709,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 752119,
+   "bytes": 752410,
    "bytes_complete": true
   },
   "lexis": {
@@ -8068,7 +8068,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -8129,7 +8129,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14475425,
+   "bytes": 14475716,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -8498,7 +8498,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -8559,7 +8559,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14658734,
+   "bytes": 14659025,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -8973,7 +8973,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -9049,7 +9049,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14720806,
+   "bytes": 14721097,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -9403,7 +9403,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -9464,7 +9464,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14530886,
+   "bytes": 14531177,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -9922,7 +9922,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -9983,7 +9983,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14745500,
+   "bytes": 14745791,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -10302,7 +10302,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -10363,7 +10363,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14460110,
+   "bytes": 14460401,
    "bytes_complete": true
   },
   "robot-script": {
@@ -10747,7 +10747,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -10808,7 +10808,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14494609,
+   "bytes": 14494900,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -11132,7 +11132,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -11193,7 +11193,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14459349,
+   "bytes": 14459640,
    "bytes_complete": true
   },
   "station-medic": {
@@ -11552,7 +11552,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -11613,7 +11613,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14507602,
+   "bytes": 14507893,
    "bytes_complete": true
   },
   "stranded": {
@@ -11917,7 +11917,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -11978,7 +11978,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14427060,
+   "bytes": 14427351,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -12342,7 +12342,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -12403,7 +12403,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14548816,
+   "bytes": 14549107,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -12722,7 +12722,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -12778,7 +12778,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14450663,
+   "bytes": 14450954,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -13097,7 +13097,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -13158,7 +13158,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14408665,
+   "bytes": 14408956,
    "bytes_complete": true
   },
   "constellations": {
@@ -13507,7 +13507,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -13563,7 +13563,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14641170,
+   "bytes": 14641461,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -13892,7 +13892,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -13953,7 +13953,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14417443,
+   "bytes": 14417734,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -14272,7 +14272,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -14328,7 +14328,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14440043,
+   "bytes": 14440334,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -14657,7 +14657,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -14713,7 +14713,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14556381,
+   "bytes": 14556672,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -15067,7 +15067,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -15128,7 +15128,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14398453,
+   "bytes": 14398744,
    "bytes_complete": true
   },
   "slingshot": {
@@ -15687,7 +15687,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -15743,7 +15743,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14555522,
+   "bytes": 14555813,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -16092,7 +16092,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -16153,7 +16153,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14400588,
+   "bytes": 14400879,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -16512,7 +16512,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -16573,7 +16573,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14402546,
+   "bytes": 14402837,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -16922,7 +16922,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -16978,7 +16978,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14446823,
+   "bytes": 14447114,
    "bytes_complete": true
   },
   "binary-bakery": {
@@ -17322,7 +17322,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -17383,7 +17383,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14388901,
+   "bytes": 14389192,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -17747,7 +17747,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -17803,7 +17803,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14386591,
+   "bytes": 14386882,
    "bytes_complete": true
   },
   "last-line": {
@@ -18172,7 +18172,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -18228,7 +18228,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14393924,
+   "bytes": 14394215,
    "bytes_complete": true
   },
   "material-match": {
@@ -18577,7 +18577,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -18638,7 +18638,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14465589,
+   "bytes": 14465880,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -18997,7 +18997,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -19058,7 +19058,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14436396,
+   "bytes": 14436687,
    "bytes_complete": true
   },
   "overclock": {
@@ -19377,7 +19377,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -19453,7 +19453,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14383051,
+   "bytes": 14383342,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -19772,7 +19772,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -19828,7 +19828,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14364808,
+   "bytes": 14365099,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -20167,7 +20167,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -20228,7 +20228,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14372320,
+   "bytes": 14372611,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -20582,7 +20582,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -20638,7 +20638,1172 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14398159,
+   "bytes": 14398450,
+   "bytes_complete": true
+  },
+  "fog-rescue": {
+   "files": [
+    {
+     "path": "games/fog-rescue/achievements.json",
+     "bytes": 1867,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/achievements.py",
+     "bytes": 3238,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/app-1-core.js",
+     "bytes": 3776,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/app-2-board.js",
+     "bytes": 12966,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/app-3-panels.js",
+     "bytes": 6509,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/app-4-kit.js",
+     "bytes": 6715,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/app.js",
+     "bytes": 3603,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/cast.py",
+     "bytes": 2351,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/changelog.json",
+     "bytes": 395,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/game.py",
+     "bytes": 22958,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/goals.py",
+     "bytes": 468,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/index.html",
+     "bytes": 16073,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/info.py",
+     "bytes": 3101,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/pc-config.json",
+     "bytes": 1344,
+     "precached": false
+    },
+    {
+     "path": "games/fog-rescue/pc.css",
+     "bytes": 2804,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/pc.html",
+     "bytes": 18103,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/pc.js",
+     "bytes": 1596,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/register.json",
+     "bytes": 1722,
+     "precached": false
+    },
+    {
+     "path": "games/fog-rescue/render.py",
+     "bytes": 5144,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/settings.js",
+     "bytes": 6184,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/solver.py",
+     "bytes": 2528,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/sources.json",
+     "bytes": 1370,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/style.css",
+     "bytes": 14138,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/tools/make_woods.py",
+     "bytes": 11218,
+     "precached": false
+    },
+    {
+     "path": "games/fog-rescue/tools/solve.py",
+     "bytes": 861,
+     "precached": false
+    },
+    {
+     "path": "games/fog-rescue/wood.py",
+     "bytes": 8522,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/woods.py",
+     "bytes": 1369,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/woods_1.py",
+     "bytes": 1610,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/woods_2.py",
+     "bytes": 1626,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/woods_3.py",
+     "bytes": 1726,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/woods_4.py",
+     "bytes": 1683,
+     "precached": true
+    },
+    {
+     "path": "games/fog-rescue/woods_5.py",
+     "bytes": 1831,
+     "precached": true
+    }
+   ],
+   "shared": [
+    {
+     "path": "ad-bar.css",
+     "bytes": 1932,
+     "precached": true
+    },
+    {
+     "path": "icons/favicon-fog-rescue.svg",
+     "bytes": 439,
+     "precached": false
+    },
+    {
+     "path": "manifest.json",
+     "bytes": 338,
+     "precached": true
+    },
+    {
+     "path": "shared/a11y.css",
+     "bytes": 5411,
+     "precached": true
+    },
+    {
+     "path": "shared/achievement-share.js",
+     "bytes": 13153,
+     "precached": true
+    },
+    {
+     "path": "shared/confirm-dialog.js",
+     "bytes": 10900,
+     "precached": false
+    },
+    {
+     "path": "shared/debug-overlay.js",
+     "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
+     "precached": true
+    },
+    {
+     "path": "shared/error-boundary.js",
+     "bytes": 9714,
+     "precached": true
+    },
+    {
+     "path": "shared/hub-auth.js",
+     "bytes": 1356,
+     "precached": true
+    },
+    {
+     "path": "shared/info-footer.js",
+     "bytes": 7384,
+     "precached": true
+    },
+    {
+     "path": "shared/info-page.css",
+     "bytes": 1092,
+     "precached": true
+    },
+    {
+     "path": "shared/keyboard-shortcuts.js",
+     "bytes": 7262,
+     "precached": false
+    },
+    {
+     "path": "shared/layout-pref.js",
+     "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/lite-mode.css",
+     "bytes": 3644,
+     "precached": true
+    },
+    {
+     "path": "shared/lite-mode.js",
+     "bytes": 8153,
+     "precached": true
+    },
+    {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
+     "path": "shared/night-mode.css",
+     "bytes": 2951,
+     "precached": true
+    },
+    {
+     "path": "shared/night-mode.js",
+     "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/opening-screen.js",
+     "bytes": 27851,
+     "precached": false
+    },
+    {
+     "path": "shared/pc-shell.css",
+     "bytes": 7277,
+     "precached": true
+    },
+    {
+     "path": "shared/pc-shell.js",
+     "bytes": 23081,
+     "precached": true
+    },
+    {
+     "path": "shared/perf-mark.js",
+     "bytes": 4209,
+     "precached": true
+    },
+    {
+     "path": "shared/profile.js",
+     "bytes": 9880,
+     "precached": true
+    },
+    {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
+     "path": "shared/report-problem.js",
+     "bytes": 23850,
+     "precached": true
+    },
+    {
+     "path": "shared/save-widget.js",
+     "bytes": 106612,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
+     "path": "shared/site-settings.js",
+     "bytes": 11515,
+     "precached": false
+    },
+    {
+     "path": "shared/theme-light-games.css",
+     "bytes": 7674,
+     "precached": false
+    },
+    {
+     "path": "shared/theme.js",
+     "bytes": 3651,
+     "precached": false
+    },
+    {
+     "path": "shared/touch-targets.css",
+     "bytes": 3271,
+     "precached": true
+    },
+    {
+     "path": "shared/tutorial.js",
+     "bytes": 17914,
+     "precached": false
+    },
+    {
+     "path": "shared/whats-new-banner.js",
+     "bytes": 8822,
+     "precached": false
+    }
+   ],
+   "cdn": [
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+     "bytes": 14761,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+     "bytes": 1229099,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+     "bytes": 10088051,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+     "bytes": 2341872,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+     "bytes": 106335,
+     "kind": "pyodide"
+    }
+   ],
+   "bytes": 14360213,
+   "bytes_complete": true
+  },
+  "water-works": {
+   "files": [
+    {
+     "path": "games/water-works/achievements.json",
+     "bytes": 1894,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/achievements.py",
+     "bytes": 3165,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/app-1-core.js",
+     "bytes": 4170,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/app-2-map.js",
+     "bytes": 11205,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/app-3-panels.js",
+     "bytes": 8040,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/app-4-kit.js",
+     "bytes": 8069,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/app.js",
+     "bytes": 4648,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/changelog.json",
+     "bytes": 433,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/game.py",
+     "bytes": 11566,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/goals.py",
+     "bytes": 555,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/hints.py",
+     "bytes": 3713,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/index.html",
+     "bytes": 16648,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/info.py",
+     "bytes": 5826,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/layout.py",
+     "bytes": 2182,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/model.py",
+     "bytes": 6685,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/pc-config.json",
+     "bytes": 1941,
+     "precached": false
+    },
+    {
+     "path": "games/water-works/pc.css",
+     "bytes": 3155,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/pc.html",
+     "bytes": 18712,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/pc.js",
+     "bytes": 1694,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/people.py",
+     "bytes": 2124,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/register.json",
+     "bytes": 2736,
+     "precached": false
+    },
+    {
+     "path": "games/water-works/render.py",
+     "bytes": 10605,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/settings.js",
+     "bytes": 6224,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/sources.json",
+     "bytes": 3015,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/state.py",
+     "bytes": 5878,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/style.css",
+     "bytes": 15640,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/tools/design.py",
+     "bytes": 11547,
+     "precached": false
+    },
+    {
+     "path": "games/water-works/tools/plans.py",
+     "bytes": 3951,
+     "precached": false
+    },
+    {
+     "path": "games/water-works/valleys.py",
+     "bytes": 1694,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/valleys_1.py",
+     "bytes": 3735,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/valleys_2.py",
+     "bytes": 5247,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/valleys_3.py",
+     "bytes": 4876,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/valleys_4.py",
+     "bytes": 4999,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/valleys_5.py",
+     "bytes": 5322,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/view.py",
+     "bytes": 7986,
+     "precached": true
+    },
+    {
+     "path": "games/water-works/voices.py",
+     "bytes": 3189,
+     "precached": true
+    }
+   ],
+   "shared": [
+    {
+     "path": "ad-bar.css",
+     "bytes": 1932,
+     "precached": true
+    },
+    {
+     "path": "icons/favicon-water-works.svg",
+     "bytes": 445,
+     "precached": false
+    },
+    {
+     "path": "manifest.json",
+     "bytes": 338,
+     "precached": true
+    },
+    {
+     "path": "shared/a11y.css",
+     "bytes": 5411,
+     "precached": true
+    },
+    {
+     "path": "shared/achievement-share.js",
+     "bytes": 13153,
+     "precached": true
+    },
+    {
+     "path": "shared/confirm-dialog.js",
+     "bytes": 10900,
+     "precached": false
+    },
+    {
+     "path": "shared/debug-overlay.js",
+     "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
+     "precached": true
+    },
+    {
+     "path": "shared/error-boundary.js",
+     "bytes": 9714,
+     "precached": true
+    },
+    {
+     "path": "shared/hub-auth.js",
+     "bytes": 1356,
+     "precached": true
+    },
+    {
+     "path": "shared/info-footer.js",
+     "bytes": 7384,
+     "precached": true
+    },
+    {
+     "path": "shared/info-page.css",
+     "bytes": 1092,
+     "precached": true
+    },
+    {
+     "path": "shared/keyboard-shortcuts.js",
+     "bytes": 7262,
+     "precached": false
+    },
+    {
+     "path": "shared/layout-pref.js",
+     "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/lite-mode.css",
+     "bytes": 3644,
+     "precached": true
+    },
+    {
+     "path": "shared/lite-mode.js",
+     "bytes": 8153,
+     "precached": true
+    },
+    {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
+     "path": "shared/night-mode.css",
+     "bytes": 2951,
+     "precached": true
+    },
+    {
+     "path": "shared/night-mode.js",
+     "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/opening-screen.js",
+     "bytes": 27851,
+     "precached": false
+    },
+    {
+     "path": "shared/pc-shell.css",
+     "bytes": 7277,
+     "precached": true
+    },
+    {
+     "path": "shared/pc-shell.js",
+     "bytes": 23081,
+     "precached": true
+    },
+    {
+     "path": "shared/perf-mark.js",
+     "bytes": 4209,
+     "precached": true
+    },
+    {
+     "path": "shared/profile.js",
+     "bytes": 9880,
+     "precached": true
+    },
+    {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
+     "path": "shared/report-problem.js",
+     "bytes": 23850,
+     "precached": true
+    },
+    {
+     "path": "shared/save-widget.js",
+     "bytes": 106612,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
+     "path": "shared/site-settings.js",
+     "bytes": 11515,
+     "precached": false
+    },
+    {
+     "path": "shared/theme-light-games.css",
+     "bytes": 7674,
+     "precached": false
+    },
+    {
+     "path": "shared/theme.js",
+     "bytes": 3651,
+     "precached": false
+    },
+    {
+     "path": "shared/touch-targets.css",
+     "bytes": 3271,
+     "precached": true
+    },
+    {
+     "path": "shared/tutorial.js",
+     "bytes": 17914,
+     "precached": false
+    },
+    {
+     "path": "shared/whats-new-banner.js",
+     "bytes": 8822,
+     "precached": false
+    }
+   ],
+   "cdn": [
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+     "bytes": 14761,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+     "bytes": 1229099,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+     "bytes": 10088051,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+     "bytes": 2341872,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+     "bytes": 106335,
+     "kind": "pyodide"
+    }
+   ],
+   "bytes": 14403889,
+   "bytes_complete": true
+  },
+  "derelict-garden": {
+   "files": [
+    {
+     "path": "games/derelict-garden/achievements.json",
+     "bytes": 1872,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/achievements.py",
+     "bytes": 3992,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/app-1-core.js",
+     "bytes": 4173,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/app-2-deck.js",
+     "bytes": 16239,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/app-3-panels.js",
+     "bytes": 11767,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/app-4-kit.js",
+     "bytes": 5908,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/app.js",
+     "bytes": 3545,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/changelog.json",
+     "bytes": 399,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/game.py",
+     "bytes": 12006,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/hints.py",
+     "bytes": 4479,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/index.html",
+     "bytes": 17127,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/info.py",
+     "bytes": 3209,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/pc-config.json",
+     "bytes": 1316,
+     "precached": false
+    },
+    {
+     "path": "games/derelict-garden/pc.css",
+     "bytes": 3220,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/pc.html",
+     "bytes": 19111,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/pc.js",
+     "bytes": 1713,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/plants.py",
+     "bytes": 2574,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/plants_real.py",
+     "bytes": 6494,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/plants_ship.py",
+     "bytes": 2579,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/register.json",
+     "bytes": 3315,
+     "precached": false
+    },
+    {
+     "path": "games/derelict-garden/render.py",
+     "bytes": 12558,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/rules.py",
+     "bytes": 5230,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/sections.py",
+     "bytes": 1754,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/sections_1.py",
+     "bytes": 1443,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/sections_2.py",
+     "bytes": 1790,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/sections_3.py",
+     "bytes": 2194,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/settings.js",
+     "bytes": 6639,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/sources.json",
+     "bytes": 2083,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/state.py",
+     "bytes": 7547,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/style.css",
+     "bytes": 16705,
+     "precached": true
+    },
+    {
+     "path": "games/derelict-garden/tools/make_sections.py",
+     "bytes": 10520,
+     "precached": false
+    },
+    {
+     "path": "games/derelict-garden/tools/place.py",
+     "bytes": 5858,
+     "precached": false
+    },
+    {
+     "path": "games/derelict-garden/view.py",
+     "bytes": 8515,
+     "precached": true
+    }
+   ],
+   "shared": [
+    {
+     "path": "ad-bar.css",
+     "bytes": 1932,
+     "precached": true
+    },
+    {
+     "path": "icons/favicon-derelict-garden.svg",
+     "bytes": 380,
+     "precached": false
+    },
+    {
+     "path": "manifest.json",
+     "bytes": 338,
+     "precached": true
+    },
+    {
+     "path": "shared/a11y.css",
+     "bytes": 5411,
+     "precached": true
+    },
+    {
+     "path": "shared/achievement-share.js",
+     "bytes": 13153,
+     "precached": true
+    },
+    {
+     "path": "shared/confirm-dialog.js",
+     "bytes": 10900,
+     "precached": false
+    },
+    {
+     "path": "shared/debug-overlay.js",
+     "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
+     "precached": true
+    },
+    {
+     "path": "shared/error-boundary.js",
+     "bytes": 9714,
+     "precached": true
+    },
+    {
+     "path": "shared/hub-auth.js",
+     "bytes": 1356,
+     "precached": true
+    },
+    {
+     "path": "shared/info-footer.js",
+     "bytes": 7384,
+     "precached": true
+    },
+    {
+     "path": "shared/info-page.css",
+     "bytes": 1092,
+     "precached": true
+    },
+    {
+     "path": "shared/keyboard-shortcuts.js",
+     "bytes": 7262,
+     "precached": false
+    },
+    {
+     "path": "shared/layout-pref.js",
+     "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/lite-mode.css",
+     "bytes": 3644,
+     "precached": true
+    },
+    {
+     "path": "shared/lite-mode.js",
+     "bytes": 8153,
+     "precached": true
+    },
+    {
+     "path": "shared/next-achievement-auto.js",
+     "bytes": 8423,
+     "precached": true
+    },
+    {
+     "path": "shared/night-mode.css",
+     "bytes": 2951,
+     "precached": true
+    },
+    {
+     "path": "shared/night-mode.js",
+     "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/opening-screen.js",
+     "bytes": 27851,
+     "precached": false
+    },
+    {
+     "path": "shared/pc-shell.css",
+     "bytes": 7277,
+     "precached": true
+    },
+    {
+     "path": "shared/pc-shell.js",
+     "bytes": 23081,
+     "precached": true
+    },
+    {
+     "path": "shared/perf-mark.js",
+     "bytes": 4209,
+     "precached": true
+    },
+    {
+     "path": "shared/profile.js",
+     "bytes": 9880,
+     "precached": true
+    },
+    {
+     "path": "shared/readability.css",
+     "bytes": 6148,
+     "precached": true
+    },
+    {
+     "path": "shared/report-problem.js",
+     "bytes": 23850,
+     "precached": true
+    },
+    {
+     "path": "shared/save-widget.js",
+     "bytes": 106612,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx-cues.js",
+     "bytes": 6164,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.css",
+     "bytes": 1039,
+     "precached": true
+    },
+    {
+     "path": "shared/sfx.js",
+     "bytes": 24191,
+     "precached": true
+    },
+    {
+     "path": "shared/site-settings.js",
+     "bytes": 11515,
+     "precached": false
+    },
+    {
+     "path": "shared/theme-light-games.css",
+     "bytes": 7674,
+     "precached": false
+    },
+    {
+     "path": "shared/theme.js",
+     "bytes": 3651,
+     "precached": false
+    },
+    {
+     "path": "shared/touch-targets.css",
+     "bytes": 3271,
+     "precached": true
+    },
+    {
+     "path": "shared/tutorial.js",
+     "bytes": 17914,
+     "precached": false
+    },
+    {
+     "path": "shared/whats-new-banner.js",
+     "bytes": 8822,
+     "precached": false
+    }
+   ],
+   "cdn": [
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+     "bytes": 14761,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.js",
+     "bytes": 1229099,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm",
+     "bytes": 10088051,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/python_stdlib.zip",
+     "bytes": 2341872,
+     "kind": "pyodide"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json",
+     "bytes": 106335,
+     "kind": "pyodide"
+    }
+   ],
+   "bytes": 14398629,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -21152,7 +22317,7 @@
     },
     {
      "path": "shared/site-settings.js",
-     "bytes": 11224,
+     "bytes": 11515,
      "precached": false
     },
     {
@@ -21233,7 +22398,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15112201,
+   "bytes": 15112492,
    "bytes_complete": true
   }
  }

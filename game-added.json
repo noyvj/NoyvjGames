@@ -9,8 +9,10 @@
   "constellations": "2026-10-12",
   "continuum": "2026-09-02",
   "dead-reckoning": "2026-10-08",
+  "derelict-garden": "2026-12-24",
   "drift": "2026-08-08",
   "evidence-hunt": "2026-10-10",
+  "fog-rescue": "2026-12-24",
   "grid": "2026-08-01",
   "heist-committee": "2026-10-08",
   "herd": "2026-08-07",
@@ -43,5 +45,6 @@
   "thaw": "2026-08-07",
   "tide": "2026-08-01",
   "trade-empire": "2026-08-18",
+  "water-works": "2026-12-24",
   "zero-g-shift": "2026-12-23"
 }

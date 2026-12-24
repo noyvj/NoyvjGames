@@ -17,7 +17,7 @@ JMP = _source("1 in 4 people globally still lack access to safe drinking water (
               "https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef")
 WASH = _source("WHO/UNICEF JMP front page, figures for schools in 2025", "washdata.org", "https://washdata.org/")
 FAO = _source("AQUASTAT: water use", "Food and Agriculture Organization of the United Nations",
-              "http://www.fao.org/aquastat/en/overview/methodology/water-use/index.html")
+              "https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html")
 GROUND = _source("Groundwater: What is Groundwater?", "USGS Water Science School",
                  "https://www.usgs.gov/special-topics/water-science-school/science/groundwater-what-groundwater")
 EARTH = _source("How Much Water is There on Earth?", "USGS Water Science School",

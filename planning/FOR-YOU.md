@@ -396,3 +396,23 @@ Recommended: yes.
 ### He11. Should Herd's Ranch of the Week (GF-6) be a local weekly challenge with your own history only, until a backend board exists?
 
 Recommended: yes.
+
+### Fg-R1. Fog Rescue: chapters open after 5 woods of the one before (your usual rule is everything open). Keep the gate, since it brings in the creatures one at a time?
+
+Recommended: yes, keep it.
+
+### Fg-R2. Fog Rescue: a flame mark earned on Easy (up to two extra lanterns) counts the same as on Normal. Is that fine?
+
+Recommended: yes.
+
+### Ww1. Water Works: chapters stay locked until 5 valleys of the chapter before are settled. Keep that?
+
+Recommended: yes.
+
+### Ww2. Water Works: chapters 1 to 4 also have a milder dry year (the plan only named it for chapter 5). Keep it?
+
+Recommended: yes.
+
+### Dg1. Derelict Garden: the "Moss Approves" achievement needs 1,000 fixture placements, far more than finishing the game takes. Lower it to 200?
+
+Recommended: yes.

@@ -61,6 +61,12 @@
    "pyodide_ms": 4349,
    "total_kb": 5899.4
   },
+  "derelict-garden": {
+   "first_interactive_ms": 3845,
+   "own_kb": 542.3,
+   "pyodide_ms": 3844,
+   "total_kb": 5987.0
+  },
   "drift": {
    "first_interactive_ms": 1409,
    "own_kb": 338.7,
@@ -72,6 +78,12 @@
    "own_kb": 342.3,
    "pyodide_ms": 1704,
    "total_kb": 5782.4
+  },
+  "fog-rescue": {
+   "first_interactive_ms": 4199,
+   "own_kb": 512.3,
+   "pyodide_ms": 4187,
+   "total_kb": 5952.8
   },
   "grid": {
    "first_interactive_ms": 1492,
@@ -264,6 +276,12 @@
    "own_kb": 423.9,
    "pyodide_ms": 1672,
    "total_kb": 5864.0
+  },
+  "water-works": {
+   "first_interactive_ms": 3732,
+   "own_kb": 548.2,
+   "pyodide_ms": 3714,
+   "total_kb": 5992.9
   },
   "zero-g-shift": {
    "first_interactive_ms": 3879,

@@ -233,14 +233,14 @@ def test_one_row_per_first_subject_tag_with_real_cards_inside_the_grid(harness):
     h, page = hub(harness)
     got = dict(rows(page))
     assert list(got) == ["climate", "space", "economy", "civilization", "language-learning", "quick", "deep-systems"]
-    assert got["climate"] == ["canopy", "grid", "tide", "aftermath", "herd", "thaw", "loop", "drift"]
-    assert set(got["space"]) == {"sol", "lexis", "stranded", "constellations", "zero-g-shift", "slingshot", "overclock"}   # Lexis has space first, then language learning
+    assert got["climate"] == ["canopy", "grid", "tide", "aftermath", "herd", "thaw", "loop", "drift", "water-works"]
+    assert set(got["space"]) == {"sol", "lexis", "stranded", "constellations", "zero-g-shift", "slingshot", "overclock", "derelict-garden"}   # Lexis has space first, then language learning
     assert got["economy"] == ["trade-empire"] and got["civilization"] == ["continuum"] and got["language-learning"] == ["champ-de-mots"]
-    assert sum(len(v) for v in got.values()) == 44
-    assert page.evaluate("document.querySelectorAll('#game-grid .title-card').length") == 44
+    assert sum(len(v) for v in got.values()) == 47
+    assert page.evaluate("document.querySelectorAll('#game-grid .title-card').length") == 47
     assert page.evaluate("[...document.querySelectorAll('.game-row-title')].map(h => h.tagName).every(t => t === 'H2')")
     assert page.evaluate("[...document.querySelectorAll('.title-card-name')].every(h => h.tagName === 'H3')")
-    assert page.inner_text(".game-row[data-row='climate'] .game-row-count") == "8 games"
+    assert page.inner_text(".game-row[data-row='climate'] .game-row-count") == "9 games"
 
 
 def test_rows_are_keyboard_reachable_with_labelled_scroll_buttons(harness):
@@ -279,7 +279,7 @@ def test_filters_hide_rows_with_no_visible_card_and_the_empty_message_still_work
     visible = "[...document.querySelectorAll('.game-row')].filter(r => !r.hidden).map(r => r.dataset.row)"
     page.select_option("#game-tag-filter", "space")
     page.wait_for_function("document.querySelectorAll('.game-row:not([hidden])').length === 1")
-    assert page.evaluate(visible) == ["space"] and page.inner_text(".game-row[data-row='space'] .game-row-count") == "7 games"
+    assert page.evaluate(visible) == ["space"] and page.inner_text(".game-row[data-row='space'] .game-row-count") == "8 games"
     page.select_option("#game-tag-filter", "")
     page.wait_for_function("document.querySelectorAll('.game-row:not([hidden])').length === 7")
     page.fill("#game-search-input", "zzzzqq")
@@ -307,7 +307,7 @@ def test_calm_filter_hides_rows_it_empties(harness):
     page.wait_for_timeout(300)
     shown_cards = page.evaluate("[...document.querySelectorAll('.title-card')].filter(c => !c.hidden).length")
     shown_rows = page.evaluate("[...document.querySelectorAll('.game-row')].filter(r => !r.hidden).length")
-    assert 0 < shown_cards < 44
+    assert 0 < shown_cards < 47
     assert shown_rows == page.evaluate("new Set([...document.querySelectorAll('.title-card')].filter(c => !c.hidden).map(c => c.closest('.game-row').dataset.row)).size")
 
 

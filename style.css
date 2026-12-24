@@ -2873,3 +2873,42 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #7fc4ff;
 }
+
+/* Fog Rescue: registered by scripts/register_game.py; colours from games/fog-rescue/register.json. */
+.title-card-thumb--fog-rescue {
+  --thumb-glow: #ffd27a;
+  background: radial-gradient(circle at 50% 45%, #ffd27a33 0 30%, transparent 31%), linear-gradient(160deg, #101c1c 0%, #05090a 100%);
+}
+.title-card-thumb--fog-rescue::before {
+  content: "F";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffd27a;
+}
+
+/* Water Works: registered by scripts/register_game.py; colours from games/water-works/register.json. */
+.title-card-thumb--water-works {
+  --thumb-glow: #8fd8f0;
+  background: radial-gradient(circle at 50% 45%, #8fd8f033 0 30%, transparent 31%), linear-gradient(160deg, #12323a 0%, #08141a 100%);
+}
+.title-card-thumb--water-works::before {
+  content: "W";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #8fd8f0;
+}
+
+/* Derelict Garden: registered by scripts/register_game.py; colours from games/derelict-garden/register.json. */
+.title-card-thumb--derelict-garden {
+  --thumb-glow: #9fe0c0;
+  background: radial-gradient(circle at 50% 45%, #9fe0c033 0 30%, transparent 31%), linear-gradient(160deg, #16292a 0%, #0a1110 100%);
+}
+.title-card-thumb--derelict-garden::before {
+  content: "D";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #9fe0c0;
+}

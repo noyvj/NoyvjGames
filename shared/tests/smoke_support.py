@@ -761,6 +761,21 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, repair_the_ships_code_request
+        elif slug == "fog-rescue":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, fog_rescue_request
+        elif slug == "water-works":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, water_works_request
+        elif slug == "derelict-garden":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, derelict_garden_request
         else:
             raise KeyError(slug)
 
@@ -865,9 +880,24 @@ def repair_the_ships_code_request(rng, last):
     return dict(rng.choice([{'action': 'restart'}, {'action': 'open'}, {'action': 'run'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'apply'}, {'action': 'run'}, {'action': 'next'}, {'action': 'level', 'id': 'n1'}, {'action': 'level', 'id': 'c3'}, {'action': 'level', 'id': 's6'}, {'action': 'reset'}, {'action': 'read', 'test': 0}, {'action': 'swap', 'token': 0, 'option': '-'}, {'action': 'swap', 'token': 1, 'option': '>='}, {'action': 'line', 'key': 0, 'option': '    return (front + back) / 2'}, {'action': 'edit', 'code': 'def fuel_left(full, used):\n    return full - used'}, {'action': 'edit', 'code': 'def battery_light(charge):\n    while True:\n        pass'}, {'action': 'run', 'code': 'def fuel_left(full, used):\n    return full - used'}, {'action': 'level', 'id': 'n3'}]))
 
 
+def fog_rescue_request(rng, last):
+    """Fog Rescue: one of the requests listed in games/fog-rescue/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'light', 'n': 0}, {'action': 'light', 'n': 1}, {'action': 'light', 'n': 2}, {'action': 'light', 'n': 3}, {'action': 'light', 'n': 4}, {'action': 'light', 'n': 7}, {'action': 'back'}, {'action': 'restore'}, {'action': 'check'}, {'action': 'hint'}, {'action': 'route'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'wood', 'id': 'c1w3'}, {'action': 'wood', 'id': 'c2w1'}, {'action': 'wood', 'id': 'c5w7'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def water_works_request(rng, last):
+    """Water Works: one of the requests listed in games/water-works/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'buy', 'item': 'a'}, {'action': 'buy', 'item': 'b'}, {'action': 'buy', 'item': 'c'}, {'action': 'buy', 'item': 'm'}, {'action': 'buy', 'item': 'filter'}, {'action': 'buy', 'item': 'wellt'}, {'action': 'buy', 'item': 'wellf'}, {'action': 'buy', 'item': 'res'}, {'action': 'remove', 'item': 'a'}, {'action': 'remove', 'item': 'filter'}, {'action': 'dial', 'channel': 'a', 'value': 40}, {'action': 'dial', 'channel': 'b', 'by': 10}, {'action': 'dial', 'channel': 'c', 'by': -10}, {'action': 'dial', 'channel': 'm', 'value': 100}, {'action': 'undo'}, {'action': 'restart'}, {'action': 'year', 'year': 'dry'}, {'action': 'year', 'year': 'normal'}, {'action': 'hint'}, {'action': 'use'}, {'action': 'again'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'valley', 'id': 'v08'}, {'action': 'valley', 'id': 'v16'}, {'action': 'valley', 'id': 'v23'}, {'action': 'valley', 'id': 'v30'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def derelict_garden_request(rng, last):
+    """Derelict Garden: one of the requests listed in games/derelict-garden/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'book'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'section', 'id': 's1'}, {'action': 'section', 'id': 's2'}, {'action': 'section', 'id': 's5'}, {'action': 'section', 'id': 's12'}, {'action': 'place', 'item': 'soil', 'cell': 6}, {'action': 'place', 'item': 'lamp', 'cell': 10}, {'action': 'place', 'item': 'pipe', 'cell': 12}, {'action': 'place', 'item': 'pipe', 'cell': 15}, {'action': 'place', 'item': 'soil', 'cell': 1}, {'action': 'place', 'item': 'soil', 'cell': 9}, {'action': 'place', 'item': 'pipe', 'cell': 6}, {'action': 'place', 'item': 'lamp', 'cell': 13}, {'action': 'place', 'item': 'vent', 'cell': 9}, {'action': 'place', 'item': 'shade', 'cell': 10}, {'action': 'place', 'item': 'soil', 'cell': 12}, {'action': 'place', 'item': 'pipe', 'cell': 16}, {'action': 'place', 'item': 'pot:nasturtium', 'cell': 18}, {'action': 'place', 'item': 'lamp', 'cell': 0}, {'action': 'place', 'item': 'pipe', 'cell': 5}, {'action': 'move', 'from': 3, 'to': 0}, {'action': 'move', 'from': 5, 'to': 6}, {'action': 'take', 'cell': 3}, {'action': 'take', 'cell': 5}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'apply'}, {'action': 'decor', 'cell': 3, 'item': 'bench'}, {'action': 'decor', 'cell': 3, 'item': ''}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)
