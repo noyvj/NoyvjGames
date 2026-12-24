@@ -126,3 +126,18 @@ def test_the_opening_screen_comes_first_and_new_game_offers_the_bench(base):
         page.click('button:has-text("New Game")')
         assert errors == []
         browser.close()
+
+
+def test_an_achievement_unlocks_with_a_toast_and_shows_in_the_panel(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        add(page, "battery", "lamp")
+        for a, b in (("0a", "1a"), ("1b", "0b")):
+            page.click('[data-t="%s"]' % a)
+            page.click('[data-t="%s"]' % b)
+        assert "Achievement unlocked: First Glow." in page.text_content("#toast")
+        page.click("#achievements-toggle-button")
+        assert page.inner_text("#achievements-toggle-button") == "Achievements (1/14)"
+        assert "Earned" in page.inner_text('[data-achievement-id="first_glow"]')
+        assert page.page_errors == []
+        browser.close()

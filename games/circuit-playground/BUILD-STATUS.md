@@ -13,8 +13,10 @@ Updated after every milestone. Read `planning/circuit-playground-plan.md`, `CLAU
 
 - M5 Standard kit: opening screen, tutorial, `settings.js`, `info.py` + `sources.json` (four sources read 2026-12-24), `changelog.json`, keyboard help, optional sounds (shared/sfx.js, off by default).
 
+- M6 Achievements: 14 in `achievements.py` / `achievements.json`, panel and toast, reachability test through the page's actions.
+
 ## Next
-- M6 Achievements.
+- M7 Desktop boot and wrap-up.
 
 ## Open problems / notes
 - (none yet)

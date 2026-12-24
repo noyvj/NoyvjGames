@@ -1,5 +1,6 @@
 """Circuit Playground -- the one reply the page draws from. The page never works anything out: every number and word comes from here."""
 
+import achievements
 import discoveries
 import drawer
 import goals
@@ -56,7 +57,9 @@ def job_card(bench, sol, cols):
 
 def build(bench, sol, cols, message="", ok=True, can_undo=False, news=()):
     board = bench.board
+    values = achievements.facts(bench)
     return {
+        "achievements": achievements.view(values), "achievements_summary": achievements.summary(values),
         "ok": ok, "message": message, "cols": cols, "svg": render.board_svg(board, sol, cols, {w["slot"] for w in readings.warnings(board, sol)}),
         "cards": [card(board, sol, p) for p in board.sorted_parts()],
         "ends": [{"id": "%d%s" % (p.slot, t), "label": render.end_label(board, "%d%s" % (p.slot, t))}

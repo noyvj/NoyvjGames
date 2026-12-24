@@ -23,6 +23,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 import board as boards
 import discoveries
 import hints
@@ -308,7 +309,11 @@ def handle(request_json):
 
 
 def get_state():
-    return bench.to_dict()
+    data = bench.to_dict()
+    earned = achievements.earned(achievements.facts(bench))
+    if earned:
+        data["achievements_earned"] = earned                     # written for the hub's dashboard, never read back
+    return data
 
 
 def load_state(data):

@@ -7,13 +7,14 @@
     view: null,                // the last whole view the engine returned
     engine: null,
     renderers: [],             // functions each part registers; render() calls them all after every reply
+    knownEarned: null,         // achievement ids earned in the last view (null until the first view, so loading never toasts)
     selected: null,            // the space whose part card is shown (or an empty space chosen for the next part)
     from: null,                // the end a wire is being drawn from
     moving: null,              // the space of the part being moved
     STORE_KEY: "circuit-playground:state",
     BACKUP_KEY: "circuit-playground:state-backup",
     ENGINE_MODULES: ["parts.py", "board.py", "solver.py", "readings.py", "symbols.py", "render.py", "drawer.py", "state.py", "topology.py", "checks.py",
-                     "jobs_1.py", "jobs_2.py", "jobs_3.py", "jobs.py", "discoveries.py", "hints.py", "goals.py", "wall.py", "info.py", "watch.py", "view.py"]
+                     "jobs_1.py", "jobs_2.py", "jobs_3.py", "jobs.py", "discoveries.py", "hints.py", "goals.py", "wall.py", "info.py", "achievements.py", "watch.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
