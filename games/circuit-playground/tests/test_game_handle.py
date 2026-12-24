@@ -117,3 +117,53 @@ def test_unknown_and_broken_requests():
     assert "error" in json.loads(game.handle("{"))
     assert "error" in do(action="fly")
     assert "error" in do(action=["x"])
+
+
+def test_a_job_completes_by_itself_and_stays_done():
+    reply = do(action="job", id="s1")
+    assert reply["job"]["name"] == "First light" and not reply["job"]["done"]
+    b, lamp = place("battery"), place("lamp")
+    do(action="wire", a="%da" % b, b="%da" % lamp)
+    reply = do(action="wire", a="%db" % lamp, b="%db" % b)
+    assert reply["job"]["done"] and reply["totals"]["jobs"] == 1
+    assert "Job done: First light." in reply["news"] and "Discovery: Closed loop." in reply["news"]
+    assert do(action="clear")["job"]["done"]
+
+
+def test_the_hint_ladder_opens_one_rung_at_a_time_and_place_it_counts():
+    assert not do(action="hint")["ok"]
+    do(action="job", id="d1")
+    assert not do(action="place_answer")["ok"]
+    one = do(action="hint")["job"]["hint"]
+    assert one["nudge"] and not one["ghost"]
+    two = do(action="hint")["job"]["hint"]
+    assert "<svg" in two["ghost"] and not two["place"] and len(two["lines"]) >= 2
+    three = do(action="hint")["job"]["hint"]
+    assert three["place"] and len(three["lines"]) > len(two["lines"]) and not do(action="hint")["ok"]
+    reply = do(action="place_answer")
+    assert reply["job"]["done"] and "d1" in game.bench.helped and reply["can_undo"]
+
+
+def test_leaving_a_job_and_unknown_jobs():
+    assert not do(action="job", id="zz")["ok"] and not do(action="job", id=4)["ok"]
+    do(action="job", id="t1")
+    assert do(action="job_leave")["job"] is None
+
+
+def test_goals_show_three_and_move_on():
+    first = [g["id"] for g in do(action="open")["goals"]]
+    assert first == ["glow", "job1", "drawer7"]
+    b, lamp = place("battery"), place("lamp")
+    do(action="wire", a="%da" % b, b="%da" % lamp)
+    reply = do(action="wire", a="%db" % lamp, b="%db" % b)
+    assert "glow" not in [g["id"] for g in reply["goals"]] and len(reply["goals"]) == 3
+
+
+def test_every_job_can_be_finished_through_the_page_actions():
+    import jobs
+    for job in jobs.ALL:
+        do(action="job", id=job["id"])
+        for _ in range(3):
+            do(action="hint")
+        assert do(action="place_answer")["job"]["done"], job["id"]
+    assert len(game.bench.jobs) == 30

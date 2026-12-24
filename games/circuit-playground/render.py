@@ -165,7 +165,9 @@ def describe(board):
     lines = []
     for p in board.sorted_parts():
         value = parts.value_text(p.kind, p.value)
-        lines.append("Place a %s%s in space %d (%s)." % (parts.name(p.kind).lower(), " (%s)" % value if value else "", p.slot + 1, p.label()))
+        kind = "LED" if p.kind == "led" else parts.name(p.kind).lower()
+        article = "an" if kind[0] in "aeio" or kind == "LED" else "a"
+        lines.append("Place %s %s%s in space %d (%s)." % (article, kind, " (%s)" % value if value else "", p.slot + 1, p.label()))
     for a, b in board.wires:
         lines.append("Wire %s to %s." % (end_label(board, a), end_label(board, b)))
     return lines

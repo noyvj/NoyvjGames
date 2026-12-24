@@ -12,7 +12,8 @@
     moving: null,              // the space of the part being moved
     STORE_KEY: "circuit-playground:state",
     BACKUP_KEY: "circuit-playground:state-backup",
-    ENGINE_MODULES: ["parts.py", "board.py", "solver.py", "readings.py", "symbols.py", "render.py", "state.py", "watch.py", "view.py"]
+    ENGINE_MODULES: ["parts.py", "board.py", "solver.py", "readings.py", "symbols.py", "render.py", "state.py", "topology.py", "checks.py",
+                     "jobs_1.py", "jobs_2.py", "jobs_3.py", "jobs.py", "discoveries.py", "hints.py", "goals.py", "wall.py", "watch.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
@@ -64,7 +65,7 @@
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
     if (result.placed !== undefined) A.selected = result.placed;
-    A.showToast(result.ok ? "" : result.message);
+    A.showToast(!result.ok ? result.message : (result.news || []).join(" "));
     A.render();
     if (request.action !== "open" && request.action !== "layout" && result.message) A.announce(result.message);
     if (request.action !== "open" && request.action !== "layout") A.persist();

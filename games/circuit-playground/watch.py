@@ -3,6 +3,8 @@
 
 import zlib
 
+import discoveries
+import jobs
 import readings
 import state
 
@@ -15,6 +17,8 @@ def signature(board):
 
 
 def observe(bench, sol):
+    """Update what has been met, found and done; returns the sentences worth saying."""
+    said = []
     board = bench.board
     bench.met |= {p.kind for p in board.parts.values()}
     if board.wires:
@@ -33,3 +37,11 @@ def observe(bench, sol):
     elif flowing and "too_much_pending" in bench.flags:
         bench.flags.discard("too_much_pending")
         bench.flags.add("too_much_fixed")
+    new = discoveries.find(board, sol, bench.found)
+    bench.found |= new
+    said += ["Discovery: %s." % d[1] for d in discoveries.ALL if d[0] in new]
+    job = jobs.BY_ID.get(bench.job)
+    if job and job["id"] not in bench.jobs and jobs.passes(job, board, sol):
+        bench.jobs.add(job["id"])
+        said.append("Job done: %s." % job["name"])
+    return said

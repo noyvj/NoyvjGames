@@ -34,13 +34,58 @@
     <h1>Circuit Playground</h1>
   </div>
   <div class="game-toolbar">
+    <button id="jobs-toggle-button" type="button" aria-expanded="false" aria-controls="jobs-panel">Jobs</button>
+    <button id="wall-toggle-button" type="button" aria-expanded="false" aria-controls="wall-panel">Wall</button>
   </div>
   <p class="tagline">A quiet workbench at Lowfield Station. Add parts, join their ends with wires, and read the volts and amps. Nothing breaks and nothing is timed.</p>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
+  <section id="jobs-panel" class="panel" hidden aria-labelledby="jobs-heading">
+    <h2 id="jobs-heading">Workbench jobs</h2>
+    <p class="note">All thirty are open, in any order. A job finishes by itself when every line of its list is ticked.</p>
+    <div id="jobs-body"></div>
+  </section>
+  <section id="wall-panel" class="panel" hidden aria-labelledby="wall-heading">
+    <h2 id="wall-heading">Workshop Wall</h2>
+    <p id="wall-percent" class="note"></p>
+    <h3>Parts Drawer</h3>
+    <ul id="wall-drawer" class="wall-grid"></ul>
+    <h3>Discoveries</h3>
+    <ul id="wall-discoveries" class="wall-grid"></ul>
+    <h3>Job tags</h3>
+    <ul id="wall-tags" class="tag-row"></ul>
+  </section>
+
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Parts met</span><span id="stat-met" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Jobs done</span><span id="stat-jobs" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Discoveries</span><span id="stat-found" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Boards built</span><span id="stat-built" class="stat-value">0</span></div>
+  </section>
+
+  <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
+
+  <section id="job-card" class="panel" hidden aria-labelledby="job-heading">
+    <h2 id="job-heading">Job</h2>
+    <p id="job-brief"></p>
+    <ul id="job-checks" class="check-list" aria-live="polite"></ul>
+    <p id="job-done" class="job-done" hidden></p>
+    <div class="bench-buttons">
+      <button id="job-fresh-button" type="button" data-testid="circuit-playground-job-fresh">Start from an empty board</button>
+      <button id="job-next-button" type="button" data-testid="circuit-playground-job-next">Next job</button>
+      <button id="job-leave-button" type="button" data-testid="circuit-playground-job-leave">Put the job down</button>
+    </div>
+    <div id="hint-box" class="hint-box" tabindex="-1">
+      <p class="note">Stuck? Three small steps, one press each, only when you ask. The job still counts.</p>
+      <div class="bench-buttons">
+        <button id="hint-button" type="button" data-testid="circuit-playground-hint">Would you like a suggestion?</button>
+        <button id="place-answer-button" type="button" data-testid="circuit-playground-place-answer" hidden>Place it</button>
+      </div>
+      <p id="hint-nudge" hidden></p>
+      <div id="hint-ghost" class="hint-ghost"></div>
+      <ol id="hint-lines" class="hint-lines"></ol>
+    </div>
   </section>
 
   <section id="bench-panel" class="panel" tabindex="-1" aria-labelledby="bench-heading">
@@ -104,6 +149,7 @@
 <script src="app-1-core.js"></script>
 <script src="app-2-board.js"></script>
 <script src="app-3-panels.js"></script>
+<script src="app-4-jobs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

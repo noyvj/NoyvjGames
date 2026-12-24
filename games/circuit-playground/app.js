@@ -9,7 +9,7 @@
   function wire() {
     $("toast").addEventListener("click", function () { A.showToast(""); });
     A.wireBoard();
-    if (A.wirePanels) A.wirePanels();
+    A.wirePanels();
     if (A.wireKit) A.wireKit();
     $("reset-button").addEventListener("click", function () {
       A.askThen("circuit-playground-reset", "Start the whole bench over? The board, your jobs, discoveries and drawer will be erased.", "Erase it", function () {

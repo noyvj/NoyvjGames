@@ -14,12 +14,19 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   wire {a, b} | unwire {a, b} join or part two ends ("3a"); joining two ends that are already joined parts them
   step | discharge {slot}     move the capacitors one Step on, or empty one
   undo | clear                clear keeps everything found and can be undone
+  job {id} | job_leave        work on a Workbench job (it completes by itself when every check is met)
+  job_fresh                   an empty board for the job (can be undone)
+  hint                        the next rung of the job's ladder: nudge, half a board, the whole board
+  place_answer                put the suggested board down (only once the third rung is open; can be undone)
   reset                       forget everything and start again
 """
 
 import json
 
 import board as boards
+import discoveries
+import hints
+import jobs
 import parts
 import readings
 import solver
@@ -39,8 +46,8 @@ def _solve():
 
 def _view(message="", ok=True):
     sol = _solve()
-    watch.observe(bench, sol)
-    return view.build(bench, sol, cols, message, ok, bool(_undo))
+    news = watch.observe(bench, sol)
+    return view.build(bench, sol, cols, " ".join([message] + news).strip(), ok, bool(_undo), news)
 
 
 def _no(message):
@@ -227,6 +234,47 @@ def clear(_request):
     return _view("The board is clear. Undo brings it back.")
 
 
+def pick_job(request):
+    job = jobs.BY_ID.get(request.get("id")) if isinstance(request.get("id"), str) else None
+    if job is None:
+        return _no("There is no such job.")
+    bench.job = job["id"]
+    return _view("Job: %s. %s" % (job["name"], job["brief"]))
+
+
+def job_leave(_request):
+    bench.job = None
+    return _view("Job put down. The board stays as it is.")
+
+
+def job_fresh(_request):
+    if not bench.board.parts:
+        return _view("The board is already empty.")
+    _remember()
+    bench.board = boards.Board()
+    return _view("An empty board. Undo brings the old one back.")
+
+
+def hint(_request):
+    if bench.job is None:
+        return _no("Pick a Workbench job first: hints are about a job.")
+    rung = bench.hints.get(bench.job, 0)
+    if rung >= hints.MAX_RUNG:
+        return _no("That is every hint there is for this job.")
+    bench.hints[bench.job] = rung + 1
+    words = ("Nudge opened.", "Half of a working board is drawn below.", "The whole board is drawn below, with a button to place it.")
+    return _view(words[rung])
+
+
+def place_answer(_request):
+    if bench.job is None or bench.hints.get(bench.job, 0) < hints.MAX_RUNG:
+        return _no("Open all three hint steps first.")
+    _remember()
+    bench.board = boards.from_text(jobs.BY_ID[bench.job]["ref"])
+    bench.helped.add(bench.job)
+    return _view("The suggested board is on the bench. Undo brings yours back.")
+
+
 def layout(request):
     global cols
     if request.get("cols") not in (3, 4, 6):
@@ -243,7 +291,8 @@ def reset(_request):
 
 ACTIONS = {"open": lambda _r: _view(), "layout": layout, "place": place, "remove": remove, "move": move, "flip": flip, "value": value,
            "toggle": toggle, "hold": hold, "pot": pot, "wire": wire, "unwire": unwire, "step": step, "discharge": discharge,
-           "undo": undo, "clear": clear, "reset": reset}
+           "undo": undo, "clear": clear, "job": pick_job, "job_leave": job_leave, "job_fresh": job_fresh, "hint": hint,
+           "place_answer": place_answer, "reset": reset}
 
 
 def handle(request_json):
@@ -263,7 +312,7 @@ def get_state():
 
 
 def load_state(data):
-    bench.load(data)
+    bench.load(data, jobs.IDS, discoveries.IDS)
     _undo.clear()
     _refresh_view()
 

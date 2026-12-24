@@ -1,4 +1,4 @@
-/* Circuit Playground, part 3: the stats strip, the warnings and the readings list. Glue only. */
+/* Circuit Playground, part 3: the stats strip, the warnings, the readings list and the three goals. Glue only. */
 (function () {
   "use strict";
 
@@ -9,6 +9,30 @@
     var t = A.view.totals;
     setText($("stat-met"), t.met + "/" + t.of_parts);
     setText($("stat-built"), String(t.built));
+    setText($("stat-jobs"), t.jobs + "/" + t.of_jobs);
+    setText($("stat-found"), t.found + "/" + t.of_found);
+  }
+
+  function renderGoals() {
+    var list = $("goals-list");
+    var sig = A.view.goals.map(function (g) { return g.id + g.have; }).join(",");
+    if (list.dataset.sig === sig) return;
+    list.dataset.sig = sig;
+    list.textContent = "";
+    if (!A.view.goals.length) { list.appendChild(el("li", null, "Every goal is done. The wall is full.")); return; }
+    A.view.goals.forEach(function (g) {
+      var li = el("li");
+      li.appendChild(el("strong", null, g.label + ": "));
+      li.appendChild(document.createTextNode(g.description + " "));
+      var bar = el("span", "bar");
+      bar.setAttribute("aria-hidden", "true");
+      var fill = el("span", "bar-fill");
+      fill.style.width = Math.round(100 * g.have / g.need) + "%";
+      bar.appendChild(fill);
+      li.appendChild(bar);
+      li.appendChild(el("span", "goal-count", " " + g.have + "/" + g.need));
+      list.appendChild(li);
+    });
   }
 
   function renderWarnings() {
@@ -31,5 +55,5 @@
     if (!A.view.cards.length) list.appendChild(el("li", null, "The board is empty."));
   }
 
-  A.renderers.push(renderStats, renderWarnings, renderReadings);
+  A.renderers.push(renderStats, renderWarnings, renderReadings, renderGoals);
 })();

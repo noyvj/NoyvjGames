@@ -49,3 +49,23 @@ def test_drag_to_wire_move_and_fit_a_phone(base):
         assert page.evaluate("document.documentElement.scrollWidth") <= 320
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_job_finished_with_the_hint_ladder_and_the_wall_fills(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 360, 760)
+        page.click("#jobs-toggle-button")
+        page.click('[data-testid="circuit-playground-job-s4"]')
+        assert "Tame the LED" in page.text_content("#job-heading")
+        for _ in range(3):
+            page.click('[data-testid="circuit-playground-hint"]')
+        assert page.query_selector("#hint-ghost svg") and page.inner_text("#hint-lines")
+        page.click('[data-testid="circuit-playground-place-answer"]')
+        page.click('[role="dialog"] button:has-text("Place it"), [role="alertdialog"] button:has-text("Place it")')
+        page.wait_for_selector("#job-done", state="visible")
+        assert page.inner_text("#stat-jobs") == "1/30"
+        page.click("#wall-toggle-button")
+        assert "LED with a resistor" in page.inner_text("#wall-discoveries")
+        assert page.evaluate("document.documentElement.scrollWidth") <= 360
+        assert page.page_errors == []
+        browser.close()

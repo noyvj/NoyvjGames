@@ -7,8 +7,10 @@ Updated after every milestone. Read `planning/circuit-playground-plan.md`, `CLAU
 
 - M2 Bench UI (sandbox playable): `render.py`, `symbols.py`, `view.py`, `state.py`, `watch.py`, `game.py`, `app*.js`, save contract, browser tests.
 
+- M3 Jobs and Discoveries: `jobs_1..3.py` (30 jobs with reference and near-miss boards), `checks.py`, `topology.py`, `discoveries.py` (20), `hints.py`, `goals.py`, `wall.py`, `app-4-jobs.js`.
+
 ## Next
-- M3 Jobs and Discoveries.
+- M4 Parts and polish.
 
 ## Open problems / notes
 - (none yet)

@@ -1,9 +1,14 @@
 """Circuit Playground -- the one reply the page draws from. The page never works anything out: every number and word comes from here."""
 
+import discoveries
+import goals
+import hints
+import jobs
 import parts
 import readings
 import render
 import symbols
+import wall
 
 
 def _values(kind):
@@ -34,7 +39,17 @@ def card(board, sol, part):
     return out
 
 
-def build(bench, sol, cols, message="", ok=True, can_undo=False):
+def job_card(bench, sol, cols):
+    job = jobs.BY_ID.get(bench.job)
+    if job is None:
+        return None
+    set_name = next(name for _i, name, members in jobs.SETS if job in members)
+    return {"id": job["id"], "name": job["name"], "set": set_name, "brief": job["brief"], "done": job["id"] in bench.jobs,
+            "checks": [{"words": w, "met": m} for w, m in jobs.results(job, bench.board, sol)],
+            "hint": hints.view(job, bench.hints.get(job["id"], 0), cols)}
+
+
+def build(bench, sol, cols, message="", ok=True, can_undo=False, news=()):
     board = bench.board
     return {
         "ok": ok, "message": message, "cols": cols, "svg": render.board_svg(board, sol, cols),
@@ -46,6 +61,9 @@ def build(bench, sol, cols, message="", ok=True, can_undo=False):
         "no_ground": bool(board.of("battery")) and not board.of("ground"),
         "drawer": [{"kind": k, "name": parts.name(k), "icon": symbols.icon(k), "met": k in bench.met, "placeable": k != "wire"}
                    for k in parts.ORDER],
-        "totals": {"met": len(bench.met), "of_parts": len(parts.ORDER), "built": len(bench.built)},
+        "totals": {"met": len(bench.met), "of_parts": len(parts.ORDER), "built": len(bench.built), "jobs": len(bench.jobs),
+                   "of_jobs": len(jobs.ALL), "found": len(bench.found), "of_found": len(discoveries.ALL)},
+        "news": list(news), "job": job_card(bench, sol, cols), "job_sets": wall.job_sets(bench), "wall": wall.view(bench),
+        "goals": goals.next_goals(bench),
         "has_capacitor": bool(board.of("capacitor")), "can_undo": can_undo,
     }
