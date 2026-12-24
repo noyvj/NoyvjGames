@@ -36,6 +36,7 @@
     $("ship-bar").setAttribute("aria-valuenow", String(s.percent));
     $("ship-bar-fill").style.width = s.percent + "%";
     setText($("ship-percent"), s.percent + "% online");
+    $("ship-done").hidden = s.fixed < s.total;
   }
 
   function renderStats() {

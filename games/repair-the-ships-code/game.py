@@ -113,7 +113,10 @@ class Game:
             words = " " + stopped["plain"] if stopped else ""
             return self.view("%d of %d tests pass.%s" % (green, total, words))
         self.succeed(lid, attempt)
-        return self.view("All %d tests pass. %s is online." % (total, lv["title"]))
+        words = "All %d tests pass. %s is online." % (total, lv["title"])
+        if len(self.state["fixed"]) == levels.TOTAL:
+            words += " That was the last one: the Wren is awake."
+        return self.view(words)
 
     def succeed(self, lid, attempt):
         def add(key):

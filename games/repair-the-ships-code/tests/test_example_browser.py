@@ -54,3 +54,21 @@ def test_the_hint_ladder_apply_and_bestiary(base):
         assert page.text_content("#level-title") == "Air planner"
         assert page.page_errors == []
         browser.close()
+
+
+def test_every_system_can_be_repaired_in_the_page(base):
+    """All 36 in the real Python inside the browser: paste each reference repair and press Run."""
+    import levels
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        for lv in levels.ALL:
+            page.click('#ship-map [data-id="%s"]' % lv["id"])
+            page.fill("#code", lv["fix"])
+            page.click("#run-button")
+            assert "online" in page.text_content("#run-message"), (lv["id"], page.text_content("#run-message"))
+        assert page.is_visible("#ship-done") and page.text_content("#ship-percent") == "100% online"
+        page.reload()
+        page.wait_for_function("window.pyodide && document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        page.wait_for_function("document.querySelector('#ship-percent').textContent === '100% online'", timeout=10000)
+        assert page.page_errors == []
+        browser.close()
