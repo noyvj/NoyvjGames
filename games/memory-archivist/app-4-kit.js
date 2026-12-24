@@ -116,7 +116,8 @@
     ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
     if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
     if (window.NoyvjDifficulty) {
-      window.NoyvjDifficulty.mount("#difficulty-slot", { game: GAME, collapsible: true, descriptions: DIFF_TEXT });
+      window.NoyvjDifficulty.mount("#difficulty-slot", { game: GAME, collapsible: true, descriptions: DIFF_TEXT,
+        note: "Normal is the game as designed, and every achievement can be earned on any level. Easy and Hard only change the help you get, and you can switch at any time." });
       window.NoyvjDifficulty.onChange(function (d) { if (d.game === GAME) A.sendDifficulty(); });
     }
   };
