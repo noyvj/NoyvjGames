@@ -89,6 +89,38 @@
     return el("span", { "class": "odds odds-" + odds.word }, [HC.ODDS_GLYPH[odds.word] + " " + odds.label]);
   };
 
+  // ---- difficulty (AN-17, shared/difficulty.js). Page only: no job, die or save differs between the levels. ----
+  HC.level = function () { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("heist-committee") : "normal"; };
+  HC.showOdds = function () { return HC.level() !== "hard"; };
+  var METHOD_TIPS = {
+    board: "Method: a bad night still pays a little and you can retry, so take a job to learn what goes wrong there.",
+    scout: "Method: scouting shows you trouble before it lands. What you learn here decides who is worth hiring.",
+    recruit: "Method: first cover what the goals need, then look for a second person who can handle the trouble you scouted.",
+    plan: "Method: place the goal actions first, clear every warning in the checklist, then put Standby where you expect trouble.",
+    playback: "Method: each line says why it happened. Note the first thing that went wrong.",
+    payout: "Method: find the link that started the chain, change only that, and retry the same night.",
+  };
+  function renderDifficulty(view) {
+    var tip = $("method-tip");
+    tip.hidden = HC.level() !== "easy";
+    tip.textContent = tip.hidden ? "" : METHOD_TIPS[view.phase] || "";
+  }
+  var DIFF_TEXT = {
+    easy: "A short method tip on every screen.",
+    normal: "The game as before, with the odds shown on every planned action.",
+    hard: "No odds or scores while planning: judge each action from your crew's skills. The checklist still warns you.",
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    var ui = window.NoyvjDifficulty.mount("#difficulty-slot", {
+      game: "heist-committee", collapsible: true, descriptions: DIFF_TEXT,
+      note: "Normal is the game as designed. Every job and achievement is open at every level, and you can change your mind at any time.",
+    });
+    if (window.NOYVJ_LAYOUT === "pc" && ui) ui.element.querySelector("details").open = false;   // the Desktop page does not scroll
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "heist-committee") HC.render(); });
+    HC.onRender.push(renderDifficulty);
+  }
+
   // ---- talking to the engine -------------------------------------------------------------------
   // The engine never reads the clock: every request carries the UTC date the view sees.
   HC.utcToday = function () { return new Date().toISOString().slice(0, 10); };
@@ -454,6 +486,7 @@
   function wirePanelsAfter() { /* panels are wired in wireGlobal; kept for symmetry */ }
 
   async function boot() {
+    wireDifficulty();
     var pyodide = await window.loadPyodide();
     for (var i = 0; i < ENGINE_MODULES.length; i++) {
       var source = await (await fetch(ENGINE_MODULES[i])).text();

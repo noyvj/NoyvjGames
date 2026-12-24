@@ -90,6 +90,7 @@
 <!-- Pyodide is loaded by app.js after first paint, so this shell is readable before the engine is warm. -->
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
 </head>
 <body>
@@ -144,6 +145,9 @@
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
+
+  <div id="difficulty-slot"></div>
+  <p id="method-tip" class="note" hidden></p>
 
   <div id="hud" class="hud" aria-label="The committee's purse">
     <span class="hud-item"><span class="hud-label">Cash</span> <b id="hud-cash" data-testid="heist-cash">0</b></span>
@@ -272,6 +276,7 @@
   // at the cash strip, which the Desktop layout shows as readout chips. app.js asks this function which steps to run.
   window.heistTutorialSteps = function (classicSteps) { return window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app.js"></script>
 <script src="plan.js"></script>
 <script src="play.js"></script>

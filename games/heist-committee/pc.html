@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "minutes-panel", "toggle": "minutes-toggle-button", "title": "Minutes of the Committee"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "How it works"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#toast", "#engine-status"], "stage": ["#main-stage"], "side": [], "hidden": [".tagline", "#hud"]}; window.NOYVJ_PC_HINTS = [["←↑↓→", "Move over the timeline"], ["Enter", "Place the armed action"], ["1-9", "Arm an action"], ["Del", "Clear a cell"], ["S", "Standby"], ["Ctrl+Z", "Undo"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["Ctrl+C", "Copy selected actions"], ["Ctrl+V", "Paste to target row"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["minutes-toggle-button", "📜"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": []}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = [[".plan-controls", ".plan-side"]]; window.NOYVJ_PC_READOUTS = [["#hud-cash", "💰", "Cash"], ["#hud-rep", "⭐", "Reputation"], ["#hud-status", "🎬", "Now"]]; window.NOYVJ_PC_SIDE_LABEL = "Crew and checks";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "minutes-panel", "toggle": "minutes-toggle-button", "title": "Minutes of the Committee"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "How it works"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#difficulty-slot", "#method-tip", "#toast", "#engine-status"], "stage": ["#main-stage"], "side": [], "hidden": [".tagline", "#hud"]}; window.NOYVJ_PC_HINTS = [["←↑↓→", "Move over the timeline"], ["Enter", "Place the armed action"], ["1-9", "Arm an action"], ["Del", "Clear a cell"], ["S", "Standby"], ["Ctrl+Z", "Undo"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["Ctrl+C", "Copy selected actions"], ["Ctrl+V", "Paste to target row"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["minutes-toggle-button", "📜"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": []}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = [[".plan-controls", ".plan-side"]]; window.NOYVJ_PC_READOUTS = [["#hud-cash", "💰", "Cash"], ["#hud-rep", "⭐", "Reputation"], ["#hud-status", "🎬", "Now"]]; window.NOYVJ_PC_SIDE_LABEL = "Crew and checks";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="heist-committee" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Heist Committee - NoyvjGames (Desktop)</title>
@@ -95,6 +95,7 @@
 <!-- Pyodide is loaded by app.js after first paint, so this shell is readable before the engine is warm. -->
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
 </head>
 <body>
@@ -149,6 +150,9 @@
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
+
+  <div id="difficulty-slot"></div>
+  <p id="method-tip" class="note" hidden></p>
 
   <div id="hud" class="hud" aria-label="The committee's purse">
     <span class="hud-item"><span class="hud-label">Cash</span> <b id="hud-cash" data-testid="heist-cash">0</b></span>
@@ -277,6 +281,7 @@
   // at the cash strip, which the Desktop layout shows as readout chips. app.js asks this function which steps to run.
   window.heistTutorialSteps = function (classicSteps) { return window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app.js"></script>
 <script src="plan.js"></script>
 <script src="play.js"></script>
