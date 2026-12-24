@@ -103,3 +103,15 @@ def test_a_long_press_on_a_ship_opens_a_round_menu_that_sends_assigns_and_rename
         menu.locator("button", has_text="Send to Ferrum Forge").tap()
         assert state(page, "s.ships['1'].destination") == "ferrum"
         assert page.errors == []
+
+
+def test_send_all_idle_ships_uses_each_route_and_lists_the_ones_without(base):
+    with phone(base) as page:
+        page.evaluate("TradeUI.assign('1', ['aurum', 'ferrum']); TradeUI.assign('2', ['verdant', 'cryo'])")
+        page.locator("#te-send-all-row button").tap()
+        text = page.locator("#te-sheet:not([hidden])").inner_text()
+        assert "Sent (2)" in text and "Aurum Station → Ferrum Forge" in text
+        assert "Not sent (2)" in text and "has no route yet" in text
+        assert state(page, "[s.ships['1'].destination, s.ships['2'].destination, s.ships['3'].location]") == ["ferrum", "cryo", "ferrum"]
+        assert overflow(page) <= 0
+        assert page.errors == []

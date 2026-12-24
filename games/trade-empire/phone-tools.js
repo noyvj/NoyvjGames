@@ -32,6 +32,29 @@
       if (again) again.focus({ preventScroll: true });
     }
   });
+  /* ---- R4-TEMO-4: one button sends every idle ship back along its route, then says what happened ---- */
+  var sendAllButton = ui.el("div", "te-send-all-row", "te-phone-only");
+  sendAllButton.innerHTML = ui.button("Send all idle ships", "sendAll", {});
+  strip.after(sendAllButton);
+  ui.actions.sendAll = function () {
+    var out = ui.call("send_all", { assigned: ui.get("assigned", {}), priority: ui.get("priority", {}) });
+    if (!out) return;
+    ui.refresh();
+    ui.openSheet(function () {
+      var sent = out.sent.map(function (o) {
+        return "<li>" + ui.esc(o.name) + ": " + ui.esc(ui.colonyName(o.from)) + " → " + ui.esc(ui.colonyName(o.to)) + ", " +
+          o.qty + " " + ui.esc(o.good) + ", " + ui.money(o.credits) + ", " + o.ticks + " ticks</li>";
+      }).join("");
+      var skipped = out.skipped.map(function (o) {
+        return "<li>" + ui.esc(o.name) + " (at " + ui.esc(ui.colonyName(o.at)) + ") " + ui.esc(o.reason) + ". " +
+          ui.button("Choose for " + o.name, "openShip", { ship: o.ship }) + "</li>";
+      }).join("");
+      var html = (sent ? "<h3>Sent (" + out.sent.length + ")</h3><ul class='te-list'>" + sent + "</ul>" : "") +
+        (skipped ? "<h3>Not sent (" + out.skipped.length + ")</h3><ul class='te-list'>" + skipped + "</ul>" : "");
+      return { title: "Send all idle ships", html: html || "<p>No ship is idle: they are all flying, automated or away.</p>" };
+    });
+  };
+
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
 
