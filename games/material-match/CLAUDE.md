@@ -15,13 +15,13 @@ Source: the Quick ideas round (G8), owner-approved: "pick materials for a tool o
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Materials table with sources, brief format, checker, margin solver, chapter 1 (8 briefs) with proofs | Not started |
-| 2 | Shelf UI | Material cards, sort and filter, assign, verdict note, workshop floor, save contract. Playable slice | Not started |
-| 3 | Chapters 2-4, book, hints | 24 more briefs, Materials Book, point-of-view notes, hint ladder, three-goals strip | Not started |
-| 4 | Chapter 5 | 8 more briefs (40 in all), pick-two briefs. First complete game | Not started |
-| 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources and value check, What's New, keyboard help, light theme, accessibility pass | Not started |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
-| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
+| 1 | Engine | Materials table with sources, brief format, checker, margin solver, chapter 1 (8 briefs) with proofs | Done |
+| 2 | Shelf UI | Material cards, sort and filter, assign, verdict note, workshop floor, save contract. Playable slice | Done |
+| 3 | Chapters 2-4, book, hints | 24 more briefs, Materials Book, point-of-view notes, hint ladder, three-goals strip | Done |
+| 4 | Chapter 5 | 8 more briefs (40 in all), pick-two briefs. First complete game | Done |
+| 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources and value check, What's New, keyboard help, light theme, accessibility pass | Done |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
+| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Done |
 
 ## Working conventions
 - Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag material-match-milestone-0N`.

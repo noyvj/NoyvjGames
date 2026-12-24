@@ -1,0 +1,165 @@
+{
+  "name": "Material Match",
+  "working_title": true,
+  "blurb": "A quiet workshop puzzle: pick the right material for a hammer head, a window or a hull plate by its real properties, each read from a named source. Forty jobs, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#f2c078",
+  "bg": [
+    "#2a231a",
+    "#12100d"
+  ],
+  "status": "All 7 folder milestones complete: you run the supply shelf at Rook Workshop and pick materials by their figures (30 materials with every figure sourced, 40 briefs in five chapters including two-part ones, each proved solvable, a Materials Book, points of view, a hint ladder, three goals, 14 achievements, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "brief",
+      "id": "t1"
+    },
+    {
+      "action": "brief",
+      "id": "t8"
+    },
+    {
+      "action": "brief",
+      "id": "b8"
+    },
+    {
+      "action": "brief",
+      "id": "s7"
+    },
+    {
+      "action": "brief",
+      "id": "e4"
+    },
+    {
+      "action": "brief",
+      "id": "e5"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "about"
+    },
+    {
+      "action": "part",
+      "id": "head"
+    },
+    {
+      "action": "part",
+      "id": "jaw"
+    },
+    {
+      "action": "part",
+      "id": "grip"
+    },
+    {
+      "action": "put",
+      "material": "steel"
+    },
+    {
+      "action": "put",
+      "material": "stainless"
+    },
+    {
+      "action": "put",
+      "material": "rubber"
+    },
+    {
+      "action": "put",
+      "material": "concrete"
+    },
+    {
+      "action": "put",
+      "material": "copper"
+    },
+    {
+      "action": "put",
+      "material": "cork"
+    },
+    {
+      "action": "put",
+      "material": "pine"
+    },
+    {
+      "action": "put",
+      "material": "acrylic"
+    },
+    {
+      "action": "put",
+      "material": "tungsten"
+    },
+    {
+      "action": "take",
+      "part": "head"
+    },
+    {
+      "action": "take",
+      "part": "jaw"
+    },
+    {
+      "action": "check"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "useanswer"
+    },
+    {
+      "action": "check"
+    },
+    {
+      "action": "note",
+      "index": 0
+    },
+    {
+      "action": "note",
+      "index": 1
+    },
+    {
+      "action": "sort",
+      "by": "density",
+      "descending": true
+    },
+    {
+      "action": "sort",
+      "by": "crush",
+      "descending": false
+    },
+    {
+      "action": "sort",
+      "by": "name",
+      "descending": false
+    },
+    {
+      "action": "filter",
+      "family": "metal"
+    },
+    {
+      "action": "filter",
+      "clear": true
+    },
+    {
+      "action": "filter",
+      "prop": "thermal",
+      "op": "max",
+      "limit": 1
+    },
+    {
+      "action": "clearfilter"
+    }
+  ],
+  "smoke_steps": 400
+}

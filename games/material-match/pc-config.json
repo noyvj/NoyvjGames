@@ -1,0 +1,38 @@
+{
+  "windows": [
+    ["book-panel", "book-toggle-button", "Materials Book"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Material Match"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["book-toggle-button", "📖"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#goals"],
+    "stage": ["#shelf-panel"],
+    "side": ["#brief-panel", "#floor-panel", ".legend"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "The brief",
+  "hints": [
+    ["Tab", "Move between controls"],
+    ["Enter", "Press or put on a part"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
