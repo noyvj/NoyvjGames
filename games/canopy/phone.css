@@ -21,6 +21,46 @@
   /* R4-CAMO-4: an open plot sheet sits above the docked action panel, not under it. */
   .plot-sheet:not([hidden]) { z-index: 200; max-height: 80vh; overflow-y: auto; }
 
+  /* R4-CAMO-5: Tend, Golden and Replant in an arc a thumb can reach, above the dock and its pills. */
+  .thumb-arc {
+    position: fixed;
+    z-index: 148;
+    bottom: calc(var(--action-dock-h, 90px) + 50px + 52px);
+    right: 0.4rem;
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+  }
+  .thumb-arc button {
+    position: absolute;
+    pointer-events: auto;
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    padding: 0.15rem;
+    border-radius: 50%;
+    border: 2px solid #9bc873;
+    background: #14221a;
+    color: #f0f4ee;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  .thumb-arc button:disabled { border-style: dashed; border-color: #8a948c; color: #b9c2ba; }
+  #arc-tend { right: 90px; bottom: 0; }
+  #arc-golden { right: 64px; bottom: 64px; }
+  #arc-replant { right: 0; bottom: 90px; }
+  #arc-swap { right: 0; bottom: 0; width: 44px; height: 44px; font-size: 1rem; }
+  .thumb-arc[data-side="left"] { right: auto; left: 0.4rem; }
+  .thumb-arc[data-side="left"] #arc-tend { right: auto; left: 90px; }
+  .thumb-arc[data-side="left"] #arc-golden { right: auto; left: 64px; }
+  .thumb-arc[data-side="left"] #arc-replant { right: auto; left: 0; }
+  .thumb-arc[data-side="left"] #arc-swap { right: auto; left: 0; }
+  html.canopy-has-arc body { padding-bottom: calc(var(--action-dock-h, 90px) + 50px + 200px); }
+
+  /* A tapped plot's tooltip must not widen a narrow screen. */
+  .plot-tooltip { box-sizing: border-box; max-width: calc(100vw - 16px); white-space: normal; }
+
   /* The longest toolbar pickers must not push a 320px screen sideways. */
   .grid-size-label, .grid-size-label select { max-width: 100%; min-width: 0; }
 }

@@ -55,5 +55,97 @@
     if (showResumedPlot()) window.clearInterval(waitForEngine);
   }, 300);
 
+  // --- R4-CAMO-5: the three most useful buttons in a thumb arc --------------------------------------------------
+  var PHONE = window.matchMedia("(max-width: 640px)");
+  var SIDE_KEY = "canopy-arc-side";
+  var arc = null;
+  var forestInView = true;
+
+  function makeButton(id, label, name, onClick) {
+    var el = document.createElement("button");
+    el.type = "button";
+    el.id = id;
+    el.textContent = label;
+    el.setAttribute("aria-label", name);
+    el.title = name;
+    el.addEventListener("click", onClick);
+    return el;
+  }
+
+  function press(id) {
+    var button = document.getElementById(id);
+    if (button && !button.disabled && !button.hidden) button.click();
+  }
+
+  function goldenTile() { return grid.querySelector(".plot-golden-seedling"); }
+
+  function setSide(side) {
+    arc.setAttribute("data-side", side);
+    arc.querySelector("#arc-swap").setAttribute("aria-label",
+      "Move these buttons to the " + (side === "right" ? "left" : "right"));
+  }
+
+  function mountArc() {
+    if (arc || window.NOYVJ_LAYOUT === "pc") return;
+    arc = document.createElement("div");
+    arc.id = "thumb-arc";
+    arc.className = "thumb-arc";
+    arc.setAttribute("role", "group");
+    arc.setAttribute("aria-label", "Quick actions");
+    arc.appendChild(makeButton("arc-tend", "\ud83c\udf3f Tend", "Tend the selected plot", function () { press("tend-button"); }));
+    arc.appendChild(makeButton("arc-golden", "\u2728 Golden", "Catch the golden seedling", function () {
+      var tile = goldenTile();
+      if (tile) tile.click();
+    }));
+    arc.appendChild(makeButton("arc-replant", "\ud83c\udf31 Replant", "Replant the selected plot", function () { press("replant-button"); }));
+    arc.appendChild(makeButton("arc-swap", "\u21c4", "Move these buttons to the other side", function () {
+      var side = arc.getAttribute("data-side") === "right" ? "left" : "right";
+      store(SIDE_KEY, side);
+      setSide(side);
+    }));
+    document.body.appendChild(arc);
+    setSide(stored(SIDE_KEY) === "left" ? "left" : "right");
+    document.documentElement.classList.add("canopy-has-arc");
+    syncArc();
+  }
+
+  function unmountArc() {
+    if (arc) arc.remove();
+    arc = null;
+    document.documentElement.classList.remove("canopy-has-arc");
+  }
+
+  // The arc mirrors the real buttons, and only floats while the forest is on screen.
+  function syncArc() {
+    if (!arc) return;
+    var sheet = document.getElementById("plot-sheet");
+    arc.hidden = !forestInView || Boolean(sheet && !sheet.hidden);
+    [["arc-tend", "tend-button"], ["arc-replant", "replant-button"]].forEach(function (pair) {
+      var real = document.getElementById(pair[1]);
+      var mine = arc.querySelector("#" + pair[0]);
+      mine.disabled = !real || real.disabled;
+    });
+    var tend = document.getElementById("tend-button");
+    var wait = tend && /\((\d+)\)/.exec(tend.textContent);
+    arc.querySelector("#arc-tend").textContent = "\ud83c\udf3f Tend" + (wait ? " " + wait[1] : "");
+    arc.querySelector("#arc-golden").disabled = !goldenTile();
+  }
+
+  function applyArc() {
+    if (PHONE.matches) mountArc(); else unmountArc();
+  }
+
+  new MutationObserver(syncArc).observe(grid, { childList: true });
+  var sheetEl = document.getElementById("plot-sheet");
+  if (sheetEl) new MutationObserver(syncArc).observe(sheetEl, { attributes: true, attributeFilter: ["hidden"] });
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      forestInView = entries[entries.length - 1].isIntersecting;
+      syncArc();
+    }, { rootMargin: "0px 0px -35% 0px" }).observe(grid);
+  }
+  PHONE.addEventListener("change", applyArc);
+  applyArc();
+
   buzzSetting();
 })();
