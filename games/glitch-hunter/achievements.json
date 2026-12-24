@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_crack",
+      "label": "First Crack",
+      "description": "Log your first glitch."
+    },
+    {
+      "id": "ten_cracks",
+      "label": "Ten Cracks",
+      "description": "Log 10 glitches."
+    },
+    {
+      "id": "chapter_broken",
+      "label": "Chapter Broken",
+      "description": "Log every glitch in one chapter."
+    },
+    {
+      "id": "half_the_wall",
+      "label": "Half the Wall",
+      "description": "Know 3 quirks on the Defect Wall."
+    },
+    {
+      "id": "whole_wall",
+      "label": "Whole Defect Wall",
+      "description": "Know all 6 quirks."
+    },
+    {
+      "id": "all_faults",
+      "label": "Fifty-Six Faults",
+      "description": "Log all 56 glitches."
+    },
+    {
+      "id": "clean_bill",
+      "label": "Clean Bill",
+      "description": "Sign off the 3 rooms with nothing wrong in them."
+    },
+    {
+      "id": "by_the_book",
+      "label": "By The Book",
+      "description": "Leave 10 rooms by the exit without breaking a rule."
+    },
+    {
+      "id": "one_move_wonder",
+      "label": "One Move Wonder",
+      "description": "Log 5 glitches in the fewest moves possible, or better."
+    },
+    {
+      "id": "two_for_one",
+      "label": "Two for One",
+      "description": "Log two glitches from one room."
+    },
+    {
+      "id": "rewind_habit",
+      "label": "Rewind Habit",
+      "description": "Reset a room 10 times after finding something in it."
+    },
+    {
+      "id": "free_poke",
+      "label": "Free Poke",
+      "description": "Log a new glitch in Free Poke mode."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three hint steps in one room."
+    },
+    {
+      "id": "original_build",
+      "label": "The Original Build",
+      "description": "Log every glitch in the last room."
+    }
+  ]
+}
