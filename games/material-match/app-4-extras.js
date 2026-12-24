@@ -34,7 +34,7 @@
         item.appendChild(hear);
       } else {
         item.tabIndex = -1;
-        var p = el("p", "story-text");
+        var p = el("p");
         p.appendChild(el("strong", null, n.who + ": "));
         p.appendChild(document.createTextNode(n.says));
         item.appendChild(p);

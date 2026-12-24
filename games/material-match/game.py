@@ -16,6 +16,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   filter {family, clear, insulator, prop, op, limit}     show only some materials; clearfilter shows them all
   note {index}                  hear one point of view on this brief
   hint                          the next rung of the hint ladder; useanswer puts the answer on the parts
+  about                         the About panel's content
   reset                         start over (everything)
 """
 
@@ -25,6 +26,7 @@ import briefs
 import check
 import extras
 import hints
+import info
 import materials
 import shelf
 import views
@@ -260,6 +262,10 @@ def _dispatch(g, action, request):
     if action == "open":
         out = g.view()
         out["catalog"] = views.catalog()
+        return out
+    if action == "about":
+        out = g.view()
+        out["about"] = info.about()
         return out
     if action == "reset":
         g.__init__()

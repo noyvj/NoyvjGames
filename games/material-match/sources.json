@@ -1,0 +1,390 @@
+{
+  "game": "material-match",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Compression and Tension Strength",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/compression-tension-strength-d_1352.html",
+      "read": "2026-12-24",
+      "note": "Figures for crush, strength. Used for: Brick (hard), Concrete (dense), Granite."
+    },
+    {
+      "title": "Densities of Solids",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/density-solids-d_1265.html",
+      "read": "2026-12-24",
+      "note": "Figures for density. Used for: Acrylic, Borosilicate glass, Brick (hard), Concrete (dense), Cork, Granite, HDPE, Leather (dry), Natural rubber, Nylon 6,6, PTFE, Polycarbonate, Window glass."
+    },
+    {
+      "title": "Density of Wood Species",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/wood-density-d_40.html",
+      "read": "2026-12-24",
+      "note": "Figures for density. Used for: Bamboo, Oak, Pine."
+    },
+    {
+      "title": "Melting Temperatures of Metals",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/melting-temperature-metals-d_860.html",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Aluminium, Brass, Cast iron, Copper, Lead, Magnesium alloy, Stainless steel, Steel (structural), Titanium, Tungsten."
+    },
+    {
+      "title": "Metals and Alloys: Densities",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/metal-alloys-densities-d_50.html",
+      "read": "2026-12-24",
+      "note": "Figures for density. Used for: Aluminium, Brass, Cast iron, Copper, Lead, Magnesium alloy, Stainless steel, Steel (structural), Titanium, Tungsten."
+    },
+    {
+      "title": "Polymers: Physical Properties",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/polymer-properties-d_1222.html",
+      "read": "2026-12-24",
+      "note": "Figures for strength. Used for: PTFE."
+    },
+    {
+      "title": "Resistivity and Conductivity",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/resistivity-conductivity-d_418.html",
+      "read": "2026-12-24",
+      "note": "Figures for conductivity. Used for: Aluminium, Brass, Cast iron, Copper, Lead, Magnesium alloy, Stainless steel, Steel (structural), Titanium, Tungsten."
+    },
+    {
+      "title": "Thermal Conductivity of Common Materials",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html",
+      "read": "2026-12-24",
+      "note": "Figures for thermal. Used for: Acrylic, Borosilicate glass, Brick (hard), Concrete (dense), Cork, Cotton, Granite, HDPE, Leather (dry), Natural rubber, Nylon 6,6, Oak, PTFE, Pine, Polycarbonate, Sheep's wool, Window glass."
+    },
+    {
+      "title": "Thermal Conductivity of Metals and Alloys",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/thermal-conductivity-metals-d_858.html",
+      "read": "2026-12-24",
+      "note": "Figures for thermal. Used for: Brass, Cast iron, Magnesium alloy, Stainless steel, Steel (structural)."
+    },
+    {
+      "title": "Young's Modulus of Elasticity",
+      "by": "Engineering ToolBox",
+      "url": "https://www.engineeringtoolbox.com/young-modulus-d_417.html",
+      "read": "2026-12-24",
+      "note": "Figures for crush, stiffness, strength. Used for: Acrylic, Aluminium, Brass, Carbon fibre composite, Cast iron, Concrete (dense), Copper, Cotton, Granite, HDPE, Kevlar (aramid), Lead, Natural rubber, Nylon 6,6, Oak, PTFE, Pine, Polycarbonate, Stainless steel, Steel (structural), Tungsten, Window glass."
+    },
+    {
+      "title": "Aluminium",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aluminium",
+      "read": "2026-12-24",
+      "note": "Figures for hardness. Used for: Aluminium."
+    },
+    {
+      "title": "Aluminium recycling",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aluminium_recycling",
+      "read": "2026-12-24",
+      "note": "Used for: Aluminium."
+    },
+    {
+      "title": "Bamboo",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bamboo",
+      "read": "2026-12-24",
+      "note": "Used for: Bamboo."
+    },
+    {
+      "title": "Borosilicate glass",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Borosilicate_glass",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Borosilicate glass."
+    },
+    {
+      "title": "Brass",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brass",
+      "read": "2026-12-24",
+      "note": "Used for: Brass."
+    },
+    {
+      "title": "Brick",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brick",
+      "read": "2026-12-24",
+      "note": "Used for: Brick (hard)."
+    },
+    {
+      "title": "Carbon-fiber reinforced polymer",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Carbon-fiber_reinforced_polymer",
+      "read": "2026-12-24",
+      "note": "Used for: Carbon fibre composite."
+    },
+    {
+      "title": "Cast iron",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cast_iron",
+      "read": "2026-12-24",
+      "note": "Used for: Cast iron."
+    },
+    {
+      "title": "Concrete",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Concrete",
+      "read": "2026-12-24",
+      "note": "Used for: Concrete (dense)."
+    },
+    {
+      "title": "Copper",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Copper",
+      "read": "2026-12-24",
+      "note": "Figures for hardness. Used for: Copper."
+    },
+    {
+      "title": "Cork (material)",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cork_(material)",
+      "read": "2026-12-24",
+      "note": "Used for: Cork."
+    },
+    {
+      "title": "Cotton",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cotton",
+      "read": "2026-12-24",
+      "note": "Figures for density. Used for: Cotton."
+    },
+    {
+      "title": "Electrical resistivity and conductivity",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+      "read": "2026-12-24",
+      "note": "Used for: Oak, Pine."
+    },
+    {
+      "title": "Glass",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glass",
+      "read": "2026-12-24",
+      "note": "Used for: Window glass."
+    },
+    {
+      "title": "Granite",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Granite",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Granite."
+    },
+    {
+      "title": "High-density polyethylene",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/High-density_polyethylene",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: HDPE."
+    },
+    {
+      "title": "Insulator (electricity)",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Insulator_(electricity)",
+      "read": "2026-12-24",
+      "note": "Used for: Borosilicate glass, PTFE, Window glass."
+    },
+    {
+      "title": "Kevlar",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kevlar",
+      "read": "2026-12-24",
+      "note": "Used for: Kevlar (aramid)."
+    },
+    {
+      "title": "Lead",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lead",
+      "read": "2026-12-24",
+      "note": "Figures for hardness, thermal. Used for: Lead."
+    },
+    {
+      "title": "Leather",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leather",
+      "read": "2026-12-24",
+      "note": "Used for: Leather (dry)."
+    },
+    {
+      "title": "List of thermal conductivities",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_thermal_conductivities",
+      "read": "2026-12-24",
+      "note": "Figures for thermal. Used for: Acrylic, Aluminium, Copper."
+    },
+    {
+      "title": "Magnesium",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Magnesium",
+      "read": "2026-12-24",
+      "note": "Used for: Magnesium alloy."
+    },
+    {
+      "title": "Mohs scale",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mohs_scale",
+      "read": "2026-12-24",
+      "note": "Figures for hardness. Used for: Acrylic, Brass, HDPE, Nylon 6,6, Oak, Polycarbonate, Steel (structural), Window glass."
+    },
+    {
+      "title": "Natural fiber",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natural_fiber",
+      "read": "2026-12-24",
+      "note": "Figures for stiffness, strength. Used for: Sheep's wool."
+    },
+    {
+      "title": "Natural rubber",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natural_rubber",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Natural rubber."
+    },
+    {
+      "title": "Nylon",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nylon",
+      "read": "2026-12-24",
+      "note": "Used for: Nylon 6,6."
+    },
+    {
+      "title": "Nylon 66",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nylon_66",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Nylon 6,6."
+    },
+    {
+      "title": "Oak",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Oak",
+      "read": "2026-12-24",
+      "note": "Used for: Oak."
+    },
+    {
+      "title": "Pine",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pine",
+      "read": "2026-12-24",
+      "note": "Used for: Pine."
+    },
+    {
+      "title": "Poly(methyl methacrylate)",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Acrylic."
+    },
+    {
+      "title": "Polycarbonate",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Polycarbonate",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Polycarbonate."
+    },
+    {
+      "title": "Polytetrafluoroethylene",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Polytetrafluoroethylene",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: PTFE."
+    },
+    {
+      "title": "Soda-lime glass",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soda%E2%80%93lime_glass",
+      "read": "2026-12-24",
+      "note": "Figures for heat. Used for: Window glass."
+    },
+    {
+      "title": "Specific strength",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Specific_strength",
+      "read": "2026-12-24",
+      "note": "Figures for density, strength. Used for: Carbon fibre composite, Kevlar (aramid), Magnesium alloy, Natural rubber, Oak, Titanium."
+    },
+    {
+      "title": "Stainless steel",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stainless_steel",
+      "read": "2026-12-24",
+      "note": "Used for: Stainless steel."
+    },
+    {
+      "title": "Steel",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Steel",
+      "read": "2026-12-24",
+      "note": "Used for: Steel (structural)."
+    },
+    {
+      "title": "Titanium",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Titanium",
+      "read": "2026-12-24",
+      "note": "Figures for hardness, thermal. Used for: Titanium."
+    },
+    {
+      "title": "Tungsten",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tungsten",
+      "read": "2026-12-24",
+      "note": "Figures for hardness, thermal. Used for: Tungsten."
+    },
+    {
+      "title": "Ultimate tensile strength",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ultimate_tensile_strength",
+      "read": "2026-12-24",
+      "note": "Figures for strength. Used for: Bamboo, Kevlar (aramid), Lead, Tungsten, Window glass."
+    },
+    {
+      "title": "Wool",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wool",
+      "read": "2026-12-24",
+      "note": "Used for: Sheep's wool."
+    },
+    {
+      "title": "Young's modulus",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Young%27s_modulus",
+      "read": "2026-12-24",
+      "note": "Figures for stiffness. Used for: Magnesium alloy, Nylon 6,6, Titanium."
+    },
+    {
+      "title": "Material selection",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Material_selection",
+      "read": "2026-12-24",
+      "note": "What material selection is, and that engineers use Ashby plots for it. The About panel also reads this article's summary live when it is opened."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Ashby plots",
+      "kind": "method",
+      "note": "Charts that set one material property against another. The shelf's sort and filter is a small, friendly version of that comparison."
+    },
+    {
+      "title": "Workshop and logic puzzles",
+      "kind": "genre",
+      "note": "Puzzles whose answer can be reasoned out from the clues, with no timer. No characters, art, levels or music are taken from any game."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "Pyodide contributors",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python in the browser."
+    }
+  ]
+}

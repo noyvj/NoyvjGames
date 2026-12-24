@@ -17,8 +17,12 @@ Updated after every milestone. Read `planning/material-match-plan.md`, `CLAUDE.m
 
 - M4: chapter 5 (40 briefs in all, every one proved fair; stored answers use all 30 materials).
 
+- M5 standard kit: opening screen, tutorial, `settings.js`, About (`info.py`: live summary read, "check the Wikipedia
+  figures now" button, 45 of 45 found on 2026-12-24), What's New, keyboard help, light theme, `sources.json`,
+  `changelog.json`, confirm dialogs, shell and browser tests. No difficulty setting (optional; left out).
+
 ## Next
-- M5 standard kit.
+- M6 achievements.
 
 ## Data notes
 - No number is typed by hand: `tools/sheet.py` names the page, row and column; `build_materials.py` reads them. Refresh with

@@ -11,7 +11,7 @@
     A.wireBrief();
     A.wireShelf();
     A.wireExtras();
-    if (A.wireKit) A.wireKit();
+    A.wireKit();
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.materialMatchRefresh = function () { if (A.engine) { A.knownEarned = null; A.resetChapter(); send({ action: "open" }); } };
   }
@@ -33,7 +33,7 @@
   }
 
   async function boot() {
-    var changelog = A.loadChangelog ? A.loadChangelog() : null;
+    var changelog = A.loadChangelog();
     var pyodide = await window.loadPyodide();
     for (var i = 0; i < A.ENGINE_MODULES.length; i++) {
       var source = await (await fetch(A.ENGINE_MODULES[i], { cache: "no-cache" })).text();
@@ -56,7 +56,7 @@
     send({ action: "open" });
     if (choice === "new" && cleared) offerEmptyWorkshop(saved, cleared);
     await changelog;
-    if (A.initTutorial) A.initTutorial();
+    A.initTutorial();
   }
 
   wire();

@@ -6,13 +6,14 @@
   var A = window.MaterialMatchApp = {
     view: null,                // the last whole view the engine returned
     catalog: null,             // every figure with its source, sent once with "open"
+    about: null,               // the About panel's content, fetched the first time it is opened
     engine: null,
     renderers: [],             // functions each part registers; render() calls them all after every reply
     STORE_KEY: "material-match:state",
     BACKUP_KEY: "material-match:state-backup",
     BEFORE_NEW_KEY: "material-match:before-new",     // what was here when New Game was chosen
-    ENGINE_MODULES: ["materials.json", "materials.py", "rules.py", "check.py", "brief_kit.py", "briefs_c1.py", "briefs_c2.py", "briefs_c3.py", "briefs_c4.py", "briefs_c5.py", "briefs.py", "hints.py", "extras.py", "render.py",
-      "shelf.py", "views.py"]
+    ENGINE_MODULES: ["materials.json", "materials.py", "rules.py", "check.py", "brief_kit.py", "briefs_c1.py", "briefs_c2.py", "briefs_c3.py", "briefs_c4.py", "briefs_c5.py", "briefs.py", "hints.py", "render.py", "extras.py",
+      "shelf.py", "views.py", "info.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
@@ -96,11 +97,12 @@
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     if (result.catalog) A.catalog = result.catalog;
+    if (result.about) A.about = result.about;
     A.view = result;
     A.showToast("");
     A.render();
     if (request.action !== "open" && result.message) A.announce(result.message);
-    if (request.action !== "open") A.persist();
+    if (request.action !== "open" && request.action !== "about") A.persist();
     return result;
   };
 })();

@@ -16,10 +16,13 @@
 <script src="../../shared/info-footer.js" data-game-id="material-match"></script>
 <script src="../../shared/report-problem.js" data-game-id="material-match" data-mount=".game-toolbar"></script>
 <script src="../../shared/profile.js" data-game-id="material-match"></script>
+<script src="../../shared/next-achievement-auto.js" defer></script>
 <script src="../../shared/site-settings.js" data-game-id="material-match"></script>
 <script src="../../shared/night-mode.js"></script>
+<script src="settings.js"></script>
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
+<script src="../../shared/achievement-share.js" data-game-id="material-match" data-game-name="Material Match"></script>
 <!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
@@ -33,7 +36,11 @@
     <h1>Material Match</h1>
   </div>
   <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="book-toggle-button" type="button" aria-expanded="false" aria-controls="book-panel">Materials Book</button>
+    <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
   <p class="tagline">You run the supply shelf at Rook Workshop. A brief comes in; the shelf holds thirty materials; their figures say which one will do. Nothing is timed and nothing is lost.</p>
 
@@ -53,13 +60,57 @@
     <ul id="book-list" class="book-list"></ul>
   </section>
 
+  <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
+    <h2 id="info-page-heading">About Material Match</h2>
+    <p id="info-page-framing"></p>
+    <h3>How a pick is judged</h3>
+    <ul id="how-list"></ul>
+    <h3>What the figures can and cannot tell you</h3>
+    <ul id="caveat-list"></ul>
+    <h3>Read live</h3>
+    <div id="info-live"></div>
+    <h3>Check the figures</h3>
+    <p class="note">Your browser can read the Wikipedia pages again and look for each figure the game took from them. It only reads; nothing about you or your game is sent.</p>
+    <button id="figure-check-button" type="button">Check the Wikipedia figures now</button>
+    <p id="figure-check-status" class="note" role="status" aria-live="polite"></p>
+    <ul id="figure-check"></ul>
+    <h3>Where the figures were read</h3>
+    <div id="info-publishers"></div>
+    <h3>Inspiration</h3>
+    <ul id="inspiration-list"></ul>
+    <h3>Promises</h3>
+    <ul id="pledge-list"></ul>
+  </section>
+  <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
+    <h2 id="changelog-heading">What's New</h2>
+    <div id="changelog-entries"></div>
+  </section>
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change a brief or a save.</p>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
+    <div class="settings-row" id="sfx-slot"></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="material-match-reset">Start the workshop over</button> <span class="note">Empties the wall and the Materials Book. It asks first.</span></div>
+  </section>
+
   <section id="brief-panel" class="panel" aria-labelledby="brief-heading">
     <div id="chapter-tabs" class="chapter-tabs" role="group" aria-label="Chapters"></div>
     <p id="chapter-blurb" class="note story-text"></p>
     <div id="brief-list" class="brief-list" role="group" aria-label="Briefs in this chapter"></div>
     <p id="brief-kind" class="note brief-kind"></p>
     <h2 id="brief-heading">The brief</h2>
-    <p id="brief-story" class="brief-story"></p>
+    <p id="brief-story" class="brief-story story-text"></p>
     <ul id="pair-rules" class="pair-rules"></ul>
     <div id="parts" class="parts"></div>
     <div class="brief-actions">
@@ -135,13 +186,40 @@
        data-ad-slot="XXXXXXXXXX"></ins>
 </div>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="material-match"></script>
+<script src="../../shared/opening-screen.js" data-game-id="material-match" data-game-name="Material Match" data-tagline="Pick the right material by its figures. Nothing is timed."></script>
+<script src="../../shared/story-toggle.js" data-game-id="material-match" data-story-selectors=".story-text"></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/sfx.js"></script>
+<script>
+  // pc.js (the Desktop boot only) defines window.MATERIAL_MATCH_PC_TUTORIAL_STEPS, because the Classic walkthrough
+  // points at buttons the Desktop layout turns into icons and windows. app-5-kit.js asks this function which steps to run.
+  window.materialMatchTutorialSteps = function (classicSteps) { return window.MATERIAL_MATCH_PC_TUTORIAL_STEPS || classicSteps; };
+</script>
 <script src="app-1-core.js"></script>
 <script src="app-2-brief.js"></script>
 <script src="app-3-shelf.js"></script>
 <script src="app-4-extras.js"></script>
+<script src="app-5-kit.js"></script>
 <script src="app.js"></script>
+<script src="../../shared/whats-new-banner.js" data-game-id="material-match"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "book-toggle-button", panel: "book-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "Every control is a real button or list, so Tab and Shift+Tab reach everything",
+      "Sort by and Family: arrow keys change them; Enter in the filter box applies it",
+      "Esc: close the open panel",
+    ],
+  });
+</script>
 </body>
 </html>
