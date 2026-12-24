@@ -1,6 +1,7 @@
 """RES-5: the model interface, tested against stub Ollama and Claude servers on 127.0.0.1. No live model is called."""
 
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -185,3 +186,25 @@ def test_the_command_line_picks_the_provider(stub, tmp_path, capsys):
     assert wake.main(["--provider", "claude", "--state-dir", str(tmp_path)]) == 2
     assert "off" in capsys.readouterr().err
     assert st.load_state(str(tmp_path / "state.json"))[0]["history"]["sessions"] == 1
+
+
+def test_a_stub_ollama_dream_is_kept_only_when_it_cites_offered_memories(stub, tmp_path):
+    def dreamer(system, prompt):
+        if "You are dreaming" not in system:
+            return scripted(system, prompt)
+        ids = re.findall(r"^\[([^\]]+)\]", prompt, flags=re.MULTILINE)
+        return "A dial that hums. " + " ".join("[%s]" % i for i in ids)
+
+    stub.reply = dreamer
+    res = wake.run_wake(str(tmp_path), fake=False, mode="daily_easy", date="2026-12-23", seed=1, settings=settings(stub))
+    journal = json.loads((tmp_path / "dreams.json").read_text(encoding="utf-8"))["dreams"]
+    assert len(journal) == 1 and journal[0]["text"].startswith("A dial that hums.") and journal[0]["cites"]
+    record = UsageLog(str(tmp_path)).read()[0]
+    assert "dream" in [p for p, _s in record["call_log"]] and res["calls"] <= 80
+
+
+def test_an_unreachable_ollama_host_gives_a_plain_error(stub):
+    model = OllamaModel(stub.url, "tiny", 5)
+    stub.close()
+    with pytest.raises(m.ModelError, match="could not reach the Ollama server"):
+        model.generate(m.Request("play", "s", "p"))
