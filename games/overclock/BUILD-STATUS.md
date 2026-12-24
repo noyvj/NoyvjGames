@@ -4,9 +4,20 @@ Updated after every milestone. Read `planning/overclock-plan.md`, `CLAUDE.md` he
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Reactor Ring engine: engine.py, content.py, content/{modules,ships,enemies}.json, 26 tests.
+- M2 Sectors, runs and score: content/sectors.json, run.py, game.py, view.py, words.py, progress.py, search.py, tools/solve.py + plans.json (all 36 medals proved on Hard with the starting kit).
+- M3 Skill tree and save: content/tree.json (10 nodes, 22 cores; 36 medals available), presets, get_state/load_state with field-by-field checks.
+- M4 Playable page (first complete game): index.html, style.css, ring.css, app-1..4 + app.js, goals.py, favicon; browser tests play a sector, buy an unlock, save and load.
+- M5 Settings (text size, animation, glow, shake, reduced motion, contrast, list view, theme), difficulty, confirm dialogs, Start over, story off by default, sound switch; content JSON validation was done in M1/M3.
+- M6 15 achievements (all proved earnable by play), Collection page with percent, What's New and changelog.json.
+- M7 Opening screen, 11 step tutorial, About panel, keyboard play with a ? help card, suggestions only on request (a nudge, then a move), sources.json.
+- M8 320px phone layout with the forecast and Fire docked above the ad bar, list view, screen-reader turn reports, keyboard focus kept on the next button, 8 slot ship checked; actions take under 5 ms.
 
 ## Next
-- M1 Theme.
+- Separate steps: hub registration (register.json is ready), leaderboard, Desktop boot and Pass 2.
 
 ## Open problems / notes
-- (none yet)
+- Until the game is registered, `shared/tests/test_smoke_everything.py::test_every_game_folder_is_covered` fails for it; `scripts/register_game.py overclock` adds it (register.json has the fuzzer requests).
+- Medals are proved earnable with the starting ship (Wren) only. Skiff and Heron are extra ways to play, not needed for any medal.
+- Balance: firing with no swaps loses; a player who looks one turn ahead clears most sectors, so it sits on the easy side.
+- Difficulty changes hull and enemy hit strength only, so the Hard reference plans work on every difficulty.

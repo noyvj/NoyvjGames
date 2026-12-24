@@ -1,0 +1,20 @@
+{
+  "game": "overclock",
+  "updated": "2026-12-24",
+  "research": [],
+  "inspiration": [
+    {
+      "title": "Programming and sequencing puzzles",
+      "kind": "other",
+      "note": "The pleasure of arranging a small machine and then watching it run exactly as arranged."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}

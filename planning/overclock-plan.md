@@ -1,15 +1,53 @@
 # Overclock — Groundwork Plan (baseline only)
 
-**Status:** groundwork, pre-build. Written 2026-09-21 from `IMPROVEMENT-IDEAS-ROUND-2.md` section M (item 6) and the user's answers. Save as `games/overclock/CLAUDE.md` (trimmed to concept + milestone table) once Milestone 1 starts.
+**Status:** reframed 2026-12-24 and being built (see `games/overclock/BUILD-STATUS.md`). First written 2026-09-21 from `IMPROVEMENT-IDEAS-ROUND-2.md` section M (item 6) and the user's answers. Save as `games/overclock/CLAUDE.md` (trimmed to concept + milestone table) once Milestone 1 starts.
 
 **This file holds the FULL shared baseline checklist** (section 4). `last-line-plan.md` and `deep-descent-plan.md` reference it by name and list only what differs.
 
-## Decisions (2026-09-27, from Round 3 answers)
+## Reframe (2026-12-24, TODO S-3; the owner said yes on 2026-10-08). This section wins over everything below.
+
+Overclock is **not a roguelike and not a deck-builder** any more. It is a **space skill-tree arcade puzzle**:
+
+- **A fixed set of unlocks you choose in a skill tree** (modules, ship layouts, one tool). No random rewards, no permanent stat upgrades.
+- **A Reactor Ring you manage** (the gimmick below is kept).
+- **Short runs with a score.** A run is one authored sector: three fights, a few minutes each. The opt-in leaderboard comes later; the game already keeps the best score per sector and difficulty.
+- **No deck, no randomised runs, no permadeath.** Every sector, enemy script and number is authored. There is no random source anywhere. A lost fight restarts from its own start point; nothing is ever lost.
+- **Collect and complete.** 12 sectors with three medals each, a skill tree you can finish, a module and enemy collection. Every medal is proved reachable by a stored reference plan; no luck, no deadline, nothing missable.
+- **Effects are toggleable** (animation, glow, shake, reduced motion). No audio files (only the shared generated sounds).
+
+### Rules (the numbers live in `games/overclock/content/*.json`)
+- The ring holds modules in slots. The top slot fires when you press Fire, then the ring turns one step. Before firing you may swap neighbouring slots (up to the ship's limit) and may **Overclock** the top module (it fires twice, then adds heat).
+- Heat runs 0 to 10 and falls by 1 a turn. Above 10 the reactor melts down: hull damage, heat back to 5, the next two modules go offline for one pass. Meltdowns never end a sector by themselves.
+- Neighbours matter: an Amplifier boosts whatever fires right after it, a Coolant makes its neighbours' Overclock cheaper, a Mirror repeats what fired before it.
+- Every enemy shows its next three intents (a setting on Easy shows five). Intents are a fixed loop.
+- Before each fight you **refit**: arrange any modules you own (at most two of each) on the ring. This is the build step.
+- Medals per sector: **Clear** (win), **Quick** (win within the par turns), **Cool** (win with heat never above 6). Each medal earns one core the first time; cores buy skill-tree nodes. The starting kit alone can earn every medal, so no purchase order can ever lock anything out.
+- Difficulty (Easy, Normal, Hard) changes only your hull and the enemy's hit strength, never enemy health or par, so a plan that works on Hard works everywhere.
+
+### Dropped from the older plan
+The random sector map, reward picks, permadeath, the seeded `RunRNG` (there is nothing random to seed), the run/meta "death folds into meta" flow, and the "Space Roguelike" tag (use "Space Puzzle").
+
+### Revised milestone order (reframed; replaces both older tables)
+| # | Milestone | Content | Status |
+|---|-----------|---------|--------|
+| 1 | Reactor Ring engine | Pure Python rules: ring, swaps, overclock, heat, meltdown, neighbour effects, enemy intent loops; content as JSON with validation | Done (2026-12-24) |
+| 2 | Sectors, runs and score | 12 authored sectors, `handle(json)`, refit and fight flow, fight restore points, score breakdown, medals, a solver and stored reference plans | Done (2026-12-24) |
+| 3 | Skill tree and save | Shared skill-tree rules, cores from medals, `get_state`/`load_state`, loadouts and presets | Done (2026-12-24) |
+| 4 | Playable page | Classic page: sector chart, refit, ring, intents, heat, result, skill tree; save widget. **First complete game** | Done (2026-12-24) |
+| 5 | Settings and confirm | Display settings, effect toggles, difficulty, confirm dialogs, story text off by default | Done (2026-12-24) |
+| 6 | Achievements and changelog | 15 achievements, What's New, collection page | Done (2026-12-24) |
+| 7 | Onboarding | Opening screen, tutorial, About, keyboard help, hints only when asked | Done (2026-12-24) |
+| 8 | Mobile, accessibility, performance | 320px, mobile dock, list view, screen-reader turn reports, boot and action timing | Done (2026-12-24) |
+| 9 | Hub registration | `scripts/register_game.py overclock` (separate step, not this build) | Not started |
+| 10 | Opt-in leaderboard | `app/leaderboards.py` plus `shared/leaderboard.js` (separate step, not this build) | Not started |
+| 11 | Pass 2 | Desktop boot, more sectors and modules, challenge sectors, training and watch modes | Not started |
+
+## Decisions (2026-09-27, from Round 3 answers; partly SUPERSEDED by the Reframe above)
 Source: `IMPROVEMENT-IDEAS-ROUND-3.md` Part 4, section S. The user chose **space** ("save cult for a game I actually like"), said they dislike roguelikes and card games, delegated every other choice ("do whatever and have fun"), and pre-approved the result, noting they want at least one game in this genre for the "tried all the genres" record. So the remaining calls are **mine**, recorded here. Section 2 below is superseded by this section; sections 1 (pitch, revised), 3, 4, 5 remain the shared baseline; sections 6 and 7 are replaced by the "Revised milestone order" below.
 
 | # | Question | Decision |
 |---|----------|----------|
-| 1 | Theme | **Space.** Palette and ambient: `shared/space-bg.css`. Tag "Space Roguelike". |
+| 1 | Theme | **Space.** Palette and ambient: `shared/space-bg.css`. Tag "Space Puzzle" (was "Space Roguelike"). |
 | 2 | The gimmick | **The Reactor Ring** (below). **Not a deck-builder.** |
 | 3 | Run length | **About 15 minutes** (8 encounters). Quick, mobile-friendly. |
 | 4 | Meta-progression | **Unlocks only**: new modules, ships and sector modifiers. No permanent stat upgrades. |
@@ -42,7 +80,7 @@ Use `shared/story-toggle.js` with selectors for the story elements (event flavou
 ### Scope guard
 The user wants this genre represented, not polished to their taste and has no expectation of input. Keep launch scope modest: about 24 modules, 10 enemy types, 3 ships, 1 boss. Deeper content is Pass 2. Balance is checked with automated bot playthroughs (the sim is pure Python and deterministic), since the user will not be the playtester.
 
-### Revised milestone order (replaces sections 6 and 7)
+### SUPERSEDED milestone order (2026-09-27; see the Reframe above)
 Tag: `overclock-milestone-0N`. Milestones 1-4 are the baseline foundation from section 6; the game comes before the shipping kit so nothing is shipped as an empty shell. Milestones 1-8 plus 9-10 and 11 give a complete first release; 12 onward is the second set.
 
 | # | Milestone | Content | Status |
@@ -117,7 +155,7 @@ Sources: `shared/` modules, `planning/SAVE-BUTTON-INTEGRATION.md`, `ACHIEVEMENTS
 - Rerun `scripts/generate-last-updated.py` and `scripts/generate-roadmap-data.py`; commit the JSONs. `whats-new.html` picks the game up from the dev logs, so log entries name it plainly.
 - Hub `script.js`: achievements list (item c). No backend change needed (`/app` ratings/saves are slug-generic; verify the slug isn't allow-listed in `app/main.py` before shipping).
 
-## 6. Milestones (baseline only; SUPERSEDED in ordering by "Revised milestone order" in the Decisions section, kept because the revised table refers to these rows)
+## 6. Milestones (baseline only; SUPERSEDED by the Reframe at the top, kept for history)
 Commit + tag each: `git commit -m "Milestone N: <name>"`, `git tag overclock-milestone-0N`.
 
 | # | Milestone | Content | Status |

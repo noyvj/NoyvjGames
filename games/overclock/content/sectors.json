@@ -1,0 +1,280 @@
+{
+ "regions": [
+  {
+   "id": "shallows",
+   "name": "The Shallows",
+   "sectors": [
+    {
+     "id": "s01",
+     "name": "First Light",
+     "par": 9,
+     "fights": [
+      {
+       "enemy": "picket",
+       "hp": 22
+      },
+      {
+       "enemy": "picket",
+       "hp": 28
+      },
+      {
+       "enemy": "hauler",
+       "hp": 28
+      }
+     ],
+     "intro": "Quiet space. Someone left the drones switched on.",
+     "log": "Drones off. Coffee reserves holding."
+    },
+    {
+     "id": "s02",
+     "name": "Scrapline",
+     "par": 12,
+     "fights": [
+      {
+       "enemy": "hauler",
+       "hp": 38
+      },
+      {
+       "enemy": "swarm",
+       "hp": 38
+      },
+      {
+       "enemy": "picket",
+       "hp": 42
+      }
+     ],
+     "intro": "A salvage lane, mostly salvage.",
+     "log": "Lane clear. Nobody will thank us."
+    },
+    {
+     "id": "s03",
+     "name": "Static Reach",
+     "par": 11,
+     "fights": [
+      {
+       "enemy": "jammer",
+       "hp": 38
+      },
+      {
+       "enemy": "picket",
+       "hp": 42
+      },
+      {
+       "enemy": "jammer",
+       "hp": 48
+      }
+     ],
+     "intro": "The radio is all noise. Something is making it.",
+     "log": "Silence. Better."
+    }
+   ]
+  },
+  {
+   "id": "ember",
+   "name": "Ember Drift",
+   "sectors": [
+    {
+     "id": "s04",
+     "name": "Sunward",
+     "par": 12,
+     "fights": [
+      {
+       "enemy": "moth",
+       "hp": 46
+      },
+      {
+       "enemy": "swarm",
+       "hp": 46
+      },
+      {
+       "enemy": "moth",
+       "hp": 56
+      }
+     ],
+     "intro": "Warm out here. Watch the gauge.",
+     "log": "Gauge back to normal. Mostly."
+    },
+    {
+     "id": "s05",
+     "name": "Patch Yard",
+     "par": 15,
+     "fights": [
+      {
+       "enemy": "tender",
+       "hp": 46
+      },
+      {
+       "enemy": "hauler",
+       "hp": 46
+      },
+      {
+       "enemy": "tender",
+       "hp": 54
+      }
+     ],
+     "intro": "Old repair bots, still very keen on repairs.",
+     "log": "They will patch each other for years."
+    },
+    {
+     "id": "s06",
+     "name": "Slow Thunder",
+     "par": 14,
+     "fights": [
+      {
+       "enemy": "rig",
+       "hp": 56
+      },
+      {
+       "enemy": "swarm",
+       "hp": 48
+      },
+      {
+       "enemy": "rig",
+       "hp": 64
+      }
+     ],
+     "intro": "Big rigs. Long pauses. Loud endings.",
+     "log": "The thunder stopped."
+    }
+   ]
+  },
+  {
+   "id": "fleet",
+   "name": "Dead Fleet",
+   "sectors": [
+    {
+     "id": "s07",
+     "name": "Gun Row",
+     "par": 17,
+     "fights": [
+      {
+       "enemy": "turret",
+       "hp": 54
+      },
+      {
+       "enemy": "jammer",
+       "hp": 50
+      },
+      {
+       "enemy": "turret",
+       "hp": 62
+      }
+     ],
+     "intro": "Turrets on a schedule nobody cancelled.",
+     "log": "Schedule cancelled."
+    },
+    {
+     "id": "s08",
+     "name": "Iron Choir",
+     "par": 17,
+     "fights": [
+      {
+       "enemy": "bulwark",
+       "hp": 54
+      },
+      {
+       "enemy": "hauler",
+       "hp": 54
+      },
+      {
+       "enemy": "bulwark",
+       "hp": 62
+      }
+     ],
+     "intro": "Shields humming in chorus.",
+     "log": "The choir has packed up."
+    },
+    {
+     "id": "s09",
+     "name": "Hot Wreck",
+     "par": 18,
+     "fights": [
+      {
+       "enemy": "moth",
+       "hp": 58
+      },
+      {
+       "enemy": "tender",
+       "hp": 56
+      },
+      {
+       "enemy": "turret",
+       "hp": 64
+      }
+     ],
+     "intro": "A wreck that is still on fire, somehow.",
+     "log": "Still on fire. Not our problem."
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "The Gate",
+   "sectors": [
+    {
+     "id": "s10",
+     "name": "Outer Lock",
+     "par": 17,
+     "fights": [
+      {
+       "enemy": "jammer",
+       "hp": 58
+      },
+      {
+       "enemy": "rig",
+       "hp": 68
+      },
+      {
+       "enemy": "bulwark",
+       "hp": 64
+      }
+     ],
+     "intro": "The first of two doors.",
+     "log": "One door to go."
+    },
+    {
+     "id": "s11",
+     "name": "Inner Lock",
+     "par": 19,
+     "fights": [
+      {
+       "enemy": "tender",
+       "hp": 62
+      },
+      {
+       "enemy": "turret",
+       "hp": 68
+      },
+      {
+       "enemy": "moth",
+       "hp": 68
+      }
+     ],
+     "intro": "The second door.",
+     "log": "It opens. It squeaks."
+    },
+    {
+     "id": "s12",
+     "name": "The Warden",
+     "par": 23,
+     "fights": [
+      {
+       "enemy": "bulwark",
+       "hp": 58
+      },
+      {
+       "enemy": "rig",
+       "hp": 68
+      },
+      {
+       "enemy": "warden",
+       "hp": 100
+      }
+     ],
+     "intro": "The keeper of the gate is in.",
+     "log": "Gate open. Somebody write that down."
+    }
+   ]
+  }
+ ]
+}

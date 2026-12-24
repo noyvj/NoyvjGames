@@ -1,0 +1,14 @@
+{
+  "enemies": [
+    {"id": "picket", "name": "Drone Picket", "hp": 30, "armour": 0, "text": "Fires, rests, fires harder.", "script": [["attack", 6], ["idle"], ["attack", 8]]},
+    {"id": "hauler", "name": "Scrap Hauler", "hp": 34, "armour": 2, "text": "Plated. Every hit on it does 2 less.", "script": [["idle"], ["attack", 10], ["guard", 4]]},
+    {"id": "swarm", "name": "Shard Swarm", "hp": 32, "armour": 0, "text": "Bites a little harder every turn, then starts again.", "script": [["attack", 3], ["attack", 4], ["attack", 5], ["attack", 6]]},
+    {"id": "jammer", "name": "Signal Jammer", "hp": 36, "armour": 0, "text": "Knocks a module offline for one pass.", "script": [["jam", 2], ["attack", 7], ["attack", 5]]},
+    {"id": "moth", "name": "Sun Moth", "hp": 40, "armour": 0, "text": "Flares heat into your reactor.", "script": [["flare", 4], ["attack", 6], ["flare", 3], ["attack", 9]]},
+    {"id": "tender", "name": "Patch Tender", "hp": 38, "armour": 0, "text": "Repairs itself. Do not dawdle.", "script": [["attack", 6], ["heal", 6], ["attack", 6], ["idle"]]},
+    {"id": "rig", "name": "Mining Rig", "hp": 46, "armour": 0, "text": "Charges for two turns, then one huge beam.", "script": [["charge"], ["charge"], ["attack", 18], ["idle"]]},
+    {"id": "turret", "name": "Derelict Turret", "hp": 44, "armour": 1, "text": "Two small shots, then a heavy one. Always in that order.", "script": [["attack", 4], ["attack", 4], ["attack", 12]]},
+    {"id": "bulwark", "name": "Bulwark", "hp": 44, "armour": 0, "text": "Raises a shield you must chew through.", "script": [["guard", 8], ["attack", 8], ["attack", 8], ["idle"]]},
+    {"id": "warden", "name": "The Warden", "hp": 80, "armour": 1, "text": "The keeper of the last gate. It has one pattern, and you can learn it.", "script": [["attack", 8], ["flare", 3], ["jam", 1], ["charge"], ["attack", 16], ["guard", 6]]}
+  ]
+}

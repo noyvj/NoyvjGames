@@ -1,0 +1,16 @@
+{
+  "modules": [
+    {"id": "laser", "name": "Laser", "kind": "attack", "starter": true, "oc_heat": 4, "damage": 5, "text": "Hits for 5."},
+    {"id": "shield", "name": "Shield", "kind": "defence", "starter": true, "oc_heat": 3, "shield": 8, "text": "Adds 8 shield. Shield halves after each enemy turn."},
+    {"id": "coolant", "name": "Coolant", "kind": "heat", "starter": true, "oc_heat": 1, "cool": 4, "text": "Cools 4 heat. Its neighbours overclock for 1 less heat."},
+    {"id": "repair", "name": "Repair", "kind": "defence", "starter": true, "oc_heat": 3, "heal": 4, "text": "Mends 4 hull."},
+    {"id": "amplifier", "name": "Amp", "kind": "support", "starter": true, "oc_heat": 2, "damage": 2, "text": "Hits for 2. The module right after it on the ring is half again as strong."},
+    {"id": "missile", "name": "Missile", "kind": "attack", "starter": false, "oc_heat": 5, "damage": 9, "self_heat": 1, "text": "Hits for 9 through armour. Adds 1 heat."},
+    {"id": "capacitor", "name": "Capacitor", "kind": "attack", "starter": false, "oc_heat": 4, "per_charge": 2, "max_charge": 7, "text": "Charges while it waits. Hits for 2 per charge."},
+    {"id": "lance", "name": "Lance", "kind": "attack", "starter": false, "oc_heat": 3, "damage": 3, "text": "Hits for 3 plus your heat."},
+    {"id": "scanner", "name": "Scanner", "kind": "support", "starter": false, "oc_heat": 2, "mark": 2, "max_mark": 6, "text": "Marks the enemy: every later hit does 2 more (up to 6)."},
+    {"id": "mirror", "name": "Mirror", "kind": "support", "starter": false, "oc_heat": 3, "text": "Repeats what fired last turn."},
+    {"id": "radiator", "name": "Radiator", "kind": "heat", "starter": false, "oc_heat": 2, "vent": 4, "per_heat": 2, "text": "Vents up to 4 heat, hitting for 2 per point. While aboard, heat falls 1 faster."},
+    {"id": "decoy", "name": "Decoy", "kind": "defence", "starter": false, "oc_heat": 4, "text": "Cancels the enemy's next action."}
+  ]
+}
