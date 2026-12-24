@@ -52,6 +52,7 @@ const ENGINE_MODULES = [
   "sandbox.py",
   "peers.py",
   "watch.py",
+  "buildingfacts.py",
   // the split parts of sim.py and research.py
   "continuum_sim_tables.py",
   "continuum_sim_numbers.py",
@@ -89,6 +90,7 @@ const ENGINE_MODULES = [
   "continuum_advisors.py",
   "continuum_renderer.py",
   "continuum_watch.py",
+  "continuum_inspect.py",
   "continuum_setup.py",
 ];
 
@@ -216,5 +218,7 @@ async function main() {
   if (window.ContinuumVisual) {
     window.ContinuumVisual.init(pyodide);
   }
+  // The pointer and touch views (ui-bridge.js) start once the game is playable.
+  document.dispatchEvent(new CustomEvent("continuum-ready"));
 }
 main();

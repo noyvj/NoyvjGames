@@ -337,7 +337,7 @@ def _hamlet_update_chips(stations, effects):
         els["sub"].hidden = not view["sub_text"]
         chip.setAttribute("data-count", str(view["count"] or 0))
         main.setAttribute("aria-label", view["aria_label"])
-        main.title = view["title"]
+        main.title = "" if _pc_layout() else view["title"]   # the Desktop page has its own hover card
         _hamlet_set_blocked(main, not view["primary_ok"])
         left, top = hamlet.flat_percent(view["x"], view["z"])
         chip.style.left = f"{left}%"
