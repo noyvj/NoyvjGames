@@ -1,0 +1,43 @@
+{
+  "game": "circuit-playground",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "E series of preferred numbers",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/E_series_of_preferred_numbers",
+      "read": "2026-12-24",
+      "note": "Supplies the About page fact \"Why those resistor values\" and the resistor list."
+    },
+    {
+      "title": "Electronic color code",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electronic_color_code",
+      "read": "2026-12-24",
+      "note": "Supplies the About page fact \"Colour bands\" and the band names on a resistor's card."
+    },
+    {
+      "title": "LED circuit",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LED_circuit",
+      "read": "2026-12-24",
+      "note": "Supplies the About page fact \"LEDs and resistors\"; the game's fixed drops are its own simplification."
+    },
+    {
+      "title": "List of battery sizes",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_battery_sizes",
+      "read": "2026-12-24",
+      "note": "Supplies the About page fact \"Battery voltages\"."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}
