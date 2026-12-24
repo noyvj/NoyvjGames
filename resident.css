@@ -64,7 +64,7 @@ select { font: inherit; color: inherit; background: var(--panel-2); border: 1px 
 select:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .answers { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
 button:disabled { opacity: 0.6; cursor: default; }
-#answer-status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; margin: 0.2rem 0; }
+#answer-status, #request-status { color: var(--muted); font-size: 0.9rem; min-height: 1.4em; margin: 0.2rem 0; }
 #usage-line { overflow-wrap: anywhere; }
 
 @media (forced-colors: active) {

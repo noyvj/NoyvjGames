@@ -14,7 +14,7 @@
   "use strict";
   const API = "https://noyvjgames.fastapicloud.dev";
   const TOKEN_KEY = "hub_bearer_token";
-  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage", dreams: "resident-dreams", wish: "resident-wish", owner: "resident-owner" };
+  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage", dreams: "resident-dreams", wish: "resident-wish", requests: "resident-requests", owner: "resident-owner" };
   const PAGE = 20;
   const MOODS = [
     ["boredom", "Boredom", "how much it wants a change"],
@@ -28,6 +28,7 @@
   let diaryEntries = [];
   let wishNote = null;
   let ownerNote = null;
+  let requestNote = null;
   let catalogGames = [];
 
   function el(tag, cls, text) {
@@ -205,14 +206,14 @@
     return isObj(map[id]) ? str(map[id].status, 20) : "";
   };
 
-  function say(text) { $("answer-status").textContent = text; }
+  function say(section, text) { $(section === "requests" ? "request-status" : "answer-status").textContent = text; }
 
   // Save one answer: read the note again, add this answer, write it back.
   async function sendAnswer(section, id, status, button) {
     const bearer = token();
-    if (!bearer) { say("You are not signed in, so the answer was not saved."); return; }
+    if (!bearer) { say(section, "You are not signed in, so the answer was not saved."); return; }
     button.disabled = true;
-    say("Saving…");
+    say(section, "Saving…");
     try {
       const fresh = await loadNote(NOTES.owner, bearer);
       if (!fresh.ok) throw new Error(fresh.reason);
@@ -226,11 +227,11 @@
       });
       if (!res.ok) throw new Error(String(res.status));
       ownerNote = value;
-      renderWishes();
-      say("Answer saved. Ohm reads it at its next wake with --sync.");
+      if (section === "requests") renderRequests(); else renderWishes();
+      say(section, "Answer saved. Ohm reads it at its next wake with --sync.");
     } catch (e) {
       button.disabled = false;
-      say("The answer was not saved. Check your connection and try again.");
+      say(section, "The answer was not saved. Check your connection and try again.");
     }
   }
 
@@ -306,6 +307,37 @@
     renderCatalog();
   }
 
+  const KIND_LABELS = { access: "Access to a game", new: "Something new", other: "Something else" };
+
+  function renderRequests() {
+    const box = $("requests-body");
+    box.replaceChildren();
+    const all = isObj(requestNote) ? arr(requestNote.requests).filter((r) => isObj(r) && typeof r.text === "string" && typeof r.id === "string") : [];
+    const waiting = all.filter((r) => r.status === "open");
+    $("request-count").textContent = waiting.length ? "(" + waiting.length + " waiting)" : "";
+    if (!waiting.length) box.appendChild(el("p", "muted", "No requests waiting."));
+    for (const r of waiting) {
+      const art = el("article", "entry");
+      const title = (KIND_LABELS[r.kind] || "Request") + (r.game_name ? ": " + str(r.game_name, 80) : "");
+      art.append(el("h3", null, title), el("p", "text", str(r.text, 500)));
+      const answered = answerFor("requests", r.id);
+      if (answered) art.appendChild(el("p", "entry-mood", "You answered: " + (STATUS_WORDS[answered] || answered) + ". Ohm has not read it yet."));
+      else art.appendChild(answerButtons("requests", r.id, [["approved", "Approve"], ["dismissed", "Dismiss"]], title));
+      box.appendChild(art);
+    }
+    const past = all.filter((r) => r.status !== "open").reverse();
+    if (past.length) {
+      const ul = el("ul", "memories");
+      for (const r of past.slice(0, PAGE)) {
+        const li = el("li", null, str(r.text, 300));
+        const what = r.game_name ? str(r.game_name, 80) : KIND_LABELS[r.kind];
+        li.appendChild(el("span", "meta", [str(r.date, 10), what, r.status === "approved" ? "approved" : "dismissed"].filter(Boolean).join(", ")));
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+  }
+
   function sortedDiary(note) {
     const entries = isObj(note) ? arr(note.entries).filter((e) => isObj(e) && typeof e.text === "string") : [];
     return entries.sort((a, b) => {
@@ -334,7 +366,7 @@
       return;
     }
     const results = await Promise.all(Object.values(NOTES).map((key) => loadNote(key, bearer)));
-    const [state, diary, usage, dreams, wish, owner] = results;
+    const [state, diary, usage, dreams, wish, requests, owner] = results;
     const failed = results.filter((r) => !r.ok).map((r) => r.reason);
     if (failed.length === results.length) {
       $("problem-text").textContent = "The server did not answer for " + failed.join(", ") + ". Nothing is shown rather than something out of date.";
@@ -352,8 +384,11 @@
     renderUsage(usage.ok ? usage.value : null);
     wishNote = wish.ok ? wish.value : null;
     ownerNote = owner.ok ? owner.value : null;
-    say("");
+    requestNote = requests.ok ? requests.value : null;
+    say("wishes", "");
+    say("requests", "");
     renderWishes();
+    renderRequests();
     renderDreams(dreams.ok ? dreams.value : null);
     renderDiary();
     renderMemories(stateValue);

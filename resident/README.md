@@ -49,6 +49,7 @@ folder installs nothing. No live model has been called yet: the tests use stub s
 | `diary.jsonl` | the same diary entries as structured records (id, date, wake, text, mood numbers); what the sync reads | one JSON line per wake, written next to `diary.md` |
 | `dreams.json` | the dream journal (the newest 200); every dream cites the memory ids it used | a model dream without two real citations is rejected, retried once, then dropped |
 | `wishes.json` | every wish, one `active` at most | see Wishes below |
+| `requests.json` | every request and its answer | see Requests below |
 | `owner.json` | the owner's button answers, fetched by `--sync` | never written by the resident itself |
 | `usage.jsonl` | one JSON line per wake: provider, calls, each call's seconds, moves, mode, seed | also what the wakes-per-day cap reads |
 
@@ -68,6 +69,13 @@ reacts. "I built it" for something the code cannot find is said honestly, and it
 never asked again. A wish only asks: nothing changes code or the site. (Playing a second *game*, not just a new Signal
 mode, would also need wake and diary support for that game.)
 
+## Requests
+
+Ohm may ask for **access to a game**, for **something new**, or for **anything else**: at most three waiting, one per
+wake, two wakes apart. Approve or dismiss them on `resident.html`; the next wake with `--sync` reads the answer, says
+so in the diary and remembers it. Approved access to a game with no door means the adapter is yours to build. A request
+never changes code.
+
 ## Sync to the owner page (RES-4)
 
     /usr/bin/python3 -m resident.wake --fake --sync         # wake, then publish
@@ -84,6 +92,7 @@ private notes in the owner notes store (`GET/PUT /owner/notes/<key>`, 1 MB each;
 | `resident-usage` | the newest 200 usage records |
 | `resident-dreams` | the dream journal |
 | `resident-wish` | the wishes |
+| `resident-requests` | the requests |
 | `resident-owner` | the answers, written only by `resident.html`; the resident reads it before a wake and never writes it |
 
 Merge, so a second machine does not wipe the first: diary and usage are unions by id/record; state takes the scalars from

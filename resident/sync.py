@@ -43,9 +43,11 @@ NOTE_DIARY = "resident-diary"
 NOTE_USAGE = "resident-usage"
 NOTE_DREAMS = "resident-dreams"
 NOTE_WISH = "resident-wish"
+NOTE_REQUESTS = "resident-requests"
 NOTE_OWNER = "resident-owner"       # the owner's button answers: written only by resident.html, only read here
 # Notes that hold a list of records with ids: (note, local file, list name)
-ITEM_NOTES = ((NOTE_DREAMS, "dreams.json", "dreams"), (NOTE_WISH, "wishes.json", "wishes"))
+ITEM_NOTES = ((NOTE_DREAMS, "dreams.json", "dreams"), (NOTE_WISH, "wishes.json", "wishes"),
+              (NOTE_REQUESTS, "requests.json", "requests"))
 NOTE_VERSION = 1
 SERVER_NOTE_LIMIT = 1000000          # the backend's cap per note (app/routes_owner.py), counted on ASCII-escaped JSON
 NOTE_SIZE_CAP = 600000               # what this module keeps a note under, well below the server's limit

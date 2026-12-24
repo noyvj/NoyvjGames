@@ -9,8 +9,8 @@
 <!-- Deliberately not linked from the hub nav or listed anywhere except the owner-only menu that
      shared/owner-links.js builds for the signed-in owner (same as the other owner pages), and not in
      sitemap.xml. Reads three owner notes written by resident/sync.py on the owner's Mac
-     (GET /owner/notes/resident-state, resident-diary, resident-usage, resident-dreams and resident-wish, with the owner's session token) and
-     shows them as plain text: wishes, moods, biases, dreams, the diary, memories and a usage line. The only
+     (GET /owner/notes/resident-state, resident-diary, resident-usage, resident-dreams, resident-wish and resident-requests, with the owner's session token) and
+     shows them as plain text: wishes, requests, moods, biases, dreams, the diary, memories and a usage line. The only
      thing written from here is the owner's button answers (PUT resident-owner). Text only: no art, no animation. -->
 <link rel="icon" href="icons/icon-192.png">
 <script src="shared/theme.js"></script>
@@ -41,6 +41,13 @@
   </section>
 
   <div id="content" hidden>
+    <section id="requests" aria-labelledby="h-requests">
+      <h2 id="h-requests">Requests <span class="count" id="request-count"></span></h2>
+      <p class="muted">Access to a game, something new, or anything else. Approve or dismiss; Ohm reads your answer at its next wake with <code>--sync</code>. Approving access to a game with no door means that adapter is yours to build.</p>
+      <p id="request-status" role="status" aria-live="polite"></p>
+      <div id="requests-body"></div>
+    </section>
+
     <section aria-labelledby="h-mood">
       <h2 id="h-mood">Mood</h2>
       <ul id="moods" class="moods" aria-label="Ohm's three moods"></ul>

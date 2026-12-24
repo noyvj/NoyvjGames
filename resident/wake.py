@@ -7,7 +7,7 @@
 One wake: load the state, pick a mode from the moods and the style fit (or take --mode), play ONE game with the chosen
 model (model.py: fake, ollama or claude) under the caps, fold the session into the state (moods, biases, history, one memory), save it, append one
 diary entry and one usage record. Everything is a local file in --state-dir (default resident/data/, git-ignored):
-state.json, diary.md, dreams.json, wishes.json, usage.jsonl. Nothing is posted anywhere: the game is a local copy of the engine.
+state.json, diary.md, dreams.json, wishes.json, requests.json, usage.jsonl. Nothing is posted anywhere: the game is a local copy of the engine.
 
 Caps (resident/caps.py), all enforced here:
   40 moves per game (every pick counts, legal or not)
@@ -33,7 +33,7 @@ import zlib
 if __package__ in (None, ""):  # run as a script: make `import resident` work
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from resident import diary, dreams, fit, memory, prompts, state as st, wishes  # noqa: E402
+from resident import asks, diary, dreams, fit, memory, prompts, state as st, wishes  # noqa: E402
 from resident.caps import Caps  # noqa: E402
 from resident.games.signal_adapter import MODES, SignalGame  # noqa: E402
 from resident.model import PROVIDERS, Calls, ModelError, Request, load_settings, make_model  # noqa: E402
@@ -48,7 +48,8 @@ DAILY_MODES = ("daily_easy", "daily_hard")
 DIARY_CALLS = 1  # model calls reserved for writing the diary entry
 DIARY_LIMIT = 1500  # characters of model prose kept in one entry
 WISH_CALLS = 1
-RESERVE = DIARY_CALLS + dreams.ATTEMPTS + WISH_CALLS  # calls the game may not use: diary, dream and wish
+ASK_CALLS = 1
+RESERVE = DIARY_CALLS + dreams.ATTEMPTS + WISH_CALLS + ASK_CALLS  # calls the game may not use: diary, dream, wish, request
 GAME = "signal"
 
 
@@ -139,6 +140,9 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     chosen_by_user = mode is not None
     wish_list = wishes.load(state_dir)
     noticed = wishes.notice(wish_list, wishes.owner_answers(state_dir, "wishes"))
+    request_list = asks.load(state_dir)
+    waiting = set(r["id"] for r in request_list if r.get("status") == "open")
+    answered = asks.notice(request_list, wishes.owner_answers(state_dir, "requests"))
     if mode is None and noticed["mode"]:
         mode = noticed["mode"]
     scores = {}
@@ -178,17 +182,21 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
         label_by_key[grudge_key] = state["biases"]["grudge"]["label"]
     kept = [st.add_memory(state, text, GAME, [mode, result["verdict"]] + facts["triggers"], now=now.isoformat())
             for text in memory.moments(signals, label_by_key, facts["triggers"])]
-    news = list(noticed["news"])
+    asks.remember(state, request_list, waiting, now.isoformat())
+    news = list(noticed["news"]) + answered
     if noticed["mode"] == mode:
         news.append(wishes.reaction(noticed["built"], signals, result["verdict"]))
-    dream, dreams_rejected = dreams.dream(calls, state, state_dir, seed, day, wake_of_day, keep=DIARY_CALLS + WISH_CALLS)
+    dream, dreams_rejected = dreams.dream(calls, state, state_dir, seed, day, wake_of_day, keep=DIARY_CALLS + WISH_CALLS + ASK_CALLS)
     if dream:
         news.append("I had a dream. It is in the dream journal.")
     wish = None
     if not noticed["closed"]:   # a wish that was just answered gets a wake to itself
-        wish = wishes.make(calls, state, wish_list, seed, day, wake_of_day, now.isoformat(), keep=DIARY_CALLS)
+        wish = wishes.make(calls, state, wish_list, seed, day, wake_of_day, now.isoformat(), keep=DIARY_CALLS + ASK_CALLS)
     if wish:
         news.append("I made a wish. It is on the wish list.")
+    asked = asks.make(calls, state, request_list, result["verdict"], seed, day, wake_of_day, now.isoformat(), keep=DIARY_CALLS)
+    if asked:
+        news.append("I asked for something. It is on the request list.")
 
     ctx = {
         "day": day, "wake_of_day": wake_of_day, "max_wakes": caps.max_wakes_per_day, "mode": mode,
@@ -204,6 +212,8 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     st.save_state(state_path, state)
     if wish_list:
         wishes.save(state_dir, wish_list)
+    if request_list:
+        asks.save(state_dir, request_list)
     seconds = round(max(0.0, timer() - started), 3)
     record = {"kind": "wake", "at": now.isoformat(), "day": day, "date": puzzle_date, "mode": mode, "seed": seed,
               "wake_of_day": wake_of_day, "calls": len(calls.log), "moves": info["moves"], "seconds": seconds,
@@ -219,7 +229,7 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
         "moves": info["moves"], "seconds": seconds, "capped": info["capped"], "diary_entry": entry,
         "transcript": transcript.render(), "state": state, "notes": notes, "wake_of_day": wake_of_day,
         "paths": {"state": state_path, "diary": diary_path, "usage": log.path}, "provider": model.name,
-        "model_errors": list(calls.errors), "memories": kept, "dream": dream, "wish": wish, "wishes": wish_list, "news": news,
+        "model_errors": list(calls.errors), "memories": kept, "dream": dream, "wish": wish, "wishes": wish_list, "request": asked, "requests": request_list, "news": news,
     }
 
 

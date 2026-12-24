@@ -108,7 +108,7 @@ def run_sync(stub, state_dir, **kw):
 def test_first_sync_writes_the_three_notes_with_the_right_shapes(stub, woken):
     res = run_sync(stub, woken)
     assert res.ok, res.line
-    assert sorted(stub.notes) == ["resident-diary", "resident-dreams", "resident-state", "resident-usage"]
+    assert sorted(stub.notes) == ["resident-diary", "resident-dreams", "resident-requests", "resident-state", "resident-usage"]
     state = stub.notes["resident-state"]
     assert state["character"] == "ohm" and state["wish"] is None
     assert set(state["moods"]) == {"boredom", "curiosity", "attachment"}
@@ -124,7 +124,7 @@ def test_first_sync_writes_the_three_notes_with_the_right_shapes(stub, woken):
 def test_requests_carry_the_tokens_and_a_browser_like_user_agent_and_no_token_in_the_url(stub, woken):
     run_sync(stub, woken)
     gets = [r for r in stub.requests if r[0] == "GET"]
-    assert len(gets) == 4 and len(stub.puts()) == 4
+    assert len(gets) == 5 and len(stub.puts()) == 5
     for method, path, headers, _body in stub.requests:
         assert path.startswith("/owner/notes/resident-")
         assert ADMIN not in path and OWNER not in path
@@ -275,7 +275,7 @@ def test_a_write_refused_for_the_admin_token_alone_says_what_is_needed(stub, wok
 def test_the_admin_token_alone_works_once_the_backend_allows_it(stub, woken):
     stub.allow_admin_put = True
     res = run_sync(stub, woken, owner_token="")
-    assert res.ok and len(stub.notes) == 4
+    assert res.ok and len(stub.notes) == 5
 
 
 def test_a_wrong_token_is_reported_on_the_read(stub, woken):
@@ -389,7 +389,7 @@ def test_sync_flag_publishes_after_the_wake(stub, tmp_path, monkeypatch, capsys)
     code, out, err = run_main(["--fake", "--quiet", "--date", "2026-12-23", "--seed", "2", "--state-dir", str(tmp_path), "--sync", "--sync-url", stub.url], capsys)
     assert code == 0 and err == ""
     assert "\nsync: " in out and ADMIN not in out and OWNER not in out
-    assert sorted(stub.notes) == ["resident-diary", "resident-dreams", "resident-state", "resident-usage"]
+    assert sorted(stub.notes) == ["resident-diary", "resident-dreams", "resident-requests", "resident-state", "resident-usage"]
 
 
 def test_a_failed_sync_never_fails_the_wake(tmp_path, monkeypatch, capsys):

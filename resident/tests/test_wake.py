@@ -56,7 +56,7 @@ def test_a_wake_writes_state_diary_and_usage(tmp_path):
     records = UsageLog(str(tmp_path)).read()
     assert len(records) == 1 and records[0]["kind"] == "wake"
     rec = records[0]
-    assert rec["calls"] == res["calls"] == res["moves"] + 2  # every pick is a call, plus the dream and the diary (a wish needs 3 memories)
+    assert rec["calls"] == res["calls"] == res["moves"] + 3  # every pick is a call, plus dream, request and diary (a wish needs 3 memories)
     assert rec["moves"] == res["moves"] and rec["provider"] == "fake" and rec["wake_of_day"] == 1
     assert len(rec["call_log"]) == rec["calls"] and rec["call_log"][-1] == ["diary", 0.25]   # every call and its seconds
     assert rec["seconds"] == 0.25 * (2 * rec["calls"] + 1)
@@ -122,7 +122,7 @@ def test_forty_moves_per_game_is_enforced(tmp_path, monkeypatch):
     res = run(tmp_path, mode="daily_hard", date="2026-12-23")
     assert res["moves"] == 40 and res["capped"].startswith("move cap")
     assert res["signals"]["finished"] and not res["signals"]["won"] and res["signals"]["capped"]
-    assert res["calls"] == 42 and "ended it" not in res["diary_entry"] and "ran out of room" in res["diary_entry"]
+    assert res["calls"] == 43 and "ended it" not in res["diary_entry"] and "ran out of room" in res["diary_entry"]
 
 
 def test_eighty_model_calls_per_wake_is_enforced(tmp_path, monkeypatch):
