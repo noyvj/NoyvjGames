@@ -94,6 +94,10 @@ def ui_data_json():
     })
 
 
+def ui_set_calm(on):
+    runstate.calm_mode = bool(on)
+
+
 def ui_load_count():
     return runstate.load_count
 

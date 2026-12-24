@@ -48,3 +48,17 @@ def test_chains_for_an_action_match_its_world(game_env):
     mars = json.loads(game.ui_chains_for("gen", "Mars"))
     ids = [game.CHAINS[i]["id"] for i in mars]
     assert "mars_landing" in ids and "spin_up" not in ids
+
+
+def test_calm_mode_redraws_once_a_second_while_the_game_keeps_running(game_env):
+    game = game_env.module
+    game.planet_state["Earth"]["generator_count"] = 10  # one Iron a tick
+    game.ui_set_calm(True)
+    game.total_ticks = 0
+    for _ in range(9):
+        game.tick()
+    assert game.planet_state["Earth"]["resource_count"] > 8
+    assert game_env.elements["resource-count"].innerText == "0"
+    game.tick()
+    assert game_env.elements["resource-count"].innerText != "0"
+    assert "calm_mode" not in game.get_state()

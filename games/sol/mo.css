@@ -79,3 +79,12 @@ html[data-carousel="on"] .achievement-toast { bottom: 135px; }
 .sol-summary-card h2, .sol-summary-card p { margin: 0; }
 .sol-summary-card small { opacity: 0.75; }
 .sol-summary-card button { min-height: 48px; border-radius: 12px; border: 1px solid #5a6fb0; background: #2a3a6c; color: #fff; font: inherit; cursor: pointer; }
+
+/* Battery-saver calm mode. */
+html[data-calm="on"] *, html[data-calm="on"] *::before, html[data-calm="on"] *::after { animation: none !important; transition: none !important;
+  box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; }
+html[data-calm="on"], html[data-calm="on"] body { background: #000 !important; color: #b9bccb !important; }
+html[data-calm="on"] .space-bg, html[data-calm="on"] .spark-layer, html[data-calm="on"] .planet-visual-glow { display: none !important; }
+html[data-calm="on"] #game, html[data-calm="on"] #game .section, html[data-calm="on"] #game button, html[data-calm="on"] #game .resource-count,
+html[data-calm="on"] #game .resource-label, html[data-calm="on"] #game .ecology-label, html[data-calm="on"] #game .ecology-percent { background: #07080d !important; color: #b9bccb !important; border-color: #252a3d !important; }
+html[data-calm="on"] .planet-visual-body { filter: brightness(0.55); }
