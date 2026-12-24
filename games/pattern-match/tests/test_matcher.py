@@ -62,7 +62,7 @@ def test_it_agrees_with_re_on_tens_of_thousands_of_pairs():
 
 
 @pytest.mark.parametrize("text", [r"ZX\d+", r"^A\d{3}$", r"\b(ON|OFF)\b", r"(\d\d):(\d\d)", r"[^ -]+-\d", r"a{2,}b?", r"\(\)\[\]", r"(a|)b", r"x(y(z)?)+",
-                                  r"[\]\-\\]", r"[a-]", r"[-a]", r"^$", r"", r"a|", r"(?"[:0] + "."])
+                                  r"[\]\-\\]", r"[a-]", r"[-a]", r"^$", r"", r"a|", "."])
 def test_hand_picked_patterns_agree(text):
     mine = matcher.compile(text)
     for line in ["", "a", "ab", "aab", "ZX12 ON", "A123", "12:40 OFF-3", "()[]", "xyzyz", "a]-\\", "OFFA", "b"]:
@@ -78,7 +78,7 @@ def test_outside_the_subset_is_refused_with_a_sentence(text):
     assert str(caught.value).endswith((".", "{.", ").")) or "reads" in str(caught.value)
 
 
-NASTY = [r"(a+)+b", r"(a|a)+b", r"(a|aa)+b", r"(.+)+b", r"(\w+\s?)+!", r"a*a*a*a*a*a*a*a*a*b", r"(a{1,9}){1,9}b", r"(.*.*.*)*b"[:0] + r"([a-z]+)+\d"]
+NASTY = [r"(a+)+b", r"(a|a)+b", r"(a|aa)+b", r"(.+)+b", r"(\w+\s?)+!", r"a*a*a*a*a*a*a*a*a*b", r"(a{1,9}){1,9}b", r"([a-z]+)+\d"]
 
 
 def test_nasty_patterns_stop_at_the_budget_quickly():

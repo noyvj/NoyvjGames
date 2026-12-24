@@ -4,9 +4,12 @@ Updated after every milestone. Read `planning/pattern-match-plan.md`, `CLAUDE.md
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Engine: `matcher.py`, `check.py`, `tapes_1..6.py` + `tapes.py` (all 36 tapes already written and proved), `toolbox.py`, `tools/shortest.py`, tests.
 
 ## Next
-- M1 Engine.
+- M2 Receiver UI (`game.py`, page, save).
 
 ## Open problems / notes
-- (none yet)
+- The plan asks that removing any keep or drop line lets a wrong pattern pass. With 3-6 wrong patterns and 8-16 lines per tape that cannot hold;
+  what is tested instead is that every visible line is told apart by some tempting wrong pattern or cut of the answer (see tests/test_tapes.py).
+- Par is the shortest pattern tools/shortest.py knows (the tape's "short" entry), which can be shorter than the readable answer.
