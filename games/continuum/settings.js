@@ -128,11 +128,13 @@
     { id: "camera-closeup", label: "Camera: close-up", def: "2" },
     { id: "camera-aerial", label: "Camera: aerial", def: "3" },
     { id: "camera-isometric", label: "Camera: isometric", def: "4" },
-    { id: "screensaver", label: "Screensaver on or off", def: "s" },
+    // On the Desktop page S moves the camera (pc-camera.js), so the screensaver starts on V there.
+    { id: "screensaver", label: "Screensaver on or off", def: window.NOYVJ_LAYOUT === "pc" ? "v" : "s" },
     { id: "help", label: "Show or hide the shortcut list", def: "?" },
   ];
   var keyBindings = {};
   var keyListeners = [];
+  var RESERVED = window.NOYVJ_LAYOUT === "pc" ? ["w", "a", "s", "d", "q", "e"] : [];
 
   function normaliseKey(key) {
     if (typeof key !== "string" || key.length !== 1) return null;
@@ -154,7 +156,7 @@
       var used = {};
       KEY_ACTIONS.forEach(function (a) {
         var key = normaliseKey(raw[a.id]);
-        if (key && !used[key]) { out[a.id] = key; used[key] = true; }
+        if (key && !used[key] && RESERVED.indexOf(key) < 0) { out[a.id] = key; used[key] = true; }
       });
       // A partly bad file must not leave two actions on one key: fall back whole.
       var seen = {};
@@ -194,6 +196,7 @@
     var k = normaliseKey(key);
     var known = KEY_ACTIONS.some(function (a) { return a.id === action; });
     if (!known || !k) return { ok: false, reason: "That key cannot be used for a shortcut." };
+    if (RESERVED.indexOf(k) >= 0) return { ok: false, reason: "W, A, S, D, Q and E move the camera on this page." };
     var owner = actionFor(k);
     if (owner && owner !== action) {
       var label = KEY_ACTIONS.filter(function (a) { return a.id === owner; })[0].label;
@@ -238,6 +241,12 @@
       add(["camera-overview", "camera-closeup", "camera-aerial", "camera-isometric"].map(function (id) { return labelOfKey(keyBindings[id]); }),
         "camera: overview, close-up, aerial, isometric");
       add([labelOfKey(keyBindings.screensaver)], "screensaver on or off (Esc or a click leaves it)");
+      if (RESERVED.length) {
+        add(["W", "A", "S", "D"], "move the camera (Shift is faster)");
+        add(["Q", "E"], "turn the camera");
+        add(["Ctrl", "K"], "search buildings, research, people and eras (Command+K on a Mac)");
+        add(["F1", "F2", "F3"], "window layouts: Builder, Council, Archive");
+      }
       add(["Esc"], "close this list");
     }
     var bar = document.getElementById("pc-hintbar");

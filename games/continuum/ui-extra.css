@@ -1,0 +1,98 @@
+/* Styles for the pointer and touch views (ui-bridge.js, pc-*.js, phone-*.js). Loaded after style.css. */
+.cx-overlay { position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(4, 3, 8, 0.55); }
+.cx-overlay[hidden] { display: none !important; }
+.cx-dialog { width: min(44rem, 100%); max-height: min(86vh, 40rem); display: flex; flex-direction: column; background: #16151d; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.45); border-radius: 14px; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55); }
+.cx-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.8rem 0.6rem 1rem; border-bottom: 1px solid rgba(216, 164, 92, 0.3); }
+.cx-dialog-head h2 { margin: 0; font-size: 1.05rem; }
+.cx-close { width: auto; min-width: 2.75rem; min-height: 2.75rem; margin: 0; }
+.cx-dialog-body { overflow: auto; padding: 0.8rem 1rem 1rem; font-size: 0.9rem; line-height: 1.45; }
+.cx-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(216, 164, 92, 0.18); }
+.cx-row > :first-child { flex: 1 1 14rem; min-width: 0; }
+.cx-row button { width: auto; margin: 0; }
+.cx-dim { opacity: 0.75; }
+.cx-toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 5200; max-width: min(30rem, 92vw); margin: 0; padding: 0.5rem 0.9rem; border-radius: 10px; background: #2a2016; color: #fbefd8; border: 1px solid #a9783e; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.cx-toast--show { opacity: 1; }
+.reduce-motion .cx-toast { transition: none; }
+
+/* --- Desktop: hover card and right-click menu (R4-COPC-2/3) --------------------------- */
+.cx-card { position: fixed; z-index: 1400; width: 17rem; max-height: 70vh; overflow: hidden; padding: 0.65rem 0.8rem; border-radius: 10px; background: rgba(22, 21, 29, 0.97); color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.5); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-size: 0.8rem; line-height: 1.35; pointer-events: none; }
+.cx-card[hidden] { display: none; }
+.cx-card-title { display: block; font-size: 0.95rem; }
+.cx-card p { margin: 0.25rem 0; }
+.cx-card h3 { margin: 0.45rem 0 0.15rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.cx-lines { margin: 0; padding-left: 1.1rem; }
+.cx-menu { position: fixed; z-index: 1450; min-width: 15rem; max-width: 20rem; padding: 0.35rem; border-radius: 10px; background: #1d1b26; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.55); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55); }
+.cx-menu[hidden] { display: none; }
+.cx-menu-title { margin: 0.2rem 0.5rem 0.35rem; font-weight: 600; font-size: 0.85rem; }
+.cx-menu-item { display: block; width: 100%; margin: 0; text-align: left; border: 0; background: transparent; color: inherit; padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+.cx-menu-item:hover, .cx-menu-item:focus-visible { background: rgba(216, 164, 92, 0.25); }
+.cx-menu-item[aria-disabled="true"] { opacity: 0.5; }
+html[data-theme="light"] .cx-menu { background: #fffaf0; color: #2a1d0a; }
+
+html[data-theme="light"] .cx-dialog, html[data-theme="light"] .cx-card { background: #fffaf0; color: #2a1d0a; border-color: rgba(122, 74, 18, 0.55); }
+html[data-theme="light"] .cx-toast { background: #fff4dc; color: #2a1d0a; }
+
+/* --- Desktop: command palette (R4-COPC-6) ---------------------------------------------- */
+.cx-overlay--top { align-items: flex-start; padding-top: 12vh; }
+.cx-search { width: 100%; box-sizing: border-box; padding: 0.55rem 0.7rem; font-size: 1rem; }
+.cx-options { list-style: none; margin: 0.5rem 0 0; padding: 0; max-height: 22rem; overflow: auto; }
+.cx-option { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0.6rem; border-radius: 6px; cursor: pointer; }
+.cx-option[aria-selected="true"], .cx-option:hover { background: rgba(216, 164, 92, 0.28); }
+
+/* --- Desktop: docked log (R4-COPC-7) --------------------------------------------------- */
+.cx-logdock { position: fixed; z-index: 90; top: 10.5rem; right: 0.75rem; bottom: 5.5rem; width: 19rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0.6rem 0.7rem; border-radius: 12px; background: #16151d; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.45); }
+.cx-logdock[hidden] { display: none; }
+.cx-logdock-head { display: flex; justify-content: space-between; align-items: center; }
+.cx-logdock h2 { margin: 0; font-size: 1rem; }
+.cx-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.cx-chip { width: auto; margin: 0; padding: 0.3rem 0.65rem; font-size: 0.75rem; border-radius: 999px; }
+.cx-chip[aria-pressed="true"] { background: #d8a45c; color: #1b1206; font-weight: 700; }
+.cx-loglist { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; font-size: 0.82rem; }
+.cx-logrow { padding: 0.4rem 0; border-bottom: 1px solid rgba(216, 164, 92, 0.2); }
+.cx-logrow p { margin: 0.15rem 0 0; }
+body.cx-logdock-open #pc-stage { margin-right: 20rem; }
+@media (max-width: 1099px) { .cx-logdock-button { display: none !important; } }
+html[data-theme="light"] .cx-logdock { background: #fffaf0; color: #2a1d0a; }
+
+/* --- Desktop: load menu (R4-COPC-8) ---------------------------------------------------- */
+.cx-slots { list-style: none; margin: 0; padding: 0; }
+.cx-slot { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(216, 164, 92, 0.2); }
+.cx-slot img, .cx-slot-blank { width: 7rem; height: 4.5rem; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid rgba(216, 164, 92, 0.35); }
+.cx-slot-blank { display: flex; align-items: center; justify-content: center; font-size: 0.75rem; opacity: 0.7; }
+.cx-slot-info { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 0.82rem; }
+.cx-slot-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem; }
+.cx-slot-actions button { width: auto; margin: 0; padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+
+/* --- Desktop: mission control and layouts (R4-COPC-4/9) -------------------------------- */
+.cx-layouts { display: inline-flex; gap: 0.25rem; margin-left: auto; }
+.cx-layouts button { width: auto; margin: 0; padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+.cx-layouts button[aria-pressed="true"] { border-color: #d8a45c; font-weight: 700; box-shadow: inset 0 -3px 0 #d8a45c; }
+.cx-overlay--full { padding: 0.5rem; }
+.cx-overlay--full .cx-dialog { width: 100%; height: 100%; max-height: none; }
+.cx-overlay--full .cx-dialog-head { padding-right: 10rem; } /* the save widget floats over the top right corner */
+.cx-overlay--full .cx-dialog-body { flex: 1; min-height: 0; overflow: hidden; padding: 0.5rem; }
+.cx-mission-grid { display: grid; grid-template-columns: var(--cx-left, 40%) 0.6rem minmax(0, 1fr); height: 100%; }
+.cx-pane-stack { display: grid; grid-template-rows: var(--cx-top, 55%) 0.6rem minmax(0, 1fr); min-height: 0; min-width: 0; }
+.cx-pane { overflow: auto; min-width: 0; min-height: 0; padding: 0.5rem 0.7rem; border: 1px solid rgba(216, 164, 92, 0.3); border-radius: 10px; }
+.cx-pane-title { margin: 0 0 0.4rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.cx-pane--map, .cx-pane--flow { display: flex; flex-direction: column; }
+.cx-pane--map > div, .cx-pane--flow > div { flex: 1 1 8rem; min-height: 8rem; }
+.cx-pane--map .views-svg, .cx-pane--flow .views-svg { height: 100%; width: 100%; }
+.cx-pane--map .views-svg + .views-svg { height: auto; }
+.cx-divider { position: relative; touch-action: none; }
+.cx-divider--left { cursor: col-resize; }
+.cx-divider--top { cursor: row-resize; }
+.cx-divider::after { content: ""; position: absolute; inset: 0.2rem; border-radius: 2px; background: rgba(216, 164, 92, 0.35); }
+.cx-divider:hover::after, .cx-divider:focus-visible::after { background: #d8a45c; }
+
+/* --- Desktop: Data window (R4-COPC-10) ------------------------------------------------- */
+.cx-overlay--wide .cx-dialog { width: min(68rem, 100%); max-height: 88vh; }
+.cx-databar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.cx-copy { width: auto; margin: 0; }
+.cx-tablewrap { max-height: 60vh; overflow: auto; margin-top: 0.5rem; }
+.cx-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.cx-table caption { text-align: left; font-size: 0.75rem; padding-bottom: 0.25rem; }
+.cx-table th, .cx-table td { text-align: left; vertical-align: top; padding: 0.25rem 0.5rem; border-bottom: 1px solid rgba(216, 164, 92, 0.2); }
+.cx-table th { position: sticky; top: 0; background: #16151d; }
+.cx-sort { width: auto; margin: 0; padding: 0.2rem 0.3rem; border: 0; background: transparent; color: inherit; font-weight: 700; }
+html[data-theme="light"] .cx-table th { background: #fffaf0; }

@@ -1523,3 +1523,8 @@ Added readability and feedback features to Thaw without adding screen clutter: t
 **Game:** continuum
 **Did:** Added watch mode (a plain caretaker in `watch.py` plays a throwaway copy of the settlement, built on the practice sandbox's set-aside so nothing can be saved over) and a hidden-until-asked strategy notes window. Every note is checked against the engine by `tests/test_strategy_notes.py`; writing them turned up how small the land's lasting carrying capacity is before the Digital Age.
 **Result:** both are on the toolbar; the caretaker reaches the Relay Age from a new game in about 700 seasons on ordinary rules.
+
+### 2026-12-25 (Continuum, Desktop and phone ways to play)
+**Game:** continuum
+**Did:** Built the eighteen remaining Desktop and phone layout items. Desktop: building hover card and right-click menu, WASD and Q/E camera, Ctrl+K search, docked log, local load menu, mission control with F1 to F3 layouts and a sortable Data window. Phone: full-screen 3D scene with tap sheet and pinch zoom, four bottom tabs, camera buttons, era cards, pull-then-tick season, half-asleep mode, first-run text and detail picker, frame and pixel caps and a flat low-power map (its drawings are simple placeholders the owner may want to restyle).
+**Result:** saves are unchanged. New boot files for `sw.js` and `offline-manifest.json` (all in `games/continuum/`): `buildingfacts.py`, `continuum_inspect.py`, `ui-bridge.js`, `ui-extra.css`, `phone.css`, `pc-cards.js`, `pc-menu.js`, `pc-camera.js`, `pc-palette.js`, `pc-logdock.js`, `pc-slots.js`, `pc-panes.js`, `pc-data.js`, `phone-tabs.js`, `phone-sheet.js`, `phone-scene.js`, `phone-views.js`, `phone-eras.js`, `phone-pull.js`, `phone-sleep.js`, `phone-firstrun.js`, `phone-quality.js`, `phone-flat.js`.

@@ -52,6 +52,7 @@ const ENGINE_MODULES = [
   "sandbox.py",
   "peers.py",
   "watch.py",
+  "buildingfacts.py",
   // the split parts of sim.py and research.py
   "continuum_sim_tables.py",
   "continuum_sim_numbers.py",
@@ -89,6 +90,7 @@ const ENGINE_MODULES = [
   "continuum_advisors.py",
   "continuum_renderer.py",
   "continuum_watch.py",
+  "continuum_inspect.py",
   "continuum_setup.py",
 ];
 
@@ -213,8 +215,12 @@ async function main() {
   // self-contained about failing gracefully (see render3d.js) --
   // Three.js not loading, or WebGL not being available, must never
   // stop the game from reaching this point already playable.
-  if (window.ContinuumVisual) {
+  const flatMap = window.matchMedia("(max-width: 640px)").matches && window.NOYVJ_LAYOUT !== "pc" &&
+    window.ContinuumQuality && window.ContinuumQuality.get().lowPower; // R4-COMO-6: old phones skip WebGL
+  if (window.ContinuumVisual && !flatMap) {
     window.ContinuumVisual.init(pyodide);
   }
+  // The pointer and touch views (ui-bridge.js) start once the game is playable.
+  document.dispatchEvent(new CustomEvent("continuum-ready"));
 }
 main();
