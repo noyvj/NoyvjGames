@@ -2067,4 +2067,4 @@ Do these in order whenever they fit the budget (steps 1 to 4 and 6 to 8 cost not
 ## Closing tasks
 
 - [ ] C-1: Archive this list when every item is checked off or moved (same rule as before) and start a fresh one. [Claude: not one game]
-- [ ] C-2: (you, 2026-12-24) Every quick-idea (QI) game built gets its own "general ideas" and "made for you" lists in the next ideas round: re-rate each in `planning/GAME-COMPLETENESS-RATINGS.md` first, size the general list from that, and write the personal ones from `planning/PLAYER-PROFILE.md`. Do it after the build waves, one batch of games at a time. [Claude: not one game]
+- [ ] C-2: (you, 2026-12-24) Every quick-idea (QI) game built gets its own "general ideas" and "made for you" lists in the next ideas round: re-rate each in `planning/GAME-COMPLETENESS-RATINGS.md` first, size the general list from that, and write the personal ones from `planning/PLAYER-PROFILE.md`. Do it after the build waves, one batch of games at a time. [Claude: not one game] (2026-12-24: done for the 35 games on the hub in IMPROVEMENT-IDEAS-ROUND-5.md; Loadout Lab, Glitch Hunter and newer ones follow when they are on the hub.)
