@@ -43,6 +43,10 @@ window.LEXIS_PC_TUTORIAL_STEPS = [
     text: "The third world builds on the first two: things you learned on planet 2, numbers from planet 1, and a few new marks that change what a message does. Contact here needs a particular result on its counter, and the crew tells you which.",
   },
   {
+    title: "Farther worlds",
+    text: "Past planet 3 there are two fainter worlds. Each comes into range when the one before it answers. Watch, write and answer as before, and check what you think you already know.",
+  },
+  {
     selector: "#pc-menu-button",
     title: "Icons and the Menu",
     text: "The three icons open the Crew log, your Achievements and Settings (text size, reduce motion, effects, high contrast and the theme). The Menu, or Escape when nothing else is open, holds the rest: this tutorial, About Lexis with its named sources, What's New, and the Contact report once you reach planet 3. Each opens as a window over the game, and Escape closes the top one.",
@@ -490,7 +494,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var planets = [
       ["notebook-list", "Planet 1: Pulse"],
       ["c-notebook-list", "Planet 2: Compound"],
-      ["b-notebook-list", "Planet 3: Bridge"]
+      ["b-notebook-list", "Planet 3: Bridge"],
+      ["t-notebook-list", "Planet 4: Tally moon"],
+      ["u-notebook-list", "Planet 5: Turning world"]
     ];
     planets.forEach(function(p) {
       var ul = document.getElementById(p[0]);

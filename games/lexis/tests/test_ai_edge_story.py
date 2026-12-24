@@ -60,5 +60,5 @@ def test_all_text_structure_and_length():
     """all_text returns a list of strings containing brief lines, beat titles, and beat lines."""
     text_list = story.all_text()
     assert isinstance(text_list, list)
-    assert len(text_list) == 24
+    assert len(text_list) == 39
     assert all(isinstance(t, str) for t in text_list)

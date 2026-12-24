@@ -9,6 +9,8 @@ from dataclasses import dataclass, field
 
 from pulse import PULSE
 
+FAR_PLANETS = ("tally", "turning")
+
 
 def _norm(text):
     return " ".join(str(text).lower().split())
@@ -94,6 +96,14 @@ class LexisState:
     bridge_spoken: list = field(default_factory=list)   # whole messages, e.g. "ku p 0011"
     # Which planets the player has made contact with (the goal for each is in game.py).
     contact: dict = field(default_factory=lambda: {"pulse": False, "compound": False, "bridge": False})
+    # Rungs 4 and 5 (far.py): notebooks by number sign and by shape-and-place, scenes seen, messages sent.
+    # "tally" and "turning" join `contact` only once made, and are saved only when something is there.
+    tally_notebook: Notebook = field(default_factory=Notebook)
+    tally_scenes_seen: int = 0
+    tally_spoken: list = field(default_factory=list)
+    turning_notebook: Notebook = field(default_factory=Notebook)
+    turning_scenes_seen: int = 0
+    turning_spoken: list = field(default_factory=list)
     # Small one-way facts achievements need ("a Check where every ticked entry was right", "a signal the
     # world could not understand"). Only ever set to True.
     flags: dict = field(default_factory=dict)
@@ -102,6 +112,15 @@ class LexisState:
         self.scenes_seen = min(self.scenes_seen + 1, total)
 
     def to_dict(self):
+        data = self._base_dict()
+        for key in FAR_PLANETS:
+            notebook = getattr(self, key + "_notebook")
+            seen, spoken = getattr(self, key + "_scenes_seen"), getattr(self, key + "_spoken")
+            if notebook.entries or seen or spoken:
+                data[key] = {"notebook": notebook.to_dict(), "scenes_seen": seen, "spoken": list(spoken)[-200:]}
+        return data
+
+    def _base_dict(self):
         return {"version": 3, "notebook": self.notebook.to_dict(), "scenes_seen": self.scenes_seen,
                 "spoken": list(self.spoken)[-200:],
                 "compound": {"notebook": self.compound_notebook.to_dict(), "scenes_seen": self.compound_scenes_seen,
@@ -127,4 +146,11 @@ class LexisState:
         state.contact = {"pulse": bool(contact.get("pulse")), "compound": bool(contact.get("compound")),
                          "bridge": bool(contact.get("bridge"))}
         state.flags = {str(k): True for k, v in _as_dict(data.get("flags")).items() if v}
+        for key in FAR_PLANETS:
+            part = _as_dict(data.get(key))
+            setattr(state, key + "_notebook", Notebook.from_dict(part.get("notebook")))
+            setattr(state, key + "_scenes_seen", _count(part.get("scenes_seen")))
+            setattr(state, key + "_spoken", [str(s) for s in _as_list(part.get("spoken")) if is_message(s)][-200:])
+            if contact.get(key):
+                state.contact[key] = True
         return state

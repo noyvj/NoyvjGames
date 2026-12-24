@@ -176,6 +176,8 @@
     <button id="tab-pulse" type="button" aria-pressed="true">Planet 1</button>
     <button id="tab-compound" type="button" aria-pressed="false" disabled>Planet 2 (not in range yet)</button>
     <button id="tab-bridge" type="button" aria-pressed="false" disabled>Planet 3 (not in range yet)</button>
+    <button id="tab-tally" type="button" aria-pressed="false" disabled hidden>Planet 4 (not in range yet)</button>
+    <button id="tab-turning" type="button" aria-pressed="false" disabled hidden>Planet 5 (not in range yet)</button>
   </nav>
   <div id="difficulty-slot"></div>
   <p id="goal-line" class="note goal" aria-live="polite"></p>
@@ -335,6 +337,90 @@
 
   </div>
 
+  <div id="planet-tally" hidden>
+  <div class="planet-cols">
+  <div class="planet-col">
+    <section class="panel" aria-labelledby="t-world-heading">
+      <h2 id="t-world-heading">Planet 4: the tally moon</h2>
+      <p class="note">A long wall of tiles stands on the moon. A message lights some of them.</p>
+      <div id="t-wall" class="tile-wall" role="img" aria-label="Wall of tiles"></div>
+      <p id="t-wall-text" class="station-text" aria-live="polite"></p>
+    </section>
+    <section class="panel" aria-labelledby="t-tx-heading">
+      <h2 id="t-tx-heading">Received transmissions</h2>
+      <p class="note">Each transmission is one or two signs, and the wall it left behind.</p>
+      <ol id="t-scene-list" class="scene-list"></ol>
+      <button id="t-next-scene-button" type="button" class="primary">Receive next transmission</button>
+      <p id="t-scene-status" class="note" aria-live="polite"></p>
+    </section>
+    </div>
+  <div class="planet-col"><section class="panel" aria-labelledby="t-nb-heading">
+      <h2 id="t-nb-heading">Notebook</h2>
+      <p class="note">Write which number you think each sign is. Nothing is marked; Check says how many ticked entries are right, not which.</p>
+      <ul id="t-notebook-list" class="notebook-list"></ul>
+      <button id="t-check-button" type="button">Check ticked entries</button>
+      <p id="t-check-result" class="note" aria-live="polite"></p>
+    </section>
+    <section class="panel" data-builder="tally" aria-labelledby="t-send-heading">
+      <h2 id="t-send-heading">Transmit</h2>
+      <p class="note">Build a message from signs you have seen, in order, then send it.</p>
+      <div id="t-outgoing" class="signal" role="group" aria-label="Your message" aria-live="polite"></div>
+      <p class="note">Signs you have seen</p>
+      <div id="t-sign-buttons" class="token-buttons" role="group" aria-label="Signs you have seen"></div>
+      <div class="builder">
+        <button id="t-back-button" type="button">Back</button>
+        <button id="t-clear-button" type="button">Clear</button>
+        <button id="t-send-button" type="button" class="primary">Send</button>
+      </div>
+      <p id="t-reaction" class="reaction" aria-live="polite"></p>
+    </section></div>
+  </div>
+
+  </div>
+
+  <div id="planet-turning" hidden>
+  <div class="planet-cols">
+  <div class="planet-col">
+    <section class="panel" aria-labelledby="u-world-heading">
+      <h2 id="u-world-heading">Planet 5: the turning world</h2>
+      <p class="note">The store on this world keeps a tally of what it holds.</p>
+      <div id="u-store" class="tray" aria-live="polite"></div>
+      <p id="u-store-text" class="station-text"></p>
+    </section>
+    <section class="panel" aria-labelledby="u-tx-heading">
+      <h2 id="u-tx-heading">Received transmissions</h2>
+      <p class="note">A transmission is a sign of two shapes and then a number from planet 4. Watch the store.</p>
+      <ol id="u-scene-list" class="scene-list"></ol>
+      <button id="u-next-scene-button" type="button" class="primary">Receive next transmission</button>
+      <p id="u-scene-status" class="note" aria-live="polite"></p>
+    </section>
+    </div>
+  <div class="planet-col"><section class="panel" aria-labelledby="u-nb-heading">
+      <h2 id="u-nb-heading">Notebook</h2>
+      <p class="note">A shape can stand in front or behind, so each place has its own line. Nothing is marked; Check says how many ticked entries are right, not which.</p>
+      <ul id="u-notebook-list" class="notebook-list"></ul>
+      <button id="u-check-button" type="button">Check ticked entries</button>
+      <p id="u-check-result" class="note" aria-live="polite"></p>
+    </section>
+    <section class="panel" data-builder="turning" aria-labelledby="u-send-heading">
+      <h2 id="u-send-heading">Transmit</h2>
+      <p class="note">Build a sign from two shapes, add a number, then send it.</p>
+      <div id="u-outgoing" class="signal" role="group" aria-label="Your message" aria-live="polite"></div>
+      <p class="note">Shapes you have seen</p>
+      <div id="u-shape-buttons" class="token-buttons" role="group" aria-label="Shapes you have seen"></div>
+      <p class="note">Number signs</p>
+      <div id="u-sign-buttons" class="token-buttons" role="group" aria-label="Number signs"></div>
+      <div class="builder">
+        <button id="u-back-button" type="button">Back</button>
+        <button id="u-clear-button" type="button">Clear</button>
+        <button id="u-send-button" type="button" class="primary">Send</button>
+      </div>
+      <p id="u-reaction" class="reaction" aria-live="polite"></p>
+    </section></div>
+  </div>
+
+  </div>
+
   <section id="scene-card-viewer" class="scene-card-viewer" role="dialog" aria-modal="true" aria-label="Transmission cards" hidden>
     <div class="scene-card-bar">
       <span id="scene-card-count" class="scene-card-count" aria-live="polite"></span>
@@ -380,6 +466,7 @@
 <script src="app-2-station.js"></script>
 <script src="app-3-bridge.js"></script>
 <script src="app-4-boards.js"></script>
+<script src="app-5-far.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="lexis"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="lexis"></script>
@@ -397,7 +484,7 @@
     extra: [
       "Tab and Shift+Tab: move between controls; every button, tick box and field works from the keyboard",
       "Planet 1 Transmit panel: S adds a short tick, L adds a long bar, Backspace removes the last mark, Delete clears the signal",
-      "Planet 2 and 3 Transmit panels: Backspace removes the last part, Delete clears; Left and Right move between the part buttons",
+      "Planet 2 to 5 Transmit panels: Backspace removes the last part, Delete clears; Left and Right move between the part buttons",
       "Notebook: type a guess and press Enter or Tab to keep it; Space ticks the focused entry",
     ],
   });

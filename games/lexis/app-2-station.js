@@ -127,7 +127,8 @@
     });
   }
 
-  var knownUnlocked = { pulse: null, compound: null, bridge: null };
+  var knownUnlocked = { pulse: null, compound: null, bridge: null, tally: null, turning: null };
+  var PLANET_IDS = ["pulse", "compound", "bridge", "tally", "turning"];
   function tabLabel(n, info) {
     return "Planet " + n + (info.unlocked ? (info.contact ? " (contact made)" : "") : " (not in range yet)");
   }
@@ -135,22 +136,26 @@
   function renderTabs() {
     var planets = A.view.planets;
     planetsInfo = planets;
-    var tabs = { pulse: $("tab-pulse"), compound: $("tab-compound"), bridge: $("tab-bridge") };
-    ["pulse", "compound", "bridge"].forEach(function (id, index) {
+    // Planets 4 and 5 are too faint to show until planet 3 has answered.
+    var far = planets.bridge.contact;
+    var known = far ? 5 : 3;
+    PLANET_IDS.forEach(function (id, index) {
+      var tab = $("tab-" + id);
       if (knownUnlocked[id] === false && planets[id].unlocked) A.showToast("Planet " + (index + 1) + " is now in range.");
       knownUnlocked[id] = planets[id].unlocked;
-      tabs[id].disabled = !planets[id].unlocked;
-      tabs[id].textContent = tabLabel(index + 1, planets[id]);
-      tabs[id].setAttribute("aria-pressed", String(A.currentPlanet === id));
+      tab.disabled = !planets[id].unlocked;
+      tab.hidden = index >= known;
+      tab.textContent = tabLabel(index + 1, planets[id]);
+      tab.setAttribute("aria-pressed", String(A.currentPlanet === id));
       $("planet-" + id).hidden = A.currentPlanet !== id;
     });
     var goal = A.view.goal || "";
     var done = planets[A.currentPlanet].contact;
     var line = done ? "Contact made. The crew has what it needs from this planet." : "Crew request: " + goal;
-    if (done && A.currentPlanet === "bridge") line += " There are no further planets in range yet.";
+    if (done && A.currentPlanet === "turning") line += " There are no further planets in range.";
     setText($("goal-line"), line);
-    var made = ["pulse", "compound", "bridge"].filter(function (id) { return planets[id].contact; }).length;
-    setText($("contact-line"), "Contact made: " + made + " of 3 planets");
+    var made = PLANET_IDS.filter(function (id) { return planets[id].contact; }).length;
+    setText($("contact-line"), "Contact made: " + made + " of " + known + " planets");
   }
 
   // ---- planet 2: the compound language ---------------------------------------------------------

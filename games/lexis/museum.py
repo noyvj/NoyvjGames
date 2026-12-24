@@ -3,6 +3,8 @@
 from pulse import PULSE
 from compound import COMPONENTS
 from bridge import MARKERS
+from answers import PLACE_KEYS, is_right, tally_truth, turning_truth
+from tally_scenes import DIGIT_ORDER
 
 
 def get_museum_data(state):
@@ -41,5 +43,18 @@ def get_museum_data(state):
             "meaning": meaning,
             "confirmed": confirmed,
         })
+
+    # Planets 4 and 5 hang their cases only once they are in range, named by position, never by code letter.
+    if state.contact.get("bridge"):
+        for number, letter in enumerate(DIGIT_ORDER, start=1):
+            meaning = tally_truth(letter)
+            items.append({"planet": "tally", "form": f"sign {number}", "meaning": meaning,
+                          "confirmed": is_right(state.tally_notebook.entries.get(letter), meaning)})
+    if state.contact.get("tally"):
+        for key in PLACE_KEYS:
+            meaning = turning_truth(key)
+            place = "in front" if key[1] == "1" else "behind"
+            items.append({"planet": "turning", "form": f"shape {'rsv'.index(key[0]) + 1} {place}", "meaning": meaning,
+                          "confirmed": is_right(state.turning_notebook.entries.get(key), meaning)})
 
     return items
