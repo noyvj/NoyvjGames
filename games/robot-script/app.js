@@ -27,6 +27,7 @@
   // edit (so Undo takes it back), and the arrow buttons on the step remain the keyboard way.
   var REORDER_HOLD_MS = 500, REORDER_ROW_PX = 44;
   function _initReorderHandles() {
+    if (window.NOYVJ_LAYOUT === "pc") return;        // the Desktop page drags whole steps instead (pc-drag.js)
     var holder = $("program");
     var d = null;
     holder.addEventListener("pointerdown", function (e) {
@@ -111,6 +112,8 @@
     $("reset-button").addEventListener("click", function () {
       askThen("robot-script-reset", "Start the whole deck over? Your medals, lists and tally will be erased.", "Erase it", function () { send({ action: "reset" }); });
     });
+    // The Desktop tools (pc-*.js) talk to the page through events, so they need no global of their own.
+    document.addEventListener("robotScriptSend", function (e) { e.detail.result = send(e.detail.request, e.detail.edit); });
     document.addEventListener("keydown", onKey);
     document.addEventListener("robotScriptSwipeDelete", function (e) {
       send({ action: "remove", at: e.detail }, true);

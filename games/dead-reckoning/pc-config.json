@@ -26,6 +26,11 @@
       "Replay"
     ],
     [
+      "files-panel",
+      "files-toggle-button",
+      "Plan files"
+    ],
+    [
       "changelog-panel",
       "changelog-toggle-button",
       "What's New"
@@ -56,6 +61,10 @@
         "🏆"
       ],
       [
+        "files-toggle-button",
+        "💾"
+      ],
+      [
         "settings-toggle-button",
         "⚙️"
       ]
@@ -63,7 +72,9 @@
     "menu": [
       {
         "heading": "Game",
-        "ids": []
+        "ids": [
+          "files-toggle-button"
+        ]
       },
       {
         "heading": "Help",

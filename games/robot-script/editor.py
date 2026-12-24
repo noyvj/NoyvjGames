@@ -158,6 +158,43 @@ class Editor:
         # the cursor goes to the gap after the moved statement, in its list
         return self._commit(candidate, (list_addr, index + delta + 1))
 
+    def move_to(self, addr, list_addr, index):
+        """Move the statement at `addr`, with everything inside it, to gap `index` of the list at `list_addr` (drag and drop)."""
+        if len(addr) < 2 or not isinstance(index, int) or isinstance(index, bool):
+            return False
+        if list_addr[:len(addr)] == addr:
+            self.last_error = "A block cannot go inside itself."
+            return False
+        src, at = addr[:-1], addr[-1]
+        candidate = dsl.copy(self.prog)
+        source, target = get_list(candidate, src), get_list(candidate, list_addr)
+        if source is None or target is None or at >= len(source) or not 0 <= index <= len(target):
+            return False
+        if source is target and index in (at, at + 1):
+            self.last_error = "That step is already there."
+            return False
+        stmt = source.pop(at)
+        if source is target and index > at:
+            index -= 1
+        target.insert(index, stmt)
+        # taking the step out shifts the address of a target list that sat further down the same list
+        n = len(src)
+        if len(list_addr) > n and list_addr[:n] == src and list_addr[n] > at:
+            list_addr = list_addr[:n] + (list_addr[n] - 1,) + list_addr[n + 1:]
+        return self._commit(candidate, (list_addr, index + 1))
+
+    def insert_many(self, stmts):
+        """Put several statements at the cursor as one edit (a saved snippet). Returns True on success."""
+        addr, index = self.cursor
+        candidate = dsl.copy(self.prog)
+        items = get_list(candidate, addr)
+        if items is None or not stmts:
+            self.last_error = "There is nothing to add there."
+            return False
+        index = min(index, len(items))
+        items[index:index] = stmts
+        return self._commit(candidate, (addr, index + len(stmts)))
+
     def _statement(self, candidate, addr):
         items = get_list(candidate, addr[:-1])
         if items is None or addr[-1] >= len(items):

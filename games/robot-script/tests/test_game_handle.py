@@ -174,3 +174,54 @@ def test_a_save_made_before_the_turning_rooms_loads_with_its_bests_and_parts():
     v = call(action="open")
     assert v["totals"]["cleared"] == 2 and v["totals"]["gold"] == 2
     assert companion.part_for("first-switch") == ("treads", "Axle bearing") and companion.part_for("the-shaft")[1] == "Cooling fan"
+
+
+def _stocked(text):
+    """A fresh game in a room that allows repeats, holding `text`."""
+    fresh()
+    rid = next(r for r in rooms.ORDER if {"F", "L", "R", "rep"} <= dsl.allowed_ops(rooms.BY_ID[r].allow))
+    game.game._enter(rid)
+    v = call(action="load_text", text=text)
+    assert v["ok"], v["message"]
+    return v
+
+
+def test_move_to_drops_a_step_into_a_block_and_back_out():
+    _stocked("F\nrep 3 {\n L\n}\nR")
+    v = call(action="move_to", at="main/0", list="main/1/2", index=1)
+    assert v["ok"] and dsl.to_text(game.game.ed.prog) == "main: rep 3 { L F } R"
+    v = call(action="move_to", at="main/0/2/1", list="main", index=2)
+    assert v["ok"] and dsl.to_text(game.game.ed.prog) == "main: rep 3 { L } R F"
+    v = call(action="move_to", at="main/0", list="main/0/2", index=0)
+    assert not v["ok"] and "itself" in v["message"]
+    assert not call(action="move_to", at="main/0", list="main", index=9)["ok"]
+    assert call(action="undo")["ok"] and dsl.to_text(game.game.ed.prog) == "main: rep 3 { L F } R"
+
+
+def test_a_snippet_goes_in_at_the_cursor_as_one_edit():
+    _stocked("F")
+    call(action="cursor", list="main", index=0)
+    v = call(action="insert_text", text="rep 2 { L L } R")
+    assert v["ok"] and dsl.to_text(game.game.ed.prog) == "main: rep 2 { L L } R F"
+    call(action="undo")
+    assert dsl.to_text(game.game.ed.prog) == "main: F"
+    assert not call(action="insert_text", text="nonsense")["ok"]
+
+
+def test_typed_text_round_trips_and_names_the_bad_line():
+    v = _stocked("f\nrepeat 2 {\n  l   # turn\n}")
+    assert v["program"]["text"] == "main:\n  F\n  rep 2 {\n    L\n  }"
+    assert call(action="load_text", text=v["program"]["text"])["ok"]
+    bad = call(action="load_text", text="F\nF\njump")
+    assert not bad["ok"] and bad["message"].startswith("Line 3") and dsl.to_text(game.game.ed.prog) == "main: F rep 2 { L }"
+
+
+def test_compare_runs_both_lists_and_records_nothing():
+    _stocked("F")
+    before = dict(game.game.tally), dict(game.game.best)
+    v = call(action="compare", a="F", b="rep 2 { L } R")
+    a, b = v["compare"]
+    assert [s["name"] for s in a["steps"]] == ["Forward"] and len(b["steps"]) == 3
+    assert b["steps"][0]["name"] == "Turn left"
+    assert (dict(game.game.tally), dict(game.game.best)) == before
+    assert call(action="compare", a="zzz", b="F")["compare"][0]["error"]

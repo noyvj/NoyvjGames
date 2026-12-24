@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-dead-reckoning.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -109,6 +110,7 @@
     <button id="replay-toggle-button" type="button" aria-expanded="false" aria-controls="replay-panel">Replay</button>
     <button id="log-toggle-button" type="button" aria-expanded="false" aria-controls="log-panel">Captain's log</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
+    <button id="files-toggle-button" type="button" aria-expanded="false" aria-controls="files-panel" hidden>Plan files</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About Dead Reckoning</button>
   </div>
@@ -130,6 +132,13 @@
       </div>
     </section>
     <p id="progress-line" class="note" aria-live="polite"></p>
+    <section id="offline-box" class="offline-box" aria-labelledby="offline-heading" hidden>
+      <h3 id="offline-heading">Saved for offline</h3>
+      <p class="note">Save what you want to sail with no signal. A site update can empty this list, so look before a journey.</p>
+      <ul id="offline-list" class="offline-list"></ul>
+      <button id="offline-all-button" type="button">Save everything for offline</button>
+      <p id="offline-status" class="note" role="status"></p>
+    </section>
   </section>
   <section id="daily-panel" class="panel" hidden aria-labelledby="daily-heading">
     <h2 id="daily-heading">Daily chart</h2>
@@ -170,6 +179,12 @@
     <h2 id="changelog-heading">What's New</h2>
     <div id="changelog-entries"></div>
   </section>
+  <section id="files-panel" class="panel" hidden aria-labelledby="files-heading">
+    <h2 id="files-heading">Plan files</h2>
+    <p id="files-note" class="note"></p>
+    <ul id="files-list" class="files-list"></ul>
+    <p class="note">Files stay on this device. They hold plans, not progress: your stars are in the game's own save.</p>
+  </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
     <p class="note">Display choices stay on this device. They never change a chart or a save.</p>
@@ -200,7 +215,35 @@
 
   <div class="play">
     <section id="chart-panel" class="panel" aria-label="Chart">
+      <aside id="tide-dock" class="tide-dock" aria-labelledby="tide-dock-heading" hidden>
+        <div class="tide-dock-bar"><h3 id="tide-dock-heading">Tide table</h3><button id="tide-dock-close" type="button" aria-label="Close the tide table">✕</button></div>
+        <div id="tide-dock-body"></div>
+      </aside>
       <div id="chart-holder"></div>
+      <div id="chart-tools" class="chart-tools" role="group" aria-label="Chart view" hidden>
+        <button id="table-view-button" type="button" hidden>Page view</button>
+        <button id="leg-card-button" type="button" aria-expanded="false" aria-controls="leg-card" hidden>Leg editor</button>
+        <button type="button" data-view="in" aria-label="Zoom in">+</button>
+        <button type="button" data-view="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-view="centre">Recentre</button>
+        <button id="fix-mark-button" type="button" aria-pressed="false" hidden>Fix mark</button>
+        <button id="chart-menu-button" type="button" aria-haspopup="menu" hidden>Chart tools&hellip;</button>
+        <button id="clear-marks-button" type="button" hidden>Clear fix marks</button>
+        <button id="tide-dock-button" type="button" aria-expanded="false" aria-controls="tide-dock" hidden>Tide table</button>
+      </div>
+      <details id="layers-box" class="layers" hidden>
+        <summary>Chart layers</summary>
+        <div class="layer-list" role="group" aria-label="Show on the chart">
+          <label><input type="checkbox" data-layer="currents" aria-label="Show currents on the chart" checked> Currents</label>
+          <label><input type="checkbox" data-layer="wind" aria-label="Show wind on the chart" checked> Wind</label>
+          <label><input type="checkbox" data-layer="hazards" aria-label="Show hazards on the chart" checked> Hazards</label>
+          <label><input type="checkbox" data-layer="grid" aria-label="Show grid on the chart" checked> Grid</label>
+          <label><input type="checkbox" data-layer="labels" aria-label="Show labels on the chart" checked> Labels</label>
+        </div>
+        <p id="layers-note" class="note" role="status"></p>
+      </details>
+      <p id="hover-readout" class="note hover-readout" hidden></p>
+      <p class="note touch-hint">On a phone: pinch to zoom, drag to pan, and hold a finger on the chart to drop a fix mark.</p>
       <p id="measure-readout" class="note" aria-live="polite">Hold R and drag on the chart to measure a distance and bearing.</p>
       <ul class="legend" aria-label="Key to the chart">
         <li><svg viewBox="0 0 40 12" aria-hidden="true"><path class="dr-est-track" d="M2,6 L38,6"/></svg>Your plot (dashed)</li>
@@ -254,6 +297,8 @@
         <input type="checkbox" id="allow-checkbox" checked>
         <label for="allow-checkbox">Allow for the charted currents, wind and compass error in my plot</label>
       </div>
+      <button id="plan-table-button" type="button" aria-pressed="false" hidden>Edit as a table</button>
+      <div id="plan-table-box" class="plan-table-box" hidden></div>
       <ol id="legs-list" class="legs" aria-label="Legs"></ol>
       <p class="note swipe-hint">On a touch screen, swipe a leg card to the left to remove it. Undo brings it back.</p>
       <div id="leg-undo-bar" class="leg-undo-bar" role="status" hidden><span id="leg-undo-text"></span><button id="leg-undo-button" type="button">Undo</button></div>
@@ -326,6 +371,32 @@
     </section>
   </div>
 
+  <section id="leg-card" class="leg-card" aria-labelledby="leg-card-title" hidden>
+    <div class="leg-card-bar">
+      <button id="leg-card-prev" type="button" aria-label="Previous leg">&lsaquo;</button>
+      <h3 id="leg-card-title">New leg</h3>
+      <button id="leg-card-next" type="button" aria-label="Next leg">&rsaquo;</button>
+      <button id="leg-card-move" type="button" aria-label="Move the leg editor to the top">&#8645;</button>
+      <button id="leg-card-close" type="button" aria-label="Close the leg editor">&#10005;</button>
+    </div>
+    <div class="leg-card-turn">
+      <button id="leg-card-less" type="button" aria-label="Turn 5 degrees left">&minus;5&deg;</button>
+      <input id="leg-card-heading" type="number" min="0" max="359" step="1" inputmode="numeric" aria-label="Heading in degrees">
+      <button id="leg-card-more" type="button" aria-label="Turn 5 degrees right">+5&deg;</button>
+    </div>
+    <div class="wheels">
+      <div class="wheel-col"><span id="wheel-speed-label">Speed (kn)</span>
+        <div id="wheel-speed" class="wheel" role="spinbutton" tabindex="0" aria-labelledby="wheel-speed-label"></div></div>
+      <div class="wheel-col"><span id="wheel-hours-label">Time (h)</span>
+        <div id="wheel-hours" class="wheel" role="spinbutton" tabindex="0" aria-labelledby="wheel-hours-label"></div></div>
+    </div>
+    <div class="leg-card-actions">
+      <button id="leg-card-add" type="button">Add this leg</button>
+      <button id="leg-card-undo" type="button" class="land-only">Undo</button>
+      <button id="leg-card-sail" type="button" class="land-only primary">Sail</button>
+    </div>
+  </section>
+
   <p id="engine-status" class="note" role="status">Starting the chart table...</p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
 </main>
@@ -359,9 +430,19 @@
 <script src="daily.js"></script>
 <script src="swipe-legs.js"></script>
 <script src="replay-panel.js"></script>
+<script src="tutorial-steps.js"></script>
 <script src="../../shared/difficulty.js"></script>
 <script src="../../shared/hint-ladder.js"></script>
 <script src="app.js"></script>
+<script src="drafts.js"></script>
+<script src="chart-view.js"></script>
+<script src="chart-tools.js"></script>
+<script src="plan-table.js"></script>
+<script src="pc-dock.js"></script>
+<script src="pc-files.js"></script>
+<script src="leg-card.js"></script>
+<script src="phone-view.js"></script>
+<script src="offline-charts.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -374,6 +455,7 @@
       { toggle: "replay-toggle-button", panel: "replay-panel" },
       { toggle: "log-toggle-button", panel: "log-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "files-toggle-button", panel: "files-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
@@ -382,8 +464,11 @@
       "Planning (focus not in a field): A or Enter adds a leg, S sails, Z undoes the last edit",
       "Two-ship charts: 1 plans Ship A, 2 plans Ship B",
       "In a heading, speed or time field: Up and Down step the value, or type a number and press Tab",
+      "Desktop page, table view: Tab across the cells, Up and Down step a value, Enter moves down (and adds a leg at the bottom)",
       "Quick turn buttons change the heading of the selected leg by 5 or 15 degrees",
       "Hold R and drag on the chart: measure distance and bearing",
+      "Desktop page: the mouse wheel zooms the chart, dragging pans it, C recentres; a focused chart takes + - arrows and Home",
+      "Desktop page: right click the chart, or Shift+F10 on it, for fix marks, measuring from the ship and waypoints",
     ],
   });
 </script>

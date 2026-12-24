@@ -36,3 +36,61 @@ html[data-layout="pc"] #program .bp-gutter.bp-on { color: var(--bad); }
 /* R4-RSPC-7: playback speed slider beside the run controls. */
 html[data-layout="pc"] .pc-speed { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
 html[data-layout="pc"] .pc-speed input { width: 7rem; }
+
+/* R4-RSPC-1: dragging instructions and steps. */
+html[data-layout="pc"] #palette button, html[data-layout="pc"] #program .node { cursor: grab; }
+html[data-layout="pc"] body.rs-dragging, html[data-layout="pc"] body.rs-dragging * { cursor: grabbing !important; user-select: none; }
+html[data-layout="pc"] .drag-ghost { position: fixed; z-index: 3000; pointer-events: none; padding: 0.3rem 0.7rem; border: 2px solid var(--focus); border-radius: 8px; background: var(--panel); color: var(--text); font-weight: 700; }
+html[data-layout="pc"] #program .gap.drop-here { background: var(--btn); border: 3px solid var(--focus); min-height: 1.9rem; color: var(--text); font-weight: 700; }
+html[data-layout="pc"] #program .gap.drop-here::after { content: " drop here"; }
+html[data-layout="pc"] #program .node-here { padding: 0.1rem 0.4rem; min-height: 2rem; line-height: 1; }
+
+/* R4-RSPC-2 and 4: the debugger panel, the current line's mark and the visited-tiles card. */
+html[data-layout="pc"] #pc-side #debug-panel { margin: 0; padding: 0.6rem 0.8rem; }
+html[data-layout="pc"] #debug-panel[hidden] { display: none; }
+html[data-layout="pc"] .debug-buttons { display: flex; gap: 0.4rem; margin-bottom: 0.3rem; }
+html[data-layout="pc"] .debug-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 0.7rem; margin: 0; font-size: 0.85rem; }
+html[data-layout="pc"] .debug-list dt { color: var(--muted); }
+html[data-layout="pc"] .debug-list dd { margin: 0; }
+html[data-layout="pc"] #program .node.running::after { content: "\25C0 now"; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+html[data-layout="pc"] .visit-card { position: fixed; z-index: 1500; width: 16rem; padding: 0.5rem 0.7rem; background: var(--panel); color: var(--text); border: 2px solid var(--focus); border-radius: 10px; font-size: 0.85rem; pointer-events: none; }
+html[data-layout="pc"] .visit-card p { margin: 0.3rem 0 0; }
+html[data-layout="pc"] .rs-visited { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: 6 4; }
+
+/* R4-RSPC-5: the text view. */
+html[data-layout="pc"] #text-view-button { margin-bottom: 0.4rem; }
+html[data-layout="pc"] .text-view[hidden], html[data-layout="pc"] #program[hidden], html[data-layout="pc"] #palette[hidden] { display: none; }
+html[data-layout="pc"] .text-wrap { display: flex; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); overflow: hidden; }
+html[data-layout="pc"] #text-gutter, html[data-layout="pc"] #text-program { margin: 0; padding: 0.4rem 0.5rem; font: 0.95rem/1.5 ui-monospace, Menlo, monospace; height: 20rem; box-sizing: border-box; }
+html[data-layout="pc"] #text-gutter { min-width: 2.4rem; text-align: right; color: var(--muted); border-right: 1px solid var(--line); overflow: hidden; user-select: none; }
+html[data-layout="pc"] #text-program { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--text); resize: none; white-space: pre; }
+html[data-layout="pc"] #text-program[aria-invalid="true"] { outline: 3px dashed var(--bad); outline-offset: -3px; }
+
+/* R4-RSPC-6: the snippets drawer. */
+html[data-layout="pc"] .snippets { margin-bottom: 0.4rem; }
+html[data-layout="pc"] .snippets[hidden] { display: none; }
+html[data-layout="pc"] .snippet-list { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.3rem; max-height: 11rem; overflow-y: auto; }
+html[data-layout="pc"] .snippet-list li { display: flex; gap: 0.3rem; align-items: center; }
+html[data-layout="pc"] .snippet-chip { flex: 1 1 auto; min-width: 0; display: flex; gap: 0.5rem; align-items: baseline; padding: 0.3rem 0.5rem; border: 1px solid var(--edge); border-radius: 8px; background: var(--btn); cursor: grab; user-select: none; }
+html[data-layout="pc"] .snippet-chip code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--muted); }
+html[data-layout="pc"] .snippet-save { display: flex; gap: 0.3rem; align-items: center; }
+html[data-layout="pc"] .snippet-save input { flex: 1 1 auto; min-width: 0; }
+
+/* R4-RSPC-9: two lists side by side. */
+html[data-layout="pc"] .compare-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+html[data-layout="pc"] .compare-side { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+html[data-layout="pc"] .compare-side textarea { font: 0.9rem/1.4 ui-monospace, Menlo, monospace; background: var(--surface); color: var(--text); border: 1px solid var(--edge); border-radius: 8px; padding: 0.3rem 0.5rem; resize: vertical; }
+html[data-layout="pc"] .compare-room svg { width: 100%; max-height: 14rem; }
+html[data-layout="pc"] .rs-path { fill: none; stroke: var(--focus); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
+html[data-layout="pc"] .compare-diff table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+html[data-layout="pc"] .compare-diff caption { text-align: left; font-weight: 700; }
+html[data-layout="pc"] .compare-diff th, html[data-layout="pc"] .compare-diff td { text-align: left; padding: 0.15rem 0.4rem; border-bottom: 1px solid var(--line); }
+html[data-layout="pc"] .compare-diff tr.differs { font-weight: 700; }
+
+/* R4-RSPC-10: the Controls tab. */
+html[data-layout="pc"] .settings-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; }
+html[data-layout="pc"] .settings-tabs[hidden] { display: none; }
+html[data-layout="pc"] .settings-tabs [aria-selected="true"] { border-width: 3px; font-weight: 800; text-decoration: underline; }
+html[data-layout="pc"] .keys-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.3rem; max-width: 22rem; }
+html[data-layout="pc"] .keys-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+html[data-layout="pc"] .keys-list button { min-width: 7rem; }

@@ -58,6 +58,7 @@ def test_plan_two_ships_sail_and_read_the_reveal(base, page_name, width, height)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         ctx = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
+        ctx.add_init_script("localStorage.setItem('dead-reckoning:phone-view', 'page')")   # these tests drive the scrolling page, not the chart table (test_phone_table.py)
         ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))

@@ -407,8 +407,8 @@ def render_chart(chart, est=None, marks=(), sailed_legs=0, true_track=None, disc
 
 
 # --- the chart in words (the accessible twin of the picture, also its <desc>) ------------------------
-def tide_table(zone, lo=0.0, hi=24.0):
-    """The stream's timetable as words (clock hours lo..hi): when it peaks, when it slackens, which way it runs."""
+def tide_rows(zone, lo=0.0, hi=24.0):
+    """The stream's timetable as (clock hour, words) pairs between lo and hi: when it peaks, when it slackens, which way it runs."""
     tide = zone["tide"]
     period, phase = tide["period"], tide["phase"]
     out = []
@@ -421,7 +421,28 @@ def tide_table(zone, lo=0.0, hi=24.0):
             if lo <= hour <= hi:
                 out.append((hour, what))
     out.sort()
-    return ["Hour %g: the stream %s." % (h, w) for h, w in out]
+    return out
+
+
+def tide_table(zone, lo=0.0, hi=24.0):
+    """The stream's timetable as words (clock hours lo..hi)."""
+    return ["Hour %g: the stream %s." % (h, w) for h, w in tide_rows(zone, lo, hi)]
+
+
+def sea_data(chart):
+    """The printed streams as data, for the Desktop page's hover readout and tide window: only what the chart itself shows (the charted
+    set and range and the tide's timing), never the true set or drift. `start_hour` is the clock hour the passage starts."""
+    start = chart.get("start_hour", 0.0)
+    zones = []
+    for zone in chart.get("currents", ()):
+        entry = {"name": zone.get("name", zone["id"]), "rect": list(zone["rect"]), "set": zone["set"], "drift": list(zone["drift_range"])}
+        tide = zone.get("tide")
+        if tide:
+            entry["tide"] = {"period": tide["period"], "phase": tide["phase"]}
+            # from a quarter tide before the start, so the state already running when the ship leaves is listed too
+            entry["rows"] = [[h, w] for h, w in tide_rows(zone, start - tide["period"] / 4.0, start + chart["deadline"] + 1)]
+        zones.append(entry)
+    return {"start_hour": start, "zones": zones}
 
 
 def chart_notes(chart, discovered=()):
