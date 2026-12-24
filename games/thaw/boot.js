@@ -39,6 +39,7 @@ const THAW_PY_MODULES = [
   "thaw_renderer.py",
   "thaw_loading.py",
   "thaw_handlers.py",
+  "thaw_desk.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
