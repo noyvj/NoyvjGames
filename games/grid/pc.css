@@ -158,3 +158,15 @@ html[data-layout="pc"] .ambient-bg { overflow: hidden; }
 .pc-plant-card dt { opacity: 0.7; }
 .pc-plant-card dd { margin: 0; }
 html[data-theme="light"] .pc-plant-card { background: #fbf6ec; color: #1b1710; }
+
+/* R4-GRPC-3: the plant menu, the row's "more" button, pins and the weather note. */
+.pc-plant-menu { position: fixed; z-index: 1200; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.35rem; min-width: 15rem; max-width: 26rem; border-radius: 10px; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.5)); background: #16151d; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.pc-plant-menu[hidden] { display: none; }
+.pc-plant-menu button { margin: 0; text-align: left; justify-content: flex-start; font-size: 0.82rem; }
+html[data-theme="light"] .pc-plant-menu { background: #fbf6ec; }
+#plants .plant-row-actions button.secondary.pc-row-more { min-width: 0; padding: 0.35rem 0.6rem; }
+#plants .plant-row.pc-pinned { box-shadow: inset 3px 0 0 #ffd666; padding-left: 0.5rem; }
+#plants .plant-row.pc-pinned .plant-name::after { content: " 📌"; }
+tr.pc-pinned th { box-shadow: inset 3px 0 0 #ffd666; }
+.pc-weather-plant { padding: 0.6rem 1.1rem; border-bottom: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); font-size: 0.85rem; }
+.pc-weather-plant p { margin: 0.2rem 0; }

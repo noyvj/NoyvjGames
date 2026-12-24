@@ -54,3 +54,25 @@ def test_hover_card_shows_the_price_after_the_next_build(base):
         assert page.locator("#pc-menu-panel").is_hidden()
         assert page.page_errors == []
         browser.close()
+
+
+def test_right_click_menu_pins_retires_and_shows_the_weather_log(base):
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        page.evaluate("document.getElementById('solar-build-button').click()")
+        page.evaluate("document.getElementById('solar-build-button').click()")
+        page.click("#solar-row .plant-name", button="right")
+        menu = page.locator("#pc-plant-menu")
+        assert menu.is_visible() and menu.locator("button").count() == 4
+        menu.get_by_text("Pin to the plan").click()
+        assert "pc-pinned" in page.locator("#solar-row").get_attribute("class")
+        page.click("#solar-more-button")
+        menu.get_by_text("Retire one").click()
+        assert page.locator("#solar-count").inner_text() == "1"
+        page.click("#coal-more-button")
+        menu.get_by_text("Show in the weather log").click()
+        assert "does not change its output" in page.locator("#pc-weather-plant").inner_text()
+        page.keyboard.press("Escape")
+        assert page.locator("#weather-log-panel").is_hidden()
+        assert page.page_errors == []
+        browser.close()

@@ -66,6 +66,9 @@ def round_series():
             "round": snapshot["round"], "demand": snapshot["demand"], "supply": supply, "funds": snapshot["funds"],
             "weather_pct": snapshot.get("weather_pct"), "disruption": snapshot.get("disruption"),
             "aging": snapshot.get("aging_plant"),
+            "weather": {} if snapshot.get("weather_pct") is None else {
+                t: round((factor - 1) * 100) for t, factor in state.renewable_weather_factors(snapshot["round"]).items()
+            },
         })
     return rows
 
