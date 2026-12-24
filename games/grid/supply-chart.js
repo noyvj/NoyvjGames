@@ -24,7 +24,48 @@
   const verdict = View.el("p", "comparison-message");
   verdict.id = "supplychart-whatif-verdict";
   whatIf.append(label, slider, readout);
-  body.append(legend, graphic, caption, whatIf, verdict);
+  body.append(legend, graphic, caption);
+  if (View.isPc) body.append(whatIf, verdict); // the what-if tool belongs to the Desktop page
+
+  // R4-GRPC-10: the last finished run's plant mix as a dashed ghost outline around today's mix.
+  const strip = View.el("div", "supplychart-lastrun");
+  strip.id = "supplychart-lastrun";
+  if (View.isPc) body.append(strip);
+
+  function drawLastRun(data) {
+    const last = data.last_run_mix;
+    const title = View.el("p", "supplychart-lastrun-title",
+      !last ? "Compare to last run: finish a run and its plant mix appears here as a dashed outline."
+        : `Solid: your mix now. Dashed: ${last.built_only ? "what you built in" : "where you ended"} your last run (${last.rounds} rounds).`);
+    const columns = View.el("div", "lastrun-columns");
+    if (last) {
+      let cleanNow = 0;
+      let cleanThen = 0;
+      for (const plant of data.plants.filter((item) => !item.storage)) {
+        const then = last.shares[plant.type] || 0;
+        if (plant.type !== "coal" && plant.type !== "gas") {
+          cleanNow += plant.share;
+          cleanThen += then;
+        }
+        const column = View.el("div", "lastrun-column");
+        const track = View.el("div", "lastrun-track");
+        const now = View.el("div", "lastrun-now");
+        now.style.height = `${Math.round(plant.share * 100)}%`;
+        const ghost = View.el("div", "lastrun-ghost");
+        ghost.style.height = `${Math.round(then * 100)}%`;
+        track.append(now, ghost);
+        column.append(track, View.el("span", null, plant.label), View.el("span", "lastrun-pct", `${Math.round(plant.share * 100)}% / ${Math.round(then * 100)}%`));
+        column.title = `${plant.label}: ${Math.round(plant.share * 100)}% now, ${Math.round(then * 100)}% last run`;
+        columns.append(column);
+      }
+      if (data.capacity > 0) {
+        const points = Math.round((cleanNow - cleanThen) * 100);
+        title.textContent += points > 0 ? ` You are ${points} points cleaner now.`
+          : points < 0 ? ` You are ${-points} points less clean now.` : " You are exactly as clean.";
+      }
+    }
+    strip.replaceChildren(title, columns);
+  }
 
   let points = [];
 
@@ -135,6 +176,7 @@
     if (!data) return;
     draw(data);
     verdict.textContent = judge(data);
+    drawLastRun(data);
     caption.textContent = describe(data);
     graphic.setAttribute("aria-label", caption.textContent);
   }
