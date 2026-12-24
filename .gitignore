@@ -17,3 +17,4 @@ venv/
 
 # Local-only AI admin token (see planning/FOR-YOU.md action item 2)
 .ai-admin-token
+.resident-account
