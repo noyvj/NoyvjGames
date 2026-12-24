@@ -15,6 +15,7 @@ import events
 import hints
 import info
 import modes
+import personal
 import shop
 import story
 import view
@@ -57,6 +58,7 @@ register(shop)
 register(hints)
 register(modes)
 register(story)
+register(personal)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
 view.parts.append(achievements.view_part)
@@ -64,6 +66,7 @@ view.parts.append(hints.view_part)
 view.parts.append(info.view_part)
 view.parts.append(modes.view_part)
 view.parts.append(story.view_part)
+view.parts.append(personal.view_part)
 view.home_of = shop.placed_for
 
 

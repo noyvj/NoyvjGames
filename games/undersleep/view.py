@@ -69,13 +69,12 @@ def meters(body):
              "note": "x%.2f bonus" % curve.multiplier(body["rhythm"])}]
 
 
-def rhythm_card(body, person):
+def rhythm_card(body, usual):
     rhythm = body["rhythm"]
     peaks = "tall" if rhythm >= 70 else "middling" if rhythm >= 45 else "low and a bit wobbly"
-    usual = people.wake_of(person["chronotype"])
     drift = curve.signed_gap(curve.wrap(curve.REFERENCE_WAKE + body["shift"]), usual)
     if abs(drift) < 15:
-        drifted = "Your clock is where a %s would expect it." % curve.CHRONOTYPE_LABELS[person["chronotype"]].lower()
+        drifted = "Your clock is just where it usually sits."
     else:
         drifted = "Your clock has wandered %s %s than usual." % (lasting(abs(drift)), "later" if drift > 0 else "earlier")
     return {"rhythm": rhythm, "bonus": "x%.2f" % curve.multiplier(rhythm),
@@ -110,7 +109,7 @@ def build(level="normal", selected=None):
     view["roster"] = [{"id": c, "name": runs.name_of(c), "on": c == char, "blurb": runs.person(c)["blurb"],
                        "portrait": art.portrait(look_of(c), runs.name_of(c)),
                        "day": (runs.peek(c, "days") or {"body": {"day": 0}})["body"]["day"]} for c in people.ORDER]
-    view["rhythm_card"] = rhythm_card(body, person)
+    view["rhythm_card"] = rhythm_card(body, runs.usual_wake(char))
     view["presets"] = [{"id": k, "label": v["label"], "blurb": v["blurb"], "on": S["preset"] == k} for k, v in people.PRESETS.items()]
     placed = home_of(char)
     pet = pet_of(char)

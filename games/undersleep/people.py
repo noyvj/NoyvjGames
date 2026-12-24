@@ -4,7 +4,7 @@ from curve import WAKE_BY_CHRONOTYPE
 
 CAST = {
     "you": {"name": "Sunny", "chronotype": "neither", "ceiling": 0, "likes": (), "dislikes": (),
-            "blurb": "That is you: pick a starting preset, then make them feel like you.",
+            "blurb": "That is you. Make them feel like you, below.",
             "look": {"hair": 0, "hair_colour": 1, "skin": 2, "top": 0, "extra": 0}, "day": "gentle", "pet": "none"},
     "juno": {"name": "Juno", "chronotype": "lark", "ceiling": 4, "likes": ("friends", "exercise"), "dislikes": ("rest",),
              "blurb": "Keeps making plans. Owns four calendars and reads one of them.",

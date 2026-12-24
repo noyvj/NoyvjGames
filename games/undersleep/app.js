@@ -12,6 +12,7 @@
     A.wireHome();
     A.wireKit();
     A.wireStory();
+    A.wireYou();
     $("intro-close").addEventListener("click", function () { send({ action: "dismiss_intro" }); $("plan-panel").focus(); });
     $("reset-button").addEventListener("click", function () {
       A.askThen("undersleep-reset", "Start over? Every day, the home, the cast and the stories will be erased.", "Erase them", function () {

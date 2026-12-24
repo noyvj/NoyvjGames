@@ -32,6 +32,7 @@
       card.appendChild(el("span", "note", m.about));
       var b = A.button("", m.on ? "\u2713 Playing" : "Play", "m-" + m.id, function () {
         A.selected = null; A.forgetDebrief(); A.send({ action: "set_mode", id: m.id });
+        $("ways-details").open = false;
       });
       b.setAttribute("aria-pressed", String(m.on));
       card.appendChild(b);

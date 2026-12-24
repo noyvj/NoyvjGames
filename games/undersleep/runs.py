@@ -19,6 +19,11 @@ def person(char):
         story = S.get("story") or {}
         preset = people.PRESETS[story["anchor"] if S["mode"] == "story" and story.get("anchor") else S["preset"]]
         found.update({k: preset[k] for k in ("chronotype", "ceiling", "likes", "dislikes", "day")})
+        touches = S.get("touches") or {}
+        if touches.get("name"):
+            found["name"] = touches["name"]
+        if touches.get("look"):
+            found["look"] = dict(found["look"], **touches["look"])
     return found
 
 
@@ -27,7 +32,8 @@ def name_of(char):
 
 
 def usual_wake(char):
-    return people.wake_of(person(char)["chronotype"])
+    own = (S.get("touches") or {}).get("wake") if char == "you" else None
+    return own if own is not None else people.wake_of(person(char)["chronotype"])
 
 
 def fresh_run(char, mode):

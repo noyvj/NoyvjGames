@@ -208,6 +208,29 @@
   </section>
 
   <p id="engine-status" class="note" role="status">Warming up the kettle...</p>
+  <section id="you-panel" class="panel" aria-labelledby="you-heading">
+    <h2 id="you-heading">Make it you</h2>
+    <details id="you-details"><summary>Name, face, pet and favourites</summary>
+      <p class="note">All optional. Change anything whenever you like.</p>
+      <div class="you-head">
+        <div id="you-portrait" class="who-portrait"></div>
+        <label class="field">Name <input type="text" id="you-name" maxlength="16" autocomplete="off" data-testid="undersleep-name"></label>
+        <button id="you-name-button" type="button">Save name</button>
+      </div>
+      <div id="you-looks" class="fields"></div>
+      <div id="you-choices" class="fields">
+        <label class="field">Pet <select id="you-pet"></select></label>
+        <label class="field">Favourite meal <select id="you-meal"></select></label>
+        <label class="field">Comfort item <select id="you-comfort"></select></label>
+        <label class="field">Usual waking time <select id="you-wake"></select></label>
+      </div>
+      <h3>Starting preset</h3>
+      <div id="you-presets" class="preset-row" role="group" aria-label="Starting preset"></div>
+      <div class="nav-row"><button id="keepsake-button" type="button">Copy a keepsake card</button></div>
+      <textarea id="keepsake-text" rows="6" readonly hidden aria-label="Keepsake card"></textarea>
+    </details>
+  </section>
+
   <p class="sr-only" aria-hidden="true"><span id="hud-energy"></span><span id="hud-mood"></span><span id="hud-rhythm"></span></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
@@ -243,6 +266,7 @@
 <script src="app-3-home.js"></script>
 <script src="app-4-kit.js"></script>
 <script src="app-5-story.js"></script>
+<script src="app-6-you.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
