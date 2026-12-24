@@ -74,7 +74,7 @@
     A.view = result;
     A.unlocked = [];
     A.render();
-    var quiet = request.action === "open";
+    var quiet = request.action === "open" || request.action === "difficulty";
     // A flip is heard from the switch itself (its pressed state and label), so only a change the screen reader would miss is announced or shown.
     var parts = !quiet && (request.action !== "flip" || !result.ok) && result.message ? [result.message] : [];
     if (A.unlocked.length) parts.push("Achievement unlocked: " + A.unlocked.join(", ") + ".");

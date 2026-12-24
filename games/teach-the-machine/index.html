@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-teach-the-machine.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/goals-panel.css">
 <script src="../../shared/theme.js"></script>
@@ -173,6 +174,8 @@
     <div class="settings-row"><button id="reset-button" type="button" data-testid="ttm-reset">Start over</button> <span class="note">Clears every lesson, your notebook and your tally. It asks first.</span></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <div id="difficulty-slot"></div>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Lessons cleared</span><span id="stat-cleared" class="stat-value" data-testid="ttm-stat-cleared">0</span></div>
@@ -306,6 +309,7 @@
   // points at buttons the Desktop layout turns into icons and windows. app.js asks this function which steps to run.
   window.teachTheMachineTutorialSteps = function (classicSteps) { return window.TEACH_THE_MACHINE_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="teach-the-machine"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="teach-the-machine"></script>

@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-binary-bakery.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -186,6 +187,10 @@
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty">
+    <div id="difficulty-slot"></div>
+  </section>
+
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Slips served</span><span id="stat-served" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Bakes</span><span id="stat-bakes" class="stat-value">0</span></div>
@@ -277,6 +282,7 @@
 <script src="../../shared/sfx.js"></script>
 <script src="../../shared/sfx-cues.js" data-game-id="binary-bakery"></script>
 <script src="../../shared/seed.js"></script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-counter.js"></script>
 <script src="app-3-panels.js"></script>

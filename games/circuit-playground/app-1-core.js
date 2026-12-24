@@ -70,8 +70,9 @@
     A.showToast(!result.ok ? result.message : (result.news || []).join(" "));
     if ((result.news || []).some(function (n) { return n.indexOf("Job done") === 0; })) A.sound("success");
     A.render();
-    if (request.action !== "open" && request.action !== "layout" && result.message) A.announce(result.message);
-    if (request.action !== "open" && request.action !== "layout") A.persist();
+    var quiet = ["open", "layout", "difficulty"].indexOf(request.action) !== -1;
+    if (!quiet && result.message) A.announce(result.message);
+    if (!quiet) A.persist();
     return result;
   };
 })();

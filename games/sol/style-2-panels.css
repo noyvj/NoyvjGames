@@ -930,3 +930,8 @@ html[data-reduced-motion="true"] .floater { display: none; }
 
 /* Audit 2026-10-06 (S5): on phones keep the toast above the ad bar and the collapsed save widget. */
 @media (max-width: 600px) { .achievement-toast { bottom: 4.5rem; } }
+
+/* AN-17: Hard gives less help (the goals panel is cut to one goal by goals-mount.js). Easy's suggested opening sits under the goals. */
+html[data-sol-difficulty="hard"] #build-plan-suggest-button,
+html[data-sol-difficulty="hard"] [data-action="hint"] { display: none; }
+#sol-opening-tip { font-size: 0.85rem; margin: 0.3rem 0 0; opacity: 0.85; }

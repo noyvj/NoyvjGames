@@ -76,9 +76,9 @@ def totals(record):
             "clauses_total": drawer.TOTAL, "searches": record["searches"], "tables": len(record["tables"]), "tables_total": len(archive.TABLES)}
 
 
-def hint_box(record):
+def hint_box(record, top=hints.TOP):
     slip = slips.BY_ID.get(record["current"])
-    return hints.view(slip, record["helped"].get(record["current"], 0))
+    return hints.view(slip, record["helped"].get(record["current"], 0), top)
 
 
 def achievement_views(record):

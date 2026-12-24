@@ -23,7 +23,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#stats", "#goals"],
     "stage": ["#shelf-panel"],
-    "side": ["#brief-panel", "#floor-panel", ".legend"],
+    "side": ["#brief-panel", "#floor-panel", ".legend", "#difficulty-slot"],
     "hidden": [".tagline"]
   },
   "readouts": [],

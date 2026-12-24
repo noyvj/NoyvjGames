@@ -68,6 +68,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-lexis.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -176,7 +177,9 @@
     <button id="tab-compound" type="button" aria-pressed="false" disabled>Planet 2 (not in range yet)</button>
     <button id="tab-bridge" type="button" aria-pressed="false" disabled>Planet 3 (not in range yet)</button>
   </nav>
+  <div id="difficulty-slot"></div>
   <p id="goal-line" class="note goal" aria-live="polite"></p>
+  <p id="method-tip" class="note goal" aria-live="polite" hidden></p>
   <p id="contact-line" class="note contact" aria-live="polite"></p>
   <div id="globe-container" class="planet-globe"></div>
 
@@ -372,6 +375,7 @@
   // panels the Desktop layout moves into windows. app.js asks this function which steps to run.
   window.lexisTutorialSteps = function (classicSteps) { return window.LEXIS_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-station.js"></script>
 <script src="app-3-bridge.js"></script>

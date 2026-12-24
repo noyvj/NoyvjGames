@@ -25,7 +25,7 @@
     "topbar": [".hub-back-link", "h1", "#stats", ".game-toolbar"],
     "stagebar": [],
     "stage": ["#lesson-panel"],
-    "side": ["#goals", "#hint-box", "#done-card", "#tree-box", "#result-box", "#why-box"],
+    "side": ["#goals", "#hint-box", "#done-card", "#tree-box", "#result-box", "#why-box", "#difficulty-slot"],
     "hidden": [".tagline", ".keys-note"]
   },
   "readouts": [],

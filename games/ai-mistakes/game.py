@@ -14,6 +14,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   retry                      check this case again from the start (your best mark stays)
   hint {rung}                the player opened a suggestion rung: "nudge", "hint" or "answer"
   show_me                    after the answer rung: make the case's proving change
+  difficulty {level}         easy | normal | hard (never saved; only changes the suggestion ladder)
   reset                      start over (everything)
 """
 
@@ -22,6 +23,9 @@ import json
 import cases
 import progress
 import render
+
+
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
 
 
 class Game:
@@ -34,13 +38,15 @@ class Game:
         self.message = message
         self.say = say if say is not None else message
         return {
-            "ok": ok, "message": message, "say": self.say, "case": render.case_view(self.p), "totals": render.totals(self.p),
+            "ok": ok, "message": message, "say": self.say, "case": render.case_view(self.p, progress.TOP_RUNG[difficulty]), "difficulty": difficulty, "totals": render.totals(self.p),
             "wall": render.wall(self.p), **render.extras(self.p),
         }
 
     def act(self, request):
         action = request.get("action")
         p = self.p
+        if action == "difficulty":
+            return self.set_difficulty(request.get("level"))
         if action == "open":
             return self.view()
         if action == "reset":
@@ -74,12 +80,19 @@ class Game:
             p.retry()
             return self.view("Checking this case again. Your best mark is safe.")
         if action == "hint":
-            ok = p.hint(request.get("rung"))
+            ok = p.hint(request.get("rung"), difficulty)
             return self.view("", ok=ok)
         if action == "show_me":
-            ok, text = p.show_me()
+            ok, text = p.show_me(difficulty)
             return self.view(text, ok=ok)
         return {"error": "unknown action " + repr(action)}
+
+    def set_difficulty(self, level):
+        global difficulty
+        if level not in progress.TOP_RUNG:
+            return self.view("That is not a difficulty.", ok=False)
+        difficulty = level
+        return self.view("")
 
     def _step(self, way):
         order = cases.ORDER

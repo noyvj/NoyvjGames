@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy suggests a lamp level for each part of the night; Hard leaves out the oil estimate and the dry-lamp warning. The weather, ships, oil and achievements are the same on all three, and you can change your mind at any time."
+    },
+    {
       "date": "2026-10-12",
       "entry": "There is now a Today's run button (in Settings under Run seed, and on the year-end card). It starts a year from today's seed, so everyone who sails it that day gets the same weather, ships and story beats. It asks first, your records are kept, and bringing that year to its end counts it once for the day. Missing a day costs nothing."
     },

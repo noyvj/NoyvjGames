@@ -26,7 +26,11 @@ def answer(lv):
     return [{"line": n, "old": given[n - 1], "new": lv["edits"][n] or ""} for n in _lines(lv)]
 
 
-def view(lv, rung, fixed_code):
-    return {"rung": rung, "ask": ASK, "can_ask": rung < 3, "button": ASK if rung == 0 else ("Show the hint" if rung == 1 else "Show the answer"),
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}   # AN-17: Hard has no answer step
+
+
+def view(lv, rung, fixed_code, top=3):
+    rung = min(rung, top)
+    return {"rung": rung, "ask": ASK, "can_ask": rung < top, "button": ASK if rung == 0 else ("Show the hint" if rung == 1 else "Show the answer"),
             "nudge": nudge(lv) if rung >= 1 else "", "hint": hint(lv) if rung >= 2 else "", "answer": answer(lv) if rung >= 3 else [],
             "can_apply": rung >= 3 and not fixed_code}

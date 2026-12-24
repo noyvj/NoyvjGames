@@ -199,3 +199,9 @@ html[data-reduced-motion="true"] .lexis-pinned-scene { transition: none; }
   #print-glossary ol { column-break-inside: avoid; padding-left: 1.2rem; }
   #print-glossary li { margin-bottom: 0.4rem; break-inside: avoid; }
 }
+
+/* AN-17: the Difficulty choice is open until made; on the Desktop its three levels sit side by side so the planet keeps its room. */
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-body { max-height: 26vh; overflow: auto; }
+html[data-layout="pc"] #difficulty-slot fieldset.noyvj-diff-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-legend { grid-column: 1 / -1; }
+html[data-layout="pc"] #difficulty-slot .noyvj-diff-opt { margin: 0; }

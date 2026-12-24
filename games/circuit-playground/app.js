@@ -24,6 +24,19 @@
     };
   }
 
+  // ---- difficulty (shared/difficulty.js keeps the choice; the engine is told and only changes the suggestion ladder) ----
+  var DIFF_TEXT = {
+    easy: "The first suggestion opens the nudge and half a working board together.",
+    normal: "The game as designed: nudge, half a board, then the whole board.",
+    hard: "Suggestions stop at half a board; the whole board is never drawn."
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "circuit-playground", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "circuit-playground") send({ action: "difficulty", level: d.level }); });
+    send({ action: "difficulty", level: window.NoyvjDifficulty.get("circuit-playground") });
+  }
+
   async function boot() {
     var changelog = A.loadChangelog();
     var pyodide = await window.loadPyodide();
@@ -42,6 +55,7 @@
     $("engine-status").textContent = "";
     A.fitColumns();
     if (!A.view) send({ action: "open" });
+    wireDifficulty();
     await changelog;
     A.initTutorial();
   }

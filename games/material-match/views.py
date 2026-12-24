@@ -67,7 +67,7 @@ def cards(game, brief):
     return out
 
 
-def brief_view(game, brief):
+def brief_view(game, brief, top=hints.RUNGS):
     bid = brief["id"]
     picks = game.picks_of(bid)
     parts = []
@@ -84,8 +84,8 @@ def brief_view(game, brief):
             "number": [b["id"] for b in chapter["briefs"]].index(bid) + 1, "pair": [check.pair_words(r, brief["parts"]) for r in brief.get("pair", ())],
             "parts": parts, "cleared": bid in game.cleared, "tries": game.tries.get(bid, 0), "ready": len(picks) == len(brief["parts"]),
             "made": [materials.name(game.best[bid][p["id"]]) for p in brief["parts"]] if bid in game.cleared else [],
-            "notes": extras.notes(game, brief), "hints": hints.shown(brief, game.part, game.hints.get(bid, 0)),
-            "hint_level": game.hints.get(bid, 0)}
+            "notes": extras.notes(game, brief), "hints": hints.shown(brief, game.part, min(game.hints.get(bid, 0), top)),
+            "hint_level": min(game.hints.get(bid, 0), top), "hint_top": top}
 
 
 def chapters(game):
@@ -117,10 +117,10 @@ def totals(game):
             "notes": len(game.notes), "notes_total": len(extras.ALL_NOTES), "percent": int(round(100.0 * len(game.cleared) / briefs.TOTAL))}
 
 
-def build(game):
+def build(game, top=hints.RUNGS):
     brief = briefs.BY_ID[game.brief]
     shelf_cards = cards(game, brief)
-    return {"brief": brief_view(game, brief), "shelf": shelf_cards, "hidden": materials.TOTAL - len(shelf_cards),
+    return {"brief": brief_view(game, brief, top), "shelf": shelf_cards, "hidden": materials.TOTAL - len(shelf_cards),
             "sort": game.sort, "descending": game.descending, "filter": dict(game.filter), "verdict": game.verdict,
             "chapters": chapters(game), "floor": floor(game), "totals": totals(game),
             "book": extras.book(game), "goals": extras.goals(game), "achievements": achievements.progress(game)}

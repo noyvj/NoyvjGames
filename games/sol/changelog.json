@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy writes a suggested opening under the goals; Hard shows one goal at a time and leaves out the suggested opening button and the clue hint buttons. Nothing in the simulation, your save or the achievements changes, and you can switch at any time."
+    },
+    {
       "date": "2026-12-23",
       "entry": "New: the weekly challenge. In weeks when the hub picks SOL, a small card in the corner sets a goal for Earth (a lean, clean Earth, or a green economy) and lists every condition with its current number. Tap Take it on and it is checked about once a second; it says when all of them hold at once. It changes nothing in the game, nothing is timed and you can step back at any time."
     },

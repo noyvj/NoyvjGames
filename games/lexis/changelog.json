@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy adds a short method tip on each planet; Hard asks you to tick at least three notebook entries before Check. The languages, the story and the achievements are the same, and you can change your mind at any time."
+    },
+    {
       "date": "2026-10-08",
       "entry": "New: a Copy result button under the Contact report copies a one-line result (notebook entries right, planets contacted, achievements) to share. Earned achievements now have a Share button, and a Credits link sits at the bottom of the page (in the Help menu on Desktop)."
     },

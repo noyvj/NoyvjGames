@@ -203,7 +203,7 @@
     setText($("helpers-code"), level.helpers);
     var opened = A.lastAction === "open" || ((A.lastAction === "level" || A.lastAction === "next") && A.view.ok);
     var message = opened ? "" : A.view.message;          // opening a system needs no line: its words are already above
-    if (A.lastAction !== "read" && A.lastAction !== "edit") setText($("run-message"), message);
+    if (A.lastAction !== "read" && A.lastAction !== "edit" && A.lastAction !== "difficulty") setText($("run-message"), message);
     $("stale-note").hidden = !level.stale;
     $("output-box").hidden = !level.output;
     setText($("output"), level.output);
