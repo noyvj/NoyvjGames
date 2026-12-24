@@ -141,5 +141,174 @@
     },
   });
 
+  // ---- R4-AFPC-3: right-click (or the menu key, or Shift+F10) on an investment --------------------------
+  const INVEST_IDS = ["resilience-invest-button", "growth-invest-button"];
+  let menu = null;
+  let note = null;
+  let menuOrigin = null;
+  let linked = null; // the skill whose linked nodes are marked
+
+  function closeMenu(restore) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    if (restore && menuOrigin && document.contains(menuOrigin)) menuOrigin.focus({ preventScroll: true });
+  }
+
+  function showNote(title, lines) {
+    if (!note) {
+      note = V.el("div");
+      note.id = "view-note";
+      note.setAttribute("role", "status");
+      document.body.appendChild(note);
+    }
+    note.textContent = "";
+    note.appendChild(V.el("p", "view-card-title", title));
+    lines.forEach(function (line) { note.appendChild(V.el("p", "", line)); });
+    note.appendChild(V.button("secondary", "Close", function () { note.hidden = true; }));
+    note.hidden = false;
+  }
+
+  function lastRun() {
+    const past = V.state().past;
+    return past.length ? past[past.length - 1] : null;
+  }
+
+  function compareBuild() {
+    const state = V.state();
+    const last = lastRun();
+    if (!last) return showNote("Compare with last run", ["No finished run is recorded yet."]);
+    showNote("Compared with run #" + last.run, [
+      "Run #" + last.run + " ended with Resilience " + last.resilience + ", Growth " + last.growth + " and " + last.score + " resources.",
+      "This run so far: Resilience " + state.run.resilience + ", Growth " + state.run.growth + " and " + state.run.resources
+        + " resources, at event " + Math.min(state.run.event_index + 1, state.run.events) + " of " + state.run.events + ".",
+    ]);
+  }
+
+  function compareSkill(skill) {
+    const last = lastRun();
+    if (!last) return showNote("Compare with last run", ["No finished run is recorded yet."]);
+    const used = skill.used_runs.indexOf(last.run) !== -1;
+    showNote(skill.label + " and run #" + last.run, [
+      used ? "Run #" + last.run + " was played with this skill."
+        : last.date ? "Run #" + last.run + " was played without this skill."
+          : "Run #" + last.run + " was recorded before the game noted which skills a run used.",
+      "That run ended with " + last.score + " resources and prevented " + last.prevented + " damage.",
+      skill.owned ? "You own it now." : "You do not own it yet.",
+    ]);
+  }
+
+  function markLinked() {
+    const skill = linked && skillById(linked);
+    const ids = skill ? skill.prereqs.concat(skill.leads, [skill.id]) : [];
+    document.querySelectorAll(".skill-row, .skill-map-node").forEach(function (node) {
+      node.classList.toggle("view-linked", ids.indexOf(node.getAttribute("data-skill")) !== -1);
+    });
+  }
+
+  function showLinked(skill) {
+    linked = skill.id;
+    V.call("select_skill_on_map", skill.id); // lights the route on the map
+    const opener = V.byId("pc-open-pc-skillmap-panel");
+    if (opener) opener.click();
+    markLinked();
+    const names = function (ids) { return ids.map(function (id) { return skillById(id).label; }).join(" and "); };
+    showNote("Linked to " + skill.label, [
+      skill.prereqs.length ? "Needs " + names(skill.prereqs) + "." : "Needs nothing first.",
+      skill.leads.length ? "Leads to " + names(skill.leads) + "." : "Leads nowhere further.",
+    ]);
+  }
+
+  function openMenu(target, x, y) {
+    if (!menu) {
+      menu = V.el("div");
+      menu.id = "view-menu";
+      menu.setAttribute("role", "menu");
+      document.body.appendChild(menu);
+      menu.addEventListener("keydown", function (event) {
+        const items = Array.prototype.filter.call(menu.children, function (b) { return !b.disabled; });
+        const at = items.indexOf(document.activeElement);
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          items[(at + (event.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+        } else if (event.key === "Escape" || event.key === "Tab") {
+          event.preventDefault();
+          closeMenu(true);
+        }
+        event.stopPropagation();
+      });
+    }
+    menu.textContent = "";
+    menuOrigin = target;
+    const skill = skillById(target.getAttribute("data-skill"));
+    const add = function (text, run, disabled) {
+      const item = V.button("", text, function () { closeMenu(false); run(); });
+      item.setAttribute("role", "menuitem");
+      item.disabled = Boolean(disabled);
+      menu.appendChild(item);
+    };
+    if (skill) {
+      add(skill.owned ? "Pin as a goal (already yours)" : skill.pinned ? "Unpin goal" : "Pin as a goal",
+        function () { V.press("skill-" + skill.id + "-pin-button"); }, skill.owned);
+      add("Show linked nodes", function () { showLinked(skill); });
+      add("Compare with last run", function () { compareSkill(skill); });
+    } else {
+      add("Compare with last run", compareBuild);
+    }
+    menu.setAttribute("aria-label", skill ? skill.label : "Investment");
+    menu.hidden = false;
+    menu.style.left = Math.max(4, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + "px";
+    menu.style.top = Math.max(4, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + "px";
+    const first = menu.querySelector("button:not([disabled])");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function investmentAt(event) {
+    const selector = ".skill-row, .skill-map-node, #" + INVEST_IDS.join(", #");
+    let node = event.target && event.target.closest ? event.target.closest(selector) : null;
+    if (node) return node;
+    // A disabled button does not receive mouse events itself, so look at what is under the pointer.
+    const under = document.elementFromPoint(event.clientX, event.clientY);
+    return under && under.closest ? under.closest(selector) : null;
+  }
+
+  parts.push({
+    build: function () {
+      document.addEventListener("contextmenu", function (event) {
+        if (V.typing(event.target) || V.blocked()) return;
+        const target = investmentAt(event);
+        if (!target) { closeMenu(false); return; }
+        event.preventDefault();
+        let x = event.clientX;
+        let y = event.clientY;
+        if (!x && !y) { const at = target.getBoundingClientRect(); x = at.left + 20; y = at.top + 20; }
+        openMenu(target, x, y);
+      });
+      // A Mac browser sends no contextmenu event for Shift+F10, so the keys are read directly.
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "ContextMenu" && !(event.key === "F10" && event.shiftKey)) return;
+        const focused = document.activeElement;
+        const target = focused && focused.closest ? focused.closest(".skill-row, .skill-map-node, #" + INVEST_IDS.join(", #")) : null;
+        if (!target || V.blocked()) return;
+        event.preventDefault();
+        const at = target.getBoundingClientRect();
+        openMenu(target, at.left + 20, at.top + 20);
+      });
+      document.addEventListener("pointerdown", function (event) {
+        if (menu && !menu.contains(event.target)) closeMenu(false);
+      }, true);
+      window.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        const open = (menu && !menu.hidden) || (note && !note.hidden);
+        if (!open) return;
+        closeMenu(true);
+        if (note) note.hidden = true;
+        linked = null;
+        markLinked();
+        event.__pcMenuOpened = true; // used up: the Desktop shell must not also open its Menu
+      }, true);
+    },
+    update: markLinked,
+  });
+
   V.onUpdate(start);
 })();
