@@ -428,8 +428,3 @@ Recommended: yes, otherwise doing little often passes.
 ### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
 
 Recommended: yes.
-
-### CC1. Difficulty: in Canopy and Continuum, Hard uses the modes they already had (Forest ranger, Hard Mode), which change rules or scoring, not just the help you get. OK?
-
-Recommended: yes, rather than adding a second kind of "hard" to each game.
-
