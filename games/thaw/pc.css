@@ -140,3 +140,6 @@ html[data-theme="light"] .desk-table thead th { background: #fbf6ec; }
 .desk-tools select, .desk-tools input[type="search"] { font: inherit; padding: 0.25rem 0.4rem; border-radius: 8px; }
 .desk-log li { margin-bottom: 0.35rem; }
 .desk-link { width: auto !important; display: inline; margin: 0 !important; padding: 0 0.25rem; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.desk-scroll { max-height: 55vh; overflow: auto; }
+.desk-scroll .desk-table thead th { top: 0; }
+.desk-csv { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 0.75rem; }

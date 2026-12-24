@@ -1,4 +1,4 @@
-// R4-THPC, Desktop only: the round details (THPC-9) and science log (THPC-10) windows. Reads desk_data(); changes nothing in the run.
+// R4-THPC, Desktop only: the round details (THPC-9), science log (THPC-10) and data (THPC-7) windows. Reads desk_data(); changes nothing in the run.
 (function () {
   "use strict";
   const desk = window.ThawDesk;
@@ -123,4 +123,56 @@
     if (logPanel.hidden) logPanel.hidden = false; else showLog();
   };
   desk.onRender(() => { if (!logPanel.hidden) showLog(); });
+
+  // --- THPC-7: every round's raw numbers ----------------------------------------------------------------------------
+  const dataNote = el("p", { class: "desk-hint", role: "status" });
+  const dataBox = el("div", { class: "desk-scroll", tabindex: "0", role: "group", "aria-label": "Round data table" });
+  const fallback = el("textarea", { class: "desk-csv", rows: "6", readonly: "", "aria-label": "CSV text" });
+  fallback.hidden = true;
+  const copy = el("button", { type: "button", class: "secondary", text: "Copy as CSV", onclick: () => copyCsv() });
+  const dataPanel = desk.windowPanel("desk-data-panel", "Data", "\u{1F9EE} Data window", "Records", () => { fallback.hidden = true; dataNote.textContent = ""; showData(); });
+  dataPanel.append(el("div", { class: "desk-tools" }, copy, el("span", { class: "desk-hint", text: "Raw numbers: temperature in degrees above the start, dampening from 0 to 1, warming speed as a multiple." })), dataNote, fallback, dataBox);
+
+  // Columns and rows as plain values, the same for the table and the CSV.
+  function rawRows(d) {
+    const keys = KEYS.filter((key) => key !== "d" || d.dShown);
+    const head = ["round"].concat(...keys.map((k) => [`region_${k}_temperature`, `region_${k}_dampening`, `region_${k}_speed`]));
+    const rows = [];
+    for (let i = 0; i < lastRound(d); i++) {
+      const row = [i + 1];
+      keys.forEach((key) => {
+        const r = d.regions[key];
+        [r.temp[i], r.damp[i], r.accel[i]].forEach((v) => row.push(v === null || v === undefined ? "" : Math.round(v * 10000) / 10000));
+      });
+      rows.push(row);
+    }
+    return { keys, head, rows };
+  }
+
+  function showData() {
+    const d = desk.data();
+    if (!d) return;
+    const { keys, rows } = rawRows(d);
+    dataBox.textContent = "";
+    if (!rows.length) { dataBox.append(el("p", { text: "Advance a round first: there is no data yet." })); copy.disabled = true; return; }
+    copy.disabled = false;
+    const head = ["Round"].concat(...keys.map((k) => [`${k.toUpperCase()} temp`, `${k.toUpperCase()} damp`, `${k.toUpperCase()} speed`]));
+    dataBox.append(table(`Every round, ${rows.length} so far (newest at the bottom)`, head, rows.map((row) => row.map((v) => (v === "" ? "-" : v)))));
+  }
+
+  function copyCsv() {
+    const d = desk.data();
+    if (!d) return;
+    const { head, rows } = rawRows(d);
+    const csv = [head.join(",")].concat(rows.map((row) => row.join(","))).join("\n") + "\n";
+    const byHand = () => {
+      fallback.value = csv;
+      fallback.hidden = false;
+      fallback.select();
+      dataNote.textContent = "The clipboard is not available: the CSV is selected in the box below.";
+    };
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { byHand(); return; }
+    navigator.clipboard.writeText(csv).then(() => { dataNote.textContent = `Copied ${rows.length} rounds as CSV.`; }, byHand);
+  }
+  desk.onRender(() => { if (!dataPanel.hidden) showData(); });
 })();
