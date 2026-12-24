@@ -35,6 +35,8 @@
   var view = null;
   var boardId = null;
   var drag = null;          // {last: [x, y], active: bool} while a pointer is down
+  var mapZoom = null;       // the station map's zoom and pan (R4-HRPC-1)
+  var MAP_HINT = "Point at a room to read its state. Drag to move around a zoomed map.";
   var kbd = { x: 0, y: 0, holding: false, line: "" };
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -117,6 +119,139 @@
     bumpStat("stat-erased", view.tally.erased);
     bumpStat("stat-undos", view.tally.undos);
     bumpStat("stat-hints", view.tally.hints);
+  }
+
+  // ---- board zoom and pan (LA-13 shared design). Only the SVG's viewBox changes: the engine's markup, the
+  // getScreenCTM tap maths and every test that reads the SVG stay as they are. The zoom survives a redraw
+  // because apply() runs again after every innerHTML replacement; nothing is saved. One pointer (mouse, or a
+  // finger on a zoomed board) pans after 6 px; two fingers pinch through touch events, whose preventDefault
+  // stops the browser's own scroll or zoom for that gesture only.
+  function makeBoardZoom(holder, opts) {
+    var MAX = opts.max || 6;
+    var z = 1, cx = null, cy = null, pointers = 0, pinch = null, drag = null, gestured = false;
+    function svg() { return holder.querySelector("svg"); }
+    function base(s) {
+      if (!s.dataset.baseViewBox) s.dataset.baseViewBox = s.getAttribute("viewBox");
+      var b = s.dataset.baseViewBox.split(/[\s,]+/).map(Number);
+      return { x: b[0], y: b[1], w: b[2], h: b[3] };
+    }
+    function apply() {
+      var s = svg();
+      if (!s || !(s.dataset.baseViewBox || s.getAttribute("viewBox"))) return;
+      var b = base(s), w = b.w / z, h = b.h / z;
+      if (cx === null) { cx = b.x + b.w / 2; cy = b.y + b.h / 2; }
+      cx = Math.min(Math.max(cx, b.x + w / 2), b.x + b.w - w / 2);
+      cy = Math.min(Math.max(cy, b.y + h / 2), b.y + b.h - h / 2);
+      s.setAttribute("viewBox", [cx - w / 2, cy - h / 2, w, h].map(function (v) { return Math.round(v * 1000) / 1000; }).join(" "));
+      holder.classList.toggle("zoomed", z > 1.001);
+      if (opts.onChange) opts.onChange(z);
+    }
+    function toUser(clientX, clientY) {
+      var s = svg(), m = s && s.getScreenCTM();
+      if (!m) return null;
+      var p = s.createSVGPoint();
+      p.x = clientX;
+      p.y = clientY;
+      return p.matrixTransform(m.inverse());
+    }
+    function zoomTo(nz, clientX, clientY) {
+      if (!svg()) return;
+      nz = Math.min(Math.max(nz, 1), MAX);
+      if (cx === null) apply();
+      var p = clientX === undefined ? null : toUser(clientX, clientY);
+      if (p) { cx = p.x + (cx - p.x) * z / nz; cy = p.y + (cy - p.y) * z / nz; }
+      z = nz;
+      apply();
+    }
+    function panBy(dxPx, dyPx) {
+      var s = svg(), m = s && s.getScreenCTM();
+      if (!m || z <= 1.001) return;
+      cx -= dxPx / m.a;
+      cy -= dyPx / m.d;
+      apply();
+    }
+    function fit() { z = 1; cx = null; apply(); }
+    var swallowClick = false;   // set when a pan or a pinch ends: the click that follows must not also tap the board
+    function swallowNextClick() { gestured = false; swallowClick = true; }
+    holder.addEventListener("click", function (ev) {
+      if (!swallowClick) return;
+      swallowClick = false;
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+    }, true);
+    holder.addEventListener("pointerdown", function (e) {
+      swallowClick = false;   // a new press: a gesture that ended without a click leaves nothing behind
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      pointers += 1;
+      drag = pointers === 1 && !(opts.blockPan && opts.blockPan(e)) ? { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false } : null;
+    });
+    holder.addEventListener("pointermove", function (e) {
+      if (!drag || drag.id !== e.pointerId || pinch || z <= 1.001) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        gestured = true;
+        try { holder.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no active pointer */ }
+      }
+      panBy(dx, dy);
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+    });
+    function pointerEnd(e) {
+      pointers = Math.max(0, pointers - 1);
+      if (drag && drag.id === e.pointerId) drag = null;
+      if (!pointers && !pinch && gestured) swallowNextClick();
+    }
+    holder.addEventListener("pointerup", pointerEnd);
+    holder.addEventListener("pointercancel", pointerEnd);
+    function two(e) {
+      var a = e.touches[0], b = e.touches[1];
+      return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1, m: { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 } };
+    }
+    holder.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 2) return;
+      var t = two(e);
+      pinch = { d: t.d, z: z, m: t.m, m0: t.m, on: false };
+      drag = null;
+      if (opts.onPinchStart) opts.onPinchStart();   // the game drops whatever the first finger had started
+    }, { passive: true });
+    holder.addEventListener("touchmove", function (e) {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();   // two fingers: no page scroll or browser zoom while they are down
+      var t = two(e);
+      if (!pinch.on && Math.abs(t.d - pinch.d) < 12 && Math.hypot(t.m.x - pinch.m0.x, t.m.y - pinch.m0.y) < 12) return;   // still a two-finger tap
+      pinch.on = true;
+      zoomTo(pinch.z * t.d / pinch.d, t.m.x, t.m.y);
+      panBy(t.m.x - pinch.m.x, t.m.y - pinch.m.y);
+      pinch.m = t.m;
+      gestured = true;
+    }, { passive: false });
+    function touchEnd(e) {
+      if (e.touches.length < 2) pinch = null;
+      if (!e.touches.length && gestured) swallowNextClick();
+    }
+    holder.addEventListener("touchend", touchEnd);
+    holder.addEventListener("touchcancel", touchEnd);
+    holder.addEventListener("wheel", function (e) {
+      if (!svg() || (opts.wheelNeedsCtrl && opts.wheelNeedsCtrl() && !e.ctrlKey && !e.metaKey)) return;
+      e.preventDefault();
+      zoomTo(z * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX, e.clientY);
+    }, { passive: false });
+    if (!opts.noDblclick) holder.addEventListener("dblclick", function (e) { if (z > 1.001) { e.preventDefault(); fit(); } });
+    window.addEventListener("beforeprint", fit);
+    function show(node) {   // pan until this shape is in view (keyboard focus, keyboard cursor)
+      var s = svg();
+      if (!s || !node || z <= 1.001) return;
+      var h = s.getBoundingClientRect(), r = node.getBoundingClientRect();
+      if (r.left >= h.left && r.right <= h.right && r.top >= h.top && r.bottom <= h.bottom) return;
+      panBy(h.left + h.width / 2 - (r.left + r.width / 2), h.top + h.height / 2 - (r.top + r.height / 2));
+    }
+    return {
+      apply: apply, fit: fit, panBy: panBy, show: show,
+      zoomBy: function (f) { zoomTo(z * f); },
+      level: function () { return z; },
+    };
   }
 
   // ---- the board -------------------------------------------------------------------------------------
@@ -238,6 +373,35 @@
     if (holder.dataset.sig === view.map) return;
     holder.dataset.sig = view.map;
     holder.innerHTML = view.map;
+    if (mapZoom) mapZoom.apply();
+  }
+  // R4-HRPC-1: zoom and pan the cutaway (wheel, drag, buttons, + - 0 keys) and read a room by pointing at it.
+  function wireMapZoom() {
+    var holder = $("map-holder");
+    mapZoom = makeBoardZoom(holder, {
+      max: 4,
+      wheelNeedsCtrl: function () { return document.documentElement.getAttribute("data-layout") !== "pc"; },
+      onChange: function (z) { $("map-fit-button").disabled = z <= 1.001; },
+    });
+    function read(e) {
+      var room = e.target.closest ? e.target.closest(".hr-room[data-id]") : null;
+      var t = room && room.querySelector("title");
+      setText($("map-readout"), t ? t.textContent : MAP_HINT);
+    }
+    holder.addEventListener("mouseover", read);
+    holder.addEventListener("focusin", function (e) { read(e); mapZoom.show(e.target); });
+    holder.addEventListener("mouseleave", function () { setText($("map-readout"), MAP_HINT); });
+    $("map-zoom-in-button").addEventListener("click", function () { mapZoom.zoomBy(1.4); });
+    $("map-zoom-out-button").addEventListener("click", function () { mapZoom.zoomBy(1 / 1.4); });
+    $("map-fit-button").addEventListener("click", function () { mapZoom.fit(); });
+    $("rooms-panel").addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "+" || e.key === "=") mapZoom.zoomBy(1.4);
+      else if (e.key === "-") mapZoom.zoomBy(1 / 1.4);
+      else if (e.key === "0") mapZoom.fit();
+      else return;
+      e.preventDefault();
+    });
   }
   function onMapClick(e) {
     var room = e.target.closest ? e.target.closest(".hr-room[data-id]") : null;
@@ -668,6 +832,7 @@
     wirePanelToggle("changelog-toggle-button", "changelog-panel");
     wirePanelToggle("info-page-toggle-button", "info-page-panel");
     $("map-holder").addEventListener("click", onMapClick);
+    wireMapZoom();
     $("hint-button").addEventListener("click", function () { send({ action: "hint" }); });
     $("answer-load-button").addEventListener("click", function () { send({ action: "load_answer" }); });
     var holder = $("board-holder");

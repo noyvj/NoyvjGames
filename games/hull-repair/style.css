@@ -181,6 +181,10 @@ html[data-dots="off"] .hr-dot { display: none; }
 .hr-map { display: block; width: 100%; height: auto; }
 .hr-hull { fill: var(--surface); stroke: var(--frame); stroke-width: 3; stroke-dasharray: 2 6; }
 .hr-hull-1 { stroke-dasharray: 8 5; } .hr-hull-2 { stroke-dasharray: 16 4; stroke: var(--edge); } .hr-hull-3 { stroke-dasharray: none; stroke: var(--accent); stroke-width: 4; }
+.map-holder.zoomed { touch-action: none; cursor: grab; }
+.map-readout { text-align: center; min-height: 1.4em; margin: 0.2rem 0; }
+.zoom-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0.3rem 0; }
+.zoom-bar button { min-height: 44px; min-width: 44px; }
 .hr-deck-name { font: 700 11px system-ui, sans-serif; fill: var(--text); }
 .hr-deck-count { font: 10px system-ui, sans-serif; fill: var(--muted); }
 .hr-room { cursor: pointer; }

@@ -21,7 +21,9 @@ html[data-layout="pc"] .board-holder svg { max-height: calc((100vh - 24rem) * va
 #pc-side #tally { margin: 0; }
 
 html[data-layout="pc"] #story-toggle { top: 0.6rem !important; left: auto !important; right: 12rem !important; }
-html[data-layout="pc"] .map-holder { max-width: 36rem; }
+/* R4-HRPC-1: the station window is a large cutaway to explore */
+html[data-layout="pc"] .map-holder { max-width: min(64rem, 100%, calc((100vh - 23rem) * 1.5)); }
+html[data-layout="pc"] .pc-window-frame:has(#rooms-panel) { width: min(68rem, 94vw); max-width: 94vw; }
 
 /* R4-HRPC-2: hover a port or a line (pc.js adds .highlighted and the #pc-hover-tip text) */
 html[data-layout="pc"] g.hr-port.highlighted .hr-shape { stroke: var(--focus); stroke-width: 4; }
