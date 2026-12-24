@@ -49,7 +49,7 @@
   function target(node) { return node && node.closest ? node.closest("[data-intent], #ring [data-slot]") : null; }
 
   function open(node) {
-    var t = target(node);
+    var t = A.dragging ? null : target(node);
     if (t) A.showCard(t, A.cardFor(t));
   }
 

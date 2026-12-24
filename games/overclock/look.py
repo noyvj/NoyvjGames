@@ -3,7 +3,8 @@ every answer is worked out on a copy of the fight with the same rules the game p
 
 import json
 
-from engine import Fight
+from engine import Fight, new_slot
+from view import forecast, slot_rows
 from words import name_of, turn_lines
 
 
@@ -102,12 +103,46 @@ def slot(game, i):
     return {"title": "Slot %d: %s" % (i + 1, spec["name"]), "lines": lines, "note": note}
 
 
+def arrange(game, a, b, module):
+    """What the neighbour effects would be after a move: swap slots `a` and `b`, or put `module` in slot `b`."""
+    from content import CONTENT
+    real = preview_fight(game)
+    trial = (real or _ring_on_chart(game)).clone()
+    n = len(trial.ring)
+
+    def whole(i):
+        return isinstance(i, int) and not isinstance(i, bool) and 0 <= i < n
+
+    if module is not None:
+        if module not in CONTENT.modules or not whole(b):
+            return None
+        trial.ring[b] = new_slot(module)
+    else:
+        if not whole(a) or not whole(b) or a == b:
+            return None
+        trial.ring[a], trial.ring[b] = trial.ring[b], trial.ring[a]
+    rows = slot_rows(trial.ring)
+    amp = [i for i, row in enumerate(rows) if row["amp"]]
+    cheap = [i for i, row in enumerate(rows) if row["cheap"]]
+
+    def named(found):
+        return ", ".join("%s (slot %d)" % (rows[i]["name"], i + 1) for i in found) or "nothing"
+
+    lines = ["%s goes to slot %d." % (rows[b]["name"], b + 1), "Amp would boost: %s." % named(amp),
+             "Coolant would make cheaper: %s." % named(cheap)]
+    if real is not None and game.run.phase == "fight":
+        lines.append("Then firing: " + forecast(trial, False)["text"])
+    return {"title": "If you drop it here", "lines": lines, "amp": amp, "cheap": cheap}
+
+
 def answer(game, request_json):
     try:
         request = json.loads(request_json)
         about = request.get("about")
     except (TypeError, ValueError, AttributeError):
         return json.dumps(None)
+    if about == "arrange":
+        return json.dumps(arrange(game, request.get("a"), request.get("b"), request.get("module")))
     if about == "slot":
         return json.dumps(slot(game, request.get("i")))
     if about == "intent":

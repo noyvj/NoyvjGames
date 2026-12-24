@@ -33,3 +33,19 @@ html[data-layout="pc"] .phone-only { display: none !important; }
   border: 2px solid var(--accent); border-radius: 10px; padding: 0.5rem 0.7rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); font-size: 0.85rem; }
 .card-title { display: block; font-size: 0.95rem; }
 .card-lines { margin: 0.25rem 0; padding-left: 1.1rem; }
+
+/* Dragging a module: the ring becomes a drop zone, the slots that may take it are dashed, and the effects of the move are marked before you let go. */
+.ring.draggable .slot { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ring.dragging::before { inset: 5%; border: 1.6rem solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.ring.dragging .slot { opacity: 0.55; }
+.ring.dragging .slot.can-drop { opacity: 1; border-style: dashed; border-color: var(--accent); }
+.ring .slot.drop-over { border-style: solid; outline: 4px solid var(--accent); outline-offset: 3px; }
+.ring .slot.would-amp::after, .ring .slot.would-cheap::after { position: absolute; bottom: -0.55rem; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.62rem; font-weight: 800;
+  background: var(--bg); border: 1px solid var(--support); border-radius: 999px; padding: 0 0.3rem; content: "+50%"; }
+.ring .slot.would-cheap::after { content: "cheaper"; border-color: var(--heat); }
+.ring .slot.would-amp.would-cheap::after { content: "+50% · cheaper"; }
+.drag-ghost { position: fixed; z-index: 960; transform: translate(-50%, -110%); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  min-width: 5rem; padding: 0.4rem 0.6rem; border: 2px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 0.8rem; }
+.drag-ghost .slot-num, .drag-ghost .note { display: none; }
+.drop-info { position: fixed; top: 0.5rem; left: 0.5rem; right: 0.5rem; z-index: 955; pointer-events: none; background: var(--bg); color: var(--text); border: 2px dashed var(--accent);
+  border-radius: 10px; padding: 0.3rem 0.6rem; font-size: 0.82rem; }

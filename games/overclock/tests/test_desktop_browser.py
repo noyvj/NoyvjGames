@@ -137,3 +137,45 @@ def test_the_wheel_over_a_slot_cycles_owned_modules_between_fights(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def drag_to(page, source, target, release=True):
+    a = page.locator(source).bounding_box()
+    b = page.locator(target).bounding_box()
+    page.mouse.move(a["x"] + a["width"] / 2, a["y"] + a["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2, steps=8)
+    if release:
+        page.mouse.up()
+
+
+def test_dragging_a_module_shows_the_effects_and_swaps(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            engage(page)
+            drag_to(page, '#ring [data-slot="0"]', '#ring [data-slot="1"]', release=False)
+            assert "If you drop it here" in page.inner_text("#drop-info") and "Then firing:" in page.inner_text("#drop-info")
+            assert page.locator("#ring .would-amp").count() == 1
+            page.mouse.up()
+            assert page.get_attribute('#ring [data-slot="1"]', "data-module") == "laser"
+            assert "1 of 2" in page.inner_text("#ring-help") and not page.is_visible("#drop-info")
+            assert page.locator("#ring .slot[aria-pressed='true']").count() == 0 and page.locator(".drag-ghost").count() == 0
+            drag_to(page, '#ring [data-slot="0"]', '#ring [data-slot="3"]')            # not a neighbour: nothing happens
+            assert "1 of 2" in page.inner_text("#ring-help")
+            assert page.page_errors == []
+        finally:
+            browser.close()
+
+
+def test_a_module_can_be_dragged_from_the_shelf_between_fights(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            page.click('[data-sector="s01"]')
+            page.locator('#shelf [data-module="repair"]').scroll_into_view_if_needed()
+            drag_to(page, '#shelf [data-module="repair"]', '#ring [data-slot="0"]')
+            assert page.get_attribute('#ring [data-slot="0"]', "data-module") == "repair"
+            assert page.page_errors == []
+        finally:
+            browser.close()

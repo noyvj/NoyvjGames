@@ -42,3 +42,14 @@ def test_a_module_card_says_what_neighbours_change_and_what_firing_would_do():
     assert game.to_data() == before
     assert ask(Game(), about="slot", i=0)["note"] == "Against a plain unarmoured target."
     assert ask(game, about="slot", i=99) is None
+
+
+def test_arranging_preview_lists_the_neighbour_effects_of_a_move():
+    game = fighting()
+    before = game.to_data()
+    swapped = ask(game, about="arrange", a=0, b=1)
+    assert swapped["lines"][0] == "Laser goes to slot 2." and swapped["amp"] == [4] and "Then firing:" in swapped["lines"][-1]
+    assert game.to_data() == before
+    placed = ask(game, about="arrange", b=0, module="repair")
+    assert placed["lines"][0] == "Repair goes to slot 1."
+    assert ask(game, about="arrange", a=0, b=0) is None and ask(game, about="arrange", b=0, module="nope") is None
