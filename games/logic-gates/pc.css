@@ -91,3 +91,8 @@ html[data-layout="pc"] .lg-minimap-view { position: absolute; border: 2px solid 
 html[data-layout="pc"] .lg-drag-overlay { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 900; }
 html[data-layout="pc"] .lg-drag-line { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: 8 5; }
 html[data-layout="pc"] .lg-drag-ring { fill: none; stroke: var(--focus); stroke-width: 3; }
+
+/* Picking several chips (R4-LGPC-5, desk-select.js) */
+html[data-layout="pc"] .lg-select-box { position: fixed; border: 2px dashed var(--focus); background: rgba(255, 214, 102, 0.14); pointer-events: none; z-index: 900; }
+html[data-layout="pc"] .lg-select-box[hidden] { display: none; }
+html[data-layout="pc"] #board-holder .lg-chip rect { cursor: move; }

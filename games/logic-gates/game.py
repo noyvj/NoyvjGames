@@ -246,6 +246,64 @@ def _a_remove(req):
     return None
 
 
+def _a_paste(req):
+    """Several chips at once, as one undo step (copy and paste, Duplicate). clip = {"chips": [{"id", "type"}], "wires": {dest: src}}
+    with the copied chips' own ids. Wires between copied chips follow the copies; wires from a switch, a tie or a chip still on
+    the board are kept; anything else is left off."""
+    clip = req.get("clip")
+    chips = clip.get("chips") if isinstance(clip, dict) else None
+    if not isinstance(chips, list) or not chips:
+        return "Nothing to paste."
+    level, circuit = _cur(), _board()
+    allowed = _allowed()
+    if not all(isinstance(c, dict) and type(c.get("id")) is int and c.get("type") in allowed for c in chips):
+        return "Some of those chips are not on your shelf for this level."
+    if len(circuit["chips"]) + len(chips) > level["cap"]:
+        return f"The board holds {level['cap']} chips, so {len(chips)} more will not fit."
+    wires = clip.get("wires")
+    wires = wires if isinstance(wires, dict) else {}
+    snapshot = copy.deepcopy(circuit)
+    top = max([c["id"] for c in circuit["chips"]] + [0])
+    ids = {}
+    for chip in chips:
+        top += 1
+        ids[str(chip["id"])] = top
+        circuit["chips"].append({"id": top, "type": chip["type"]})
+    added = 0
+    for dest, src in sorted(wires.items()):
+        old, _, pin = str(dest).partition(".")
+        if old not in ids or not isinstance(src, str):
+            continue
+        source, _, out = src.partition(".")
+        if not src.startswith(("in:", "const:")) and source in ids:
+            src = f"{ids[source]}.{out}"
+        dest = f"{ids[old]}.{pin}"
+        if state.dest_ok(dest, circuit, level) and state.source_ok(src, circuit, level):
+            circuit["wires"][dest] = src
+            added += 1
+            if not level["loops"] and state.has_loop(circuit, level):
+                del circuit["wires"][dest]
+                added -= 1
+    history.append(snapshot)
+    _trim_history()
+    meta["stats"]["chips"] += len(chips)
+    meta["stats"]["wires"] += added
+    return None
+
+
+def _a_remove_many(req):
+    circuit = _board()
+    ids = req.get("ids")
+    gone = [cid for cid in ids if _chip_by_id(cid) is not None] if isinstance(ids, list) else []
+    if not gone:
+        return "No such chip."
+    _push_history()
+    circuit["chips"] = [c for c in circuit["chips"] if c["id"] not in gone]
+    for cid in gone:
+        _drop_wires_of(circuit, cid)
+    return None
+
+
 def _set_wire(dest, src):
     """Change one wire. Returns an error string or None."""
     level, circuit = _cur(), _board()
@@ -474,7 +532,7 @@ def _a_timing(req):
     return "NOEVAL"
 
 
-ACTIONS = {"place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
+ACTIONS = {"paste": _a_paste, "remove_many": _a_remove_many, "place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
            "clear": _a_clear, "restore": _a_restore, "start": _a_start, "next": _a_next, "flip": _a_flip, "script": _a_script,
            "manual": _a_manual, "hint": _a_hint, "answer": _a_place_answer, "difficulty": _a_difficulty, "timing": _a_timing}
 READ_ONLY = ("open", "reset")

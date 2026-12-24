@@ -119,3 +119,61 @@ def test_drag_a_wire_snaps_to_the_nearest_pin_both_ways_and_tapping_still_works(
         assert view(page)["armed"] == "in:A"
         page.click("[data-pin='d:out:Y']")
         assert view(page)["board"]["lamps"][0]["src"] == "in:A"
+
+
+def chip_xy(page, chip):
+    r = page.locator("#lg-board [data-chip='%d'] rect" % chip)
+    return [float(r.get_attribute("x")), float(r.get_attribute("y"))]
+
+
+def body(page, chip):
+    """A point on a chip's title strip, clear of its pins."""
+    box = page.locator("#lg-board [data-chip='%d'] rect" % chip).bounding_box()
+    return box["x"] + box["width"] / 2, box["y"] + 8
+
+
+def picked(page):
+    return page.evaluate("window.LogicGatesSelect.picked()")
+
+
+def test_box_select_move_together_copy_paste_and_delete(base):
+    with desk(base) as page:
+        unlock_not(page)
+        page.evaluate(CHAIN, 2)
+        page.mouse.click(*body(page, 1))
+        assert picked(page) == [1]
+        page.keyboard.down("Shift")
+        box = page.locator("#board-scroll").bounding_box()
+        page.mouse.move(box["x"] + 110, box["y"] + 4)
+        page.mouse.down()
+        page.mouse.move(box["x"] + box["width"] - 130, box["y"] + 150, steps=5)
+        assert page.is_visible(".lg-select-box")
+        page.mouse.up()
+        page.keyboard.up("Shift")
+        assert picked(page) == [1, 2], "a Shift+drag box picks both"
+        first, second = chip_xy(page, 1), chip_xy(page, 2)
+        x, y = body(page, 1)
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + 20, y + 100, steps=5)
+        page.mouse.up()
+        moved = chip_xy(page, 1)
+        assert moved[1] > first[1] + 60 and chip_xy(page, 2)[1] - second[1] == moved[1] - first[1], "they move together"
+        page.keyboard.press("ArrowDown")
+        assert chip_xy(page, 1)[1] == moved[1] + 20
+        page.keyboard.press("Control+c")
+        page.mouse.move(*empty_spot(page))
+        page.keyboard.press("Control+v")
+        v = view(page)
+        assert len(v["board"]["chips"]) == 4 and picked(page) == [3, 4]
+        assert v["board"]["chips"][3]["ins"][0]["src"] == "3.Y", "the wire between the copies came too"
+        page.keyboard.press("Delete")
+        assert len(view(page)["board"]["chips"]) == 2 and picked(page) == []
+        page.keyboard.press("Control+a")
+        assert picked(page) == [1, 2]
+        page.keyboard.press("Escape")
+        assert picked(page) == []
+        kept = chip_xy(page, 1)
+        page.reload()
+        page.wait_for_selector("#lg-board [data-chip='1']")
+        page.wait_for_function("+document.querySelector(\"#lg-board [data-chip='1'] rect\").getAttribute('y') === %d" % kept[1])
