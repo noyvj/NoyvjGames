@@ -69,6 +69,23 @@
       <div id="dreams"></div>
     </section>
 
+    <section aria-labelledby="h-catalog">
+      <h2 id="h-catalog">Game catalogue <span class="count" id="catalog-count"></span></h2>
+      <p class="muted">What Ohm can read: every current and planned game. Only a game with a door (an adapter) can be played.</p>
+      <details id="catalog-box">
+        <summary>Show the catalogue</summary>
+        <label class="filter">Show
+          <select id="catalog-filter">
+            <option value="all">all games</option>
+            <option value="door">games Ohm can play</option>
+            <option value="built">built, no door yet</option>
+            <option value="planned">not built yet</option>
+          </select>
+        </label>
+        <ul id="catalog" class="memories"></ul>
+      </details>
+    </section>
+
     <section aria-labelledby="h-diary">
       <h2 id="h-diary">Diary <span class="count" id="diary-count"></span></h2>
       <div id="diary"></div>

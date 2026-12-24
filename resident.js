@@ -28,6 +28,7 @@
   let diaryEntries = [];
   let wishNote = null;
   let ownerNote = null;
+  let catalogGames = [];
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -274,6 +275,37 @@
     }
   }
 
+  // ---- the catalogue (a public file in the repo, written by scripts/generate-resident-catalog.py) -----
+
+  const catalogKind = (g) => (g.adapter ? "door" : g.built ? "built" : "planned");
+  const KIND_WORDS = { door: "Ohm can play it", built: "built, no door yet", planned: "not built yet" };
+
+  function renderCatalog() {
+    const list = $("catalog");
+    list.replaceChildren();
+    const want = $("catalog-filter").value;
+    const rows = catalogGames.filter((g) => want === "all" || catalogKind(g) === want);
+    $("catalog-count").textContent = catalogGames.length ? "(" + catalogGames.length + ")" : "";
+    if (!rows.length) { list.appendChild(el("li", "muted", catalogGames.length ? "No games in this group." : "The catalogue did not load.")); return; }
+    for (const g of rows) {
+      const li = el("li");
+      li.append(el("strong", null, str(g.name, 80)), el("span", "meta", KIND_WORDS[catalogKind(g)]), el("div", null, str(g.pitch, 300)));
+      if (g.how && g.how !== g.pitch) li.appendChild(el("div", "how", "How it plays: " + str(g.how, 300)));
+      list.appendChild(li);
+    }
+  }
+
+  async function loadCatalog() {
+    try {
+      const res = await fetch("resident/catalog.json", { cache: "no-cache" });
+      const body = res.ok ? await res.json() : null;
+      catalogGames = isObj(body) ? arr(body.games).filter((g) => isObj(g) && typeof g.name === "string") : [];
+    } catch (e) {
+      catalogGames = [];
+    }
+    renderCatalog();
+  }
+
   function sortedDiary(note) {
     const entries = isObj(note) ? arr(note.entries).filter((e) => isObj(e) && typeof e.text === "string") : [];
     return entries.sort((a, b) => {
@@ -332,6 +364,8 @@
 
   function start() {
     $("refresh-btn").addEventListener("click", load);
+    $("catalog-filter").addEventListener("change", renderCatalog);
+    loadCatalog();
     $("retry-btn").addEventListener("click", load);
     $("more-diary").addEventListener("click", () => {
       shown += PAGE;

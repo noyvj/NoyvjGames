@@ -10,7 +10,7 @@ Statuses: active -> done | dismissed. A done wish stays ``noticed: false`` until
 
 import random
 
-from resident import books, prompts, state as st
+from resident import books, catalog, prompts, state as st
 from resident.games import registry
 from resident.model import Request
 
@@ -23,9 +23,20 @@ MODE_WISHES = [
     ("practice_wide", "a wide board mode for Signal", "A wider board has more tiles to rule out. I would use each ping well."),
     ("practice_bigsky", "a big sky mode for Signal", "A bigger board would need a longer plan. I like a longer plan."),
 ]
+# (slug, name, why): the plan's next game first; a few more from the catalogue are offered each time (game_wishes).
 GAME_WISHES = [
     ("station-medic", "Station Medic", "It has a small cabinet and no clock. I would not waste a single thing."),
 ]
+CATALOG_CHOICES = 5
+
+
+def game_wishes(games, rng):
+    """The fixed favourites plus a few built games from the catalogue that have no door yet."""
+    fixed = set(slug for slug, _n, _w in GAME_WISHES)
+    others = [g for g in catalog.doorless(games) if g["slug"] not in fixed]
+    picked = rng.sample(others, min(CATALOG_CHOICES, len(others)))
+    why = "I have not seen inside it yet. I would like to count what is in there."   # never the pitch: it may trip the voice guard
+    return GAME_WISHES + [(g["slug"], g["name"], why) for g in picked]
 
 
 def owner_answers(folder, section):
@@ -120,14 +131,15 @@ def _parse(text, choices):
 
 
 def make(calls, state, wishes, seed, day, wake_of_day, now, keep=1, games=None):
-    """Make a new wish if none is active (appended to ``wishes``). Returns it, or None."""
+    """Make a new wish if none is active (appended to ``wishes``). ``games`` is a catalogue list (default: the
+    committed one). Returns the wish, or None."""
     memories = state["memories"]
     if active(wishes) or len(memories) < MIN_MEMORIES:
         return None
-    choices = candidates(wishes, games)
+    rng = random.Random(int(seed) ^ 0x3157)
+    choices = candidates(wishes, game_wishes(catalog.load() if games is None else games, rng))
     if not choices:
         return None
-    rng = random.Random(int(seed) ^ 0x3157)
     memory = memories[-1]
     system = prompts.persona(state) + (
         "\nYou may make one wish. Choose exactly one key from the list and say why in one or two sentences. "

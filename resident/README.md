@@ -52,6 +52,13 @@ folder installs nothing. No live model has been called yet: the tests use stub s
 | `owner.json` | the owner's button answers, fetched by `--sync` | never written by the resident itself |
 | `usage.jsonl` | one JSON line per wake: provider, calls, each call's seconds, moves, mode, seed | also what the wakes-per-day cap reads |
 
+## Game catalogue
+
+`resident/catalog.json` holds every current and planned game (name, pitch, how it plays, built or not, door or not),
+made from the root `CLAUDE.md` table, `planning/*-plan.md` and each game's page:
+`python3 scripts/generate-resident-catalog.py` (a test fails when it is stale). The page shows it, and wishes pick
+games from it.
+
 ## Wishes
 
 Ohm keeps **one wish at a time**: a new Signal mode or a door into a game that has no adapter. The wish names what to
