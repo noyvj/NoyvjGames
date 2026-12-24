@@ -30,7 +30,7 @@ FOODS = (
     _food("cheese", "Cheese", "protein", 1, 3, ("dairy",), ("lunch",), cold=True),
     _food("hummus", "Hummus", "protein", 1, 3, (), ("lunch", "soft"), cold=True),
     _food("ham", "Sliced ham", "protein", 1, 2, ("meat", "pork"), ("lunch",), cold=True),
-    _food("chicken", "Chicken (not certified)", "protein", 2, 4, ("meat", "uncertified"), cook=True, cold=True),
+    _food("chicken", "Chicken", "protein", 2, 4, ("meat", "uncertified"), cook=True, cold=True),
     _food("halalchicken", "Halal chicken", "protein", 2, 5, ("meat",), cook=True, cold=True),
     _food("tofu", "Tofu", "protein", 1, 3, (), ("soft",), cook=True, cold=True),
     _food("carrots", "Carrots", "veg", 1, 1),
