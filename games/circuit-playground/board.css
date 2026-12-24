@@ -47,3 +47,7 @@
 .cp-icon .cp-thick { stroke-width: 7; }
 .cp-icon text { fill: var(--text); font: 700 18px system-ui, sans-serif; }
 .cp-board .cp-bang-small { font-size: 14px; }
+
+/* Settings switches: the glow and the voltages at the ends (each end still says its voltage to a screen reader). */
+html[data-glow="on"] .cp-board .cp-l3, html[data-glow="on"] .cp-board .cp-l4, html[data-glow="on"] .cp-board .cp-l5 { filter: drop-shadow(0 0 6px var(--lamp)); }
+html[data-volts="off"] .cp-board .cp-volt { display: none; }

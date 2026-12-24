@@ -11,8 +11,10 @@ Updated after every milestone. Read `planning/circuit-playground-plan.md`, `CLAU
 
 - M4 Parts and polish (first complete game): `drawer.py` cards, warning marks on the board, push button held by finger or keyboard, dial and Step tests.
 
+- M5 Standard kit: opening screen, tutorial, `settings.js`, `info.py` + `sources.json` (four sources read 2026-12-24), `changelog.json`, keyboard help, optional sounds (shared/sfx.js, off by default).
+
 ## Next
-- M5 Standard kit.
+- M6 Achievements.
 
 ## Open problems / notes
 - (none yet)

@@ -4,6 +4,7 @@ import discoveries
 import drawer
 import goals
 import hints
+import info
 import jobs
 import parts
 import readings
@@ -36,6 +37,8 @@ def card(board, sol, part):
     else:
         v, i = sol.drop[part.slot], sol.current[part.slot]
         out.update(volts=readings.volts(abs(v)), amps=readings.amps(i), power=readings.watts(v * i))
+    if part.kind == "resistor":
+        out["bands"] = parts.bands(part.value)
     if part.kind == "capacitor":
         out["charge"] = readings.volts(part.uv / 1000000.0)
     return out
@@ -66,6 +69,6 @@ def build(bench, sol, cols, message="", ok=True, can_undo=False, news=()):
         "totals": {"met": len(bench.met), "of_parts": len(parts.ORDER), "built": len(bench.built), "jobs": len(bench.jobs),
                    "of_jobs": len(jobs.ALL), "found": len(bench.found), "of_found": len(discoveries.ALL)},
         "news": list(news), "job": job_card(bench, sol, cols), "job_sets": wall.job_sets(bench), "wall": wall.view(bench),
-        "goals": goals.next_goals(bench),
+        "goals": goals.next_goals(bench), "info": info.view(),
         "has_capacitor": bool(board.of("capacitor")), "can_undo": can_undo,
     }

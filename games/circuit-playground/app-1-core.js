@@ -13,7 +13,7 @@
     STORE_KEY: "circuit-playground:state",
     BACKUP_KEY: "circuit-playground:state-backup",
     ENGINE_MODULES: ["parts.py", "board.py", "solver.py", "readings.py", "symbols.py", "render.py", "drawer.py", "state.py", "topology.py", "checks.py",
-                     "jobs_1.py", "jobs_2.py", "jobs_3.py", "jobs.py", "discoveries.py", "hints.py", "goals.py", "wall.py", "watch.py", "view.py"]
+                     "jobs_1.py", "jobs_2.py", "jobs_3.py", "jobs.py", "discoveries.py", "hints.py", "goals.py", "wall.py", "info.py", "watch.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
@@ -37,6 +37,7 @@
     t.textContent = text;
     t.classList.toggle("on", Boolean(text));
   };
+  A.sound = function (name) { if (window.NoyvjSfx) window.NoyvjSfx.play(name); };     // off until the player turns sound on
   A.askThen = function (id, message, confirmLabel, go) {
     if (window.ConfirmDialog) window.ConfirmDialog.ask({ id: id, message: message, confirmLabel: confirmLabel, allowSkip: false, onConfirm: go });
     else go();
@@ -66,6 +67,7 @@
     A.view = result;
     if (result.placed !== undefined) A.selected = result.placed;
     A.showToast(!result.ok ? result.message : (result.news || []).join(" "));
+    if ((result.news || []).some(function (n) { return n.indexOf("Job done") === 0; })) A.sound("success");
     A.render();
     if (request.action !== "open" && request.action !== "layout" && result.message) A.announce(result.message);
     if (request.action !== "open" && request.action !== "layout") A.persist();

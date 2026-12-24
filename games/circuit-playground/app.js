@@ -10,7 +10,7 @@
     $("toast").addEventListener("click", function () { A.showToast(""); });
     A.wireBoard();
     A.wirePanels();
-    if (A.wireKit) A.wireKit();
+    A.wireKit();
     $("reset-button").addEventListener("click", function () {
       A.askThen("circuit-playground-reset", "Start the whole bench over? The board, your jobs, discoveries and drawer will be erased.", "Erase it", function () {
         A.knownEarned = null;
@@ -25,7 +25,7 @@
   }
 
   async function boot() {
-    var changelog = A.loadChangelog ? A.loadChangelog() : null;
+    var changelog = A.loadChangelog();
     var pyodide = await window.loadPyodide();
     for (var i = 0; i < A.ENGINE_MODULES.length; i++) {
       var source = await (await fetch(A.ENGINE_MODULES[i], { cache: "no-cache" })).text();
@@ -43,7 +43,7 @@
     A.fitColumns();
     if (!A.view) send({ action: "open" });
     await changelog;
-    if (A.initTutorial) A.initTutorial();
+    A.initTutorial();
   }
 
   wire();

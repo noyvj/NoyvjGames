@@ -83,3 +83,15 @@ def ohms(value):
     if value >= 1000:
         return "%g k\u03a9" % (value / 1000.0)
     return "%g \u03a9" % value
+
+
+BAND_COLOURS = ("black", "brown", "red", "orange", "yellow", "green", "blue", "violet", "grey", "white")
+
+
+def bands(value):
+    """The first three colour bands of a resistor: two digits and how many zeros follow."""
+    digits = str(value)
+    if len(digits) < 2:
+        return ""
+    zeros = len(digits) - 2
+    return ", ".join(BAND_COLOURS[d] for d in (int(digits[0]), int(digits[1]), zeros))

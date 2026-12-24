@@ -91,3 +91,38 @@ def test_a_push_button_is_held_with_a_finger_or_toggled_from_the_keyboard(base):
         assert "Lamp 1: dark" in page.text_content("#readings-list")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_standard_kit_opens_and_closes(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, 320, 700)
+        for name in ("jobs", "wall", "changelog", "settings", "info-page"):
+            page.click("#%s-toggle-button" % name)
+            assert page.is_visible("#%s-panel" % name)
+            assert page.evaluate("document.documentElement.scrollWidth") <= 320, name
+            page.click("#%s-toggle-button" % name)
+        assert "read 2026-12-24" in page.text_content("#info-page-sources")
+        page.click("#settings-toggle-button")
+        page.click("#theme-setting-button")
+        page.click("#volts-checkbox")
+        page.click("#settings-heading")                 # shortcuts rest while a checkbox has the focus
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#settings-panel")
+        page.click("#tutorial-restart-button")
+        assert page.is_visible("text=Welcome to Lowfield Station")
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_the_opening_screen_comes_first_and_new_game_offers_the_bench(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(service_workers="block")
+        context.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + "index.html")
+        page.click('button:has-text("New Game")')
+        assert errors == []
+        browser.close()

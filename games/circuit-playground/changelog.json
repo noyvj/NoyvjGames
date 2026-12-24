@@ -1,0 +1,16 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "Circuit Playground is open. A workbench where you place batteries, resistors, lamps, LEDs, switches, capacitors, meters and more, wire their ends together and read the volts and amps on every part. Nothing breaks: a short or an overload is only shown in words."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Thirty Workbench jobs in five sets (Series, Parallel, Divider, Switches and Time), all open from the start, each with a three-step hint ladder. Twenty named circuits are recognised as Discoveries and hung on the Workshop Wall with the fourteen Parts Drawer cards."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "An opening screen with a short skippable tutorial, an About page with its sources, this list, a keyboard help card (press ?), a light theme, text size, reduced motion, a switch for the lamp glow and the end voltages, and optional soft sounds that start off."
+    }
+  ]
+}

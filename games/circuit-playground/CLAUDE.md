@@ -19,7 +19,7 @@ Source: the Quick ideas round (G6), owner-approved: "a free sandbox for building
 | 2 | Bench UI | SVG board, part drawer, wire drawing, live readouts, undo and clear, save contract. Playable slice (the sandbox) | Done |
 | 3 | Jobs and Discoveries | 30 Workbench jobs, 20 Discoveries, Workshop Wall, hint ladder, three-goals strip | Done |
 | 4 | Parts and polish | Remaining parts (potentiometer, push button, capacitor Step), warnings, Parts Drawer. First complete game | Done |
-| 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources, What's New, keyboard help, light theme, accessibility pass | Not started |
+| 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources, What's New, keyboard help, light theme, accessibility pass | Done |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 

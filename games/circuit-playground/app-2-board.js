@@ -99,7 +99,7 @@
       var c = card(slot);
       var moving = A.moving !== null;
       pickSpace(slot);
-      if (!moving && c && c.kind === "switch") send({ action: "toggle", slot: slot });
+      if (!moving && c && c.kind === "switch") { A.sound(c.closed ? "click_low" : "click_high"); send({ action: "toggle", slot: slot }); }
       else if (!moving && c && c.kind === "button" && synthetic) send({ action: "toggle", slot: slot });
       return;
     }
@@ -236,6 +236,7 @@
       c.word + ". " + c.volts + " across, " + c.amps + " through, " + c.power + (c.kind === "battery" ? " supplied." : ".");
     body.appendChild(dl);
     body.appendChild(el("p", "note", c.about));
+    if (c.bands) body.appendChild(el("p", "note", "Colour bands: " + c.bands + "."));
     if (c.kind === "capacitor") body.appendChild(el("p", "note", "Stored charge: " + c.charge + ". Press Step to move it on."));
     if (c.kind === "button") body.appendChild(el("p", "note", "Hold it on the board, or use the button below. It lets go when you wire something."));
     var row = el("div", "card-row");

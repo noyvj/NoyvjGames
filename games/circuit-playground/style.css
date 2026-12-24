@@ -108,3 +108,9 @@ summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
 .tag-row { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; font-size: 0.8rem; }
 .tag { border: 1px dashed var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }
 .tag.done { border: 2px solid var(--ok); }
+
+/* About, What's New and the display switches. */
+.info-page-sources { list-style: none; padding: 0; }
+.how-list, .pledge-list { padding-left: 1.1rem; }
+.changelog-date { font-weight: 700; color: var(--accent); }
+.changelog-text { margin: 0.1rem 0 0.6rem; }
