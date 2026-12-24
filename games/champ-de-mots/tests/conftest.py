@@ -172,6 +172,8 @@ ELEMENT_IDS = [
     "matrix-panel",
     "crossword-toggle-button",
     "crossword-panel",
+    "layout-toggle-button",
+    "layout-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",

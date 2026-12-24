@@ -171,6 +171,11 @@
       "Daily mots croisés"
     ],
     [
+      "layout-panel",
+      "layout-toggle-button",
+      "Farm layout"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -323,6 +328,7 @@
       "#cloze-toggle-button",
       "#matrix-toggle-button",
       "#crossword-toggle-button",
+      "#layout-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

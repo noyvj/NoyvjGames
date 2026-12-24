@@ -55,6 +55,7 @@ const CHAMP_PY_MODULES = [
   "champ_cloze.py",
   "champ_matrix.py",
   "champ_crossword.py",
+  "champ_layout.py",
   "champ_practice.py",
   "champ_wateropts.py",
   "champ_farm.py",
