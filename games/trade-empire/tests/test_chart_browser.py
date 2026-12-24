@@ -181,3 +181,15 @@ def test_control_groups_save_with_ctrl_and_recall_with_the_number(base):
         page.wait_for_selector("#te-card:not([hidden])")
         assert "Ferrum Forge" in page.locator("#te-card").inner_text()
         assert page.errors == []
+
+
+def test_p_toggles_a_profit_overlay_that_ranks_every_route(base):
+    with desktop(base) as page:
+        page.keyboard.press("p")
+        assert page.is_visible("#te-overlay-legend")
+        routes = page.evaluate("TradeUI.overlayRoutes")
+        assert len(routes) == 5 and routes[0]["value"] >= routes[-1]["value"] > 0
+        assert routes[0]["band"]["dash"] != routes[-1]["band"]["dash"]
+        page.keyboard.press("p")
+        assert not page.is_visible("#te-overlay-legend")
+        assert page.errors == []

@@ -166,7 +166,7 @@ html[data-layout="pc"] #map-panel > #map-canvas.te-chart { width: 100%; height: 
 /* The chart is the stage: it keeps that height, and the strips under it scroll into view on a short screen. */
 html[data-layout="pc"] #pc-stage { overflow-y: auto; }
 html[data-layout="pc"] #pc-stage > #map-panel { flex: 1 0 auto; }
-html[data-layout="pc"] #map-panel > .te-route-hint:not([hidden]) { display: block; margin: 0; font-size: 0.82rem; }
+html[data-layout="pc"] #map-panel > .te-route-hint:not([hidden]), html[data-layout="pc"] #map-panel > #te-overlay-legend:not([hidden]) { display: block; margin: 0; font-size: 0.82rem; }
 #map-panel > .te-chart-controls { margin: 0; flex: 0 0 auto; gap: 0.25rem 0.6rem; }
 html[data-layout="pc"] #map-panel .te-btn { min-height: 30px; min-width: 32px; padding: 0.15rem 0.55rem; font-size: 0.74rem; }
 html[data-layout="pc"] #map-panel.te-full { position: fixed !important; inset: 0; z-index: 90; margin: 0; border-radius: 0; background: #070914; max-height: none; }

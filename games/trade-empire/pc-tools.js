@@ -415,4 +415,56 @@
   });
   ui.onSnapshot(drawGroups);
 
+  /* ---- R4-TEPC-7: P shades the routes by what a trip on each is worth, with a different line pattern per third. ---- */
+  var BANDS = [
+    { name: "best", color: "#8ee6a8", width: 7, dash: [] },
+    { name: "middling", color: "#ffd166", width: 5, dash: [12, 6] },
+    { name: "weak", color: "#ff8f8f", width: 3, dash: [3, 5] }
+  ];
+  var overlayOn = false;
+  var overlayButton = toolButton("te-overlay-button", "Profit overlay (P)", "overlay", false);
+  var legend = ui.el("p", "te-overlay-legend", "map-caption");
+  legend.hidden = true;
+  legend.textContent = "Profit overlay, credits for one trip: thick solid line = best third, dashed = middle, thin dotted = weakest.";
+  if (mapCanvas) mapCanvas.after(legend);
+  function ranked() {
+    var routes = ui.snap.lanes.slice();
+    ui.lanes().forEach(function (lane) {
+      if (routes.some(function (r) { return r.from === lane[0] && r.to === lane[1]; })) return;
+      var est = ui.call("estimate", { from: lane[0], to: lane[1] });
+      if (est) routes.push({ from: lane[0], to: lane[1], value: est.credits });
+    });
+    routes = routes.filter(function (r) { return r.value !== null; }).sort(function (a, b) { return b.value - a.value; });
+    return routes.map(function (r, i) { return { from: r.from, to: r.to, value: r.value, band: BANDS[Math.min(2, Math.floor(i * 3 / routes.length))] }; });
+  }
+  ui.overlayRoutes = [];
+  ui.actions.overlay = function () {
+    overlayOn = !overlayOn;
+    overlayButton.setAttribute("aria-pressed", String(overlayOn));
+    legend.hidden = !overlayOn;
+    ui.overlayRoutes = overlayOn && ui.snap ? ranked() : [];
+    ui.say(overlayOn ? (ui.overlayRoutes.length ? "Profit overlay on. Best route: " + ui.colonyName(ui.overlayRoutes[0].from) + " to " +
+      ui.colonyName(ui.overlayRoutes[0].to) + ", " + ui.overlayRoutes[0].value + " credits a trip" : "Prices are hidden in Blackout") : "Profit overlay off");
+    chart.redraw();
+  };
+  keys.p = ui.actions.overlay;
+  ui.onSnapshot(function () { if (overlayOn) ui.overlayRoutes = ranked(); });
+  chart.decorators.push(function (ctx, view) {
+    ui.overlayRoutes.forEach(function (route) {
+      var a = view.layout.nodes[route.from], b = view.layout.nodes[route.to];
+      if (!a || !b) return;
+      var angle = Math.atan2(b[1] - a[1], b[0] - a[0]), c = Math.cos(angle), s = Math.sin(angle);
+      ui.drawLine(ctx, [a[0] + c * 24, a[1] + s * 24], [b[0] - c * 24, b[1] - s * 24], route.band.color, route.band.width, route.band.dash);
+      var x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, text = String(route.value);
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      var width = ctx.measureText(text).width + 8;
+      ctx.fillStyle = "#0b0d18";
+      ctx.fillRect(x - width / 2, y - 8, width, 16);
+      ctx.fillStyle = route.band.color;
+      ctx.fillText(text, x, y);
+    });
+  });
+
 })();
