@@ -1,0 +1,45 @@
+/* Aftermath, Desktop page only: the helpers view-desktop.js adds. Every rule is scoped to the Desktop layout. */
+
+/* R4-AFPC-2: the hotkey bar along the bottom of the run screen. */
+html[data-layout="pc"] #view-hotbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-radius: 12px;
+  background: rgba(12, 14, 26, 0.94);
+}
+html[data-layout="pc"] #pc-stage > #pc-hintbar { position: static; margin-top: 0 !important; }
+html[data-layout="pc"] .view-key {
+  flex: 1 1 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.8rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(216, 164, 92, 0.45);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+html[data-layout="pc"] .view-key kbd {
+  min-width: 2rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+html[data-layout="pc"] .view-key:disabled { opacity: 0.45; cursor: default; }
+html[data-layout="pc"] .view-key:focus-visible { outline: 3px solid #ffd666; outline-offset: 2px; }
+html[data-layout="pc"] .view-key.view-lit { background: #ffd666; color: #201600; border-color: #fff; opacity: 1; }
+html[data-theme="light"][data-layout="pc"] #view-hotbar { background: rgba(238, 242, 248, 0.96); }

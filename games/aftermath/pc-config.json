@@ -247,18 +247,6 @@
   "side_label": "Investments and skill tree",
   "hints": [
     [
-      "1 2",
-      "Invest"
-    ],
-    [
-      "Enter",
-      "Face event"
-    ],
-    [
-      "U",
-      "Undo"
-    ],
-    [
       "T",
       "Tree"
     ],

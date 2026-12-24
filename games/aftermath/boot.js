@@ -41,6 +41,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_savestate.py",
   "aftermath_handlers.py",
   "aftermath_watch.py",
+  "aftermath_views.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
