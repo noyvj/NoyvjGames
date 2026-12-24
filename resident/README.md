@@ -104,6 +104,10 @@ sync works unchanged.
 The caps are counts, not money: the fake model is free and the later local model is free too. There is deliberately no
 command-line switch to raise them.
 
+## Schedule
+
+`resident/schedule/` holds a launchd template, a Windows script and a how-to. Nothing is installed or loaded.
+
 ## How it fits together
 
 - `games/signal_adapter.py`: starts a Signal puzzle on a throw-away engine (`daily_easy`, `daily_hard` for a fixed UTC
