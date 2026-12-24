@@ -249,3 +249,46 @@ html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop {
   padding: 2px 4px;
   border-top: 1px solid rgba(160, 160, 160, 0.4);
 }
+
+/* F-8: the work split (patterns as well as colours, and every number is in the table). */
+.mix-bar-label {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+}
+.mix-bar {
+  display: flex;
+  height: 14px;
+  border: 1px solid rgba(160, 160, 160, 0.6);
+}
+.mix-seg--cattle {
+  background: #a5683f;
+}
+.mix-seg--poultry {
+  background: repeating-linear-gradient(45deg, #e3b341 0 4px, #7a5c12 4px 6px);
+}
+.mix-seg--plant {
+  background: repeating-linear-gradient(90deg, #5fae6a 0 3px, #24572c 3px 5px);
+}
+.mix-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+}
+.mix-scroll {
+  overflow-x: auto;
+}
+.mix-table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.mix-table th,
+.mix-table td {
+  text-align: left;
+  padding: 2px 3px;
+  border-top: 1px solid rgba(160, 160, 160, 0.4);
+}
+.mix-step {
+  min-width: 2rem;
+  padding: 2px 6px;
+}

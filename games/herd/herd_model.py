@@ -9,6 +9,7 @@ import zlib
 import herd_runstate as runstate
 import herd_modifiers as mods
 import herd_paddocks as paddocks
+from herd_mix import factors as mix_factors, herd_methane_factor
 from herd_rules import (
     AUDIT_EVERY, AUDIT_FINE_INCOME_ROUNDS, AUDIT_GOODWILL_BONUS, AUDIT_LOG_MAX, AUDIT_PERKS,
     EVENT_BUY_PRICE, EVENT_SELL_PRICE, EVENT_UNITS, FARM_EVENTS, FARM_EVENT_CHANCE,
@@ -156,6 +157,7 @@ class FarmState:
         self.disaster_blunts = 0
         self.commodities_enabled = False
         self.rivals_enabled = False  # GF-4: the opt-in rival ranches
+        self.mix = None  # F-8: the opt-in work split [cattle, poultry, plant]; None while off
         self.contracts = {}  # kind -> [locked price, rounds left]
         self.crate_taken = False
         self.map_plots = {}  # GF-9: "row,col" -> plot kind
@@ -653,8 +655,8 @@ class FarmState:
         if not self.regional_cap_enabled:
             return False
         projected = (
-            (self.herd_size + herd) * self.coupling_ratio()
-            + (self.poultry_size + poultry) * self.poultry_coupling_ratio()
+            (self.herd_size + herd) * self.coupling_ratio() * herd_methane_factor(self)
+            + (self.poultry_size + poultry) * self.poultry_coupling_ratio() * mix_factors(self)[1]
             + (self.satellite_size + satellite) * self.satellite_coupling_ratio()
         )
         return projected > REGIONAL_CAP + 1e-9
@@ -703,8 +705,8 @@ class FarmState:
 
     def methane_this_round(self):
         return max(0.0, (
-            self.herd_size * self.coupling_ratio()
-            + self.poultry_size * self.poultry_coupling_ratio()
+            self.herd_size * self.coupling_ratio() * herd_methane_factor(self)  # F-8: 1 unless the work split is on
+            + self.poultry_size * self.poultry_coupling_ratio() * mix_factors(self)[1]
             + self.satellite_size * self.satellite_coupling_ratio()
         ) - paddocks.map_methane_cut(self))  # GF-9: the ranch map's links
 
@@ -759,8 +761,10 @@ class FarmState:
         supply = self.supply_chain_multiplier()
         season = 1 + self.season_modifier()
         herd_base = self.herd_size * HERD_INCOME_PER_UNIT
-        herd_income = self.herd_size * HERD_INCOME_PER_UNIT * plant_blend * certification * welfare
-        poultry = self.poultry_net_income()
+        cattle_work, poultry_work, plant_work = mix_factors(self)  # F-8
+        mix = ((1 - fraction) * cattle_work + fraction * self.plant_income_multiplier() * plant_work) / plant_blend
+        herd_income = self.herd_size * HERD_INCOME_PER_UNIT * plant_blend * certification * welfare * mix
+        poultry = self.poultry_net_income() * poultry_work
         satellite = self.satellite_net_income()
         label = self.label_multiplier()
         audit = self.audit_multiplier()
@@ -773,7 +777,7 @@ class FarmState:
         biogas = self.biogas_sales()
         return {
             "herd_base": herd_base, "plant_fraction": fraction, "plant_blend": plant_blend,
-            "certification": certification, "welfare": welfare, "herd_income": herd_income,
+            "certification": certification, "welfare": welfare, "herd_income": herd_income, "mix": mix, "mix_poultry": poultry_work,
             "poultry": poultry, "satellite": satellite, "supply": supply, "season": season, "label": label,
             "audit": audit, "boon": boon, "commodity": commodity, "disaster": disaster, "map_bonus": map_bonus, "raw": raw_income, "pressure": pressure, "after_pressure": raw_income * (1 - pressure),
             "biogas": biogas, "total": raw_income * (1 - pressure) + biogas,

@@ -17,6 +17,8 @@ from herd_crate import COSMETIC_ORDER, CRATE_PRIZES, crate_offer, crate_ready, s
 from herd_ladder import CHALLENGES, MEDALS, MEDAL_GLYPHS, challenge_status, ladder_counts, ladder_eligible, update_medals
 from herd_snapshot import challenge_line
 from herd_rivals import render_rivals, update_rival_wins
+from herd_mix import segment_rows
+from herd_rules import WELFARE_MAX
 from herd_paddocks import (
     MAP_COLS, MAP_ROWS, PLOT_KINDS, PLOT_ORDER, cleaned_sheds, housed_units, kind_at, linked_paddocks, map_income_bonus,
     map_methane_cut,
@@ -185,6 +187,43 @@ def map_html():
     )
 
 
+def mix_html():
+    """F-8: the work split box. Nothing is offered until poultry is unlocked."""
+    farm = runstate.farm
+    if runstate.sandbox_active or not (farm.poultry_unlocked() or farm.mix):
+        return ""
+    head = (
+        '<p class="meter-label">Work split</p>'
+        f'<label class="modes-check"><input type="checkbox" data-act="toggle:mix" {"checked" if farm.mix else ""}> '
+        'Split the team\'s time between beef and dairy, poultry and the plant-based line</label>'
+    )
+    if not farm.mix:
+        return head
+    rows = segment_rows(farm, WELFARE_MAX)
+    bars = ""
+    for key, label in (("income", "Income"), ("methane", "Methane")):
+        total = sum(max(0.0, row[key]) for row in rows) or 1.0
+        spans = "".join(f'<span class="mix-seg mix-seg--{row["segment"]}" style="width:{max(0.0, row[key]) / total * 100:.1f}%"></span>' for row in rows)
+        bars += f'<p class="mix-bar-label">{label}</p><div class="mix-bar" aria-hidden="true">{spans}</div>'
+    body = ""
+    for row in rows:
+        buttons = "".join(
+            f'<button type="button" class="secondary mix-step" data-act="mix:{row["segment"]}:{step}" aria-label="{words} time on {row["label"]}">{sign}</button>'
+            for step, sign, words in (("-1", "\u2212", "Less"), ("+1", "+", "More"))
+        )
+        body += (
+            f'<tr><th scope="row"><span class="mix-key mix-seg--{row["segment"]}" aria-hidden="true"></span>{row["label"]}</th>'
+            f'<td>{row["share"]}% {buttons}</td><td>{row["income"]:.1f}</td><td>{row["methane"]:.1f}</td><td>{row["care"]:.0f}</td></tr>'
+        )
+    return head + bars + (
+        '<div class="mix-scroll"><table class="mix-table"><caption>Each segment per round, before farm-wide bonuses and pressure</caption>'
+        '<thead><tr><th scope="col">Segment</th><th scope="col">Time</th><th scope="col">Income</th><th scope="col">Methane</th>'
+        f'<th scope="col">Care</th></tr></thead><tbody>{body}</tbody></table></div>'
+        '<p class="comparison-message">More time means more output (and, for animals, more methane). Time on the plant-based line only '
+        'counts once some of the herd has pivoted. Care is shown for comparison; your welfare score does not change.</p>'
+    )
+
+
 def render_modes():
     """Redraws every box in #modes-panel, the rival strip and any new medal or rival win. Runs from render()."""
     for medal_text in update_medals():
@@ -192,6 +231,7 @@ def render_modes():
     for name in update_rival_wins():
         _display_milestone_toast(f"\U0001F3C1 You are ahead of {name} on funds and methane.")
     render_rivals()
+    document.getElementById("mix-box").innerHTML = mix_html()
     document.getElementById("daily-box").innerHTML = daily_html()
     document.getElementById("crate-box").innerHTML = crate_html()
     document.getElementById("ladder-box").innerHTML = ladder_html()
