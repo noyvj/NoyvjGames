@@ -187,6 +187,7 @@ window.TradeUI = (function () {
     ui.redrawSheet();
   };
   ui.openRoute = function (stops, preferred) {
+    var waiting = ui.snap && ui.snap.ships.filter(function (s) { return s.canOrder && s.location === stops[0]; })[0];
     ui.openSheet(function (snap) {
       if (snap.chainActive) return { title: "Route", html: "<p>Your corporation is set aside while you play the Chain Builder.</p>" };
       var html = "", from = stops[0], to = stops[1];
@@ -203,7 +204,7 @@ window.TradeUI = (function () {
         html += "<p class='te-preview'>" + ui.esc(ship.name) + " on this route: " + ui.money(est && est.credits) + " a trip, " +
           (est && est.qty) + " " + ui.esc(est && est.good) + " in " + (est && est.ticks) + " ticks.</p>";
       }
-      html += "<h3>Fly it</h3>" + shipLines(snap, from, to) + assignForm(snap, from, to, preferred);
+      html += "<h3>Fly it</h3>" + shipLines(snap, from, to) + assignForm(snap, from, to, preferred || (waiting && waiting.id));
       var kept = laneIndex(from, to) !== -1;
       html += "<p>" + ui.button(kept ? "Remove this line from the chart" : "Keep this route on the chart", "lane",
         { stops: stops.join(","), on: kept ? "0" : "1" }) + "</p>";

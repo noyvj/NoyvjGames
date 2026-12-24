@@ -1,0 +1,8 @@
+/* Trade Empire on a phone (up to 640px wide, Classic page). The Desktop page is never touched by these rules. */
+.te-phone-only { display: none; }
+@media (max-width: 640px) {
+  /* R4-TEMO-1: the chart stands upright (chart.js sets its shape) and the route sheet rises from the bottom. */
+  html:not([data-layout="pc"]) #map-canvas.te-chart { min-height: 20rem; max-height: 75vh; }
+  html:not([data-layout="pc"]) .te-sheet { left: 0; right: 0; transform: none; width: auto; bottom: 50px; max-height: min(65vh, 32rem); border-radius: 16px 16px 0 0; }
+  html:not([data-layout="pc"]) .te-sheet .te-list .te-btn { width: 100% !important; white-space: normal; }
+}

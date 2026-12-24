@@ -1,0 +1,61 @@
+"""The phone layout's tools (R4-TEMO) at a 360px touch screen."""
+import contextlib
+
+import pytest
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+from browser_helpers import READY  # noqa: E402
+
+
+@contextlib.contextmanager
+def phone(base, width=360, height=740):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(viewport={"width": width, "height": height}, has_touch=True, is_mobile=True)
+        page = context.new_page()
+        page.errors = []
+        page.on("pageerror", lambda error: page.errors.append(str(error)))
+        page.goto(base + "index.html#play")
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_function("!!TradeUI.snap")
+        yield page
+        browser.close()
+
+
+def tap_colony(page, colony):
+    page.evaluate("document.querySelector('#map-canvas').scrollIntoView({block: 'center'})")
+    page.wait_for_function("id => !!TradeChart.view.layout.nodes[id]", arg=colony)
+    page.wait_for_timeout(100)
+    page.touchscreen.tap(*page.evaluate("id => TradeChart.toClient(TradeChart.view.layout.nodes[id])", colony))
+
+
+def state(page, expression):
+    return page.evaluate("() => { const s = window.pyodide.globals.get('get_state')().toJs({dict_converter: Object.fromEntries});"
+                         " return " + expression + "; }")
+
+
+def overflow(page):
+    return page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+
+
+@pytest.mark.parametrize("width", [320, 360])
+def test_the_chart_is_upright_and_two_taps_open_a_bottom_sheet_that_assigns_a_ship(base, width):
+    with phone(base, width) as page:
+        box = page.locator("#map-canvas").bounding_box()
+        assert box["height"] >= box["width"]
+        tap_colony(page, "aurum")
+        assert "now pick where it goes" in page.locator("#te-route-hint").inner_text()
+        tap_colony(page, "ferrum")
+        sheet = page.locator("#te-sheet:not([hidden])")
+        assert "Aurum Station to Ferrum Forge" in sheet.inner_text()
+        place = sheet.bounding_box()
+        assert place["x"] == 0 and place["y"] + place["height"] >= 740 - 52
+        assert page.input_value("#te-sheet select[name=ship]") == "1"
+        sheet.locator("button", has_text="Assign").click()
+        assert page.evaluate("JSON.parse(localStorage['te-assigned'])") == {"1": ["aurum", "ferrum"]}
+        sheet.locator("button", has_text="Send Ship 1 now").click()
+        assert state(page, "s.ships['1'].destination") == "ferrum"
+        assert overflow(page) <= 0
+        assert page.errors == []
