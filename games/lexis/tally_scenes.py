@@ -22,6 +22,9 @@ class TallyScene:
 
 TALLY_SCRIPT = ("d", "a", "bd", "ed", "cb", "ac")
 
+# The order each sign is first seen in; the page and the museum name signs by position in this, never by code letter.
+DIGIT_ORDER = tuple(dict.fromkeys("".join(TALLY_SCRIPT)))
+
 
 def tally_scenes():
     wall = 0
