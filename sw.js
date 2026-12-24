@@ -471,6 +471,7 @@ const PRECACHE_URLS = [
   "games/herd/community-stat.js",
   "games/herd/copy-and-credits.js",
   "games/herd/feedback.js",
+  "games/herd/farm-card.js",
   "games/herd/herd_achievements.py",
   "games/herd/herd_barns.py",
   "games/herd/herd_blind.py",
