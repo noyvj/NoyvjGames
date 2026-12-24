@@ -26,7 +26,7 @@
     text: "Hover a graph (or focus it and use the arrow keys) to read a season: the value, and what you chose then." }));
   const GRAPH_LIST = [["sea", "Sea level (dashed lines: where each row floods)"], ["acidity", "Ocean acidity"], ["fish", "Fishing yield"]];
   const graphBlocks = GRAPH_LIST.map((pair) => {
-    const head = el("div", { class: "tide-graph-head" }, [el("p", { class: "meter-label", text: pair[1] })]);
+    const head = el("div", { class: "tide-graph-head" }, [el("h3", { class: "tide-graph-title", text: pair[1] })]);
     const box = el("div", { id: "tide-graph-" + pair[0], class: "mini-graph tide-graph" });
     graphs.appendChild(head);
     graphs.appendChild(box);
