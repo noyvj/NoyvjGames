@@ -121,3 +121,26 @@ def test_view_buttons_and_my_last_view(base):
         assert page.evaluate(state) == pytest.approx(mine)
         assert fits(page) and page.errors == []
         browser.close()
+
+
+def test_era_cards_open_a_snapshot_and_show_what_is_ahead(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, width=320, height=640)
+        page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.campaign.advance_to_era(\"agrarian\"); "
+                      "r.state = r.campaign.state; r.tree = r.campaign.tree')")
+        page.evaluate("() => pyodide.globals.get('render')()")
+        page.click("#cx-tab-lookback")
+        cards = page.locator(".cx-era")
+        assert cards.count() == 8
+        assert "Tap to open" in cards.nth(0).inner_text() and "You are here" in cards.nth(1).inner_text()
+        assert "Not reached yet" in cards.nth(2).inner_text()
+        assert page.locator("#revisit-era-list").is_hidden()
+        page.click("text=Later ›")
+        page.wait_for_timeout(400)
+        assert page.evaluate("() => document.querySelector('.cx-era-rail').scrollLeft") > 0
+        cards.nth(0).click()
+        page.wait_for_timeout(500)
+        assert page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.campaign.revisiting')") == "tribal"
+        assert page.get_attribute("#cx-tab-city", "aria-selected") == "true"
+        assert fits(page) and page.errors == []
+        browser.close()

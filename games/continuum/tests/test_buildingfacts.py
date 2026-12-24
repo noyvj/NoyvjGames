@@ -119,3 +119,9 @@ def test_data_tables_list_every_building_and_research_node(game_env):
     game_env.module.runstate.state.season = 3
     game_env.module.on_toggle_citizens()
     assert json.loads(game_env.module.data_tables())[2]["rows"]
+
+
+def test_era_cards_mark_openable_current_and_later_eras(game_env):
+    cards = json.loads(game_env.module.era_cards())
+    assert [c["era"] for c in cards] == list(sim.ERA_ORDER)
+    assert cards[0]["status"] == "now" and cards[1]["status"] == "later"

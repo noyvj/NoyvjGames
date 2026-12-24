@@ -199,3 +199,21 @@ def data_tables():
         {"id": "citizens", "title": "Citizens", "rows": people,
          "columns": ["Citizen", "Born in", "Stage", "Role", "Bonus"]},
     ])
+
+
+def era_cards():
+    """One card per era for the phone's Look Back: eras that can be opened (with how they stood when left),
+    the era being played or looked at, and the ones still ahead."""
+    campaign = runstate.campaign
+    openable = set(campaign.revisitable_eras())
+    cards = []
+    for era in sim.ERA_ORDER:
+        card = {"era": era, "label": sim.ERA_LABEL[era], "status": "later", "season": None, "population": None}
+        if era == runstate.state.era:
+            card.update(status="looking" if campaign.revisiting else "now",
+                        season=runstate.state.season, population=int(runstate.state.population))
+        elif era in openable:
+            city = campaign.era_snapshots[era].get("city", {})
+            card.update(status="open", season=city.get("season"), population=city.get("population"))
+        cards.append(card)
+    return json.dumps(cards)
