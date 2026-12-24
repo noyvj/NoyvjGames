@@ -40,6 +40,7 @@ forecast_miss_total = 0.0  # the sum of how far each scored forecast was from th
 info_page_open = False
 
 carbon_bank = 0
+carbon_ledger = []         # R4-THPC-5: [round, region letter, credits, dampening then]; grants are negative
 
 crates_delivered = 0
 crates_opened = 0
@@ -128,6 +129,7 @@ LIVE_NAMES = (
     "forecast_miss_total",
     "info_page_open",
     "carbon_bank",
+    "carbon_ledger",
     "crates_delivered",
     "crates_opened",
     "_crate_just_opened",

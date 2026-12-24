@@ -31,6 +31,7 @@ from thaw_handlers import (
     on_desk_keydown, skip_ahead, skip_plan_text, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
 )
 from thaw_challenge import set_start_hook
+from thaw_desk import desk_data  # noqa: F401  (the Desktop windows, pc-desk.js, call it)
 from thaw_graphs import region_overlay_html  # noqa: F401  (region-compare.js calls it)
 from thaw_model import SECONDARY_REGIONS
 from thaw_presets import PRESET_WEIGHTS, load_confirm_threshold, preset_tooltip_text
@@ -81,6 +82,7 @@ _PART_NAMES = (
     "thaw_renderer",
     "thaw_loading",
     "thaw_handlers",
+    "thaw_desk",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

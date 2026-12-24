@@ -111,6 +111,8 @@
   "side_label": "Investments and decisions",
   "hints": [
     ["?", "All shortcuts"],
+    ["F1", "Forecasting layout"],
+    ["F2", "Review layout"],
     ["Esc", "Menu / close window"]
   ],
   "notify": {"list": "#science-log-list"}

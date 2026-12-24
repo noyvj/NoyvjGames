@@ -48,6 +48,7 @@ const HERD_PY_MODULES = [
   "herd_handlers_panels.py",
   "herd_handlers_modes.py",
   "herd_watch.py",
+  "herd_desk.py",
 ];
 
 async function main() {

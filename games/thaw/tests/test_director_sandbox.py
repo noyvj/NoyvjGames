@@ -1,13 +1,12 @@
 """GG-8: the Director sandbox (shared practice-sandbox toggle). The real game is set aside whole and put back unchanged; nothing
 inside earns an achievement, banks a record or writes browser storage; the save always answers with the real game."""
 
-import hashlib
 import json
 import sys
 import types
 
 from .fakes import FakeStorage
-from .test_golden_core_numbers import GOLDEN_FIGURES, GOLDEN_SAVE_HASH, _figures, _play
+from .test_golden_core_numbers import GOLDEN_FIGURES, GOLDEN_SAVE_HASH, _figures, _play, save_hash
 
 
 class _T:
@@ -26,7 +25,7 @@ def _click(env, action):
 
 
 def _hash(env):
-    return hashlib.sha256(json.dumps(env.module.get_state(), sort_keys=True).encode()).hexdigest()
+    return save_hash(env.module.get_state())
 
 
 def _storage():

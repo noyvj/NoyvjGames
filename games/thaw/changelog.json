@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-25",
+    "entry": "Desktop layout: four region graphs that share one cursor, a temperature chart with a legend and wheel zoom, round details on double-click, data, science log and Carbon Bank tables, a right-click menu on each region, typed funding (confirmed before it spends) and two window layouts on F1 and F2. Old saves load as they were."
+  },
+  {
     "date": "2026-12-24",
     "entry": "On a phone: a bottom tab bar for the four regions (swipe sideways too), a log you can clear by swiping cards away, two regions overlaid on one chart by pinching or tapping them, and Skip ahead 3 rounds with one summary. Old saves load as they were."
   },

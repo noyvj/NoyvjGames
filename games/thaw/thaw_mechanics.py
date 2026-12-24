@@ -63,6 +63,29 @@ CARBON_BANK_MAX_ACCELERATION = 1.2
 CARBON_CREDITS_PER_GRANT = 10
 CARBON_GRANT_FUNDS = 120.0
 CARBON_BANK_CAP = 50
+CARBON_LEDGER_MAX = 200
+
+
+def _ledger(round_number, letter, credits, r):
+    """R4-THPC-5: one line of the bank's history, with the dampening that region had at the time."""
+    entry = [round_number, letter, credits, round(r.feedback_dampening_fraction(), 4)]
+    runstate.carbon_ledger = (runstate.carbon_ledger + [entry])[-CARBON_LEDGER_MAX:]
+
+
+def clean_carbon_ledger(value):
+    """The saved history, keeping only well-formed lines (an older save has none)."""
+    if not isinstance(value, list):
+        return []
+    kept = []
+    for entry in value[-CARBON_LEDGER_MAX:]:
+        if (
+            isinstance(entry, (list, tuple)) and len(entry) == 4 and entry[1] in ("A", "B", "C")
+            and all(isinstance(v, int) and not isinstance(v, bool) for v in (entry[0], entry[2]))
+            and 0 <= entry[0] <= 1000000 and -CARBON_BANK_CAP <= entry[2] <= CARBON_BANK_CAP
+            and isinstance(entry[3], (int, float)) and not isinstance(entry[3], bool) and 0 <= entry[3] <= 1
+        ):
+            kept.append([entry[0], entry[1], entry[2], float(entry[3])])
+    return kept
 
 
 def _carbon_target(key):
@@ -73,8 +96,10 @@ def bank_carbon_credits():
     """Called once per Advance Round after the regions have advanced.
     Returns how many credits this round added (before the cap)."""
     earned = 0
-    for r in (region, region_b, region_c):
+    for letter, r in (("A", region), ("B", region_b), ("C", region_c)):
         if r.capacity["preserve"] >= 1 and r._investment_acceleration_factor() <= CARBON_BANK_MAX_ACCELERATION:
+            if runstate.carbon_bank + earned < CARBON_BANK_CAP:
+                _ledger(r.round_number - 1, letter, 1, r)
             earned += 1
     runstate.carbon_bank = min(CARBON_BANK_CAP, runstate.carbon_bank + earned)
     return earned
@@ -87,6 +112,7 @@ def spend_carbon_credits(key):
         return False
     runstate.carbon_bank -= CARBON_CREDITS_PER_GRANT
     _carbon_target(key).funds += CARBON_GRANT_FUNDS
+    _ledger(_carbon_target(key).round_number, key.upper(), -CARBON_CREDITS_PER_GRANT, _carbon_target(key))
     _log_action(key.upper(), f"a carbon-bank grant of {CARBON_GRANT_FUNDS:.0f} funds was spent.")
     return True
 

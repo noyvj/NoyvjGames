@@ -146,3 +146,109 @@ html[data-theme="light"] .lever-context-menu { background: #fbf6ec; color: #1b17
   color: #e8e9f0;
 }
 html[data-theme="light"] .context-menu-toast { background: #1b2233; color: #f4f5fa; }
+
+/* --- R4-HEPC-1: paddocks on the farm (pc-desk.js) ------------------------------------------- */
+#pc-stage > .pasture-visual { min-height: clamp(130px, 22vh, 230px); }
+.desk-paddocks { position: absolute; left: 0.35rem; right: 0.35rem; bottom: 0.35rem; z-index: 6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+.pasture-visual button.desk-paddock { margin: 0; width: 100%; min-height: 0; padding: 0.25rem 0.3rem; display: grid; gap: 0; border: 2px dashed rgba(255, 248, 225, 0.85); border-radius: 8px; background: rgba(20, 26, 18, 0.78); color: #fdf8e8; font: inherit; font-size: 0.75rem; line-height: 1.25; cursor: pointer; }
+.pasture-visual button.desk-paddock:hover, .pasture-visual button.desk-paddock:focus-visible { border-style: solid; border-color: #ffd666; background: rgba(20, 26, 18, 0.92); }
+.pasture-visual button.desk-paddock[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.desk-paddock-name { font-weight: 700; }
+.desk-card { position: fixed; z-index: 1200; width: 17rem; padding: 0.55rem 0.7rem; border-radius: 10px; font-size: 0.8rem; background: var(--pc-window-bg, #16151d); border: 1px solid rgba(216, 164, 92, 0.6); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); pointer-events: none; }
+.desk-card[hidden] { display: none !important; }
+.desk-card strong { display: block; }
+.desk-card p { margin: 0.25rem 0 0; }
+html[data-theme="light"] .desk-card { background: #fbf6ec; color: #1b1710; }
+html.desk-farm-levers #grow-herd-button, html.desk-farm-levers #bulk-note:empty,
+html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivot .invest-row { display: none !important; }
+/* The paddocks take the bottom strip, so the cows, barn and fence stand just above it. */
+#pc-stage .pasture-visual-herd { bottom: 2.9rem; }
+#pc-stage .pasture-barn { bottom: calc(30px + 2.9rem); }
+#pc-stage .pasture-fence { bottom: calc(36px + 2.9rem); }
+/* R4-HEPC-2: gauges that open a five-round card */
+.desk-gauge { cursor: help; }
+.desk-gauge:focus-visible { outline: 2px solid #ffd666; outline-offset: 2px; }
+
+/* --- R4-HEPC-5: the unchecked farm beside yours (pc-compare.js) ----------------------------- */
+#pc-stage .desk-compare { flex: 1 1 auto; display: grid; grid-template-columns: var(--desk-split, 50%) 10px minmax(0, 1fr); gap: 0.25rem; min-height: clamp(170px, 30vh, 300px); max-height: 46vh; }
+.desk-compare > .pasture-visual { height: auto; min-width: 0; margin: 0; }
+.desk-compare .desk-paddock-name { font-size: 0.68rem; }
+.desk-compare .desk-paddocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pc-stage .desk-compare .pasture-visual-herd { bottom: 5.6rem; }
+#pc-stage .desk-compare .pasture-barn { bottom: calc(30px + 5.6rem); }
+#pc-stage .desk-compare .pasture-fence { bottom: calc(36px + 5.6rem); }
+.desk-split { cursor: col-resize; border-radius: 6px; background: rgba(216, 164, 92, 0.5); touch-action: none; }
+.desk-split:hover, .desk-split:focus-visible { background: #ffd666; }
+.desk-ghost { position: relative; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; overflow: auto; padding: 0.45rem 0.55rem; border-radius: 12px; border: 2px dashed rgba(170, 170, 170, 0.6); background: linear-gradient(#8b8d90, #6d6f6c); color: #fff; font-size: 0.78rem; }
+.desk-ghost > * { position: relative; margin: 0; }
+.desk-ghost > .desk-ghost-haze { position: absolute; inset: 0; background: rgba(60, 40, 20, 0.75); pointer-events: none; }
+.desk-ghost-cows { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px 7px; flex: 1 1 2rem; min-height: 1.5rem; }
+.desk-ghost-cow { width: 18px; height: 12px; border-radius: 48% 52% 45% 55% / 62% 58% 42% 38%; background: radial-gradient(circle at 30% 35%, #444 0 22%, transparent 23%), #cfcfcb; }
+.desk-ghost-steps { display: flex; align-items: center; gap: 0.3rem; }
+.desk-ghost-steps[hidden] { display: none; }
+.desk-ghost-steps input { flex: 1 1 auto; min-width: 0; }
+.desk-ghost-steps button { width: auto; margin: 0; padding: 0.15rem 0.55rem; }
+
+/* --- R4-HEPC-6: the docked Report Card ------------------------------------------------------ */
+#pc-stage > .desk-dockrow { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) 10px minmax(0, var(--desk-dock, 290px)); gap: 0.25rem; min-height: clamp(190px, 34vh, 340px); max-height: 48vh; }
+.desk-dockrow > .pasture-visual { height: auto; min-width: 0; margin: 0; }
+#pc-stage .desk-dockrow > .desk-compare { min-width: 0; min-height: 0; max-height: none; }
+.desk-dockrow > .pasture-visual .desk-paddocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pc-stage .desk-dockrow > .pasture-visual .pasture-visual-herd { bottom: 5.6rem; }
+#pc-stage .desk-dockrow > .pasture-visual .pasture-barn { bottom: calc(30px + 5.6rem); }
+#pc-stage .desk-dockrow > .pasture-visual .pasture-fence { bottom: calc(36px + 5.6rem); }
+.desk-dock.report-card-panel { display: flex; flex-direction: column; gap: 0.3rem; min-height: 0; margin: 0; padding: 0.5rem 0.6rem; border-radius: 12px; border: 1px solid rgba(140, 160, 255, 0.4); font-size: 0.8rem; }
+.desk-dock-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.desk-dock-head button { width: auto; margin: 0; padding: 0.15rem 0.6rem; }
+.desk-dock-body { overflow-y: auto; min-height: 0; }
+.desk-dock-body p { margin: 0.3rem 0; }
+.pc-window-bar .desk-dock-button { margin: 0 0.5rem 0 auto; width: auto; font: inherit; font-size: 0.8rem; padding: 0.25rem 0.6rem; border-radius: 8px; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); background: none; color: inherit; cursor: pointer; }
+
+/* --- R4-HEPC: windows added by pc-tools.js -------------------------------------------------- */
+.desk-panel { font-size: 0.85rem; }
+.desk-hint { font-size: 0.8rem; opacity: 0.85; margin: 0.35rem 0; }
+.desk-scroll { max-height: 48vh; overflow: auto; }
+.desk-table { width: 100%; border-collapse: collapse; }
+.desk-table th, .desk-table td { padding: 0.25rem 0.45rem; text-align: left; border-bottom: 1px solid rgba(140, 160, 255, 0.2); }
+.desk-plan input { width: 4.5rem; font: inherit; padding: 0.15rem 0.3rem; }
+.desk-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0; }
+.desk-tools button { width: auto; margin: 0; }
+.desk-plan-chart svg { width: 100%; max-height: 11rem; }
+.desk-plan-chart text { fill: currentColor; font-size: 11px; }
+.desk-line-plan { stroke: #4f7df0; stroke-width: 2.5; }
+.desk-line-idle { stroke: #d9822b; stroke-width: 2; stroke-dasharray: 7 4; }
+.desk-plan-dot { fill: #4f7df0; }
+.desk-link { width: auto !important; display: inline; margin: 0 !important; padding: 0 0.2rem; min-height: 0 !important; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.desk-table tbody tr { cursor: pointer; }
+.desk-table tbody tr[aria-current] { background: rgba(216, 164, 92, 0.25); }
+.desk-replay { display: flex; gap: 0.8rem; align-items: center; }
+.desk-replay:empty { display: none; }
+.desk-replay p, .desk-replay ul { margin: 0.2rem 0; }
+.desk-replay-gauge { flex: 0 0 7rem; }
+.desk-replay-gauge:empty { display: none; }
+.desk-replay-gauge svg { width: 100%; height: auto; }
+
+/* --- R4-HEPC-9: the big-screen graph -------------------------------------------------------- */
+.desk-live { display: none !important; }
+@media (min-width: 1500px) and (min-height: 850px) {
+  #pc-stage > .desk-live { display: flex !important; flex: 1 1 12rem; flex-direction: column; gap: 0.3rem; min-height: 11rem; padding: 0.5rem 0.7rem; border-radius: 12px; border: 1px solid rgba(140, 160, 255, 0.35); }
+}
+.desk-live-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: center; font-size: 0.82rem; }
+.desk-live-legend .desk-hint { margin: 0 0 0 auto; }
+.desk-live-swatch { width: 30px; height: 8px; vertical-align: middle; }
+.desk-live-art { flex: 1 1 auto; min-height: 0; position: relative; }
+.desk-live-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.desk-live-line { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.desk-live--herd { stroke: #4f7df0; }
+.desk-live--methane { stroke: #d9822b; stroke-dasharray: 8 4; }
+.desk-live--funds { stroke: #3f9e5a; stroke-dasharray: 2 3; }
+
+/* --- R4-HEPC-10: interface size and high-contrast outlines ---------------------------------- */
+html.desk-scaled #pc-topbar, html.desk-scaled #pc-readouts, html.desk-scaled #pc-body, html.desk-scaled #pc-hintbar,
+html.desk-scaled .pc-window-frame > div:not(.pc-window-bar) { zoom: var(--desk-scale, 1); }
+.desk-scale-row input { flex: 1 1 10rem; }
+html.desk-outlines { --desk-outline: #fff; --desk-focus: #ffd400; }
+html.desk-outlines[data-theme="light"] { --desk-outline: #000; --desk-focus: #0038c2; }
+html.desk-outlines :is(button, input, select, summary, .section, .pc-readout, .pasture-visual, .desk-ghost, .desk-dock, .desk-live, .invest-row, .gauge-dial-frame, .pc-window-frame) { outline: 2px solid var(--desk-outline) !important; outline-offset: -2px; }
+html.desk-outlines :is(button, input, select, summary, a, [tabindex]):focus-visible { outline: 4px solid var(--desk-focus) !important; outline-offset: 1px; }
+html.desk-outlines :is(.desk-hint, .invest-efficiency, .gauge-range-display) { opacity: 1; color: var(--desk-outline); }

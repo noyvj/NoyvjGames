@@ -7,7 +7,7 @@ from js import document
 import thaw_runstate as runstate
 from thaw_achievements import _seed_achievement_toast_baseline
 from thaw_bridge import _num
-from thaw_mechanics import CARBON_BANK_CAP, CRATE_MAX, FRAMINGS
+from thaw_mechanics import CARBON_BANK_CAP, CRATE_MAX, FRAMINGS, clean_carbon_ledger
 from thaw_model import region, region_b, region_c, region_d
 from thaw_presets import _clean_custom_preset
 from thaw_renderer import render
@@ -97,6 +97,7 @@ def load_state(data):
         runstate.carbon_bank = saved_bank
     else:
         runstate.carbon_bank = 0
+    runstate.carbon_ledger = clean_carbon_ledger(data.get("carbon_ledger"))
     runstate.convoys_sent = 0
     runstate.convoy_tax_lost = 0.0
     saved_routing = data.get("routing")
