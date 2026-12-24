@@ -205,6 +205,43 @@ def _action_stats(today_text):
     return _response(extra={"stats": modes, "best_streak": overall_best_streak(today_text) if runstate.S["settings"].get("show_streaks") else None, "total_solved": total_solved})
 
 
+def _ladder():
+    """QI-54: the nudge, hint and answer for the puzzle on screen (shared/hint-ladder.js), or None once it is finished.
+    Reads only. Today's daily, which counts for the streak, is only ever given one transmitter as its answer."""
+    mode = runstate._cur["mode"]
+    board = board_for(mode)
+    rec = _current_record()
+    if rec is not None and _finished(rec):
+        return None
+    pings = rec["pings"] if rec is not None else []
+    n = board.n
+    hidden = sorted(runstate._cur["puzzle"].transmitters)
+    best = max(pings, key=lambda p: p[2]) if pings else None
+    if best is not None and best[2] > 0:
+        cell = best[0] * n + best[1]
+        target = min(hidden, key=lambda t: (board.dist[cell][t], t))
+        where, steps = cell_label(best[0], best[1]), board.dist[cell][target]
+        nudge = "Start from your strongest reading, %d at %s. Which tiles near it could add up to that?" % (best[2], where)
+        if any(p[2] == 0 for p in pings):
+            nudge += " Your 0 readings show where not to look."
+        hint = "One transmitter is %d step%s (rows plus columns) from %s." % (steps, "" if steps == 1 else "s", where)
+    else:
+        target = hidden[0]
+        nudge = ("Every reading so far is 0. Each 0 clears the tiles near it, so ping well away from those." if pings
+                 else "Nothing to reason from yet. A ping near the middle of the grid hears the most tiles.")
+        hint = "One transmitter is in the %s half of the grid, on the %s side." % (
+            "top" if target // n < n / 2 else "bottom", "left" if target % n < n / 2 else "right")
+    daily = runstate._cur["type"] == "daily"
+    shown = [target] if daily else hidden
+    names = ", ".join(cell_label(t // n, t % n) for t in shown)
+    if daily:
+        answer = "There is a transmitter at %s. On today's puzzle the ladder names one; the rest are yours to find." % names
+    else:
+        answer = "The transmitters are at %s. Mark them and commit." % names
+    label = "%s:%s:%s" % (runstate._cur["type"], runstate._cur.get("code") or runstate._cur["date"], mode)
+    return {"id": "%s:%d" % (label, len(pings)), "nudge": nudge, "hint": hint, "answer": answer}
+
+
 def handle_dict(req):
     """Dispatch one request dict; returns the response dict."""
     if not isinstance(req, dict) or not isinstance(req.get("action"), str):
@@ -223,6 +260,8 @@ def handle_dict(req):
         return _response(False, "Engine not started: send boot first.")
     if action == "view":
         return _response()
+    if action == "ladder":
+        return {"ok": True, "ladder": _ladder()}
     if action == "open":
         err = _open_daily(req.get("date"), req.get("mode"), today_text)
         return _response(err is None, err, dirty=err is None)

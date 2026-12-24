@@ -266,6 +266,16 @@ def _log_line(chart, sc):
     return log.get("missed", "")
 
 
+def _par_lines(chart):
+    """The authored plan in words, one line per leg."""
+    two = _two(chart)
+    ships = [("Ship A, leg" if two else "Leg", charts.par_legs(chart["id"]) or [])]
+    if two:
+        ships.append(("Ship B, leg", charts.par_legs2(chart["id"]) or []))
+    return ["%s %d: steer %03d at %g kn for %g h." % (tag, i + 1, leg["heading"], leg["speed"], leg["hours"])
+            for tag, legs in ships for i, leg in enumerate(legs)]
+
+
 def _par_view(chart):
     """The par plan as text (and the data to draw it) once the player has made an attempt, or just whether it can be shown."""
     seen = run["par"] if _scoped(chart["id"]) else _record(chart["id"])["par_seen"]
@@ -274,13 +284,42 @@ def _par_view(chart):
         return None
     if not seen:
         return {"available": True, "shown": False}
+    out = {"available": True, "shown": True, "legs": legs, "lines": _par_lines(chart)}
     if _two(chart):
-        legs2 = charts.par_legs2(chart["id"]) or []
-        lines = (["Ship A, leg %d: steer %03d at %g kn for %g h." % (i + 1, leg["heading"], leg["speed"], leg["hours"]) for i, leg in enumerate(legs)]
-                 + ["Ship B, leg %d: steer %03d at %g kn for %g h." % (i + 1, leg["heading"], leg["speed"], leg["hours"]) for i, leg in enumerate(legs2)])
-        return {"available": True, "shown": True, "legs": legs, "legs2": legs2, "lines": lines}
-    return {"available": True, "shown": True, "legs": legs,
-            "lines": ["Leg %d: steer %03d at %g kn for %g h." % (i + 1, leg["heading"], leg["speed"], leg["hours"]) for i, leg in enumerate(legs)]}
+        out["legs2"] = charts.par_legs2(chart["id"]) or []
+    return out
+
+
+POINTS = ("north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west")
+
+
+def _ladder(chart):
+    """QI-54: nudge, hint and answer for shared/hint-ladder.js. The answer is the par plan, under the same rule as the "Show
+    the par plan" button: only after a first attempt."""
+    pushes = [text for present, text in (
+        (chart.get("currents"), "the streams carry you"), (chart.get("wind"), "the wind pushes you sideways"),
+        (chart.get("compass"), "the compass reads wrong by the amount the chart prints")) if present]
+    if progress.has_tide(chart):
+        pushes.append("the stream turns with the tide, so when you arrive matters and waiting at anchor can help")
+    if pushes:
+        nudge = "The heading straight to the flag is not the heading to steer: " + "; ".join(pushes) + "."
+    else:
+        nudge = "Nothing pushes you here. Work out the direction of the flag, then distance divided by speed gives the hours."
+    if _two(chart):
+        nudge += " Plan each ship, and keep them apart at every hour."
+    legs = charts.par_legs(chart["id"])
+    if not legs:
+        return {"id": chart["id"], "nudge": nudge}
+    first = legs[0]
+    start = ("starts by lying at anchor for %g h" % first["hours"] if not first["speed"] else
+             "starts roughly %s for about %g h" % (POINTS[int((first["heading"] + 22.5) // 45) % 8], first["hours"]))
+    out = {"id": chart["id"], "nudge": nudge,
+           "hint": "A good plan%s uses %d leg%s and %s." % (" for Ship A" if _two(chart) else "", len(legs), "" if len(legs) == 1 else "s", start)}
+    if _attempts(chart) >= 1:
+        out["answer"] = " ".join(_par_lines(chart))
+    else:
+        out["hint"] += " The full route opens here once you have sailed this chart."
+    return out
 
 
 def _daily_view():
@@ -301,6 +340,7 @@ def _daily_view():
 
 def _view():
     view = _view_phase()
+    view["ladder"] = _ladder(_chart())
     view["daily"] = _daily_view()
     view["picker"] = _picker()
     view["story"] = {"intro": _chart().get("intro", ""), "log": _story()}

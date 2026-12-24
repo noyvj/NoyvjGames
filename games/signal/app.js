@@ -28,8 +28,18 @@
     else fn();
   }
 
+  // QI-54: the shared graded hint ladder. The engine writes the three rungs for the puzzle on screen (signal_actions._ladder).
+  function wireHints() {
+    if (!window.NoyvjHints) return;
+    A.hintLadder = window.NoyvjHints.mount("#hint-slot", {
+      game: "signal",
+      getPuzzle: function () { return A.engineReady && A.view ? send({ action: "ladder" }).ladder : null; }
+    });
+  }
+
   function wire() {
     var boardEl = $("board");
+    wireHints();
 
     // ---- radial menu (mobile long-press) ------------------------------
     var rMenu = null, rTimer = null, rTarget = null, rPos = { x: 0, y: 0 };

@@ -276,4 +276,5 @@
   A.lsGet = lsGet; A.lsRemove = lsRemove; A.lsSet = lsSet; A.persistState = persistState; A.plural = plural;
   A.renderAchievements = renderAchievements; A.send = send; A.setStatus = setStatus; A.showToast = showToast;
   A.startEngine = startEngine; A.level = level; A.hintsOn = hintsOn;
+  A.hintLadder = null;   // set by app.js wireHints() (QI-54)
 })();

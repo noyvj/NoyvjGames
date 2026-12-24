@@ -14,8 +14,9 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   isolate {p} | release {p}  cold room bed
   comfort {p}              settle a patient with comfort care (cost 1)
   borrow {item}            a spare supply from the ring's reserve (cost 1)
-  restore                  back to the start of this shift (free)
-  undo                     take back the last action of this unfinished shift (free)
+  restore                  back to the start of this shift (free; refused while Ironman holds it)
+  undo                     take back the last action of this unfinished shift (free; refused while Ironman holds it)
+  ironman {on}             tell the engine where the page's Ironman switch is (QI-53; never saved)
   hint                     climb one more rung of the hint ladder (nudge, hint, answer)
   hint_do                  do what the answer rung says (after the answer rung)
   reset                    start over (everything)
@@ -39,6 +40,8 @@ import shift as sh
 import solver as sv
 
 difficulty = "normal"   # AN-17: easy | normal | hard, told to the engine by the page (a per-browser choice, never saved)
+ironman = False         # QI-53: the page's opt-in Ironman switch (a per-browser choice, never saved)
+IRON_REFUSAL = "Ironman is on: this cannot be undone."
 TALLY_KEYS = ("scans", "treats", "restores", "borrows", "hints", "comforts")
 GRADE_LABEL = {0: "", 1: "Rough", 2: "Steady", 3: "Clean"}
 MAX_TOKENS = 300
@@ -72,6 +75,8 @@ class Game:
         self.rec_cures = []                  # treatment ids that cured something
         self.rec_tests = []                  # scan ids run at least once
         self.tiers = {"easy": {}, "hard": {}}  # shift id -> best seal earned on that difficulty (Normal seals are `best`)
+        self.iron = []                       # shift ids that earned the Ironman badge (a Clean finish of an Ironman attempt)
+        self.attempts = set()                # shift ids whose unfinished run was started with Ironman on
         self.rung = 0
         self.helped = False                  # the answer rung did something on this shift (not saved): no Hard seal for it
         self.waiting = None                  # the saved shift whose chapter has not loaded yet (see load)
@@ -89,6 +94,7 @@ class Game:
         if st is None:
             self.tokens, st, infos = [], self.case.new_state(), []
             self.runs.pop(sid, None)
+            self.attempts.discard(sid)
         self.st = st
         self.log = [{"msg": i["msg"], "kind": i["kind"], "ok": True} for i in infos][-LOG_KEEP:]
         self.result = None
@@ -98,6 +104,7 @@ class Game:
         if self.case.done(self.st):          # a saved run that is already finished is not kept
             self.tokens, self.st, self.log = [], self.case.new_state(), []
             self.runs.pop(sid, None)
+            self.attempts.discard(sid)
 
     def _solver(self):
         if self.solver is None:
@@ -118,6 +125,11 @@ class Game:
             runs[self.cur] = list(self.tokens)
         if runs:
             data["run"] = runs
+        if self.iron:
+            data["iron"] = list(self.iron)
+        attempts = [sid for sid in progress.ORDER if sid in self.attempts and sid in runs]
+        if attempts:
+            data["iron_run"] = attempts
         tally = {k: v for k, v in self.tally.items() if v}
         if tally:
             data["tally"] = tally
@@ -165,6 +177,10 @@ class Game:
                 st, _infos = sh.replay(compiled(sid), tokens)
                 if st is not None and not compiled(sid).done(st):
                     self.runs[sid] = list(tokens)
+        iron = data.get("iron") if isinstance(data.get("iron"), list) else []
+        self.iron = [sid for sid in progress.ORDER if sid in iron and sid in self.best and self.best[sid] == 3]
+        attempts = data.get("iron_run") if isinstance(data.get("iron_run"), list) else []
+        self.attempts = {sid for sid in self.runs if sid in attempts}
         cur = data.get("cur")
         if not (cur in progress.DATA and progress.shift_open(self.best, cur)):
             cur = progress.ORDER[0]
@@ -273,6 +289,9 @@ class Game:
             return {"rung": 0, "max": _rung_cap()}
         act = hints.next_action(self.case, self.st, self._solver())
         d = hints.describe(self.case, self.st, act)
+        if d["kind"] == "restore" and self.locked():     # no restoring: say so instead of pointing at the Restore button
+            line = "A clean finish is gone on this shift, and Ironman does not restore. Settle everyone as best you can."
+            d = {"kind": "locked", "nudge": "Not every seal is a clean one.", "hint": line, "answer": line, "label": ""}
         rung = min(self.rung, _rung_cap())
         out = {"rung": rung, "nudge": d["nudge"], "kind": d["kind"], "max": _rung_cap()}
         if rung >= 2:
@@ -290,7 +309,7 @@ class Game:
             for number, sid in enumerate(c["shifts"], start=1):
                 d = progress.META[sid]
                 g = progress.effective(self.best, self.tiers, sid, difficulty)
-                entries.append({"id": sid, "name": d["title"], "number": number, "open": is_open, "grade": g,
+                entries.append({"id": sid, "name": d["title"], "number": number, "open": is_open, "grade": g, "iron": sid in self.iron,
                                 "grade_name": GRADE_LABEL[g], "current": sid == self.cur,
                                 "patients": len(d["crew"]), "started": sid in self.runs and sid != self.cur})
             out.append({"id": c["id"], "name": c["name"], "blurb": c["blurb"], "open": is_open,
@@ -317,6 +336,8 @@ class Game:
             "hint": self._hint(), "about": info.view(),
             "goals": achievements.goals(self.facts(), self.open_chapters()), "achievements": achievements.view(self.facts()),
             "record": codex.view(self.rec_cured, self.rec_cures, self.rec_tests, self.best),
+            "ironman": {"on": ironman, "locked": self.locked(), "attempt": self.cur in self.attempts, "can_change": done or not self.tokens,
+                        "badge": self.cur in self.iron, "count": len(self.iron), "of": len(progress.ORDER)},
         }
         return view
 
@@ -332,6 +353,11 @@ class Game:
         if len(self.tokens) >= MAX_TOKENS:
             return False, "That is a long shift. Restore it to start again."
         st2, info_ = self.case.apply(self.st, act)
+        if st2 is not None and not self.tokens:          # the first action decides whether this run is an Ironman attempt
+            if ironman:
+                self.attempts.add(self.cur)
+            else:
+                self.attempts.discard(self.cur)
         if st2 is None:
             self.log.append({"msg": info_["msg"], "kind": "refused", "ok": False})
             self.log = self.log[-LOG_KEEP:]
@@ -384,16 +410,22 @@ class Game:
                     self.tiers[difficulty][self.cur] = grade
         shown = progress.effective(self.best, self.tiers, self.cur, difficulty)
         self.runs.pop(self.cur, None)
+        iron = ""
+        if self.cur in self.attempts:
+            self.attempts.discard(self.cur)
+            iron = "earned" if normal_grade == 3 else "missed"
+            if iron == "earned" and self.cur not in self.iron:
+                self.iron = _ordered(progress.ORDER, set(self.iron) | {self.cur})
         nxt = progress.next_shift(self.best, self.cur)
         if grade == 3:
             line = "A clean shift: nobody needed a second round."
         elif grade == 2:
             line = "Steady. Everyone was settled, with a small cost on the shift."
         else:
-            line = "Rough, but everyone is settled. Restore the shift to try for a cleaner one."
+            line = "Rough, but everyone is settled." + ("" if ironman else " Restore the shift to try for a cleaner one.")
         self.result = {"cost": cost, "grade": grade, "grade_name": GRADE_LABEL[grade], "new_best": new_best, "best": shown,
                        "best_name": GRADE_LABEL[shown], "line": line, "difficulty": difficulty, "note": note,
-                       "normal_grade_name": GRADE_LABEL[normal_grade] if difficulty != "normal" else "", "beats": codex.beats_for(self.cur), "next": nxt, "next_name": progress.META[nxt]["title"] if nxt else ""}
+                       "normal_grade_name": GRADE_LABEL[normal_grade] if difficulty != "normal" else "", "iron": iron, "beats": codex.beats_for(self.cur), "next": nxt, "next_name": progress.META[nxt]["title"] if nxt else ""}
 
     def _stash(self):
         """Keep the unfinished actions of the shift being left."""
@@ -401,10 +433,20 @@ class Game:
             self.runs[self.cur] = list(self.tokens)
         else:
             self.runs.pop(self.cur, None)
+            self.attempts.discard(self.cur)
+
+    def locked(self):
+        """True while Ironman forbids restoring or stepping back: the switch is on, or this unfinished shift was started with it
+        on. A run at the length limit is never held, so the shift can always be finished."""
+        if len(self.tokens) >= MAX_TOKENS:
+            return False
+        return ironman or (self.cur in self.attempts and not self.case.done(self.st))
 
     def undo(self):
         """R4-SMPC-5: take back the last action of an unfinished shift by replaying the others. Free, and the Record and the
         tally keep what they have already learned (they only ever count up). Returns (ok, message)."""
+        if self.locked():
+            return False, IRON_REFUSAL
         if self.case.done(self.st):
             return False, "This shift is finished. Restore it to play it again, or go on to the next."
         if not self.tokens:
@@ -421,6 +463,9 @@ class Game:
         return True, "Stepped back one action."
 
     def restore(self):
+        if self.locked():
+            return False, IRON_REFUSAL
+        self.attempts.discard(self.cur)
         self.tally["restores"] += 1
         self.tokens = []
         self.st = self.case.new_state()
@@ -429,6 +474,7 @@ class Game:
         self.rung = 0
         self.helped = False
         self.runs.pop(self.cur, None)
+        return True, "Restored."
 
 
 game = Game()
@@ -466,7 +512,7 @@ def needs(request_json):
 
 
 def handle(request_json):
-    global difficulty
+    global difficulty, ironman
     try:
         request = json.loads(request_json)
     except ValueError:
@@ -476,7 +522,7 @@ def handle(request_json):
     g = game
     action = request.get("action")
     ok, message = True, ""
-    if action not in ("open", "difficulty", "hint"):
+    if action not in ("open", "difficulty", "ironman", "hint"):
         g.waiting = None                     # playing on: the player keeps what they are doing now
     if action == "open":
         g.adopt_waiting()
@@ -504,8 +550,9 @@ def handle(request_json):
             g._stash()
             g._enter(nxt)
     elif action == "restore":
-        g.restore()
-        message = "Restored."
+        ok, message = g.restore()
+    elif action == "ironman":
+        ironman = request.get("on") is True
     elif action == "undo":
         ok, message = g.undo()
     elif action == "difficulty":
@@ -528,12 +575,13 @@ def handle(request_json):
             ok, message = False, "Hard has no answer step. Switch to Normal or Easy in the Difficulty panel if you want it."
         elif g.rung < 3:
             ok, message = False, "Climb to the answer first."
+        elif g.locked():
+            ok, message = False, "Ironman is on: you make the moves. The answer above is still there to read."
         else:
             g.helped = True
             act = hints.next_action(g.case, g.st, g._solver())
             if act is None:
-                g.restore()
-                message = "Restored."
+                ok, message = g.restore()
             else:
                 ok, message = g.do(act)
     elif action in ("scan", "treat", "band", "robot", "isolate", "release", "comfort", "borrow"):

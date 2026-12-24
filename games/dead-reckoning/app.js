@@ -761,6 +761,16 @@
     });
   }
 
+  // QI-54: the shared hint ladder; revealing the answer counts as looking at the par plan
+  var ladder = null;
+  function wireHints() {
+    if (window.NoyvjHints) ladder = window.NoyvjHints.mount("#hint-slot", {
+      game: "dead-reckoning",
+      getPuzzle: function () { return view && view.phase === "plan" ? view.ladder : null; },
+      onReveal: function (rung) { if (rung === "answer") send({ action: "show_par" }); }
+    });
+  }
+
   // ---- render --------------------------------------------------------------------------------------
   function render() {
     renderChart();
@@ -775,6 +785,7 @@
     syncLegUndo();
     renderDraft();
     renderResult();
+    if (ladder) ladder.refresh();
   }
 
   // ---- talking to the engine -----------------------------------------------------------------------
@@ -847,6 +858,7 @@
 
   function wire() {
     wireDifficulty();
+    wireHints();
     window.deadReckoningRefresh = function () { if (engine) send({ action: "open" }); };
     // Quick leg input (PC only)
     // R4-DEMO-5: swipe-legs.js reports a swipe; the leg is removed through the engine (undoable) and the bar offers Undo until the plan changes

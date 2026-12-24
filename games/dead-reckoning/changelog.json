@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A hint ladder under the planner: a nudge about what is pushing you, then the shape of a good route, then (after your first sail on a chart) the route itself. Nothing shows until you ask."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy gives you the helper that allows for the charted currents from your first chart, with a short method tip; Hard switches both steering helpers off. Charts, stars and achievements are the same, and you can change your mind at any time."
     },
     {

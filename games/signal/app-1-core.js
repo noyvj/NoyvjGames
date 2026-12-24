@@ -135,6 +135,7 @@
   // what the other parts use (see the File map in CLAUDE.md)
   A.$ = $; A.EPOCH = EPOCH; A.GAME = GAME; A.LS_CURSOR = LS_CURSOR; A.LS_STATE = LS_STATE; A.LS_TOOL = LS_TOOL;
   A.LS_VIEW = LS_VIEW; A.MONTHS = MONTHS; A.PYODIDE_URL = PYODIDE_URL; A.SIGNAL_PY_MODULES = SIGNAL_PY_MODULES;
+  A.hintLadder = null;   // set by app.js wire() (QI-54)
   A.SLOW_MODES = SLOW_MODES; A.SYMBOL = SYMBOL; A.catalog = catalog; A.catalogPromise = catalogPromise;
   A.defaultView = defaultView; A.el = el; A.isCachedValid = isCachedValid; A.jsonParse = jsonParse;
   A.label = label; A.loadCachedView = loadCachedView; A.lsGet = lsGet; A.lsRemove = lsRemove; A.lsSet = lsSet;

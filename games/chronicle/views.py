@@ -107,6 +107,26 @@ def _puzzle_view(sess):
     }
 
 
+def _ladder(sess):
+    """QI-54: nudge and hint for the timeline puzzle in play (shared/hint-ladder.js), or None once it is finished. The answer
+    rung carries no order itself: the page answers it with show_answer, so the usual "Show the answer" rule applies."""
+    if sess["status"] != "playing":
+        return None
+    cset, puz = _make_puzzle(sess)
+    years = [year_of(cset.events[e]) for e in puz.answer]
+    open_slots = [i for i in range(puz.size) if not sess["locked"][i]]
+    if not open_slots:
+        return None
+    first = open_slots[0]
+    span = max(years) - min(years)
+    nudge = ("Place the moment you are surest of first, then work outwards. These moments are spread over %s." %
+             ("less than a year" if span == 0 else "about %d year%s" % (span, "" if span == 1 else "s")))
+    hint = "\u201c%s\u201d belongs in place %d of %d, counting from the earliest." % (
+        cset.events[puz.answer[first]]["title"], first + 1, puz.size)
+    return {"id": "%s:%d" % (puz.code, puz.size - len(open_slots)), "nudge": nudge, "hint": hint,
+            "answer": "The whole order is now on the board, with its dates and sources. As with Show the answer, nothing is added to your archive."}
+
+
 def _result_view(sess):
     """After a puzzle is finished: the order with dates, claims and sources, and the nuance strip."""
     if sess["status"] not in ("solved", "revealed"):
@@ -664,7 +684,7 @@ def _view():
         "set": {"id": cset.id, "title": cset.title, "status": cset.status, "status_label": cset.status_label,
                 "draft": cset.status != "reviewed", "description": cset.meta.get("description", ""),
                 "found": found, "total": total, "percent": HELP.percent(cset.id), "version": cset.version},
-        "sections": _section_views(cset), "puzzle": _puzzle_view(sess), "result": _result_view(sess),
+        "sections": _section_views(cset), "puzzle": _puzzle_view(sess), "result": _result_view(sess), "ladder": _ladder(sess),
         "settings": _settings_view(), "first_run": not S["flags"]["onboarded"],
         "achievements_earned": _earned_now(),
         "mode": _mode(cset), "modes": _modes_view(cset), "webs": _web_chapter_views(cset), "myths": _myth_chapter_views(cset),
