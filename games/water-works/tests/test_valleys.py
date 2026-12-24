@@ -6,6 +6,7 @@ import model
 import people
 import plans
 import valleys
+import voices
 
 SURVEYS = {}
 
@@ -82,3 +83,13 @@ def test_every_valley_has_a_person_whose_voice_is_there():
 def test_cheap_and_fair_and_both_years_can_be_earned():
     assert any(survey(v)["cheap"] for v in valleys.ALL)
     assert any(survey(v)["both"] for v in valleys.CHAPTERS[4]["valleys"])
+
+
+def test_every_judging_rule_is_written_out_with_its_numbers():
+    for v in valleys.ALL:
+        for voice in model.voices(v):
+            words = voices.rule(v, voice)
+            if voice == "clerk":
+                assert str(v["budget"]) in words and str(v["budget"] - model.spare(v["budget"])) in words and str(model.limit(v["budget"])) in words
+            else:
+                assert "%d unit" % v["needs"][voice] in words and str(model.near(v["needs"][voice])) in words, (v["id"], voice)
