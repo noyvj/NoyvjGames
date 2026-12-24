@@ -114,7 +114,7 @@
   var TUTORIAL_STEPS = [
     { title: "Night shift", text: "You are testing a dead company's build. Every room posts its rules, and your job is to make one of them untrue. Nothing is timed. Skip any time and reopen this from the Tutorial button." },
     { selector: "#board", title: "The room", text: "Move with the arrows, W A S D, the pad, or by tapping the square beside you." },
-    { selector: ".rule-card", title: "The rule card", text: "These are the things that should be impossible. One of them usually is not." },
+    { selector: "#rule-card", title: "The rule card", text: "These are the things that should be impossible. One of them usually is not." },
     { selector: "#reset-button", title: "Reset is free", text: "Put the room back whenever you like. Nothing you have logged is lost." },
     { selector: "#log-toggle-button", title: "Glitch Log", text: "56 pages. A blank one names the rule; a filled one replays your moves." },
     { selector: "#hint-button", title: "Hints are free", text: "A nudge, then two squares, then the whole answer. Only when you press." },

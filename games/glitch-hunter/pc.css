@@ -1,0 +1,43 @@
+/* Glitch Hunter, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The room is the stage,
+   with its picture beside the rule card; the side column holds the hints, the room picker, the difficulty choice, the goals and the Defect Wall. The
+   frame, windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+html[data-layout="pc"] .hub-back-link { min-height: 0; }        /* the shell's top bar is one line: the 44px link height is for the Classic page */
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #toast { margin: 0; align-self: center; }
+
+#pc-stage > #room-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+/* The room sits beside its status, buttons and rule card. */
+html[data-layout="pc"] #room-panel { display: grid; grid-template-columns: auto minmax(15rem, 1fr); column-gap: 1rem; align-content: start; align-items: start; }
+html[data-layout="pc"] #room-panel > * { grid-column: 2; }
+html[data-layout="pc"] #room-panel > #room-kicker, html[data-layout="pc"] #room-panel > h2 { grid-column: 1 / -1; }
+html[data-layout="pc"] #room-panel > .board-wrap { grid-column: 1; grid-row: 3 / span 12; width: min(30rem, calc(100vh - 17rem), 38vw); }
+html[data-layout="pc"] #room-panel .board { max-width: none; }
+html[data-layout="pc"] #room-panel .rule-card { font-size: 0.9rem; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(17rem, 26vw, 23rem); }
+#pc-side { position: relative; min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .wall-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #room-panel { flex: 0 0 auto; overflow: hidden; }
+  html[data-layout="pc"] #room-panel { display: block; }
+  html[data-layout="pc"] #room-panel > .board-wrap { width: 100%; }
+  html[data-layout="pc"] #room-panel .board { max-width: min(30rem, calc(var(--w) * 4.6rem)); }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

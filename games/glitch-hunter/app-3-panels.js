@@ -5,6 +5,12 @@
   var A = window.GlitchHunterApp;
   var $ = A.$, el = A.el, setText = A.setText;
 
+  /* Bring the room into view on the long Classic page. The Desktop frame never scrolls as a whole, so it only takes the focus there. */
+  A.showRoom = function () {
+    if (document.documentElement.getAttribute("data-layout") !== "pc") $("room-panel").scrollIntoView({ block: "start" });
+    $("room-panel").focus({ preventScroll: true });
+  };
+
   function renderStats() {
     var s = A.view.stats;
     setText($("stat-rooms"), s.rooms);
@@ -61,8 +67,7 @@
         b.appendChild(el("span", "room-mark", r.checked ? "✓" : r.found ? "!" + r.found : r.left ? "out" : "·"));
         b.addEventListener("click", function () {
           A.send({ action: "room", id: r.id });
-          $("room-panel").scrollIntoView({ block: "start" });
-          $("room-panel").focus({ preventScroll: true });
+          A.showRoom();
         });
         row.appendChild(b);
       });
@@ -108,7 +113,7 @@
     go.addEventListener("click", function () {
       A.send({ action: "room", id: page.room });
       if (!$("log-panel").hidden) $("log-toggle-button").click();
-      $("room-panel").scrollIntoView({ block: "start" });
+      A.showRoom();
     });
     row.appendChild(watch); row.appendChild(go);
     li.appendChild(row);

@@ -127,12 +127,11 @@ def test_difficulty_only_changes_the_help():
 def test_the_log_has_56_pages_and_replays_your_own_moves():
     fresh()
     assert not h("replay", room="r01", event="key_spare")["ok"]
-    long_way = "UD"                                   # nothing: walls above
     entry = rooms.BY_ID["r01"].data["glitches"][0]
     walk("r01", "DU" + entry["route"])
     log = h("log")["log"]
     pages = [p for c in log["chapters"] for p in c["pages"]]
-    assert len(pages) == 56 and sum(p["found"] for p in pages) == 1 and long_way
+    assert len(pages) == 56 and sum(p["found"] for p in pages) == 1
     page = [p for p in pages if p["found"]][0]
     assert page["count"] == len(entry["route"]) + 2 and page["par"] == len(entry["route"])
     frames = h("replay", room="r01", event="key_spare")["frames"]
