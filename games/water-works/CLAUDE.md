@@ -15,7 +15,7 @@ Source: the Quick ideas round (B4), owner-approved: "route clean water to villag
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Flow model and judges | Graph, flow rule, voices and verdicts, plan enumerator, chapter 1 (7 valleys) with proofs | Not started |
+| 1 | Flow model and judges | Graph, flow rule, voices and verdicts, plan enumerator, chapter 1 (7 valleys) with proofs | Done |
 | 2 | Map UI | SVG map, buying links and parts, share dials, Voices panel with reasons, save contract. Playable slice | Not started |
 | 3 | Chapters 2-3 | 15 more valleys, farm and wild voices, Valley Atlas | Not started |
 | 4 | Chapters 4-5, hints, goals | 14 more valleys (36), downstream and dry years, Voices Book, hint ladder, three-goals strip, live facts. First complete game | Not started |
