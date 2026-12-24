@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: the daily Cold Case, under Run setup. Each UTC date has one case: the three regions start already warm and one rule is changed, for 14 rounds, scored in degrees saved. It is optional and unranked, and this device remembers your best for each date. It does not count toward personal bests or the climate archive."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "Better: keyboard play. When a button you press with the keyboard runs out or disappears, focus now stays beside it (or goes to Advance Round) instead of jumping to the top of the page, and the Story switch and opening screen show a focus ring."
   },
   {

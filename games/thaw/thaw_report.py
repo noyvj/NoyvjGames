@@ -36,7 +36,7 @@ def report_log_lines():
 
 def _chart(label, r, x, y, w, h, top):
     """One region's temperature curve in its own box; every box shares the same vertical scale `top`."""
-    history = [0.0] + [float(v) for v in r.temperature_history]
+    history = [float(r.start_temperature)] + [float(v) for v in r.temperature_history]
     parts = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff" stroke="#c5ccd8"/>']
     if len(history) < 3:
         parts.append(f'<text x="{x + w / 2:.0f}" y="{y + h / 2:.0f}" text-anchor="middle" font-size="13" fill="#5b6475">No rounds played yet</text>')

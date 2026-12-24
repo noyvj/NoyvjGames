@@ -5,6 +5,7 @@
 const THAW_PY_MODULES = [
   "thaw_runstate.py",
   "thaw_rules.py",
+  "thaw_coldcase.py",
   "thaw_model.py",
   "thaw_bridge.py",
   "thaw_sciencelog.py",
