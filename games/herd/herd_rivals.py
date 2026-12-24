@@ -1,4 +1,4 @@
-"""Rival ranches (GF-4). Opt-in: nothing is shown until the box in the Modes panel is ticked.
+"""Rival ranches (GF-4) and their one-liners (GF-26). Opt-in: nothing is shown until the box in the Modes panel is ticked.
 
 Big Ag Barry and Organic Olive are not stored ghosts: each is a small fixed strategy played on a fresh FarmState for as
 many rounds as your farm has played, under the same ranch rules and season swing, with no daily perk. Nothing is random,
@@ -27,6 +27,19 @@ RIVALS = (
 )
 RIVAL_IDS = tuple(r["id"] for r in RIVALS)
 RIVAL_NAMES = {r["id"]: r["name"] for r in RIVALS}
+
+RIVAL_LINES = {
+    "barry": {
+        "ahead": ["Fine, you out-earned me. I still have more cows.", "Clean and rich? Who taught you that?", "I will just buy another barn. Probably."],
+        "behind": ["More cows, more money. Simple!", "Levers? I have never met one.", "Look at this herd. Do not look at the haze."],
+        "split": ["You have one number on me. I have the other.", "Close race. Buy more cows, that is my advice.", "I see you being careful over there."],
+    },
+    "olive": {
+        "ahead": ["Lovely work. A big farm that breathes easier than my little one.", "You grew and stayed clean. I take notes.", "My four cows are impressed."],
+        "behind": ["Small and steady suits me.", "No rush. The air over here is fine.", "I did not buy a thing and the bank is still happy."],
+        "split": ["You have the money or the air. Can you have both?", "Halfway there. The levers are worth a look.", "Nice farm. Watch the haze."],
+    },
+}
 
 _cache = {}
 
@@ -107,6 +120,17 @@ def clean_beaten(raw):
     return [rival_id for rival_id in RIVAL_IDS if rival_id in raw]
 
 
+def rival_quip():
+    """GF-26: one line from one rival (they take turns) about where you stand, or '' before the first round is played."""
+    farm = runstate.farm
+    rows = standings()
+    if not rows or farm.round_number <= 1:
+        return ""
+    spec, rival = rows[farm.round_number % len(rows)]
+    lines = RIVAL_LINES[spec["id"]][band(farm.funds, farm.methane, rival)]
+    return f"{spec['name']}: {lines[(farm.round_number // len(rows)) % len(lines)]}"
+
+
 def rivals_box_html():
     """The opt-in box inside the Modes panel."""
     checked = " checked" if runstate.farm.rivals_enabled else ""
@@ -146,4 +170,6 @@ def render_rivals():
     strip = document.getElementById("rival-strip")
     shown = bool(standings())
     strip.hidden = not shown
-    strip.innerHTML = rival_table_html() if shown else ""
+    quip = rival_quip()
+    bubble = f'<p id="rival-bubble" class="advisor-bubble">{html.escape(quip)}</p>' if quip else ""
+    strip.innerHTML = rival_table_html() + bubble if shown else ""

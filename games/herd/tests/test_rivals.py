@@ -75,6 +75,33 @@ def test_custom_rules_earn_no_wins(game_env):
     assert g.update_rival_wins() == []
 
 
+def test_a_rival_says_one_line_after_each_round_based_on_standing(game_env):
+    g = game_env.module
+    turn_on(game_env)
+    assert g.rival_quip() == ""                                   # nothing before the first round
+    for _ in range(3):
+        game_env.advance_round()
+        quip = g.rival_quip()
+        rival_id = "olive" if quip.startswith("Organic Olive: ") else "barry"
+        rival = dict((spec["id"], numbers) for spec, numbers in g.standings())[rival_id]
+        band = g.band(game_env.farm.funds, game_env.farm.methane, rival)
+        assert quip.split(": ", 1)[1] in g.RIVAL_LINES[rival_id][band]
+        assert 'id="rival-bubble"' in game_env.elements["rival-strip"].innerHTML
+    assert g.rival_quip() == g.rival_quip()                       # no randomness
+    assert {g.band(10, 1, {"funds": 5, "methane": 5}), g.band(1, 9, {"funds": 5, "methane": 5}),
+            g.band(10, 9, {"funds": 5, "methane": 5})} == {"ahead", "behind", "split"}
+    turn_on(game_env, False)
+    assert g.rival_quip() == ""
+
+
+def test_the_lines_are_short_and_both_rivals_cover_every_standing(game_env):
+    lines = game_env.module.RIVAL_LINES
+    assert set(lines) == {"barry", "olive"}
+    for bands in lines.values():
+        assert set(bands) == {"ahead", "behind", "split"}
+        assert all(len(text) <= 90 for texts in bands.values() for text in texts)
+
+
 def test_bad_saved_values_are_ignored(game_env):
     g = game_env.module
     state = g.get_state()
