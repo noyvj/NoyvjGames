@@ -24,7 +24,7 @@
   }
   function blocked(target) {
     if (!target || !target.closest) return true;
-    if (target.closest("#sheet-panel, input, textarea, select, dialog, .confirm-dialog, [role='dialog'], [draggable='true']")) return true;
+    if (target.closest("#sheet-panel, input, textarea, select, dialog, .confirm-dialog, [role='dialog']:not([hidden]), [draggable='true']")) return true;
     return asking();
   }
 
