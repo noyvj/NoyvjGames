@@ -86,3 +86,16 @@ def test_the_opening_screen_offers_the_tutorial_and_new_game(base):
         page.wait_for_selector("text=Welcome to the lab")
         assert page.page_errors == []
         browser.close()
+
+
+def test_an_achievement_message_appears_once_and_the_panel_counts_it(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.wait_for_selector("#mistake-button:not([disabled])")
+        page.click("#mistake-button")
+        page.click("[data-testid='aim-kind-few']")
+        page.wait_for_selector("text=Achievement unlocked: First Check.")
+        page.click("#achievements-toggle-button")
+        assert page.inner_text("[data-testid='aim-achievements-count']").startswith("1 of 14")
+        assert page.page_errors == []
+        browser.close()

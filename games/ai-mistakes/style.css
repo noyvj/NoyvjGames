@@ -165,6 +165,12 @@ html[data-effects="on"] .pip[data-lights="3"] .pip-light { filter: drop-shadow(0
 html[data-effects="on"][data-reduced-motion="false"] .done-card:not([hidden]) { animation: glow 1.2s ease-out; }
 @keyframes glow { 0% { box-shadow: 0 0 0 transparent; } 35% { box-shadow: 0 0 16px var(--accent); } 100% { box-shadow: 0 0 0 transparent; } }
 
+/* Achievements: an earned one says Earned in words and has a double border; an unearned one shows how far along it is. */
+.ach-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border: 3px double var(--ok); }
+.ach-list .tick { display: inline-block; min-width: 4.6rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
+
 /* The lab wall. */
 #wall-bar { width: 100%; }
 .chapters { display: grid; gap: 0.7rem; }

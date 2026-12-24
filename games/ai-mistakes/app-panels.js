@@ -212,6 +212,41 @@
     });
   };
 
+  // ---- achievements (the engine decides what is earned; this lists them and says so once when one is new) ------------
+  var knownEarned = null;      // null until the first view, so loading a game or a save never fires a message
+  A.forgetEarned = function () { knownEarned = null; };
+  A.renderAchievements = function (view) {
+    var el = A.el, list = A.$("achievements-list"), items = view.achievements;
+    var sig = items.map(function (a) { return a.id + ":" + a.have; }).join(",");
+    if (list.dataset.sig !== sig) {
+      list.dataset.sig = sig;
+      list.textContent = "";
+      items.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "Earned" : a.have + " of " + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    }
+    var earned = items.filter(function (a) { return a.earned; }).map(function (a) { return a.id; });
+    var count = earned.length + " of " + items.length;
+    A.setText(A.$("achievements-count"), count + " achievements earned.");
+    var button = A.$("achievements-toggle-button");
+    button.setAttribute("aria-label", "Achievements, " + count + " earned");
+    A.setText(button.querySelector(".btn-long"), "Achievements (" + earned.length + "/" + items.length + ")");
+    var text = "";
+    if (knownEarned !== null) {
+      text = items.filter(function (a) { return a.earned && knownEarned.indexOf(a.id) === -1; })
+        .map(function (a) { return "Achievement unlocked: " + a.label + "."; }).join(" ");
+    }
+    knownEarned = earned;
+    return text;
+  };
+
   A.resetPanels = function () { wallSig = guideSig = ""; };
   A.renderPanels = function (view) {
     renderStats(view.totals);

@@ -9,9 +9,10 @@ Updated after every milestone. Read `planning/ai-mistakes-plan.md`, `CLAUDE.md` 
 - M3: chapters 2-4 (`cases_c2..c4.py`), `fieldguide.py`, `achievements.py` (facts for the goals strip), three-goals strip, live Wikipedia summary reads.
 - M4: chapters 5-6, 36 cases, all 12 kinds, all proved (`tools/check_cases.py` prints 0 problems). First complete game.
 - M5: opening screen, tutorial, settings (`settings.js`), About (`info.py`), What's New, keyboard help, `sources.json`, `changelog.json`, `register.json`. Browser tests for keyboard play, panels, 320px and the opening screen.
+- M6: 14 achievements (`achievements.json`, panel, message), reachability test.
 
 ## Next
-- M6 Achievements.
+- M7 Desktop boot and wrap-up.
 
 ## Open problems / notes
 - (none yet)

@@ -12,7 +12,7 @@
   var ladder = null;
   var attemptSerial = 0;
   var goalsPanel = null;
-  var PANELS = ["cases", "guide", "changelog", "settings", "info-page"];
+  var PANELS = ["cases", "guide", "achievements", "changelog", "settings", "info-page"];
   var HINTS_KEY = "ai-mistakes:hints";
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -33,6 +33,9 @@
   function render() {
     A.renderCase(view);
     A.renderPanels(view);
+    var fresh = A.renderAchievements(view);
+    showToast(fresh);
+    if (fresh) announce(fresh);
     if (ladder) ladder.refresh();
     if (goalsPanel) goalsPanel.refresh();
     A.setText($("status-line"), view.message || "");
@@ -108,6 +111,7 @@
     { selector: "#hints", title: "Stuck? Ask", text: "The suggestion button never opens by itself. A nudge, then a hint that marks examples, then, after a question, the answer." },
     { selector: "#goals", title: "Your goals", text: "Three goals stay in view, in any order. Everything you do counts toward something here." },
     { selector: "#cases-toggle-button", title: "The Lab Wall", text: "All 36 cases in six chapters, every one open from the start. A checked case keeps its best mark: Clean, Steady or Rough." },
+    { selector: "#achievements-toggle-button", title: "Achievements", text: "Fourteen achievements, each with a number that shows how close you are. None is timed or luck, and a small message tells you when one is earned." },
     { selector: "#guide-toggle-button", title: "The Field Guide", text: "Each kind of mistake you spot opens three pages about it, with a note from the real world and where it was read." },
     { selector: "#settings-toggle-button", title: "Settings", text: "Text size, reduced motion, effects, high contrast and the light theme are in Settings, and Start over asks before it clears anything." },
     { title: "That is all", text: "Press ? at any time for the keyboard help. The Tutorial button brings this tour back." }
@@ -165,7 +169,7 @@
     $("info-page-toggle-button").addEventListener("click", function () { if (!$("info-page-panel").hidden) A.loadInfoLive(view); });
     $("reset-button").addEventListener("click", function () {
       askThen("ai-mistakes-reset", "Start over? Every checked case, your marks and your tally will be cleared.", "Clear it all", function () {
-        A.resetPanels(); attemptSerial += 1; send({ action: "reset" });
+        A.resetPanels(); A.forgetEarned(); attemptSerial += 1; send({ action: "reset" });
       });
     });
     $("toast").addEventListener("click", function () { showToast(""); });
@@ -183,7 +187,7 @@
     $("prev-button").addEventListener("click", function () { goTo("prev"); });
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.aiMistakesRefresh = function () {
-      if (engine) { A.resetPanels(); attemptSerial += 1; send({ action: "open" }); }
+      if (engine) { A.resetPanels(); A.forgetEarned(); attemptSerial += 1; send({ action: "open" }); }
     };
     document.addEventListener("keydown", onKey);
     if (window.NoyvjHints) {

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "AI Mistakes now has 14 achievements in a new Achievements panel, each with a number showing how close you are (for example Sharp Eye, Fixed It, All Twelve and Right for the Wrong Reason). None is timed or needs luck, and a small message tells you when one is earned."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "AI Mistakes now has an opening screen with Continue, New Game and Saves, a short skippable tutorial, settings (text size, reduced motion, effects, high contrast, goals, suggestions, light theme and Start over), an About page with sourced notes, this list and a keyboard help list on the ? key."
     },
     {
