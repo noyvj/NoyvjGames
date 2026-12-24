@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Match - NoyvjGames</title>
+<meta name="description" content="A quiet workshop puzzle: pick the right material for a hammer head, a window or a hull plate from real properties, each read from a named source. Nothing is timed. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-material-match.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="material-match"></script>
+<script src="../../shared/perf-mark.js" data-game-id="material-match"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="material-match"></script>
+<script src="../../shared/report-problem.js" data-game-id="material-match" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="material-match"></script>
+<script src="../../shared/site-settings.js" data-game-id="material-match"></script>
+<script src="../../shared/night-mode.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#brief-panel">Skip to the brief</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Material Match</h1>
+  </div>
+  <div class="game-toolbar">
+  </div>
+  <p class="tagline">You run the supply shelf at Rook Workshop. A brief comes in; the shelf holds thirty materials; their figures say which one will do. Nothing is timed and nothing is lost.</p>
+
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Briefs cleared</span><span id="stat-cleared" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Parts made</span><span id="stat-parts" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Materials known</span><span id="stat-known" class="stat-value">0</span></div>
+  </section>
+
+  <section id="brief-panel" class="panel" aria-labelledby="brief-heading">
+    <div id="chapter-tabs" class="chapter-tabs" role="group" aria-label="Chapters"></div>
+    <p id="chapter-blurb" class="note story-text"></p>
+    <div id="brief-list" class="brief-list" role="group" aria-label="Briefs in this chapter"></div>
+    <p id="brief-kind" class="note brief-kind"></p>
+    <h2 id="brief-heading">The brief</h2>
+    <p id="brief-story" class="brief-story"></p>
+    <ul id="pair-rules" class="pair-rules"></ul>
+    <div id="parts" class="parts"></div>
+    <div class="brief-actions">
+      <button id="check-button" type="button" class="primary" data-testid="material-match-check">Check the pick</button>
+      <button id="next-button" type="button" data-testid="material-match-next">Next brief to do</button>
+    </div>
+    <div id="verdict" class="verdict" tabindex="-1" hidden>
+      <p id="verdict-title" class="verdict-title"></p>
+      <div id="verdict-body"></div>
+    </div>
+  </section>
+
+  <section id="shelf-panel" class="panel" aria-labelledby="shelf-heading">
+    <h2 id="shelf-heading">The shelf</h2>
+    <div class="shelf-controls">
+      <label class="control"><span>Sort by</span> <select id="sort-by" data-testid="material-match-sort"></select></label>
+      <button id="sort-direction" type="button" aria-pressed="false">Lowest first</button>
+      <label class="control"><span>Family</span> <select id="filter-family" data-testid="material-match-family"></select></label>
+      <label class="check"><input type="checkbox" id="filter-clear"> See-through only</label>
+      <label class="check"><input type="checkbox" id="filter-insulator"> Insulators only</label>
+    </div>
+    <div class="shelf-controls">
+      <label class="control"><span>Only where</span> <select id="filter-prop"></select></label>
+      <label class="control"><span>is</span> <select id="filter-op"><option value="min">at least</option><option value="max">at most</option></select></label>
+      <label class="control"><span>this much</span> <input type="number" id="filter-limit" min="0" step="any" inputmode="decimal"></label>
+      <button id="filter-apply" type="button">Filter</button>
+      <button id="filter-clear-all" type="button">Show every material</button>
+    </div>
+    <p id="shelf-count" class="note"></p>
+    <p id="shelf-note" class="note"></p>
+    <ul id="shelf-list" class="shelf-list"></ul>
+    <div id="tray" class="tray" aria-label="Your pick">
+      <p id="tray-text" class="tray-text"></p>
+      <button id="tray-check" type="button" class="primary">Check the pick</button>
+    </div>
+  </section>
+
+  <section id="floor-panel" class="panel" aria-labelledby="floor-heading">
+    <h2 id="floor-heading">Workshop floor</h2>
+    <p id="floor-summary" class="note strong"></p>
+    <div class="progress" aria-hidden="true"><span id="floor-bar" class="bar-fill"></span></div>
+    <div id="floor" class="floor"></div>
+  </section>
+
+  <details class="panel legend">
+    <summary>How the workshop judges a pick</summary>
+    <ul>
+      <li>Every limit on a part has to be met by the material's listed figure. Where a figure is a range, the whole range has to meet it.</li>
+      <li>A figure nobody listed is never guessed: the workshop will not promise it, so that material does not pass.</li>
+      <li>Some parts ask for the lightest, stiffest or strongest that will do. Then only that one is accepted.</li>
+      <li>A wrong pick costs nothing. Change it and check again as often as you like.</li>
+    </ul>
+  </details>
+  <p id="engine-status" class="note" role="status">Unlocking the workshop...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="material-match"></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-brief.js"></script>
+<script src="app-3-shelf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

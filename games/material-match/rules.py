@@ -69,6 +69,6 @@ def reason(mid, rule):
     prop = rule[1]
     if materials.value(mid, prop) is None:
         return "No listed figure for the %s of %s, so the workshop cannot promise it." % (materials.PROPS[prop][0].lower(), who)
-    verdict = "meets" if passes(mid, rule) else ("is under" if kind == "min" else "is over")
-    return "%s: %s, which %s the %s of %s." % (who, materials.shown(mid, prop), verdict, "least" if kind == "min" else "most",
-                                             materials.amount(rule[2], rule[2], prop))
+    bound = "%s %s" % ("at least" if kind == "min" else "at most", materials.amount(rule[2], rule[2], prop))
+    verdict = "meets the limit" if passes(mid, rule) else ("is under the limit" if kind == "min" else "is over the limit")
+    return "%s: %s, which %s (%s)." % (who, materials.shown(mid, prop), verdict, bound)

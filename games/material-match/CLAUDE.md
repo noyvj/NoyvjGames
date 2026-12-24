@@ -16,7 +16,7 @@ Source: the Quick ideas round (G8), owner-approved: "pick materials for a tool o
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
 | 1 | Engine | Materials table with sources, brief format, checker, margin solver, chapter 1 (8 briefs) with proofs | Done |
-| 2 | Shelf UI | Material cards, sort and filter, assign, verdict note, workshop floor, save contract. Playable slice | Not started |
+| 2 | Shelf UI | Material cards, sort and filter, assign, verdict note, workshop floor, save contract. Playable slice | Done |
 | 3 | Chapters 2-4, book, hints | 24 more briefs, Materials Book, point-of-view notes, hint ladder, three-goals strip | Not started |
 | 4 | Chapter 5 | 8 more briefs (40 in all), pick-two briefs. First complete game | Not started |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources and value check, What's New, keyboard help, light theme, accessibility pass | Not started |

@@ -8,8 +8,12 @@ Updated after every milestone. Read `planning/material-match-plan.md`, `CLAUDE.m
   `briefs.py` + `brief_kit.py` + `briefs_c1.py` (chapter 1, Tools), `tools/build_materials.py` + `tools/sheet.py` +
   `tools/sources_sheet.json`, `tools/solver.py`, tests (data guard, engine, fairness).
 
+- M2 Shelf UI: `game.py` (handle / get_state / load_state), `views.py`, `shelf.py`, `render.py` (code-drawn swatches and
+  parts), `index.html`, `style.css`, `app-1-core.js`, `app-2-brief.js`, `app-3-shelf.js`, `app.js`, favicon, save tests.
+  Played in headless Chromium at 1280px and 320px: miss, clear, reload keeps the clear.
+
 ## Next
-- M2 Shelf UI.
+- M3 chapters 2-4, Materials Book, notes, hints, goals.
 
 ## Data notes
 - No number is typed by hand: `tools/sheet.py` names the page, row and column; `build_materials.py` reads them. Refresh with
