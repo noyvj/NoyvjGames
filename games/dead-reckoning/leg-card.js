@@ -109,6 +109,7 @@
   }
   function moveTo(start) {
     atStart = start;
+    document.documentElement.classList.toggle("leg-card-at-start", atStart);
     try { localStorage.setItem(POS_KEY, start ? "start" : "end"); } catch (e) { /* this visit only */ }
     position();
   }
@@ -146,11 +147,14 @@
 
   function render(view) {
     if (!view) return;
+    var wasHidden = card.hidden;
     var usable = PHONE.matches && view.phase === "plan";
     button.hidden = !usable;
     button.setAttribute("aria-expanded", String(open && usable));
     card.hidden = !(open && usable);
     document.documentElement.classList.toggle("leg-card-open", open && usable);
+    document.documentElement.classList.toggle("leg-card-at-start", atStart);
+    if (wasHidden !== card.hidden && window.DeadReckoningView) window.DeadReckoningView.apply();     // the chart may have changed size
     if (card.hidden) return;
     place();
     var limits = view.limits;

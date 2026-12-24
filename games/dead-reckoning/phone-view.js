@@ -1,12 +1,15 @@
 /* Dead Reckoning, the phone layout's chart table (R4-DEMO-6): the chart fills a portrait screen and the plan is a bottom sheet that peeks
    up from under it. Tap or drag the sheet's handle to open it. "Page view" puts the ordinary scrolling page back, and the choice is
    remembered. The plan and result panels are only moved, never copied, so everything that drives them by id keeps working.
+   R4-DEMO-9: a phone turned sideways shows the chart full screen, with the leg editor floating at one side (it has its own Undo and Sail)
+   and the same sheet for the rest of the plan and the result.
    Loaded after app.js and leg-card.js. */
 (function () {
   "use strict";
   var app = window.DeadReckoningApp;
   if (window.NOYVJ_LAYOUT === "pc") return;
   var PORTRAIT = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
+  var LANDSCAPE = window.matchMedia("(orientation: landscape) and (max-height: 500px)");
   var KEY = "dead-reckoning:phone-view";
   var root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
@@ -18,7 +21,8 @@
   var open = false;
   var tutorialOpen = false;      // the tutorial points into the plan, so the sheet is up while it runs
 
-  function active() { return !pageWanted && PORTRAIT.matches; }
+  var wasLand = false;
+  function active() { return !pageWanted && (PORTRAIT.matches || LANDSCAPE.matches); }
   function fmt(n) { return String(Math.round(n * 10) / 10); }
 
   function build() {
@@ -82,6 +86,10 @@
     var top = $("chart-holder").getBoundingClientRect().top + window.scrollY;      // where the chart starts on the unscrolled page
     var height = Math.max(220, Math.floor(window.innerHeight - top - chartTools.offsetHeight - grip.offsetHeight - 50 - docked - 10)) + "px";
     root.style.setProperty("--sheet-bottom", (50 + docked) + "px");
+    if (LANDSCAPE.matches) {                      // the chart is fixed full screen: the style sheet sizes it
+      if (window.DeadReckoningView) window.DeadReckoningView.apply();
+      return;
+    }
     root.style.setProperty("--table-chart", height);
     if (before !== height && window.DeadReckoningView) window.DeadReckoningView.apply();
   }
@@ -110,13 +118,21 @@
 
   function sync() {
     var on = active();
+    var land = on && LANDSCAPE.matches;
     root.classList.toggle("chart-table", on);
+    root.classList.toggle("chart-table-land", land);
     if (on) enter(); else leave();
     var view = app.view();
-    viewButton.hidden = !PORTRAIT.matches;
+    viewButton.hidden = !(PORTRAIT.matches || LANDSCAPE.matches);
     viewButton.textContent = on ? "Page view" : "Chart table";
     if (on) { paint(); measure(); } else if (window.DeadReckoningView) window.DeadReckoningView.apply();
-    if (view && window.DeadReckoningLegCard) window.DeadReckoningLegCard.render();
+    if (view && window.DeadReckoningLegCard) {
+      // turning the phone opens the floating editor; turning it back puts it away again
+      if (land && !wasLand) { open = false; paint(); window.DeadReckoningLegCard.open(); window.scrollTo(0, 0); }
+      else if (!land && wasLand) window.DeadReckoningLegCard.close();
+      else window.DeadReckoningLegCard.render();
+      wasLand = land;
+    }
   }
 
   viewButton.addEventListener("click", function () {
@@ -133,7 +149,12 @@
     if (showing !== tutorialOpen) { tutorialOpen = showing; paint(); }
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
 
-  if (PORTRAIT.addEventListener) PORTRAIT.addEventListener("change", sync);
+  if (PORTRAIT.addEventListener) {
+    PORTRAIT.addEventListener("change", sync);
+    LANDSCAPE.addEventListener("change", sync);
+  }
+  $("leg-card-undo").addEventListener("click", function () { $("undo-button").click(); });
+  $("leg-card-sail").addEventListener("click", function () { $("sail-button").click(); });
   window.addEventListener("resize", measure);
   // the Undo/Sail bar is moved to the foot of the screen after the engine starts, and buttons appear as the page wakes up
   if (window.ResizeObserver) {
@@ -141,8 +162,9 @@
     watch.observe($("sail-dock"));
     watch.observe(chartTools);
   }
-  app.onRender(function () {
-    if (!root.classList.contains("chart-table") && active()) sync();
+  app.onRender(function (view) {
+    if ((!root.classList.contains("chart-table") && active()) || (view && root.classList.contains("chart-table-land") && !wasLand)) sync();
+    $("leg-card-undo").disabled = !view.can_undo;
     paint();
     measure();
   });

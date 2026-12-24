@@ -166,3 +166,30 @@ def test_the_leg_card_slides_to_the_top_and_back(base):
         assert page.locator("#leg-card").bounding_box()["y"] == low
         assert page.page_errors == []
         browser.close()
+
+
+def test_turned_sideways_the_chart_is_full_screen_with_a_floating_editor(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=740, height=360)
+        chart = page.locator("#chart-holder").bounding_box()
+        card = page.locator("#leg-card").bounding_box()
+        assert chart["height"] > 200 and chart["x"] + chart["width"] <= card["x"] + 1      # beside the editor, not under it
+        assert card["x"] > 300 and card["y"] >= 0 and card["y"] + card["height"] <= 360 - 50
+        page.tap("#leg-card-close")
+        assert page.locator("#chart-holder").bounding_box()["width"] > 700            # the whole screen
+        page.tap("#leg-card-button")
+        page.tap("#leg-card-add")
+        page.wait_for_function("DeadReckoningApp.view().legs.length === 1")
+        page.tap("#leg-card-sail")
+        page.wait_for_function("DeadReckoningApp.view().phase === 'reveal'")
+        page.tap("#plan-sheet-grip")
+        assert page.is_visible("#result-panel")
+        page.tap("#plan-sheet-grip")
+        page.tap("#table-view-button")
+        assert page.eval_on_selector("#chart-panel", "n => getComputedStyle(n).position") != "fixed"
+        page.tap("#table-view-button")
+        page.set_viewport_size({"width": 360, "height": 740})          # turned back: the portrait table again
+        page.wait_for_function("!document.documentElement.classList.contains('chart-table-land')")
+        assert page.locator("#plan-sheet").count() == 1
+        assert page.page_errors == []
+        browser.close()

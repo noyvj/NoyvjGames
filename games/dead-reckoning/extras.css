@@ -112,3 +112,42 @@ html.chart-table #story-toggle, html.chart-table #theme-toggle-floating { displa
 @media print { .plan-sheet { position: static; box-shadow: none; } .plan-sheet > button { display: none; } .plan-sheet-body, .plan-sheet-body[hidden] { display: block; max-height: none; } }
 .leg-card-bar { touch-action: none; cursor: grab; }
 .leg-card.at-start { top: 5rem; bottom: auto; }              /* R4-DEMO-8: slid to the top, under the floating save button */
+
+/* ---- R4-DEMO-9: a phone turned sideways. The chart takes the screen, the leg editor floats at one side. ---- */
+.leg-card-actions { display: flex; gap: 0.4rem; }
+.leg-card-actions button { flex: 1 1 0; }
+.land-only { display: none; }
+html.chart-table-land body { overflow: hidden; }
+html.chart-table-land #chart-panel { position: fixed; top: 0; left: 0; right: 0; bottom: 50px; z-index: 140; margin: 0; border-radius: 0; display: flex; flex-direction: column;
+  background: var(--bg); padding: 0.2rem 0.4rem; }
+html.chart-table-land #chart-holder { flex: 1 1 0; min-height: 0; height: auto; }
+html.chart-table-land #chart-panel > :not(#chart-holder):not(#chart-tools):not(#playback) { display: none; }
+html.chart-table-land #chart-tools { flex: 0 0 auto; justify-content: flex-start; margin: 0.2rem 0 0; padding-right: 0; }
+html.chart-table-land .plan-sheet { left: auto; width: min(20.4rem, 52vw); bottom: var(--sheet-bottom, 50px); }
+html.chart-table-land .plan-sheet.open { width: min(24rem, 70vw); z-index: 165; }
+html.chart-table-land .plan-sheet > button { min-height: 2.75rem; font-size: 0.8rem; }
+html.chart-table-land .plan-sheet > button::before { display: none; }
+html.chart-table-land .plan-sheet-body { max-height: calc(100vh - var(--sheet-bottom, 50px) - 3rem); }
+html.chart-table-land .leg-card { left: auto; right: 0.2rem; top: 0.2rem; bottom: auto; width: 20rem; max-width: 52vw; max-height: calc(100vh - var(--sheet-bottom, 50px) - 3.2rem); overflow-y: auto;
+  display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.15rem 0.4rem; padding: 0.15rem 0.35rem; }
+html.chart-table-land .leg-card .wheel-col { line-height: 1.1; }
+html.chart-table-land .leg-card-actions button { white-space: nowrap; padding: 0.3rem 0.2rem; font-size: 0.85rem; }
+/* the chart moves over so that the floating editor does not hide it */
+html.chart-table-land.leg-card-open #chart-panel { padding-right: min(20.4rem, calc(52vw + 0.4rem)); }
+html.chart-table-land.leg-card-open.leg-card-at-start #chart-panel { padding-right: 0.4rem; padding-left: min(20.4rem, calc(52vw + 0.4rem)); }
+html.chart-table-land .leg-card[hidden] { display: none; }
+html.chart-table-land .leg-card.at-start { right: auto; left: 0.2rem; top: 0.2rem; }
+html.chart-table-land .leg-card-bar, html.chart-table-land .leg-card-actions { grid-column: 1 / -1; }
+html.chart-table-land .leg-card-turn { flex-direction: column; justify-content: flex-end; }
+html.chart-table-land .leg-card-turn input { width: 100%; }
+html.chart-table-land .land-only { display: block; }
+html.chart-table-land #save-widget, html.chart-table-land #mobile-hud-bar { display: none; }  /* both are back in "Page view" and in portrait */
+html.chart-table-land body.has-mobile-hud { padding-top: 0; }
+html.chart-table-land.leg-card-open #sail-dock { display: none; }                          /* the floating editor has its own Undo and Sail */
+@media print { html.chart-table-land #chart-panel { position: static; } }
+/* a very short sideways screen: the wheels show the chosen line and half of its neighbours */
+@media (orientation: landscape) and (max-height: 340px) {
+  html.chart-table-land .wheel { height: 88px; background: linear-gradient(transparent 22px, var(--surface) 22px, var(--surface) 66px, transparent 66px); }
+  html.chart-table-land .wheel::before, html.chart-table-land .wheel::after { height: 22px; }
+  html.chart-table-land .leg-card-turn button, html.chart-table-land .leg-card-turn input { min-height: 2rem; height: 2rem; padding: 0; }
+}
