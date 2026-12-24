@@ -163,3 +163,21 @@ def test_a_shift_drag_selects_ships_and_one_order_sends_them_all(base):
         page.keyboard.press("Escape")
         assert page.locator("#te-selection:not([hidden])").count() == 0
         assert page.errors == []
+
+
+def test_control_groups_save_with_ctrl_and_recall_with_the_number(base):
+    with desktop(base) as page:
+        page.locator("#te-roster [data-ship='2']").click(modifiers=["Shift"])
+        page.locator("#te-roster [data-ship='3']").click(modifiers=["Shift"])
+        page.keyboard.press("Control+Digit1")
+        page.keyboard.press("Escape")
+        page.focus("#te-colonies [data-colony=ferrum]")
+        page.keyboard.press("Control+Digit2")
+        assert page.evaluate("JSON.parse(localStorage['te-groups'])") == {"1": {"ships": ["2", "3"]}, "2": {"colony": "ferrum"}}
+        page.keyboard.press("Digit1")
+        assert "2 selected" in page.locator("#te-selection").inner_text()
+        page.keyboard.press("Digit2")
+        page.wait_for_function("TradeChart.view.zoom > 1.5")
+        page.wait_for_selector("#te-card:not([hidden])")
+        assert "Ferrum Forge" in page.locator("#te-card").inner_text()
+        assert page.errors == []

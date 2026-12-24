@@ -138,6 +138,7 @@ window.TradeUI = (function () {
     drawColonyBar();
   };
   ui.pickColony = function (id) {
+    ui.lastColony = id;
     if (!ui.routeStart) { ui.setStart(id); ui.say("Route starts at " + ui.colonyName(id)); return; }
     var from = ui.routeStart;
     ui.setStart(null);
@@ -365,6 +366,7 @@ window.TradeUI = (function () {
   ui.showCard = function (id, x, y) {
     if (!card || !ui.snap) return;
     cardFor = id && ui.colony(id) ? { id: id, x: x, y: y } : null;
+    if (cardFor) ui.lastColony = id;
     card.hidden = !cardFor;
     if (!cardFor) return;
     var html = cardHtml(ui.snap, id);
@@ -424,6 +426,7 @@ window.TradeUI = (function () {
     var colonies = controls.querySelector("#te-colonies");
     function focusCard(e) {
       var id = e.target.getAttribute && e.target.getAttribute("data-colony");
+      if (id) ui.lastColony = id;
       if (!id || !e.target.matches(":focus-visible")) return;
       var box = e.target.getBoundingClientRect();
       e.target.setAttribute("aria-describedby", "te-card");

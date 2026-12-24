@@ -307,7 +307,9 @@
       " (" + free + " can leave)</span><form class='te-form' data-te-form='group-send'><label>Send all to <select name='to' data-key='group-to'>" + options +
       "</select></label><button type='submit' class='secondary te-btn' data-key='group-go'" + (free ? "" : " disabled") + ">Send</button></form>" +
       ui.button("Priority: high", "groupPriority", { level: "high" }) + ui.button("Priority: normal", "groupPriority", { level: "normal" }) +
-      ui.button("Clear selection", "groupClear", {});
+      ui.button("Clear selection", "groupClear", {}) + "<form class='te-form' data-te-form='group-save'><label>Group <select name='n' data-key='group-n'>" +
+      "123456789".split("").map(function (n) { return "<option>" + n + "</option>"; }).join("") +
+      "</select></label><button type='submit' class='secondary te-btn' data-key='group-save'>Save group (Ctrl+number)</button></form>";
     if (html === selectionHtml || (selection.contains(document.activeElement) && document.activeElement.tagName === "SELECT")) return;
     selectionHtml = html;
     var chosen = selection.querySelector("select") && selection.querySelector("select").value;
@@ -355,5 +357,62 @@
     return true;
   });
   ui.onSnapshot(drawSelection);
+
+  /* ---- R4-TEPC-6: control groups. Ctrl+1..9 saves the selected ships (or the colony last pressed); 1..9 goes back. ---- */
+  var groupBar = ui.el("div", "te-groups", "te-tools");
+  groupBar.setAttribute("role", "group");
+  groupBar.setAttribute("aria-label", "Control groups");
+  tools.after(groupBar);
+  function groups() { return ui.get("groups", {}); }
+  function groupText(group) {
+    if (group.colony) return ui.colonyName(group.colony);
+    return (group.ships || []).map(function (id) { var s = ui.ship(id); return s ? s.name : "Ship " + id; }).join(", ");
+  }
+  function drawGroups() {
+    if (!ui.snap) return;
+    var all = groups();
+    var html = Object.keys(all).sort().map(function (n) {
+      return ui.button(n, "group", { n: n }, ' title="' + ui.esc(groupText(all[n])) + '" aria-label="Group ' + n + ": " + ui.esc(groupText(all[n])) + '"');
+    }).join("");
+    html = (html ? "<span class='te-roster-title'>Groups</span>" : "") + html;
+    if (groupBar.innerHTML !== html) groupBar.innerHTML = html;
+    groupBar.hidden = !html;
+  }
+  function saveGroup(n) {
+    var all = groups();
+    if (ui.selected.length) all[n] = { ships: ui.selected.slice() };
+    else if (ui.lastColony && ui.colony(ui.lastColony)) all[n] = { colony: ui.lastColony };
+    else { ui.say("Select ships or press a colony first"); return; }
+    ui.set("groups", all);
+    ui.say("Group " + n + " saved: " + groupText(all[n]));
+    drawGroups();
+  }
+  function recallGroup(n) {
+    var group = groups()[n];
+    if (!group) { ui.say("Group " + n + " is empty"); return; }
+    if (group.colony) {
+      if (!ui.colony(group.colony)) return;
+      ui.select([]);
+      chart.centreOn([group.colony]);
+      ui.lastColony = group.colony;
+      window.setTimeout(function () {
+        var at = chart.view.layout.nodes[group.colony];
+        if (at) { var client = chart.toClient(at); ui.showCard(group.colony, client[0], client[1]); }
+      }, 60);
+    } else {
+      ui.select((group.ships || []).filter(function (id) { return ui.ship(id); }));
+      chart.centreOn(ui.selected);
+    }
+    ui.say("Group " + n + ": " + groupText(group));
+  }
+  ui.actions.group = function (data) { recallGroup(data.n); };
+  ui.forms["group-save"] = function (form) { saveGroup(form.elements.n.value); };
+  document.addEventListener("keydown", function (e) {
+    var digit = /^(Digit|Numpad)([1-9])$/.exec(e.code || "");
+    if (!digit || e.altKey || typing(e.target)) return;
+    if (e.ctrlKey || e.metaKey) saveGroup(digit[2]); else if (!e.shiftKey) recallGroup(digit[2]); else return;
+    e.preventDefault();
+  });
+  ui.onSnapshot(drawGroups);
 
 })();
