@@ -106,7 +106,7 @@
       card.querySelectorAll("p").forEach((p) => p.remove());
       card.append(...lines(b, data).map((text) => desk.el("p", { text: text })));
     }
-    api.ui.panel.addEventListener("townview-drawn", () => { refreshCard(); });
+    api.ui.panel.addEventListener("townview-drawn", () => { refreshCard(); mark(); });
 
     // ---- compare with the neighbour --------------------------------------------------------
     function comparison(b, data) {
@@ -217,10 +217,68 @@
       if (i >= 0) open(i);
     });
 
-    // Escape closes what is on top before the window does.
+    // ---- Ctrl+F: find a building -----------------------------------------------------------
+    const input = desk.el("input", { type: "search", id: "desk-find-input", placeholder: "home, school, depot, Home 2…", autocomplete: "off" });
+    const count = desk.el("span", { class: "desk-find-count", role: "status" });
+    const next = desk.el("button", { type: "button", class: "secondary", text: "Next" });
+    const done = desk.el("button", { type: "button", class: "secondary", "aria-label": "Close find", text: "✕" });
+    const find = desk.el("div", { id: "desk-find" }, desk.el("label", { for: "desk-find-input", text: "Find " }), input, next, count, done);
+    find.hidden = true;
+    body.insertBefore(find, wrap);
+    const opener = desk.el("button", { type: "button", class: "secondary", id: "desk-find-button", text: "🔍 Find (Ctrl+F)" });
+    api.bar.appendChild(opener);
+    let matches = [], at = -1;
+
+    function search() {
+      const q = input.value.trim().toLowerCase();
+      matches = [];
+      api.buildings().forEach((b, i) => {
+        const hay = `${b.name} ${TYPE[b.type].words}`.toLowerCase();
+        // "Home 2" means exactly that one, not Home 12 or 20.
+        if (q && (/\d$/.test(q) ? b.name.toLowerCase().split(" of ")[0].endsWith(q) : hay.includes(q))) matches.push(i);
+      });
+      at = -1;
+      count.textContent = q ? desk.plural(matches.length, "match", "matches") : "";
+      mark();
+    }
+    function mark() {
+      api.svg.querySelectorAll(".townview-hit").forEach((n) => n.classList.toggle("desk-found", !find.hidden && matches.includes(indexOf(n))));
+    }
+    function step() {
+      if (!matches.length) return;
+      at = (at + 1) % matches.length;
+      api.select(matches[at]);
+      count.textContent = `${at + 1} of ${matches.length}: ${api.buildings()[matches[at]].name}`;
+    }
+    function openFind() {
+      find.hidden = false;
+      input.focus();
+      input.select();
+      search();
+    }
+    function closeFind() {
+      find.hidden = true;
+      mark();
+      stage.focus({ preventScroll: true });
+    }
+    opener.addEventListener("click", openFind);
+    input.addEventListener("input", search);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); step(); } });
+    next.addEventListener("click", step);
+    done.addEventListener("click", closeFind);
+
+    // Ctrl+F while the Town view is open, and Escape for whichever of these is on top (before the window closes).
     window.addEventListener("keydown", (e) => {
-      if (api.ui.panel.hidden || e.key !== "Escape") return;
+      if (api.ui.panel.hidden) return;
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        e.stopPropagation();
+        openFind();
+        return;
+      }
+      if (e.key !== "Escape") return;
       if (!menu.hidden) closeMenu(true);
+      else if (!find.hidden) closeFind();
       else if (!card.hidden) closeCard();
       else return;
       e.preventDefault();
