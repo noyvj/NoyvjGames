@@ -97,7 +97,7 @@
     var result = A.send({ action: "practice_start", seed: code, trays: Number($("practice-trays").value) });
     if (!result) return;
     if (!result.ok) { setText($("practice-status"), result.message); $("practice-seed").focus(); return; }
-    $("counter-panel").scrollIntoView({ block: "start" });
+    if (window.NOYVJ_LAYOUT !== "pc") $("counter-panel").scrollIntoView({ block: "start" });
     var first = $("rows").querySelector(".switch");
     if (first) first.focus({ preventScroll: true });
   }

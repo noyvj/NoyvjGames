@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Binary Bakery is complete for now: fourteen achievements that each show how close you are, and a Desktop layout with the counter as the stage, the order spike and hints beside it and everything else in icons and a Menu."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Binary Bakery has a front door and a manual: an opening screen with a short tutorial you can skip, an About page with the real facts and where they were read, this What's New list, a keyboard help card (press ?), optional soft sounds and a light theme."
     },
     {

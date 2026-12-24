@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="binary-bakery" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Binary Bakery - NoyvjGames</title>
 <meta name="description" content="A calm night bakery run by switches: every order is a number, and every number is a row of trays turned on or off. Nothing is timed. Working title.">
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-binary-bakery.svg">
@@ -147,6 +148,8 @@
   <section id="counter-panel" class="panel counter" aria-labelledby="counter-heading">
     <p id="slip-number" class="note slip-number"></p>
     <h2 id="counter-heading">The counter</h2>
+    <div class="counter-cols">
+    <div class="counter-slip">
     <div id="counter-art" class="counter-art"></div>
     <div class="slip-card">
       <p id="customer" class="customer"></p>
@@ -155,6 +158,8 @@
     </div>
     <p id="how" class="note"></p>
     <details id="code-card" class="code-card" open hidden><summary id="code-card-title">Codes</summary><div id="code-cells" class="code-cells"></div></details>
+    </div>
+    <div class="counter-work">
     <div id="rows" class="rows"></div>
     <p id="row-total" class="row-total helper-sum" hidden></p>
     <div id="carry" class="carry helper-sum" hidden></div>
@@ -167,6 +172,8 @@
     <div id="thanks-card" class="thanks-card" hidden>
       <p class="thanks-title">Ding. The drawer is warm.</p>
       <p id="thanks-text" class="story-text"></p>
+    </div>
+    </div>
     </div>
   </section>
 

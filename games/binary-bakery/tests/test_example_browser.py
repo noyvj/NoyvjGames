@@ -42,3 +42,30 @@ def test_no_sideways_scroll_and_big_switches_on_a_narrow_screen(base, width):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_save_widgets_path_round_trips_and_new_game_asks_before_emptying(base):
+    with playwright.sync_playwright() as p:
+        browser, page = open_game(p, base)
+        try:
+            page.wait_for_selector("#rows .switch")
+            page.get_by_role("button", name="2 tray, Off").click()
+            page.get_by_test_id("binary-bakery-ring").click()
+            # exactly what shared/save-widget.js does: get_state() out, load_state(toPy(...)) back in
+            page.evaluate("""() => {
+                const g = window.pyodide.globals;
+                const proxy = g.get('get_state')();
+                window.__save = JSON.stringify(proxy.toJs({ dict_converter: Object.fromEntries }));
+                g.get('handle')(JSON.stringify({ action: 'reset' }));
+                g.get('load_state')(window.pyodide.toPy(JSON.parse(window.__save)));
+            }""")
+            assert '"served":["a1"]' in page.evaluate("window.__save")
+            assert page.locator("#stat-served").inner_text() == "1/42", "a loaded save redraws the page"
+            page.goto(base + "index.html")
+            page.locator('#opening-screen [data-action="new"]').click(timeout=90000)
+            page.get_by_role("button", name="Skip, just play").click()
+            page.locator("#confirm-dialog-overlay").get_by_role("button", name="Cancel").click()
+            assert page.locator("#stat-served").inner_text() == "1/42", "Cancel keeps the bakery"
+            assert page.page_errors == []
+        finally:
+            browser.close()

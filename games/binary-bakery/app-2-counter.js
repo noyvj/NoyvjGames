@@ -229,7 +229,7 @@
       var btn = e.target.closest("[data-slip]");
       if (!btn) return;
       A.send({ action: "slip", id: btn.getAttribute("data-slip") });
-      $("counter-panel").scrollIntoView({ block: "start" });
+      if (window.NOYVJ_LAYOUT !== "pc") $("counter-panel").scrollIntoView({ block: "start" });
       var first = $("rows").querySelector(".switch:not([aria-disabled])");
       if (first) first.focus({ preventScroll: true });
     });

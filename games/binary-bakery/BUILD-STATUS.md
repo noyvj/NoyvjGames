@@ -16,8 +16,11 @@ Updated after every milestone. Read `planning/binary-bakery-plan.md`, `CLAUDE.md
 
 - M6: `achievements.json` (14), panel, unlock message, reachability test.
 
+- M7: `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, `register.json`, docs, changelog. Desktop boot checked in headless Chromium at 1280x800.
+
 ## Next
-- M7 Desktop boot and wrap-up.
+- Nothing in this folder. Hub registration (QI-37-R) is a separate step: `python3 scripts/register_game.py binary-bakery` (`register.json` is ready; `shared/seed.py` and `seed.js` are already precached).
 
 ## Open problems / notes
-- (none yet)
+- Not checked with a real screen reader or a real phone.
+- Questions for the owner: the two open ones in the plan were answered (helpers on by default, no negative numbers).
