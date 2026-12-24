@@ -4,11 +4,13 @@
   "use strict";
   const api = window.ChampUI;
   const KEY = "champ-best-scores";
+  const LEDGER = { gg: "gendergarden" }; // panels whose practice-ledger name differs
   const GAMES = [
     ["blitz", "⚡", "Greetings and basics, against the clock"], ["sprint", "🏃", "Passé composé in 60 seconds"],
     ["racer", "🏁", "Race the rival with verbs"], ["boutique", "👗", "Serve clothes and colours"], ["cafe", "☕", "Take café orders"],
     ["pairs", "🧩", "Match French and English"], ["gaps", "🕳️", "Fill the grammar gap"], ["listenpick", "🎧", "Hear it, pick it"],
-    ["wordorder", "🔀", "Put the words in order"], ["amis", "🎭", "Spot the false friends"], ["crossword", "✏️", "Today's mots croisés"],
+    ["wordorder", "🔀", "Put the words in order"], ["amis", "🎭", "Spot the false friends"],
+    ["gg", "🌷", "Sort nouns into le and la beds"], ["crossword", "✏️", "Today's mots croisés"],
     ["market", "🧺", "Market day"], ["village", "🏘️", "Village requests"], ["voyage", "⛵", "A voyage"],
   ];
 
@@ -48,7 +50,7 @@
       const name = toggle.textContent.trim().replace(/^(Hide|Close) /, "").replace(/^[^\p{L}\p{N}]+/u, "");
       words.appendChild(api.el("strong", "", name));
       words.appendChild(api.el("span", "champ-game-what", what));
-      const right = (ledger[key] || [0, 0])[0];
+      const right = (ledger[LEDGER[key] || key] || [0, 0])[0];
       words.appendChild(api.el("span", "champ-game-best",
         best[key] ? "Best score: " + best[key] : right ? right + " right so far" : "Not played yet"));
       card.appendChild(words);

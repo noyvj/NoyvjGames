@@ -94,6 +94,7 @@ PRACTICE_MODES = {
     "quick": "Quick water",
     "fiveminute": "Five-minute set",
     "offlineset": "Offline set",
+    "gendergarden": "Gender Garden",
     "wateropts": "Water options",
     "pairs": "Word Match",
     "gaps": "Grammar Gaps",

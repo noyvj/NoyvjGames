@@ -166,7 +166,40 @@ def credit_correct(plot, surface):
     kind = water_plot(plot)
     if kind is not None:
         _note_credit(surface, plot, kind)
+    if plot is not None:
+        note_week_play(plot.sequence, surface)
     return kind
+
+
+# CHMG-32, the Semester Map: right answers per week in each minigame. Week sequence number -> {mode: count}.
+MAP_GAMES = ("blitz", "sprint", "racer", "boutique", "cafe", "pairs", "gaps", "listenpick", "wordorder",
+             "crossword", "market", "village", "voyage", "gendergarden", "remix")
+week_play = {}  # changed in place only
+
+
+def note_week_play(sequence, mode):
+    """A minigame was played on a week's words (other surfaces, like Review, are not minigames and are not counted)."""
+    if mode in MAP_GAMES:
+        counts = week_play.setdefault(int(sequence), {})
+        counts[mode] = min(99999, counts.get(mode, 0) + 1)
+
+
+def saved_week_play():
+    """The save entry: {} until a minigame has been played."""
+    if not week_play:
+        return {}
+    return {"week_play": {str(seq): dict(counts) for seq, counts in week_play.items()}}
+
+
+def load_week_play(raw):
+    week_play.clear()
+    weeks = {plot.sequence for plot in state.plots}
+    for key, counts in (raw.items() if isinstance(raw, dict) else ()):
+        if not (isinstance(key, str) and key.isdigit() and int(key) in weeks and isinstance(counts, dict)):
+            continue
+        kept = {mode: min(99999, n) for mode, n in counts.items() if mode in MAP_GAMES and type(n) is int and n > 0}
+        if kept:
+            week_play[int(key)] = kept
 
 
 def credit_review_plot(plot, surface):

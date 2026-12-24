@@ -170,6 +170,8 @@ ELEMENT_IDS = [
     "cloze-panel",
     "matrix-toggle-button",
     "matrix-panel",
+    "gg-toggle-button",
+    "gg-panel",
     "crossword-toggle-button",
     "crossword-panel",
     "layout-toggle-button",

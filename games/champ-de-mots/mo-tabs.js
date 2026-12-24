@@ -14,7 +14,7 @@
       ["detective-toggle-button", "detective-panel"], ["cloze-toggle-button", "cloze-panel"],
       ["matrix-toggle-button", "matrix-panel"], ["placement-button", "placement-panel"], ["next-day-button"]],
     games: [["blitz"], ["sprint"], ["racer"], ["boutique"], ["cafe"], ["pairs"], ["gaps"], ["listenpick"], ["wordorder"], ["amis"],
-      ["crossword"], ["market"], ["village"], ["voyage"]].map(([key]) => [key + "-toggle-button", key + "-panel"]),
+      ["gg"], ["crossword"], ["market"], ["village"], ["voyage"]].map(([key]) => [key + "-toggle-button", key + "-panel"]),
     me: [["dashboard", "📊"], ["achievements"], ["calendar"], ["recap"], ["stickers"], ["shop"], ["legend"], ["settings"],
       ["changelog"], ["report-log"], ["howto"], ["focus"], ["mascot"], ["seasons"], ["layout"], ["visit"], ["hardcore"]]
       .map(([key]) => [key + "-toggle-button", key + "-panel"]).concat([["tutorial-restart-button"]]),

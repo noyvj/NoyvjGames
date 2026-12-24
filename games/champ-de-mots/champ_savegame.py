@@ -5,6 +5,8 @@ Part of the split of the old single-file game.py: see "File map" in games/champ-
 import narrative_log
 
 import champ_runstate as runstate
+from champ_gendergarden import load_garden, saved_garden
+from champ_growth import load_week_play, saved_week_play
 from champ_rules import DEFAULT_EASE, STAGE_RANK, STAGE_SEED
 from champ_model import _plot_record, _reset_plot, _validated_answer_log, answer_log, state
 from champ_calendar import _validated_study_days
@@ -82,6 +84,9 @@ def get_state():
         "achievements_earned": achievement_ids_earned(),
         # The last three answers per plot (the hover card), only once something has been answered.
         **({"plot_answers": dict(answer_log)} if answer_log else {}),
+        # The Semester Map's minigame marks and Gender Garden's beds, only once used.
+        **saved_week_play(),
+        **saved_garden(),
         # L13 -- opt-in study-buddy preference; only written when on, so
         # the default save is unchanged.
         **({"study_buddy": True} if runstate.study_buddy_enabled else {}),
@@ -166,6 +171,8 @@ def load_state(data):
     load_voyage(data.get("voyage"))
     answer_log.clear()
     answer_log.update(_validated_answer_log(data.get("plot_answers"), state.plots_by_id))
+    load_week_play(data.get("week_play"))
+    load_garden(data.get("gender_garden"))
     _planner_cache.clear()
     # Z11 "My Reports" -- an old save predating this feature simply has no
     # "report_log" key, which sanitize() already treats as "empty list",

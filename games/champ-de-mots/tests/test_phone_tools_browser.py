@@ -150,7 +150,7 @@ def test_the_five_minute_set_button_runs_ten_words_and_shows_a_summary(page):
 def test_the_games_tab_is_a_lobby_of_large_cards_with_best_scores(page):
     page.click("#champ-tabs [data-tab=games]")
     cards = page.locator("#champ-sheet .champ-game-card")
-    assert cards.count() == 14
+    assert cards.count() == 15
     assert cards.nth(0).bounding_box()["height"] >= 80 and cards.nth(0).bounding_box()["width"] > 270
     page.click("#champ-tabs [data-tab=farm]")
     page.evaluate("() => { document.getElementById('blitz-score-display').innerText = 'Score: 240'; }")
@@ -213,3 +213,16 @@ def test_landscape_typing_keeps_question_box_and_accents_together(page):
     assert bar["height"] < 60  # one row of accent keys
     page.click("#review-close-button")
     page.set_viewport_size({"width": 320, "height": 640})
+
+
+def test_gender_garden_sorts_a_noun_by_tapping_a_bed(page):
+    page.click("#champ-tabs [data-tab=games]")
+    page.click("#champ-sheet [data-for=gg-toggle-button]")
+    page.wait_for_selector("#gg-panel", state="visible")
+    page.click("#gg-start-button")
+    assert box(page, "#gg-le-button")["height"] >= 44
+    page.click("#gg-la-button")
+    assert page.inner_text("#gg-feedback")
+    page.click("#champ-tabs [data-tab=games]")
+    page.click("#champ-tabs [data-tab=farm]")
+    page.wait_for_selector("#gg-panel", state="hidden")

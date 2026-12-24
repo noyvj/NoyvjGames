@@ -1,0 +1,9 @@
+/* The extra minigame panels (CHMG-29 to 32). Kept out of the farm stylesheets so they may move a little. */
+.gg-noun { font-size: 2rem; font-weight: 700; margin: 0.3rem 0; }
+.gg-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.gg-choices button { flex: 1 1 8rem; max-width: 14rem; min-height: 3rem; }
+.gg-beds { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+.gg-bed { border-radius: 12px; padding: 0.5rem; background: #5a3d26; color: #fdf6ea; border: 3px solid #8a6238; text-align: left; }
+.gg-bed--f { background: #4d3050; border-color: #8c5c90; }
+.gg-bed-title { margin: 0 0 0.3rem; font-size: 0.95rem; color: inherit; }
+.gg-plant { display: inline-block; margin: 0.1rem 0.35rem 0.1rem 0; font-size: 0.85rem; overflow-wrap: anywhere; }
