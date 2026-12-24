@@ -1,0 +1,88 @@
+// R4-THPC, Desktop only: the round details window (THPC-9). Reads desk_data(); changes nothing in the run.
+(function () {
+  "use strict";
+  const desk = window.ThawDesk;
+  if (!desk) return;
+  const { el, KEYS, NAMES } = desk;
+
+  // A table: head is a list of column names, rows lists of cell text; the first cell of a row is its header.
+  function table(caption, head, rows) {
+    return el("table", { class: "desk-table" }, el("caption", { text: caption }),
+      el("thead", null, el("tr", null, ...head.map((h) => el("th", { scope: "col", text: h })))),
+      el("tbody", null, ...rows.map((cells) => el("tr", null,
+        ...cells.map((c, i) => el(i ? "td" : "th", { scope: i ? null : "row", text: String(c) }))))));
+  }
+  desk.table = table;
+
+  // --- THPC-9: one round in full ------------------------------------------------------------------------------------
+  let round = 1;
+  const nav = el("div", { class: "desk-tools" });
+  const body = el("div");
+  const panel = desk.windowPanel("desk-round-panel", "Round details", "\u{1F50E} Round details", "Details", () => show());
+  const prev = el("button", { type: "button", class: "secondary", text: "\u2190 Earlier round", onclick: () => { round -= 1; show(); } });
+  const next = el("button", { type: "button", class: "secondary", text: "Later round \u2192", onclick: () => { round += 1; show(); } });
+  nav.append(prev, next, el("span", { class: "desk-hint", text: "Double-click a point on any graph, or press Enter on a focused one, to open that round." }));
+  panel.append(nav, body);
+
+  function lastRound(d) { return Math.max(0, ...KEYS.map((key) => d.regions[key].temp.length)); }
+
+  function show() {
+    const d = desk.data();
+    body.textContent = "";
+    const max = d ? lastRound(d) : 0;
+    if (!max) { body.append(el("p", { text: "Advance a round first: there is nothing to look at yet." })); prev.disabled = next.disabled = true; return; }
+    round = Math.max(1, Math.min(max, round));
+    prev.disabled = round <= 1;
+    next.disabled = round >= max;
+    const i = round - 1;
+    const rows = KEYS.filter((key) => key !== "d" || d.dShown).map((key) => {
+      const r = d.regions[key];
+      if (i >= r.temp.length) return [NAMES[key], "no reading", "", "", ""];
+      const before = i ? r.temp[i - 1] : r.start;
+      return [NAMES[key], desk.deg(d, r.temp[i], true), desk.deg(d, r.temp[i] - before, true), desk.pct(r.damp[i]),
+        r.accel[i] === null ? "not recorded" : r.accel[i].toFixed(2) + "x"];
+    });
+    body.append(table(`Round ${round}`, ["Region", "Temperature", "Rise this round", "Dampening", "Warming speed"], rows));
+    const events = d.log.filter((e) => e.round === round);
+    body.append(el("h3", { text: "Scientist's log for this round" }),
+      events.length ? el("ul", { class: "desk-list" }, ...events.map((e) => el("li", { text: `Region ${e.region}: ${e.text}` })))
+        : el("p", { text: "No key moments recorded for this round (the log keeps the newest and any pinned ones)." }));
+  }
+
+  desk.openRound = function (n) {
+    round = n;
+    if (panel.hidden) panel.hidden = false; else show();
+  };
+
+  // The small graphs on the page (and in the other windows' copies) open their round too.
+  function pointsOf(graph) {
+    try { return JSON.parse(graph.getAttribute("data-pts") || "[]"); } catch (e) { return []; }
+  }
+  function roundOf(point) {
+    const found = point && /Round (\d+)/.exec(point[2]);
+    return found ? Number(found[1]) : null;
+  }
+  document.addEventListener("dblclick", (e) => {
+    const graph = e.target.closest && e.target.closest(".mini-temp-graph-svg[data-pts]");
+    if (!graph || !graph.getScreenCTM) return;
+    const pt = graph.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const x = pt.matrixTransform(graph.getScreenCTM().inverse()).x;
+    const best = pointsOf(graph).reduce((a, p) => (!a || Math.abs(p[0] - x) < Math.abs(a[0] - x) ? p : a), null);
+    const n = roundOf(best);
+    if (n) { e.preventDefault(); desk.openRound(n); }
+  });
+  document.addEventListener("keydown", (e) => {
+    const graph = e.target.matches && e.target.matches(".mini-temp-graph-svg[data-pts]") ? e.target : null;
+    if (!graph || e.key !== "Enter") return;
+    const points = pointsOf(graph);
+    const n = roundOf(points[Number(graph.getAttribute("data-sel") || points.length - 1)]);
+    if (n) { e.preventDefault(); desk.openRound(n); }
+  });
+  // The chart draws its own double-click (the panes call openRound themselves).
+  if (desk.chart) desk.chart.chart.addEventListener("dblclick", (e) => {
+    const i = desk.chart.indexAt(e);
+    if (i !== null) desk.openRound(i + 1);
+  });
+  desk.onRender(() => { if (!panel.hidden) show(); });
+})();

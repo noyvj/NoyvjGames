@@ -131,3 +131,9 @@ html[data-theme="light"] .desk-mark--c { fill: #5b33b5; }
 html[data-theme="light"] .desk-mark--d { fill: #a5122b; }
 .desk-tools button[aria-pressed="true"] { outline: 2px solid #ffd666; }
 .desk-hint { font-size: 0.75rem; opacity: 0.75; }
+.desk-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.desk-table caption { text-align: left; font-weight: 600; padding: 0.2rem 0; }
+.desk-table th, .desk-table td { border-bottom: 1px solid rgba(140, 160, 255, 0.22); padding: 0.25rem 0.5rem; text-align: left; }
+.desk-table thead th { position: sticky; top: 3.2rem; background: var(--pc-window-bg, #16151d); }
+html[data-theme="light"] .desk-table thead th { background: #fbf6ec; }
+.desk-list { margin: 0.2rem 0; padding-left: 1.1rem; font-size: 0.85rem; }
