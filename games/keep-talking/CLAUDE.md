@@ -19,8 +19,8 @@ Source: the Quick ideas round (E1), owner-approved: "two players each see half o
 | 2 | Solo UI | Panel and Manual screens, Pim, solo roles, answer entry, save contract. Playable slice (solo) | Done |
 | 3 | More modules | Dials, Lamps, Maze, 24 more jobs (36 in all), hint ladder, three-goals strip. First complete game | Done |
 | 4 | Invite links | Invite link parsing, role choice, two-browser play, tamper-proof link validator, Endless mode | Done |
-| 5 | Standard kit | Opening screen, tutorial, settings, About, What's New, keyboard help, light theme, accessibility pass | Not started |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
+| 5 | Standard kit | Opening screen, tutorial, settings, About, What's New, keyboard help, light theme, accessibility pass | Done |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 
 ## Working conventions
