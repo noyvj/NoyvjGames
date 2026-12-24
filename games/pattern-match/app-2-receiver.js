@@ -12,6 +12,7 @@
     var t = A.view.tape;
     var tabs = $("chapter-tabs");
     var active = t.practice ? null : t.chapter;
+    var tabHadFocus = tabs.contains(document.activeElement);      // a rebuild must not drop a keyboard player back to the top of the page
     if (changed(tabs, active + ":" + A.view.chapters.map(function (c) { return c.done; }).join())) {
       A.view.chapters.forEach(function (chapter) {
         var b = el("button", "chapter-tab" + (chapter.number === active ? " current" : ""));
@@ -22,9 +23,11 @@
         b.appendChild(el("span", "count", chapter.done + "/" + chapter.total + (chapter.done === chapter.total ? " ✓" : "")));
         tabs.appendChild(b);
       });
+      if (tabHadFocus && tabs.querySelector(".current")) tabs.querySelector(".current").focus({ preventScroll: true });
     }
     var row = $("tape-row");
     var shown = A.view.chapters[(active || 1) - 1];
+    var rowHadFocus = row.contains(document.activeElement);
     if (!changed(row, (active || "p") + ":" + shown.tapes.map(function (s) { return [s.cleared, s.par, s.current].join(); }).join(";"))) return;
     if (t.practice) return;
     shown.tapes.forEach(function (s) {
@@ -37,6 +40,7 @@
       b.appendChild(el("span", "tape-state", (s.cleared ? "✓" : "·") + (s.par ? "★" : "")));
       row.appendChild(b);
     });
+    if (rowHadFocus && row.querySelector(".current")) row.querySelector(".current").focus({ preventScroll: true });
   }
 
   function lineStatus(t, row) {

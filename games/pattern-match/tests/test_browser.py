@@ -1,5 +1,7 @@
 """The real page in a headless browser: play, hints, practice, save and reload, keyboard, a narrow screen."""
 
+import os
+
 import pytest
 
 from browser_helpers import open_game
@@ -103,4 +105,38 @@ def test_an_achievement_toasts_once_and_the_panel_ticks_it(base):
         page.reload()
         page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
         assert "unlocked" not in page.inner_text("#toast")
+        browser.close()
+
+
+def test_the_desktop_boot_plays_without_scrolling_the_page(base):
+    with sync_api.sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 1366, "height": 768}, service_workers="block")
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base + "pc.html#play")
+        page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        assert page.locator("#pc-stage > #receiver-panel").count() == 1
+        page.fill("#pattern", "TERN")
+        page.wait_for_function("document.querySelector('#status').textContent.startsWith('Tape cleared')")
+        page.locator('button.pc-icon-button', has_text="🧰").click()
+        assert page.locator("#toolbox-panel").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight + 1")
+        page.screenshot(path=os.environ.get("PM_SHOT", os.devnull) if os.environ.get("PM_SHOT") else None)
+        assert errors == []
+        browser.close()
+
+
+def test_keyboard_focus_stays_on_the_tape_and_chapter_buttons(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.focus("#tape-row .tape-btn:nth-child(2)")
+        page.keyboard.press("Enter")
+        assert page.inner_text("#tape-title") == "Call Sign"
+        assert page.evaluate("document.activeElement.getAttribute('data-tape')") == "c1t2"
+        page.focus('[data-chapter="3"]')
+        page.keyboard.press("Enter")
+        assert page.evaluate("document.activeElement.getAttribute('data-chapter')") == "3"
         browser.close()
