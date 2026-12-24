@@ -70,3 +70,23 @@ def test_nudges_ask_and_answer(harness):
                        ("POST", "/users/me/nudges", {"username": "ivo", "game": "signal"})]
     assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert h.errors == []
+
+
+def test_gifts_give_and_shelf(harness):
+    data = {"accept_gifts": False, "sent_today": False, "friends": ["mara"],
+            "keepsakes": [{"game": "sol", "keepsake": "a pocket sun"}],
+            "received": [{"id": "k1", "from": "<i>ivo</i>", "game": "canopy", "keepsake": "a seedling", "date": "2026-12-24"}]}
+    h = open_page(harness, {("GET", "/users/me/gifts"): data, ("PUT", "/users/me/gifts/settings"): dict(data, accept_gifts=True),
+                            ("POST", "/users/me/gifts"): dict(data, sent_today=True)}, size=(360, 740))
+    card = h.page.locator("#sc-gifts")
+    card.wait_for()
+    assert "a seedling (Canopy) from <i>ivo</i>" in card.inner_text() and card.locator("i").count() == 0
+    card.locator("input[type=checkbox]").check()
+    h.page.wait_for_function("document.querySelector('#sc-gifts .sc-status').textContent === 'Saved.'")
+    h.page.click("#sc-gifts button:has-text('Give it')")
+    h.page.wait_for_function("document.querySelector('#sc-gifts .sc-status').textContent === 'Given.'")
+    assert not h.page.is_visible("#sc-gifts form") and "Another one tomorrow" in card.inner_text()
+    assert sent(h) == [("PUT", "/users/me/gifts/settings", {"accept_gifts": True}),
+                       ("POST", "/users/me/gifts", {"username": "mara", "game": "sol"})]
+    assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert h.errors == []

@@ -617,3 +617,29 @@ class HintNudge(Base):
     wish_id = Column(String, ForeignKey("hint_wishes.id"), nullable=False, index=True)
     sender_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     day = Column(String, nullable=False)
+
+
+class GiftSetting(Base):
+    """QI-48: whether this account accepts keepsake gifts from friends (off unless switched on). A new table, so
+    create_all builds it."""
+
+    __tablename__ = "gift_settings"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    accept_gifts = Column(Boolean, nullable=False, default=False, server_default=false())
+
+
+class KeepsakeGift(Base):
+    """QI-48: one keepsake (a game slug, see catalogue.py) from one friend to another. One per sender per UTC day.
+    `dismissed` keeps the row, so putting a gift away does not give the sender a second one that day. A new table,
+    so create_all builds it."""
+
+    __tablename__ = "keepsake_gifts"
+    __table_args__ = (UniqueConstraint("sender_id", "day", name="uq_gift_per_day"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    sender_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    recipient_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False)  # "YYYY-MM-DD" (UTC)
+    dismissed = Column(Boolean, nullable=False, default=False, server_default=false())

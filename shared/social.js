@@ -3,6 +3,7 @@
  *   <div id="social-mount" data-parts="groups"></div>
  *   <script src="shared/hub-auth.js"></script> <script src="shared/social.js"></script>
  *   groups     private board groups joined with an invite code (signed in)
+ *   gifts      one keepsake a day to a friend who accepts them, and your shelf (signed in)
  *   nudges     "I am stuck on <game>" for friends, and the one-tap nudge they can send back (signed in)
  * Everything here is opt-in, nothing a player types is ever shown to another player (an invite code is the only
  * thing typed), and every name or line from the server is written with textContent. A card stays hidden when the
@@ -299,7 +300,68 @@
     await load();
   }
 
-  const PARTS = { groups: groupsPart, nudges: nudgesPart };
+  // ---- QI-48: keepsake gifts --------------------------------------------------------------
+  async function giftsPart() {
+    if (!token()) return;
+    const section = card("sc-gifts", "Keepsakes");
+    section.append(el("p", "hub-note", "Each game where you have earned something gives you its keepsake. You can give one a day to a friend who accepts them. It is only a memento: you keep yours, it unlocks nothing and nobody ever needs one."));
+    const accept = tick("Let friends send me keepsakes");
+    const form = el("form", "sc-row");
+    const whoLabel = el("label", "", "Friend ");
+    const who = document.createElement("select");
+    whoLabel.append(who);
+    const whatLabel = el("label", "", "Keepsake ");
+    const what = document.createElement("select");
+    whatLabel.append(what);
+    const give = button("Give it");
+    give.type = "submit";
+    form.append(whoLabel, whatLabel, give);
+    const note = el("p", "hub-note");
+    const status = statusLine();
+    const shelf = el("ul", "sc-list");
+    shelf.setAttribute("aria-label", "Keepsakes you were given");
+    section.append(accept.label, form, note, status, shelf);
+
+    function render(data) {
+      accept.input.checked = Boolean(data.accept_gifts);
+      who.textContent = "";
+      data.friends.forEach((name) => { const o = el("option", "", name); o.value = name; who.append(o); });
+      what.textContent = "";
+      data.keepsakes.forEach((k) => { const o = el("option", "", gameName(k.game) + ": " + k.keepsake); o.value = k.game; what.append(o); });
+      form.hidden = !data.friends.length || !data.keepsakes.length || data.sent_today;
+      note.textContent = data.sent_today ? "You have given today's keepsake. Another one tomorrow (UTC)."
+        : !data.keepsakes.length ? "Earn something in a game and save it to your account to collect its keepsake."
+          : !data.friends.length ? "None of your friends accept keepsakes yet." : "";
+      shelf.textContent = "";
+      data.received.forEach((g) => {
+        const li = el("li", "", g.keepsake + " (" + gameName(g.game) + ") from " + g.from + ", " + g.date);
+        li.append(button("Put away", "Put away " + g.keepsake + " from " + g.from, () => act("DELETE", "/users/me/gifts/" + encodeURIComponent(g.id), null, "Put away.")));
+        shelf.append(li);
+      });
+    }
+
+    async function act(method, path, body, okText) {
+      const res = await api(method, path, body);
+      status.textContent = res.ok ? okText : failText(res);
+      if (res.ok && res.data && Array.isArray(res.data.received)) render(res.data);
+      return res;
+    }
+    accept.input.addEventListener("change", async () => {
+      const res = await act("PUT", "/users/me/gifts/settings", { accept_gifts: accept.input.checked }, "Saved.");
+      if (!res.ok) accept.input.checked = !accept.input.checked;
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (who.value && what.value) act("POST", "/users/me/gifts", { username: who.value, game: what.value }, "Given.");
+    });
+
+    const res = await api("GET", "/users/me/gifts");
+    if (!res.ok || !res.data || !Array.isArray(res.data.received)) return;
+    section.hidden = false;
+    render(res.data);
+  }
+
+  const PARTS = { groups: groupsPart, nudges: nudgesPart, gifts: giftsPart };
 
   async function start() {
     style();

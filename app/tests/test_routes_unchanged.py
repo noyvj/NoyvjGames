@@ -131,6 +131,10 @@ EXPECTED_ROUTES = [
     ("PUT", "/users/me/nudges/wishes/{game_id}"),
     ("DELETE", "/users/me/nudges/wishes/{game_id}"),
     ("POST", "/users/me/nudges"),
+    ("GET", "/users/me/gifts"),
+    ("PUT", "/users/me/gifts/settings"),
+    ("POST", "/users/me/gifts"),
+    ("DELETE", "/users/me/gifts/{gift_id}"),
 ]
 
 

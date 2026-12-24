@@ -5,7 +5,7 @@ the routes, the authentication and the rate limiting.
 What the server holds about an account (and so what export and delete cover):
   users, auth_sessions, saves (claimed and slotted), save_snapshots (Z-10), leaderboard_entries,
   score_entries, score_profiles, feedback written while signed in, helpful_votes
-  cast while signed in, user_profiles (Z-7/Y-1), the friend tables (Y-4), board groups (QI-46), hint requests and nudges (QI-47), shared run codes (FY-55), a shared Champ de Mots farm and its care packages (L-12), the activity-feed switch (Y-11), challenges (Z-2), update_pins (Y-17) and bug_reports the player chose to link to the account (Z-17).
+  cast while signed in, user_profiles (Z-7/Y-1), the friend tables (Y-4), board groups (QI-46), hint requests and nudges (QI-47), keepsake gifts (QI-48), shared run codes (FY-55), a shared Champ de Mots farm and its care packages (L-12), the activity-feed switch (Y-11), challenges (Z-2), update_pins (Y-17) and bug_reports the player chose to link to the account (Z-17).
 What it does NOT link to an account, so cannot export or remove by account:
   ratings (the hub's star widget and in-game prompts), answer_reports (Le Champ de
   Mots), pool_days totals and the opt-in visit counter. None of those rows carries
@@ -31,6 +31,7 @@ import challenges
 import farm_visits
 import friend_runs
 import friends
+import gifts
 import groups
 import nudges
 import profiles
@@ -117,6 +118,7 @@ def build_export(db: Session, user: User, now: Optional[datetime] = None) -> dic
         "friends": _friends_block(db, user),
         "board_groups": groups.export_block(db, user.id),   # QI-46
         "hint_nudges": nudges.export_block(db, user.id),   # QI-47
+        "keepsakes": gifts.export_block(db, user.id),   # QI-48
         "challenges": _challenges_block(db, user),
         "shared_runs": friend_runs.mine(db, user.id),   # FY-55
         "farm_visits": farm_visits.export_block(db, user.id),   # L-12
@@ -217,6 +219,7 @@ def delete_account(db: Session, user: User) -> dict:
     removed["farm_shares"] = db.query(FarmShare).filter(FarmShare.user_id == uid).delete(synchronize_session=False)
     removed["board_groups"] = groups.delete_for(db, uid)   # QI-46
     nudges.delete_for(db, uid)   # QI-47
+    gifts.delete_for(db, uid)   # QI-48
     for model in (ActivitySetting, FriendSettings, FriendActivity, UpdatePins):
         db.query(model).filter(model.user_id == uid).delete(synchronize_session=False)
     removed["profile"] = db.query(UserProfile).filter(UserProfile.user_id == uid).delete(synchronize_session=False)
