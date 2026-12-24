@@ -127,6 +127,35 @@
     });
   }
 
+  // R4-PX-5: every contact goal stays in view. Pressing one goes to its planet (if it is in range).
+  function renderGoals() {
+    var list = $("contact-goals");
+    var goals = A.view.goals || [];
+    goals.forEach(function (goal, index) {
+      var item = list.children[index];
+      if (!item) {
+        item = document.createElement("li");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.addEventListener("click", function () {
+          if (button.getAttribute("aria-disabled") === "true") return;
+          A.currentPlanet = button.dataset.planet;
+          A.send({ action: "open" });
+        });
+        item.appendChild(button);
+        list.appendChild(item);
+      }
+      var state = goal.contact ? "✔ done" : (goal.unlocked ? "open" : "not in range yet");
+      var b = item.firstChild;
+      b.dataset.planet = goal.planet;
+      b.setAttribute("aria-disabled", String(!goal.unlocked));
+      b.setAttribute("aria-current", String(goal.planet === A.currentPlanet));
+      b.className = goal.contact ? "goal-done" : "";
+      b.textContent = "Planet " + goal.number + " (" + state + "): " + goal.goal;
+    });
+    while (list.children.length > goals.length) list.removeChild(list.lastChild);
+  }
+
   var knownUnlocked = { pulse: null, compound: null, bridge: null, tally: null, turning: null };
   var PLANET_IDS = ["pulse", "compound", "bridge", "tally", "turning"];
   function tabLabel(n, info) {
@@ -149,6 +178,7 @@
       tab.setAttribute("aria-pressed", String(A.currentPlanet === id));
       $("planet-" + id).hidden = A.currentPlanet !== id;
     });
+    renderGoals();
     var goal = A.view.goal || "";
     var done = planets[A.currentPlanet].contact;
     var line = done ? "Contact made. The crew has what it needs from this planet." : "Crew request: " + goal;

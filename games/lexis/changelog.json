@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "All the contact goals now stay in view under the planet tabs, each showing whether it is open, done or still out of range. Pressing one goes to that planet."
+    },
+    {
       "date": "2026-12-24",
       "entry": "A hint ladder on every planet: how to look, then one sign, then everything received so far. It is free and nothing shows until you ask."
     },

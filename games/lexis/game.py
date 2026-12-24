@@ -266,6 +266,13 @@ def _home_view():
     }
 
 
+def _goals_view(planets):
+    """The open contact goals (R4-PX-5): every world in view, in any order, with where each one stands."""
+    known = PLANETS if planets["bridge"]["contact"] and planets["compound"]["contact"] else PLANETS[:3]
+    return [{"planet": p, "number": i + 1, "goal": GOALS.get(p) or far.GOALS[p], "contact": planets[p]["contact"],
+             "unlocked": planets[p]["unlocked"]} for i, p in enumerate(known)]
+
+
 def _view(planet):
     if planet in far.PLANETS:
         view = far.view(state, planet)
@@ -277,6 +284,7 @@ def _view(planet):
         view = _compound_view() if planet == "compound" else _pulse_view()
     view.update(_extras())
     view["home"] = _home_view()
+    view["goals"] = _goals_view(view["planets"])
     view["museum"] = museum.get_museum_data(state)
     view["evidence"] = _evidence_view()
     view["senders"] = senders.view(state.flags, *_case_gates())
