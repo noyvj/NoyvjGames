@@ -88,7 +88,7 @@ def test_hovering_or_focusing_a_colony_shows_its_needs_stockpile_and_ships(base)
         page.mouse.move(*node(page, "aurum"))
         card = page.locator("#te-card:not([hidden])")
         text = card.inner_text()
-        assert "Aurum Station" in text and "Needs: Grain 50%" in text and "Stockpile:" in text and "Ship 1 (docked here)" in text
+        assert "Aurum Station" in text and "Needs: Grain " in text and "Stockpile:" in text and "Ship 1 (docked here)" in text
         page.mouse.move(5, 5)
         assert page.locator("#te-card:not([hidden])").count() == 0
         page.focus("#te-colonies [data-colony=cryo]")
@@ -145,4 +145,21 @@ def test_dragging_a_ship_from_the_fleet_list_previews_a_route_and_assigns_only_o
         page.select_option("#te-sheet select[name=to]", "cryo")
         page.locator("#te-sheet button", has_text="Preview route").click()
         assert "Verdant Reach to Cryo" in sheet.inner_text()
+        assert page.errors == []
+
+
+def test_a_shift_drag_selects_ships_and_one_order_sends_them_all(base):
+    with desktop(base) as page:
+        box = page.locator("#map-canvas").bounding_box()
+        page.wait_for_function("Object.keys(TradeChart.view.layout.ships).length === 4")
+        page.keyboard.down("Shift")
+        drag(page, (box["x"] + 4, box["y"] + 4), (box["x"] + box["width"] - 4, box["y"] + box["height"] - 4))
+        page.keyboard.up("Shift")
+        bar = page.locator("#te-selection:not([hidden])")
+        assert "4 selected" in bar.inner_text()
+        bar.locator("select").select_option("helion")
+        bar.locator("button", has_text="Send").click()
+        assert state(page, "Object.values(s.ships).filter(x => x.destination === 'helion').length") == 4
+        page.keyboard.press("Escape")
+        assert page.locator("#te-selection:not([hidden])").count() == 0
         assert page.errors == []

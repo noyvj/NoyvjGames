@@ -136,6 +136,37 @@
     ui.openShipMenu(id, at[0], at[1]);
   };
 
+  /* ---- R4-TEPC-1: the chart over the whole window ---- */
+  var panel = document.getElementById("map-panel");
+  var zoomGroup = panel && panel.querySelector(".te-zoom");
+  if (!zoomGroup) return;
+  var tools = ui.el("div", "te-tools", "te-tools");
+  tools.setAttribute("role", "group");
+  tools.setAttribute("aria-label", "Chart tools");
+  zoomGroup.after(tools);
+  function toolButton(id, label, act, pressed) {
+    var holder = ui.el("span");
+    holder.innerHTML = ui.button(label, act, {}, pressed === undefined ? "" : ' aria-pressed="' + pressed + '"');
+    var button = holder.firstChild;
+    button.id = id;
+    tools.appendChild(button);
+    return button;
+  }
+
+  var full = toolButton("te-full-button", "Full window (F)", "full", false);
+  function setFull(on) {
+    panel.classList.toggle("te-full", on);
+    full.setAttribute("aria-pressed", String(on));
+    chart.reset();
+  }
+  ui.actions.full = function () { setFull(!panel.classList.contains("te-full")); };
+  keys.f = ui.actions.full;
+  ui.escape.push(function () {
+    if (!panel.classList.contains("te-full") || ui.sheetOpen() || ui.routeStart) return false;
+    setFull(false);
+    return true;
+  });
+
   /* ---- R4-TEPC-4: the fleet list; drag a ship onto a route (or a colony) to assign it, with a profit preview ---- */
   var mapPanel = document.getElementById("map-panel");
   var roster = ui.el("div", "te-roster", "te-roster");
@@ -259,34 +290,70 @@
     return true;
   });
 
-  /* ---- R4-TEPC-1: the chart over the whole window ---- */
-  var panel = document.getElementById("map-panel");
-  var zoomGroup = panel && panel.querySelector(".te-zoom");
-  if (!zoomGroup) return;
-  var tools = ui.el("div", "te-tools", "te-tools");
-  tools.setAttribute("role", "group");
-  tools.setAttribute("aria-label", "Chart tools");
-  zoomGroup.after(tools);
-  function toolButton(id, label, act, pressed) {
-    var holder = ui.el("span");
-    holder.innerHTML = ui.button(label, act, {}, pressed === undefined ? "" : ' aria-pressed="' + pressed + '"');
-    var button = holder.firstChild;
-    button.id = id;
-    tools.appendChild(button);
-    return button;
+  /* ---- R4-TEPC-5: box-select ships (Shift+drag, or the Select ships button) and give them one order ---- */
+  var selection = ui.el("div", "te-selection", "te-selection");
+  selection.hidden = true;
+  if (mapCanvas) mapCanvas.after(selection);
+  var selectionHtml = "";
+  function drawSelection() {
+    if (!ui.snap) return;
+    ui.selected = ui.selected.filter(function (id) { return ui.ship(id); });
+    selection.hidden = !ui.selected.length;
+    if (selection.hidden) { selectionHtml = ""; return; }
+    var ships = ui.selected.map(ui.ship);
+    var free = ships.filter(function (s) { return s.canOrder; }).length;
+    var options = ui.snap.colonies.map(function (c) { return "<option value='" + c.id + "'>" + ui.esc(c.name) + "</option>"; }).join("");
+    var html = "<span class='te-selected-names'>" + ships.length + " selected: " + ui.esc(ships.map(function (s) { return s.name; }).join(", ")) +
+      " (" + free + " can leave)</span><form class='te-form' data-te-form='group-send'><label>Send all to <select name='to' data-key='group-to'>" + options +
+      "</select></label><button type='submit' class='secondary te-btn' data-key='group-go'" + (free ? "" : " disabled") + ">Send</button></form>" +
+      ui.button("Priority: high", "groupPriority", { level: "high" }) + ui.button("Priority: normal", "groupPriority", { level: "normal" }) +
+      ui.button("Clear selection", "groupClear", {});
+    if (html === selectionHtml || (selection.contains(document.activeElement) && document.activeElement.tagName === "SELECT")) return;
+    selectionHtml = html;
+    var chosen = selection.querySelector("select") && selection.querySelector("select").value;
+    selection.innerHTML = html;
+    if (chosen) selection.querySelector("select").value = chosen;
   }
-
-  var full = toolButton("te-full-button", "Full window (F)", "full", false);
-  function setFull(on) {
-    panel.classList.toggle("te-full", on);
-    full.setAttribute("aria-pressed", String(on));
-    chart.reset();
+  ui.select = function (ids) {
+    ui.selected = ids.slice();
+    ui.say(ids.length ? ids.length + " ships selected" : "Selection cleared");
+    drawSelection();
+    drawRoster();
+    chart.redraw();
+  };
+  function toggle(id) {
+    var at = ui.selected.indexOf(id);
+    ui.select(at === -1 ? ui.selected.concat(id) : ui.selected.filter(function (s) { return s !== id; }));
   }
-  ui.actions.full = function () { setFull(!panel.classList.contains("te-full")); };
-  keys.f = ui.actions.full;
+  chart.on.box = function (ids) { ui.select(ids); };
+  ui.chipClick = function (id, event) {
+    if (!(event && (event.shiftKey || event.ctrlKey || event.metaKey)) && !chart.selectMode) return false;
+    toggle(id);
+    return true;
+  };
+  var openShipFromChart = chart.on.ship;
+  chart.on.ship = function (id, e) {
+    if (e && (e.shiftKey || chart.selectMode)) toggle(id); else openShipFromChart(id, e);
+  };
+  var selectButton = toolButton("te-select-button", "Select ships", "selectMode", false);
+  ui.actions.selectMode = function () {
+    chart.selectMode = !chart.selectMode;
+    selectButton.setAttribute("aria-pressed", String(chart.selectMode));
+    ui.say(chart.selectMode ? "Select mode: drag a box, or press ships in the fleet list" : "Select mode off");
+  };
+  ui.forms["group-send"] = function (form) {
+    var to = form.elements.to.value;
+    var sent = ui.call("send_many", { ships: ui.selected, to: to }) || [];
+    ui.refresh();
+    ui.say(sent.length + " ships sent to " + ui.colonyName(to));
+  };
+  ui.actions.groupPriority = function (data) { ui.selected.forEach(function (id) { ui.setPriority(id, data.level); }); };
+  ui.actions.groupClear = function () { ui.select([]); };
   ui.escape.push(function () {
-    if (!panel.classList.contains("te-full") || ui.sheetOpen() || ui.routeStart) return false;
-    setFull(false);
+    if (!ui.selected.length || ui.sheetOpen()) return false;
+    ui.select([]);
     return true;
   });
+  ui.onSnapshot(drawSelection);
+
 })();

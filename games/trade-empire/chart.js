@@ -94,6 +94,11 @@ window.TradeChart = (function () {
     var p = chart.toWorld(clientX, clientY);
     var ship = nearest(view.layout.ships, p[0], p[1], Math.max(8, 13 / view.scale));
     var node = nearest(view.layout.nodes, p[0], p[1], Math.max(NODE_R, 24 / view.scale));
+    // A ship dot sits on a colony's rim: the colony still wins where the pointer is nearer its middle.
+    if (ship && node) {
+      var at = view.layout.nodes[node], on = view.layout.ships[ship];
+      if (Math.hypot(at[0] - p[0], at[1] - p[1]) < Math.hypot(on[0] - p[0], on[1] - p[1])) ship = null;
+    }
     return { node: node, ship: ship, x: p[0], y: p[1] };
   };
   /* The closest line among [{from, to}] under the pointer, or null. */
@@ -158,6 +163,28 @@ window.TradeChart = (function () {
   }
   chart.emit = emit;
 
+  var box = null;
+  function drawBox(x1, y1, x2, y2) {
+    if (x1 === undefined) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "te-box";
+      box.setAttribute("aria-hidden", "true");
+      document.body.appendChild(box);
+    }
+    box.hidden = false;
+    box.style.left = Math.min(x1, x2) + "px";
+    box.style.top = Math.min(y1, y2) + "px";
+    box.style.width = Math.abs(x2 - x1) + "px";
+    box.style.height = Math.abs(y2 - y1) + "px";
+  }
+  function shipsInside(x1, y1, x2, y2) {
+    return Object.keys(view.layout.ships).filter(function (id) {
+      var at = chart.toClient(view.layout.ships[id]);
+      return at[0] >= Math.min(x1, x2) && at[0] <= Math.max(x1, x2) && at[1] >= Math.min(y1, y2) && at[1] <= Math.max(y1, y2);
+    });
+  }
+
   /* ---- pointer and keyboard input ---- */
   function wire(target) {
     var drag = null;
@@ -172,7 +199,8 @@ window.TradeChart = (function () {
       var hit = chart.hit(e.clientX, e.clientY);
       var touch = e.pointerType === "touch";
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, hit: hit, moved: false, mode: "tap", touch: touch };
-      if (!touch && hit.node && !hit.ship && !e.shiftKey && !e.altKey) drag.mode = "route";
+      if (!touch && !hit.node && !hit.ship && (e.shiftKey || chart.selectMode)) drag.mode = "box"; // R4-TEPC-5
+      else if (!touch && hit.node && !hit.ship && !e.shiftKey && !e.altKey) drag.mode = "route";
       else if (!hit.node && !hit.ship && (!touch || view.zoom > 1.01)) drag.mode = "pan";
       if (target.setPointerCapture) { try { target.setPointerCapture(e.pointerId); } catch (err) { /* synthetic event */ } }
     });
@@ -184,7 +212,9 @@ window.TradeChart = (function () {
       }
       if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
       drag.moved = true;
-      if (drag.mode === "pan") {
+      if (drag.mode === "box") {
+        drawBox(drag.x, drag.y, e.clientX, e.clientY);
+      } else if (drag.mode === "pan") {
         chart.panBy(e.clientX - drag.lastX, e.clientY - drag.lastY);
       } else if (drag.mode === "route") {
         var p = chart.toWorld(e.clientX, e.clientY);
@@ -199,6 +229,11 @@ window.TradeChart = (function () {
       if (!drag || e.pointerId !== drag.id) return;
       var done = drag;
       drag = null;
+      if (done.mode === "box" && done.moved) {
+        drawBox();
+        if (!cancelled) emit("box", shipsInside(done.x, done.y, e.clientX, e.clientY));
+        return;
+      }
       if (done.mode === "route" && done.moved) {
         chart.draft = null;
         var end = cancelled ? { node: null } : chart.hit(e.clientX, e.clientY);

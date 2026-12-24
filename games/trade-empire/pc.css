@@ -162,7 +162,10 @@ html[data-theme="light"] #ledger-ribbon { color: #1b2033; }
 .cartel-row button, .exchange-order-row button, .bp-design-row button, .lab-actions button, .chain-ship-buttons button { width: auto; flex: 0 0 auto; }
 
 /* --- the interactive chart (R4-TEPC-1): the canvas takes all the room the stage has ------------------------------ */
-html[data-layout="pc"] #map-panel > #map-canvas.te-chart { width: 100%; height: auto; aspect-ratio: auto; align-self: stretch; }
+html[data-layout="pc"] #map-panel > #map-canvas.te-chart { width: 100%; height: auto; aspect-ratio: auto; align-self: stretch; min-height: min(22rem, 46vh); }
+/* The chart is the stage: it keeps that height, and the strips under it scroll into view on a short screen. */
+html[data-layout="pc"] #pc-stage { overflow-y: auto; }
+html[data-layout="pc"] #pc-stage > #map-panel { flex: 1 0 auto; }
 html[data-layout="pc"] #map-panel > .te-route-hint:not([hidden]) { display: block; margin: 0; font-size: 0.82rem; }
 #map-panel > .te-chart-controls { margin: 0; flex: 0 0 auto; gap: 0.25rem 0.6rem; }
 html[data-layout="pc"] #map-panel .te-btn { min-height: 30px; min-width: 32px; padding: 0.15rem 0.55rem; font-size: 0.74rem; }
@@ -187,3 +190,10 @@ html[data-layout="pc"] #pc-side .ship-header { display: flex; align-items: cente
 .te-ghost { position: fixed; z-index: 710; pointer-events: none; max-width: 18rem; background: #141726; color: #eaeaf0; font-size: 0.78rem;
   border: 1px solid #9fe0ff; border-radius: 10px; padding: 0.35rem 0.6rem; }
 .te-ghost[hidden] { display: none; }
+
+/* R4-TEPC-5: box selection */
+#te-box { position: fixed; z-index: 300; pointer-events: none; border: 1.5px dashed #ffffff; background: rgba(159, 224, 255, 0.18); }
+#te-box[hidden] { display: none; }
+.te-selection { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; flex: 0 0 auto; font-size: 0.78rem; }
+.te-selection[hidden] { display: none; }
+.te-selection .te-form select { min-height: 30px; font-size: 0.76rem; padding: 0.1rem 0.3rem; }

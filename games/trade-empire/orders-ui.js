@@ -316,6 +316,13 @@ window.TradeUI = (function () {
       ctx.textAlign = "center";
       ctx.fillText(level === "high" ? "▲" : "▼", at[0], at[1] - 10);
     });
+    (ui.selected || []).forEach(function (id) {
+      var at = view.layout.ships[id];
+      if (!at) return;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(at[0] - 9, at[1] - 9, 18, 18);
+    });
     if (chart.dropLane && nodes[chart.dropLane.from] && nodes[chart.dropLane.to]) {
       line(ctx, nodes[chart.dropLane.from], nodes[chart.dropLane.to], "#ffffff", 5);
     }
