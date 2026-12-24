@@ -11,6 +11,7 @@ import unicodedata
 from js import document
 
 import champ_minigames_clock as clock
+from champ_growth import note_week_play
 from champ_calendar import study_today
 from champ_extras import is_open, register_extra, ui_button, ui_text
 from champ_model import state
@@ -216,6 +217,7 @@ def check_word(plot_id, given):
     if not correct:
         puzzle["message"] = "Not that word. The crossing letters may help: try again, nothing is lost."
         return False
+    note_week_play(state.plots_by_id[plot_id].sequence, "crossword")
     puzzle["solved"].add(plot_id)
     puzzle["message"] = f"Yes: {state.plots_by_id[plot_id].items[0]['fr']}."
     if is_complete():

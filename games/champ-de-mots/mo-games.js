@@ -11,7 +11,8 @@
     ["pairs", "🧩", "Match French and English"], ["gaps", "🕳️", "Fill the grammar gap"], ["listenpick", "🎧", "Hear it, pick it"],
     ["wordorder", "🔀", "Put the words in order"], ["amis", "🎭", "Spot the false friends"],
     ["gg", "🌷", "Sort nouns into le and la beds"], ["remix", "🔁", "Tutorial formats, your weeks"],
-    ["pinball", "🎱", "Send nouns to le, la, les, lui, en, y"], ["crossword", "✏️", "Today's mots croisés"],
+    ["pinball", "🎱", "Send nouns to le, la, les, lui, en, y"],
+    ["semmap", "🗺️", "Each week a town, lit by your games"], ["crossword", "✏️", "Today's mots croisés"],
     ["market", "🧺", "Market day"], ["village", "🏘️", "Village requests"], ["voyage", "⛵", "A voyage"],
   ];
 
@@ -53,7 +54,7 @@
       words.appendChild(api.el("span", "champ-game-what", what));
       const right = (ledger[LEDGER[key] || key] || [0, 0])[0];
       words.appendChild(api.el("span", "champ-game-best",
-        best[key] ? "Best score: " + best[key] : right ? right + " right so far" : "Not played yet"));
+        key === "semmap" ? "A map, not a score" : best[key] ? "Best score: " + best[key] : right ? right + " right so far" : "Not played yet"));
       card.appendChild(words);
       grid.appendChild(card);
     });

@@ -6,6 +6,7 @@ Part of the split of the old single-file game.py: see "File map" in games/champ-
 
 import random
 
+from champ_growth import note_week_play
 from champ_extras import register_extra, ui_button, ui_text
 from champ_grading import check_question_answer
 from champ_model import state
@@ -111,6 +112,9 @@ def answer_request(given):
     if not correct:
         village_visit["note"] = f"Not quite. {name} waits while you have another go."
         return False
+    asked = state.plots_by_id.get(question.get("plot_id"))
+    if asked is not None:
+        note_week_play(asked.sequence, "village")
     before = level_of(points_of(npc_id))[0]
     village[npc_id] = {"points": points_of(npc_id) + 1, "day": state.current_day}
     number, level, _next = level_of(points_of(npc_id))

@@ -140,6 +140,7 @@ _PART_NAMES = (
     "champ_visit",
     "champ_practice",
     "champ_wateropts",
+    "champ_semmap",
     "champ_farm",
     "champ_renderer",
     "champ_desk",

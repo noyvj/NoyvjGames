@@ -62,7 +62,7 @@ const CHAMP_PY_MODULES = [
   "champ_voyage.py",
   "champ_visit.py",
   "champ_practice.py",
-  "champ_wateropts.py",
+  "champ_wateropts.py", "champ_semmap.py",
   "champ_farm.py",
   "champ_renderer.py",
   "champ_desk.py",

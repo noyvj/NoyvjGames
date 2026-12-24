@@ -176,6 +176,8 @@ ELEMENT_IDS = [
     "remix-panel",
     "pinball-toggle-button",
     "pinball-panel",
+    "semmap-toggle-button",
+    "semmap-panel",
     "crossword-toggle-button",
     "crossword-panel",
     "layout-toggle-button",

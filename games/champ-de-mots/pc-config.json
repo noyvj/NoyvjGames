@@ -186,6 +186,11 @@
       "Pronoun Pinball"
     ],
     [
+      "semmap-panel",
+      "semmap-toggle-button",
+      "Semester Map"
+    ],
+    [
       "layout-panel",
       "layout-toggle-button",
       "Farm layout"
@@ -367,6 +372,7 @@
       "#gg-toggle-button",
       "#remix-toggle-button",
       "#pinball-toggle-button",
+      "#semmap-toggle-button",
       "#layout-toggle-button",
       "#market-toggle-button",
       "#village-toggle-button",

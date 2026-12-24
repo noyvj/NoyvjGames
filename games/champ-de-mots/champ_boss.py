@@ -7,6 +7,7 @@ Part of the split of the old single-file game.py: see "File map" in games/champ-
 
 import random
 
+from champ_growth import note_week_play
 from champ_achievements import market_wins
 from champ_extras import register_extra, ui_button, ui_text
 from champ_grading import check_question_answer
@@ -95,6 +96,9 @@ def answer_stall(given):
     record_practice("market", correct)
     armed, fight["armed"] = fight["armed"], False
     if correct:
+        fought = state.plots_by_id.get(fight["plot_id"])
+        if fought is not None:
+            note_week_play(fought.sequence, "market")
         if water_plot(state.plots_by_id.get(fight["plot_id"])) == WATER_FULL:
             fight["watered"] += 1
         damage = SPECIAL_DAMAGE if armed else 1
