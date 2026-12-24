@@ -148,6 +148,7 @@
       A.askThen("last-line-reset", "Erase the run, your best wave and every record? This cannot be undone.", "Erase it all", function () {
         if (A.replay) A.endReplay();
         A.selected = null;
+        A.knownEarned = null;
         send({ action: "reset" });
       }, false);
     });

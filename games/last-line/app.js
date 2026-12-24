@@ -11,12 +11,14 @@
     A.wirePanel();
     A.wireReplay();
     A.wireCampaign();
+    A.wireKit();
     A.settingsChanged = function () { if (A.view) A.render(); };
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.lastLineRefresh = function () {
       if (!A.engine) return;
       if (A.replay) A.endReplay();
       A.selected = null;
+      A.knownEarned = null;
       send({ action: "open" });
     };
   }
@@ -28,6 +30,7 @@
   }
 
   async function boot() {
+    var changelog = A.loadChangelog();
     var pyodide = await window.loadPyodide();
     var files = A.SHARED_MODULES.map(function (n) { return ["../../shared/" + n, n]; })
       .concat(A.DATA_FILES.concat(A.ENGINE_MODULES).map(function (n) { return [n, n]; }));
@@ -45,6 +48,7 @@
     }
     $("engine-status").textContent = "";
     send({ action: "open" });
+    await changelog;
     if (window.MobileDock) window.MobileDock.init("#send-dock");
     if (window.MobileHud) window.MobileHud.init([{ selector: "#stat-wave", label: "Wave" }, { selector: "#stat-gold", label: "Gold" }, { selector: "#stat-lives", label: "Lives" }]);
   }

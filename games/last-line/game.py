@@ -18,6 +18,7 @@ import json
 
 import seed as noyvj_seed
 
+import achievements
 import campaign
 import progress
 import run as run_mod
@@ -46,6 +47,9 @@ class Game:
         run = self.run.to_dict()
         if run:
             data["run"] = run
+        earned = achievements.earned(self.meta)
+        if earned:
+            data["achievements_earned"] = earned       # written for the hub's dashboard, never read back (load() has no line for it)
         if data:
             data["schema"] = SCHEMA
         return data
@@ -73,7 +77,8 @@ class Game:
                "words": view_mod.words(run, board, rows), "last": self.last,
                "run": {"mode": run.mode, "seed": run.seed, "wave": run.wave, "gold": run.gold, "lives": run.lives, "max_lives": run.max_lives,
                        "over": run.over, "built": len(run.towers)},
-               "best_wave": self.meta.best_wave, "counts": dict(self.meta.counts), "campaign": self._campaign_view()}
+               "best_wave": self.meta.best_wave, "counts": dict(self.meta.counts), "campaign": self._campaign_view(),
+               "achievements": achievements.view(self.meta), "achievements_summary": achievements.summary(self.meta)}
         if replay:
             out["replay"] = replay
         return out

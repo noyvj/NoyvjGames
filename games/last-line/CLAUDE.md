@@ -23,7 +23,7 @@ Classic tower defense: place and upgrade defenses along a winding path against e
 | 6 | Settings + confirm + content JSON | As baseline milestone 4 | Done: settings (text size, board and replay toggles, replay speed, health numbers, motion, contrast, theme), confirm dialogs for sell / new run / erase, `towers.json`, `enemies.json`, `waves.json` checked on load |
 | 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Done: 12 gardens in `levels.json` (twin gates at 5, raised plinths at 10), stars by lives kept, `shared/level-select.js`; every level three-star proved by `tools/solve_campaign.py` plans replayed in tests |
 | 8 | Leaderboard | Register the board in `app/leaderboards.py`, `shared/leaderboard.js` include, run-end report, opt-in copy | Not started |
-| 9 | Achievements + changelog | As baseline milestone 5 | Not started |
+| 9 | Achievements + changelog | As baseline milestone 5 | Done: 18 achievements (`achievements.py`, `achievements.json`), panel, toast, `changelog.json` and What's New |
 | 10 | Onboarding + mobile + perf | As baseline milestone 6; the tutorial must teach the forecast markers | Not started |
 | 11 | Hub integration + ship | As baseline milestone 7 | Not started |
 | 12 | Pass 2 | Prune verb, more towers and enemies, scouting upgrade, second growth style, optional weekly seed board, visual pass | Not started |

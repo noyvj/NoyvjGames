@@ -93,3 +93,14 @@ button[disabled], button[aria-disabled="true"] { opacity: 0.55; cursor: default;
 .result-card { border: 3px double var(--ok); border-radius: 12px; background: var(--surface); padding: 0.4rem 0.7rem; margin: 0.4rem 0; }
 .result-card h3 { margin: 0.1rem 0; }
 #board-sub { margin: 0 0 0.3rem; }
+
+/* What's New, achievements. */
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ach-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border-color: var(--ok); border-width: 2px; }
+.ach-list .tick { display: inline-block; min-width: 4rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
+.ach-list li.earned .tick { border-style: double; border-width: 3px; }
+.achievements-count { font-weight: 700; }
