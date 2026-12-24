@@ -14,6 +14,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   move {cells: [[x, y], ...]}  the finger passed over these neighbouring cells, in order
   end                          the finger came up (a tap on a line's end takes one cell back); may carry a `result`
   undo | clear | clear_line {line}   take back the last touch | empty the board | empty one line
+  redo | jump {step}           put back an undone change | go to a place in the view's `history` list (not saved)
   lock {line}                  protect a finished line so nothing can cut it, or unlock it again (never saved)
   hint                         climb one more rung of the hint ladder (nudge, hint, answer) for this board
   load_answer                  lay the stored layout on the board (after the answer rung; never on Hard)
@@ -200,6 +201,8 @@ class Game:
             "tally": dict(self.tally),
             "result": self.result,
             "can_undo": bool(self.draw.history),
+            "can_redo": bool(self.draw.future),
+            "history": self.draw.steps(),
         }
         if with_svg or self.svg_due:
             view["board"]["svg"] = render.board_svg(b)
@@ -309,6 +312,20 @@ def handle(request_json):
             g.result = None
         else:
             ok, message = False, "Nothing to undo."
+    elif action == "redo":
+        if d.redo():
+            g.result = None
+        else:
+            ok, message = False, "Nothing to redo."
+    elif action == "jump":
+        step = request.get("step")
+        back = isinstance(step, int) and step < len(d.history)
+        if not isinstance(step, int) or isinstance(step, bool) or not d.jump(step):
+            ok, message = False, "The board is already there."
+        else:
+            g.result = None
+            if back:
+                g.tally["undos"] += 1
     elif action == "clear":
         if not d.clear():
             ok, message = False, ("Only locked lines are left. Unlock one to clear it." if d.paths else "The board is already empty.")
@@ -352,7 +369,7 @@ def handle(request_json):
     else:
         return json.dumps({"error": "unknown action " + repr(action)})
     g._count()
-    if action in ("undo", "clear", "clear_line"):
+    if action in ("undo", "redo", "jump", "clear", "clear_line"):
         g._record()
     return json.dumps(g.view(message, ok))
 

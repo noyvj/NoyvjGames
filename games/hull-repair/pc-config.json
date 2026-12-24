@@ -35,6 +35,7 @@
     ["Enter", "Pick up / put down a line"],
     ["Bksp", "Take a cell back"],
     ["Z", "Undo"],
+    ["Ctrl+Z / Ctrl+Y", "Undo / redo (or click the history list)"],
     ["Tab", "Pick up the next unjoined line (Shift+Tab: previous)"],
     ["C", "Pulse the open cells (board focused)"],
     ["L", "Lock or unlock a finished line (or right-click it)"],

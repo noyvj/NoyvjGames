@@ -215,6 +215,57 @@ window.addEventListener("load", function () {
     if (e.key === "f" || e.key === "F") setFocus(!root.classList.contains("focus-mode"));
   });
 
+  /* R4-HRPC-5: Ctrl+Z / Ctrl+Y (also Cmd, and Shift+Z to redo) and a list of this visit's changes; click one to go there. */
+  var past = document.createElement("details");
+  past.className = "pc-history panel";
+  past.open = lsGet("hull-repair-pc-history") !== "closed";
+  past.innerHTML = '<summary>History of this board</summary><div class="pc-history-buttons">' +
+    '<button type="button" id="history-undo-button">Undo (Ctrl+Z)</button><button type="button" id="history-redo-button">Redo (Ctrl+Y)</button></div>' +
+    '<ol id="history-list" reversed></ol>';
+  if (side) side.insertBefore(past, tools.nextSibling);
+  past.addEventListener("toggle", function () { lsSet("hull-repair-pc-history", past.open ? "open" : "closed"); });
+  var historyList = past.querySelector("#history-list");
+  function renderHistory() {
+    var v = window.hullRepairHistory && window.hullRepairHistory.view();
+    if (!v || !v.history) return;
+    past.querySelector("#history-undo-button").disabled = !v.can_undo;
+    past.querySelector("#history-redo-button").disabled = !v.can_redo;
+    var sig = v.board.id + v.history.map(function (h) { return h.label + (h.current ? "*" : ""); }).join("|");
+    if (historyList.dataset.sig === sig) return;
+    var hadFocus = historyList.contains(document.activeElement);
+    historyList.dataset.sig = sig;
+    historyList.textContent = "";
+    var later = false;
+    var now = null;
+    var items = v.history.map(function (h) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = h.label + (h.current ? " (now)" : "");
+      if (h.current) { b.setAttribute("aria-current", "step"); now = b; }
+      if (later) li.className = "undone";
+      if (h.current) later = true;
+      b.addEventListener("click", function () { window.hullRepairHistory.jump(h.step); });
+      li.appendChild(b);
+      return li;
+    });
+    items.reverse().forEach(function (li) { historyList.appendChild(li); });     // newest first
+    if (hadFocus && now) now.focus();
+  }
+  past.querySelector("#history-undo-button").addEventListener("click", function () { window.hullRepairHistory.undo(); });
+  past.querySelector("#history-redo-button").addEventListener("click", function () { window.hullRepairHistory.redo(); });
+  document.addEventListener("hull-repair-view", renderHistory);
+  renderHistory();
+  document.addEventListener("keydown", function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || !window.hullRepairHistory) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || t.tagName === "TEXTAREA" || t.tagName === "SELECT" ||
+              (t.tagName === "INPUT" && !/^(range|checkbox|radio|button)$/.test(t.type)))) return;
+    var key = e.key.toLowerCase();
+    if (key === "z" && !e.shiftKey) { e.preventDefault(); window.hullRepairHistory.undo(); }
+    else if (key === "y" || (key === "z" && e.shiftKey)) { e.preventDefault(); window.hullRepairHistory.redo(); }
+  });
+
   /* R4-HRPC-4: Tab on the board picks the next unjoined line (Shift+Tab the previous one); app.js does the picking, so the
      arrow keys, Backspace, Enter and Escape keep their meaning from the Classic layout. When no further line is left, Tab is
      not intercepted, so keyboard focus can always leave the board. */

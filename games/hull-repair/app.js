@@ -532,6 +532,7 @@
     renderGoalStrip();
     renderHints();
     renderHomeProgress();
+    document.dispatchEvent(new CustomEvent("hull-repair-view"));
   }
 
   // ---- sound (shared/sfx.js: generated in code, off unless the player turns it on, never the only signal) ----
@@ -542,7 +543,7 @@
   }
   function soundFor(request, previous) {
     if (!window.NoyvjSfx || !previous || !view || !previous.board || previous.board.id !== view.board.id) return;
-    if (["begin", "move", "end", "undo", "clear", "clear_line"].indexOf(request.action) < 0) return;
+    if (["begin", "move", "end", "undo", "redo", "jump", "clear", "clear_line"].indexOf(request.action) < 0) return;
     var was = lineStates(previous);
     var now = lineStates(view);
     var joined = false;
@@ -580,7 +581,7 @@
       announce(view.result.status === 2 ? "Room restored." : "Room patched. " + plural(view.result.empty, "cell", "cells") + " still empty.");
     }
     soundFor(request, previous);
-    if (request.action === "end" || request.action === "undo" || request.action === "clear" || request.action === "clear_line" || request.action === "pick" || request.action === "next" || request.action === "hint" || request.action === "load_answer") persist();
+    if (request.action === "end" || request.action === "undo" || request.action === "redo" || request.action === "jump" || request.action === "clear" || request.action === "clear_line" || request.action === "pick" || request.action === "next" || request.action === "hint" || request.action === "load_answer") persist();
     return result;
   }
 
@@ -690,6 +691,21 @@
   window.hullRepairLock = {
     atPointer: function (e) { lockAt(cellAt(e) || [kbd.x, kbd.y]); },
     atCursor: function () { lockAt([kbd.x, kbd.y]); },
+  };
+
+  // R4-HRPC-5 (Desktop): Undo, Redo and the history list. A line held by the keyboard is put down first.
+  function historyMove(request) {
+    if (!view || drag) return;
+    if (kbd.holding) { kbd.holding = false; send({ action: "end" }, true); }
+    var res = send(request);
+    if (res && res.ok === false && res.message) announce(res.message);
+    else if (res) announce(res.history.filter(function (h) { return h.current; })[0].label + ".");
+  }
+  window.hullRepairHistory = {
+    view: function () { return view; },
+    undo: function () { historyMove({ action: "undo" }); },
+    redo: function () { historyMove({ action: "redo" }); },
+    jump: function (step) { historyMove({ action: "jump", step: step }); },
   };
 
   // ---- keyboard drawing ----------------------------------------------------------------------------------------

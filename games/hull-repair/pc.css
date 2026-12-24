@@ -34,6 +34,16 @@ html[data-layout="pc"] .pc-hover-tip {
 }
 html[data-layout="pc"] .pc-hover-tip[hidden] { display: none; }
 
+/* R4-HRPC-5: the history of this board in the side column */
+html[data-layout="pc"] .pc-history { flex: 0 0 auto; margin: 0; }
+html[data-layout="pc"] .pc-history summary { cursor: pointer; font-weight: 700; }
+html[data-layout="pc"] .pc-history-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0; }
+html[data-layout="pc"] .pc-history-buttons button { flex: 1 1 7rem; font-size: 0.82rem; }
+html[data-layout="pc"] #history-list { list-style: none; margin: 0; padding: 2px; max-height: 12rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.2rem; }
+html[data-layout="pc"] #history-list button { width: 100%; text-align: left; font-size: 0.82rem; padding: 0.2rem 0.5rem; }
+html[data-layout="pc"] #history-list button[aria-current="step"] { border-color: var(--focus); border-width: 2px; font-weight: 700; }
+html[data-layout="pc"] #history-list li.undone button { border-style: dashed; color: var(--muted); }
+
 /* R4-HRPC-3: a locked line wears a padlock, and its chip has a pressed Lock button */
 html[data-layout="pc"] .lock-btn { font-size: 0.78rem; padding: 0.15rem 0.45rem; margin-left: 0.15rem; }
 html[data-layout="pc"] .lock-btn[aria-pressed="true"] { border-color: var(--focus); border-width: 2px; }
