@@ -613,6 +613,16 @@
        "n": "QA9",
        "text": "**The main list is down to the QA section, which you said to leave until closing time. Is it closing time, so I should start the code review, bug check, cleanup and load-time passes?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "CO1",
+       "text": "**Canopy co-op: partners do not see each other's usernames. Keep them hidden?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "CO2",
+       "text": "**Canopy saves now count towards the site median with no separate opt-in (only the combined figure is shown, and the Terms page says so). Is that acceptable?** Recommended: yes, it works like the existing community comparisons; say no if you want an opt-in switch.",
+       "answered": false
       }
      ]
     }

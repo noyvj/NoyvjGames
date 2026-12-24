@@ -529,3 +529,11 @@ Recommended: no, hints stay free; the site's rule is that nothing is lost.
 
 Recommended: yes.
 
+### CO1. Canopy co-op: partners do not see each other's usernames. Keep them hidden?
+
+Recommended: yes.
+
+### CO2. Canopy saves now count towards the site median with no separate opt-in (only the combined figure is shown, and the Terms page says so). Is that acceptable?
+
+Recommended: yes, it works like the existing community comparisons; say no if you want an opt-in switch.
+

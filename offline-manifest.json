@@ -597,7 +597,7 @@
     },
     {
      "path": "games/canopy/canopy_charts.py",
-     "bytes": 11739,
+     "bytes": 12977,
      "precached": true
     },
     {
@@ -647,7 +647,7 @@
     },
     {
      "path": "games/canopy/canopy_ghost.py",
-     "bytes": 6989,
+     "bytes": 8778,
      "precached": true
     },
     {
@@ -752,7 +752,7 @@
     },
     {
      "path": "games/canopy/canopy_savestate.py",
-     "bytes": 15692,
+     "bytes": 16008,
      "precached": true
     },
     {
@@ -817,7 +817,12 @@
     },
     {
      "path": "games/canopy/changelog.json",
-     "bytes": 24122,
+     "bytes": 24727,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/coop.js",
+     "bytes": 10244,
      "precached": true
     },
     {
@@ -852,7 +857,7 @@
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 59484,
+     "bytes": 59559,
      "precached": true
     },
     {
@@ -872,7 +877,7 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 64220,
+     "bytes": 64295,
      "precached": true
     },
     {
@@ -893,6 +898,11 @@
     {
      "path": "games/canopy/shortcuts.js",
      "bytes": 1674,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/site-median.js",
+     "bytes": 2405,
      "precached": true
     },
     {
@@ -917,7 +927,7 @@
     },
     {
      "path": "games/canopy/style-3-features.css",
-     "bytes": 23045,
+     "bytes": 23931,
      "precached": true
     },
     {
@@ -1290,7 +1300,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15411415,
+   "bytes": 15429048,
    "bytes_complete": true
   },
   "grid": {
