@@ -96,6 +96,25 @@ def extremes(phase, rhythm):
     return max(values), min(values)
 
 
+def mini(day, phase, rhythm):
+    """A small ring for the week view: the wave and the blocks, no labels."""
+    out = ['<svg class="us-mini" viewBox="0 0 340 340" aria-hidden="true">',
+           '<circle class="us-face" cx="170" cy="170" r="%s"/>' % (BLOCK_IN - 3), wave(phase, rhythm),
+           '<circle class="us-track" cx="170" cy="170" r="%s"/>' % ((BLOCK_IN + BLOCK_OUT) / 2)]
+    for hour in (0, 6, 12, 18):
+        x, y = point(hour * 60, BLOCK_OUT + 17)
+        out.append('<text class="us-mini-hour" x="%s" y="%s">%02d</text>' % (x, y + 9, hour))
+    for block in day:
+        info = BLOCKS[block["kind"]]
+        x, y = point(block["start"] + block["length"] / 2.0, (BLOCK_IN + BLOCK_OUT) / 2)
+        out.append('<path d="%s" fill="%s" class="us-mini-block"/>' % (sector(block["start"], block["length"], BLOCK_IN - 14, BLOCK_OUT),
+                                                                      info["colour"]))
+        if block["length"] >= 60:
+            out.append('<text class="us-mini-icon" x="%s" y="%s">%s</text>' % (x, y + 9, info["icon"]))
+    out.append("</svg>")
+    return "".join(out)
+
+
 def ring(day, phase, rhythm, selected=None, locked_label=True):
     out = ['<svg class="us-ring" viewBox="0 0 340 340" role="img" aria-label="The day as a 24-hour ring, with your blocks around a wave '
            'that shows when the body clock is brightest">', "<defs>", PATTERNS, "</defs>",

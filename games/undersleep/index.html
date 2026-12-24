@@ -102,6 +102,7 @@
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="week-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="week-panel">Week</button>
   </div>
   <p class="tagline">One small person, one day at a time. Fill the ring, keep a gentle routine and watch the home fill up. Nothing is timed and nothing is lost.</p>
 
@@ -143,6 +144,13 @@
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="settings-row"><button id="reset-button" type="button" data-testid="undersleep-reset">Start over</button> <span class="note">Erases every day, the home and the stories. It asks first.</span></div>
+  </section>
+  <section id="week-panel" class="panel pc-only" hidden aria-labelledby="week-heading">
+    <h2 id="week-heading">Week</h2>
+    <p class="note">Pick blocks on one day, press Ctrl+C (or Copy), then choose another day and press Ctrl+V (or Paste). With nothing picked, Copy takes the whole day. Delete removes what is picked.</p>
+    <p id="week-status" class="note strong" role="status"></p>
+    <div id="week-days" class="week-days"></div>
+    <div class="nav-row"><button id="week-off-button" type="button" hidden>Turn the weekly routine off</button></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
   <div id="difficulty-slot"></div>
@@ -203,6 +211,7 @@
   <section id="plan-panel" class="panel" aria-labelledby="plan-heading" tabindex="-1">
     <h2 id="plan-heading">Today</h2>
     <p id="clock-words" class="note"></p>
+    <p id="routine-note" class="note strong"></p>
     <div class="plan-columns">
       <div class="ring-column">
         <div id="ring-holder" class="ring-holder" data-testid="undersleep-ring"></div>
@@ -328,6 +337,7 @@
 <script src="app-6-you.js"></script>
 <script src="app-pc-plan.js"></script>
 <script src="app-pc-menu.js"></script>
+<script src="app-pc-week.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

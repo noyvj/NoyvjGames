@@ -201,6 +201,25 @@
     {
       "action": "split",
       "i": 0
+    },
+    {
+      "action": "week_paste",
+      "day": 2,
+      "blocks": [
+        [
+          "walk",
+          480,
+          30
+        ]
+      ]
+    },
+    {
+      "action": "week_remove",
+      "day": 2,
+      "j": 0
+    },
+    {
+      "action": "week_off"
     }
   ],
   "smoke_steps": 200

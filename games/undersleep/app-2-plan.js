@@ -122,6 +122,7 @@
   function renderDay() {
     var v = A.view;
     setText($("clock-words"), v.clock_words);
+    setText($("routine-note"), v.routine);
     A.svg($("ring-holder"), v.ring);
     setText($("covered-line"), v.covered);
     setText($("hidden-note"), v.hidden.length ? "Sitting out today because a fixed block is in the way: " + v.hidden.join(", ") + "." : "");

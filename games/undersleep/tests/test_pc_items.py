@@ -80,3 +80,19 @@ def test_split_makes_two_blocks_that_cover_the_same_time():
     assert [r["time"] for r in out["blocks"]] == ["10:00 to 12:00", "12:00 to 14:15"]
     call(action="add", kind="meal", start=900, length=15)
     assert not call(action="split", i=2)["ok"]
+
+
+def test_the_week_view_pastes_blocks_between_days_and_can_be_turned_off():
+    fresh()
+    call(action="add", kind="walk", start=480)
+    week = call(action="open", want=["week"])["week"]
+    assert not week["routine"] and len(week["days"]) == 7 and week["days"][0]["today"]
+    block = week["days"][0]["blocks"][0]["block"]
+    assert not call(action="week_paste", day=2, blocks=[block])["ok"]      # without a routine the day already carries it
+    out = call(action="week_paste", day=2, blocks=[["meal", 480, 45], ["nope", 0, 0]], want=["week"])
+    assert out["ok"] and [b["block"] for b in out["week"]["days"][2]["blocks"]] == [["walk", 480, 30], ["meal", 510, 45]]
+    assert out["routine"].endswith("Mon's ring.") and [r["kind"] for r in out["blocks"]] == ["walk"]
+    out = call(action="week_remove", day=2, j=0, want=["week"])
+    assert [b["block"][0] for b in out["week"]["days"][2]["blocks"]] == ["meal"]
+    assert call(action="week_off")["ok"] and "week" not in S["runs"]["days:you"]
+    assert call(action="open")["week"] is None
