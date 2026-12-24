@@ -1,0 +1,16 @@
+{
+  "game": "terminal-logs",
+  "updated": "2026-12-24",
+  "research": [
+    {"title": "ls", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ls", "read": "2026-12-24", "note": "Background for the list command, on the About page. Read live when About is opened."},
+    {"title": "grep", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Grep", "read": "2026-12-24", "note": "Background for the search command: the name comes from the ed command g/re/p. Read live when About is opened."},
+    {"title": "cat (Unix)", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cat_(Unix)", "read": "2026-12-24", "note": "Background for the read command. Read live when About is opened."}
+  ],
+  "inspiration": [
+    {"title": "Text adventures told through a device", "by": "the genre", "note": "Stories told through a terminal or a message log are an old form. This ship, its crew, files and endings are original."}
+  ],
+  "other": [
+    {"title": "Pyodide", "by": "The Pyodide project", "url": "https://pyodide.org/", "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN)."},
+    {"title": "Generated sound (Web Audio)", "by": "this project", "note": "Optional short cues generated in code. Off unless you turn it on; no audio files."}
+  ]
+}
