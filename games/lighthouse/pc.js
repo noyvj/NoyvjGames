@@ -342,3 +342,162 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
 
     document.addEventListener("DOMContentLoaded", init);
   })();
+
+/* R4-LHPC-1: the picture itself is clickable. The lamp, the clockwork and any trouble light up with a label on hover or
+   keyboard focus; clicking, Enter or Space acts. Each one does only what the panel's own buttons do. */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var spots = {};
+  var menu = null;
+  var TROUBLE_AT = { smoke: [742, 112], shutter: [700, 236], sticks: [648, 352] };
+
+  function api() { return window.lighthouseApi; }
+  function node(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function makeSpot(svg, id, run) {
+    var g = node("g", { id: "pc-hot-" + id, "class": "pc-hot", role: "button", tabindex: "0" }, svg);
+    node("circle", { "class": "pc-hot-ring", r: id === "trouble" ? 17 : 19 }, g);
+    if (id === "trouble") node("text", { "class": "pc-hot-mark", "text-anchor": "middle", "dominant-baseline": "central" }, g).textContent = "!";
+    var label = node("g", { "class": "pc-hot-label", "aria-hidden": "true" }, g);
+    node("rect", { height: 24, y: -12, rx: 6 }, label);
+    node("text", { "dominant-baseline": "central" }, label);
+    g.addEventListener("click", function (e) { e.stopPropagation(); run(g); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      e.stopPropagation();                 // Space on a spot must not also pause the night
+      run(g);
+    });
+    return g;
+  }
+
+  // the label sits to the left of its spot, so the wide ones never leave the picture
+  function place(g, x, y, words) {
+    g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    g.setAttribute("aria-label", words);
+    var label = g.querySelector(".pc-hot-label");
+    var text = label.querySelector("text");
+    text.textContent = words;
+    var w = text.getComputedTextLength ? text.getComputedTextLength() : words.length * 7;
+    label.querySelector("rect").setAttribute("width", w + 16);
+    label.querySelector("rect").setAttribute("x", -(w + 40));
+    text.setAttribute("x", -(w + 32));
+  }
+
+  function go(selector) {
+    var el = document.querySelector(selector);
+    if (!el) return;
+    if (el.disabled) el = el.closest("li") || el.parentNode;
+    if (el.tabIndex < 0) el.tabIndex = -1;
+    el.scrollIntoView({ block: "nearest" });
+    el.focus();
+  }
+  function part(v, id) { return v.structure.filter(function (p) { return p.id === id; })[0]; }
+  function worst(v) {
+    return v.structure.filter(function (p) { return p.value < 100; }).sort(function (a, b) { return a.value - b.value; })[0];
+  }
+  function mendButton(id) { return '#repair-list li[data-part="' + id + '"] button'; }
+
+  function closeMenu(back) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    if (back) spots.lamp.focus();
+  }
+  function openMenu() {
+    var v = api().view();
+    var list = menu.querySelector(".pc-lamp-levels");
+    list.textContent = "";
+    v.level_options.forEach(function (opt, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = (i + 1) + " " + opt.label + (v.beam.level === opt.id ? " (now)" : "");
+      b.setAttribute("aria-pressed", String(v.beam.level === opt.id));
+      b.disabled = v.oil <= 0;
+      b.addEventListener("click", function () { closeMenu(true); api().send({ action: "level", level: opt.id }); });
+      list.appendChild(b);
+    });
+    menu.hidden = false;
+    var wrap = menu.parentNode.getBoundingClientRect();
+    var at = spots.lamp.querySelector(".pc-hot-ring").getBoundingClientRect();
+    menu.style.left = Math.max(4, Math.min(wrap.width - menu.offsetWidth - 4, at.left - wrap.left - menu.offsetWidth - 8)) + "px";
+    menu.style.top = Math.max(4, Math.min(wrap.height - menu.offsetHeight - 4, at.top - wrap.top)) + "px";
+    (list.querySelector('[aria-pressed="true"]:not(:disabled)') || list.querySelector("button:not(:disabled)") || menu).focus();
+  }
+
+  function onLamp() {
+    var v = api().view();
+    if (v.phase === "night") { if (menu.hidden) openMenu(); else closeMenu(true); }
+    else if (v.phase === "evening") go("#plan-blocks button");
+    else if (v.phase === "day") go(mendButton("lantern"));
+    else api().announce("The lamp is out until dusk.");
+  }
+  function onClockwork() {
+    var v = api().view();
+    if (v.phase === "night") {
+      if (v.clockwork.left < v.clockwork.max - 1) api().send({ action: "wind" });
+      else api().toast("The clockwork is already wound.");
+    } else if (v.phase === "evening") go("#task-wind");
+    else if (v.phase === "day") go(mendButton("tower"));
+    else api().announce("The clockwork rests until dusk.");
+  }
+  function onTrouble() {
+    var v = api().view();
+    if (v.phase === "night" && v.incident) api().send({ action: "tend" });
+    else if (v.phase === "day" && worst(v)) go(mendButton(worst(v).id));
+  }
+
+  function update(v) {
+    if (!spots.lamp || !v) return;
+    var night = v.phase === "night";
+    if (!night) closeMenu(false);
+    var lamp = night ? "Lamp: " + v.beam.level_label + ". Change it" :
+      v.phase === "evening" ? "Lamp: plan tonight" :
+      v.phase === "day" ? "Lantern glass " + part(v, "lantern").value + " of 100: mend" : "Lamp: out until dusk";
+    var clock = night ? "Clockwork " + Math.round(v.clockwork.left) + " of " + v.clockwork.max + ": wind it" :
+      v.phase === "evening" ? "Clockwork: plan the winding" :
+      v.phase === "day" ? "Tower " + part(v, "tower").value + " of 100: mend" : "Clockwork: at rest";
+    place(spots.lamp, 700, 116, lamp);
+    place(spots.clockwork, 700, 178, clock);
+    var trouble = null, at = null;
+    if (night && v.incident) { trouble = "Trouble: " + v.incident.text + " See to it"; at = TROUBLE_AT[v.incident.kind] || TROUBLE_AT.shutter; }
+    else if (v.phase === "day" && worst(v)) { trouble = "Most worn: the " + worst(v).label.toLowerCase() + ". Mend it"; at = TROUBLE_AT.sticks; }
+    if (trouble) {
+      spots.trouble.removeAttribute("display");
+      place(spots.trouble, at[0], at[1], trouble.length > 74 ? "Trouble here: see to it" : trouble);
+      spots.trouble.setAttribute("aria-label", trouble);
+    } else spots.trouble.setAttribute("display", "none");
+  }
+
+  window.addEventListener("load", function () {
+    var svg = document.getElementById("scene");
+    var wrap = document.getElementById("scene-wrap");
+    if (!svg || !wrap) return;
+    svg.setAttribute("role", "group");            // an image hides its children from screen readers
+    spots.lamp = makeSpot(svg, "lamp", onLamp);
+    spots.clockwork = makeSpot(svg, "clockwork", onClockwork);
+    spots.trouble = makeSpot(svg, "trouble", onTrouble);
+    spots.trouble.setAttribute("display", "none");
+    menu = document.createElement("div");
+    menu.id = "pc-lamp-menu";
+    menu.className = "pc-lamp-menu";
+    menu.setAttribute("role", "dialog");
+    menu.setAttribute("aria-label", "Lamp level");
+    menu.tabIndex = -1;
+    menu.hidden = true;
+    menu.innerHTML = '<div class="pc-lamp-levels"></div><button type="button" class="pc-lamp-close">Close</button>';
+    wrap.appendChild(menu);
+    menu.querySelector(".pc-lamp-close").addEventListener("click", function () { closeMenu(true); });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) closeMenu(false); });
+    window.addEventListener("keydown", function (e) {          // capture: Escape closes this before the shell's Menu
+      if (e.key === "Escape" && !menu.hidden) { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    }, true);
+    if (api() && api().view()) update(api().view());
+  });
+  document.addEventListener("lighthouse-view", function (e) { update(e.detail); });
+})();

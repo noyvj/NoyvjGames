@@ -25,6 +25,11 @@ html[data-layout="pc"] #theme-toggle-floating { top: 0.7rem !important; bottom: 
 html[data-layout="pc"] #pc-body { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 #pc-stage > #scene-panel { margin: 0; flex: 0 1 auto; min-height: 0; }
 #pc-stage > #scene-panel .scene { max-height: min(46vh, 30rem); }
+/* when the window is short the picture gives way, so its captions never slide under the log */
+html[data-layout="pc"] #pc-stage > #scene-panel { display: flex; flex-direction: column; min-height: 11rem; }
+html[data-layout="pc"] #pc-stage > #scene-panel .scene-wrap { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+html[data-layout="pc"] #pc-stage > #scene-panel .scene { flex: 0 1 auto; min-height: 0; }
+html[data-layout="pc"] #pc-stage > #scene-panel .scene-caption { flex: 0 0 auto; }
 #pc-stage > #log-panel { margin: 0; flex: 1 1 0; min-height: 6rem; display: flex; flex-direction: column; }
 #pc-stage > #log-panel .log-list { flex: 1 1 0; min-height: 0; max-height: none; overflow-y: auto; }
 
@@ -132,3 +137,21 @@ html[data-layout="pc"][data-reduced-motion="true"] .window-opacity-slider {
 
 /* AN-17: keep the side column's hidden labels inside its own scroll area (the Difficulty panel makes it taller). */
 html[data-layout="pc"] #pc-side { position: relative; }
+
+/* R4-LHPC-1: the clickable lamp, clockwork and trouble spots */
+html[data-layout="pc"] #scene-wrap { position: relative; }
+html[data-layout="pc"] .pc-hot { cursor: pointer; outline: none; }
+html[data-layout="pc"] .pc-hot-ring { fill: transparent; stroke: #ffe9a8; stroke-width: 1.5; stroke-dasharray: 3 5; stroke-opacity: 0.55; }
+html[data-layout="pc"] .pc-hot:hover .pc-hot-ring,
+html[data-layout="pc"] .pc-hot:focus .pc-hot-ring { stroke-width: 3; stroke-dasharray: none; stroke-opacity: 1; filter: drop-shadow(0 0 6px #ffd866); }
+html[data-layout="pc"] #pc-hot-trouble .pc-hot-ring { fill: #2a1400; stroke: #ffd866; stroke-opacity: 1; }
+html[data-layout="pc"] .pc-hot-mark { fill: #ffd866; font-size: 22px; font-weight: 800; }
+html[data-layout="pc"] .pc-hot-label { display: none; pointer-events: none; }
+html[data-layout="pc"] .pc-hot-label rect { fill: #0b1220; stroke: #ffd866; stroke-width: 1.5; }
+html[data-layout="pc"] .pc-hot-label text { fill: #fff6d8; font-size: 14px; }
+html[data-layout="pc"] .pc-hot:hover .pc-hot-label,
+html[data-layout="pc"] .pc-hot:focus .pc-hot-label { display: inline; }
+html[data-layout="pc"] .pc-lamp-menu { position: absolute; z-index: 5; display: flex; flex-direction: column; gap: 0.25rem; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 0.4rem; }
+html[data-layout="pc"] .pc-lamp-menu[hidden] { display: none; }
+html[data-layout="pc"] .pc-lamp-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+html[data-layout="pc"] .pc-lamp-levels button[aria-pressed="true"] { font-weight: 800; text-decoration: underline; }
