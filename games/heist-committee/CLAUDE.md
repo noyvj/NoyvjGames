@@ -67,6 +67,9 @@ Python via Pyodide, plain HTML/CSS, no build step. `engine.py` is the heist reso
 - `sw.js` / `offline-manifest.json` (hub files, not edited here) must precache `games/heist-committee/daily.py`, `daily.js`; the page also loads `bots.py` now.
 - Tests: `tests/test_daily.py` (determinism, 300 consecutive dates fairness-proven by replay, an exhaustive cross-check, save round trips and tampering), `tests/test_daily_browser.py` (calendar to payout on both pages at both widths).
 
+## Hint ladder (QI-54, 2026-12-24)
+`view.plan.ladder` (`plancheck.ladder`, built from `bots.greedy_plan` without hidden trouble) feeds `shared/hint-ladder.js` in `#hint-slot` under the checklist (`plan.js`). Free, places nothing, no new save fields.
+
 ## Desktop boot
 `pc-config.json` + `pc.css` + `pc.js`; `pc.html` is generated (`scripts/generate-pc-pages.py`, never edit by hand). The whole job lives in the stage (board, case file, hiring, plan, playback, payout). Plan: timeline on top, inspector and tray under it, checklist and scouting column on the right with Undo/Redo/Clear/Start Heist adopted to the top of that column. Cash, reputation and stage are readout chips. Minutes, Achievements, What's New, Settings and How it works are windows. Escape puts a held action down first (a capture listener in plan.js), then opens the shell Menu. Known limit: at 1024 wide the stage scrolls inside itself.
 

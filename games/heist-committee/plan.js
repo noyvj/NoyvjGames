@@ -325,6 +325,13 @@
     }
   }
   HC.renderers.plan = renderPlan;
+
+  // QI-54: the shared hint ladder for the plan (free; nothing is placed for the player)
+  var ladder = window.NoyvjHints ? window.NoyvjHints.mount("#hint-slot", {
+    game: "heist-committee",
+    getPuzzle: function () { return HC.view && HC.view.phase === "plan" ? HC.view.plan.ladder : null; }
+  }) : null;
+  HC.onRender.push(function () { if (ladder) ladder.refresh(); });
   HC.onRender.push(function (view) {
     var planning = view.phase === "plan";
     $("tray-panel").hidden = !planning;       // after docking it lives under <body>, outside the hidden plan section

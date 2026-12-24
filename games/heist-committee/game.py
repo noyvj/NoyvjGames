@@ -362,6 +362,7 @@ def _plan_view(job):
     return {
         "lanes": lanes,
         "messages": messages,
+        "ladder": plancheck.ladder(C, job["target"], crew_ids, plan, messages, job["seed"]),
         "pairs": pairs,
         "cover": [{"id": k, "label": C.kinds[k]["label"], "icon": C.kinds[k]["icon"], "scouted": k in scouted_kinds}
                   for k in target.get("cover_options", []) if k in C.kinds],
