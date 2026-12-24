@@ -170,6 +170,13 @@
     <h3 class="settings-sub">Sound</h3>
     <div id="sfx-setting-slot" class="sfx-setting-slot"></div>
   </section>
+  <section id="inside-panel" class="panel" hidden aria-labelledby="inside-heading">
+    <h2 id="inside-heading">Inside a chip</h2>
+    <p id="inside-note" class="note"></p>
+    <div id="inside-board" class="lg-inside-board" tabindex="0" role="group" aria-label="The circuit inside"></div>
+    <ul id="inside-words"></ul>
+    <button id="inside-close-button" type="button" aria-expanded="false" aria-controls="inside-panel">Close this chip</button>
+  </section>
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
 
   <section id="difficulty-panel" class="panel" aria-label="Difficulty">
@@ -317,6 +324,7 @@
 <script src="desk-board.js"></script>
 <script src="desk-wire.js"></script>
 <script src="desk-select.js"></script>
+<script src="desk-menu.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -339,6 +347,7 @@
       "Click a row of the truth table, or press Enter on it, to set the switches to that row",
       "Board zoom: + and - zoom in and out, 0 fits the whole board (mouse: wheel zooms, drag empty space to move; touch: pinch, two-finger drag, double-tap)",
       "Desktop layout: drag from a pin to a pin to draw a wire",
+      "Desktop layout: right-click a chip (or M on a picked one, or the button on its card) to open it up, duplicate or delete it",
       "Desktop layout: click a chip or Shift+drag a box to pick chips (Ctrl+A picks all); drag or arrow keys move them; Ctrl+C, Ctrl+V and Delete copy, paste and remove",
       "Round pins on the drawing are for mouse and touch; the lists in Parts do the same job from the keyboard",
     ],

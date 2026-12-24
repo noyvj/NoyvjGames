@@ -11,7 +11,9 @@
     var shift = e.shiftKey && (e.key.length > 1 || /^[a-z]$/.test(k));
     return (e.ctrlKey || e.metaKey ? "ctrl+" : "") + (e.altKey ? "alt+" : "") + (shift ? "shift+" : "") + (k === " " ? "space" : k);
   }
-  function add(id, label, keys, run) { actions.push({ id: id, label: label, keys: keys.slice(), defaults: keys.slice(), run: run }); }
+  function add(id, label, keys, run, first) {     // `first`: asked before the others that share a key (an open menu closes first)
+    actions[first ? "unshift" : "push"]({ id: id, label: label, keys: keys.slice(), defaults: keys.slice(), run: run });
+  }
   function dialogOpen() { return document.querySelector("[role='dialog']:not([hidden])"); }
 
   function onKey(e) {

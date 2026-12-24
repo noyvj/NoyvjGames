@@ -177,3 +177,36 @@ def test_box_select_move_together_copy_paste_and_delete(base):
         page.reload()
         page.wait_for_selector("#lg-board [data-chip='1']")
         page.wait_for_function("+document.querySelector(\"#lg-board [data-chip='1'] rect\").getAttribute('y') === %d" % kept[1])
+
+
+# Load a save with every level solved (so every chip is on the shelf) and open the empty sandbox.
+SOLVE_ALL = """() => { const p = window.LogicGatesPage, levels = {};
+  p.view().picker.forEach(ch => ch.levels.forEach(lv => { levels[lv.id] = { solved: true }; }));
+  window.pyodide.globals.get('load_state')(window.pyodide.toPy({ schema: 1, meta: { levels: levels, current: 'sandbox' } })); }"""
+
+
+def test_right_click_menu_opens_inside_duplicates_and_deletes(base):
+    with desk(base) as page:
+        page.evaluate(SOLVE_ALL)
+        page.evaluate("() => { const p = window.LogicGatesPage; p.send({action: 'add', type: 'half_add'}); p.send({action: 'add', type: 'and'}); }")
+        page.mouse.click(*body(page, 1), button="right")
+        assert page.is_visible("#lg-chip-menu")
+        page.click("#lg-chip-menu button:has-text('Open inside')")
+        assert page.is_visible("#inside-panel") and "HALF ADDER" in page.inner_text("#inside-note")
+        assert page.locator("#inside-board svg").count() == 1 and page.locator("#lg-board").count() == 1
+        assert page.locator("#inside-board [data-pin]").count() == 0
+        page.keyboard.press("Escape")
+        assert page.is_hidden("#inside-panel")
+        page.mouse.click(*body(page, 2), button="right")
+        assert page.get_attribute("#lg-chip-menu button:has-text('Open inside')", "aria-disabled") == "true"
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("Enter")
+        assert [c["type"] for c in view(page)["board"]["chips"]] == ["half_add", "and", "and"], "Duplicate"
+        page.click("#chip-menu-3")
+        page.click("#lg-chip-menu button:has-text('Delete')")
+        assert len(view(page)["board"]["chips"]) == 2
+        page.mouse.click(*body(page, 1))
+        page.keyboard.press("m")
+        assert page.is_visible("#lg-chip-menu")
+        page.keyboard.press("Escape")
+        assert page.locator("#lg-chip-menu").count() == 0

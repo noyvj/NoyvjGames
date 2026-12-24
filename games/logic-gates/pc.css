@@ -96,3 +96,9 @@ html[data-layout="pc"] .lg-drag-ring { fill: none; stroke: var(--focus); stroke-
 html[data-layout="pc"] .lg-select-box { position: fixed; border: 2px dashed var(--focus); background: rgba(255, 214, 102, 0.14); pointer-events: none; z-index: 900; }
 html[data-layout="pc"] .lg-select-box[hidden] { display: none; }
 html[data-layout="pc"] #board-holder .lg-chip rect { cursor: move; }
+
+/* Chip menu and the Open inside window (R4-LGPC-4, desk-menu.js) */
+html[data-layout="pc"] .lg-chip-menu { position: fixed; display: flex; flex-direction: column; gap: 0.2rem; min-width: 11rem; padding: 0.35rem; background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); z-index: 1100; }
+html[data-layout="pc"] .lg-chip-menu button { text-align: left; }
+html[data-layout="pc"] .lg-inside-board { overflow: auto; max-height: 55vh; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+html[data-layout="pc"] .lg-inside-board svg { display: block; }

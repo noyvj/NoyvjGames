@@ -24,6 +24,7 @@ last_result = None
 probe = {"inputs": {}, "sim": None, "step": None, "prog": None}
 difficulty = "normal"   # AN-17: easy | normal | hard, told to the engine by the page (a per-browser choice, never saved); Normal is the game as it was
 timing_on = False
+looking = None          # (chip type, board chip id or None) while a chip is being looked inside; never saved
 placed = {}             # {level id: {chip id: (x, y)}} chips moved by hand on a phone; the page keeps them, never saved
 
 SIXTEEN = ("FALSE", "A AND B", "A AND NOT B", "A", "NOT A AND B", "B", "A XOR B", "A OR B",
@@ -385,13 +386,14 @@ def _a_restore(_req):
 
 
 def _a_start(req):
-    global armed, target
+    global armed, target, looking
     lid = req.get("level")
     if lid != state.SANDBOX and lid not in levels.BY_ID:
         return "Unknown level."
     if not _is_open(lid):
         missing = levels.missing_chips(levels.BY_ID[lid], _solved_ids())
         return "This level is waiting for: " + ", ".join(levels.REGISTRY[c]["label"] for c in missing) + "."
+    looking = None
     meta["current"] = lid
     history.clear()
     armed = target = None
@@ -532,7 +534,26 @@ def _a_timing(req):
     return "NOEVAL"
 
 
-ACTIONS = {"paste": _a_paste, "remove_many": _a_remove_many, "place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
+def _a_inside(req):
+    """Open a built chip up (the Desktop page's window). `id` is a chip on the board (shown with the inputs it has now), `type`
+    a chip on your shelf (all inputs 0); neither closes it. Nothing about the board or the save changes."""
+    global looking
+    cid, ctype = req.get("id"), req.get("type")
+    if cid is None and ctype is None:
+        looking = None
+        return "NOEVAL"
+    if cid is not None:
+        chip = _chip_by_id(cid)
+        ctype = chip["type"] if chip else None
+    elif ctype not in levels.unlocked(_solved_ids()):
+        ctype = None
+    if ctype not in levels.REGISTRY or levels.REGISTRY[ctype]["kind"] != "net":
+        return "Only a chip you built has a circuit inside."
+    looking = (ctype, cid)
+    return "NOEVAL"
+
+
+ACTIONS = {"inside": _a_inside, "paste": _a_paste, "remove_many": _a_remove_many, "place": _a_place, "resume": _a_resume, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
            "clear": _a_clear, "restore": _a_restore, "start": _a_start, "next": _a_next, "flip": _a_flip, "script": _a_script,
            "manual": _a_manual, "hint": _a_hint, "answer": _a_place_answer, "difficulty": _a_difficulty, "timing": _a_timing}
 READ_ONLY = ("open", "reset")
@@ -693,6 +714,32 @@ def _timing():
     return {"steps": len(level["steps"]), "rows": rows}
 
 
+def _inside():
+    """The circuit inside the chip being looked at, drawn like a board. Its values are a fresh copy's, on the chip's inputs."""
+    if looking is None:
+        return None
+    ctype, cid = looking
+    d = levels.REGISTRY[ctype]
+    if cid is not None:
+        chip = _chip_by_id(cid)
+        if chip is None or chip["type"] != ctype:
+            return None
+    wires = _board()["wires"]
+    inputs = {pin: _value(wires.get(f"{cid}.{pin}")) if cid is not None else 0 for pin in d["ins"]}
+    level = {"ins": d["ins"], "outs": d["outs"]}
+    sim = Sim(check.build_prog(level, d["net"]))
+    sim.step(inputs)
+
+    def value(src):
+        if src.startswith("in:"):
+            return inputs.get(src[3:], 0)
+        return int(src[6:]) if src.startswith("const:") else sim.top_value(src)
+
+    svg, width = render.draw(level, d["net"], value, inputs)
+    return {"type": ctype, "id": cid, "label": d["label"], "svg": svg, "width": width, "text": words.describe(d["net"], d["outs"]),
+            "inputs": [{"pin": pin, "value": inputs[pin]} for pin in d["ins"]]}
+
+
 def view():
     level = _cur()
     circuit = _board()
@@ -722,7 +769,7 @@ def view():
         "table": _table(level) if not sandbox else None,
         "sandbox": {"found": len(meta["found"]), "total": 256,
                     "sixteen": [{"name": n, "found": any(code_name(c) == n for c in meta["found"])} for n in SIXTEEN]},
-        "info": info.view(), "timing": _timing(), "difficulty": difficulty,
+        "info": info.view(), "timing": _timing(), "inside": _inside(), "difficulty": difficulty,
         "story": [{"name": lv["name"], "text": lv["log"]} for lv in levels.LEVELS if recs.get(lv["id"], {}).get("solved")],
     }
     if sandbox:
@@ -770,10 +817,10 @@ def handle(request_json):
 
 
 def _reset():
-    global meta, armed, target, last_result
+    global meta, armed, target, last_result, looking
     meta = state.new_meta()
     history.clear()
-    armed = target = None
+    armed = target = looking = None
     last_result = None
     probe.update({"inputs": {}, "sim": None, "step": None, "prog": None})
 
