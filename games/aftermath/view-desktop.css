@@ -243,3 +243,27 @@ html[data-layout="pc"][data-density="roomy"] body { font-size: calc(18.4px * var
 html[data-layout="pc"][data-density="roomy"] .section { padding: 1.2rem 1.3rem; }
 html[data-layout="pc"][data-density="roomy"] #pc-stage > #status { gap: 0.6rem 1.8rem; padding: 1.4rem 1.6rem; }
 html[data-layout="pc"][data-density="roomy"] #pc-side { gap: 0.9rem; }
+
+/* R4-AFPC-8: the pinned-goal strip above the tree. */
+html[data-layout="pc"] #view-goals { display: flex; flex-direction: column; gap: 0.35rem; margin: 0 0 0.6rem; }
+html[data-layout="pc"] .view-goals-empty { margin: 0; font-size: 0.8rem; opacity: 0.85; }
+html[data-layout="pc"] .view-goal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 0.6rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(216, 164, 92, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+html[data-layout="pc"] .view-goal--ready { border-color: #ffb300; border-width: 2px; }
+html[data-layout="pc"] .view-goal-name { font-weight: 700; }
+html[data-layout="pc"] .view-goal-track { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: rgba(128, 128, 128, 0.35); overflow: hidden; }
+html[data-layout="pc"] .view-goal-fill { display: block; height: 100%; background: #e0a21a; }

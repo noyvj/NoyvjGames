@@ -738,5 +738,46 @@
     },
   });
 
+  // ---- R4-AFPC-8: up to three pinned goals above the tree, each with a progress bar -----------------------
+  let goals = null;
+  parts.push({
+    build: function () {
+      const tree = V.byId("skill-tree");
+      if (!tree) return;
+      goals = V.el("div");
+      goals.id = "view-goals";
+      goals.setAttribute("role", "group");
+      goals.setAttribute("aria-label", "Pinned goals");
+      tree.insertBefore(goals, tree.firstChild);
+    },
+    update: function (state) {
+      if (!goals) return;
+      const pinned = state.pinned.map(skillById).filter(function (s) { return s && !s.owned; }).slice(0, 3);
+      const focused = goals.contains(document.activeElement) ? document.activeElement.getAttribute("data-skill") : null;
+      goals.textContent = "";
+      if (!pinned.length) {
+        goals.appendChild(V.el("p", "view-goals-empty", "Pin up to three skills (the Pin button, or right-click) to keep them here."));
+        return;
+      }
+      pinned.forEach(function (skill) {
+        const have = Math.min(state.knowledge, skill.route_cost);
+        const words = skill.available ? "ready to unlock" : have + " of " + skill.route_cost + " knowledge"
+          + (skill.missing.length ? ", with what it needs first" : "");
+        const goal = V.button("view-goal" + (skill.available ? " view-goal--ready" : ""), undefined, function () { V.showSkill(skill.id); });
+        goal.setAttribute("data-skill", skill.id);
+        goal.appendChild(V.el("span", "view-goal-name", skill.label));
+        goal.appendChild(V.el("span", "view-goal-words", words));
+        const track = V.el("span", "view-goal-track");
+        track.setAttribute("aria-hidden", "true");
+        const fill = V.el("span", "view-goal-fill");
+        fill.style.width = Math.round(skill.progress * 100) + "%";
+        track.appendChild(fill);
+        goal.appendChild(track);
+        goals.appendChild(goal);
+        if (focused === skill.id) goal.focus({ preventScroll: true });
+      });
+    },
+  });
+
   V.onUpdate(start);
 })();
