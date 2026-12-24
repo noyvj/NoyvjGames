@@ -11,6 +11,7 @@ import json
 
 import achievements
 import blockjobs
+import compare
 import cards
 import day
 import events
@@ -77,6 +78,7 @@ view.parts.append(personal.view_part)
 view.parts.append(cards.view_part)
 view.parts.append(week.view_part)
 view.parts.append(rooms.view_part)
+view.parts.append(compare.view_part)
 view.home_of = shop.placed_for
 view.spots_of = rooms.spots_of
 

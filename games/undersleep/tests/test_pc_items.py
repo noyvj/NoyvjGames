@@ -120,3 +120,14 @@ def test_every_thing_has_a_note_for_its_owner():
     assert set(rooms.NOTES) == set(art.THINGS)
     assert rooms.note_for("teddy", "bear", "Teddy").startswith("Teddy has known")
     assert rooms.note_for("you", "bear", "Sunny").startswith("Sunny insists")
+
+
+def test_compare_shows_every_story_day_without_changing_anything():
+    fresh()
+    call(action="story_begin", anchor="homebody")
+    before = json.dumps(game.get_state(), sort_keys=True)
+    assert call(action="open")["compare"] is None
+    days = call(action="open", want=["compare"])["compare"]
+    assert [d["id"] for d in days] == ["you", "juno", "teddy", "bram", "ines", "mags"]
+    assert sum(d["today"] for d in days) == 1 and all(d["ring"].startswith("<svg") and d["blocks"] for d in days)
+    assert json.dumps(game.get_state(), sort_keys=True) == before

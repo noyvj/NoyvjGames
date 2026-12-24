@@ -103,6 +103,7 @@
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="week-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="week-panel">Week</button>
+    <button id="compare-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="compare-panel" hidden>Two days</button>
   </div>
   <p class="tagline">One small person, one day at a time. Fill the ring, keep a gentle routine and watch the home fill up. Nothing is timed and nothing is lost.</p>
 
@@ -151,6 +152,11 @@
     <p id="week-status" class="note strong" role="status"></p>
     <div id="week-days" class="week-days"></div>
     <div class="nav-row"><button id="week-off-button" type="button" hidden>Turn the weekly routine off</button></div>
+  </section>
+  <section id="compare-panel" class="panel pc-only" hidden aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Two days side by side</h2>
+    <p class="note">Press 1 to 6 to choose who is on the right, Shift and a number for the left. Looking changes nothing: the story still decides whose day you play.</p>
+    <div id="compare-columns" class="compare-columns"></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
   <div id="difficulty-slot"></div>
@@ -341,6 +347,7 @@
 <script src="app-pc-week.js"></script>
 <script src="app-pc-keys.js"></script>
 <script src="app-pc-room.js"></script>
+<script src="app-pc-compare.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

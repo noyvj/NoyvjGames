@@ -4,11 +4,13 @@
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Undersleep"],
-    ["week-panel", "week-toggle-button", "Week"]
+    ["week-panel", "week-toggle-button", "Week"],
+    ["compare-panel", "compare-toggle-button", "Two days"]
   ],
   "toolbar": {
     "icons": [
       ["week-toggle-button", "📅"],
+      ["compare-toggle-button", "👥"],
       ["achievements-toggle-button", "🏆"],
       ["settings-toggle-button", "⚙️"]
     ],

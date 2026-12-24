@@ -62,4 +62,12 @@ html[data-layout="pc"] .us-thing { cursor: grab; }
 html[data-layout="pc"] .us-thing-hit { fill: transparent; stroke: none; }
 html[data-layout="pc"] .us-thing:hover .us-thing-hit, html[data-layout="pc"] .us-thing:focus-visible .us-thing-hit { stroke: var(--focus); stroke-width: 1.5; }
 html[data-layout="pc"] .us-thing:focus { outline: none; }
+html[data-layout="pc"] .pc-window-frame:has(> #compare-panel) { width: min(56rem, 96vw); }
+html[data-layout="pc"] .compare-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+html[data-layout="pc"] .compare-pick { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+html[data-layout="pc"] .compare-pick button { min-height: 36px; padding: 0.15rem 0.45rem; font-size: 0.8rem; }
+html[data-layout="pc"] .compare-ring { max-width: 17rem; margin: 0 auto; }
+html[data-layout="pc"] .compare-ring .us-ring { width: 100%; height: auto; }
+html[data-layout="pc"] .compare-list { columns: 2; margin: 0.3rem 0; padding-left: 1.1rem; font-size: 0.85rem; }
+html[data-layout="pc"] .pc-icon-button[hidden] { display: none !important; }
 html[data-layout="pc"] .footer-note { font-size: 0.75rem; margin: 0; text-align: center; }
