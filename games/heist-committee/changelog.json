@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A hint ladder on the plan screen: a nudge, then a hint, then one full plan that works. It is free, it places nothing, and nothing shows until you ask."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy adds a short method tip on every screen; Hard hides the odds and scores while you plan, so you judge each action from your crew's skills. Jobs, dice and achievements are the same, and you can change your mind at any time."
     },
     {

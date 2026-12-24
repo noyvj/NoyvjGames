@@ -1,6 +1,7 @@
 """Heist Committee -- the planning screen's live checks: which requirements the plan covers, which actions are
 missing what they need, which cells are long shots, which crew clash. Plain text, never blocks the player."""
 
+import bots
 import engine
 from engine import LANES
 
@@ -112,3 +113,43 @@ def check(content, target_id, crew_ids, plan, gear_ids=(), relations=None, hidde
             messages.append({"level": "info", "text": "Beat %d: %s (a small bonus)." % (pair["beat"] + 1, pair["text"]),
                              "lane": pair["lane"], "beat": pair["beat"]})
     return messages, preview, pairs
+
+
+def _sketch(content, crew_ids, plan):
+    """A plan in words, one sentence per crew member with anything to do."""
+    out = []
+    for lane in range(LANES):
+        cells = plan["lanes"][lane]
+        steps = ["beat %d %s" % (b + 1, content.actions[c]["name"]) for b, c in enumerate(cells)
+                 if c and (b == 0 or cells[b - 1] != c or c == "lookout")]
+        if steps:
+            out.append("%s: %s." % (content.crew[crew_ids[lane]]["short"], ", ".join(steps)))
+    return " ".join(out)
+
+
+def ladder(content, target_id, crew_ids, plan, messages, seed):
+    """QI-54: the graded hint (shared/hint-ladder.js) for the plan on screen: a nudge, a hint, then one full plan
+    that covers the job. Built from the crew's skills and the job's steps only, never from hidden trouble or quirks."""
+    example = bots.greedy_plan(content, target_id, crew_ids, standby=False)
+    mine = planned_requirements(content, target_id, crew_ids, plan)
+    theirs = {r["id"]: r for r in planned_requirements(content, target_id, crew_ids, example)}
+    missing = [r for r in mine if not r["met"] and not r["optional"]]
+    if missing:
+        first = missing[0]
+        nudge = "Start with a step nobody is planned for yet: %s. The checklist says when it has to begin." % first["label"].lower()
+        slot = theirs[first["id"]]["slot"]
+        if slot:
+            action = content.actions[slot["action"]]
+            hint = "%s could do %s in beat %d%s." % (content.crew[crew_ids[slot["lane"]]]["short"], action["name"],
+                                                    slot["start"] + 1, ", with a Lookout beside them" if action.get("needs") else "")
+        else:
+            hint = "This crew finds that step hard: try %s in the beats the checklist names." % _names(content, first["actions"])
+    else:
+        nudge = "Every step of the job is covered. Now look for warnings: a missing Lookout or a long shot is where it goes wrong."
+        warns = [m["text"] for m in messages if m["level"] == "warn"]
+        hint = warns[0] if warns else "Give anyone standing idle a Standby for a kind of trouble you scouted."
+    short = [r["label"] for r in theirs.values() if not r["met"] and not r["optional"]]
+    answer = "One plan that works, among others. %s %s" % (
+        _sketch(content, crew_ids, example),
+        "It still leaves out: %s." % ", ".join(short) if short else "Anyone left idle can stand by for scouted trouble.")
+    return {"id": "heist:%s:%s:%s" % (target_id, seed, "-".join(crew_ids)), "nudge": nudge, "hint": hint, "answer": answer}

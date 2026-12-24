@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "The hint ladder now works on Cause web, Myth or record, Whose account? and Review too. Hints are free, and nothing shows until you ask."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A hint ladder on the timeline: a nudge, then where one moment belongs, then the answer (which works like Show the answer). Nothing shows until you ask."
     },
     {

@@ -322,14 +322,28 @@
     window.NoyvjDifficulty.onChange(function (d) { if (d.game === "chronicle") render(); });
   }
 
-  // QI-54: the shared hint ladder for the timeline puzzle; its answer rung is the game's own "Show the answer"
+  // QI-54: the shared hint ladder for every puzzle mode; its answer rung is the mode's own "Show" button
+  // the one ladder sits under whichever mode board is up
+  function placeHints() {
+    var slot = $("hint-slot"), mode = currentMode();
+    var home = mode === "timeline" ? $("puzzle-panel") : $(mode + "-board");
+    if (!slot || !home || slot.parentNode === home) return;
+    if (mode === "timeline") home.insertBefore(slot, $("engine-status"));
+    else home.appendChild(slot);
+  }
   function wireHints() {
     if (!window.NoyvjHints) return;
     A.hintLadder = window.NoyvjHints.mount("#hint-slot", {
       game: "chronicle",
       getPuzzle: function () { return A.view && !A.view.empty ? A.view.ladder : null; },
-      onReveal: function (rung) { if (rung === "answer") act({ action: "show_answer" }); }
+      onReveal: function (rung) {
+        var show = { timeline: "show_answer", web: "web_show", myth: "myth_show", account: "account_show" }[currentMode()];
+        if (rung === "answer" && show) act({ action: show });   // review has no reveal: the rung only says the answer
+      }
     });
+    var refresh = A.hintLadder.refresh;
+    A.hintLadder.refresh = function () { placeHints(); refresh(); };   // render() refreshes it
+    A.hintLadder.refresh();
   }
 
   function init() {

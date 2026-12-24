@@ -95,6 +95,7 @@
 <!-- Pyodide is loaded by app.js after first paint, so this shell is readable before the engine is warm. -->
 <script src="../../shared/copy-result.js" data-game-id="lexis"></script>
 <script src="../../shared/achievement-share.js" data-game-id="lexis" data-game-name="Lexis"></script>
+<link rel="stylesheet" href="../../shared/hint-ladder.css">
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -191,6 +192,7 @@
   <p id="goal-line" class="note goal" aria-live="polite"></p>
   <p id="method-tip" class="note goal" aria-live="polite" hidden></p>
   <p id="contact-line" class="note contact" aria-live="polite"></p>
+  <div id="hint-slot"></div>
   <div id="globe-container" class="planet-globe"></div>
 
   <div id="planet-pulse">
@@ -470,6 +472,7 @@
   window.lexisTutorialSteps = function (classicSteps) { return window.LEXIS_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
 <script src="../../shared/difficulty.js"></script>
+<script src="../../shared/hint-ladder.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-station.js"></script>
 <script src="app-3-bridge.js"></script>

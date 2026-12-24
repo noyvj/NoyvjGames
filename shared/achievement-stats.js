@@ -32,6 +32,17 @@
   if (window.NoyvjAchievementStats) return;
 
   const SCRIPT = document.currentScript;
+
+  // F-12: a page that shows how other players did also says when those figures are paused (offline). Pages
+  // include shared/offline-status.js themselves; this brings it to any that does not.
+  function ensureOfflinePill() {
+    if (!SCRIPT || !SCRIPT.src || window.NoyvjOffline || document.querySelector('script[src*="offline-status.js"]')) return;
+    const tag = document.createElement("script");
+    tag.src = SCRIPT.src.replace(/achievement-stats\.js(\?.*)?$/, "offline-status.js");
+    document.head.appendChild(tag);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureOfflinePill);
+  else ensureOfflinePill();
   const GAME_ID = SCRIPT && SCRIPT.dataset.gameId;
   const API_BASE = "https://noyvjgames.fastapicloud.dev";
 

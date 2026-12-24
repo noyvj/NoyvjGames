@@ -94,6 +94,7 @@
 <script src="../../shared/achievement-share.js" data-game-id="heist-committee" data-game-name="Heist Committee"></script>
 <!-- Pyodide is loaded by app.js after first paint, so this shell is readable before the engine is warm. -->
 <link rel="stylesheet" href="../../shared/difficulty.css">
+<link rel="stylesheet" href="../../shared/hint-ladder.css">
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -230,6 +231,7 @@
         <section class="panel" aria-labelledby="check-heading">
           <h3 id="check-heading">Does the plan hold up?</h3>
           <ul id="check-list" class="check-list" aria-live="polite"></ul>
+          <div id="hint-slot"></div>
         </section>
         <section class="panel" aria-labelledby="sidebar-scout-heading">
           <h3 id="sidebar-scout-heading">Scouted</h3>
@@ -282,6 +284,7 @@
   window.heistTutorialSteps = function (classicSteps) { return window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
 <script src="../../shared/difficulty.js"></script>
+<script src="../../shared/hint-ladder.js"></script>
 <script src="app.js"></script>
 <script src="plan.js"></script>
 <script src="play.js"></script>
