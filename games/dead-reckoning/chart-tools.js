@@ -240,6 +240,34 @@
     });
     holder.addEventListener("mouseleave", function () { hover = null; show(); });
   }
+  // ---- layers (R4-DEPC-6): what the chart draws. Hiding changes only the picture; "The chart in words" always lists everything. ----
+  var LAYERS_KEY = "dead-reckoning:layers-off";
+  var LAYERS = ["currents", "wind", "hazards", "grid", "labels"];
+  function layersOff() {
+    try {
+      var list = JSON.parse(localStorage.getItem(LAYERS_KEY));
+      return Array.isArray(list) ? LAYERS.filter(function (l) { return list.indexOf(l) !== -1; }) : [];
+    } catch (e) { return []; }
+  }
+  function applyLayers(off) {
+    LAYERS.forEach(function (l) { holder.classList.toggle("no-" + l, off.indexOf(l) !== -1); });
+    $("layers-note").textContent = off.indexOf("hazards") !== -1 ? "Hazards are hidden from the picture only: they are still there." : "";
+  }
+  if (PC) {
+    $("layers-box").hidden = false;
+    var off = layersOff();
+    Array.prototype.forEach.call($("layers-box").querySelectorAll("input[data-layer]"), function (box) {
+      box.checked = off.indexOf(box.dataset.layer) === -1;
+      box.addEventListener("change", function () {
+        off = layersOff().filter(function (l) { return l !== box.dataset.layer; });
+        if (!box.checked) off.push(box.dataset.layer);
+        try { localStorage.setItem(LAYERS_KEY, JSON.stringify(off)); } catch (e) { /* a display choice only */ }
+        applyLayers(off);
+      });
+    });
+    applyLayers(off);
+  }
+
   app.onRender(function (view) {
     closeMenu(false);
     drawMarks(view);

@@ -214,6 +214,17 @@
         <button id="chart-menu-button" type="button" aria-haspopup="menu" hidden>Chart tools&hellip;</button>
         <button id="clear-marks-button" type="button" hidden>Clear fix marks</button>
       </div>
+      <details id="layers-box" class="layers" hidden>
+        <summary>Chart layers</summary>
+        <div class="layer-list" role="group" aria-label="Show on the chart">
+          <label><input type="checkbox" data-layer="currents" checked> Currents</label>
+          <label><input type="checkbox" data-layer="wind" checked> Wind</label>
+          <label><input type="checkbox" data-layer="hazards" checked> Hazards</label>
+          <label><input type="checkbox" data-layer="grid" checked> Grid</label>
+          <label><input type="checkbox" data-layer="labels" checked> Labels</label>
+        </div>
+        <p id="layers-note" class="note" role="status"></p>
+      </details>
       <p id="hover-readout" class="note hover-readout" hidden></p>
       <p id="measure-readout" class="note" aria-live="polite">Hold R and drag on the chart to measure a distance and bearing.</p>
       <ul class="legend" aria-label="Key to the chart">

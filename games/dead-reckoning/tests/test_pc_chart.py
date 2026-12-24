@@ -88,3 +88,18 @@ def test_the_chart_menu_drops_marks_measures_and_adds_a_waypoint(base):
         assert page.locator(".dr-pencil-cross").count() == 0
         assert page.page_errors == []
         browser.close()
+
+
+def test_layers_hide_parts_of_the_picture_and_are_remembered(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#layers-box summary")
+        page.uncheck("#layers-box input[data-layer=grid]")
+        assert page.eval_on_selector("#chart-holder .dr-grid", "n => getComputedStyle(n).display") == "none"
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_selector("#chart-holder svg", state="attached")
+        assert not page.is_checked("#layers-box input[data-layer=grid]")
+        assert page.eval_on_selector("#chart-holder .dr-grid", "n => getComputedStyle(n).display") == "none"
+        assert page.page_errors == []
+        browser.close()
