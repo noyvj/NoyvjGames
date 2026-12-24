@@ -72,6 +72,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/pc-shell.css">
 <link rel="stylesheet" href="pc.css">
+<link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -232,6 +233,7 @@
     <div class="plan-columns">
       <div class="ring-column">
         <div id="ring-holder" class="ring-holder" data-testid="undersleep-ring"></div>
+        <div class="nav-row phone-only center-row"><button id="picker-button" type="button" aria-haspopup="dialog">Add a block</button></div>
         <p id="covered-line" class="note center"></p>
         <div id="strip-holder" class="strip-holder pc-only" data-testid="undersleep-strip" hidden></div>
         <div id="rhythm-card" class="rhythm-card" aria-label="Rhythm"></div>
@@ -324,6 +326,15 @@
     </details>
   </section>
 
+  <div id="picker-sheet" class="sheet phone-only" role="dialog" aria-labelledby="picker-title" hidden>
+    <div class="sheet-head">
+      <span class="sheet-grab" aria-hidden="true"></span>
+      <h2 id="picker-title">Add a block</h2>
+      <button id="picker-close" type="button">Close</button>
+    </div>
+    <div id="picker-kinds" class="sheet-kinds" role="group" aria-label="Blocks"></div>
+  </div>
+
   <p class="sr-only" aria-hidden="true"><span id="hud-energy"></span><span id="hud-mood"></span><span id="hud-rhythm"></span></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
@@ -369,6 +380,7 @@
 <script src="app-pc-slots.js"></script>
 <script src="app-pc-receipts.js"></script>
 <script src="app-pc-map.js"></script>
+<script src="app-phone-ring.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

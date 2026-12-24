@@ -97,6 +97,8 @@ input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--bt
 .us-selected > path:first-of-type { stroke: var(--focus); stroke-width: 3.5; }
 html[data-glow="on"] .us-selected, html[data-glow="on"] .us-mark { filter: drop-shadow(0 0 3px var(--accent)); }
 .us-icon { font-size: 13px; text-anchor: middle; pointer-events: none; }
+.us-grip, .us-grip-hit { display: none; }
+html:not([data-phone="true"]) .phone-only { display: none !important; }
 
 .us-wake { stroke: var(--focus); stroke-width: 4; }
 .strong { font-weight: 700; margin: 0.3rem 0; }

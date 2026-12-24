@@ -138,7 +138,11 @@ def ring(day, phase, rhythm, selected=None, locked_label=True):
             out.append('<path d="%s" fill="url(#us-%s)" class="us-pattern"/>' % (path, info["pattern"]))
         x, y = point(block["start"] + block["length"] / 2.0, (BLOCK_IN + BLOCK_OUT) / 2)
         glyph = "\U0001f512" if block["i"] < 0 and locked_label else "\U0001f4cc" if block.get("pinned") else info["icon"]
-        out.append('<text class="us-icon" x="%s" y="%s">%s</text></g>' % (x, y + 5, glyph))
+        out.append('<text class="us-icon" x="%s" y="%s">%s</text>' % (x, y + 5, glyph))
+        if block["i"] >= 0:         # a big grip at the outer edge; only the phone layout shows it
+            x, y = point(block["start"] + block["length"] / 2.0, BLOCK_OUT)
+            out.append('<circle class="us-grip-hit" cx="%s" cy="%s" r="22"/><circle class="us-grip" cx="%s" cy="%s" r="10"/>' % (x, y, x, y))
+        out.append("</g>")
     high, low = extremes(phase, rhythm)
     for (value, minutes), word in ((high, "peak"), (low, "low")):
         x, y = point(minutes, WAVE_LOW + WAVE_SPAN * value / 100.0)

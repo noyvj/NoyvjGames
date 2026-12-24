@@ -260,10 +260,12 @@
 
   function wireRing() {
     A.dragSurface($("ring-holder"), minutesAt, function (at) {
+      if (A.isPhone && A.isPhone()) return;          // on a phone a tap opens the block picker instead (app-phone-ring.js)
       if (at.radius > 109 && at.radius < 148) A.send({ action: "add", kind: chosen, start: at.minutes });
     });
   }
   A.chosenKind = function () { return chosen; };
+  A.ringAt = minutesAt;
 
   A.wirePlan = function () {
     var startSelect = $("add-start");
