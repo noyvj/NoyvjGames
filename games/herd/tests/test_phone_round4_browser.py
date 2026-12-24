@@ -94,3 +94,50 @@ def test_the_report_card_is_one_card_per_screen(base):
         page.evaluate("document.querySelector('.report-stack').scrollLeft = 0")
         page.wait_for_function("document.querySelector('.report-count').textContent === 'Card 1 of 4'")
         assert no_sideways_scroll(page)
+
+
+SWIPE = """([id, dx, dy]) => {
+  const el = document.getElementById(id), r = el.getBoundingClientRect(), x = r.left + 30, y = r.top + 15;
+  const t = (a, b) => new Touch({ identifier: 1, target: el, clientX: a, clientY: b });
+  const fire = (type, list, changed) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: list, changedTouches: changed }));
+  fire('touchstart', [t(x, y)], [t(x, y)]);
+  fire('touchmove', [t(x + dx, y + dy)], [t(x + dx, y + dy)]);
+  fire('touchend', [], [t(x + dx, y + dy)]);
+}"""
+
+
+def herd(page):
+    return page.inner_text("#thumb-card-herd .thumb-card-count")
+
+
+def test_the_one_thumb_view_buys_from_large_cards_and_swipes_only_when_asked(base):
+    with phone(base) as page:
+        page.click("#thumb-view-toggle")
+        assert page.is_visible("#thumb-deck") and page.is_hidden("#actions") and page.is_visible("#advance-round-button")
+        assert no_sideways_scroll(page)
+        page.evaluate(SWIPE, ["thumb-card-herd", 140, 0])              # swiping is off until the player turns it on
+        assert herd(page) == "Herd size: 0"
+        page.click("#thumb-buy-herd")
+        page.wait_for_function("document.querySelector('#thumb-card-herd .thumb-card-count').textContent === 'Herd size: 1'")
+        page.check("#thumb-swipe-checkbox")
+        page.evaluate(SWIPE, ["thumb-card-herd", -140, 0])             # right to left and scrolling never buy
+        page.evaluate(SWIPE, ["thumb-card-herd", 140, 90])
+        assert herd(page) == "Herd size: 1"
+        page.evaluate(SWIPE, ["thumb-card-herd", 140, 0])
+        page.wait_for_function("document.querySelector('#thumb-card-herd .thumb-card-count').textContent === 'Herd size: 2'")
+        assert page.is_visible("#buy-undo-bar")
+        page.evaluate("window.scrollTo(0, 200)")                       # Advance stays under the thumb, above the Undo bar
+        advance, undo = page.locator("#advance-round-button").bounding_box(), page.locator("#buy-undo-bar").bounding_box()
+        assert 0 < advance["y"] and advance["y"] + advance["height"] <= undo["y"] + 1
+        page.click("#thumb-costs-herd")                                 # the tap way to what a long press shows
+        assert "Next 5 buys cost" in page.inner_text("#thumb-card-herd .thumb-card-ahead")
+        page.evaluate("""() => { const el = document.getElementById('thumb-card-feed'), r = el.getBoundingClientRect();
+          const t = new Touch({ identifier: 2, target: el, clientX: r.left + 20, clientY: r.top + 10 });
+          el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [t], changedTouches: [t] })); }""")
+        page.wait_for_selector("#thumb-card-feed .thumb-card-ahead", state="visible")
+        click(page, "#advance-round-button")
+        assert page.inner_text("#mobile-round") == "Round 2"
+        page.reload()
+        page.wait_for_selector("#thumb-deck", state="visible")          # the view is remembered
+        page.click("#thumb-view-toggle")
+        assert page.is_hidden("#thumb-deck") and page.is_visible("#actions")

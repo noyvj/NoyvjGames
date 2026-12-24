@@ -295,7 +295,137 @@
     if (window.MutationObserver) new MutationObserver(function () { show(false); }).observe(panel, { childList: true });
   }
 
+  // ---- R4-HEMO-1: the one-thumb view (phone) ----
+  // A portrait farm with each lever as a large card under it. A card's Buy button presses the real button (so the x1/x5/Max
+  // choice, the limits and any "are you sure" still apply). A long press or "Costs ahead" shows what the next units cost.
+  // Swiping a card left to right buys only when the player turns that on (off at first), and the Undo bar takes it back.
+  var THUMB_KEY = "herd-thumb-view", SWIPE_KEY = "herd-swipe-buy";
+  var LEVERS = [
+    { key: "herd", button: "grow-herd-button", name: null, count: "herd-display", note: "grow-consequence-preview" },
+    { key: "feed", button: "feed-invest-button", name: "feed-name", count: "feed-count", note: "feed-efficiency" },
+    { key: "caps", button: "caps-invest-button", name: "caps-name", count: "caps-count", note: "caps-efficiency" },
+    { key: "capture", button: "capture-invest-button", name: "capture-name", count: "capture-count", note: "capture-efficiency" },
+    { key: "pivot", button: "plant-pivot-invest-button", name: null, count: "plant-pivot-count", note: "plant-pivot-display" }
+  ];
+  var SWIPE_PX = 90, HOLD_MS = 500;
+
+  function stored(key) { try { return localStorage.getItem(key) === "true"; } catch (e) { return false; } }
+  function store(key, on) {
+    try { if (on) localStorage.setItem(key, "true"); else localStorage.removeItem(key); } catch (e) { /* this visit only */ }
+  }
+
+  function leverCard(lever, swipeOn) {
+    var card = make("article", "thumb-card-" + lever.key, "thumb-card");
+    var head = make("h3", null, "thumb-card-name");
+    var count = make("p", null, "thumb-card-count");
+    var note = make("p", null, "thumb-card-note");
+    var buy = make("button", "thumb-buy-" + lever.key, "primary thumb-buy");
+    var costs = make("button", "thumb-costs-" + lever.key, "secondary thumb-costs", "Costs ahead");
+    var ahead = make("p", null, "thumb-card-ahead");
+    ahead.setAttribute("role", "status");
+    ahead.hidden = true;
+    costs.setAttribute("aria-expanded", "false");
+    [head, count, note, buy, costs, ahead].forEach(function (n) { card.appendChild(n); });
+    var real = document.getElementById(lever.button);
+
+    function showCosts(show) {
+      var line = engine("lever_costs_line");
+      ahead.hidden = !show || !line;
+      if (!ahead.hidden) ahead.textContent = line(lever.key);
+      costs.setAttribute("aria-expanded", String(!ahead.hidden));
+    }
+    function update() {
+      head.textContent = lever.name ? text(lever.name) : (lever.key === "herd" ? "\ud83d\udc04 Herd" : "\ud83c\udf3f Plant-Based Pivot");
+      count.textContent = lever.key === "herd" ? text(lever.count) : "Bought: " + (text(lever.count) || "0");
+      note.textContent = text(lever.note);
+      buy.textContent = real.textContent;
+      buy.disabled = real.disabled;
+      if (!ahead.hidden) showCosts(true);
+    }
+    buy.addEventListener("click", function () { real.click(); });
+    costs.addEventListener("click", function () { showCosts(ahead.hidden); });
+    watch([lever.button, lever.count, lever.note, "funds-display"], update);
+
+    // long press = the cost list; left-to-right swipe = buy, if turned on
+    var start = null, timer = 0;
+    function drop() { clearTimeout(timer); start = null; card.style.transform = ""; card.classList.remove("thumb-card--ready"); }
+    card.addEventListener("touchstart", function (e) {
+      drop();
+      if (e.touches.length !== 1 || (e.target.closest && e.target.closest("button"))) return;
+      start = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      timer = setTimeout(function () { showCosts(true); start = null; }, HOLD_MS);
+    }, { passive: true });
+    card.addEventListener("touchmove", function (e) {
+      if (!start) return;
+      var dx = e.touches[0].clientX - start.x, dy = e.touches[0].clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 10) clearTimeout(timer);
+      if (!swipeOn() || Math.abs(dy) > 40) { card.style.transform = ""; card.classList.remove("thumb-card--ready"); return; }
+      var move = Math.max(0, Math.min(SWIPE_PX + 30, dx));      // rightwards only
+      card.style.transform = move > 10 ? "translateX(" + move + "px)" : "";
+      card.classList.toggle("thumb-card--ready", move >= SWIPE_PX);
+    }, { passive: true });
+    card.addEventListener("touchend", function (e) {
+      var was = start;
+      drop();
+      if (!was || !swipeOn() || real.disabled) return;
+      var t = e.changedTouches[0];
+      if (t.clientX - was.x >= SWIPE_PX && Math.abs(t.clientY - was.y) <= 40) real.click();
+    });
+    card.addEventListener("touchcancel", drop);
+    card.addEventListener("contextmenu", function (e) { e.preventDefault(); });   // a long press is ours here
+    update();
+    return card;
+  }
+
+  function initThumbView() {
+    var game = document.getElementById("game");
+    var after = document.getElementById("calm-barn-toggle");
+    var pasture = document.getElementById("pasture-visual");
+    if (!game || !after || !pasture) return;
+    var toggle = make("button", "thumb-view-toggle", "secondary thumb-view-toggle calm-keep", "\u261d\ufe0f One-thumb view");
+    toggle.setAttribute("aria-pressed", "false");
+    var deck = make("div", "thumb-deck", "thumb-deck");
+    deck.setAttribute("role", "group");
+    deck.setAttribute("aria-label", "Levers");
+
+    var bulk = make("div", null, "thumb-bulk");
+    bulk.setAttribute("role", "group");
+    bulk.setAttribute("aria-label", "How many each Buy button buys");
+    ["1", "5", "max"].forEach(function (mode) {
+      var real = document.getElementById("bulk-" + mode + "-button");
+      var b = make("button", "thumb-bulk-" + mode, "secondary", mode === "max" ? "Max" : "x" + mode);
+      function update() { b.setAttribute("aria-pressed", real.getAttribute("aria-pressed") || "false"); }
+      b.addEventListener("click", function () { real.click(); update(); });
+      watch(["grow-herd-button"], update);
+      update();
+      bulk.appendChild(b);
+    });
+    deck.appendChild(bulk);
+
+    var label = make("label", null, "thumb-swipe-choice");
+    var swipe = make("input", "thumb-swipe-checkbox");
+    swipe.type = "checkbox";
+    swipe.checked = stored(SWIPE_KEY);
+    swipe.addEventListener("change", function () { store(SWIPE_KEY, swipe.checked); });
+    label.appendChild(swipe);
+    label.appendChild(document.createTextNode(" Swipe a card to the right to buy it (Undo takes it back)"));
+    deck.appendChild(label);
+    LEVERS.forEach(function (lever) { deck.appendChild(leverCard(lever, function () { return swipe.checked; })); });
+
+    after.parentNode.insertBefore(toggle, after);
+    pasture.parentNode.insertBefore(deck, pasture.nextSibling);
+    function set(on) {
+      game.classList.toggle("thumb-mode", on);
+      toggle.setAttribute("aria-pressed", String(on));
+      toggle.textContent = on ? "Show the whole farm page" : "\u261d\ufe0f One-thumb view";
+      store(THUMB_KEY, on);
+    }
+    toggle.addEventListener("click", function () { set(!game.classList.contains("thumb-mode")); });
+    if (stored(THUMB_KEY)) set(true);
+  }
+
   function init() {
+    initThumbView();
     initReportStack();
     initFlipCard();
     initPullToAdvance();

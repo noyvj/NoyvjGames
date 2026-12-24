@@ -36,7 +36,7 @@ from herd_pins import PIN_STATS, _make_pin_handler, load_pins
 from herd_savegame import on_recovery_dismiss
 from herd_settings_code import on_settings_export
 from herd_summary import on_toggle_report_card
-from herd_buyundo import buy_undo_label  # noqa: F401 -- app.js reads it
+from herd_buyundo import buy_undo_label, lever_costs_line  # noqa: F401 -- app.js reads them
 from herd_renderer import render
 from herd_week import on_week_click, render_week
 from herd_handlers_modes import on_modes_click, on_snapshot_load, on_snapshot_make

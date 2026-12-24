@@ -1,9 +1,12 @@
-"""R4-HEMO-10: taking back the last lever bought, until the round advances. Only the purchase itself is reversed (the
+"""R4-HEMO-10 (and the cost list behind the R4-HEMO-1 cards): taking back the last lever bought, until the round advances. Only the purchase itself is reversed (the
 units, the funds they cost and their history entries), so anything done since stays as it is. Never saved.
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
 
+import copy
+
 import herd_runstate as runstate
+from herd_rules import PLANT_PIVOT_COST
 
 # key in the purchase history -> the words on the undo bar
 LEVER_WORDS = {"herd": "Herd", "feed": "Feed Additives", "caps": "Herd Caps", "capture": "Capture Systems", "pivot": "Plant-Based Pivot"}
@@ -68,3 +71,22 @@ def take_back():
     farm.lever_log = [entry for entry in farm.lever_log if all(entry is not bought for bought in record["entries"])]
     runstate.buy_undo = None
     return True
+
+
+COSTS_AHEAD = 5
+
+
+def lever_costs_line(key):
+    """R4-HEMO-1: what the next few units of a lever will cost, one after another, at today's prices."""
+    farm = runstate.farm
+    if key == "herd":
+        scratch = copy.copy(farm)
+        costs = []
+        for _ in range(COSTS_AHEAD):
+            costs.append(scratch.grow_herd_cost())
+            scratch.herd_size += 1
+    else:
+        costs = [PLANT_PIVOT_COST if key == "pivot" else farm.decoupling_cost(key)] * COSTS_AHEAD
+    shown = ", ".join(f"{round(cost, 1):g}" for cost in costs)
+    have = "unlimited" if runstate.sandbox_active else f"{farm.funds:.0f}"
+    return f"Next {COSTS_AHEAD} buys cost {shown}: {round(sum(costs), 1):g} in all. You have {have}."

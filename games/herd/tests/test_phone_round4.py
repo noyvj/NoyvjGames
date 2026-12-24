@@ -39,3 +39,13 @@ def test_a_loaded_save_forgets_the_purchase(game_env):
     game_env.elements["grow-herd-button"].dispatch("click", None)
     run.load_state(run.get_state())
     assert run.buy_undo_label() == ""
+
+
+def test_the_costs_ahead_follow_the_real_prices(game_env):
+    farm, run, m = game_env.farm, game_env.module, game_env.module
+    farm.funds = 500.0
+    herd = [m.HERD_GROWTH_COST + i * m.HERD_GROWTH_COST_SLOPE for i in range(5)]
+    assert run.lever_costs_line("herd") == f"Next 5 buys cost {', '.join(f'{c:g}' for c in herd)}: {sum(herd):g} in all. You have 500."
+    assert farm.herd_size == 0                                    # looking never buys
+    assert run.lever_costs_line("feed").startswith(f"Next 5 buys cost {farm.decoupling_cost('feed'):g}, ")
+    assert run.lever_costs_line("pivot").startswith(f"Next 5 buys cost {m.PLANT_PIVOT_COST:g}, ")
