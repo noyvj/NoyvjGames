@@ -135,3 +135,11 @@ html[data-theme="light"] .desk-menu, html[data-theme="light"] .desk-pop { backgr
 #desk-find { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
 #desk-find input { min-height: 2.2rem; flex: 0 1 16rem; }
 #desk-find button { margin: 0; padding: 0.35rem 0.7rem; }
+
+/* R4-DRPC-2: the gauge history card. */
+.desk-gauge:focus-visible { outline: 3px solid #ffd35c; outline-offset: 2px; }
+#desk-gauge-card { width: 17rem; }
+#desk-gauge-card table { width: 100%; border-collapse: collapse; margin: 0.3rem 0; }
+#desk-gauge-card th { text-align: left; font-weight: 400; }
+#desk-gauge-card td { text-align: right; font-variant-numeric: tabular-nums; }
+#desk-gauge-card p { margin: 0.2rem 0 0; }
