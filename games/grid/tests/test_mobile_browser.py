@@ -135,3 +135,30 @@ def test_weather_log_is_a_row_of_cards_one_per_round(base):
         assert page.locator("#m-weather").is_hidden()
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+HOLD = """id => { const e = document.getElementById(id); const b = e.getBoundingClientRect();
+  e.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, isPrimary: true, pointerType: 'touch',
+    clientX: b.left + 5, clientY: b.top + 5})); }"""
+
+
+def test_long_press_on_a_gauge_explains_it_with_recent_values(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        for element_id in ["coal-build-button"] + ["advance-round-button"] * 6:
+            click(page, element_id)
+        page.wait_for_timeout(300)
+        page.evaluate(HOLD, "emissions-display")
+        sheet = page.locator("#m-sheet")
+        sheet.wait_for(state="visible", timeout=3000)
+        assert "coal and gas" in sheet.inner_text() and sheet.locator(".m-gauge-values li").count() == 5
+        page.keyboard.press("Escape")
+        page.click("#m-gauge-help")
+        sheet.locator("[data-gauge='funds']").click()
+        assert "Money for building" in sheet.inner_text()
+        page.click("#m-sheet-close")
+        page.evaluate("document.getElementById('funds-display').focus()")
+        page.keyboard.press("Enter")
+        assert sheet.is_visible()
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

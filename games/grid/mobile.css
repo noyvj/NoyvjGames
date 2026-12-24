@@ -71,4 +71,11 @@
   .m-weather-card p { margin: 0.35rem 0 0; font-size: 0.85rem; }
   .m-weather-controls { display: flex; gap: 0.5rem; }
   .m-weather-controls button { flex: 1 1 0; min-height: 44px; margin: 0; }
+
+  /* R4-GRMO-10: gauges that can be held. No text selection or system menu under a long press. */
+  html:not([data-layout="pc"]) .m-gauge { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .m-emissions.m-gauge::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; }
+  .m-gauge-help { width: 100%; min-height: 44px; justify-content: center; }
+  .m-gauge-values { margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
+  .m-sheet-body .m-gauge-now { font-weight: 700; }
 }
