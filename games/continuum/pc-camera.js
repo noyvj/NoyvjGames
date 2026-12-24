@@ -19,7 +19,7 @@
 
   const typing = (t) => !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
   const busy = (t) => UI.anyDialogOpen() || document.body.classList.contains("screensaver-on") ||
-    (t && t.closest && !!t.closest("[role=dialog], [role=menu]"));
+    (t && t.closest && !!t.closest("[role='dialog']:not([hidden]), [role=menu]"));
   const usable = () => window.ContinuumScene && window.ContinuumScene.is3dVisible() && window.ContinuumCamera.move;
 
   function step(now) {
@@ -74,6 +74,7 @@
   document.addEventListener("pointerdown", () => { edge = null; });
 
   UI.ready(() => {
+    UI.hint("WASD Q E", "Move and turn");
     const panel = document.getElementById("settings-panel");
     if (!panel) return;
     const row = UI.el("div", "settings-row");

@@ -108,6 +108,7 @@
   }, true);
 
   UI.ready(() => {
+    UI.hint("Ctrl+K", "Search");
     const bar = document.querySelector(".game-toolbar");
     if (!bar) return;
     const button = UI.button("\ud83d\udd0e", open, "secondary cx-search-button");

@@ -53,6 +53,16 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("cx-toast--show"), 4000);
   }
 
+  // One more key hint on the Desktop page's bar under the scene (built by shared/pc-shell.js).
+  function hint(key, label) {
+    const bar = document.getElementById("pc-hintbar");
+    if (!bar) return;
+    const span = el("span");
+    span.append(el("kbd", null, key), " " + label);
+    const help = [...bar.children].find((c) => /All shortcuts/.test(c.textContent));
+    bar.insertBefore(span, help || null);
+  }
+
   function visible(node) { return !!node && !node.hidden && node.getClientRects().length > 0; }
 
   // dialog({id, title, className, onClose}) -> {body, open(), close(), isOpen(), setTitle()}
@@ -149,6 +159,7 @@
     el,
     button,
     toast,
+    hint,
     dialog,
     visible,
     isPc: () => window.NOYVJ_LAYOUT === "pc",
