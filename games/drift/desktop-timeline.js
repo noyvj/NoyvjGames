@@ -26,7 +26,8 @@
     });
     const sticky = desk.el("div", { id: "desk-sticky", "aria-label": "Key numbers" }, band, strain, svg,
       desk.el("span", { class: "desk-sticky-key", text: "solid wellbeing, dashed strain" }));
-    body.insertBefore(sticky, api.bar);
+    // Outside the map's own box, so the map stays the one picture inside it.
+    body.parentNode.insertBefore(sticky, body);
 
     function renderBar() {
       const data = desk.data();
@@ -53,7 +54,7 @@
     const now = desk.el("button", { type: "button", class: "secondary", text: "Now" });
     const label = desk.el("span", { class: "desk-time-label", role: "status" });
     const strip = desk.el("div", { id: "desk-timeline" }, desk.el("span", { text: "Timeline" }), back, range, fwd, now, label);
-    body.insertBefore(strip, document.getElementById("townview-summary"));
+    (api.stage.closest(".desk-stagewrap") || api.stage).after(strip);
     let frames = [], at = 0; // at === frames.length means the present
 
     function show(i) {
