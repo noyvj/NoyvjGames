@@ -8,7 +8,10 @@ import sol_runstate as runstate
 from sol_actions import _travel_to
 from sol_charter import stamp_bonus
 from sol_codex import goals_list
-from sol_econ import generator_cost, production_multiplier, recycler_cost, research_node_cost, research_node_status, _yield_multiplier
+from sol_econ import (
+    _yield_multiplier, generator_cost, production_multiplier, recycler_cost, research_node_cost, research_node_status,
+    update_resource_display,
+)
 from sol_overview import update_overview_display
 from sol_panels import update_governor_report_display
 from sol_planner import _add_build_step, update_build_plan_display
@@ -96,6 +99,12 @@ def ui_data_json():
 
 def ui_set_calm(on):
     runstate.calm_mode = bool(on)
+
+
+def ui_set_compact(on):
+    runstate.compact_numbers = bool(on)
+    for planet in PLANETS:
+        update_resource_display(planet)
 
 
 def ui_load_count():

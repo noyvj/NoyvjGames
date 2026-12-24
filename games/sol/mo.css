@@ -88,3 +88,7 @@ html[data-calm="on"] .space-bg, html[data-calm="on"] .spark-layer, html[data-cal
 html[data-calm="on"] #game, html[data-calm="on"] #game .section, html[data-calm="on"] #game button, html[data-calm="on"] #game .resource-count,
 html[data-calm="on"] #game .resource-label, html[data-calm="on"] #game .ecology-label, html[data-calm="on"] #game .ecology-percent { background: #07080d !important; color: #b9bccb !important; border-color: #252a3d !important; }
 html[data-calm="on"] .planet-visual-body { filter: brightness(0.55); }
+
+/* Compact numbers. */
+html[data-compact="on"] #game .resource-count { font-size: 3.8rem; line-height: 1.05; }
+.num-unit { display: block; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.04em; }

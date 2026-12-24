@@ -62,3 +62,14 @@ def test_calm_mode_redraws_once_a_second_while_the_game_keeps_running(game_env):
     game.tick()
     assert game_env.elements["resource-count"].innerText != "0"
     assert "calm_mode" not in game.get_state()
+
+
+def test_compact_numbers_put_the_unit_apart_and_never_round_up(game_env):
+    game = game_env.module
+    assert game.compact_parts(999_999) == ("999.9", "thousand")
+    assert game.compact_parts(4_200_000) == ("4.2", "million")
+    game.planet_state["Earth"]["resource_count"] = 4_200_000
+    game.ui_set_compact(True)
+    assert game_env.elements["resource-count"].innerText == "4.2 "
+    game.ui_set_compact(False)
+    assert game_env.elements["resource-count"].innerText == "4200000"
