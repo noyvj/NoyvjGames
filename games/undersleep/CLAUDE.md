@@ -39,7 +39,9 @@ Run one slightly overcommitted person's day (and, in story mode, the days of the
   `fixed_sources`, `bonus_sources`, `before_run`, `after_run`, `char_sources`, `allowed_sources`), `sim.py` (one day), `curve.py`,
   `blocks.py`, `schedule.py`, `people.py` (cast, presets, starting days), `events.py` + `events_1.py` / `events_2.py`, `shop.py`,
   `modes.py`, `story.py` + `threads_1.py` / `threads_2.py`, `personal.py`, `achievements.py`, `hints.py`, `info.py`, `debrief.py`,
-  `view.py` (the whole reply; modules append to `view.parts`), `render.py` (ring SVG), `art.py` (faces and room SVG).
+  `view.py` (the whole reply; modules append to `view.parts`), `render.py` (ring, strip and mini ring SVG), `art.py` (faces and room SVG).
+  Desktop and phone extras: `cards.py` (hover card), `week.py` (weekly routine), `blockjobs.py` (duplicate, lock, split), `rooms.py`
+  (moving things, notes), `compare.py` (everyone's days), `slots.py` (kept-game summaries), `receipts.py`, `undo.py`.
   Page: `index.html`, `app-1-core.js` (`window.UndersleepApp`, `send()`, `ENGINE_MODULES`), `app-2-plan.js` ... `app-6-you.js`, `app.js`,
   `settings.js`, `style.css`; Desktop: `pc-config.json`, `pc.css`, `pc.js`, `pc.html` (generated, rebuild with `build("undersleep", cfg)`
   from `scripts/generate-pc-pages.py`).
@@ -48,6 +50,14 @@ Run one slightly overcommitted person's day (and, in story mode, the days of the
   `buy {id}`, `place {id}`, `season {id}`, `workplace {id}`, `habit {id}`, `retire`; `set_mode {id}`, `restart`;
   `story_begin {anchor}`, `story_choose {i}`; `touch {field,value}`, `keepsake`; `hint`, `apply_hint`. A refusal is a normal view with
   `"ok": false`; an unknown action is `{"error": ...}`. Times are minutes, in steps of 15; `i` is an index into the editable plan.
+- Also: `duplicate|lock|split {i}`, `week_paste {day,blocks}`, `week_remove {day,j}`, `week_off`, `move_item {id,col,row}`,
+  `slot_cards {states}`, `undo`. A request's `want` list (`cards`, `week`, `room`, `compare`, `receipts`) asks for extra view parts.
+- Page glue for those: `app-pc-*.js` run only when `window.NOYVJ_LAYOUT === "pc"` (styles in `pc.css`); `app-phone-*.js` act only when
+  `A.isPhone()` (narrow Classic page; styles in `phone.css`, keyed on `html[data-phone="true"]`). `A.afterSend` hooks see each change.
+  A new script needs a line in `index.html`, a rebuild of `pc.html` and a line in the service worker's list. Browser tests press Run the
+  day with `run_day(page)` (two presses on a phone). Every gesture also has a button or key.
+- A weekly routine (`run["week"]`, seven plans) exists only after Duplicate or a paste; then `run["plan"]` is today's and is filed
+  and swapped as days finish. `run["locks"]` lists locked blocks; anything that moves or removes blocks must leave them alone.
 - The reply carries `debrief` only when that request finished a day (it may belong to a different character than the next one).
 - Add an event: a tuple in `events_2.py` (follow-ups need `when="chain"`). Add an achievement: `achievements.LIST` AND
   `achievements.json`. Add a thread beat: keep four beats per thread (`story.ORDER` assumes it).
