@@ -1,6 +1,7 @@
 """load_state(): restores a save into the live game, then redraws."""
 
 import canopy_runstate as runstate
+from canopy_desktop import desk_load_seeds
 from canopy_achievements import ACHIEVEMENTS, _earned_snapshot, _story_reach_all, achievement_ledger
 from canopy_carbon import CARBON_CREDIT_CAP, CARBON_SLUMP_MAX_TICKS
 from canopy_challenge import SCENARIO_SPECS
@@ -244,6 +245,7 @@ def load_state(data):
     # the toast-diffing baseline must be reset here, before render() below
     # calls _sync_earned_and_toast(), so a loaded save's already-earned
     # achievements don't all fire toasts on load.
+    desk_load_seeds(data)  # R4-CAPC-8
     _load_gb_state(data)  # GB batch 1: names, discoveries, tiers, tend, streak (validated)
     # GN-1: the saved list of earned ids seeds the ledger (known ids only), so earlier levels' achievements come back.
     saved_earned = data.get("achievements_earned")

@@ -13,7 +13,8 @@ from canopy_expedition import expedition_payout_multiplier
 from canopy_hazards import fires
 from canopy_helpers import plot_coordinate_label
 from canopy_rules import (
-    ACCRUING_STATES, BARE, MATURITY_TICKS, REPLANTING, STATE_LABEL, VALID_ACTIONS,
+    ACCRUING_STATES, BARE, MATURITY_TICKS, REPLANTING, SPECIES, SPECIES_MANGROVE, SPECIES_STANDARD,
+    STATE_LABEL, VALID_ACTIONS,
 )
 from canopy_tend import _heart_tree_aura, _tendable, _tended_plot
 from canopy_worldvars import (
@@ -199,3 +200,85 @@ def desk_season_frames_json():
         {"n": f["n"], "label": f.get("label", ""), "cells": f["cells"]}
         for f in season_frames if f.get("cols") == runstate.GRID_COLS and len(f.get("cells", "")) == size
     ])
+
+
+# --- R4-CAPC-8: the Seed Vault tray -------------------------------------------------------------
+# A seedling lifted out of a replanting plot, kept until it is planted on a bare one. Moving one is never a new
+# replant (nothing counts twice), and it keeps the ticks it had left.
+
+SEED_TRAY_SLOTS = 3
+seed_tray = []  # [{"species": id or None, "ticks": ticks still to recover}], saved as "seed_tray" when not empty
+
+
+def desk_seed_name(species):
+    return SPECIES[species]["label"] if species in SPECIES else SPECIES[SPECIES_STANDARD]["label"]
+
+
+def desk_seed_tray_json():
+    selected = desk_index(runstate.selected_index)
+    return json.dumps({
+        "slots": SEED_TRAY_SLOTS,
+        "seeds": [{"name": desk_seed_name(s["species"]), "ticks": s["ticks"]} for s in seed_tray],
+        "can_store": selected is not None and runstate.plots[selected].state == REPLANTING and len(seed_tray) < SEED_TRAY_SLOTS,
+    })
+
+
+def desk_store_seed(index):
+    """Lifts the seedling out of a replanting plot into the tray. Returns a sentence saying what happened."""
+    index = desk_index(index)
+    if index is None or runstate.survey_mode:
+        return "Nothing to store right now."
+    plot = runstate.plots[index]
+    if plot.state != REPLANTING:
+        return "Only a replanting plot has a seedling to lift."
+    if len(seed_tray) >= SEED_TRAY_SLOTS:
+        return f"The tray is full ({SEED_TRAY_SLOTS} seedlings)."
+    seed_tray.append({"species": plot.species, "ticks": max(1, plot.replant_ticks_remaining)})
+    plot.state = BARE
+    plot.species = None
+    plot.replant_ticks_remaining = 0
+    plot.partner_share = 0.0
+    plot.tend_ticks_left = 0
+    _forget_undo(index)
+    return f"Stored the seedling from {plot_coordinate_label(index)}."
+
+
+def desk_plant_seed(slot, index):
+    """Plants a stored seedling on a bare plot. Returns a sentence saying what happened."""
+    index = desk_index(index)
+    if isinstance(slot, bool) or not isinstance(slot, (int, float)) or not 0 <= int(slot) < len(seed_tray):
+        return "That tray space is empty."
+    if index is None or runstate.survey_mode:
+        return "Select a bare plot first."
+    seed = seed_tray[int(slot)]
+    plot = runstate.plots[index]
+    if not plot.replant(species=seed["species"]):
+        return "A stored seedling can only be planted on a bare plot you are free to use."
+    plot.replant_ticks_remaining = min(plot.replant_ticks_remaining, seed["ticks"])
+    seed_tray.pop(int(slot))
+    _forget_undo(index)
+    return f"Planted the seedling on {plot_coordinate_label(index)}."
+
+
+def _forget_undo(index):
+    """An Undo clear for this plot would write over the move, so it goes."""
+    if runstate._undo_snapshot is not None and runstate._undo_snapshot["plot"] == index:
+        runstate._undo_snapshot = None
+
+
+def desk_seed_state_fields():
+    return {"seed_tray": [dict(s) for s in seed_tray]} if seed_tray else {}
+
+
+def desk_load_seeds(data):
+    """A save is authoritative: no key (or a damaged one) means an empty tray."""
+    seed_tray.clear()
+    saved = data.get("seed_tray")
+    for seed in saved if isinstance(saved, list) else []:
+        if len(seed_tray) >= SEED_TRAY_SLOTS or not isinstance(seed, dict):
+            continue
+        ticks, species = seed.get("ticks"), seed.get("species")
+        if isinstance(ticks, bool) or not isinstance(ticks, int) or not 1 <= ticks <= 10 ** 4:
+            continue
+        known = isinstance(species, str) and species in SPECIES and species not in (SPECIES_STANDARD, SPECIES_MANGROVE)
+        seed_tray.append({"species": species if known else None, "ticks": ticks})

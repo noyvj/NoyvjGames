@@ -98,7 +98,7 @@
     viewport.addEventListener("pointerdown", (e) => {
       dragged = false;
       if ((e.button !== 0 && e.button !== 1) || e.target.closest("#desk-zoom, #desk-minimap") || e.defaultPrevented) return;
-      if (scale <= 1) return;
+      if (scale <= 1 || e.target.closest(".plot-replanting")) return; /* a replanting plot is picked up, not panned (seed tray) */
       if (e.button === 1) e.preventDefault();
       drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x, y, moved: false };
     });

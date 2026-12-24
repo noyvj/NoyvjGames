@@ -4,6 +4,7 @@ import copy
 
 import canopy_runstate as runstate
 from canopy_achievements import achievement_ids_earned
+from canopy_desktop import desk_seed_state_fields
 from canopy_effects import vault_owned
 from canopy_ghost import best_trace_for_save
 from canopy_helpers import _index_or_none, _number_or
@@ -304,6 +305,7 @@ def get_state():
         # freshly recomputed here, never read back in load_state() below.
         "achievements_earned": achievement_ids_earned(),
         **_wetland_state_fields(),
+        **desk_seed_state_fields(),  # R4-CAPC-8: only when a seedling is stored
         **_gb_state_fields(),
         **_best_trace_fields(),
     }

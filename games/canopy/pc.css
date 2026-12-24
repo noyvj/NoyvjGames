@@ -203,3 +203,16 @@ html[data-layout="pc"] #pc-stagebar > :empty { display: none; }
 .desk-key-row { display: grid; grid-template-columns: minmax(0, 1fr) 4rem 14rem; align-items: center; gap: 0.6rem; margin: 0 0 0.2rem; text-align: left; font-size: 0.85rem; }
 .desk-key-row button { margin: 0; padding: 0.15rem 0.5rem; }
 .desk-key-row kbd { border: 1px solid currentColor; border-radius: 5px; text-align: center; font: 700 0.8rem system-ui, sans-serif; padding: 0.05rem 0.2rem; }
+
+/* R4-CAPC-8: the Seed Vault tray and carrying a seedling. */
+.desk-seed-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; margin-bottom: 0.35rem; }
+#desk-seeds .desk-seed { display: flex; flex-direction: column; align-items: center; margin: 0; padding: 0.25rem; font: inherit; font-size: 0.72rem;
+  color: inherit; background: rgba(127, 127, 127, 0.12); border: 1px dashed rgba(127, 127, 127, 0.7); border-radius: 8px; cursor: grab; touch-action: none; }
+#desk-seeds .desk-seed:disabled { opacity: 0.55; cursor: default; }
+#desk-seed-store { width: 100%; margin: 0; padding: 0.25rem; font-size: 0.78rem; }
+.desk-seed-say:empty { display: none; }
+#desk-seed-ghost { position: fixed; z-index: 950; transform: translate(-50%, -50%); font-size: 1.8rem; pointer-events: none; }
+#pc-stage #plot-grid .plot-tile, .desk-seed { user-select: none; -webkit-user-select: none; }
+body.desk-carrying, body.desk-carrying * { cursor: grabbing !important; }
+body.desk-carrying-plot #desk-seeds { outline: 3px dashed #ffb020; }
+body.desk-carrying-seed #plot-grid .plot-bare { outline: 3px dashed #ffb020; outline-offset: -3px; }
