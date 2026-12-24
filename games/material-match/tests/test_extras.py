@@ -82,10 +82,13 @@ def test_the_book_collects_only_materials_from_working_picks():
     assert next(m for m in out["book"] if m["id"] == "cork")["fact"] == ""
 
 
-def test_the_stored_answers_between_them_use_every_material_so_far():
-    used = {m for b in briefs.ALL for m in b["answer"].values()}
-    missing = set(materials.IDS) - used
-    assert missing <= {"acrylic", "bamboo", "cast_iron"} or briefs.TOTAL == 40
+def test_the_stored_answers_between_them_use_every_material_so_the_book_can_be_filled():
+    assert briefs.TOTAL == 40
+    assert {m for b in briefs.ALL for m in b["answer"].values()} == set(materials.IDS)
+
+
+def test_there_are_plenty_of_two_part_briefs_in_the_last_chapter():
+    assert sum(1 for b in briefs.CHAPTERS[4]["briefs"] if briefs.is_pair(b)) >= 5
 
 
 def test_three_goals_move_and_never_point_at_a_finished_chapter():

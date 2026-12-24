@@ -11,7 +11,7 @@
     STORE_KEY: "material-match:state",
     BACKUP_KEY: "material-match:state-backup",
     BEFORE_NEW_KEY: "material-match:before-new",     // what was here when New Game was chosen
-    ENGINE_MODULES: ["materials.json", "materials.py", "rules.py", "check.py", "brief_kit.py", "briefs_c1.py", "briefs_c2.py", "briefs_c3.py", "briefs_c4.py", "briefs.py", "hints.py", "extras.py", "render.py",
+    ENGINE_MODULES: ["materials.json", "materials.py", "rules.py", "check.py", "brief_kit.py", "briefs_c1.py", "briefs_c2.py", "briefs_c3.py", "briefs_c4.py", "briefs_c5.py", "briefs.py", "hints.py", "extras.py", "render.py",
       "shelf.py", "views.py"]
   };
 

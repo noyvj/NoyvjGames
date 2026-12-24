@@ -15,8 +15,10 @@ Updated after every milestone. Read `planning/material-match-plan.md`, `CLAUDE.m
 - M3: chapters 2 to 4 (32 briefs so far, all proved by `tools/solver.py`), points of view (`extras.py`, hidden until
   heard), hint ladder (`hints.py`), Materials Book, three goals.
 
+- M4: chapter 5 (40 briefs in all, every one proved fair; stored answers use all 30 materials).
+
 ## Next
-- M4 chapter 5.
+- M5 standard kit.
 
 ## Data notes
 - No number is typed by hand: `tools/sheet.py` names the page, row and column; `build_materials.py` reads them. Refresh with
