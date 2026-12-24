@@ -57,6 +57,7 @@
     ["←↑↓→", "Move cursor"],
     ["Enter", "Use tool (ping or mark)"],
     ["Space", "Mark / unmark"],
+    ["Hold Space", "Reach rings"],
     ["P", "Pencil note"],
     ["Ctrl+Z/Y", "Undo / redo"],
     ["D4", "Jump to a tile"],

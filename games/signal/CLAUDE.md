@@ -158,3 +158,6 @@ Challenge links (`shared/challenge.js`, `app.js` `initChallenge`): see `NOTES.md
 
 ## Desktop move history and pencil notes (R4-SIPC-4, 2026-12-24)
 `pc.js` only. Pencil notes: right-click or P on a tile, stored per puzzle in `localStorage["signal:pencil"]` (never in the save). `#move-history` in the side column lists marker and note steps for this visit; Ctrl/Cmd+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes, and clicking a step jumps to it. Marker steps are diffed from `A.view.marks` after each board redraw and undone with the ordinary `mark` action. Test: `tests/test_desktop_tools.py`.
+
+## Desktop reach rings (R4-SIPC-5, 2026-12-24)
+`pc.js` only. Holding Space (or the `#reach-button` toggle) draws each ping's reach diamonds and, on every inner tile, how many non-zero pings can hear it (crossed out if inside a 0 reading). Built from `A.view.pings` and `board.radius` only, never from the transmitters. On Desktop a Space TAP (under 220 ms) still marks, on release. Test: `tests/test_desktop_tools.py`.

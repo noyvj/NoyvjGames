@@ -25,7 +25,7 @@ window.SIGNAL_PC_TUTORIAL_STEPS = [
   {
     selector: "#tool-toggle-button",
     title: "Mark your suspects",
-    text: "Switch the tool to Mark (or press Space on a tile, or Shift+click it) to drop a diamond where you think a transmitter is. You need exactly one marker per transmitter. Right-click (or P) leaves a pencil note that does not count; Ctrl+Z and Ctrl+Y step back and forward.",
+    text: "Switch the tool to Mark (or press Space on a tile, or Shift+click it) to drop a diamond where you think a transmitter is. You need exactly one marker per transmitter. Right-click (or P) leaves a pencil note that does not count; Ctrl+Z and Ctrl+Y step back and forward. Hold Space to see how far your pings reach.",
   },
   {
     selector: "#commit-button",
@@ -736,5 +736,171 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     });
     new MutationObserver(sync).observe(board, { childList: true });
     sync();
+  });
+})();
+
+// R4-SIPC-5: hold Space to overlay every ping's reach rings on the board (or press the "Reach rings" button to keep them on).
+// It draws only what the pings and the radius already say, never where a transmitter is. A tile shows how many non-zero pings
+// can hear it; a tile inside the reach of a 0 reading is crossed out; a solid ring is where one transmitter on its own would
+// sit, a dashed ring is the edge of that ping's hearing. A quick tap of Space still marks the tile, as before.
+(function () {
+  var HOLD_MS = 220;
+  var SVG = "http://www.w3.org/2000/svg";
+  var held = false, pinned = false, down = false, timer = null, downCell = null;
+  var button = null, legend = null, summary = null;
+
+  function page() { return window.SignalPage; }
+  function shown() { return held || pinned; }
+
+  function clear() {
+    var old = document.querySelectorAll("#board .reach-ring-layer, #board .reach-badge");
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    var cells = document.querySelectorAll("#board .cell");
+    for (var j = 0; j < cells.length; j++) cells[j].classList.remove("reach-none", "reach-best", "reach-some");
+  }
+
+  function diamond(svg, cell, d, cls) {
+    var x = cell.offsetLeft + cell.offsetWidth / 2;
+    var y = cell.offsetTop + cell.offsetHeight / 2;
+    var gap = parseFloat(getComputedStyle(cell.parentNode).columnGap) || 0;
+    var w = (d + 0.5) * (cell.offsetWidth + gap);
+    var h = (d + 0.5) * (cell.offsetHeight + gap);
+    var shape = document.createElementNS(SVG, "polygon");
+    shape.setAttribute("points", [x, y - h, x + w, y, x, y + h, x - w, y].join(" "));
+    shape.setAttribute("class", cls);
+    svg.appendChild(shape);
+  }
+
+  function draw() {
+    clear();
+    if (legend) legend.hidden = !shown();
+    var A = page();
+    var board = document.getElementById("board");
+    if (!shown() || !A || !A.view || !board) { if (summary) summary.textContent = ""; return; }
+    var radius = A.view.board.radius;
+    var pings = A.view.pings;
+    if (!pings.length) { summary.textContent = "Ping a tile first: there are no readings to draw yet."; return; }
+    var svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("class", "reach-ring-layer");
+    svg.setAttribute("aria-hidden", "true");
+    var cells = Array.prototype.slice.call(board.querySelectorAll(".cell"));
+    var best = 0;
+    var counts = cells.map(function (cell) {
+      var r = Number(cell.getAttribute("data-r")), c = Number(cell.getAttribute("data-c"));
+      var n = A.view.board.n;
+      if (r === 0 || c === 0 || r === n - 1 || c === n - 1) return -1;       // nothing broadcasts from the outer ring
+      var heard = 0, silent = false;
+      pings.forEach(function (p) {
+        if (Math.abs(p.r - r) + Math.abs(p.c - c) >= radius) return;
+        if (p.v === 0) silent = true; else heard += 1;
+      });
+      if (silent) return 0;
+      if (heard > best) best = heard;
+      return heard || -1;
+    });
+    var bestTiles = [];
+    cells.forEach(function (cell, i) {
+      var count = counts[i];
+      if (count === 0) cell.classList.add("reach-none");
+      if (count < 0) return;
+      var badge = document.createElement("span");
+      badge.className = "reach-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = count === 0 ? "\u2715" : String(count);
+      cell.appendChild(badge);
+      if (count > 0) cell.classList.add("reach-some");
+      if (count === best && best > 0) {
+        cell.classList.add("reach-best");
+        bestTiles.push(String.fromCharCode(65 + Number(cell.getAttribute("data-c"))) + (Number(cell.getAttribute("data-r")) + 1));
+      }
+    });
+    pings.forEach(function (p) {
+      var cell = board.querySelector('.cell[data-r="' + p.r + '"][data-c="' + p.c + '"]');
+      if (!cell) return;
+      diamond(svg, cell, radius - 1, p.v === 0 ? "reach-edge reach-zero" : "reach-edge");
+      if (p.v > 0 && p.v <= radius) diamond(svg, cell, radius - p.v, "reach-exact");
+    });
+    board.appendChild(svg);
+    summary.textContent = best
+      ? "Heard by the most pings (" + best + "): " + bestTiles.slice(0, 8).join(", ") + (bestTiles.length > 8 ? " and " + (bestTiles.length - 8) + " more" : "") + "."
+      : "No ping has heard anything yet. Crossed tiles cannot hold a transmitter.";
+  }
+
+  function setPinned(on) {
+    pinned = on;
+    if (button) button.setAttribute("aria-pressed", String(on));
+    draw();
+  }
+
+  function blocked() {
+    return Boolean(document.querySelector(".pc-window-frame:not([hidden]), #opening-screen, #confirm-dialog-overlay:not([hidden]), #tutorial-card"));
+  }
+
+  function release() {
+    clearTimeout(timer);
+    down = false;
+    if (held) { held = false; draw(); }
+  }
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key !== " " || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    var cell = t && t.closest ? t.closest("#board .cell") : null;
+    if (!cell && t !== document.body && t !== document.documentElement) return;    // buttons and boxes keep their Space
+    if (blocked()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (down) return;
+    down = true;
+    downCell = cell;
+    timer = setTimeout(function () { held = true; draw(); }, HOLD_MS);
+  }, true);
+
+  window.addEventListener("keyup", function (e) {
+    if (e.key !== " " || !down) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var tap = !held;
+    var cell = downCell;
+    release();
+    var A = page();
+    if (!tap || !cell || !A || !A.view) return;
+    if (A.view.status !== "inprogress") { A.setMessage("This puzzle is finished. Open another from the tabs or the archive."); return; }
+    A.cursor = { r: Number(cell.getAttribute("data-r")), c: Number(cell.getAttribute("data-c")) };
+    A.saveResumeState();
+    A.act({ action: "mark", r: A.cursor.r, c: A.cursor.c });
+  }, true);
+
+  window.addEventListener("blur", release);
+  window.addEventListener("resize", function () { if (shown()) draw(); });
+
+  window.addEventListener("load", function () {
+    var board = document.getElementById("board");
+    var side = document.getElementById("pc-side");
+    if (!board || !side) return;
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = "reach-button";
+    button.className = "secondary";
+    button.textContent = "Reach rings (hold Space)";
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", function () { setPinned(!pinned); });
+    legend = document.createElement("p");
+    legend.id = "reach-legend";
+    legend.hidden = true;
+    legend.textContent = "Number: pings that can hear this tile. \u2715: a 0 reading rules it out. Solid ring: where one transmitter alone would be. Dashed ring: how far that ping hears.";
+    summary = document.createElement("p");
+    summary.id = "reach-summary";
+    summary.setAttribute("role", "status");
+    side.appendChild(button);
+    side.appendChild(legend);
+    side.appendChild(summary);
+    new MutationObserver(function (changes) {
+      // Redraw after the board is rebuilt; ignore the badges and rings this overlay adds itself.
+      var rebuilt = changes.some(function (m) {
+        return Array.prototype.some.call(m.addedNodes, function (n) { return n.classList && (n.classList.contains("cell") || n.classList.contains("axis")); });
+      });
+      if (rebuilt && shown()) draw();
+    }).observe(board, { childList: true });
   });
 })();

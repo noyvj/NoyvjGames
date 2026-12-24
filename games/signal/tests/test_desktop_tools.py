@@ -55,3 +55,29 @@ def test_right_click_is_a_pencil_note_and_undo_redo_walk_the_history(base):
         page.wait_for_function("document.querySelector(\"#board .cell[data-r='5'][data-c='5']\").classList.contains('maybe')")
         assert page.page_errors == []
         browser.close()
+
+
+def test_holding_space_overlays_the_reach_rings_and_a_tap_still_marks(base):
+    with sync_playwright() as p:
+        browser, page = _open_desktop(p, base)
+        page.click(CELL.format(4, 4))
+        page.wait_for_function("window.SignalPage.view.pings.length === 1")
+        page.focus(CELL.format(2, 2))
+        page.keyboard.down("Space")
+        page.wait_for_selector("#board .reach-ring-layer polygon", state="attached")
+        assert page.locator("#board .reach-badge").count() > 0
+        assert page.inner_text("#reach-summary")
+        page.keyboard.up("Space")
+        assert page.locator("#board .reach-ring-layer").count() == 0
+        assert _marks(page) == []                                     # a hold is not a mark
+        page.focus(CELL.format(2, 2))
+        page.keyboard.press("Space")
+        page.wait_for_function("window.SignalPage.view.marks.length === 1")
+        page.click("#reach-button")                                   # pinned on, survives a redraw
+        page.click(CELL.format(6, 6))
+        page.wait_for_function("window.SignalPage.view.pings.length === 2")
+        page.wait_for_selector("#board .reach-ring-layer polygon", state="attached")
+        page.click("#reach-button")
+        assert page.locator("#board .reach-badge").count() == 0
+        assert page.page_errors == []
+        browser.close()

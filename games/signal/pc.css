@@ -264,3 +264,21 @@ html[data-theme="light"] #pc-side > #move-history { background: #f4f1e8; }
 #move-history li button:hover, #move-history li button:focus-visible { border-color: var(--amber); }
 #move-history li button[aria-current="step"] { border-color: var(--amber); font-weight: 700; }
 #move-history li.undone { color: var(--ink-dim); font-style: italic; }
+
+/* R4-SIPC-5: reach rings */
+#pc-side > #reach-button { order: 2; margin: 0; width: 100%; }
+#pc-side > #reach-button[aria-pressed="true"] { border-color: var(--amber); font-weight: 700; }
+#pc-side > #reach-legend { order: 2; font-size: 0.75rem; color: var(--ink-dim); }
+#pc-side > #reach-summary { order: 2; font-size: 0.8rem; }
+#pc-side > #reach-summary:empty { display: none; }
+#pc-stage #board { position: relative; }
+#board .reach-ring-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 4; }
+#board .reach-ring-layer polygon { fill: none; stroke: var(--amber, #f0a030); stroke-linejoin: round; }
+#board .reach-edge { stroke-width: 1; stroke-dasharray: 6 5; opacity: 0.45; }
+#board .reach-zero { stroke: var(--ink-dim, #999) !important; stroke-dasharray: 2 4 !important; }
+#board .reach-exact { stroke-width: 2; opacity: 0.8; }
+#pc-stage .reach-badge { position: absolute; right: 3px; bottom: 1px; z-index: 1; font-size: 0.6em; font-weight: 700; pointer-events: none; color: var(--ink); }
+#pc-stage .cell.maybe .reach-badge { right: auto; left: 3px; }
+#pc-stage .cell.reach-some { box-shadow: inset 0 0 0 1px var(--amber); }
+#pc-stage .cell.reach-best { box-shadow: inset 0 0 0 3px var(--amber); }
+#pc-stage .cell.reach-none { opacity: 0.55; }
