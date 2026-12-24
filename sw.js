@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 153;
+const SW_VERSION = 155;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1071,6 +1071,10 @@ const PRECACHE_URLS = [
   "games/station-medic/index.html",
   "games/station-medic/style.css",
   "games/station-medic/game.py",
+  "games/station-medic/cases_index.py",
+  "games/station-medic/sm_replay.py",
+  "games/station-medic/modules.json",
+  "games/station-medic/replay-panel.js",
   "games/station-medic/app.js",
   "games/station-medic/settings.js",
   "games/station-medic/changelog.json",
