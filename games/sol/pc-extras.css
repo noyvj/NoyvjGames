@@ -56,3 +56,25 @@ html.sol-stage-narrow #pc-stage > [id$="-view"] { flex: 0 0 auto; overflow: visi
 #sol-palette-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0.7rem; border-radius: 6px; cursor: pointer; }
 #sol-palette-list li[aria-selected="true"] { background: #2a3a6c; }
 #sol-palette-list small { opacity: 0.75; }
+
+/* The Overview star chart (pc-map.js). */
+.pc-window-frame.sol-map-on:not(.sol-docked) { width: min(1100px, 94vw); }
+.pc-window-frame.sol-map-on > #overview-panel { display: none !important; }
+.sol-map { padding: 0.5rem 0.8rem 0.8rem; }
+.sol-map-tabs button { width: auto; margin: 0; padding: 0.35rem 0.9rem; }
+.pc-window-frame:not(.sol-map-on) .sol-map-body, .pc-window-frame:not(.sol-map-on) .sol-map-tool { display: none; }
+.sol-map-body { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+#sol-map-svg { flex: 3 1 260px; height: min(62vh, 620px); background: #090b16; border-radius: 10px; touch-action: none; cursor: grab; }
+#sol-map-detail { flex: 1 1 12rem; text-align: left; }
+#sol-map-detail p { margin: 0.3rem 0; font-size: 0.9rem; }
+.sol-map-sun { fill: #ffcf4a; }
+.sol-map-orbit { fill: none; stroke: #2c3458; stroke-width: 1.5; }
+.sol-map-belt { fill: none; stroke: #6d6456; stroke-width: 10; stroke-dasharray: 3 9; opacity: 0.6; }
+.sol-map-progress { fill: none; stroke: #5ad18a; stroke-width: 3; }
+.sol-map-here { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 5 4; }
+.sol-map-rings { fill: none; stroke: #d9c27a; stroke-width: 2; }
+.sol-map-label { fill: #eaeaf0; font-size: 20px; text-anchor: middle; }
+.sol-map-world { cursor: pointer; }
+.sol-map-locked { opacity: 0.45; }
+.sol-map-selected circle[fill] { stroke: #9fc0ff; stroke-width: 4; }
+.sol-map-world:focus-visible circle[fill] { stroke: #ffffff; stroke-width: 5; }
