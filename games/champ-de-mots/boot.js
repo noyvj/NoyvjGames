@@ -62,6 +62,7 @@ const CHAMP_PY_MODULES = [
   "champ_savegame.py",
   "champ_minigames_rules.py",
   "champ_minigames_runstate.py",
+  "champ_minigames_reel.py",
   "champ_minigames_core.py",
   "champ_minigames_blitz.py",
   "champ_minigames_racer.py",
