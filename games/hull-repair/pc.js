@@ -266,6 +266,109 @@ window.addEventListener("load", function () {
     else if (key === "y" || (key === "z" && e.shiftKey)) { e.preventDefault(); window.hullRepairHistory.redo(); }
   });
 
+  /* R4-HRPC-8: Ctrl+K (or Cmd+K, or the button) opens a box where typing part of a room's name opens its board. */
+  var find = document.createElement("div");
+  find.id = "pc-palette";
+  find.className = "pc-palette";
+  find.hidden = true;
+  find.innerHTML = '<div class="pc-palette-box" role="dialog" aria-modal="true" aria-labelledby="pc-palette-title">' +
+    '<h2 id="pc-palette-title">Find a room</h2>' +
+    '<input type="text" id="pc-palette-input" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="pc-palette-list" autocomplete="off" spellcheck="false" aria-label="Room or deck name">' +
+    '<ul id="pc-palette-list" role="listbox" aria-label="Rooms"></ul>' +
+    '<p id="pc-palette-count" class="note" role="status"></p>' +
+    '<button type="button" id="pc-palette-close">Close (Esc)</button></div>';
+  document.body.appendChild(find);
+  var findInput = find.querySelector("input");
+  var findList = find.querySelector("ul");
+  var found = [];
+  var active = 0;
+  var cameFrom = null;
+  function allRooms() {
+    var v = window.hullRepairHistory && window.hullRepairHistory.view();
+    var out = [];
+    ((v && v.rooms) || []).forEach(function (deck) {
+      deck.rooms.forEach(function (r) { out.push({ id: r.id, name: r.name, deck: deck.name, state: r.status_name }); });
+    });
+    return out;
+  }
+  function matches(query) {
+    var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var first = [];
+    var rest = [];
+    allRooms().forEach(function (r) {
+      var text = (r.name + " " + r.deck).toLowerCase();
+      if (!words.every(function (w) { return text.indexOf(w) !== -1; })) return;
+      (words.length && r.name.toLowerCase().indexOf(words[0]) === 0 ? first : rest).push(r);
+    });
+    return first.concat(rest);
+  }
+  function highlight(i) {
+    active = found.length ? (i + found.length) % found.length : 0;
+    Array.prototype.forEach.call(findList.children, function (li, n) { li.setAttribute("aria-selected", String(n === active)); });
+    var now = findList.children[active];
+    if (now) {
+      findInput.setAttribute("aria-activedescendant", now.id);
+      now.scrollIntoView({ block: "nearest" });
+    } else findInput.removeAttribute("aria-activedescendant");
+  }
+  function refill() {
+    found = matches(findInput.value);
+    findList.textContent = "";
+    found.forEach(function (r) {
+      var li = document.createElement("li");
+      li.id = "pc-palette-" + r.id;
+      li.setAttribute("role", "option");
+      li.textContent = r.name + " · " + r.deck + " · " + r.state;
+      li.addEventListener("click", function () { openRoom(r); });
+      findList.appendChild(li);
+    });
+    find.querySelector("#pc-palette-count").textContent = found.length ? found.length + (found.length === 1 ? " room" : " rooms") + ". Arrows choose, Enter opens." : "No room has that name.";
+    highlight(0);
+  }
+  function showFind() {
+    if (!allRooms().length || document.querySelector("#opening-screen, #confirm-dialog-overlay:not([hidden]), #tutorial-card:not([hidden])")) return;
+    cameFrom = document.activeElement;
+    find.hidden = false;
+    findInput.value = "";
+    refill();
+    findInput.focus();
+  }
+  function hideFind() {
+    if (find.hidden) return;
+    find.hidden = true;
+    if (cameFrom && cameFrom.focus) cameFrom.focus();
+  }
+  function openRoom(r) {
+    find.hidden = true;
+    window.hullRepairHistory.open(r.id);
+    holder.focus();
+  }
+  findInput.addEventListener("input", refill);
+  find.addEventListener("click", function (e) { if (e.target === find) hideFind(); });
+  find.querySelector("#pc-palette-close").addEventListener("click", hideFind);
+  window.addEventListener("keydown", function (e) {        // capture: this box's keys come before the shell's Escape
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (find.hidden) showFind(); else hideFind();
+      return;
+    }
+    if (find.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); hideFind(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); highlight(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); highlight(active - 1); }
+    else if (e.key === "Enter" && e.target === findInput) { e.preventDefault(); e.stopPropagation(); if (found[active]) openRoom(found[active]); }
+    else if (e.key === "Tab") {                              // keep the focus inside the box
+      e.preventDefault();
+      if (document.activeElement === findInput) find.querySelector("#pc-palette-close").focus(); else findInput.focus();
+    }
+  }, true);
+  var findButton = document.createElement("button");
+  findButton.type = "button";
+  findButton.id = "find-room-button";
+  findButton.textContent = "Find a room (Ctrl+K)";
+  findButton.addEventListener("click", showFind);
+  if (side) tools.appendChild(findButton);
+
   /* R4-HRPC-4: Tab on the board picks the next unjoined line (Shift+Tab the previous one); app.js does the picking, so the
      arrow keys, Backspace, Enter and Escape keep their meaning from the Classic layout. When no further line is left, Tab is
      not intercepted, so keyboard focus can always leave the board. */

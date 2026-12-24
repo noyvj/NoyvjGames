@@ -703,6 +703,11 @@
   }
   window.hullRepairHistory = {
     view: function () { return view; },
+    open: function (bid) {                       // R4-HRPC-8: open a room by id, as a click on the map does
+      send({ action: "pick", board: bid });
+      $("rooms-panel").hidden = true;
+      $("rooms-toggle-button").setAttribute("aria-expanded", "false");
+    },
     undo: function () { historyMove({ action: "undo" }); },
     redo: function () { historyMove({ action: "redo" }); },
     jump: function (step) { historyMove({ action: "jump", step: step }); },
