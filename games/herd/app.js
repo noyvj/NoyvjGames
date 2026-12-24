@@ -181,7 +181,46 @@
     window.herdPhoneRefresh = update;
   }
 
+  // ---- R4-HEMO-5: the baseline comparison as a flip card (phone) ----
+  // A tap turns "Your farm" into the unchecked-growth farm (and greys the pasture); another tap turns it back.
+  // Both faces only repeat numbers the page already shows, so a blind run stays blind.
+  function initFlipCard() {
+    var home = document.getElementById("baseline-farm-card");
+    if (!home) return;
+    var card = make("button", "farm-flip", "farm-flip");
+    card.setAttribute("aria-pressed", "false");
+    var title = make("strong", "farm-flip-title");
+    var numbers = make("span", "farm-flip-numbers", "farm-flip-numbers");
+    var hint = make("span", null, "farm-flip-hint");
+    card.appendChild(title);
+    card.appendChild(numbers);
+    card.appendChild(hint);
+    home.insertBefore(card, home.firstChild);
+    var flipped = false;
+    function update() {
+      var base = flipped ? "baseline-" : "";
+      title.textContent = flipped ? "Unchecked farm: same herd, nothing invested" : "Your farm";
+      numbers.textContent = [base + "herd-display", base + "funds-display", base + "methane-display", base + "score-display"].map(text).join("  ·  ");
+      hint.textContent = flipped ? "Tap to flip back to your farm" : "Tap to see the unchecked-growth farm";
+    }
+    card.addEventListener("click", function () {
+      flipped = !flipped;
+      card.setAttribute("aria-pressed", String(flipped));
+      var pasture = document.getElementById("pasture-visual");
+      if (pasture) pasture.classList.toggle("pasture-unchecked", flipped);
+      if (!reducedMotion()) {
+        card.classList.remove("flipping");
+        void card.offsetWidth;
+        card.classList.add("flipping");
+      }
+      update();
+    });
+    watch(["herd-display", "funds-display", "methane-display", "score-display", "baseline-score-display", "baseline-methane-display"], update);
+    update();
+  }
+
   function init() {
+    initFlipCard();
     initUndoBar();
     initTopStrip();
     initThermometer();

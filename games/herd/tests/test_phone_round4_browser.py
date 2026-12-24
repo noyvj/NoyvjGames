@@ -36,3 +36,17 @@ def test_the_undo_bar_takes_back_the_last_lever(base):
         click(page, "#grow-herd-button")
         click(page, "#advance-round-button")
         assert page.is_hidden("#buy-undo-bar")
+
+
+def test_the_flip_card_turns_to_the_unchecked_farm_and_back(base):
+    with phone(base) as page:
+        click(page, "#grow-herd-button")
+        click(page, "#advance-round-button")
+        assert page.inner_text("#farm-flip-title") == "Your farm"
+        page.click("#farm-flip")
+        assert page.get_attribute("#farm-flip", "aria-pressed") == "true"
+        assert "Unchecked farm" in page.inner_text("#farm-flip-title")
+        assert page.inner_text("#baseline-score-display") in page.text_content("#farm-flip-numbers")
+        page.click("#farm-flip")
+        assert page.inner_text("#farm-flip-title") == "Your farm"
+        assert no_sideways_scroll(page)
