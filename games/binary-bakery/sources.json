@@ -1,0 +1,56 @@
+{
+  "game": "binary-bakery",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Binary number",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Binary_number",
+      "read": "2026-12-24",
+      "note": "Base two, and Leibniz's 1703 article, for the About page. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "George Boole",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/George_Boole",
+      "read": "2026-12-24",
+      "note": "The Laws of Thought (1854) and Boolean algebra, for the About page."
+    },
+    {
+      "title": "ASCII",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ASCII",
+      "read": "2026-12-24",
+      "note": "What ASCII is and how many characters it covers. Also read live when the About panel is opened."
+    },
+    {
+      "title": "Hexadecimal",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hexadecimal",
+      "read": "2026-12-24",
+      "note": "Base sixteen and its digits."
+    },
+    {
+      "title": "Nibble",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nibble",
+      "read": "2026-12-24",
+      "note": "The name for four bits."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Switch panels and lamp rows",
+      "kind": "other",
+      "note": "Rows of labelled switches that add up to a number, the way they are often used to teach counting in base two."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}

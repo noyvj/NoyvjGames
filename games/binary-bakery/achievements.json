@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_bell",
+      "label": "First Bell",
+      "description": "Serve your first slip."
+    },
+    {
+      "id": "ten_slips",
+      "label": "Ten Slips",
+      "description": "Serve 10 different slips."
+    },
+    {
+      "id": "day_done",
+      "label": "Day Done",
+      "description": "Serve every slip in one chapter."
+    },
+    {
+      "id": "full_counter",
+      "label": "Full Counter",
+      "description": "Serve all 42 slips."
+    },
+    {
+      "id": "right_first",
+      "label": "Right First Time",
+      "description": "Serve 10 different order slips on the first ring of the bell."
+    },
+    {
+      "id": "quick_hands",
+      "label": "Quick Hands",
+      "description": "Serve 10 different order slips with the fewest flips."
+    },
+    {
+      "id": "book_half",
+      "label": "Bake Book Half",
+      "description": "Fill 24 bakes in the Bake Book."
+    },
+    {
+      "id": "book_full",
+      "label": "Bake Book Full",
+      "description": "Fill all 48 bakes in the Bake Book."
+    },
+    {
+      "id": "big_byte",
+      "label": "Big Byte",
+      "description": "Serve the slip for 255 buns."
+    },
+    {
+      "id": "carry",
+      "label": "Carry",
+      "description": "Serve a slip that tops up the warm drawer."
+    },
+    {
+      "id": "stuck_tray",
+      "label": "Stuck Tray",
+      "description": "Serve a slip with a broken tray."
+    },
+    {
+      "id": "first_word",
+      "label": "First Word",
+      "description": "Serve your first letter cake."
+    },
+    {
+      "id": "practice_twenty",
+      "label": "Practice Twenty",
+      "description": "Serve 20 slips at the Practice Counter."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three hint steps on one slip."
+    }
+  ]
+}
