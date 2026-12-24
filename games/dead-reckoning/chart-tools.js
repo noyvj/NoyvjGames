@@ -268,8 +268,66 @@
     applyLayers(off);
   }
 
+  // ---- phones: a long press drops a fix mark (R4-DEMO-3). The button does the same with a tap, then a tap on the chart. ----------------
+  var HOLD_MS = 550, SLOP = 9;
+  var held = null;            // the press being timed
+  var fired = false;          // the press became a mark, so the click that follows is not a ruler tap
+  var placing = false;        // the Fix mark button is armed: the next tap on the chart drops the mark
+  function isPhone() { return !PC && window.DeadReckoningView && window.DeadReckoningView.isPhone(); }
+  function buzz() {
+    var quiet = document.documentElement.getAttribute("data-effects") === "off" || document.documentElement.getAttribute("data-reduced-motion") === "true";
+    if (navigator.vibrate && !quiet) { try { navigator.vibrate(25); } catch (e) { /* only a bonus */ } }
+  }
+  function cancelHold() {
+    if (held) clearTimeout(held.timer);
+    held = null;
+  }
+  function arm(on) {
+    placing = on;
+    var b = $("fix-mark-button");
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "Tap the chart…" : "Fix mark";
+  }
+  holder.addEventListener("pointerdown", function (e) {
+    cancelHold();
+    fired = false;
+    if (!isPhone() || e.pointerType === "mouse" || !e.isPrimary || app.view().phase !== "plan") return;
+    var x = e.clientX, y = e.clientY;
+    held = { x: x, y: y, timer: setTimeout(function () {
+      held = null;
+      var pt = app.chartXY(x, y);
+      if (!pt) return;
+      fired = true;
+      buzz();
+      addMark(pt);
+    }, HOLD_MS) };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (held && Math.hypot(e.clientX - held.x, e.clientY - held.y) > SLOP) cancelHold();
+  });
+  document.addEventListener("pointerdown", function (e) { if (!e.isPrimary) cancelHold(); });      // a second finger: it is a pinch
+  document.addEventListener("pointerup", cancelHold);
+  document.addEventListener("pointercancel", cancelHold);
+  holder.addEventListener("contextmenu", function (e) { if (isPhone()) e.preventDefault(); });      // Android's own long-press menu
+  holder.addEventListener("click", function (e) {
+    var pt = placing ? app.chartXY(e.clientX, e.clientY) : null;
+    if (fired || pt) {
+      e.stopImmediatePropagation();
+      if (pt && !fired) { addMark(pt); arm(false); }
+      fired = false;
+    }
+  }, true);
+  $("fix-mark-button").addEventListener("click", function (e) {
+    var view = app.view();
+    // from the keyboard there is no tap to wait for: the mark goes on the point P (or the middle of what is shown)
+    if (e.detail === 0) addMark(view.point ? { x: view.point.x, y: view.point.y } : middle());
+    else arm(!placing);
+  });
+  if (!PC) $("clear-marks-button").addEventListener("click", clearMarks);
+
   app.onRender(function (view) {
     closeMenu(false);
+    $("fix-mark-button").hidden = !isPhone() || view.phase !== "plan";
     drawMarks(view);
     show();
   });

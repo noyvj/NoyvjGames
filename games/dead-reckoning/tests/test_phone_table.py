@@ -54,3 +54,24 @@ def test_pinching_zooms_and_dragging_pans_the_chart(base):
         assert page.get_attribute("#dr-chart", "viewBox") == whole
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_long_press_drops_a_fix_mark_and_the_button_does_it_with_a_tap(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, view="page")
+        cdp = page.context.new_cdp_session(page)
+        x, y = middle(page)
+        touch(page, cdp, "touchStart", [(x, y)])
+        page.wait_for_timeout(800)
+        touch(page, cdp, "touchEnd", [])
+        assert page.locator(".dr-pencil-cross").count() == 1
+        assert page.text_content("#ruler-readout") == "No point marked."       # the press was not also a tap
+        page.tap("#fix-mark-button")
+        page.touchscreen.tap(x + 40, y)
+        assert page.locator(".dr-pencil-cross").count() == 2
+        page.tap("#clear-marks-button")
+        assert page.locator(".dr-pencil-cross").count() == 0
+        page.touchscreen.tap(x, y)
+        page.wait_for_function("document.querySelector('#ruler-readout').textContent !== 'No point marked.'")
+        assert page.page_errors == []
+        browser.close()
