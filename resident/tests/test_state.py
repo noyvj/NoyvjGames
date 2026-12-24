@@ -30,16 +30,19 @@ def test_style_table_is_valid_and_ohm_is_the_optimizer():
     assert set(ohm) == set(styles.STYLE_KEYS)
 
 
-def test_every_character_bias_has_a_trigger():
+def test_no_character_has_a_built_in_dislike_and_grudges_can_be_noticed():
     for char in styles.CHARACTERS.values():
-        keys = [d["key"] for d in char["dislikes"]] + [char["grudge"]["key"]]
-        assert all(k in st.TRIGGERS for k in keys)
+        assert "dislikes" not in char
+        assert st.touches(char["grudge"]["key"], {"ping_log": [["A1", 0]]})
 
 
 def test_the_style_names_in_the_plan_exist():
     for name in ("optimizer", "breaker", "chaos", "completionist", "explorer", "speedrunner", "storyteller", "planner", "cautious"):
         assert name in styles.STYLES
     assert styles.style_weights("nonsense") == styles.style_weights("optimizer")
+
+
+WARY = {"key": "row_5", "label": "row 5", "strength": 0.3, "learned": True}
 
 
 # ------------------------------------------------------------------------------------------------ defaults and schema
@@ -50,8 +53,7 @@ def test_default_state_is_valid_and_round_trips():
     assert problems == [] and clean == s
     assert set(s["moods"]) == set(st.MOOD_KEYS) and all(0 <= v <= 1 for v in s["moods"].values())
     assert s["biases"]["favourite"]["game"] == "signal"
-    assert s["biases"]["grudge"] and len(s["biases"]["dislikes"]) == 3
-    assert any("7" in d["label"] for d in s["biases"]["dislikes"])
+    assert s["biases"]["grudge"] and s["biases"]["dislikes"] == []
 
 
 @pytest.mark.parametrize("junk", [None, 5, "text", [], [1, 2], {}, {"schema": "1"}, {"schema": True}, {"schema": 99}])
@@ -62,6 +64,7 @@ def test_unusable_input_falls_back_to_defaults(junk):
 
 def test_a_state_with_bad_fields_keeps_the_good_ones():
     good = st.default_state()
+    good["biases"]["dislikes"] = [dict(WARY)]
     good["moods"]["boredom"] = 0.9
     st.add_memory(good, "Pinged E5 and got a zero.", "signal", ["zero"])
     broken = json.loads(json.dumps(good))
@@ -188,11 +191,11 @@ def test_a_too_long_store_in_a_file_is_trimmed_on_load():
 
 def test_triggers_fire_on_the_touched_biases():
     s = st.default_state()
+    s["biases"]["dislikes"] = [dict(WARY)]
     quiet = sig()
     assert st.detect_triggers(s["biases"], quiet) == []
     loud = sig(ping_log=[["A1", 0], ["D5", 7], ["E5", 3]], pings_vs_par=1)
-    assert sorted(st.detect_triggers(s["biases"], loud)) == ["corner_a1", "finish_par_plus_one", "reading_sum_7", "row_5"]
-    assert st.detect_triggers(s["biases"], sig(won=False, finished=True, pings_vs_par=1)) == []  # par+1 needs a win
+    assert sorted(st.detect_triggers(s["biases"], loud)) == ["corner_a1", "row_5"]
 
 
 def test_facts_name_what_happened():
@@ -271,7 +274,7 @@ def test_time_away_is_not_an_input():
 
 def test_biases_move_slowly_and_in_capped_steps():
     biases = st.default_state()["biases"]
-    item = biases["dislikes"][0]
+    item = biases["grudge"]
     start = item["strength"]
     assert st.shift_strength(item, 5.0) == pytest.approx(st.MAX_BIAS_STEP)
     assert st.shift_strength(item, -5.0) == pytest.approx(-st.MAX_BIAS_STEP)
@@ -290,17 +293,74 @@ def test_each_session_changes_every_bias_by_at_most_the_step():
         assert abs(new["strength"] - old["strength"]) <= st.MAX_BIAS_STEP + 1e-9
 
 
-def test_dislikes_grow_when_touched_in_a_loss_and_fade_when_not():
+def play(s, rows, won):
+    return st.apply_session(s, sig(won=won, ping_log=[["D%d" % r, 1] for r in rows]), "2026-12-23")
+
+
+def wary(s):
+    return dict((d["key"], d["strength"]) for d in s["biases"]["dislikes"])
+
+
+def test_wariness_is_learned_only_from_usually_losing_there():
     s = st.default_state()
-    row5 = lambda: [d for d in s["biases"]["dislikes"] if d["key"] == "row_5"][0]["strength"]  # noqa: E731
-    sum7 = lambda: [d for d in s["biases"]["dislikes"] if d["key"] == "reading_sum_7"][0]["strength"]  # noqa: E731
-    r0, s0 = row5(), sum7()
-    st.apply_session(s, sig(won=False, ping_log=[["D7", 7]]), "2026-12-23")
-    assert sum7() > s0 and row5() < r0
-    # over many quiet sessions they fade but never below zero
-    for _ in range(300):
-        st.apply_session(s, sig(), "2026-12-24")
-    assert 0.0 <= sum7() < s0 and 0.0 <= row5() < r0
+    for _ in range(12):
+        play(s, [5], won=True)
+    assert wary(s) == {}                                  # winning there teaches nothing
+    s = st.default_state()
+    for _ in range(3):
+        assert play(s, [5], won=False)["learned"] == []   # too few tries to say "usually"
+    assert play(s, [5], won=False)["learned"] == ["row 5"]
+    assert wary(s) == {"row_5": st.MAX_BIAS_STEP}
+    assert st.wary_rows(s["biases"]) == []                # not yet strong enough to keep off it
+    for _ in range(3):
+        play(s, [5], won=False)
+    assert wary(s)["row_5"] == pytest.approx(0.2) and st.wary_rows(s["biases"]) == [5]
+
+
+def test_only_the_row_it_loses_on_is_learned_and_one_at_a_time():
+    s = st.default_state()
+    for _ in range(6):
+        play(s, [2, 3], won=True)
+        play(s, [2, 7], won=False)
+    assert list(wary(s)) == ["row_7"]                     # row 2 is lost only half the time
+
+
+def test_wariness_fades_when_results_improve_and_is_let_go():
+    s = st.default_state()
+    for _ in range(6):
+        play(s, [5], won=False)
+    start = wary(s)["row_5"]
+    dropped, previous = [], start
+    for _ in range(40):
+        dropped += play(s, [5], won=True)["unlearned"]
+        now = wary(s).get("row_5", 0.0)
+        assert previous - now <= st.MAX_BIAS_STEP + 1e-9
+        previous = now
+    assert dropped == ["row 5"] and wary(s) == {}
+
+
+def test_an_old_built_in_dislike_is_dropped_on_load_and_learned_ones_survive(tmp_path):
+    s = st.default_state()
+    s["biases"]["dislikes"] = [{"key": "row_5", "label": "row 5", "strength": 0.35},
+                               {"key": "reading_sum_7", "label": "readings of 7", "strength": 0.6},
+                               {"key": "finish_par_plus_one", "label": "finishing one ping over par", "strength": 0.45},
+                               {"key": "row_3", "label": "row 3", "strength": 0.3, "learned": True}]
+    del s["history"]["recent_games"]                      # an older file has no results list
+    path = tmp_path / "state.json"
+    path.write_text(json.dumps(s))
+    loaded, notes = st.load_state(str(path))
+    assert [d["key"] for d in loaded["biases"]["dislikes"]] == ["row_3"] and loaded["history"]["recent_games"] == []
+    assert not any("dislike" in n for n in notes) and not (tmp_path / "state.json.corrupt").exists()
+
+
+def test_the_fake_player_keeps_off_a_row_it_is_wary_of():
+    from resident.games.signal_adapter import SignalGame
+    from resident.players import FakePlayer
+    game = SignalGame("daily_easy", date="2026-12-23", seed=1)
+    assert FakePlayer(seed=1, sloppiness=0).choose(game).endswith("5")   # the usual opening is in row 5
+    game.wary_rows = (5,)
+    move = FakePlayer(seed=1, sloppiness=0).choose(game)
+    assert move.startswith("ping:") and not move.endswith("5")
 
 
 def test_the_favourite_grows_with_wins_there():

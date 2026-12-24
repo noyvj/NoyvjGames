@@ -183,6 +183,7 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     if game.is_finished():   # the save says this daily is already played
         mode, reason = "practice", "I had already played that one, so I took a new one."
         game = SignalGame(mode, date=puzzle_date, seed=seed, saves=saves)
+    game.wary_rows = tuple(st.wary_rows(state["biases"]))   # what past results have made it wary of
     try:
         transcript, info = play_game(game, ModelPlayer(calls, state), max_moves=caps.max_moves,
                                      budget=calls.reserved(RESERVE))
@@ -192,9 +193,9 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
         raise WakeRefused("The model did not answer (%s). Nothing was changed." % exc, 4)
     signals = game.signals()
 
-    facts = st.session_facts(signals, state)
-    result = fit.session_fit(weights, GAME, signals, new_mode=facts["new_mode"])
-    st.apply_session(state, signals, puzzle_date, now=now.isoformat())
+    before = st.session_facts(signals, state)
+    result = fit.session_fit(weights, GAME, signals, new_mode=before["new_mode"])
+    facts = st.apply_session(state, signals, puzzle_date, now=now.isoformat())
     state["moods"] = fit.apply_fit(state["moods"], result)
     fit.record_fit(state, mode, result["fit"])
     label_by_key = dict((d["key"], d["label"]) for d in state["biases"]["dislikes"])
@@ -205,7 +206,9 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     kept = [st.add_memory(state, text, GAME, [mode, result["verdict"]] + facts["triggers"], now=now.isoformat())
             for text in memory.moments(signals, label_by_key, facts["triggers"])]
     asks.remember(state, request_list, waiting, now.isoformat())
-    news = list(noticed["news"]) + answered
+    news = ["I usually lose when I try %s. Now I am wary of %s." % (x, x) for x in facts["learned"]]
+    news += ["I am not wary of %s any more." % x for x in facts["unlearned"]]
+    news += noticed["news"] + answered
     if noticed["mode"] == mode:
         news.append(wishes.reaction(noticed["built"], signals, result["verdict"]))
     dream, dreams_rejected = dreams.dream(calls, state, state_dir, seed, day, wake_of_day, keep=DIARY_CALLS + WISH_CALLS + ASK_CALLS)

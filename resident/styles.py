@@ -70,8 +70,8 @@ STYLES = {
 }
 
 # A character: a style plus a starting personality. Moods are the resting point each mood drifts back toward.
-# Biases are the lasting, slow-moving ones (see state.py): a favourite game, ONE grudge, a few irrational dislikes.
-# A bias key must exist in state.TRIGGERS so that code can tell when a session touched it.
+# Biases are the lasting, slow-moving ones (see state.py): a favourite game and ONE grudge. There is NO built-in dislike
+# (owner's decision): a resident only becomes wary of something after it has usually lost when trying it (state.py).
 CHARACTERS = {
     "ohm": {
         "name": "Ohm",
@@ -82,11 +82,6 @@ CHARACTERS = {
         "start_moods": {"boredom": 0.20, "curiosity": 0.50, "attachment": 0.40},
         "favourite": {"game": "signal", "strength": 0.70},
         "grudge": {"key": "corner_a1", "label": "the A1 corner", "strength": 0.50},
-        "dislikes": [
-            {"key": "reading_sum_7", "label": "readings of 7", "strength": 0.60},
-            {"key": "row_5", "label": "row 5", "strength": 0.35},
-            {"key": "finish_par_plus_one", "label": "finishing one ping over par", "strength": 0.45},
-        ],
     },
 }
 

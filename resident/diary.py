@@ -125,7 +125,7 @@ def build_entry(ctx, seed=0):
         if kind == "grudge":
             lines.append("Note: I met %s. I still hold a grudge about %s. It is not reasonable. I am writing it down." % (label, label))
         else:
-            lines.append("Note: I met %s. I do not like %s. It is not reasonable. I am writing it down." % (label, label))
+            lines.append("Note: I tried %s. I have often lost there, so I am wary of it. I am writing it down." % label)
 
     if ctx.get("memory_text"):
         lines.append("I kept this: %s" % ctx["memory_text"])

@@ -154,8 +154,9 @@ command-line switch to raise them.
   `games/engine.py` loads `games/signal/game.py` the way that game's own tests do.
 - `players.py`: the seeded fake player. `runner.py`: plays a game under the caps and prints a transcript.
 - `styles.py`: playstyles as data (six weights) and the character Ohm. `state.py`: the state file, three moods
-  (boredom, curiosity, attachment; each 0..1), lasting biases (a favourite, one grudge, a few irrational dislikes, moving
-  by at most 0.05 a session), the memory store, and the mood and bias rules (documented in the module).
+  (boredom, curiosity, attachment; each 0..1), lasting biases (a favourite, one grudge, and dislikes it has LEARNED: none are
+  built in; it becomes wary of a row only after usually losing when it tries it, and lets go when results improve;
+  moving by at most 0.05 a session), the memory store, and the mood and bias rules (documented in the module).
 - `affordances.py`: the authored table of how much each Signal mode rewards each style. `fit.py`: the style fit, its
   effect on moods, and mode choice (mood plus fit, seeded tie-break).
 - `memory.py`, `dreams.py`, `wishes.py`, `asks.py`, `catalog.py`, `account.py`: what their names say (each documented).

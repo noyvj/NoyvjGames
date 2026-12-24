@@ -47,6 +47,8 @@ class FakePlayer:
             if move:
                 return move
         pings = [m for m in legal if m.startswith("ping:")]
+        wary = getattr(game, "wary_rows", ())
+        pings = [m for m in pings if int(m.split(":")[1][1:]) not in wary] or pings
         if not pings:
             return "giveup" if "giveup" in legal else legal[0]
         # 2. Pick a ping.

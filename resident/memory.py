@@ -12,7 +12,8 @@ def result_moment(signals, label_by_key, triggers):
         return "Beat par on %s: %d pings against par %d." % (mode, signals["pings_used"], signals["par"])
     if triggers and log:
         key = triggers[0]
-        return "Met %s while playing %s. Still do not like it." % (label_by_key.get(key, key), mode)
+        feeling = "Still wary of it." if key.startswith("row_") else "Still do not like it."
+        return "Met %s while playing %s. %s" % (label_by_key.get(key, key), mode, feeling)
     if signals["finished"] and not signals["won"]:
         return "Lost %s after %d pings. %d percent of the markers were right." % (
             mode, signals["pings_used"], int(round(signals["fraction_solved"] * 100)))

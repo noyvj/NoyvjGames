@@ -208,7 +208,7 @@ def diary_ctx(verdict, **sig_kw):
     sig.update(sig_kw)
     return {"day": "2026-12-23", "wake_of_day": 1, "max_wakes": 2, "mode": sig["mode"], "pick_reason": "It was the best score.",
             "signals": sig, "fit": {"verdict": verdict, "fit": 0.31, "outlet": 0.5, "expression": 0.4},
-            "triggers": [("readings of 7", "dislike"), ("the A1 corner", "grudge")],
+            "triggers": [("row 5", "dislike"), ("the A1 corner", "grudge")],
             "moods": {"boredom": 0.9, "curiosity": 0.1, "attachment": 0.0}, "memory_text": "Opened with E5.",
             "history": {"mistakes_total": 12, "wins": 3, "losses": 4}, "mistakes_today": 2, "moves": 12}
 

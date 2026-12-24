@@ -5,11 +5,12 @@ Shape (schema 1):
       "schema": 1, "character": "ohm", "style": "optimizer", "updated": "<iso text or null>",
       "moods":   {"boredom": 0..1, "curiosity": 0..1, "attachment": 0..1},
       "biases":  {"favourite": {"game", "strength"}, "grudge": {"key", "label", "strength"} | null,
-                  "dislikes": [{"key", "label", "strength"}, ...]},
+                  "dislikes": [{"key": "row_N", "label", "strength", "learned": true}, ...]},
       "memories": [{"id": "m0001", "text", "game", "tags": [...], "mood": {3 moods}, "created", "pinned"}],
       "counters": {"memory": n, "wakes": n},
       "history":  {"sessions", "wins", "losses", "mistakes_total", "last_mode", "recent_modes": [...],
-                   "mode_fit": {mode: 0..1}, "days_played": {"YYYY-MM-DD": [modes]}}
+                   "mode_fit": {mode: 0..1}, "days_played": {"YYYY-MM-DD": [modes]},
+                   "recent_games": [{"rows": [n, ...], "lost": bool}, ...]}
     }
 
 Rules worth knowing:
@@ -17,6 +18,8 @@ Rules worth knowing:
   says why in its notes); a file with some bad fields keeps the good fields and repairs the bad ones.
 * Time away changes nothing. No rule here takes a number of days: Ohm does not get lonelier, sadder or guiltier because
   the owner was away.
+* No dislike is built in. It becomes wary of a row only from its own results: tried in MIN_TRIES or more of the last
+  RECENT_GAMES games, and usually lost there. A dislike without ``learned`` (from an older version) is dropped on load.
 * Biases move in small capped steps (MAX_BIAS_STEP per session, whatever the rule asks for) so they shift slowly.
 * Memories are capped (MAX_MEMORIES). When the store is full the oldest unpinned memory is dropped first (oldest =
   lowest id); if every memory is pinned the oldest pinned one goes. Pinned memories are the ones a later dream or a
@@ -41,6 +44,11 @@ MAX_DISLIKES = 8
 MAX_RECENT_MODES = 7
 MAX_DAYS_PLAYED = 14
 MAX_BIAS_STEP = 0.05
+RECENT_GAMES = 20       # how far back results are looked at when learning what to be wary of
+MIN_TRIES = 4           # games that tried a row before "usually" means anything
+MIN_LOSSES = 3
+FADE_STEP = 0.02        # per session once the results no longer say it
+AVOID_AT = 0.2          # from this strength the fake player keeps off a wary row
 MOOD_REGRESSION = 0.10  # each session a mood moves this fraction of the way back to the character's resting point
 
 
@@ -73,13 +81,13 @@ def default_state(character=DEFAULT_CHARACTER, now=None):
         "biases": {
             "favourite": dict(char["favourite"]),
             "grudge": dict(char["grudge"]) if char.get("grudge") else None,
-            "dislikes": [dict(d) for d in char["dislikes"]],
+            "dislikes": [],
         },
         "memories": [],
         "counters": {"memory": 0, "wakes": 0},
         "history": {
             "sessions": 0, "wins": 0, "losses": 0, "mistakes_total": 0, "last_mode": None,
-            "recent_modes": [], "mode_fit": {}, "days_played": {},
+            "recent_modes": [], "mode_fit": {}, "days_played": {}, "recent_games": [],
         },
     }
 
@@ -174,12 +182,15 @@ def validate_state(data):
         if isinstance(biases.get("dislikes"), list):
             dislikes, seen = [], set()
             for item in biases["dislikes"]:
+                if isinstance(item, dict) and item.get("learned") is not True:
+                    continue   # an old built-in dislike: dropped without fuss
                 clean = _clean_bias(item)
                 if clean is None or clean["key"] in seen:
                     problems.append("dropped a malformed or duplicate dislike")
                     continue
                 seen.add(clean["key"])
-                dislikes.append(clean)
+                if _row_key(clean["key"]) is not None:
+                    dislikes.append(dict(clean, learned=True))
             state["biases"]["dislikes"] = dislikes[:MAX_DISLIKES]
         elif "dislikes" in biases:
             problems.append("dislikes is not a list: kept the default")
@@ -226,6 +237,11 @@ def validate_state(data):
                     hist["days_played"][day] = clean_modes[:6]
         for day in sorted(hist["days_played"])[:-MAX_DAYS_PLAYED]:
             del hist["days_played"][day]
+    if isinstance(hist_in.get("recent_games"), list):
+        for game in hist_in["recent_games"][-RECENT_GAMES:]:
+            if isinstance(game, dict) and isinstance(game.get("rows"), list):
+                rows = sorted(set(_int(r) for r in game["rows"]) - {0})[:12]
+                hist["recent_games"].append({"rows": rows, "lost": game.get("lost") is True})
     return state, problems
 
 
@@ -320,13 +336,73 @@ def _row_of(tile):
     return int(digits) if digits else None
 
 
-# bias key -> function(signals) -> True if the session touched it. Signals come from a game adapter.
-TRIGGERS = {
-    "reading_sum_7": lambda s: any(r == 7 for _, r in s.get("ping_log", [])),
-    "row_5": lambda s: any(_row_of(t) == 5 for t, _ in s.get("ping_log", [])),
-    "finish_par_plus_one": lambda s: bool(s.get("won")) and s.get("pings_vs_par") == 1,
-    "corner_a1": lambda s: any(t == "A1" for t, _ in s.get("ping_log", [])),
-}
+def _row_key(key):
+    """5 for "row_5", else None."""
+    head, _, tail = str(key).partition("_")
+    return int(tail) if head == "row" and tail.isdigit() and int(tail) > 0 else None
+
+
+def rows_tried(signals):
+    return sorted(set(_row_of(t) for t, _ in signals.get("ping_log", [])) - {None})
+
+
+def touches(key, signals):
+    """True if the session touched this bias key. Signals come from a game adapter."""
+    if key == "corner_a1":
+        return any(t == "A1" for t, _ in signals.get("ping_log", []))
+    return _row_key(key) in rows_tried(signals)
+
+
+def wary_rows(biases, at_least=AVOID_AT):
+    """Rows it is wary enough of to keep off."""
+    return [_row_key(d["key"]) for d in biases.get("dislikes", []) if d["strength"] >= at_least]
+
+
+def _row_results(games):
+    """{row: (games that tried it, of those lost)} over ``games``."""
+    out = {}
+    for game in games:
+        for row in game["rows"]:
+            tried, lost = out.get(row, (0, 0))
+            out[row] = (tried + 1, lost + (1 if game["lost"] else 0))
+    return out
+
+
+def learn_dislikes(state, signals):
+    """Note this result and adjust what it is wary of (in place). Returns (newly learned labels, dropped labels).
+      new     a row tried in this lost game, tried MIN_TRIES+ times lately and lost more often than not (one a session)
+      grows   by MAX_BIAS_STEP when a row it is wary of is tried and lost again while the results still say so
+      fades   by FADE_STEP a session once they no longer do; at 0 it is let go"""
+    if not signals.get("finished"):
+        return [], []
+    lost, tried_now = not signals.get("won"), rows_tried(signals)
+    games = state["history"]["recent_games"]
+    games.append({"rows": tried_now, "lost": lost})
+    del games[:-RECENT_GAMES]
+    results = _row_results(games)
+
+    def usually_loses(row):
+        tried, losses = results.get(row, (0, 0))
+        return tried >= MIN_TRIES and losses >= MIN_LOSSES and losses * 2 > tried
+
+    dislikes, dropped = state["biases"]["dislikes"], []
+    for item in list(dislikes):
+        row = _row_key(item["key"])
+        if usually_loses(row):
+            if lost and row in tried_now:
+                shift_strength(item, MAX_BIAS_STEP)
+        else:
+            shift_strength(item, -FADE_STEP)
+            if item["strength"] <= 0:
+                dislikes.remove(item)
+                dropped.append(item["label"])
+    known = set(_row_key(d["key"]) for d in dislikes)
+    fresh = [r for r in tried_now if lost and r not in known and usually_loses(r)]
+    if not fresh or len(dislikes) >= MAX_DISLIKES:
+        return [], dropped
+    row = max(fresh, key=lambda r: (results[r][1] / float(results[r][0]), results[r][1], -r))
+    dislikes.append({"key": "row_%d" % row, "label": "row %d" % row, "strength": MAX_BIAS_STEP, "learned": True})
+    return ["row %d" % row], dropped
 
 
 def detect_triggers(biases, signals):
@@ -334,7 +410,7 @@ def detect_triggers(biases, signals):
     keys = [d["key"] for d in biases.get("dislikes", [])]
     if biases.get("grudge"):
         keys.append(biases["grudge"]["key"])
-    return [k for k in keys if k in TRIGGERS and TRIGGERS[k](signals)]
+    return [k for k in keys if touches(k, signals)]
 
 
 def session_facts(signals, state):
@@ -410,21 +486,15 @@ def update_biases(biases, facts):
     """Slow drift (in place). Every change goes through shift_strength, so none is bigger than MAX_BIAS_STEP.
       favourite  +0.02 after a win at the favourite game, -0.01 after a loss there, -0.005 if it did not play it
       grudge     +0.03 if touched in a game it lost, +0.01 if touched in a win, -0.005 if not touched
-      dislikes   +0.03 if touched in a loss or over par, -0.01 if touched in a clean win, -0.003 if not touched"""
+    Learned dislikes follow the results instead (learn_dislikes)."""
     fav = biases["favourite"]
     if facts["favourite_game"] and facts["finished"]:
         shift_strength(fav, 0.02 if facts["won"] else -0.01)
     elif not facts["favourite_game"]:
         shift_strength(fav, -0.005)
-    bad = (facts["finished"] and not facts["won"]) or facts["over_par"] > 0
     if biases.get("grudge"):
         touched = biases["grudge"]["key"] in facts["triggers"]
         shift_strength(biases["grudge"], (0.03 if not facts["won"] else 0.01) if touched else -0.005)
-    for item in biases["dislikes"]:
-        if item["key"] in facts["triggers"]:
-            shift_strength(item, 0.03 if bad else -0.01)
-        else:
-            shift_strength(item, -0.003)
     return biases
 
 
@@ -437,6 +507,7 @@ def apply_session(state, signals, date, now=None):
     baseline = CHARACTERS[state["character"]]["baseline_moods"]
     state["moods"] = update_moods(state["moods"], facts, baseline)
     update_biases(state["biases"], facts)
+    facts["learned"], facts["unlearned"] = learn_dislikes(state, signals)
     hist = state["history"]
     hist["sessions"] += 1
     if facts["won"]:

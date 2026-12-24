@@ -47,6 +47,9 @@ def persona(state):
              "As a player you are a %s: %s." % (style["title"], "; ".join(_TRAIT[k] for k in top)),
              "Write in short, plain, literal sentences.",
              "Never say or hint that anyone was away, that you were waiting, or that you were missed. No guilt, no streaks."]
+    wary = [d["label"] for d in state["biases"]["dislikes"]]
+    if wary:
+        lines.append("You are wary of %s: you have often lost when you tried it." % ", ".join(wary))
     return "\n".join(lines)
 
 
