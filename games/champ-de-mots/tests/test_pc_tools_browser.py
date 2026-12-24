@@ -106,3 +106,28 @@ def test_pointing_at_a_plot_shows_its_history(page):
     page.mouse.move(2, 2)
     page.wait_for_selector("#pc-plot-card", state="hidden")
     assert cell.get_attribute("title")
+
+
+def test_right_click_menu_waters_notes_flags_and_shows_culture(page):
+    cell = page.locator("#farm .plot").nth(12)
+    cell.scroll_into_view_if_needed()
+    cell.click(button="right")
+    page.wait_for_selector("#pc-plot-menu", state="visible")
+    assert page.locator("#pc-plot-menu [role=menuitem]").count() == 4
+    page.click("#pc-plot-menu >> text=Add a note")
+    page.fill("#pc-note-input", "my hook")
+    page.keyboard.press("Enter")
+    page.wait_for_selector("#pc-plot-menu", state="hidden")
+    plot = cell.get_attribute("id")[5:]
+    assert page.evaluate("(id) => window.ChampPC.json('desk_plot_card', id).note", plot) == "my hook"
+    cell.click(button="right")
+    page.click("#pc-plot-menu >> text=Flag a mistake")
+    assert "Flag sent" in page.inner_text("#pc-plot-menu")
+    page.click("#pc-plot-menu >> text=Show cultural note")
+    assert "Cultural note" in page.inner_text("#pc-plot-menu")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#pc-plot-menu", state="hidden")
+    assert page.is_hidden("#pc-menu-panel")
+    cell.click(button="right")
+    page.keyboard.press("Enter")
+    page.wait_for_selector("#practice-panel", state="visible")
