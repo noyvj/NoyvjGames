@@ -15,7 +15,7 @@ Source: the Quick ideas round (G5), owner-approved: "short maths puzzles in a ro
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Sheet format, exact checker, units checker, sufficiency lint, stage 1 (8 sheets) with proofs | Not started |
+| 1 | Engine | Sheet format, exact checker, units checker, sufficiency lint, stage 1 (8 sheets) with proofs | Done |
 | 2 | Sheet UI | Sheet layout, number pad and dial, calculator panel, method reveal, pad view, save contract. Playable slice | Not started |
 | 3 | Stages 2-4, notebook, hints | 24 more sheets, Notebook, hint ladder, three-goals strip | Not started |
 | 4 | Stage 5 and the launch | 8 more sheets (40 in all), Practice Pad, launch reveal. First complete game | Not started |

@@ -4,9 +4,10 @@ Updated after every milestone. Read `planning/orbit-maths-plan.md`, `CLAUDE.md` 
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Engine: `units.py` (unit table, dimensional quantities), `check.py` (exact arithmetic over an AST whitelist, answer parsing and judging), `sheets_base.py`, `sheets_s1.py` (8 sheets), `catalog.py`, `tests/test_engine.py` (two independent answers, dependency nudging, unused-data and units-reminder lints).
 
 ## Next
-- M1 Engine.
+- M2 Sheet UI (playable slice).
 
 ## Open problems / notes
-- (none yet)
+- Local Python is 3.9: no 3.10+ syntax.
