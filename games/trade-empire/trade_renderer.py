@@ -35,7 +35,7 @@ def render():
     _sandbox_top_up()
     document.getElementById("profit-display-text").innerText = (
         "Chain Builder: your corporation is set aside" if runstate.chain_active is not None
-        else "Credits: unlimited (sandbox)" if runstate.sandbox_active and runstate.crisis_active is None else f"Total profit: {runstate.total_profit} credits"
+        else "Credits: unlimited (sandbox)" if runstate.sandbox_active and not runstate.watch_active and runstate.crisis_active is None else f"Total profit: {runstate.total_profit} credits"
     )
     document.getElementById("sale-log").innerText = runstate.sale_log[-1] if runstate.sale_log else "No sales yet."
     document.getElementById("automation-slots-display").innerText = (

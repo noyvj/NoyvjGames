@@ -60,6 +60,7 @@ The old 402 KB `game.py`, the 118 KB `index.html` and `style.css` were cut into 
 
 | File | Size | What it holds, and when to ask for it |
 |------|------|---------------------------------------|
+| `trade_watch.py` | 5 KB | Watch mode (QI-56): `watch_start`/`watch_step`/`watch_stop` for `shared/watch-mode.js` and the caretaker that plays the copy (set aside like the sandbox; `runstate.watch_active` switches the endless credits off). Strategy notes are `strategy.json`, each checked by `tests/test_strategy_notes.py`: a rules change that breaks one means editing the note. |
 | `trade_runstate.py` | 8 KB | The live state: every module variable that gets REPLACED while playing (profit, run seed, panel-open flags, guild state, chain and crisis state ...) plus `LIVE_NAMES`. Ask for it to add a new rebound variable. |
 | `trade_rules.py` | 17 KB | Fixed numbers and content tables: goods, colonies and their flavour, needs, specialisations, temperaments, plus the plain constants other modules share. No browser calls, no state. Ask for it to change a price, rate, threshold or table. |
 | `trade_records.py` | 2 KB | Personal-best records (kept in localStorage, never in the save) and the small helpers that read saved numbers safely. Ask for it to change what is remembered across charters. |

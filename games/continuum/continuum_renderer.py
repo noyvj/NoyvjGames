@@ -30,7 +30,7 @@ from continuum_views import render_insights, update_views_panel
 
 def render():
     effects = current_effects()
-    if runstate.sandbox_active:  # Z-18: stocks are topped up after every action too, so nothing is ever short
+    if runstate.sandbox_active and not runstate.watch_active:  # Z-18: stocks are topped up after every action too, so nothing is ever short
         sandbox.relief(runstate.state, effects)
     render_clock()
 

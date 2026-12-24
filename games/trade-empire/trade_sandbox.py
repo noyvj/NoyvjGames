@@ -33,12 +33,12 @@ def _sandbox_notify_page():
 
 
 def sandbox_is_active():
-    return runstate.sandbox_active
+    return runstate.sandbox_active and not runstate.watch_active
 
 
 def _sandbox_top_up():
     """The balance never drops below SANDBOX_CREDITS (called from every render, so also after each purchase)."""
-    if runstate.sandbox_active and runstate.crisis_active is None and runstate.chain_active is None and runstate.total_profit < SANDBOX_CREDITS:  # a crisis has its own purse
+    if runstate.sandbox_active and not runstate.watch_active and runstate.crisis_active is None and runstate.chain_active is None and runstate.total_profit < SANDBOX_CREDITS:  # a crisis has its own purse
         runstate.total_profit = SANDBOX_CREDITS
         runstate.max_profit_ever = max(runstate.max_profit_ever, runstate.total_profit)
 
