@@ -96,6 +96,7 @@ PRACTICE_MODES = {
     "offlineset": "Offline set",
     "gendergarden": "Gender Garden",
     "remix": "Tutorial Remix",
+    "pinball": "Pronoun Pinball",
     "wateropts": "Water options",
     "pairs": "Word Match",
     "gaps": "Grammar Gaps",

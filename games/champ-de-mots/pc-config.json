@@ -181,6 +181,11 @@
       "Tutorial Remix"
     ],
     [
+      "pinball-panel",
+      "pinball-toggle-button",
+      "Pronoun Pinball"
+    ],
+    [
       "layout-panel",
       "layout-toggle-button",
       "Farm layout"
@@ -361,6 +366,7 @@
       "#crossword-toggle-button",
       "#gg-toggle-button",
       "#remix-toggle-button",
+      "#pinball-toggle-button",
       "#layout-toggle-button",
       "#market-toggle-button",
       "#village-toggle-button",

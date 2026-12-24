@@ -150,7 +150,7 @@ def test_the_five_minute_set_button_runs_ten_words_and_shows_a_summary(page):
 def test_the_games_tab_is_a_lobby_of_large_cards_with_best_scores(page):
     page.click("#champ-tabs [data-tab=games]")
     cards = page.locator("#champ-sheet .champ-game-card")
-    assert cards.count() == 16
+    assert cards.count() == 17
     assert cards.nth(0).bounding_box()["height"] >= 80 and cards.nth(0).bounding_box()["width"] > 270
     page.click("#champ-tabs [data-tab=farm]")
     page.evaluate("() => { document.getElementById('blitz-score-display').innerText = 'Score: 240'; }")
@@ -264,3 +264,15 @@ def test_the_floating_home_card_goes_away_at_the_first_touch_elsewhere(page, bas
     fresh.click("#champ-tabs [data-tab=study]")
     assert fresh.locator("#champ-home").count() == 0
     fresh.close()
+
+
+def test_pronoun_pinball_fits_a_phone_and_takes_a_shot(page):
+    page.click("#champ-tabs [data-tab=games]")
+    page.click("#champ-sheet [data-for=pinball-toggle-button]")
+    page.click("#pinball-start-button")
+    slot = box(page, "#pinball-lui-button")
+    assert slot["height"] >= 44 and slot["width"] >= 30
+    page.click("#pinball-lui-button")
+    assert page.inner_text("#pinball-feedback")
+    page.click("#champ-tabs [data-tab=farm]")
+    page.click("#champ-tabs [data-tab=farm]")

@@ -130,6 +130,7 @@ _PART_NAMES = (
     "champ_matrix",
     "champ_gendergarden",
     "champ_remix",
+    "champ_pinball",
     "champ_crossword",
     "champ_layout",
     "champ_quiz",

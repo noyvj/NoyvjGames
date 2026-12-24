@@ -9,3 +9,38 @@
 .gg-plant { display: inline-block; margin: 0.1rem 0.35rem 0.1rem 0; font-size: 0.85rem; overflow-wrap: anywhere; }
 .remix-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
 .remix-pairs button { min-width: 0; min-height: 3rem; margin: 0; white-space: normal; overflow-wrap: anywhere; }
+.pinball-part { white-space: pre-wrap; }
+.pinball-table {
+  position: relative; box-sizing: border-box; width: 100%; max-width: 26rem; margin: 0.5rem auto; padding: 7.5rem 0.4rem 0.4rem; border-radius: 18px 18px 10px 10px;
+  background: #16324a; border: 4px solid #c9973f; overflow: hidden;
+}
+.pinball-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.2rem; }
+button.pinball-slot {
+  min-width: 0; min-height: 3.2rem; margin: 0; padding: 0.2rem 0; border-radius: 4px 4px 10px 10px; font-size: 1.1rem; font-weight: 700;
+  background: #fdf6ea; color: #16324a; border: 2px solid #c9973f;
+}
+button.pinball-slot::after { content: attr(data-caught); display: block; font-size: 0.5rem; letter-spacing: 1px; color: #2f7a3a; overflow-wrap: anywhere; }
+.pinball-bumper { position: absolute; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #d9603f; border: 3px solid #f3c969; }
+.pinball-bumper--1 { left: 14%; top: 1.2rem; }
+.pinball-bumper--2 { right: 16%; top: 2rem; }
+.pinball-bumper--3 { left: 46%; top: 4.2rem; }
+.pinball-ball { position: absolute; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #9aa7b5 70%); }
+.pinball-ball--waiting { left: 30%; top: 3rem; animation: pinball-bounce 2.4s ease-in-out infinite alternate; }
+.pinball-ball--shot { top: 6rem; animation: pinball-drop 0.7s ease-in; }
+.pinball-ball--missed { opacity: 0.45; }
+.pinball-slot-0 { left: calc(8.33% - 0.55rem); }
+.pinball-slot-1 { left: calc(25% - 0.55rem); }
+.pinball-slot-2 { left: calc(41.67% - 0.55rem); }
+.pinball-slot-3 { left: calc(58.33% - 0.55rem); }
+.pinball-slot-4 { left: calc(75% - 0.55rem); }
+.pinball-slot-5 { left: calc(91.67% - 0.55rem); }
+@keyframes pinball-bounce { 0% { transform: translate(0, 0); } 33% { transform: translate(4rem, 1.6rem); } 66% { transform: translate(7rem, -1.6rem); } 100% { transform: translate(2rem, 2rem); } }
+@keyframes pinball-drop { 0% { transform: translateY(-5rem); } 55% { transform: translateY(0); } 75% { transform: translateY(-0.9rem); } 100% { transform: translateY(0); } }
+/* Reduced motion is handled site-wide by shared/a11y.css. */
+/* Narrow screens: two rows of three slots, so each is wide enough to tap. */
+@media (max-width: 480px) {
+  .pinball-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pinball-slot-0, .pinball-slot-3 { left: calc(16.67% - 0.55rem); }
+  .pinball-slot-1, .pinball-slot-4 { left: calc(50% - 0.55rem); }
+  .pinball-slot-2, .pinball-slot-5 { left: calc(83.33% - 0.55rem); }
+}

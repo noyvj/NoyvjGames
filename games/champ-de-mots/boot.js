@@ -53,7 +53,7 @@ const CHAMP_PY_MODULES = [
   "champ_detective.py",
   "champ_cloze_data.py",
   "champ_cloze.py",
-  "champ_matrix.py", "champ_gendergarden.py", "champ_remix.py",
+  "champ_matrix.py", "champ_gendergarden.py", "champ_remix.py", "champ_pinball.py",
   "champ_crossword.py",
   "champ_layout.py",
   "champ_quiz.py",
