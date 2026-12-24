@@ -4,9 +4,10 @@ Updated after every milestone. Read `planning/shared-station-plan.md`, `CLAUDE.m
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Engine: `deeds.json` (60 rooms; table order is fixed because it is the card bit mask), `deeds.py`, `reader.py`, `station.py`, `render.py`, tests.
 
 ## Next
-- M1 Engine.
+- M2 Station UI.
 
 ## Open problems / notes
 - (none yet)

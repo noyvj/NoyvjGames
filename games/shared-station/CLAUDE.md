@@ -15,7 +15,7 @@ Source: the Quick ideas round (E2), owner-approved: "friends' finished puzzles l
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Deed table, reader, lit-set rules, validation against the repo, ring layout with tests | Not started |
+| 1 | Engine | Deed table, reader, lit-set rules, validation against the repo, ring layout with tests | Done |
 | 2 | Station UI | SVG station, camera moves between rooms, plaques, save contract. Playable slice | Not started |
 | 3 | All 60 rooms | Full deed table and plaques, Next lights, percentage bar, hint ladder, three-goals strip. First complete game | Not started |
 | 4 | Visitor mode | Station Card codec, sample crews, waves and guest shelf | Not started |
