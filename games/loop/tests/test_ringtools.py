@@ -28,3 +28,12 @@ def test_a_split_never_overspends_and_junk_is_ignored(game_env):
     assert game.apply_split(json.dumps({"recycle": 1000})) == "bought"
     assert game.chain.circularity_investment["recycle"] == 10 and game.chain.funds == 0
     assert game.apply_split(json.dumps({"repair": 1})) == "nothing"
+
+
+def test_the_last_split_is_the_latest_cycle_that_bought_anything(game_env):
+    game = game_env.module
+    assert game.last_split() == {}
+    game.apply_split({"repair": 2})
+    game_env.advance_cycle()
+    game_env.advance_cycle()
+    assert game.last_split() == {"repair": 2}

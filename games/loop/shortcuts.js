@@ -11,7 +11,7 @@ window.KeyboardShortcuts.init({
     "Space — advance the cycle",
     "1 / 2 / 3 — buy Repair Networks / Reuse Systems / Recycling Loops",
     "T — buy a Trade Link",
-  ],
+  ].concat(window.NOYVJ_LAYOUT === "pc" ? ["Shift + 1 / 2 / 3 — apply a saved split"] : []),
 });
 
 // H-13: game shortcuts. They only click the buttons the page already has (so the same rules,
@@ -30,7 +30,7 @@ window.KeyboardShortcuts.init({
     ".confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden]), #pc-backdrop:not([hidden]), #pc-menu-panel:not([hidden])";
   document.addEventListener("keydown", function (event) {
     const id = KEYS[event.key.length === 1 ? event.key.toLowerCase() : event.key];
-    if (!id || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+    if (!id || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat) return;
     const tag = event.target && event.target.tagName;
     if (/^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(tag || "") || (event.target && event.target.isContentEditable)) return;
     if (Array.prototype.some.call(document.querySelectorAll(BLOCKERS), function (n) { return n.getBoundingClientRect().width > 0; })) return;

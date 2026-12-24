@@ -40,3 +40,18 @@ def test_dragging_a_grip_plans_and_only_the_button_buys(base):
         page.wait_for_function("document.querySelector('.loop-grip--repair').getAttribute('aria-valuenow') === '0'")
         assert page.page_errors == []
         browser.close()
+
+
+def test_shift_and_a_digit_applies_a_saved_split(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.locator(".loop-grip--reuse").press("ArrowUp")
+        page.click("#loop-saved-splits summary")
+        page.click('button[aria-label="Save split 2"]')
+        page.click("#loop-saved-splits summary")
+        page.evaluate("document.activeElement.blur()")
+        page.keyboard.press("Shift+Digit2")
+        page.wait_for_function("document.getElementById('reuse-count').innerText === '1'")
+        assert page.inner_text("#repair-count") == "0" and page.inner_text("#funds-display") == "Funds: 275"
+        assert page.page_errors == []
+        browser.close()

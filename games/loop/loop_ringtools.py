@@ -60,6 +60,7 @@ def ring_state():
         "decided": chain.puzzle_outcome() or "", "measures": measures,
         "costs": {kind: chain.unit_cost(kind) for kind in BUY_KINDS},
         "labels": dict(BUY_LABELS), "buys_now": dict(zip(BUY_KINDS, chain.buys_now)),
+        "last_split": last_split(),
         "last": None if last is None else {
             k: last[k] for k in ("cycle", "repair", "reuse", "recycle", "trade", "extraction")
         },
@@ -82,6 +83,15 @@ def preview_split(counts_json):
     data = _numbers(twin)
     data.update({"bought": bought, "short": short, "cost": funds - twin.funds, "before": _numbers(runstate.chain)})
     return json.dumps(data)
+
+
+def last_split():
+    """{kind: count} bought in the most recent cycle that bought anything, else {}."""
+    for row in reversed(runstate.chain.buy_log):
+        counts = {kind: n for kind, n in zip(BUY_KINDS, row) if n}
+        if counts:
+            return counts
+    return {}
 
 
 def split_cost(counts):

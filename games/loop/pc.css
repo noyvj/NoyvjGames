@@ -156,3 +156,9 @@ html[data-layout="pc"] #slot-switcher .slot-rename:not([open]) { align-self: cen
 /* Ring tools: the live ring is bigger than the decorative one, and short windows keep it a little smaller. */
 #circularity .loop-ring.loop-ring--live { width: 210px; height: 210px; margin: 1.4rem auto 2.4rem; }
 @media (max-height: 780px) { #circularity .loop-ring.loop-ring--live { width: 180px; height: 180px; margin: 1.2rem auto 2.2rem; } }
+.loop-saved { margin: 0 0 0.6rem; font-size: 0.82rem; }
+.loop-saved > summary { cursor: pointer; }
+.loop-saved-row { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; }
+.loop-saved-row span { flex: 1 1 auto; min-width: 0; }
+.loop-saved-row button { margin: 0; padding: 0.25rem 0.55rem; }
+.loop-saved-note { margin: 0.35rem 0 0; }

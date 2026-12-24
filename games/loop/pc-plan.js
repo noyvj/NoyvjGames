@@ -81,6 +81,73 @@
     return node;
   }
 
+  // --- saved splits (Shift+1, 2, 3): a browser preference, never in a save ----------------------------------------
+  const STORE = "loop-splits";
+  const SLOTS = ["1", "2", "3"];
+  let favourites = bus.load(STORE, {}) || {};
+  let saved = null;
+
+  const text = (split) => Object.entries(split || {}).map(([kind, n]) => n + " " + ((state && state.labels[kind]) || kind)).join(", ");
+
+  // What "Save" stores: the plan on the ring, else what this cycle has bought, else the last cycle's purchases.
+  function current() {
+    const pick = (from) => Object.fromEntries(Object.entries(from || {}).filter(([, n]) => n > 0));
+    for (const source of [pick(plan), pick(state && state.buys_now), pick(state && state.last_split)]) {
+      if (Object.keys(source).length) return source;
+    }
+    return null;
+  }
+
+  function save(slot) {
+    const split = current();
+    if (!split) return say("Nothing to save yet: plan or buy something first.");
+    favourites[slot] = split;
+    bus.store(STORE, favourites);
+    drawSaved();
+    say("Split " + slot + " saved: " + text(split) + ".");
+  }
+
+  function apply(slot) {
+    const split = favourites[slot];
+    if (!split) return say("Split " + slot + " is empty. Plan something and press Save " + slot + ".");
+    const result = bus.call("apply_split", JSON.stringify(split));
+    if (result === "bought") say("Split " + slot + " applied: " + text(split) + " (as far as funds allow).");
+    else if (result === "nothing") say("Split " + slot + " can't buy anything right now.");
+  }
+
+  function say(message) { if (saved) saved.querySelector(".loop-saved-note").textContent = message; }
+
+  function drawSaved() {
+    SLOTS.forEach((slot) => {
+      const split = favourites[slot];
+      saved.querySelector('[data-split="' + slot + '"]').textContent = split ? text(split) : "empty";
+      saved.querySelector('[data-apply="' + slot + '"]').disabled = !split;
+    });
+  }
+
+  function buildSaved() {
+    saved = el("details", { id: "loop-saved-splits", class: "loop-saved" },
+      el("summary", { text: "Saved splits (Shift+1, 2, 3)" }),
+      ...SLOTS.map((slot) => el("div", { class: "loop-saved-row" },
+        el("b", { text: slot }),
+        el("span", { "data-split": slot }),
+        el("button", { type: "button", class: "secondary", text: "Save", "aria-label": "Save split " + slot, onclick: () => save(slot) }),
+        el("button", { type: "button", class: "secondary", "data-apply": slot, text: "Apply", "aria-label": "Apply split " + slot, onclick: () => apply(slot) }))),
+      el("p", { class: "loop-saved-note", role: "status" }));
+    bar.after(saved);
+    drawSaved();
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const found = /^(?:Digit|Numpad)([123])$/.exec(e.code || "");
+    if (!found || !e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.repeat || bus.typing(e) || bus.blocked()) return;
+    if (document.querySelector("#pc-backdrop:not([hidden])") || !saved) return;
+    e.preventDefault();
+    e.stopPropagation(); // the plain 1, 2, 3 keys stay quiet for this press
+    saved.open = true;
+    apply(found[1]);
+  }, true);
+
   function build() {
     if (bar) return true;
     const host = ring.build();
@@ -98,6 +165,7 @@
         el("button", { type: "button", class: "primary loop-plan-buy", id: "loop-plan-buy", onclick: () => bus.call("apply_split", JSON.stringify(plan)) }),
         el("button", { type: "button", class: "secondary loop-plan-clear", text: "Clear plan", onclick: () => { clear(); draw(); } })));
     host.after(bar);
+    buildSaved();
     return true;
   }
 
@@ -108,6 +176,7 @@
     if (now !== stamp) { stamp = now; clear(); } // something was bought or a cycle ran: the old plan is spent
     MEASURES.forEach((m) => { if (plan[m] > most(m)) plan[m] = most(m); });
     draw();
+    drawSaved();
   });
 
   window.LoopPlan = { plan, get: () => Object.assign({}, plan), clear: () => { clear(); draw(); }, state: () => state };
