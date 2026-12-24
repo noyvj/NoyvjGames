@@ -92,3 +92,25 @@ def test_render_cards_draws_locked_and_unlocked_lines(game_env):
     clothing = [t for t in texts if "(clothing," in t]
     assert len(clothing) == 6 and not any("???" in t for t in clothing)
     assert game_env.elements["cards-summary"].innerText.startswith("🃏 Material cards (6 of 24)")
+
+
+def test_an_open_card_links_its_wikipedia_article_and_a_locked_one_does_not(game_env):
+    m = game_env.module
+    m.career_best["clothing"] = {"best_circular": 100.0}
+    m.render_cards()
+    cards = game_env.elements["cards-list"].children
+    opened = [c for c in cards if "(clothing," in c.innerText]
+    assert all(c.children[0].href.startswith("https://en.wikipedia.org/wiki/") for c in opened)
+    assert all("material-card--locked" in c.className and not c.children for c in cards if "???" in c.innerText)
+
+
+def test_a_partly_failed_live_read_is_not_called_all_live(game_env, monkeypatch):
+    m = game_env.module
+    live = {"date": "2026-12-24", "facts": {"Copper": "x"}}
+    monkeypatch.setitem(m.render_cards.__globals__, "live_material_facts", lambda: live)
+    m.render_cards()
+    text = game_env.elements["cards-source"].innerText
+    assert "1 of 24 read live on 2026-12-24" in text and "snapshot" in text
+    live["facts"] = {x["material"]: "x" for x in DATA["materials"]}
+    m.render_cards()
+    assert "read live on 2026-12-24." in game_env.elements["cards-source"].innerText
