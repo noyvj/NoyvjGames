@@ -235,6 +235,7 @@
     dl.textContent = c.kind === "ground" ? "Ground: every Ground pin is the same point, 0 V." :
       c.word + ". " + c.volts + " across, " + c.amps + " through, " + c.power + (c.kind === "battery" ? " supplied." : ".");
     body.appendChild(dl);
+    body.appendChild(el("p", "note", c.about));
     if (c.kind === "capacitor") body.appendChild(el("p", "note", "Stored charge: " + c.charge + ". Press Step to move it on."));
     if (c.kind === "button") body.appendChild(el("p", "note", "Hold it on the board, or use the button below. It lets go when you wire something."));
     var row = el("div", "card-row");

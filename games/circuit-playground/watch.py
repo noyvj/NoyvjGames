@@ -5,6 +5,7 @@ import zlib
 
 import discoveries
 import jobs
+import parts
 import readings
 import state
 
@@ -20,9 +21,9 @@ def observe(bench, sol):
     """Update what has been met, found and done; returns the sentences worth saying."""
     said = []
     board = bench.board
-    bench.met |= {p.kind for p in board.parts.values()}
-    if board.wires:
-        bench.met.add("wire")
+    on_board = {p.kind for p in board.parts.values()} | ({"wire"} if board.wires else set())
+    said += ["New in the Parts Drawer: %s." % parts.name(k) for k in parts.ORDER if k in on_board - bench.met]
+    bench.met |= on_board
     loads = board.of("lamp", "led", "buzzer", "resistor", "pot", "diode", "ammeter")
     flowing = any(abs(float(sol.current[p.slot])) >= readings.DARK_AMPS for p in loads)
     if flowing and board.of("battery"):

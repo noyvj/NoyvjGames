@@ -115,7 +115,7 @@ def shown_rows(board, cols):
     return min(parts.SLOTS // cols, max(3, lowest + 2))
 
 
-def board_svg(board, sol, cols):
+def board_svg(board, sol, cols, warned=()):
     rows = shown_rows(board, cols)
     out = ['<svg class="cp-board" viewBox="0 0 %d %d" role="group" aria-label="The board: %d spaces, %d in use">' % (
         cols * W, rows * H, parts.SLOTS, len(board.parts))]
@@ -138,6 +138,9 @@ def board_svg(board, sol, cols):
                        "" if part.kind in ("pot", "ground") else symbols.text(x + 60, y + 103, readings.headline(part, sol), "cp-read")))
         if part.kind == "pot":
             out.append(symbols.text(x + 60, y + 110, readings.headline(part, sol), "cp-read"))
+        if part.slot in warned:                  # a shape and a mark, not colour alone
+            out.append('<g class="cp-warn" aria-hidden="true">' + symbols.poly([(x + 100, y + 6), (x + 111, y + 26), (x + 89, y + 26)], "cp-danger")
+                       + symbols.text(x + 100, y + 24, "!", "cp-bang cp-bang-small") + "</g>")
         for t in part.terminals():
             out.append(_end(board, sol, part, t, cols))
     out.append("</svg>")

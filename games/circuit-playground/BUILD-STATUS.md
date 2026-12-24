@@ -9,8 +9,10 @@ Updated after every milestone. Read `planning/circuit-playground-plan.md`, `CLAU
 
 - M3 Jobs and Discoveries: `jobs_1..3.py` (30 jobs with reference and near-miss boards), `checks.py`, `topology.py`, `discoveries.py` (20), `hints.py`, `goals.py`, `wall.py`, `app-4-jobs.js`.
 
+- M4 Parts and polish (first complete game): `drawer.py` cards, warning marks on the board, push button held by finger or keyboard, dial and Step tests.
+
 ## Next
-- M4 Parts and polish.
+- M5 Standard kit.
 
 ## Open problems / notes
 - (none yet)

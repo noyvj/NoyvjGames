@@ -69,3 +69,25 @@ def test_a_job_finished_with_the_hint_ladder_and_the_wall_fills(base):
         assert page.evaluate("document.documentElement.scrollWidth") <= 360
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_push_button_is_held_with_a_finger_or_toggled_from_the_keyboard(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        add(page, "battery", "button", "lamp")
+        for a, b in WIRES:
+            page.click('[data-t="%s"]' % a)
+            page.click('[data-t="%s"]' % b)
+        box = page.locator('.cp-part[data-slot="1"] .cp-hitbox').bounding_box()
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.75)
+        page.mouse.down()
+        page.wait_for_function("document.querySelector('#readings-list').textContent.includes('Lamp 1: bright')")
+        page.mouse.up()
+        page.wait_for_function("document.querySelector('#readings-list').textContent.includes('Lamp 1: dark')")
+        page.focus('.cp-part[data-slot="1"]')
+        page.keyboard.press("Enter")
+        assert "Lamp 1: bright" in page.text_content("#readings-list")
+        page.keyboard.press("Enter")
+        assert "Lamp 1: dark" in page.text_content("#readings-list")
+        assert page.page_errors == []
+        browser.close()

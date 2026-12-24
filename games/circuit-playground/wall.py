@@ -1,6 +1,7 @@
 """Circuit Playground -- the Workshop Wall (drawer slots, Discovery cards, job tags and one completion bar) and the job picker."""
 
 import discoveries
+import drawer
 import jobs
 import parts
 import symbols
@@ -20,7 +21,8 @@ def percent(bench):
 def view(bench):
     return {
         "percent": percent(bench),
-        "drawer": [{"kind": k, "name": parts.name(k), "met": k in bench.met, "icon": symbols.icon(k)} for k in parts.ORDER],
+        "drawer": [{"kind": k, "name": parts.name(k), "met": k in bench.met, "icon": symbols.icon(k), "card": drawer.CARDS[k] if k in bench.met else ""}
+                   for k in parts.ORDER],
         "discoveries": [{"id": i, "name": name, "found": i in bench.found, "text": text if i in bench.found else "Not seen yet. " + clue}
                         for i, name, clue, text, _test in discoveries.ALL],
     }

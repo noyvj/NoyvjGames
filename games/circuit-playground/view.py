@@ -1,6 +1,7 @@
 """Circuit Playground -- the one reply the page draws from. The page never works anything out: every number and word comes from here."""
 
 import discoveries
+import drawer
 import goals
 import hints
 import jobs
@@ -28,6 +29,7 @@ def _end(board, sol, part, t):
 def card(board, sol, part):
     out = {"slot": part.slot, "kind": part.kind, "label": part.label(), "name": parts.name(part.kind), "word": readings.word(part, sol),
            "value": "" if parts.values(part.kind) is None else str(part.value), "values": _values(part.kind), "closed": part.closed,
+           "about": drawer.CARDS[part.kind],
            "pos": part.pos, "ends": [_end(board, sol, part, t) for t in part.terminals()]}
     if part.kind == "ground":
         out.update(volts="0 V", amps="", power="")
@@ -52,7 +54,7 @@ def job_card(bench, sol, cols):
 def build(bench, sol, cols, message="", ok=True, can_undo=False, news=()):
     board = bench.board
     return {
-        "ok": ok, "message": message, "cols": cols, "svg": render.board_svg(board, sol, cols),
+        "ok": ok, "message": message, "cols": cols, "svg": render.board_svg(board, sol, cols, {w["slot"] for w in readings.warnings(board, sol)}),
         "cards": [card(board, sol, p) for p in board.sorted_parts()],
         "ends": [{"id": "%d%s" % (p.slot, t), "label": render.end_label(board, "%d%s" % (p.slot, t))}
                  for p in board.sorted_parts() for t in p.terminals()],

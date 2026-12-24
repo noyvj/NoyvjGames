@@ -46,3 +46,4 @@
 .cp-icon .cp-lead, .cp-icon .cp-plate, .cp-icon .cp-arm, .cp-icon .cp-zig, .cp-icon .cp-ray, .cp-icon .cp-wiredemo, .cp-icon .cp-thin { stroke-width: 3; }
 .cp-icon .cp-thick { stroke-width: 7; }
 .cp-icon text { fill: var(--text); font: 700 18px system-ui, sans-serif; }
+.cp-board .cp-bang-small { font-size: 14px; }

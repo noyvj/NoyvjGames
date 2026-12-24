@@ -12,7 +12,7 @@
     moving: null,              // the space of the part being moved
     STORE_KEY: "circuit-playground:state",
     BACKUP_KEY: "circuit-playground:state-backup",
-    ENGINE_MODULES: ["parts.py", "board.py", "solver.py", "readings.py", "symbols.py", "render.py", "state.py", "topology.py", "checks.py",
+    ENGINE_MODULES: ["parts.py", "board.py", "solver.py", "readings.py", "symbols.py", "render.py", "drawer.py", "state.py", "topology.py", "checks.py",
                      "jobs_1.py", "jobs_2.py", "jobs_3.py", "jobs.py", "discoveries.py", "hints.py", "goals.py", "wall.py", "watch.py", "view.py"]
   };
 
