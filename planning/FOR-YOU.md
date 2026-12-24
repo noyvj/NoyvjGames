@@ -493,3 +493,11 @@ Recommended: yes.
 
 Recommended: no, fetch it only once someone opens a game, which is lighter for visitors.
 
+### LX9. Lexis: planets 4 and 5 accept synonyms as answers. Should planets 1 to 3 do the same?
+
+Recommended: yes, so all five worlds judge answers the same way.
+
+### TG1. Terminal Logs (not on the hub yet): the story has one gentle loss off screen, where the navigator's tether parts during a repair. Keep it?
+
+Recommended: yes.
+
