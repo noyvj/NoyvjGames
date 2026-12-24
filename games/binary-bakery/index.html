@@ -39,6 +39,7 @@
   <div class="game-toolbar">
     <button id="book-toggle-button" type="button" aria-expanded="false" aria-controls="book-panel">Bake Book</button>
     <button id="shop-toggle-button" type="button" aria-expanded="false" aria-controls="shop-panel">Shop front</button>
+    <button id="practice-toggle-button" type="button" aria-expanded="false" aria-controls="practice-panel">Practice Counter</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">The night counter at Two's Bakery, where everything is baked in powers of two. Nothing is timed and nobody is in a hurry.</p>
@@ -54,6 +55,25 @@
     <div class="shop-bar" aria-hidden="true"><span id="shop-bar-fill" class="bar-fill"></span></div>
     <p id="shop-summary" class="note strong"></p>
     <div id="shop-art" class="shop-art"></div>
+  </section>
+  <section id="practice-panel" class="panel" hidden aria-labelledby="practice-heading">
+    <h2 id="practice-heading">Practice Counter</h2>
+    <p class="note">Plain slips for as long as you like, for the routine. A code gives the same queue every time, so you can share one.</p>
+    <div class="settings-row">
+      <label for="practice-trays">Trays</label>
+      <select id="practice-trays" data-testid="binary-bakery-practice-trays"></select>
+    </div>
+    <div class="settings-row">
+      <label for="practice-seed">Code</label>
+      <input type="text" id="practice-seed" autocomplete="off" spellcheck="false" maxlength="24" data-testid="binary-bakery-practice-seed">
+    </div>
+    <div class="settings-row">
+      <button id="practice-start-button" type="button" class="primary" data-testid="binary-bakery-practice-start">Start practising</button>
+      <button id="practice-new-button" type="button">New code</button>
+      <button id="practice-stop-button" type="button" hidden>Back to the order slips</button>
+    </div>
+    <p id="practice-status" class="note strong"></p>
+    <div id="practice-recent" class="settings-row"></div>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -161,6 +181,7 @@
 <script src="../../shared/save-widget.js" data-game-id="binary-bakery"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/sfx.js"></script>
+<script src="../../shared/seed.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-counter.js"></script>
 <script src="app-3-panels.js"></script>

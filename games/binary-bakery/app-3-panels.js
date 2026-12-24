@@ -1,4 +1,4 @@
-/* Binary Bakery, part 3: the Bake Book, the shop front, the three goals and the hint ladder. Glue only. */
+/* Binary Bakery, part 3: the Bake Book, the shop front, the three goals, the hint ladder and the Practice Counter. Glue only. */
 (function () {
   "use strict";
 
@@ -65,7 +65,60 @@
     $("set-answer-button").hidden = !h.answer;
   }
 
+  function renderPractice() {
+    var p = A.view.practice;
+    var select = $("practice-trays");
+    if (changed(select, "c" + p.choices.length)) {
+      p.choices.forEach(function (c) {
+        var option = el("option", null, c.label);
+        option.value = c.trays;
+        select.appendChild(option);
+      });
+    }
+    var box = $("practice-seed");
+    if (box.dataset.seed !== p.seed) { box.value = p.seed; select.value = p.trays; box.dataset.seed = p.seed; }
+    $("practice-stop-button").hidden = !p.on;
+    setText($("practice-status"), (p.on ? "You are at the Practice Counter. " : "") + "Practice slips served so far: " + p.served + ".");
+    var recent = $("practice-recent");
+    if (!changed(recent, p.recent.join())) return;
+    if (p.recent.length) recent.appendChild(el("span", "note", "Codes used:"));
+    p.recent.forEach(function (code) {
+      var btn = el("button", null, code);
+      btn.type = "button";
+      btn.setAttribute("data-code", code);
+      recent.appendChild(btn);
+    });
+  }
+
+  function newCode() {
+    return window.NoyvjSeed ? window.NoyvjSeed.newSeed("binary-bakery") : "BINARYBAKERY-23456";
+  }
+  function startPractice(code) {
+    var result = A.send({ action: "practice_start", seed: code, trays: Number($("practice-trays").value) });
+    if (!result) return;
+    if (!result.ok) { setText($("practice-status"), result.message); $("practice-seed").focus(); return; }
+    $("counter-panel").scrollIntoView({ block: "start" });
+    var first = $("rows").querySelector(".switch");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function wirePractice() {
+    A.wirePanelToggle("practice-toggle-button", "practice-panel");
+    $("practice-start-button").addEventListener("click", function () {
+      var box = $("practice-seed");
+      if (!box.value.trim()) box.value = newCode();
+      startPractice(box.value);
+    });
+    $("practice-new-button").addEventListener("click", function () { $("practice-seed").value = newCode(); });
+    $("practice-stop-button").addEventListener("click", function () { A.send({ action: "practice_stop" }); });
+    $("practice-recent").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-code]");
+      if (btn) { $("practice-seed").value = btn.getAttribute("data-code"); startPractice($("practice-seed").value); }
+    });
+  }
+
   A.wirePanels = function () {
+    wirePractice();
     A.wirePanelToggle("book-toggle-button", "book-panel");
     A.wirePanelToggle("shop-toggle-button", "shop-panel");
     $("book-list").addEventListener("click", function (e) {
@@ -86,5 +139,5 @@
       $("ring-button").focus();
     });
   };
-  A.renderers.push(renderBook, renderGoals, renderHints);
+  A.renderers.push(renderBook, renderGoals, renderHints, renderPractice);
 })();

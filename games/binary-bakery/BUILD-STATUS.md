@@ -10,8 +10,10 @@ Updated after every milestone. Read `planning/binary-bakery-plan.md`, `CLAUDE.md
 
 - M3: `orders_3.py` to `orders_5.py`, `bakebook.py`, `render_bakes.py` (bakes and shop front), `hints.py`, `achievements.py` (rules; the panel comes in M6), `app-3-panels.js`.
 
+- M4: `orders_6.py` (42 slips in all), `practice.py` (uses `shared/seed.py`), Practice Counter panel.
+
 ## Next
-- M4 Chapter 6 and Practice Counter.
+- M5 Standard kit.
 
 ## Open problems / notes
 - (none yet)

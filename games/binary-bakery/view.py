@@ -6,6 +6,7 @@ import bits
 import customers
 import hints
 import orders
+import practice
 import render
 import render_bakes
 import solver
@@ -76,10 +77,14 @@ def counter(state):
     work = state.work_of(order)
     person = customers.BY_ID[order["customer"]]
     done = work["done"]
-    out = {"id": order["id"], "number": order["number"], "chapter": order["chapter"] + 1, "kind": order["kind"], "title": title(order),
+    queue = bool(order.get("practice"))
+    where = "Practice counter · slip %d · code %s" % (order["number"], state.practice["seed"]) if queue else (
+        "Chapter %d · slip %d%s" % (order["chapter"] + 1, order["number"], " · served" if order["id"] in state.served else ""))
+    out = {"id": "practice:%s:%d:%d" % (state.practice["seed"], state.practice["trays"], order["number"]) if queue else order["id"],
+           "number": order["number"], "where": where, "practice": queue, "kind": order["kind"], "title": title(order),
            "how": HOW[order["kind"]], "customer": person["name"], "line": person["line"], "ask": order["ask"], "done": done,
            "served": order["id"] in state.served, "thanks": order["thanks"] if done else "", "flips": work["flips"],
-           "best": state.best.get(order["id"]), "fewest": solver.fewest(order),
+           "best": None if queue else state.best.get(order["id"]), "fewest": solver.fewest(order),
            "rows": [_row_view(order, row, setting, done) for row, setting in zip(order["rows"], work["switches"])],
            "made": sum(orders.counts(order, work["switches"])), "total": order.get("total"), "carry": None, "card": None,
            "art": render.counter_svg(done, "The counter: the bell has rung and the drawer is full" if done else "The counter: the oven is waiting")}
@@ -97,7 +102,7 @@ def spike(state):
     chapters = [{"number": c["number"], "title": c["title"], "done": sum(1 for oid in c["ids"] if oid in state.served), "total": len(c["ids"]),
                  "current": i == state.chapter} for i, c in enumerate(orders.CHAPTERS)]
     slips = [{"id": oid, "number": orders.BY_ID[oid]["number"], "title": title(orders.BY_ID[oid]),
-              "customer": customers.BY_ID[orders.BY_ID[oid]["customer"]]["name"], "served": oid in state.served, "current": oid == state.current}
+              "customer": customers.BY_ID[orders.BY_ID[oid]["customer"]]["name"], "served": oid in state.served, "current": oid == state.current and not state.practising}
              for oid in chapter["ids"]]
     return {"chapters": chapters, "slips": slips, "blurb": chapter["blurb"], "title": chapter["title"]}
 
@@ -105,7 +110,7 @@ def spike(state):
 def hint_box(state):
     order = state.order
     work = state.work_of(order)
-    return hints.view(order, work["switches"], state.rungs.get(order["id"], 0), work["done"])
+    return hints.view(order, work["switches"], state.rung_of(order), work["done"])
 
 
 def book(state):
@@ -122,3 +127,9 @@ def book(state):
 
 def goals(state):
     return achievements.next_goals(state.facts())
+
+
+def practice_box(state):
+    p = state.practice
+    return {"on": state.practising, "seed": p["seed"] if p else "", "trays": p["trays"] if p else 4, "served": state.practice_count(),
+            "choices": [{"trays": n, "label": "%d trays (up to %d)" % (n, practice.top(n))} for n in practice.TRAY_CHOICES], "recent": list(state.seeds)}

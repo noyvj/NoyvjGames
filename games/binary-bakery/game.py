@@ -12,7 +12,10 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   ring                    ring the bell: serve the slip if it is right
   hint                    open the next step of this slip's hint ladder (nudge, hint, answer); free
   set_answer              set every switch to the answer (only after the answer step has been opened)
-  next                    the next slip not yet served
+  next                    the next slip not yet served (at the Practice Counter: the next practice slip)
+  practice_start {seed, trays}
+                          open the Practice Counter on a seed code with 4, 6 or 8 trays
+  practice_stop           back to the order slips
   reset                   start the whole bakery over
 """
 
@@ -21,6 +24,7 @@ import json
 import bakebook
 import hints
 import orders
+import practice
 import solver
 import state as states
 import view as views
@@ -30,7 +34,7 @@ game = states.State()
 
 def view(message="", ok=True, **extra):
     out = {"ok": ok, "message": message, "counter": views.counter(game), "spike": views.spike(game), "totals": totals(), "tally": dict(game.tally),
-           "hint": views.hint_box(game), "book": views.book(game), "goals": views.goals(game)}
+           "hint": views.hint_box(game), "book": views.book(game), "goals": views.goals(game), "practice": views.practice_box(game)}
     out.update(extra)
     return out
 
@@ -41,6 +45,8 @@ def totals():
 
 
 def take(order_id):
+    if game.practice:
+        game.practice["on"] = False
     game.current = order_id
     game.chapter = game.order["chapter"]
 
@@ -88,6 +94,8 @@ def ring():
     if not orders.filled(order, work["switches"]):
         return view("The bell stays quiet: %s. Nothing is lost." % wrong_words(order, work["switches"]), ok=False)
     first = game.serve(order, work)
+    if order.get("practice"):
+        return view("Ding. %s Practice slips served: %d." % (order["thanks"], game.practice_count()), rang=True)
     words = "Slip %d is served." % order["number"] if first else "Served again."
     if first:
         words += " New in the Bake Book: %s." % " and ".join(b["name"] for b in bakebook.for_slip(order["number"]))
@@ -98,17 +106,17 @@ def hint():
     order = game.order
     if game.work_of(order)["done"]:
         return view("This order is already in the drawer.", ok=False)
-    rung = game.rungs.get(order["id"], 0)
+    rung = game.rung_of(order)
     if rung >= hints.RUNGS:
         return view("That is every hint there is for this slip.", ok=False)
-    game.rungs[order["id"]] = rung + 1
+    game.open_rung(order, rung + 1)
     return view(["Nudge opened.", "Hint opened: the bigger trays to turn on are marked.", "Answer opened."][rung])
 
 
 def set_answer():
     order = game.order
     work = game.touch(order)
-    if work["done"] or game.rungs.get(order["id"], 0) < hints.RUNGS:
+    if work["done"] or game.rung_of(order) < hints.RUNGS:
         return view("Open the answer step first.", ok=False)
     answer = solver.nearest(order, work["switches"])
     moved = solver.flips(order, work["switches"], answer)
@@ -118,7 +126,20 @@ def set_answer():
     return view("The trays are set. Ring the bell when you like.")
 
 
+def practice_start(code, trays):
+    checked = practice.check_seed(code)
+    if not checked["ok"]:
+        return view(checked["message"], ok=False)
+    if states.whole(trays) not in practice.TRAY_CHOICES:
+        return view("The Practice Counter has 4, 6 or 8 trays.", ok=False)
+    game.start_practice(checked["seed"], trays)
+    return view("Practice counter, slip %d: %s." % (game.order["number"], views.title(game.order)))
+
+
 def next_slip():
+    if game.practising:
+        game.next_practice()
+        return view("Practice slip %d: %s." % (game.order["number"], views.title(game.order)))
     ids = [o["id"] for o in orders.ALL]
     at = ids.index(game.current)
     after = ids[at + 1:] + ids[:at + 1]
@@ -148,7 +169,7 @@ def _dispatch(action, request):
     if action == "flip":
         return flip(request.get("row"), request.get("i"))
     if action == "clear":
-        game.work.pop(game.current, None)
+        game.clear()
         return view("The counter is clear. Take your time.")
     if action == "ring":
         return ring()
@@ -156,6 +177,11 @@ def _dispatch(action, request):
         return hint()
     if action == "set_answer":
         return set_answer()
+    if action == "practice_start":
+        return practice_start(request.get("seed"), request.get("trays"))
+    if action == "practice_stop":
+        take(game.current)
+        return view("Back to the order slips.")
     if action == "next":
         return next_slip()
     return {"error": "unknown action " + repr(action)}

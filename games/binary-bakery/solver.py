@@ -36,12 +36,12 @@ _CACHE = {}
 
 def solutions(order):
     """Every full answer to the slip, as tuples of row settings."""
-    key = order.get("id") or id(order)
-    found = _CACHE.get(key)
+    key = None if order.get("practice") else order.get("id")      # practice slips share one id, so they are never remembered
+    found = _CACHE.get(key) if key else None
     if found is None:
         choices = [[s for s in row_settings(row) if _useful(order, i, row, s)] for i, row in enumerate(order["rows"])]
         found = [combo for combo in product(*choices) if orders.filled(order, combo)]
-        if order.get("id"):
+        if key:
             _CACHE[key] = found
     return found
 

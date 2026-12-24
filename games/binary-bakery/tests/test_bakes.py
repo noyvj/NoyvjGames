@@ -13,7 +13,7 @@ from helpers import fresh, h, serve, serve_all
 
 
 def test_the_book_has_48_bakes_each_tied_to_a_slip():
-    assert bakebook.TOTAL == len(bakebook.BAKES) == 8 * len(orders.CHAPTERS)
+    assert bakebook.TOTAL == len(bakebook.BAKES) == 48
     assert len({b["id"] for b in bakebook.BAKES}) == bakebook.TOTAL and len({b["name"] for b in bakebook.BAKES}) == bakebook.TOTAL
     numbers = [b["slip"] for b in bakebook.BAKES]
     assert set(numbers) == {o["number"] for o in orders.ALL}

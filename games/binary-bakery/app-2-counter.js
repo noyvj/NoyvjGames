@@ -134,7 +134,7 @@
 
   function renderCounter() {
     var c = A.view.counter;
-    setText($("slip-number"), "Chapter " + c.chapter + " · slip " + c.number + (c.served ? " · served" : ""));
+    setText($("slip-number"), c.where);
     setText($("counter-heading"), c.title);
     var art = $("counter-art");
     if (art.dataset.done !== String(c.done)) { art.innerHTML = c.art; art.dataset.done = String(c.done); }   // engine-built SVG, no user text
@@ -143,6 +143,7 @@
     setText($("ask"), c.ask);
     setText($("how"), c.how);
     renderCard(c);
+    setText($("next-button"), c.practice ? "Next practice slip" : "Next slip");
     renderRows(c);
     var total = $("row-total");
     total.hidden = !(c.rows.length > 1 && (c.kind === "add" || c.kind === "batch"));

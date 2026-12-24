@@ -7,9 +7,10 @@ import orders_2
 import orders_3
 import orders_4
 import orders_5
+import orders_6
 import slips
 
-MODULES = (orders_1, orders_2, orders_3, orders_4, orders_5)
+MODULES = (orders_1, orders_2, orders_3, orders_4, orders_5, orders_6)
 LETTERS = "abcdefgh"
 
 CHAPTERS = []
