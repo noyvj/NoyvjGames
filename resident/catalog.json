@@ -13,27 +13,27 @@
    "adapter": false,
    "built": true,
    "how": "A case has: a model type, a training pile, an input, Pip's computed output and confidence, the truth (what a careful person would say), and the intended failure kind if Pip is wrong. Some cases are Fine (to keep the player honest).",
-   "listed": false,
+   "listed": true,
    "name": "AI Mistakes",
-   "pitch": "A small, honest machine called Pip makes guesses. Check each one, decide whether it is a mistake, say why, then change what it learned and watch the answer move. Invented data, nothing timed or lost.",
+   "pitch": "A very small, very honest machine called Pip makes guesses. Decide whether each is a mistake, say why, then change one example and watch the answer move. Invented data, nothing timed or lost.",
    "slug": "ai-mistakes"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A room is a scene description: objects with a shape, position, scale, light and a state. The Now scene is the Last Survey scene with a list of changes.",
-   "listed": false,
+   "listed": true,
    "name": "Anomaly Catalogue",
-   "pitch": "walk through a fixed set of quiet, slightly wrong rooms, spot what is different from how it should be, and file each anomaly in your field catalogue.",
+   "pitch": "Walk a quiet, slightly wrong station, spot what changed since the last survey and file it in your field catalogue. 24 rooms, 105 anomalies, nothing timed or lost.",
    "slug": "anomaly-catalogue"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A switch row is n bits (4, 6, 8, up to 12). The tray value of bit i is 2^i. The count is the sum of on trays. An order is fulfilled when the count equals the target.",
-   "listed": false,
+   "listed": true,
    "name": "Binary Bakery",
-   "pitch": "a night bakery run by switches, where every order is a number and every number is a row of trays turned on or off.",
+   "pitch": "A calm night bakery run by switches: every order is a number, and you bake it by turning binary trays on or off. 42 slips, a Bake Book of 48 bakes, nothing timed.",
    "slug": "binary-bakery"
   },
   {
@@ -67,9 +67,9 @@
    "adapter": false,
    "built": true,
    "how": "Parts: wire, battery, resistor, lamp, LED (with a resistor warning), switch, push button, potentiometer, capacitor, diode, ground, voltmeter, ammeter, buzzer-lamp (visual only).",
-   "listed": false,
+   "listed": true,
    "name": "Circuit Playground",
-   "pitch": "a quiet workbench where you drop batteries, resistors, lamps and switches on a board, wire them up and read the volts and amps on every part, with small optional workbench jobs to give it direction.",
+   "pitch": "A quiet workbench: place batteries, resistors, lamps, LEDs, switches and capacitors, wire them up and read the volts and amps on every part, with thirty optional jobs and twenty circuits to discover. Nothing breaks, nothing timed.",
    "slug": "circuit-playground"
   },
   {
@@ -110,11 +110,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A section is a grid (4x4 up to 7x7) with bed cells, blocked cells and a fixed set of fixtures to place.",
-   "listed": false,
+   "listed": true,
    "name": "Derelict Garden",
-   "pitch": "wake a drowned garden deck on an abandoned ship one bed at a time, placing lamps, pipes and soil so plants sprout and stay sprouted.",
+   "pitch": "Tend a garden on an abandoned ship: set lamps, pipes and soil so the plants wake, one deck at a time. Twelve sections, sixty plants, nothing can wither.",
    "slug": "derelict-garden"
   },
   {
@@ -137,29 +137,29 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "The wood is a graph of tiles joined by paths; lanterns stand on some tiles; trees block. Your flame sits on one lantern. You may light only a lantern linked to the current flame by a path of at most 'reach' steps (shown as a dotted ring).",
-   "listed": false,
+   "listed": true,
    "name": "Fog Rescue",
-   "pitch": "carry one small flame through a dark forest, lighting lanterns one after another so that lost animals and travellers follow the glow home.",
+   "pitch": "A quiet puzzle in a foggy wood: light the lanterns in the right order and lead lost animals and travellers home. Forty woods, nothing timed.",
    "slug": "fog-rescue"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "State: shelf stock by item with a \"good until\" day (shown as a number, spoilage is a puzzle constraint inside a week, not a clock), money, and per-family needs met so far.",
-   "listed": false,
+   "listed": true,
    "name": "Food Bank",
-   "pitch": "stock the shelves, pack the boxes and plan the deliveries for one week so that every family gets what they actually need, on a budget that never quite stretches.",
+   "pitch": "A calm planning puzzle: pack and deliver a week of food boxes for your neighbours on a budget that never quite stretches. Thirty-six weeks, nothing timed.",
    "slug": "food-bank"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "The room engine is a small deterministic rule set (move, push, pick up, drop, use key, conveyor, switch, counter).",
    "listed": false,
    "name": "Glitch Hunter",
-   "pitch": "you are a night-shift tester in an old test lab; every tiny room states its rules, and your job is to break them on purpose and log how.",
+   "pitch": "A night-shift tester breaks small rooms on purpose: find the rule that gives way and log how. 36 rooms, 56 glitches, nothing timed, nothing lost.",
    "slug": "glitch-hunter"
   },
   {
@@ -191,11 +191,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Homes have attributes: bedrooms, step-free access, nearness to work/school/care, rent band, and a \"hold\" flag. Households have needs: size, accessibility need, a work/school/care anchor, time already waiting, and an urgency (a safe place tonight).",
-   "listed": false,
+   "listed": true,
    "name": "Housing Board",
-   "pitch": "match households to a few available homes, then hear five members of the allocation board say what they think and why, until you find an arrangement every side can accept.",
+   "pitch": "A calm allocation puzzle: match households to the homes that come free in an invented town, then hear what five members of the board think. Thirty rounds, nothing timed.",
    "slug": "housing-board"
   },
   {
@@ -209,20 +209,20 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Module kinds: Wires (cut the right wire from a rule table), Symbol Pad (press symbols in the order of a manual column), Dials (set dial positions from a sheet), Lamps (a blink pattern as steady/short/long marks, no sound, mapped to a code), Maze (a grid with…",
-   "listed": false,
-   "name": "Keep Talking",
-   "pitch": "one player holds the control panel, the other holds the manual, and neither can solve the vault door alone.",
+   "listed": true,
+   "name": "Tern Locker",
+   "pitch": "A talk-it-out puzzle: one seat sees the panel, the other holds the manual. Join a friend by invite link, or play solo with a small bot. Nothing timed.",
    "slug": "keep-talking"
   },
   {
    "adapter": false,
    "built": true,
-   "how": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, you read the forecast and place towers on stone plinths, then send the wave. Nothing is timed.",
-   "listed": false,
+   "how": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, so read the forecast, set towers on stone plinths and send the wave. Endless runs with shareable garden codes and a twelve-garden campaign. Nothing timed.",
+   "listed": true,
    "name": "Last Line",
-   "pitch": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, you read the forecast and place towers on stone plinths, then send the wave. Nothing is timed.",
+   "pitch": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, so read the forecast, set towers on stone plinths and send the wave. Endless runs with shareable garden codes and a twelve-garden campaign. Nothing timed.",
    "slug": "last-line"
   },
   {
@@ -245,11 +245,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Stats: Power, Haul, Speed, Heat, Mass. Each part has base numbers, a small set of tags (e.g.",
    "listed": false,
    "name": "Loadout Lab",
-   "pitch": "snap parts together in a small robot workshop to hit exact target numbers, log every build you find, and hunt for the one cheeky overpowered combination hiding in each challenge.",
+   "pitch": "A workshop puzzle: snap four parts together to hit exact numbers, keep every passing build in the Build Book and hunt for the Broken one. Nothing is timed.",
    "slug": "loadout-lab"
   },
   {
@@ -274,18 +274,18 @@
    "adapter": false,
    "built": true,
    "how": "A brief has 1 to 3 parts; each part has constraints on properties (at least, at most, between) and sometimes an ordering rule (\"lightest that meets the limits\"). A pick satisfies a part if all its constraints hold.",
-   "listed": false,
+   "listed": true,
    "name": "Material Match",
-   "pitch": "A quiet workshop puzzle: pick the right material for a hammer head, a window or a hull plate from real properties, each read from a named source. Nothing is timed.",
+   "pitch": "A quiet workshop puzzle: pick the right material for a hammer head, a window or a hull plate by its real properties, each read from a named source. Forty jobs, nothing timed.",
    "slug": "material-match"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A scrap is a short line plus a state tag set: time words (\"dusk\"), object states (lamp on or off, door open or closed, cup full or empty, snow or no snow), who is present, and references (\"the one who took the cup\" refers to an earlier scrap).",
-   "listed": false,
+   "listed": true,
    "name": "Memory Archivist",
-   "pitch": "a damaged caretaker AI keeps its memories in scrambled scraps, and you put each memory back in the one order that fits.",
+   "pitch": "A quiet science fiction puzzle: put the scattered scraps of a damaged caretaker AI back in order and restore forty of its memories. Nothing timed.",
    "slug": "memory-archivist"
   },
   {
@@ -308,29 +308,29 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Each sheet has data (labelled numbers with units), a question, an expected answer (a whole number, a decimal with a stated rounding rule, or a pick from 3 to 5 options), and an explanation (a worked method in 3 to 5 short lines, revealed after a clear or on…",
-   "listed": false,
+   "listed": true,
    "name": "Orbit Maths",
-   "pitch": "a small launch team has one rocket to get right, and every number on the checklist is a short puzzle you can solve with a pencil and a calm head.",
+   "pitch": "Short maths puzzles in a rocket-launch frame: ratios, speeds, fuel and orbits. Work through the launch checklist and light up the rocket, with nothing timed.",
    "slug": "orbit-maths"
   },
   {
    "adapter": false,
    "built": true,
-   "how": "A space skill-tree puzzle: arrange modules on your ship's Reactor Ring, watch what the enemy will do, swap and overclock. No deck, no luck, nothing lost.",
-   "listed": false,
+   "how": "A space puzzle about one machine: set your Reactor Ring, see what the enemy will do next, then swap, overclock and fire. Twelve sectors, no deck, no luck, nothing timed.",
+   "listed": true,
    "name": "Overclock",
-   "pitch": "A space skill-tree puzzle: arrange modules on your ship's Reactor Ring, watch what the enemy will do, swap and overclock. No deck, no luck, nothing lost.",
+   "pitch": "A space puzzle about one machine: set your Reactor Ring, see what the enemy will do next, then swap, overclock and fire. Twelve sectors, no deck, no luck, nothing timed.",
    "slug": "overclock"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Supported teaching syntax, introduced chapter by chapter: literals and ., character classes [abc] [a-z] [^x], \\d \\w \\s, quantifiers + .",
-   "listed": false,
+   "listed": true,
    "name": "Pattern Match",
-   "pitch": "signals arrive from the dark half-eaten by noise; write a short pattern that catches the real messages and lets the static fall through.",
+   "pitch": "A quiet pattern puzzle: write a short regular expression that catches the real transmissions and lets the static fall through. Thirty-six tapes, nothing timed.",
    "slug": "pattern-match"
   },
   {
@@ -353,11 +353,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "The engine uses Python's built-in sqlite3 in Pyodide with an in-memory database built from seeded fixed data.",
-   "listed": false,
+   "listed": true,
    "name": "Query the Archive",
-   "pitch": "you are the new records clerk of Cinder Station; every request is a question for the Archive, and the answer is a query you write.",
+   "pitch": "A quiet database puzzle: you are the records clerk of Cinder Station, every request is a question for the Archive, and the answer is a query you write. Thirty-six slips, nothing timed, nothing can be deleted.",
    "slug": "query-the-archive"
   },
   {
@@ -380,11 +380,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A level has: a title, a plain sentence, the broken source, a list of tests (call, expected, shown in words), and a hidden set of extra cases. A level is fixed when the code passes all shown and hidden tests.",
-   "listed": false,
+   "listed": true,
    "name": "Repair the Ship's Code",
-   "pitch": "the starship Wren is limping home on broken functions; open a system, read its failing tests, fix the code and watch the lights come back.",
+   "pitch": "Learn a little Python by repairing a starship's broken functions: read the failing tests, fix the code and watch the Wren's lights come back. 36 repairs, nothing timed.",
    "slug": "repair-the-ships-code"
   },
   {
@@ -416,20 +416,20 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Roles: Crew (truthful about what they know), Saboteur (may lie), and role twists added by chapter: Engineer (truthful and knows door states), Joker (lies harmlessly, not a saboteur), Fainter (truthful but forgets one room), Pair (two crew who always agree).",
-   "listed": false,
+   "listed": true,
    "name": "Saboteur Puzzle",
-   "pitch": "six crew, one lie that matters; read their statements, mark who could be telling the truth, and name the saboteur.",
+   "pitch": "A quiet deduction puzzle aboard an invented ship: read what the crew said, work out who could be telling the truth and name the saboteur. Forty cases, nothing timed.",
    "slug": "saboteur-puzzle"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "The deed table (deeds.json) lists 60 deeds. A deed has a game slug, a type (achievements_count, achievement_id, chapter_done, stat_at_least), a threshold and a plaque text. A room is lit when its deed is true in the reader's data.",
-   "listed": false,
+   "listed": true,
    "name": "Shared Station",
-   "pitch": "a dark orbital station whose rooms light up as you finish things in the other games, with a visitor mode that lets a friend walk through yours from a link.",
+   "pitch": "A dark orbital station whose sixty rooms light up as you finish things in the other games, with a read-only visitor link for friends. Nothing is timed.",
    "slug": "shared-station"
   },
   {
@@ -497,11 +497,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "The ship is a small virtual file system: about 140 files in 9 directories (/crew, /log, /mail, /nav, /med, /eng, /archive, /bin, /tmp). Files are text logs, mail threads, config files or scripts. Each file has an id and clue tags.",
-   "listed": false,
+   "listed": true,
    "name": "Terminal Logs",
-   "pitch": "you log in to the dead computer of a survey ship, read what the crew and the ship left behind, and choose which commands to run until you know what happened to the Anselm.",
+   "pitch": "A quiet story told through a sleeping ship's computer: read the files, run the commands and choose how it ends. 140 files, five endings, nothing timed.",
    "slug": "terminal-logs"
   },
   {
@@ -551,20 +551,20 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "You manage a small character (name, chronotype, a few quirks) across repeating days. Each day you drag schedule blocks onto a 24-hour ring.",
-   "listed": false,
+   "listed": true,
    "name": "Undersleep",
-   "pitch": "Run one slightly overcommitted person's day (and, in story mode, the days of the people around them): slot work, food, friends and naps into a schedule while a gentle body clock keeps time, in a cozy home you make feel like yours.",
+   "pitch": "A cozy puzzle about fitting a day together: fill a 24-hour ring, keep a gentle body clock and make a home that feels like you. Nothing timed.",
    "slug": "undersleep"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "The map is a small graph of nodes (source, junctions, town, farm plots, wetland, village) with capacity-limited edges. The player buys links and parts from a limited budget, and sets share dials at forks (steps of 10%).",
-   "listed": false,
+   "listed": true,
    "name": "Water Works",
-   "pitch": "lay channels, wells and reservoirs across a dry valley, then listen to what each of five people thinks of the result and find a plan they can all live with.",
+   "pitch": "A calm water puzzle: lay channels and wells across a dry valley, then hear what five voices think of the plan. Thirty-six valleys, nothing timed.",
    "slug": "water-works"
   },
   {
