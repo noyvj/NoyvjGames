@@ -8,7 +8,7 @@
     {
      "path": "games/sol/achievements.json",
      "bytes": 6235,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/sol/boot.js",
@@ -23,7 +23,7 @@
     {
      "path": "games/sol/changelog.json",
      "bytes": 15680,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/sol/compare.js",
@@ -290,7 +290,7 @@
     {
      "path": "icons/favicon-sol.svg",
      "bytes": 303,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -345,12 +345,12 @@
     {
      "path": "shared/goals-panel.css",
      "bytes": 4364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/goals-panel.js",
      "bytes": 12550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hub-auth.js",
@@ -563,11 +563,11 @@
     {
      "path": "games/canopy/achievements.json",
      "bytes": 5353,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/canopy/boot.js",
-     "bytes": 24837,
+     "bytes": 24958,
      "precached": true
     },
     {
@@ -812,8 +812,8 @@
     },
     {
      "path": "games/canopy/changelog.json",
-     "bytes": 23830,
-     "precached": false
+     "bytes": 24122,
+     "precached": true
     },
     {
      "path": "games/canopy/copy-wiring.js",
@@ -837,7 +837,7 @@
     },
     {
      "path": "games/canopy/feedback.js",
-     "bytes": 1837,
+     "bytes": 2283,
      "precached": true
     },
     {
@@ -847,7 +847,7 @@
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 59258,
+     "bytes": 59484,
      "precached": true
     },
     {
@@ -857,7 +857,7 @@
     },
     {
      "path": "games/canopy/pc-config.json",
-     "bytes": 4266,
+     "bytes": 4286,
      "precached": false
     },
     {
@@ -867,7 +867,7 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 63974,
+     "bytes": 64220,
      "precached": true
     },
     {
@@ -882,7 +882,7 @@
     },
     {
      "path": "games/canopy/settings.js",
-     "bytes": 12367,
+     "bytes": 16089,
      "precached": true
     },
     {
@@ -898,7 +898,7 @@
     {
      "path": "games/canopy/story.json",
      "bytes": 9714,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/canopy/style-1-base.css",
@@ -955,7 +955,7 @@
     {
      "path": "icons/favicon-canopy.svg",
      "bytes": 287,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -1005,7 +1005,7 @@
     {
      "path": "shared/community-pool.js",
      "bytes": 4091,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/confirm-dialog.js",
@@ -1020,6 +1020,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -1100,6 +1110,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -1270,7 +1285,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15381923,
+   "bytes": 15410460,
    "bytes_complete": true
   },
   "grid": {
@@ -1278,7 +1293,7 @@
     {
      "path": "games/grid/achievements.json",
      "bytes": 2729,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/grid/boot.js",
@@ -1287,8 +1302,8 @@
     },
     {
      "path": "games/grid/changelog.json",
-     "bytes": 25582,
-     "precached": false
+     "bytes": 25855,
+     "precached": true
     },
     {
      "path": "games/grid/community-compare.js",
@@ -1322,7 +1337,7 @@
     },
     {
      "path": "games/grid/feedback.js",
-     "bytes": 2049,
+     "bytes": 2495,
      "precached": true
     },
     {
@@ -1682,7 +1697,7 @@
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 71097,
+     "bytes": 71265,
      "precached": true
     },
     {
@@ -1697,7 +1712,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 77837,
+     "bytes": 78005,
      "precached": true
     },
     {
@@ -1723,7 +1738,7 @@
     {
      "path": "games/grid/story.json",
      "bytes": 4551,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/grid/style-1-base.css",
@@ -1805,7 +1820,7 @@
     {
      "path": "icons/favicon-grid.svg",
      "bytes": 191,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -1920,6 +1935,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -2075,7 +2095,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15296718,
+   "bytes": 15304540,
    "bytes_complete": true
   },
   "tide": {
@@ -2083,17 +2103,17 @@
     {
      "path": "games/tide/achievements.json",
      "bytes": 6810,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/tide/boot.js",
-     "bytes": 3873,
+     "bytes": 4940,
      "precached": true
     },
     {
      "path": "games/tide/changelog.json",
-     "bytes": 22781,
-     "precached": false
+     "bytes": 23191,
+     "precached": true
     },
     {
      "path": "games/tide/community-coastline.js",
@@ -2117,7 +2137,7 @@
     },
     {
      "path": "games/tide/feedback.js",
-     "bytes": 2082,
+     "bytes": 2528,
      "precached": true
     },
     {
@@ -2127,12 +2147,12 @@
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 63721,
+     "bytes": 63965,
      "precached": true
     },
     {
      "path": "games/tide/pc-config.json",
-     "bytes": 5193,
+     "bytes": 5238,
      "precached": false
     },
     {
@@ -2142,7 +2162,7 @@
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 68223,
+     "bytes": 68500,
      "precached": true
     },
     {
@@ -2177,7 +2197,7 @@
     },
     {
      "path": "games/tide/style-3-panels.css",
-     "bytes": 18880,
+     "bytes": 19086,
      "precached": true
     },
     {
@@ -2317,7 +2337,7 @@
     },
     {
      "path": "games/tide/tide_readouts.py",
-     "bytes": 17336,
+     "bytes": 18567,
      "precached": true
     },
     {
@@ -2415,7 +2435,7 @@
     {
      "path": "icons/favicon-tide.svg",
      "bytes": 403,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -2465,7 +2485,7 @@
     {
      "path": "shared/community-index.js",
      "bytes": 3242,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/confirm-dialog.js",
@@ -2480,6 +2500,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -2555,6 +2585,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -2705,7 +2740,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15207166,
+   "bytes": 15234556,
    "bytes_complete": true
   },
   "aftermath": {
@@ -2713,7 +2748,7 @@
     {
      "path": "games/aftermath/achievements.json",
      "bytes": 4418,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/aftermath/aftermath_achievements.py",
@@ -2907,8 +2942,8 @@
     },
     {
      "path": "games/aftermath/changelog.json",
-     "bytes": 34266,
-     "precached": false
+     "bytes": 34601,
+     "precached": true
     },
     {
      "path": "games/aftermath/community-resilience.js",
@@ -2922,7 +2957,7 @@
     },
     {
      "path": "games/aftermath/feedback.js",
-     "bytes": 2036,
+     "bytes": 2482,
      "precached": true
     },
     {
@@ -2932,12 +2967,12 @@
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 58168,
+     "bytes": 58397,
      "precached": true
     },
     {
      "path": "games/aftermath/pc-config.json",
-     "bytes": 5081,
+     "bytes": 5107,
      "precached": false
     },
     {
@@ -2947,7 +2982,7 @@
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 62533,
+     "bytes": 62782,
      "precached": true
     },
     {
@@ -3022,7 +3057,7 @@
     },
     {
      "path": "games/aftermath/ui.js",
-     "bytes": 22537,
+     "bytes": 24966,
      "precached": true
     }
    ],
@@ -3035,7 +3070,7 @@
     {
      "path": "icons/favicon-aftermath.svg",
      "bytes": 303,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -3070,7 +3105,7 @@
     {
      "path": "shared/community-index.js",
      "bytes": 3242,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/confirm-dialog.js",
@@ -3085,6 +3120,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -3160,6 +3205,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -3310,7 +3360,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15272421,
+   "bytes": 15299599,
    "bytes_complete": true
   },
   "herd": {
@@ -3332,7 +3382,7 @@
     },
     {
      "path": "games/herd/changelog.json",
-     "bytes": 28620,
+     "bytes": 29013,
      "precached": true
     },
     {
@@ -3592,7 +3642,7 @@
     },
     {
      "path": "games/herd/index.html",
-     "bytes": 59085,
+     "bytes": 59173,
      "precached": true
     },
     {
@@ -3602,7 +3652,7 @@
     },
     {
      "path": "games/herd/pc-config.json",
-     "bytes": 3494,
+     "bytes": 3520,
      "precached": true
     },
     {
@@ -3612,7 +3662,7 @@
     },
     {
      "path": "games/herd/pc.html",
-     "bytes": 62837,
+     "bytes": 62945,
      "precached": true
     },
     {
@@ -3622,7 +3672,7 @@
     },
     {
      "path": "games/herd/settings.js",
-     "bytes": 34358,
+     "bytes": 35920,
      "precached": true
     },
     {
@@ -3738,6 +3788,16 @@
      "precached": true
     },
     {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
+     "precached": true
+    },
+    {
      "path": "shared/error-boundary.js",
      "bytes": 9714,
      "precached": true
@@ -3809,7 +3869,7 @@
     },
     {
      "path": "shared/offline-status.js",
-     "bytes": 6547,
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -3970,7 +4030,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15104647,
+   "bytes": 15123741,
    "bytes_complete": true
   },
   "thaw": {
@@ -3978,7 +4038,7 @@
     {
      "path": "games/thaw/achievements.json",
      "bytes": 3202,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/thaw/archive-swipe.js",
@@ -3993,7 +4053,7 @@
     {
      "path": "games/thaw/changelog.json",
      "bytes": 26478,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/thaw/community-compare.js",
@@ -4330,7 +4390,7 @@
     {
      "path": "icons/favicon-thaw.svg",
      "bytes": 328,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -4598,7 +4658,7 @@
     {
      "path": "games/loop/achievements.json",
      "bytes": 5192,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/loop/autopilot.js",
@@ -4607,13 +4667,13 @@
     },
     {
      "path": "games/loop/boot.js",
-     "bytes": 5268,
+     "bytes": 6292,
      "precached": true
     },
     {
      "path": "games/loop/changelog.json",
-     "bytes": 21838,
-     "precached": false
+     "bytes": 22232,
+     "precached": true
     },
     {
      "path": "games/loop/community-compare.js",
@@ -4627,7 +4687,7 @@
     },
     {
      "path": "games/loop/feedback.js",
-     "bytes": 1834,
+     "bytes": 2280,
      "precached": true
     },
     {
@@ -4637,7 +4697,7 @@
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 54645,
+     "bytes": 54869,
      "precached": true
     },
     {
@@ -4667,7 +4727,7 @@
     },
     {
      "path": "games/loop/loop_assist.py",
-     "bytes": 5223,
+     "bytes": 6228,
      "precached": true
     },
     {
@@ -4837,7 +4897,7 @@
     },
     {
      "path": "games/loop/pc-config.json",
-     "bytes": 3811,
+     "bytes": 3837,
      "precached": false
     },
     {
@@ -4847,7 +4907,7 @@
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 58010,
+     "bytes": 58254,
      "precached": true
     },
     {
@@ -4878,7 +4938,7 @@
     {
      "path": "games/loop/story.json",
      "bytes": 8758,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/loop/style-1-base.css",
@@ -4902,7 +4962,7 @@
     },
     {
      "path": "games/loop/style-5-options.css",
-     "bytes": 19973,
+     "bytes": 20129,
      "precached": true
     },
     {
@@ -4935,7 +4995,7 @@
     {
      "path": "icons/favicon-loop.svg",
      "bytes": 309,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -4965,7 +5025,7 @@
     {
      "path": "shared/community-pool.js",
      "bytes": 4091,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/confirm-dialog.js",
@@ -4980,6 +5040,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -5065,6 +5135,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -5205,7 +5280,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15089445,
+   "bytes": 15116428,
    "bytes_complete": true
   },
   "drift": {
@@ -5213,7 +5288,7 @@
     {
      "path": "games/drift/achievements.json",
      "bytes": 2946,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/drift/atlas-levels.json",
@@ -5233,7 +5308,7 @@
     {
      "path": "games/drift/changelog.json",
      "bytes": 23767,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/drift/drift_achievements.py",
@@ -5498,7 +5573,7 @@
     {
      "path": "games/drift/story.json",
      "bytes": 5948,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/drift/style-1-base.css",
@@ -5550,7 +5625,7 @@
     {
      "path": "icons/favicon-drift.svg",
      "bytes": 303,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -5585,7 +5660,7 @@
     {
      "path": "shared/community-index.js",
      "bytes": 3242,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/confirm-dialog.js",
@@ -5813,7 +5888,7 @@
     {
      "path": "games/champ-de-mots/achievements.json",
      "bytes": 1958,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/champ-de-mots/boot.js",
@@ -5937,7 +6012,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_leech.py",
-     "bytes": 9483,
+     "bytes": 10622,
      "precached": true
     },
     {
@@ -6012,7 +6087,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_minigames_reel.py",
-     "bytes": 2741,
+     "bytes": 2788,
      "precached": true
     },
     {
@@ -6087,7 +6162,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_proficiency.py",
-     "bytes": 13664,
+     "bytes": 13843,
      "precached": true
     },
     {
@@ -6127,7 +6202,7 @@
     },
     {
      "path": "games/champ-de-mots/champ_review.py",
-     "bytes": 19622,
+     "bytes": 19748,
      "precached": true
     },
     {
@@ -6217,8 +6292,8 @@
     },
     {
      "path": "games/champ-de-mots/changelog.json",
-     "bytes": 28013,
-     "precached": false
+     "bytes": 28521,
+     "precached": true
     },
     {
      "path": "games/champ-de-mots/farm-visit.js",
@@ -6233,12 +6308,12 @@
     {
      "path": "games/champ-de-mots/fren_combined_catalog.json",
      "bytes": 450088,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/champ-de-mots/fren_supplementary_notes.json",
      "bytes": 9727,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/champ-de-mots/game.py",
@@ -6247,7 +6322,7 @@
     },
     {
      "path": "games/champ-de-mots/index.html",
-     "bytes": 76690,
+     "bytes": 76925,
      "precached": true
     },
     {
@@ -6267,12 +6342,12 @@
     },
     {
      "path": "games/champ-de-mots/page-hooks.js",
-     "bytes": 5025,
+     "bytes": 8491,
      "precached": true
     },
     {
      "path": "games/champ-de-mots/pc-config.json",
-     "bytes": 8087,
+     "bytes": 8113,
      "precached": false
     },
     {
@@ -6282,7 +6357,7 @@
     },
     {
      "path": "games/champ-de-mots/pc.html",
-     "bytes": 84323,
+     "bytes": 84578,
      "precached": true
     },
     {
@@ -6313,7 +6388,7 @@
     {
      "path": "games/champ-de-mots/story.json",
      "bytes": 4476,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/champ-de-mots/study-table.html",
@@ -6365,7 +6440,7 @@
     {
      "path": "icons/favicon-champ-de-mots.svg",
      "bytes": 303,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -6415,6 +6490,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -6480,6 +6565,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -6610,7 +6700,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16181786,
+   "bytes": 16211231,
    "bytes_complete": true
   },
   "continuum": {
@@ -6618,32 +6708,32 @@
     {
      "path": "games/continuum/achievements.json",
      "bytes": 3378,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/advisors.py",
      "bytes": 16830,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/answer-report.js",
-     "bytes": 673,
+     "bytes": 956,
      "precached": true
     },
     {
      "path": "games/continuum/archive.py",
      "bytes": 12839,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/banners.py",
      "bytes": 12530,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/beyond.py",
      "bytes": 15306,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/boot.js",
@@ -6658,22 +6748,22 @@
     {
      "path": "games/continuum/challengerun.py",
      "bytes": 23372,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/challenges.py",
      "bytes": 9863,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/changelog.json",
-     "bytes": 19256,
-     "precached": false
+     "bytes": 19531,
+     "precached": true
     },
     {
      "path": "games/continuum/citizens.py",
      "bytes": 16649,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/community-compare.js",
@@ -6683,182 +6773,182 @@
     {
      "path": "games/continuum/consulting.py",
      "bytes": 9731,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_achievements.py",
      "bytes": 15311,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_advance.py",
      "bytes": 6849,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_advisors.py",
      "bytes": 6292,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_archive.py",
      "bytes": 34918,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_base.py",
      "bytes": 13769,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_beyond.py",
      "bytes": 6283,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_challenge.py",
      "bytes": 13928,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_citizens.py",
      "bytes": 11730,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_clock.py",
      "bytes": 2858,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_dynasty.py",
      "bytes": 16375,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_extras.py",
      "bytes": 2080,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_founders.py",
      "bytes": 6329,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_geography.py",
      "bytes": 4199,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_hamlet.py",
      "bytes": 28010,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_heritage.py",
      "bytes": 5805,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_infopanels.py",
      "bytes": 8425,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_orders.py",
      "bytes": 12038,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_panels.py",
      "bytes": 13544,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_peers.py",
      "bytes": 3900,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_progress.py",
      "bytes": 14212,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_renderer.py",
      "bytes": 6133,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_research_nodes_early.py",
      "bytes": 12503,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_research_nodes_late.py",
      "bytes": 14071,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_research_nodes_mid.py",
      "bytes": 12422,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_research_tree.py",
      "bytes": 10807,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_runstate.py",
      "bytes": 7704,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_savestate.py",
      "bytes": 4958,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_scenario.py",
      "bytes": 8029,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_setup.py",
      "bytes": 11572,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_sim_city.py",
      "bytes": 33214,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_sim_numbers.py",
      "bytes": 19242,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_sim_tables.py",
      "bytes": 17594,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_techdebt.py",
      "bytes": 4087,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_timelapse.py",
      "bytes": 6365,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/continuum_views.py",
      "bytes": 12801,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/copy-result-wiring.js",
@@ -6873,47 +6963,47 @@
     {
      "path": "games/continuum/dataexport.py",
      "bytes": 4909,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/doctrines.py",
      "bytes": 7199,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/dynasty.py",
      "bytes": 20666,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/eastereggs.py",
      "bytes": 3238,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/explain.py",
      "bytes": 9456,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/forecast.py",
      "bytes": 9002,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/founding.py",
      "bytes": 9966,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/game.py",
      "bytes": 4542,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/geography.py",
      "bytes": 11667,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/hamlet.js",
@@ -6923,61 +7013,61 @@
     {
      "path": "games/continuum/hamlet.py",
      "bytes": 10264,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/heritage.py",
      "bytes": 6386,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 67190,
+     "bytes": 67598,
      "precached": true
     },
     {
      "path": "games/continuum/info_content.py",
      "bytes": 46112,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/log.py",
      "bytes": 14175,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/minutes.py",
      "bytes": 2972,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/monuments.py",
      "bytes": 5935,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/naming.py",
      "bytes": 5658,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/neighbours.py",
      "bytes": 20128,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/orders.py",
      "bytes": 19414,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/par.py",
      "bytes": 6559,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/pc-config.json",
-     "bytes": 4974,
+     "bytes": 5021,
      "precached": false
     },
     {
@@ -6987,7 +7077,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 71859,
+     "bytes": 72302,
      "precached": true
     },
     {
@@ -7008,7 +7098,7 @@
     {
      "path": "games/continuum/postmortem.py",
      "bytes": 13975,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/register-sw.js",
@@ -7028,26 +7118,26 @@
     {
      "path": "games/continuum/research.py",
      "bytes": 6530,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/rewind.py",
      "bytes": 5981,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/sandbox.py",
      "bytes": 3800,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/save.py",
      "bytes": 25333,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/settings.js",
-     "bytes": 16608,
+     "bytes": 19670,
      "precached": true
     },
     {
@@ -7058,7 +7148,7 @@
     {
      "path": "games/continuum/sim.py",
      "bytes": 5874,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/sources.json",
@@ -7068,7 +7158,7 @@
     {
      "path": "games/continuum/statlog.py",
      "bytes": 9086,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/style-1-base.css",
@@ -7088,32 +7178,32 @@
     {
      "path": "games/continuum/summary.py",
      "bytes": 8852,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/sustainability.py",
      "bytes": 28374,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/techdebt.py",
      "bytes": 9825,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/timelapse.py",
      "bytes": 11499,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/trajectory.py",
      "bytes": 8300,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/transition.py",
      "bytes": 20101,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/tutorial-steps.js",
@@ -7123,12 +7213,12 @@
     {
      "path": "games/continuum/views.py",
      "bytes": 25985,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/continuum/visual.py",
      "bytes": 6017,
-     "precached": false
+     "precached": true
     }
    ],
    "shared": [
@@ -7140,7 +7230,7 @@
     {
      "path": "icons/favicon-continuum.svg",
      "bytes": 504,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -7180,6 +7270,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -7250,6 +7350,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
      "precached": true
     },
     {
@@ -7405,7 +7510,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16293446,
+   "bytes": 16321428,
    "bytes_complete": true
   },
   "signal": {
@@ -7413,7 +7518,7 @@
     {
      "path": "games/signal/achievements.json",
      "bytes": 2383,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/signal/app-1-core.js",
@@ -7437,13 +7542,13 @@
     },
     {
      "path": "games/signal/app.js",
-     "bytes": 24033,
+     "bytes": 24433,
      "precached": true
     },
     {
      "path": "games/signal/changelog.json",
      "bytes": 2400,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/signal/game.py",
@@ -7452,7 +7557,7 @@
     },
     {
      "path": "games/signal/index.html",
-     "bytes": 21181,
+     "bytes": 21260,
      "precached": true
     },
     {
@@ -7467,7 +7572,7 @@
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 24146,
+     "bytes": 24225,
      "precached": true
     },
     {
@@ -7545,7 +7650,7 @@
     {
      "path": "icons/favicon-signal.svg",
      "bytes": 384,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -7663,6 +7768,11 @@
      "precached": true
     },
     {
+     "path": "shared/offline-status.js",
+     "bytes": 6767,
+     "precached": true
+    },
+    {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
      "precached": true
@@ -7754,7 +7864,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 757510,
+   "bytes": 764835,
    "bytes_complete": true
   },
   "lexis": {
@@ -7959,7 +8069,7 @@
     {
      "path": "icons/favicon-lexis.svg",
      "bytes": 364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -8201,7 +8311,7 @@
     },
     {
      "path": "games/heist-committee/app.js",
-     "bytes": 30873,
+     "bytes": 33007,
      "precached": true
     },
     {
@@ -8211,7 +8321,7 @@
     },
     {
      "path": "games/heist-committee/changelog.json",
-     "bytes": 1415,
+     "bytes": 1773,
      "precached": true
     },
     {
@@ -8296,7 +8406,7 @@
     },
     {
      "path": "games/heist-committee/index.html",
-     "bytes": 18317,
+     "bytes": 18509,
      "precached": true
     },
     {
@@ -8311,7 +8421,7 @@
     },
     {
      "path": "games/heist-committee/pc-config.json",
-     "bytes": 2250,
+     "bytes": 2297,
      "precached": false
     },
     {
@@ -8321,7 +8431,7 @@
     },
     {
      "path": "games/heist-committee/pc.html",
-     "bytes": 20523,
+     "bytes": 20750,
      "precached": true
     },
     {
@@ -8331,7 +8441,7 @@
     },
     {
      "path": "games/heist-committee/plan.js",
-     "bytes": 25149,
+     "bytes": 25408,
      "precached": true
     },
     {
@@ -8389,7 +8499,7 @@
     {
      "path": "icons/favicon-heist-committee.svg",
      "bytes": 441,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -8419,6 +8529,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -8614,7 +8734,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14664125,
+   "bytes": 14684039,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -8839,7 +8959,7 @@
     {
      "path": "icons/favicon-lighthouse.svg",
      "bytes": 647,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -9131,7 +9251,7 @@
     },
     {
      "path": "games/pocket-bazaar/app-1-core.js",
-     "bytes": 6507,
+     "bytes": 6755,
      "precached": true
     },
     {
@@ -9141,7 +9261,7 @@
     },
     {
      "path": "games/pocket-bazaar/app-3-board.js",
-     "bytes": 10617,
+     "bytes": 11401,
      "precached": true
     },
     {
@@ -9151,7 +9271,7 @@
     },
     {
      "path": "games/pocket-bazaar/app.js",
-     "bytes": 10251,
+     "bytes": 11045,
      "precached": true
     },
     {
@@ -9161,12 +9281,12 @@
     },
     {
      "path": "games/pocket-bazaar/changelog.json",
-     "bytes": 1950,
+     "bytes": 2428,
      "precached": true
     },
     {
      "path": "games/pocket-bazaar/day.py",
-     "bytes": 14527,
+     "bytes": 14864,
      "precached": true
     },
     {
@@ -9186,7 +9306,7 @@
     },
     {
      "path": "games/pocket-bazaar/game.py",
-     "bytes": 29197,
+     "bytes": 29478,
      "precached": true
     },
     {
@@ -9201,7 +9321,7 @@
     },
     {
      "path": "games/pocket-bazaar/index.html",
-     "bytes": 21691,
+     "bytes": 21840,
      "precached": true
     },
     {
@@ -9241,12 +9361,12 @@
     },
     {
      "path": "games/pocket-bazaar/pc.html",
-     "bytes": 23663,
+     "bytes": 23812,
      "precached": true
     },
     {
      "path": "games/pocket-bazaar/pc.js",
-     "bytes": 20706,
+     "bytes": 20760,
      "precached": true
     },
     {
@@ -9304,7 +9424,7 @@
     {
      "path": "icons/favicon-pocket-bazaar.svg",
      "bytes": 538,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -9339,6 +9459,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -9529,7 +9659,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14536277,
+   "bytes": 14556248,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -9546,12 +9676,12 @@
     },
     {
      "path": "games/dead-reckoning/app.js",
-     "bytes": 53509,
+     "bytes": 55402,
      "precached": true
     },
     {
      "path": "games/dead-reckoning/changelog.json",
-     "bytes": 2810,
+     "bytes": 3180,
      "precached": true
     },
     {
@@ -9637,7 +9767,7 @@
     },
     {
      "path": "games/dead-reckoning/game.py",
-     "bytes": 49668,
+     "bytes": 49969,
      "precached": true
     },
     {
@@ -9669,7 +9799,7 @@
     },
     {
      "path": "games/dead-reckoning/index.html",
-     "bytes": 24645,
+     "bytes": 24840,
      "precached": true
     },
     {
@@ -9680,7 +9810,7 @@
     {
      "path": "games/dead-reckoning/modules.json",
      "bytes": 2043,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/dead-reckoning/pars.py",
@@ -9689,7 +9819,7 @@
     },
     {
      "path": "games/dead-reckoning/pc-config.json",
-     "bytes": 2183,
+     "bytes": 2209,
      "precached": false
     },
     {
@@ -9699,7 +9829,7 @@
     },
     {
      "path": "games/dead-reckoning/pc.html",
-     "bytes": 26918,
+     "bytes": 27133,
      "precached": true
     },
     {
@@ -9798,7 +9928,7 @@
     {
      "path": "icons/favicon-dead-reckoning.svg",
      "bytes": 639,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -9838,6 +9968,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -10048,7 +10188,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14750891,
+   "bytes": 14770588,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -10198,7 +10338,7 @@
     {
      "path": "icons/favicon-logic-gates.svg",
      "bytes": 502,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -10648,7 +10788,7 @@
     {
      "path": "icons/favicon-robot-script.svg",
      "bytes": 552,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -11033,7 +11173,7 @@
     {
      "path": "icons/favicon-hull-repair.svg",
      "bytes": 733,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -11486,7 +11626,7 @@
     {
      "path": "icons/favicon-station-medic.svg",
      "bytes": 390,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -11872,7 +12012,7 @@
     {
      "path": "icons/favicon-stranded.svg",
      "bytes": 647,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -12292,7 +12432,7 @@
     {
      "path": "icons/favicon-evidence-hunt.svg",
      "bytes": 467,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -12672,7 +12812,7 @@
     {
      "path": "icons/favicon-reaction-bench.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -12722,12 +12862,12 @@
     {
      "path": "shared/goals-panel.css",
      "bytes": 4364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/goals-panel.js",
      "bytes": 12550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hub-auth.js",
@@ -13072,7 +13212,7 @@
     {
      "path": "icons/favicon-rule-finder.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -13467,7 +13607,7 @@
     {
      "path": "icons/favicon-constellations.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -13517,12 +13657,12 @@
     {
      "path": "shared/goals-panel.css",
      "bytes": 4364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/goals-panel.js",
      "bytes": 12550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hub-auth.js",
@@ -13872,7 +14012,7 @@
     {
      "path": "icons/favicon-mirror-lab.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -14237,7 +14377,7 @@
     {
      "path": "icons/favicon-picture-grid.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -14287,12 +14427,12 @@
     {
      "path": "shared/goals-panel.css",
      "bytes": 4364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/goals-panel.js",
      "bytes": 12550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hub-auth.js",
@@ -14632,7 +14772,7 @@
     {
      "path": "icons/favicon-teach-the-machine.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -14682,12 +14822,12 @@
     {
      "path": "shared/goals-panel.css",
      "bytes": 4364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/goals-panel.js",
      "bytes": 12550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hub-auth.js",
@@ -15062,7 +15202,7 @@
     {
      "path": "icons/favicon-zero-g-shift.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -15667,7 +15807,7 @@
     {
      "path": "icons/favicon-slingshot.svg",
      "bytes": 252,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -15717,12 +15857,12 @@
     {
      "path": "shared/goals-panel.css",
      "bytes": 4364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/goals-panel.js",
      "bytes": 12550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hub-auth.js",
@@ -16092,7 +16232,7 @@
     {
      "path": "icons/favicon-radio-decode.svg",
      "bytes": 264,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -16517,7 +16657,7 @@
     {
      "path": "icons/favicon-robot-repair-shop.svg",
      "bytes": 567,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -16912,7 +17052,7 @@
     {
      "path": "icons/favicon-ai-mistakes.svg",
      "bytes": 550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -16962,22 +17102,22 @@
     {
      "path": "shared/goals-panel.css",
      "bytes": 4364,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/goals-panel.js",
      "bytes": 12550,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hint-ladder.css",
      "bytes": 4383,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hint-ladder.js",
      "bytes": 14380,
-     "precached": false
+     "precached": true
     },
     {
      "path": "shared/hub-auth.js",
@@ -17347,7 +17487,7 @@
     {
      "path": "icons/favicon-binary-bakery.svg",
      "bytes": 465,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -17792,7 +17932,7 @@
     {
      "path": "icons/favicon-circuit-playground.svg",
      "bytes": 478,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -18217,7 +18357,7 @@
     {
      "path": "icons/favicon-last-line.svg",
      "bytes": 335,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -18662,7 +18802,7 @@
     {
      "path": "icons/favicon-material-match.svg",
      "bytes": 426,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -19077,7 +19217,7 @@
     {
      "path": "icons/favicon-orbit-maths.svg",
      "bytes": 464,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -19360,27 +19500,27 @@
     {
      "path": "games/overclock/content/enemies.json",
      "bytes": 1881,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/content/modules.json",
      "bytes": 1952,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/content/sectors.json",
      "bytes": 4712,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/content/ships.json",
      "bytes": 619,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/content/tree.json",
      "bytes": 2150,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/overclock/engine.py",
@@ -19497,7 +19637,7 @@
     {
      "path": "icons/favicon-overclock.svg",
      "bytes": 281,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -19917,7 +20057,7 @@
     {
      "path": "icons/favicon-pattern-match.svg",
      "bytes": 343,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -20327,7 +20467,7 @@
     {
      "path": "icons/favicon-query-the-archive.svg",
      "bytes": 337,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -20757,7 +20897,7 @@
     {
      "path": "icons/favicon-repair-the-ships-code.svg",
      "bytes": 369,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -21142,7 +21282,7 @@
     {
      "path": "icons/favicon-fog-rescue.svg",
      "bytes": 439,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -21547,7 +21687,7 @@
     {
      "path": "icons/favicon-water-works.svg",
      "bytes": 445,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -21937,7 +22077,7 @@
     {
      "path": "icons/favicon-derelict-garden.svg",
      "bytes": 380,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -22312,7 +22452,7 @@
     {
      "path": "icons/favicon-memory-archivist.svg",
      "bytes": 368,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -22717,7 +22857,7 @@
     {
      "path": "icons/favicon-anomaly-catalogue.svg",
      "bytes": 406,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -23127,7 +23267,7 @@
     {
      "path": "icons/favicon-food-bank.svg",
      "bytes": 529,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -23532,7 +23672,7 @@
     {
      "path": "icons/favicon-housing-board.svg",
      "bytes": 477,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -23892,7 +24032,7 @@
     {
      "path": "icons/favicon-shared-station.svg",
      "bytes": 404,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -24292,7 +24432,7 @@
     {
      "path": "icons/favicon-saboteur-puzzle.svg",
      "bytes": 536,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -24505,17 +24645,17 @@
     {
      "path": "games/trade-empire/achievements.json",
      "bytes": 6955,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/trade-empire/boot.js",
-     "bytes": 3479,
+     "bytes": 5615,
      "precached": true
     },
     {
      "path": "games/trade-empire/changelog.json",
-     "bytes": 18470,
-     "precached": false
+     "bytes": 18890,
+     "precached": true
     },
     {
      "path": "games/trade-empire/crisis-key.js",
@@ -24529,12 +24669,12 @@
     },
     {
      "path": "games/trade-empire/index.html",
-     "bytes": 109943,
+     "bytes": 109464,
      "precached": true
     },
     {
      "path": "games/trade-empire/pc-config.json",
-     "bytes": 2810,
+     "bytes": 2830,
      "precached": false
     },
     {
@@ -24544,7 +24684,7 @@
     },
     {
      "path": "games/trade-empire/pc.html",
-     "bytes": 113357,
+     "bytes": 112898,
      "precached": true
     },
     {
@@ -24570,7 +24710,7 @@
     {
      "path": "games/trade-empire/story.json",
      "bytes": 15503,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/trade-empire/style-1-base.css",
@@ -24599,7 +24739,7 @@
     },
     {
      "path": "games/trade-empire/trade_blackout.py",
-     "bytes": 6093,
+     "bytes": 6569,
      "precached": true
     },
     {
@@ -24744,7 +24884,7 @@
     },
     {
      "path": "games/trade-empire/trade_panels_fleet.py",
-     "bytes": 14394,
+     "bytes": 15525,
      "precached": true
     },
     {
@@ -24832,7 +24972,7 @@
     {
      "path": "icons/favicon-trade-empire.svg",
      "bytes": 303,
-     "precached": false
+     "precached": true
     },
     {
      "path": "manifest.json",
@@ -24867,6 +25007,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -25092,7 +25242,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15117592,
+   "bytes": 15137534,
    "bytes_complete": true
   }
  }

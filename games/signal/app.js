@@ -244,12 +244,18 @@
       var comment = $("feedback-comment").value.trim();
       $("feedback-submit-button").disabled = true;
       try {
-        var res = await fetch("https://noyvjgames.fastapicloud.dev/ratings", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ game_slug: GAME, response: comment ? answer + " — " + comment : answer }),
-        });
-        if (!res.ok) throw new Error("status " + res.status);
-        $("feedback-status").textContent = "Thanks for the feedback!";
+        // F-12: shared/offline-status.js keeps it on this device when there is no network and sends it later.
+        var url = "https://noyvjgames.fastapicloud.dev/ratings";
+        var payload = { game_slug: GAME, response: comment ? answer + " — " + comment : answer };
+        var outcome = "sent";
+        if (window.NoyvjOffline) {
+          outcome = await window.NoyvjOffline.submit(url, payload);
+        } else {
+          var res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error("status " + res.status);
+        }
+        $("feedback-status").textContent = outcome === "queued"
+          ? "Saved on this device. It will be sent when you're back online." : "Thanks for the feedback!";
       } catch (e) {
         $("feedback-status").textContent = "Feedback submission failed, try again.";
         $("feedback-submit-button").disabled = false;
