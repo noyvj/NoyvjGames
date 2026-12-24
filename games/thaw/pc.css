@@ -114,3 +114,18 @@ html[data-theme="light"] .desk-line { stroke: #1d5fb4; }
 html[data-theme="light"] .desk-line--b { stroke: #9a4d00; }
 html[data-theme="light"] .desk-line--c { stroke: #5b33b5; }
 html[data-theme="light"] .desk-line--d { stroke: #a5122b; }
+.desk-legend, .desk-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; align-items: center; }
+.desk-legend button, .desk-tools button { width: auto; margin: 0; padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+.desk-legend-button { display: inline-flex; align-items: center; gap: 0.4rem; }
+.desk-legend-button[aria-pressed="false"] { opacity: 0.55; text-decoration: line-through; }
+.desk-legend-icon { width: 30px; height: 12px; }
+.desk-chart-svg { width: 100%; height: auto; display: block; cursor: crosshair; }
+.desk-grid { stroke: currentColor; opacity: 0.12; }
+.desk-mark { fill: #7fb8ff; }
+.desk-mark--b { fill: #ffb35c; }
+.desk-mark--c { fill: #b79cff; }
+.desk-mark--d { fill: #ff8f9c; }
+html[data-theme="light"] .desk-mark { fill: #1d5fb4; }
+html[data-theme="light"] .desk-mark--b { fill: #9a4d00; }
+html[data-theme="light"] .desk-mark--c { fill: #5b33b5; }
+html[data-theme="light"] .desk-mark--d { fill: #a5122b; }
