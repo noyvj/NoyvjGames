@@ -28,7 +28,7 @@ def _read_local_storage_item(key):
 
 
 def _write_local_storage_item(key, value):
-    if runstate.sandbox_active:  # GF-24: nothing the practice sandbox does is ever written to browser storage
+    if runstate.sandbox_active or runstate.watch_active:  # GF-24: nothing the practice sandbox does is ever written to browser storage
         return
     try:
         import js  # noqa: PLC0415

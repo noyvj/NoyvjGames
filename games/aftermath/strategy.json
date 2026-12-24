@@ -1,0 +1,34 @@
+{
+  "notes": [
+    {
+      "id": "empty",
+      "title": "What happens if you buy nothing?",
+      "text": "On a first run with no skills, the 200 you start with does not last: by the sixth of the seven events there is nothing left."
+    },
+    {
+      "id": "growth",
+      "title": "When growth pays off",
+      "text": "A growth unit costs 20 and pays 8 before each event, so it pays for itself by the third one. Bought with only one or two events left, it costs more than it returns."
+    },
+    {
+      "id": "resilience",
+      "title": "What resilience does",
+      "text": "Each unit takes another 5% off every hit, up to 85% in all. It saves more the earlier you buy it, because more events are still to come."
+    },
+    {
+      "id": "flawless",
+      "title": "Flawless defence",
+      "text": "Hold a hit to 15% of its base damage and you earn an extra knowledge point. Without skills that takes 17 resilience units, and only on a hit that is not above typical strength."
+    },
+    {
+      "id": "knowledge",
+      "title": "What a finished run earns",
+      "text": "One knowledge point for every 20 resources left at the end, and never fewer than one, so a bad run still counts."
+    },
+    {
+      "id": "order",
+      "title": "What is coming?",
+      "text": "A standard run keeps the same order: flood, heatwave, supply chain, storm, infrastructure failure, flood, civil unrest. The storm hits hardest. On your first run every hit is exactly typical strength."
+    }
+  ]
+}

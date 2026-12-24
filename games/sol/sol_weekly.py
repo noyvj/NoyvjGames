@@ -59,6 +59,8 @@ _listening = []
 
 def sync_weekly():
     """Called from tick() about once a second: shows the card and checks the challenge."""
+    if runstate.watch_active:  # QI-56: the watched copy completes no challenge
+        return
     if not _listening:
         _listening.append(weekly_lib.listen(weekly_adapter.sync))
     weekly_adapter.sync()

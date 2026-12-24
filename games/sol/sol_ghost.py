@@ -190,7 +190,7 @@ def _ghost_save_live():
 
 def _ghost_tick():
     """Campaign recording, once per GHOST_STEP ticks of the current run. Off inside a Scarcity Run."""
-    if runstate._scarcity is not None or runstate.run_completed:
+    if runstate._scarcity is not None or runstate.run_completed or runstate.watch_active:
         return
     run_ticks = _run_ticks()
     if runstate._live_ghost_run != runstate.run_start_tick:  # a prestige began a new run

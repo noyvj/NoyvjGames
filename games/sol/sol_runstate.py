@@ -160,6 +160,10 @@ charter_open = False
 _charter_signature = None
 
 megaprojects_all_ever = False  # lifetime: all four built in one run once
+# QI-56: watch mode (sol_watch.py); the real game is frozen in watch_real.
+watch_active = False
+watch_real = None
+watch_steps = 0
 
 doctrine_open = False
 
@@ -279,6 +283,9 @@ LIVE_NAMES = (
     "charter_open",
     "_charter_signature",
     "megaprojects_all_ever",
+    "watch_active",
+    "watch_real",
+    "watch_steps",
     "doctrine_open",
     "_doctrine_fired_counts",
     "_doctrine_last_fired",

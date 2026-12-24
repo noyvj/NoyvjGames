@@ -124,6 +124,8 @@
       <button id="stats-toggle-button" class="secondary" type="button">📊 Lifetime Stats</button>
       <!-- E-7: the Settlement Chronicle, a timeline across runs. -->
       <button id="chronicle-toggle-button" class="secondary" type="button">📖 Chronicle</button>
+      <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
+      <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your settlement runs itself. Yours is not changed.">👁 Watch mode</button>
       <!-- K16 (planning/TODO.md "What's New" changelog, site-wide goal):
            a small in-game highlights panel, same hidden-until-opened idiom
            as achievements/past-runs above. -->
@@ -773,6 +775,8 @@
   <script src="../../shared/opening-screen.js" data-game-id="aftermath" data-tagline="Weather scheduled disasters, then carry your skills into the next run." data-game-name="Aftermath"></script>
   <script src="../../shared/story-toggle.js" data-game-id="aftermath" data-story-selectors="#legacy-history-panel"></script>
   <script src="../../shared/announcer.js"></script>
+  <script src="../../shared/watch-mode.js" data-game-id="aftermath" data-seconds="5"></script>
+  <script src="../../shared/strategy-notes.js" data-game-id="aftermath"></script>
   <script src="../../shared/last-played.js" data-game-id="aftermath"></script>
   <script src="../../shared/seasonal-events.js"></script>
   <script src="seasonal-event.js"></script>

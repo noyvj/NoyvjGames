@@ -1,0 +1,34 @@
+{
+  "notes": [
+    {
+      "id": "per_unit",
+      "title": "Which investment is the best buy",
+      "text": "Per unit supplied each cycle: Recycling Loops cost 6.0 funds, Reuse Systems 6.25 and Repair Networks about 6.7. Recycling is cheapest; the other two let you spend smaller amounts."
+    },
+    {
+      "id": "close",
+      "title": "How soon can the loop close?",
+      "text": "Sooner than it looks. Ten Recycling Loops cost 300, which is what you start with, and they cover all 50 units of a Standard chain from the first cycle."
+    },
+    {
+      "id": "damage",
+      "title": "What new extraction costs you",
+      "text": "Damage builds with every unit mined and never heals. After 500 units, raw material costs x2.5, and a cycle that recovers nothing then earns nothing."
+    },
+    {
+      "id": "surplus",
+      "title": "Is a surplus worth buying?",
+      "text": "Anything beyond the target is sold at 3 a unit. One more Recycling Loop costs 30 and, once the loop is closed, earns 15 a cycle: it pays for itself in 2 cycles."
+    },
+    {
+      "id": "streak",
+      "title": "The closed-loop streak",
+      "text": "Each closed cycle in a row adds a bigger score bonus: 3 for the second, 6 for the third, up to 27. One open cycle starts the count again."
+    },
+    {
+      "id": "culture",
+      "title": "Needing less",
+      "text": "Each culture campaign level cuts what a cycle needs by 4%, up to five levels. The levels cost 40, 80, 120 and so on."
+    }
+  ]
+}

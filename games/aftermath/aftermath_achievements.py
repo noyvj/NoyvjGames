@@ -117,6 +117,8 @@ def _note_achievement_progress(**updates):
     """Sets one or more achievement_progress flags to True (only ever True
     — these are one-way "has this ever happened" facts, never unset) and
     persists if anything actually changed."""
+    if runstate.watch_active:  # QI-56: the watched copy earns nothing
+        return
     changed = False
     for key, value in updates.items():
         if value and not runstate.achievement_progress.get(key):

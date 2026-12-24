@@ -103,22 +103,31 @@ def render_coastline_community():
 
 def resume_note():
     """QI-58: one plain line for the hub's "Pick up where you stopped" strip (read by shared/last-played.js)."""
-    return f"Season {runstate.state.season}, funds {round(runstate.state.funds)}"
+    state = _real_state()
+    return f"Season {state.season}, funds {round(state.funds)}"
 
 
 # B-23: a few honest, already-computed numbers for the hub's Climate Steward page. Written into the save as a
 # read-only `summary` list ({label, value, unit, note?}); never read back by load_state().
 def steward_summary():
-    dry = sum(1 for row in range(COASTLINE_ROWS) if not runstate.state.row_lost(row))
+    state = _real_state()
+    dry = sum(1 for row in range(COASTLINE_ROWS) if not state.row_lost(row))
     return [
         {"label": "Coastline rows still dry", "value": dry, "unit": f"of {COASTLINE_ROWS}"},
-        {"label": "Settlers housed", "value": int(runstate.state.population), "unit": ""},
-        {"label": "Seawall tier", "value": runstate.state.current_tier_index(), "unit": f"of {len(ADAPTATION_TIERS) - 1}",
-         "note": runstate.state.current_tier()["name"]},
+        {"label": "Settlers housed", "value": int(state.population), "unit": ""},
+        {"label": "Seawall tier", "value": state.current_tier_index(), "unit": f"of {len(ADAPTATION_TIERS) - 1}",
+         "note": state.current_tier()["name"]},
     ]
 
 
+def _real_state():
+    """The player's settlement, even while watch mode is playing a copy (QI-56)."""
+    return runstate._watch_real["state"] if runstate.watch_active else runstate.state
+
+
 def get_state():
+    if runstate.watch_active:  # QI-56: a save or autosave while watching is the real settlement
+        return copy.deepcopy(runstate._watch_real["snapshot"])
     return {
         "season": runstate.state.season,
         "funds": runstate.state.funds,

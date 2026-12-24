@@ -78,7 +78,9 @@
           "planner-toggle-button",
           "sister-enable-button",
           "hard-lag-toggle-button",
-          "daily-toggle-button"
+          "daily-toggle-button",
+          "watch-toggle-button",
+          "strategy-toggle-button"
         ]
       },
       {

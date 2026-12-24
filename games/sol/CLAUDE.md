@@ -107,6 +107,7 @@ The old 375 KB `game.py`, the big `index.html` and `style.css` were cut into fil
 | `sol_run.py` | 10 KB | tick(), _full_render() and the per-tick achievement and story hooks. Ask for it to change what runs each tick or what a redraw covers. |
 | `sol_session.py` | 3 KB | Loading a save (get_state, load_state, JSON forms) and starting or leaving a Scarcity Run: things that replace the running game and redraw. |
 | `sol_handlers.py` | 29 KB | Every `on_*` click and change handler (buy, mine, travel, toggle panels, reset, prestige, scarcity ...). Ask for it to change what a button does. |
+| `sol_watch.py` | 4 KB | Watch mode (QI-56): `watch_start`/`watch_step`/`watch_stop` for `shared/watch-mode.js` (with `data-time`). The real game is frozen as save data and put back on stopping, like a Scarcity Run. Imported last. Strategy notes are `strategy.json`, each checked by `tests/test_strategy_notes.py`: a rules change that breaks one means editing the note. |
 | `game.py` | 26 KB | Entry point: `_PART_NAMES`, the re-export loop, `_GameModule`, the tick loop and `setup()` (every addEventListener). Ask for it to wire a new button. |
 
 `challenges.py` (the Scarcity Run's pure helpers) is unchanged.

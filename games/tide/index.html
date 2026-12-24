@@ -115,14 +115,13 @@
       <button id="howto-toggle-button" class="secondary" type="button">📖 How to Play</button>
       <button id="achievements-toggle-button" class="secondary" type="button">Loading...</button>
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
+      <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
+      <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your settlement runs itself slowly. Yours is not changed or saved over.">👁 Watch mode</button>
       <button id="session-summary-toggle-button" class="secondary" type="button">Loading...</button>
       <button id="ledger-toggle-button" class="secondary" type="button">📒 Harbor Ledger</button>
     </div>
     <div class="game-toolbar">
-      <!-- D9: an optional "harder lag" difficulty mode -- same
-           .difficulty-toggle pattern as Grid's steeper-demand/weather-
-           variability toggles, its own toolbar row since it isn't a
-           panel-opening button like the row above. -->
+      <!-- D9: the optional difficulty toggles. -->
       <button id="sister-enable-button" class="secondary difficulty-toggle" type="button" title="Adds a second, lower-lying settlement that shares your funds and your seawall tier: the same sea reaches it harder. It cannot be switched off once added.">Add a sister settlement</button>
       <button id="hard-lag-toggle-button" class="secondary difficulty-toggle" type="button" title="Harder Lag stretches the delay between acidity and fish yield from 3 seasons to 6. It can be switched any time and takes effect from the next season's yield onward.">Loading...</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
@@ -143,9 +142,7 @@
     <div id="dashboard-panel" class="section dashboard-panel" hidden></div>
     <div id="difficulty-slot"></div>
     <div id="howto-panel" class="section" hidden></div>
-    <!-- Settings panel (site-wide goal, planning/TODO.md): text-scale + reduced-motion,
-         consolidated into one panel per settings.js. A browser preference, not game
-         state -- see settings.js's own header comment. -->
+    <!-- Settings (settings.js): browser preferences, not game state. -->
     <div id="settings-panel" class="section settings-panel" hidden>
       <h2 class="settings-panel-heading">Display Settings</h2>
       <div class="settings-row">
@@ -194,10 +191,7 @@
       </div>
     </div>
     <div id="achievements-panel" class="section achievements-panel" hidden></div>
-    <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md, origin K16):
-         newest-first highlights pulled from CLAUDE.md's own milestone table, not a
-         full duplicate of the dev logs. Same hidden-until-opened .section idiom as
-         achievements/settings above. -->
+    <!-- K16: the What's New changelog panel. -->
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
     <!-- GD-27: lifeboat burst for a last-second heritage rescue. GD-30: a one-second season report card. -->
     <div id="rescue-burst" class="rescue-burst" role="status" hidden></div>
@@ -827,6 +821,8 @@
   -->
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="tide"></script>
+  <script src="../../shared/watch-mode.js" data-game-id="tide" data-seconds="5"></script>
+  <script src="../../shared/strategy-notes.js" data-game-id="tide"></script>
   <script src="../../shared/opening-screen.js" data-game-id="tide" data-tagline="Defend a coastal settlement against a rising sea." data-game-name="Tide"></script>
   <script src="../../shared/story-toggle.js" data-game-id="tide" data-story-selectors="#ticker-log, .ticker-history-toggle, #ticker-history-list, #harbor-quip"></script>
   <script src="../../shared/announcer.js"></script>

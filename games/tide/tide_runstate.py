@@ -96,6 +96,12 @@ ghost_baseline = None
 almanac = None  # tide_almanac creates the empty almanac here when it is imported; game.py fills it from localStorage before setup()
 
 
+# QI-56: watch mode (tide_watch.py). While it is on, `state` is a copy and _watch_real holds the real settlement.
+watch_active = False
+_watch_real = None
+_watch_started_season = 1
+
+
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
     "state",
@@ -134,4 +140,7 @@ LIVE_NAMES = (
     "community_coastline",
     "ghost_best",
     "ghost_baseline",
+    "watch_active",
+    "_watch_real",
+    "_watch_started_season",
 )

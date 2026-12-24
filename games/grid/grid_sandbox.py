@@ -41,12 +41,12 @@ def _sandbox_notify_page():
 
 
 def sandbox_is_active():
-    return runstate.sandbox_active
+    return runstate.sandbox_active and not runstate.watch_active
 
 
 def sandbox_balance_text():
     """One plain line saying what the sliders are set to and that none of it counts."""
-    if not runstate.sandbox_active:
+    if not sandbox_is_active():
         return ""
     moved = [
         f"{spec['label'].lower()} {spec['format'].format(runstate.state.balance[key])}"
@@ -58,8 +58,8 @@ def sandbox_balance_text():
 
 def render_sandbox_balance():
     panel = document.getElementById("sandbox-balance")
-    panel.hidden = not runstate.sandbox_active
-    if not runstate.sandbox_active:
+    panel.hidden = not sandbox_is_active()
+    if not sandbox_is_active():
         return
     for key, spec in SANDBOX_BALANCE.items():
         slug = key.replace("_", "-")
@@ -72,6 +72,7 @@ def _sandbox_restore_real():
     """Puts the real game back exactly as it was (no render; callers do that)."""
     real = runstate._sandbox_real
     runstate.sandbox_active = False
+    runstate.watch_active = False
     runstate._sandbox_real = None
     if real is None:
         return

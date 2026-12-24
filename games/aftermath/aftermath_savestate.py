@@ -59,6 +59,8 @@ def get_state():
     `event_log` is deep-copied — it's a list of dicts, and a shallow copy
     would still alias it, so continued play after taking a "snapshot"
     would silently mutate the saved copy."""
+    if runstate.watch_active:  # QI-56: a save or autosave while watching gets the real game
+        return copy.deepcopy(runstate.watch_real["snapshot"])
     return {
         "run_number": runstate.run.run_number,
         "event_index": runstate.run.event_index,
@@ -132,6 +134,9 @@ def get_state():
 # is preferable to silently starting a run in a half-restored state. Pinned
 # by tests/test_save_system.py::test_load_state_on_a_malformed_dict_raises_rather_than_corrupting_the_run
 # so this stays a deliberate choice, not something a future change reverts.
+stop_watching = None  # set by aftermath_watch.py, which is imported after this module
+
+
 def load_state(data):
     """The exact inverse of get_state() — rebuilds the current run from a
     saved dict and re-renders so the UI reflects the loaded run
@@ -142,6 +147,8 @@ def load_state(data):
     # data.get(...) rather than data["extended"] -- see get_state()'s
     # comment on this one field: it postdates this save contract, and an
     # older save code simply never was an extended run.
+    if runstate.watch_active and stop_watching is not None:  # QI-56
+        stop_watching()
     sync_profile_storage()  # E-10: the save being loaded belongs to the open profile, so its records must be in place
     saved_scenario = data.get("scenario")
     restored = None

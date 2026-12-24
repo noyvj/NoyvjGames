@@ -20,6 +20,9 @@ from loop_savegame import buy_log_from_save, buys_now_from_save, integrity_repor
 from loop_slots import load_slots, slot_report
 
 
+stop_watching = None  # set by loop_watch.py, which is imported after this module
+
+
 def load_state(data):
     """Take the dict from get_state() (possibly from a previous session)
     and restore `chain` to that point — the exact inverse of
@@ -41,6 +44,8 @@ def load_state(data):
     `.get(..., <safe default>)` so a save from before that field existed
     loads cleanly instead of raising KeyError."""
 
+    if runstate.watch_active and stop_watching is not None:  # QI-56
+        stop_watching()
     leave_puzzle()  # GH-6: a load always lands on the player's own chain
 
     runstate.chain.cycle_number = data["cycle_number"]

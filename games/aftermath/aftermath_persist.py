@@ -33,6 +33,8 @@ def _now():
 
 def _storage_write(key, value):
     """localStorage.setItem that never raises: returns True when the write went through."""
+    if runstate.watch_active:  # QI-56: nothing from the watched copy is stored
+        return True
     try:
         localStorage.setItem(key, value)
     except Exception as error:  # a JsException (quota or blocked) in Pyodide; any error here means "not saved"

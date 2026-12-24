@@ -64,7 +64,7 @@
     "menu": [
       {
         "heading": "Game",
-        "ids": []
+        "ids": ["watch-toggle-button", "strategy-toggle-button"]
       },
       {
         "heading": "Help",

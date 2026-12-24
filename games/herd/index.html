@@ -98,7 +98,7 @@
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/difficulty.js"></script>
 <script src="settings.js"></script>
-<!-- AdSense: placeholder client ID until application is approved -->
+<!-- AdSense: placeholder ID -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
@@ -107,14 +107,14 @@
 </head>
 <body>
   <div class="ambient-bg ambient-bg--pastoral" aria-hidden="true"><div class="ambient-bg-blobs"></div><div class="ambient-bg-accent"></div></div>
-  <!-- R4-HEMO-2: thin top strip with round, funds and methane (phone view only, filled by app.js) -->
+  <!-- R4-HEMO-2: phone-only top strip (app.js) -->
   <div id="mobile-top-strip" class="mobile-top-strip" role="group" aria-label="Round, funds and methane">
     <span id="mobile-round">Round 1</span>
     <span id="mobile-funds">Funds: 300</span>
     <span id="mobile-methane">Methane: 0</span>
     <span id="mobile-strip-label" class="mobile-strip-label">Stable</span>
   </div>
-  <!-- R4-HEMO-4: methane thermometer on the screen edge (phone view only); a tap opens the Why this number? methane breakdown -->
+  <!-- R4-HEMO-4: phone-only methane thermometer -->
   <button id="methane-thermometer" class="methane-thermo" type="button" aria-label="Methane 0, open the methane breakdown" title="Methane: tap for the breakdown" hidden>
     <span class="methane-thermo-track"><span id="methane-thermo-fill" class="methane-thermo-fill"></span></span>
   </button>
@@ -131,6 +131,8 @@
       <button id="report-card-toggle-button" class="secondary" type="button">Loading...</button>
       <button id="changelog-toggle-button" class="secondary" type="button">Loading...</button>
       <button id="sandbox-toggle-button" class="secondary" type="button" data-sandbox-toggle title="Set the herd, methane and levers freely and watch the gauge react: unlimited funds, nothing scored or saved. Your real farm is untouched.">🧪 Practice sandbox</button>
+      <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
+      <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your farm runs itself. Yours is not changed.">👁 Watch mode</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
     <button id="calm-barn-toggle" class="secondary calm-barn-toggle" type="button" aria-pressed="false" title="A quiet bedtime view: dimmed pasture, slow animals, one word and the Advance Round button">🌙 Calm barn</button>
@@ -290,7 +292,7 @@
       <p id="cow-bubble" class="cow-bubble" role="status" aria-live="polite" hidden></p>
     </div>
 
-    <!-- R4-HEMO-8: herd-size slider (phone view only). game.py draws the numbers and buys the units. -->
+    <!-- R4-HEMO-8: phone-only herd slider -->
     <div id="herd-slider-container" class="herd-slider-container">
       <div class="herd-slider-readouts">
         <span id="herd-slider-methane">Methane per round: 0</span>
@@ -325,7 +327,7 @@
       <details class="info-toggle"><summary>i</summary><p>The faint haze tinting the whole page shows market/regulatory pressure: it is clear at 0% income loss and reaches its densest at the 80% cap. Purple wisps rising from the cows thin out as your coupling ratio improves, and vanish once the farm is about 90% decoupled.</p></details>
       <p class="meter-label">Methane over time</p>
       <div id="methane-trend-graph" class="methane-trend-graph"></div>
-      <!-- Z-3e: the ghost of your best farm, in words (the dashed line is on the chart above), with its off switch. -->
+      <!-- Z-3e: best-farm ghost -->
       <p id="ghost-note" class="comparison-message ghost-note" role="status" hidden></p>
       <label id="ghost-toggle-wrap" class="ghost-toggle-label" hidden><input type="checkbox" id="ghost-toggle" checked> Show the ghost of my best farm</label>
     </div>
@@ -370,7 +372,6 @@
       <details class="info-toggle"><summary>i</summary><p>This tracks a second, imaginary farm that grew its herd exactly like yours but never invested a single unit in decoupling or the plant-based pivot — and never spent the funds on it either. It's the fairest "what if" comparison: same herd size, only the decoupling choices differ.</p></details>
     </div>
 
-    <!-- R4-HEMO-3: Mobile sideways shelf for levers -->
     <div id="mobile-lever-shelf" class="lever-shelf" role="group" aria-label="Levers: scroll sideways">
       <div id="actions" class="section">
         <p id="rules-badge" class="rules-badge" hidden></p>
@@ -760,7 +761,6 @@
   <div class="ad-bar ad-bar--bottom">
     <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
     <span class="ad-bar-label ad-bar-label-short">Ad</span>
-    <!-- Google AdSense manual display ad unit -->
     <ins class="adsbygoogle"
          style="display:block; width:320px; height:50px;"
          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
@@ -778,6 +778,8 @@
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="herd"></script>
   <script src="../../shared/sandbox-mode.js" data-game-id="herd"></script>
+  <script src="../../shared/watch-mode.js" data-game-id="herd" data-seconds="5"></script>
+  <script src="../../shared/strategy-notes.js" data-game-id="herd"></script>
   <script src="../../shared/opening-screen.js" data-game-id="herd" data-tagline="Grow a farm and decouple herd size from methane." data-game-name="Herd"></script>
   <script src="../../shared/story-toggle.js" data-game-id="herd" data-story-selectors="#vignette-display, #story-chapters, #family-story, #advisor-bubble, #rival-bubble"></script>
   <script src="../../shared/story-chapters.js" data-game-id="herd" data-story="story.json"></script>
@@ -786,7 +788,7 @@
   <script src="../../shared/whats-new-banner.js" data-game-id="herd"></script>
   <script src="../../shared/achievement-stats.js" data-game-id="herd"></script>
 <!-- wiring-oct8:start -->
-  <!-- Z-20 shared Copy result button, Z-27 achievement Share buttons, Y-29 Credits link (2026-10-08). -->
+  <!-- Z-20 Copy result, Z-27 Share, Y-29 Credits -->
   <script src="../../shared/copy-result.js" data-game-id="herd"></script>
   <script src="../../shared/achievement-share.js" data-game-id="herd" data-game-name="Herd"></script>
 <script src="copy-and-credits.js"></script>

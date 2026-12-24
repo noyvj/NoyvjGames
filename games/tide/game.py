@@ -92,6 +92,7 @@ _PART_NAMES = (
     "tide_loading",
     "tide_actions",
     "tide_handlers",
+    "tide_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

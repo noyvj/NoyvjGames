@@ -58,6 +58,8 @@ _listening = []
 
 def sync_weekly(render_fn):
     """Called at the end of render(): shows the card and checks the challenge. Redraws once when it set the level up."""
+    if runstate.watch_active:  # QI-56: a level the watched copy wins is not the player's
+        return
     if not _listening:
         _listening.append(weekly_lib.listen(render_fn))
     weekly_adapter.sync()

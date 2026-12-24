@@ -56,7 +56,7 @@ def _live_metrics():
 
 def freeze_capsule(name=""):
     """Freezes every world as a new capsule. Returns the capsule, or None when three are already kept."""
-    if len(capsules) >= CAPSULE_MAX or runstate._scarcity is not None:
+    if len(capsules) >= CAPSULE_MAX or runstate._scarcity is not None or runstate.watch_active:
         return None
     clean = " ".join(str(name).split())[:CAPSULE_NAME_MAX] or f"Capsule {runstate._capsule_next_id} at {_mmss(_run_ticks())}"
     capsule = {

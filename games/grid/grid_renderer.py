@@ -104,7 +104,7 @@ def render():
         f"(best {runstate.state.best_clean_streak})"
     )
     document.getElementById("funds-display").innerText = (
-        "Funds: unlimited (sandbox)" if runstate.sandbox_active else f"Funds: {format_amount(runstate.state.funds)}"
+        "Funds: unlimited (sandbox)" if runstate.sandbox_active and not runstate.watch_active else f"Funds: {format_amount(runstate.state.funds)}"
     )
     document.getElementById("capacity-display").innerText = (
         f"Capacity: {format_demand(runstate.state.total_capacity())}{unit_suffix()}"

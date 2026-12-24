@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "New: watch mode and strategy notes. Watch mode lets a copy of your grid run itself slowly, for a second screen; your own game is not changed or saved over, and Stop or Escape ends it at once. Strategy notes are short tips that stay hidden until you ask for each one."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "The difficulty preset now says which is which: Relaxed (Easy), Standard (Normal, the default) and Operator (Hard). Choose one before you start building. What each preset does is unchanged, and saves load as before."
     },
     {
