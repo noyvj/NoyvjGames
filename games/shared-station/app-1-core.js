@@ -77,9 +77,11 @@
     A.view = result;
     A.lastAction = request.action;
     A.showToast("");
+    A.unlocked = "";
     A.render();
     if (request.action !== "open" && request.action !== "difficulty") {
-      if (!quiet) A.announce(result.problem || result.message);
+      var said = quiet ? "" : result.problem || result.message;
+      if (said || A.unlocked) A.announce((said + " " + A.unlocked).trim());
       A.persist();
     }
     return result;
@@ -127,6 +129,7 @@
     try {
       var local = A.localSources();
       A.send({ action: "scan", sources: local }, true);
+      var unlocked = A.unlocked;
       var here = local.length;
       A.setText(status, "Reading your saves...");
       var sources = local.slice();
@@ -146,12 +149,14 @@
       if (sources.length > local.length) {
         var reply = A.send({ action: "scan", sources: sources }, true);
         message = reply && reply.message;
+        if (A.unlocked) unlocked = (unlocked + " " + A.unlocked).trim();
+        else if (unlocked) A.showToast(($("toast").textContent + " " + unlocked).trim());      // the second look must not wipe the first one's news
       }
       var text = "This browser: achievements from " + here + (here === 1 ? " game. " : " games. ") + account;
       var waiting = A.view.account_games.filter(function (g) { return codes.indexOf(g) === -1; });
       if (!token && waiting.length) text += " Rooms for " + waiting.length + " games (" + gameNames(waiting).slice(0, 2).join(", ") + " and others) need you signed in on the hub, or Save pressed inside them.";
       A.setText(status, text);
-      if (!quiet) A.announce(message || A.view.message);
+      if (!quiet) A.announce(((message || A.view.message) + " " + unlocked).trim());      // a "Look again" press always gets an answer
     } finally {
       A.scanning = false;
     }

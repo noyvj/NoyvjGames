@@ -108,9 +108,9 @@
     if (A.knownEarned !== null) {
       var fresh = v.achievements.filter(function (a) { return a.earned && A.knownEarned.indexOf(a.id) === -1; });
       if (fresh.length) {
-        var text = "Achievement unlocked: " + fresh.map(function (a) { return a.label; }).join(", ") + ".";
-        A.showToast(text);
-        A.announce(text);
+        // Added after whatever the engine just said, so neither sentence replaces the other (A.send announces A.unlocked with its message).
+        A.unlocked = "Achievement unlocked: " + fresh.map(function (a) { return a.label; }).join(", ") + ".";
+        A.showToast(($("toast").textContent + " " + A.unlocked).trim());
       }
     }
     A.knownEarned = earnedNow;
@@ -207,5 +207,5 @@
       $("visit-toggle-button").setAttribute("aria-expanded", "true");
     }
   };
-  A.renderers.push(renderCard, renderVisitPanel, renderShelf, renderInfo, renderAchievements, renderToast);
+  A.renderers.push(renderCard, renderVisitPanel, renderShelf, renderInfo, renderToast, renderAchievements);
 })();

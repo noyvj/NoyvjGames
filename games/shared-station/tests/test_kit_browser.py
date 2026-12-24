@@ -58,3 +58,17 @@ def test_about_keyboard_help_theme_text_size_and_whats_new(base):
         assert "Lantern Ring" in page.text_content("#changelog-entries")
         assert page.page_errors == []
         browser.close()
+
+
+def test_an_achievement_toast_and_panel(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = _page(p, base, "#play")
+        page.click("#achievements-toggle-button")
+        assert page.locator("#achievements-list li").count() == 14
+        page.click("#visit-toggle-button")
+        page.click("[data-crew='otter']")
+        page.wait_for_function("document.querySelector('#toast').textContent.includes('Achievement unlocked: First Visit')"
+                               " || document.querySelector('#announce').textContent.includes('First Visit')")
+        assert page.locator("#achievements-list li.earned [data-achievement-label]").all_text_contents()
+        assert page.page_errors == []
+        browser.close()
