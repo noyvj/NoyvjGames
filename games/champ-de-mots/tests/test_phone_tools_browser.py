@@ -186,3 +186,16 @@ def test_the_offline_set_is_saved_studied_and_counted(page, base):
     after = page.evaluate("() => JSON.parse(window.pyodide.globals.get('desk_ledger')()).offlineset[1]")
     assert after == before + 1
     page.click("#champ-offline .champ-offline-close")
+
+
+def test_night_study_dims_the_farm_and_shows_one_big_question(page):
+    page.click("#champ-tabs [data-tab=me]")
+    page.click("#champ-sheet >> text=Night study")
+    page.wait_for_selector("#practice-panel", state="visible")
+    assert page.evaluate("() => document.documentElement.classList.contains('champ-night')")
+    size = page.evaluate("() => parseFloat(getComputedStyle(document.getElementById('practice-prompt')).fontSize)")
+    assert size >= 30 and page.is_hidden("#champ-tabs") and page.is_hidden("#practice-confidence")
+    page.click("#practice-close-button")
+    assert "brightness" in page.evaluate("() => getComputedStyle(document.getElementById('game')).filter")
+    page.click("#champ-night-chip")
+    assert page.evaluate("() => !document.documentElement.classList.contains('champ-night')")

@@ -136,3 +136,24 @@ html.champ-phone .champ-offline button.champ-offline-close { width: auto; margin
 .champ-offline-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; text-align: left; }
 .champ-offline-list dt { font-weight: 700; }
 .champ-offline-list dd { margin: 0; }
+
+/* --- night study: a dimmed farm, a bigger card, one question and nothing else -------------------------------------- */
+.champ-night-chip { display: none; }
+html.champ-phone.champ-night .champ-night-chip:not([hidden]) {
+  display: block; position: fixed; left: 0.5rem; bottom: calc(var(--champ-ad, 0px) + 4rem); z-index: 7900; width: auto; min-height: 2.75rem;
+  margin: 0; background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.45); border-radius: 999px;
+}
+html.champ-phone.champ-night body { background: #0b0c10; }
+html.champ-phone.champ-night body > :not(.champ-tabs, .champ-sheet, .champ-night-chip, .ad-bar, .champ-overlay, #practice-panel, #review-panel, #opening-screen) {
+  filter: brightness(0.35) saturate(0.6);
+}
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel):not([hidden]) { background: #07080b; color: #d9d4c4; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) .practice-prompt { font-size: 2.1rem; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) > .practice-choices button { min-height: 4rem; font-size: 1.35rem; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) > .practice-input { font-size: 1.5rem; min-height: 3.6rem; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) :is(button, input, .question-card) { filter: brightness(0.75); }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel) > :is(
+  details.info-toggle, .practice-confidence, #practice-confidence-stats, #gender-accuracy-display, .growth-marker, .practice-report, .practice-bookmark, .practice-deepdive-toggle
+) { display: none !important; }
+html.champ-phone.champ-night:has(body > #practice-panel:not([hidden]), body > #review-panel:not([hidden])) :is(.champ-tabs, .champ-night-chip) { display: none; }
+html.champ-phone.champ-night body > :is(#practice-panel, #review-panel):not([hidden]) { bottom: 0; }
