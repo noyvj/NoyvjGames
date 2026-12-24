@@ -9,9 +9,9 @@
 <!-- Deliberately not linked from the hub nav or listed anywhere except the owner-only menu that
      shared/owner-links.js builds for the signed-in owner (same as the other owner pages), and not in
      sitemap.xml. Reads three owner notes written by resident/sync.py on the owner's Mac
-     (GET /owner/notes/resident-state, resident-diary and resident-usage, with the owner's session token) and
-     shows them as plain text: moods, biases, the diary, memories and a usage line. Nothing is written from
-     here yet (the wish buttons are RES-7). Text only: no art, no animation. -->
+     (GET /owner/notes/resident-state, resident-diary, resident-usage, resident-dreams, resident-wish and resident-requests, with the owner's session token) and
+     shows them as plain text: wishes, requests, moods, biases, dreams, the diary, memories and a usage line. The only
+     thing written from here is the owner's button answers (PUT resident-owner). Text only: no art, no animation. -->
 <link rel="icon" href="icons/icon-192.png">
 <script src="shared/theme.js"></script>
 <link rel="stylesheet" href="resident.css">
@@ -41,6 +41,20 @@
   </section>
 
   <div id="content" hidden>
+    <section id="wishes" aria-labelledby="h-wishes">
+      <h2 id="h-wishes">Wish</h2>
+      <p class="muted">Ohm keeps one wish at a time. It only asks: nothing changes until you build it. It reads your answer at its next wake with <code>--sync</code>.</p>
+      <p id="answer-status" role="status" aria-live="polite"></p>
+      <div id="wishes-body"></div>
+    </section>
+
+    <section id="requests" aria-labelledby="h-requests">
+      <h2 id="h-requests">Requests <span class="count" id="request-count"></span></h2>
+      <p class="muted">Access to a game, something new, or anything else. Approve or dismiss; Ohm reads your answer at its next wake with <code>--sync</code>. Approving access to a game with no door means that adapter is yours to build.</p>
+      <p id="request-status" role="status" aria-live="polite"></p>
+      <div id="requests-body"></div>
+    </section>
+
     <section aria-labelledby="h-mood">
       <h2 id="h-mood">Mood</h2>
       <ul id="moods" class="moods" aria-label="Ohm's three moods"></ul>
@@ -56,11 +70,27 @@
       <p id="usage-line"></p>
     </section>
 
-    <section id="wishes" aria-labelledby="h-wishes" data-step="RES-7">
-      <h2 id="h-wishes">Wishes</h2>
-      <p class="muted" id="wishes-note">No wish buttons yet.</p>
-      <!-- RES-7: the single active wish and its finish / dismiss buttons go inside this container. -->
-      <div id="wishes-body"></div>
+    <section aria-labelledby="h-dreams">
+      <h2 id="h-dreams">Dream journal <span class="count" id="dream-count"></span></h2>
+      <p class="muted">Each dream joins two or three real memories, quoted underneath.</p>
+      <div id="dreams"></div>
+    </section>
+
+    <section aria-labelledby="h-catalog">
+      <h2 id="h-catalog">Game catalogue <span class="count" id="catalog-count"></span></h2>
+      <p class="muted">What Ohm can read: every current and planned game. Only a game with a door (an adapter) can be played.</p>
+      <details id="catalog-box">
+        <summary>Show the catalogue</summary>
+        <label class="filter">Show
+          <select id="catalog-filter">
+            <option value="all">all games</option>
+            <option value="door">games Ohm can play</option>
+            <option value="built">built, no door yet</option>
+            <option value="planned">not built yet</option>
+          </select>
+        </label>
+        <ul id="catalog" class="memories"></ul>
+      </details>
     </section>
 
     <section aria-labelledby="h-diary">

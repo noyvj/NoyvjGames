@@ -92,11 +92,13 @@ class SignalGame:
     mode: daily_easy | daily_hard (needs ``date``) | practice (``code``, or a code derived from ``seed``; ``preset``
     picks the board for a derived code: easy, hard, wide, bigsky).
     date: a fixed UTC date "YYYY-MM-DD" (the engine clock is set to it, so the puzzle is a pure function of it).
+    saves: earlier save data (the game's own get_state() dicts), merged in by the game's load_state before the puzzle is
+    opened; ``saves_refused`` counts any the game would not take.
     """
 
     game_id = GAME_ID
 
-    def __init__(self, mode, date=None, code=None, seed=0, preset="easy"):
+    def __init__(self, mode, date=None, code=None, seed=0, preset="easy", saves=()):
         if mode not in MODES:
             raise ValueError("unknown Signal mode %r (use one of %s)" % (mode, ", ".join(MODES)))
         if date is None:
@@ -119,6 +121,7 @@ class SignalGame:
         first = self._call("reset")
         if not first["ok"]:
             raise AdapterError("engine reset failed: %s" % first["error"])
+        self.saves_refused = sum(1 for data in saves if data and not self._engine.load_state(data))
         if mode == "practice":
             if code is None:
                 code = practice_code_for(self.seed, preset)
@@ -148,6 +151,10 @@ class SignalGame:
     def title(self):
         v = self._view
         return "%s [%s%s]" % (v["session"]["label"], self.mode, ", " + v["session"]["date"] if v["session"]["date"] else "")
+
+    def save_data(self):
+        """The game's own save, the same shape the site's Save button stores."""
+        return self._engine.get_state()
 
     def is_finished(self):
         return self._view["status"] in ("won", "lost")

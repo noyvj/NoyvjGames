@@ -17,11 +17,10 @@ the first. The merge works on the published copy only; the local state.json is n
   * usage:  union of identical records, newest 200 kept.
 A failure (no token, offline, a refusal, a note too big) is reported as ONE line and never raises, so it never stops a wake.
 
-AUTH (see backend app/routes_owner.py). Reading a note accepts the admin token (header X-Admin-Token) or the owner's
-session token (Authorization: Bearer). WRITING a note accepts ONLY the owner's session token: the backend deliberately
-refuses the AI admin token for PUT. So a write needs the owner token in the env var NOYVJ_OWNER_TOKEN or in the file
-<state-dir>/owner-token (git-ignored, private); the admin token (env NOYVJ_ADMIN_TOKEN or the repo's .ai-admin-token)
-is sent as well, so the sync works unchanged if the backend later lets the admin token write resident-* notes.
+AUTH (see backend app/routes_owner.py). Reading or writing a ``resident-*`` note works with the AI admin token (header
+X-Admin-Token: env NOYVJ_ADMIN_TOKEN, else the repo's .ai-admin-token) or with the owner's session token
+(Authorization: Bearer: env NOYVJ_OWNER_TOKEN, else <state-dir>/owner-token). Whatever is set is sent. The admin token
+can write nothing else in the notes store, and this module never writes the ``resident-owner`` note (the page's).
 Tokens are never printed, logged or put in a URL; any message that could contain one is scrubbed first.
 """
 
@@ -34,12 +33,20 @@ import urllib.request
 import zlib
 
 from resident import diary as diary_mod
+from resident import books
 from resident import state as st
 
 DEFAULT_BASE_URL = "https://noyvjgames.fastapicloud.dev"
 NOTE_STATE = "resident-state"
 NOTE_DIARY = "resident-diary"
 NOTE_USAGE = "resident-usage"
+NOTE_DREAMS = "resident-dreams"
+NOTE_WISH = "resident-wish"
+NOTE_REQUESTS = "resident-requests"
+NOTE_OWNER = "resident-owner"       # the owner's button answers: written only by resident.html, only read here
+# Notes that hold a list of records with ids: (note, local file, list name)
+ITEM_NOTES = ((NOTE_DREAMS, "dreams.json", "dreams"), (NOTE_WISH, "wishes.json", "wishes"),
+              (NOTE_REQUESTS, "requests.json", "requests"))
 NOTE_VERSION = 1
 SERVER_NOTE_LIMIT = 1000000          # the backend's cap per note (app/routes_owner.py), counted on ASCII-escaped JSON
 NOTE_SIZE_CAP = 600000               # what this module keeps a note under, well below the server's limit
@@ -169,13 +176,15 @@ def fetch_note(opener, base, key, admin, owner):
 
 
 def put_note(opener, base, key, value, admin, owner):
+    if key == NOTE_OWNER:
+        raise SyncError("%s: only the owner's page writes this note" % key)
     text = note_json(value)
     if len(text.encode("utf-8")) > SERVER_NOTE_LIMIT:
         raise SyncError("%s: the note is too big to send (%d bytes)" % (key, len(text)))
     body = json.dumps({"value": value}, separators=(",", ":"), sort_keys=True).encode("utf-8")
     status, _raw = _call(opener, "PUT", "%s/owner/notes/%s" % (base, key), _headers(admin, owner, True), body)
     if status in (401, 403):
-        raise SyncError("%s: the server refused the write (%d): writing needs the owner's session token, see resident/README.md" % (key, status))
+        raise SyncError("%s: the server refused the write (%d): check the admin token or use the owner's session token, see resident/README.md" % (key, status))
     if status == 413:
         raise SyncError("%s: the server said the note is too big (413)" % key)
     if status != 200:
@@ -185,7 +194,7 @@ def put_note(opener, base, key, value, admin, owner):
 # ------------------------------------------------------------------------------------------------ local snapshots
 
 def local_snapshots(state_dir, machine):
-    """The three notes as this machine would publish them, or None for a note with nothing to say yet.
+    """The notes as this machine would publish them, or None for a note with nothing to say yet.
     Returns {"state": dict|None, "diary": dict|None, "usage": dict|None}."""
     from resident.usage import UsageLog
     out = {"state": None, "diary": None, "usage": None}
@@ -209,6 +218,9 @@ def local_snapshots(state_dir, machine):
     usage = UsageLog(state_dir).read()
     if usage:
         out["usage"] = {"version": NOTE_VERSION, "updated": str(usage[-1].get("at") or ""), "records": usage[-MAX_USAGE_RECORDS:]}
+    for _key, name, list_key in ITEM_NOTES:
+        items = books.read_items(state_dir, name, list_key)
+        out[list_key] = {"version": NOTE_VERSION, list_key: items} if items else None
     return out
 
 
@@ -293,6 +305,24 @@ def merge_usage(remote, local):
     return {"version": NOTE_VERSION, "updated": updated, "records": records[-MAX_USAGE_RECORDS:]}
 
 
+def merge_items(remote, local, list_key):
+    """Union by id. A closed record beats an open one (so an old copy cannot reopen it), else this machine's wins."""
+    by_id = {}
+    for source in (remote, local):
+        for item in _list((source or {}).get(list_key)):
+            if isinstance(item, dict) and isinstance(item.get("id"), str):
+                old = by_id.get(item["id"])
+                if old is not None and _closed(old) and not _closed(item):
+                    continue
+                by_id[item["id"]] = item
+    items = sorted(by_id.values(), key=lambda i: (str(i.get("created") or i.get("date") or ""), i["id"]))
+    return {"version": NOTE_VERSION, list_key: items}
+
+
+def _closed(item):
+    return item.get("status") not in (None, "active", "open")
+
+
 def fit_to_size(value, list_key, limit=NOTE_SIZE_CAP):
     """Drop the oldest items of ``value[list_key]`` (the front of the list) until the note is under ``limit`` bytes; the newest one always stays."""
     items = value.get(list_key)
@@ -306,11 +336,40 @@ def fit_to_size(value, list_key, limit=NOTE_SIZE_CAP):
 # ------------------------------------------------------------------------------------------------ the sync
 
 def _describe(key, value):
+    for note, _name, list_key in ITEM_NOTES:
+        if key == note:
+            return "%s %d" % (list_key, len(_list((value or {}).get(list_key))))
     if key == NOTE_DIARY:
         return "diary %d entries" % len(_list((value or {}).get("entries")))
     if key == NOTE_USAGE:
         return "usage %d records" % len(_list((value or {}).get("records")))
     return "state %d memories" % len(_list((value or {}).get("memories")))
+
+
+def pull_for_wake(state_dir, base_url=None, admin_token="", owner_token=""):
+    """Before a wake: fetch the owner's answers into owner.json and fold the published lists into the local ones (so a
+    second machine knows about the active wish). Never raises; returns a SyncResult with one line."""
+    tokens = (admin_token or "", owner_token or "")
+    try:
+        base = base_url_from(base_url)
+        check_base_url(base)
+        if not any(tokens):
+            raise SyncError("no token: set NOYVJ_ADMIN_TOKEN or keep .ai-admin-token in the repo")
+        opener = _opener(base)
+        answers = fetch_note(opener, base, NOTE_OWNER, *tokens)
+        if answers is not None:
+            books.write_json(state_dir, "owner.json", answers)
+        for note, name, list_key in ITEM_NOTES:
+            remote = fetch_note(opener, base, note, *tokens)
+            local = {list_key: books.read_items(state_dir, name, list_key)}
+            merged = merge_items(remote, local, list_key)[list_key]
+            if merged:
+                books.write_items(state_dir, name, list_key, merged)
+    except SyncError as exc:
+        return SyncResult(False, "could not fetch the owner's answers: %s" % _scrub(exc, tokens))
+    except Exception as exc:  # never stop a wake
+        return SyncResult(False, "could not fetch the owner's answers: unexpected %s" % exc.__class__.__name__)
+    return SyncResult(True, "sync: fetched the owner's answers")
 
 
 def sync_resident(state_dir, base_url=None, admin_token="", owner_token="", machine=None, size_cap=NOTE_SIZE_CAP):
@@ -338,6 +397,8 @@ def sync_resident(state_dir, base_url=None, admin_token="", owner_token="", mach
     notes = {}
     plan = ((NOTE_STATE, "state", merge_state, "memories"), (NOTE_DIARY, "diary", merge_diary, "entries"),
             (NOTE_USAGE, "usage", merge_usage, "records"))
+    for note, _name, list_name in ITEM_NOTES:
+        plan += ((note, list_name, lambda r, mine, k=list_name: merge_items(r, mine, k), list_name),)
     for key, slot, merger, list_key in plan:
         if local[slot] is None:
             continue

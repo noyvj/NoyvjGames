@@ -1,0 +1,581 @@
+{
+ "games": [
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Unlike the other three (all mitigation-focused), Aftermath treats climate change as a given, not a variable the player controls. Extreme weather events (floods, heatwaves, storms) hit on a schedule within each run.",
+   "listed": true,
+   "name": "Aftermath",
+   "pitch": "Weather a scheduled run of floods, heatwaves, storms, and supply-chain shocks, then carry a persistent skill tree — and your settlement's own remembered history — into the next run. No run is ever wasted. Fourth of the BCM114 climate quartet.",
+   "slug": "aftermath"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A case has: a model type, a training pile, an input, Pip's computed output and confidence, the truth (what a careful person would say), and the intended failure kind if Pip is wrong. Some cases are Fine (to keep the player honest).",
+   "listed": false,
+   "name": "AI Mistakes",
+   "pitch": "a very small, very honest machine called Pip makes guesses; you check each one, decide whether it is a mistake, and say why, then change what it learned and watch it fix itself.",
+   "slug": "ai-mistakes"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A room is a scene description: objects with a shape, position, scale, light and a state. The Now scene is the Last Survey scene with a list of changes.",
+   "listed": false,
+   "name": "Anomaly Catalogue",
+   "pitch": "walk through a fixed set of quiet, slightly wrong rooms, spot what is different from how it should be, and file each anomaly in your field catalogue.",
+   "slug": "anomaly-catalogue"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A switch row is n bits (4, 6, 8, up to 12). The tray value of bit i is 2^i. The count is the sum of on trays. An order is fulfilled when the count equals the target.",
+   "listed": false,
+   "name": "Binary Bakery",
+   "pitch": "a night bakery run by switches, where every order is a number and every number is a row of trays turned on or off.",
+   "slug": "binary-bakery"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A single forest region divided into a grid of plots. Each plot can be cleared (for quick resource income), left alone (slow passive value growth), or replanted (recovery after clearing, slower than never-cleared).",
+   "listed": true,
+   "name": "Canopy",
+   "pitch": "A forest of plots — clear for quick income, or preserve and let both its value and its biodiversity compound, while the community periodically asks you to clear specific plots for housing or resources. First of the BCM114 climate quartet.",
+   "slug": "canopy"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A farming/idle-management game where plots = vocabulary and grammar points from FREN151 and FREN152, planted and grown in the same order your syllabus teaches them.",
+   "listed": true,
+   "name": "Le Champ de Mots",
+   "pitch": "Every plot is one real French vocabulary or grammar fact, planted in actual course order — water it to answer a freshly-generated question, and watch correct recall slowly need you less. A personal spaced-repetition study tool, not a course assessment.",
+   "slug": "champ-de-mots"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "One game engine, many history \"sets\": each set is a data pack (Ancient Greece, the history of food, American presidents, WWII...) that the same game plays, so adding a topic is adding data, not code.",
+   "listed": false,
+   "name": "Chronicle",
+   "pitch": "One game engine, many history \"sets\": each set is a data pack (Ancient Greece, the history of food, American presidents, WWII...) that the same game plays, so adding a topic is adding data, not code.",
+   "slug": "chronicle"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Parts: wire, battery, resistor, lamp, LED (with a resistor warning), switch, push button, potentiometer, capacitor, diode, ground, voltmeter, ammeter, buzzer-lamp (visual only).",
+   "listed": false,
+   "name": "Circuit Playground",
+   "pitch": "a quiet workbench where you drop batteries, resistors, lamps and switches on a board, wire them up and read the volts and amps on every part, with small optional workbench jobs to give it direction.",
+   "slug": "circuit-playground"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A chart is a set of stars with 2D positions (sky projected flat), a set of allowed edges (only pairs within a neighbour distance, so there are not hundreds of choices), and clues: a number on some stars (degree), some edges marked \"must\" or \"never\" as fixed…",
+   "listed": true,
+   "name": "Constellations",
+   "pitch": "A night-sky logic puzzle: numbers on stars say how many lines must touch them, and the shape that falls out is a real constellation you keep in your Sky Atlas. Forty charts in five seasons, real stars, nothing timed.",
+   "slug": "constellations"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "The player grows a single settlement from a small tribal community into a space-age civilization and then a region reaching off-world, across eight eras, developing infrastructure, technology, and culture along the way — all while a visible…",
+   "listed": true,
+   "name": "Continuum",
+   "pitch": "Grow one settlement from a tribal community to a space-age civilization across seven eras — a real low-poly 3D city, a research tree spanning the whole arc, and a livability score that gates how big you're actually allowed to get.",
+   "slug": "continuum"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "The game is a precision puzzle with an honest sense of mastery. You never see where the ship really is while it sails. You see the chart, the destination, the charted hazards, and what the chart tells you about the water (arrows with rough numbers).",
+   "listed": true,
+   "name": "Dead Reckoning",
+   "pitch": "You are a ship's navigator with only speed, heading and time. Plot a course across a chart with currents, wind and hazards, sail it, then see how far your estimate drifted from the truth. A campaign of charts plus endless practice.",
+   "slug": "dead-reckoning"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Roguelite dungeon-crawler: procedurally generated floors, permadeath runs, loot and ability pickups that change each attempt's build. Exploration-and-combat fun; replayability comes from randomization alone. Fun-first; no BCM tag.",
+   "listed": false,
+   "name": "Deep Descent",
+   "pitch": "Roguelite dungeon-crawler: procedurally generated floors, permadeath runs, loot and ability pickups that change each attempt's build. Exploration-and-combat fun; replayability comes from randomization alone. Fun-first; no BCM tag.",
+   "slug": "deep-descent"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A section is a grid (4x4 up to 7x7) with bed cells, blocked cells and a fixed set of fixtures to place.",
+   "listed": false,
+   "name": "Derelict Garden",
+   "pitch": "wake a drowned garden deck on an abandoned ship one bed at a time, placing lamps, pipes and soil so plants sprout and stay sprouted.",
+   "slug": "derelict-garden"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "As sea-level and extreme-weather pressure rise over a long timeline (conceptually related to Tide's world-state, though Drift can stand alone), populations in vulnerable regions are displaced.",
+   "listed": true,
+   "name": "Drift",
+   "pitch": "Manage a receiving region as climate displacement pressure rises, and project your region's outcome generations forward — whether it becomes a crisis or a manageable transition comes down to how well it prepared. Fourth of a second climate quartet.",
+   "slug": "drift"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "You are the quiet investigator the client calls when a house feels wrong. Each case is a haunted house drawn as a dark floor plan.",
+   "listed": true,
+   "name": "Evidence Hunt",
+   "pitch": "A quiet investigator's notebook. Each case is a haunted house drawn as a dark floor plan: pack a few pieces of equipment, walk the rooms, take readings that come back as text, and deduce which of twelve invented spirit kinds is in the house.",
+   "slug": "evidence-hunt"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "The wood is a graph of tiles joined by paths; lanterns stand on some tiles; trees block. Your flame sits on one lantern. You may light only a lantern linked to the current flame by a path of at most 'reach' steps (shown as a dotted ring).",
+   "listed": false,
+   "name": "Fog Rescue",
+   "pitch": "carry one small flame through a dark forest, lighting lanterns one after another so that lost animals and travellers follow the glow home.",
+   "slug": "fog-rescue"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "State: shelf stock by item with a \"good until\" day (shown as a number, spoilage is a puzzle constraint inside a week, not a clock), money, and per-family needs met so far.",
+   "listed": false,
+   "name": "Food Bank",
+   "pitch": "stock the shelves, pack the boxes and plan the deliveries for one week so that every family gets what they actually need, on a budget that never quite stretches.",
+   "slug": "food-bank"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "The room engine is a small deterministic rule set (move, push, pick up, drop, use key, conveyor, switch, counter).",
+   "listed": false,
+   "name": "Glitch Hunter",
+   "pitch": "you are a night-shift tester in an old test lab; every tiny room states its rules, and your job is to break them on purpose and log how.",
+   "slug": "glitch-hunter"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "You manage a regional power grid across a series of rounds. Demand grows every round. You choose which plant types to build or retire. Fossil plants are cheap and reliable early.",
+   "listed": true,
+   "name": "Grid",
+   "pitch": "Manage a power grid through rising demand and aging infrastructure — fossil is cheap early, renewables get cheaper the more you invest, and your grid's trajectory is tracked against a real global-average benchmark. Second of the BCM114 climate quartet.",
+   "slug": "grid"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "The fun is the plan-versus-reality gap. You never control the heist itself. You control the plan, and the plan is a grid: five crew lanes by 6-10 beats. During playback the game resolves each beat in order and narrates what happened in short funny lines.",
+   "listed": true,
+   "name": "Heist Committee",
+   "pitch": "Pick a target, hire five oddball specialists who do not get along, and drag their actions into a timeline. Then watch the job play out beat by beat as complications and personality clashes chain into each other. A cozy caper with no timers.",
+   "slug": "heist-committee"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A farm/ranch management game. Growing your herd or output directly scales a methane-emissions meter that's mechanically distinct from the CO2-driven meters elsewhere in the hub (Grid, Tide).",
+   "listed": true,
+   "name": "Herd",
+   "pitch": "Grow a farm — herd size and methane emissions are coupled by default, but a plant-based production pivot (among other measures) proves decoupling them is better management, not a tax on growth. First of a second climate quartet.",
+   "slug": "herd"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Homes have attributes: bedrooms, step-free access, nearness to work/school/care, rent band, and a \"hold\" flag. Households have needs: size, accessibility need, a work/school/care anchor, time already waiting, and an urgency (a safe place tonight).",
+   "listed": false,
+   "name": "Housing Board",
+   "pitch": "match households to a few available homes, then hear five members of the allocation board say what they think and why, until you find an arrangement every side can accept.",
+   "slug": "housing-board"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A station called Tern (invented) drifts dark after an accident nobody wants to explain. You are the remote repair link: each room is a routing board of ports, and you lay power and pipe lines between matching ports. Lines may not cross or share a cell.",
+   "listed": true,
+   "name": "Hull Repair",
+   "pitch": "Route power and pipes across a damaged space-station hull: join each pair of matching ports without crossing a line. Every board repairs one room on a station map, so forty small puzzles add up to a bigger picture. Nothing is timed.",
+   "slug": "hull-repair"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Module kinds: Wires (cut the right wire from a rule table), Symbol Pad (press symbols in the order of a manual column), Dials (set dial positions from a sheet), Lamps (a blink pattern as steady/short/long marks, no sound, mapped to a code), Maze (a grid with…",
+   "listed": false,
+   "name": "Keep Talking",
+   "pitch": "one player holds the control panel, the other holds the manual, and neither can solve the vault door alone.",
+   "slug": "keep-talking"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Classic tower defense: place and upgrade defenses along a winding path against escalating waves; chase a personal-best wave-survived count. Arcade-strategy fun, leaderboard-friendly, no narrative or lesson. Fun-first; no BCM tag.",
+   "listed": false,
+   "name": "Last Line",
+   "pitch": "Classic tower defense: place and upgrade defenses along a winding path against escalating waves; chase a personal-best wave-survived count. Arcade-strategy fun, leaderboard-friendly, no narrative or lesson. Fun-first; no BCM tag.",
+   "slug": "last-line"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A first-contact language puzzle: you are the communications officer on a survey ship. Learn each planet's language by watching what its signs do, from bare pulses to glyphs where every part means something, then use it to talk back.",
+   "listed": true,
+   "name": "Lexis",
+   "pitch": "A first-contact language puzzle: you are the communications officer on a survey ship. Learn each planet's language by watching what its signs do, from bare pulses to glyphs where every part means something, then use it to talk back.",
+   "slug": "lexis"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A cozy idle/management game with two layers: The Keep (mechanical layer). Nights are the unit of play. Each evening you allocate oil, lamp brightness, repairs and your own rest.",
+   "listed": true,
+   "name": "Lighthouse",
+   "pitch": "Keep one light on one rock. Storms come, ships pass, oil runs low, and passing sailors leave letters, gifts and things you cannot quite explain. A cozy, slightly eerie keeper sim you cannot lose, with the eerie details switchable off.",
+   "slug": "lighthouse"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Stats: Power, Haul, Speed, Heat, Mass. Each part has base numbers, a small set of tags (e.g.",
+   "listed": false,
+   "name": "Loadout Lab",
+   "pitch": "snap parts together in a small robot workshop to hit exact target numbers, log every build you find, and hunt for the one cheeky overpowered combination hiding in each challenge.",
+   "slug": "loadout-lab"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A dead station computer, rebuilt one circuit at a time: wire gates to match a truth table, keep each solved circuit as a chip, and end by wiring a four-instruction computer. Forty circuits and a free sandbox.",
+   "listed": true,
+   "name": "Logic Gates",
+   "pitch": "A dead station computer, rebuilt one circuit at a time: wire gates to match a truth table, keep each solved circuit as a chip, and end by wiring a four-instruction computer. Forty circuits and a free sandbox.",
+   "slug": "logic-gates"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Unlike most of the other games in the hub, Loop isn't primarily about watching a meter rise or fall — it's about redesigning a supply chain. The player manages a production/consumption system: goods are made, used, and discarded by default.",
+   "listed": true,
+   "name": "Loop",
+   "pitch": "Redesign a supply chain — invest in repair, reuse, and recycling, trade surplus capacity with a neighboring network, and close a straight extract-make-use-discard line into a loop that needs no new extraction at all. Third of a second climate quartet.",
+   "slug": "loop"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A brief has 1 to 3 parts; each part has constraints on properties (at least, at most, between) and sometimes an ordering rule (\"lightest that meets the limits\"). A pick satisfies a part if all its constraints hold.",
+   "listed": false,
+   "name": "Material Match",
+   "pitch": "a station workshop needs a hammer head, a window and a hull plate; the right material is on the shelf, and its numbers will tell you which.",
+   "slug": "material-match"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A scrap is a short line plus a state tag set: time words (\"dusk\"), object states (lamp on or off, door open or closed, cup full or empty, snow or no snow), who is present, and references (\"the one who took the cup\" refers to an earlier scrap).",
+   "listed": false,
+   "name": "Memory Archivist",
+   "pitch": "a damaged caretaker AI keeps its memories in scrambled scraps, and you put each memory back in the one order that fits.",
+   "slug": "memory-archivist"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Cells: empty (placeable or fixed), wall, emitter (fixed direction), sensor, fixed mirror.",
+   "listed": true,
+   "name": "Mirror Lab",
+   "pitch": "A dark optics bench: place mirrors, splitters, prisms and filters on the dashed slots so one beam lights every sensor and no decoy. Forty proved benches in five chapters, nothing timed.",
+   "slug": "mirror-lab"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "The world is a small deterministic simulation: a floor-plan graph, 2 to 5 actors with fixed schedules (room per frame), and a few object states (door open or shut, box moved, light on or off). Frames are rendered from the true world.",
+   "listed": false,
+   "name": "Night Cameras",
+   "pitch": "a night desk with eight small monitors; something odd happened in the building and the footage, scrubbed frame by frame, tells you what, with a gentle answer every time.",
+   "slug": "night-cameras"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Each sheet has data (labelled numbers with units), a question, an expected answer (a whole number, a decimal with a stated rounding rule, or a pick from 3 to 5 options), and an explanation (a worked method in 3 to 5 short lines, revealed after a clear or on…",
+   "listed": false,
+   "name": "Orbit Maths",
+   "pitch": "a small launch team has one rocket to get right, and every number on the checklist is a short puzzle you can solve with a pencil and a calm head.",
+   "slug": "orbit-maths"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "a space roguelike built around the Reactor Ring (no deck). The rest of this paragraph is the round-2 framing: draft a run-specific build each attempt, fight through procedurally arranged encounters of escalating difficulty, permadeath-and-retry.",
+   "listed": false,
+   "name": "Overclock",
+   "pitch": "a space roguelike built around the Reactor Ring (no deck). The rest of this paragraph is the round-2 framing: draft a run-specific build each attempt, fight through procedurally arranged encounters of escalating difficulty, permadeath-and-retry.",
+   "slug": "overclock"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Supported teaching syntax, introduced chapter by chapter: literals and ., character classes [abc] [a-z] [^x], \\d \\w \\s, quantifiers + .",
+   "listed": false,
+   "name": "Pattern Match",
+   "pitch": "signals arrive from the dark half-eaten by noise; write a short pattern that catches the real messages and lets the static fall through.",
+   "slug": "pattern-match"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A frame is a grid from 5x5 to 15x15. Each row and column has a clue list of block lengths. The player marks cells filled, empty (a dot) or unknown. A frame is solved when every row and column matches its clue.",
+   "listed": true,
+   "name": "Picture Grid",
+   "pitch": "Nonograms in a quiet gallery: fill each grid from the number clues on its rows and columns, and every solved picture is hung on a wall of space, robot and machine scenes. Sixty pictures, each with exactly one solution, nothing timed.",
+   "slug": "picture-grid"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A merge board (merge-2 game) sits above a queue of customers. Each customer wants 1-3 specific goods at specific tiers (\"a level-3 scarf and a level-2 candle\").",
+   "listed": true,
+   "name": "Pocket Bazaar",
+   "pitch": "A tiny market stall: customers ask for goods, you merge basic goods on a small board into better ones and hand them over before they run out of patience. Nothing runs on a clock.",
+   "slug": "pocket-bazaar"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "The engine uses Python's built-in sqlite3 in Pyodide with an in-memory database built from seeded fixed data.",
+   "listed": false,
+   "name": "Query the Archive",
+   "pitch": "you are the new records clerk of Cinder Station; every request is a question for the Archive, and the answer is a query you write.",
+   "slug": "query-the-archive"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Tuning: the dial position picks a station; static (noise on the display) shrinks as you approach the right value; display noise is a pure function of the offset, never of time. At the right setting the symbols are clean.",
+   "listed": true,
+   "name": "Radio Decode",
+   "pitch": "A quiet radio puzzle: turn the dial, catch strange transmissions in bits, hex, Morse and ciphers, and decode each into a short log entry from a lone relay operator. Fifty messages, nothing timed.",
+   "slug": "radio-decode"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A reaction is a list of reactant formulas, a list of product formulas and a coefficient for each (1 to 12).",
+   "listed": true,
+   "name": "Reaction Bench",
+   "pitch": "A quiet night-shift lab on a research station: balance each chemical equation with dials, put the compound on the shelf, and light a new tile on the periodic table for every element you use. Forty orders in five chapters, nothing timed.",
+   "slug": "reaction-bench"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A level has: a title, a plain sentence, the broken source, a list of tests (call, expected, shown in words), and a hidden set of extra cases. A level is fixed when the code passes all shown and hidden tests.",
+   "listed": false,
+   "name": "Repair the Ship's Code",
+   "pitch": "the starship Wren is limping home on broken functions; open a system, read its failing tests, fix the code and watch the lights come back.",
+   "slug": "repair-the-ships-code"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A robot has 3 to 6 commands and the same number of actions. Its wiring is a permutation, possibly with one inverter (swaps left and right on that wire) or one stuck wire (the action never fires until a bypass part is fitted).",
+   "listed": true,
+   "name": "Robot Repair Shop",
+   "pitch": "Quirky robots roll into a quiet workshop: press a command to see what moves, put their crossed cables right, and every robot you mend comes back later with a gift. Thirty-six robots, nothing timed.",
+   "slug": "robot-repair-shop"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A decommissioned maintenance deck on a station that nobody has the budget to demolish. A literal-minded maintenance robot waits at the start of each room and does exactly what your instruction list says, including the foolish parts.",
+   "listed": true,
+   "name": "Robot Script",
+   "pitch": "Give a maintenance robot a short list of instructions to clear a room. Fewer steps earn better medals, loops and routines let a short list do a lot, and nothing is timed. Forty rooms and a free sandbox.",
+   "slug": "robot-script"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "An item is drawn from a fixed domain per case: integers 0 to 99, short shape strings (3 to 6 tiles from 4 shapes), or small 3x3 patterns.",
+   "listed": true,
+   "name": "Rule Finder",
+   "pitch": "A signal-room sorting game: an old relay lets some items through its gate and stops others. Build your own test items, work out the hidden rule and name it. Forty-eight cases in six drawers, nothing timed.",
+   "slug": "rule-finder"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Roles: Crew (truthful about what they know), Saboteur (may lie), and role twists added by chapter: Engineer (truthful and knows door states), Joker (lies harmlessly, not a saboteur), Fainter (truthful but forgets one room), Pair (two crew who always agree).",
+   "listed": false,
+   "name": "Saboteur Puzzle",
+   "pitch": "six crew, one lie that matters; read their statements, mark who could be telling the truth, and name the saboteur.",
+   "slug": "saboteur-puzzle"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "The deed table (deeds.json) lists 60 deeds. A deed has a game slug, a type (achievements_count, achievement_id, chapter_done, stat_at_least), a threshold and a plaque text. A room is lit when its deed is true in the reader's data.",
+   "listed": false,
+   "name": "Shared Station",
+   "pitch": "a dark orbital station whose rooms light up as you finish things in the other games, with a visitor mode that lets a friend walk through yours from a link.",
+   "slug": "shared-station"
+  },
+  {
+   "adapter": true,
+   "built": true,
+   "how": "Every UTC day the whole world gets the same board. You have a \"listening budget\" of pings. The result strip (see Share text) tells friends how efficiently you cracked it without revealing where anything was.",
+   "listed": true,
+   "name": "Signal",
+   "pitch": "A five-minute daily deduction puzzle: ping the grid, read the summed signal, find the hidden transmitters. One new puzzle a day, a calendar archive, and endless practice with shareable codes.",
+   "slug": "signal"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Model: 2D, the Sun plus the eight planets on circular coplanar orbits (periods and radii from the data source), probes follow gravity from the Sun and the nearby planet in a fixed-step integrator (velocity-Verlet, fixed step, no float randomness).",
+   "listed": true,
+   "name": "Slingshot",
+   "pitch": "Plan a probe's burns on a quiet chart, watch the flight play out exactly as planned, and use planets' gravity to reach the Moon, Mars, Jupiter, Saturn and their moons on a fuel budget. Real orbit numbers, simplified physics, nothing timed.",
+   "slug": "slingshot"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Solar-system incremental clicker — click, automate, and expand outward through the solar system.",
+   "listed": true,
+   "name": "SOL",
+   "pitch": "Solar-system incremental clicker — click, automate, and expand outward through the solar system.",
+   "slug": "sol"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "12 rooms, each with 4 to 9 slots (plinth, wall, case, shelf). Every object has tags: its game, a theme (Quiet, Machines, Sea, Stars, Numbers, Words, Weather, Crew), a size (small, medium, large) and an era word. Placing is free and instant.",
+   "listed": false,
+   "name": "Space Museum",
+   "pitch": "a quiet museum in a decommissioned orbital ring where every achievement you earn anywhere on the site becomes an object you can place, label and arrange in themed rooms.",
+   "slug": "space-museum"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Lowlight Station is a worn ring far from anywhere, and you are its only medic since Dr. Aurel left. The infirmary is quiet and dim. Each shift a handful of crew (one to four) come in with signs.",
+   "listed": true,
+   "name": "Station Medic",
+   "pitch": "You are the only medic on a quiet station. Each shift a few crew arrive with signs; read the sheet, choose scans and treatments from a small cabinet that restocks between shifts. A deduction and supply puzzle, never a race. Invented conditions only.",
+   "slug": "station-medic"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "You are Harbour, the night voice on a thin text-only comms line to Ines Varga, a field engineer alone on Orrin, a small grey moon, at Sparrow Relay, a silent relay station she was sent to relight.",
+   "listed": true,
+   "name": "Stranded",
+   "pitch": "You are the plain voice on a thin text line to a stubborn, funny engineer alone on a small moon. Twelve days of replies, fifty-nine scenes and nine warm or bittersweet endings.",
+   "slug": "stranded"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Learner: a small decision tree of depth at most 3 trained by information gain over the chosen features, with fixed tie-breaks (feature order in the table). No randomness, no clock; Train gives the same tree every time. Test: Pip answers each unseen case.",
+   "listed": true,
+   "name": "Teach the Machine",
+   "pitch": "Switch features on and off for a small, patient learning machine, press Train, and open up every wrong answer to see exactly which feature fooled it. A toy with invented data, not a claim about larger systems.",
+   "slug": "teach-the-machine"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "The ship is a small virtual file system: about 140 files in 9 directories (/crew, /log, /mail, /nav, /med, /eng, /archive, /bin, /tmp). Files are text logs, mail threads, config files or scripts. Each file has an id and clue tags.",
+   "listed": false,
+   "name": "Terminal Logs",
+   "pitch": "you log in to the dead computer of a survey ship, read what the crew and the ship left behind, and choose which commands to run until you know what happened to the Anselm.",
+   "slug": "terminal-logs"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "The player manages a northern region while global temperature rises on a fixed background trajectory they don't fully control. As it rises, permafrost gradually melts, releasing stored methane — which accelerates the same warming trajectory further.",
+   "listed": true,
+   "name": "Thaw",
+   "pitch": "Manage three northern regions side by side as global temperature rises largely on its own — watch a slow problem tip into a runaway feedback loop in real time, and see exactly what intervention buys you. Second of a second climate quartet.",
+   "slug": "thaw"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "A plan is an ordered list of advice actions. Beats are turns, not time. Each link carries one message per beat; flaky links work on odd beats only; down links never. Some messages are urgent (must arrive by a stated beat) and a few must go to two places.",
+   "listed": false,
+   "name": "The Quiet Program",
+   "pitch": "a failing network is held together by a gentle old program called Wick, and you are the one voice it listens to while it tries to deliver the last messages.",
+   "slug": "the-quiet-program"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "Calder Weir (invented) is a small river town in the seventh week without proper rain. The reservoir is at 31%. Over seven days the council must decide how to share what is left.",
+   "listed": false,
+   "name": "Three Sides of the Story",
+   "pitch": "one dry week in a river town, lived three times, as the farmer, the water engineer and the clinic nurse, where each of them is partly right.",
+   "slug": "three-sides-of-the-story"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "You run a coastal settlement, balancing fishing/industry output against ocean health (an acidity meter) and a slowly rising sea-level line.",
+   "listed": true,
+   "name": "Tide",
+   "pitch": "Run a coastal settlement against a rising sea and a delayed acidity crisis, investing through a multi-tier seawall system as the water climbs — the damage from today's choices doesn't show up right away. Third of the BCM114 climate quartet.",
+   "slug": "tide"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "A large-scale logistics and economic management game. The player founds a private interstellar trading corporation in an already-settled human space economy — no survival, no conquest, just growth, optimization, and the satisfaction of increasingly complex…",
+   "listed": true,
+   "name": "Trade Empire",
+   "pitch": "Found a private interstellar trading corporation — four ships, five interdependent colonies, and a market that punishes dumping everything on one good. Scale up manually, then research your way to a fleet that runs the whole galaxy on its own.",
+   "slug": "trade-empire"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "You manage a small character (name, chronotype, a few quirks) across repeating days. Each day you drag schedule blocks onto a 24-hour ring.",
+   "listed": false,
+   "name": "Undersleep",
+   "pitch": "Run one slightly overcommitted person's day (and, in story mode, the days of the people around them): slot work, food, friends and naps into a schedule while a gentle body clock keeps time, in a cozy home you make feel like yours.",
+   "slug": "undersleep"
+  },
+  {
+   "adapter": false,
+   "built": false,
+   "how": "The map is a small graph of nodes (source, junctions, town, farm plots, wetland, village) with capacity-limited edges. The player buys links and parts from a limited budget, and sets share dials at forks (steps of 10%).",
+   "listed": false,
+   "name": "Water Works",
+   "pitch": "lay channels, wells and reservoirs across a dry valley, then listen to what each of five people thinks of the result and find a plan they can all live with.",
+   "slug": "water-works"
+  },
+  {
+   "adapter": false,
+   "built": true,
+   "how": "Grid 5x5 to 10x10. Cells: floor, wall, post (a one-cell obstacle), pad (matching crate sticks), hatch (a crate slides through, you do not), bumper (stops you but flings nothing), airlock door (opens when its pad is full). Move: Up, Down, Left, Right.",
+   "listed": true,
+   "name": "Zero-G Shift",
+   "pitch": "A weightless cargo bay puzzle: every thrust sends you or a crate gliding until something stops it, so plan each slide to dock every crate. Forty-eight proved bays on six decks of the freight hauler Marrow, nothing timed.",
+   "slug": "zero-g-shift"
+  }
+ ],
+ "version": 1
+}

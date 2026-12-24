@@ -1,5 +1,6 @@
 """RES-4: the owner-notes sync, tested against a stub HTTP server on 127.0.0.1 (nothing leaves the machine)."""
 
+import datetime
 import json
 import os
 import subprocess
@@ -107,11 +108,11 @@ def run_sync(stub, state_dir, **kw):
 def test_first_sync_writes_the_three_notes_with_the_right_shapes(stub, woken):
     res = run_sync(stub, woken)
     assert res.ok, res.line
-    assert sorted(stub.notes) == ["resident-diary", "resident-state", "resident-usage"]
+    assert sorted(stub.notes) == ["resident-diary", "resident-dreams", "resident-requests", "resident-state", "resident-usage"]
     state = stub.notes["resident-state"]
     assert state["character"] == "ohm" and state["wish"] is None
     assert set(state["moods"]) == {"boredom", "curiosity", "attachment"}
-    assert state["biases"]["favourite"]["game"] and len(state["memories"]) == 1
+    assert state["biases"]["favourite"]["game"] and len(state["memories"]) == 2
     entry = stub.notes["resident-diary"]["entries"][0]
     assert set(entry) >= {"id", "date", "text", "mood"} and set(entry["mood"]) == {"boredom", "curiosity", "attachment"}
     assert "Ohm" in json.dumps(stub.notes["resident-diary"]) or "tile" in entry["text"] or entry["text"]
@@ -123,7 +124,7 @@ def test_first_sync_writes_the_three_notes_with_the_right_shapes(stub, woken):
 def test_requests_carry_the_tokens_and_a_browser_like_user_agent_and_no_token_in_the_url(stub, woken):
     run_sync(stub, woken)
     gets = [r for r in stub.requests if r[0] == "GET"]
-    assert len(gets) == 3 and len(stub.puts()) == 3
+    assert len(gets) == 5 and len(stub.puts()) == 5
     for method, path, headers, _body in stub.requests:
         assert path.startswith("/owner/notes/resident-")
         assert ADMIN not in path and OWNER not in path
@@ -148,7 +149,7 @@ def test_a_new_wake_updates_the_notes(stub, tmp_path):
     run_sync(stub, str(tmp_path))
     wake.run_wake(str(tmp_path), fake=True, date="2026-12-24", seed=3)
     res = run_sync(stub, str(tmp_path))
-    assert res.ok and res.wrote == 3
+    assert res.ok and res.wrote == 5
     assert len(stub.notes["resident-diary"]["entries"]) == 2
     assert len(stub.notes["resident-usage"]["records"]) == 2
 
@@ -181,7 +182,7 @@ def test_a_second_machine_does_not_wipe_the_first(stub, tmp_path):
     assert [e["date"] for e in entries] == sorted(e["date"] for e in entries)
     assert len(stub.notes["resident-usage"]["records"]) == 2
     memories = stub.notes["resident-state"]["memories"]
-    assert len(memories) == 2 and len(set(m["id"] for m in memories)) == 2   # the same id m0001 on both machines is kept twice
+    assert len(memories) == 4 and len(set(m["id"] for m in memories)) == 4   # the same id on both machines is kept twice
 
 
 def test_wishes_written_by_the_owner_page_survive_a_sync(stub, woken):
@@ -225,7 +226,8 @@ def test_merge_diary_and_usage_are_unions_without_duplicates():
 
 def test_the_diary_note_is_capped_and_the_oldest_entries_go_first(stub, tmp_path):
     folder = str(tmp_path)
-    wake.run_wake(folder, fake=True, date="2026-12-23", seed=2)
+    newest = datetime.datetime(2026, 12, 23, 10, tzinfo=datetime.timezone.utc)   # a fixed day, so the order is known
+    wake.run_wake(folder, fake=True, date="2026-12-23", seed=2, clock=lambda: newest)
     big = "x" * 3900
     with open(os.path.join(folder, diary.RECORDS_FILE), "a", encoding="utf-8") as handle:
         for i in range(400):
@@ -273,7 +275,7 @@ def test_a_write_refused_for_the_admin_token_alone_says_what_is_needed(stub, wok
 def test_the_admin_token_alone_works_once_the_backend_allows_it(stub, woken):
     stub.allow_admin_put = True
     res = run_sync(stub, woken, owner_token="")
-    assert res.ok and len(stub.notes) == 3
+    assert res.ok and len(stub.notes) == 5
 
 
 def test_a_wrong_token_is_reported_on_the_read(stub, woken):
@@ -387,7 +389,7 @@ def test_sync_flag_publishes_after_the_wake(stub, tmp_path, monkeypatch, capsys)
     code, out, err = run_main(["--fake", "--quiet", "--date", "2026-12-23", "--seed", "2", "--state-dir", str(tmp_path), "--sync", "--sync-url", stub.url], capsys)
     assert code == 0 and err == ""
     assert "\nsync: " in out and ADMIN not in out and OWNER not in out
-    assert sorted(stub.notes) == ["resident-diary", "resident-state", "resident-usage"]
+    assert sorted(stub.notes) == ["resident-diary", "resident-dreams", "resident-requests", "resident-state", "resident-usage"]
 
 
 def test_a_failed_sync_never_fails_the_wake(tmp_path, monkeypatch, capsys):

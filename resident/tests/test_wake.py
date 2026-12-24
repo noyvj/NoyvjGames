@@ -49,15 +49,17 @@ def test_a_wake_writes_state_diary_and_usage(tmp_path):
         assert (tmp_path / name).exists()
     state, notes = st.load_state(str(tmp_path / "state.json"))
     assert notes == [] and state["history"]["sessions"] == 1 and state["counters"]["wakes"] == 1
-    assert len(state["memories"]) == 1 and state["memories"][0]["id"] == "m0001"
+    assert len(state["memories"]) == 2 and state["memories"][0]["id"] == "m0001"
     assert state != st.default_state() and state["moods"] != st.default_state()["moods"]
     diary_text = (tmp_path / "diary.md").read_text(encoding="utf-8")
     assert diary_text.startswith("# Ohm's diary") and "## 2026-12-23, wake 1 of 2" in diary_text
     records = UsageLog(str(tmp_path)).read()
     assert len(records) == 1 and records[0]["kind"] == "wake"
     rec = records[0]
-    assert rec["calls"] == res["calls"] == res["moves"] + 1  # every pick is a call, plus one for the diary
-    assert rec["moves"] == res["moves"] and rec["seconds"] == 0.25 and rec["provider"] == "fake" and rec["wake_of_day"] == 1
+    assert rec["calls"] == res["calls"] == res["moves"] + 3  # every pick is a call, plus dream, request and diary (a wish needs 3 memories)
+    assert rec["moves"] == res["moves"] and rec["provider"] == "fake" and rec["wake_of_day"] == 1
+    assert len(rec["call_log"]) == rec["calls"] and rec["call_log"][-1] == ["diary", 0.25]   # every call and its seconds
+    assert rec["seconds"] == 0.25 * (2 * rec["calls"] + 1)
     assert rec["day"] == "2026-12-23" and rec["date"] == "2026-12-23" and rec["mode"] == res["mode"]
 
 
@@ -120,14 +122,14 @@ def test_forty_moves_per_game_is_enforced(tmp_path, monkeypatch):
     res = run(tmp_path, mode="daily_hard", date="2026-12-23")
     assert res["moves"] == 40 and res["capped"].startswith("move cap")
     assert res["signals"]["finished"] and not res["signals"]["won"] and res["signals"]["capped"]
-    assert res["calls"] == 41 and "ended it" not in res["diary_entry"] and "ran out of room" in res["diary_entry"]
+    assert res["calls"] == 43 and "ended it" not in res["diary_entry"] and "ran out of room" in res["diary_entry"]
 
 
 def test_eighty_model_calls_per_wake_is_enforced(tmp_path, monkeypatch):
     monkeypatch.setattr(wake, "FakePlayer", Stubborn)
     res = run(tmp_path, mode="daily_hard", date="2026-12-23", caps=caps_mod.Caps(max_moves=500))
-    assert res["calls"] == 80 and res["moves"] == 79 and "model-call cap" in res["capped"]
-    assert UsageLog(str(tmp_path)).read()[0]["calls"] == 80
+    assert res["moves"] == 80 - wake.RESERVE and "model-call cap" in res["capped"] and res["calls"] <= 80
+    assert UsageLog(str(tmp_path)).read()[0]["calls"] == res["calls"]
 
 
 def test_a_small_call_cap_still_ends_cleanly(tmp_path):
@@ -206,7 +208,7 @@ def diary_ctx(verdict, **sig_kw):
     sig.update(sig_kw)
     return {"day": "2026-12-23", "wake_of_day": 1, "max_wakes": 2, "mode": sig["mode"], "pick_reason": "It was the best score.",
             "signals": sig, "fit": {"verdict": verdict, "fit": 0.31, "outlet": 0.5, "expression": 0.4},
-            "triggers": [("readings of 7", "dislike"), ("the A1 corner", "grudge")],
+            "triggers": [("row 5", "dislike"), ("the A1 corner", "grudge")],
             "moods": {"boredom": 0.9, "curiosity": 0.1, "attachment": 0.0}, "memory_text": "Opened with E5.",
             "history": {"mistakes_total": 12, "wins": 3, "losses": 4}, "mistakes_today": 2, "moves": 12}
 
@@ -303,6 +305,9 @@ NETWORK_MODULES = ["socket", "ssl", "http", "http.client", "http.server", "urlli
                    "xmlrpc", "requests", "httpx", "aiohttp", "websockets", "asyncio", "socketserver", "telnetlib", "poplib", "imaplib"]
 
 
+NETWORK_FILES = ("sync.py", "model_http.py", "account.py")   # owner notes, real model providers, its own save
+
+
 def test_fake_mode_imports_no_network_modules(tmp_path):
     code = (
         "import sys, json\n"
@@ -332,7 +337,7 @@ def test_no_resident_source_file_imports_a_network_module():
                     names = [a.name for a in node.names]
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     names = [node.module]
-                if name == "sync.py":  # RES-4: the one module allowed to talk to the owner notes (only urllib, never socket/http); a wake loads it only with --sync
+                if name in NETWORK_FILES:  # only urllib, never socket/http; each is loaded only when its feature is chosen
                     names = [n for n in names if n.split(".")[0] != "urllib"]
                 offenders += ["%s: %s" % (name, n) for n in names if n.split(".")[0] in banned]
     assert offenders == []

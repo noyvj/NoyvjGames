@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- A TEMPLATE, not installed. Replace __REPO__ with the repo folder's full path first: see README.md here. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.noyvj.resident</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>__REPO__/resident/schedule/run-wake.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>18</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__REPO__/resident/data/schedule.log</string>
+  <key>StandardErrorPath</key>
+  <string>__REPO__/resident/data/schedule.log</string>
+</dict>
+</plist>

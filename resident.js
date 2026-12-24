@@ -1,7 +1,7 @@
 /*
  * resident.html: Ohm's page for the owner. Reads three owner notes (written by resident/sync.py on the owner's Mac)
  * with the owner's session token, the same way ideas.html reads its notes, and shows them as plain text.
- * Read-only for now; the wish buttons are RES-7 (the empty #wishes-body container is theirs).
+ * The only writes are the owner's button answers, into the resident-owner note (which the resident only reads).
  *
  *   GET /owner/notes/resident-state  { moods, biases, memories, history, wish, ... }
  *   GET /owner/notes/resident-diary  { entries: [{ id, date, wake, text, mood }] }
@@ -14,7 +14,7 @@
   "use strict";
   const API = "https://noyvjgames.fastapicloud.dev";
   const TOKEN_KEY = "hub_bearer_token";
-  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage" };
+  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage", dreams: "resident-dreams", wish: "resident-wish", requests: "resident-requests", owner: "resident-owner" };
   const PAGE = 20;
   const MOODS = [
     ["boredom", "Boredom", "how much it wants a change"],
@@ -26,6 +26,10 @@
   const $ = (id) => document.getElementById(id);
   let shown = PAGE;
   let diaryEntries = [];
+  let wishNote = null;
+  let ownerNote = null;
+  let requestNote = null;
+  let catalogGames = [];
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -176,6 +180,164 @@
     }
   }
 
+  function renderDreams(note) {
+    const box = $("dreams");
+    box.replaceChildren();
+    const dreams = isObj(note) ? arr(note.dreams).filter((d) => isObj(d) && typeof d.text === "string") : [];
+    $("dream-count").textContent = dreams.length ? "(" + dreams.length + ")" : "";
+    if (!dreams.length) { box.appendChild(el("p", "muted", "No dreams yet.")); return; }
+    for (const d of dreams.slice().reverse().slice(0, PAGE)) {
+      const art = el("article", "entry");
+      art.append(el("h3", null, str(d.date, 10) || "undated"), el("p", "text", str(d.text, 800)));
+      const quoted = arr(d.quoted).filter((q) => isObj(q) && typeof q.text === "string");
+      if (quoted.length) {
+        const ul = el("ul", "quoted");
+        for (const q of quoted) ul.appendChild(el("li", null, str(q.id, 12) + ": " + str(q.text, 300)));
+        art.appendChild(ul);
+      }
+      box.appendChild(art);
+    }
+  }
+
+  // ---- the owner's answers -------------------------------------------------------------------------
+
+  const answerFor = (section, id) => {
+    const map = isObj(ownerNote) && isObj(ownerNote[section]) ? ownerNote[section] : {};
+    return isObj(map[id]) ? str(map[id].status, 20) : "";
+  };
+
+  function say(section, text) { $(section === "requests" ? "request-status" : "answer-status").textContent = text; }
+
+  // Save one answer: read the note again, add this answer, write it back.
+  async function sendAnswer(section, id, status, button) {
+    const bearer = token();
+    if (!bearer) { say(section, "You are not signed in, so the answer was not saved."); return; }
+    button.disabled = true;
+    say(section, "Saving…");
+    try {
+      const fresh = await loadNote(NOTES.owner, bearer);
+      if (!fresh.ok) throw new Error(fresh.reason);
+      const value = isObj(fresh.value) ? fresh.value : {};
+      value.version = 1;
+      if (!isObj(value[section])) value[section] = {};
+      value[section][id] = { status: status, at: new Date().toISOString() };
+      const res = await fetch(API + "/owner/notes/" + NOTES.owner, {
+        method: "PUT", headers: { Authorization: "Bearer " + bearer, "Content-Type": "application/json" },
+        body: JSON.stringify({ value: value }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      ownerNote = value;
+      if (section === "requests") renderRequests(); else renderWishes();
+      say(section, "Answer saved. Ohm reads it at its next wake with --sync.");
+    } catch (e) {
+      button.disabled = false;
+      say(section, "The answer was not saved. Check your connection and try again.");
+    }
+  }
+
+  function answerButtons(section, id, choices, subject) {
+    const row = el("div", "answers");
+    for (const [status, label] of choices) {
+      const b = el("button", null, label);
+      b.type = "button";
+      b.setAttribute("aria-label", label + ": " + subject);
+      b.addEventListener("click", () => sendAnswer(section, id, status, b));
+      row.appendChild(b);
+    }
+    return row;
+  }
+
+  const STATUS_WORDS = { active: "waiting for your answer", done: "done", dismissed: "set aside", open: "waiting for your answer", approved: "approved" };
+
+  function renderWishes() {
+    const box = $("wishes-body");
+    box.replaceChildren();
+    const wishes = isObj(wishNote) ? arr(wishNote.wishes).filter((w) => isObj(w) && typeof w.text === "string" && typeof w.id === "string") : [];
+    const current = wishes.find((w) => w.status === "active");
+    if (!current) {
+      box.appendChild(el("p", "muted", "No wish waiting."));
+    } else {
+      const art = el("article", "entry");
+      art.append(el("h3", null, str(current.label, 120) || "A wish"), el("p", "text", str(current.text, 500)));
+      const answered = answerFor("wishes", current.id);
+      if (answered) art.appendChild(el("p", "entry-mood", "You answered: " + (STATUS_WORDS[answered] || answered) + ". Ohm has not read it yet."));
+      else art.appendChild(answerButtons("wishes", current.id, [["done", "I built it"], ["dismissed", "Set it aside"]], str(current.label, 120)));
+      box.appendChild(art);
+    }
+    const past = wishes.filter((w) => w !== current).reverse();
+    if (past.length) {
+      const ul = el("ul", "memories");
+      for (const w of past.slice(0, PAGE)) {
+        const li = el("li", null, str(w.label, 120));
+        li.appendChild(el("span", "meta", [str(w.date, 10), STATUS_WORDS[w.status] || ""].filter(Boolean).join(", ")));
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+  }
+
+  // ---- the catalogue (a public file in the repo, written by scripts/generate-resident-catalog.py) -----
+
+  const catalogKind = (g) => (g.adapter ? "door" : g.built ? "built" : "planned");
+  const KIND_WORDS = { door: "Ohm can play it", built: "built, no door yet", planned: "not built yet" };
+
+  function renderCatalog() {
+    const list = $("catalog");
+    list.replaceChildren();
+    const want = $("catalog-filter").value;
+    const rows = catalogGames.filter((g) => want === "all" || catalogKind(g) === want);
+    $("catalog-count").textContent = catalogGames.length ? "(" + catalogGames.length + ")" : "";
+    if (!rows.length) { list.appendChild(el("li", "muted", catalogGames.length ? "No games in this group." : "The catalogue did not load.")); return; }
+    for (const g of rows) {
+      const li = el("li");
+      li.append(el("strong", null, str(g.name, 80)), el("span", "meta", KIND_WORDS[catalogKind(g)]), el("div", null, str(g.pitch, 300)));
+      if (g.how && g.how !== g.pitch) li.appendChild(el("div", "how", "How it plays: " + str(g.how, 300)));
+      list.appendChild(li);
+    }
+  }
+
+  async function loadCatalog() {
+    try {
+      const res = await fetch("resident/catalog.json", { cache: "no-cache" });
+      const body = res.ok ? await res.json() : null;
+      catalogGames = isObj(body) ? arr(body.games).filter((g) => isObj(g) && typeof g.name === "string") : [];
+    } catch (e) {
+      catalogGames = [];
+    }
+    renderCatalog();
+  }
+
+  const KIND_LABELS = { access: "Access to a game", new: "Something new", other: "Something else" };
+
+  function renderRequests() {
+    const box = $("requests-body");
+    box.replaceChildren();
+    const all = isObj(requestNote) ? arr(requestNote.requests).filter((r) => isObj(r) && typeof r.text === "string" && typeof r.id === "string") : [];
+    const waiting = all.filter((r) => r.status === "open");
+    $("request-count").textContent = waiting.length ? "(" + waiting.length + " waiting)" : "";
+    if (!waiting.length) box.appendChild(el("p", "muted", "No requests waiting."));
+    for (const r of waiting) {
+      const art = el("article", "entry");
+      const title = (KIND_LABELS[r.kind] || "Request") + (r.game_name ? ": " + str(r.game_name, 80) : "");
+      art.append(el("h3", null, title), el("p", "text", str(r.text, 500)));
+      const answered = answerFor("requests", r.id);
+      if (answered) art.appendChild(el("p", "entry-mood", "You answered: " + (STATUS_WORDS[answered] || answered) + ". Ohm has not read it yet."));
+      else art.appendChild(answerButtons("requests", r.id, [["approved", "Approve"], ["dismissed", "Dismiss"]], title));
+      box.appendChild(art);
+    }
+    const past = all.filter((r) => r.status !== "open").reverse();
+    if (past.length) {
+      const ul = el("ul", "memories");
+      for (const r of past.slice(0, PAGE)) {
+        const li = el("li", null, str(r.text, 300));
+        const what = r.game_name ? str(r.game_name, 80) : KIND_LABELS[r.kind];
+        li.appendChild(el("span", "meta", [str(r.date, 10), what, r.status === "approved" ? "approved" : "dismissed"].filter(Boolean).join(", ")));
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+  }
+
   function sortedDiary(note) {
     const entries = isObj(note) ? arr(note.entries).filter((e) => isObj(e) && typeof e.text === "string") : [];
     return entries.sort((a, b) => {
@@ -203,8 +365,8 @@
       show("problem"); setStatus("");
       return;
     }
-    const [state, diary, usage] = await Promise.all([loadNote(NOTES.state, bearer), loadNote(NOTES.diary, bearer), loadNote(NOTES.usage, bearer)]);
-    const results = [state, diary, usage];
+    const results = await Promise.all(Object.values(NOTES).map((key) => loadNote(key, bearer)));
+    const [state, diary, usage, dreams, wish, requests, owner] = results;
     const failed = results.filter((r) => !r.ok).map((r) => r.reason);
     if (failed.length === results.length) {
       $("problem-text").textContent = "The server did not answer for " + failed.join(", ") + ". Nothing is shown rather than something out of date.";
@@ -220,6 +382,14 @@
     renderMoods(stateValue);
     renderLikes(stateValue);
     renderUsage(usage.ok ? usage.value : null);
+    wishNote = wish.ok ? wish.value : null;
+    ownerNote = owner.ok ? owner.value : null;
+    requestNote = requests.ok ? requests.value : null;
+    say("wishes", "");
+    say("requests", "");
+    renderWishes();
+    renderRequests();
+    renderDreams(dreams.ok ? dreams.value : null);
     renderDiary();
     renderMemories(stateValue);
     show("content");
@@ -229,6 +399,8 @@
 
   function start() {
     $("refresh-btn").addEventListener("click", load);
+    $("catalog-filter").addEventListener("change", renderCatalog);
+    loadCatalog();
     $("retry-btn").addEventListener("click", load);
     $("more-diary").addEventListener("click", () => {
       shown += PAGE;
