@@ -16,6 +16,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   retry                         back to this fight's refit, hull as it was (free)
   leave                         give up the run (nothing is lost)
   chart                         leave the result screen
+  hint                          ask for a suggestion: first what to watch, then a move (only ever on request)
   buy {node}                    spend cores on a skill tree node
   preset_save {n} / preset_load {n}   ring presets (a skill tree tool)
   difficulty {level}            easy | normal | hard: used by the next run, told to the engine by the page and never saved
@@ -28,6 +29,7 @@ import achievements
 from content import CONTENT
 from engine import DIFFICULTIES
 from goals import goals
+import hints
 from progress import Progress
 from run import Run, ring_problem
 import view as views
@@ -48,6 +50,7 @@ class Game:
         self.run = None
         self.result = None           # the last cleared run, until the player leaves the result screen (not saved)
         self.message = ""
+        self.hint = []               # the suggestion lines open for this turn (not saved)
 
     # ---- the chart and the refit --------------------------------------------------------------------------------------
     def start(self, sector):
@@ -191,6 +194,22 @@ class Game:
             self.progress.remember_ring(ship, ring)
         return "Loaded preset %d." % (number + 1)
 
+    def ask_hint(self):
+        run = self.run
+        if not run or run.phase not in ("refit", "fight"):
+            return "Start a sector to ask about it."
+        if run.phase == "refit":
+            self.hint = [hints.refit_tip()]
+            return self.hint[0]
+        if not self.hint:
+            self.hint = [hints.nudge(run.fight)]
+        elif len(self.hint) == 1:
+            self.hint.append(hints.move(run.fight))
+        else:
+            return self.hint[-1]
+        self.progress.stats["hints"] += 1
+        return self.hint[-1]
+
     # ---- saving ----------------------------------------------------------------------------------------------------------
     def to_data(self):
         return {"version": SAVE_VERSION, "progress": self.progress.to_data(), "run": self.run.to_data() if self.run else None}
@@ -227,7 +246,7 @@ class Game:
         out = {"phase": self.phase(), "message": message, "difficulty": difficulty,
                "map": views.map_view(self.progress), "hangar": views.hangar_view(self.progress, self.run),
                "tree": views.tree_view(self.progress), "goals": goals(self.progress), "run": None, "result": None,
-               "stats": dict(self.progress.stats), "achievements": achievements.view(self.progress),
+               "stats": dict(self.progress.stats), "hint": list(self.hint), "achievements": achievements.view(self.progress),
                "collection": achievements.collection(self.progress)}
         if self.run:
             out["run"] = views.run_view(self.run, self.intents_shown())
@@ -246,6 +265,9 @@ def _act(game, request):
     action = request.get("action")
     if action == "open":
         return ""
+    if action == "hint":
+        return game.ask_hint()
+    game.hint = []                  # any move closes the suggestion
     if action == "start":
         return game.start(request.get("sector"))
     if action == "ship":

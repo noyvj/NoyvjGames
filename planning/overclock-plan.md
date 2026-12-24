@@ -36,7 +36,7 @@ The random sector map, reward picks, permadeath, the seeded `RunRNG` (there is n
 | 4 | Playable page | Classic page: sector chart, refit, ring, intents, heat, result, skill tree; save widget. **First complete game** | Done (2026-12-24) |
 | 5 | Settings and confirm | Display settings, effect toggles, difficulty, confirm dialogs, story text off by default | Done (2026-12-24) |
 | 6 | Achievements and changelog | 15 achievements, What's New, collection page | Done (2026-12-24) |
-| 7 | Onboarding | Opening screen, tutorial, About, keyboard help, hints only when asked | Not started |
+| 7 | Onboarding | Opening screen, tutorial, About, keyboard help, hints only when asked | Done (2026-12-24) |
 | 8 | Mobile, accessibility, performance | 320px, mobile dock, list view, screen-reader turn reports, boot and action timing | Not started |
 | 9 | Hub registration | `scripts/register_game.py overclock` (separate step, not this build) | Not started |
 | 10 | Opt-in leaderboard | `app/leaderboards.py` plus `shared/leaderboard.js` (separate step, not this build) | Not started |

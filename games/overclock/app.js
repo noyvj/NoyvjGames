@@ -11,6 +11,7 @@
     A.wireFight();
     A.wirePanels();
     if (A.wireKit) A.wireKit();
+    if (A.wireHelp) A.wireHelp();
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.overclockRefresh = function () { if (A.engine) { A.ui.selected = null; A.knownEarned = null; send({ action: "open" }); A.persist(); } };
   }

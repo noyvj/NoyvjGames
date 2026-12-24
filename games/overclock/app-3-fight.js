@@ -82,6 +82,16 @@
     setText($("forecast"), line);
   }
 
+  function renderHint(v) {
+    var box = $("hint-text");
+    var lines = v.hint || [];
+    box.hidden = !lines.length;
+    A.rebuild(box, lines.join("|"), function () { lines.forEach(function (t) { box.appendChild(el("p", "hint-line", t)); }); });
+    var button = $("hint-button");
+    button.hidden = !(v.phase === "fight" || v.phase === "refit");
+    setText(button, v.phase === "fight" && lines.length === 1 ? "Show a move" : "Suggestion?");
+  }
+
   function renderLog(v) {
     var lines = v.run ? v.run.log : [];
     $("log-panel").hidden = !lines.length || v.phase === "cleared";
@@ -116,6 +126,7 @@
     $("mission-panel").hidden = !inRun;
     if (inRun) renderMission(v.run);
     renderActions(v);
+    renderHint(v);
     renderLog(v);
     renderResult(v);
   }
@@ -145,7 +156,10 @@
     A.swapPair(sel, (sel + 1) % A.view.run.slots.length);
   };
 
+  A.askHint = function () { if (A.view && A.view.run && A.view.phase !== "cleared") A.send({ action: "hint" }); };
+
   A.wireFight = function () {
+    $("hint-button").addEventListener("click", A.askHint);
     $("engage-button").addEventListener("click", function () { A.ui.selected = null; A.send({ action: "engage" }); $("fire-button").focus(); });
     $("fire-button").addEventListener("click", A.fire);
     $("overclock-button").addEventListener("click", A.toggleOverclock);

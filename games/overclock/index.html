@@ -48,11 +48,13 @@
     <h1>Overclock</h1>
   </div>
   <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Unlocks</button>
     <button id="collection-toggle-button" type="button" aria-expanded="false" aria-controls="collection-panel">Collection</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
   <p class="tagline">Set your Reactor Ring. See what the enemy will do. Swap, overclock, fire.</p>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
@@ -77,6 +79,25 @@
   <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
     <h2 id="changelog-heading">What's New</h2>
     <div id="changelog-entries"></div>
+  </section>
+  <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
+    <h2 id="info-page-heading">About Overclock</h2>
+    <p class="info-page-framing">A space puzzle about one machine: your Reactor Ring. Working title, made for fun, not a lesson.</p>
+    <h3>How it works</h3>
+    <ul>
+      <li>The top slot fires, then the ring turns one step.</li>
+      <li>Before you fire, swap neighbours and choose whether to overclock.</li>
+      <li>Overclock fires twice and adds heat. Above 10 the reactor melts down: 6 hull and two modules offline.</li>
+      <li>The enemy always shows what it will do. The line above Fire shows what your move will do.</li>
+      <li>Medals: Clear (win), Quick (within par turns), Cool (heat never above 6). Each new medal gives a core.</li>
+    </ul>
+    <h3>Promises</h3>
+    <ul>
+      <li>No deck, no dice, no luck. The same moves always give the same result.</li>
+      <li>Nothing is timed. Losing a fight costs nothing.</li>
+      <li>Every medal can be earned with the starting modules, and nothing can be missed.</li>
+    </ul>
+    <p class="note">Overclock is an invented game: nothing in it is a claim about real spacecraft.</p>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -148,9 +169,11 @@
       <button id="fire-button" type="button" class="primary" data-testid="overclock-fire">Fire</button>
       <button id="swap-button" type="button">Swap</button>
       <button id="reset-turn-button" type="button">Undo swaps</button>
+      <button id="hint-button" type="button" data-testid="overclock-hint">Suggestion?</button>
       <button id="retry-button" type="button" data-testid="overclock-retry">Restart fight</button>
       <button id="leave-button" type="button">Leave</button>
     </div>
+    <div id="hint-text" class="hint-text" hidden></div>
   </section>
 
   <section id="result-panel" class="panel" aria-labelledby="result-heading" hidden>
@@ -193,8 +216,10 @@
        data-ad-slot="XXXXXXXXXX"></ins>
 </div>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="overclock"></script>
+<script src="../../shared/opening-screen.js" data-game-id="overclock" data-game-name="Overclock" data-tagline="Set your Reactor Ring. No deck, no luck, nothing lost."></script>
 <script src="../../shared/story-toggle.js" data-game-id="overclock" data-story-selectors=".story-text"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/difficulty.js"></script>
@@ -205,7 +230,28 @@
 <script src="app-3-fight.js"></script>
 <script src="app-4-panels.js"></script>
 <script src="app-5-kit.js"></script>
+<script src="app-6-help.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="overclock"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "tree-toggle-button", panel: "tree-panel" },
+      { toggle: "collection-toggle-button", panel: "collection-panel" },
+      { toggle: "achievements-toggle-button", panel: "achievements-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "1 to 8: pick a ring slot (arrow keys move between slots)",
+      "S: swap the picked slot with the next one",
+      "O: overclock on or off, F: fire, U: undo this turn's swaps",
+      "E: engage, H: ask for a suggestion",
+      "Every control is a real button, so Tab and Shift+Tab reach everything",
+    ],
+  });
+</script>
 </body>
 </html>
