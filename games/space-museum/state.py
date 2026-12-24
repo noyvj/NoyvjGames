@@ -5,6 +5,7 @@ import re
 
 import catalogue
 import layout
+import progress
 import rooms
 
 SCHEMA = 1
@@ -23,14 +24,18 @@ class State:
         self.layout = {}            # room id -> {slot: object id}
         self.done = []              # job ids, in the order they were first met
         self.seen = {}              # site object id -> day it arrived ("" if unknown)
-        self.new = []               # site object ids not yet looked at
+        self.new = []               # object ids (finds and arrivals) not yet looked at
+        self.signs = {}             # room id -> [first word, second word]
+        self.cards = {}             # "r05.5" -> a card word on a case
+        self.looks = {}             # room id -> 1..3 (0 is the ordinary look, not stored)
+        self.rungs = {}             # job id -> suggestion rungs open
 
     # ---- what the player holds ---------------------------------------------------------------------------------------
     def held_ids(self):
         return list(catalogue.STARTER_IDS) + self.find_ids() + list(self.seen)
 
     def find_ids(self):
-        return []
+        return progress.find_ids(self.done, len(self.signs))
 
     def arrive(self, oid, day):
         """A site object has been found in another game's save. Returns True the first time."""
@@ -54,6 +59,10 @@ class State:
             data["seen"] = dict(self.seen)
         if self.new:
             data["new"] = list(self.new)
+        for key in ("signs", "cards", "looks", "rungs"):
+            value = getattr(self, key)
+            if value:
+                data[key] = {k: list(v) if isinstance(v, list) else v for k, v in value.items()}
         return data
 
     def load(self, data):
@@ -70,5 +79,23 @@ class State:
         for oid, day in _table(data, "seen").items():
             if isinstance(oid, str) and isinstance(day, str):
                 self.arrive(oid, day)
+        for room_id, words in _table(data, "signs").items():
+            if (room_id in rooms.BY_ID and isinstance(words, list) and len(words) == 2 and words[0] in rooms.SIGN_FIRST
+                    and words[1] in rooms.SIGN_SECOND):
+                self.signs[room_id] = list(words)
+        cases = {"%s.%s" % c for c in rooms.CASE_SLOTS}
+        for key, word in _table(data, "cards").items():
+            if key in cases and word in rooms.CARD_WORDS:
+                self.cards[key] = word
+        for room_id, look in _table(data, "looks").items():
+            if room_id in rooms.BY_ID and "%s.b" % room_id in self.done and type(look) is int and 0 < look < len(rooms.LOOKS):
+                self.looks[room_id] = look
+        for job, rung in _table(data, "rungs").items():
+            if job in rooms.JOBS and type(rung) is int and 1 <= rung <= 3:
+                self.rungs[job] = rung
+        held = set(self.held_ids())
         new = data.get("new")
-        self.new = [i for i in (new if isinstance(new, list) else []) if isinstance(i, str) and i in self.seen]
+        self.new = []
+        for oid in new if isinstance(new, list) else []:
+            if isinstance(oid, str) and oid in held and oid not in self.new:
+                self.new.append(oid)

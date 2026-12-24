@@ -14,7 +14,8 @@
     var key = e.key.toLowerCase();
     if (/^[1-9]$/.test(key)) {
       if (A.view.room.slots[Number(key) - 1]) A.useSlot(key);
-    } else if (key === "[") send({ action: "step", by: -1 });
+    } else if (key === "h") { if (!$("hint-button").hidden) $("hint-button").click(); }
+    else if (key === "[") send({ action: "step", by: -1 });
     else if (key === "]") send({ action: "step", by: 1 });
     else if (key === "r") { var obj = A.objectById(A.selected); if (obj && obj.at) A.removeObject(obj.id); else return; }
     else if (key === "escape" && A.selected) { A.selected = ""; A.render(); }
@@ -26,6 +27,7 @@
     $("toast").addEventListener("click", function () { A.showToast(""); });
     A.wireRoom();
     A.wireTray();
+    A.wirePanels();
     A.wireDifficulty();
     $("reset-button").addEventListener("click", function () {
       A.askThen("space-museum-reset", "Start over? Every layout, lamp and find will be cleared.", "Clear them", function () {

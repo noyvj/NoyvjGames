@@ -12,7 +12,8 @@
     STORE_KEY: "space-museum:state",
     BACKUP_KEY: "space-museum:state-backup",
     BEFORE_NEW_KEY: "space-museum:before-new",     // what was here when New Game was chosen
-    ENGINE_MODULES: ["catalogue.py", "briefs.py", "rooms_1.py", "rooms.py", "layout.py", "solver.py", "state.py", "render.py", "view.py"]
+    ENGINE_MODULES: ["catalogue.py", "briefs.py", "rooms_1.py", "rooms_2.py", "rooms_3.py", "rooms.py", "layout.py", "solver.py", "progress.py", "hints.py",
+      "state.py", "render.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

@@ -1,6 +1,8 @@
 """Space Museum -- the pictures, drawn as SVG text: the room being arranged and the faceted object shapes. Shape and words carry everything;
 colour (by theme) is only decoration."""
 
+import math
+
 import rooms
 
 # Each shape: (body facet, lit facet) as polygon points in a 32x32 box centred on 0,0.
@@ -71,6 +73,8 @@ def room_svg(room, held, names, lit, look, ghost=None):
         '<path class="m-floor" d="M0 262 L400 262 L400 300 L0 300 Z"/>',
         '<path class="m-rib" d="M18 0 Q2 131 18 262 M382 0 Q398 131 382 262"/>',
         '<g class="m-lamp"><polygon class="m-lamp-glass" points="200,6 212,16 207,28 193,28 188,16"/><path class="m-lamp-arm" d="M200 0 v6"/></g>']
+    if lit:            # dust in the lamp light (a setting can hide it)
+        parts += ['<circle class="m-mote" cx="%d" cy="%d" r="1.6"/>' % ((n * 73 + 40) % 340 + 30, (n * 47 + 26) % 90 + 20) for n in range(9)]
     for i, (x, y) in enumerate(positions(room["slots"])):
         kind = room["slots"][i]
         obj = held.get(i)
@@ -96,3 +100,20 @@ def slot_count_text(room):
     return "%d slots: %s" % (len(room["slots"]), ", ".join(
         "%d %s" % (room["slots"].count(k), rooms.SLOT_NAMES[k].lower() + ("s" if room["slots"].count(k) > 1 else ""))
         for k in "pwcs" if k in room["slots"]))
+
+
+def floor_svg(state_rooms, current, percent):
+    """The ring: twelve rooms round a circle. `state_rooms`: [{"id", "name", "lit", "done"}]."""
+    parts = ['<svg class="m-floorplan" viewBox="0 0 300 300" role="group" aria-label="Floor plan of the ring">',
+             '<circle class="m-ring" cx="150" cy="150" r="112"/>']
+    for i, room in enumerate(state_rooms):
+        angle = math.radians(-90 + i * 360 / len(state_rooms))
+        x, y = round(150 + 112 * math.cos(angle), 1), round(150 + 112 * math.sin(angle), 1)
+        state = "lit" if room["lit"] else "dark"
+        label = "%s: %s, %d of 3 done" % (room["name"], "lamp lit" if room["lit"] else "dark", room["done"])
+        parts.append('<g class="m-node %s%s" tabindex="0" role="button" data-go="%s" aria-label="%s">' % (
+            state, " current" if room["id"] == current else "", room["id"], esc(label)))
+        parts.append('<circle cx="%s" cy="%s" r="22"/><text x="%s" y="%s">%s</text></g>' % (
+            x, y, x, y + 5, "%d%s" % (i + 1, "✦" if room["lit"] else "")))
+    parts.append('<text class="m-percent" x="150" y="148">%d%%</text><text class="m-percent-label" x="150" y="170">of the museum</text></svg>' % percent)
+    return "".join(parts)

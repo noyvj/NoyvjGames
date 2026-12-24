@@ -3,8 +3,10 @@
 Job ids: `<room>.b` the brief (lights the lamp), `<room>.x` and `<room>.y` the two arrangements, `<room>.l` hanging a sign."""
 
 from rooms_1 import ROOMS as FIRST
+from rooms_2 import ROOMS as SECOND
+from rooms_3 import ROOMS as THIRD
 
-ROOMS = FIRST
+ROOMS = FIRST + SECOND + THIRD
 BY_ID = {r["id"]: r for r in ROOMS}
 ORDER = tuple(r["id"] for r in ROOMS)
 KINDS = ("b", "x", "y")
@@ -29,3 +31,10 @@ def slot_names(room):
         seen[kind] = seen.get(kind, 0) + 1
         out.append("%s %d" % (SLOT_NAMES[kind], seen[kind]))
     return out
+
+# A room's sign: two words from short lists. A case can also carry one card word. Both are only names; they never change a brief.
+SIGN_FIRST = ("Quiet", "Long", "Small", "Late", "Lower", "Borrowed", "Odd", "Kept")
+SIGN_SECOND = ("Corner", "Gallery", "Shelf", "Drawer", "Watch", "Harbour", "Collection", "Room")
+CARD_WORDS = ("Found", "Kept", "Mended", "Lent", "Tired", "Loved", "Spare", "Last")
+LOOKS = ("Dusk", "Harbour", "Ember", "Night")           # room colours, offered once a lamp is lit
+CASE_SLOTS = tuple((r["id"], str(n + 1)) for r in ROOMS for n, k in enumerate(r["slots"]) if k == "c")

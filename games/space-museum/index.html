@@ -41,10 +41,20 @@
   </div>
   <div class="game-toolbar">
     <button id="tutorial-restart-button" type="button">Tutorial</button>
+    <button id="floor-toggle-button" type="button" aria-expanded="false" aria-controls="floor-panel">Floor Plan</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">The Meridian Collection, in a quiet wing of an old orbital ring. Set things where you like them. Nothing is timed and nothing is lost.</p>
 
+  <section id="floor-panel" class="panel" hidden aria-labelledby="floor-heading">
+    <h2 id="floor-heading">Floor Plan</h2>
+    <p id="floor-summary" class="note strong"></p>
+    <div id="floor-holder" class="floor-holder"></div>
+    <p class="note">A room with a lit lamp has a double ring and a ✦. Press a room to walk in.</p>
+    <h3>Donations shelf</h3>
+    <p id="donations-summary" class="note"></p>
+    <ul id="donations-list" class="donations-list"></ul>
+  </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
     <p class="note">Display choices stay on this device. They never change your museum or a save.</p>
@@ -71,6 +81,18 @@
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Lamps lit</span><span id="stat-lit" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Arrangements</span><span id="stat-arranged" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Finds</span><span id="stat-finds" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Museum</span><span id="stat-percent" class="stat-value">0%</span></div>
+  </section>
+  <span class="progress-bar" id="museum-bar" aria-hidden="true"><span class="bar-fill" id="museum-fill"></span></span>
+  <p id="donations-line" class="note"></p>
+
+  <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
+
   <div id="room-tabs" class="room-tabs" role="group" aria-label="Rooms"></div>
 
   <section id="room-panel" class="panel room-panel" aria-labelledby="room-title" tabindex="-1">
@@ -81,6 +103,17 @@
     <p id="room-lamp" class="strong" data-testid="space-museum-lamp"></p>
     <ul id="slot-list" class="slot-list" aria-label="What is in this room"></ul>
     <ul id="jobs-list" class="jobs-list" aria-label="This room's brief and arrangements"></ul>
+    <div class="labels-box">
+      <h3>Room sign</h3>
+      <div class="sign-row">
+        <label>First word <select id="sign-first"></select></label>
+        <label>Second word <select id="sign-second"></select></label>
+        <button id="sign-button" type="button" data-testid="space-museum-sign">Hang the sign</button>
+      </div>
+      <p id="sign-line" class="note"></p>
+      <div id="cards-row" class="sign-row"></div>
+      <div id="look-row" class="sign-row" hidden><label>Room colours <select id="look-select"></select></label></div>
+    </div>
     <div class="nav-row">
       <button id="prev-button" type="button">&lsaquo; Previous room</button>
       <button id="next-button" type="button" data-testid="space-museum-next">Next room &rsaquo;</button>
@@ -120,6 +153,20 @@
     <div class="nav-row">
       <button id="more-button" type="button" hidden>Show more</button>
       <button id="seen-button" type="button" hidden>Mark arrivals as seen</button>
+    </div>
+  </section>
+
+  <section id="hint-box" class="panel hint-box" tabindex="-1" aria-labelledby="hints-heading">
+    <h2 id="hints-heading">Stuck?</h2>
+    <p id="hint-target" class="note"></p>
+    <p class="note">Small steps, one press each, only when you ask. Suggestions are free and take nothing away.</p>
+    <button id="hint-button" type="button" data-testid="space-museum-hint">Would you like a suggestion?</button>
+    <p id="hint-nudge" class="hint-line" hidden></p>
+    <p id="hint-hint" class="hint-line" hidden></p>
+    <div id="hint-answer" hidden><p class="hint-line">Answer (shown in the room as ghosts):</p><ul id="hint-steps"></ul></div>
+    <div class="nav-row">
+      <button id="use-button" type="button" data-testid="space-museum-use" hidden>Place these</button>
+      <button id="again-button" type="button" hidden>Close the suggestions</button>
     </div>
   </section>
 
