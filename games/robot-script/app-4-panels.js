@@ -323,6 +323,7 @@
     syncPlayButtons();
 
     renderMedals();
+    document.dispatchEvent(new CustomEvent("robotScriptRendered", { detail: A.view }));
   }
 
   // what the other parts use

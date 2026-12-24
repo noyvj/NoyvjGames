@@ -36,3 +36,11 @@ html[data-layout="pc"] #program .bp-gutter.bp-on { color: var(--bad); }
 /* R4-RSPC-7: playback speed slider beside the run controls. */
 html[data-layout="pc"] .pc-speed { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
 html[data-layout="pc"] .pc-speed input { width: 7rem; }
+
+/* R4-RSPC-1: dragging instructions and steps. */
+html[data-layout="pc"] #palette button, html[data-layout="pc"] #program .node { cursor: grab; }
+html[data-layout="pc"] body.rs-dragging, html[data-layout="pc"] body.rs-dragging * { cursor: grabbing !important; user-select: none; }
+html[data-layout="pc"] .drag-ghost { position: fixed; z-index: 3000; pointer-events: none; padding: 0.3rem 0.7rem; border: 2px solid var(--focus); border-radius: 8px; background: var(--panel); color: var(--text); font-weight: 700; }
+html[data-layout="pc"] #program .gap.drop-here { background: var(--btn); border: 3px solid var(--focus); min-height: 1.9rem; color: var(--text); font-weight: 700; }
+html[data-layout="pc"] #program .gap.drop-here::after { content: " drop here"; }
+html[data-layout="pc"] #program .node-here { padding: 0.1rem 0.4rem; min-height: 2rem; line-height: 1; }
