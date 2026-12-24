@@ -15,6 +15,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   again                     close this tape's hints and empty the field, to try it without them
   practice                  a new practice tape (the next in a fixed list)
   code {code}               the practice tape for a typed seed code
+  difficulty {level}        easy | normal | hard (never saved; only changes the suggestion ladder)
   reset                     start over (everything)
 """
 
@@ -33,6 +34,11 @@ import toolbox
 SCHEMA = 1
 MAX_PRACTICE = 200
 MAX_NUMBER = 10 ** 6
+
+# AN-17: the difficulty only changes the suggestion ladder (the highest rung it opens) and, on Easy, how much help still counts as none.
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
+UNAIDED_BELOW = {"easy": 3, "normal": 2, "hard": 2}   # a tape cleared with fewer rungs open than this counts as cleared without help
 
 
 def _int(value, low=0, high=MAX_NUMBER, default=None):
@@ -148,7 +154,7 @@ class Game:
             return ("Practice tape cleared." if fresh else "Still clear.") + tail
         tape_id = tape["id"]
         fresh = tape_id not in self.best
-        if self.rungs.get(tape_id, 0) < 2:
+        if self.rungs.get(tape_id, 0) < UNAIDED_BELOW[difficulty]:
             self.unaided.add(tape_id)
         had_par = not fresh and len(self.best[tape_id]) <= tapes.par(tape)
         if fresh:
@@ -164,15 +170,15 @@ class Game:
     # ---- hints ---------------------------------------------------------------------------------------------------------
     def hint(self):
         rung = self.rungs.get(self.current, 0)
-        if rung >= 3:
-            return self.view("That is every hint there is for this tape.", ok=False)
-        rung += 1
+        if rung >= TOP_RUNG[difficulty]:
+            return self.view("Hard has no answer step: the nudge and the hint are all there is." if difficulty == "hard" else "That is every hint there is for this tape.", ok=False)
+        rung = 2 if difficulty == "easy" and rung == 0 else rung + 1
         self.rungs[self.current] = rung
         self.asked[self.current] = max(rung, self.asked.get(self.current, 0))
         return self.view({1: "Nudge opened.", 2: "Hint opened.", 3: "Answer opened."}[rung])
 
     def use(self):
-        if self.rungs.get(self.current, 0) < 3:
+        if min(self.rungs.get(self.current, 0), TOP_RUNG[difficulty]) < 3:
             return self.view("Open the answer first.", ok=False)
         return self.type(self.tape["ref"])
 
@@ -278,7 +284,7 @@ class Game:
         tape = self.tape
         judged = self.judged()
         practice = tape["chapter"] is None
-        rung = self.rungs.get(self.current, 0)
+        rung = min(self.rungs.get(self.current, 0), TOP_RUNG[difficulty])
         best = self.practice.get(tape.get("code")) if practice else self.best.get(tape["id"])
         return {"id": tape["id"], "title": tape["title"], "story": tape["story"], "practice": practice, "code": tape.get("code", ""),
                 "chapter": None if practice else tape["chapter"] + 1, "number": tape["number"], "labels": list(tape["labels"]),
@@ -312,7 +318,7 @@ class Game:
     def view(self, message="", ok=True):
         facts = self.facts()
         cleared = len(self.best)
-        return {"ok": ok, "message": message, "tape": self._tape_view(), "chapters": self._chapters(),
+        return {"ok": ok, "message": message, "difficulty": difficulty, "hint_top": TOP_RUNG[difficulty], "tape": self._tape_view(), "chapters": self._chapters(),
                 "totals": {"cleared": cleared, "total": tapes.TOTAL, "percent": int(100 * cleared / tapes.TOTAL), "tools": len(self.tools),
                            "tools_total": toolbox.TOTAL, "pars": len(self.pars()), "practice": len(self.practice)},
                 "sky": render.sky_svg(tapes.CHAPTERS, self.best, "Sky map: %d of %d stars lit." % (cleared, tapes.TOTAL)),
@@ -323,7 +329,17 @@ class Game:
 game = Game()
 
 
+def set_difficulty(level):
+    global difficulty
+    if level not in TOP_RUNG:
+        return game.view("That is not a difficulty.", ok=False)
+    difficulty = level
+    return game.view("")
+
+
 def _dispatch(g, action, request):
+    if action == "difficulty":
+        return set_difficulty(request.get("level"))
     if action == "open":
         return g.view()
     if action == "reset":
