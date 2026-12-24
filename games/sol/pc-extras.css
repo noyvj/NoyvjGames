@@ -16,3 +16,20 @@
   border: 1px solid #5a6fb0; border-radius: 10px; padding: 0.5rem 0.9rem; font-size: 0.85rem; max-width: 90vw; }
 #sol-toast[hidden] { display: none; }
 #sol-toast button { margin-left: 0.5rem; cursor: pointer; }
+
+/* Docked windows (pc-docks.js). */
+.sol-dock-buttons { display: inline-flex; gap: 0.2rem; margin-left: auto; margin-right: 0.5rem; }
+.sol-dock-button { border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); background: transparent; color: inherit;
+  border-radius: 6px; width: 1.9rem; height: 1.9rem; cursor: pointer; }
+.sol-dock-button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.pc-window-frame.sol-docked { transform: none !important; animation: none !important; max-height: none; border-radius: 0; z-index: 850 !important; }
+html.sol-has-docks #pc-backdrop { z-index: 880 !important; }
+html.sol-only-docked #pc-backdrop { display: none !important; }
+.sol-dock-handle { position: fixed; top: 0; bottom: 50px; width: 8px; z-index: 860; cursor: ew-resize; touch-action: none; background: transparent; }
+.sol-dock-handle[hidden] { display: none; }
+.sol-dock-handle:hover, .sol-dock-handle:focus-visible { background: rgba(120, 150, 255, 0.6); }
+html.sol-stage-narrow #pc-stage > [id$="-view"] { grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 1fr);
+  grid-template-rows: repeat(9, auto); grid-template-areas: "hero gen" "hero trade" "hero eco" "hero terra" "hero travel" "hero sky" "hero cross" "hero reset" "hero ret"; }
+html.sol-has-docks .sol-key-list { grid-template-columns: minmax(0, 1fr); }
+html.sol-stage-narrow #pc-stage { overflow-y: auto; }
+html.sol-stage-narrow #pc-stage > [id$="-view"] { flex: 0 0 auto; overflow: visible; }

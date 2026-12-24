@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const pc = window.NOYVJ_LAYOUT === "pc";
-  const names = ["ui-common"].concat(pc ? ["pc-keys"] : []);
+  const names = ["ui-common"].concat(pc ? ["pc-keys", "pc-docks"] : []);
   const styles = pc ? ["pc-extras.css"] : [];
   styles.forEach((href) => {
     const link = document.createElement("link");
