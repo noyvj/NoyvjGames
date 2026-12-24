@@ -88,3 +88,26 @@ def test_alt_over_a_node_shows_a_ghost_and_buys_nothing(base):
         assert page.inner_text("#recycle-count") == "0" and page.inner_text("#funds-display") == "Funds: 300"
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_wheel_zooms_the_trade_map_and_dragging_pans_it(base):
+    view = "() => document.querySelector('#trade-visual-body svg').getAttribute('viewBox').split(' ').map(Number)"
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#trade-visual-toggle-button")
+        page.wait_for_selector("#trade-visual-body svg")
+        page.locator("#trade-visual-body").scroll_into_view_if_needed()
+        box = page.locator("#trade-visual-body svg").bounding_box()
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.wheel(0, -300)
+        page.wait_for_function("document.querySelector('#trade-visual-body svg').getAttribute('viewBox') !== '0 0 860 430'")
+        zoomed = page.evaluate(view)
+        assert zoomed[2] < 860
+        page.mouse.down()
+        page.mouse.move(box["x"] + 20, box["y"] + 20, steps=5)
+        page.mouse.up()
+        assert page.evaluate(view)[0] > zoomed[0]
+        page.click("#loop-map-bar >> text=Fit")
+        assert page.evaluate(view) == [0, 0, 860, 430]
+        assert page.page_errors == []
+        browser.close()

@@ -164,3 +164,8 @@ html[data-layout="pc"] #slot-switcher .slot-rename:not([open]) { align-self: cen
 .loop-saved-note { margin: 0.35rem 0 0; }
 .loop-ghost-card { margin: 0 0 0.6rem; padding: 0.45rem 0.6rem; border: 2px dashed #ffd479; border-radius: 10px; font-size: 0.82rem; }
 .loop-ring--ghost .loop-flow--plan { opacity: 0.6; }
+.loop-map-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 0.35rem; font-size: 0.8rem; }
+.loop-map-bar button { margin: 0; padding: 0.2rem 0.6rem; min-width: 2.2rem; }
+.loop-map-hint { opacity: 0.8; }
+.loop-map--zoomed { cursor: grab; touch-action: none; user-select: none; }
+.loop-map--zoomed:active { cursor: grabbing; }
