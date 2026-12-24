@@ -61,3 +61,30 @@ def test_blocks_drag_from_the_palette_reorder_and_drop_into_a_repeat(base):
         assert text_of(page) == "main:\n  L\n  rep 3 {\n    F\n  }"
         assert page.page_errors == []
         browser.close()
+
+
+def test_f10_steps_the_debugger_and_a_step_shows_the_tiles_it_visited(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        engine(page, action="insert", kind="F")
+        engine(page, action="insert", kind="F")
+        assert "F10" in page.text_content("#debug-line")
+        page.hover("#program .node[data-a='main/0'] .node-label")
+        assert "No run yet" in page.text_content("#visit-card")
+        page.mouse.move(5, 5)
+        page.keyboard.press("F10")
+        page.wait_for_function("document.querySelector('#debug-position').textContent.indexOf('column 2, row 2') === 0")
+        assert "action 1 of 2" in page.text_content("#debug-line")
+        assert page.locator("#program .node.running[data-a='main/0']").count() == 1
+        assert page.text_content("#debug-holding") == "nothing"
+        page.keyboard.press("F10")
+        page.wait_for_function("document.querySelector('#debug-line').textContent.indexOf('action 2 of 2') > -1")
+        page.hover("#program .node[data-a='main/1'] .node-label")
+        assert "column 2, row 2; column 3, row 2" in page.text_content("#visit-card")
+        assert page.locator(".rs-visited").count() == 2
+        page.mouse.move(5, 5)
+        assert page.locator("#visit-card").count() == 0
+        page.focus("#program .node[data-a='main/0'] .node-x")          # the keyboard way to the card
+        assert "Last run" in page.text_content("#visit-card")
+        assert page.page_errors == []
+        browser.close()
