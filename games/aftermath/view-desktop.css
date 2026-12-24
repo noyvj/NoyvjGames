@@ -121,3 +121,50 @@ html[data-layout="pc"] .view-find .view-find-next { flex: none; width: auto; mar
 html[data-layout="pc"] .skill-row.view-dim,
 html[data-layout="pc"] .skill-map-node.view-dim { opacity: 0.25; }
 html[data-layout="pc"] .view-found { outline: 3px solid #ffb300 !important; outline-offset: 2px; }
+
+/* R4-AFPC-5: the floating Disaster Codex (under the modal windows, over the game). */
+html[data-layout="pc"] #view-codex-float {
+  position: fixed;
+  z-index: 880;
+  display: flex;
+  flex-direction: column;
+  resize: both;
+  overflow: hidden;
+  min-width: 240px;
+  min-height: 160px;
+  border: 1px solid rgba(216, 164, 92, 0.6);
+  border-radius: 12px;
+  background: #16151d;
+  color: #f1eee6;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+}
+html[data-layout="pc"] .view-float-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid rgba(216, 164, 92, 0.4);
+  cursor: move;
+  touch-action: none;
+}
+html[data-layout="pc"] .view-float-title { flex: 1; margin: 0; font-size: 0.95rem; }
+html[data-layout="pc"] .view-float-title:focus-visible { outline: 2px solid #ffd666; outline-offset: 1px; }
+html[data-layout="pc"] .view-float-close {
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid rgba(216, 164, 92, 0.4);
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+html[data-layout="pc"] .view-float-body { flex: 1; overflow: auto; padding: 0.5rem 0.7rem 1rem; font-size: 0.82rem; line-height: 1.4; }
+html[data-layout="pc"] .view-codex-row { margin: 0 0 0.6rem; padding: 0.4rem 0.55rem; border: 1px solid rgba(216, 164, 92, 0.25); border-radius: 8px; }
+html[data-layout="pc"] .view-codex-row--next { border: 2px solid #ffb300; }
+html[data-layout="pc"] .view-codex-row h3 { margin: 0 0 0.2rem; font-size: 0.9rem; }
+html[data-layout="pc"] .view-codex-row p { margin: 0.2rem 0; }
+html[data-layout="pc"] .view-codex-row a { color: inherit; }
+html[data-theme="light"][data-layout="pc"] #view-codex-float { background: #fbf6ec; color: #1b1710; }
+html[data-layout="pc"] .pc-window-bar .view-float-open { margin: 0 0 0 auto; width: auto; padding: 0.3rem 0.7rem; }
+html[data-layout="pc"] .view-key--extra { flex: 0 0 auto; }

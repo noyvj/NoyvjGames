@@ -407,5 +407,150 @@
     update: applyFind,
   });
 
+  // The Disaster Codex drawn from the snapshot, for the floating window and the wide layout's third column.
+  function fillCodex(box, state) {
+    const coming = state.cards.find(function (c) { return c.state === "next"; });
+    box.textContent = "";
+    box.appendChild(V.el("p", "view-codex-summary", state.codex_summary));
+    state.codex.forEach(function (row) {
+      const isNext = Boolean(coming && coming.type === row.type);
+      const item = V.el("section", "view-codex-row" + (isNext ? " view-codex-row--next" : ""));
+      item.appendChild(V.el("h3", "", row.icon + " " + row.label + (isNext ? " (coming next)" : "")));
+      item.appendChild(V.el("p", "", row.stats));
+      if (row.title) {
+        item.appendChild(V.el("p", "view-codex-note", "In the real world: " + row.title + ". " + row.text));
+        const link = V.el("a", "", "Source: " + row.source);
+        link.href = row.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        item.appendChild(link);
+      }
+      box.appendChild(item);
+    });
+  }
+
+  // ---- R4-AFPC-5: the Codex as a floating window that can be moved, resized and kept open ----------------
+  const FLOAT_KEY = "aftermath-codex-float";
+  let floatBox = null;
+  let floatBody = null;
+  let floatOpener = null;
+  let place = null;
+
+  function savedPlace() {
+    try { return JSON.parse(V.read(FLOAT_KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  function applyPlace() {
+    place.w = Math.max(240, Math.min(place.w || 340, window.innerWidth - 8));
+    place.h = Math.max(160, Math.min(place.h || 420, window.innerHeight - 8));
+    place.x = Math.max(0, Math.min(place.x === undefined ? 16 : place.x, window.innerWidth - place.w));
+    place.y = Math.max(0, Math.min(place.y === undefined ? 120 : place.y, window.innerHeight - 48));
+    floatBox.style.left = place.x + "px";
+    floatBox.style.top = place.y + "px";
+    floatBox.style.width = place.w + "px";
+    floatBox.style.height = place.h + "px";
+  }
+
+  function savePlace() { V.write(FLOAT_KEY, JSON.stringify(place)); }
+
+  function setFloat(open) {
+    if (open && !floatBox) buildFloat();
+    if (!floatBox) return;
+    if (open) {
+      floatOpener = document.activeElement;
+      const modal = V.byId("codex-panel");
+      if (modal && !modal.hidden) V.press("codex-toggle-button"); // the modal codex window closes
+      floatBox.hidden = false;
+      applyPlace();
+      if (V.state()) fillCodex(floatBody, V.state());
+      floatBox.querySelector(".view-float-title").focus({ preventScroll: true });
+    } else {
+      floatBox.hidden = true;
+      if (floatOpener && document.contains(floatOpener) && floatOpener.getClientRects().length) floatOpener.focus({ preventScroll: true });
+    }
+    place.open = open;
+    savePlace();
+  }
+
+  function buildFloat() {
+    place = place || savedPlace();
+    floatBox = V.el("div");
+    floatBox.id = "view-codex-float";
+    floatBox.hidden = true;
+    floatBox.setAttribute("role", "dialog");
+    floatBox.setAttribute("aria-label", "Floating Disaster Codex");
+    const bar = V.el("div", "view-float-bar");
+    const title = V.el("h2", "view-float-title", "Disaster Codex");
+    title.tabIndex = 0;
+    title.title = "Drag to move. Arrow keys move, Shift and arrows resize.";
+    const close = V.button("view-float-close", "\u2715", function () { setFloat(false); });
+    close.setAttribute("aria-label", "Close the floating codex");
+    bar.appendChild(title);
+    bar.appendChild(close);
+    floatBody = V.el("div", "view-float-body");
+    floatBody.tabIndex = 0;
+    floatBox.appendChild(bar);
+    floatBox.appendChild(floatBody);
+    document.body.appendChild(floatBox);
+
+    let drag = null;
+    bar.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0 || event.target === close) return;
+      drag = { dx: event.clientX - place.x, dy: event.clientY - place.y, id: event.pointerId };
+      try { bar.setPointerCapture(event.pointerId); } catch (e) { /* synthetic events have no active pointer */ }
+    });
+    bar.addEventListener("pointermove", function (event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      place.x = event.clientX - drag.dx;
+      place.y = event.clientY - drag.dy;
+      applyPlace();
+    });
+    const drop = function () { if (drag) { drag = null; savePlace(); } };
+    bar.addEventListener("pointerup", drop);
+    bar.addEventListener("pointercancel", drop);
+    title.addEventListener("keydown", function (event) {
+      const step = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      if (event.shiftKey) { place.w += step[0]; place.h += step[1]; } else { place.x += step[0]; place.y += step[1]; }
+      applyPlace();
+      savePlace();
+    });
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        if (floatBox.hidden || !floatBox.offsetWidth) return;
+        if (Math.abs(floatBox.offsetWidth - place.w) < 2 && Math.abs(floatBox.offsetHeight - place.h) < 2) return;
+        place.w = floatBox.offsetWidth; // resized with the corner handle
+        place.h = floatBox.offsetHeight;
+        savePlace();
+      }).observe(floatBox);
+    }
+  }
+
+  parts.push({
+    build: function () {
+      const panel = V.byId("codex-panel");
+      const bar = panel && panel.parentNode.querySelector(".pc-window-bar");
+      const floatButton = function (text) { return V.button("secondary view-float-open", text, function () { setFloat(true); }); };
+      if (bar) bar.insertBefore(floatButton("\u29C9 Float"), bar.querySelector(".pc-window-close"));
+      const hotbar = V.byId("view-hotbar");
+      if (hotbar) {
+        const button = floatButton("\u29C9 Codex");
+        button.className = "view-key view-key--extra view-float-open";
+        button.setAttribute("aria-label", "Float the Disaster Codex");
+        hotbar.appendChild(button);
+      }
+      window.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape" || !floatBox || floatBox.hidden || !floatBox.contains(event.target)) return;
+        setFloat(false);
+        event.__pcMenuOpened = true;
+        event.stopPropagation();
+      }, true);
+      place = savedPlace();
+      if (place.open) setFloat(true);
+    },
+    update: function (state) { if (floatBox && !floatBox.hidden) fillCodex(floatBody, state); },
+  });
+
   V.onUpdate(start);
 })();
