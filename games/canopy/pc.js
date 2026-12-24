@@ -76,7 +76,7 @@ window.CANOPY_PC_TUTORIAL_STEPS = [
 
 /* The Desktop tools (hover card, map zoom, menus, trays, keys) live in their own files so none grows too
    big to read. They load here, in order, and wait for the game before touching the page. */
-["desktop-keys.js", "desktop-core.js", "desktop-card.js", "desktop-map.js", "desktop-menu.js", "desktop-spots.js", "desktop-side.js", "desktop-scrub.js"].forEach(function (src) {
+["desktop-keys.js", "desktop-core.js", "desktop-card.js", "desktop-map.js", "desktop-menu.js", "desktop-spots.js", "desktop-side.js", "desktop-scrub.js", "desktop-graphs.js"].forEach(function (src) {
   const script = document.createElement("script");
   script.src = src;
   script.async = false;

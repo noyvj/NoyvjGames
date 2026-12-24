@@ -18,7 +18,8 @@ from canopy_rules import (
 )
 from canopy_tend import _heart_tree_aura, _tendable, _tended_plot
 from canopy_worldvars import (
-    CHALLENGE_NONE, HEART_TREE_AURA_BONUS, contract_board, plot_notes, rival_claims, season_frames,
+    CHALLENGE_NONE, HEART_TREE_AURA_BONUS, _report_history, _value_history, contract_board, plot_notes, rival_claims,
+    season_frames,
 )
 
 
@@ -282,3 +283,14 @@ def desk_load_seeds(data):
             continue
         known = isinstance(species, str) and species in SPECIES and species not in (SPECIES_STANDARD, SPECIES_MANGROVE)
         seed_tray.append({"species": species if known else None, "ticks": ticks})
+
+
+# --- R4-CAPC-9: the wide-screen graphs ----------------------------------------------------------
+
+def desk_series_json():
+    """The last couple of minutes of income, biodiversity and relations, one point per tick."""
+    return json.dumps({
+        "income": [round(income, 1) for income, _standing in _value_history],
+        "biodiversity": [round(row[0], 2) for row in _report_history],
+        "relations": [row[2] for row in _report_history],
+    })
