@@ -174,6 +174,9 @@ class Game:
             data["sbx"] = list(self.sbx_rows)
         if self.sbx_prog is not None:
             data["sdraft"] = dsl.to_text(self.sbx_prog)
+        spot, index = self.ed.cursor            # R4-RSMO-5: the gap you were writing at, only when not the end of Main
+        if (spot, index) != (("main",), len(self.ed.prog["main"])):
+            data["at"] = [editor.fmt_addr(spot), index]
         earned = achievements.earned(self.facts())
         if earned:
             data["achievements_earned"] = earned       # written for the hub's dashboard, never read back
@@ -224,6 +227,13 @@ class Game:
         elif not (cur in rooms.BY_ID and progress.room_open(self.best, cur)):
             cur = rooms.ORDER[0]
         self._enter(cur)
+        at = data.get("at")
+        if isinstance(at, list) and len(at) == 2 and isinstance(at[1], int) and not isinstance(at[1], bool):
+            spot = editor.parse_addr(at[0])
+            if spot is not None and (spot[0] == "main" or spot[0] in self.room.toolbox()):
+                if spot[0] not in self.ed.prog:
+                    self.ed.go_routine(spot[0])         # an empty routine is not written into the list's text
+                self.ed.set_cursor(spot, at[1])         # refuses a place that is not in the list
 
     def facts(self):
         """What the achievements are computed from."""

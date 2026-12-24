@@ -132,6 +132,16 @@
     { title: "You are ready", text: "Take your time. Your lists and medals are saved as you go." }
   ];
 
+  // R4-RSMO-5: a visit reopens the room you were in with your unfinished list; say so, so it is seen.
+  function welcomeBack(saved) {
+    var data = null;
+    try { data = JSON.parse(saved || "null"); } catch (e) { return; }
+    var v = A.view;
+    if (!data || !v) return;
+    var kept = v.room.sandbox ? data.sdraft : data.draft && data.draft[v.room.id];
+    if (kept && v.program.size) A.setText($("edit-line"), "Welcome back. Your unfinished list for " + v.room.name + " is where you left it.");
+  }
+
   async function boot() {
     var changelog = loadChangelog();
     var pyodide = await window.loadPyodide();
@@ -149,6 +159,7 @@
     }
     $("engine-status").textContent = "";
     sendDifficulty();
+    welcomeBack(saved);
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.robotScriptTutorialSteps ? window.robotScriptTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "robot-script" });
   }
