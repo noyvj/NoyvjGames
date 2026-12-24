@@ -47,7 +47,7 @@ def test_codex_new_visitor_has_nothing_filled_and_nothing_leaks(harness):
     assert h.page.inner_text("#codex-summary").startswith("0 of ")
     assert chapter(h, "tide") == [0, chapter_size("tide")]
     h.page.click("#tide summary")
-    h.page.wait_for_selector("#tide .codex-locked")
+    h.page.wait_for_function("document.querySelector('#tide .codex-locked')?.textContent.includes('once')")
     text = h.page.inner_text("#tide")
     assert "Play Tide once" in text and "NOAA" not in text
     assert h.errors == []
@@ -61,7 +61,7 @@ def test_codex_fills_from_play_time_and_opens_entries_in_order(harness):
     h.page.wait_for_selector("#tide .codex-entry")
     assert h.page.locator("#tide .codex-entry").count() == 3
     assert "Understanding Ocean Acidification" in h.page.inner_text("#tide")
-    assert "about 4 more minutes" in h.page.inner_text("#tide .codex-locked")
+    h.page.wait_for_function("document.querySelector('#tide .codex-locked')?.textContent.includes('about 4 more minutes')")
     assert h.page.get_attribute("#tide .codex-link", "rel") == "noopener noreferrer"
 
 
