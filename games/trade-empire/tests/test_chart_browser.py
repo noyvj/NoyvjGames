@@ -81,3 +81,18 @@ def test_colony_buttons_set_up_a_route_with_the_keyboard_and_the_line_is_kept(ba
         page.locator("#te-sheet button", has_text="Keep this route").click()
         assert page.evaluate("JSON.parse(localStorage['te-lanes'])") == [["verdant", "aurum"]]
         assert page.errors == []
+
+
+def test_hovering_or_focusing_a_colony_shows_its_needs_stockpile_and_ships(base):
+    with desktop(base) as page:
+        page.mouse.move(*node(page, "aurum"))
+        card = page.locator("#te-card:not([hidden])")
+        text = card.inner_text()
+        assert "Aurum Station" in text and "Needs: Grain 50%" in text and "Stockpile:" in text and "Ship 1 (docked here)" in text
+        page.mouse.move(5, 5)
+        assert page.locator("#te-card:not([hidden])").count() == 0
+        page.focus("#te-colonies [data-colony=cryo]")
+        page.keyboard.press("Shift+Tab")
+        page.keyboard.press("Tab")
+        assert "Cryo" in card.inner_text()
+        assert page.errors == []

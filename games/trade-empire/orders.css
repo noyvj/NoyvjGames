@@ -23,3 +23,12 @@
 .te-list li { line-height: 1.4; }
 .te-preview { font-weight: 600; }
 html[data-theme="light"] .te-sheet { background: #ffffff; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
+
+/* R4-TEPC-2: the colony hover card */
+.te-card { position: fixed; z-index: 255; pointer-events: none; box-sizing: border-box; width: min(17rem, calc(100vw - 12px)); text-align: left;
+  background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 12px; padding: 0.55rem 0.7rem;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55); font-size: 0.78rem; }
+.te-card[hidden] { display: none; }
+.te-card h3 { margin: 0 0 0.25rem; font-size: 0.86rem; }
+.te-card p { margin: 0.15rem 0; line-height: 1.35; }
+html[data-theme="light"] .te-card { background: #ffffff; color: #1b2033; }

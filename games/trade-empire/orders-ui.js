@@ -244,6 +244,42 @@ window.TradeUI = (function () {
     }
   }
 
+  /* ---- the hover card (R4-TEPC-2): a colony at a glance, on mouse hover or keyboard focus ---- */
+  var card = null, cardFor = null;
+  ui.shipsServing = function (snap, id) {
+    var assigned = ui.get("assigned", {});
+    return snap.ships.map(function (s) {
+      var how = s.location === id ? "docked here" : s.destination === id ? "on its way here" : s.origin === id ? "carrying from here"
+        : (assigned[s.id] || []).indexOf(id) !== -1 ? "assigned to a route here"
+        : (s.automated && (s.lastRoute || []).indexOf(id) !== -1) ? "runs a route here" : null;
+      return how ? s.name + " (" + how + ")" : null;
+    }).filter(Boolean);
+  };
+  function cardHtml(snap, id) {
+    var c = ui.colony(id);
+    if (!c) return "";
+    var needs = c.needs.map(function (n) { return n.good + " " + n.pct + "%"; }).join(", ");
+    var held = c.stockpile.map(function (s) {
+      return s.good + " " + s.units + " held" + (s.price === null ? "" : " at " + s.price);
+    }).join("; ");
+    var serving = ui.shipsServing(snap, id);
+    return "<h3>" + ui.esc(c.name) + "</h3><p>Makes " + ui.esc(c.produces) + " (output x" + c.output.toFixed(2) + ")</p>" +
+      "<p>Needs: " + ui.esc(needs) + (c.demanding ? " · asking for a concession" : "") + "</p>" +
+      "<p>Stockpile: " + ui.esc(held) + "</p>" +
+      "<p>Ships: " + ui.esc(serving.length ? serving.join(", ") : "none serving it") + "</p>";
+  }
+  ui.showCard = function (id, x, y) {
+    if (!card || !ui.snap) return;
+    cardFor = id && ui.colony(id) ? { id: id, x: x, y: y } : null;
+    card.hidden = !cardFor;
+    if (!cardFor) return;
+    var html = cardHtml(ui.snap, id);
+    if (card.innerHTML !== html) card.innerHTML = html;
+    var w = card.offsetWidth, h = card.offsetHeight;
+    card.style.left = Math.max(6, Math.min(x + 16, window.innerWidth - w - 6)) + "px";
+    card.style.top = Math.max(6, y + 16 + h > window.innerHeight - 6 ? y - h - 12 : y + 16) + "px";
+  };
+
   /* ---- the controls under the chart ---- */
   function drawColonyBar() {
     var bar = document.getElementById("te-colonies");
@@ -287,7 +323,21 @@ window.TradeUI = (function () {
       '<button type="button" class="secondary te-sheet-close" data-te-act="close" aria-label="Close">✕</button><div class="te-sheet-body"></div>');
     sheet.setAttribute("role", "dialog");
     sheet.hidden = true;
-    document.body.append(sheet, live);
+    card = ui.el("div", "te-card", "te-card");
+    card.setAttribute("role", "tooltip");
+    card.hidden = true;
+    document.body.append(sheet, card, live);
+    var colonies = controls.querySelector("#te-colonies");
+    function focusCard(e) {
+      var id = e.target.getAttribute && e.target.getAttribute("data-colony");
+      if (!id || !e.target.matches(":focus-visible")) return;
+      var box = e.target.getBoundingClientRect();
+      e.target.setAttribute("aria-describedby", "te-card");
+      ui.showCard(id, box.left, box.bottom - 10);
+    }
+    colonies.addEventListener("focusin", focusCard);
+    colonies.addEventListener("focusout", function () { ui.showCard(null); });
+    window.addEventListener("scroll", function () { ui.showCard(null); }, true);
 
     document.addEventListener("click", function (e) {
       var target = e.target.closest && e.target.closest("[data-te-act]");
@@ -298,18 +348,23 @@ window.TradeUI = (function () {
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       var closed = ui.escape.some(function (fn) { return fn(); });
+      if (!closed && card && !card.hidden) { ui.showCard(null); closed = true; }
       if (!closed && ui.closeSheet()) closed = true;
       if (!closed && ui.routeStart) { ui.setStart(null); closed = true; }
       if (closed) { e.__pcMenuOpened = true; e.preventDefault(); }
     }, true);
 
     chart.decorators.push(decorate);
-    chart.on.node = function (id) { ui.pickColony(id); };
+    chart.on.hover = function (hit, e) {
+      ui.showCard(e && e.pointerType === "mouse" && !hit.ship ? hit.node : null, e && e.clientX, e && e.clientY);
+    };
+    chart.on.node = function (id) { ui.showCard(null); ui.pickColony(id); };
     chart.on.route = function (from, to) { ui.setStart(null); ui.openRoute([from, to]); };
     chart.on.empty = function () { if (ui.routeStart) ui.setStart(null); };
     ui.onSnapshot(function () {
       drawColonyBar();
       if (ui.sheetOpen()) drawSheet();
+      if (cardFor) ui.showCard(cardFor.id, cardFor.x, cardFor.y);
     });
   }
   ui.escape = []; // extra "close me on Escape" functions, tried before the sheet
