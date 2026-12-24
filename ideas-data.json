@@ -3780,6 +3780,978 @@
        "answered": false
       }
      ]
+    },
+    {
+     "code": "TM",
+     "title": "Teach the Machine: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A free lab where you write your own small examples and watch Pip's tree grow. You can try your own questions.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A tree drawing of what Pip learned that you can open after a lesson. You see the questions it asks and in what order.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Step through one example down the tree, one question at a time. A wrong answer is easy to follow.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A before-and-after strip showing which unseen cases changed when you flipped one switch. You see what each feature does.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A shelf about too few examples, where you add examples from a pool to fix Pip. You learn that data matters as much as features.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A shelf about wrong labels, where you find and correct the mislabelled examples. You learn why clean data matters.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A score of right answers as a row of lamps, one per unseen case. Progress is a picture, not a percent.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A side-by-side compare of two switch sets and their results. Choosing features gets clearer.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A plain glossary card for feature, training, test and shortcut. The words are one tap away.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A second kind of learner (nearest examples) on a few lessons, compared with the tree. You see that machines can learn in different ways.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A \"guess first\" prompt that asks which case Pip will miss before you test. You build intuition.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Sort the Failure Notebook by kind of mistake with a count for each. You see your patterns.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A fairness view that splits results by group on the Fair Treatment shelf, as two bars with words. Unfair results become visible.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A short sourced real-world story at the end of each shelf, opened only if you want it. The lesson connects to life.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Keep your best switch set visible on cleared lessons. You do not forget how you did it.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "TMP",
+     "title": "Teach the Machine: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Pip becomes a small robot that reacts silently: droops on a wrong guess, perks up on a right one. You get the wordless companion you like.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Each shelf is a job on a space station Pip is learning for, such as sorting signals or checking air. You help a learner do real work.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A shelf of Pip's wrong answers as collectible cards with a dry caption. You collect every mistake.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A trick-Pip mode where you build the case most likely to fool it. It is the build-breaking fun.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A branching choice at the end of each shelf about where Pip is allowed to make decisions, with several people's views and no right answer. You get viewpoints, not a lecture.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A parts wardrobe for Pip earned by cleared shelves. You get a small character designer.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A one-lesson quick session button for under five minutes. It suits a short break.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A radio moment where Pip repeats a phrase nobody taught it, opening an optional mystery across shelves. It is your unknown-signal story.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A half-asleep switch board with large toggles and one Train button. You can play from bed.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A two-friend challenge: one picks examples, the other picks features. You teach Pip together.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "CN",
+     "title": "Constellations: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "More seasons until all 88 constellations are in the atlas, each proved the same way. You can collect the whole sky.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A full sky map that places every constellation you have found in its real position. Your charts form one picture.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Toggle a faint drawing of what the figure is meant to be after you solve it, drawn by code. You see the animal or object.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A star card for each named star with its distance and colour from the data source. Stars become more than dots.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Draw stars with brightness sizes and real colour tints, labelled in text. The chart looks like the sky.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Mark a line as \"maybe\" with a faint style. You can try an idea and clear it in one tap.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "Deep-sky objects (nebulae, galaxies, clusters) as bonus finds inside solved charts, with sources. There is more to discover.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Pinch or scroll zoom on crowded charts. Close stars are easier to tap.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A replay that draws your finished figure line by line. Completing a chart feels like a reveal.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A best month and hemisphere line on each atlas card. You know when you could see it outside.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "A tonight view: give a month and rough latitude and see which of your found constellations are up, computed in the page. The game connects to the real sky without tracking you.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A story card with the traditional myth for each figure from a named source, including other cultures' names where a source gives them. You get several ways of seeing the same stars.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A memory mode that shows stars only and asks you to redraw a found figure. You learn the sky for real.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Highlight stars whose number is complete but still have candidate lines, as an optional assist. You see where to look next.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Atlas filters by season, size and found date. You browse your collection easily.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "CNP",
+     "title": "Constellations: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "An observatory on a space station where each finished chart lights a window and a small telescope robot turns toward it. You see progress as a scene.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A science-fiction sky with clearly invented constellations seen from another planet. You get space fiction puzzles.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A radio thread: a stranger asks you to chart the stars they can see so they can work out where they are. It is your earn-their-trust story.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A planisphere-style shelf that fills like a sticker book with a percentage. You collect every one.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A calm night mode where a solved chart stays up with slow drifting stars for a second screen. It suits late watching.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A foggy sky where mist clears from the atlas region around each chart you finish. It is your fading-fog liking applied to exploration.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A dry observer's log line after each figure (\"it looks nothing like a swan\"). You get the humour you like.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A make-your-own constellation on your found stars that is kept in your atlas with your name for it. You create something that stays.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A deep dark palette with warm star colours and a contrast check. It is easy on your eyes at night.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A two-friend chart where each sees only half the numbers and you talk it out. It needs teamwork.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "ZG",
+     "title": "Zero-G Shift: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A deck with gravity plates that stop a crate on a marked square and can be switched off once. You get a new planning idea.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A deck with a second loader you can swap to, each sliding on its own. The puzzles become two-part.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A preview line showing where a thrust would end before you make it, as an optional assist. You plan slides without miscounting.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A move list in arrows that you can tap to jump back to any step. You retrace a good start.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Bookmark a position and return to it later. You explore two ideas from the same point.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Replay your solution at speed once a bay is done. You watch the cargo fly into place.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A free bay builder using the solver to show par for your layout. You make your own shifts.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A marker for squares a crate can never leave, as an optional assist. Dead ends are visible early.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "An endless \"night shift\" of generated bays proved by the solver. You keep playing after 48.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A count of how many shortest routes a bay has, shown after solving. You know if yours was special.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A tiny trail behind sliding objects, toggleable. Motion is easier to follow.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A deck intro bay that shows the new part in one move. You learn it by trying.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A cargo label on each crate naming what is inside, shown on the manifest. Deliveries mean something.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "An isometric view option of the bay. The ship feels like a place.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A swipe-anywhere setting with a larger dead zone. Phone control is more forgiving.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "ZGP",
+     "title": "Zero-G Shift: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A small cargo robot rides with you and reacts silently to good and bad slides. You get a quiet companion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Delivered crates go to crew who leave two-line notes about what the cargo was for. You see who you helped.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A rescue deck where the crates are sleeping crew pods to guide to safe berths, with no harm possible. It is the helper role in space.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "An under-par hall for any bay beaten below the stored best or solved a new way. It rewards the clever find.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A strange-manifest mystery: odd cargo across decks adds up to what the Marrow is really carrying. You get an optional deduction story.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A souvenir shelf of one odd item per deck. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A dim hazard-light look with strong shapes on each crate. It gives the dark space mood and stays readable.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A two-loader co-op where each friend moves one loader by invite link. You must plan together.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A one-thumb layout with four large thrust buttons in reach. You can play from bed.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A shift summary window after several bays, mission-screen style. It suits your under-20-minute sessions.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "ML",
+     "title": "Mirror Lab: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A free bench where you place every piece type and your own sensors. You can play with light.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Colour mixing: a combiner piece joins S and L back to white, with sensors that need it. You get a new class of puzzle.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A delay or memory piece in a new chapter that toggles a gate when lit. Light starts doing logic.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A step view that extends the beam one cell at a time. You follow complex paths.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A ghost preview of the beam while a piece is held over a slot. You try places without dropping.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Show which pieces in your tray are still unused and whether the bench needs them, on request. You stop second-guessing.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Keep and reload one saved layout per bench. You can try another approach safely.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A spare-sensor bonus on each bench: an optional extra target to light as well. You get depth on solved benches.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Larger benches with pan and zoom on wide screens. Long puzzles become possible.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A piece card with a short demonstration loop for splitter, prism and filters. You understand each piece before using it.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A short sourced note on the real optics behind each piece. You learn a real fact if you want it.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "An endless drawer of generated benches the solver proves. You have new puzzles after 40.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "Highlight the piece that blocks a sensor when you tap a dark sensor. Debugging the beam is faster.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Glow strength and beam thickness settings. The beams suit your screen.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "big",
+       "text": "A relay station map where each chapter restores a light guide to another room. The benches add up to one repair.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "MLP",
+     "title": "Mirror Lab: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A lens-cleaning robot lives on the bench and turns toward lit sensors without speaking. You get a companion that shows mood.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Restoring a chapter lets a message through the light guide from someone far off, a little more each time. It is your signal story.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A prism shelf of one collectible crystal per chapter and per special solve. You collect them all.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A \"light where it should not be\" log for solutions that use fewer pieces than intended or loop strangely. It rewards breaking the bench.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A dark room that stays black except where the beam reaches, revealing drawn scenery as you solve. Pictures show your progress.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A two-friend bench with each player holding half the tray. It needs talking.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A calm mode where a solved bench slowly shifts colours for a second screen. It is relaxing to leave on.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Three open goals from different chapters on the opening screen as a mission window. You choose your order.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A science-fiction chapter with invented light that bends by made-up rules, each explained. You get fiction that explains its own science.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A tap-to-cycle phone control with large slots. You can play half asleep.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RD",
+     "title": "Radio Decode: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A make-a-message desk where you encode your own line with any chain of tools. You learn codes from the sending side.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A sixth band with a few new ciphers such as a polybius square and base64. You get new things to learn.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A frequency-count bar chart helper for letter ciphers. You can crack shifts by reasoning.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A side-by-side worksheet that shows each step of a two-step decode. You see what each tool did.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Sticky scratch notes per message. Your work is kept.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A tools-free challenge that asks you to decode a short message by hand with a reference card. You learn the codes properly.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A guess-the-cipher medal for picking the right tool first. Recognising codes is rewarded.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A waterfall-style signal drawing that looks different for each encoding. The signal itself is a clue.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A sortable Logbook with a timeline of Wren's entries. The story reads in order.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A Toolkit card history note for each cipher with a named source. You learn where it came from.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "Unmarked side stations hidden between the numbers on the dial, with bonus messages. Turning the dial becomes exploring.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A light flash view of Morse as a companion to the text, with a speed control. It shows how Morse reads in the world.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "An endless practice station of generated messages from a written word list, checked to decode. You keep practising.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A copy-to-worksheet button that moves decoded text into the next tool. Chains are quicker.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Larger dial and keyboard step keys with a jump to the next unsolved station. Tuning is easier.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RDP",
+     "title": "Radio Decode: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "You can reply to Wren in a few chosen lines, and Wren's trust in you changes what they send next. It is your earn-their-trust story.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A late reveal thread suggesting Wren may be a version of you, with several endings you can revisit. It is your own story sketch.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A silent post robot that turns its lamp toward the strongest signal. You get a wordless companion.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A room view of Cold Harbour Post where found messages add objects to the desk and wall. Progress is a picture.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A code stamp sticker book, one per cipher and band, with a percentage. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A night radio mode that leaves the scope drifting with a dim lamp. It suits watching or dozing.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-friend listening post: one has the signal, the other the key. You have to talk it out.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A hidden-code log: find messages inside messages, such as first letters. It rewards sharp eyes.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A fog-bound harbour outside the window that clears a little with each band. Your work changes the world.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A dry station note on the wall after each band. It gives the humour you like.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "PIC",
+     "title": "Picture Grid: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A draw-your-own editor that accepts a picture only when line logic alone can solve it. You make puzzles that are fair.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A colour gallery where clues carry a colour and a letter. You get a new way to play nonograms.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A wall that joins small solved tiles into one large mural. Short puzzles build a big picture.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Drag along a row to fill many cells with a running count beside the pointer. Long runs stop being fiddly.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Automatically grey each clue number as its block is placed, not only the whole line. You track progress inside a row.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Zoom and a sticky clue margin on large grids. Phones can handle 15 by 15.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A tentative mark in a third style that you can keep or wipe. You can reason about a guess safely.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A reveal animation where the finished picture gains soft shading. Solving has a payoff.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A two-line caption on each hung picture naming the object. The gallery is worth browsing.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A new gallery of real space objects and instruments with a sourced note each. The pictures teach a little.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "An endless gallery of generated pictures proved solvable by lines. You keep playing after 60.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A tutorial overlay on any grid that shows one overlap trick using your own puzzle. You learn technique in place.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A progress thumbnail on unfinished pictures in the picker. You find what you left half done.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A choice to arrange and reorder hung pictures. The wall becomes yours.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A second medal for solving without any wrong fill, which never removes the first. You get an optional clean goal.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "PICP",
+     "title": "Picture Grid: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A walkable low-poly gallery corridor where your pictures hang and new rooms open. You see your collection as a place.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Each finished gallery wakes one object in the pictures as a short animation. Your pictures come alive.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A quiet curator robot that stops to look at each new picture. You get a companion with no words.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A story in pictures: one gallery's images, hung in order, show what happened on the station. You deduce it yourself.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A half-asleep mode with fill and dot as two big buttons and one row highlighted. It is easy from bed.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A shelf of frames earned by gallery, any picture can use any frame. It gives a small collector reward.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-friend grid where one sees row clues and the other column clues. You solve it by talking.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "An unpacking-style frame: solving a picture places the pictured object into a room. You get calm tidy-up satisfaction with a new twist.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A dark gallery theme with warm spotlights. It is moody and readable.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A \"one more picture\" prompt that picks a five-minute grid. It suits short sessions.",
+       "answered": false
+      }
+     ]
     }
    ]
   },

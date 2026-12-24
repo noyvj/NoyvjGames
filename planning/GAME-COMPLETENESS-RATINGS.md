@@ -73,3 +73,9 @@ First rating for every quick-idea game that is built and on the hub (TODO C-2). 
 | Reaction Bench | 3 | 20 | Only 15 periodic-table tiles can light, short of the "fill a periodic table" idea |
 | Rule Finder | 4 | 15 | 48 cases with fairness proofs; no make-your-own or endless |
 | Slingshot | 4 | 15 | 36 missions and a Moon Atlas; no free flight |
+| Teach the Machine | 4 | 15 | 40 lessons on five shelves with a Failure Notebook; no open play with your own examples |
+| Constellations | 4 | 15 | 40 charts of the 88 constellations, atlas and notes; room to collect the rest |
+| Zero-G Shift | 4 | 15 | 48 proved bays with manifest and medals; polish and extras only |
+| Mirror Lab | 4 | 15 | 40 proved benches, five piece types beyond mirrors; no free bench |
+| Radio Decode | 4 | 15 | 50 messages, eight decoders; story is short entries only |
+| Picture Grid | 4 | 15 | 60 pictures in six galleries with full assists; extras only |
