@@ -31,6 +31,7 @@ if str(SHARED_DIR) not in sys.path:
     sys.path.insert(0, str(SHARED_DIR))
 
 ELEMENT_IDS = [
+    "easy-tip",  # AN-17
     "chain-flow",
     "stage-extract",
     "stage-discard",
