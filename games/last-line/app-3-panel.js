@@ -84,9 +84,7 @@
         holder.appendChild(up);
         holder.appendChild(el("p", "note", "Next level: " + statLine(t.next) + "."));
       }
-      var sell = A.button(null, "Sell (" + t.sell + " gold)", function () {
-        A.askThen("last-line-sell", "Sell this " + t.name + " for " + t.sell + " gold?", "Sell it", function () { send({ action: "sell", pad: pad.cell }); }, true);
-      });
+      var sell = A.button(null, "Sell (" + t.sell + " gold)", function () { A.askSell(pad); });
       sell.disabled = over;
       sell.setAttribute("data-testid", "last-line-sell");
       holder.appendChild(sell);
@@ -102,6 +100,11 @@
       holder.appendChild(row);
     });
   }
+
+  A.askSell = function (pad) {
+    var t = pad.tower;
+    A.askThen("last-line-sell", "Sell this " + t.name + " for " + t.sell + " gold?", "Sell it", function () { send({ action: "sell", pad: pad.cell }); }, true);
+  };
 
   function renderRun() {
     var v = A.view, c = v.campaign.current;
