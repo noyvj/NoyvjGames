@@ -22,15 +22,23 @@
     meter($("enemy-fill"), run.enemy.hp, run.enemy.hp_max);
     setText($("enemy-num"), run.enemy.hp + "/" + run.enemy.hp_max);
     var list = $("intents");
-    A.rebuild(list, run.intents.map(function (i) { return i.text; }).join("|"), function () {
+    var pressable = A.intentsPressable();
+    A.rebuild(list, pressable + run.intents.map(function (i) { return i.text; }).join("|"), function () {
       run.intents.forEach(function (intent, k) {
         var li = el("li", "intent intent-" + intent.kind);
-        li.appendChild(el("span", "intent-when", WHEN[k]));
+        var holder = li;
+        if (pressable) {
+          holder = A.button("intent-card");
+          holder.setAttribute("data-key", "intent-" + k);
+          holder.setAttribute("data-intent", String(k));
+          holder.setAttribute("aria-label", WHEN[k] + ": " + intent.text + ". " + intent.long);
+          li.appendChild(holder);
+        } else li.title = intent.long;
+        holder.appendChild(el("span", "intent-when", WHEN[k]));
         var mark = el("span", "intent-mark", INTENT_MARKS[intent.kind]);
         mark.setAttribute("aria-hidden", "true");
-        li.appendChild(mark);
-        li.appendChild(el("strong", "intent-text", intent.text));
-        li.title = intent.long;
+        holder.appendChild(mark);
+        holder.appendChild(el("strong", "intent-text", intent.text));
         list.appendChild(li);
       });
     });

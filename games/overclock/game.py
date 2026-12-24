@@ -31,6 +31,7 @@ from content import CONTENT
 from engine import DIFFICULTIES
 from goals import goals
 import hints
+import look
 from progress import Progress
 from run import Run, ring_problem
 import view as views
@@ -321,6 +322,11 @@ def handle(request_json):
         return json.dumps({"error": "bad request"})
     message = _act(GAME, request)
     return json.dumps(GAME.view(message))
+
+
+def peek(request_json):
+    """A read-only question about the fight (look.py): the answer as JSON. Changes nothing."""
+    return look.answer(GAME, request_json)
 
 
 def get_state():

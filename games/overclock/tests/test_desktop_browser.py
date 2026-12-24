@@ -84,3 +84,17 @@ def test_the_heat_gauge_marks_where_an_overclock_would_end(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_pointing_at_an_intent_previews_the_damage(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            engage(page)
+            page.hover('#intents [data-intent="0"]')
+            assert "This turn" in page.inner_text("#hover-card") and "Hull 32 to 26." in page.inner_text("#hover-card")
+            page.keyboard.press("Escape")
+            assert not page.is_visible("#hover-card")
+            assert page.page_errors == []
+        finally:
+            browser.close()

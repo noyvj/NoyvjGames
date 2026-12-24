@@ -57,7 +57,8 @@
     var saved = A.lsGet(A.STORE_KEY);
     var count = medalsIn(saved);
     if (choice === "new" && !count) saved = null;
-    A.engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state") };
+    A.engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state"),
+      peek: pyodide.globals.get("peek") };
     if (saved && saved !== "{}") {
       A.lsSet(A.BACKUP_KEY, saved);      // kept until the next good save, so a load problem can never cost the player a game
       try { A.engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
