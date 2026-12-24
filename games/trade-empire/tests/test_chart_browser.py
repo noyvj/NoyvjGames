@@ -96,3 +96,27 @@ def test_hovering_or_focusing_a_colony_shows_its_needs_stockpile_and_ships(base)
         page.keyboard.press("Tab")
         assert "Cryo" in card.inner_text()
         assert page.errors == []
+
+
+def test_right_clicking_a_ship_offers_send_priority_rename_and_history(base):
+    with desktop(base) as page:
+        page.click("#ship-1-label", button="right")
+        menu = page.locator("#te-menu:not([hidden])")
+        assert all(word in menu.inner_text() for word in ("Send to colony", "Priority: normal", "Rename", "history"))
+        menu.locator("button", has_text="Priority").click()
+        menu.locator("button", has_text="high priority").click()
+        assert page.evaluate("JSON.parse(localStorage['te-priority'])") == {"1": "high"}
+        page.click("#ship-1-panel .te-orders-button")
+        menu.locator("button", has_text="Rename").click()
+        page.fill("#te-sheet input[name=name]", "Old Faithful")
+        page.press("#te-sheet input[name=name]", "Enter")
+        page.wait_for_function("document.querySelector('#ship-1-label').textContent.includes('Old Faithful')")
+        page.click("#ship-1-panel .te-orders-button")
+        menu.locator("button", has_text="Send to colony").click()
+        menu.locator("button", has_text="Ferrum Forge").click()
+        assert state(page, "s.ships['1'].destination") == "ferrum"
+        point = page.evaluate("TradeChart.toClient(TradeChart.view.layout.ships['2'])")
+        page.mouse.click(point[0], point[1], button="right")
+        menu.locator("button", has_text="history").click()
+        assert "History of Ship 2" in page.locator("#te-sheet:not([hidden])").inner_text()
+        assert page.errors == []

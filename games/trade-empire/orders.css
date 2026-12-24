@@ -32,3 +32,6 @@ html[data-theme="light"] .te-sheet { background: #ffffff; color: #1b2033; border
 .te-card h3 { margin: 0 0 0.25rem; font-size: 0.86rem; }
 .te-card p { margin: 0.15rem 0; line-height: 1.35; }
 html[data-theme="light"] .te-card { background: #ffffff; color: #1b2033; }
+
+.te-form { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: end; font-size: 0.85rem; }
+.te-form input, .te-form select { font: inherit; padding: 0.35rem 0.5rem; border-radius: 8px; min-height: 44px; box-sizing: border-box; max-width: 100%; }

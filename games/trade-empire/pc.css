@@ -169,3 +169,13 @@ html[data-layout="pc"] #map-panel .te-btn { min-height: 30px; min-width: 32px; p
 html[data-layout="pc"] #map-panel.te-full { position: fixed !important; inset: 0; z-index: 90; margin: 0; border-radius: 0; background: #070914; max-height: none; }
 html[data-layout="pc"][data-theme="light"] #map-panel.te-full { background: #f4f1e8; }
 html[data-layout="pc"] .te-sheet { left: auto; right: 0.8rem; bottom: 4rem; transform: none; }
+
+/* R4-TEPC-3: the ship menu */
+.te-menu { position: fixed; z-index: 700; display: grid; gap: 0.2rem; min-width: 12rem; max-width: 18rem; max-height: 80vh; overflow-y: auto;
+  background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 12px; padding: 0.4rem; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); }
+.te-menu[hidden] { display: none; }
+.te-menu .te-btn { width: 100% !important; min-height: 32px; justify-content: flex-start; text-align: left; }
+.te-menu-title { margin: 0.1rem 0.4rem; font-weight: 700; font-size: 0.82rem; }
+html[data-theme="light"] .te-menu { background: #ffffff; color: #1b2033; }
+html[data-layout="pc"] #pc-side .te-orders-button { min-height: 28px; margin-left: auto; font-size: 0.7rem; padding: 0.1rem 0.5rem; }
+html[data-layout="pc"] #pc-side .ship-header { display: flex; align-items: center; }

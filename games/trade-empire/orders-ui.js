@@ -202,6 +202,59 @@ window.TradeUI = (function () {
     if (chart) chart.redraw();
   };
 
+  /* ---- one ship: priority, rename and history (R4-TEPC-3, R4-TEMO-3) ---- */
+  ui.priority = function (id) { return ui.get("priority", {})[id] || "normal"; };
+  ui.setPriority = function (id, level) {
+    var all = ui.get("priority", {});
+    if (level === "normal") delete all[id]; else all[id] = level;
+    ui.set("priority", all);
+    var ship = ui.ship(id);
+    ui.say((ship ? ship.name : "Ship " + id) + ": " + level + " priority");
+    ui.refresh();
+    if (chart) chart.redraw();
+  };
+  ui.openRename = function (id) {
+    ui.openSheet(function () {
+      var ship = ui.ship(id);
+      if (!ship) return null;
+      return { title: "Rename " + ship.name, html:
+        "<form class='te-form' data-te-form='rename' data-ship='" + ui.esc(id) + "'><label>New name <input name='name' data-key='rename-input' " +
+        "maxlength='24' value='" + ui.esc(ship.name).replace(/'/g, "&#39;") + "'></label> " +
+        "<button type='submit' class='secondary te-btn'>Save name</button></form>" +
+        "<p>" + ui.button("Restore the default name", "resetName", { ship: id }) + "</p>" };
+    });
+  };
+  ui.forms = {
+    rename: function (form) {
+      if (!ui.call("rename", { ship: form.getAttribute("data-ship"), name: form.elements.name.value })) return;
+      ui.closeSheet();
+      ui.refresh();
+      ui.say("Ship renamed");
+    }
+  };
+  ui.actions.resetName = function (data) {
+    ui.call("reset_name", { ship: data.ship });
+    ui.closeSheet();
+    ui.refresh();
+  };
+  ui.openHistory = function (id) {
+    ui.openSheet(function () {
+      var ship = ui.ship(id);
+      if (!ship) return null;
+      var goods = Object.keys(ship.unitsByGood).map(function (g) { return g + " " + ship.unitsByGood[g]; }).join(", ");
+      var trips = ship.trips.slice().reverse().map(function (t) {
+        return "<li>" + ui.esc(ui.colonyName(t.from)) + " → " + ui.esc(ui.colonyName(t.to)) + ": " +
+          (t.qty ? t.qty + " " + ui.esc(t.good) + " for " + t.credits + " credits" : "cargo lost on the route, " + t.credits + " paid") + "</li>";
+      }).join("");
+      return { title: "History of " + ship.name, html:
+        "<p>Earned " + ship.earned + " credits from " + ship.units + " units delivered in " + ship.owned + " ticks of service.</p>" +
+        "<p>Goods: " + ui.esc(goods || "nothing delivered yet") + ". Round trips on the current route: " + ship.roundTrips + "." +
+        (ship.captain ? " Captain: " + ui.esc(ship.captain) + "." : "") + "</p>" +
+        (ship.lastRoute ? "<p>Last route: " + ship.lastRoute.map(function (c) { return ui.esc(ui.colonyName(c)); }).join(" ⇄ ") + "</p>" : "") +
+        "<h3>Trips since you opened the game</h3>" + (trips ? "<ul class='te-list'>" + trips + "</ul>" : "<p>None yet.</p>") };
+    });
+  };
+
   /* ---- chart drawing: kept lines, the line being dragged, the chosen starting colony ---- */
   function line(ctx, a, b, color, width, dash) {
     ctx.strokeStyle = color;
@@ -232,6 +285,14 @@ window.TradeUI = (function () {
       ctx.fill();
     });
     if (chart.draft && nodes[chart.draft.from]) line(ctx, nodes[chart.draft.from], chart.draft.to, "#ffffff", 3, [4, 4]);
+    Object.keys(view.layout.ships).forEach(function (id) {
+      var level = ui.priority(id), at = view.layout.ships[id];
+      if (level === "normal") return;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(level === "high" ? "▲" : "▼", at[0], at[1] - 10);
+    });
     var start = ui.routeStart && nodes[ui.routeStart];
     if (start) {
       ctx.strokeStyle = "#ffffff";
@@ -343,6 +404,12 @@ window.TradeUI = (function () {
       var target = e.target.closest && e.target.closest("[data-te-act]");
       var action = target && ui.actions[target.getAttribute("data-te-act")];
       if (action) action(target.dataset, e, target);
+    });
+    document.addEventListener("submit", function (e) {
+      var name = e.target.getAttribute && e.target.getAttribute("data-te-form");
+      if (!name || !ui.forms[name]) return;
+      e.preventDefault();
+      ui.forms[name](e.target);
     });
     // Capture, so an Escape that closes something of ours does not also open the Desktop menu (pc-shell.js).
     document.addEventListener("keydown", function (e) {
