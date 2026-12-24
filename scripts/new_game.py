@@ -12,7 +12,8 @@ Base files:  CLAUDE.md (pitch and milestone table from the plan), BUILD-STATUS.m
              tests/conftest.py (puts the game folder and tools/ on sys.path), tools/ (empty).
 --page adds: index.html (shell, then scripts/wire-shared-includes.py adds the site-wide includes),
              style.css, app.js (boots Pyodide, loads ENGINE_MODULES, runs game.py, shows the view),
-             game.py (handle / get_state / load_state, the save contract), changelog.json,
+             game.py (handle / needs / get_state / load_state, the save contract), modules.json (lazy packs:
+             chapters after the first load when first opened, planning/game-template.md), changelog.json,
              achievements.json, tests/test_shell.py (the contract holds before any feature exists).
 """
 import json
@@ -97,6 +98,8 @@ Read the plan first: it holds the design every milestone follows. Then `BUILD-ST
 - Pyodide Python, plain HTML/CSS, no build step. Engine modules are plain Python with no DOM (the Signal / Lexis
   pattern): `game.py` is the entry point (`handle(json) -> json`, plus `get_state()` / `load_state()` for the
   shared save widget); `app.js` is glue only.
+- Content in chapters loads on first open: chapter 1 is in `ENGINE_MODULES` (app.js), each later chapter is a
+  lazy pack in `modules.json` and in `CHAPTER_PACKS` (game.py). See "Chapter content" in `planning/game-template.md`.
 - No audio files. Nothing timed, nothing lost, no luck needed for 100% (the site's standing rules).
 
 ## Milestones
@@ -138,9 +141,17 @@ for path in (GAME_DIR, GAME_DIR / "tools"):
     if page:
         put(gdir / "game.py", f'''"""{name} -- the engine entry point. handle(json) -> json is the only thing the page calls; get_state()
 and load_state() are the shared save widget's contract (planning/SAVE-BUTTON-INTEGRATION.md): a save is a
-plain JSON dict, old saves always load, and a new key appears only when its value is not the default."""
+plain JSON dict, old saves always load, and a new key appears only when its value is not the default.
 
+needs(json) -> JSON list names the lazy packs (modules.json) a request needs before it is sent, so chapters
+after the first load when first opened (planning/game-template.md, "Chapter content")."""
+
+import importlib
 import json
+
+# chapter id (as a request names it) -> (module name, pack id in modules.json). Chapter 1 is not listed: it goes
+# in ENGINE_MODULES (app.js) and loads with the page.
+CHAPTER_PACKS = {{}}
 
 STATE = {{"started": False}}
 
@@ -163,6 +174,25 @@ def handle(request_json):
     return json.dumps({{"view": _view()}})
 
 
+def _loaded(module):
+    try:
+        importlib.import_module(module)
+    except ImportError:
+        return False
+    return True
+
+
+def needs(request_json):
+    """Pack ids for a request that names a "chapter", or a saved game ({{"action": "load", "save": state}}) that does."""
+    try:
+        req = json.loads(request_json)
+        source = req.get("save") if req.get("action") == "load" else req
+        entry = CHAPTER_PACKS.get(str(source.get("chapter")))
+    except (TypeError, ValueError, AttributeError):
+        return "[]"
+    return json.dumps([entry[1]] if entry and not _loaded(entry[0]) else [])
+
+
 def get_state():
     out = {{}}
     if STATE["started"]:
@@ -180,7 +210,9 @@ def load_state(data):
  * shows the engine's view. Every rule lives in Python (game.py and the modules it imports). */
 (function () {{
   "use strict";
-  var ENGINE_MODULES = [];   // the game's .py modules besides game.py, added milestone by milestone
+  // The .py modules besides game.py that load with the page (the engine and chapter 1), added milestone by
+  // milestone. Later chapters do NOT go here: they are lazy packs in modules.json.
+  var ENGINE_MODULES = [];
   var engine = null;
   var STORE_KEY = "{slug}-state";
 
@@ -188,7 +220,22 @@ def load_state(data):
   function lsGet(k) {{ try {{ return localStorage.getItem(k); }} catch (e) {{ return null; }} }}
   function lsSet(k, v) {{ try {{ localStorage.setItem(k, v); }} catch (e) {{ /* private mode: play still works */ }} }}
 
+  // the lazy packs (chapters) a request needs before the engine can answer it
+  function packsFor(request) {{
+    return window.NoyvjPacks ? JSON.parse(engine.needs(JSON.stringify(request))) : [];
+  }}
+
   function send(request) {{
+    var packs = packsFor(request);
+    if (!packs.length) return sendNow(request);
+    // behind the loader's own card; "Not now" or a failed download changes nothing
+    window.NoyvjPacks.requires(packs).then(
+      function () {{ sendNow(request); }},
+      function (err) {{ $("engine-status").textContent = err.message; }});
+    return null;
+  }}
+
+  function sendNow(request) {{
     var view = JSON.parse(engine.handle(JSON.stringify(request))).view;
     render(view);
     lsSet(STORE_KEY, JSON.stringify(engine.getState().toJs({{ dict_converter: Object.fromEntries }})));
@@ -201,16 +248,22 @@ def load_state(data):
 
   async function boot() {{
     var pyodide = await window.loadPyodide();
-    for (var i = 0; i < ENGINE_MODULES.length; i++) {{
-      var source = await (await fetch(ENGINE_MODULES[i], {{ cache: "no-cache" }})).text();
-      pyodide.FS.writeFile(ENGINE_MODULES[i], source, {{ encoding: "utf8" }});
-    }}
+    // fetched side by side: one after another would cost a round trip per file
+    await Promise.all(ENGINE_MODULES.map(async function (name) {{
+      var source = await (await fetch(name, {{ cache: "no-cache" }})).text();
+      pyodide.FS.writeFile(name, source, {{ encoding: "utf8" }});
+    }}));
     await pyodide.runPythonAsync(await (await fetch("game.py", {{ cache: "no-cache" }})).text());
     window.pyodide = pyodide;   // the shared save widget looks for it
-    engine = {{ handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state") }};
+    engine = {{ handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state"), needs: pyodide.globals.get("needs") }};
     var saved = lsGet(STORE_KEY);
     if (saved && saved !== "{{}}") {{
-      try {{ engine.loadState(pyodide.toPy(JSON.parse(saved))); }} catch (e) {{ /* a bad save never blocks play */ }}
+      try {{
+        var data = JSON.parse(saved);
+        var packs = packsFor({{ action: "load", save: data }});   // the saved chapter first
+        if (packs.length) await window.NoyvjPacks.requires(packs, {{ soft: true }});
+        engine.loadState(pyodide.toPy(data));
+      }} catch (e) {{ /* a bad save never blocks play */ }}
     }}
     $("engine-status").textContent = "";
     send({{ action: "view" }});
@@ -243,6 +296,7 @@ def load_state(data):
 </main>
 <!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/lazy-packs.js" data-game-id="{slug}" data-manifest="modules.json"></script>
 <script src="app.js"></script>
 </body>
 </html>
@@ -253,12 +307,14 @@ body {{ margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 syste
 #game {{ max-width: 960px; margin: 0 auto; padding: 16px; }}
 button {{ font: inherit; min-height: 44px; padding: 0 16px; }}
 ''', made)
+        put(gdir / "modules.json", json.dumps({"version": 1, "game": slug, "packs": []}, indent=2) + "\n", made)
         put(gdir / "changelog.json", json.dumps({"changelog": []}, indent=2) + "\n", made)
         put(gdir / "achievements.json", json.dumps({"game": slug, "achievements": []}, indent=2) + "\n", made)
         put(gdir / "tests" / "test_shell.py", f'''"""The save contract holds before any feature exists: a fresh state saves as an empty dict, survives a
 round trip, and junk never breaks loading."""
 
 import json
+from pathlib import Path
 
 import game
 
@@ -277,6 +333,23 @@ def test_state_round_trips_through_json():
     game.handle(json.dumps({{"action": "reset"}}))
     assert game.load_state(saved) is True
     assert game.get_state() == saved
+
+
+def test_a_later_chapter_asks_for_its_pack_until_it_is_on_the_page(monkeypatch):
+    monkeypatch.setitem(game.CHAPTER_PACKS, "2", ("chapter_that_is_not_loaded", "chapter-2"))
+    assert json.loads(game.needs(json.dumps({{"action": "open", "chapter": 2}}))) == ["chapter-2"]
+    assert json.loads(game.needs(json.dumps({{"action": "load", "save": {{"chapter": "2"}}}}))) == ["chapter-2"]
+    monkeypatch.setitem(game.CHAPTER_PACKS, "2", ("json", "chapter-2"))
+    assert game.needs(json.dumps({{"action": "open", "chapter": 2}})) == "[]"
+    assert game.needs("not json") == "[]" and game.needs("[]") == "[]"
+
+
+def test_modules_json_and_chapter_packs_agree():
+    root = Path(game.__file__).parent
+    packs = {{p["id"]: p["url"] for p in json.loads((root / "modules.json").read_text(encoding="utf-8"))["packs"]}}
+    for module, pack_id in game.CHAPTER_PACKS.values():
+        assert packs.get(pack_id) == module + ".py"
+        assert (root / (module + ".py")).is_file()
 
 
 def test_junk_never_breaks_loading():

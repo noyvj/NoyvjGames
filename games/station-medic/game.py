@@ -19,6 +19,11 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   hint                     climb one more rung of the hint ladder (nudge, hint, answer)
   hint_do                  do what the answer rung says (after the answer rung)
   reset                    start over (everything)
+
+Chapters 2 to 8 are lazy packs (modules.json, LZ-5). `needs(request_json)` names the pack a request needs before it is sent
+(app.js loads it first); `handle` declines, and changes nothing, when a shift's chapter is not on the page. A saved shift in a
+chapter that is not loaded is kept in `Game.waiting`, shown as soon as the chapter arrives and written back unchanged by
+`get_state` meanwhile.
 """
 
 import json
@@ -69,6 +74,7 @@ class Game:
         self.tiers = {"easy": {}, "hard": {}}  # shift id -> best seal earned on that difficulty (Normal seals are `best`)
         self.rung = 0
         self.helped = False                  # the answer rung did something on this shift (not saved): no Hard seal for it
+        self.waiting = None                  # the saved shift whose chapter has not loaded yet (see load)
         self._enter(self.cur)
 
     # ---- the current shift --------------------------------------------------------------------------------------------
@@ -102,8 +108,9 @@ class Game:
     def to_dict(self):
         """Only what differs from a fresh game is written, so old and new saves stay compatible."""
         data = {}
-        if self.cur != progress.ORDER[0]:
-            data["cur"] = self.cur
+        cur = self.waiting or self.cur
+        if cur != progress.ORDER[0]:
+            data["cur"] = cur
         if self.best:
             data["best"] = dict(self.best)
         runs = {sid: list(t) for sid, t in self.runs.items() if t}
@@ -152,13 +159,24 @@ class Game:
         for sid in progress.ORDER:
             tokens = raw_runs.get(sid)
             if isinstance(tokens, list) and 0 < len(tokens) <= MAX_TOKENS and progress.shift_open(self.best, sid):
+                if not progress.loaded(sid):      # kept as it is; _enter replays and checks it when the shift is opened
+                    self.runs[sid] = list(tokens)
+                    continue
                 st, _infos = sh.replay(compiled(sid), tokens)
                 if st is not None and not compiled(sid).done(st):
                     self.runs[sid] = list(tokens)
         cur = data.get("cur")
         if not (cur in progress.DATA and progress.shift_open(self.best, cur)):
             cur = progress.ORDER[0]
-        self._enter(cur)
+        self.waiting = None if progress.loaded(cur) else cur
+        self._enter(progress.ORDER[0] if self.waiting else cur)
+
+    def adopt_waiting(self):
+        """Go to the saved shift once its chapter is on the page."""
+        if self.waiting and progress.loaded(self.waiting):
+            sid, self.waiting = self.waiting, None
+            self._stash()
+            self._enter(sid)
 
     def facts(self):
         """What the goals and achievements are computed from."""
@@ -166,8 +184,8 @@ class Game:
         found, _total = codex.counts(self.rec_cured, self.rec_cures, self.rec_tests, self.best)
         clean = [sid for sid in progress.ORDER if self.best.get(sid) == 3]
         return {"done": t["done"], "clean": t["clean"], "chapters_done": t["chapters_done"], "scans": self.tally["scans"],
-                "cold_clean": sum(1 for sid in clean if progress.DATA[sid].get("beds")),
-                "tally_clean": sum(1 for sid in clean if progress.DATA[sid].get("robots")),
+                "cold_clean": sum(1 for sid in clean if progress.META[sid]["beds"]),
+                "tally_clean": sum(1 for sid in clean if progress.META[sid]["robots"]),
                 "records": found, "crew_told": codex.crew_told(self.best)}
 
     def open_chapters(self):
@@ -270,11 +288,11 @@ class Game:
             is_open = progress.chapter_open(self.best, c["index"])
             entries = []
             for number, sid in enumerate(c["shifts"], start=1):
-                d = progress.DATA[sid]
+                d = progress.META[sid]
                 g = progress.effective(self.best, self.tiers, sid, difficulty)
                 entries.append({"id": sid, "name": d["title"], "number": number, "open": is_open, "grade": g,
                                 "grade_name": GRADE_LABEL[g], "current": sid == self.cur,
-                                "patients": len(d["patients"]), "started": sid in self.runs and sid != self.cur})
+                                "patients": len(d["crew"]), "started": sid in self.runs and sid != self.cur})
             out.append({"id": c["id"], "name": c["name"], "blurb": c["blurb"], "open": is_open,
                         "done": sum(1 for e in entries if e["grade"]),
                         "total": len(c["shifts"]), "shifts": entries})
@@ -283,7 +301,6 @@ class Game:
     def view(self, message="", ok=True):
         case = self.case
         ch = progress.CHAPTERS[progress.CHAPTER_OF[self.cur]]
-        d = progress.DATA[self.cur]
         done = case.done(self.st)
         cost = case.total_cost(self.st)
         seal = progress.effective(self.best, self.tiers, self.cur, difficulty)
@@ -292,7 +309,7 @@ class Game:
             "shift": {"id": self.cur, "title": case.title, "intro": case.intro, "chapter": ch["name"], "number": ch["shifts"].index(self.cur) + 1,
                       "of": len(ch["shifts"]), "best": seal, "best_name": GRADE_LABEL[seal],
                       "cost": cost, "grade_now": sh.grade_for(cost, difficulty), "grade_now_name": GRADE_LABEL[sh.grade_for(cost, difficulty)], "done": done,
-                      "borrowed": self.st[2], "scene": render.scene(case.beds), "patients_n": len(d["patients"])},
+                      "borrowed": self.st[2], "scene": render.scene(case.beds), "patients_n": len(case.patients)},
             "patients": [self._patient_view(p) for p in range(len(case.patients))],
             "sheet": self._sheet(), "cabinet": self._cabinet(),
             "log": self.log[-LOG_KEEP:], "result": self.result,
@@ -376,7 +393,7 @@ class Game:
             line = "Rough, but everyone is settled. Restore the shift to try for a cleaner one."
         self.result = {"cost": cost, "grade": grade, "grade_name": GRADE_LABEL[grade], "new_best": new_best, "best": shown,
                        "best_name": GRADE_LABEL[shown], "line": line, "difficulty": difficulty, "note": note,
-                       "normal_grade_name": GRADE_LABEL[normal_grade] if difficulty != "normal" else "", "beats": codex.beats_for(self.cur), "next": nxt, "next_name": progress.DATA[nxt]["title"] if nxt else ""}
+                       "normal_grade_name": GRADE_LABEL[normal_grade] if difficulty != "normal" else "", "beats": codex.beats_for(self.cur), "next": nxt, "next_name": progress.META[nxt]["title"] if nxt else ""}
 
     def _stash(self):
         """Keep the unfinished actions of the shift being left."""
@@ -422,6 +439,32 @@ def _rung_cap():
     return 2 if difficulty == "hard" else 3
 
 
+NOT_LOADED = "That chapter has not loaded yet. Connect to the internet once to download it."
+
+
+def needs(request_json):
+    """The lazy packs (as a JSON list of ids) a request needs before it is sent. {"action": "load", "save": state} asks for
+    the packs a saved game needs before load_state."""
+    try:
+        request = json.loads(request_json)
+        action = request.get("action")
+        save = request.get("save")
+    except (ValueError, AttributeError):
+        return "[]"
+    sid = None
+    if action == "open":
+        sid = game.waiting
+    elif action == "pick":
+        sid = request.get("shift")
+    elif action == "next":
+        sid = progress.next_shift(game.best, game.cur)
+    elif action == "load" and isinstance(save, dict):
+        sid = save.get("cur")
+    if not isinstance(sid, str) or sid not in progress.CHAPTER_OF or progress.loaded(sid):
+        return "[]"
+    return json.dumps([progress.pack_of(sid)])
+
+
 def handle(request_json):
     global difficulty
     try:
@@ -433,17 +476,21 @@ def handle(request_json):
     g = game
     action = request.get("action")
     ok, message = True, ""
+    if action not in ("open", "difficulty", "hint"):
+        g.waiting = None                     # playing on: the player keeps what they are doing now
     if action == "open":
-        pass
+        g.adopt_waiting()
     elif action == "reset":
         g.__init__()
         message = "Starting over."
     elif action == "pick":
         sid = request.get("shift")
-        if sid not in progress.DATA:
+        if not isinstance(sid, str) or sid not in progress.DATA:
             ok, message = False, "There is no such shift."
         elif not progress.shift_open(g.best, sid):
             ok, message = False, "There is no such shift."
+        elif not progress.loaded(sid):
+            ok, message = False, NOT_LOADED
         else:
             g._stash()
             g._enter(sid)
@@ -451,6 +498,8 @@ def handle(request_json):
         nxt = progress.next_shift(g.best, g.cur)
         if nxt is None:
             ok, message = False, "That was the last shift open for now."
+        elif not progress.loaded(nxt):
+            ok, message = False, NOT_LOADED
         else:
             g._stash()
             g._enter(nxt)
@@ -501,6 +550,25 @@ def handle(request_json):
     else:
         return json.dumps({"error": "unknown action " + repr(action)})
     return json.dumps(g.view(message, ok))
+
+
+def run_record():
+    """FY-D4: the shift on screen as the makings of a replay record (JSON), for replay-panel.js. Changes nothing."""
+    g = game
+    done = g.case.done(g.st)
+    cost = g.case.total_cost(g.st)
+    return json.dumps({"shift": g.cur, "mode": difficulty, "tokens": list(g.tokens), "done": done, "cost": cost,
+                       "grade": sh.grade_for(cost, difficulty)})
+
+
+def replay_run(text):
+    """FY-D4: play a replay record back on a fresh copy of its shift (sm_replay.py, a lazy pack); JSON in, JSON out. The
+    player's game is not touched."""
+    try:
+        import sm_replay
+    except ImportError:
+        return json.dumps({"ok": False, "error": "pack", "message": "The replay part of the game has not loaded yet. Try again."})
+    return sm_replay.run(lambda sid: compiled(sid) if progress.loaded(sid) else None, text)
 
 
 def get_state():

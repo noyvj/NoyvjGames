@@ -7,7 +7,6 @@ never changes which beat comes next."""
 
 from collections import Counter
 
-import cases
 import cast
 import info
 import lexicon as lx
@@ -17,20 +16,20 @@ import progress
 def _assign():
     seen = Counter()
     by_shift = {}
-    for d in cases.ALL:
+    for sid in progress.ORDER:
         out = []
-        for p in d["patients"]:
-            seen[p["crew"]] += 1
-            if seen[p["crew"]] in cast.BEAT_AT:
-                out.append((p["crew"], cast.BEAT_AT.index(seen[p["crew"]])))
-        by_shift[d["id"]] = out
+        for crew in progress.META[sid]["crew"]:
+            seen[crew] += 1
+            if seen[crew] in cast.BEAT_AT:
+                out.append((crew, cast.BEAT_AT.index(seen[crew])))
+        by_shift[sid] = out
     return by_shift, seen
 
 
 BEATS_BY_SHIFT, APPEARANCES = _assign()
 # Tally's beats are told on the 1st, 4th, 8th, 12th and 16th shift where it is on duty
 TALLY_AT = (0, 3, 7, 11, 15)
-ROBOT_SHIFTS = [d["id"] for d in cases.ALL if d.get("robots")]
+ROBOT_SHIFTS = [sid for sid in progress.ORDER if progress.META[sid]["robots"]]
 TALLY_BY_SHIFT = {ROBOT_SHIFTS[i]: k for k, i in enumerate(TALLY_AT) if i < len(ROBOT_SHIFTS)}
 NOTE_SHIFTS = [c["shifts"] for c in progress.CHAPTERS]
 SECTIONS = (("conditions", "Conditions"), ("scans", "Scans"), ("treatments", "Treatments"), ("crew", "Crew files"), ("notes", "Station notes"))
