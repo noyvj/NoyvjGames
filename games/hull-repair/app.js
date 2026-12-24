@@ -289,7 +289,8 @@
   }
   function renderChips() {
     var ul = $("line-chips");
-    var sig = view.board.id + view.board.lines.map(function (l) { return l.c + l.state; }).join("");
+    var pc = document.documentElement.getAttribute("data-layout") === "pc";
+    var sig = view.board.id + view.board.lines.map(function (l) { return l.c + l.state + (l.locked ? "L" : ""); }).join("");
     if (ul.dataset.sig === sig) return;
     ul.dataset.sig = sig;
     ul.textContent = "";
@@ -307,6 +308,19 @@
       b.setAttribute("aria-label", l.name + " line, letter " + l.c + ", " + (l.state === "connected" ? "joined" : l.state === "drawing" ? "not finished" : "not started") + ". Press to clear this line.");
       b.addEventListener("click", function () { send({ action: "clear_line", line: l.c }); });
       li.appendChild(b);
+      if (pc && (l.state === "connected" || l.locked)) {          // R4-HRPC-3: the same lock as right-click or L
+        var lock = el("button", "lock-btn", l.locked ? "🔒 Locked" : "🔓 Lock");
+        lock.type = "button";
+        lock.id = "lock-" + l.c;
+        lock.setAttribute("aria-pressed", String(Boolean(l.locked)));
+        lock.setAttribute("aria-label", "Lock the " + l.name + " line so nothing can cut it");
+        lock.addEventListener("click", function () {
+          send({ action: "lock", line: l.c });
+          var again = document.getElementById("lock-" + l.c);
+          if (again) again.focus();
+        });
+        li.appendChild(lock);
+      }
       ul.appendChild(li);
     });
   }
@@ -661,6 +675,22 @@
     if (was.active) send({ action: "end" });
     else if (view && view.message && view.ok === false) showToast(view.message);
   }
+
+  // R4-HRPC-3 (Desktop): lock or unlock the finished line on a cell (right-click, or L with the keyboard cursor on it).
+  function lockAt(cell) {
+    if (!view || drag) return;
+    var on = view.board.lines.filter(function (l) {
+      return currentPath(l.c).some(function (p) { return p[0] === cell[0] && p[1] === cell[1]; });
+    });
+    var line = on.filter(function (l) { return l.locked || l.state === "connected"; })[0] || on[0];
+    if (!line) { setText($("board-line"), "Point at a finished line to lock it."); return; }
+    var res = send({ action: "lock", line: line.c });
+    if (res && res.message) { setText($("board-line"), res.message); announce(res.message); }
+  }
+  window.hullRepairLock = {
+    atPointer: function (e) { lockAt(cellAt(e) || [kbd.x, kbd.y]); },
+    atCursor: function () { lockAt([kbd.x, kbd.y]); },
+  };
 
   // ---- keyboard drawing ----------------------------------------------------------------------------------------
   function placeCursor(show) {

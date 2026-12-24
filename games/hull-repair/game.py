@@ -14,6 +14,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   move {cells: [[x, y], ...]}  the finger passed over these neighbouring cells, in order
   end                          the finger came up (a tap on a line's end takes one cell back); may carry a `result`
   undo | clear | clear_line {line}   take back the last touch | empty the board | empty one line
+  lock {line}                  protect a finished line so nothing can cut it, or unlock it again (never saved)
   hint                         climb one more rung of the hint ladder (nudge, hint, answer) for this board
   load_answer                  lay the stored layout on the board (after the answer rung; never on Hard)
   cell {x, y}                  words for one cell (the keyboard cursor): the view plus `cell_text`
@@ -59,6 +60,7 @@ class Game:
         self.flags = []
         self.rungs = {}                # board id -> hint rungs climbed (1 to 3)
         self.draw = None
+        self.locks = {}                # board id -> locked line letters, for this visit only (never saved)
         self.svg_due = True
         self.result = None
         self._enter(self.current)
@@ -74,6 +76,8 @@ class Game:
         if paths is None:
             paths = self.best.get(bid, {})
         self.draw = play.Drawing(boards.BY_ID[bid], paths)
+        self.draw.locked = self.locks.setdefault(bid, set())
+        self.draw.release_locks()
         self.svg_due = True
         self.result = None
 
@@ -112,7 +116,7 @@ class Game:
         """Take a saved dict, checking every field on its own; a bad field falls back to its default. A saved best is
         re-judged by the rules, so it only counts if it really patches its board."""
         data = data if isinstance(data, dict) else {}
-        self.best, self.st, self.drafts = {}, {}, {}
+        self.best, self.st, self.drafts, self.locks = {}, {}, {}, {}
         raw = data.get("best") if isinstance(data.get("best"), dict) else {}
         for bid in boards.ORDER:
             paths = rules.decode(boards.BY_ID[bid], raw.get(bid))
@@ -151,7 +155,8 @@ class Game:
         out = []
         for c in b.lines:
             out.append({"c": c, "name": rules.LINE_NAMES[c], "shape": rules.LINE_SHAPES[c], "state": self.draw.line_state(c),
-                        "src": list(b.src[c]), "dst": list(b.dst[c]), "mixer": b.dst[c] in b.mixers})
+                        "src": list(b.src[c]), "dst": list(b.dst[c]), "mixer": b.dst[c] in b.mixers,
+                        "locked": c in self.draw.locked})
         return out
 
     def _rooms_view(self):
@@ -182,7 +187,7 @@ class Game:
                       "status": status, "status_name": rules.STATUS_NAMES[status], "best_status": self.st.get(b.id, 0),
                       "empty": len(missing), "cells": len(b.need), "words": render.describe(b),
                       "paths": {c: [list(p) for p in cells] for c, cells in paths.items()}},
-            "layer": render.lines_svg(b, paths, ghosts=hints.ghosts(b, self.rungs.get(b.id, 0), _rung_cap(), difficulty == "easy")),
+            "layer": render.lines_svg(b, paths, ghosts=hints.ghosts(b, self.rungs.get(b.id, 0), _rung_cap(), difficulty == "easy"), locked=self.draw.locked),
             "hint": hints.view(b, self.rungs.get(b.id, 0), _rung_cap(), difficulty == "easy"),
             "difficulty": difficulty,
             "log": logbook.entries(self.st),
@@ -306,13 +311,20 @@ def handle(request_json):
             ok, message = False, "Nothing to undo."
     elif action == "clear":
         if not d.clear():
-            ok, message = False, "The board is already empty."
+            ok, message = False, ("Only locked lines are left. Unlock one to clear it." if d.paths else "The board is already empty.")
         g.result = None
     elif action == "clear_line":
         line = request.get("line")
         if not isinstance(line, str) or not d.clear_line(line):
-            ok, message = False, "That line is already empty."
+            ok, message = False, ("That line is locked. Unlock it to clear it." if line in d.locked else "That line is already empty.")
         g.result = None
+    elif action == "lock":
+        line = request.get("line")
+        locked = d.toggle_lock(line) if isinstance(line, str) else None
+        if locked is None:
+            ok, message = False, "Only a finished line can be locked."
+        else:
+            message = "%s line %s." % (rules.LINE_NAMES[line], "locked: nothing can cut it" if locked else "unlocked")
     elif action == "hint":
         rung = g.rungs.get(g.current, 0)
         if rung >= _rung_cap():

@@ -138,7 +138,7 @@ def board_svg(board, label=""):
 
 
 # ---- the lines layer -------------------------------------------------------------------------------------------------
-def lines_svg(board, paths, ghosts=None, dots=True):
+def lines_svg(board, paths, ghosts=None, dots=True, locked=()):
     """The lines layer: a dot on every open cell no line touches, ghost lines (a hint), then the lines. A line drawn through
     a bridge in the up-and-down lane is drawn last with a dark edge so it reads as passing over the other."""
     out = []
@@ -169,6 +169,13 @@ def lines_svg(board, paths, ghosts=None, dots=True):
         cx, cy = _center(cell)
         out.append('<g class="hr-over hr-c-%s"><path class="hr-over-edge" d="M%g,%g V%g"/><path class="hr-over-pipe" d="M%g,%g V%g"/></g>' % (
             c, cx, cy - T / 2, cy + T / 2, cx, cy - T / 2, cy + T / 2))
+    for c in sorted(locked):                               # a padlock shape on a protected line (R4-HRPC-3)
+        path = paths.get(c, [])
+        if len(path) > 1:
+            cx, cy = _center(path[len(path) // 2])
+            out.append('<g class="hr-lock hr-c-%s"><title>%s line locked</title><path class="hr-lock-bow" d="M%g,%g v-4 a5,5 0 0 1 10,0 v4"/>'
+                       '<rect class="hr-lock-body" x="%g" y="%g" width="18" height="13" rx="3"/></g>' % (
+                           c, rules.LINE_NAMES[c], cx - 5, cy - 2, cx - 9, cy - 2))
     return "".join(out)
 
 

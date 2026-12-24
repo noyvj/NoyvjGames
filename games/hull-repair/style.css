@@ -134,6 +134,8 @@ html[data-effects="off"] .hr-line.hr-joined .hr-pipe { filter: none; }
 .hr-over-pipe { fill: none; stroke: var(--lc); stroke-width: 15; stroke-linecap: butt; }
 .hr-ghost { fill: none; stroke: var(--lc); stroke-width: 9; stroke-dasharray: 3 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 .hr-dot { fill: var(--muted); opacity: 0.55; }
+.hr-lock-body { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+.hr-lock-bow { fill: none; stroke: var(--text); stroke-width: 3; }
 html[data-dots="off"] .hr-dot { display: none; }
 .hr-cursor { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: 6 3; pointer-events: none; }
 .hr-board text, .hr-board polygon, .hr-board path, .hr-board polyline, .hr-board circle, .hr-board rect { pointer-events: none; }

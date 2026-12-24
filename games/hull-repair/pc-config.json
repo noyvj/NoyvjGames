@@ -37,6 +37,7 @@
     ["Z", "Undo"],
     ["Tab", "Pick up the next unjoined line (Shift+Tab: previous)"],
     ["C", "Pulse the open cells (board focused)"],
+    ["L", "Lock or unlock a finished line (or right-click it)"],
     ["F", "Focus: hide the side panels"],
     ["Esc", "Let go / menu / close window"],
     ["?", "All shortcuts"]

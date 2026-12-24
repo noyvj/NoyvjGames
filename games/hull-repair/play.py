@@ -24,6 +24,7 @@ class Drawing:
         self.laid = 0                     # cells added since the caller last read it
         self.erased = 0                   # cells removed since the caller last read it
         self.took_back = False            # a line was erased on this board (for "Second Thoughts")
+        self.locked = set()               # finished lines the player protected (R4-HRPC-3; never saved)
 
     # ---- reading ---------------------------------------------------------------------------------------------------
     def status(self):
@@ -66,6 +67,24 @@ class Drawing:
         if len(self.history) > HISTORY_LIMIT:
             del self.history[0]
 
+    # ---- locks (R4-HRPC-3) -------------------------------------------------------------------------------------------
+    def toggle_lock(self, c):
+        """Lock or unlock a finished line. True = now locked, False = now unlocked, None = it cannot be locked."""
+        if c in self.locked:
+            self.locked.discard(c)
+            return False
+        if c in self.board.lines and rules.is_connected(self.board, c, self.paths.get(c, [])):
+            self.locked.add(c)
+            return True
+        return None
+
+    def release_locks(self, before=None):
+        """Drop the lock of any line that is no longer finished, or (after Undo and the like) is not as it was."""
+        for c in list(self.locked):
+            path = self.paths.get(c, [])
+            if not rules.is_connected(self.board, c, path) or (before is not None and before.get(c) != path):
+                self.locked.discard(c)
+
     # ---- one touch -------------------------------------------------------------------------------------------------
     def begin(self, cell):
         """Put a finger down on a cell. Returns (ok, message). ok is False when there is nothing to pick up here."""
@@ -77,13 +96,15 @@ class Drawing:
         before = _copy(self.paths)
         info = board.port_at.get(cell)
         if info is not None:
+            if info[0] in self.locked:
+                return False, "The %s line is locked. Unlock it to change it." % rules.LINE_NAMES[info[0]]
             self.drag = {"c": info[0], "kind": "port", "moved": False, "before": before, "start": cell}
             return True, ""
         if cell in board.mixers:
             return False, "Start a line from its own port; the mixer takes two lines that arrive from different sides."
         for c in board.lines:
             path = self.paths.get(c, [])
-            if cell in path:
+            if cell in path and c not in self.locked:
                 k = path.index(cell)
                 if k == 0:
                     continue
@@ -91,6 +112,8 @@ class Drawing:
                 if k < len(path) - 1:
                     self._remove_from(c, k + 1)
                 return True, ""
+        if any(cell in self.paths.get(c, []) for c in self.locked):
+            return False, "That line is locked. Unlock it to change it."
         return False, "Start on a port, or on the end of a line."
 
     def move(self, cell):
@@ -143,6 +166,8 @@ class Drawing:
             other = self.occupant(cell)
             if other is not None and other != c:
                 cut = other
+        if cut in self.locked:
+            return False, "The %s line is locked, so this line cannot cut it." % rules.LINE_NAMES[cut]
         if cut is not None:
             index = self._index_in_lane(cut, cell, rules.lane_of(step) if cell in board.bridges else None)
             self._remove_from(cut, index)
@@ -180,21 +205,25 @@ class Drawing:
             return False
         before = self.history.pop()
         self.erased += sum(len(p) for p in self.paths.values())
+        was = self.paths
         self.paths = _copy(before)
+        self.release_locks(was)
         self.took_back = True
         return True
 
     def clear(self):
-        if not self.paths:
+        gone = [c for c in self.paths if c not in self.locked]          # locked lines stay
+        if not gone:
             return False
         self._push_history(_copy(self.paths))
-        self.erased += sum(len(p) for p in self.paths.values())
-        self.paths = {}
+        self.erased += sum(len(self.paths[c]) for c in gone)
+        for c in gone:
+            del self.paths[c]
         self.took_back = True
         return True
 
     def clear_line(self, c):
-        if c not in self.paths:
+        if c not in self.paths or c in self.locked:
             return False
         self._push_history(_copy(self.paths))
         self._remove_from(c, 0)
@@ -207,7 +236,9 @@ class Drawing:
         self._push_history(_copy(self.paths))
         self.erased += sum(len(p) for p in self.paths.values())
         self.laid += sum(len(p) - 1 for p in paths.values())
+        was = self.paths
         self.paths = _copy(paths)
+        self.release_locks(was)
         self.drag = None
 
     def load(self, paths):

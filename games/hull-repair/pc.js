@@ -126,6 +126,18 @@ window.addEventListener("load", function () {
   });
   holder.addEventListener("mouseleave", clearHover);
 
+  /* R4-HRPC-3: right-click a finished line, or press L on it with the board focused, to lock it; app.js does the work and
+     every finished line also gets a Lock button beside its chip. */
+  holder.addEventListener("contextmenu", function (e) {
+    if (!window.hullRepairLock) return;
+    e.preventDefault();
+    window.hullRepairLock.atPointer(e);
+  });
+  holder.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || !window.hullRepairLock) return;
+    if (e.key === "l" || e.key === "L") { e.preventDefault(); window.hullRepairLock.atCursor(); }
+  });
+
   /* R4-HRPC-6: C (with the board focused) pulses the cells no line covers yet. The dots live in CSS, so a redraw keeps the pulse. */
   holder.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
