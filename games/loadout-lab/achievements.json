@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_pass",
+      "label": "First Pass",
+      "description": "Pass your first challenge."
+    },
+    {
+      "id": "ten_passes",
+      "label": "Ten Passes",
+      "description": "Pass 10 challenges."
+    },
+    {
+      "id": "twenty_passes",
+      "label": "Twenty Passes",
+      "description": "Pass 20 challenges."
+    },
+    {
+      "id": "forty_passes",
+      "label": "Forty Passes",
+      "description": "Pass all 40 challenges."
+    },
+    {
+      "id": "first_broken",
+      "label": "First Broken",
+      "description": "File a Broken stamp: build the most overpowered thing a bench allows."
+    },
+    {
+      "id": "ten_broken",
+      "label": "Ten Broken",
+      "description": "File 10 Broken stamps."
+    },
+    {
+      "id": "all_broken",
+      "label": "All Broken",
+      "description": "File all 40 Broken stamps."
+    },
+    {
+      "id": "pair_bonus",
+      "label": "Pair Bonus",
+      "description": "Run builds that switch on 10 pair bonuses in all."
+    },
+    {
+      "id": "cool_head",
+      "label": "Cool Head",
+      "description": "Pass a challenge with a build at Heat 0."
+    },
+    {
+      "id": "light_load",
+      "label": "Light Load",
+      "description": "Pass a challenge with a build of Mass 5 or less."
+    },
+    {
+      "id": "found_all",
+      "label": "Found Them All",
+      "description": "Find every passing build of one challenge."
+    },
+    {
+      "id": "parts_shelf",
+      "label": "Parts Shelf",
+      "description": "Run every one of the 24 parts at least once."
+    },
+    {
+      "id": "conversion_done",
+      "label": "Conversion Done",
+      "description": "Pass all eight challenges of Conversions."
+    },
+    {
+      "id": "one_of_everything",
+      "label": "One Of Everything",
+      "description": "File 200 different passing builds."
+    }
+  ]
+}
