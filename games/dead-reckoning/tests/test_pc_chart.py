@@ -148,3 +148,23 @@ def test_the_tide_table_docks_beside_the_chart_and_marks_the_legs_hour(base):
         assert page.is_hidden("#tide-dock")
         assert page.page_errors == []
         browser.close()
+
+
+def test_plan_files_keep_a_track_and_open_it_again(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#add-leg-button")
+        page.click("#add-leg-button")
+        legs = page.evaluate("DeadReckoningApp.view().legs")
+        page.evaluate("document.getElementById('files-toggle-button').click()")       # the Desktop shell moves it into an icon
+        page.click("[aria-label='Save the plan into file 1']")
+        assert page.locator(".file-thumb polyline").count() == 1
+        assert "First Light" in page.text_content("#files-list")
+        page.evaluate("DeadReckoningApp.send({action: 'clear'})")
+        page.evaluate("DeadReckoningApp.send({action: 'start', chart_id: 'open-02'})")
+        page.click("[aria-label^='Open File 1']")
+        page.wait_for_function("DeadReckoningApp.view().chart.id === 'open-01' && DeadReckoningApp.view().legs.length === 2")
+        assert page.evaluate("DeadReckoningApp.view().legs") == legs
+        assert page.is_hidden("#files-panel")
+        assert page.page_errors == []
+        browser.close()

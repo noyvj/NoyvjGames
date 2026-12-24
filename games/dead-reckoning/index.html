@@ -110,6 +110,7 @@
     <button id="replay-toggle-button" type="button" aria-expanded="false" aria-controls="replay-panel">Replay</button>
     <button id="log-toggle-button" type="button" aria-expanded="false" aria-controls="log-panel">Captain's log</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
+    <button id="files-toggle-button" type="button" aria-expanded="false" aria-controls="files-panel" hidden>Plan files</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About Dead Reckoning</button>
   </div>
@@ -170,6 +171,12 @@
   <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
     <h2 id="changelog-heading">What's New</h2>
     <div id="changelog-entries"></div>
+  </section>
+  <section id="files-panel" class="panel" hidden aria-labelledby="files-heading">
+    <h2 id="files-heading">Plan files</h2>
+    <p id="files-note" class="note"></p>
+    <ul id="files-list" class="files-list"></ul>
+    <p class="note">Files stay on this device. They hold plans, not progress: your stars are in the game's own save.</p>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -395,6 +402,7 @@
 <script src="chart-tools.js"></script>
 <script src="plan-table.js"></script>
 <script src="pc-dock.js"></script>
+<script src="pc-files.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -407,6 +415,7 @@
       { toggle: "replay-toggle-button", panel: "replay-panel" },
       { toggle: "log-toggle-button", panel: "log-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "files-toggle-button", panel: "files-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],

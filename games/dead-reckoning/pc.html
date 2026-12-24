@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "picker-panel", "toggle": "picker-toggle-button", "title": "Charts"}, {"panel": "daily-panel", "toggle": "daily-toggle-button", "title": "Daily chart"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "log-panel", "toggle": "log-toggle-button", "title": "Captain's log"}, {"panel": "replay-panel", "toggle": "replay-toggle-button", "title": "Replay"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Dead Reckoning"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#difficulty-slot", "#chart-head", "#toast", "#engine-status"], "stage": ["#chart-panel"], "side": ["#planner-panel", "#result-panel"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["A / Enter", "Add a leg"], ["S", "Sail"], ["Z", "Undo"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["L", "Quick leg input"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["picker-toggle-button", "🗺️"], ["daily-toggle-button", "📅"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": []}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["replay-toggle-button", "log-toggle-button", "changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Plan and result";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "picker-panel", "toggle": "picker-toggle-button", "title": "Charts"}, {"panel": "daily-panel", "toggle": "daily-toggle-button", "title": "Daily chart"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "log-panel", "toggle": "log-toggle-button", "title": "Captain's log"}, {"panel": "replay-panel", "toggle": "replay-toggle-button", "title": "Replay"}, {"panel": "files-panel", "toggle": "files-toggle-button", "title": "Plan files"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Dead Reckoning"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#difficulty-slot", "#chart-head", "#toast", "#engine-status"], "stage": ["#chart-panel"], "side": ["#planner-panel", "#result-panel"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["A / Enter", "Add a leg"], ["S", "Sail"], ["Z", "Undo"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["L", "Quick leg input"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["picker-toggle-button", "🗺️"], ["daily-toggle-button", "📅"], ["achievements-toggle-button", "🏆"], ["files-toggle-button", "💾"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": ["files-toggle-button"]}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["replay-toggle-button", "log-toggle-button", "changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Plan and result";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="dead-reckoning" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Dead Reckoning - NoyvjGames (Desktop)</title>
@@ -115,6 +115,7 @@
     <button id="replay-toggle-button" type="button" aria-expanded="false" aria-controls="replay-panel">Replay</button>
     <button id="log-toggle-button" type="button" aria-expanded="false" aria-controls="log-panel">Captain's log</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
+    <button id="files-toggle-button" type="button" aria-expanded="false" aria-controls="files-panel" hidden>Plan files</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About Dead Reckoning</button>
   </div>
@@ -175,6 +176,12 @@
   <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
     <h2 id="changelog-heading">What's New</h2>
     <div id="changelog-entries"></div>
+  </section>
+  <section id="files-panel" class="panel" hidden aria-labelledby="files-heading">
+    <h2 id="files-heading">Plan files</h2>
+    <p id="files-note" class="note"></p>
+    <ul id="files-list" class="files-list"></ul>
+    <p class="note">Files stay on this device. They hold plans, not progress: your stars are in the game's own save.</p>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -400,6 +407,7 @@
 <script src="chart-tools.js"></script>
 <script src="plan-table.js"></script>
 <script src="pc-dock.js"></script>
+<script src="pc-files.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -412,6 +420,7 @@
       { toggle: "replay-toggle-button", panel: "replay-panel" },
       { toggle: "log-toggle-button", panel: "log-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "files-toggle-button", panel: "files-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
