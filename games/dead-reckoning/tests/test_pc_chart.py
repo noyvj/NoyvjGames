@@ -103,3 +103,29 @@ def test_layers_hide_parts_of_the_picture_and_are_remembered(base):
         assert page.eval_on_selector("#chart-holder .dr-grid", "n => getComputedStyle(n).display") == "none"
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_plan_table_redraws_the_chart_as_you_type(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#plan-table-button")
+        page.click("#plan-table-add")
+        assert page.evaluate("document.activeElement.id") == "cell-0-heading"
+        before = page.get_attribute(".dr-est-track", "points")
+        page.keyboard.type("090")
+        page.wait_for_function("DeadReckoningApp.view().legs[0].heading === 90")
+        assert page.get_attribute(".dr-est-track", "points") != before
+        assert page.evaluate("document.activeElement.id") == "cell-0-heading"      # redrawing never steals the cell
+        page.keyboard.press("Tab")
+        page.keyboard.type("6")
+        page.keyboard.press("Tab")
+        page.keyboard.type("2")
+        page.keyboard.press("Enter")
+        page.wait_for_function("DeadReckoningApp.view().legs.length === 2")
+        assert page.evaluate("document.activeElement.id") == "cell-1-hours"
+        leg = page.evaluate("DeadReckoningApp.view().legs[0]")
+        assert (leg["heading"], leg["speed"], leg["hours"]) == (90, 6, 2)
+        page.click("#plan-table-button")
+        assert page.locator("#legs-list > li.leg").count() == 2
+        assert page.page_errors == []
+        browser.close()

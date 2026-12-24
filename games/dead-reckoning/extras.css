@@ -32,4 +32,13 @@ html[data-layout="pc"] #pc-stage > #chart-panel .layers { flex: 0 0 auto; }
 #chart-holder.no-currents .dr-current, #chart-holder.no-wind .dr-wind, #chart-holder.no-hazards .dr-hazard,
 #chart-holder.no-grid .dr-grid, #chart-holder.no-labels .dr-chart .dr-label:not(.dr-pencil-label) { display: none; }
 
+/* ---- the plan table ----------------------------------------------------------------------------- */
+#plan-table-button { margin: 0.2rem 0; }
+.plan-table { width: 100%; border-collapse: collapse; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
+.plan-table th { font-size: 0.8rem; color: var(--muted); text-align: left; padding: 0.15rem 0.2rem; }
+.plan-table td { padding: 0.15rem 0.2rem; }
+.plan-table input { width: 100%; min-width: 0; max-width: 6rem; min-height: 2.2rem; text-align: center; }
+.plan-table td button { min-width: 2.2rem; min-height: 2.2rem; padding: 0; }
+.plan-table tr.selected th { text-decoration: underline; font-weight: 800; color: var(--text); }
+
 @media print { .chart-tools, .view-scale, .hover-readout { display: none !important; } }
