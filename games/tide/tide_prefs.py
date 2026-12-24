@@ -7,7 +7,7 @@ from tide_bridge import _read_local_storage_item, _write_local_storage_item
 
 # (id, localStorage key, Settings label). A stored "off" turns the effect off; anything else leaves it on.
 SCENE_PREFS = (
-    ("living", "tide-scene-living", "Living harbour scene: the sky follows the season, the water tint follows acidity"),
+    ("living", "tide-scene-living", "Living harbour scene: the sky follows the season, the water tint follows acidity, the fish follow the fishing yield"),
     ("boats", "tide-scene-boats", "Boats drifting across the harbour scene"),
     ("ripple", "tide-flood-ripple", "Flood ripple and foam when a row floods"),
     ("shake", "tide-flood-shake", "Brief screen shake when a row floods"),

@@ -1,5 +1,6 @@
 {
   "changelog": [
+    {"date": "2026-12-24", "entry": "The living harbour picture now shows your fish: up to six swim in it, as many as your fishing yield allows, and its caption says how many. A screen reader can now read the picture as words. The living scene switch in Settings turns it off."},
     {
       "date": "2026-12-24",
       "entry": "New: the Harbor Charter. Charter Marks are earned, never bought: one for each run played to the end of season 12 (up to 5), one for every 3 achievements earned in a single run (up to 6) and one for every 3 Harbor Trial stars (up to 6). Spend them in a small skill tree: Sandbag start (a Charter run begins with the first adaptation tier already built, no funds spent), Second monitor charge (one extra monitoring report inside the cooldown) and three pier styles that only change how the harbour scene looks (Stone, Lantern, Coral). Every perk can be refunded, one at a time or all at once, and the marks come back. A Charter run is marked and stays out of the Almanac, the personal best and the library, like custom rules."
