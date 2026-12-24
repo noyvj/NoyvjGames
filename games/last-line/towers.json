@@ -1,0 +1,22 @@
+{
+  "towers": [
+    {"id": "thorn", "name": "Thorn Bow", "letter": "T", "blurb": "Quick single shots at the enemy closest to the tower.",
+     "levels": [
+       {"cost": 50, "damage": 7, "cooldown": 5, "range": 260},
+       {"cost": 40, "damage": 12, "cooldown": 5, "range": 270},
+       {"cost": 80, "damage": 20, "cooldown": 4, "range": 290}
+     ]},
+    {"id": "sling", "name": "Stone Sling", "letter": "S", "blurb": "Slow, heavy stones that hit everything close to the target.",
+     "levels": [
+       {"cost": 80, "damage": 14, "cooldown": 15, "range": 300, "splash": 120},
+       {"cost": 70, "damage": 26, "cooldown": 15, "range": 310, "splash": 130},
+       {"cost": 130, "damage": 46, "cooldown": 14, "range": 320, "splash": 150}
+     ]},
+    {"id": "frost", "name": "Frost Lantern", "letter": "F", "blurb": "Slows what it lights, and picks an unslowed enemy first.",
+     "levels": [
+       {"cost": 60, "damage": 2, "cooldown": 8, "range": 220, "slow": 35, "slow_ticks": 10},
+       {"cost": 50, "damage": 4, "cooldown": 8, "range": 240, "slow": 45, "slow_ticks": 10},
+       {"cost": 90, "damage": 7, "cooldown": 7, "range": 270, "slow": 55, "slow_ticks": 12}
+     ]}
+  ]
+}

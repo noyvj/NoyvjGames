@@ -15,18 +15,25 @@ Classic tower defense: place and upgrade defenses along a winding path against e
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Seeded maze generator | `base_maze`, connectivity, braiding, pads, gates, property tests, timing report. Text/ASCII print of a map | Not started |
-| 2 | Living hedge + forecast | `hedge_state`, `repair`, novelty check, forecast markers, tests over 1,000 seeds x 200 waves | Not started |
-| 3 | Wave resolver | `resolve_wave` (fixed-step sim inside), one placeholder tower and enemy, event log. Tests: determinism, bounded log | Not started |
-| 4 | Board UI + replay | DOM grid, pads, build/sell, forecast display, Send wave, log replay with 1x/2x/4x/pause/skip | Not started |
-| 5 | Endless run + save | Rosters (3 towers, 4 enemies), economy, lives, endless scaling, `{meta, run}` save with seed + wave, shared save widget. **First complete, playable game** | Not started |
-| 6 | Settings + confirm + content JSON | As baseline milestone 4 | Not started |
-| 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Not started |
+| 1 | Seeded maze generator | `base_maze`, connectivity, braiding, pads, gates, property tests, timing report. Text/ASCII print of a map | Done: `grid.py`, `maze.py`, `pads.py` (+ `tools/mapdump.py`); property tests (LASTLINE_FULL=1 for 10,000 seeds); about 23 ms median per map in CPython |
+| 2 | Living hedge + forecast | `hedge_state`, `repair`, novelty check, forecast markers, tests over 1,000 seeds x 200 waves | Done: `hedge.py` (repair, length bounds, odd-wave novelty rule keeps random access), `forecast()`; `tests/test_hedge.py` |
+| 3 | Wave resolver | `resolve_wave` (fixed-step sim inside), one placeholder tower and enemy, event log. Tests: determinism, bounded log | Done: `sim.py` (whole-number fixed steps, event log with a frame every 2 ticks), `content.py` + `towers.json` / `enemies.json` |
+| 4 | Board UI + replay | DOM grid, pads, build/sell, forecast display, Send wave, log replay with 1x/2x/4x/pause/skip | Done: `index.html`, `board.css`, `app-*.js`, `run.py`, `view.py`, `game.py`; replay with 1x/2x/4x, pause, skip |
+| 5 | Endless run + save | Rosters (3 towers, 4 enemies), economy, lives, endless scaling, `{meta, run}` save with seed + wave, shared save widget. **First complete, playable game** | Done: 3 towers and 4 enemies, economy, endless scaling, `{meta, run}` save, shared save widget, mobile dock and HUD, `tools/bot.py` (balance). **First complete playable game** |
+| 6 | Settings + confirm + content JSON | As baseline milestone 4 | Done: settings (text size, board and replay toggles, replay speed, health numbers, motion, contrast, theme), confirm dialogs for sell / new run / erase, `towers.json`, `enemies.json`, `waves.json` checked on load |
+| 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Done: 12 gardens in `levels.json` (twin gates at 5, raised plinths at 10), stars by lives kept, `shared/level-select.js`; every level three-star proved by `tools/solve_campaign.py` plans replayed in tests |
 | 8 | Leaderboard | Register the board in `app/leaderboards.py`, `shared/leaderboard.js` include, run-end report, opt-in copy | Not started |
-| 9 | Achievements + changelog | As baseline milestone 5 | Not started |
-| 10 | Onboarding + mobile + perf | As baseline milestone 6; the tutorial must teach the forecast markers | Not started |
+| 9 | Achievements + changelog | As baseline milestone 5 | Done: 18 achievements (`achievements.py`, `achievements.json`), panel, toast, `changelog.json` and What's New |
+| 10 | Onboarding + mobile + perf | As baseline milestone 6; the tutorial must teach the forecast markers | Done: tutorial teaching the forecast marks, About, opening screen, keyboard help, mobile dock and HUD, 320px check, Desktop boot (`pc.html`), worst-case perf tests, browser tests. Feedback uses the shared Report a problem and opening-screen Feedback |
 | 11 | Hub integration + ship | As baseline milestone 7 | Not started |
 | 12 | Pass 2 | Prune verb, more towers and enemies, scouting upgrade, second growth style, optional weekly seed board, visual pass | Not started |
+
+## File map
+- Engine (no DOM): `grid.py`, `maze.py`, `pads.py`, `hedge.py`, `waves.py`, `sim.py`, `run.py`, `campaign.py`, `progress.py`, `achievements.py`, `info.py`, `view.py`, `content.py`; `game.py` is the entry point. Seeds come from `shared/seed.py`, loaded into Pyodide by `app.js`.
+- Data: `towers.json`, `enemies.json`, `waves.json`, `levels.json` (flat in this folder, not `content/`, so the hub's precache picks them up).
+- Page: `index.html`, `style.css`, `board.css`, `settings.js`, `app-1-core.js` ... `app-6-kit.js`, `app.js`. `pc.html` is generated from `index.html` + `pc-config.json` (never edit by hand).
+- Tools: `tools/bot.py` (greedy player, balance), `tools/solve_campaign.py` (writes `tests/plans.json`, the three-star proofs: re-run after any change to towers, enemies, levels, the generator or the simulator), `tools/mapdump.py`.
+- Tests: `/usr/bin/python3 -m pytest -q games/last-line/tests`; `LASTLINE_FULL=1` runs the 10,000-seed and 1,000 x 200 property runs (about 6 minutes).
 
 ## Working conventions
 - Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag last-line-milestone-0N`.
