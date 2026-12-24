@@ -206,6 +206,10 @@
 
   <div class="play">
     <section id="chart-panel" class="panel" aria-label="Chart">
+      <aside id="tide-dock" class="tide-dock" aria-labelledby="tide-dock-heading" hidden>
+        <div class="tide-dock-bar"><h3 id="tide-dock-heading">Tide table</h3><button id="tide-dock-close" type="button" aria-label="Close the tide table">✕</button></div>
+        <div id="tide-dock-body"></div>
+      </aside>
       <div id="chart-holder"></div>
       <div id="chart-tools" class="chart-tools" role="group" aria-label="Chart view" hidden>
         <button type="button" data-view="in" aria-label="Zoom in">+</button>
@@ -213,6 +217,7 @@
         <button type="button" data-view="centre">Recentre</button>
         <button id="chart-menu-button" type="button" aria-haspopup="menu" hidden>Chart tools&hellip;</button>
         <button id="clear-marks-button" type="button" hidden>Clear fix marks</button>
+        <button id="tide-dock-button" type="button" aria-expanded="false" aria-controls="tide-dock" hidden>Tide table</button>
       </div>
       <details id="layers-box" class="layers" hidden>
         <summary>Chart layers</summary>
@@ -394,6 +399,7 @@
 <script src="chart-view.js"></script>
 <script src="chart-tools.js"></script>
 <script src="plan-table.js"></script>
+<script src="pc-dock.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

@@ -439,7 +439,8 @@ def sea_data(chart):
         tide = zone.get("tide")
         if tide:
             entry["tide"] = {"period": tide["period"], "phase": tide["phase"]}
-            entry["rows"] = [[h, w] for h, w in tide_rows(zone, start, start + chart["deadline"] + 1)]
+            # from a quarter tide before the start, so the state already running when the ship leaves is listed too
+            entry["rows"] = [[h, w] for h, w in tide_rows(zone, start - tide["period"] / 4.0, start + chart["deadline"] + 1)]
         zones.append(entry)
     return {"start_hour": start, "zones": zones}
 

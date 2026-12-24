@@ -129,3 +129,22 @@ def test_the_plan_table_redraws_the_chart_as_you_type(base):
         assert page.locator("#legs-list > li.leg").count() == 2
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_tide_table_docks_beside_the_chart_and_marks_the_legs_hour(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#tide-dock-button")
+        assert "No tidal stream" in page.text_content("#tide-dock-body")
+        # practice level 4, seed 1, has a tidal stream (the tide chapter is locked for a new player)
+        page.evaluate("DeadReckoningApp.withPacks(['practice'], () => DeadReckoningApp.send({action: 'practice', difficulty: 4, seed: 1}))")
+        page.wait_for_function("DeadReckoningApp.view().sea.zones.some(z => z.rows)")
+        page.click("#add-leg-button")
+        assert page.locator("#tide-dock tr.now").count() >= 1
+        assert "leg 1" in page.text_content("#tide-dock tr.now")
+        dock, chart = page.locator("#tide-dock").bounding_box(), page.locator("#chart-holder").bounding_box()
+        assert chart["x"] + chart["width"] <= dock["x"] + 1
+        page.click("#tide-dock-close")
+        assert page.is_hidden("#tide-dock")
+        assert page.page_errors == []
+        browser.close()
