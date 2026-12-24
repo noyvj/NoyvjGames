@@ -34,6 +34,7 @@ def slot_rows(slots, fight=None):
 def forecast(fight, overclock):
     """What firing right now would do: the numbers and one plain sentence."""
     trial = fight.clone()
+    trial.peak_heat = trial.heat                # so that afterwards it holds the highest heat of this turn alone
     log = []
     trial.fire(overclock, log)
     dealt = sum(number for kind, number, _d in log if kind == "hit")
@@ -51,7 +52,7 @@ def forecast(fight, overclock):
         parts.append("MELTDOWN")
     if trial.outcome == "lost":
         parts.append("you lose")
-    return {"text": ", ".join(parts) + ".", "dealt": dealt, "taken": taken, "heat": trial.heat, "peak": peak,
+    return {"text": ", ".join(parts) + ".", "dealt": dealt, "taken": taken, "heat": trial.heat, "peak": peak, "top": trial.peak_heat,
             "melt": melt, "wins": trial.outcome == "won", "loses": trial.outcome == "lost"}
 
 

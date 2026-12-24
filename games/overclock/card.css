@@ -11,3 +11,17 @@ html[data-layout="pc"] .phone-only { display: none !important; }
 #next-three li.off { border-style: dotted; opacity: 0.7; }
 #next-three .glyph { width: 1.1rem; height: 1.1rem; }
 #next-three .next-flag { font-size: 0.66rem; color: var(--warn); }
+
+/* The heat gauge: a column of cells, hottest at the top; the ghost cell is where an overclock would take the heat. */
+.heat-gauge { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 700; }
+.gauge-title { text-transform: uppercase; color: var(--muted); }
+.gauge-cells { flex: 1 1 auto; min-height: 9rem; width: 1.5rem; display: flex; flex-direction: column; gap: 2px; }
+.gauge-cell { flex: 1 1 0; min-height: 0; border: 1px solid var(--edge); border-radius: 3px; background: var(--surface); line-height: 0.8; text-align: center; color: var(--warn); }
+.gauge-cell.melt { border-color: var(--hot); }
+.gauge-cell.on { background: var(--hot); border-color: var(--hot); }
+.gauge-cell.coming { background: repeating-linear-gradient(45deg, var(--hot) 0 3px, transparent 3px 6px); }
+.gauge-cell.ghost { border: 3px dashed var(--accent); }
+.gauge-cell.cool-line { box-shadow: 0 -3px 0 var(--heat); }
+.gauge-num { font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.gauge-after { font-size: 0.68rem; color: var(--muted); max-width: 4.5rem; text-align: center; }
+.heat-gauge.danger .gauge-after { color: var(--warn); }

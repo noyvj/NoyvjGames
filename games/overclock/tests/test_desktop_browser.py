@@ -69,3 +69,18 @@ def test_the_next_three_strip_follows_every_swap(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_heat_gauge_marks_where_an_overclock_would_end(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            assert not page.is_visible("#heat-gauge")
+            engage(page)
+            assert page.is_visible("#heat-gauge") and page.inner_text("#gauge-now") == "0/10"
+            assert page.get_attribute("#gauge-cells .ghost", "data-heat") == "4"
+            page.keyboard.press("o")
+            assert page.locator("#gauge-cells .coming").count() == 4
+            assert page.page_errors == []
+        finally:
+            browser.close()

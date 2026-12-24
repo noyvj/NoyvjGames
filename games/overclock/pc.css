@@ -28,3 +28,8 @@ html[data-layout="pc"][data-list-view="on"] .ring { width: 100%; }
 #pc-side > * { margin: 0; flex: 0 0 auto; }
 html[data-layout="pc"] .space-bg { pointer-events: none; }
 html[data-layout="pc"] #story-toggle:not(.pc-menu-story) { display: none; }
+
+/* The tall heat gauge stands in the ring panel's right margin. */
+html[data-layout="pc"] #ring-panel { position: relative; }
+html[data-layout="pc"] #game[data-phase="fight"] #ring-panel { padding-right: 5.2rem; }
+html[data-layout="pc"] #heat-gauge { position: absolute; top: 3rem; bottom: 0.6rem; right: 0.4rem; width: 4.6rem; }
