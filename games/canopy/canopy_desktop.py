@@ -12,9 +12,9 @@ from canopy_expedition import expedition_payout_multiplier
 from canopy_hazards import fires
 from canopy_helpers import plot_coordinate_label
 from canopy_rules import (
-    ACCRUING_STATES, BARE, MATURITY_TICKS, REPLANTING, STATE_LABEL,
+    ACCRUING_STATES, BARE, MATURITY_TICKS, REPLANTING, STATE_LABEL, VALID_ACTIONS,
 )
-from canopy_tend import _heart_tree_aura
+from canopy_tend import _heart_tree_aura, _tendable, _tended_plot
 from canopy_worldvars import HEART_TREE_AURA_BONUS, plot_notes, rival_claims
 
 
@@ -116,3 +116,22 @@ def desk_minimap_json():
     return json.dumps({"cols": runstate.GRID_COLS, "cells": [
         {"kind": desk_plot_kind(p), "soil": int(round(p.productivity_multiplier() * 100))} for p in runstate.plots
     ]})
+
+
+# --- R4-CAPC-3: the right-click menu ------------------------------------------------------------
+
+def desk_menu_json(index):
+    """Which menu entries can act on the plot right now."""
+    index = desk_index(index)
+    if index is None:
+        return json.dumps(None)
+    plot = runstate.plots[index]
+    seedling = runstate.golden_seedling
+    return json.dumps({
+        "label": plot_coordinate_label(index),
+        "tend": _tendable(plot) and _tended_plot() is None and runstate.tend_cooldown_ticks <= 0,
+        "golden": seedling is not None and seedling["plot"] == index,
+        "clear": "clear" in VALID_ACTIONS[plot.state] and index != runstate.heart_tree_index,
+        "replant": "replant" in VALID_ACTIONS[plot.state],
+        "adopted": runstate.adopted_plot_index == index,
+    })

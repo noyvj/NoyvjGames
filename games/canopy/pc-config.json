@@ -101,6 +101,8 @@
     ["C", "Clear selected"],
     ["R", "Replant selected"],
     ["K", "Clear-cut selected"],
+    ["A", "Adopt selected"],
+    ["I", "Inspect"],
     ["U", "Undo clear"],
     ["P", "Drive off poacher"],
     ["N", "Requested plot"],

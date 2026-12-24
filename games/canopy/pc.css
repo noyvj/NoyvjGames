@@ -127,3 +127,20 @@ html[data-layout="pc"] #plot-tooltip { display: none !important; }
 #desk-card .desk-card-click { font-weight: 600; }
 html[data-theme="light"] #desk-card { background: #fbf6ec; color: #1b1710; }
 #desk-minimap .desk-mini-board { display: block; position: relative; }
+
+/* R4-CAPC-3: the right-click menu and the Inspect card. */
+#desk-menu, #desk-inspect { position: fixed; z-index: 800; border-radius: 10px; background: var(--pc-window-bg, #16151d);
+  border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); text-align: left; }
+#desk-menu[hidden], #desk-inspect[hidden] { display: none; }
+#desk-menu { display: flex; flex-direction: column; min-width: 13rem; padding: 0.3rem; font-size: 0.85rem; }
+#desk-menu .desk-menu-title { margin: 0.1rem 0.5rem 0.25rem; opacity: 0.7; font-size: 0.75rem; }
+#desk-menu button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; padding: 0.3rem 0.5rem;
+  border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#desk-menu button:hover:not(:disabled), #desk-menu button:focus-visible { background: rgba(127, 127, 127, 0.25); outline: 2px solid #ffb020; outline-offset: -2px; }
+#desk-menu button:disabled { opacity: 0.4; cursor: default; }
+#desk-menu kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35rem; font: 600 0.72rem system-ui, sans-serif; opacity: 0.8; }
+#desk-inspect { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(24rem, 90vw); max-height: 80vh; overflow-y: auto; padding: 0.8rem 1rem; font-size: 0.85rem; }
+#desk-inspect h3 { margin: 0 0 0.4rem; }
+#desk-inspect ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
+#desk-inspect .desk-inspect-buttons { display: flex; gap: 0.5rem; justify-content: flex-end; }
+html[data-theme="light"] #desk-menu, html[data-theme="light"] #desk-inspect { background: #fbf6ec; color: #1b1710; }
