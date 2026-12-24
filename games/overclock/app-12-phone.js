@@ -18,6 +18,48 @@
   // The ring takes the whole width when there is height for it, and shrinks only as far as needed for the fight to fit the screen. It is sized once per fight
   // and screen size, so it never moves under a finger in the middle of a turn.
   var sized = "";
+  // ---- the lock-in bar: swaps show at once, but count only once locked in; Undo takes back the last one. Fire waits, so a mis-tap costs nothing. ----
+  var locked = 0, lockedTurn = "";
+  function lockinOn() { return A.isPhone() && document.documentElement.getAttribute("data-lockin") !== "off"; }
+  function pendingSwaps() {
+    var v = A.view;
+    if (!v || v.phase !== "fight" || !lockinOn() || !v.run.can_undo) return 0;
+    return Math.max(0, v.run.swaps_max - v.run.swaps_left - locked);
+  }
+  A.holdFire = function () {
+    if (!pendingSwaps()) return false;
+    A.showToast("Lock in your swap, or undo it, before you fire.");
+    A.announce("Lock in your swap, or undo it, before you fire.");
+    return true;
+  };
+  function renderLockin() {
+    var v = A.view, fight = v.phase === "fight";
+    var turn = fight ? [v.run.sector.id, v.run.fight_no, v.run.turns].join() : "";
+    if (turn !== lockedTurn) { lockedTurn = turn; locked = 0; }
+    if (fight) locked = Math.min(locked, v.run.swaps_max - v.run.swaps_left);
+    var pending = pendingSwaps();
+    $("dock-row").hidden = !(fight && lockinOn());
+    $("lockin-bar").hidden = !pending;
+    if (pending) setText($("lockin-text"), pending + (pending === 1 ? " swap" : " swaps") + " waiting");
+    var fire = $("fire-button");
+    fire.setAttribute("aria-disabled", String(pending > 0));
+    setText(fire, pending ? "Lock in first" : "Fire");
+    fitSoon();
+  }
+  $("undo-swap-button").addEventListener("click", function () {
+    A.ui.selected = null;
+    A.send({ action: "undo_swap" });
+    if (!pendingSwaps()) $("fire-button").focus({ preventScroll: true });
+  });
+  $("lock-button").addEventListener("click", function () {
+    locked = A.view.run.swaps_max - A.view.run.swaps_left;
+    A.ui.selected = null;
+    A.render();
+    A.announce("Swaps locked in.");
+    $("fire-button").focus({ preventScroll: true });
+  });
+  A.renderers.push(renderLockin);
+  document.addEventListener("overclock-settings", redraw);
   function fitRing() {
     var ringEl = $("ring");
     if (!A.view || !A.isPhone() || A.view.phase !== "fight" || document.documentElement.getAttribute("data-list-view") === "on") {
@@ -26,14 +68,16 @@
       return;
     }
     var run = A.view.run;
-    var key = [run.sector.id, run.fight_no, window.innerWidth, window.innerHeight, document.documentElement.getAttribute("data-text-scale")].join();
+    var key = [run.sector.id, run.fight_no, $("action-main").offsetHeight, window.innerWidth, window.innerHeight, document.documentElement.getAttribute("data-text-scale")].join();
     if (key === sized) return;
     var ad = document.querySelector(".ad-bar");
     document.documentElement.style.setProperty("--dock-h", $("action-main").offsetHeight + "px");
     var dock = $("action-main").offsetHeight + (ad ? ad.offsetHeight : 0);
     var room = window.innerHeight - 52 - $("mission-panel").offsetHeight - dock - 16;
     var width = $("ring-panel").clientWidth;
-    ringEl.style.width = Math.max(Math.min(240, width), Math.min(width, room)) + "px";
+    // Never so small that the slots crowd each other: an eight slot ship needs the whole of a narrow screen.
+    var floor = Math.min(width, A.ringSize() > 6 ? 300 : 250);
+    ringEl.style.width = Math.max(floor, Math.min(width, room)) + "px";
     sized = key;
   }
   var pending = false;

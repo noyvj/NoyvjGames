@@ -136,3 +136,27 @@ def test_a_long_press_or_a_button_opens_the_module_card(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_swaps_wait_for_lock_in_and_can_be_undone(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        try:
+            engage(page)
+            start = ring(page)
+            page.tap('#ring [data-slot="0"]')
+            page.tap('#ring [data-slot="1"]')
+            assert page.is_visible("#lockin-bar") and "1 swap waiting" in page.inner_text("#lockin-text")
+            page.tap("#fire-button", force=True)
+            assert "Turns 0" in page.inner_text("#status-line")
+            page.tap("#undo-swap-button")
+            assert ring(page) == start and not page.is_visible("#lockin-bar")
+            page.tap('#ring [data-slot="0"]')
+            page.tap('#ring [data-slot="1"]')
+            page.tap("#lock-button")
+            assert not page.is_visible("#lockin-bar")
+            page.tap("#fire-button")
+            assert "Turns 1" in page.inner_text("#status-line")
+            assert page.page_errors == []
+        finally:
+            browser.close()

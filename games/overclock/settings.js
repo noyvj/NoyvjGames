@@ -20,6 +20,7 @@
     "shake": ["data-shake", "shake-checkbox", true, "on", "off"],
     "high-contrast": ["data-high-contrast", "high-contrast-checkbox", false, "true", "false"],
     "list-view": ["data-list-view", "list-view-checkbox", false, "on", "off"],
+    "lock-in": ["data-lockin", "lock-in-checkbox", true, "on", "off"],
     "reduced-motion": ["data-reduced-motion", "reduced-motion-checkbox", null, "true", "false"]
   };
 
@@ -63,12 +64,13 @@
       panel.hidden = !panel.hidden;
       toggle.setAttribute("aria-expanded", String(!panel.hidden));
     });
+    function changed() { document.dispatchEvent(new Event("overclock-settings")); }     // some switches change what is drawn
     function syncBoxes() {
       Object.keys(SWITCHES).forEach(function (name) { var box = $(SWITCHES[name][1]); if (box) box.checked = apply(name); });
     }
     Object.keys(SWITCHES).forEach(function (name) {
       var box = $(SWITCHES[name][1]);
-      if (box) box.addEventListener("change", function () { set(name, box.checked); apply(name); });
+      if (box) box.addEventListener("change", function () { set(name, box.checked); apply(name); changed(); });
     });
     function click(id, handler) { var el = $(id); if (el) el.addEventListener("click", handler); }
     click("text-size-decrease-button", function () { scale = applyScale(scale - STEP); });
@@ -78,6 +80,7 @@
       Object.keys(SWITCHES).forEach(remove);
       scale = applyScale(1);
       syncBoxes();
+      changed();
     });
     var theme = $("theme-setting-button");
     function syncTheme() {

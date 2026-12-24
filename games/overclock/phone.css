@@ -3,8 +3,11 @@
 @media (max-width: 600px) {
   html:not([data-layout="pc"]) #game[data-phase="fight"] .panel { padding: 0.35rem 0.45rem; margin: 0.3rem 0; }
   html:not([data-layout="pc"]) #game[data-phase="fight"] #mission-panel { scroll-margin-top: 52px; }
-  html:not([data-layout="pc"]) #game[data-phase="fight"] #mission-heading { margin: 0 0 0.15rem; font-size: 0.72rem; }
-  html:not([data-layout="pc"]) #game[data-phase="fight"] .enemy-card .enemy-name { font-size: 0.9rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] #mission-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .enemy-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .enemy-card .enemy-name { font-size: 0.85rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .meter-enemy { flex: 1 1 8rem; grid-template-columns: minmax(0, 1fr) 3rem; }
+  html:not([data-layout="pc"]) #game[data-phase="fight"] .meter-enemy .meter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
   html:not([data-layout="pc"]) #game[data-phase="fight"] .intents { margin: 0.25rem 0; }
   html:not([data-layout="pc"]) #game[data-phase="fight"] .meter { margin: 0.1rem 0; font-size: 0.78rem; }
   html:not([data-layout="pc"]) #game[data-phase="fight"] #status-line { margin: 0; font-size: 0.74rem; }
@@ -29,4 +32,11 @@
   html:not([data-layout="pc"]) .heat-gauge.danger .gauge-cells { outline: 2px solid var(--warn); outline-offset: 1px; }
   html:not([data-layout="pc"]) #game[data-phase="fight"] { padding-right: 1.6rem; }
   html:not([data-layout="pc"]) #game[data-phase="fight"] .meter-heat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: -1px; }
+
+  /* One extra row in the thumb bar; it keeps its height so the ring never moves in the middle of a turn. */
+  body > #action-main .dock-row { min-height: 46px; margin-bottom: 0.25rem; }
+  body > #action-main .lockin-bar { display: flex; align-items: center; gap: 0.35rem; }
+  body > #action-main .lockin-bar span { flex: 1 1 auto; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+  body > #action-main .lockin-bar button { min-width: 5.5rem; }
+  html:not([data-layout="pc"]) body { padding-bottom: calc(var(--dock-h, 81px) + 70px); }
 }

@@ -179,6 +179,7 @@
 
   A.fire = function () {
     if (!A.view || A.view.phase !== "fight") return;
+    if (A.holdFire && A.holdFire()) return;            // a phone waits for swaps to be locked in
     var overclock = A.ui.overclock && A.view.run.can_overclock;
     A.ui.overclock = false;
     A.ui.selected = null;
