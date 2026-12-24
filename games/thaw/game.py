@@ -31,6 +31,7 @@ from thaw_handlers import (
     on_desk_keydown, on_ladder_start, on_run_setup_click, on_share_copy, on_share_leave, on_share_make, on_share_take,
 )
 from thaw_challenge import set_start_hook
+from thaw_graphs import region_overlay_html  # noqa: F401  (region-compare.js calls it)
 from thaw_model import SECONDARY_REGIONS
 from thaw_presets import PRESET_WEIGHTS, load_confirm_threshold, preset_tooltip_text
 from thaw_renderer import render
