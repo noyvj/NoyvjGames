@@ -19439,22 +19439,22 @@
     },
     {
      "path": "games/last-line/app-1-core.js",
-     "bytes": 4778,
+     "bytes": 6306,
      "precached": true
     },
     {
      "path": "games/last-line/app-2-board.js",
-     "bytes": 5352,
+     "bytes": 6994,
      "precached": true
     },
     {
      "path": "games/last-line/app-3-panel.js",
-     "bytes": 8828,
+     "bytes": 9071,
      "precached": true
     },
     {
      "path": "games/last-line/app-4-replay.js",
-     "bytes": 6076,
+     "bytes": 6100,
      "precached": true
     },
     {
@@ -19464,7 +19464,67 @@
     },
     {
      "path": "games/last-line/app-6-kit.js",
-     "bytes": 7195,
+     "bytes": 7419,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-marks.js",
+     "bytes": 4113,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-pc-group.js",
+     "bytes": 5410,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-pc-keys.js",
+     "bytes": 4843,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-pc-menu.js",
+     "bytes": 3693,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-pc-notes.js",
+     "bytes": 1253,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-pc-orders.js",
+     "bytes": 2000,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-pc-routes.js",
+     "bytes": 2296,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-phone-card.js",
+     "bytes": 2236,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-phone-ff.js",
+     "bytes": 875,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-phone-range.js",
+     "bytes": 2917,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-phone-sheet.js",
+     "bytes": 4992,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/app-zoom.js",
+     "bytes": 11080,
      "precached": true
     },
     {
@@ -19474,7 +19534,7 @@
     },
     {
      "path": "games/last-line/board.css",
-     "bytes": 5335,
+     "bytes": 7716,
      "precached": true
     },
     {
@@ -19484,7 +19544,7 @@
     },
     {
      "path": "games/last-line/changelog.json",
-     "bytes": 1318,
+     "bytes": 1961,
      "precached": true
     },
     {
@@ -19499,7 +19559,7 @@
     },
     {
      "path": "games/last-line/game.py",
-     "bytes": 10945,
+     "bytes": 14152,
      "precached": true
     },
     {
@@ -19519,7 +19579,7 @@
     },
     {
      "path": "games/last-line/index.html",
-     "bytes": 18778,
+     "bytes": 23307,
      "precached": true
     },
     {
@@ -19538,28 +19598,38 @@
      "precached": true
     },
     {
+     "path": "games/last-line/orders.py",
+     "bytes": 1854,
+     "precached": true
+    },
+    {
      "path": "games/last-line/pads.py",
      "bytes": 5134,
      "precached": true
     },
     {
      "path": "games/last-line/pc-config.json",
-     "bytes": 1156,
+     "bytes": 1215,
      "precached": false
     },
     {
      "path": "games/last-line/pc.css",
-     "bytes": 1551,
+     "bytes": 4123,
      "precached": true
     },
     {
      "path": "games/last-line/pc.html",
-     "bytes": 20548,
+     "bytes": 25128,
+     "precached": true
+    },
+    {
+     "path": "games/last-line/phone.css",
+     "bytes": 5152,
      "precached": true
     },
     {
      "path": "games/last-line/progress.py",
-     "bytes": 1806,
+     "bytes": 2743,
      "precached": true
     },
     {
@@ -19569,17 +19639,17 @@
     },
     {
      "path": "games/last-line/run.py",
-     "bytes": 10672,
+     "bytes": 10696,
      "precached": true
     },
     {
      "path": "games/last-line/settings.js",
-     "bytes": 5745,
+     "bytes": 6099,
      "precached": true
     },
     {
      "path": "games/last-line/sim.py",
-     "bytes": 6345,
+     "bytes": 6395,
      "precached": true
     },
     {
@@ -19614,7 +19684,7 @@
     },
     {
      "path": "games/last-line/view.py",
-     "bytes": 5640,
+     "bytes": 7982,
      "precached": true
     },
     {
@@ -19872,7 +19942,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14457896,
+   "bytes": 14535949,
    "bytes_complete": true
   },
   "material-match": {

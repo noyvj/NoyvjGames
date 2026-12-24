@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 465/992 items checked off (46.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 485/992 items checked off (48.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -30,8 +30,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | CLPC. Chronicle: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | CLMO. Chronicle: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
-| LLPC. Last Line: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| LLMO. Last Line: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | OCPC. Overclock: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | OCMO. Overclock: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | PA. Aftermath: made for you | 0/7 | 0% | ░░░░░░░░░░ |
@@ -68,8 +66,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 45 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, UNPC, UNMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 449/449 | 100% | ██████████ |
-| **All sections** | **465/992** | **46.9%** | █████░░░░░ |
+| **Done: 47 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, UNPC, UNMO, LLPC, LLMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 469/469 | 100% | ██████████ |
+| **All sections** | **485/992** | **48.9%** | █████░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1318,31 +1316,31 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-LLPC-1: (small) Show a hover card on a pad with a range circle, the route cells it covers and the hits it would land on the forecast route. You pick pads with the facts in view. [local AI: after the game is built]
-- [ ] R4-LLPC-2: (big) Add mouse-wheel zoom and drag pan on large mazes with a minimap that marks hedge, gates and pads. Big mazes remain easy to read. [local AI: after the game is built]
-- [ ] R4-LLPC-3: (small) Hold F to flash next wave's forecast maze over the current one. You compare now and next without a menu. [local AI: after the game is built]
-- [ ] R4-LLPC-4: (small) Add a right-click menu on a pad with Build (listing towers), Upgrade and Sell. Pad jobs sit at the cursor. [local AI: after the game is built]
-- [ ] R4-LLPC-5: (small) Let 1 to 9 pick a tower, Q and E cycle pads, and Enter build. A whole build phase can be played from the keyboard. [local AI: after the game is built]
-- [ ] R4-LLPC-6: (small) Press R to overlay each gate's route with its path length. You see which gate matters most. [local AI: after the game is built]
-- [ ] R4-LLPC-7: (small) Let a drag-box select several pads to upgrade them together. Mid-game upkeep takes a click. [local AI: after the game is built]
-- [ ] R4-LLPC-8: (small) Dock a wave notes window beside the maze showing the enemy types and counts you know for each wave. Intel stays in view. [local AI: after the game is built]
-- [ ] R4-LLPC-9: (small) Save "build orders" that you replay on a new seed by pressing a key. A favourite opening is a shortcut. [local AI: after the game is built]
-- [ ] R4-LLPC-10: (small) Show a ghost of the selected tower and its range under the mouse on each pad, with right-click to cancel. Placing feels like a PC strategy game. [Claude: backend]
+- [x] R4-LLPC-1: (small) Show a hover card on a pad with a range circle, the route cells it covers and the hits it would land on the forecast route. You pick pads with the facts in view. [local AI: after the game is built]
+- [x] R4-LLPC-2: (big) Add mouse-wheel zoom and drag pan on large mazes with a minimap that marks hedge, gates and pads. Big mazes remain easy to read. [local AI: after the game is built]
+- [x] R4-LLPC-3: (small) Hold F to flash next wave's forecast maze over the current one. You compare now and next without a menu. [local AI: after the game is built]
+- [x] R4-LLPC-4: (small) Add a right-click menu on a pad with Build (listing towers), Upgrade and Sell. Pad jobs sit at the cursor. [local AI: after the game is built]
+- [x] R4-LLPC-5: (small) Let 1 to 9 pick a tower, Q and E cycle pads, and Enter build. A whole build phase can be played from the keyboard. [local AI: after the game is built]
+- [x] R4-LLPC-6: (small) Press R to overlay each gate's route with its path length. You see which gate matters most. [local AI: after the game is built]
+- [x] R4-LLPC-7: (small) Let a drag-box select several pads to upgrade them together. Mid-game upkeep takes a click. [local AI: after the game is built]
+- [x] R4-LLPC-8: (small) Dock a wave notes window beside the maze showing the enemy types and counts you know for each wave. Intel stays in view. [local AI: after the game is built]
+- [x] R4-LLPC-9: (small) Save "build orders" that you replay on a new seed by pressing a key. A favourite opening is a shortcut. [local AI: after the game is built]
+- [x] R4-LLPC-10: (small) Show a ghost of the selected tower and its range under the mouse on each pad, with right-click to cancel. Placing feels like a PC strategy game. [Claude: backend]
 
 ## LLMO. Last Line: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-LLMO-1: (small) Give pads large tap areas and open a bottom sheet with tower choices when you tap one. Building works on a phone. [local AI: after the game is built]
-- [ ] R4-LLMO-2: (small) Add pinch to zoom and two-finger pan with a double-tap to fit the maze. Big mazes remain playable. [local AI: after the game is built]
-- [ ] R4-LLMO-3: (small) Show a wave summary card after each wave listing leaks and hits, which you swipe down to dismiss. Reviewing a wave takes a second. [local AI: after the game is built]
-- [ ] R4-LLMO-4: (small) Swipe left and right on the maze to flip between this wave and next wave's forecast. Planning ahead is a gesture. [local AI: after the game is built]
-- [ ] R4-LLMO-5: (small) Show your last three tower choices as quick chips above the pad sheet. Repeating a build is one tap. [local AI: after the game is built]
-- [ ] R4-LLMO-6: (small) Centre on the tower with a double-tap on empty maze space. You never get lost when zoomed in. [local AI: after the game is built]
-- [ ] R4-LLMO-7: (small) Add a fast-forward chip for wave animation (1x, 2x, 4x). Long waves take less phone time. [local AI: after the game is built]
-- [ ] R4-LLMO-8: (small) Long-press a pad to show its range ring without building. You can check coverage without commitment. [local AI: after the game is built]
-- [ ] R4-LLMO-9: (big) Make the maze fill a portrait screen with the build panel as a bottom sheet that peeks up. The whole game fits one hand. [local AI: after the game is built]
-- [ ] R4-LLMO-10: (small) Add a large Send wave bar at the bottom edge. The main action is under your thumb. [local AI: after the game is built]
+- [x] R4-LLMO-1: (small) Give pads large tap areas and open a bottom sheet with tower choices when you tap one. Building works on a phone. [local AI: after the game is built]
+- [x] R4-LLMO-2: (small) Add pinch to zoom and two-finger pan with a double-tap to fit the maze. Big mazes remain playable. [local AI: after the game is built]
+- [x] R4-LLMO-3: (small) Show a wave summary card after each wave listing leaks and hits, which you swipe down to dismiss. Reviewing a wave takes a second. [local AI: after the game is built]
+- [x] R4-LLMO-4: (small) Swipe left and right on the maze to flip between this wave and next wave's forecast. Planning ahead is a gesture. [local AI: after the game is built]
+- [x] R4-LLMO-5: (small) Show your last three tower choices as quick chips above the pad sheet. Repeating a build is one tap. [local AI: after the game is built]
+- [x] R4-LLMO-6: (small) Centre on the tower with a double-tap on empty maze space. You never get lost when zoomed in. [local AI: after the game is built]
+- [x] R4-LLMO-7: (small) Add a fast-forward chip for wave animation (1x, 2x, 4x). Long waves take less phone time. [local AI: after the game is built]
+- [x] R4-LLMO-8: (small) Long-press a pad to show its range ring without building. You can check coverage without commitment. [local AI: after the game is built]
+- [x] R4-LLMO-9: (big) Make the maze fill a portrait screen with the build panel as a bottom sheet that peeks up. The whole game fits one hand. [local AI: after the game is built]
+- [x] R4-LLMO-10: (small) Add a large Send wave bar at the bottom edge. The main action is under your thumb. [local AI: after the game is built]
 
 ## OC. Overclock: general ideas
 
