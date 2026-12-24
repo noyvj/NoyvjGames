@@ -46,7 +46,7 @@ from thaw_savestate import get_state, live_state
 from thaw_setup import handle_setup_action
 from thaw_sciencelog import (
     MAX_PINNED, _auto_play_worst_case_region, _log_action, _record_round_events, render_science_log,
-    science_log, science_log_text, set_log_filter, set_log_pinned, set_log_query,
+    science_log, science_log_text, set_log_filter, set_log_pinned, set_log_query, set_log_read,
 )
 from thaw_settingscode import export_settings_code, import_settings_code, settings_code_message
 from thaw_station import station_owns
@@ -72,7 +72,10 @@ def on_log_list_click(event=None):
     target = getattr(event, "target", None)
     closest = getattr(target, "closest", None)
     button = closest("button[data-pin-index]") if closest is not None else None
-    if button is None:
+    if button is None or button.getAttribute("data-pin-index") is None:
+        read_button = closest("button[data-read-index]") if closest is not None else None
+        if read_button is not None:
+            _toggle_log_read(read_button)
         return
     try:
         index = int(button.getAttribute("data-pin-index"))
@@ -87,6 +90,15 @@ def on_log_list_click(event=None):
         document.getElementById("log-status").innerText = (
             f"You can pin up to {MAX_PINNED} entries; unpin one first." if not entry.get("pinned") else ""
         )
+
+
+def _toggle_log_read(button):
+    try:
+        index = int(button.getAttribute("data-read-index"))
+    except (TypeError, ValueError, AttributeError):
+        return
+    if 0 <= index < len(science_log) and set_log_read(index, not science_log[index].get("read")):
+        render_science_log()
 
 
 def on_copy_log(event=None):

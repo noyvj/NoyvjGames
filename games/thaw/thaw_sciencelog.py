@@ -122,6 +122,38 @@ def set_log_pinned(index, pinned):
     return True
 
 
+# R4-THMO-3: on a phone the log is a small inbox. A read entry carries `"read": true` in the saved log, written only
+# on read entries, so an older save simply has everything unread.
+def unread_count():
+    return sum(1 for entry in science_log if not entry.get("read"))
+
+
+def set_log_read(index, read):
+    """Marks the entry at `index` read or unread. Returns True if it changed."""
+    if not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < len(science_log):
+        return False
+    entry = science_log[index]
+    if bool(entry.get("read")) == bool(read):
+        return False
+    if read:
+        entry["read"] = True
+    else:
+        del entry["read"]
+    return True
+
+
+def _entry_classes(entry):
+    names = ["log-entry"]
+    if entry.get("pinned"):
+        names.append("log-entry--pinned")
+    if entry.get("read"):
+        names.append("log-entry--read")
+        # the phone inbox hides a filed entry, but never one that is pinned or being searched for
+        if not entry.get("pinned") and not runstate.log_query:
+            names.append("log-entry--filed")
+    return " ".join(names)
+
+
 def set_log_filter(name):
     if name not in LOG_FILTERS:
         return False
@@ -160,11 +192,16 @@ def science_log_html():
     for index, entry in reversed(rows):
         pinned = bool(entry.get("pinned"))
         label = "Unpin this entry" if pinned else "Pin this entry"
+        read = bool(entry.get("read"))
+        read_label = "Mark as unread" if read else "Mark as read"
         items.append(
-            f'<li class="{"log-entry log-entry--pinned" if pinned else "log-entry"}">'
+            f'<li class="{_entry_classes(entry)}">'
             f"Round {entry['round']} \u2014 Region {entry['region']}: {_escape(entry['text'])} "
             f'<button type="button" class="log-pin-button" data-pin-index="{index}" '
             f'aria-pressed="{"true" if pinned else "false"}" aria-label="{label}" title="{label}">'
+            f"</button>"
+            f'<button type="button" class="log-read-button" data-read-index="{index}" '
+            f'aria-pressed="{"true" if read else "false"}" aria-label="{read_label}" title="{read_label}">'
             f"</button></li>"
         )
     return "".join(items)
@@ -183,6 +220,8 @@ def pinned_highlight_lines():
 def render_science_log():
     document.getElementById("science-log-count").innerText = str(len(science_log))
     document.getElementById("science-log-list").innerHTML = science_log_html()
+    unread = unread_count()
+    document.getElementById("science-log-unread").innerText = f"{unread} new" if unread else ""
     for name in LOG_FILTERS:
         chip = document.getElementById(f"log-filter-{name}")
         label = LOG_FILTER_LABEL[name]

@@ -320,6 +320,34 @@ html[data-lite="true"] .mascot .mascot-face { animation: none; }
   html:not([data-layout="pc"]) #game[data-focus="c"] #worst-case-section { display: none; }
 }
 
+/* R4-THMO-3: the phone's log inbox. Swipe a card sideways (or press its tick) to file it; filed cards are hidden until
+   "Show read entries". On wide screens the log looks and works as before. */
+.log-read-button, .log-inbox-button, .log-unread, .log-tab { display: none; }
+@media (max-width: 600px) {
+  html:not([data-layout="pc"]) .log-unread { display: inline; margin-left: 0.5rem; font-weight: 700; }
+  html:not([data-layout="pc"]) .log-unread:not(:empty)::before { content: "\2022  "; }
+  html:not([data-layout="pc"]) .log-inbox-button { display: inline-block; min-height: 44px; }
+  html:not([data-layout="pc"]) #focus-mode-dots .log-tab { display: block; position: relative; }
+  .log-tab-badge { position: absolute; top: -2px; right: 0; min-width: 18px; padding: 0 3px; border-radius: 9px; background: #8fd8ff; color: #10131f; font-size: 0.7rem; font-weight: 700; line-height: 18px; }
+  html:not([data-layout="pc"]) .science-log-list .log-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    touch-action: pan-y;
+    padding: 0.3rem 0.5rem;
+    margin-bottom: 0.3rem;
+    border: 1px solid rgba(140, 160, 255, 0.25);
+    border-radius: 10px;
+    list-style-position: inside;
+  }
+  html:not([data-layout="pc"]) .log-read-button { display: inline-block; min-width: 44px; min-height: 44px; margin-left: auto; }
+  .log-read-button::before { content: "\2713"; }
+  .log-read-button[aria-pressed="true"]::before { content: "\21BA"; }
+  html:not([data-layout="pc"]) .log-entry--read { opacity: 0.65; }
+  html:not([data-layout="pc"]) #science-log-details:not([data-show-read]) .log-entry--filed { display: none; }
+}
+
 /* G-30, GG-23, G-25: small pieces. */
 .compare-history { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.82rem; }
 .compare-history li { margin: 0.15rem 0; }

@@ -72,6 +72,7 @@ ELEMENT_IDS = [
     "preemptive-callout",
     "tipping-streak-display",
     "science-log-count",
+    "science-log-unread",
     "science-log-list",
     "d-intro-note",
     "worst-case-toggle-button",
