@@ -13,9 +13,11 @@ def add(page, *kinds):
         page.click('[data-testid="circuit-playground-add-%s"]' % kind)
 
 
-def test_build_a_lamp_circuit_with_the_keyboard_then_reload(base):
+def test_solve_a_job_with_the_keyboard_then_reload(base):
     with sync_playwright() as p:
         browser, page = open_game(p, base)
+        page.click("#jobs-toggle-button")
+        page.click('[data-testid="circuit-playground-job-s2"]')
         add(page, "battery", "switch", "lamp")
         for a, b in WIRES:
             page.focus('[data-t="%s"]' % a)
@@ -29,7 +31,8 @@ def test_build_a_lamp_circuit_with_the_keyboard_then_reload(base):
         page.reload()
         page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
         assert "Lamp 1: bright" in page.text_content("#readings-list")
-        assert page.inner_text("#stat-built") == "1"
+        assert page.inner_text("#stat-built") == "1" and page.inner_text("#stat-jobs") == "1/30"
+        assert page.is_visible("#job-done") and "On and off" in page.text_content("#job-heading")
         assert page.page_errors == []
         browser.close()
 
@@ -140,4 +143,27 @@ def test_an_achievement_unlocks_with_a_toast_and_shows_in_the_panel(base):
         assert page.inner_text("#achievements-toggle-button") == "Achievements (1/14)"
         assert "Earned" in page.inner_text('[data-achievement-id="first_glow"]')
         assert page.page_errors == []
+        browser.close()
+
+
+def test_the_desktop_layout_builds_a_circuit_without_the_page_scrolling(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(viewport={"width": 1366, "height": 768}, service_workers="block")
+        context.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + "pc.html#play")
+        page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        add(page, "battery", "lamp")
+        for a, b in (("0a", "1a"), ("1b", "0b")):
+            page.click('[data-t="%s"]' % a)
+            page.click('[data-t="%s"]' % b)
+        assert "Lamp 1: bright" in page.text_content("#readings-list")
+        page.click('#pc-topbar button:has-text("📋")')         # the Jobs icon opens the list as a window
+        page.click('[data-testid="circuit-playground-job-s1"]')
+        assert not page.is_visible("#jobs-panel") and page.is_visible("#job-done")
+        assert page.evaluate("document.documentElement.scrollHeight") <= 770
+        assert errors == []
         browser.close()

@@ -1,0 +1,121 @@
+{
+  "name": "Circuit Playground",
+  "working_title": true,
+  "blurb": "A quiet workbench: place batteries, resistors, lamps, LEDs, switches and capacitors, wire them up and read the volts and amps on every part, with thirty optional jobs and twenty circuits to discover. Nothing breaks, nothing timed. Working title.",
+  "tags": [
+    "deep-systems"
+  ],
+  "tag_labels": [
+    "Deep Systems"
+  ],
+  "glow": "#8ad0e6",
+  "bg": [
+    "#152530",
+    "#0b1013"
+  ],
+  "status": "All 7 folder milestones complete: a free circuit sandbox at Lowfield Station with fourteen part types on a 24-space board, an exact nodal solver (checked by Kirchhoff tests on thousands of seeded boards), diodes, LEDs, capacitor Steps and meters; 30 Workbench jobs in five sets (each with a stored reference board and near-misses), 20 named Discoveries, a Workshop Wall, a hint ladder, three goals, 14 achievements, Desktop boot. DC only. Nothing is timed, lost or broken and there is no luck.",
+  "session": "medium",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "layout",
+      "cols": 3
+    },
+    {
+      "action": "place",
+      "kind": "battery"
+    },
+    {
+      "action": "place",
+      "kind": "lamp"
+    },
+    {
+      "action": "place",
+      "kind": "switch"
+    },
+    {
+      "action": "place",
+      "kind": "capacitor"
+    },
+    {
+      "action": "place",
+      "kind": "led"
+    },
+    {
+      "action": "wire",
+      "a": "0a",
+      "b": "2a"
+    },
+    {
+      "action": "wire",
+      "a": "2b",
+      "b": "1a"
+    },
+    {
+      "action": "wire",
+      "a": "1b",
+      "b": "0b"
+    },
+    {
+      "action": "toggle",
+      "slot": 2
+    },
+    {
+      "action": "value",
+      "slot": 0,
+      "value": "12"
+    },
+    {
+      "action": "flip",
+      "slot": 4
+    },
+    {
+      "action": "move",
+      "slot": 1,
+      "to": 7
+    },
+    {
+      "action": "step"
+    },
+    {
+      "action": "discharge",
+      "slot": 3
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "remove",
+      "slot": 4
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "job",
+      "id": "s1"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "place_answer"
+    },
+    {
+      "action": "job",
+      "id": "t5"
+    },
+    {
+      "action": "job_fresh"
+    },
+    {
+      "action": "job_leave"
+    }
+  ],
+  "smoke_steps": 200
+}

@@ -1,0 +1,43 @@
+{
+  "windows": [
+    ["jobs-panel", "jobs-toggle-button", "Workbench jobs"],
+    ["wall-panel", "wall-toggle-button", "Workshop Wall"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Circuit Playground"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["jobs-toggle-button", "📋"],
+      ["wall-toggle-button", "🧰"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#goals"],
+    "stage": ["#bench-panel"],
+    "side": ["#job-card", "#drawer-panel", "#part-card", "#readings", "#how-bench"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Job, parts and readings",
+  "hints": [
+    ["Click two ends", "Wire"],
+    ["S", "Step"],
+    ["U", "Undo"],
+    ["M", "Move"],
+    ["Del", "Remove"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

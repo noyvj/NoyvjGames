@@ -15,8 +15,12 @@ Updated after every milestone. Read `planning/circuit-playground-plan.md`, `CLAU
 
 - M6 Achievements: 14 in `achievements.py` / `achievements.json`, panel and toast, reachability test through the page's actions.
 
+- M7 Desktop boot and wrap-up: `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, `register.json`, docs.
+
 ## Next
-- M7 Desktop boot and wrap-up.
+- Nothing in this folder. Hub registration (QI-39-R) is a separate step.
 
 ## Open problems / notes
-- (none yet)
+- Components are deliberately simple (ideal wires, lamp = fixed resistance, fixed LED drops); the About page says so.
+- The stored capacitor charge is kept to a microvolt.
+- Ideas not built: dragging a part to move it (the Move button does it).

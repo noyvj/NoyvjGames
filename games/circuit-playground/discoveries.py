@@ -1,6 +1,5 @@
 """Circuit Playground -- twenty named circuits the bench recognises whenever one is on the board, job or no job."""
 
-import checks
 import readings
 import solver
 import topology

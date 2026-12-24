@@ -106,7 +106,7 @@
     var order = all.slice(at + 1).concat(all.slice(0, at + 1));
     var open = order.filter(function (j) { return !j.done && j.id !== A.view.job.id; })[0] || order[0];
     send({ action: "job", id: open.id });
-    $("job-card").scrollIntoView({ block: "start" });
+    if (window.NOYVJ_LAYOUT !== "pc") $("job-card").scrollIntoView({ block: "start" });
   }
 
   A.wirePanels = function () {
@@ -116,11 +116,8 @@
       var node = e.target.closest ? e.target.closest("[data-job]") : null;
       if (!node) return;
       send({ action: "job", id: node.getAttribute("data-job") });
-      if (window.NOYVJ_LAYOUT !== "pc") {
-        $("jobs-panel").hidden = true;
-        $("jobs-toggle-button").setAttribute("aria-expanded", "false");
-        $("job-card").scrollIntoView({ block: "start" });
-      }
+      $("jobs-toggle-button").click();                                   // puts the list (or its window) away
+      if (window.NOYVJ_LAYOUT !== "pc") $("job-card").scrollIntoView({ block: "start" });   // the Desktop layout never scrolls the page
     });
     $("job-fresh-button").addEventListener("click", function () { A.selected = null; send({ action: "job_fresh" }); });
     $("job-next-button").addEventListener("click", nextJob);

@@ -132,8 +132,8 @@ def board_svg(board, sol, cols, warned=()):
         x, y = cell(part.slot, cols)
         lv = readings.level(part, sol) if part.kind in ("lamp", "led", "buzzer") else 0
         out.append('<g class="cp-part cp-k-%s" data-slot="%d" tabindex="0" role="button" aria-label="%s">'
-                   '<rect class="cp-hitbox" x="%g" y="%g" width="68" height="92" rx="10"/><g transform="translate(%g,%g)">%s</g>%s%s</g>' % (
-                       part.kind, part.slot, html.escape(part_words(part, sol), quote=True), x + 26, y + 6, x, y,
+                   '<rect class="cp-hitbox" x="%g" y="%g" width="68" height="104" rx="10"/><g transform="translate(%g,%g)">%s</g>%s%s</g>' % (
+                       part.kind, part.slot, html.escape(part_words(part, sol), quote=True), x + 26, y + 4, x, y,
                        symbols.body(part, lv), symbols.text(x + 60, y + 17, part.label(), "cp-name"),
                        "" if part.kind in ("pot", "ground") else symbols.text(x + 60, y + 103, readings.headline(part, sol), "cp-read")))
         if part.kind == "pot":

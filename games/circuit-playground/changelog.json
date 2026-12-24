@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A Desktop layout for wide windows: the board fills the stage, the parts drawer, job card and readings stand in a column beside it, and Jobs, the Wall, Achievements and Settings open as windows. It is the same game and the same save as the Classic layout."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Circuit Playground is open. A workbench where you place batteries, resistors, lamps, LEDs, switches, capacitors, meters and more, wire their ends together and read the volts and amps on every part. Nothing breaks: a short or an overload is only shown in words."
     },
     {

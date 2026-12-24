@@ -30,6 +30,7 @@ import hints
 import jobs
 import parts
 import readings
+import render
 import solver
 import state
 import view
@@ -179,7 +180,6 @@ def wire(request):
     _remember()
     _release_buttons()
     board.add_wire(a, b)
-    import render
     return _view("Wire from %s to %s." % (render.end_label(board, a), render.end_label(board, b)))
 
 

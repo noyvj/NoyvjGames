@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="circuit-playground" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Circuit Playground - NoyvjGames</title>
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-circuit-playground.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
@@ -138,15 +139,15 @@
   <section id="bench-panel" class="panel" tabindex="-1" aria-labelledby="bench-heading">
     <h2 id="bench-heading">The board</h2>
     <p class="note">Click an end, then another end, to wire them (or drag). Click a part to read it.</p>
-    <p id="board-prompt" class="board-prompt" aria-live="polite"></p>
-    <div id="board-holder"></div>
-    <p id="board-count" class="note"></p>
-    <ul id="warnings-list" class="warnings-list" aria-live="polite"></ul>
     <div class="bench-buttons">
       <button id="undo-button" type="button" data-testid="circuit-playground-undo" disabled>Undo</button>
       <button id="step-button" type="button" data-testid="circuit-playground-step" disabled>Step</button>
       <button id="clear-button" type="button" data-testid="circuit-playground-clear" disabled>Clear board</button>
     </div>
+    <p id="board-prompt" class="board-prompt" aria-live="polite"></p>
+    <div id="board-holder"></div>
+    <p id="board-count" class="note"></p>
+    <ul id="warnings-list" class="warnings-list" aria-live="polite"></ul>
   </section>
 
   <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>

@@ -1,0 +1,23 @@
+/* Circuit Playground, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched.
+   The board is the stage and fills it; the side column holds the job card, the parts drawer, the part card and the readings; the stats
+   strip and the three goals sit above the stage. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.2rem; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#pc-stagebar #goals { margin: 0; }
+
+#pc-stage > #bench-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] #board-holder { max-width: 44rem; margin: 0 auto; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(16rem, 27vw, 24rem); }
+#pc-side { position: relative; min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+html[data-layout="pc"] #bench-panel > .note:first-of-type { margin: 0; }
+
+/* The toast floats over the bench on the Desktop layout, so a message never makes the page scroll. */
+html[data-layout="pc"] #toast.on { position: fixed; left: 50%; bottom: 4.5rem; transform: translateX(-50%); z-index: 30; max-width: 36rem; margin: 0; }
