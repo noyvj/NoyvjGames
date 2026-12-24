@@ -150,3 +150,19 @@ def test_typing_in_the_editor_is_never_taken_by_a_shortcut(base):
         page.wait_for_selector("#level-online", state="visible")
         assert page.page_errors == []
         browser.close()
+
+
+def test_line_rewrites_fit_320_pixels_and_work_from_the_keyboard(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base, width=320, height=700)
+        for lid in ("s5", "w6", "c3"):
+            page.click('#ship-map [data-id="%s"]' % lid)
+            page.focus("#tap-lines .line-button")
+            page.keyboard.press("Enter")
+            assert page.is_visible("#tap-options")
+            assert page.evaluate("document.documentElement.scrollWidth") <= 320, lid
+            page.keyboard.press("Escape")
+            assert not page.is_visible("#tap-options")
+            assert page.evaluate("document.activeElement.classList.contains('line-button')")
+        assert page.page_errors == []
+        browser.close()
