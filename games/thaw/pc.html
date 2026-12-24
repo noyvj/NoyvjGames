@@ -313,8 +313,7 @@
     <!-- R4-THMO-8: position dots for the swipeable cards; phones only, built by info-page-swipe.js. -->
     <div id="info-page-dots" class="info-page-dots" aria-hidden="true"></div>
 
-    <!-- R4-THMO-5: with the phone turned sideways, the four regions as a 2 by 2 board of mini graphs (copied from the real
-         graphs by landscape-grid.js; shown by style.css only on a short landscape screen; Settings can hide it). -->
+    <!-- R4-THMO-5: sideways 2x2 board of mini graphs (landscape-grid.js). -->
     <div id="landscape-board" class="landscape-board section" role="group" aria-label="All four regions side by side">
       <div class="landscape-board-grid">
         <div class="landscape-cell" data-graph="graph" data-stat="temperature-display">
@@ -352,8 +351,7 @@
       <p id="glossary-strip" class="glossary-strip"><span class="glossary-strip-label">Key terms:</span> <span id="glossary-strip-terms"></span></p>
       <!-- GG-26: a made-up headline per round; hidden by the Story switch. -->
       <p id="headline-ticker" class="headline-ticker"></p>
-      <!-- GG-15: a snow hare and an arctic fox (emoji) commenting on the state; hidden by the Story switch
-           or the "Hide the hare and the fox" setting. -->
+      <!-- GG-15: hare and fox mascots. -->
       <p id="mascots" class="mascots"></p>
       <p id="funds-display" class="status-line">Funds: 300</p>
       <p id="temperature-display" class="status-line" title="Global temperature rise. Past +10° permafrost melts; the second warming milestone at +15° is roughly where thaw stops being a regional problem and starts driving global warming in its own right.">Global temperature: +0.0°</p><span id="temperature-trend" class="trend-arrow"></span>
@@ -563,7 +561,7 @@
     <details id="share-run" class="section tool-section"><summary>Challenge a friend (run codes)</summary>
       <p id="share-status" class="comparison-message"></p>
       <p><label>Hand over from <select id="share-round"></select></label> <button id="share-make-button" class="secondary" type="button">Make code</button> <button id="share-copy-button" class="secondary" type="button">Copy</button></p>
-      <textarea id="share-code" rows="3" maxlength="2000" spellcheck="false" style="width:100%;box-sizing:border-box" aria-label="Challenge code (yours, or paste a friend's)"></textarea>
+      <textarea id="share-code" rows="3" maxlength="2000" spellcheck="false" style="width:100%;box-sizing:border-box" aria-label="Challenge code (yours, or paste a friend's)"></textarea><div id="run-share"></div>
       <p><button id="share-take-button" class="secondary" type="button">Take over this run</button> <button id="share-leave-button" class="secondary" type="button" hidden>Back to my game</button></p>
       <p id="share-message" class="comparison-message" role="status"></p>
     </details>
@@ -926,6 +924,8 @@
   <script src="landscape-grid.js"></script>
   <script src="info-page-swipe.js"></script>
   <script src="archive-swipe.js"></script>
+  <script src="../../shared/run-code.js"></script>
+  <script>window.NoyvjRunCode && NoyvjRunCode.mountShare("#run-share", { game: "thaw", py: ["thaw_share", "share_run_code"] });</script>
 <button type="button" class="secondary" id="noyvj-report-menu-button" onclick="window.NoyvjReport &amp;&amp; window.NoyvjReport.open()">Report a problem</button>
 <script src="../../shared/pc-shell.js"></script>
 </body>
