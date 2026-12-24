@@ -71,6 +71,11 @@ GROUP_JOIN_MISS_LIMITER = FailureLimiter(max_failures=30, window_seconds=15 * 60
 # QI-47 and QI-48: nudges and gifts, per ACCOUNT.
 SOCIAL_WRITE_LIMITER = FailureLimiter(max_failures=60, window_seconds=3600)
 
+# Z-16: co-op forests. Turns and new worlds, and join tries per ACCOUNT, wrong invite codes per address.
+COOP_WRITE_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
+COOP_JOIN_LIMITER = FailureLimiter(max_failures=20, window_seconds=3600)
+COOP_JOIN_MISS_LIMITER = FailureLimiter(max_failures=30, window_seconds=15 * 60)
+
 
 WRITE_LIMITERS = (
     SIGNUP_LIMITER, RATING_LIMITER, SAVE_CREATE_LIMITER, ANSWER_REPORT_LIMITER, PAGEVIEW_LIMITER, SNAPSHOT_LIMITER,
@@ -80,6 +85,7 @@ WRITE_LIMITERS = (
     FARM_SHARE_LIMITER, CARE_PACKAGE_LIMITER, FARM_LOOKUP_LIMITER,
     GROUP_WRITE_LIMITER, GROUP_JOIN_LIMITER, GROUP_JOIN_MISS_LIMITER,
     SOCIAL_WRITE_LIMITER,
+    COOP_WRITE_LIMITER, COOP_JOIN_LIMITER, COOP_JOIN_MISS_LIMITER,
 )
 
 
