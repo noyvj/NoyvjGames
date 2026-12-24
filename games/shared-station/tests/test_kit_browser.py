@@ -72,3 +72,30 @@ def test_an_achievement_toast_and_panel(base):
         assert page.locator("#achievements-list li.earned [data-achievement-label]").all_text_contents()
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_desktop_boot_plays_the_same_station(base):
+    with sync_api.sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800}, service_workers="block")
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base + "pc.html#play")
+        page.wait_for_function(READY, timeout=90000)
+        page.get_by_role("button", name="Visit", exact=True).click()
+        page.click("[data-crew='moth']")
+        assert "Lantern Moth" in page.text_content("#visit-title") and page.is_visible("#wave-button") and page.is_hidden("#visit-panel")
+        page.click("#wave-button")
+        page.click("#leave-button")
+        page.get_by_role("button", name="My card", exact=True).click()
+        page.click("#card-button")
+        assert "/games/shared-station/index.html#card=KSTN-" in page.input_value("#card-link")
+        page.keyboard.press("Escape")
+        import card
+        page.goto(base + "pc.html#wave=" + card.encode_wave([2, 3], 5))
+        page.wait_for_function("document.querySelector('#guests-toggle-button').textContent.includes('(2)')", timeout=30000)
+        assert page.is_visible("#shelf-list") and "Copper Finch" in page.inner_text("#shelf-list")
+        assert errors == []
+        browser.close()

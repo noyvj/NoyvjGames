@@ -166,6 +166,8 @@
     $("card-copy-button").addEventListener("click", function () { copy("card-link"); });
     $("reply-copy-button").addEventListener("click", function () { copy("reply-link"); });
     function arrive() {
+      // On the Desktop boot the Visit window covers the station and the visit banner, so it closes itself on arrival.
+      if (window.NOYVJ_LAYOUT === "pc" && !$("visit-panel").hidden) $("visit-toggle-button").click();
       $("station-panel").scrollIntoView({ block: "start" });
       $("station-panel").focus({ preventScroll: true });
     }

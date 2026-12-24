@@ -1,0 +1,43 @@
+{
+  "windows": [
+    ["card-panel", "card-toggle-button", "My Station Card"],
+    ["visit-panel", "visit-toggle-button", "Visit a station"],
+    ["guests-panel", "guests-toggle-button", "Guest shelf"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Shared Station"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["card-toggle-button", "💌"],
+      ["visit-toggle-button", "🚪"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["guests-toggle-button", "changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#station-panel"],
+    "side": ["#visit-banner", "#arrivals", "#goals", "#hint-box", "#next-panel", "#difficulty-panel"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Nearest lights and suggestions",
+  "hints": [
+    ["← →", "Room"],
+    ["[ ]", "Ring"],
+    ["0", "Whole station"],
+    ["H", "Suggestion"],
+    ["Esc", "Menu"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
