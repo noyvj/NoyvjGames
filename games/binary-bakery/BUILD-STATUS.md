@@ -4,9 +4,10 @@ Updated after every milestone. Read `planning/binary-bakery-plan.md`, `CLAUDE.md
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Engine: `bits.py`, `slips.py` (slip builders), `orders_1.py`, `orders_2.py`, `orders.py`, `solver.py` (tries every setting), `customers.py`; 14 slips proved.
 
 ## Next
-- M1 Engine.
+- M2 Counter UI.
 
 ## Open problems / notes
 - (none yet)
