@@ -108,6 +108,41 @@ class Case:
                     return True
         return False
 
+    def marks_fit(self, culprits, marked, honest=(), literals=()):
+        """Can the player's marks all be right if `culprits` did it? Only what is marked is assumed: `marked` maps statement index to True or
+        False, `honest` people told only the truth, `literals` are scratch-grid facts. Unmarked statements are left open, so the check can never
+        be used to fish for the answer."""
+        if self.barred(culprits) or any(p in culprits for p in honest):
+            return False
+        wanted = dict(marked)
+        for i, st in enumerate(self.statements):
+            if st[0] in honest and st[0] != self.fainter and wanted.setdefault(i, True) is False:
+                return False
+        for joker in self.jokers(culprits, honest):
+            for forgot in self.forgotten():
+                if not all(self._may(self.statements[i], truth, culprits, joker, forgot) for i, truth in wanted.items()):
+                    continue
+                domains = [self.full] * (self.n * self.shifts)
+                constraints = []
+                ok = True
+                forced = [(["in", p, self.scenes[k][0], self.scenes[k][1]], True) for k, p in enumerate(culprits)]
+                forced += [(fact, True) for fact in self.data.get("log", ())]
+                forced += [(self.statements[i][1:], truth) for i, truth in wanted.items()]
+                for form, truth in forced + list(literals):
+                    ok = ok and self._add(domains, constraints, form, truth, culprits)
+                if ok and _solve_once(domains, constraints, self.n, self.shifts):
+                    return True
+        return False
+
+    def _may(self, statement, truth, culprits, joker, forgot):
+        """May this person have said something of this truth, under this choice?"""
+        speaker, form = statement[0], statement[1:]
+        if self.unbound(speaker, culprits):
+            return True
+        if speaker == joker:
+            return not truth
+        return truth or (speaker == self.fainter and statements.room_of(form) == forgot)
+
     def _add(self, domains, constraints, form, wanted, culprits):
         kind = form[0]
         S = self.shifts

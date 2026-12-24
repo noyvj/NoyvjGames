@@ -206,10 +206,8 @@ def build(spec, rng):
             taken.add(tuple(form))
         return form
 
-    if _gate(case, culprits, spec, fresh) is None:
-        return None
-    case["statements"].sort(key=lambda st: st[0])
-    return case
+    case["statements"].sort(key=lambda st: st[0])          # grouped by speaker first: the gate judges the sheet exactly as it is shown
+    return _gate(case, culprits, spec, fresh)
 
 
 def _gate(case, culprits, spec, fresh):

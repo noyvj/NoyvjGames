@@ -37,7 +37,7 @@ FACTS = (
 HOW = (
     "Read what each of the crew said. Find the choice of saboteur for which everyone who must tell the truth can have told it.",
     "Mark statements True or False and crew Honest, Could lie or Saboteur as you go. The notebook is yours: the game never fills it in.",
-    "The contradiction check (on unless you turn it off) outlines marks that cannot all be right.",
+    "The contradiction check (on unless you turn it off) outlines marks that cannot all be right together. It judges only what you have marked, so it never gives the answer away.",
     "Name the saboteur when you are sure. A wrong name shows the statements that do not fit, and you try again.",
     "Every case has exactly one answer, proved by a solver, and no single statement gives it away.",
     "Every case is open from the start. The order is only a suggestion. Any case can be reopened.",

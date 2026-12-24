@@ -12,13 +12,12 @@ def keys(marks):
 
 
 def consistent(case, marks, chosen):
-    """Can the case still be true with just the marks named in `chosen`?"""
-    literals, honest, accused = [], [], []
+    """Can the marks named in `chosen` all be right together? Unmarked statements are not assumed either way."""
+    literals, honest, accused, marked = [], [], [], {}
     for key in chosen:
         kind, rest = key[0], key[1:]
         if kind == "s":
-            st = case.statements[int(rest)]
-            literals.append((st[1:], marks["s"][rest] == "T"))
+            marked[int(rest)] = marks["s"][rest] == "T"
         elif kind == "c":
             (accused if marks["c"][rest] == "S" else honest).append(int(rest))
         else:
@@ -26,11 +25,7 @@ def consistent(case, marks, chosen):
             literals.append((["in", p, r, s], marks["g"][rest] == 1))
     if len(accused) > len(case.scenes):
         return False
-    ids = tuple(range(len(case.statements)))
-    for culprits in case.candidates():
-        if all(p in culprits for p in accused) and case.satisfiable(culprits, ids, literals, tuple(honest)):
-            return True
-    return False
+    return any(all(p in culprits for p in accused) and case.marks_fit(culprits, marked, tuple(honest), literals) for culprits in case.candidates())
 
 
 def conflict(case, marks):

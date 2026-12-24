@@ -15,15 +15,26 @@ Source: the Quick ideas round (E3), owner-approved: "a solo logic puzzle where y
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Statement forms, role rules, constraint solver, chapter 1 (8 cases) with uniqueness proofs | Not started |
-| 2 | Case UI | Deck plan, statement sheet, notebook grid, naming and result card, save contract. Playable slice | Not started |
-| 3 | Chapters 2-4, crew files, hints | 24 more cases, crew files, Pallas log, contradiction check, hint ladder, three-goals strip | Not started |
-| 4 | Chapter 5 and Endless | 8 more cases (40 in all), seeded generator with solver gate, seed codes. First complete game | Not started |
-| 5 | Standard kit | Opening screen, tutorial, settings, About, What's New, keyboard help, confirm dialogs, light theme, accessibility pass | Not started |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
-| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
+| 1 | Engine | Statement forms, role rules, constraint solver, chapter 1 (8 cases) with uniqueness proofs | Done |
+| 2 | Case UI | Deck plan, statement sheet, notebook grid, naming and result card, save contract. Playable slice | Done |
+| 3 | Chapters 2-4, crew files, hints | 24 more cases, crew files, Pallas log, contradiction check, hint ladder, three-goals strip | Done |
+| 4 | Chapter 5 and Endless | 8 more cases (40 in all), seeded generator with solver gate, seed codes. First complete game | Done |
+| 5 | Standard kit | Opening screen, tutorial, settings, About, What's New, keyboard help, confirm dialogs, light theme, accessibility pass | Done |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
+| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Done |
 
 ## Working conventions
 - Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag saboteur-puzzle-milestone-0N`.
 - Update the Status column as work happens, and `BUILD-STATUS.md` after every milestone.
 - Hub registration is a separate step (`games/saboteur-puzzle/register.json`, then `scripts/register_game.py saboteur-puzzle`).
+
+## Design notes (as built)
+- **Rules** are printed per case by `rules.py`; `solver.py` is the only judge. Roles: Engineer (named, truthful), Joker (unnamed, every statement untrue),
+  Fainter (named, one unknown room may be wrong), Pair (named; if one is a saboteur the other covers). None of Engineer or Fainter is ever a saboteur.
+- **The contradiction check judges only what the player has marked** (`Case.marks_fit`): unmarked statements are not assumed, so accusing someone can
+  never be used to fish for the answer (a test pins this).
+- **Cases are frozen** in `cases_1..5.py` by `tools/make_cases.py` (deterministic); edit the specs there and re-run, then fix `casetext.py` for any case
+  whose failure or saboteur changed. The tests re-prove every case (one answer, no one-statement shortcut, no idle statement, brute force on small ones).
+- **Seals** (difficulty changes only help and this bar): Normal Clean = first name; Easy = within two names; Hard = first name and no conflict hint.
+- **Endless codes** are `SABOTEURPUZZ-XXXXX` (the shared seed prefix is capped at 12 letters); `gen.py` also accepts `SABOTEURPUZZLE-...` or the bare
+  five characters. 6 crew with a Joker is limited to one shift (the two-shift shape was slow to generate).
