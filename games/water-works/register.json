@@ -1,0 +1,147 @@
+{
+  "name": "Water Works",
+  "working_title": true,
+  "blurb": "A calm water puzzle: lay channels and wells across a dry valley, then hear what five voices think of the plan. Thirty-six valleys, nothing timed. Working title.",
+  "tags": [
+    "climate",
+    "quick"
+  ],
+  "tag_labels": [
+    "Climate",
+    "Quick"
+  ],
+  "glow": "#8fd8f0",
+  "bg": [
+    "#12323a",
+    "#08141a"
+  ],
+  "status": "All 7 folder milestones complete: you are the water planner for invented valleys; buy channels, filters, wells and reservoirs and set how the water is shared while five voices judge the plan in a normal year and a dry one (36 valleys in five chapters, every one proved by trying every plan to have a Fair share plan, a Valley Atlas, a Voices Book of 36 invented people, a suggestion ladder, three goals, 14 achievements, Easy/Normal/Hard, sourced chapter facts, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "buy",
+      "item": "a"
+    },
+    {
+      "action": "buy",
+      "item": "b"
+    },
+    {
+      "action": "buy",
+      "item": "c"
+    },
+    {
+      "action": "buy",
+      "item": "m"
+    },
+    {
+      "action": "buy",
+      "item": "filter"
+    },
+    {
+      "action": "buy",
+      "item": "wellt"
+    },
+    {
+      "action": "buy",
+      "item": "wellf"
+    },
+    {
+      "action": "buy",
+      "item": "res"
+    },
+    {
+      "action": "remove",
+      "item": "a"
+    },
+    {
+      "action": "remove",
+      "item": "filter"
+    },
+    {
+      "action": "dial",
+      "channel": "a",
+      "value": 40
+    },
+    {
+      "action": "dial",
+      "channel": "b",
+      "by": 10
+    },
+    {
+      "action": "dial",
+      "channel": "c",
+      "by": -10
+    },
+    {
+      "action": "dial",
+      "channel": "m",
+      "value": 100
+    },
+    {
+      "action": "undo"
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "year",
+      "year": "dry"
+    },
+    {
+      "action": "year",
+      "year": "normal"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "use"
+    },
+    {
+      "action": "again"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "step",
+      "by": 1
+    },
+    {
+      "action": "step",
+      "by": -1
+    },
+    {
+      "action": "valley",
+      "id": "v08"
+    },
+    {
+      "action": "valley",
+      "id": "v16"
+    },
+    {
+      "action": "valley",
+      "id": "v23"
+    },
+    {
+      "action": "valley",
+      "id": "v30"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    }
+  ],
+  "smoke_steps": 300
+}
