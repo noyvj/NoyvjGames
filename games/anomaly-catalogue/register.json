@@ -1,0 +1,147 @@
+{
+  "name": "Anomaly Catalogue",
+  "working_title": true,
+  "blurb": "Walk a quiet, slightly wrong station, spot what changed since the last survey and file it in your field catalogue. 24 rooms, 105 anomalies, nothing timed or lost. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#a9c8ff",
+  "bg": [
+    "#1b2030",
+    "#0b0d12"
+  ],
+  "status": "All 7 folder milestones complete: you are the night surveyor of Station Ninefold; compare each room's Last Survey and Now frames, tap what differs and name its kind (Missing, Added, Moved, Changed, Wrong light, Impossible, Sound mark) to file it in the Field Catalogue (24 drawn rooms on six floors, 105 anomalies, each set proved by a comparer to be exactly what differs, Look closer, a list view in words, a hint ladder, three goals, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost. Hub-linked, no BCM tag",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    },
+    {
+      "action": "room",
+      "id": "r01"
+    },
+    {
+      "action": "room",
+      "id": "r02"
+    },
+    {
+      "action": "room",
+      "id": "r03"
+    },
+    {
+      "action": "room",
+      "id": "r04"
+    },
+    {
+      "action": "room",
+      "id": "r05"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "tap",
+      "x": 30.0,
+      "y": 100.0
+    },
+    {
+      "action": "tap",
+      "x": 30.0,
+      "y": 217.0
+    },
+    {
+      "action": "tap",
+      "x": 210.0,
+      "y": 100.0
+    },
+    {
+      "action": "tap",
+      "x": 270.0,
+      "y": 227.0
+    },
+    {
+      "action": "tap",
+      "x": 210.0,
+      "y": 27.0
+    },
+    {
+      "action": "tap",
+      "x": 210.0,
+      "y": 233.0
+    },
+    {
+      "action": "tap",
+      "x": 180,
+      "y": 20
+    },
+    {
+      "action": "spot",
+      "key": "clock",
+      "frame": "last"
+    },
+    {
+      "action": "file",
+      "kind": "missing"
+    },
+    {
+      "action": "file",
+      "kind": "added"
+    },
+    {
+      "action": "file",
+      "kind": "moved"
+    },
+    {
+      "action": "file",
+      "kind": "changed"
+    },
+    {
+      "action": "file",
+      "kind": "light"
+    },
+    {
+      "action": "file",
+      "kind": "impossible"
+    },
+    {
+      "action": "file",
+      "kind": "sound"
+    },
+    {
+      "action": "close"
+    },
+    {
+      "action": "compare"
+    },
+    {
+      "action": "lens",
+      "x": 90,
+      "y": 90
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "catalogue"
+    }
+  ],
+  "smoke_steps": 300
+}
