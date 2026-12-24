@@ -208,6 +208,79 @@ def to_text(prog):
     return "\n".join(lines)
 
 
+def to_block_text(prog):
+    """The text form spread over lines, one instruction per line, for the text view. `from_text` reads it back."""
+    lines = []
+
+    def walk(items, indent):
+        pad = "  " * indent
+        for stmt in items:
+            if isinstance(stmt, str):
+                lines.append(pad + stmt)
+            elif stmt[0] == "call":
+                lines.append(pad + "call " + stmt[1])
+            else:
+                head = "rep %d" % stmt[1] if stmt[0] == "rep" else stmt[0] + " " + stmt[1]
+                lines.append(pad + head + " {")
+                walk(stmt[2], indent + 1)
+                if stmt[0] == "if" and stmt[3]:
+                    lines.append(pad + "} else {")
+                    walk(stmt[3], indent + 1)
+                lines.append(pad + "}")
+    for name in ROUTINES:
+        if name in prog and (prog[name] or name == "main"):
+            lines.append(name + ":")
+            walk(prog[name], 1)
+    return "\n".join(lines)
+
+
+_WORDS = {"repeat": "rep", "rep": "rep", "until": "until", "if": "if", "else": "else", "call": "call", "main:": "main:", "a:": "A:", "b:": "B:"}
+_WORDS.update({a.lower(): a for a in ACTIONS})
+
+
+def normalise_typed(text):
+    """Text as a person types it: any case, "repeat" for rep, "#" starts a comment, "main:" may be left out."""
+    if not isinstance(text, str) or len(text) > 4000:
+        raise ValueError("That is too long to be a list.")
+    out = []
+    for line in text.split("\n"):
+        words = line.split("#", 1)[0].replace("{", " { ").replace("}", " } ").split()
+        fixed = []
+        for i, word in enumerate(words):
+            low = word.lower()
+            if i and words[i - 1].lower() == "call":
+                fixed.append(word.upper())
+            elif low in ("a", "b"):
+                fixed.append(word.upper())
+            else:
+                fixed.append(_WORDS.get(low, low))
+        out.append(" ".join(fixed))
+    joined = "\n".join(out)
+    first = joined.split()
+    if not first or first[0] not in ("main:", "A:", "B:"):
+        joined = "main:\n" + joined
+    return joined
+
+
+def typed_problem(text):
+    """Why `text` cannot be read, naming the line: (program, "") when it can, else (None, reason)."""
+    try:
+        return from_text(normalise_typed(text)), ""
+    except RecursionError:
+        return None, "Blocks go too deep."
+    except ValueError as error:
+        reason = str(error)
+        if reason.startswith("unknown token "):
+            word = reason[len("unknown token "):].lower()
+            for number, line in enumerate(text.split("\n"), start=1):
+                if word in line.split("#", 1)[0].lower().replace("{", " ").replace("}", " ").split():
+                    return None, "Line %d: there is no instruction called %s." % (number, word)
+        plain = {"missing }": "A { is never closed with }.", "expected {": "A repeat, until or if needs a { after it.",
+                 "unexpected end": "The list stops in the middle of an instruction.", "bad count": "A repeat needs a number: rep 3 {.",
+                 "expected a routine name": "Each list starts with main:, A: or B: once."}
+        return None, plain.get(reason, reason)
+
+
 def to_lines(prog):
     """A readable multi-line form for the answer rung: one instruction per line, blocks indented."""
     lines = []

@@ -14,6 +14,10 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   routine {name}               switch to routine main, A or B
   remove {at}                  delete the instruction at an address ("main/2")
   move {at, delta}             swap an instruction with its neighbour (-1 up, +1 down)
+  move_to {at, list, index}    drag and drop: move an instruction (and its insides) to a gap in any list
+  insert_text {text}           put a saved snippet (instructions as text) at the cursor, as one edit
+  load_text {text}             replace the whole list with typed text (the text view); names the line it cannot read
+  compare {a, b}               run two typed lists on this room without recording anything; the reply's `compare`
   count {at, n}                set a repeat's count
   cond {at, cond}              set an until / if condition
   undo | clear                 undo the last edit | empty the list
@@ -97,6 +101,16 @@ def _stmt_for(request):
     if kind in ("callA", "callB"):
         return ["call", kind[-1]]
     return None
+
+
+def dsl_action(prog, address):
+    """The instruction letter at a frame's address ("main/1/2/0"), following calls into routines."""
+    parts = address.split("/")
+    items = prog.get(parts[0], [])
+    stmt = items[int(parts[1])]
+    for i in range(2, len(parts), 2):
+        stmt = stmt[int(parts[i])][int(parts[i + 1])]
+    return stmt
 
 
 class Game:
@@ -265,6 +279,31 @@ class Game:
     def _body(self, items, laddr):
         return {"list": editor.fmt_addr(laddr), "items": self._list_view(items, laddr)}
 
+    def read_typed(self, text):
+        """A typed list checked against this room: (program, "") or (None, reason)."""
+        prog, reason = dsl.typed_problem(text)
+        if prog is not None:
+            reason = dsl.check(prog, self.ed.allow) or ""
+        return (None, reason) if reason else (prog, "")
+
+    def compare(self, a, b):
+        """Two typed lists run on this room side by side. Nothing is recorded: no tally, medal or best changes."""
+        sides = []
+        for text in (a, b):
+            prog, reason = self.read_typed(text)
+            if prog is None:
+                sides.append({"error": reason})
+                continue
+            result = runner.run(self.room.layout, prog)
+            steps = []
+            for i, f in enumerate(result.frames[1:], start=1):
+                before = result.frames[i - 1]
+                name = dsl.ACTION_NAMES[dsl_action(prog, f[7])]
+                steps.append({"name": name, "x": f[0] + 1, "y": f[1] + 1, "facing": roomlib.HEADING_NAMES[f[2]],
+                              "from": [before[0], before[1]], "to": [f[0], f[1]]})
+            sides.append({"error": "", "status": result.status, "message": result.message, "size": dsl.size(prog), "steps": steps})
+        return sides
+
     def _program_view(self):
         prog = self.ed.prog
         r = self.room
@@ -274,6 +313,7 @@ class Game:
         routines = []
         for name in names:
             body = self._body(prog.get(name, []), (name,))
+            body["code"] = dsl._fmt(prog.get(name, []))
             body["name"] = name
             body["label"] = "Main" if name == "main" else "Routine " + name
             body["size"] = dsl._count(prog.get(name, []))
@@ -285,7 +325,7 @@ class Game:
                 continue
             reason = self.ed.can_insert(_stmt_for({"kind": kind}))
             palette.append({"k": kind, "label": label, "detail": detail, "ok": reason is None, "why": reason or ""})
-        return {"routines": routines, "active": active, "size": dsl.size(prog), "cursor": {"list": editor.fmt_addr(self.ed.cursor[0]),
+        return {"routines": routines, "active": active, "size": dsl.size(prog), "text": dsl.to_block_text(prog), "cursor": {"list": editor.fmt_addr(self.ed.cursor[0]),
                 "index": self.ed.cursor[1]}, "palette": palette, "can_undo": bool(self.ed.history), "max": dsl.MAX_SIZE,
                 "conds": COND_OPTIONS if ("until" in ops or "if" in ops) else []}
 
@@ -506,6 +546,31 @@ def handle(request_json):
         if request.get("name") not in dsl.ROUTINES or (request.get("name") != "main" and request.get("name") not in g.room.toolbox()) \
                 or not ed.go_routine(request.get("name")):
             ok, message = False, "That routine is not available here."
+    elif action == "move_to":
+        addr = editor.parse_addr(request.get("at"))
+        target = editor.parse_addr(request.get("list"))
+        if addr is None or target is None or len(addr) % 2 or not ed.move_to(addr, target, request.get("index")):
+            ok, message = False, ed.last_error or "That could not be moved there."
+    elif action == "insert_text":
+        prog, reason = dsl.typed_problem(request.get("text"))
+        stmts = prog.get("main", []) if prog is not None else []
+        if ed.insert_many(stmts):
+            g.tally["written"] += dsl._count(stmts)
+        else:
+            ok, message = False, reason or ed.last_error
+    elif action == "load_text":
+        prog, reason = g.read_typed(request.get("text"))
+        if prog is None:
+            ok, message = False, reason
+        elif dsl.to_text(prog) != dsl.to_text(ed.prog):
+            before = dsl.size(ed.prog)
+            ed.load(prog)
+            g.tally["written"] += max(0, dsl.size(prog) - before)
+    elif action == "compare":
+        sides = g.compare(request.get("a"), request.get("b"))
+        view = g.view()
+        view["compare"] = sides
+        return json.dumps(view)
     elif action in ("remove", "move", "count", "cond"):
         addr = editor.parse_addr(request.get("at"))
         done = False
