@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 346/992 items checked off (34.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 365/992 items checked off (36.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -29,7 +29,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | SO. SOL: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
-| SOPC. SOL: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | THPC. Thaw: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | TEPC. Trade Empire: PC view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -44,7 +43,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | LLMO. Last Line: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | OCPC. Overclock: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | OCMO. Overclock: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
-| SOMO. SOL: mobile view | 0/9 | 0% | ░░░░░░░░░░ |
 | PA. Aftermath: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PD. Drift: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PE. Trade Empire: made for you | 0/7 | 0% | ░░░░░░░░░░ |
@@ -80,8 +78,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 33 sections at 100%** (CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEMO, THMO, LOPC, LOMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 330/330 | 100% | ██████████ |
-| **All sections** | **346/992** | **34.9%** | ███░░░░░░░ |
+| **Done: 35 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEMO, THMO, LOPC, LOMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 349/349 | 100% | ██████████ |
+| **All sections** | **365/992** | **36.8%** | ████░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -214,31 +212,31 @@ Dropped (you said no): PS-17.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-SOPC-1: (small) Let every SOL hotkey (pause, speed, each window) be rebound in a Controls tab in Settings by clicking an action and pressing a new key, with clashes flagged. You get keys that fit your own hand. [local AI: yes]
-- [ ] R4-SOPC-2: (big) Let windows such as Overview, Governor Report and Build Plan snap to the screen edges as resizable docked panels that stay open while you play. You can watch every world at once on a wide monitor. [Claude: shared]
-- [ ] R4-SOPC-3: (small) Show a hover card on any resource number with its income per second split by source and a 60-second mini graph. You get the detail without opening a window. [local AI: yes]
-- [ ] R4-SOPC-4: (small) Add a right-click menu on a building with Pin to Build Plan, Show in Chain Reactions and Copy its numbers. You get quick actions with no window hunting. [local AI: yes]
-- [ ] R4-SOPC-5: (big) Add a Ctrl+K command palette where typing "mars" or "regolith" jumps to that world, window, setting or research node. You reach anything in two keystrokes. [Claude: shared]
-- [ ] R4-SOPC-6: (small) Let the number keys 1 to 9 jump the main view to each world in unlock order, and Tab cycle through them. You can move round the system with no mouse. [local AI: yes]
-- [ ] R4-SOPC-7: (big) Make the Overview a real star chart with mouse-wheel zoom, drag to pan, and a click on a world that opens its panel beside the map. You get a proper map on a big monitor. [Claude: design]
-- [ ] R4-SOPC-8: (small) On screens wider than 1600px, keep the captain's log open as a tall side strip that shows the last 30 lines instead of one. A wide monitor shows the history for free. [local AI: yes]
-- [ ] R4-SOPC-9: (small) Turn the save slots into a file-style load screen listing play time, worlds finished and a tiny skyline for each slot, with rename and duplicate. Loading feels like a real PC game's menu. [local AI: yes]
-- [ ] R4-SOPC-10: (small) Let you save a window layout as "Mining" or "Research" and flip between layouts with F1 and F2. Different sittings get different screens. [local AI: yes]
+- [x] R4-SOPC-1: (small) Let every SOL hotkey (pause, speed, each window) be rebound in a Controls tab in Settings by clicking an action and pressing a new key, with clashes flagged. You get keys that fit your own hand. [local AI: yes]
+- [x] R4-SOPC-2: (big) Let windows such as Overview, Governor Report and Build Plan snap to the screen edges as resizable docked panels that stay open while you play. You can watch every world at once on a wide monitor. [Claude: shared]
+- [x] R4-SOPC-3: (small) Show a hover card on any resource number with its income per second split by source and a 60-second mini graph. You get the detail without opening a window. [local AI: yes]
+- [x] R4-SOPC-4: (small) Add a right-click menu on a building with Pin to Build Plan, Show in Chain Reactions and Copy its numbers. You get quick actions with no window hunting. [local AI: yes]
+- [x] R4-SOPC-5: (big) Add a Ctrl+K command palette where typing "mars" or "regolith" jumps to that world, window, setting or research node. You reach anything in two keystrokes. [Claude: shared]
+- [x] R4-SOPC-6: (small) Let the number keys 1 to 9 jump the main view to each world in unlock order, and Tab cycle through them. You can move round the system with no mouse. [local AI: yes]
+- [x] R4-SOPC-7: (big) Make the Overview a real star chart with mouse-wheel zoom, drag to pan, and a click on a world that opens its panel beside the map. You get a proper map on a big monitor. [Claude: design]
+- [x] R4-SOPC-8: (small) On screens wider than 1600px, keep the captain's log open as a tall side strip that shows the last 30 lines instead of one. A wide monitor shows the history for free. [local AI: yes]
+- [x] R4-SOPC-9: (small) Turn the save slots into a file-style load screen listing play time, worlds finished and a tiny skyline for each slot, with rename and duplicate. Loading feels like a real PC game's menu. [local AI: yes]
+- [x] R4-SOPC-10: (small) Let you save a window layout as "Mining" or "Research" and flip between layouts with F1 and F2. Different sittings get different screens. [local AI: yes]
 
 ## SOMO. SOL: mobile view
 
 10 ideas on the sheet: 9 yes, 1 no, 0 later, 0 not answered yet.
 Dropped (you said no): SOMO-9.
 
-- [ ] R4-SOMO-1: (big) Make the main screen a portrait world carousel where you swipe sideways between worlds, each a full-height card with big Buy buttons at the bottom. One thumb can walk the whole system. [Claude: design]
-- [ ] R4-SOMO-2: (small) Open a bottom sheet with a building's numbers and a Buy button when you long-press it. You get detail without leaving the list. [local AI: yes]
-- [ ] R4-SOMO-3: (small) Restore the exact world, scroll position and open panel when you reopen SOL, with a small "back where you were" chip. A two-minute visit never loses your place. [local AI: yes]
-- [ ] R4-SOMO-4: (small) Add an optional tiny haptic buzz when a purchase lands or a world finishes terraforming, off by default and set in Settings, where the browser allows. Progress becomes something you feel. [local AI: yes]
-- [ ] R4-SOMO-5: (small) Show a one-card summary page when the installed app opens, with worlds finished, your next goal and income per second, before the full game loads. You can check in at a glance during class. [local AI: yes]
-- [ ] R4-SOMO-6: (big) Add a battery-saver calm mode that stops all animation, updates numbers once a second and dims to a dark flat theme while the sim keeps running. Your phone lasts through a long lesson. [local AI: in steps]
-- [ ] R4-SOMO-7: (small) Open the Governor Report when you pull down on the main screen. A one-thumb gesture gets you the summary. [local AI: yes]
-- [ ] R4-SOMO-8: (small) Let you swipe a research card right to add it to the Build Plan. You can queue a plan without typing or menus. [local AI: yes]
-- [ ] R4-SOMO-10: (small) Add a compact number mode with a larger digit size and the unit on a second line (4.2 on top, million below). Big numbers stay readable on a 360px screen. [local AI: yes]
+- [x] R4-SOMO-1: (big) Make the main screen a portrait world carousel where you swipe sideways between worlds, each a full-height card with big Buy buttons at the bottom. One thumb can walk the whole system. [Claude: design]
+- [x] R4-SOMO-2: (small) Open a bottom sheet with a building's numbers and a Buy button when you long-press it. You get detail without leaving the list. [local AI: yes]
+- [x] R4-SOMO-3: (small) Restore the exact world, scroll position and open panel when you reopen SOL, with a small "back where you were" chip. A two-minute visit never loses your place. [local AI: yes]
+- [x] R4-SOMO-4: (small) Add an optional tiny haptic buzz when a purchase lands or a world finishes terraforming, off by default and set in Settings, where the browser allows. Progress becomes something you feel. [local AI: yes]
+- [x] R4-SOMO-5: (small) Show a one-card summary page when the installed app opens, with worlds finished, your next goal and income per second, before the full game loads. You can check in at a glance during class. [local AI: yes]
+- [x] R4-SOMO-6: (big) Add a battery-saver calm mode that stops all animation, updates numbers once a second and dims to a dark flat theme while the sim keeps running. Your phone lasts through a long lesson. [local AI: in steps]
+- [x] R4-SOMO-7: (small) Open the Governor Report when you pull down on the main screen. A one-thumb gesture gets you the summary. [local AI: yes]
+- [x] R4-SOMO-8: (small) Let you swipe a research card right to add it to the Build Plan. You can queue a plan without typing or menus. [local AI: yes]
+- [x] R4-SOMO-10: (small) Add a compact number mode with a larger digit size and the unit on a second line (4.2 on top, million below). Big numbers stay readable on a 360px screen. [local AI: yes]
 
 ## CA. Canopy: general ideas
 

@@ -12,7 +12,7 @@
     },
     {
      "path": "games/sol/boot.js",
-     "bytes": 4580,
+     "bytes": 4595,
      "precached": true
     },
     {
@@ -22,7 +22,7 @@
     },
     {
      "path": "games/sol/changelog.json",
-     "bytes": 15996,
+     "bytes": 16595,
      "precached": true
     },
     {
@@ -46,8 +46,13 @@
      "precached": false
     },
     {
+     "path": "games/sol/extras.js",
+     "bytes": 875,
+     "precached": true
+    },
+    {
      "path": "games/sol/game.py",
-     "bytes": 26363,
+     "bytes": 26377,
      "precached": true
     },
     {
@@ -62,13 +67,103 @@
     },
     {
      "path": "games/sol/index.html",
-     "bytes": 85994,
+     "bytes": 85617,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-calm.js",
+     "bytes": 954,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-carousel.js",
+     "bytes": 5630,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-compact.js",
+     "bytes": 548,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-haptic.js",
+     "bytes": 1760,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-place.js",
+     "bytes": 4760,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-plan-swipe.js",
+     "bytes": 2705,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-pull.js",
+     "bytes": 1839,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo-sheet.js",
+     "bytes": 6018,
+     "precached": true
+    },
+    {
+     "path": "games/sol/mo.css",
+     "bytes": 8076,
      "precached": true
     },
     {
      "path": "games/sol/pc-config.json",
-     "bytes": 3594,
+     "bytes": 3651,
      "precached": false
+    },
+    {
+     "path": "games/sol/pc-docks.js",
+     "bytes": 7870,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-extras.css",
+     "bytes": 8866,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-files.js",
+     "bytes": 10138,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-keys.js",
+     "bytes": 8418,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-layouts.js",
+     "bytes": 2520,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-log.js",
+     "bytes": 1251,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-map.js",
+     "bytes": 8931,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-palette.js",
+     "bytes": 5822,
+     "precached": true
+    },
+    {
+     "path": "games/sol/pc-tools.js",
+     "bytes": 9783,
+     "precached": true
     },
     {
      "path": "games/sol/pc.css",
@@ -77,7 +172,7 @@
     },
     {
      "path": "games/sol/pc.html",
-     "bytes": 90384,
+     "bytes": 90056,
      "precached": true
     },
     {
@@ -132,7 +227,7 @@
     },
     {
      "path": "games/sol/sol_econ.py",
-     "bytes": 23589,
+     "bytes": 24350,
      "precached": true
     },
     {
@@ -182,7 +277,7 @@
     },
     {
      "path": "games/sol/sol_run.py",
-     "bytes": 10574,
+     "bytes": 10919,
      "precached": true
     },
     {
@@ -192,7 +287,7 @@
     },
     {
      "path": "games/sol/sol_runstate.py",
-     "bytes": 12198,
+     "bytes": 12505,
      "precached": true
     },
     {
@@ -217,7 +312,7 @@
     },
     {
      "path": "games/sol/sol_session.py",
-     "bytes": 3749,
+     "bytes": 3807,
      "precached": true
     },
     {
@@ -233,6 +328,11 @@
     {
      "path": "games/sol/sol_story.py",
      "bytes": 9507,
+     "precached": true
+    },
+    {
+     "path": "games/sol/sol_ui.py",
+     "bytes": 5703,
      "precached": true
     },
     {
@@ -288,6 +388,11 @@
     {
      "path": "games/sol/tutorial-steps.js",
      "bytes": 2811,
+     "precached": true
+    },
+    {
+     "path": "games/sol/ui-common.js",
+     "bytes": 4156,
      "precached": true
     }
    ],
@@ -580,7 +685,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15149755,
+   "bytes": 15257829,
    "bytes_complete": true
   },
   "canopy": {
