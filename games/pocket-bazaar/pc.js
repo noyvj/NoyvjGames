@@ -655,3 +655,182 @@ function pbPcKeys() {
   window.pbPcAfterRender.push(draw);
   window.PocketBazaarScene = { art: art, outNow: outNow };     // the save-slot thumbnails draw the same stall
 })();
+
+/* R4-PBPC-10: saved stalls, shown like the files in a PC game's load menu. Six files on this computer, each holding
+   the whole stall with its coins, day and a small picture of it. This is separate from the account save. */
+(function () {
+  "use strict";
+  var KEY = "pocket-bazaar:slots";
+  var COUNT = 6;
+  var selected = 0;
+
+  function read() {
+    var data = null;
+    try { data = JSON.parse(window.localStorage.getItem(KEY) || "[]"); } catch (e) { data = null; }
+    var out = [];
+    for (var i = 0; i < COUNT; i++) {
+      var f = Array.isArray(data) ? data[i] : null;
+      out.push(f && typeof f === "object" && f.state && typeof f.state === "object" ? f : null);
+    }
+    return out;
+  }
+  function write(files) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(files)); return true; } catch (e) { return false; }
+  }
+  function say(text) { var n = document.getElementById("slots-note"); if (n) n.textContent = text; }
+  function fileName(i) { return "stall-" + (i + 1) + ".sav"; }
+
+  function currentState() {
+    var A = window.PocketBazaarApp;
+    var proxy = A.engine.getState();
+    var state = proxy.toJs({ dict_converter: Object.fromEntries });
+    if (proxy.destroy) proxy.destroy();
+    return state;
+  }
+
+  function snapshot() {
+    var view = pbPcView(), scene = window.PocketBazaarScene;
+    var items = scene.outNow(view.decor).map(function (i) {
+      var at = view.decor_layout[i.slot];
+      return { slot: i.slot, colour: i.colour, x: at[0], y: at[1] };
+    });
+    return { saved: new Date().toISOString().slice(0, 10), coins: view.coins,
+             day: view.day ? view.day.number : view.next_day, open: view.phase === "open", thumb: items, state: currentState() };
+  }
+
+  function thumb(file) {
+    var box = document.createElement("span");
+    box.className = "slot-thumb";
+    box.setAttribute("aria-hidden", "true");
+    (file && Array.isArray(file.thumb) ? file.thumb : []).forEach(function (t) {
+      if (!t || !/^(awning|sign|cat|banner|plant|lantern)$/.test(t.slot) || !/^#[0-9a-f]{6}$/i.test(t.colour)) return;
+      var item = document.createElement("span");
+      item.className = "thumb-item";
+      item.style.left = Number(t.x) + "%";
+      item.style.top = Number(t.y) + "%";
+      item.innerHTML = window.PocketBazaarScene.art(t.slot, t.colour);
+      box.appendChild(item);
+    });
+    return box;
+  }
+
+  function ask(id, message, label, skippable, go) {
+    if (window.ConfirmDialog) window.ConfirmDialog.ask({ id: id, message: message, confirmLabel: label, allowSkip: skippable, onConfirm: go });
+    else go();
+  }
+
+  function saveHere() {
+    var files = read(), n = selected;
+    function go() {
+      files[n] = snapshot();
+      var ok = write(files);
+      draw(true);
+      say(ok ? "Saved to " + fileName(n) + "." : "This browser would not store the file.");
+    }
+    if (files[n]) ask("pocket-bazaar-slot-overwrite", "Save over " + fileName(n) + "? What it holds now is replaced.", "Save over it", true, go);
+    else go();
+  }
+  function loadIt() {
+    var files = read(), n = selected, file = files[n];
+    if (!file) { say(fileName(n) + " is empty."); return; }
+    ask("pocket-bazaar-slot-load", "Load " + fileName(n) + "? The stall on screen is replaced; save it to a file first if you want to keep it.", "Load", true, function () {
+      var state = JSON.parse(JSON.stringify(file.state));
+      var days = currentState().market_days;                 // Daily Market results belong to their dates: keep them
+      if (days) state.market_days = Object.assign({}, state.market_days || {}, days);
+      window.PocketBazaarApp.engine.loadState(window.pyodide.toPy(state));
+      draw(false);
+      say("Loaded " + fileName(n) + ".");
+    });
+  }
+  function remove() {
+    var n = selected;
+    if (!read()[n]) return;
+    ask("pocket-bazaar-slot-delete", "Delete " + fileName(n) + "? This cannot be undone.", "Delete", false, function () {
+      var files = read();
+      files[n] = null;
+      write(files);
+      draw(true);
+      say("Deleted " + fileName(n) + ".");
+    });
+  }
+
+  function command(box, label, go, off) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.disabled = off;
+    b.dataset.command = label.split(" ")[0].toLowerCase();
+    b.addEventListener("click", go);
+    box.appendChild(b);
+  }
+
+  function draw(focus) {
+    var body = document.getElementById("slots-body");
+    if (!body) return;
+    var ready = Boolean(window.PocketBazaarApp && window.PocketBazaarApp.engine && pbPcView());
+    var note = document.getElementById("slots-note") ? document.getElementById("slots-note").textContent : "";
+    body.textContent = "";
+    var list = document.createElement("div");
+    list.className = "slot-list";
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Saved stall files");
+    var files = read();
+    files.forEach(function (file, n) {
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "slot-row";
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(n === selected));
+      row.tabIndex = n === selected ? 0 : -1;
+      row.appendChild(thumb(file));
+      var cells = [["slot-file", fileName(n)], ["slot-coins", file ? (Number(file.coins) || 0) + " coins" : "empty"],
+                   ["slot-day", file ? "Day " + (Number(file.day) || 1) : ""], ["slot-date", file ? (file.open ? "mid-day, " : "") + String(file.saved) : ""]];
+      cells.forEach(function (c) {
+        var cell = document.createElement("span");
+        cell.className = c[0];
+        cell.textContent = c[1];
+        row.appendChild(cell);
+      });
+      row.addEventListener("click", function () { if (selected !== n) { selected = n; draw(true); } });
+      row.addEventListener("dblclick", function () { selected = n; if (read()[n]) loadIt(); else saveHere(); });
+      list.appendChild(row);
+    });
+    list.addEventListener("keydown", function (e) {
+      var by = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+      if (by) { selected = (selected + by + COUNT) % COUNT; draw(true); }
+      else if (e.key === "Enter") { if (read()[selected]) loadIt(); else saveHere(); }
+      else if (e.key === "Delete" || e.key === "Backspace") remove();
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    body.appendChild(list);
+    var bar = document.createElement("div");
+    bar.className = "slot-commands";
+    command(bar, "Load", loadIt, !ready || !files[selected]);
+    command(bar, "Save here", saveHere, !ready);
+    command(bar, "Delete", remove, !files[selected]);
+    body.appendChild(bar);
+    var help = document.createElement("p");
+    help.className = "note";
+    help.textContent = "Arrow keys choose a file, Enter loads it (or saves into an empty one), Delete removes it. Double-click works too. Files stay on this computer.";
+    body.appendChild(help);
+    var out = document.createElement("p");
+    out.id = "slots-note";
+    out.setAttribute("role", "status");
+    out.textContent = note;
+    body.appendChild(out);
+    if (focus) list.children[selected].focus({ preventScroll: true });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var toggle = document.getElementById("slots-toggle-button"), panel = document.getElementById("slots-panel");
+    if (!toggle || !panel) return;
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () { if (panel.hidden) return;
+      say("");
+      draw(false);
+      setTimeout(function () { var row = panel.querySelector('.slot-row[tabindex="0"]'); if (row) row.focus({ preventScroll: true }); }, 50);   // after the window takes focus
+    });
+  });
+})();

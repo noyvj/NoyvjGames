@@ -108,6 +108,7 @@
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel"><span class="btn-long">What's New</span><span class="btn-short" aria-hidden="true">News</span></button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
+    <button id="slots-toggle-button" type="button" aria-expanded="false" aria-controls="slots-panel" hidden>Saved stalls</button>
   </div>
   <p class="tagline">A tiny market stall. Merge goods, hand them over, and take your time: nothing here runs on a clock.</p>
   <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
@@ -127,6 +128,10 @@
     <ul id="pledge-list" class="pledge-list"></ul>
     <h3 id="how-heading"></h3>
     <ul id="how-list"></ul>
+  </section>
+  <section id="slots-panel" class="panel" hidden aria-labelledby="slots-heading">
+    <h2 id="slots-heading">Saved stalls</h2>
+    <div id="slots-body"></div>
   </section>
   <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
     <h2 id="changelog-heading">What's New</h2>
@@ -312,6 +317,7 @@
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+      { toggle: "slots-toggle-button", panel: "slots-panel" },
     ],
     extra: [
       "Counter: arrow keys move, Enter or Space picks up and drops",
