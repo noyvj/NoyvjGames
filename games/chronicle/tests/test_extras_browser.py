@@ -371,3 +371,23 @@ def test_on_a_phone_a_double_tap_shows_a_card_large_and_another_goes_back(base):
         assert page.locator("#zoom-dialog[open]").count() == 0
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_set_saved_for_offline_opens_again_with_no_connection(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 375, "height": 740}, has_touch=True, is_mobile=True)
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        page.goto(base + "index.html#play")
+        page.wait_for_selector("#tray .card", timeout=90000)
+        page.tap("#offline-button")
+        page.wait_for_function("document.getElementById('offline-message').textContent.startsWith('Saved.')", timeout=120000)
+        ctx.set_offline(True)
+        again = ctx.new_page()
+        errors = []
+        again.on("pageerror", lambda e: errors.append(str(e)))
+        again.goto(base + "index.html#play")
+        again.wait_for_function("window.ChronicleApp && window.ChronicleApp.isReady && window.ChronicleApp.isReady()", timeout=90000)
+        assert again.locator("#tray .card, #result-body .claim").count() > 0 and errors == []
+        browser.close()

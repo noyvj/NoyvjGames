@@ -280,5 +280,7 @@
   A.lsGet = lsGet; A.lsRemove = lsRemove; A.lsSet = lsSet; A.persistState = persistState; A.plural = plural;
   A.renderAchievements = renderAchievements; A.send = send; A.setStatus = setStatus; A.showToast = showToast;
   A.startEngine = startEngine; A.level = level; A.hintsOn = hintsOn; A.hooks = hooks; A.afterRender = afterRender;
+  A.pyodideUrl = PYODIDE_URL; A.engineFiles = ENGINE_MODULES.concat(["game.py"]);
+  A.setFiles = SET_FILES.concat(OPTIONAL_SET_FILES);
   A.hintLadder = null;   // set by app.js wireHints() (QI-54)
 })();
