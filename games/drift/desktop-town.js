@@ -21,14 +21,17 @@
     const stage = api.stage;
     const body = stage.parentNode;
     const card = desk.el("section", { id: "desk-building", class: "desk-card", "aria-live": "polite", "aria-label": "Building details" });
-    card.hidden = true;
+    const compare = desk.el("div", { id: "desk-compare", class: "desk-pop", role: "status" });
+    card.hidden = compare.hidden = true;
     const wrap = desk.el("div", { class: "desk-stagewrap" });
     body.insertBefore(wrap, stage);
     wrap.append(stage, card);
+    document.body.append(compare);
 
-    let openName = null;
+    let openName = null, hover = -1, focused = -1, shift = false, mouse = [0, 0];
     const hitOf = (target) => (target && target.closest ? target.closest(".townview-hit") : null);
     const indexOf = (hit) => (hit ? Number(hit.getAttribute("data-i")) : -1);
+    const nodeAt = (i) => api.svg.querySelector(`.townview-hit[data-i="${i}"]`);
 
     // ---- who is there ----------------------------------------------------------------------
     /** The rounds in which the people from place `from` to place `to` (in arrival order) reached the region. */
@@ -104,6 +107,61 @@
     }
     api.ui.panel.addEventListener("townview-drawn", () => { refreshCard(); });
 
+    // ---- compare with the neighbour --------------------------------------------------------
+    function comparison(b, data) {
+      if (!data.neighbor) {
+        return data.neighbor_available
+          ? "Open the neighbouring district (in the decisions column) to compare with it."
+          : "The neighbouring district is not available yet.";
+      }
+      const other = api.layoutOf(data.neighbor), mine = api.layoutOf(data.town);
+      const groups = { home: "homes", school: "schools", depot: "depots", community: "community" };
+      if (b.type === "hall") return `Neighbour's reception hall: ${Math.round(other.waiting)} waiting (yours: ${Math.round(mine.waiting)}).`;
+      const theirs = other[groups[b.type]], label = TYPE[b.type].label.toLowerCase();
+      const match = theirs[b.index];
+      const totals = `Neighbour has ${desk.plural(theirs.length, label)} (you have ${mine[groups[b.type]].length}).`;
+      if (!match) return `The neighbour has no matching ${label}. ${totals}`;
+      if (b.type === "home") {
+        return `Neighbour's home ${b.index + 1}: ${Math.round(match.people)} of ${Math.round(other.places)} places filled (yours: ${Math.round(b.people)} of ${Math.round(b.places)}). Their strain: ${data.neighbor.strain}.`;
+      }
+      const key = { school: "services", depot: "infrastructure", community: "community" }[b.type];
+      return `Neighbour's matching ${label}. ${totals} Their capacity: ${Math.round(data.neighbor[key])} (yours: ${Math.round(data.town[key])}).`;
+    }
+    function showCompare(i, at) {
+      const b = api.buildings()[i], data = desk.data();
+      if (!b || !data) { compare.hidden = true; return; }
+      compare.textContent = `${b.name}. ${comparison(b, data)}`;
+      compare.hidden = false;
+      place(compare, at);
+    }
+    function place(node, at) {
+      const [x, y] = at;
+      node.style.left = Math.max(4, Math.min(window.innerWidth - node.offsetWidth - 4, x + 14)) + "px";
+      node.style.top = Math.max(4, Math.min(window.innerHeight - node.offsetHeight - 4, y + 14)) + "px";
+    }
+    const below = (i) => {
+      const r = nodeAt(i).getBoundingClientRect();
+      return [r.left, r.bottom - 8];
+    };
+    function updateCompare() {
+      if (!shift) { compare.hidden = true; return; }
+      if (hover >= 0) showCompare(hover, mouse);
+      else if (focused >= 0 && nodeAt(focused)) showCompare(focused, below(focused));
+      else compare.hidden = true;
+    }
+    stage.addEventListener("pointermove", (e) => {
+      const i = indexOf(hitOf(e.target));
+      mouse = [e.clientX, e.clientY];
+      shift = e.shiftKey;
+      if (i !== hover || shift) { hover = i; updateCompare(); }
+    });
+    stage.addEventListener("pointerleave", () => { hover = -1; updateCompare(); });
+    api.svg.addEventListener("focusin", (e) => { focused = indexOf(hitOf(e.target)); updateCompare(); });
+    api.svg.addEventListener("focusout", () => { focused = -1; compare.hidden = true; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Shift" && !api.ui.panel.hidden) { shift = true; updateCompare(); } });
+    document.addEventListener("keyup", (e) => { if (e.key === "Shift") { shift = false; updateCompare(); } });
+    window.addEventListener("blur", () => { shift = false; compare.hidden = true; });
+
     // ---- open with a click or the keyboard -------------------------------------------------
     stage.addEventListener("click", (e) => {
       const i = indexOf(hitOf(e.target));
@@ -118,6 +176,11 @@
       e.preventDefault();
       e.stopImmediatePropagation();
     }, true);
+    new MutationObserver(() => {
+      if (!api.ui.panel.hidden) return;
+      compare.hidden = true;
+      shift = false;
+    }).observe(api.ui.panel, { attributes: true, attributeFilter: ["hidden"] });
   }
 
   if (window.DriftTownView && window.DriftTownView.api) start();
