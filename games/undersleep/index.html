@@ -228,6 +228,11 @@
     <div class="plan-columns">
       <div class="ring-column">
         <div id="ring-holder" class="ring-holder" data-testid="undersleep-ring"></div>
+        <div id="now-row" class="now-row phone-only">
+          <label for="now-slider">Read the wave at</label>
+          <input type="range" id="now-slider" min="0" max="95" step="1">
+          <p id="now-words" class="note" aria-live="polite"></p>
+        </div>
         <div class="nav-row phone-only center-row"><button id="picker-button" type="button" aria-haspopup="dialog">Add a block</button></div>
         <p id="covered-line" class="note center"></p>
         <div id="strip-holder" class="strip-holder pc-only" data-testid="undersleep-strip" hidden></div>
@@ -376,6 +381,7 @@
 <script src="app-pc-receipts.js"></script>
 <script src="app-pc-map.js"></script>
 <script src="app-phone-ring.js"></script>
+<script src="app-phone-now.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

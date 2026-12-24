@@ -110,6 +110,8 @@ def build(level="normal", selected=None):
         "clock_words": debrief.clock_words(body["shift"]), "blocks": rows, "hidden": hidden, "palette": palette(),
         "ring": render.ring(composed, phase, body["rhythm"], selected),
         "strip": render.strip(composed, phase, body["rhythm"], selected),
+        "curve": [int(round(curve.alertness(i / 4.0, phase, body["rhythm"]))) for i in range(96)],
+        "wake": curve.wrap(curve.REFERENCE_WAKE + body["shift"]) // 15 * 15, "chronotype": person["chronotype"],
         "covered": "%s of 24 h planned" % lasting(schedule.covered([[b["kind"], b["start"], b["length"]] for b in composed])),
         "pending": None,
         "recent_stars": [r["stars"] for r in run["history"]], "has_my_plan": bool(S["my_plan"]),

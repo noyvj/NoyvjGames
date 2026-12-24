@@ -163,3 +163,9 @@ def test_every_day_run_leaves_a_receipt_and_only_thirty_are_kept():
     assert call(action="open", want=["receipts"])["receipts"] == []
     game.load_state(saved)
     assert len(S["receipts"]) == 30
+
+
+def test_the_view_carries_the_wave_and_waking_time_for_the_phone_marker():
+    out = fresh()
+    assert len(out["curve"]) == 96 and max(out["curve"]) <= 100 and out["curve"][out["wake"] // 15] >= 0
+    assert out["wake"] == 450 and out["chronotype"] == "neither"

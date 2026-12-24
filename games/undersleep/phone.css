@@ -2,6 +2,11 @@
 html[data-phone="true"] .us-grip-hit { display: inline; fill: transparent; stroke: none; }
 html[data-phone="true"] .us-grip { display: inline; fill: var(--text); stroke: var(--panel); stroke-width: 3; pointer-events: none; }
 html[data-phone="true"] .us-selected .us-grip { fill: var(--focus); }
+html[data-phone="true"] .us-now-hand { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: 5 3; pointer-events: none; }
+html[data-phone="true"] .us-now-hit { fill: transparent; }
+html[data-phone="true"] .us-now-knob { fill: var(--focus); stroke: var(--panel); stroke-width: 3; pointer-events: none; }
+html[data-phone="true"] .now-row { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
+html[data-phone="true"] .now-row input { width: 100%; min-height: 44px; accent-color: var(--accent); }
 html[data-phone="true"] .center-row { justify-content: center; }
 html[data-phone="true"] .sheet:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; max-height: 75vh; overflow-y: auto; background: var(--panel); border-top: 2px solid var(--accent); border-radius: 18px 18px 0 0; padding: 0.4rem 0.6rem calc(0.8rem + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45); }
 html[data-phone="true"] .sheet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; touch-action: none; }
