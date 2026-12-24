@@ -99,6 +99,7 @@ _PART_NAMES = (
     "loop_juggle",
     "loop_savegame",
     "loop_renderer",
+    "loop_history",
     "loop_handlers",
     "loop_loading",
     "loop_slotactions",

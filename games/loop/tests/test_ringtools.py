@@ -46,3 +46,38 @@ def test_a_goods_category_can_show_its_chain_and_compare_cycles(game_env):
     assert json.loads(game.goods_compare("electronics"))["rows"] == []
     game_env.advance_cycle()
     assert json.loads(game.goods_compare("electronics"))["rows"][0] == ["Circular share", "0%", "0%"]
+
+
+def test_undo_and_redo_walk_this_cycles_purchases(game_env):
+    game = game_env.module
+    game.apply_split({"repair": 2})
+    game.apply_split({"recycle": 1})
+    state = json.loads(game.history_state())
+    assert state["done"] == 2 and state["labels"][1] == "+1 Recycling Loops (−30)"
+    assert game.history_undo() is True
+    assert game.chain.circularity_investment["recycle"] == 0 and game.chain.funds == 260
+    assert game.history_undo() and game.chain.funds == 300 and game.chain.lifetime_investment_spend == 0
+    assert game.history_undo() is False
+    assert game.history_jump(2) and game.chain.funds == 230 and game.chain.buys_now[:3] == [2, 0, 1]
+
+
+def test_a_cycle_a_new_buy_or_a_load_ends_the_history(game_env):
+    game = game_env.module
+    game.apply_split({"repair": 1})
+    game_env.advance_cycle()
+    assert json.loads(game.history_state())["labels"] == [] and game.history_undo() is False
+    game.apply_split({"repair": 1})
+    game.history_undo()
+    game.apply_split({"reuse": 1})  # a new buy drops what could have been redone
+    assert json.loads(game.history_state()) == {"labels": ["+1 Reuse Systems (−25)"], "done": 1}
+    game.load_state(game.get_state())
+    assert json.loads(game.history_state())["labels"] == []
+
+
+def test_undoing_the_purchase_that_closed_the_loop_reopens_it(game_env):
+    game = game_env.module
+    game.chain.funds = 1000
+    game.apply_split({"recycle": 10})
+    assert game.chain.first_loop_closed_cycle == 1
+    game.history_undo()
+    assert game.chain.first_loop_closed_cycle is None and not game.chain.is_loop_closed()

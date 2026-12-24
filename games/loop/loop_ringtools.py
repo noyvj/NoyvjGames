@@ -8,7 +8,10 @@ import json
 import loop_runstate as runstate
 from loop_career import career_best
 from loop_bridge import _confirm_dialog_ask, _haptic, _setting_number
+from loop_achievements import _seed_achievement_toast_baseline
 from loop_handlers import _run_action
+from loop_history import history_go, history_list
+from loop_renderer import render
 from loop_planner import _clone_chain
 from loop_visual_maps import supply_map_visual_html
 from loop_rules import (
@@ -201,3 +204,25 @@ def split_view_data():
             "reuse": chain.measure_supply("reuse"), "recycle": chain.measure_supply("recycle"), "trade": chain.imported_supply(),
         },
     })
+
+
+def history_state():
+    """The purchases of this cycle: {labels, done} (JSON)."""
+    return json.dumps(history_list())
+
+
+def history_jump(count):
+    """Keeps the first `count` purchases of this cycle and takes back the rest (or puts them back)."""
+    if runstate.watch_active or not history_go(count):
+        return False
+    _seed_achievement_toast_baseline()
+    render()
+    return True
+
+
+def history_undo():
+    return history_jump(history_list()["done"] - 1)
+
+
+def history_redo():
+    return history_jump(history_list()["done"] + 1)

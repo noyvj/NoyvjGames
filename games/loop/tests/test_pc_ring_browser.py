@@ -169,3 +169,20 @@ def test_the_goods_chips_sit_in_the_side_column(base):
         browser, page = open_pc(p, base)
         assert page.evaluate("document.getElementById('pc-side').contains(document.getElementById('loop-goods-box'))")
         browser.close()
+
+
+def test_ctrl_z_and_ctrl_y_step_through_this_cycle(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#repair-invest-button")
+        page.click("#reuse-invest-button")
+        page.keyboard.press("Control+z")
+        page.wait_for_function("document.getElementById('reuse-count').innerText === '0'")
+        page.keyboard.press("Control+y")
+        page.wait_for_function("document.getElementById('reuse-count').innerText === '1'")
+        open_from_menu(page, "Undo history")
+        page.click("#loop-history-panel >> text=Start of this cycle")
+        page.wait_for_function("document.getElementById('repair-count').innerText === '0'")
+        page.wait_for_function("document.querySelectorAll('#loop-history-panel .loop-history-undone').length === 2")
+        assert page.page_errors == []
+        browser.close()

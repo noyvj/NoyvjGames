@@ -9,6 +9,7 @@ from loop_ledger import ledger_from_save, past_chains, past_chains_from_save
 from loop_planner import plan_clear
 from loop_puzzles import leave_puzzle
 from loop_renderer import render
+from loop_history import history_clear
 from loop_rules import (
     ALL_GOODS, ASSIST_MODES, AUTOPILOT_TIERS, CHAIN_SIZES, CIRCULARITY_INVESTMENTS, CULTURE_MAX_LEVEL, DEFAULT_CHAIN_SIZE,
     DEFAULT_GOODS_CATEGORY, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, LAB_BAY, LAB_FUND_STEPS, LAB_VARIANTS,
@@ -48,6 +49,7 @@ def load_state(data):
         stop_watching()
     leave_puzzle()  # GH-6: a load always lands on the player's own chain
 
+    history_clear()  # a loaded chain has no steps to undo
     runstate.chain.cycle_number = data["cycle_number"]
     runstate.chain.funds = data["funds"]
     runstate.chain.total_extracted = data["total_extracted"]

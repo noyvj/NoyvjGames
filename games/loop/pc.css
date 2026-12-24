@@ -195,3 +195,9 @@ html[data-theme="light"] .loop-pop { background: #fbf6ec; color: #1b1710; }
 .loop-split-table th, .loop-split-table td { padding: 0.2rem 0.4rem; text-align: right; border-bottom: 1px solid rgba(160, 160, 180, 0.25); }
 .loop-split-table th[scope="row"] { text-align: left; }
 .loop-split-table caption { text-align: left; font-weight: 700; padding: 0 0 0.3rem; }
+#loop-history-panel { padding: 0.8rem 1rem; }
+.loop-history-actions { display: flex; gap: 0.5rem; }
+.loop-history-list { list-style: none; padding: 0; margin: 0.6rem 0; }
+.loop-history-list button { width: 100%; margin: 0.15rem 0; text-align: left; }
+.loop-history-list [aria-current] { border-width: 2px; font-weight: 700; }
+.loop-history-undone { opacity: 0.65; text-decoration: line-through; }

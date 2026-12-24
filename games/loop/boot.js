@@ -34,6 +34,7 @@ const LOOP_PY_MODULES = [
   "loop_juggle.py",
   "loop_savegame.py",
   "loop_renderer.py",
+  "loop_history.py",
   "loop_handlers.py",
   "loop_loading.py",
   "loop_slotactions.py",
