@@ -4,6 +4,7 @@ import achievements
 import cases
 import fieldguide
 import fix
+import info
 import kinds
 import models
 import progress
@@ -100,7 +101,7 @@ def wall(p):
 
 def extras(p):
     facts = achievements.facts_of(p)
-    return {"guide": fieldguide.view(known_kinds(p)), "achievements": achievements.view(facts), "goals": achievements.goals(facts)}
+    return {"info": info.view(), "guide": fieldguide.view(known_kinds(p)), "achievements": achievements.view(facts), "goals": achievements.goals(facts)}
 
 
 def totals(p):

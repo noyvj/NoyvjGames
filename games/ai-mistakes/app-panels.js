@@ -169,10 +169,54 @@
     }).catch(fallback);
   };
 
+  // ---- About and What's New ----------------------------------------------------------------------------
+  function listFill(id, items) {
+    var node = A.$(id);
+    node.textContent = "";
+    items.forEach(function (text) { node.appendChild(A.el("li", null, text)); });
+  }
+  var infoDrawn = false, liveDone = false;
+  function renderInfo(view) {
+    if (infoDrawn || !view.info) return;
+    infoDrawn = true;
+    var info = view.info, el = A.el;
+    A.setText(A.$("info-page-framing"), info.framing);
+    A.setText(A.$("pledge-heading"), info.pledge_heading);
+    listFill("pledge-list", info.pledge);
+    A.setText(A.$("how-heading"), info.how_heading);
+    listFill("how-list", info.how);
+    A.setText(A.$("facts-heading"), info.facts_heading);
+    var list = A.$("info-page-sources");
+    info.facts.forEach(function (fact) {
+      var item = el("li", "info-page-source");
+      item.appendChild(el("strong", null, fact.heading));
+      item.appendChild(el("p", "info-page-framing", fact.fact));
+      item.appendChild(el("p", "info-page-tie-in", fact.tie_in));
+      item.appendChild(sourceLine(fact.source));
+      list.appendChild(item);
+    });
+  }
+  A.loadInfoLive = function (view) {
+    if (liveDone || !view || !view.info) return;
+    liveDone = true;
+    A.liveRead(A.$("info-live"), view.info.live);
+  };
+  A.renderChangelog = function (entries) {
+    var holder = A.$("changelog-entries"), el = A.el;
+    holder.textContent = "";
+    entries.forEach(function (entry) {
+      var row = el("article", "changelog-entry");
+      row.appendChild(el("div", "changelog-date", entry.date));
+      row.appendChild(el("p", "changelog-text", entry.entry));
+      holder.appendChild(row);
+    });
+  };
+
   A.resetPanels = function () { wallSig = guideSig = ""; };
   A.renderPanels = function (view) {
     renderStats(view.totals);
     renderWall(view);
     renderGuide(view);
+    renderInfo(view);
   };
 })();

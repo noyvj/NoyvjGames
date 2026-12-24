@@ -146,6 +146,25 @@ html[data-effects="on"] .pip[data-lights="3"] .pip-light { filter: drop-shadow(0
 .t-dash { stroke-dasharray: 5 4; }
 .t-text { fill: var(--text); font: 800 18px system-ui, sans-serif; }
 
+/* Settings, About, What's New. */
+.settings-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+.settings-row input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--btn-primary); vertical-align: middle; flex: 0 0 auto; }
+.settings-row label { display: flex; gap: 0.5rem; align-items: flex-start; }
+.text-size-control { display: inline-flex; gap: 0.3rem; }
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.changelog-text { margin: 0.2rem 0; }
+.plain-list { padding-left: 1.2rem; margin: 0.3rem 0 0.8rem; }
+.plain-list li { margin: 0.3rem 0; }
+.info-page-framing { margin: 0.3rem 0; }
+.info-page-sources { list-style: none; padding: 0; margin: 0; }
+.info-page-source { border-top: 1px solid var(--line); padding: 0.5rem 0; }
+.info-page-tie-in { color: var(--muted); font-size: 0.85rem; margin: 0.2rem 0; }
+.info-live-text { margin: 0.2rem 0; }
+html[data-effects="on"][data-reduced-motion="false"] .done-card:not([hidden]) { animation: glow 1.2s ease-out; }
+@keyframes glow { 0% { box-shadow: 0 0 0 transparent; } 35% { box-shadow: 0 0 16px var(--accent); } 100% { box-shadow: 0 0 0 transparent; } }
+
 /* The lab wall. */
 #wall-bar { width: 100%; }
 .chapters { display: grid; gap: 0.7rem; }

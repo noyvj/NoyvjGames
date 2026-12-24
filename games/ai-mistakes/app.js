@@ -1,7 +1,7 @@
 /* AI Mistakes view, part 3: boots the Python engine, sends requests and wires the buttons and keys. */
 (function () {
   "use strict";
-  var ENGINE_MODULES = ["casekit.py", "models.py", "kinds.py", "rubric.py", "fix.py", "cases_c1.py", "cases_c2.py", "cases_c3.py", "cases_c4.py", "cases_c5.py", "cases_c6.py", "cases.py", "fieldguide.py", "achievements.py", "progress.py", "render.py"];
+  var ENGINE_MODULES = ["casekit.py", "models.py", "kinds.py", "rubric.py", "fix.py", "cases_c1.py", "cases_c2.py", "cases_c3.py", "cases_c4.py", "cases_c5.py", "cases_c6.py", "cases.py", "fieldguide.py", "achievements.py", "info.py", "progress.py", "render.py"];
   var STORE_KEY = "ai-mistakes:state";
   var BACKUP_KEY = "ai-mistakes:state-backup";
   var BEFORE_NEW_KEY = "ai-mistakes:state-before-new-game";
@@ -12,7 +12,8 @@
   var ladder = null;
   var attemptSerial = 0;
   var goalsPanel = null;
-  var PANELS = ["cases", "guide"];
+  var PANELS = ["cases", "guide", "changelog", "settings", "info-page"];
+  var HINTS_KEY = "ai-mistakes:hints";
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* convenience only */ } }
@@ -67,6 +68,11 @@
       text = view.message + " " + view.case.result.why;
     }
     announce(text);
+    // the pressed button is disabled once a case is solved, so the keyboard goes to the next step
+    if (view.case.solved && (request.action === "verdict" || request.action === "kind")) {
+      $("result-card").scrollIntoView({ block: "nearest" });
+      $("result-next-button").focus({ preventScroll: true });
+    }
     persist();
     return view;
   }
@@ -77,6 +83,35 @@
     $("case-panel").focus({ preventScroll: true });
     $("case-panel").scrollIntoView({ block: "start" });
   }
+
+  function askThen(id, message, confirmLabel, go) {
+    if (window.ConfirmDialog) window.ConfirmDialog.ask({ id: id, message: message, confirmLabel: confirmLabel, allowSkip: false, onConfirm: go });
+    else go();
+  }
+
+  function loadChangelog() {
+    return fetch("changelog.json").then(function (r) { return r.text(); }).then(function (text) {
+      window.CHANGELOG_JSON = text;       // shared/whats-new-banner.js reads this to show a returning player only what is new
+      var data = JSON.parse(text);
+      var list = Array.isArray(data) ? data : (data && data.changelog) || [];
+      A.renderChangelog(list.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }));
+    }).catch(function () { A.renderChangelog([]); });
+  }
+
+  // The tutorial (shared/tutorial.js; offered from the opening screen, restartable from the toolbar).
+  var TUTORIAL_STEPS = [
+    { title: "Welcome to the lab", text: "Pip is a very small machine in a desk lamp. It has learned from a tiny pile of examples that you can read, and now it guesses. Your job is to check the guess. Nothing is timed, nothing can fail and nothing is lost. You can skip this tour at any time." },
+    { selector: "#pip-label", title: "Pip's guess", text: "This is Pip's answer to the new one, with how sure it says it is. The three lights on the lamp show the same thing, and so do the words." },
+    { selector: "#train-list", title: "What Pip learned from", text: "These are all the examples Pip has ever seen. Each has its details and the answer it was filed under. Remove or relabel one to see Pip answer again: that is the Fix step, it is free and it never changes your mark." },
+    { selector: "#working-details", title: "Pip's working", text: "Open this to see exactly how Pip reached its answer. It is often where the trouble shows." },
+    { selector: "#verdict-box", title: "Fine or Mistake?", text: "Mistake means the answer is wrong, or Pip got there for a bad reason. If it is a mistake, you then pick the kind. A wrong pick only means look again." },
+    { selector: "#hints", title: "Stuck? Ask", text: "The suggestion button never opens by itself. A nudge, then a hint that marks examples, then, after a question, the answer." },
+    { selector: "#goals", title: "Your goals", text: "Three goals stay in view, in any order. Everything you do counts toward something here." },
+    { selector: "#cases-toggle-button", title: "The Lab Wall", text: "All 36 cases in six chapters, every one open from the start. A checked case keeps its best mark: Clean, Steady or Rough." },
+    { selector: "#guide-toggle-button", title: "The Field Guide", text: "Each kind of mistake you spot opens three pages about it, with a note from the real world and where it was read." },
+    { selector: "#settings-toggle-button", title: "Settings", text: "Text size, reduced motion, effects, high contrast and the light theme are in Settings, and Start over asks before it clears anything." },
+    { title: "That is all", text: "Press ? at any time for the keyboard help. The Tutorial button brings this tour back." }
+  ];
 
   // True while something modal is on screen, so the bench's own keys stay quiet.
   function modalOpen() {
@@ -120,10 +155,19 @@
   }
 
   function wire() {
-    PANELS.forEach(function (name) {
+    PANELS.filter(function (name) { return name !== "settings"; }).forEach(function (name) {
       $(name + "-toggle-button").addEventListener("click", function () { A.setPanel(name + "-panel", name + "-toggle-button", $(name + "-panel").hidden); });
     });
-    if (window.NoyvjGoals) goalsPanel = window.NoyvjGoals.mount("#goals", { game: "ai-mistakes", title: "Goals", getGoals: function () { return view ? view.goals : []; } });
+    if (window.NoyvjGoals) {
+      goalsPanel = window.NoyvjGoals.mount("#goals", { game: "ai-mistakes", title: "Goals", getGoals: function () { return view ? view.goals : []; } });
+      if (goalsPanel && window.NoyvjGoals.bindCheckbox) window.NoyvjGoals.bindCheckbox(goalsPanel, "#goals-checkbox");
+    }
+    $("info-page-toggle-button").addEventListener("click", function () { if (!$("info-page-panel").hidden) A.loadInfoLive(view); });
+    $("reset-button").addEventListener("click", function () {
+      askThen("ai-mistakes-reset", "Start over? Every checked case, your marks and your tally will be cleared.", "Clear it all", function () {
+        A.resetPanels(); attemptSerial += 1; send({ action: "reset" });
+      });
+    });
     $("toast").addEventListener("click", function () { showToast(""); });
     $("fine-button").addEventListener("click", function () { send({ action: "verdict", mistake: false }); });
     $("mistake-button").addEventListener("click", function () {
@@ -152,10 +196,12 @@
         },
         onReveal: function (rung) { send({ action: "hint", rung: rung }); },
       });
+      if (ladder) window.NoyvjHints.bindCheckbox(ladder, "#hints-checkbox");
     }
   }
 
   async function boot() {
+    var changelog = loadChangelog();
     var pyodide = await window.loadPyodide();
     for (var i = 0; i < ENGINE_MODULES.length; i++) {
       var source = await (await fetch(ENGINE_MODULES[i], { cache: "no-cache" })).text();
@@ -178,6 +224,8 @@
     }
     $("engine-status").textContent = "";
     send({ action: "open" });
+    await changelog;
+    if (window.GameTutorial) window.GameTutorial.init(window.aiMistakesTutorialSteps ? window.aiMistakesTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "ai-mistakes" });
   }
 
   wire();

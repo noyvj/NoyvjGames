@@ -1,0 +1,25 @@
+{
+  "game": "ai-mistakes",
+  "updated": "2026-12-24",
+  "research": [
+    {"title": "Overfitting", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Overfitting", "read": "2026-12-24", "note": "Field Guide note for Too few examples: overfitting is especially likely when training examples are rare."},
+    {"title": "k-nearest neighbors algorithm", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm", "read": "2026-12-24", "note": "Field Guide note for Unbalanced examples (a common class tends to dominate the vote) and the About note on copying the closest example."},
+    {"title": "Algorithmic bias", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Algorithmic_bias", "read": "2026-12-24", "note": "Field Guide notes for Wrong label and Biased sample: human labels and unrepresentative training data can carry bias into a system, with the views of companies, researchers and affected users."},
+    {"title": "Clever Hans", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Clever_Hans", "read": "2026-12-24", "note": "Field Guide notes for Spurious pattern and Right for the wrong reason: Pfungst's findings and the Clever Hans effect in machine learning. The About panel reads this summary live."},
+    {"title": "Concept drift", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Concept_drift", "read": "2026-12-24", "note": "Field Guide note for Never seen this: a model can fail on a new kind of item because its features are new to it."},
+    {"title": "Bag-of-words model", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Bag-of-words_model", "read": "2026-12-24", "note": "Field Guide note for Words, not meaning, and the About note on bags of words."},
+    {"title": "Naive Bayes classifier", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Naive_Bayes_classifier", "read": "2026-12-24", "note": "Field Guide note for Overconfident and the About note on counting."},
+    {"title": "Word-sense disambiguation", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Word-sense_disambiguation", "read": "2026-12-24", "note": "Field Guide note for Ambiguous question: words such as pen and bass have more than one sense."},
+    {"title": "Google Flu Trends", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Google_Flu_Trends", "read": "2026-12-24", "note": "Field Guide note for Old data, with both Google's and outside researchers' accounts."},
+    {"title": "Leakage (machine learning)", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)", "read": "2026-12-24", "note": "Field Guide note for Leaked answer."},
+    {"title": "Sampling bias", "by": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sampling_bias", "read": "2026-12-24", "note": "Field Guide note for Biased sample: the definition."},
+    {"title": "About the AI Incident Database", "by": "Responsible AI Collaborative", "url": "https://incidentdatabase.ai/about/", "read": "2026-12-24", "note": "About note on where real incidents are collected."}
+  ],
+  "inspiration": [
+    {"title": "Spot-the-flaw puzzles", "kind": "other", "note": "The calm feel of checking a claim against the evidence shown, with nothing timed and nothing lost."}
+  ],
+  "other": [
+    {"title": "Pyodide", "by": "The Pyodide project", "url": "https://pyodide.org/", "note": "Runs the game's Python models and proofs in the browser, so there is no server and no build step."},
+    {"title": "Every case, example and character", "by": "this project", "note": "Pip, the Tallow Street Lab and every animal, food, weather note and tool in the cases are invented. None of the data is real."}
+  ]
+}

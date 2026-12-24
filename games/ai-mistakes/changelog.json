@@ -1,0 +1,12 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "AI Mistakes now has an opening screen with Continue, New Game and Saves, a short skippable tutorial, settings (text size, reduced motion, effects, high contrast, goals, suggestions, light theme and Start over), an About page with sourced notes, this list and a keyboard help list on the ? key."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "All six chapters are in: 36 cases covering twelve kinds of mistake, with a Lab Wall, a Field Guide that opens as you spot each kind, a suggestion ladder and three goals. Every case runs a real, tiny model on the examples you can see, and every one was proved by a program."
+    }
+  ]
+}

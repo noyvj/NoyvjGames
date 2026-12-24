@@ -1,0 +1,33 @@
+{
+  "name": "AI Mistakes",
+  "working_title": true,
+  "blurb": "A very small, very honest machine called Pip makes guesses. Decide whether each is a mistake, say why, then change one example and watch the answer move. Invented data, nothing timed or lost. Working title.",
+  "tags": ["puzzle"],
+  "tag_labels": ["Puzzle"],
+  "glow": "#ffbe62",
+  "bg": ["#1b2030", "#0c0e13"],
+  "status": "All 7 milestones built (with a Desktop layout): check 36 small cases from a tiny classifier called Pip, decide Fine or Mistake and name one of twelve kinds of mistake, then change one example and watch the answer move (every case proved by running its model, a Field Guide with sourced notes, a suggestion ladder, three goals, 14 achievements, the standard kit). Invented data only, nothing timed or lost. Hub-linked, no BCM tag",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "next"},
+    {"action": "prev"},
+    {"action": "pick", "case": "square-sandwich"},
+    {"action": "pick", "case": "barking-cat"},
+    {"action": "pick", "case": "not-good"},
+    {"action": "verdict", "mistake": true},
+    {"action": "verdict", "mistake": false},
+    {"action": "kind", "kind": "few"},
+    {"action": "kind", "kind": "wrong_label"},
+    {"action": "change", "op": "remove", "id": "e1"},
+    {"action": "change", "op": "add", "id": "s1"},
+    {"action": "change", "op": "relabel", "id": "e3"},
+    {"action": "change", "op": "reset", "id": "e1"},
+    {"action": "hint", "rung": "nudge"},
+    {"action": "hint", "rung": "hint"},
+    {"action": "hint", "rung": "answer"},
+    {"action": "show_me"},
+    {"action": "retry"}
+  ],
+  "smoke_steps": 300
+}
