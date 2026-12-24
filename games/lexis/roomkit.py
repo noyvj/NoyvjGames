@@ -4,6 +4,8 @@ clean(raw) and merge(mine, theirs). rooms.py lists them."""
 
 from dataclasses import dataclass
 
+from glyphs import COMPONENT_PATHS, MARKER_PATHS
+
 
 @dataclass
 class Ctx:
@@ -37,6 +39,20 @@ def merge_done(mine, theirs):
     return {"done": sorted(set(mine.get("done", ())) | set(theirs.get("done", ())))}
 
 
-def signs(codes, paths):
-    """The stroke paths of a sign's parts, for the page to draw without ever seeing a letter's meaning."""
-    return [paths[c] for c in codes]
+_PARTS, _MARKS = "kmtou", "pnq"
+
+
+def drawn(token):
+    """One word of a message for the page to draw: {"marks": "0101"} for a number or beacon word, or
+    {"paths": [...], "label": ...} for a sign. Labels name shapes by place in a list, never by meaning."""
+    if token and set(token) <= set("01"):
+        return {"marks": token, "label": " ".join("long" if m == "1" else "short" for m in token)}
+    paths, names = [], []
+    for code in token:
+        if code in COMPONENT_PATHS:
+            paths.append(COMPONENT_PATHS[code])
+            names.append("part %d" % (_PARTS.index(code) + 1))
+        elif code in MARKER_PATHS:
+            paths.append(MARKER_PATHS[code])
+            names.append("small sign %d" % (_MARKS.index(code) + 1))
+    return {"paths": paths, "label": ", ".join(names)}

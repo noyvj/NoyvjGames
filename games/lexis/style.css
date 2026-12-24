@@ -478,3 +478,7 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .path-off { visibility: hidden; }
 .path-dot { position: absolute; top: 0; right: 0.25rem; font-size: 1.3rem; line-height: 1; }
 .path-step { position: absolute; bottom: 0; left: 0.25rem; font-size: 0.65rem; }
+
+/* A message drawn word by word in a side room. */
+.room-message { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; max-width: 100%; }
+.tally-line input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }

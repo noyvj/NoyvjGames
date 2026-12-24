@@ -187,4 +187,56 @@
     status.setAttribute("role", "status");
     body.appendChild(status);
   };
+  // ---- a message drawn word by word, shared by the rooms that show messages ----------------------
+  function message(words) {
+    var row = roomEl("span", "room-message");
+    words.forEach(function (word) {
+      if (word.marks) {
+        var token = A.tokenNode(word.marks);
+        token.setAttribute("role", "img");
+        token.setAttribute("aria-label", word.label);
+        row.appendChild(token);
+      } else row.appendChild(A.roomSign(word.paths, word.label));
+    });
+    return row;
+  }
+
+  // ---- grammar filter (R4-PX-13) ---------------------------------------------------------------
+  var ticked = {};          // verdicts by round, kept through redraws
+
+  roomViews.filter = function (room, body, call, result) {
+    if (result) said[result.round] = result.right + " of your " + result.total + " verdicts are right.";
+    room.rounds.forEach(function (round, index) {
+      var card = roomEl("section", "room-card" + (round.done ? " room-card-done" : ""));
+      card.appendChild(roomEl("h4", "", (round.done ? "✔ " : "") + "Round " + (index + 1) + ": planet " +
+        ({ pulse: 1, compound: 2, bridge: 3 })[round.planet]));
+      var picks = ticked[round.id] = ticked[round.id] || {};
+      round.messages.forEach(function (words, i) {
+        var line = roomEl("label", "tally-line");
+        if (round.done) line.appendChild(roomEl("span", "", round.readable[i] ? "✔ readable" : "✘ garbled"));
+        else {
+          var box = roomEl("input");
+          box.type = "checkbox";
+          box.checked = Boolean(picks[i]);
+          box.dataset.key = round.id + "-" + i;
+          box.setAttribute("aria-label", "Message " + (i + 1) + " is readable");
+          box.addEventListener("change", function () { picks[i] = box.checked; });
+          line.appendChild(box);
+        }
+        line.appendChild(message(words));
+        card.appendChild(line);
+      });
+      if (!round.done) {
+        card.appendChild(roomButton("Check verdicts", round.id + "-check", function () {
+          call("sort", { round: round.id, picks: round.messages.map(function (_w, i) { return picks[i] ? i : null; }).filter(function (i) { return i !== null; }) });
+        }));
+        card.appendChild(roomEl("p", "note", said[round.id] || "Tick each message the world could read, then check."));
+      }
+      body.appendChild(card);
+    });
+    body.appendChild(roomEl("p", "note", "Rounds for planets 2 and 3 appear once you have made contact there."));
+  };
+
+  // what the other parts use (see the File map in CLAUDE.md)
+  A.roomMessage = message;
 })();
