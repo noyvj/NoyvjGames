@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="orbit-maths" data-pc-page="pc.html" data-classic-page="index.html"></script>
+<title>Orbit Maths - NoyvjGames</title>
+<meta name="description" content="Short maths puzzles in a rocket-launch frame: ratios, speeds, fuel and orbits. Work through the launch checklist with a pencil and a calm head. Nothing is timed. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-orbit-maths.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="orbit-maths"></script>
+<script src="../../shared/perf-mark.js" data-game-id="orbit-maths"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="orbit-maths"></script>
+<script src="../../shared/report-problem.js" data-game-id="orbit-maths" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="orbit-maths"></script>
+<script src="../../shared/next-achievement-auto.js" defer></script>
+<script src="../../shared/site-settings.js" data-game-id="orbit-maths"></script>
+<script src="../../shared/night-mode.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<script src="../../shared/achievement-share.js" data-game-id="orbit-maths" data-game-name="Orbit Maths"></script>
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#sheet-panel">Skip to the sheet</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Orbit Maths</h1>
+  </div>
+  <div class="game-toolbar">
+  </div>
+  <p class="tagline">You keep the numbers at Pellam Pad. Every item on the launch checklist is a short puzzle. Nothing is timed and nothing is lost.</p>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Items ticked</span><span id="stat-ticked" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Stages lit</span><span id="stat-stages" class="stat-value">0</span></div>
+  </section>
+
+  <section id="sheet-panel" class="panel sheet" tabindex="-1" aria-labelledby="sheet-title">
+    <p id="sheet-label" class="note sheet-label"></p>
+    <h2 id="sheet-title">Sheet</h2>
+    <p id="sheet-story" class="note story-text"></p>
+    <div id="sheet-scene" class="scene-holder"></div>
+    <ul id="sheet-givens" class="givens" aria-label="The numbers on this sheet"></ul>
+    <p id="sheet-reminders" class="reminder" hidden></p>
+    <p id="sheet-ask" class="ask"></p>
+    <p id="ticked-note" class="ticked-note" hidden></p>
+    <form id="answer-form" class="answer-form" autocomplete="off" hidden>
+      <label for="answer-input" class="sr-only">Your answer</label>
+      <input type="text" id="answer-input" inputmode="decimal" data-testid="orbit-maths-answer" placeholder="Your answer">
+      <span id="unit-word" class="unit-word"></span>
+      <button type="submit" id="check-button" class="primary" data-testid="orbit-maths-check">Check it</button>
+    </form>
+    <div id="pad-box" class="pad-box" hidden>
+      <div id="dial-row" class="dial-row" role="group" aria-label="Dial the answer up or down">
+        <button type="button" data-step="-10">&minus;10</button>
+        <button type="button" data-step="-1">&minus;1</button>
+        <button type="button" data-step="1">+1</button>
+        <button type="button" data-step="10">+10</button>
+      </div>
+      <details class="numpad"><summary>Number pad</summary><div id="pad-keys" class="keys keys-3" role="group" aria-label="Number pad"></div></details>
+    </div>
+    <div id="pick-box" class="pick-box" role="group" aria-label="Choose an answer" hidden></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <p id="first-line" class="first-line" hidden></p>
+    <button id="peek-button" type="button" data-testid="orbit-maths-peek" hidden>Show the first line of the method</button>
+    <div id="method-box" class="method-box" hidden>
+      <h3>The method</h3>
+      <ol id="method-list"></ol>
+    </div>
+    <details id="calculator" class="calculator">
+      <summary data-testid="orbit-maths-calc">Calculator</summary>
+      <form id="calc-form" class="calc-form" autocomplete="off">
+        <label for="calc-input" class="sr-only">Sum to work out</label>
+        <input type="text" id="calc-input" placeholder="For example 30 / 2 x 3">
+        <button type="submit" id="calc-go">=</button>
+      </form>
+      <div id="calc-keys" class="keys keys-4" role="group" aria-label="Calculator keys"></div>
+      <p id="calc-output" class="calc-output" role="status" aria-live="polite"></p>
+      <button type="button" id="calc-use" hidden>Put it in the answer box</button>
+    </details>
+    <button id="next-button" type="button" data-testid="orbit-maths-next">Skip to the next item</button>
+  </section>
+
+  <section id="list-panel" class="panel" aria-labelledby="list-heading">
+    <h2 id="list-heading">Launch checklist</h2>
+    <p class="note">Every item is open. Go in any order.</p>
+    <div id="stage-list"></div>
+  </section>
+
+  <section id="padview-panel" class="panel" aria-labelledby="padview-heading">
+    <h2 id="padview-heading">Pad View</h2>
+    <div id="pad-view" class="pad-view"></div>
+    <p id="pad-summary" class="note strong"></p>
+    <div class="total-bar" aria-hidden="true"><span id="pad-bar" class="bar-fill"></span></div>
+  </section>
+
+  <div class="panel tools-row"><button id="reset-button" type="button" data-testid="orbit-maths-reset">Start the checklist over</button> <span class="note">It asks first.</span></div>
+  <p id="engine-status" class="note" role="status">Opening the pad...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="orbit-maths"></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-sheet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
