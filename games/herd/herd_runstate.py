@@ -27,6 +27,7 @@ info_page_open = False
 
 
 report_card_open = False
+buy_undo = None  # R4-HEMO-10: the last lever bought (herd_buyundo), never saved
 
 
 achievements_open = False

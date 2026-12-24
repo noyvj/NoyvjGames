@@ -56,6 +56,7 @@ def _apply_state(data):
     # load_state() outright and abort every field after the missing one,
     # the same bare-indexing bug already fixed in Tide's load_state() --
     # see BCM114-DEV-LOG.md 2026-09-02.
+    runstate.buy_undo = None
     _load_rules_from_save(data)
     runstate.farm.round_number = data.get("round_number", runstate.farm.round_number)
     runstate.farm.funds = data.get("funds", runstate.farm.funds)

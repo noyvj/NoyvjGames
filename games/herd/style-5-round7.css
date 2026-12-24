@@ -309,3 +309,14 @@ html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop {
   flex: none;
   margin: 0;
 }
+
+/* ---- Round 4 phone view, second batch (R4-HEMO-1, -5, -6, -9, -10) ----------------------------
+   The elements are made by app.js (index.html has no room for more markup), so wide screens simply
+   never show them. */
+.buy-undo-bar { display: none; }
+@media (max-width: 600px) {
+  .buy-undo-bar { position: fixed; left: 0.5rem; right: 0.5rem; bottom: 4.2rem; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding: 0.4rem 0.4rem 0.4rem 0.9rem; border-radius: 12px; font-size: 0.85rem; background: #232a45; color: #f2f4ff; border: 1px solid rgba(170, 190, 255, 0.45); }
+  .buy-undo-bar button { width: auto; flex: none; min-height: 44px; min-width: 5rem; margin: 0; color: #f2f4ff; background: #3a4678; border: 1px solid #aebcff; border-radius: 8px; }
+  body:has(#game.calm-barn-mode) .buy-undo-bar { display: none; }
+}

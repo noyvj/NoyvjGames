@@ -143,7 +143,46 @@
     }
   }
 
+  // ---- R4-HEMO-10: undo bar for the last lever bought (phone) ----
+  // The engine keeps the record (herd_buyundo.py); this bar only shows it and asks for it back.
+  function engine(name) {
+    try { return window.pyodide && window.pyodide.globals.get(name); } catch (e) { return null; }
+  }
+  function make(tag, id, className, words) {
+    var node = document.createElement(tag);
+    if (id) node.id = id;
+    if (className) node.className = className;
+    if (words) node.textContent = words;
+    if (tag === "button") node.type = "button";
+    return node;
+  }
+  function initUndoBar() {
+    var bar = make("div", "buy-undo-bar", "buy-undo-bar calm-keep");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Take back the last purchase");
+    bar.hidden = true;
+    var words = make("span", "buy-undo-text");
+    words.setAttribute("aria-live", "polite");
+    var undo = make("button", "buy-undo-button", "secondary", "Undo");
+    bar.appendChild(words);
+    bar.appendChild(undo);
+    document.body.appendChild(bar);
+    function update() {
+      var label = engine("buy_undo_label");
+      var line = label ? label() : "";
+      if (words.textContent !== line) words.textContent = line;
+      bar.hidden = !line;
+    }
+    undo.addEventListener("click", function () {
+      var back = engine("on_undo_buy");
+      if (back) back();
+    });
+    watch(["round-display", "funds-display", "herd-display"], update);
+    window.herdPhoneRefresh = update;
+  }
+
   function init() {
+    initUndoBar();
     initTopStrip();
     initThermometer();
     initCalmBarn();
