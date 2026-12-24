@@ -2,11 +2,12 @@
 placement model and what those scripts read. Every call returns plain text, numbers or true/false, so nothing from
 Python is held by the page."""
 
+import html
 import json
 
 import tide_runstate as runstate
-from tide_almanac import planner_plan, render_planner
-from tide_bridge import _clamped_int
+from tide_almanac import planner_plan, project_plan, render_planner
+from tide_bridge import _clamped_int, _read_local_storage_item, _write_local_storage_item
 from tide_chrome import announce
 from tide_coasts import coast_meter_max, row_flood_threshold
 from tide_graphs import SPARKLINE_HEIGHT, SPARKLINE_WIDTH, _crosshair_attr, _poly_points, _xy
@@ -14,7 +15,7 @@ from tide_handlers import _make_invest_handler
 from tide_renderer import render
 from tide_rules import (
     ADAPTATION_TIERS, CATEGORIES, COASTLINE_COLS, COASTLINE_ROWS, FISH_DAMAGE_SCALE, PLANNER_MAX_PER_CATEGORY,
-    RETREAT_DAMAGE_CUT,
+    PLANNER_MAX_SEASONS, PLANNER_MIN_SEASONS, RETREAT_DAMAGE_CUT,
 )
 
 # A "stretch" is one column of the coastline grid, A to H. A placed unit is one bought Adaptation unit drawn on a
@@ -234,3 +235,108 @@ def view_graph(kind):
         f'<polyline points="{_poly_points(_xy([r[key] for r in rows], step, top))}" fill="none" stroke="{colour}" '
         f'stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
     )
+
+
+# ---- Named planner layouts ("plans"): kept on this device, not in a save ------------------------------------------
+PLANS_KEY = "tide-plans-v1"
+PLANS_LIMIT = 12
+PLAN_NAME_MAX = 24
+
+
+def load_plans():
+    """[{"name", "length", "plan": [[output, reduction, adaptation], ...]}], with anything damaged left out."""
+    try:
+        raw = json.loads(_read_local_storage_item(PLANS_KEY) or "[]")
+    except (ValueError, TypeError):
+        return []
+    out = []
+    for item in raw if isinstance(raw, list) else []:
+        if not (isinstance(item, dict) and isinstance(item.get("name"), str) and isinstance(item.get("plan"), list)):
+            continue
+        rows = [
+            [_clamped_int(n, 0, PLANNER_MAX_PER_CATEGORY) for n in row]
+            for row in item["plan"][:PLANNER_MAX_SEASONS] if isinstance(row, list) and len(row) == len(CATEGORIES)
+        ]
+        if len(rows) == PLANNER_MAX_SEASONS:
+            length = _clamped_int(item.get("length"), PLANNER_MIN_SEASONS, PLANNER_MAX_SEASONS)
+            out.append({"name": item["name"][:PLAN_NAME_MAX], "length": length, "plan": rows})
+    return out[:PLANS_LIMIT]
+
+
+def _store_plans(plans):
+    _write_local_storage_item(PLANS_KEY, json.dumps(plans, separators=(",", ":")))
+
+
+def _find_plan(name):
+    return next((p for p in load_plans() if p["name"] == name), None)
+
+
+def view_plan_names():
+    return json.dumps([p["name"] for p in load_plans()])
+
+
+def view_plan_save(name):
+    """Saves the staged plan under a name (the same name overwrites). Returns the name used, or "" when full."""
+    plans = load_plans()
+    name = " ".join(str(name).split())[:PLAN_NAME_MAX] or f"Plan {len(plans) + 1}"
+    entry = {"name": name, "length": runstate.planner_length,
+             "plan": [[row[c] for c in CATEGORIES] for row in planner_plan]}
+    for i, old in enumerate(plans):
+        if old["name"] == name:
+            plans[i] = entry
+            break
+    else:
+        if len(plans) >= PLANS_LIMIT:
+            return ""
+        plans.append(entry)
+    _store_plans(plans)
+    return name
+
+
+def view_plan_load(name):
+    saved = _find_plan(name)
+    if saved is None:
+        return False
+    for row, values in zip(planner_plan, saved["plan"]):
+        row.update(zip(CATEGORIES, values))
+    runstate.planner_length = saved["length"]
+    render_planner()
+    return True
+
+
+def view_plan_delete(name):
+    plans = load_plans()
+    kept = [p for p in plans if p["name"] != name]
+    if len(kept) == len(plans):
+        return False
+    _store_plans(kept)
+    return True
+
+
+def _plan_column(title, plan, length):
+    points = project_plan(plan, length)
+    rows = []
+    for i, p in enumerate(points[1:]):
+        buys = "/".join(str(plan[i][c]) for c in CATEGORIES)
+        rows.append(
+            f"<tr><th scope='row'>{p['season'] - 1}</th><td>{buys}</td><td>{p['funds']:.0f}</td>"
+            f"<td>{p['acidity']:.1f}</td><td>{p['fish_yield'] * 100:.0f}%</td><td>{p['rows_dry']}</td></tr>"
+        )
+    end = points[-1]
+    return (
+        f"<section class='tide-plan-column'><h3>{html.escape(title)}</h3><table class='ledger-table'>"
+        "<thead><tr><th scope='col'>Season</th><th scope='col'>Buys O/R/A</th><th scope='col'>Funds</th>"
+        "<th scope='col'>Acidity</th><th scope='col'>Fish</th><th scope='col'>Dry</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table><p>Ends with {end['funds']:.0f} funds, acidity "
+        f"{end['acidity']:.1f}, {end['rows_dry']} rows dry.</p></section>"
+    )
+
+
+def view_plan_compare(name):
+    """The staged plan beside a saved one, both projected from today. "" when the saved plan is gone."""
+    saved = _find_plan(name)
+    if saved is None:
+        return ""
+    other = [dict(zip(CATEGORIES, row)) for row in saved["plan"]]
+    return (_plan_column("On the planner now", planner_plan, runstate.planner_length)
+            + _plan_column(f"Saved: {name}", other, saved["length"]))

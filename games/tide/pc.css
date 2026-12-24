@@ -210,3 +210,11 @@ html.tide-planner-docked #pc-side { padding-right: 0; }
 .tide-pinned-frame #planner-panel th { white-space: normal; }
 .tide-pinned-frame #planner-panel > h2 { display: none; }
 #pc-stage #scrub-section:has(#scrub-live-button[hidden]) .scrub-readout { display: none; }
+
+/* R4-TIPC-9: named plans and the split view (two columns, one under the other when the planner is narrow). */
+.tide-plans { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.7rem; }
+.tide-plans button, .tide-plans input, .tide-plans select { margin: 0; padding: 0.25rem 0.5rem; font-size: 0.8rem; min-width: 0; }
+.tide-plan-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0.6rem; }
+.tide-plan-split[hidden] { display: none; }
+.tide-plan-column { min-width: 0; overflow-x: auto; }
+.tide-plan-column h3 { margin: 0.2rem 0; font-size: 0.85rem; }

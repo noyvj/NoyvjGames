@@ -72,3 +72,25 @@ def test_history_names_what_was_bought_each_season(game_env):
     assert [r["in_force"] for r in rows] == [[0, 0, 1], [1, 0, 1]]
     assert rows[0]["sea"] == rows[0]["rise"] == 5
     assert 'data-crosshair=' in game_env.module.view_graph("sea") and game_env.module.view_graph("nothing") == ""
+
+
+def test_named_plans_save_load_compare_and_delete_without_spending(game_env):
+    from tide_almanac import planner_plan
+
+    store = {}
+    module = game_env.module
+    import sys
+    views = sys.modules["tide_views"]
+    views._read_local_storage_item = store.get
+    views._write_local_storage_item = store.__setitem__
+    planner_plan[0]["adaptation"] = 2
+    funds = game_env.state.funds
+    assert module.view_plan_save("  Walls   first ") == "Walls first"
+    planner_plan[0]["adaptation"] = 0
+    assert "Saved: Walls first" in module.view_plan_compare("Walls first")
+    assert module.view_plan_load("Walls first") is True and planner_plan[0]["adaptation"] == 2
+    assert game_env.state.funds == funds and game_env.state.season == 1
+    assert module.view_plan_delete("Walls first") is True and json.loads(module.view_plan_names()) == []
+    store["tide-plans-v1"] = '[{"name": 5}, "x", {"name": "a", "plan": [[1]]}]'
+    assert json.loads(module.view_plan_names()) == []
+    planner_plan[0]["adaptation"] = 0

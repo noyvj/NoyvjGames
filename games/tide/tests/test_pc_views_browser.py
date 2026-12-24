@@ -186,3 +186,24 @@ def test_the_planner_resizes_and_pins_beside_the_harbour(base):
         assert page.is_visible("#pc-backdrop")
         assert page.page_errors == []
         browser.close()
+
+
+def test_two_named_plans_compare_in_a_split_view(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#pc-menu-button")
+        page.click("#planner-toggle-button")
+        page.fill("#planner-s1-adaptation", "2")
+        page.fill("#tide-plan-name", "Walls first")
+        page.click("#tide-plan-save")
+        page.fill("#planner-s1-adaptation", "0")
+        page.select_option("#tide-plan-list", "Walls first")
+        page.click("#tide-plan-compare")
+        assert page.locator("#tide-plan-split .tide-plan-column").count() == 2
+        page.click("#tide-plan-load")
+        assert page.input_value("#planner-s1-adaptation") == "2"
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.click("#tide-plan-delete")
+        assert page.locator("#tide-plan-list option").count() == 1
+        assert page.page_errors == []
+        browser.close()

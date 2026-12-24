@@ -363,5 +363,58 @@
     });
   }
 
+  // ---- R4-TIPC-9: named plans, kept in this browser; load one, or compare it side by side with the staged one ----
+  if (planner) {
+    const name = el("input", { id: "tide-plan-name", type: "text", maxlength: "24", placeholder: "Name this plan",
+      "aria-label": "Plan name", autocomplete: "off" });
+    const list = el("select", { id: "tide-plan-list", "aria-label": "Saved plans" });
+    const status = el("p", { id: "tide-plan-status", class: "comparison-message", role: "status" });
+    const split = el("div", { id: "tide-plan-split", class: "tide-plan-split" });
+    split.hidden = true;
+    let compared = "";
+    function fill(selected) {
+      const names = T.json("view_plan_names") || [];
+      list.textContent = "";
+      list.appendChild(el("option", { value: "", text: names.length ? "Choose a saved plan…" : "No saved plans yet" }));
+      names.forEach((n) => list.appendChild(el("option", { value: n, text: n })));
+      list.value = names.indexOf(selected) >= 0 ? selected : "";
+    }
+    function drawSplit() {
+      const table = compared && !planner.hidden ? T.py("view_plan_compare", compared) : "";
+      split.innerHTML = table || "";
+      split.hidden = !table;
+    }
+    const chosen = () => { if (!list.value) status.textContent = "Choose a saved plan first."; return list.value; };
+    const save = button("Save plan", { id: "tide-plan-save" }, () => {
+      const used = T.py("view_plan_save", name.value);
+      status.textContent = used ? "Saved as " + used + "." : "That is 12 plans already: delete one first.";
+      if (used) { name.value = ""; fill(used); }
+    });
+    const load = button("Load", { id: "tide-plan-load" }, () => {
+      if (chosen() && T.py("view_plan_load", list.value)) { status.textContent = "Loaded " + list.value + " onto the planner."; drawSplit(); }
+    });
+    const compare = button("Compare", { id: "tide-plan-compare" }, () => {
+      compared = chosen();
+      drawSplit();
+      if (compared) status.textContent = "Comparing the planner with " + compared + ".";
+    });
+    const remove = button("Delete", { id: "tide-plan-delete" }, () => {
+      const gone = chosen();
+      if (!gone || !window.confirm("Delete the saved plan " + gone + "?")) return;
+      T.py("view_plan_delete", gone);
+      if (compared === gone) compared = "";
+      status.textContent = "Deleted " + gone + ".";
+      fill("");
+      drawSplit();
+    });
+    const box = el("div", { class: "tide-plans", role: "group", "aria-label": "Saved plans" }, [name, save, list, load, compare, remove]);
+    planner.append(box, status, split);
+    // The split follows the planner: its own inputs redraw the table below them.
+    const body = document.getElementById("planner-body");
+    if (body) new MutationObserver(drawSplit).observe(body, { childList: true });
+    let filled = false;
+    T.onRender(() => { if (!filled) { filled = true; fill(""); } drawSplit(); });
+  }
+
   T.pc = { windowPanel: windowPanel, opener: opener, graphBlocks: graphBlocks, drawGraph: drawGraph };
 })();
