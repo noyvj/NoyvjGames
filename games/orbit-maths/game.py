@@ -27,6 +27,7 @@ import check
 import gen
 import goals
 import hints
+import info
 import notebook
 import practice as practice_pad
 import rocket
@@ -307,7 +308,7 @@ class Game:
                 "practice": self._practice(), "launch": {"available": self.facts()["stages_lit"] >= len(catalog.STAGES), "launched": self.launched},
                 "calc": self.calc_result, "goals": goals.next_goals(self.facts()), "notebook": self._notebook(), "difficulty": difficulty,
                 "hint": hints.view(sheet, ticked, self.rungs.get(sheet["id"], 0), difficulty),
-                "hints_used": self.hints_used, "pages": len(self.pages())}
+                "hints_used": self.hints_used, "info": info.view(), "pages": len(self.pages())}
 
 
 game = Game()

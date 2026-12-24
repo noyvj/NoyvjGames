@@ -1,0 +1,16 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "Orbit Maths now has a front door and a manual: an opening screen with a short tutorial you can skip, settings, an About page with the real figures and where they were read, this What's New list, keyboard shortcuts (press ?), optional soft sounds and a light theme."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Forty checklist items in five stages, from mixing propellant to the last check before launch. Fill all five parts of Heron and you can watch it go. A Practice Pad makes fresh numbers for any stage, and solving them counts."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "Orbit Maths opens: short rocket sums on a launch checklist, a Notebook that fills as you go, three goals always in view and a hint ladder that only helps when you ask."
+    }
+  ]
+}

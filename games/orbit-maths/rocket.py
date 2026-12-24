@@ -47,5 +47,5 @@ def pad_svg(counts, launched=False):
             y, name, y + 14, lit, COUNT, " ✓" if lit >= COUNT else ""))
     stars = "".join('<circle class="f-star" cx="%d" cy="%d" r="1"/>' % p for p in ((16, 30), (36, 92), (150, 44), (262, 20), (246, 120), (20, 180), (274, 200)))
     ground = '<polygon class="f-c" points="0,282 90,276 180,284 290,278 290,300 0,300"/>'
-    return ('<svg viewBox="0 0 290 300" class="om-pad-svg" role="img" aria-label="%s">%s%s%s%s%s</svg>'
+    return ('<svg viewBox="0 -44 290 344" class="om-pad-svg" role="img" aria-label="%s">%s%s%s%s%s</svg>'
             % (label(counts) + (" It has launched." if launched else ""), stars, mount, lift, ground, "".join(words)))
