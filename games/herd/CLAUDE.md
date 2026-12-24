@@ -108,6 +108,10 @@ The old single `game.py` (300 KB) and the big `index.html` and `style.css` were 
 8. (before the sandbox-mode script tag) GF-24: the practice sandbox toggle and its banner (the rules live in game.py: sandbox_enter / sandbox_leave / sandbox_is_active).
 9. (before the keyboard-shortcuts script tag) Z4 (site-wide goal): "?" shows a keyboard-shortcuts help overlay, Esc closes whichever panel is open. See shared/keyboard-shortcuts.js.
 
+## Desktop extra views (R4-HEPC, 2026-12-25)
+
+Desktop only. `herd_desk.py` holds the snapshots (only `desk_commit()` changes the farm); `pc-desk.js` (helpers in `window.HerdDesk`, farm paddocks, gauge cards, interface size and outlines), `pc-compare.js` (unchecked farm, docked Report Card, big-screen graph) and `pc-tools.js` (three-round planner, history table) return early unless `NOYVJ_LAYOUT === "pc"`, and their windows are not listed in `pc-config.json`. Every purchase made from them is confirmed first. New save key `baseline_records` (the unchecked farm's funds and methane per round); older saves load unchanged and know it from then on. Tests: `tests/test_desk.py`, `tests/test_desk_browser.py`.
+
 ## For the local AI (exact names, all grepped against the code on 2026-10-18)
 
 Herd has no `handle()` action list and no view dict: the Python redraws the DOM directly and the page reads it. Never invent a name; grep it first.
