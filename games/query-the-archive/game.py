@@ -165,7 +165,7 @@ class Game:
 
     # ---- the view ---------------------------------------------------------------------------------------------------
     def editor_text(self):
-        return self.record["drafts"].get(self.current, self.record["filed"].get(self.current, ""))
+        return self.record["drafts"].get(self.current, "")
 
     def view(self, message="", ok=True):
         shown, summary, goals = views.achievement_views(self.record)

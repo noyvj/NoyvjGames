@@ -9,9 +9,15 @@ Every slip is open from the start; the numbering is only a suggestion.
 """
 
 import slips_1
+import slips_2
+import slips_3
+import slips_4
 
 SHELVES = (
     {"number": 1, "name": "Looking", "line": "SELECT and FROM: ask for columns from a table.", "slips": slips_1.SLIPS},
+    {"number": 2, "name": "Filtering", "line": "WHERE, AND, OR, LIKE: keep only the rows you want.", "slips": slips_2.SLIPS},
+    {"number": 3, "name": "Ordering", "line": "ORDER BY, LIMIT, DISTINCT: put the rows in order.", "slips": slips_3.SLIPS},
+    {"number": 4, "name": "Counting", "line": "COUNT, SUM, AVG, MIN, MAX: one number from many rows.", "slips": slips_4.SLIPS},
 )
 
 
