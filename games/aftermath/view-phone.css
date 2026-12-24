@@ -89,8 +89,10 @@
   html:not([data-layout="pc"]) #actions-dock.mobile-docked #resilience-invest-button,
   html:not([data-layout="pc"]) #actions-dock.mobile-docked #growth-invest-button { min-height: 4rem; font-size: 1rem; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] > #actions,
-  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] > .dock-resources,
-  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="half"] > .dock-resources { display: none; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] .dock-resources,
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="half"] .dock-resources { display: none; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked > #actions { padding: 0.4rem 0.5rem; margin: 0; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked > #actions .step-row { margin-bottom: 0.3rem; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="half"] .info-toggle { display: none; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] { min-height: 70vh; align-content: flex-start; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] > .view-sheet-summary {
@@ -146,4 +148,40 @@
   html:not([data-layout="pc"]) .view-deck-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
   html:not([data-layout="pc"]) .view-deck-nav button { flex: none; width: 3rem; min-height: 44px; margin: 0; }
   html:not([data-layout="pc"]) .view-deck-where { font-size: 0.85rem; }
+}
+
+/* R4-AFMO-2: the threat banner. The severity is a word; the border style repeats it without colour. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) #view-threat[hidden],
+  html:not([data-layout="pc"]) #view-threat-entry[hidden] { display: none; }
+  html:not([data-layout="pc"]) #view-threat {
+    border: 2px solid #e0a21a;
+    border-radius: 14px;
+    background: rgba(224, 162, 26, 0.12);
+    text-align: left;
+  }
+  html:not([data-layout="pc"]) #view-threat[data-severity="severe"] { border: 5px double #c8570a; }
+  html:not([data-layout="pc"]) #view-threat[data-severity="mild"] { border-style: dashed; }
+  html:not([data-layout="pc"]) .view-threat-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.1rem 0.7rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    touch-action: none;
+  }
+  html:not([data-layout="pc"]) .view-threat-icon { grid-row: span 2; align-self: center; font-size: 2rem; }
+  html:not([data-layout="pc"]) .view-threat-name { font-size: 1.15rem; font-weight: 700; }
+  html:not([data-layout="pc"]) .view-threat-severity { font-size: 0.9rem; font-weight: 700; }
+  html:not([data-layout="pc"]) .view-threat-more { grid-column: 1 / -1; font-size: 0.75rem; opacity: 0.85; }
+  html:not([data-layout="pc"]) #view-threat-entry { padding: 0 0.8rem 0.7rem; font-size: 0.86rem; line-height: 1.4; }
+  html:not([data-layout="pc"]) #view-threat-entry p { margin: 0.25rem 0; }
+  html:not([data-layout="pc"]) #view-threat-entry a { color: inherit; }
 }

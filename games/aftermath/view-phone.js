@@ -268,5 +268,83 @@
     },
   });
 
+  // ---- R4-AFMO-2: the coming disaster as a banner at the top; swipe down (or tap) for its Codex entry ----
+  let banner = null;
+  let head = null;
+  let entry = null;
+
+  function openEntry(open) {
+    entry.hidden = !open;
+    head.setAttribute("aria-expanded", String(open));
+    head.querySelector(".view-threat-more").textContent = open ? "Hide the Codex entry \u25B4" : "Swipe down or tap for its Codex entry \u25BE";
+  }
+
+  parts.push({
+    build: function () {
+      banner = V.el("section");
+      banner.id = "view-threat";
+      banner.setAttribute("aria-label", "The coming disaster");
+      let startY = null;
+      let swiped = false;
+      head = V.button("view-threat-head", undefined, function () {
+        if (swiped) { swiped = false; return; } // the swipe already opened or closed it
+        openEntry(entry.hidden);
+      });
+      ["view-threat-icon", "view-threat-name", "view-threat-severity", "view-threat-more"].forEach(function (name) {
+        head.appendChild(V.el("span", name));
+      });
+      head.setAttribute("aria-controls", "view-threat-entry");
+      entry = V.el("div");
+      entry.id = "view-threat-entry";
+      banner.appendChild(head);
+      banner.appendChild(entry);
+      head.addEventListener("pointerdown", function (event) {
+        startY = event.clientY;
+        swiped = false;
+        try { head.setPointerCapture(event.pointerId); } catch (e) { /* synthetic events have no active pointer */ }
+      });
+      head.addEventListener("pointerup", function (event) {
+        if (startY === null) return;
+        const down = event.clientY - startY;
+        startY = null;
+        if (Math.abs(down) < 30) return;
+        swiped = true;
+        openEntry(down > 0);
+      });
+      head.addEventListener("pointercancel", function () { startY = null; });
+      const stack = topStack();
+      stack.insertBefore(banner, stack.firstChild);
+      openEntry(false);
+    },
+    update: function (state) {
+      if (!banner) return;
+      const card = state.cards.find(function (c) { return c.state === "next"; });
+      banner.hidden = !card;
+      if (!card) return;
+      const fog = card.fogged;
+      head.children[0].textContent = fog ? "\u2753" : card.icon;
+      head.children[1].textContent = fog ? "Hidden by the fog" : card.label;
+      const word = fog ? "Unknown" : card.severity.charAt(0).toUpperCase() + card.severity.slice(1);
+      head.children[2].textContent = word + (fog ? "" : " \u00B7 about " + card.damage + " damage");
+      banner.setAttribute("data-severity", fog ? "unknown" : card.severity);
+      entry.textContent = "";
+      const row = !fog && state.codex.find(function (r) { return r.type === card.type; });
+      if (!row) {
+        entry.appendChild(V.el("p", "", "Nothing is known about this event until it arrives."));
+        return;
+      }
+      entry.appendChild(V.el("p", "", "Brings: " + card.brings));
+      entry.appendChild(V.el("p", "", row.stats));
+      if (row.title) {
+        entry.appendChild(V.el("p", "", "In the real world: " + row.title + ". " + row.text));
+        const link = V.el("a", "", "Source: " + row.source);
+        link.href = row.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        entry.appendChild(link);
+      }
+    },
+  });
+
   V.onUpdate(start);
 })();
