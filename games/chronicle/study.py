@@ -9,6 +9,7 @@ MAIN_LANE = "set"
 NOTE_MAX = 500
 NOTES_PER_SET = 200
 MARKS_PER_PASSAGE = 40
+PINS_MAX = 200
 
 
 def _date_sources(cset, event_id):
@@ -176,6 +177,51 @@ def marks_view(cset):
     return {k: [list(r) for r in v] for k, v in S["marks"].get(cset.id, {}).items()}
 
 
+# ---- bookmarked cards: a moment, a statement or a passage
+
+
+def _pin_kind(cset, ident):
+    if not isinstance(ident, str):
+        return None
+    if ident in cset.events:
+        return "moment"
+    if ident in cset.claims:
+        return "statement"
+    return "passage" if _passage_text(cset, ident) is not None else None
+
+
+def pin(cset, ident):
+    """Bookmark a card, or remove the bookmark if it is already there; returns an error sentence or None."""
+    if _pin_kind(cset, ident) is None:
+        return "That card cannot be bookmarked."
+    entry = {"set": cset.id, "id": ident}
+    if entry in S["pins"]:
+        S["pins"].remove(entry)
+    elif len(S["pins"]) >= PINS_MAX:
+        return "The list holds 200 bookmarks. Remove one first."
+    else:
+        S["pins"].append(entry)
+    return None
+
+
+def pins_view():
+    out = []
+    for entry in S["pins"]:
+        cset, ident = SETS.get(entry["set"]), entry["id"]
+        kind = _pin_kind(cset, ident) if cset else None
+        if kind is None:
+            continue
+        row = {"set": cset.id, "set_title": cset.title, "id": ident, "kind": kind, "date_label": None}
+        if kind == "moment":
+            row["title"] = cset.events[ident]["title"]
+            if ident in _prog(cset.id)["learned"]:
+                row["date_label"] = format_date(event_start_text(cset.events[ident]))
+        else:
+            row["title"] = cset.claims[ident]["text"] if kind == "statement" else _passage_text(cset, ident)
+        out.append(row)
+    return out
+
+
 # ---- the save: only what is not empty
 
 
@@ -185,11 +231,13 @@ def saved():
         out["notes"] = {k: [dict(n) for n in v] for k, v in sorted(S["notes"].items())}
     if S["marks"]:
         out["marks"] = {k: {p: [list(r) for r in v] for p, v in sorted(m.items())} for k, m in sorted(S["marks"].items())}
+    if S["pins"]:
+        out["pins"] = [dict(e) for e in S["pins"]]
     return out
 
 
 def merge(data):
-    """Union saved notes and highlights into the state; anything malformed is dropped."""
+    """Union saved notes, highlights and bookmarks into the state; anything malformed is dropped."""
     notes = data.get("notes") if isinstance(data.get("notes"), dict) else {}
     for set_id, raw in list(notes.items())[:50]:
         if set_id not in SETS or not isinstance(raw, list):
@@ -210,3 +258,10 @@ def merge(data):
             if clean:
                 held = S["marks"].setdefault(set_id, {})
                 held[key] = _join(held.get(key, []) + clean)
+    pins = data.get("pins") if isinstance(data.get("pins"), list) else []
+    for entry in pins[:PINS_MAX]:
+        if not isinstance(entry, dict) or entry.get("set") not in SETS:
+            continue
+        cset = SETS[entry["set"]]
+        if _pin_kind(cset, entry.get("id")) and {"set": cset.id, "id": entry["id"]} not in S["pins"] and len(S["pins"]) < PINS_MAX:
+            S["pins"].append({"set": cset.id, "id": entry["id"]})

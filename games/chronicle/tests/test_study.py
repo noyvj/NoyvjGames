@@ -84,3 +84,19 @@ def test_the_jump_list_names_sets_and_only_found_moments_and_people(p):
     learned = p.m._prog("presidents-sample")["learned"]
     assert {e["id"] for e in after if e["kind"] == "event"} == set(learned)
     assert any(e["kind"] == "person" for e in after)
+
+
+def test_bookmarks_toggle_list_their_set_and_survive_the_save(p):
+    g = p.m
+    event = p.puzzle().answer[0]
+    claim = next(iter(g.SETS["presidents-sample"].claims))
+    row = p.call("pin", id=event)["view"]["pins"][0]
+    assert row["set_title"].startswith("American") and row["date_label"] is None
+    p.call("pin", id=claim)
+    assert not p.call("pin", id="nothing")["ok"]
+    state = g.get_state()
+    g.reset_engine()
+    g.load_state(state)
+    g.load_state({"pins": state["pins"] + [{"set": "x", "id": "y"}, {"set": "presidents-sample", "id": 4}, "z"]})
+    assert g.get_state()["pins"] == state["pins"]
+    assert [r["id"] for r in p.call("pin", id=event)["view"]["pins"]] == [claim]

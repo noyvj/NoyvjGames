@@ -131,3 +131,6 @@ html[data-reading="true"] .reveal, html[data-reading="true"] .reading { backgrou
 [data-layout="phone"] .card, [data-layout="phone"] .slot, [data-layout="phone"] .web-card, [data-layout="phone"] .myth-text, [data-layout="phone"] .passage, [data-layout="phone"] .claim p { touch-action: manipulation; }
 dialog.zoom-dialog { width: 94vw; max-width: 40rem; touch-action: manipulation; }
 #zoom-text { font-size: 2rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+
+/* bookmarked cards carry a mark in words for the eye as well as a border */
+.bookmarked::after { content: " \2605"; color: var(--accent-ink); font-weight: 700; }

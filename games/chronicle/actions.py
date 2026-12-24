@@ -944,3 +944,10 @@ def _act_mark_remove(req):
     if error:
         raise _Bad(error)
     return True
+
+
+def _act_pin(req):
+    error = study.pin(_set_for(req), req.get("id"))
+    if error:
+        raise _Bad(error)
+    return True

@@ -53,6 +53,7 @@
     <button id="palette-toggle-button" type="button" aria-haspopup="dialog">Find (Ctrl+K)</button>
     <button id="reading-toggle-button" type="button" aria-pressed="false">Reading mode</button>
     <button id="notes-toggle-button" type="button" aria-expanded="false" aria-controls="notes-panel">Notes</button>
+    <button id="pins-toggle-button" type="button" aria-expanded="false" aria-controls="pins-panel">Bookmarks</button>
     <button id="year-toggle-button" type="button" aria-expanded="false" aria-controls="year-panel">Same year</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
@@ -88,6 +89,11 @@
       <button id="notes-copy-button" type="button">Copy all</button>
     </div>
     <p id="notes-message" class="note" role="status"></p>
+  </section>
+
+  <section id="pins-panel" class="panel" hidden aria-labelledby="pins-heading">
+    <h2 id="pins-heading">Bookmarks</h2>
+    <ul id="pins-list" class="note-list"></ul>
   </section>
 
   <section id="year-panel" class="panel" hidden aria-labelledby="year-heading"><h2 id="year-heading">Same year, around the world</h2><p class="note">Pick a year to see the moments you have found from it, in every set. Use a minus sign for BCE.</p><label for="year-input">Year</label> <input id="year-input" type="number" min="-3000" max="3000" step="1"> <button id="year-go-button" type="button">Show</button><div id="year-body" aria-live="polite"></div></section>
@@ -384,6 +390,7 @@
 <script src="app-19-reading.js"></script>
 <script src="app-20-zoom.js"></script>
 <script src="app-21-offline.js"></script>
+<script src="app-22-pins.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -395,6 +402,7 @@
       { toggle: "archive-toggle-button", panel: "archive-panel" },
       { toggle: "lanes-toggle-button", panel: "lanes-panel" },
       { toggle: "notes-toggle-button", panel: "notes-panel" },
+      { toggle: "pins-toggle-button", panel: "pins-panel" },
       { toggle: "year-toggle-button", panel: "year-panel" },
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
@@ -408,6 +416,7 @@
       "Arrow keys on a card: carry it along the timeline, then Enter puts it in that place",
       "Number keys 1 to 6 with a card picked up: put it in that slot",
       "Right-click a claim (or press the menu key or Shift+F10 on it): sources, note, report",
+      "B on a focused card: bookmark it (on a phone, long-press it)",
       "Z on a focused card: show its text very large (on a phone, double-tap it)",
       "Ctrl+P (Cmd+P): print the timeline you have found as a poster",
       "Ctrl+K (Cmd+K): jump to a set, a found moment or a found person",

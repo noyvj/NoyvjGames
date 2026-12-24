@@ -391,3 +391,18 @@ def test_a_set_saved_for_offline_opens_again_with_no_connection(base):
         again.wait_for_function("window.ChronicleApp && window.ChronicleApp.isReady && window.ChronicleApp.isReady()", timeout=90000)
         assert again.locator("#tray .card, #result-body .claim").count() > 0 and errors == []
         browser.close()
+
+
+def test_on_a_phone_a_long_press_bookmarks_a_card_and_the_tab_names_its_set(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        title = page.inner_text("#tray .card >> nth=0")
+        hold(page, "#tray .card")
+        page.tap("#pins-toggle-button")
+        assert title in page.inner_text("#pins-list") and "American presidents" in page.inner_text("#pins-list")
+        assert page.locator("#tray .card[aria-pressed='true']").count() == 0
+        page.locator("#tray .card").first.focus()
+        page.keyboard.press("b")
+        assert "No bookmarks yet" in page.inner_text("#pins-list")
+        assert page.page_errors == []
+        browser.close()

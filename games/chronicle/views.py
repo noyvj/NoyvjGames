@@ -794,7 +794,7 @@ def _view():
         "web": _web_board(cset), "myth": _myth_board(cset),
         "accounts": _account_chapter_views(cset), "decisions": _decision_chapter_views(cset),
         "account": _account_board(cset), "decision": _decision_board(cset), "review": _review_board(cset),
-        "day": S["day"], "notes": study.notes_view(), "marks": study.marks_view(cset),
+        "day": S["day"], "notes": study.notes_view(), "marks": study.marks_view(cset), "pins": study.pins_view(),
     }
     view["ladder"] = _mode_ladder(cset, sess)    # after the boards above: they open the mode's session
     return view
