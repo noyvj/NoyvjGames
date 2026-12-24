@@ -60,7 +60,7 @@ def test_changing_a_used_number_changes_the_answer(sheet):
         if key in sheet["decoys"] or key in skip:
             continue
         try:
-            other = check.solve_expr(sheet["expr"], sheet["givens"], sheet["unit"], override={key: str(Fraction(value) * Fraction(5, 4))})
+            other = check.solve_expr(sheet["expr"], sheet["givens"], sheet["unit"], override={key: str(Fraction(value) * Fraction(5, 4) + 1)})
         except check.BadExpr:
             continue                        # a table lookup with no row for the nudged value still shows the number matters
         assert other != exact, key
