@@ -137,6 +137,7 @@ const PRECACHE_URLS = [
   "shared/info-footer.js",
   // AU-1: sound made in code (no audio files); games load it, the hub Settings page only writes its keys.
   "shared/sfx.js",
+  "shared/sfx-cues.js",
   "shared/sfx.css",
   // H-24: the "next up" achievement chip (games show the closest unearned achievement and its progress).
   "shared/next-achievement.js",
