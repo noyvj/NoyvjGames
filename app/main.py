@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from auth import get_current_user, get_current_user_optional, require_admin
 from database import get_db, init_schema, retry_schema_until_ready
 import ghosts
+import herd_ranch_week  # noqa: F401  (registers Herd's weekly board in boards.py, GF-6)
 from rate_limits import _client_key
 from routes_core import router as routes_core_router
 from routes_answer_reports import router as routes_answer_reports_router
