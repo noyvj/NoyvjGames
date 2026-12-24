@@ -1,0 +1,42 @@
+{
+  "windows": [
+    ["book-panel", "book-toggle-button", "Build Book"],
+    ["shelf-panel", "shelf-toggle-button", "Parts Shelf"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Loadout Lab"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["book-toggle-button", "📘"],
+      ["shelf-toggle-button", "🧩"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#bench-panel"],
+    "side": ["#difficulty-slot", "#goals", "#hint-box"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Difficulty, goals and hints",
+  "hints": [
+    ["C D F T", "Choose a slot"],
+    ["1-6", "Fit a part"],
+    ["R", "Run"],
+    ["H", "Suggestion"],
+    ["[ ]", "Change job"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
