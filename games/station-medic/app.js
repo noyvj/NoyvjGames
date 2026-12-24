@@ -714,6 +714,12 @@
     }
   }
 
+  // R4-SMPC-1: the Desktop boot's job chips (pc.js) look at a patient and act on them with these; a shelf picked up earlier
+  // is put back first, so one gesture never uses two things
+  window.stationMedicAct = function (i, request) { if (view && view.patients[i]) { selectPatient(i); act(request); } };
+  window.stationMedicDropShelf = function () { if (view && pickedItem !== null) { pickedItem = null; renderCabinet(); } };
+  window.stationMedicSay = function (text) { setText($("action-line"), text); announce(text); };
+
   // ---- keyboard ------------------------------------------------------------------------------------------
   function focusFirst(rowId) {
     if ($("bedside-actions").hidden) return false;

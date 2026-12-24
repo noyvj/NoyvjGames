@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Desktop layout: drag a named scan or treatment from the supply cabinet onto a patient's bed to use it. Pressing the chip and then the patient does the same without dragging."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A phone ward that shows one patient per screen: swipe left or right between beds (or tap Prev and Next, or a name), and open Scan and treat as a drawer at the bottom."
     },
     {
