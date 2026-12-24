@@ -19,3 +19,15 @@ def test_lanes_change_nothing(p):
     before = p.m.get_state()
     assert p.call("lanes")["dirty"] is False
     assert p.m.get_state() == before
+
+
+def test_a_card_never_dates_a_moment_that_has_not_been_found(p):
+    event = p.puzzle().answer[0]
+    hidden = p.call("card", event=event)["card"]
+    assert hidden["found"] is False and hidden["publishers"]
+    assert "date_label" not in hidden and "sources" not in hidden
+    p.solve()
+    shown = p.call("card", event=event)["card"]
+    assert shown["found"] and shown["date_label"] and len(shown["sources"]) >= 3
+    assert all(s["institution"] and s["url"] for s in shown["sources"])
+    assert not p.call("card", event="no-such")["ok"]

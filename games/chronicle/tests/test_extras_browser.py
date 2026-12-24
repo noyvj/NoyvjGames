@@ -34,3 +34,19 @@ def test_the_lanes_show_what_was_found_and_reorder_by_button(base):
         assert page.locator("#lanes-body .lane-main").count() == 1
         assert page.page_errors == []
         browser.close()
+
+
+def test_hover_card_gives_publishers_only_until_a_moment_is_found(base):
+    with sync_playwright() as p:
+        browser, page = start(p, base)
+        page.hover("#tray .card >> nth=0")
+        page.wait_for_selector("#hover-card:not([hidden])")
+        assert page.locator("#hover-card a").count() == 0 and page.locator("#hover-card li").count() >= 2
+        page.keyboard.press("Escape")
+        page.evaluate(SOLVE)
+        page.click("#lanes-toggle-button")
+        page.locator("#lanes-body .lane-card").first.focus()
+        page.keyboard.press("i")
+        assert page.locator("#hover-card a").count() >= 3
+        assert page.page_errors == []
+        browser.close()

@@ -12,3 +12,7 @@
 .lane-date { display: block; font-weight: 800; color: var(--accent-ink); }
 .lane-title { display: block; }
 [data-layout="pc"] .wide-panel:not([hidden]) { width: min(76rem, 94vw); margin-left: 50%; transform: translateX(-50%); }
+
+/* the hover card on an event */
+.hover-card { position: fixed; z-index: 900; width: min(22rem, calc(100vw - 16px)); max-height: 60vh; overflow: auto; background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; padding: 0.6rem 0.8rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); font-size: 0.85rem; }
+.hover-card p { margin: 0.2rem 0; }

@@ -31,3 +31,18 @@ def lanes(cset):
     return {"set": cset.id, "title": cset.title, "rows": rows,
             "lanes": sorted({r["lane"] for r in rows if r["lane"] != MAIN_LANE}),
             "total": len(cset.events)}
+
+
+def card(cset, event_id):
+    """One moment's evidence for the hover card. Found: the date and the date claim's sources. Not found yet: only the
+    names of the publishers behind it, so a puzzle's answer is never given away."""
+    if event_id not in cset.events:
+        return None
+    found = event_id in _prog(cset.id)["learned"]
+    sources = _date_sources(cset, event_id)
+    out = {"id": event_id, "title": cset.events[event_id]["title"], "found": found,
+           "publishers": sorted({s["institution"] for s in sources})}
+    if found:
+        out["date_label"] = format_date(event_start_text(cset.events[event_id]))
+        out["sources"] = sources
+    return out
