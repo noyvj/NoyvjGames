@@ -146,3 +146,7 @@ body.loop-phone .loop-zoom-bar { display: flex; justify-content: center; gap: 0.
 body.loop-phone .loop-ring-view--fit .loop-ring.loop-ring--live { width: var(--loop-fit); height: var(--loop-fit); }
 body.loop-workshop #loop-bench .loop-zoom { width: 100%; }
 body.loop-workshop #loop-bench .loop-zoom-bar { margin: 0; }
+body.loop-phone .loop-ring--live .loop-ring-node { -webkit-touch-callout: none; touch-action: manipulation; }
+#loop-flows-card ul { margin: 0.3rem 0 0.8rem; padding-left: 1.1rem; }
+#loop-flows-card li { margin: 0.25rem 0; }
+#loop-flows-card button { display: block; width: 100%; min-height: 44px; }

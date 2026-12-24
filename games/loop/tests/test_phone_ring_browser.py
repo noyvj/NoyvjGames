@@ -200,3 +200,29 @@ def test_double_tap_fits_the_diagram_and_a_pinch_zooms_into_it(base):
         page.keyboard.press("0")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
         browser.close()
+
+
+def test_a_long_press_on_a_node_explains_its_flows_without_buying(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=360, height=740)
+        node = page.locator("#loop-ring-node-reuse")
+        node.scroll_into_view_if_needed()
+        box = node.bounding_box()
+        cdp = page.context.new_cdp_session(page)
+        point = {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2}
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [point]})
+        page.wait_for_selector("#loop-flows-card:visible")
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        page.wait_for_timeout(300)
+        text = page.inner_text("#loop-flows-card")
+        assert "In: used goods handed back" in text and "Out: nothing yet" in text and "One more costs 25" in text
+        assert not page.is_visible("#loop-sheet") and page.inner_text("#funds-display") == "Funds: 300"
+        page.keyboard.press("Escape")
+        page.wait_for_selector("#loop-flows-card", state="hidden")
+        node.press("i")  # the keyboard way
+        page.wait_for_selector("#loop-flows-card:visible")
+        page.tap("#loop-flows-card button")
+        node.tap()  # an ordinary tap still opens the sheet
+        page.wait_for_selector("#loop-sheet:visible")
+        assert page.page_errors == []
+        browser.close()
