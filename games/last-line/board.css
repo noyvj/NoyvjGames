@@ -1,0 +1,49 @@
+/* Last Line: the garden board. Every state has its own shape or mark, not only a colour: hedge is a leafy texture, a plinth is a lettered stone,
+   budding is a dashed square with a solid middle, withering is a crossed hedge, the coming way is a dot, a raised plinth has an inner edge. */
+.board-wrap { position: relative; max-width: min(36rem, max(17rem, calc(100vh - 12rem))); margin: 0 auto; container-type: inline-size; }
+.board { display: grid; grid-template-columns: repeat(var(--n, 21), minmax(0, 1fr)); aspect-ratio: 1; grid-auto-rows: minmax(0, 1fr);
+  border: 2px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--hedge); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.cell { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; line-height: 1;
+  font-size: calc(70cqw / var(--n, 21)); font-weight: 800; }
+.c-hedge, .c-wither { background-color: var(--hedge); background-image: radial-gradient(circle at 30% 30%, var(--hedge-leaf) 0 22%, transparent 24%),
+  radial-gradient(circle at 72% 70%, var(--hedge-leaf) 0 22%, transparent 24%); }
+.c-open, .c-bud { background: var(--path); color: var(--path-ink); }
+.c-wither::before, .c-wither::after { content: ""; position: absolute; left: 8%; right: 8%; top: 46%; border-top: 2px solid var(--wither); transform: rotate(45deg); }
+.c-wither::after { transform: rotate(-45deg); }
+.c-bud { box-shadow: inset 0 0 0 1px var(--path); outline: 2px dashed var(--bud); outline-offset: -3px; }
+.c-bud::before { content: ""; position: absolute; width: 36%; height: 36%; background: var(--bud); border: 1px solid var(--path-ink); transform: rotate(45deg); }
+.on-route::after { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: var(--dot); border: 1px solid var(--path-ink); }
+.c-bud.on-route::after { width: 16%; height: 16%; }
+.c-wither.on-route::after { z-index: 1; }
+.c-tower { background: var(--tower-cell); color: var(--tower-ink); font-size: calc(92cqw / var(--n, 21)); }
+.c-tower.on-route::after, .c-gate.on-route::after { display: none; }
+.c-gate { background: var(--gate); color: var(--gate-ink); font-size: calc(58cqw / var(--n, 21)); }
+.c-pad { background: var(--hedge); }
+.pad-btn { position: absolute; inset: 1px; min-height: 0; min-width: 0; width: auto; height: auto; padding: 0; margin: 0; border-radius: 3px;
+  background: var(--stone); color: var(--stone-ink); border: 1px solid var(--stone-ink); font-weight: 800; line-height: 1;
+  font-size: calc(62cqw / var(--n, 21)); display: flex; align-items: center; justify-content: center; }
+.cell.high .pad-btn { box-shadow: inset 0 0 0 1px var(--stone), inset 0 0 0 2px var(--stone-ink); }
+.cell.built .pad-btn { border-radius: 50%; border-width: 2px; inset: -1px; font-size: calc(54cqw / var(--n, 21)); }
+.cell.tower-sling .pad-btn { border-radius: 2px; }
+.cell.tower-frost .pad-btn { border-style: dashed; }
+.cell.selected { z-index: 2; }
+.cell.selected .pad-btn { outline: 3px solid var(--focus); outline-offset: 1px; }
+.pad-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.enemy-layer, .shot-layer { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); pointer-events: none; }
+.shot-layer .shot { stroke: var(--shot); stroke-width: 0.12; stroke-linecap: round; }
+.enemy { position: absolute; transform: translate(-50%, -50%); transition: left var(--glide, 0ms) linear, top var(--glide, 0ms) linear;
+  display: flex; align-items: center; justify-content: center; z-index: 3; }
+.enemy-letter { display: flex; align-items: center; justify-content: center; width: 92%; height: 92%; background: var(--enemy); color: var(--enemy-ink);
+  border: 1px solid var(--enemy-edge); font-weight: 800; font-size: calc(52cqw / var(--n, 21)); line-height: 1; }
+.shape-circle .enemy-letter { border-radius: 50%; }
+.shape-triangle .enemy-letter { clip-path: polygon(50% 0, 100% 100%, 0 100%); align-items: flex-end; border: 0; height: 100%; width: 100%; }
+.shape-square .enemy-letter { border-width: 2px; width: 108%; height: 108%; }
+.shape-diamond .enemy-letter { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); border: 0; width: 110%; height: 110%; }
+.enemy.slowed .enemy-letter { outline: 2px dashed var(--shot); }
+.hp { position: absolute; left: 8%; right: 8%; top: -18%; height: 14%; background: #000; border: 1px solid #fff; }
+.hp-fill { display: block; height: 100%; background: var(--ok); }
+.pop { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; color: var(--shot);
+  font-weight: 900; font-size: calc(90cqw / var(--n, 21)); text-shadow: 0 0 3px #000; z-index: 4; }
+.pop-leak { color: var(--bad); font-size: calc(140cqw / var(--n, 21)); }
+html[data-reduced-motion="true"] .enemy { transition: none; }

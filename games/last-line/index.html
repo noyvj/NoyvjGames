@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Line - NoyvjGames</title>
+<meta name="description" content="Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, you read the forecast and place towers on stone plinths, then send the wave. Nothing is timed. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-last-line.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="last-line"></script>
+<script src="../../shared/perf-mark.js" data-game-id="last-line"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="last-line"></script>
+<script src="../../shared/report-problem.js" data-game-id="last-line" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="last-line"></script>
+<script src="../../shared/site-settings.js" data-game-id="last-line"></script>
+<script src="../../shared/night-mode.js"></script>
+<script src="settings.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#board-panel">Skip to the garden</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Last Line</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+  </div>
+  <p class="tagline">Your tower stands in a hedge maze that grows and dies back between waves. Read the forecast, set towers on the stone plinths, then send the wave. Nothing is timed.</p>
+
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change a wave or a save.</p>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="route-checkbox" checked> Show the way the next wave will walk</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="forecast-checkbox" checked> Show what will grow and die back</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="shots-checkbox" checked> Show shot lines and pop marks in the replay</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="animate-checkbox" checked> Smooth movement in the replay</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+  </section>
+
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="stats" class="stat-strip" aria-label="This run">
+    <div class="stat"><span class="stat-label">Next wave</span><span id="stat-wave" class="stat-value">1</span></div>
+    <div class="stat"><span class="stat-label">Gold</span><span id="stat-gold" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Lives</span><span id="stat-lives" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Towers</span><span id="stat-towers" class="stat-value">0</span></div>
+  </section>
+
+  <div class="play-area">
+    <section id="board-panel" class="panel" aria-labelledby="board-heading">
+      <h2 id="board-heading">The garden</h2>
+      <div class="board-wrap">
+        <div id="board" class="board" role="group" aria-label="The garden, seen from above. Plinths are buttons." data-testid="last-line-board"></div>
+        <div id="enemy-layer" class="enemy-layer" aria-hidden="true"></div>
+        <svg id="shot-layer" class="shot-layer" aria-hidden="true"></svg>
+      </div>
+      <div id="replay-bar" class="replay-bar" role="group" aria-label="Replay" hidden>
+        <button type="button" class="speed-btn" data-speed="1" aria-pressed="true" data-testid="last-line-speed-1">1x</button>
+        <button type="button" class="speed-btn" data-speed="2" aria-pressed="false" data-testid="last-line-speed-2">2x</button>
+        <button type="button" class="speed-btn" data-speed="4" aria-pressed="false" data-testid="last-line-speed-4">4x</button>
+        <button type="button" id="pause-button" aria-pressed="false" data-testid="last-line-pause">Pause</button>
+        <button type="button" id="skip-button" data-testid="last-line-skip">Skip to end</button>
+      </div>
+      <p id="board-message" class="note board-message"></p>
+      <div id="send-dock" class="send-dock">
+        <button type="button" id="send-button" class="primary" data-testid="last-line-send">Send wave 1</button>
+      </div>
+      <p id="forecast-text" class="note forecast-text"></p>
+      <details class="legend">
+        <summary>How to read the garden</summary>
+        <ul>
+          <li>The castle mark is your tower. The numbered arrows are gates: enemies walk the shortest open way from a gate to your tower.</li>
+          <li>Dark, leafy squares are hedge. Pale squares are paths. Lettered stone squares are plinths: only there can you build.</li>
+          <li>Small dots show the way the next wave will walk, after the hedge has changed.</li>
+          <li>A dashed square with a solid middle is budding: hedge will grow there when you send the wave. A crossed hedge square is withering: it will die back.</li>
+          <li>A plinth with a second, inner edge is raised: a tower there reaches further.</li>
+          <li>Towers have their letter and a level: T Thorn Bow, S Stone Sling, F Frost Lantern.</li>
+        </ul>
+      </details>
+      <details class="legend">
+        <summary>The garden in words (for a screen reader)</summary>
+        <ul id="words-list"></ul>
+      </details>
+    </section>
+
+    <section id="pad-panel" class="panel" aria-labelledby="pads-heading">
+      <h2 id="pads-heading">Plinths</h2>
+      <p class="note">The number is how many steps of the coming way a Thorn Bow there can reach. Pick one, on the board or here.</p>
+      <div id="pad-chips" class="pad-chips" role="group" aria-label="Choose a plinth"></div>
+      <div id="pad-detail" class="pad-detail" aria-live="polite"></div>
+      <p id="keys-note" class="note keys-note">Keys: [ and ] choose a plinth, 1 2 3 build, U upgrade, X sell, N send the wave.</p>
+    </section>
+  </div>
+
+  <section id="run-panel" class="panel" aria-labelledby="run-heading">
+    <h2 id="run-heading">Run</h2>
+    <p class="note">This garden's code is <strong id="run-code">LASTLINE-START</strong>. The same code always grows the same hedge.</p>
+    <div class="run-row">
+      <button type="button" id="copy-code-button">Copy code</button>
+      <button type="button" id="new-run-button" data-testid="last-line-new-run">New endless run</button>
+    </div>
+    <div class="run-row">
+      <label for="code-input">Play a code</label>
+      <input type="text" id="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LASTLINE-K7F2Q" maxlength="24">
+      <button type="button" id="code-button">Start</button>
+    </div>
+  </section>
+
+  <p id="engine-status" class="note" role="status">Growing the hedge...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-board.js"></script>
+<script src="app-3-panel.js"></script>
+<script src="app-4-replay.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
