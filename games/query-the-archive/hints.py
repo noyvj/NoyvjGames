@@ -4,6 +4,7 @@
 import archive
 
 TOP = 3
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}   # AN-17: Hard has no answer step
 
 
 def nudge_text(slip):
@@ -14,12 +15,12 @@ def nudge_text(slip):
     return "Look in two tables: %s." % " and ".join(lines)
 
 
-def view(slip, rung):
+def view(slip, rung, top=TOP):
     """What the hint box shows for this slip with `rung` rungs open."""
     if slip is None:
         return {"shown": False, "rung": 0, "can_ask": False, "can_use": False, "nudge": "", "hint": "", "answer": ""}
-    rung = max(0, min(rung, TOP))
-    return {"shown": True, "rung": rung, "can_ask": rung < TOP, "can_use": rung >= 3,
+    rung = max(0, min(rung, top))
+    return {"shown": True, "rung": rung, "can_ask": rung < top, "can_use": rung >= 3,
             "nudge": nudge_text(slip) if rung >= 1 else "",
             "hint": slip["hint"] if rung >= 2 else "",
             "answer": slip["ref"] if rung >= 3 else ""}

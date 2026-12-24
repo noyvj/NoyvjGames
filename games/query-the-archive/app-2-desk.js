@@ -99,7 +99,7 @@
 
   function renderEditor() {
     var box = $("editor");
-    var redraw = ["search", "draft"].indexOf(A.lastAction) === -1 && A.lastAction !== "hint";
+    var redraw = ["search", "draft", "difficulty"].indexOf(A.lastAction) === -1 && A.lastAction !== "hint";
     if (redraw || shownFor !== A.view.current) box.value = A.view.editor;
     shownFor = A.view.current;
   }
