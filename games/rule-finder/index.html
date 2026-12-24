@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-rule-finder.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -160,6 +161,10 @@
     <div class="settings-row"><button id="reset-button" type="button" data-testid="rule-finder-reset">Start the whole drawer wall over</button> <span class="note">Erases your named cases and test logs. It asks first.</span></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty">
+    <div id="difficulty-slot"></div>
+  </section>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Cases named</span><span id="stat-named" class="stat-value">0</span></div>
@@ -315,6 +320,7 @@
   // buttons the Desktop layout turns into icons and windows. app.js asks this function which steps to run.
   window.ruleFinderTutorialSteps = function (classicSteps) { return window.RULE_FINDER_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="rule-finder"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="rule-finder"></script>

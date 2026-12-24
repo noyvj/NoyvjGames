@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy opens the nudge and the hint together on the first press; Hard has no answer step. The cases, medals and achievements are the same on all three, and you can change your mind at any time."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A case named while the answer hint is showing now holds at a bronze medal and does not count for Quick Eye or At Par. The button says so before you press it, and medals you already earned are kept. Nudges and hints still never touch a medal."
     },
     {
