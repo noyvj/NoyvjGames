@@ -159,7 +159,7 @@ html[data-effects="off"] .rs-room .rs-switch.lit { filter: none; }
 .node { display: flex; align-items: center; gap: 0.4rem; border: 1px solid var(--edge); border-radius: 8px; background: var(--btn); padding: 0.15rem 0.3rem 0.15rem 0.5rem; min-height: 2.2rem; }
 .node.running { outline: 3px solid var(--focus); outline-offset: 1px; }
 .node.stopped { outline: 3px dashed var(--bad); outline-offset: 1px; }
-.node-glyph { font-weight: 800; width: 1.5rem; text-align: center; font-family: ui-monospace, monospace; }
+.node-glyph { font-weight: 800; width: 1.5rem; text-align: center; font-family: ui-monospace, monospace; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .node-label { flex: 1 1 auto; font-weight: 600; min-width: 0; }
 .node-x, .node-mv { padding: 0.1rem 0.5rem; min-height: 2rem; line-height: 1; }
 .block { border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); margin: 0.15rem 0; padding: 0.2rem 0.3rem 0.3rem; }
