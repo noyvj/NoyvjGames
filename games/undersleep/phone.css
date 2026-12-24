@@ -7,6 +7,13 @@ html[data-phone="true"] .us-now-hit { fill: transparent; }
 html[data-phone="true"] .us-now-knob { fill: var(--focus); stroke: var(--panel); stroke-width: 3; pointer-events: none; }
 html[data-phone="true"] .now-row { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
 html[data-phone="true"] .now-row input { width: 100%; min-height: 44px; accent-color: var(--accent); }
+html[data-phone="true"] .as-cards > #debrief-stars, html[data-phone="true"] .as-cards > #debrief-scene, html[data-phone="true"] .as-cards > #debrief-numbers, html[data-phone="true"] .as-cards > #debrief-lines, html[data-phone="true"] .as-cards > #debrief-meanwhile { display: none !important; }
+html[data-phone="true"] #debrief-card:not(.as-cards) > .story-cards, html[data-phone="true"] #debrief-card:not(.as-cards) > .story-nav { display: none; }
+html[data-phone="true"] .story-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+html[data-phone="true"] .story-card { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; padding: 0.6rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 11rem; }
+html[data-phone="true"] .story-card .scene-holder { width: 100%; }
+html[data-phone="true"] .story-beat { font-size: 1.1rem; margin: 0; }
+html[data-phone="true"] .story-nav { justify-content: space-between; }
 html[data-phone="true"] .center-row { justify-content: center; }
 html[data-phone="true"] .sheet:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; max-height: 75vh; overflow-y: auto; background: var(--panel); border-top: 2px solid var(--accent); border-radius: 18px 18px 0 0; padding: 0.4rem 0.6rem calc(0.8rem + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45); }
 html[data-phone="true"] .sheet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; touch-action: none; }

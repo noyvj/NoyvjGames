@@ -218,6 +218,12 @@
     <ul id="debrief-numbers" class="chips"></ul>
     <div id="debrief-lines" class="debrief-lines"></div>
     <div id="debrief-meanwhile" class="meanwhile" hidden></div>
+    <div id="story-cards" class="story-cards phone-only" tabindex="0" role="group" aria-label="The day as cards: swipe, or use Back and Next"></div>
+    <div id="story-nav" class="nav-row story-nav phone-only">
+      <button id="story-back" type="button">Back</button>
+      <span id="story-count" class="note strong" aria-live="polite"></span>
+      <button id="story-next" type="button">Next</button>
+    </div>
     <button id="debrief-close" type="button" class="primary" data-testid="undersleep-next-day">Plan the next day</button>
   </section>
 
@@ -382,6 +388,7 @@
 <script src="app-pc-map.js"></script>
 <script src="app-phone-ring.js"></script>
 <script src="app-phone-now.js"></script>
+<script src="app-phone-cards.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
