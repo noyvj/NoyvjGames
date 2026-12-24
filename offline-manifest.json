@@ -3057,7 +3057,7 @@
     },
     {
      "path": "games/aftermath/ui.js",
-     "bytes": 24966,
+     "bytes": 24858,
      "precached": true
     }
    ],
@@ -3360,7 +3360,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15299599,
+   "bytes": 15299491,
    "bytes_complete": true
   },
   "herd": {
@@ -4047,12 +4047,12 @@
     },
     {
      "path": "games/thaw/boot.js",
-     "bytes": 4793,
+     "bytes": 6336,
      "precached": true
     },
     {
      "path": "games/thaw/changelog.json",
-     "bytes": 26478,
+     "bytes": 26853,
      "precached": true
     },
     {
@@ -4092,7 +4092,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59755,
+     "bytes": 59961,
      "precached": true
     },
     {
@@ -4117,7 +4117,7 @@
     },
     {
      "path": "games/thaw/pc-config.json",
-     "bytes": 4019,
+     "bytes": 4056,
      "precached": false
     },
     {
@@ -4127,7 +4127,7 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 64066,
+     "bytes": 64309,
      "precached": true
     },
     {
@@ -4277,7 +4277,7 @@
     },
     {
      "path": "games/thaw/thaw_renderer.py",
-     "bytes": 14551,
+     "bytes": 15194,
      "precached": true
     },
     {
@@ -4430,6 +4430,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -4650,7 +4660,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15146840,
+   "bytes": 15166584,
    "bytes_complete": true
   },
   "loop": {
@@ -5302,12 +5312,12 @@
     },
     {
      "path": "games/drift/boot.js",
-     "bytes": 4469,
+     "bytes": 5757,
      "precached": true
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 23767,
+     "bytes": 24206,
      "precached": true
     },
     {
@@ -5327,7 +5337,7 @@
     },
     {
      "path": "games/drift/drift_assist.py",
-     "bytes": 10174,
+     "bytes": 11134,
      "precached": true
     },
     {
@@ -5517,7 +5527,7 @@
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 56380,
+     "bytes": 56591,
      "precached": true
     },
     {
@@ -5527,7 +5537,7 @@
     },
     {
      "path": "games/drift/pc-config.json",
-     "bytes": 3157,
+     "bytes": 3177,
      "precached": false
     },
     {
@@ -5537,7 +5547,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 60291,
+     "bytes": 60522,
      "precached": true
     },
     {
@@ -5587,7 +5597,7 @@
     },
     {
      "path": "games/drift/style-3-panels.css",
-     "bytes": 23275,
+     "bytes": 23480,
      "precached": true
     },
     {
@@ -5675,6 +5685,16 @@
     {
      "path": "shared/debug-overlay.js",
      "bytes": 5628,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
      "precached": true
     },
     {
@@ -5880,7 +5900,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15115924,
+   "bytes": 15135975,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -23904,7 +23924,7 @@
     },
     {
      "path": "games/shared-station/app-2-station.js",
-     "bytes": 12955,
+     "bytes": 12983,
      "precached": true
     },
     {
@@ -24237,7 +24257,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14357945,
+   "bytes": 14357973,
    "bytes_complete": true
   },
   "saboteur-puzzle": {
