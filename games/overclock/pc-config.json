@@ -33,6 +33,7 @@
   "hints": [
     ["Arrows / 1-8", "Pick a slot"],
     ["Enter / S", "Swap"],
+    ["Ctrl+Z", "Undo a swap"],
     ["O", "Overclock"],
     ["Space / F", "Fire"],
     ["E", "Engage"],

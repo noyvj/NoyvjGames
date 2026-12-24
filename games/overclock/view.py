@@ -78,6 +78,7 @@ def run_view(run, intents_shown):
         "meltdowns": run.meltdowns + (fight.meltdowns if fight and run.phase == "fight" else 0),
         "slots": slot_rows(preview.ring, fight),
         "swaps_left": preview.swaps_max - preview.swaps_used, "swaps_max": preview.swaps_max,
+        "can_undo": run.phase == "fight" and bool(run.swapped),
         "intents": [{"kind": k, "value": v, "text": intent_text(k, v, preview.ring), "long": intent_long(k, v)}
                     for k, v in preview.intents(intents_shown)],
         "log": turn_lines(run.log),

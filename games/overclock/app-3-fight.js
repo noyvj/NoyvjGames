@@ -79,7 +79,7 @@
         oc.appendChild(el("span", null, "Overclock: " + (A.ui.overclock ? "on" : "off")));
         oc.appendChild(el("span", "button-extra", cost));        // left off on a phone: the forecast line says where heat ends
       });
-      $("reset-turn-button").setAttribute("aria-disabled", String(v.run.swaps_left === v.run.swaps_max));
+      $("reset-turn-button").setAttribute("aria-disabled", String(!v.run.can_undo));
       var swap = $("swap-button");
       var sel = A.ui.selected, n = v.run.slots.length;
       setText(swap, sel === null ? "Swap ↻" : "Swap " + (sel + 1) + " ↔ " + ((sel + 1) % n + 1));

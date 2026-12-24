@@ -54,7 +54,22 @@
     if (event.key === " " && $("ring").contains(event.target)) event.preventDefault();
   }
 
+  // Ctrl+Z (Cmd+Z) takes back the last swap of this turn, from anywhere on the page but a text box.
+  A.undoSwap = function () {
+    if (!A.view || A.view.phase !== "fight") return;
+    if (!A.view.run.can_undo) { A.showToast("No swap to take back this turn."); return; }
+    A.ui.selected = null;
+    A.send({ action: "undo_swap" });
+  };
+
+  function onUndo(event) {
+    if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== "z" || A.deskBlocked(event)) return;
+    event.preventDefault();
+    A.undoSwap();
+  }
+
   if (PC) {
+    document.addEventListener("keydown", onUndo);
     document.addEventListener("keydown", onKey, true);
     document.addEventListener("keyup", onKeyUp, true);
   }

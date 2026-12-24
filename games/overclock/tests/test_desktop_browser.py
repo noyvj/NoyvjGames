@@ -34,3 +34,23 @@ def test_a_turn_from_the_keyboard(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_ctrl_z_takes_back_one_swap_at_a_time(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            engage(page)
+            order = "[...document.querySelectorAll('#ring .slot')].map(s => s.dataset.module)"
+            start = page.evaluate(order)
+            for key in ("2", "3", "3", "4"):
+                page.keyboard.press(key)
+            once_twice = page.evaluate(order)
+            assert "0 of 2" in page.inner_text("#ring-help") and once_twice != start
+            page.keyboard.press("Control+z")
+            assert "1 of 2" in page.inner_text("#ring-help") and page.evaluate(order) != start
+            page.keyboard.press("Control+z")
+            assert "2 of 2" in page.inner_text("#ring-help") and page.evaluate(order) == start
+            assert page.page_errors == []
+        finally:
+            browser.close()

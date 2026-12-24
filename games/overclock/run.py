@@ -43,6 +43,7 @@ class Run:
         self.overclocks = 0
         self.fight = None
         self.turn_start = None     # [ring slots] as the turn began, for Reset swaps
+        self.swapped = []          # the slots swapped this turn, in order, so the last one can be taken back
         self.log = []              # what happened on the last turn
 
     @property
@@ -88,16 +89,45 @@ class Run:
     # ---- the fight --------------------------------------------------------------------------------------------------
     def _mark_turn(self):
         self.turn_start = [slot[:] for slot in self.fight.ring]
+        self.swapped = []
 
     def swap(self, i):
-        return self.phase == "fight" and self.fight.swap(i)
+        if self.phase != "fight" or not self.fight.swap(i):
+            return False
+        self.swapped.append(i)
+        return True
+
+    def undo_swap(self):
+        """Take back the last swap of this turn (a swap is its own opposite)."""
+        if self.phase != "fight" or not self.swapped:
+            return False
+        i = self.swapped.pop()
+        ring = self.fight.ring
+        j = (i + 1) % len(ring)
+        ring[i], ring[j] = ring[j], ring[i]
+        self.fight.swaps_used -= 1
+        return True
 
     def reset_turn(self):
-        if self.phase != "fight" or not self.fight.swaps_used:
+        if self.phase != "fight" or not self.swapped:
             return False
         self.fight.ring = [slot[:] for slot in self.turn_start]
         self.fight.swaps_used = 0
+        self.swapped = []
         return True
+
+    def _restore_swaps(self, saved):
+        """After a load: the swaps already made this turn and the ring as the turn began. Saves from before this was kept
+        have no list, so their swaps stay made and cannot be taken back."""
+        n = len(self.fight.ring)
+        if not isinstance(saved, list) or len(saved) != self.fight.swaps_used:
+            return
+        if not all(isinstance(i, int) and not isinstance(i, bool) and 0 <= i < n for i in saved):
+            return
+        for i in reversed(saved):
+            j = (i + 1) % n
+            self.turn_start[i], self.turn_start[j] = self.turn_start[j], self.turn_start[i]
+        self.swapped = list(saved)
 
     def fire(self, overclock=False):
         if self.phase != "fight":
@@ -165,7 +195,7 @@ class Run:
     def to_data(self):
         return {"sector": self.sector, "ship": self.ship, "ring": list(self.ring), "difficulty": self.difficulty,
                 "index": self.index, "phase": self.phase, "hull": self.hull, "turns": self.turns, "peak_heat": self.peak_heat,
-                "meltdowns": self.meltdowns, "overclocks": self.overclocks,
+                "meltdowns": self.meltdowns, "overclocks": self.overclocks, "swapped": list(self.swapped),
                 "fight": self.fight.to_data() if self.fight and self.phase == "fight" else None}
 
     @classmethod
@@ -191,6 +221,7 @@ class Run:
                     run.phase, run.fight = "refit", None
                 else:
                     run._mark_turn()
+                    run._restore_swaps(data.get("swapped"))
             return run
         except (KeyError, TypeError, ValueError):
             return None
