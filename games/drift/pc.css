@@ -167,3 +167,14 @@ html[data-theme="light"] #desk-timeline { background: #fbf6ec; }
 .desk-window-tools button { margin: 0; padding: 0.2rem 0.55rem; font-size: 0.75rem; cursor: pointer; color: inherit; background: transparent; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); border-radius: 0.4rem; }
 .desk-grip { position: sticky; bottom: 0; align-self: flex-end; flex: 0 0 auto; margin: auto 0 0; padding: 0.1rem 0.35rem; min-height: 0; color: inherit; background: transparent; border: 0; cursor: nwse-resize; touch-action: none; }
 .pc-window-frame.desk-sized > .section, .pc-window-frame.desk-sized > div:not(.pc-window-bar) { flex: 0 0 auto; }
+
+/* R4-DRPC-10: the Data window. */
+.pc-window-frame:has(#data-panel) { width: min(72rem, 94vw); }
+.desk-data-scroll { max-height: 56vh; overflow: auto; }
+.desk-data-table { border-collapse: collapse; width: 100%; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.desk-data-table th { position: sticky; top: 0; background: var(--pc-window-bar-bg, #211f2c); }
+html[data-theme="light"] .desk-data-table th { background: #f1e6d3; }
+.desk-data-table th button { margin: 0; padding: 0.3rem 0.4rem; width: 100%; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.desk-data-table th[aria-sort="ascending"] button::after { content: " ▲"; }
+.desk-data-table th[aria-sort="descending"] button::after { content: " ▼"; }
+.desk-data-table td { text-align: right; padding: 0.15rem 0.45rem; border-bottom: 1px solid rgba(127, 127, 127, 0.25); }
