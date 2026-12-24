@@ -522,5 +522,72 @@
     },
   });
 
+  // ---- R4-AFMO-7: bed-time mode: a dimmer screen, bigger buttons and one suggested investment per round ---
+  const BED_KEY = "aftermath-bedtime";
+  const BED_DONE_KEY = "aftermath-bedtime-round"; // the round whose suggestion has already been taken
+  let bed = V.read(BED_KEY) === "1";
+  let bedButton = null;
+  let bedCard = null;
+
+  function showBed() {
+    if (bed && media.matches) document.documentElement.setAttribute("data-bedtime", "1");
+    else document.documentElement.removeAttribute("data-bedtime");
+    if (bedButton) {
+      bedButton.setAttribute("aria-pressed", String(bed));
+      bedButton.textContent = bed ? "\uD83C\uDF19 Bed-time mode is on" : "\uD83C\uDF19 Bed-time mode";
+    }
+  }
+
+  function drawBedCard(state) {
+    if (!bedCard) return;
+    const advice = state.recommend;
+    bedCard.hidden = !bed || !advice;
+    if (bedCard.hidden) return;
+    const round = state.run.number + ":" + state.run.event_index;
+    const taken = V.read(BED_DONE_KEY) === round;
+    const hadFocus = bedCard.contains(document.activeElement);
+    bedCard.textContent = "";
+    bedCard.appendChild(V.el("p", "view-bed-title", "Tonight's one suggestion"));
+    bedCard.appendChild(V.el("p", "", taken ? "Done for this round. Face the event when you are ready." : advice.text));
+    let button = null;
+    if (!taken && advice.kind) {
+      button = V.button("view-bed-do", "Do it: invest in " + (advice.kind === "resilience" ? "Resilience" : "Growth"), function () {
+        V.write(BED_DONE_KEY, round);
+        V.call("bedtime_invest", advice.kind);
+      });
+      bedCard.appendChild(button);
+    }
+    if (hadFocus) {
+      const next = button || V.byId("resolve-event-button");
+      if (next) next.focus({ preventScroll: true });
+    }
+  }
+
+  parts.push({
+    build: function () {
+      const card = V.byId("view-home");
+      if (card) {
+        bedButton = V.button("secondary view-bed-toggle", "", function () {
+          bed = !bed;
+          V.write(BED_KEY, bed ? "1" : "0");
+          showBed();
+          drawBedCard(V.state());
+        });
+        card.appendChild(bedButton);
+      }
+      const dockBox = V.byId("actions-dock");
+      if (dockBox) {
+        bedCard = V.el("div");
+        bedCard.id = "view-bed-card";
+        bedCard.setAttribute("role", "group");
+        bedCard.setAttribute("aria-label", "Bed-time suggestion");
+        const actions = V.byId("actions");
+        dockBox.insertBefore(bedCard, actions && actions.parentNode === dockBox ? actions : null);
+      }
+    },
+    update: function (state) { showBed(); drawBedCard(state); },
+    leave: function () { document.documentElement.removeAttribute("data-bedtime"); },
+  });
+
   V.onUpdate(start);
 })();
