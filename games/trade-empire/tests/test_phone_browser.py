@@ -128,3 +128,34 @@ def test_the_top_card_shows_profit_per_minute_slots_and_the_next_need(base, widt
         page.wait_for_function("!document.querySelector('#te-card-rate').textContent.startsWith('0 ')", timeout=60000)
         assert overflow(page) <= 0
         assert page.errors == []
+
+
+def test_pinching_zooms_the_chart_and_a_double_tap_centres_a_colony(base):
+    with phone(base) as page:
+        page.evaluate("document.querySelector('#map-canvas').scrollIntoView({block: 'center'})")
+        page.wait_for_timeout(200)
+        box = page.locator("#map-canvas").bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        session = page.context.new_cdp_session(page)
+
+        def touch(kind, spread):
+            points = [{"x": x - spread, "y": y, "id": 1}, {"x": x + spread, "y": y, "id": 2}] if spread else []
+            session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+        touch("touchStart", 30)
+        for spread in (45, 60, 80):
+            touch("touchMove", spread)
+        touch("touchEnd", 0)
+        page.wait_for_function("TradeChart.view.zoom > 1.8")
+        assert page.locator("#te-sheet:not([hidden])").count() == 0 and page.evaluate("TradeUI.routeStart") is None
+        page.locator(".te-zoom button", has_text="Reset view").tap()
+        page.wait_for_function("TradeChart.view.zoom === 1")
+        page.wait_for_timeout(200)
+        point = page.evaluate("TradeChart.toClient(TradeChart.view.layout.nodes.verdant)")
+        page.touchscreen.tap(*point)
+        page.touchscreen.tap(*point)
+        page.wait_for_function("TradeChart.view.zoom === 2")
+        page.wait_for_timeout(200)
+        centred = page.evaluate("TradeChart.toClient(TradeChart.view.layout.nodes.verdant)")
+        assert abs(centred[0] - x) < 6
+        assert page.evaluate("TradeUI.routeStart") is None
+        assert page.errors == []

@@ -137,6 +137,9 @@ window.TradeChart = (function () {
     view.zoom = zoom;
     view.cx = before[0] - (x - rect.left - view.w / 2) / scale;
     view.cy = before[1] - (y - rect.top - view.h / 2) / scale;
+    view.scale = scale; // a second pinch step can arrive before the redraw
+    view.midX = view.cx;
+    view.midY = view.cy;
     chart.redraw();
   };
   chart.panBy = function (dx, dy) {
@@ -186,8 +189,19 @@ window.TradeChart = (function () {
   }
 
   /* ---- pointer and keyboard input ---- */
+  var DOUBLE_TAP_MS = 350;
   function wire(target) {
     var drag = null;
+    var fingers = {}, pinch = null, lastTap = null; // R4-TEMO-6
+    function pair() {
+      var at = Object.keys(fingers).map(function (id) { return fingers[id]; });
+      if (at.length < 2) return null;
+      return { gap: Math.hypot(at[0][0] - at[1][0], at[0][1] - at[1][1]), x: (at[0][0] + at[1][0]) / 2, y: (at[0][1] + at[1][1]) / 2 };
+    }
+    // Two fingers belong to the chart, never to the page.
+    ["touchstart", "touchmove"].forEach(function (type) {
+      target.addEventListener(type, function (e) { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+    });
     target.tabIndex = 0;
     target.classList.add("te-chart");
     target.setAttribute("aria-label", "Star chart of the trade network. Arrow keys pan, plus and minus zoom, 0 resets. " +
@@ -196,6 +210,16 @@ window.TradeChart = (function () {
     target.addEventListener("pointerdown", function (e) {
       if (e.button !== 0) return;
       canvas = target;
+      if (e.pointerType === "touch") {
+        if (e.isPrimary) { fingers = {}; pinch = null; }
+        fingers[e.pointerId] = [e.clientX, e.clientY];
+        if (Object.keys(fingers).length > 1) {
+          pinch = pair();
+          drag = null;
+          chart.suppressTap = false;
+          return;
+        }
+      }
       var hit = chart.hit(e.clientX, e.clientY);
       var touch = e.pointerType === "touch";
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, hit: hit, moved: false, mode: "tap", touch: touch };
@@ -206,6 +230,16 @@ window.TradeChart = (function () {
     });
     target.addEventListener("pointermove", function (e) {
       canvas = target;
+      if (fingers[e.pointerId]) fingers[e.pointerId] = [e.clientX, e.clientY];
+      if (pinch) {
+        var now = pair();
+        if (now && now.gap > 10 && pinch.gap > 10) {
+          chart.zoomBy(now.gap / pinch.gap, now.x, now.y);
+          if (view.zoom > 1.01) chart.panBy(now.x - pinch.x, now.y - pinch.y);
+          pinch = now;
+        }
+        return;
+      }
       if (!drag || e.pointerId !== drag.id) {
         if (!drag && e.pointerType === "mouse") emit("hover", chart.hit(e.clientX, e.clientY), e);
         return;
@@ -226,6 +260,8 @@ window.TradeChart = (function () {
       drag.lastY = e.clientY;
     });
     function finish(e, cancelled) {
+      delete fingers[e.pointerId];
+      if (pinch && Object.keys(fingers).length < 2) pinch = null;
       if (!drag || e.pointerId !== drag.id) return;
       var done = drag;
       drag = null;
@@ -244,7 +280,13 @@ window.TradeChart = (function () {
       if (cancelled || done.moved) return;
       if (chart.suppressTap) { chart.suppressTap = false; return; } // a long-press already answered this touch
       if (done.hit.ship) emit("ship", done.hit.ship, e);
-      else if (done.hit.node) emit("node", done.hit.node, e);
+      else if (done.hit.node && done.touch && lastTap && lastTap.node === done.hit.node && e.timeStamp - lastTap.at < DOUBLE_TAP_MS) {
+        lastTap = null;
+        emit("doubleNode", done.hit.node, e);
+      } else if (done.hit.node) {
+        lastTap = { node: done.hit.node, at: e.timeStamp };
+        emit("node", done.hit.node, e);
+      }
       else emit("empty", e);
     }
     target.addEventListener("pointerup", function (e) { finish(e, false); });

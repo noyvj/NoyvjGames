@@ -75,6 +75,14 @@
       "Every need is met");
   });
 
+  /* ---- R4-TEMO-6: double-tap a colony to centre it (pinching is in chart.js; + and - do the same) ---- */
+  chart.on.doubleNode = function (id) {
+    ui.setStart(null);
+    ui.closeSheet();
+    chart.centreOn([id], 2);
+    ui.say("Centred on " + ui.colonyName(id));
+  };
+
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
 
