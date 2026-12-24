@@ -65,3 +65,25 @@ html[data-layout="pc"] #pc-stage > #chart-panel.tide-open { position: relative; 
 @media print {
   .tide-dock { display: none !important; }
   html[data-layout="pc"] #pc-stage > #chart-panel.tide-open { padding-right: 0; } .chart-tools, .view-scale, .hover-readout { display: none !important; } }
+
+/* ---- the leg editor with its two wheels (leg-card.js), phone layout only ------------------------- */
+.leg-card { position: fixed; left: 0.4rem; right: 0.4rem; bottom: var(--leg-card-bottom, 50px); z-index: 160; max-width: 30rem; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 0.3rem; padding: 0.4rem 0.6rem 0.5rem; background: var(--panel); color: var(--text);
+  border: 2px solid var(--edge); border-radius: 14px; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.35); }
+.leg-card[hidden] { display: none; }
+.leg-card-bar, .leg-card-turn { display: flex; align-items: center; gap: 0.4rem; }
+.leg-card-bar h3 { flex: 1 1 auto; margin: 0; font-size: 1rem; text-align: center; }
+.leg-card button { min-width: 2.75rem; min-height: 2.75rem; }
+.leg-card-turn { justify-content: center; }
+.leg-card-turn input { width: 6rem; min-height: 2.75rem; font-size: 1.2rem; text-align: center; }
+.wheels { display: flex; gap: 0.6rem; }
+.wheel-col { flex: 1 1 0; min-width: 0; text-align: center; font-size: 0.8rem; color: var(--muted); }
+.wheel { position: relative; height: 132px; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none;
+  border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(transparent 44px, var(--surface) 44px, var(--surface) 88px, transparent 88px); }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel::before, .wheel::after { content: ""; display: block; height: 44px; }
+.wheel-item { height: 44px; line-height: 44px; scroll-snap-align: center; font-size: 1.15rem; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.wheel-item.on { font-size: 1.6rem; font-weight: 800; color: var(--text); }
+html.leg-card-open body { padding-bottom: 420px; }      /* room to scroll anything out from behind the card */
+html.leg-card-open #story-toggle, html.leg-card-open #theme-toggle-floating { display: none !important; }
+@media print { .leg-card { display: none !important; } }

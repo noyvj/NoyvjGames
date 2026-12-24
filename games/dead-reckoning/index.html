@@ -218,6 +218,7 @@
         <button type="button" data-view="out" aria-label="Zoom out">&minus;</button>
         <button type="button" data-view="centre">Recentre</button>
         <button id="fix-mark-button" type="button" aria-pressed="false" hidden>Fix mark</button>
+        <button id="leg-card-button" type="button" aria-expanded="false" aria-controls="leg-card" hidden>Leg editor</button>
         <button id="chart-menu-button" type="button" aria-haspopup="menu" hidden>Chart tools&hellip;</button>
         <button id="clear-marks-button" type="button" hidden>Clear fix marks</button>
         <button id="tide-dock-button" type="button" aria-expanded="false" aria-controls="tide-dock" hidden>Tide table</button>
@@ -362,6 +363,27 @@
     </section>
   </div>
 
+  <section id="leg-card" class="leg-card" aria-labelledby="leg-card-title" hidden>
+    <div class="leg-card-bar">
+      <button id="leg-card-prev" type="button" aria-label="Previous leg">&lsaquo;</button>
+      <h3 id="leg-card-title">New leg</h3>
+      <button id="leg-card-next" type="button" aria-label="Next leg">&rsaquo;</button>
+      <button id="leg-card-close" type="button" aria-label="Close the leg editor">&#10005;</button>
+    </div>
+    <div class="leg-card-turn">
+      <button id="leg-card-less" type="button" aria-label="Turn 5 degrees left">&minus;5&deg;</button>
+      <input id="leg-card-heading" type="number" min="0" max="359" step="1" inputmode="numeric" aria-label="Heading in degrees">
+      <button id="leg-card-more" type="button" aria-label="Turn 5 degrees right">+5&deg;</button>
+    </div>
+    <div class="wheels">
+      <div class="wheel-col"><span id="wheel-speed-label">Speed (kn)</span>
+        <div id="wheel-speed" class="wheel" role="spinbutton" tabindex="0" aria-labelledby="wheel-speed-label"></div></div>
+      <div class="wheel-col"><span id="wheel-hours-label">Time (h)</span>
+        <div id="wheel-hours" class="wheel" role="spinbutton" tabindex="0" aria-labelledby="wheel-hours-label"></div></div>
+    </div>
+    <button id="leg-card-add" type="button">Add this leg</button>
+  </section>
+
   <p id="engine-status" class="note" role="status">Starting the chart table...</p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
 </main>
@@ -405,6 +427,7 @@
 <script src="plan-table.js"></script>
 <script src="pc-dock.js"></script>
 <script src="pc-files.js"></script>
+<script src="leg-card.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

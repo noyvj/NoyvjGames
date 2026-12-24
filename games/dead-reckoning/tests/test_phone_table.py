@@ -75,3 +75,39 @@ def test_a_long_press_drops_a_fix_mark_and_the_button_does_it_with_a_tap(base):
         page.wait_for_function("document.querySelector('#ruler-readout').textContent !== 'No point marked.'")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_wheels_set_speed_and_time(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, view="page")
+        page.tap("#leg-card-button")
+        assert page.text_content("#leg-card-title") == "New leg"
+        page.tap("#leg-card-add")
+        page.wait_for_function("document.querySelector('#total-legs').textContent === '1'")
+        leg = page.evaluate("DeadReckoningApp.view().legs[0]")
+        # tap the line below the middle of each wheel: one step up
+        for wheel, field in (("#wheel-speed", "speed"), ("#wheel-hours", "hours")):
+            box = page.locator(wheel).bounding_box()
+            page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] - 20)
+            page.wait_for_function("([f, v]) => DeadReckoningApp.view().legs[0][f] === v", arg=[field, leg[field] + 0.5])
+        # spinning (scrolling) works too, and so do the arrow keys
+        page.eval_on_selector("#wheel-hours", "n => { n.scrollTop = 44 * 5; }")
+        page.wait_for_function("DeadReckoningApp.view().legs[0].hours === 3")
+        page.focus("#wheel-hours")
+        page.keyboard.press("ArrowDown")
+        assert page.evaluate("DeadReckoningApp.view().legs[0].hours") == 2.5
+        assert page.get_attribute("#wheel-hours", "aria-valuenow") == "2.5"
+        page.fill("#leg-card-heading", "135")
+        page.press("#leg-card-heading", "Tab")
+        assert page.evaluate("DeadReckoningApp.view().legs[0].heading") == 135
+        page.tap("#leg-card-more")
+        assert page.evaluate("DeadReckoningApp.view().legs[0].heading") == 140
+        card = page.locator("#leg-card").bounding_box()
+        assert card["y"] >= 0 and card["y"] + card["height"] <= 740 - 50
+        page.set_viewport_size({"width": 320, "height": 640})
+        card = page.locator("#leg-card").bounding_box()
+        assert card["x"] >= 0 and card["x"] + card["width"] <= 320
+        page.tap("#leg-card-close")
+        assert page.is_hidden("#leg-card")
+        assert page.page_errors == []
+        browser.close()
