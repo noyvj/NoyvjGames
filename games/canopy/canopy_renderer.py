@@ -51,7 +51,7 @@ from canopy_levels import (
 )
 from canopy_lifetime import _bank_lifetime
 from canopy_plot import Plot
-from canopy_plotsheet import render_plot_note_input, render_plot_sheet
+from canopy_plotsheet import remember_last_plot, render_plot_note_input, render_plot_sheet
 from canopy_realworld import render_grid_size_select, render_real_world
 from canopy_records import _bank_legacy_value, _personal_best_flashed, load_legacy_bonus
 from canopy_regions import (
@@ -78,7 +78,7 @@ from canopy_worldvars import (
     HIGHLAND_UNLOCK_STANDING_VALUE_THRESHOLD, MATURE_LETTER, PACE_NORMAL, REQUEST_PACE_FACTOR,
     RIVAL_BUYOUT_COST, STATE_LETTER, UI_PREF_PLOT_CONTRAST, UI_PREF_SOIL_OVERLAY, WETLAND_COLS,
     WETLAND_FLOOD_INTERVAL_TICKS, WETLAND_FLOOD_LOSS_YOUNG, WETLAND_ROWS,
-    WETLAND_UNLOCK_STANDING_VALUE_THRESHOLD, _pending_bloom, _pending_golden_bursts, _pending_mature_bursts,
+    WETLAND_UNLOCK_STANDING_VALUE_THRESHOLD, _pending_bloom, _pending_golden_bursts, _pending_mature_bursts, tend_queue,
     _pending_value_pops, _report_history, _value_history, plot_notes, request_history, rival_claims,
     rival_locked,
 )
@@ -316,6 +316,9 @@ def render_grid():
         if plot.tend_ticks_left > 0:  # GB-4
             tile.className += " plot-tended"
             tile.appendChild(_make_tile_mark("tend-mark", "\U0001F33F"))
+        elif plot.index in tend_queue:  # R4-CAMO-2: a mark in words-free glyph plus a dashed edge
+            tile.className += " plot-tend-queued"
+            tile.appendChild(_make_tile_mark("tend-mark tend-mark--queued", "\u23f3"))
         if plot.index == runstate.heart_tree_index:  # GB-8: no legend entry, no hint
             tile.className += " plot-heart-tree"
             tile.appendChild(_make_tile_mark("heart-tree-aura", ""))
@@ -411,6 +414,8 @@ def render_grid():
             tooltip += " \u00b7 golden seedling: click it now for a burst of recovery"
         if plot.tend_ticks_left > 0:
             tooltip += f" \u00b7 tended ({plot.tend_ticks_left} ticks left)"
+        elif plot.index in tend_queue:
+            tooltip += " \u00b7 queued for Tend"
         if plot.soil_dip_ticks > 0:  # GB-21
             tooltip += f" \u00b7 {soil_dip_text(plot)}"
         if plot.index == poacher_plot:
@@ -929,5 +934,6 @@ def select_plot(index):
         collect_golden_seedling(index)  # GB-2: clicking the plot the seedling sits on catches it
     drive_off_poacher(index)  # GB-13: clicking the plot a poacher is working on drives it off
     runstate.selected_index = index
+    remember_last_plot()  # R4-CAMO-4
     _announce(selection_announcement(index))  # B-7: say which plot is now selected and what keys act on it
     render()

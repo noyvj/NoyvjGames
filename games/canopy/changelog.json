@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "On phones: thumb-sized plots with pinch zoom, a swipe or pull to queue Tend, a thumb arc, bottom tabs, a poacher banner, a night forest view, an optional buzz, and Canopy reopens on your last plot."
+    },
+    {
       "date": "2026-12-24",
       "entry": "A pilot: Shared forest (co-op). Signed in, start a small forest, give one person the code, and each of you sends one turn a day (tend, replant or clear). It is separate from your own forest. You will find it in the session summary, under Community plot."
     },

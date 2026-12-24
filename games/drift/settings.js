@@ -270,12 +270,12 @@
 
     if (decreaseButton) {
       decreaseButton.addEventListener("click", function () {
-        scale = applyScale(scale - STEP);
+        scale = applyScale(readStoredScale() - STEP);
       });
     }
     if (increaseButton) {
       increaseButton.addEventListener("click", function () {
-        scale = applyScale(scale + STEP);
+        scale = applyScale(readStoredScale() + STEP);
       });
     }
     if (resetButton) {

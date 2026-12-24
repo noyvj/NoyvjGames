@@ -1,0 +1,156 @@
+/* Canopy phone features (R4-CAMO). Loaded after style.css; the controls are only built at phone width. */
+
+/* R4-CAMO-1: the forest fills the portrait screen; plots are thumb sized and the view scrolls and zooms. */
+.forest-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.4rem; }
+.forest-tools button.secondary { flex: 1 1 3rem; min-height: 44px; margin: 0; font-size: 0.85rem; }
+.forest-viewport {
+  overflow: auto;
+  max-height: max(320px, 62vh);
+  margin: 0 -0.75rem 1rem;
+  overscroll-behavior-x: contain;
+  touch-action: pan-y;
+}
+.forest-viewport > .plot-grid { margin: 0; touch-action: pan-y; }
+.forest-viewport .plot-tile { min-height: 0; min-width: 0; touch-action: pan-y; }
+.forest-viewport--zoomed { border-top: 1px solid rgba(140, 160, 255, 0.25); border-bottom: 1px solid rgba(140, 160, 255, 0.25); }
+/* R4-CAMO-2: plots under the finger, and plots waiting their turn (dashed edge and an hourglass, never colour alone). */
+.plot-grid .plot-tile.plot-swiped { outline: 3px solid #e0c24c; outline-offset: -3px; }
+.plot-grid .plot-tile.plot-tend-queued { border: 2px dashed #9fe0ab; }
+.tend-mark--queued { opacity: 0.9; }
+@media (max-width: 640px) {
+  /* R4-CAMO-4: an open plot sheet sits above the docked action panel, not under it. */
+  .plot-sheet:not([hidden]) { z-index: 200; max-height: 80vh; overflow-y: auto; }
+
+  /* R4-CAMO-5: Tend, Golden and Replant in an arc a thumb can reach, above the dock and its pills. */
+  .thumb-arc {
+    position: fixed;
+    z-index: 148;
+    bottom: calc(var(--action-dock-h, 90px) + 50px + 52px);
+    right: 0.4rem;
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+  }
+  .thumb-arc button {
+    position: absolute;
+    pointer-events: auto;
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    padding: 0.15rem;
+    border-radius: 50%;
+    border: 2px solid #9bc873;
+    background: #14221a;
+    color: #f0f4ee;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  .thumb-arc button:disabled { border-style: dashed; border-color: #8a948c; color: #b9c2ba; }
+  #arc-tend { right: 90px; bottom: 0; }
+  #arc-golden { right: 64px; bottom: 64px; }
+  #arc-replant { right: 0; bottom: 90px; }
+  #arc-swap { right: 0; bottom: 0; width: 44px; height: 44px; font-size: 1rem; }
+  .thumb-arc[data-side="left"] { right: auto; left: 0.4rem; }
+  .thumb-arc[data-side="left"] #arc-tend { right: auto; left: 90px; }
+  .thumb-arc[data-side="left"] #arc-golden { right: auto; left: 64px; }
+  .thumb-arc[data-side="left"] #arc-replant { right: auto; left: 0; }
+  .thumb-arc[data-side="left"] #arc-swap { right: auto; left: 0; }
+  html.canopy-has-arc body { padding-bottom: calc(var(--action-dock-h, 90px) + 50px + 200px); }
+
+  /* A tapped plot's tooltip must not widen a narrow screen. */
+  .plot-tooltip { box-sizing: border-box; max-width: calc(100vw - 16px); white-space: normal; }
+
+  /* The longest toolbar pickers must not push a 320px screen sideways. */
+  .grid-size-label, .grid-size-label select { max-width: 100%; min-width: 0; }
+}
+
+/* R4-CAMO-6: the installed app's summary card (only ever built on a phone). */
+.summary-card:not([hidden]) {
+  position: fixed; inset: 0; z-index: 10001;
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+  background: rgba(6, 14, 10, 0.88);
+}
+.summary-card-box { width: 100%; max-width: 340px; padding: 1.1rem; border-radius: 14px; border: 2px solid #9bc873; background: #14221a; color: #f0f4ee; }
+.summary-card-box h2 { margin: 0 0 0.6rem; font-size: 1.15rem; color: inherit; }
+.summary-card-box dt { margin-top: 0.5rem; font-size: 0.75rem; opacity: 0.8; }
+.summary-card-box dd { margin: 0.1rem 0 0; font-size: 1.05rem; }
+.summary-card-box button { width: 100%; min-height: 48px; margin-top: 1rem; font-size: 1rem; }
+
+/* R4-CAMO-7: the bed-time forest: a slow, dim canopy, one number and the season. No motion under reduced motion. */
+.night-forest:not([hidden]) {
+  position: fixed; inset: 0; z-index: 10001; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+  background: #050b08; color: #9fb4a6; text-align: center;
+}
+.night-canopy { position: absolute; inset: 0; pointer-events: none; }
+.night-tree { position: absolute; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #173524, #0a1a11 70%, transparent 72%); }
+.night-tree--0 { left: 4%; top: 10%; width: 120px; height: 120px; animation-delay: -0s; }
+.night-tree--1 { left: 30%; top: 2%; width: 90px; height: 90px; animation-delay: -3s; }
+.night-tree--2 { left: 62%; top: 8%; width: 140px; height: 140px; animation-delay: -6s; }
+.night-tree--3 { left: 80%; top: 30%; width: 100px; height: 100px; animation-delay: -9s; }
+.night-tree--4 { left: 10%; top: 58%; width: 150px; height: 150px; animation-delay: -12s; }
+.night-tree--5 { left: 42%; top: 66%; width: 110px; height: 110px; animation-delay: -15s; }
+.night-tree--6 { left: 72%; top: 70%; width: 130px; height: 130px; animation-delay: -18s; }
+.night-tree--7 { left: -6%; top: 32%; width: 90px; height: 90px; animation-delay: -21s; }
+.night-tree--8 { left: 50%; top: 34%; width: 70px; height: 70px; animation-delay: -24s; }
+.night-forest p { position: relative; margin: 0; }
+.night-season { font-size: 1.1rem; }
+.night-label { font-size: 0.75rem; opacity: 0.8; }
+.night-value { font-size: 3rem; color: #c5d8ca; }
+.night-forest button {
+  position: relative; min-height: 48px; margin-top: 2rem; padding: 0.5rem 1.1rem;
+  border: 1px solid #4d6b58; border-radius: 10px; background: #0d1a13; color: #c5d8ca; font-size: 0.95rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night-tree { animation: night-sway 28s ease-in-out infinite alternate; }
+  html[data-reduced-motion="true"] .night-tree, html.lite-mode .night-tree { animation: none; }
+}
+@keyframes night-sway { from { transform: translate(0, 0) scale(1); } to { transform: translate(14px, -10px) scale(1.08); } }
+
+/* R4-CAMO-8: the poacher banner along the top edge. Words and an axe, not colour alone. */
+.poacher-banner:not([hidden]) {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10000;
+  display: flex; gap: 0.4rem; align-items: stretch;
+  padding: calc(0.4rem + env(safe-area-inset-top, 0px)) 0.4rem 0.4rem;
+  background: #3a1410; border-bottom: 3px solid #ff9a7a; touch-action: pan-y;
+}
+#poacher-banner button { min-height: 56px; margin: 0; border-radius: 10px; border: 2px solid #ff9a7a; background: #5a1f17; color: #fff; }
+#poacher-drive { flex: 1 1 auto; min-width: 0; font-size: 1rem; font-weight: 600; }
+#poacher-dismiss { flex: 0 0 48px; font-size: 1.1rem; }
+
+/* R4-CAMO-9: the tab strip sits on the ad bar; the dock, pills and arc move up by its height. */
+.tab-strip { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 151; display: flex; height: 52px; background: #14221a; border-top: 1px solid #3c5a46; }
+.tab-strip button {
+  flex: 1 1 0; min-width: 0; margin: 0; padding: 0.15rem; border: 0; border-radius: 0; background: transparent; color: #cfe0d3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.7rem;
+}
+.tab-strip button[aria-current="page"] { background: #24402f; color: #fff; box-shadow: inset 0 3px 0 #9bc873; font-weight: 700; }
+@media (max-width: 640px) {
+  html.canopy-has-tabs #action-panel.mobile-docked { bottom: 102px; }
+  html.canopy-has-tabs #mobile-info-dock.mobile-docked { bottom: calc(var(--action-dock-h, 90px) + 108px); }
+  html.canopy-has-tabs body #story-toggle { bottom: calc(var(--action-dock-h, 90px) + 108px); }
+  html.canopy-has-tabs .thumb-arc { bottom: calc(var(--action-dock-h, 90px) + 154px); }
+  html.canopy-has-tabs body { padding-bottom: calc(var(--action-dock-h, 90px) + 150px); }
+  html.canopy-has-tabs.canopy-has-arc body { padding-bottom: calc(var(--action-dock-h, 90px) + 302px); }
+
+  /* A card tab shows its panel alone. */
+  html.canopy-on-card #game > :not(.hub-back-link):not(h1):not(#contracts-panel):not(#vault-panel):not(#almanac-panel) { display: none !important; }
+  html.canopy-on-card #action-panel, html.canopy-on-card #mobile-info-dock, html.canopy-on-card .thumb-arc,
+  html.canopy-on-card #stakeholder-badge, html.canopy-on-card body #story-toggle { display: none !important; }
+  html.canopy-on-card #contracts-panel:not([hidden]), html.canopy-on-card #vault-panel:not([hidden]),
+  html.canopy-on-card #almanac-panel:not([hidden]) { min-height: 60vh; }
+  html.canopy-on-card.canopy-has-tabs body { padding-bottom: 120px; }
+}
+
+/* R4-CAMO-10: the pull handle above the forest and the Tend All question. */
+.tend-all-pull { display: block; width: 100%; min-height: 44px; margin: 0 0 0.4rem; touch-action: none; border-style: dashed; }
+.tend-all-sheet:not([hidden]) {
+  position: fixed; left: 0.5rem; right: 0.5rem; bottom: 110px; z-index: 10000; max-width: 420px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.9rem; border-radius: 12px;
+  border: 2px solid #9bc873; background: #14221a; color: #f0f4ee; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.45);
+}
+.tend-all-sheet p { flex: 1 1 100%; margin: 0; }
+.tend-all-sheet button { flex: 1 1 8rem; min-height: 48px; margin: 0; }
+.tend-all-sheet button[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .tend-all-pull { transition: transform 0.12s ease-out; } }

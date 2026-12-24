@@ -7,20 +7,22 @@ from canopy_clearcut import CLEAR_CUT_BONUS, _note_harvester_badge
 from canopy_expedition import expedition_payout_multiplier
 from canopy_forecast import _hotkey_refusal, render_announcer
 from canopy_hazards import relieve_blight
-from canopy_helpers import _announce, _log_event, _plot_ref, _write_local_storage_item, plot_coordinate_label
+from canopy_helpers import _announce, _buzz, _log_event, _plot_ref, _write_local_storage_item, plot_coordinate_label
 from canopy_plotsheet import close_plot_sheet
 from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best
 from canopy_regions import note_wetland_wildlife, wetland_plot_coordinate_label, wetland_plot_flooded
 from canopy_renderer import render, reset_session
 from canopy_rules import (
-    BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
+    BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, REPLANTING, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
     SPECIES_MANGROVE, SPECIES_STANDARD, species_planted,
 )
 from canopy_survey import _leave_survey_mode, _survey_find, survey_can_queue, survey_queue
 from canopy_tend import (
     _arm_undo, _clean_name, _event_value, _tendable, _tended_plot, render_tend_panel, render_undo_chip,
 )
-from canopy_worldvars import CHALLENGE_NONE, FOREST_NAME_MAX, NICKNAME_MAX, PACE_NORMAL, TEND_DURATION_TICKS
+from canopy_worldvars import (
+    CHALLENGE_NONE, FOREST_NAME_MAX, NICKNAME_MAX, PACE_NORMAL, TEND_DURATION_TICKS, tend_queue,
+)
 
 
 def on_highland_clear(event=None):
@@ -35,7 +37,8 @@ def on_highland_clear(event=None):
 def on_highland_replant(event=None):
     if runstate.highland_selected_index is None:
         return
-    runstate.highland_plots[runstate.highland_selected_index].replant()
+    if runstate.highland_plots[runstate.highland_selected_index].replant():
+        _buzz()
     render()
 
 
@@ -54,7 +57,8 @@ def on_wetland_replant(event=None):
     if wetland_plot_flooded(runstate.wetland_selected_index):  # GB-24: no seedlings under water
         _announce("That plot is under water: plant a mangrove, or wait for the tide to turn.")
         return
-    runstate.wetland_plots[runstate.wetland_selected_index].replant()
+    if runstate.wetland_plots[runstate.wetland_selected_index].replant():
+        _buzz()
     render()
 
 
@@ -95,13 +99,98 @@ def tend_plot(index=None):
         runstate._tend_message = "A bare plot has nothing to tend yet: replant it first."
         render_tend_panel()
         return False
-    plot.tend_ticks_left = TEND_DURATION_TICKS
+    _start_tend(index)
+    render()
+    return True
+
+
+def _start_tend(index):
+    """Starts Tend on a plot that is ready for it (no redraw)."""
+    if index in tend_queue:
+        tend_queue.remove(index)
+    runstate.plots[index].tend_ticks_left = TEND_DURATION_TICKS
     relieve_blight(index)  # GB-7
     runstate.tends_done += 1  # GB-9: counts toward a Ranger contract
     runstate._tend_message = ""
     _log_event("tend", f"Tended {_plot_ref(index)}", index)
+
+
+# --- R4-CAMO-2 / R4-CAMO-10: the Tend queue (a swipe, a row or the whole forest) --------------------------------
+# Tend keeps its one-plot-at-a-time rule and its rest; the queue only starts the next one for you.
+
+def _queueable(index):
+    if not 0 <= index < len(runstate.plots):
+        return False
+    plot = runstate.plots[index]
+    return not plot.blocked and _tendable(plot) and plot.tend_ticks_left == 0 and index not in tend_queue
+
+
+def process_tend_queue():
+    """Starts Tend on the next queued plot when Tend is free. Returns True when it started one."""
+    if not tend_queue or runstate.survey_mode or _tended_plot() is not None or runstate.tend_cooldown_ticks > 0:
+        return False
+    while tend_queue:
+        index = tend_queue.pop(0)
+        if _queueable(index):
+            _start_tend(index)
+            return True
+    return False
+
+
+def queue_tend(indices):
+    """Queues Tend on these plots in order (a list, or "3,4,5" from the page). Returns how many were added."""
+    if isinstance(indices, str):
+        indices = [int(part) for part in indices.split(",") if part.strip().isdigit()]
+    added = 0
+    for index in indices:
+        if _queueable(index):
+            tend_queue.append(index)
+            added += 1
+    if added:
+        process_tend_queue()
+        _announce(f"Tend queued for {added} plot{'s' if added != 1 else ''}.")
     render()
-    return True
+    return added
+
+
+def queue_tend_row(index=None):
+    """Queues the whole row of a plot (the selected one by default), left to right."""
+    if index is None:
+        index = runstate.selected_index
+    if index is None or not 0 <= index < len(runstate.plots):
+        runstate._tend_message = "Select a plot to choose its row."
+        render_tend_panel()
+        return 0
+    first = index - index % runstate.GRID_COLS
+    return queue_tend(range(first, min(first + runstate.GRID_COLS, len(runstate.plots))))
+
+
+def queue_tend_all():
+    """R4-CAMO-10: queues Tend on every standing or recovering plot (recovering ones first, they gain the most) and
+    says in one short line what that changed. Nothing about Tend itself changes: one plot at a time."""
+    order = sorted(range(len(runstate.plots)), key=lambda i: runstate.plots[i].state != REPLANTING)
+    bare = sum(1 for plot in runstate.plots if not plot.blocked and plot.state == BARE)
+    added = queue_tend(order)
+    if added:
+        text = f"Queued Tend for {added} plot{'s' if added != 1 else ''}. Tend works on one plot at a time, so the queue carries on by itself."
+    else:
+        text = "Nothing new to queue: every standing plot is already tended or waiting."
+    if bare:
+        text += f" {bare} bare plot{'s' if bare != 1 else ''} skipped: replant first."
+    return text
+
+
+def clear_tend_queue():
+    """Empties the queue; a Tend already running carries on."""
+    had = len(tend_queue)
+    del tend_queue[:]
+    if had:
+        render()
+    return had
+
+
+def tend_queue_length():
+    return len(tend_queue)
 
 
 def on_tend(event=None):
@@ -276,6 +365,7 @@ def on_replant(event=None):
         return
     if runstate.plots[runstate.selected_index].replant(species=runstate.species_choice if runstate.species_choice != SPECIES_MANGROVE else None):  # GB-6
         runstate.total_replants += 1
+        _buzz()  # R4-CAMO-3
         if runstate.species_choice != SPECIES_STANDARD:
             species_planted.add(runstate.species_choice)
         label = SPECIES[runstate.species_choice]["label"].lower() if runstate.species_choice != SPECIES_STANDARD else ""

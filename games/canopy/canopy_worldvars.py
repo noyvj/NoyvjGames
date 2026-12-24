@@ -262,6 +262,7 @@ runstate._golden_next_tick = GOLDEN_SEEDLING_MIN_GAP
 
 _pending_bloom = {}  # plot index -> ripple rank, consumed by the next render_grid()
 _pending_golden_bursts = set()  # plot indices, consumed by the next render_grid()
+tend_queue = []  # R4-CAMO-2: plot indices waiting for Tend, in order; never saved
 
 _gb_toast_queue = []  # GB toasts waiting for the next render
 _announce_queue = []  # B-7: messages for the screen-reader live region, flushed once per render

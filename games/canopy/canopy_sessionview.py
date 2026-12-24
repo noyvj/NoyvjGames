@@ -9,13 +9,14 @@ from canopy_challenge import _update_scenario_best, render_scenario_best
 from canopy_charts import render_forest_log_panels, render_report_card, render_timeline_chart
 from canopy_comfort import render_coach_hints
 from canopy_community import render_community_note
+from canopy_contracts import contract_text
 from canopy_helpers import _read_local_storage_item, _write_local_storage_item, fmt_num
 from canopy_labui import render_lab
 from canopy_layout import render_carbon, render_layout_editor, render_lifetime_stats
 from canopy_lifetime import render_forest_rank, render_my_forests
 from canopy_plotsheet import render_plot_note_input
 from canopy_records import _maybe_update_personal_best, render_legacy_bonus, render_personal_best
-from canopy_rules import PRESERVED, RECOVERED
+from canopy_rules import ACCRUING_STATES, PRESERVED, RECOVERED, SEASON_LABEL, current_season
 from canopy_stakeholders import render_faces, render_request_history
 from canopy_summary import (
     counterfactual_message, render_replay, session_history_svg, share_snippet, state_breakdown_text,
@@ -24,6 +25,7 @@ from canopy_valuation import (
     active_plot_count, biodiversity_rate_per_tick, standing_forest_value, state_breakdown,
     total_biodiversity,
 )
+from canopy_worldvars import contract_board
 
 
 # B7 (planning/TODO.md "Per-game: Canopy"): save/compare two named
@@ -215,3 +217,19 @@ def render_stats():
     _maybe_update_personal_best()
     render_personal_best()
     render_legacy_bonus()
+
+
+def summary_card_json():
+    """R4-CAMO-6: the few facts the installed app's summary card shows before the game has started."""
+    plots = [plot for plot in runstate.plots if not plot.blocked]
+    return json.dumps({
+        "standing": round(standing_forest_value(), 1),
+        "upright": sum(1 for plot in plots if plot.state in ACCRUING_STATES),
+        "plots": len(plots),
+        "contract": contract_text(contract_board[0]) if contract_board else "",
+    })
+
+
+def night_view_json():
+    """R4-CAMO-7: all the bed-time forest shows: the season in words and one number, the standing forest value."""
+    return json.dumps({"season": SEASON_LABEL[current_season()], "value": fmt_num(standing_forest_value())})
