@@ -1,0 +1,19 @@
+// Loads the extra page scripts: the shared helper, then the Desktop tools (pc.html) or the phone views (index.html).
+(function () {
+  "use strict";
+  const pc = window.NOYVJ_LAYOUT === "pc";
+  const names = ["ui-common"].concat(pc ? ["pc-keys"] : []);
+  const styles = pc ? ["pc-extras.css"] : [];
+  styles.forEach((href) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  });
+  names.forEach((name) => {
+    const script = document.createElement("script");
+    script.src = name + ".js";
+    script.async = false; // run in this order
+    document.body.appendChild(script);
+  });
+})();

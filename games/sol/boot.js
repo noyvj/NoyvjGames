@@ -33,6 +33,7 @@ const SOL_PY_MODULES = [
   "sol_run.py",
   "sol_session.py",
   "sol_handlers.py",
+  "sol_ui.py",
   "sol_watch.py",
 ];
 

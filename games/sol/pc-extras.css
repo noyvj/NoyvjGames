@@ -1,0 +1,18 @@
+/* SOL Desktop tools (pc.html only; loaded by extras.js). */
+.sol-tabs { display: flex; gap: 0.4rem; margin: 0.3rem 0 0.6rem; }
+#settings-panel .sol-tabs button { width: auto; margin: 0; padding: 0.35rem 0.9rem; }
+.sol-tabs button[aria-selected="true"] { outline: 2px solid currentColor; font-weight: 700; }
+#sol-controls-tab { display: none; }
+#settings-panel.sol-show-controls > .settings-row { display: none; }
+#settings-panel.sol-show-controls > #sol-controls-tab { display: block; }
+.sol-key-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem 1rem; margin: 0.5rem 0; }
+.sol-key-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.5rem; font-size: 0.85rem; }
+#settings-panel .sol-key-button { width: auto; min-width: 6rem; margin: 0; padding: 0.25rem 0.6rem; font-family: monospace; }
+.sol-key-row--clash .sol-key-button { outline: 2px dashed currentColor; }
+.sol-key-clash { grid-column: 1 / -1; font-size: 0.75rem; }
+#settings-panel #sol-controls-tab > button { width: auto; padding: 0.4rem 1rem; }
+.sol-key-help { font-size: 0.8rem; opacity: 0.85; margin: 0; }
+#sol-toast { position: fixed; left: 50%; bottom: 4rem; transform: translateX(-50%); z-index: 10005; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 10px; padding: 0.5rem 0.9rem; font-size: 0.85rem; max-width: 90vw; }
+#sol-toast[hidden] { display: none; }
+#sol-toast button { margin-left: 0.5rem; cursor: pointer; }
