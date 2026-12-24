@@ -83,22 +83,8 @@ Deviations from the plan, and why:
 - `settings` in the save holds only game-rule prefs (`mode`, `assist_shading`, `ascii_share`, `last_preset`); display prefs are browser-level (see above).
 - "New Game" on the shared opening screen does not wipe local progress (a daily game's streak should not vanish on a menu click); erasing is Settings > "Reset all Signal progress" behind a confirm.
 
-## Timings (recorded 2026-09-27; desktop Chrome-based browser pane on the dev machine; NOT measured on a phone)
-| What | Result |
-|------|--------|
-| Static shell ready (DOMContentLoaded) | ~0.01-0.03 s |
-| First paint | not measurable in this embedded browser (no paint entries) |
-| Engine ready, **cold** (very first visit, nothing cached; one run) | ~4.4 s from navigation start (Pyodide finished at ~4.3 s) |
-| Engine ready, **warm** (Pyodide in the service-worker/HTTP cache) | ~0.82-1.0 s, five runs |
-| First ping, warm, tapped before ready (queued) | applied at ~0.82 s |
-| Pyodide files in `sw.js` cache-first cache | verified: `pyodide.js`, `pyodide-lock.json`, `pyodide.asm.js`, `pyodide.asm.wasm`, `python_stdlib.zip` all present after one visit |
-| Generation in Pyodide, avg / p95 / max | Easy 10 / 12 / 12 ms (n=30); Hard 55 / 98 / 166 ms (n=30); Wide 98 / 274 / 274 ms (n=8); Big Sky 334 / 783 / 783 ms (n=5) |
-| Generation, CPython 3.9 (pytest), 365 dailies | Easy avg 7 ms max 13 ms; Hard avg 35 ms p95 63 ms max 130 ms; Wide avg 125 ms max 680 ms (n=60); Big Sky avg 0.58 s max 5.1 s (n=25, sample 200; presets now use sample 100) |
-| UI round trip for "New puzzle", 4 runs each | Wide 68-143 ms, Big Sky 158-774 ms, Hard ~30 ms, Easy ~10 ms |
-
-The plan's reopen criterion for the JS-port decision is "warm time to first ping worse than ~3 s on a mid-range phone". Desktop warm is ~0.9 s; a phone is unmeasured, so **that check is still open**. Cold first visit is the honest weak spot (~4-5 s on desktop before the first ping works; the board is usable meanwhile and taps queue).
-
-The service worker is stale-while-revalidate, so a new `game.py` reaches a returning player one visit late.
+## Timings
+See `NOTES.md` ("Timings").
 
 ## Leaderboard
 Opt-in board `signal / best_streak` (higher is better; the player's longest daily streak in any mode, reported after each daily win). The backend needs (in `app/leaderboards.py`):

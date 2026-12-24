@@ -6777,7 +6777,7 @@
     },
     {
      "path": "games/continuum/boot.js",
-     "bytes": 9350,
+     "bytes": 9388,
      "precached": true
     },
     {
@@ -6797,7 +6797,7 @@
     },
     {
      "path": "games/continuum/changelog.json",
-     "bytes": 19531,
+     "bytes": 19898,
      "precached": true
     },
     {
@@ -6822,7 +6822,7 @@
     },
     {
      "path": "games/continuum/continuum_advance.py",
-     "bytes": 6849,
+     "bytes": 6879,
      "precached": true
     },
     {
@@ -6857,7 +6857,7 @@
     },
     {
      "path": "games/continuum/continuum_clock.py",
-     "bytes": 2858,
+     "bytes": 2961,
      "precached": true
     },
     {
@@ -6917,7 +6917,7 @@
     },
     {
      "path": "games/continuum/continuum_renderer.py",
-     "bytes": 6133,
+     "bytes": 6163,
      "precached": true
     },
     {
@@ -6942,12 +6942,12 @@
     },
     {
      "path": "games/continuum/continuum_runstate.py",
-     "bytes": 7704,
+     "bytes": 7867,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_savestate.py",
-     "bytes": 4958,
+     "bytes": 5164,
      "precached": true
     },
     {
@@ -6988,6 +6988,11 @@
     {
      "path": "games/continuum/continuum_views.py",
      "bytes": 12801,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/continuum_watch.py",
+     "bytes": 3157,
      "precached": true
     },
     {
@@ -7037,7 +7042,7 @@
     },
     {
      "path": "games/continuum/game.py",
-     "bytes": 4542,
+     "bytes": 4565,
      "precached": true
     },
     {
@@ -7062,7 +7067,7 @@
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 67598,
+     "bytes": 68271,
      "precached": true
     },
     {
@@ -7107,7 +7112,7 @@
     },
     {
      "path": "games/continuum/pc-config.json",
-     "bytes": 5021,
+     "bytes": 5090,
      "precached": false
     },
     {
@@ -7117,7 +7122,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 72302,
+     "bytes": 73024,
      "precached": true
     },
     {
@@ -7201,6 +7206,11 @@
      "precached": true
     },
     {
+     "path": "games/continuum/strategy.json",
+     "bytes": 2902,
+     "precached": true
+    },
+    {
      "path": "games/continuum/style-1-base.css",
      "bytes": 23004,
      "precached": true
@@ -7258,6 +7268,11 @@
     {
      "path": "games/continuum/visual.py",
      "bytes": 6017,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/watch.py",
+     "bytes": 9830,
      "precached": true
     }
    ],
@@ -7493,6 +7508,11 @@
      "precached": true
     },
     {
+     "path": "shared/strategy-notes.js",
+     "bytes": 7024,
+     "precached": true
+    },
+    {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
      "precached": true
@@ -7510,6 +7530,11 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
+     "precached": true
+    },
+    {
+     "path": "shared/watch-mode.js",
+     "bytes": 11422,
      "precached": true
     },
     {
@@ -7550,7 +7575,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16321716,
+   "bytes": 16358475,
    "bytes_complete": true
   },
   "signal": {
@@ -25964,12 +25989,12 @@
     },
     {
      "path": "games/trade-empire/boot.js",
-     "bytes": 5615,
+     "bytes": 5635,
      "precached": true
     },
     {
      "path": "games/trade-empire/changelog.json",
-     "bytes": 18890,
+     "bytes": 19245,
      "precached": true
     },
     {
@@ -25979,17 +26004,17 @@
     },
     {
      "path": "games/trade-empire/game.py",
-     "bytes": 6045,
+     "bytes": 6064,
      "precached": true
     },
     {
      "path": "games/trade-empire/index.html",
-     "bytes": 109464,
+     "bytes": 109965,
      "precached": true
     },
     {
      "path": "games/trade-empire/pc-config.json",
-     "bytes": 2830,
+     "bytes": 2879,
      "precached": false
     },
     {
@@ -25999,7 +26024,7 @@
     },
     {
      "path": "games/trade-empire/pc.html",
-     "bytes": 112898,
+     "bytes": 113448,
      "precached": true
     },
     {
@@ -26025,6 +26050,11 @@
     {
      "path": "games/trade-empire/story.json",
      "bytes": 15503,
+     "precached": true
+    },
+    {
+     "path": "games/trade-empire/strategy.json",
+     "bytes": 2436,
      "precached": true
     },
     {
@@ -26164,7 +26194,7 @@
     },
     {
      "path": "games/trade-empire/trade_loading.py",
-     "bytes": 16399,
+     "bytes": 16567,
      "precached": true
     },
     {
@@ -26214,7 +26244,7 @@
     },
     {
      "path": "games/trade-empire/trade_renderer.py",
-     "bytes": 4152,
+     "bytes": 4182,
      "precached": true
     },
     {
@@ -26229,12 +26259,12 @@
     },
     {
      "path": "games/trade-empire/trade_runstate.py",
-     "bytes": 8467,
+     "bytes": 8630,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_sandbox.py",
-     "bytes": 3745,
+     "bytes": 3805,
      "precached": true
     },
     {
@@ -26265,6 +26295,11 @@
     {
      "path": "games/trade-empire/trade_uikit.py",
      "bytes": 2268,
+     "precached": true
+    },
+    {
+     "path": "games/trade-empire/trade_watch.py",
+     "bytes": 5299,
      "precached": true
     },
     {
@@ -26495,6 +26530,11 @@
      "precached": true
     },
     {
+     "path": "shared/strategy-notes.js",
+     "bytes": 7024,
+     "precached": true
+    },
+    {
      "path": "shared/theme-light-games.css",
      "bytes": 7674,
      "precached": true
@@ -26522,6 +26562,11 @@
     {
      "path": "shared/tutorial.js",
      "bytes": 17914,
+     "precached": true
+    },
+    {
+     "path": "shared/watch-mode.js",
+     "bytes": 11422,
      "precached": true
     },
     {
@@ -26557,7 +26602,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15137822,
+   "bytes": 15165918,
    "bytes_complete": true
   }
  }
