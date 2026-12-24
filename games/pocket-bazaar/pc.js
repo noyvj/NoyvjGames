@@ -74,7 +74,7 @@ window.pocketBazaarAfterRender = function () {
     var view = pbPcView();
     if (hovered === null || !view || view.phase !== "open" || !view.board) return;
     var mine = view.board.cells[hovered];
-    var partners = view.partners[String(hovered)] || [];
+    var partners = window.PocketBazaarApp.difficulty() === "hard" ? [] : view.partners[String(hovered)] || [];
     if (!mine) return;
     partners.forEach(function (p) {
       var el = pbPcCell(p);

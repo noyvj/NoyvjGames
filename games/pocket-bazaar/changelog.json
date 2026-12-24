@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice before you open the stall: Easy, Normal or Hard. Normal is the game as before. Easy adds a tip saying what the first order takes to make, and gives three stars for serving 80% of a day (two for 50%). Hard drops the + marks and merge advice, and asks for everyone served for three stars (two for 75%). Customers, patience, pay, renown, the Daily Market and the achievements are the same on all three."
+    },
+    {
       "date": "2026-10-12",
       "entry": "The stall has a seed, shown in Settings (Stall seed). Everyone starts on the standard stall; type or paste a seed to run a stall with different customers, and share yours so a friend can run the same one. Daily Markets do not use it. Older saves are the standard stall."
     },
