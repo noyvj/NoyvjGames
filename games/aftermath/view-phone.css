@@ -8,6 +8,8 @@
 #view-toast,
 #view-confirm,
 #view-bed-card,
+#view-lessons,
+.view-lessons-open,
 .view-swipe-hint { display: none; }
 
 @media (max-width: 640px) {
@@ -307,4 +309,35 @@
   html[data-bedtime]:not([data-layout="pc"]) #resolve-event-button { min-height: 68px; font-size: 1.15rem; }
   html[data-bedtime]:not([data-layout="pc"]) #actions-dock.mobile-docked #resilience-invest-button,
   html[data-bedtime]:not([data-layout="pc"]) #actions-dock.mobile-docked #growth-invest-button { font-size: 1.1rem; }
+}
+
+/* R4-AFMO-10: the lessons sheet for one past run. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) #past-runs-list .past-run-card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html:not([data-layout="pc"]) .view-lessons-open { display: block; width: 100%; min-height: 44px; margin: 0.4rem 0 0; }
+  html:not([data-layout="pc"]) #view-lessons:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 10003;
+    display: flex;
+    align-items: flex-end;
+    background: rgba(0, 0, 0, 0.55);
+  }
+  html:not([data-layout="pc"]) .view-lessons-panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.9rem 1rem 1.2rem;
+    border: 1px solid #e0a21a;
+    border-radius: 18px 18px 0 0;
+    background: #14131b;
+    color: #f1eee6;
+    text-align: left;
+  }
+  html:not([data-layout="pc"]) .view-lessons-panel h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  html:not([data-layout="pc"]) .view-lessons-panel h3 { margin: 0.6rem 0 0.1rem; font-size: 0.95rem; color: #f0c060; }
+  html:not([data-layout="pc"]) .view-lessons-panel p { margin: 0.1rem 0; font-size: 0.9rem; line-height: 1.4; }
+  html:not([data-layout="pc"]) .view-lessons-panel button { width: 100%; min-height: 48px; margin: 0.8rem 0 0; }
 }

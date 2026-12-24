@@ -481,9 +481,9 @@
       confirmBox.setAttribute("role", "alertdialog");
       confirmBox.setAttribute("aria-modal", "false");
       confirmBox.setAttribute("aria-labelledby", "view-confirm-words");
-      confirmBox.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") { event.preventDefault(); closeConfirm(); }
-      });
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !confirmBox.hidden) { event.preventDefault(); event.stopImmediatePropagation(); closeConfirm(); }
+      }, true);
       document.body.appendChild(confirmBox);
     }
     confirmFrom = from;
@@ -587,6 +587,111 @@
     },
     update: function (state) { showBed(); drawBedCard(state); },
     leave: function () { document.documentElement.removeAttribute("data-bedtime"); },
+  });
+
+  // ---- R4-AFMO-10: long-press a past run (or its Lessons button) for its three biggest lessons -----------
+  let sheet = null;
+  let sheetFrom = null;
+
+  function closeLessons() {
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    if (sheetFrom && document.contains(sheetFrom)) sheetFrom.focus({ preventScroll: true });
+  }
+
+  function runOf(card) {
+    const button = card.querySelector("[data-run]");
+    return button ? Number(button.getAttribute("data-run")) : null;
+  }
+
+  function openLessons(run, from) {
+    const lessons = JSON.parse(V.call("run_lessons", run) || "[]");
+    if (!sheet) {
+      sheet = V.el("div");
+      sheet.id = "view-lessons";
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+      sheet.setAttribute("aria-labelledby", "view-lessons-title");
+      // Window capture: Escape closes this sheet only, before the game closes the Past Runs panel under it.
+      window.addEventListener("keydown", function (event) {
+        if (sheet.hidden) return;
+        if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); closeLessons(); }
+        else if (event.key === "Tab") { event.preventDefault(); sheet.querySelector("button").focus(); } // one control
+      }, true);
+      sheet.addEventListener("click", function (event) { if (event.target === sheet) closeLessons(); });
+      document.body.appendChild(sheet);
+    }
+    sheetFrom = from;
+    sheet.textContent = "";
+    const panel = V.el("div", "view-lessons-panel");
+    const title = V.el("h2", "", "Lessons of run #" + run);
+    title.id = "view-lessons-title";
+    panel.appendChild(title);
+    if (!lessons.length) panel.appendChild(V.el("p", "", "This run has no event record to learn from."));
+    lessons.forEach(function (lesson) {
+      panel.appendChild(V.el("h3", "", lesson.title));
+      panel.appendChild(V.el("p", "", lesson.text));
+    });
+    const close = V.button("secondary", "Close", closeLessons);
+    panel.appendChild(close);
+    sheet.appendChild(panel);
+    sheet.hidden = false;
+    close.focus({ preventScroll: true });
+  }
+
+  // Past run cards are redrawn by the game, so each new one gets its Lessons button as it appears.
+  function addLessonButtons() {
+    document.querySelectorAll("#past-runs-list .past-run-card").forEach(function (card) {
+      const run = runOf(card);
+      if (run === null || card.querySelector(".view-lessons-open")) return;
+      const open = V.button("secondary view-lessons-open", "Lessons (or hold the card)", function () { openLessons(run, open); });
+      card.appendChild(open);
+    });
+  }
+
+  parts.push({
+    build: function () {
+      const list = V.byId("past-runs-list");
+      if (!list) return;
+      new MutationObserver(addLessonButtons).observe(list, { childList: true, subtree: true });
+      let timer = null;
+      let start = null;
+      let held = false;
+      const stop = function () { clearTimeout(timer); timer = null; };
+      list.addEventListener("pointerdown", function (event) {
+        const card = event.target.closest(".past-run-card");
+        held = false;
+        stop();
+        if (!card || !media.matches || event.target.closest("button, a, input, textarea, select, summary")) return;
+        const run = runOf(card);
+        if (run === null) return;
+        start = { x: event.clientX, y: event.clientY };
+        timer = setTimeout(function () {
+          held = true;
+          openLessons(run, card.querySelector(".view-lessons-open"));
+        }, 550);
+      });
+      list.addEventListener("pointermove", function (event) {
+        if (timer && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) stop(); // that is a scroll
+      });
+      ["pointerup", "pointercancel"].forEach(function (name) {
+        document.addEventListener(name, function () {
+          stop();
+          // Lifting the finger moves focus to what was held; the open sheet takes it back.
+          if (held) setTimeout(function () { const close = sheet && sheet.querySelector("button"); if (close) close.focus({ preventScroll: true }); }, 60);
+        }, true);
+      });
+      // A new touch ends the "just held" state, so a later tap is never swallowed.
+      document.addEventListener("pointerdown", function () { held = false; }, true);
+      // The finger lifting after a long press must not also tap what now sits under it.
+      document.addEventListener("click", function (event) {
+        if (held) { held = false; event.preventDefault(); event.stopPropagation(); }
+      }, true);
+      list.addEventListener("contextmenu", function (event) {
+        if (media.matches && event.target.closest(".past-run-card") && !event.target.closest("a, input, textarea")) event.preventDefault();
+      });
+    },
+    update: addLessonButtons,
   });
 
   V.onUpdate(start);
