@@ -7,6 +7,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   open                    the current view
   build {pad, kind}       put a tower on a plinth
   upgrade {pad}           improve a tower
+  upgrade_many {pads}     improve each of these towers once, cheapest first, as far as the gold goes
   sell {pad}              take a tower down (full refund if it was bought since the last wave)
   send                    send the next wave: it is resolved at once and the reply carries its event log for the replay
   new {code?}             a new endless run, with a fresh garden or the one a code names
@@ -121,6 +122,29 @@ class Game:
             self.meta.raise_to("top_level", self.run.towers[pad][1])
         return self.view(message, ok)
 
+    def upgrade_many(self, pads):
+        run = self.run
+        towers = {_cell(p) for p in pads} if isinstance(pads, list) else set()
+        wanted = sorted((run.upgrade_cost(p), p) for p in towers if p in run.towers and run.upgrade_cost(p) is not None)
+        if run.over or not wanted:
+            return self.view("There is nothing there that can be upgraded.", ok=False)
+        done, spent = 0, 0
+        for cost, pad in wanted:
+            if cost > run.gold:
+                break
+            run.upgrade(pad)
+            done += 1
+            spent += cost
+            self.meta.bump("upgraded")
+            self.meta.raise_to("top_level", run.towers[pad][1])
+        if not done:
+            return self.view("Not enough gold: the cheapest upgrade costs %d." % wanted[0][0], ok=False)
+        left = len(wanted) - done
+        message = "Upgraded %d of %d towers for %d gold." % (done, len(wanted), spent)
+        if left:
+            message += " Not enough gold for the other %d." % left
+        return self.view(message)
+
     def sell(self, pad):
         ok, message = self.run.sell(_cell(pad))
         return self.view(message, ok)
@@ -211,6 +235,8 @@ class Game:
             return self.build(request.get("pad"), request.get("kind"))
         if action == "upgrade":
             return self.upgrade(request.get("pad"))
+        if action == "upgrade_many":
+            return self.upgrade_many(request.get("pads"))
         if action == "sell":
             return self.sell(request.get("pad"))
         if action == "send":

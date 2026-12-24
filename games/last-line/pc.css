@@ -27,3 +27,7 @@ html[data-layout="pc"] .legend { font-size: 0.85rem; }
 .route-under { fill: none; stroke: #000; stroke-width: 0.42; stroke-linejoin: round; opacity: 0.65; }
 .route-line { fill: none; stroke: var(--tower-ink); stroke-width: 0.24; stroke-linejoin: round; }
 .route-label { font: 800 1.15px system-ui, sans-serif; fill: #fff; stroke: #000; stroke-width: 0.28px; paint-order: stroke; }
+.group-bar { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+.group-bar button { min-height: 2.2rem; font-size: 0.82rem; }
+.select-box { position: fixed; z-index: 940; border: 2px dashed var(--focus); background: rgba(255, 214, 102, 0.16); pointer-events: none; }
+.mark-picked { fill: none; stroke: var(--focus); stroke-width: 0.22; }

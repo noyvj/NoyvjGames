@@ -241,6 +241,11 @@
       <p class="note">The number is how many steps of the coming way a Thorn Bow there can reach. Pick one, on the board or here.</p>
       <div id="tower-palette" class="tower-palette pc-only" role="group" aria-label="Pick a tower to place"></div>
       <div id="pad-chips" class="pad-chips" role="group" aria-label="Choose a plinth"></div>
+      <div id="group-bar" class="group-bar pc-only" role="group" aria-label="Towers picked together">
+        <button type="button" id="group-all-button" data-testid="last-line-group-all">Pick all towers</button>
+        <button type="button" id="group-upgrade-button" class="primary" data-testid="last-line-group-upgrade" hidden>Upgrade together</button>
+        <button type="button" id="group-clear-button" data-testid="last-line-group-clear" hidden>Clear picks</button>
+      </div>
       <div id="pad-detail" class="pad-detail" aria-live="polite"></div>
       <p id="keys-note" class="note keys-note">Keys: [ and ] choose a plinth, 1 2 3 build, U upgrade, X sell, N send the wave.</p>
     </section>
@@ -302,6 +307,7 @@
 <script src="app-pc-menu.js"></script>
 <script src="app-pc-keys.js"></script>
 <script src="app-pc-routes.js"></script>
+<script src="app-pc-group.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="last-line"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

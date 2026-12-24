@@ -123,3 +123,17 @@ def test_peek_reads_one_plinth_without_changing_the_run():
     built = ask(g, action="build", pad=pad["cell"], kind="sling")
     assert next(p for p in built["pads"] if p["cell"] == pad["cell"])["tower"]["reach"] > 0
     assert ask(g, action="peek", pad=pad["cell"], kind="thorn")["peek"]["kind"] == "sling"
+
+
+def test_upgrade_many_goes_as_far_as_the_gold_does_cheapest_first():
+    g = fresh()
+    view = ask(g, action="open")
+    pads = sorted(view["pads"], key=lambda p: -p["cover"]["thorn"])[:2]
+    for p in pads:
+        ask(g, action="build", pad=p["cell"], kind="thorn")
+    cells = [p["cell"] for p in pads]
+    g.run.gold = g.run.upgrade_cost(cells[0])
+    out = ask(g, action="upgrade_many", pads=cells + ["x", -4])
+    assert out["ok"] and "1 of 2" in out["message"] and sorted(t[1] for t in g.run.towers.values()) == [1, 2]
+    assert not ask(g, action="upgrade_many", pads=cells)["ok"] and g.meta.counts["upgraded"] == 1
+    assert not ask(g, action="upgrade_many", pads=None)["ok"] and not ask(g, action="upgrade_many", pads=[])["ok"]
