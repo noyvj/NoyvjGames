@@ -190,3 +190,27 @@ def card(station_id, state, tree, effects):
     if best:
         data["research_hint"] = f"Research that helps: {best[0].name} ({tree.cost_of(best[0].node_id):g} knowledge)"
     return data
+
+
+def suggest(state, tree, effects):
+    """One sensible thing to do now, for the phone's half-asleep mode: {"text", "action", "id"}. The action is
+    "build" or "assign" (id = a station), "study" (id = a research node) or "" when nothing is urgent."""
+    def say(text, action="", item=""):
+        return {"text": text, "action": action, "id": item}
+
+    population = state.population
+    if population >= state.housing_capacity(effects) and state.can_build("shelter"):
+        return say("Shelter is full. Build one.", "build", "shelter")
+    if state.idle_workers() > 0:
+        if state.resources["food"] < population * 2:
+            return say("Food is running low. Send an idle person to gather some.", "assign", "foragers")
+        return say("Someone is idle. Send them for materials.", "assign", "gatherers")
+    if state.resources["food"] >= state.food_storage_capacity(effects) and state.can_build("granary"):
+        return say("The stores are full. Build a storage pit.", "build", "granary")
+    if state.culture_capacity(effects) < population and state.can_build("hearth"):
+        return say("The fire circle is crowded. Build another.", "build", "fire_circle")
+    ready = [n for n in tree.visible_nodes()
+             if tree.is_available(n.node_id) and tree.can_afford(n.node_id, state.resources)]
+    if ready:
+        return say(f"You can study {ready[0].name} now.", "study", ready[0].node_id)
+    return say("Nothing needs you. Let the season pass.")

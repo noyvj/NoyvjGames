@@ -229,3 +229,8 @@ def advance_one_season():
     runstate.season_progress = 0.0
     on_advance_season()
     return f"Season {runstate.state.season} begins."
+
+
+def inspect_suggestion():
+    """One suggested action as JSON (buildingfacts.suggest)."""
+    return json.dumps(buildingfacts.suggest(runstate.state, runstate.tree, current_effects()))

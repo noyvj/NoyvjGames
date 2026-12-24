@@ -133,3 +133,13 @@ def test_advance_one_season_steps_once_and_refuses_while_looking_back(game_env):
     game_env.module.runstate.campaign.advance_to_era("agrarian")
     game_env.module.runstate.campaign.enter_revisit("tribal")
     assert "looking back" in game_env.module.advance_one_season()
+
+
+def test_the_suggestion_is_one_real_action(game_env):
+    state = game_env.module.runstate.state
+    first = json.loads(game_env.module.inspect_suggestion())
+    assert first["action"] == "assign" and first["id"] in ("foragers", "gatherers")
+    while state.idle_workers():
+        game_env.module.inspect_action(first["id"], "assign")
+    state.resources.update(food=10, materials=0, knowledge=0)
+    assert json.loads(game_env.module.inspect_suggestion())["action"] == ""

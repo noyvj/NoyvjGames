@@ -172,3 +172,23 @@ def test_pull_down_only_arms_and_the_tick_advances_one_season(base):
         assert page.locator("#cx-pull-confirm").is_hidden() and page.evaluate(season) == 2
         assert page.errors == []
         browser.close()
+
+
+def test_half_asleep_mode_offers_one_action_and_next_season(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, width=320, height=640)
+        scene_or_skip(page)
+        season = "() => pyodide.runPython('import continuum_runstate as r; r.state.season')"
+        idle = "() => pyodide.runPython('import continuum_runstate as r; r.state.idle_workers()')"
+        page.click("#cx-sleep-toggle")
+        assert page.locator("#cx-sleep").is_visible()
+        before = page.evaluate(idle)
+        assert before > 0
+        page.click("#cx-sleep-act")
+        assert page.evaluate(idle) == before - 1
+        page.click("#cx-sleep-next")
+        assert page.evaluate(season) == 2
+        assert fits(page)
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-sleep").is_hidden() and page.errors == []
+        browser.close()
