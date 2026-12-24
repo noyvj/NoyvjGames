@@ -170,3 +170,33 @@ def test_sideways_the_diagram_is_on_the_left_and_the_investments_on_the_right(ba
             assert page.evaluate("document.getElementById('circularity').contains(document.getElementById('loop-ring-view'))")
             assert page.page_errors == []
             browser.close()
+
+
+def test_double_tap_fits_the_diagram_and_a_pinch_zooms_into_it(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=360, height=740)
+        width = "document.querySelector('.loop-ring').getBoundingClientRect().width"
+        small = page.evaluate(width)
+        zoom = page.locator(".loop-zoom")
+        zoom.scroll_into_view_if_needed()
+        box = zoom.bounding_box()
+        page.touchscreen.tap(box["x"] + 20, box["y"] + 20)
+        page.touchscreen.tap(box["x"] + 20, box["y"] + 20)
+        page.wait_for_function(width + " > %d" % (small + 10))
+        fit = page.evaluate(width)
+        box = zoom.bounding_box()
+        cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        cdp = page.context.new_cdp_session(page)
+        for kind, apart in [("touchStart", 30)] + [("touchMove", 30 + 10 * n) for n in range(1, 8)]:
+            cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": cx - apart, "y": cy, "id": 1}, {"x": cx + apart, "y": cy, "id": 2}]})
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        page.wait_for_function(width + " > %d" % (fit * 1.5))
+        assert not page.is_visible(".loop-compare") and not page.is_visible("#loop-sheet")
+        page.tap('.loop-zoom-bar button[aria-label="Fit the diagram to the screen"]')
+        page.wait_for_function("Math.abs(%s - %d) < 3" % (width, fit))
+        zoom.focus()
+        page.keyboard.press("+")
+        assert page.evaluate(width) > fit * 1.2
+        page.keyboard.press("0")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
+        browser.close()

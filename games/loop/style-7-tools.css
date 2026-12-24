@@ -136,3 +136,13 @@ body.loop-phone #loop-bench-back:not([hidden]) { display: block; position: fixed
 /* The three-column investment rows do not fit half a small screen. */
 @media (max-width: 700px) { body.loop-workshop #game .invest-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; } }
 body.loop-workshop #game .section { padding-left: 0.5rem; padding-right: 0.5rem; }
+.loop-zoom-bar { display: none; }
+body.loop-phone .loop-zoom { overflow: hidden; touch-action: pan-y; }
+body.loop-phone .loop-zoom-inner { display: flow-root; transform-origin: 0 0; }
+body.loop-phone .loop-zoom--in { touch-action: none; outline: 2px dashed rgba(169, 195, 255, 0.6); outline-offset: -2px; }
+body.loop-phone .loop-ring-view--compare .loop-zoom, body.loop-phone .loop-ring-view--compare .loop-zoom-bar { display: none; }
+body.loop-phone .loop-zoom-bar { display: flex; justify-content: center; gap: 0.4rem; margin: 0.3rem 0; }
+.loop-zoom-bar button { min-width: 48px; min-height: 44px; margin: 0; }
+body.loop-phone .loop-ring-view--fit .loop-ring.loop-ring--live { width: var(--loop-fit); height: var(--loop-fit); }
+body.loop-workshop #loop-bench .loop-zoom { width: 100%; }
+body.loop-workshop #loop-bench .loop-zoom-bar { margin: 0; }
