@@ -628,6 +628,11 @@
        "n": "HE1",
        "text": "**Herd on phones: swiping a lever card to buy it is built but switched off until you turn it on in the game. Should it stay that way?** Recommended: yes, so nothing is bought by an accidental swipe.",
        "answered": false
+      },
+      {
+       "n": "TD1",
+       "text": "**Tide on phones: you can now drag either a seawall or a wetland onto the coast, and both count the same as one Adaptation unit. Is that all right?** Recommended: yes, they differ only in how they look, so no balance changes.",
+       "answered": false
       }
      ]
     }

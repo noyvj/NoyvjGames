@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 267/992 items checked off (26.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 287/992 items checked off (28.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -32,8 +32,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | SOPC. SOL: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | GRPC. Grid: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| TIPC. Tide: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| TIMO. Tide: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | AFPC. Aftermath: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | AFMO. Aftermath: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | THPC. Thaw: PC view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -88,8 +86,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 25 sections at 100%** (CAPC, CAMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 250/250 | 100% | ██████████ |
-| **All sections** | **267/992** | **26.9%** | ███░░░░░░░ |
+| **Done: 27 sections at 100%** (CAPC, CAMO, TIPC, TIMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 270/270 | 100% | ██████████ |
+| **All sections** | **287/992** | **28.9%** | ███░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -477,31 +475,31 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-TIPC-1: (big) Draw the harbour as a wide scene where you click a stretch of coast to place a seawall or wetland and see its flood protection range as you hover. Adaptation becomes a map you edit. [Claude: map UI and placement model]
-- [ ] R4-TIPC-2: (small) Add a hover crosshair on the sea-level and acidity graphs that shows the exact season, value and which of your choices drove it. You can read the delay between cause and effect directly. [local AI: yes]
-- [ ] R4-TIPC-3: (small) Add a right-click menu on the coastline with Build seawall, Restore wetland, Inspect and Add to the planner. You reach the choices from the map. [local AI: yes]
-- [ ] R4-TIPC-4: (small) Let you resize the Season Planner window and pin it beside the harbour scene while you play. You can edit the plan and watch the result together. [local AI: yes]
-- [ ] R4-TIPC-5: (small) Add a Pin button on each graph that floats it as a small always-on-top window beside the scene. You watch acidity or sea level while you work. [local AI: yes]
-- [ ] R4-TIPC-6: (big) Add a dual-view pane that shows the coastline "then" and "now" side by side with a draggable divider that wipes between them. You can see how much the sea has taken in one gesture. [Claude: drag]
-- [ ] R4-TIPC-7: (small) Let a middle-click on a coast section toggle between seawall and wetland previews. Comparing defences is fast. [local AI: yes]
-- [ ] R4-TIPC-8: (small) Show season history as a filmstrip under the scene so a click on any frame displays the harbour as it was. You can browse your timeline like a video editor. [local AI: in steps]
-- [ ] R4-TIPC-9: (small) Let you save planner layouts as named "plans" that you load from a dropdown and compare with the current one in a split view. You can try two strategies without losing either. [local AI: yes]
-- [ ] R4-TIPC-10: (small) On wide screens, keep the Harbor Ledger open as a right-hand table that auto-scrolls to the newest season. A permanent record sits next to the action. [local AI: yes]
+- [x] R4-TIPC-1: (big) Draw the harbour as a wide scene where you click a stretch of coast to place a seawall or wetland and see its flood protection range as you hover. Adaptation becomes a map you edit. [Claude: map UI and placement model]
+- [x] R4-TIPC-2: (small) Add a hover crosshair on the sea-level and acidity graphs that shows the exact season, value and which of your choices drove it. You can read the delay between cause and effect directly. [local AI: yes]
+- [x] R4-TIPC-3: (small) Add a right-click menu on the coastline with Build seawall, Restore wetland, Inspect and Add to the planner. You reach the choices from the map. [local AI: yes]
+- [x] R4-TIPC-4: (small) Let you resize the Season Planner window and pin it beside the harbour scene while you play. You can edit the plan and watch the result together. [local AI: yes]
+- [x] R4-TIPC-5: (small) Add a Pin button on each graph that floats it as a small always-on-top window beside the scene. You watch acidity or sea level while you work. [local AI: yes]
+- [x] R4-TIPC-6: (big) Add a dual-view pane that shows the coastline "then" and "now" side by side with a draggable divider that wipes between them. You can see how much the sea has taken in one gesture. [Claude: drag]
+- [x] R4-TIPC-7: (small) Let a middle-click on a coast section toggle between seawall and wetland previews. Comparing defences is fast. [local AI: yes]
+- [x] R4-TIPC-8: (small) Show season history as a filmstrip under the scene so a click on any frame displays the harbour as it was. You can browse your timeline like a video editor. [local AI: in steps]
+- [x] R4-TIPC-9: (small) Let you save planner layouts as named "plans" that you load from a dropdown and compare with the current one in a split view. You can try two strategies without losing either. [local AI: yes]
+- [x] R4-TIPC-10: (small) On wide screens, keep the Harbor Ledger open as a right-hand table that auto-scrolls to the newest season. A permanent record sits next to the action. [local AI: yes]
 
 ## TIMO. Tide: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-TIMO-1: (big) Turn the harbour scene into a full-width portrait view where you drag a seawall icon onto the coast and release to place it. Adapting the coast is a direct touch. [Claude: drag]
-- [ ] R4-TIMO-2: (small) Keep Advance Season as a large button at the bottom centre with a ring showing seasons left in the year. The main action sits under your thumb. [local AI: yes]
-- [ ] R4-TIMO-3: (small) Keep a slim sea-level gauge on the screen edge with the flood line marked. The main danger stays visible while you scroll. [local AI: yes]
-- [ ] R4-TIMO-4: (small) Zoom the harbour into the stretch of coast you are protecting with a double-tap. Detail is one gesture away. [Claude: gesture]
-- [ ] R4-TIMO-5: (small) Show a swipeable season strip at the top with tiny bars for each season's income and sea level, and a tap to open one. History is a flick. [local AI: yes]
-- [ ] R4-TIMO-6: (small) Show the three meters as large swipeable cards that fit one screen each, with the graph on the back of each card. You read one thing at a time. [Claude: swipe]
-- [ ] R4-TIMO-7: (small) Add a calm harbour mode that dims the scene, slows the water, and hides all numbers except a single health word. It suits playing in bed half asleep. [local AI: yes]
-- [ ] R4-TIMO-8: (small) Let you tap and hold a season on the graph to see what you decided then in a bottom sheet. History is a thumb away. [Claude: hold gesture and sheet]
-- [ ] R4-TIMO-9: (small) Add a battery-saver toggle that stops the waves and cloud movement and redraws only when you advance. The game stops draining your phone. [local AI: yes]
-- [ ] R4-TIMO-10: (small) Make invest buttons a vertical thumb rail on the right edge, with a flip to the left for left-handers. The most-used controls are in reach. [local AI: yes]
+- [x] R4-TIMO-1: (big) Turn the harbour scene into a full-width portrait view where you drag a seawall icon onto the coast and release to place it. Adapting the coast is a direct touch. [Claude: drag]
+- [x] R4-TIMO-2: (small) Keep Advance Season as a large button at the bottom centre with a ring showing seasons left in the year. The main action sits under your thumb. [local AI: yes]
+- [x] R4-TIMO-3: (small) Keep a slim sea-level gauge on the screen edge with the flood line marked. The main danger stays visible while you scroll. [local AI: yes]
+- [x] R4-TIMO-4: (small) Zoom the harbour into the stretch of coast you are protecting with a double-tap. Detail is one gesture away. [Claude: gesture]
+- [x] R4-TIMO-5: (small) Show a swipeable season strip at the top with tiny bars for each season's income and sea level, and a tap to open one. History is a flick. [local AI: yes]
+- [x] R4-TIMO-6: (small) Show the three meters as large swipeable cards that fit one screen each, with the graph on the back of each card. You read one thing at a time. [Claude: swipe]
+- [x] R4-TIMO-7: (small) Add a calm harbour mode that dims the scene, slows the water, and hides all numbers except a single health word. It suits playing in bed half asleep. [local AI: yes]
+- [x] R4-TIMO-8: (small) Let you tap and hold a season on the graph to see what you decided then in a bottom sheet. History is a thumb away. [Claude: hold gesture and sheet]
+- [x] R4-TIMO-9: (small) Add a battery-saver toggle that stops the waves and cloud movement and redraws only when you advance. The game stops draining your phone. [local AI: yes]
+- [x] R4-TIMO-10: (small) Make invest buttons a vertical thumb rail on the right edge, with a flip to the left for left-handers. The most-used controls are in reach. [local AI: yes]
 
 ## AF. Aftermath: general ideas
 

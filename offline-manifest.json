@@ -2237,12 +2237,22 @@
     },
     {
      "path": "games/tide/boot.js",
-     "bytes": 4959,
+     "bytes": 4978,
      "precached": true
     },
     {
      "path": "games/tide/changelog.json",
      "bytes": 23504,
+     "precached": true
+    },
+    {
+     "path": "games/tide/coast-build.js",
+     "bytes": 16045,
+     "precached": true
+    },
+    {
+     "path": "games/tide/coast.css",
+     "bytes": 2175,
      "precached": true
     },
     {
@@ -2272,32 +2282,47 @@
     },
     {
      "path": "games/tide/game.py",
-     "bytes": 17516,
+     "bytes": 17534,
      "precached": true
     },
     {
      "path": "games/tide/index.html",
-     "bytes": 63837,
+     "bytes": 62923,
      "precached": true
     },
     {
      "path": "games/tide/pc-config.json",
-     "bytes": 5307,
+     "bytes": 5523,
      "precached": false
     },
     {
+     "path": "games/tide/pc-tools.js",
+     "bytes": 24857,
+     "precached": true
+    },
+    {
      "path": "games/tide/pc.css",
-     "bytes": 6371,
+     "bytes": 13790,
      "precached": true
     },
     {
      "path": "games/tide/pc.html",
-     "bytes": 68421,
+     "bytes": 67711,
      "precached": true
     },
     {
      "path": "games/tide/pc.js",
-     "bytes": 5107,
+     "bytes": 5429,
+     "precached": true
+    },
+    {
+     "path": "games/tide/phone.css",
+     "bytes": 12419,
+     "precached": true
+    },
+    {
+     "path": "games/tide/phone.js",
+     "bytes": 32121,
      "precached": true
     },
     {
@@ -2437,7 +2462,7 @@
     },
     {
      "path": "games/tide/tide_loading.py",
-     "bytes": 22397,
+     "bytes": 23422,
      "precached": true
     },
     {
@@ -2447,17 +2472,17 @@
     },
     {
      "path": "games/tide/tide_model_extras.py",
-     "bytes": 10274,
+     "bytes": 10412,
      "precached": true
     },
     {
      "path": "games/tide/tide_model_season.py",
-     "bytes": 26117,
+     "bytes": 26288,
      "precached": true
     },
     {
      "path": "games/tide/tide_model_town.py",
-     "bytes": 30212,
+     "bytes": 30311,
      "precached": true
     },
     {
@@ -2507,7 +2532,7 @@
     },
     {
      "path": "games/tide/tide_savestate.py",
-     "bytes": 13494,
+     "bytes": 13718,
      "precached": true
     },
     {
@@ -2533,6 +2558,11 @@
     {
      "path": "games/tide/tide_trials.py",
      "bytes": 11583,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_views.py",
+     "bytes": 15337,
      "precached": true
     },
     {
@@ -2562,7 +2592,7 @@
     },
     {
      "path": "games/tide/ui.js",
-     "bytes": 33816,
+     "bytes": 34044,
      "precached": true
     }
    ],
@@ -2895,7 +2925,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15295628,
+   "bytes": 15406837,
    "bytes_complete": true
   },
   "aftermath": {

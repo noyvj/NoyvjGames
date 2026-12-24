@@ -541,3 +541,7 @@ Recommended: yes, it works like the existing community comparisons; say no if yo
 
 Recommended: yes, so nothing is bought by an accidental swipe.
 
+### TD1. Tide on phones: you can now drag either a seawall or a wetland onto the coast, and both count the same as one Adaptation unit. Is that all right?
+
+Recommended: yes, they differ only in how they look, so no balance changes.
+
