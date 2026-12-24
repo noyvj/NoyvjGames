@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: watch mode and strategy notes. Watch mode lets a copy of your settlement run itself slowly, for a second screen; your own run is not changed or saved over, and Stop or Escape ends it at once. Strategy notes are short tips that stay hidden until you ask for each one."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy switches the Resilience mentor on; Hard starts your runs in the fog of war, which you can still untick. No numbers change, every achievement stays open, and a run already under way keeps what it began with."
   },
   {
