@@ -230,6 +230,49 @@
     bubble.textContent = words;
   });
 
+  // ---- R4-TIMO-4: double-tap a stretch to zoom the harbour into it (and its two neighbours) ---------------------------
+  let zoom = null; // the first of the three stretches shown, or null for the whole coast
+  let lastTap = { col: null, at: 0 };
+  const zoomButton = button("🔍 Zoom", { id: "tide-zoom", "aria-pressed": "false", title: "Shortcut: Z, or double-tap the coast" }, () => {
+    setZoom(zoom == null ? (chosen == null ? 0 : chosen) : null);
+  });
+  palette.appendChild(zoomButton);
+  function applyZoom() {
+    const on = zoom != null && T.isPhone();
+    grid.classList.toggle("tide-zoomed", on);
+    grid.querySelectorAll(".coastline-tile").forEach((tile) => {
+      const at = T.tilePos(tile);
+      tile.classList.toggle("tide-zoom-out", on && Boolean(at) && (at.col < zoom || at.col > zoom + 2));
+    });
+    zoomButton.setAttribute("aria-pressed", on ? "true" : "false");
+    zoomButton.textContent = on ? "🔍 Whole coast" : "🔍 Zoom";
+  }
+  // col null shows the whole coast; a stretch is centred in a window of three.
+  function setZoom(col) {
+    zoom = col == null ? null : Math.max(0, Math.min(T.NAMES.length - 3, col - 1));
+    applyZoom();
+    say(zoom == null ? "Showing the whole coast."
+      : "Zoomed on stretches " + T.NAMES[zoom] + " to " + T.NAMES[zoom + 2] + ". " + T.rangeText(col));
+  }
+  grid.addEventListener("pointerup", (e) => {
+    const at = T.tilePos(e.target);
+    if (!at || !T.isPhone() || armed || !confirmBox.hidden) { lastTap = { col: null, at: 0 }; return; }
+    const now = Date.now();
+    if (lastTap.col === at.col && now - lastTap.at < 350) {
+      lastTap = { col: null, at: 0 };
+      chosen = at.col;
+      syncLift();
+      setZoom(zoom == null ? at.col : null);
+    } else lastTap = { col: at.col, at: now };
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key !== "z" && e.key !== "Z") || e.ctrlKey || e.metaKey || e.altKey || !T.isPhone()) return;
+    if (e.target && e.target.closest && e.target.closest("input, textarea, select")) return;
+    const at = T.tilePos(e.target);
+    setZoom(zoom == null ? (at ? at.col : chosen == null ? 0 : chosen) : null);
+  });
+  T.onRender(applyZoom);
+
   T.phone = { read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
 })();

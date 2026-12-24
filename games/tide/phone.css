@@ -55,3 +55,9 @@ html.tide-phone .tide-gauge::after { content: ""; position: absolute; top: 0; bo
 html.tide-phone .tide-gauge-text:not([hidden]) { position: fixed; left: 20px; top: 56px; z-index: 161; margin: 0; max-width: 70vw;
   padding: 0.4rem 0.6rem; border-radius: 8px; background: #1b2233; color: #f2f5ff; font-size: 0.82rem; }
 html.tide-phone #game { padding-left: 1.1rem; }
+
+/* R4-TIMO-4: zoomed, the grid shows three stretches, each wide and tall enough to read. */
+html.tide-phone #coastline-grid.tide-zoomed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.tide-phone #coastline-grid.tide-zoomed .coastline-tile { min-height: 64px; }
+html.tide-phone #coastline-grid.tide-zoomed .coastline-tile.tide-zoom-out { display: none !important; }
+html.tide-phone #coastline-grid.tide-zoomed .tide-unit { font-size: 1.6rem; }

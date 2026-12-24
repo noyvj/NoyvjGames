@@ -87,3 +87,24 @@ def test_the_edge_gauge_stays_in_view_and_names_the_flood_line(base):
         assert page.evaluate("document.documentElement.scrollWidth") <= 320
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_double_tap_zooms_into_the_stretch(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        shown = "Array.from(document.querySelectorAll('#coastline-grid .coastline-tile')).filter(t => t.offsetParent).length"
+        total = page.evaluate(shown)
+        page.locator("#coastline-tile-2-4").scroll_into_view_if_needed()
+        page.tap("#coastline-tile-2-4")
+        page.tap("#coastline-tile-2-4")
+        page.wait_for_function("document.querySelector('#coastline-grid.tide-zoomed')")
+        assert page.evaluate(shown) == total * 3 // 8
+        assert "stretches D to F" in page.inner_text("#tide-build-note")
+        page.click("#advance-season-button")
+        assert page.evaluate(shown) == total * 3 // 8
+        page.click("#tide-zoom")
+        assert page.evaluate(shown) == total
+        page.keyboard.press("z")
+        assert page.evaluate(shown) == total * 3 // 8
+        assert page.page_errors == []
+        browser.close()
