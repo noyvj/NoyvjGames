@@ -1,0 +1,21 @@
+/* Tide phone views (R4-TIMO). Everything here applies only while the page is a phone (html.tide-phone, set by
+   phone.js at 640 px and under), so wider windows and the Desktop page are unchanged. */
+html:not(.tide-phone) .tide-phone-only { display: none !important; }
+
+/* R4-TIMO-1: the harbour stands tall and full width; the chips below it drag onto it. */
+html.tide-phone #coastline-grid .coastline-tile { aspect-ratio: auto; min-height: 56px; }
+html.tide-phone #coastline-grid { touch-action: manipulation; }
+.tide-palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; padding: 0.5rem 0.4rem 0.2rem; }
+.tide-palette button { margin: 0; min-height: 48px; }
+.tide-chip { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.tide-chip[aria-pressed="true"] { border: 2px solid #ffd166; text-decoration: underline; }
+.tide-drag-ghost { position: fixed; z-index: 10002; transform: translate(-50%, -120%); font-size: 2.4rem; pointer-events: none; }
+.tide-drop-confirm { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; margin: 0.3rem;
+  padding: 0.5rem; border: 2px solid #ffd166; border-radius: 10px; font-size: 0.9rem; }
+.tide-drop-confirm[hidden] { display: none; }
+.tide-drop-confirm button { margin: 0; min-height: 44px; min-width: 5.5rem; }
+.tide-auto-place { display: flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0 0.6rem; font-size: 0.8rem; }
+
+/* The dock now holds only the Advance row, so the page needs less room under it. */
+html.tide-phone #tide-phone-invest #investments { margin-bottom: 0.5rem; }
+html.tide-phone body { padding-bottom: 170px; }

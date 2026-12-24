@@ -580,7 +580,7 @@
 
   // A swipe moves one step along Coast, Meters, Log. It does nothing on "All", and it never starts on
   // something that already scrolls or drags sideways (graphs, sliders, text fields, tables).
-  const SWIPE_BLOCK = "input, select, textarea, svg[data-crosshair], .mini-graph, table, [role=slider], #actions-dock, #kb-shortcuts-panel, dialog";
+  const SWIPE_BLOCK = "input, select, textarea, svg[data-crosshair], .mini-graph, table, [role=slider], #actions-dock, .tide-palette, #kb-shortcuts-panel, dialog";
   let swipeStart = null;
 
   function scrollsSideways(node) {

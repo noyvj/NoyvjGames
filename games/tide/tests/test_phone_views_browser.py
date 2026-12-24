@@ -1,0 +1,55 @@
+"""The phone layout's R4-TIMO views in a real browser (index.html at phone width, with touch)."""
+import pytest
+from browser_helpers import READY
+
+pytest.importorskip("playwright.sync_api")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+
+def open_phone(p, base, width=360, height=740):
+    browser = p.chromium.launch()
+    ctx = browser.new_context(viewport={"width": width, "height": height}, service_workers="block",
+                              has_touch=True, is_mobile=True)
+    ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+    page = ctx.new_page()
+    page.page_errors = []
+    page.on("pageerror", lambda error: page.page_errors.append(str(error)))
+    page.goto(base + "index.html#play")
+    page.wait_for_function(READY, timeout=90000)
+    page.wait_for_function("window.TideViews && window.TideViews.data")
+    return browser, page
+
+
+def drag(page, from_selector, to_selector):
+    page.locator(to_selector).scroll_into_view_if_needed()
+    page.locator(from_selector).scroll_into_view_if_needed()
+    start = page.locator(from_selector).bounding_box()
+    end = page.locator(to_selector).bounding_box()
+    page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(end["x"] + end["width"] / 2, end["y"] + end["height"] / 2, steps=8)
+    page.mouse.up()
+
+
+def owned(page):
+    return page.evaluate("window.TideViews.data.owned")
+
+
+def test_dragging_a_seawall_onto_the_coast_asks_before_it_spends(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        drag(page, "#tide-chip-wall", "#coastline-tile-4-2")
+        assert page.is_visible("#tide-drop-confirm") and owned(page) == 0
+        assert "stretch C for 30 funds" in page.inner_text("#tide-drop-text")
+        page.click("#tide-drop-no")
+        assert owned(page) == 0 and not page.is_visible("#tide-drop-confirm")
+        drag(page, "#tide-chip-wall", "#coastline-tile-4-2")
+        page.click("#tide-drop-yes")
+        assert page.evaluate("window.TideViews.data.units") == [[2, "wall"]]
+        # tap instead of drag, and the opt-in that skips the question
+        page.check("#tide-auto-place")
+        page.click("#tide-chip-wetland")
+        page.click("#coastline-tile-3-5")
+        assert page.evaluate("window.TideViews.data.units") == [[2, "wall"], [5, "wetland"]]
+        assert page.page_errors == []
+        browser.close()
