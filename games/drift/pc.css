@@ -95,3 +95,16 @@ html[data-theme="light"] #pc-hintbar { opacity: 1; }
 .pc-window-frame a { color: #9fc4ff; }
 html[data-theme="light"] .pc-window-frame a { color: #1d4f9e; }
 html[data-theme="light"] .pc-toast { background: #fbf6ec; border-color: rgba(122, 74, 18, 0.4); color: #1b1710; }
+
+/* --- I-7: the Town view window ------------------------------------------------------------- */
+#pc-side > #townview-toggle-button { width: 100%; }
+.pc-window-frame:has(#townview-panel) { width: min(72rem, 94vw); }
+#townview-panel .townview-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+#townview-panel .townview-controls button { min-width: 44px; min-height: 44px; }
+#townview-panel .townview-controls select { min-height: 44px; }
+.townview-stage { margin-top: 0.5rem; border-radius: 0.6rem; overflow: hidden; touch-action: none; cursor: grab; line-height: 0; }
+.townview-stage:active { cursor: grabbing; }
+.townview-stage:focus-visible { outline: 3px solid #ffd35c; outline-offset: 2px; }
+.townview-stage svg { display: block; width: 100%; height: auto; max-height: 60vh; user-select: none; }
+#townview-summary, #townview-building { margin: 0.5rem 0 0; }
+

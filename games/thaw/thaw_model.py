@@ -208,6 +208,8 @@ class RegionState:
         self.policy_dampening = 0.0
         # GG-29: the same idea for a starting loadout (may be negative; the total is clamped at 0).
         self.loadout_dampening = 0.0
+        # GG-3: the Station upgrades' starter dampening (thaw_station.sync_station); 0 without it.
+        self.station_dampening = 0.0
         # G15: consecutive rounds the loop has been held down by investment
         # alone, and the running total of warming pulled back so far.
         self.stabilized_rounds = 0
@@ -334,6 +336,7 @@ class RegionState:
             + self.capacity["monitor"] * DAMPENING_PER_MONITOR_UNIT
             + self.policy_dampening
             + self.loadout_dampening
+            + self.station_dampening
         )
         return max(0.0, min(max_dampening(self.round_number), total))
 

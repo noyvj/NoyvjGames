@@ -90,3 +90,16 @@ def test_it_needs_a_fresh_game(game_env, monkeypatch):
     m.on_advance_round()
     assert not m.handle_setup_action("coldcase:start")
     assert "disabled" in m.cold_setup_html() and "fresh game" in m.cold_setup_html()
+
+
+def test_a_finished_case_writes_its_result_for_the_community_comparison(game_env, monkeypatch):
+    m = _start(game_env, monkeypatch, _date_with("Thin budget"))
+    assert "cold_case" not in m.get_state()  # nothing until the case is closed
+    asked = []
+    monkeypatch.setattr(sys.modules["js"], "window", type("W", (), {"thawColdCompare": staticmethod(asked.append)}), raising=False)
+    _play(m)
+    saved = m.challenge["done"]["saved"]
+    assert m.get_state()["cold_case"] == {"date": m.today_utc(), "saved": saved}
+    assert "cold-compare-display" in m.ladder_desk_html() and asked[-1] == saved
+    m.boon_in_run = True  # an extra rule: no comparison
+    assert "cold_case" not in m.get_state() and "cold-compare-display" not in m.ladder_desk_html()

@@ -23,6 +23,7 @@ from thaw_panels import (
     render_climate_scientist, render_info_page, update_changelog_display, update_community_compare_panel,
 )
 from thaw_presets import (
+    push_station,
     _render_hard_mode, best_region_identifier, best_region_message, render_confirm_threshold,
 )
 from thaw_readouts import (
@@ -37,6 +38,7 @@ from thaw_rules import (
     CATEGORIES, CATEGORY_ICON, CATEGORY_LABEL, DAMPENING_PER_MONITOR_UNIT, DAMPENING_PER_PRESERVE_UNIT,
     SECOND_WARMING_MILESTONE, TEMPERATURE_METER_MAX,
 )
+from thaw_station import sync_station
 from thaw_runs import render_field_notes, render_hold_line
 from thaw_challenge import render_blind_stretch
 from thaw_setup import render_run_setup
@@ -52,6 +54,7 @@ from thaw_views import render_board, render_focus
 
 def render():
     runstate._roll_token += 1  # GG-19: whatever is written below is final; a roll in flight must not overwrite it
+    sync_station()  # GG-3: before any dampening is read
     render_info_page()
     document.getElementById("round-display").innerText = f"Round {region.round_number}"
     document.getElementById("session-note").innerText = session_note_text()
@@ -89,6 +92,7 @@ def render():
     render_highlights()
     render_hold_line()
     render_run_setup()
+    push_station()  # GG-3: the upgrade tree and fourth preset (station.js)
     render_share()
     render_blind_stretch()  # GG-9 / GG-25
     render_station_crew()  # GG-11

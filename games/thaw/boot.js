@@ -8,6 +8,7 @@ const THAW_PY_MODULES = [
   "thaw_coldcase.py",
   "thaw_model.py",
   "thaw_bridge.py",
+  "thaw_station.py",
   "thaw_sciencelog.py",
   "thaw_presets.py",
   "thaw_graphs.py",

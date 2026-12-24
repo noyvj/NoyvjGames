@@ -83,3 +83,10 @@ document.addEventListener("keydown", (e) => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));
   else setTimeout(start, 0);
 })();
+
+// I-7: the Town view (townview.js) is a Desktop-only picture, so only this file loads it.
+(function () {
+  const tag = document.createElement("script");
+  tag.src = "townview.js";
+  document.head.appendChild(tag);
+})();

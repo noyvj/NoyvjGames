@@ -5,6 +5,7 @@ import math
 from js import document
 
 import thaw_runstate as runstate
+from thaw_station import dampening_on
 from thaw_model import deg, region, region_b, region_c, region_d
 from thaw_rules import (
     CASCADE_BUMP, CASCADE_CHANCE, FORECAST_MAX, FORECAST_MIN, FORECAST_TOLERANCE, LONG_GAME_INCOME_SCALE,
@@ -342,6 +343,8 @@ def unranked_reasons():
         reasons.append("sensor routing")  # GG-10
     if runstate.boon_in_run or runstate.boon_monitor_discount > 0:
         reasons.append("a daily boon")  # GG-30
+    if dampening_on():
+        reasons.append("a station upgrade")  # GG-3: starter dampening
     if runstate.difficulty != "standard":
         reasons.append("a custom difficulty")  # G-6
     return reasons

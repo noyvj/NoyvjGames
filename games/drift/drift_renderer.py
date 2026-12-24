@@ -41,7 +41,7 @@ from drift_trendgraph import wellbeing_band
 from drift_undo import render_round_tools, render_scrubber
 from drift_weekly import sync_weekly
 from drift_visuals import (
-    REGION_VISUAL_BUILDING_IDS, _pulse, region_visual_building_count, region_visual_height_scale,
+    REGION_VISUAL_BUILDING_IDS, _pulse, push_townview, region_visual_building_count, region_visual_height_scale,
     render_pending_pipeline, scaled_seconds, strain_consequence_message, strain_heartbeat_seconds,
 )
 
@@ -406,4 +406,5 @@ def render():
     render_collection_summary()
     render_batch3()
     render_non_visual_tables()
+    push_townview()  # I-7: the Desktop Town view
     document.title = tab_title()

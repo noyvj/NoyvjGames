@@ -102,6 +102,7 @@ pace_best = None  # thaw_pace sets the stored best pace here when it is imported
 
 # Names that other modules must reach as runstate.<name> (game.py forwards reads and writes to them).
 LIVE_NAMES = (
+    "station_run",
     "long_game",
     "hold_the_line",
     "difficulty",
@@ -159,3 +160,6 @@ LIVE_NAMES = (
     "pace_best",
     "_roll_token",
 )
+
+# GG-3: True when the run being played started with the Station upgrades' starter dampening.
+station_run = False

@@ -49,6 +49,7 @@ _PART_NAMES = (
     "thaw_coldcase",
     "thaw_model",
     "thaw_bridge",
+    "thaw_station",
     "thaw_sciencelog",
     "thaw_presets",
     "thaw_graphs",
