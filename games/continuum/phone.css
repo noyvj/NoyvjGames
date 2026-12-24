@@ -35,7 +35,7 @@ html[data-theme="light"] .cx-tabbar .cx-tab { color: #2a1d0a; }
   body.cx-scene #story-toggle { display: none !important; }
   body.cx-scene .game-toolbar, body.cx-scene #game > h1, body.cx-scene .hub-back-link { visibility: hidden; }
 }
-.cx-scenebar { position: absolute; top: 0.4rem; left: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; z-index: 5; max-width: calc(100% - 0.8rem); }
+.cx-scenebar { position: absolute; top: 3rem; left: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; z-index: 5; max-width: calc(100% - 0.8rem); }
 .cx-scenebar[hidden] { display: none; }
 .cx-scenebar button { width: auto; min-height: 44px; margin: 0; padding: 0.3rem 0.6rem; font-size: 0.8rem; background: rgba(22, 21, 29, 0.88); color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.55); border-radius: 999px; }
 .cx-sheet { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 800; display: flex; flex-direction: column; height: 55vh; border-radius: 16px 16px 0 0; background: #16151d; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.5); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); }
@@ -51,3 +51,10 @@ html[data-theme="light"] .cx-tabbar .cx-tab { color: #2a1d0a; }
 .cx-sheet-actions button { flex: 1 1 8rem; width: auto; min-height: 44px; margin: 0; }
 .cx-sheet .cx-sheet-item { display: block; width: 100%; min-height: 44px; margin: 0 0 0.35rem; text-align: left; }
 html[data-theme="light"] .cx-sheet { background: #fffaf0; color: #2a1d0a; }
+
+/* --- R4-COMO-2: camera views along the bottom of the scene --- */
+.cx-views { position: absolute; left: 0.25rem; right: 0.25rem; bottom: 0.3rem; z-index: 5; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; }
+.cx-views[hidden] { display: none; }
+.cx-views .cx-view { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin: 0; padding: 0.2rem 0; font-size: 0.68rem; background: rgba(22, 21, 29, 0.88); color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.55); border-radius: 12px; }
+.cx-views .cx-view:disabled { opacity: 0.45; }
+.cx-view-icon { font-size: 1.15rem; line-height: 1.1; }

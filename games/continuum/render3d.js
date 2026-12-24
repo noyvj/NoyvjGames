@@ -253,6 +253,17 @@
       targetZ = Math.max(-MAX_PAN, Math.min(MAX_PAN, z));
       panCamera(0, 0);
     },
+    // R4-COMO-2: back to a remembered view ({yaw, pitch, distance, targetX, targetZ}).
+    restore: function (s) {
+      if (!camera || !s || ![s.yaw, s.pitch, s.distance, s.targetX, s.targetZ].every(Number.isFinite)) return false;
+      yaw = s.yaw;
+      pitch = s.pitch;
+      cameraDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, s.distance));
+      targetX = Math.max(-MAX_PAN, Math.min(MAX_PAN, s.targetX));
+      targetZ = Math.max(-MAX_PAN, Math.min(MAX_PAN, s.targetZ));
+      panCamera(0, 0);
+      return true;
+    },
     // R4-COPC-5: held-key and edge-of-scene movement (pc-camera.js): drag pixels plus a turn in radians.
     move: function (dx, dy, turn) {
       if (!camera) return;

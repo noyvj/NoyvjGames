@@ -97,3 +97,27 @@ def test_full_screen_scene_tap_opens_the_sheet_and_pinch_zooms(base):
         assert page.locator("#research").is_visible() and page.locator("#visual-stage").is_hidden()
         assert page.errors == []
         browser.close()
+
+
+def test_view_buttons_and_my_last_view(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, width=320, height=640)
+        scene_or_skip(page)
+        state = "() => window.ContinuumScene.cameraState()"
+        buttons = page.locator("#cx-views .cx-view")
+        assert buttons.count() == 5 and buttons.nth(0).bounding_box()["height"] >= 55
+        assert page.locator("#cx-view-mine").is_disabled()
+        page.click("#cx-views [data-view=aerial]")
+        aerial = page.evaluate(state)
+        page.mouse.move(160, 250)
+        page.mouse.down()
+        page.mouse.move(230, 270, steps=4)
+        page.mouse.up()
+        page.wait_for_timeout(100)
+        mine = page.evaluate(state)
+        assert mine["yaw"] != aerial["yaw"]
+        page.click("#cx-views [data-view=closeup]")
+        page.click("#cx-view-mine")
+        assert page.evaluate(state) == pytest.approx(mine)
+        assert fits(page) and page.errors == []
+        browser.close()
