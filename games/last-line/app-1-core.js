@@ -10,6 +10,7 @@
     selected: null,            // the chosen plinth (a cell number)
     replay: null,              // the running replay, or null
     STORE_KEY: "last-line:state",
+    RECENT_KEY: "last-line:recent",
     BACKUP_KEY: "last-line:state-backup",
     ENGINE_MODULES: ["grid.py", "content.py", "maze.py", "hedge.py", "pads.py", "waves.py", "sim.py", "progress.py", "campaign.py", "achievements.py", "info.py", "run.py", "view.py", "orders.py"],
     DATA_FILES: ["towers.json", "enemies.json", "waves.json", "levels.json"],
@@ -96,12 +97,24 @@
     window.NoyvjLeaderboard.report("last-line", "endless_best_wave", done.survived, done.seed + ", " + level);
   };
 
+  // The last three towers built, newest first (this device only): the phone's quick chips and long press use them.
+  A.recent = function () {
+    try {
+      var list = JSON.parse(A.lsGet(A.RECENT_KEY) || "[]");
+      return Array.isArray(list) ? list.filter(function (k) { return typeof k === "string"; }).slice(0, 3) : [];
+    } catch (e) { return []; }
+  };
+  function remember(kind) {
+    A.lsSet(A.RECENT_KEY, JSON.stringify([kind].concat(A.recent().filter(function (k) { return k !== kind; })).slice(0, 3)));
+  }
+
   A.send = function (request) {
     if (!A.engine) return null;
     var before = A.view && A.view.run;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
+    if (request.action === "build" && result.ok) remember(request.kind);
     A.reportRun(request.action, before, result.run);
     A.showToast("");
     if (request.action !== "open") A.persist();

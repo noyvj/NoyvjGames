@@ -20,3 +20,7 @@
   .wave-card .note { margin: 0.1rem 0; font-size: 0.75rem; }
   .wave-card button { width: 100%; }
 }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .quick-chips:not([hidden]) { display: flex; gap: 0.3rem; overflow-x: auto; padding: 0.3rem 0; flex: none; }
+  .quick-chip { flex: 1 0 auto; border-radius: 999px; font-size: 0.82rem; padding: 0.3rem 0.6rem; }
+}

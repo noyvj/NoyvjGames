@@ -55,7 +55,24 @@
   $("sheet-close-button").addEventListener("click", A.sheet.close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) A.sheet.close(); });
 
+  // Recent towers as chips above the choices: one tap builds that one again on the chosen plinth (refunded in full if sold before the wave).
+  function chips() {
+    var holder = $("quick-chips"), pad = A.padAt(A.selected);
+    var list = A.recent().map(function (k) { return A.view.shop.filter(function (s) { return s.id === k; })[0]; }).filter(Boolean);
+    holder.textContent = "";
+    holder.hidden = !list.length || !pad || Boolean(pad.tower);
+    if (holder.hidden) return;
+    list.forEach(function (s) {
+      var b = A.button("quick-chip", s.name + " · " + s.cost, function () { A.send({ action: "build", pad: A.selected, kind: s.id }); });
+      b.disabled = s.cost > A.view.run.gold || Boolean(A.replay);
+      b.setAttribute("aria-label", "Build " + s.name + " again, " + s.cost + " gold");
+      b.setAttribute("data-testid", "last-line-quick-" + s.id);
+      holder.appendChild(b);
+    });
+  }
+
   A.renderers.push(function () {
+    chips();
     if (A.replay || A.selected === null || A.view.run.over) A.sheet.close();
     else title();
   });
