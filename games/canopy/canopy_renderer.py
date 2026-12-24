@@ -7,6 +7,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import canopy_runstate as runstate
+from canopy_desktop import seed_tray
 from canopy_achievements import _sync_earned_and_toast, update_achievements_display
 from canopy_almanac import _ghost_stag_plot_index, render_almanac, render_forest_title
 from canopy_challenge import (
@@ -203,6 +204,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     stakeholder_faces.clear()  # GB-25
     carbon.update({"credits": 0.0, "slump": 0, "sold": 0.0, "earned_from_sales": 0.0})  # GB-29
     plot_notes.clear()
+    seed_tray.clear()  # R4-CAPC-8
     _coach_dismissed.clear()
     _coach_dismissed.clear()
     runstate.forest_tick = 0

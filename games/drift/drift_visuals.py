@@ -118,17 +118,22 @@ def strain_consequence_message(region_state):
 
 # I-7: the numbers the Desktop Town view draws (townview.js, pc.html only). Reads only; nothing here changes the game.
 def townview_data():
-    return json.dumps({
-        "round": region.round_number,
-        "housing": region.capacity["housing"],
-        "services": region.capacity["services"],
-        "infrastructure": region.capacity["infrastructure"],
-        "community": region.community_spaces,
-        "total_arrivals": region.total_arrivals,
-        "covered": min(region.total_arrivals, region.total_capacity() + region.coverage_bonus()),  # what strain counts
-        "last_arrivals": region.arrivals_log[-1] if region.arrivals_log else 0,
-        "strain": region.strain_level(),
-    })
+    return json.dumps(town_numbers(region))
+
+
+def town_numbers(state):
+    """The same numbers for any region (the neighbouring district too)."""
+    return {
+        "round": state.round_number,
+        "housing": state.capacity["housing"],
+        "services": state.capacity["services"],
+        "infrastructure": state.capacity["infrastructure"],
+        "community": state.community_spaces,
+        "total_arrivals": state.total_arrivals,
+        "covered": min(state.total_arrivals, state.total_capacity() + state.coverage_bonus()),  # what strain counts
+        "last_arrivals": state.arrivals_log[-1] if state.arrivals_log else 0,
+        "strain": state.strain_level(),
+    }
 
 
 def push_townview():

@@ -40,6 +40,7 @@ const CANOPY_PY_MODULES = [
   "canopy_gbstate.py",
   "canopy_survey.py",
   "canopy_hazards.py",
+  "canopy_desktop.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",
@@ -245,6 +246,8 @@ async function main() {
   // childList observer puts focus back on the same tile after every
   // rebuild, so focus survives the tick. With no plot in play on the
   // Classic page the arrows keep their normal job of scrolling it.
+  // R4-CAPC-7: the Desktop boot lets every key be changed (desktop-keys.js); elsewhere a key is itself.
+  const gameKey = (e) => (window.CanopyKeys ? window.CanopyKeys.canonical(e) : e.key);
   const ARROW_DELTA = {
     ArrowLeft: -1,
     ArrowRight: 1,
@@ -276,7 +279,7 @@ async function main() {
     }).observe(plotGrid, { childList: true });
   }
   document.addEventListener("keydown", (e) => {
-    const delta = ARROW_DELTA[e.key];
+    const delta = ARROW_DELTA[gameKey(e)];
     if (delta === undefined || e.defaultPrevented) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     const target = e.target;
@@ -335,7 +338,7 @@ async function main() {
   // (Python does the selecting; this just routes the key and moves
   // focus/scroll). Ignored while typing in any field.
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "n" && e.key !== "N") return;
+    if (gameKey(e) !== "n" && gameKey(e) !== "N") return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
@@ -361,7 +364,8 @@ async function main() {
   });
   plotGrid.addEventListener("mouseleave", () => { hoveredPlotIndex = null; });
   document.addEventListener("keydown", (e) => {
-    const key = e.key && e.key.toLowerCase();
+    const pressed = gameKey(e);
+    const key = pressed && pressed.toLowerCase();
     if (key !== "t" && key !== "g" && key !== "u" && key !== "c" && key !== "r" && key !== "p" && key !== "k") return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target && e.target.tagName) || "";

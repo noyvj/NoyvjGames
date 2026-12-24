@@ -13,6 +13,7 @@ from drift_legacy import legacy_state_fields, load_legacy
 from drift_mentor import load_mentor, mentor_state_fields
 from drift_slots import load_slots, slots_state_fields
 from drift_collection import _seed_achievement_toast_baseline, merge_collection
+from drift_desktop import load_town_log, town_log_state_fields
 from drift_loading import (
     _ledger_state_fields, _load_civic_state, _load_ledger, _load_neighbor, _load_roi_log, _load_spend_dict,
     _neighbor_state_fields, _set_load_note, load_report,
@@ -76,6 +77,7 @@ def get_state():
         **({"roi_log": list(region.roi_log)} if region.roi_log else {}),
         **_neighbor_state_fields(),
         **_ledger_state_fields(),
+        **town_log_state_fields(),
         **_assist_state_fields(),
         **systems_state_fields(),
         **legacy_state_fields(),
@@ -243,6 +245,7 @@ def load_state(data):
     region.spend_by_type = _load_spend_dict(data.get("spend_by_type"))
     region.round_spend = _load_spend_dict(data.get("round_spend"))
     region.ledger = _load_ledger(data.get("ledger"))
+    region.town_log = load_town_log(data.get("town_log"))
     used_round = data.get("rewind_used_round")
     region.rewind_used_round = (
         used_round if isinstance(used_round, int) and not isinstance(used_round, bool) and used_round >= 1 else None

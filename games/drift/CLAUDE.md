@@ -128,3 +128,6 @@ Grep the NOTES.md heading `## Systems reference` and read only the bullet you ne
 
 ## Phone view (R4-DRMO, 2026-12-25)
 `phone.js` and `phone.css` (linked before `style.css`), built only at 600px and under, never on the Desktop page: region map with a bottom sheet (stands in for the skyline), folding investment groups, three-sided gauges, text size picker, swipeable investment cards, arrivals bar, dusk mode. `phone_view_json()` (`drift_visuals.py`) is the only new Python. Purchases go through the real Invest and Fund buttons; a swipe never spends without a tap on Buy (FY-D9). Tests: `tests/test_phone_view_browser.py`.
+
+## Desktop tools (R4-DRPC, 2026-12-25)
+Desktop page only. `pc.js` loads in order: `townview.js` (exposes `DriftTownView.api`; announces `townview-ready`, `townview-drawn`, `drift-redraw`), `desktop-core.js` (shared `DriftDesk`), `desktop-town.js` (building details, right-click menu, Shift compare, Ctrl+F, Enter), `desktop-gauges.js`, `desktop-timeline.js` (sticky bar, timeline strip), `desktop-windows.js` (tile and resize), `desktop-data.js` (Data window). Python: `drift_desktop.py` (`desk_json()`). One save key, `town_log` (what stood after each round), only once a round has resolved; older saves start the timeline at the next round. Per-device only: `drift-desk-windows-v1`.

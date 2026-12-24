@@ -154,6 +154,7 @@ class RegionState:
         self.spend_by_type = {key: 0.0 for key in SPEND_KEYS}
         self.round_spend = {key: 0.0 for key in SPEND_KEYS}
         self.ledger = []
+        self.town_log = []  # Desktop timeline: what stood at the end of each round (see drift_desktop)
         # I-15: decisions made since the round began (transient, never saved).
         self.round_buys = 0
         # GI-18: the round the one-per-run Rewind Token was used (None = unused).
@@ -840,6 +841,12 @@ class RegionState:
         del self.ledger[:-LEDGER_MAX_ENTRIES]
         self.round_spend = {key: 0.0 for key in SPEND_KEYS}
         self.round_buys = 0
+        self.town_log.append([
+            completed_round, self.capacity["housing"], self.capacity["services"], self.capacity["infrastructure"],
+            self.community_spaces, round(self.total_arrivals, 2),
+            round(min(self.total_arrivals, self.total_capacity() + self.coverage_bonus()), 2),
+        ])
+        del self.town_log[:-LEDGER_MAX_ENTRIES]
 
     def _advance_second_wave(self, strain, completed_round):
         """I25: called once per round before this round's arrivals are added,

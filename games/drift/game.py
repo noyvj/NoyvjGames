@@ -53,6 +53,7 @@ _PART_NAMES = (
     "drift_achievements",
     "drift_pages",
     "drift_ledger",
+    "drift_desktop",
     "drift_calendar",
     "drift_collection",
     "drift_undo",

@@ -14,6 +14,7 @@ window.KeyboardShortcuts.init({
     { toggle: "achievements-toggle-button", panel: "achievements-panel" },
     { toggle: "changelog-toggle-button", panel: "changelog-panel" },
     { toggle: "ledger-toggle-button", panel: "ledger-panel" },
+    { toggle: "data-toggle-button", panel: "data-panel" },
     { toggle: "scrubber-toggle-button", panel: "scrubber-panel" },
     { toggle: "scenario-toggle-button", panel: "scenario-panel" },
     { toggle: "district-toggle-button", panel: "district-panel" },

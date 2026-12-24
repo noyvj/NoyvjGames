@@ -13,6 +13,7 @@ const DRIFT_PY_MODULES = [
   "drift_achievements.py",
   "drift_pages.py",
   "drift_ledger.py",
+  "drift_desktop.py",
   "drift_calendar.py",
   "drift_collection.py",
   "drift_undo.py",
