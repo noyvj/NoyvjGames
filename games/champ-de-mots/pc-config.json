@@ -166,6 +166,11 @@
       "Conjugation matrix"
     ],
     [
+      "crossword-panel",
+      "crossword-toggle-button",
+      "Daily mots croisés"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -317,6 +322,7 @@
       "#detective-toggle-button",
       "#cloze-toggle-button",
       "#matrix-toggle-button",
+      "#crossword-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

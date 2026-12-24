@@ -169,6 +169,8 @@ ELEMENT_IDS = [
     "cloze-panel",
     "matrix-toggle-button",
     "matrix-panel",
+    "crossword-toggle-button",
+    "crossword-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",

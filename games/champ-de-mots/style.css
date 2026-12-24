@@ -422,3 +422,12 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .matrix-input--again { border-style: dashed; border-width: 2px; }
 .extras-body label { display: block; max-width: 100%; }
 .extras-body select, .extras-body input[type="text"] { max-width: 100%; box-sizing: border-box; }
+
+/* L-6: the daily mots croises grid and clue list. */
+.crossword-grid { display: grid; gap: 2px; width: 100%; }
+.cw-cell { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(128, 128, 128, 0.8); border-radius: 3px; font-weight: 700; }
+.cw-cell[data-number]::before { content: attr(data-number); position: absolute; top: 0; left: 2px; font-size: 0.55rem; font-weight: 400; }
+.cw-blank { aspect-ratio: 1; }
+.cw-clue { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; width: 100%; }
+.cw-clue-text { flex: 1 1 100%; margin: 0; }
+.cw-clue input { flex: 1 1 8rem; min-width: 0; }

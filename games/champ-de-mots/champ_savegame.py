@@ -23,6 +23,7 @@ from champ_calendar import load_week_stats, week_stats, week_stats_state
 from champ_achievements import hardcore_done, load_hardcore_done
 from champ_achievements import achievement_ids_earned
 from champ_planner import _planner_cache, _validated_exam_plan
+from champ_crossword import crossword_state, load_crossword
 
 
 # ===========================================================================
@@ -99,6 +100,8 @@ def get_state():
         **({"stickers": stickers_state()} if stickers else {}),
         # L-21: the weekly recap's tallies, only once a real week has been counted.
         **({"recap": week_stats_state()} if week_stats["week"] >= 0 else {}),
+        # L-6: today's mots croises and the count of finished grids, only once one has been opened.
+        **({"crossword": crossword_state()} if crossword_state() else {}),
         # L-25: plots answered correctly under Hardcore mode, only once there is one.
         **({"hardcore_done": sorted(hardcore_done)} if hardcore_done else {}),
         # L-1 (shop): coins and skins, only once a coin has been earned.
@@ -140,6 +143,7 @@ def load_state(data):
     load_stickers(data.get("stickers"))
     load_week_stats(data.get("recap"))
     load_hardcore_done(data.get("hardcore_done"))
+    load_crossword(data.get("crossword"))
     _planner_cache.clear()
     # Z11 "My Reports" -- an old save predating this feature simply has no
     # "report_log" key, which sanitize() already treats as "empty list",
