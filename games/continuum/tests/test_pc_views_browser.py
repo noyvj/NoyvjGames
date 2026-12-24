@@ -110,3 +110,26 @@ def test_ctrl_k_palette_finds_research_buildings_and_eras(base):
         assert page.locator("#cx-palette").is_hidden() and page.locator("#pc-menu-panel").is_hidden()
         assert page.errors == []
         browser.close()
+
+
+def test_log_dock_filters_entries_and_is_only_offered_on_a_wide_screen(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        assert page.locator("#cx-logdock").is_hidden()
+        page.click("#pc-logdock-button")
+        page.wait_for_selector("#cx-logdock:visible")
+        page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.state.resources[\"knowledge\"] = 200')")
+        page.evaluate("() => { pyodide.globals.get('inspect_study')('foraging_lore'); pyodide.globals.get('on_advance_season')(); }")
+        page.wait_for_timeout(300)
+        page.get_by_role("button", name="Research", exact=True).click()
+        rows = page.locator("#cx-logdock .cx-logrow")
+        assert rows.count() >= 1
+        assert all("Research" in rows.nth(i).inner_text() for i in range(rows.count()))
+        page.get_by_role("button", name="Citizens", exact=True).click()
+        assert page.locator("#cx-logdock .cx-logrow--research").count() == 0
+        assert fits(page)
+        page.set_viewport_size({"width": 900, "height": 700})
+        page.wait_for_timeout(300)
+        assert page.locator("#cx-logdock").is_hidden() and page.locator("#pc-logdock-button").is_hidden()
+        assert page.errors == []
+        browser.close()

@@ -126,3 +126,18 @@ def palette_index():
         where = "now" if era == state.era else "look back" if era in looking_back else "not reached yet"
         add("Era", era, f"{sim.ERA_LABEL[era]} era", where)
     return json.dumps(items)
+
+
+def log_entries_json():
+    """The log for the docked panel, newest first: chronicle entries plus the citizen-of-the-season lines.
+    Each row's "type" is what the filter chips use: events, research or citizens."""
+    rows = []
+    for entry in reversed(runstate.chronicle.entries):
+        rows.append({"season": entry.season, "era": sim.ERA_LABEL.get(entry.era, ""), "text": entry.text,
+                     "type": "research" if entry.kind == "research" else "events"})
+    if _citizens_on():
+        for spot in reversed(citizens.get(runstate.campaign.ui)["spots"]):
+            rows.append({"season": spot["season"], "era": "", "type": "citizens",
+                         "text": f"{spot['name']}: {spot['line']}"})
+    rows.sort(key=lambda row: row["season"], reverse=True)
+    return json.dumps(rows)

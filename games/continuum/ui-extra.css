@@ -38,3 +38,18 @@ html[data-theme="light"] .cx-toast { background: #fff4dc; color: #2a1d0a; }
 .cx-options { list-style: none; margin: 0.5rem 0 0; padding: 0; max-height: 22rem; overflow: auto; }
 .cx-option { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0.6rem; border-radius: 6px; cursor: pointer; }
 .cx-option[aria-selected="true"], .cx-option:hover { background: rgba(216, 164, 92, 0.28); }
+
+/* --- Desktop: docked log (R4-COPC-7) --------------------------------------------------- */
+.cx-logdock { position: fixed; z-index: 90; top: 10.5rem; right: 0.75rem; bottom: 5.5rem; width: 19rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0.6rem 0.7rem; border-radius: 12px; background: #16151d; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.45); }
+.cx-logdock[hidden] { display: none; }
+.cx-logdock-head { display: flex; justify-content: space-between; align-items: center; }
+.cx-logdock h2 { margin: 0; font-size: 1rem; }
+.cx-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.cx-chip { width: auto; margin: 0; padding: 0.3rem 0.65rem; font-size: 0.75rem; border-radius: 999px; }
+.cx-chip[aria-pressed="true"] { background: #d8a45c; color: #1b1206; font-weight: 700; }
+.cx-loglist { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; font-size: 0.82rem; }
+.cx-logrow { padding: 0.4rem 0; border-bottom: 1px solid rgba(216, 164, 92, 0.2); }
+.cx-logrow p { margin: 0.15rem 0 0; }
+body.cx-logdock-open #pc-stage { margin-right: 20rem; }
+@media (max-width: 1099px) { .cx-logdock-button { display: none !important; } }
+html[data-theme="light"] .cx-logdock { background: #fffaf0; color: #2a1d0a; }
