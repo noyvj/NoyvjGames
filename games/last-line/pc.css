@@ -6,7 +6,7 @@ html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
 #pc-stagebar #stats { margin: 0; }
 #pc-stage > #board-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
 #pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(16rem, 26vw, 24rem); }
-#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side { position: relative; min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
 #pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
 html[data-layout="pc"] .play-area { display: none; }
 html[data-layout="pc"] #board-panel { display: grid; grid-template-columns: minmax(0, max(18rem, calc(100vh - 23rem))) minmax(13rem, 1fr);
