@@ -30,3 +30,16 @@ def test_top_strip_shows_round_funds_and_gap_and_turns_bold_when_short(base):
         assert "m-strip--short" not in strip.get_attribute("class")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+def test_emissions_line_fills_as_emissions_grow(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        line = page.locator("#m-emissions")
+        assert line.get_attribute("aria-valuenow") == "0"
+        for element_id in ["coal-build-button", "coal-build-button", "advance-round-button"]:
+            click(page, element_id)
+        assert int(line.get_attribute("aria-valuenow")) > 0
+        assert page.locator(".m-emissions-fill").bounding_box()["width"] > 0
+        assert line.bounding_box()["y"] == 0 and page.page_errors == []
+        browser.close()

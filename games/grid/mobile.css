@@ -10,4 +10,8 @@
   .m-strip--short { font-weight: 800; border-bottom: 3px solid #ffa562; }
   .m-strip--short .m-gap { color: #ffc08f; font-size: 0.9rem; }
   body.has-m-strip { padding-top: 40px; }
+
+  /* R4-GRMO-9: emissions along the top edge. */
+  .m-emissions { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 9999; background: rgba(255, 255, 255, 0.14); }
+  .m-emissions-fill { display: block; height: 100%; background: #ff7a5c; }
 }

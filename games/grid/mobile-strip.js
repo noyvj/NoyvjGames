@@ -37,5 +37,23 @@
     strip.classList.toggle("m-strip--short", state.short);
   });
 
-  window.GridPhoneStrip = { element: strip, gap, phone, gapState };
+  // R4-GRMO-9: emissions as a thin line along the very top edge that fills as they grow.
+  const line = View.el("div", "m-emissions m-only");
+  line.id = "m-emissions";
+  line.setAttribute("role", "meter");
+  line.setAttribute("aria-label", "Total emissions");
+  line.setAttribute("aria-valuemin", "0");
+  const fill = View.el("span", "m-emissions-fill");
+  line.appendChild(fill);
+  document.body.appendChild(line);
+  View.on((data) => {
+    const share = Math.min(1, data.emissions / data.emissions_max);
+    fill.style.width = `${(share * 100).toFixed(1)}%`;
+    line.setAttribute("aria-valuemax", String(data.emissions_max));
+    line.setAttribute("aria-valuenow", String(Math.round(Math.min(data.emissions, data.emissions_max))));
+    line.setAttribute("aria-valuetext", `${View.number(data.emissions)} emissions`);
+    line.title = `Emissions ${View.number(data.emissions)} of ${View.number(data.emissions_max)}`;
+  });
+
+  window.GridPhoneStrip = { element: strip, gap, line, phone, gapState };
 })();
