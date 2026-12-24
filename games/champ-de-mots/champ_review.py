@@ -30,7 +30,7 @@ from champ_reports import (
     _dispatch_report, _notify_visual_style_context, _plot_pronunciation_report_payload,
     _typed_wrong_report_payload,
 )
-from champ_leech import _with_highlights
+from champ_leech import _with_highlights, answer_timer_start, note_answer_time
 from champ_water_pool import (
     LISTEN_HIDDEN_PROMPT, WATER_EMPTY_MESSAGE, WATER_LISTEN_MODE, WATER_LISTEN_VARIANTS, WATER_MODES,
     WATER_MODE_FORMAT, WATER_TYPED_MODE, water_session_plots,
@@ -116,6 +116,7 @@ def _advance_review_question():
     )
     runstate.review_result = None
     runstate.review_water_kind = None
+    answer_timer_start("review")
     if runstate.review_mode == WATER_LISTEN_MODE:
         runstate.review_listen_revealed = False
         speak_french(runstate.review_question["prompt"])
@@ -184,6 +185,7 @@ def submit_review_answer(given):
     runstate.review_result = check_answer(
         runstate.review_question, given, tier=tier, accent_sensitive=runstate.ACCENT_SENSITIVE
     )
+    note_answer_time("review", runstate.review_result)
     runstate.review_score["total"] += 1
     _quest_note("review")
     if runstate.review_question.get("variant") == V_GENDER_TAG:
