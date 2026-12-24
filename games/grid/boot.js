@@ -170,6 +170,9 @@ async function startEngine(loading) {
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
   loading.done(); // game.py sets its own button states as it starts
+  // A script that ran Python while the files above were still being written leaves Python with a stale folder listing
+  // ("No module named 'seed'"); forget it before the game imports its modules.
+  pyodide.runPython("import importlib; importlib.invalidate_caches()");
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {
