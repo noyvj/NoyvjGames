@@ -135,3 +135,37 @@ def test_right_clicking_a_goods_category_offers_four_jobs(base):
         assert "no record yet" in page.inner_text(".loop-pop-card") or "best score" in page.inner_text(".loop-pop-card")
         assert page.page_errors == []
         browser.close()
+
+
+def open_from_menu(page, label):
+    page.click("#pc-menu-button")
+    page.click("#pc-menu-panel >> text=" + label)
+
+
+def test_the_split_view_shows_diagram_and_table_with_a_movable_divider(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#advance-cycle-button")
+        open_from_menu(page, "Split view")
+        page.wait_for_selector("#loop-split-panel .loop-split-map svg")
+        assert page.locator("#loop-split-panel tbody tr").count() == 2
+        divider = page.locator(".loop-split-divider")
+        divider.press("ArrowLeft")
+        assert divider.get_attribute("aria-valuenow") == "53"
+        box = divider.bounding_box()
+        page.mouse.move(box["x"] + 4, box["y"] + 50)
+        page.mouse.down()
+        page.mouse.move(box["x"] - 160, box["y"] + 50, steps=4)
+        page.mouse.up()
+        assert int(divider.get_attribute("aria-valuenow")) < 45
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#loop-split-panel")
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_the_goods_chips_sit_in_the_side_column(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        assert page.evaluate("document.getElementById('pc-side').contains(document.getElementById('loop-goods-box'))")
+        browser.close()

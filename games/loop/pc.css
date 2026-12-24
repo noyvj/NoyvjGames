@@ -183,3 +183,15 @@ html[data-layout="pc"] #slot-switcher .slot-rename:not([open]) { align-self: cen
 .loop-pop-card ol { margin: 0 0 0.5rem; padding-left: 1.2rem; }
 .loop-pop-card td, .loop-pop-card th { padding: 0.15rem 0.5rem; text-align: left; }
 html[data-theme="light"] .loop-pop { background: #fbf6ec; color: #1b1710; }
+/* Split view. */
+.pc-window-frame:has(> #loop-split-panel) { width: min(1100px, 95vw); }
+#loop-split-panel { padding: 0.6rem; }
+.loop-split { display: grid; grid-template-columns: 58% 12px minmax(0, 1fr); align-items: stretch; height: min(66vh, 34rem); }
+.loop-split > .loop-split-map { left: auto; width: auto; transform: none; margin: 0; padding: 0.5rem; min-width: 0; overflow: auto; }
+.loop-split-divider { cursor: col-resize; touch-action: none; margin: 0 3px; border-radius: 4px; background: rgba(169, 195, 255, 0.35); }
+.loop-split-divider:hover, .loop-split-divider:focus-visible { background: #a9c3ff; }
+.loop-split-table { min-width: 0; overflow: auto; }
+.loop-split-table table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.loop-split-table th, .loop-split-table td { padding: 0.2rem 0.4rem; text-align: right; border-bottom: 1px solid rgba(160, 160, 180, 0.25); }
+.loop-split-table th[scope="row"] { text-align: left; }
+.loop-split-table caption { text-align: left; font-weight: 700; padding: 0 0 0.3rem; }

@@ -10,6 +10,7 @@ from loop_career import career_best
 from loop_bridge import _confirm_dialog_ask, _haptic, _setting_number
 from loop_handlers import _run_action
 from loop_planner import _clone_chain
+from loop_visual_maps import supply_map_visual_html
 from loop_rules import (
     BUY_KINDS, BUY_LABELS, CATEGORY_LOOP_DETAIL, CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT, GOODS_CATEGORIES,
 )
@@ -185,4 +186,18 @@ def goods_compare(category):
         "current": category == chain.goods_category,
         "rows": rows,
         "best": ", ".join(notes) if notes else "no record yet",
+    })
+
+
+def split_view_data():
+    """The split view (JSON): the chain drawing and the materials of each cycle, newest last."""
+    chain = runstate.chain
+    keys = ("cycle", "extraction", "repair", "reuse", "recycle", "trade")
+    return json.dumps({
+        "svg": supply_map_visual_html(),
+        "rows": [{k: row[k] for k in keys} for row in chain.ledger[-40:]],
+        "now": {
+            "cycle": chain.cycle_number, "extraction": chain.new_extraction_needed(), "repair": chain.measure_supply("repair"),
+            "reuse": chain.measure_supply("reuse"), "recycle": chain.measure_supply("recycle"), "trade": chain.imported_supply(),
+        },
     })
