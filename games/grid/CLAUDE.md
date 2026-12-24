@@ -49,6 +49,7 @@ The old 347 KB `game.py`, the big `index.html` and `style.css` were cut into fil
 
 | File | Size | What it holds, and when to ask for it |
 |------|------|---------------------------------------|
+| `grid_viewdata.py` | 4 KB | The JSON the page scripts draw with (R4-GRPC / R4-GRMO), written into `#grid-view-data` on each redraw. Read only. |
 | `grid_rules.py` | 24 KB | Grid's numbers and tables: costs, capacities, emissions factors, wear tiers, scenarios, grants, the career tree, default settings. Data only. Ask for this file to change a price, a rate, a threshold or a table. |
 | `grid_runstate.py` | 4 KB | The live state: every module variable that gets REPLACED while playing (`state`, `career`, `prefs`, the panel-open flags and message strings ...) plus `LIVE_NAMES`. Ask for it to add a new rebound variable. |
 | `grid_state_round.py` | 20 KB | GridState, part 2 of 3 (a mixin): the round itself. advance_round and what it runs: arbitrage, the regional grid, the emergency, scheduled maintenance, revenue-capacity and weather maths. |
@@ -158,3 +159,11 @@ How its pieces plug in (modules, hooks, save keys) is in `NOTES.md`, section "Th
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
 - **Z-6 Weekly challenge.** `grid_weekly.py` (a `weekly_lib.Adapter` over `shared/weekly.py`, wired in `game.py`, `boot.js` and the renderer): the corner card shows only in this game's hub-picked week, checks only once the player takes it on (`noyvj-weekly-v1`, per device), never touches a save and never says missed. Details in `NOTES.md`; tests `tests/test_weekly.py`.
+
+## Page scripts for the Desktop and phone layouts (R4-GRPC, R4-GRMO, 2026-12-25)
+
+All draw from `grid_viewdata.py` through `grid-view.js` (`GridView.data`, `GridView.press(buttonId)`); they never change the grid except by pressing the page's own buttons. Both pages load them; each returns early on the wrong layout.
+- Shared: `supply-chart.js`, `grid-tools.css`.
+- Desktop only (`pc.css`): `pc-plants.js` (hover card, plant menu, number keys), `pc-keys.js` (F-key bar, Plan Table window), `pc-layouts.js` (F1/F2 layouts), `pc-map.js` (parts bin and grid map).
+- Phone only, 640px and below (`mobile.css`): `mobile-strip.js`, `mobile-sheet.js`, `mobile-warning.js`, `mobile-cards.js` (swipe to build is opt-in), `mobile-home.js`, `mobile-weather.js`, `mobile-gauges.js`, `mobile-chart.js`.
+- `index.html` is near its 18,000-token cap: build new pieces in a script, not in the markup.
