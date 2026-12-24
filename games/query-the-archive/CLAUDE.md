@@ -15,7 +15,7 @@ Source: the Quick ideas round (G2), owner-approved: "learn simple database queri
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Seeded archive and twin, read-only guard, checker, chapter 1 (6 slips) with near-miss and safety proofs | Not started |
+| 1 | Engine | Seeded archive and twin, read-only guard, checker, chapter 1 (6 slips) with near-miss and safety proofs | Done |
 | 2 | Clerk UI | Editor, clause chips, result table, slip stamp, save contract. Playable slice | Not started |
 | 3 | Chapters 2-4, drawer, hints | 18 more slips, Clause Drawer, hint ladder, three-goals strip | Not started |
 | 4 | Chapters 5-6 | 12 more slips (36 in all), grouping and joins. First complete game | Not started |
