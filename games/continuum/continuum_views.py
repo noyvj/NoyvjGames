@@ -62,39 +62,57 @@ def update_views_panel(effects=None):
         )
         document.getElementById(f"views-{tab}").hidden = tab != runstate.views_tab
     if runstate.views_tab == "dashboard":
-        container = document.getElementById("views-dashboard")
-        container.innerHTML = ""
-        done, total, _percent = tree_completion()
-        # K-27/K-16: sparklines, deltas and the "why did that change" hover
-        # come from the per-season stat history. A Look Back shows a past
-        # snapshot, which that history does not describe, so they are left out.
-        history = statlog.rows(runstate.campaign.ui) if runstate.campaign.revisiting is None else []
-        container.className = "views-dashboard views-dashboard--spark" if history else "views-dashboard"
-        sections = views.dashboard(
-            runstate.state, effects, (done, total), techdebt.get(runstate.campaign.ui) if runstate.campaign.revisiting is None else None
-        )
-        if runstate.campaign.revisiting is None:
-            sections = sections + _extra_dashboard_sections()
-        for section in sections:
-            block = document.createElement("div")
-            block.className = "views-dash-section"
-            heading = document.createElement("h3")
-            heading.className = "summary-eras-heading"
-            heading.innerText = section["title"]
-            block.appendChild(heading)
-            for label, value in section["rows"]:
-                block.appendChild(_dashboard_row(label, value, history, effects))
-            container.appendChild(block)
+        _fill_dashboard(document.getElementById("views-dashboard"), effects)
     elif runstate.views_tab == "map":
-        hazard = _debt_hazard()
-        sites = [] if _resting() else heritage.sites_before(runstate.state.era, runstate.campaign.ui)
-        document.getElementById("views-map-svg").innerHTML = views.civic_map_svg(runstate.state, hazard, sites) + geography.map_svg(
-            geography.generate(_geo_seed())
-        )
-        document.getElementById("views-map-caption").innerText = views.map_caption(runstate.state, hazard)
+        _fill_map(document.getElementById("views-map-svg"), document.getElementById("views-map-caption"))
     else:
-        document.getElementById("views-flow-svg").innerHTML = views.flow_svg(runstate.state, runstate.state.last_report)
-        document.getElementById("views-flow-caption").innerText = views.flow_caption(runstate.state.last_report)
+        _fill_flow(document.getElementById("views-flow-svg"), document.getElementById("views-flow-caption"))
+
+
+def render_view_panes(dashboard, map_svg, map_caption, flow_svg, flow_caption):
+    """R4-COPC-4: draws all three views at once into the given elements (the Desktop page's mission control)."""
+    _fill_dashboard(dashboard, current_effects())
+    _fill_map(map_svg, map_caption, "-panes")
+    _fill_flow(flow_svg, flow_caption)
+
+
+def _fill_dashboard(container, effects):
+    container.innerHTML = ""
+    done, total, _percent = tree_completion()
+    # K-27/K-16: sparklines, deltas and the "why did that change" hover
+    # come from the per-season stat history. A Look Back shows a past
+    # snapshot, which that history does not describe, so they are left out.
+    history = statlog.rows(runstate.campaign.ui) if runstate.campaign.revisiting is None else []
+    container.className = "views-dashboard views-dashboard--spark" if history else "views-dashboard"
+    sections = views.dashboard(
+        runstate.state, effects, (done, total), techdebt.get(runstate.campaign.ui) if runstate.campaign.revisiting is None else None
+    )
+    if runstate.campaign.revisiting is None:
+        sections = sections + _extra_dashboard_sections()
+    for section in sections:
+        block = document.createElement("div")
+        block.className = "views-dash-section"
+        heading = document.createElement("h3")
+        heading.className = "summary-eras-heading"
+        heading.innerText = section["title"]
+        block.appendChild(heading)
+        for label, value in section["rows"]:
+            block.appendChild(_dashboard_row(label, value, history, effects))
+        container.appendChild(block)
+
+
+def _fill_map(svg_holder, caption, suffix=""):
+    hazard = _debt_hazard()
+    sites = [] if _resting() else heritage.sites_before(runstate.state.era, runstate.campaign.ui)
+    svg = views.civic_map_svg(runstate.state, hazard, sites) + geography.map_svg(geography.generate(_geo_seed()))
+    # a second copy of the map on the page needs its own pattern id
+    svg_holder.innerHTML = svg.replace("map-hazard-hatch", "map-hazard-hatch" + suffix) if suffix else svg
+    caption.innerText = views.map_caption(runstate.state, hazard)
+
+
+def _fill_flow(svg_holder, caption):
+    svg_holder.innerHTML = views.flow_svg(runstate.state, runstate.state.last_report)
+    caption.innerText = views.flow_caption(runstate.state.last_report)
 
 
 def _dashboard_row(label, value, history, effects):

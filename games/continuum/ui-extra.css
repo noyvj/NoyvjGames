@@ -1,5 +1,5 @@
 /* Styles for the pointer and touch views (ui-bridge.js, pc-*.js, phone-*.js). Loaded after style.css. */
-.cx-overlay { position: fixed; inset: 0; z-index: 1500; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(4, 3, 8, 0.55); }
+.cx-overlay { position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(4, 3, 8, 0.55); }
 .cx-overlay[hidden] { display: none !important; }
 .cx-dialog { width: min(44rem, 100%); max-height: min(86vh, 40rem); display: flex; flex-direction: column; background: #16151d; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.45); border-radius: 14px; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55); }
 .cx-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.8rem 0.6rem 1rem; border-bottom: 1px solid rgba(216, 164, 92, 0.3); }
@@ -10,7 +10,7 @@
 .cx-row > :first-child { flex: 1 1 14rem; min-width: 0; }
 .cx-row button { width: auto; margin: 0; }
 .cx-dim { opacity: 0.75; }
-.cx-toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 1700; max-width: min(30rem, 92vw); margin: 0; padding: 0.5rem 0.9rem; border-radius: 10px; background: #2a2016; color: #fbefd8; border: 1px solid #a9783e; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.cx-toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 5200; max-width: min(30rem, 92vw); margin: 0; padding: 0.5rem 0.9rem; border-radius: 10px; background: #2a2016; color: #fbefd8; border: 1px solid #a9783e; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .cx-toast--show { opacity: 1; }
 .reduce-motion .cx-toast { transition: none; }
 
@@ -62,3 +62,22 @@ html[data-theme="light"] .cx-logdock { background: #fffaf0; color: #2a1d0a; }
 .cx-slot-info { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 0.82rem; }
 .cx-slot-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem; }
 .cx-slot-actions button { width: auto; margin: 0; padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+
+/* --- Desktop: mission control (R4-COPC-4) ------------------------------------------- */
+.cx-overlay--full { padding: 0.5rem; }
+.cx-overlay--full .cx-dialog { width: 100%; height: 100%; max-height: none; }
+.cx-overlay--full .cx-dialog-head { padding-right: 10rem; } /* the save widget floats over the top right corner */
+.cx-overlay--full .cx-dialog-body { flex: 1; min-height: 0; overflow: hidden; padding: 0.5rem; }
+.cx-mission-grid { display: grid; grid-template-columns: var(--cx-left, 40%) 0.6rem minmax(0, 1fr); height: 100%; }
+.cx-pane-stack { display: grid; grid-template-rows: var(--cx-top, 55%) 0.6rem minmax(0, 1fr); min-height: 0; min-width: 0; }
+.cx-pane { overflow: auto; min-width: 0; min-height: 0; padding: 0.5rem 0.7rem; border: 1px solid rgba(216, 164, 92, 0.3); border-radius: 10px; }
+.cx-pane-title { margin: 0 0 0.4rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.cx-pane--map, .cx-pane--flow { display: flex; flex-direction: column; }
+.cx-pane--map > div, .cx-pane--flow > div { flex: 1 1 8rem; min-height: 8rem; }
+.cx-pane--map .views-svg, .cx-pane--flow .views-svg { height: 100%; width: 100%; }
+.cx-pane--map .views-svg + .views-svg { height: auto; }
+.cx-divider { position: relative; touch-action: none; }
+.cx-divider--left { cursor: col-resize; }
+.cx-divider--top { cursor: row-resize; }
+.cx-divider::after { content: ""; position: absolute; inset: 0.2rem; border-radius: 2px; background: rgba(216, 164, 92, 0.35); }
+.cx-divider:hover::after, .cx-divider:focus-visible::after { background: #d8a45c; }

@@ -156,3 +156,32 @@ def test_local_slots_save_load_and_ask_before_overwriting(base):
         assert page.evaluate(season) == 1 and page.locator("#cx-slots").is_hidden()
         assert page.errors == []
         browser.close()
+
+
+def test_mission_control_tiles_the_three_views_with_keyboard_and_mouse_dividers(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        page.evaluate("() => pyodide.globals.get('on_advance_season')()")  # the flow diagram needs one season
+        page.click("#pc-mission-button")
+        page.wait_for_selector("#cx-mission:visible")
+        assert page.locator("#cx-mission .views-dash-section").count() > 1
+        assert page.locator("#cx-mission .cx-pane--map svg").count() >= 1
+        assert page.locator("#cx-mission .cx-pane--flow svg").count() == 1
+        width = "() => document.querySelector('.cx-pane--dash').getBoundingClientRect().width"
+        before = page.evaluate(width)
+        page.focus(".cx-divider--left")
+        page.keyboard.press("ArrowRight")
+        assert page.evaluate(width) > before
+        bar = page.locator(".cx-divider--top").bounding_box()
+        top = "() => document.querySelector('.cx-pane--map').getBoundingClientRect().height"
+        before = page.evaluate(top)
+        page.mouse.move(bar["x"] + 20, bar["y"] + 3)
+        page.mouse.down()
+        page.mouse.move(bar["x"] + 20, bar["y"] - 60, steps=4)
+        page.mouse.up()
+        assert page.evaluate(top) < before
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-mission").is_hidden()
+        assert page.errors == []
+        browser.close()
+
