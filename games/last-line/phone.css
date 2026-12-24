@@ -11,3 +11,12 @@
   .sheet-body .shop-row button { width: 100%; }
   html:not([data-layout="pc"]) .board-view { touch-action: pan-y; }
 }
+.wave-card { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .wave-card:not([hidden]) { display: block; position: fixed; left: 0.5rem; right: 0.5rem; bottom: calc(50px + 4.6rem);
+    z-index: 895; background: var(--panel); border: 3px double var(--ok); border-radius: 14px; padding: 0.5rem 0.7rem; touch-action: none;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35); }
+  .wave-card ul { margin: 0.2rem 0; padding-left: 1.1rem; }
+  .wave-card .note { margin: 0.1rem 0; font-size: 0.75rem; }
+  .wave-card button { width: 100%; }
+}
