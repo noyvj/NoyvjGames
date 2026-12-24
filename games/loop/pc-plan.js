@@ -155,7 +155,7 @@
 
   function wireNode(m) {
     const node = ring.node(m);
-    node.title = "Middle-click: buy 1. Shift-click: buy 10. Enter and Shift+Enter do the same.";
+    node.title = "Middle-click: buy 1. Shift-click: buy 10. Enter and Shift+Enter do the same. Hold Alt (or press V) for a preview.";
     node.addEventListener("mousedown", (e) => { if (e.button === 1 || e.shiftKey) e.preventDefault(); });
     node.addEventListener("auxclick", (e) => { if (e.button === 1) { e.preventDefault(); buy(m, 1); } });
     node.addEventListener("click", (e) => { if (e.shiftKey) { e.preventDefault(); buy(m, 10); } });
@@ -167,11 +167,61 @@
     });
   }
 
+  // --- hold Alt over a node (or press V on it): a ghost of one more unit, nothing is bought --------------------------
+  let over = null; // the node under the pointer or holding focus
+  let ghost = null; // the measure whose ghost is showing
+  let card = null;
+
+  function showGhost(m) {
+    if (!state || !card) return;
+    const preview = bus.read("preview_split", JSON.stringify({ [m]: 1 }));
+    const measure = state.measures[m];
+    const pct = (v) => Math.round(v * 100) + "%";
+    card.textContent = preview.bought[m]
+      ? "One more " + measure.label + " (" + measure.cost + "): circular " + pct(preview.before.fraction) + " → " + pct(preview.fraction) +
+        ", new material " + ring.fmt(preview.before.extraction) + " → " + ring.fmt(preview.extraction) + ", material bill " +
+        Math.round(preview.before.bill) + " → " + Math.round(preview.bill) + ", funds " + Math.round(preview.before.funds) + " → " +
+        Math.round(preview.funds) + ". Not bought."
+      : "One more " + measure.label + " costs " + measure.cost + ", which you can't buy right now.";
+    card.hidden = false;
+    ghost = m;
+    ring.update(state, preview);
+    ring.element().classList.add("loop-ring--ghost");
+  }
+
+  function hideGhost() {
+    if (!ghost) return;
+    ghost = null;
+    card.hidden = true;
+    ring.element().classList.remove("loop-ring--ghost");
+    draw();
+  }
+
+  function wireGhost(m) {
+    const node = ring.node(m);
+    const enter = (e) => { over = m; if (e.altKey) showGhost(m); };
+    const leave = () => { if (over === m) over = null; if (ghost === m) hideGhost(); };
+    node.addEventListener("pointerenter", enter);
+    node.addEventListener("pointermove", (e) => { if (e.altKey && ghost !== m) enter(e); });
+    node.addEventListener("pointerleave", leave);
+    node.addEventListener("focus", () => { over = m; });
+    node.addEventListener("blur", leave);
+    node.addEventListener("keydown", (e) => {
+      if (e.key.toLowerCase() !== "v" || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      if (ghost === m) hideGhost(); else showGhost(m);
+    });
+  }
+
+  document.addEventListener("keydown", (e) => { if (e.key === "Alt" && over && !bus.blocked()) { e.preventDefault(); showGhost(over); } });
+  document.addEventListener("keyup", (e) => { if (e.key === "Alt" && ghost) { e.preventDefault(); hideGhost(); } });
+  window.addEventListener("blur", hideGhost);
+
   function build() {
     if (bar) return true;
     const host = ring.build();
     if (!host) return false;
-    MEASURES.forEach((m) => { grips[m] = grip(m); host.append(grips[m]); wireNode(m); });
+    MEASURES.forEach((m) => { grips[m] = grip(m); host.append(grips[m]); wireNode(m); wireGhost(m); });
     const rows = MEASURES.map((m) => el("span", { class: "loop-plan-row" },
       el("span", { text: m.charAt(0).toUpperCase() + m.slice(1) }),
       el("button", { type: "button", class: "secondary", "data-step": m + "-less", "aria-label": "Plan one less " + m, text: "−", onclick: () => set(m, plan[m] - 1) }),
@@ -183,12 +233,15 @@
       el("div", { class: "loop-plan-actions" },
         el("button", { type: "button", class: "primary loop-plan-buy", id: "loop-plan-buy", onclick: () => bus.call("apply_split", JSON.stringify(plan)) }),
         el("button", { type: "button", class: "secondary loop-plan-clear", text: "Clear plan", onclick: () => { clear(); draw(); } })));
-    host.after(bar);
+    card = el("p", { class: "loop-ghost-card", role: "status" });
+    card.hidden = true;
+    host.after(card, bar);
     buildSaved();
     return true;
   }
 
   bus.onRender(() => {
+    hideGhost();
     state = bus.read("ring_state");
     if (!state || !build()) return;
     const now = state.cycle + ":" + JSON.stringify(state.buys_now);

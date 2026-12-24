@@ -72,3 +72,19 @@ def test_middle_click_buys_one_and_shift_click_buys_ten(base):
         assert page.inner_text("#cycle-display") == "Cycle 1"
         assert page.page_errors == []
         browser.close()
+
+
+def test_alt_over_a_node_shows_a_ghost_and_buys_nothing(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        node = page.locator("#loop-ring-node-recycle")
+        node.scroll_into_view_if_needed()
+        node.hover()
+        page.keyboard.down("Alt")
+        page.wait_for_selector(".loop-ghost-card:visible")
+        assert "0% → 10%" in page.inner_text(".loop-ghost-card")
+        page.keyboard.up("Alt")
+        assert not page.is_visible(".loop-ghost-card")
+        assert page.inner_text("#recycle-count") == "0" and page.inner_text("#funds-display") == "Funds: 300"
+        assert page.page_errors == []
+        browser.close()

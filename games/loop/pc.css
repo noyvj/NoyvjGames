@@ -162,3 +162,5 @@ html[data-layout="pc"] #slot-switcher .slot-rename:not([open]) { align-self: cen
 .loop-saved-row span { flex: 1 1 auto; min-width: 0; }
 .loop-saved-row button { margin: 0; padding: 0.25rem 0.55rem; }
 .loop-saved-note { margin: 0.35rem 0 0; }
+.loop-ghost-card { margin: 0 0 0.6rem; padding: 0.45rem 0.6rem; border: 2px dashed #ffd479; border-radius: 10px; font-size: 0.82rem; }
+.loop-ring--ghost .loop-flow--plan { opacity: 0.6; }
