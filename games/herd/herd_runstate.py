@@ -136,6 +136,8 @@ crate_shelf = []
 crates_opened = 0
 crate_opening = None  # one tick (never saved): the prize just taken, so the next render plays the lid animation once
 challenge_medals = {}
+# GF-4: ids of the rival ranches this device has beaten (kept for good, like the medals).
+rivals_beaten = []
 
 
 sandbox_active = False
@@ -192,6 +194,7 @@ LIVE_NAMES = (
     "crates_opened",
     "crate_opening",
     "challenge_medals",
+    "rivals_beaten",
     "sandbox_active",
     "_sandbox_real",
 )

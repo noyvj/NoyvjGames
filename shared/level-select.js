@@ -423,11 +423,16 @@
     }
 
     function complete(levelId, result) {
+      const wasDone = state.done.indexOf(levelId) !== -1;
       const outcome = recordResult(levels, state, levelId, result);
       if (!outcome.changed) return false;
       state = outcome.state;
       persist();
       paint();
+      // AU-3: a newly completed level (not a better best) is announced once, for shared/sfx-cues.js.
+      if (!wasDone && state.done.indexOf(levelId) !== -1) {
+        try { document.dispatchEvent(new CustomEvent("noyvj-level-complete")); } catch (e) { /* no events: nothing to do */ }
+      }
       return true;
     }
 

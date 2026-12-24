@@ -19,7 +19,7 @@ PLEDGE = (
     "Nothing is timed. There is no clock, no energy and no streak: a lesson takes as long as you like.",
     "Nothing is lost. A wrong answer ends nothing, a cleared lesson stays cleared, and you can train again as often as you like.",
     "No luck. Training is the same every time: the same switches on the same cases always grow the same tree. Every lesson was proved by a program to be clearable, and to need a sensible choice of features.",
-    "No sound, no pictures from anywhere else (Pip is drawn by the page), no purchases, no leaderboards and no ads inside a lesson.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No pictures from anywhere else (Pip is drawn by the page), no purchases, no leaderboards and no ads inside a lesson.",
 )
 
 HOW = (

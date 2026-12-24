@@ -106,7 +106,7 @@
       },
       {
        "n": "Cm5",
-       "text": "**Champ: should the farm layout sandbox's decor (L-11) be earned by achievements (coin-free, matching your answer to La3)?** Recommended: yes.",
+       "text": "**Champ: the farm decor (L-11) is now built as bought with watering coins, following your La3 answer. Is that right, or should it be earned by achievements instead?** Recommended: yes, keep it coin-bought.",
        "answered": false
       },
       {
@@ -412,6 +412,31 @@
       {
        "n": "PM2",
        "text": "**Pattern Match: par is the shortest pattern found, so it can be shorter and odder-looking than the shown answer. Is that OK?** Recommended: yes, as long as the shown answer is enough to clear the tape.",
+       "answered": false
+      },
+      {
+       "n": "Cm6",
+       "text": "**Champ: should a right answer in the village also water its plot, as Market day and Voyage do? (Now it only adds to the practice score, like the crossword.)** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Af9",
+       "text": "**Aftermath: an Extended Run pays far more knowledge than a 7-event run (about 10 times the resources). Scale its knowledge down with the custom-rules multiplier?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Af10",
+       "text": "**Aftermath's Mutation of the Day uses gentler numbers than the TODO example (the example paid about 46% more than a normal run). Keep the gentler ones?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Th9",
+       "text": "**May the backend keep a \"degrees saved\" field for the daily Cold Case, so Thaw can show how you compare (GG-7)?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Th10",
+       "text": "**May Thaw's research item GG-3 come off hold, with 1 credit per finished ladder run or Cold Case and upgrades costing 1, 2, 2 and 3?** Recommended: yes.",
        "answered": false
       }
      ]

@@ -5,7 +5,7 @@ PLEDGE = (
     "A failed run costs nothing. The robot stops where it went wrong, says why, and your list is still there to fix.",
     "Progress is only ever added. Medals go up and never down, and nothing expires or can be missed.",
     "No randomness anywhere: the same list in the same room always does the same thing.",
-    "No audio, no ads inside the game, no purchases, and no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No ads inside the game, no purchases, and no leaderboards.",
     "Hints are free and never touch a medal. The answer is one tap away whenever you want it.",
 )
 

@@ -4,27 +4,27 @@
   "changes": [
     {
       "date": "2026-12-24",
+      "subject": "Backend: L-12 Champ farm visits (opt-in farm picture, read-only visit by code, care packages; export and deletion covered)"
+    },
+    {
+      "date": "2026-12-24",
+      "subject": "Merge social batch (FY-55 friend run codes, FY-D5, CH-6 claim reports, Y-11 feed, Z-8 cameos, C-25 Grid grade); tick C-25, Z-8, Y-11, CH-6, FY-D5; FOR-YOU So1-So4"
+    },
+    {
+      "date": "2026-12-24",
       "subject": "Merge cross-game hub batch (H-24 next-up chip, D-16 readability switches, Y-6 game info pages, Y-7, Y-8, Y-23)"
     },
     {
       "date": "2026-12-24",
-      "subject": "Y-17: follow games and get a mark when they update (signed-in players)"
+      "subject": "Y-11: \"Around the site this week\" activity feed in the lobby (numbers only; usernames opt-in, off by default; terms page updated)"
     },
     {
       "date": "2026-12-24",
-      "subject": "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
+      "subject": "CH-6: Chronicle claim reports can be sent and marked done on the admin page (anonymous; terms page updated)"
     },
     {
       "date": "2026-12-24",
-      "subject": "Z-2: asynchronous challenge links (POST/GET /challenges, shared/challenge.js, Signal as the first game, friend-beat-you note on the hub)"
-    },
-    {
-      "date": "2026-12-24",
-      "subject": "Y-4: account friends list (add by username, mutual accept, opt-in last-played and run of days, friends-only profiles, no messages)"
-    },
-    {
-      "date": "2026-10-09",
-      "subject": "Backend: reserved owner name, ratings summary, problem reports, player profiles (FY-16, Y-31, Z-17 partial, Z-7 partial, Y-1; agent-built, reviewed)"
+      "subject": "FY-D5: Report a problem can attach the run's replay code (opt-in box, shown in the preview; terms page updated)"
     }
   ],
   "generated_by": "scripts/generate-terms-meta.py (from the git history of terms.html)"

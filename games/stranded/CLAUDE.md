@@ -4,7 +4,7 @@ You are Harbour, the plain voice on a thin text line to Ines Varga, a stubborn, 
 
 ## Rules (owner's hard bans, all enforced by tests)
 - No timers, energy, clocks, grinding, daily mechanics or randomness; replies arrive one per tap by default or all at once (a display setting, no timer).
-- No on-screen death, no all-good hero (Ines overrode a warning light and avoids her brother's message), nothing that loses progress, no audio, no leaderboards, no generated images.
+- No on-screen death, no all-good hero (Ines overrode a warning light and avoids her brother's message), nothing that loses progress, no audio files (optional shared chimes only, off by default), no leaderboards, no generated images.
 - Rewinding keeps the map, archive, endings and counters; only the three stats and flags go back (they are the state of that moment).
 
 ## Structure

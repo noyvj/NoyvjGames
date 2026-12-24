@@ -19,7 +19,7 @@ PLEDGE = (
     "Nothing is lost. Step back and Restart are free and unlimited, a delivered bay stays delivered, and a bay can be tried again for fewer moves.",
     "No randomness anywhere: every bay has been checked by a solver to have a way to clear it, and the same thrusts always give the same result.",
     "Hints are free and only come when you ask. The answer is one press away, and the bay still counts.",
-    "No sound and no ads inside the game, no purchases, and no leaderboards. Every state is also written in words, never colour alone.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No ads inside the game, no purchases, and no leaderboards. Every state is also written in words, never colour alone.",
 )
 
 HOW = (

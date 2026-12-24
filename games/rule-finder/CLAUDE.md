@@ -7,7 +7,7 @@ A signal-room sorting game: an old relay lets some items through its gate and st
 
 ## Stack
 - Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only. Python 3.9 locally (Pyodide 3.12): no 3.10+ syntax in engine code.
-- Runs from any static server. No audio files; the only sound would be shared/sfx.js, which this build does not use.
+- Runs from any static server. No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code).
 
 ## Core constraints (do not violate without asking)
 1. The engine is pure and deterministic: no clock, no randomness (a test scans every engine module). `tools/author.py` uses a seeded `random.Random` only to FIND starting examples; the result is frozen into `cases_*.py`.

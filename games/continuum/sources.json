@@ -1,6 +1,6 @@
 {
   "game": "continuum",
-  "updated": "2026-10-10",
+  "updated": "2026-12-24",
   "research": [
     {
       "title": "\"Political Systems\" (Introduction to Anthropology)",
@@ -275,6 +275,11 @@
       "by": "The three.js authors",
       "url": "https://threejs.org/",
       "note": "Draws the low-poly 3D scene for each era (version r128, loaded from a CDN); the game falls back to a flat 2D view when WebGL is unavailable."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
     }
   ]
 }

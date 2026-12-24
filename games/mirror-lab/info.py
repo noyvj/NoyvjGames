@@ -51,7 +51,7 @@ PLEDGE = (
     "Nothing is lost. A piece can always be picked up, a cleared bench stays cleared, and a bench can be tried again with fewer pieces.",
     "No randomness anywhere: every bench has been checked by a solver to have at least one solution, and the same pieces always give the same beams.",
     "Hints are free and only come when you ask. The answer is one press away whenever you want it, and the bench still counts.",
-    "No sound and no ads inside the game, no purchases, and no leaderboards. Every state is also written in words, never colour alone.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No ads inside the game, no purchases, and no leaderboards. Every state is also written in words, never colour alone.",
 )
 
 HOW = (

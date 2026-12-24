@@ -12,6 +12,7 @@ from herd_rules import (
     MIN_COUPLING_RATIO, PLANT_BASED_EMISSIONS_MULTIPLIER, SUPPLY_CHAIN_MAX_UNITS, WELFARE_START,
 )
 from herd_model import pressure_scale, season_for_round
+from herd_mix import factors as mix_factors, herd_methane_factor
 
 
 # ===========================================================================
@@ -60,9 +61,11 @@ def explain_income_nodes():
             herd_children.append(_node("Sustainable certification", f"x{b['certification']:.2f}", "permanent price premium"))
         if abs(b["welfare"] - 1) > 1e-9:
             herd_children.append(_node("Welfare", f"x{b['welfare']:.3f}", f"welfare score {runstate.farm.welfare():.0f} (neutral is {WELFARE_START:.0f})"))
+        if abs(b["mix"] - 1) > 1e-9:
+            herd_children.append(_node("Work split", f"x{b['mix']:.3f}", "time given to the cattle and the plant-based line"))
     nodes = [_node("Herd income", f"{b['herd_income']:.1f}", "", herd_children)]
     if runstate.farm.poultry_size:
-        nodes.append(_node("Poultry flock", _signed(b["poultry"]), f"{runstate.farm.poultry_size} birds, after housing upkeep"))
+        nodes.append(_node("Poultry flock", _signed(b["poultry"]), f"{runstate.farm.poultry_size} birds, after housing upkeep" + (f", x{b['mix_poultry']:.3f} work split" if runstate.farm.mix else "")))
     if runstate.farm.satellite_size:
         nodes.append(_node("Satellite farm", _signed(b["satellite"]), f"{runstate.farm.satellite_size} units"))
     if runstate.farm.supply_chain_investment:
@@ -94,13 +97,15 @@ def explain_income_nodes():
 
 
 def explain_methane_nodes():
+    herd_work, poultry_work = herd_methane_factor(runstate.farm), mix_factors(runstate.farm)[1]  # F-8: 1 while off
     herd = _node(
-        "Herd", f"{runstate.farm.herd_size * runstate.farm.coupling_ratio():.2f}",
-        f"{runstate.farm.herd_size} units x {runstate.farm.coupling_ratio():.2f} each (the coupling ratio)",
+        "Herd", f"{runstate.farm.herd_size * runstate.farm.coupling_ratio() * herd_work:.2f}",
+        f"{runstate.farm.herd_size} units x {runstate.farm.coupling_ratio():.2f} each (the coupling ratio)"
+        + (f", x{herd_work:.3f} work split" if runstate.farm.mix else ""),
     )
     nodes = [herd]
     if runstate.farm.poultry_size:
-        nodes.append(_node("Poultry flock", f"{runstate.farm.poultry_size * runstate.farm.poultry_coupling_ratio():.2f}", f"{runstate.farm.poultry_size} birds x {runstate.farm.poultry_coupling_ratio():.2f} each (methane-equivalent)"))
+        nodes.append(_node("Poultry flock", f"{runstate.farm.poultry_size * runstate.farm.poultry_coupling_ratio() * poultry_work:.2f}", f"{runstate.farm.poultry_size} birds x {runstate.farm.poultry_coupling_ratio():.2f} each (methane-equivalent)" + (f", x{poultry_work:.3f} work split" if runstate.farm.mix else "")))
     if runstate.farm.satellite_size:
         offset = runstate.farm.satellite_offset_fraction()
         nodes.append(_node(

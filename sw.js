@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 140;
+const SW_VERSION = 143;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -137,6 +137,8 @@ const PRECACHE_URLS = [
   "shared/info-footer.js",
   // AU-1: sound made in code (no audio files); games load it, the hub Settings page only writes its keys.
   "shared/sfx.js",
+  "shared/sfx-cues.js",
+  "shared/offline-status.js",
   "shared/sfx.css",
   // H-24: the "next up" achievement chip (games show the closest unearned achievement and its progress).
   "shared/next-achievement.js",
@@ -403,6 +405,11 @@ const PRECACHE_URLS = [
   "games/aftermath/index.html",
   "games/aftermath/style.css",
   "games/aftermath/game.py",
+  "games/aftermath/aftermath_citizens.py",
+  "games/aftermath/aftermath_custom.py",
+  "games/aftermath/aftermath_mutation.py",
+  "games/aftermath/aftermath_profiles.py",
+  "games/aftermath/profiles.js",
   "games/aftermath/aftermath_boss.py",
   "games/aftermath/aftermath_districts.py",
   "games/aftermath/aftermath_districtsui.py",
@@ -459,10 +466,13 @@ const PRECACHE_URLS = [
   "games/herd/herd_crate.py",
   "games/herd/herd_handlers_modes.py",
   "games/herd/herd_ladder.py",
+  "games/herd/herd_rivals.py",
+  "games/herd/community-rival.js",
   "games/herd/herd_modes.py",
   "games/herd/herd_modes_state.py",
   "games/herd/herd_modifiers.py",
   "games/herd/herd_paddocks.py",
+  "games/herd/herd_mix.py",
   "games/herd/herd_snapshot.py",
   "games/herd/legacy-tree.js",
   "games/herd/boot.js",
@@ -470,6 +480,7 @@ const PRECACHE_URLS = [
   "games/herd/community-stat.js",
   "games/herd/copy-and-credits.js",
   "games/herd/feedback.js",
+  "games/herd/farm-card.js",
   "games/herd/herd_achievements.py",
   "games/herd/herd_barns.py",
   "games/herd/herd_blind.py",
@@ -520,6 +531,10 @@ const PRECACHE_URLS = [
   "games/thaw/settings.js",
   "games/thaw/style.css",
   "games/thaw/game.py",
+  "games/thaw/keyboard-focus.js",
+  "games/thaw/scientist-view.js",
+  "games/thaw/thaw_coldcase.py",
+  "games/thaw/thaw_scientist.py",
   "games/thaw/thaw_share.py",
   "games/thaw/thaw_challenge.py",
   "games/thaw/thaw_director.py",
@@ -681,6 +696,15 @@ const PRECACHE_URLS = [
   "games/champ-de-mots/index.html",
   "games/champ-de-mots/style.css",
   "games/champ-de-mots/game.py",
+  "games/champ-de-mots/champ_boss.py",
+  "games/champ-de-mots/champ_crossword.py",
+  "games/champ-de-mots/champ_layout.py",
+  "games/champ-de-mots/champ_minigames_reel.py",
+  "games/champ-de-mots/champ_quiz.py",
+  "games/champ-de-mots/champ_village.py",
+  "games/champ-de-mots/champ_visit.py",
+  "games/champ-de-mots/champ_voyage.py",
+  "games/champ-de-mots/farm-visit.js",
   "games/champ-de-mots/champ_cloze.py",
   "games/champ-de-mots/champ_cloze_data.py",
   "games/champ-de-mots/champ_detective.py",

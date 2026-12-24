@@ -38,7 +38,7 @@ PLEDGE = (
     "Nothing is lost. A mended robot stays mended, a gift waits at the door until you let it in, and taking a robot apart again costs nothing.",
     "No randomness: every robot has been checked to have exactly one right wiring, and the same press always does the same thing.",
     "Hints are free and only come when you ask.",
-    "No sound and no ads inside the game, no purchases, and no leaderboards. Every state is also written in words, never colour alone.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No ads inside the game, no purchases, and no leaderboards. Every state is also written in words, never colour alone.",
 )
 
 HOW = (
