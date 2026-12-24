@@ -112,3 +112,19 @@ def test_reopening_shows_the_level_as_it_was_left(base):
         after = page.evaluate("window.LogicGatesPage.view()")
         assert after["level"]["id"] == before["level"]["id"] and after["board"] == before["board"]
         assert after["stats"]["flips"] == flips
+
+
+def test_the_result_sheet_marks_the_wrong_row_and_sets_the_switches(base):
+    with phone(base) as page:
+        assert "wrong" in page.inner_text("#lg-sheet-btn")
+        page.click("#lg-sheet-btn")
+        assert page.is_visible("#lg-sheet") and page.locator("#lg-sheet-table tr.lg-first-wrong").count() == 1
+        sheet, board = page.locator("#lg-sheet").bounding_box(), page.locator("#board-scroll").bounding_box()
+        assert board["y"] < sheet["y"], "the board stays in sight above the sheet"
+        page.locator("#lg-sheet-table tr.pickable").nth(1).click()
+        assert page.evaluate("window.LogicGatesPage.view().probe.inputs.A") == 1
+        assert no_sideways_scroll(page)
+        page.keyboard.press("Escape")
+        assert page.is_hidden("#lg-sheet")
+        page.evaluate("() => { const p = window.LogicGatesPage; p.send({action: 'pick', pin: 's:in:A'}); p.send({action: 'pick', pin: 'd:out:Y'}); }")
+        assert page.inner_text("#lg-sheet-btn") == "Result: all right"

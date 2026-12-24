@@ -16,3 +16,19 @@
 .lg-move-panel button[aria-pressed="true"] { background: var(--btn-primary); color: var(--on-primary); border-color: var(--hover-edge); }
 .lg-move-panel select { min-height: 44px; }
 .lg-chip.lg-picked-chip rect { stroke: var(--focus); stroke-width: 3.5; stroke-dasharray: 7 3; }
+
+/* the result sheet (phone-sheet.js): sits on top of the chip drawer's handle and under the open drawer */
+.lg-sheet { display: none; }
+@media (max-width: 600px), (pointer: coarse) {
+  html:not([data-layout="pc"]) .lg-sheet { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; max-height: 45vh;
+    background: var(--panel); border-top: 2px solid var(--accent); border-radius: 14px 14px 0 0; padding: 0.5rem 0.7rem; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35); }
+  .lg-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+  .lg-sheet-head p { margin: 0 0 0.4rem; font-weight: 600; font-size: 0.9rem; }
+  .lg-sheet-head button { min-height: 44px; min-width: 44px; }
+  .lg-sheet-table { overflow: auto; min-height: 0; position: relative; }
+  .lg-sheet-table table.truth { min-width: 100%; }
+  .lg-sheet-table table.truth tr.wrong td { background: rgba(255, 120, 100, 0.2); }
+  .lg-sheet-table table.truth tr.lg-first-wrong { outline: 3px solid var(--bad); outline-offset: -3px; }
+  body.lg-sheet-open #game { padding-bottom: 60vh !important; }
+}
+@media (max-width: 600px) { html:not([data-layout="pc"]) .lg-sheet { bottom: 3.5rem; } }
