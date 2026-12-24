@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_lock",
+      "label": "First Lock",
+      "description": "Open your first job."
+    },
+    {
+      "id": "ten_locks",
+      "label": "Ten Locks",
+      "description": "Open 10 jobs."
+    },
+    {
+      "id": "chapter_open",
+      "label": "Chapter Open",
+      "description": "Open all six jobs of one chapter."
+    },
+    {
+      "id": "whole_wall",
+      "label": "Whole Wall",
+      "description": "Open all 36 lockers."
+    },
+    {
+      "id": "wires_down",
+      "label": "Lines Down",
+      "description": "Open 10 Tie Lines modules."
+    },
+    {
+      "id": "right_symbols",
+      "label": "Right Stamps",
+      "description": "Open 10 Stamp Keys modules."
+    },
+    {
+      "id": "steady_dials",
+      "label": "Steady Dials",
+      "description": "Open 8 Pressure Dials modules."
+    },
+    {
+      "id": "lamp_reader",
+      "label": "Lamp Reader",
+      "description": "Open 8 Signal Lamps modules."
+    },
+    {
+      "id": "maze_runner",
+      "label": "Dry Feet",
+      "description": "Open 6 Plate Crossing modules."
+    },
+    {
+      "id": "pim_pair",
+      "label": "Pim Pair",
+      "description": "Open 10 modules playing solo with Pim."
+    },
+    {
+      "id": "together",
+      "label": "Together",
+      "description": "Open a whole job from a two-player seat (a friend, or your own second screen)."
+    },
+    {
+      "id": "five_together",
+      "label": "Five Together",
+      "description": "Open five jobs from a two-player seat."
+    },
+    {
+      "id": "endless_ten",
+      "label": "Endless Ten",
+      "description": "Open 10 Endless jobs."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three hint steps on one module."
+    }
+  ]
+}
