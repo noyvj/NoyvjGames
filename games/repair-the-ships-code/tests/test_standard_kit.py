@@ -48,8 +48,6 @@ def test_every_id_the_scripts_use_exists_in_the_page_and_ids_are_unique():
 
 def test_every_file_the_page_links_exists_in_this_folder_or_shared():
     for ref in re.findall(r'(?:src|href)="((?!https?:|#)[^"]+)"', HTML):
-        if ref == "pc.html":
-            continue
         assert (GAME_DIR / ref.split("?")[0]).resolve().exists(), ref
 
 

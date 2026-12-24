@@ -201,7 +201,8 @@
     setText($("level-bug"), level.bug ? "Bug kind: " + level.bug : "");
     $("helpers-box").hidden = !level.helpers;
     setText($("helpers-code"), level.helpers);
-    var message = A.lastAction === "open" ? "" : A.view.message;
+    var opened = A.lastAction === "open" || ((A.lastAction === "level" || A.lastAction === "next") && A.view.ok);
+    var message = opened ? "" : A.view.message;          // opening a system needs no line: its words are already above
     if (A.lastAction !== "read" && A.lastAction !== "edit") setText($("run-message"), message);
     $("stale-note").hidden = !level.stale;
     $("output-box").hidden = !level.output;

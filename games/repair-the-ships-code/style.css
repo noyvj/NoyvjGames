@@ -104,8 +104,8 @@ button.line-button { flex: 0 0 44px; padding: 0; }
 .tap-code { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2.6; font: 0.9rem ui-monospace, Menlo, Consolas, monospace; }
 button.word { font: inherit; min-width: 1.9rem; min-height: 44px; padding: 0 0.2rem; margin: 0 1px; border-radius: 5px; border-bottom: 3px solid var(--accent); }
 button.picked { outline: 3px solid var(--focus); }
-.tap-options { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 2px solid var(--focus); border-radius: 10px; padding: 0.5rem; margin: 0.5rem 0; background: var(--surface); }
-.tap-options p { flex: 1 0 100%; margin: 0; }
+.tap-options { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; border: 2px solid var(--focus); border-radius: 10px; padding: 0.5rem; margin: 0.5rem 0; background: var(--surface); }
+.tap-options p { margin: 0; }
 button.choice { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre; text-align: left; max-width: 100%; overflow-x: auto; }
 .run-row .primary { flex: 1 1 10rem; font-weight: 700; }
 .run-message { font-weight: 700; min-height: 1.4em; margin: 0.3rem 0; }
