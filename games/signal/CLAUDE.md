@@ -127,7 +127,7 @@ Until that is deployed, `GET /leaderboards/signal/best_streak` returns 404 and t
 - **Windows.** How to Play, Archive, Stats, Achievements, What's New, Settings and About Signal are windows. Composite windows opened from the Menu: Community leaderboard (the shared opt-in mount) and Was Signal fun? (feedback). The tagline is hidden (it is on the opening screen).
 - **Tutorial.** `pc.js` holds `SIGNAL_PC_TUTORIAL_STEPS` (8 steps: chips, board, readings, tool toggle, commit, Menu). It also replaces `window.MobileDock` with an inert stand-in, so resizing the window below 640px never lifts the answer buttons out of the side column.
 - **Notifications.** `notify` is null: Signal has no log list. Achievement toasts use the game's own top-centre toast.
-- **Known limits.** At 1024x700 the practice controls wrap onto three lines in the narrow side column and Big Sky tiles are about 22px. Right-click and Shift+click (mark) work as in Classic but are not hotkeys, so they are not in the hint bar. Phones and narrow windows are meant to use Classic.
+- **Known limits.** At 1024x700 the practice controls wrap onto three lines in the narrow side column and Big Sky tiles are about 22px. Shift+click marks as in Classic. On Desktop, right-click (or P on a tile) is a pencil note, not a marker. Phones and narrow windows are meant to use Classic.
 
 ## Shared touch targets (Z-23, 2026-10-08)
 
@@ -155,3 +155,6 @@ Challenge links (`shared/challenge.js`, `app.js` `initChallenge`): see `NOTES.md
 
 ## QI-54 (2026-12-24): hint ladder
 - `shared/hint-ladder.js` mounted in `#hint-slot` under the board (`wireHints` in app.js; refreshed at the end of `render()`). The rungs come from `{action: "ladder"}` (`signal_actions._ladder`): read-only, reset after each ping, hidden once finished. Today's daily answer names one transmitter only (it counts for the streak); archive and practice name all. Using a hint does not change records, streaks or share text. Tests: `tests/test_hint_ladder.py`, `tests/test_hint_ladder_browser.py`.
+
+## Desktop move history and pencil notes (R4-SIPC-4, 2026-12-24)
+`pc.js` only. Pencil notes: right-click or P on a tile, stored per puzzle in `localStorage["signal:pencil"]` (never in the save). `#move-history` in the side column lists marker and note steps for this visit; Ctrl/Cmd+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes, and clicking a step jumps to it. Marker steps are diffed from `A.view.marks` after each board redraw and undone with the ordinary `mark` action. Test: `tests/test_desktop_tools.py`.

@@ -25,7 +25,7 @@ window.SIGNAL_PC_TUTORIAL_STEPS = [
   {
     selector: "#tool-toggle-button",
     title: "Mark your suspects",
-    text: "Switch the tool to Mark (or press Space on a tile, or right-click it) to drop a diamond where you think a transmitter is. You need exactly one marker per transmitter.",
+    text: "Switch the tool to Mark (or press Space on a tile, or Shift+click it) to drop a diamond where you think a transmitter is. You need exactly one marker per transmitter. Right-click (or P) leaves a pencil note that does not count; Ctrl+Z and Ctrl+Y step back and forward.",
   },
   {
     selector: "#commit-button",
@@ -96,14 +96,6 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     stage.addEventListener("mouseout", function (e) {
       var cell = e.target.closest(".cell");
       if (cell && !stage.contains(e.relatedTarget)) hidePreview();
-    });
-    // R4-SIPC-2: right-click toggles a "maybe" pencil note on the tile
-    stage.addEventListener("contextmenu", function (e) {
-      var cell = e.target.closest(".cell");
-      if (cell) {
-        e.preventDefault();
-        cell.classList.toggle("maybe");
-      }
     });
   });
 })();
@@ -528,5 +520,221 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
     });
     new MutationObserver(schedule).observe(water, { childList: true, subtree: true });
     render();
+  });
+})();
+
+// R4-SIPC-2 + R4-SIPC-4: pencil "maybe" notes (right-click, or P on a tile) and Ctrl+Z / Ctrl+Y for markers and notes, with a
+// visible move history. Notes are this device's thinking aid: kept in localStorage per puzzle, never sent to the engine or the
+// save. The history lasts for this visit. Marker steps are read off the engine's view after each board redraw, so clicks, keys
+// and "Clear markers" are all caught; undoing one just toggles the same tile again.
+(function () {
+  var PENCIL_KEY = "signal:pencil";
+  var MAX_STEPS = 200, MAX_PUZZLES = 40;
+  var histories = {};      // puzzle key -> { steps: [], at: 0, marks: [] }
+  var current = null;      // puzzle key on screen
+  var panel = null, list = null, undoButton = null, redoButton = null, listEmpty = null;
+
+  function page() { return window.SignalPage; }
+  function keyOf(view) {
+    var s = view.session;
+    return s.type === "practice" ? "practice:" + s.code : s.date + ":" + s.mode;
+  }
+  function tile(k) { var p = k.split(","); return String.fromCharCode(65 + Number(p[1])) + (Number(p[0]) + 1); }
+  function markKeys(view) { return view.marks.map(function (m) { return m[0] + "," + m[1]; }); }
+
+  function allNotes() {
+    try {
+      var data = JSON.parse(localStorage.getItem(PENCIL_KEY) || "{}");
+      return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    } catch (e) { return {}; }
+  }
+  function notes(key) {
+    var found = allNotes()[key];
+    return Array.isArray(found) ? found.filter(function (k) { return /^\d+,\d+$/.test(k); }) : [];
+  }
+  function saveNotes(key, values) {
+    var data = allNotes();
+    delete data[key];
+    if (values.length) data[key] = values;
+    var keys = Object.keys(data);
+    while (keys.length > MAX_PUZZLES) delete data[keys.shift()];
+    try { localStorage.setItem(PENCIL_KEY, JSON.stringify(data)); } catch (e) { /* notes are a convenience */ }
+  }
+
+  function history() { return histories[current]; }
+  function push(step) {
+    var h = history();
+    h.steps.length = h.at;
+    h.steps.push(step);
+    if (h.steps.length > MAX_STEPS) h.steps.shift();
+    h.at = h.steps.length;
+  }
+
+  function paint() {
+    var set = current ? notes(current) : [];
+    var cells = document.querySelectorAll("#board .cell");
+    for (var i = 0; i < cells.length; i++) {
+      var has = set.indexOf(cells[i].getAttribute("data-r") + "," + cells[i].getAttribute("data-c")) !== -1;
+      cells[i].classList.toggle("maybe", has);
+      var label = (cells[i].getAttribute("aria-label") || "").replace(/, pencil note$/, "");
+      cells[i].setAttribute("aria-label", label + (has ? ", pencil note" : ""));
+    }
+  }
+
+  function sync() {
+    var A = page();
+    if (!A || !A.view) return;
+    var key = keyOf(A.view);
+    var marks = markKeys(A.view);
+    current = key;
+    var h = histories[key] || (histories[key] = { steps: [], at: 0, marks: marks });
+    var added = marks.filter(function (k) { return h.marks.indexOf(k) === -1; });
+    var removed = h.marks.filter(function (k) { return marks.indexOf(k) === -1; });
+    h.marks = marks;
+    if (added.length || removed.length) push({ kind: "mark", add: added, remove: removed });
+    paint();
+    renderList();
+  }
+
+  function describe(step) {
+    var what = step.kind === "mark" ? "marker" : "pencil note";
+    var parts = [];
+    if (step.add.length) parts.push(what + " on " + step.add.map(tile).join(", "));
+    if (step.remove.length) parts.push("removed " + what + " " + step.remove.map(tile).join(", "));
+    var text = parts.join("; ");
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  function setNote(k, on) {
+    var values = notes(current).filter(function (v) { return v !== k; });
+    if (on) values.push(k);
+    saveNotes(current, values);
+  }
+
+  function togglePencil(cell) {
+    sync();
+    if (!current) return;
+    var k = cell.getAttribute("data-r") + "," + cell.getAttribute("data-c");
+    var on = notes(current).indexOf(k) === -1;
+    setNote(k, on);
+    push(on ? { kind: "pencil", add: [k], remove: [] } : { kind: "pencil", add: [], remove: [k] });
+    paint();
+    renderList();
+    page().setMessage((on ? "Pencil note on " : "Removed the pencil note on ") + tile(k) + ". It does not count as an answer.");
+  }
+
+  // Applies one step, or its inverse. Returns false (and changes nothing) when it cannot be done now.
+  function apply(step, inverse) {
+    var A = page();
+    var add = inverse ? step.remove : step.add;
+    var remove = inverse ? step.add : step.remove;
+    if (step.kind === "pencil") {
+      remove.forEach(function (k) { setNote(k, false); });
+      add.forEach(function (k) { setNote(k, true); });
+      paint();
+      return true;
+    }
+    if (!A.engineReady) { A.setMessage("Receiver warming up... try again in a moment."); return false; }
+    if (A.view.status !== "inprogress") { A.setMessage("This puzzle is finished, so its markers stay as they are."); return false; }
+    function toggle(k, wanted) {
+      if ((markKeys(A.view).indexOf(k) !== -1) === wanted) return;
+      var p = k.split(",");
+      A.act({ action: "mark", r: Number(p[0]), c: Number(p[1]) });   // applied at once: the engine is ready
+    }
+    remove.forEach(function (k) { toggle(k, false); });
+    add.forEach(function (k) { toggle(k, true); });
+    history().marks = markKeys(A.view);
+    return true;
+  }
+
+  function move(back) {
+    sync();
+    var h = history();
+    if (!h) return false;
+    if (back ? h.at === 0 : h.at === h.steps.length) { page().setMessage(back ? "Nothing to undo." : "Nothing to redo."); return false; }
+    var step = h.steps[back ? h.at - 1 : h.at];
+    if (!apply(step, back)) return false;
+    h.at += back ? -1 : 1;
+    page().setMessage((back ? "Undid: " : "Redid: ") + describe(step) + ".");
+    renderList();
+    return true;
+  }
+
+  function renderList() {
+    if (!panel) return;
+    var h = current ? history() : null;
+    var steps = h ? h.steps : [];
+    list.textContent = "";
+    steps.forEach(function (step, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = describe(step) + (i >= h.at ? " (undone)" : "");
+      b.setAttribute("data-step", String(i));
+      b.title = "Go to just after this move";
+      if (i >= h.at) li.className = "undone";
+      if (i === h.at - 1) b.setAttribute("aria-current", "step");
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    listEmpty.hidden = steps.length > 0;
+    undoButton.disabled = !h || h.at === 0;
+    redoButton.disabled = !h || h.at === steps.length;
+    list.scrollTop = list.scrollHeight;
+  }
+
+  function typing(node) { return /^(INPUT|TEXTAREA|SELECT)$/.test((node && node.tagName) || "") || Boolean(node && node.isContentEditable); }
+
+  document.addEventListener("keydown", function (e) {
+    if (typing(e.target) || e.altKey) return;
+    var key = (e.key || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (key === "z" || key === "y")) {
+      e.preventDefault();
+      move(key === "z" && !e.shiftKey);
+      return;
+    }
+    if (key === "p" && !e.ctrlKey && !e.metaKey && e.target.closest && e.target.closest("#board .cell")) {
+      e.preventDefault();
+      togglePencil(e.target.closest(".cell"));
+    }
+  });
+
+  window.addEventListener("load", function () {
+    var board = document.getElementById("board");
+    var stage = document.getElementById("pc-stage");
+    var side = document.getElementById("pc-side");
+    if (!board || !stage) return;
+    // Capture phase, so the Classic right-click handler (a real marker) on the board does not also run here.
+    stage.addEventListener("contextmenu", function (e) {
+      var cell = e.target.closest(".cell");
+      if (!cell) return;
+      e.preventDefault();
+      e.stopPropagation();
+      togglePencil(cell);
+    }, true);
+    panel = document.createElement("section");
+    panel.id = "move-history";
+    panel.setAttribute("aria-label", "Move history");
+    panel.innerHTML = '<h3>Move history</h3><div class="move-buttons">' +
+      '<button type="button" id="undo-button" class="secondary" aria-keyshortcuts="Control+Z">Undo (Ctrl+Z)</button>' +
+      '<button type="button" id="redo-button" class="secondary" aria-keyshortcuts="Control+Y">Redo (Ctrl+Y)</button></div>' +
+      '<p class="move-empty">No moves yet. Markers and pencil notes (right-click a tile, or P) are listed here.</p><ol></ol>';
+    (side || stage).appendChild(panel);
+    list = panel.querySelector("ol");
+    listEmpty = panel.querySelector(".move-empty");
+    undoButton = panel.querySelector("#undo-button");
+    redoButton = panel.querySelector("#redo-button");
+    undoButton.addEventListener("click", function () { move(true); });
+    redoButton.addEventListener("click", function () { move(false); });
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-step]");
+      if (!b) return;
+      var target = Number(b.getAttribute("data-step")) + 1;
+      var h = history();
+      while (h.at > target && move(true)) { /* step back */ }
+      while (h.at < target && move(false)) { /* step forward */ }
+    });
+    new MutationObserver(sync).observe(board, { childList: true });
+    sync();
   });
 })();

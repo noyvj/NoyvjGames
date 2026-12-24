@@ -107,7 +107,7 @@ html[data-theme="light"] #pc-side .practice-controls { background: #fbf9f3; }
   content: "✏️";
   position: absolute;
   font-size: 0.75em;
-  top: 1px;
+  bottom: 1px;
   right: 3px;
   pointer-events: none;
   opacity: 0.6;
@@ -251,3 +251,16 @@ html[data-theme="light"] #readings-sheet { background: #f4f1e8; }
 #readings-sheet th[aria-sort="descending"] button::after { content: " \25BC"; }
 #readings-sheet .sheet-empty { margin: 0.3rem 0 0; color: var(--ink-dim); }
 #pc-stage .cell.sheet-highlight { outline: 3px solid var(--amber); outline-offset: -3px; box-shadow: 0 0 0 2px var(--bg, #000) inset; }
+
+/* R4-SIPC-4: move history in the side column */
+#pc-side > #move-history { order: 6; padding: 0.5rem 0.7rem; border: 1px solid var(--panel-edge); border-radius: 10px; background: rgba(10, 18, 15, 0.55); font-size: 0.85rem; }
+html[data-theme="light"] #pc-side > #move-history { background: #f4f1e8; }
+#move-history h3 { margin: 0 0 0.3rem; font-size: 0.9rem; }
+#move-history .move-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#move-history .move-buttons button { flex: 1 1 7rem; margin: 0; }
+#move-history .move-empty { margin: 0.3rem 0 0; color: var(--ink-dim); }
+#move-history ol { margin: 0.3rem 0 0; padding-left: 1.6rem; max-height: 9rem; overflow-y: auto; }
+#move-history li button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 4px; padding: 0.1rem 0.35rem; cursor: pointer; text-align: left; }
+#move-history li button:hover, #move-history li button:focus-visible { border-color: var(--amber); }
+#move-history li button[aria-current="step"] { border-color: var(--amber); font-weight: 700; }
+#move-history li.undone { color: var(--ink-dim); font-style: italic; }
