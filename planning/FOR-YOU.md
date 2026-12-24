@@ -315,3 +315,7 @@ Recommended: yes, since it is labelled.
 ### MM3. Material Match: the griddle brief asks for strength "at most" 200 MPa so that only cast iron fits. Is that acceptable?
 
 Recommended: yes unless the wording reads oddly when you play it.
+
+### OC1. Overclock (not on the hub yet): difficulty is on the easy side. A player who looks one turn ahead clears 11 of 12 sectors. Keep it, or raise enemy health and tighten par?
+
+Recommended: keep it (you asked for games that are easy to 100%).
