@@ -63,6 +63,11 @@ LANGUAGE = PULSE
 PLANETS = ("pulse", "compound", "bridge") + far.PLANETS
 
 MAX_PIN_TEXT = 60
+GOALS = {
+    "pulse": "Open the door and light exactly five lamps.",
+    "compound": "Ask for a big water and a big fire, two things nobody has shown you.",
+    "bridge": "Leave exactly five big fire on the counter, and ask the station how many there are.",
+}
 
 state = LexisState()
 station = Station(0, "shut")
@@ -135,7 +140,7 @@ def _pulse_view():
         # encourage trying a sentence; it never says which guesses are right.
         "settled": _settled("pulse", len(seen)),
         "spoken": list(state.spoken[-20:]),
-        "goal": "Open the door and light exactly five lamps.",
+        "goal": GOALS["pulse"],
         "achievements": achievements.view(state, station, tray),
     }
 
@@ -163,7 +168,7 @@ def _compound_view():
         "tray_text": describe_tray(tray),
         "settled": _settled("compound", len(seen)),
         "spoken": list(state.compound_spoken[-20:]),
-        "goal": "Ask for a big water and a big fire, two things nobody has shown you.",
+        "goal": GOALS["compound"],
         "achievements": achievements.view(state, station, tray),
     }
 
@@ -198,7 +203,7 @@ def _bridge_view():
         "stock_text": describe_stock(stock),
         "settled": _settled("bridge", len(seen)),
         "spoken": list(state.bridge_spoken[-20:]),
-        "goal": "Leave exactly five big fire on the counter, and ask the station how many there are.",
+        "goal": GOALS["bridge"],
         "achievements": achievements.view(state, station, tray),
     }
 
@@ -241,6 +246,26 @@ def _case_gates():
             {"compound": state.compound_scenes_seen >= len(CSCENES), "bridge": state.bridge_scenes_seen >= len(BSCENES)})
 
 
+def _home_view():
+    """The home-screen card (R4-LEMO-7): worlds in contact, signs decoded and the next thing the crew asks for.
+    A sign counts as decoded once its world is in contact, so the card never says which guesses are right."""
+    planets = _planets_view()
+    known = PLANETS if planets["bridge"]["contact"] else PLANETS[:3]
+    signs = museum.get_museum_data(state)
+    ahead = next((p for p in known if not planets[p]["contact"]), None)
+    if ahead is None:
+        goal = "Every world in range has answered."
+    else:
+        goal = "%s. %s" % (planets[ahead]["name"].split(":")[0], GOALS.get(ahead) or far.GOALS[ahead])
+    return {
+        "contacted": sum(1 for p in known if planets[p]["contact"]),
+        "planets": len(known),
+        "signs": sum(1 for sign in signs if planets[sign["planet"]]["contact"]),
+        "signs_total": len(signs),
+        "goal": goal,
+    }
+
+
 def _view(planet):
     if planet in far.PLANETS:
         view = far.view(state, planet)
@@ -251,6 +276,7 @@ def _view(planet):
     else:
         view = _compound_view() if planet == "compound" else _pulse_view()
     view.update(_extras())
+    view["home"] = _home_view()
     view["museum"] = museum.get_museum_data(state)
     view["evidence"] = _evidence_view()
     view["senders"] = senders.view(state.flags, *_case_gates())
