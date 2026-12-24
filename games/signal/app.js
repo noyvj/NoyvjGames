@@ -63,7 +63,7 @@
       function hideRMenu() { rMenu.style.display = "none"; rTimer = null; rTarget = null; }
 
       boardEl.addEventListener("pointerdown", function (ev) {
-        if (ev.pointerType !== "touch") return;
+        if (ev.pointerType !== "touch" || (A.holdMarks && A.holdMarks())) return;   // R4-SIMO-3: a hold marks instead
         var btn = ev.target.closest(".cell");
         if (!btn || !A.view || A.view.status !== "inprogress") return;
         rTarget = btn;

@@ -4,7 +4,7 @@
 
   var A = window.LexisApp;
   var $ = A.$, addToMessage = A.addToMessage, describeMarks = A.describeMarks, fillOnce = A.fillOnce,
-      guard = A.guard, ordinalIn = A.ordinalIn, partSvg = A.partSvg, renderAchievements = A.renderAchievements,
+      guard = A.guard, lsSet = A.lsSet, ordinalIn = A.ordinalIn, partSvg = A.partSvg, renderAchievements = A.renderAchievements,
       renderBridge = A.renderBridge, renderCompound = A.renderCompound, renderInfo = A.renderInfo,
       renderNotebook = A.renderNotebook, renderReport = A.renderReport, renderScenes = A.renderScenes,
       renderStation = A.renderStation, renderStory = A.renderStory, renderTabs = A.renderTabs,
@@ -403,7 +403,55 @@
     });
   }
 
+  // ---- home-screen card (R4-LEMO-7) -----------------------------------------------------------
+  // The opening screen (shared/opening-screen.js) is the home screen; on a phone it shows where you stand. The last
+  // summary is kept on this device, so the card is there before the engine has loaded; render() keeps it fresh.
+  var HOME_KEY = "lexis:home";
+
+  function homeSummary() {
+    try {
+      var home = JSON.parse(localStorage.getItem(HOME_KEY) || "null");
+      return home && typeof home.goal === "string" ? home : null;
+    } catch (e) { return null; }
+  }
+
+  function paintHomeCard() {
+    var screen = document.querySelector("#opening-screen .opening-card");
+    var home = homeSummary();
+    if (!screen || !home) return;
+    var card = screen.querySelector(".lexis-home-card");
+    if (!card) {
+      card = document.createElement("section");
+      card.className = "lexis-home-card";
+      card.setAttribute("aria-label", "Your progress");
+      screen.insertBefore(card, screen.querySelector(".opening-menu"));
+    }
+    card.textContent = "";
+    var list = document.createElement("dl");
+    [["Planets contacted", home.contacted + " of " + home.planets], ["Signs decoded", home.signs + " of " + home.signs_total], ["Next goal", home.goal]].forEach(function (row) {
+      var item = document.createElement("div");
+      var term = document.createElement("dt");
+      var value = document.createElement("dd");
+      term.textContent = row[0];
+      value.textContent = row[1];
+      item.appendChild(term);
+      item.appendChild(value);
+      list.appendChild(item);
+    });
+    card.appendChild(list);
+  }
+
+  function renderHomeCard() {
+    if (A.view.home) lsSet(HOME_KEY, JSON.stringify(A.view.home));
+    paintHomeCard();
+  }
+
+  // The screen can open before this script runs, and again from the Menu button.
+  new MutationObserver(paintHomeCard).observe(document.body, { childList: true });
+  paintHomeCard();
+
   function render() {
+    renderHomeCard();
     renderGlobe();
     renderAchievements();
     renderStory();

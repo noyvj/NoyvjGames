@@ -3,6 +3,7 @@
     ["achievements-panel", "achievements-toggle-button", "Achievements"],
     ["regulars-panel", "regulars-toggle-button", "Regulars"],
     ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["slots-panel", "slots-toggle-button", "Saved stalls"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Pocket Bazaar"]
   ],
@@ -14,7 +15,7 @@
     ],
     "menu": [
       {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["slots-toggle-button", "changelog-toggle-button"]}
     ]
   },
   "composites": [],

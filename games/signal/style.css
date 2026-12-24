@@ -356,6 +356,40 @@ html[data-theme="light"][data-high-contrast="true"] .cell-num { color: #000; tex
   }
 }
 
+/* R4-SIMO-3: a held tile must not select text or raise the phone's own menu */
+.board .cell { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* R4-SIMO-7: Today / Archive / Practice as full-screen tabs on phones (app-5-phone.js sets body[data-phone-tab]) */
+#phone-tabs { display: none; }
+@media (max-width: 600px) {
+  #phone-tabs { display: flex; gap: 0.3rem; position: sticky; top: 0; z-index: 140; padding: 0.35rem 0; margin: 0.3rem 0; background: var(--bg); }
+  #phone-tabs button {
+    flex: 1 1 0; min-width: 0; min-height: 44px; font: inherit; font-weight: 700; border-radius: 10px; cursor: pointer;
+    background: transparent; color: var(--ink-dim); border: 2px solid var(--tile-edge);
+  }
+  #phone-tabs button[aria-selected="true"] { background: var(--amber); border-color: var(--amber); color: #23160a; }
+  html[data-theme="light"] #phone-tabs button[aria-selected="true"] { color: #fff; }
+  body[data-phone-tab] { overflow-x: clip; }   /* the slide starts a little off to one side */
+  body[data-phone-tab] #game { min-height: 80vh; }
+  /* one scrolling row of tools, so each tab has the screen to itself */
+  body[data-phone-tab] .game-toolbar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  body[data-phone-tab] .game-toolbar > * { flex: 0 0 auto; }
+  body[data-phone-tab] #archive-toggle-button { display: none; }
+  body[data-phone-calendar] #next-up-chip, body[data-phone-calendar] #archive-panel > .panel-heading { display: none; }
+  body[data-phone-tab="today"] #mode-tabs [data-mode-tab="archive"], body[data-phone-tab="today"] #mode-tabs [data-mode-tab="practice"],
+  body[data-phone-tab="today"] #today-button,
+  body[data-phone-tab="archive"] #mode-tabs, body[data-phone-tab="practice"] #mode-tabs,
+  body[data-phone-tab="archive"] #today-button, body[data-phone-tab="practice"] #today-button { display: none; }
+  body[data-phone-calendar] #session-bar, body[data-phone-calendar] .board-wrap, body[data-phone-calendar] #message-line,
+  body[data-phone-calendar] #hint-slot, body[data-phone-calendar] #waterfall-section, body[data-phone-calendar] #result-panel,
+  body[data-phone-calendar] #action-bar, body[data-phone-calendar] #mobile-tool-bar, body[data-phone-calendar] #challenge-banner,
+  body[data-phone-calendar] #leaderboard-mount, body[data-phone-calendar] .tagline { display: none !important; }
+  #game.swipe-left { animation: phone-slide-left 0.18s ease-out; }
+  #game.swipe-right { animation: phone-slide-right 0.18s ease-out; }
+}
+@keyframes phone-slide-left { from { transform: translateX(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@keyframes phone-slide-right { from { transform: translateX(-24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+
 /* R4-SIMO-1: hold-to-aim bubble above the finger (phone only; app.js adds it only on touch under 600px) */
 @media (max-width: 600px) {
   .magnifier-bubble {

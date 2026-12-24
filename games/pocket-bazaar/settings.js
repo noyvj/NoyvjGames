@@ -19,6 +19,7 @@
   var CONTRAST_KEY = "pocket-bazaar-high-contrast";
   var MIRROR_KEY = "pocket-bazaar-mirror";
   var HAPTICS_KEY = "pocket-bazaar-haptics";   // read by app.js (a buzz on a merge); on unless set to "false"
+  var NIGHT_KEY = "pocket-bazaar-night";   // R4-PBMO-10: the lantern-lit night market theme (phones, style.css)
   var MIN_SCALE = 0.85;
   var MAX_SCALE = 1.5;
   var STEP = 0.1;
@@ -81,7 +82,14 @@
     return on;
   }
 
+  function applyNight(on, remember) {
+    root.setAttribute("data-night-market", on ? "true" : "false");
+    if (remember) set(NIGHT_KEY, on);
+    return on;
+  }
+
   var scale = applyScale(readScale());
+  var night = applyNight(get(NIGHT_KEY) === "true", false);
   var reduced = applyMotion(motionChoice() === null ? systemPrefersReducedMotion() : motionChoice(), false);
   var effects = applyEffects(get(EFFECTS_KEY) !== "false", false);
   var contrast = applyContrast(get(CONTRAST_KEY) === "true", false);
@@ -95,11 +103,14 @@
     var contrastBox = document.getElementById("high-contrast-checkbox");
     var mirrorBox = document.getElementById("mirror-checkbox");
     var hapticsBox = document.getElementById("haptics-checkbox");
+    var nightBox = document.getElementById("night-market-checkbox");
     var themeButton = document.getElementById("theme-setting-button");
     if (motionBox) motionBox.checked = reduced;
     if (effectsBox) effectsBox.checked = effects;
     if (contrastBox) contrastBox.checked = contrast;
     if (mirrorBox) mirrorBox.checked = readMirror() === true;
+    if (nightBox) nightBox.checked = night;
+    if (nightBox) nightBox.addEventListener("change", function () { night = applyNight(nightBox.checked, true); });
     if (hapticsBox) hapticsBox.checked = get(HAPTICS_KEY) !== "false";
     if (toggle && panel) {
       toggle.addEventListener("click", function () {
@@ -143,6 +154,9 @@
       remove(HAPTICS_KEY);
       remove(MIRROR_KEY);
       mirror = applyMirror(false, false);
+      remove(NIGHT_KEY);
+      night = applyNight(false, false);
+      if (nightBox) nightBox.checked = false;
       if (motionBox) motionBox.checked = reduced;
       if (effectsBox) effectsBox.checked = true;
       if (contrastBox) contrastBox.checked = false;

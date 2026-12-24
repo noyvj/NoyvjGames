@@ -202,6 +202,8 @@ html[data-effects="off"] *, html[data-effects="off"] *::before, html[data-effect
 .patience-dots { display: none; }
 
 @media (max-width: 600px) {
+  .cell, .customer { touch-action: manipulation; }   /* R4-PBMO-8: a double-tap is a gesture here, not a zoom */
+  .cell.has-good { touch-action: none; }
   /* R4-PBMO-4: board fills phone width; queue is a tight row above. Height constrained so the whole stall fits one portrait screen. */
   .board {
     width: 100%;
@@ -348,3 +350,37 @@ html[data-effects="off"] *, html[data-effects="off"] *::before, html[data-effect
 .market-grid { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 0.4rem; max-width: 28rem; }
 .market-cell { width: 0.8rem; height: 0.8rem; border: 1px solid currentColor; border-radius: 2px; opacity: 0.45; font-size: 0.6rem; line-height: 0.8rem; text-align: center; overflow: hidden; }
 .market-cell.done { opacity: 1; background: var(--text, currentColor); color: var(--bg, #fff); font-weight: 700; }
+
+/* R4-PBMO-10: the night market (phones; Settings). Warm dim colours whatever the theme, soft lantern light, bigger
+   pieces, and nothing that flickers or moves. Shapes, letters and pips still tell the goods apart. */
+@media (max-width: 600px) {
+  html:root[data-night-market="true"] {
+    --bg: #0c0809; --bg-top: #1c1110; --panel: #160f10; --panel-fill: rgba(22, 15, 16, 0.94); --surface: #1b1213;
+    --btn: #2b1c17; --btn-primary: #7a3f10; --on-primary: #ffe9c2;
+    --line: #4a3022; --edge: #8a6040; --text: #efdcbb; --muted: #bd9f7b;
+    --accent: #e59a3c; --focus: #ffc766; --hover-edge: #e59a3c; --cell: #24170f; --cell-edge: #6b4528;
+    --ink: #140d08; --good-edge: #0c0809; --match: #ffc766; --pick: #fff0d0;
+    --fam-produce: #6d9c5c; --fam-textiles: #9d7ab8; --fam-ceramics: #c98058; --fam-spices: #c49a45; --fam-sweets: #bd7488; --fam-wild: #cfc6b4;
+    color-scheme: dark; background: var(--bg);
+  }
+  html:root[data-night-market="true"] body {
+    background: radial-gradient(circle at 12% 0, rgba(255, 164, 60, 0.22), transparent 38%),
+      radial-gradient(circle at 88% 4%, rgba(255, 130, 50, 0.18), transparent 36%), var(--bg);
+    color: var(--text);
+  }
+  html:root[data-night-market="true"] #stall-panel { position: relative; box-shadow: 0 0 28px rgba(255, 150, 50, 0.16); }
+  /* a string of lanterns along the top of the stall; it takes no room */
+  html:root[data-night-market="true"] #stall-panel::before {
+    content: ""; position: absolute; left: 0.5rem; right: 0.5rem; top: -6px; height: 12px; pointer-events: none;
+    background: radial-gradient(ellipse 5px 6px at center, #ffd27a 0 60%, #c9702a 80%, transparent 100%) 0 0 / 3rem 100% repeat-x;
+    filter: drop-shadow(0 0 5px rgba(255, 160, 60, 0.8));
+  }
+  html:root[data-night-market="true"] .cell.has-good { box-shadow: inset 0 0 10px rgba(255, 160, 60, 0.2); }
+  html:root[data-night-market="true"] .ad-bar { background: var(--surface); color: var(--muted); }
+  html:root[data-night-market="true"] .board { gap: 2px; }
+  html:root[data-night-market="true"] .cell .good { width: 100%; height: 88%; }
+  html:root[data-night-market="true"] .cell .good-text { font-size: 1.15rem; }
+  html:root[data-night-market="true"] .cell .pip { width: 7px; height: 7px; }
+  html:root[data-night-market="true"] .customer .item .good { width: 1.7rem; height: 1.5rem; }
+  html:root[data-night-market="true"] .customer .item .good-text { font-size: 0.75rem; }
+}

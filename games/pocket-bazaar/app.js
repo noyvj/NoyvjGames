@@ -73,6 +73,7 @@
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
     wirePanelToggle("regulars-toggle-button", "regulars-panel");
     wirePanelToggle("info-page-toggle-button", "info-page-panel");
+    wirePanelToggle("slots-toggle-button", "slots-panel");
     mountSeeds();
     $("reset-button").addEventListener("click", function () {
       askThen("pocket-bazaar-reset", "Start the whole stall over? Your coins, upgrades, renown and personal bests will be erased.", "Erase it", function () {
