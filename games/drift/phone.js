@@ -565,6 +565,78 @@
     });
   })();
 
+  // --- R4-DRMO-10: dusk mode, one word and no numbers ------------------------------------------------------------
+  (function duskMode() {
+    var opener = null;
+    var dusk = null;
+
+    function paint() {
+      var now = dusk && view();
+      if (now) setText(dusk.querySelector(".dusk-word"), now.word);
+    }
+
+    function close() {
+      if (!dusk) return;
+      dusk.remove();
+      dusk = null;
+      document.removeEventListener("keydown", keys, true);
+      if (opener) opener.focus({ preventScroll: true });
+    }
+
+    function keys(e) {
+      // Game keys do nothing behind the dusk view; Tab moves between its two buttons.
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        var stops = Array.prototype.slice.call(dusk.querySelectorAll("button"));
+        stops[(stops.indexOf(document.activeElement) + 1) % stops.length].focus();
+      }
+      if (e.key !== "Enter" && e.key !== " ") e.stopPropagation();
+    }
+
+    function open() {
+      if (dusk) return;
+      dusk = el("div", "dusk-view");
+      dusk.id = "dusk-view";
+      dusk.setAttribute("role", "dialog");
+      dusk.setAttribute("aria-modal", "true");
+      dusk.setAttribute("aria-label", "Dusk view");
+      var skyline = el("div", "dusk-skyline");
+      skyline.setAttribute("aria-hidden", "true");
+      var buildings = document.querySelectorAll(".region-visual-building:not([hidden])");
+      for (var i = 0; i < Math.max(3, Math.min(6, buildings.length)); i += 1) skyline.appendChild(el("span", "dusk-block"));
+      var word = el("p", "dusk-word");
+      word.setAttribute("role", "status");
+      var advance = button("dusk-button", "Next round", function () {
+        document.getElementById("advance-round-button").click();
+        paint();
+      });
+      var leave = button("dusk-button", "Leave dusk", close);
+      [word, skyline, advance, leave].forEach(function (node) { dusk.appendChild(node); });
+      document.body.appendChild(dusk);
+      document.addEventListener("keydown", keys, true);
+      leave.focus();
+      paint();
+    }
+
+    features.push({
+      mount: function () {
+        opener = button("secondary dusk-open", "🌆 Dusk mode", open);
+        opener.id = "dusk-open";
+        var map = document.getElementById("region-map");
+        map.parentNode.insertBefore(opener, map);
+      },
+      unmount: function () {
+        close();
+        opener.remove();
+        opener = null;
+      },
+      refresh: paint,
+    });
+  })();
+
   // --- Mounting -----------------------------------------------------------------------------------------------
   var queued = false;
 

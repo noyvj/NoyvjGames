@@ -84,3 +84,23 @@ html.drift-phone #capacity .invest-card {
 html.drift-phone body { padding-top: 78px; }
 /* The floating save pill moves under the arrivals bar instead of covering it. */
 html.drift-phone #save-widget { --save-widget-top: 74px !important; top: 74px !important; }
+
+/* R4-DRMO-10: dusk mode: a dim region, one word, two buttons. Nothing moves. */
+.dusk-open { display: block; width: 100%; min-height: 44px; margin: 0.6rem 0 0; }
+.dusk-view {
+  position: fixed; inset: 0; z-index: 10001; box-sizing: border-box; padding: 1rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+  background: linear-gradient(#0c0d1c, #24182b 70%, #3a2430); color: #c9bfd0; text-align: center;
+}
+.dusk-word { margin: 0; font-size: 2.2rem; font-weight: 600; color: #e3d5df; }
+.dusk-skyline { display: flex; align-items: flex-end; gap: 0.5rem; height: 120px; border-bottom: 2px solid #5a4250; }
+.dusk-block { display: block; width: 2.2rem; height: 55px; background: #171325; border-radius: 3px 3px 0 0; }
+.dusk-block:nth-child(2) { height: 100px; }
+.dusk-block:nth-child(3) { height: 75px; }
+.dusk-block:nth-child(4) { height: 115px; }
+.dusk-block:nth-child(5) { height: 65px; }
+.dusk-block:nth-child(6) { height: 90px; }
+.dusk-view .dusk-button {
+  min-height: 48px; min-width: 12rem; margin: 0; border-radius: 10px; font-size: 1rem;
+  border: 1px solid #6a5566; background: #1d1828; color: #e3d5df;
+}

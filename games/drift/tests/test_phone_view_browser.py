@@ -167,3 +167,21 @@ def test_the_arrivals_bar_stays_at_the_top_and_shows_the_trend(base):
         assert no_sideways_scroll(page)
         assert page.page_errors == []
         browser.close()
+
+
+def test_dusk_mode_shows_one_word_and_no_numbers(base):
+    import re
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        page.click("#dusk-open")
+        text = page.inner_text("#dusk-view")
+        assert "Managing" in text and not re.search(r"\d", text), text
+        assert page.evaluate("document.getElementById('dusk-view').contains(document.elementFromPoint(30, 10))")
+        page.click("#dusk-view button:text-is('Next round')")
+        assert page.inner_text("#round-display") == "Round 2"
+        assert not re.search(r"\d", page.inner_text("#dusk-view"))
+        page.keyboard.press("Escape")
+        assert page.query_selector("#dusk-view") is None
+        assert page.evaluate("document.activeElement.id") == "dusk-open"
+        assert page.page_errors == []
+        browser.close()
