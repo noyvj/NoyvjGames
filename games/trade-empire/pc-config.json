@@ -59,7 +59,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#time-controls", "#fleet-priority-panel", "#guild-panel"],
     "stage": ["#map-panel", "#mobile-needs-strip", "#ledger-ribbon", "#ledger"],
-    "side": ["#ship-1-panel", "#ship-2-panel", "#ship-3-panel", "#ship-4-panel", "#ship-5-panel", "#ship-6-panel", "#endgame-panel"],
+    "side": ["#difficulty-slot", "#ship-1-panel", "#ship-2-panel", "#ship-3-panel", "#ship-4-panel", "#ship-5-panel", "#ship-6-panel", "#endgame-panel"],
     "hidden": ["#profit-display", "#automation-slots-display"]
   },
   "readouts": [

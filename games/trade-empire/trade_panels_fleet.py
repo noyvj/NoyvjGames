@@ -10,6 +10,7 @@ from trade_colony import (
 )
 from trade_mapdraw import colony_map_label
 from trade_market import (
+    current_sell_price,
     MAX_PRICE_MULTIPLIER, MIN_PRICE_MULTIPLIER, market_multiplier, need_history, price_memory,
 )
 from trade_research import IDLE_WARNING_TICKS
@@ -205,6 +206,28 @@ def temperament_text(colony_id):
     )
 
 
+def difficulty_level():
+    """AN-17: "easy", "normal" or "hard" (shared/difficulty.js; Hard is Blackout, switched on by boot.js)."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        return str(window.NoyvjDifficulty.get("trade-empire"))
+    except (ImportError, AttributeError):
+        return "normal"
+
+
+def easy_tip_text():
+    """Easy only: the colony that is worst supplied and what its good sells for now. Nothing while prices are dark."""
+    if difficulty_level() != "easy" or not colony_states or not blackout_has("feed"):
+        return ""
+    colony_id = min((c for c in ALL_COLONIES if c in colony_states), key=lambda c: colony_states[c].need_satisfaction)
+    good = ALL_COLONIES[colony_id]["needs"]
+    return (
+        f"Tip: {colony_map_label(colony_id)} needs {GOOD_LABEL[good]} most ({colony_states[colony_id].need_satisfaction * 100:.0f}% supplied). "
+        f"It sells for {current_sell_price(good)} credits a unit right now."
+    )
+
+
 def render_needs_strip():
     """Mobile-dock companion to #colonies-panel (see style.css) -- one
     compact chip per colony with just enough to pick a depart
@@ -212,6 +235,9 @@ def render_needs_strip():
     which good it needs and how satisfied that need currently is. A
     colony's chip stays hidden until its ColonyState exists, the same
     gate render()'s main loop already uses for colony_states."""
+    tip = document.getElementById("easy-tip")
+    tip.innerText = easy_tip_text()
+    tip.hidden = tip.innerText == ""
     for colony_id in ALL_COLONIES:
         chip = document.getElementById(f"mobile-needs-strip-{colony_id}")
         state = colony_states.get(colony_id)

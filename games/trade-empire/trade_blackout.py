@@ -74,6 +74,15 @@ def set_blackout(enabled):
     return True
 
 
+def blackout_lock_reason():
+    """AN-17: why the difficulty choice (which drives Blackout on Hard) cannot change right now, or ""."""
+    if runstate.sandbox_active:
+        return "Leave the practice sandbox to change the difficulty."
+    if runstate.blackout_enabled and runstate.blackout_clean and runstate.total_sales_count > 0 and not runstate.blackout_done:
+        return "A Dark Run is under way. To end it, use the Blackout switch on its own panel."
+    return ""
+
+
 def can_buy_blackout_intel(kind):
     if kind not in BLACKOUT_INTEL or not runstate.blackout_enabled or runstate.sandbox_active:
         return False

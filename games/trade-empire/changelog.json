@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy adds a tip under Needs at a glance naming the worst supplied colony and what its good sells for. Hard is Blackout (dark map and price ranges until you buy them back), so the choice and the Blackout switch move together. The economy, your save and the achievements are unchanged."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "The opening screen now shows a badge while Blackout mode is on in your game, and another once you have earned a Dark Run stamp."
   },
   {
