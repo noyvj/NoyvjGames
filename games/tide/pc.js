@@ -50,6 +50,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   const help = document.getElementById("kb-shortcuts-panel");
   if (help && !help.hidden) e.__pcMenuOpened = true;
+  // R4-TIPC: the harbour map's right-click menu closes itself on Escape.
+  if (document.querySelector(".tide-menu:not([hidden])")) e.__pcMenuOpened = true;
   // GD-10: the Harbor Trials map (shared/level-select.js, id "level-select-N") closes itself on Escape.
   const levels = document.querySelector('[id^="level-select"]:not([hidden])');
   if (levels && levels.getAttribute("role") === "dialog") e.__pcMenuOpened = true;

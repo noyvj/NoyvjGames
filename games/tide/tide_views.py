@@ -5,12 +5,15 @@ Python is held by the page."""
 import json
 
 import tide_runstate as runstate
+from tide_almanac import planner_plan, render_planner
 from tide_bridge import _clamped_int
 from tide_chrome import announce
 from tide_coasts import row_flood_threshold
 from tide_handlers import _make_invest_handler
 from tide_renderer import render
-from tide_rules import ADAPTATION_TIERS, COASTLINE_COLS, COASTLINE_ROWS, RETREAT_DAMAGE_CUT
+from tide_rules import (
+    ADAPTATION_TIERS, COASTLINE_COLS, COASTLINE_ROWS, PLANNER_MAX_PER_CATEGORY, RETREAT_DAMAGE_CUT,
+)
 
 # A "stretch" is one column of the coastline grid, A to H. A placed unit is one bought Adaptation unit drawn on a
 # stretch as a seawall or a wetland. Both count the same in every number the game works out; the choice is where and
@@ -37,6 +40,17 @@ def _soak(tier_index):
     """The share of sea damage held back at this tier, with any managed retreat on top (as dampening_fraction does)."""
     tier = ADAPTATION_TIERS[tier_index]["dampening"]
     return 1 - (1 - tier) * (1 - RETREAT_DAMAGE_CUT * len(runstate.state.retreat_rows))
+
+
+def view_plan_add():
+    """Stages one more Adaptation unit in the planner's first season (nothing is spent) and opens the planner."""
+    if runstate.watch_active:
+        return False
+    planner_plan[0]["adaptation"] = min(PLANNER_MAX_PER_CATEGORY, planner_plan[0]["adaptation"] + 1)
+    runstate.planner_open = True
+    render_planner()
+    announce(f"Added to the planner: {planner_plan[0]['adaptation']} Adaptation in the next planned season.")
+    return True
 
 
 def view_data():

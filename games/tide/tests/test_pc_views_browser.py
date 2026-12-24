@@ -36,3 +36,24 @@ def test_the_harbour_map_places_with_a_click_and_with_the_keyboard(base):
         assert page.locator(".tide-unit").count() == 2
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_coast_has_a_right_click_menu_and_a_button_for_it(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#coastline-tile-3-4", button="right")
+        assert page.is_visible("#tide-map-menu")
+        assert page.locator("#tide-map-menu [role=menuitem]").all_inner_texts()[:2] == ["🧱 Build seawall", "🌾 Restore wetland"]
+        page.click("#tide-menu-wetland")
+        assert page.evaluate("window.TideViews.data.units") == [[4, "wetland"]]
+        page.click("#tide-actions")
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#tide-map-menu")
+        assert not page.is_visible("#pc-menu-panel")  # the same Escape does not open the game Menu
+        funds = page.evaluate("window.TideViews.data.funds")
+        page.click("#coastline-tile-3-1", button="right")
+        page.click("#tide-menu-plan")
+        assert page.input_value("#planner-s1-adaptation") == "1"
+        assert page.evaluate("window.TideViews.data.funds") == funds
+        assert page.page_errors == []
+        browser.close()

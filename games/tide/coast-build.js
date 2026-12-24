@@ -205,6 +205,72 @@
     act(at.col, tool);
   });
 
+  // ---- R4-TIPC-3: the right-click menu (also the Menu key, Shift+F10 or the "Actions" button) ----------------------
+  const menu = el("div", { id: "tide-map-menu", class: "tide-menu", role: "menu", "aria-label": "Stretch actions" });
+  menu.hidden = true;
+  let menuCol = 0;
+  let menuBack = null;
+  [["wall", "🧱 Build seawall"], ["wetland", "🌾 Restore wetland"], ["look", "🔍 Inspect"], ["plan", "🧭 Add to the planner"]]
+    .forEach((pair) => {
+      menu.appendChild(button(pair[1], { id: "tide-menu-" + pair[0], role: "menuitem", tabindex: "-1" }, () => {
+        closeMenu(pair[0] !== "plan");
+        chosen = menuCol;
+        if (pair[0] === "plan") {
+          if (py("view_plan_add")) show(menuCol, "One Adaptation unit added to the planner's next season. Nothing is spent yet.");
+          render();
+        } else if (pair[0] === "look") {
+          const tiles = columnTiles(menuCol);
+          show(menuCol, rangeText(menuCol) + " Rows: " + tiles.map((t, i) => (i + 1) + " "
+            + (t.classList.contains("coastline-flooded") ? "flooded" : "floods at " + Math.round(data.thresholds[i]))).join(", ") + ".");
+          render();
+        } else act(menuCol, pair[0]);
+      }));
+    });
+  document.body.appendChild(menu);
+  function openMenu(col, x, y) {
+    menuCol = col;
+    menuBack = document.activeElement;
+    menu.setAttribute("aria-label", "Actions for stretch " + NAMES[col]);
+    menu.hidden = false;
+    menu.style.left = Math.max(4, Math.min(x, window.innerWidth - menu.offsetWidth - 4)) + "px";
+    menu.style.top = Math.max(4, Math.min(y, window.innerHeight - menu.offsetHeight - 4)) + "px";
+    menu.firstChild.focus();
+  }
+  function closeMenu(refocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    if (refocus && menuBack && document.contains(menuBack)) menuBack.focus({ preventScroll: true });
+  }
+  function onContext(e) {
+    const at = tilePos(e.target);
+    const stretch = e.target.closest ? e.target.closest("[id^='tide-stretch-']") : null;
+    const col = at ? at.col : stretch ? Number(stretch.id.slice("tide-stretch-".length)) : null;
+    if (col == null) return;
+    e.preventDefault();
+    const box = e.target.getBoundingClientRect();
+    openMenu(col, e.clientX || box.left, e.clientY || box.bottom);
+  }
+  grid.addEventListener("contextmenu", onContext);
+  row.addEventListener("contextmenu", onContext);
+  const actions = button("⋯ Actions", { id: "tide-actions", "aria-haspopup": "menu", title: "Actions for the chosen stretch (or right-click the coast)" }, () => {
+    const box = actions.getBoundingClientRect();
+    openMenu(chosen == null ? 0 : chosen, box.left, box.bottom);
+  });
+  tools.appendChild(actions);
+  menu.addEventListener("keydown", (e) => {
+    const items = Array.from(menu.children);
+    const at = items.indexOf(document.activeElement);
+    const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (step) items[(at + step + items.length) % items.length].focus();
+    else if (e.key === "Home") items[0].focus();
+    else if (e.key === "End") items[items.length - 1].focus();
+    else if (e.key === "Escape" || e.key === "Tab") closeMenu(true);
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  document.addEventListener("pointerdown", (e) => { if (!menu.contains(e.target)) closeMenu(false); });
+
   Object.assign(window.TideViews, { map: { act: act, show: show, setTool: setTool, tools: tools, info: info,
     get tool() { return tool; }, get chosen() { return chosen; }, set chosen(col) { chosen = col; render(); } } });
   window.TideViews.onRender(() => { render(); show(chosen); });
