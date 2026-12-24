@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "An opt-in leaderboard (your best score of every sector added up, anonymous unless you choose otherwise) and a Desktop layout for wide windows, with the ring and the enemy side by side."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Overclock is playable: twelve sectors of three fights each, a Reactor Ring you arrange, telegraphed enemies, overclocking and heat, medals, a skill tree of new modules and ships, fifteen achievements and a collection page. No deck, no luck, nothing lost."
     }
   ]
