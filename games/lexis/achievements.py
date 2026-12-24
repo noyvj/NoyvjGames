@@ -6,6 +6,7 @@ loaded save and a played one can never disagree. All are reachable without luck 
 from answers import PLACE_KEYS, is_right, tally_truth, turning_truth
 from bridge import MARKERS
 from compound import COMPONENTS
+from senders import CASES, flag
 from tally import DIGITS
 
 ACHIEVEMENTS = (
@@ -25,6 +26,7 @@ ACHIEVEMENTS = (
     ("five_signs", "Five Signs", "Have all five of planet 4's number signs written down correctly.", "Five marks, and every amount between."),
     ("fifth_contact", "Fifth Contact", "Make contact with planet 5.", "The farthest voice answers last."),
     ("both_places", "Both Places", "Have all six of planet 5's shape meanings written down correctly.", "Stand in front, stand behind, be twice yourself."),
+    ("who_is_calling", "Who Is Calling", "Name both senders on the Evidence board.", "Two callers with no mouths, and you know them both."),
 )
 
 SCENES_PULSE = 6
@@ -68,6 +70,8 @@ def earned(state, station, tray):
         got.add("five_signs")
     if _all_right(getattr(state, "turning_notebook", None), PLACE_KEYS, turning_truth):
         got.add("both_places")
+    if all(state.flags.get(flag(case)) for case in CASES):
+        got.add("who_is_calling")
     return [a[0] for a in ACHIEVEMENTS if a[0] in got]
 
 

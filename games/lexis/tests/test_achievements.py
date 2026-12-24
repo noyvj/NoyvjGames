@@ -89,7 +89,7 @@ def test_every_achievement_is_reachable():
         call(action="write", form=f, gloss=g)
     call(action="confirm", forms=["1000", "1001", "1010"])
     far_four = {"fourth_contact", "five_signs", "fifth_contact", "both_places"}
-    assert earned() == {a[0] for a in ACHIEVEMENTS} - {"third_contact", "markers_known"} - far_four
+    assert earned() == {a[0] for a in ACHIEVEMENTS} - {"third_contact", "markers_known", "who_is_calling"} - far_four
     # planet 3 (unlocked by contact with planet 2): learn the three small signs, then meet the crew's request
     for _ in range(5):
         call(action="next_scene", planet="bridge")
@@ -107,7 +107,7 @@ def test_every_achievement_is_reachable():
     call(action="speak", planet="turning", message="sv aa")
     call(action="speak", planet="turning", message="vv ad")
     assert earned() == {a[0] for a in ACHIEVEMENTS}
-    assert len(ACHIEVEMENTS) == 16
+    assert len(ACHIEVEMENTS) == 17
 
 
 def test_planet_three_achievements_and_the_save_projection():

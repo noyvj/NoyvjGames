@@ -23,6 +23,8 @@ Every request carries `"planet"` (default "pulse"). Actions:
                              whole message: space-separated tokens such as "ku p 0011", "ec" or "rr e")
   name_pin {pin, text}       name what you think is sending received Pulse transmission `pin` (0-based; free text,
                              never judged; empty text clears it)
+  identify {case, sender}    name the sender of an Evidence board case (senders.py; case = "compound" or "bridge").
+                             The answer is the view plus `sender_result` {case, right, text}
   tune_star {id}             tune in a star signal by its star_map.STAR_MAP id: the answer is the view plus
                              `tuned_star` {id, x, y, strength, label}; an unknown id answers {"error": "unknown signal"}
   reset                      start over (everything)
@@ -40,6 +42,7 @@ import far
 import info
 import museum
 import report
+import senders
 import star_map
 import story
 from bridge import MARKERS, Stock, describe_stock
@@ -231,6 +234,12 @@ def _evidence_view():
     return {"fragments": [scene.marks for scene in SCENES[:state.scenes_seen]], "pins": dict(pins)}
 
 
+def _case_gates():
+    """Which Evidence board cases are in range, and which have turned up (every transmission received)."""
+    return ({"compound": unlocked("compound"), "bridge": unlocked("bridge")},
+            {"compound": state.compound_scenes_seen >= len(CSCENES), "bridge": state.bridge_scenes_seen >= len(BSCENES)})
+
+
 def _view(planet):
     if planet in far.PLANETS:
         view = far.view(state, planet)
@@ -243,6 +252,7 @@ def _view(planet):
     view.update(_extras())
     view["museum"] = museum.get_museum_data(state)
     view["evidence"] = _evidence_view()
+    view["senders"] = senders.view(state.flags, *_case_gates())
     discovered = list(getattr(state, "discovered_stars", set()))
     view["star_map"] = star_map.STAR_MAP
     view["discovered_stars"] = discovered
@@ -381,6 +391,14 @@ def handle(request_json):
             view["tuned_star"] = result
             return json.dumps(view)
         return json.dumps({"error": "unknown signal"})
+    elif action == "identify":
+        in_range, ready = _case_gates()
+        ready = {case: ready[case] and in_range[case] for case in ready}
+        result = senders.judge(state.flags, ready, str(request.get("case", "")), str(request.get("sender", "")))
+        view = _view(planet)
+        if result:
+            view["sender_result"] = result
+        return json.dumps(view)
     elif action == "name_pin":
         pin, text = request.get("pin"), request.get("text", "")
         if isinstance(pin, int) and not isinstance(pin, bool) and 0 <= pin < state.scenes_seen and isinstance(text, str):

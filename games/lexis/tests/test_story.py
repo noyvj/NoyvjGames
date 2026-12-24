@@ -143,7 +143,7 @@ def test_the_report_states_the_truth_after_the_fact():
     for gloss in ("water", "grain", "fire", "small", "big", "plural", "negate", "ask", "lamp", "door", "open", "shut"):
         assert gloss in text, gloss
     assert {a["label"] for a in report["achievements"]} >= {"First Contact", "Second Contact", "Third Contact"}
-    assert report["achievements_total"] == 16
+    assert report["achievements_total"] == 17
     assert call(action="open")["report"] == report                 # viewable again at any time
 
 
