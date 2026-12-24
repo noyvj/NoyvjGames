@@ -60,3 +60,23 @@ def test_the_farm_is_walked_and_watered_from_the_keyboard(page):
     page.wait_for_function("(b) => document.querySelector('#practice-context').innerText + document.querySelector('#practice-prompt').innerText !== b", arg=before)
     page.keyboard.press("Escape")
     page.wait_for_selector("#practice-panel", state="hidden")
+
+
+def test_alt_and_a_letter_types_the_french_accent_and_repeats_cycle(page):
+    page.click("#water-options-toggle-button")
+    page.click("#water-opt-typed-button")
+    page.wait_for_selector("#review-answer-input", state="visible")
+    box = page.locator("#review-answer-input")
+    box.fill("")
+    box.focus()
+    assert page.is_visible("#pc-alt-chart")
+    page.keyboard.press("Alt+KeyE")
+    assert box.input_value() == "é"
+    page.keyboard.down("Alt")
+    page.keyboard.press("KeyE")
+    page.keyboard.press("KeyE")
+    page.keyboard.up("Alt")
+    assert box.input_value() == "éè"
+    page.keyboard.press("Alt+Shift+KeyC")
+    assert box.input_value() == "éèÇ"
+    page.click("#review-close-button")

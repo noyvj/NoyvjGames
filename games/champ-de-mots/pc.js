@@ -160,7 +160,7 @@ document.addEventListener("keydown", (e) => {
   link.rel = "stylesheet";
   link.href = "pc-tools.css";
   document.head.appendChild(link);
-  ["pc-core.js", "pc-farm.js"].forEach((src) => {
+  ["pc-core.js", "pc-farm.js", "pc-accents.js"].forEach((src) => {
     const script = document.createElement("script");
     script.src = src;
     script.async = false; // keep this order

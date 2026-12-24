@@ -1,3 +1,16 @@
 /* Desktop study tools (pc.html only; linked by pc.js). */
 html[data-layout="pc"] #farm .plot:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; position: relative; z-index: 2; }
 html[data-layout="pc"] #farm .plot--current { box-shadow: 0 0 0 2px #ffd54a; }
+
+/* Accent keys chart (bottom left, only while a text box is in use). */
+.champ-altchart {
+  position: fixed; left: 0.6rem; bottom: 0.6rem; z-index: 1200; pointer-events: none;
+  padding: 0.45rem 0.65rem; border-radius: 10px; font-size: 0.78rem;
+  background: rgba(18, 18, 30, 0.95); color: #f2f2f7; border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.champ-altchart[hidden] { display: none; }
+.champ-altchart-title { margin: 0 0 0.25rem; font-weight: 700; }
+.champ-altchart-list { margin: 0; }
+.champ-altchart-list div { display: flex; gap: 0.6rem; }
+.champ-altchart-list dt { min-width: 3.2rem; opacity: 0.8; }
+.champ-altchart-list dd { margin: 0; letter-spacing: 0.15em; }
