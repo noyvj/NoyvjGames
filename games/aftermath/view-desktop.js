@@ -779,5 +779,33 @@
     },
   });
 
+  // ---- R4-AFPC-9: hover or focus an event slot to see the damage it is known to bring ---------------------
+  function slotLines(chip) {
+    const state = V.state();
+    const card = state && state.cards[Array.prototype.indexOf.call(chip.parentNode.children, chip)];
+    if (!card) return null;
+    if (card.fogged) return [["Event " + card.n + ": hidden", "view-card-title"], ["The fog of war hides this event until it arrives, or until your skills see it."]];
+    const lines = [
+      [card.icon + " Event " + card.n + ": " + card.label, "view-card-title"],
+      ["Brings: " + card.brings],
+      ["A " + card.category + " shock, " + card.severity + " severity"],
+      [(card.state === "done" ? "It did " : "About ") + card.damage + " damage" + (card.state === "done" ? "" : " at your current build")],
+    ];
+    if (card.state !== "done") {
+      card.reducers.forEach(function (r) {
+        lines.push([(r.owned ? "\u2713 " : "\u2717 ") + r.label + (r.owned ? "" : " (not yet)"), "view-card-note"]);
+      });
+    }
+    return lines;
+  }
+
+  parts.push({
+    build: function () { hoverCards("schedule-strip", "li", slotLines); },
+    update: function () {
+      // The card replaces the browser's own tooltip; the chip's aria-label keeps the full sentence.
+      document.querySelectorAll("#schedule-strip li[title]").forEach(function (chip) { chip.removeAttribute("title"); });
+    },
+  });
+
   V.onUpdate(start);
 })();
