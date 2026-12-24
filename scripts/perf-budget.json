@@ -13,6 +13,12 @@
    "pyodide_ms": 3899,
    "total_kb": 5901.0
   },
+  "anomaly-catalogue": {
+   "first_interactive_ms": 4019,
+   "own_kb": 555.2,
+   "pyodide_ms": 4008,
+   "total_kb": 5999.9
+  },
   "binary-bakery": {
    "first_interactive_ms": 4353,
    "own_kb": 551.8,
@@ -85,6 +91,12 @@
    "pyodide_ms": 4187,
    "total_kb": 5952.8
   },
+  "food-bank": {
+   "first_interactive_ms": 3992,
+   "own_kb": 589.3,
+   "pyodide_ms": 3991,
+   "total_kb": 6034.1
+  },
   "grid": {
    "first_interactive_ms": 1492,
    "own_kb": 342.2,
@@ -102,6 +114,12 @@
    "own_kb": 348.0,
    "pyodide_ms": 1264,
    "total_kb": 5788.0
+  },
+  "housing-board": {
+   "first_interactive_ms": 3886,
+   "own_kb": 539.5,
+   "pyodide_ms": 3866,
+   "total_kb": 5979.7
   },
   "hull-repair": {
    "first_interactive_ms": 1556,
@@ -144,6 +162,12 @@
    "own_kb": 545.1,
    "pyodide_ms": 3803,
    "total_kb": 5989.7
+  },
+  "memory-archivist": {
+   "first_interactive_ms": 3704,
+   "own_kb": 547.5,
+   "pyodide_ms": 3697,
+   "total_kb": 5987.9
   },
   "mirror-lab": {
    "first_interactive_ms": 3684,

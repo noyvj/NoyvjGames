@@ -776,6 +776,26 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, derelict_garden_request
+        elif slug == "memory-archivist":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, memory_archivist_request
+        elif slug == "anomaly-catalogue":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, anomaly_catalogue_request
+        elif slug == "food-bank":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, food_bank_request
+        elif slug == "housing-board":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, housing_board_request
         else:
             raise KeyError(slug)
 
@@ -895,9 +915,29 @@ def derelict_garden_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'book'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'section', 'id': 's1'}, {'action': 'section', 'id': 's2'}, {'action': 'section', 'id': 's5'}, {'action': 'section', 'id': 's12'}, {'action': 'place', 'item': 'soil', 'cell': 6}, {'action': 'place', 'item': 'lamp', 'cell': 10}, {'action': 'place', 'item': 'pipe', 'cell': 12}, {'action': 'place', 'item': 'pipe', 'cell': 15}, {'action': 'place', 'item': 'soil', 'cell': 1}, {'action': 'place', 'item': 'soil', 'cell': 9}, {'action': 'place', 'item': 'pipe', 'cell': 6}, {'action': 'place', 'item': 'lamp', 'cell': 13}, {'action': 'place', 'item': 'vent', 'cell': 9}, {'action': 'place', 'item': 'shade', 'cell': 10}, {'action': 'place', 'item': 'soil', 'cell': 12}, {'action': 'place', 'item': 'pipe', 'cell': 16}, {'action': 'place', 'item': 'pot:nasturtium', 'cell': 18}, {'action': 'place', 'item': 'lamp', 'cell': 0}, {'action': 'place', 'item': 'pipe', 'cell': 5}, {'action': 'move', 'from': 3, 'to': 0}, {'action': 'move', 'from': 5, 'to': 6}, {'action': 'take', 'cell': 3}, {'action': 'take', 'cell': 5}, {'action': 'clear'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'hint'}, {'action': 'apply'}, {'action': 'decor', 'cell': 3, 'item': 'bench'}, {'action': 'decor', 'cell': 3, 'item': ''}]))
 
 
+def memory_archivist_request(rng, last):
+    """Memory Archivist: one of the requests listed in games/memory-archivist/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'add', 'scrap': 0}, {'action': 'add', 'scrap': 1}, {'action': 'add', 'scrap': 2}, {'action': 'add', 'scrap': 3}, {'action': 'add', 'scrap': 4}, {'action': 'place', 'scrap': 1, 'slot': 0}, {'action': 'place', 'scrap': 0, 'slot': 1}, {'action': 'move', 'slot': 0, 'by': 1}, {'action': 'lift', 'slot': 2}, {'action': 'scatter'}, {'action': 'clean', 'scrap': 0}, {'action': 'clean', 'scrap': 3}, {'action': 'clean_all'}, {'action': 'check'}, {'action': 'hint'}, {'action': 'place_answer'}, {'action': 'read', 'id': 'k1'}, {'action': 'timeline'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'memory', 'id': 'k3'}, {'action': 'memory', 'id': 'c1'}, {'action': 'memory', 'id': 'w8'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def anomaly_catalogue_request(rng, last):
+    """Anomaly Catalogue: one of the requests listed in games/anomaly-catalogue/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'room', 'id': 'r01'}, {'action': 'room', 'id': 'r02'}, {'action': 'room', 'id': 'r03'}, {'action': 'room', 'id': 'r04'}, {'action': 'room', 'id': 'r05'}, {'action': 'next'}, {'action': 'tap', 'x': 30.0, 'y': 100.0}, {'action': 'tap', 'x': 30.0, 'y': 217.0}, {'action': 'tap', 'x': 210.0, 'y': 100.0}, {'action': 'tap', 'x': 270.0, 'y': 227.0}, {'action': 'tap', 'x': 210.0, 'y': 27.0}, {'action': 'tap', 'x': 210.0, 'y': 233.0}, {'action': 'tap', 'x': 180, 'y': 20}, {'action': 'spot', 'key': 'clock', 'frame': 'last'}, {'action': 'file', 'kind': 'missing'}, {'action': 'file', 'kind': 'added'}, {'action': 'file', 'kind': 'moved'}, {'action': 'file', 'kind': 'changed'}, {'action': 'file', 'kind': 'light'}, {'action': 'file', 'kind': 'impossible'}, {'action': 'file', 'kind': 'sound'}, {'action': 'close'}, {'action': 'compare'}, {'action': 'lens', 'x': 90, 'y': 90}, {'action': 'hint'}, {'action': 'catalogue'}]))
+
+
+def food_bank_request(rng, last):
+    """Food Bank: one of the requests listed in games/food-bank/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'select', 'family': 'okafor'}, {'action': 'select', 'family': 'haddad'}, {'action': 'select', 'family': 'nguyen'}, {'action': 'add', 'family': 'okafor', 'item': 'rice'}, {'action': 'add', 'family': 'okafor', 'item': 'beans'}, {'action': 'add', 'family': 'okafor', 'item': 'carrots'}, {'action': 'add', 'family': 'okafor', 'item': 'apples'}, {'action': 'add', 'family': 'haddad', 'item': 'beans'}, {'action': 'add', 'family': 'haddad', 'item': 'cereal'}, {'action': 'add', 'family': 'reyes', 'item': 'babyfood'}, {'action': 'add', 'family': 'ada', 'item': 'bread'}, {'action': 'add', 'family': 'bello', 'item': 'halalchicken'}, {'action': 'add', 'family': 'rosa', 'item': 'pbutter'}, {'action': 'add', 'family': 'santos', 'item': 'soymilk'}, {'action': 'take', 'family': 'okafor', 'item': 'rice'}, {'action': 'clear', 'family': 'haddad'}, {'action': 'clearfrom', 'day': 3}, {'action': 'restart'}, {'action': 'undo'}, {'action': 'hint'}, {'action': 'use'}, {'action': 'again'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'day', 'day': 1}, {'action': 'day', 'day': 3}, {'action': 'day', 'day': 5}, {'action': 'day', 'day': 7}, {'action': 'schedule', 'family': 'okafor', 'day': 1}, {'action': 'schedule', 'family': 'okafor', 'day': 2}, {'action': 'schedule', 'family': 'okafor', 'day': 4}, {'action': 'schedule', 'family': 'okafor', 'day': 6}, {'action': 'week', 'id': 'w04'}, {'action': 'week', 'id': 'w08'}, {'action': 'week', 'id': 'w13'}, {'action': 'week', 'id': 'w19'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def housing_board_request(rng, last):
+    """Housing Board: one of the requests listed in games/housing-board/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'undo'}, {'action': 'restart'}, {'action': 'hint'}, {'action': 'use'}, {'action': 'again'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'hear', 'voice': 'tenants'}, {'action': 'hear', 'voice': 'access'}, {'action': 'hear', 'voice': 'finance'}, {'action': 'hear', 'voice': 'landlords'}, {'action': 'hear', 'voice': 'neighbour'}, {'action': 'round', 'id': 'r01'}, {'action': 'round', 'id': 'r04'}, {'action': 'round', 'id': 'r09'}, {'action': 'round', 'id': 'r16'}, {'action': 'round', 'id': 'r23'}, {'action': 'round', 'id': 'r30'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'place', 'household': 'castell', 'home': 'shop_studio'}, {'action': 'remove', 'home': 'shop_studio'}, {'action': 'place', 'household': 'linbram', 'home': 'flat_market'}, {'action': 'remove', 'home': 'flat_market'}, {'action': 'place', 'household': 'kerr', 'home': 'ground_rowan'}, {'action': 'remove', 'home': 'ground_rowan'}, {'action': 'place', 'household': 'marsh', 'home': 'studio_station'}, {'action': 'remove', 'home': 'studio_station'}, {'action': 'place', 'household': 'reyes', 'home': 'flat_clinic'}, {'action': 'remove', 'home': 'flat_clinic'}, {'action': 'place', 'household': 'abara', 'home': 'maisonette_orchard'}, {'action': 'remove', 'home': 'maisonette_orchard'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

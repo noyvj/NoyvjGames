@@ -89,6 +89,10 @@ THEMES = {
     "fog-rescue": (["#101c1c", "#05090a"], "stars", "#ffd27a", "#141a24", ("letter", "F", "#ffffff")),
     "water-works": (["#12323a", "#08141a"], "stars", "#8fd8f0", "#141a24", ("letter", "W", "#ffffff")),
     "derelict-garden": (["#16292a", "#0a1110"], "stars", "#9fe0c0", "#141a24", ("letter", "D", "#ffffff")),
+    "memory-archivist": (["#141a36", "#05060c"], "stars", "#7fe3d4", "#141a24", ("letter", "M", "#ffffff")),
+    "anomaly-catalogue": (["#1b2030", "#0b0d12"], "stars", "#a9c8ff", "#141a24", ("letter", "A", "#ffffff")),
+    "food-bank": (["#2a1f17", "#120e0b"], "stars", "#ffcf7a", "#141a24", ("letter", "F", "#ffffff")),
+    "housing-board": (["#2c241d", "#14110f"], "stars", "#f0c580", "#141a24", ("letter", "H", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

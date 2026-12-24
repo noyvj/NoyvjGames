@@ -625,6 +625,54 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/memory-archivist/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/memory-archivist/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/anomaly-catalogue/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/anomaly-catalogue/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/food-bank/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/food-bank/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/housing-board/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/housing-board/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/trade-empire/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>

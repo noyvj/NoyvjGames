@@ -416,3 +416,27 @@ Recommended: yes.
 ### Dg1. Derelict Garden: the "Moss Approves" achievement needs 1,000 fixture placements, far more than finishing the game takes. Lower it to 200?
 
 Recommended: yes.
+
+### Mr1. Memory Archivist: after you have played a bank or two, should later banks give fewer direct "after:" clues if it feels too easy?
+
+Recommended: yes, but only after playing.
+
+### An1. Anomaly Catalogue: floors open at 3 of 4 rooms, as the plan says (your usual rule is everything open). Keep that?
+
+Recommended: yes.
+
+### Fb1. Food Bank: should trying a food a household cannot eat keep counting against "Allergy Safe" until that week is restarted?
+
+Recommended: yes.
+
+### Fb2. Food Bank: seasons stay locked until four weeks of the one before are covered. Keep that?
+
+Recommended: yes.
+
+### Hb1. Housing Board: should a fillable empty home always block acceptance unless marked "may be held"?
+
+Recommended: yes, otherwise doing little often passes.
+
+### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
+
+Recommended: yes.

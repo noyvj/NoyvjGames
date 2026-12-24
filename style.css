@@ -2912,3 +2912,55 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #9fe0c0;
 }
+
+/* Memory Archivist: registered by scripts/register_game.py; colours from games/memory-archivist/register.json. */
+.title-card-thumb--memory-archivist {
+  --thumb-glow: #7fe3d4;
+  background: radial-gradient(circle at 50% 45%, #7fe3d433 0 30%, transparent 31%), linear-gradient(160deg, #141a36 0%, #05060c 100%);
+}
+.title-card-thumb--memory-archivist::before {
+  content: "M";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7fe3d4;
+}
+
+/* Anomaly Catalogue: registered by scripts/register_game.py; colours from games/anomaly-catalogue/register.json. */
+.title-card-thumb--anomaly-catalogue {
+  --thumb-glow: #a9c8ff;
+  background: radial-gradient(circle at 50% 45%, #a9c8ff33 0 30%, transparent 31%), linear-gradient(160deg, #1b2030 0%, #0b0d12 100%);
+}
+.title-card-thumb--anomaly-catalogue::before {
+  content: "A";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #a9c8ff;
+}
+
+/* Food Bank: registered by scripts/register_game.py; colours from games/food-bank/register.json. */
+.title-card-thumb--food-bank {
+  --thumb-glow: #ffcf7a;
+  background: radial-gradient(circle at 50% 45%, #ffcf7a33 0 30%, transparent 31%), linear-gradient(160deg, #2a1f17 0%, #120e0b 100%);
+}
+.title-card-thumb--food-bank::before {
+  content: "F";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffcf7a;
+}
+
+/* Housing Board: registered by scripts/register_game.py; colours from games/housing-board/register.json. */
+.title-card-thumb--housing-board {
+  --thumb-glow: #f0c580;
+  background: radial-gradient(circle at 50% 45%, #f0c58033 0 30%, transparent 31%), linear-gradient(160deg, #2c241d 0%, #14110f 100%);
+}
+.title-card-thumb--housing-board::before {
+  content: "H";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f0c580;
+}

@@ -473,6 +473,36 @@
        "n": "Dg1",
        "text": "**Derelict Garden: the \"Moss Approves\" achievement needs 1,000 fixture placements, far more than finishing the game takes. Lower it to 200?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "Mr1",
+       "text": "**Memory Archivist: after you have played a bank or two, should later banks give fewer direct \"after:\" clues if it feels too easy?** Recommended: yes, but only after playing.",
+       "answered": false
+      },
+      {
+       "n": "An1",
+       "text": "**Anomaly Catalogue: floors open at 3 of 4 rooms, as the plan says (your usual rule is everything open). Keep that?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Fb1",
+       "text": "**Food Bank: should trying a food a household cannot eat keep counting against \"Allergy Safe\" until that week is restarted?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Fb2",
+       "text": "**Food Bank: seasons stay locked until four weeks of the one before are covered. Keep that?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Hb1",
+       "text": "**Housing Board: should a fillable empty home always block acceptance unless marked \"may be held\"?** Recommended: yes, otherwise doing little often passes.",
+       "answered": false
+      },
+      {
+       "n": "Hb2",
+       "text": "**Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

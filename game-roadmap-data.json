@@ -19,10 +19,12 @@
       ]
     },
     "anomaly-catalogue": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 5,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Anomaly Catalogue Desktop boot and wrap-up",
+        "Milestones 5-6: Anomaly Catalogue standard kit and 14 achievements",
+        "Milestones 2-4: Anomaly Catalogue room UI, filing and saves, Field Catalogue binder, hints and goals"
       ]
     },
     "binary-bakery": {
@@ -105,12 +107,12 @@
       ]
     },
     "derelict-garden": {
-      "commit_count": 9,
+      "commit_count": 10,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
         "Derelict Garden: add the shared achievement and level sound cues and say in Sources that they are generated",
-        "Milestone 7: Derelict Garden Desktop boot, register.json and docs (not registered on the hub)",
-        "Milestone 6: Derelict Garden 14 achievements, manifest and reachability test"
+        "Milestone 7: Derelict Garden Desktop boot, register.json and docs (not registered on the hub)"
       ]
     },
     "drift": {
@@ -132,19 +134,21 @@
       ]
     },
     "fog-rescue": {
-      "commit_count": 7,
+      "commit_count": 8,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
         "Milestone 7: Fog Rescue Desktop boot, register.json and docs",
-        "Milestone 6: Fog Rescue fourteen achievements with manifest and reachability tests",
-        "Milestone 5: Fog Rescue standard kit (tutorial, About with sources, What's New, difficulty choice, light theme, accessibility)"
+        "Milestone 6: Fog Rescue fourteen achievements with manifest and reachability tests"
       ]
     },
     "food-bank": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 7,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Food Bank Desktop boot and wrap-up",
+        "Milestone 6: Food Bank achievements",
+        "Milestone 5: Food Bank standard kit"
       ]
     },
     "glitch-hunter": {
@@ -182,10 +186,12 @@
       ]
     },
     "housing-board": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 6,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Housing Board Desktop boot, register.json, favicon and docs (QI-20-7)",
+        "Milestone 6: Housing Board 14 achievements, manifest and reachability test (QI-20-6)",
+        "Milestone 5: Housing Board standard kit: sources, What's New, kit tests (QI-20-5)"
       ]
     },
     "hull-repair": {
@@ -266,10 +272,12 @@
       ]
     },
     "memory-archivist": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 9,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Memory Archivist: difficulty note matches the game (no medals here)",
+        "Milestone 7: Memory Archivist Desktop boot and wrap-up",
+        "Milestone 6: Memory Archivist achievements"
       ]
     },
     "mirror-lab": {
@@ -528,12 +536,12 @@
       ]
     },
     "water-works": {
-      "commit_count": 6,
+      "commit_count": 7,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
         "Milestone 7: Water Works Desktop boot, register.json, favicon and docs (QI-16-7)",
-        "Milestone 6: Water Works 14 achievements, manifest and reachability test (QI-16-6)",
-        "Milestone 5: Water Works standard kit: sources, What's New, kit tests (QI-16-5)"
+        "Milestone 6: Water Works 14 achievements, manifest and reachability test (QI-16-6)"
       ]
     },
     "zero-g-shift": {
@@ -547,5 +555,5 @@
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 2972
+  "total_commits": 3000
 }
