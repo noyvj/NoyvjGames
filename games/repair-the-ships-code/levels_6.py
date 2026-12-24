@@ -46,7 +46,7 @@ LEVELS = (
           {3: "    return food // meals"},
           [((30, ["a", "b"]), 5), ((10, ["a"]), 3), ((2, ["a"]), 0), ((90, ["a", "b", "c"]), 10), ((31, ["a", "b"]), 5),
            ((0, ["a"]), 0), ((44, ["a", "b"]), 7), ((3, ["a"]), 1), ((100, ["a", "b", "c", "d"]), 8), ((17, ["a"]), 5), ((60, ["a", "b"]), 10)],
-          "Whole days want `//`. A half day of food is not a day.",
+          "Whole days want `//`. A half day of food is not a day, so the fraction has to be dropped.",
           "The answer should be whole days, and this division keeps fractions.",
           [{3: "    return round(food / meals)"}, {3: "    return food // len(crew)"}]),
     level("s5", "order", "Repair queue",
