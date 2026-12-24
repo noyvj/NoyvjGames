@@ -6,6 +6,7 @@
 .view-sheet-summary,
 #view-deck,
 #view-toast,
+#view-confirm,
 .view-swipe-hint { display: none; }
 
 @media (max-width: 640px) {
@@ -235,4 +236,35 @@
     font-size: 0.86rem;
   }
   html:not([data-layout="pc"]) #view-toast button { flex: none; width: auto; min-height: 40px; margin: 0; }
+}
+
+/* R4-AFMO-8: the confirm tick. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .skill-map-node { touch-action: manipulation; }
+  html:not([data-layout="pc"]) #view-confirm:not([hidden]) {
+    position: fixed;
+    left: 0.8rem;
+    right: 0.8rem;
+    top: 30%;
+    z-index: 10002;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    border: 2px solid #e0a21a;
+    border-radius: 14px;
+    background: #14131b;
+    color: #f1eee6;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  }
+  html:not([data-layout="pc"]) #view-confirm p { flex: 1 0 100%; margin: 0; font-weight: 700; }
+  html:not([data-layout="pc"]) #view-confirm button { flex: 1; min-height: 48px; margin: 0; }
+  html:not([data-layout="pc"]) .view-confirm-yes {
+    border: 0;
+    border-radius: 10px;
+    background: #2f7d46;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+  }
 }

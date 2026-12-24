@@ -459,8 +459,66 @@
         V.press("skill-" + id + "-pin-button");
         say("Pinned " + skill.label + " as a goal.", "Undo", function () { V.press("skill-" + id + "-pin-button"); });
       });
-      const hint = V.el("p", "view-swipe-hint", "Swipe a skill left to pin it (or use Pin).");
+      const hint = V.el("p", "view-swipe-hint", "Swipe a skill left to pin it (or use Pin). Double-tap one you can afford to buy it (or use Unlock).");
       tree.insertBefore(hint, tree.firstChild);
+    },
+  });
+
+  // ---- R4-AFMO-8: double-tap an affordable skill to buy it; a confirm tick stands between the two ---------
+  let confirmBox = null;
+  let confirmFrom = null;
+
+  function closeConfirm() {
+    if (!confirmBox || confirmBox.hidden) return;
+    confirmBox.hidden = true;
+    if (confirmFrom && document.contains(confirmFrom)) confirmFrom.focus({ preventScroll: true });
+  }
+
+  function askBuy(skill, from) {
+    if (!confirmBox) {
+      confirmBox = V.el("div");
+      confirmBox.id = "view-confirm";
+      confirmBox.setAttribute("role", "alertdialog");
+      confirmBox.setAttribute("aria-modal", "false");
+      confirmBox.setAttribute("aria-labelledby", "view-confirm-words");
+      confirmBox.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") { event.preventDefault(); closeConfirm(); }
+      });
+      document.body.appendChild(confirmBox);
+    }
+    confirmFrom = from;
+    confirmBox.textContent = "";
+    const words = V.el("p", "", "Buy " + skill.label + " for " + skill.cost + " knowledge?");
+    words.id = "view-confirm-words";
+    confirmBox.appendChild(words);
+    const yes = V.button("view-confirm-yes", "\u2713 Buy", function () {
+      confirmBox.hidden = true;
+      V.press("skill-" + skill.id + "-unlock-button"); // does nothing if it is no longer affordable
+    });
+    confirmBox.appendChild(yes);
+    confirmBox.appendChild(V.button("secondary", "\u2715 Not now", closeConfirm));
+    confirmBox.hidden = false;
+    yes.focus({ preventScroll: true });
+  }
+
+  parts.push({
+    build: function () {
+      let last = null;
+      // "click" is what a tap becomes; two on the same skill within 400 ms ask to buy it.
+      document.addEventListener("click", function (event) {
+        const node = skillNode(event.target);
+        const button = event.target.closest ? event.target.closest("button, a, input") : null;
+        if (!media.matches || !node || (button && !button.classList.contains("skill-map-node"))) { last = null; return; }
+        const id = node.getAttribute("data-skill");
+        if (last && last.id === id && event.timeStamp - last.time < 400) {
+          last = null;
+          const skill = skillById(id);
+          if (skill && skill.available) askBuy(skill, node);
+          else if (skill) say(skill.owned ? "You already own " + skill.label + "." : skill.label + " cannot be bought yet.");
+          return;
+        }
+        last = { id: id, time: event.timeStamp };
+      });
     },
   });
 
