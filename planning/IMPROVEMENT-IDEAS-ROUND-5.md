@@ -83,8 +83,8 @@ Ideas that would fit more than four of these games are in the first section (QG)
 
 1. **[BIG]** Rooms with two robots running the same list from different starts. You get a much deeper puzzle from the same commands.
 2. **[BIG]** Moving lifts and conveyor tiles on a fixed, visible pattern. You plan around motion without any timer.
-3. **[SMALL]** Highlight the instruction being run and draw the robot's trail on the floor. You see which line did what.
-4. **[SMALL]** Set a marker on an instruction to pause playback there. You debug the middle of a long list.
+3. **[SMALL]** A fading trail on the floor behind the robot during playback. You see the path your list made.
+4. **[SMALL]** A trace table of each step with the robot's position and what it carries. You find the exact line that went wrong.
 5. **[SMALL]** A ghost preview of where the list so far would leave the robot, as an optional assist. You build with less trial and error.
 6. **[SMALL]** Drag to reorder instructions and drag a group into a repeat block. Editing a long list is quicker.
 7. **[SMALL]** Keep two or three lists per room and switch between them. You can try a new idea without losing a working one.
@@ -92,7 +92,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 9. **[SMALL]** A "carry it forward" library where you save a routine and reuse it in later free rooms. You build your own toolkit.
 10. **[BIG]** A fix-the-list chapter: rooms arrive with a broken program and you change as few lines as possible. You read code as well as write it.
 11. **[SMALL]** A plain text view of your list that looks like real code, read only. You see the link to programming.
-12. **[SMALL]** Instant-finish playback that jumps to the result. Repeat attempts are fast.
+12. **[SMALL]** Short comments you can attach to parts of your list. Long lists are easier to read.
 13. **[SMALL]** A par hint that tells you only which block type the best answer uses. You get a light push without the answer.
 14. **[BIG]** A station map where each cleared room repairs a section the robot can walk through. The rooms become one place.
 15. **[SMALL]** A room-painting gallery: name and keep several sandbox rooms. Your own rooms do not get overwritten.
@@ -116,7 +116,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 2. **[BIG]** A fill-the-rows goal that adds safe textbook orders until the first three periods are lit where chemistry allows. The table starts to look complete.
 3. **[SMALL]** A molecule drawing for each compound on the shelf. You see how the atoms join, not just the formula.
 4. **[SMALL]** An atom-rearrangement animation on Run that moves each atom from the left side to the right. Balancing becomes visible.
-5. **[SMALL]** A lowest-terms badge when your numbers are the smallest possible. You know your answer is clean.
+5. **[SMALL]** A line naming one element to try next on a big equation, only when asked. You are not stuck.
 6. **[SMALL]** A "lock this dial" toggle so you can hold one number while trying others. Big equations get easier to work.
 7. **[BIG]** Work-backwards orders that give the product and ask which reactants you need. You practise the idea from the other side.
 8. **[BIG]** Longer routes of three or four steps that end in something familiar. You see how one compound feeds the next.
@@ -156,11 +156,11 @@ Ideas that would fit more than four of these games are in the first section (QG)
 6. **[SMALL]** A notes line per case for your current guess. You do not lose a theory when you leave.
 7. **[BIG]** An opt-in "which should you test next?" assist that shows how many possible rules an item would rule out. You learn to test well.
 8. **[SMALL]** After naming a case, show the shortest set of tests beside yours. You see a cleaner method.
-9. **[SMALL]** A live count of how many of your own examples your draft rule explains. You catch mistakes before naming.
+9. **[SMALL]** Show every example your draft rule gets wrong, not only the first, on request. You fix a draft in one go.
 10. **[SMALL]** A "predict first" toggle where you guess pass or stop before sending, and your score counts only upward. Every test teaches more.
 11. **[BIG]** An endless drawer of generated cases that the finder proves fair. You keep playing after 48.
 12. **[SMALL]** A large-item view that shows the pattern or shape string at full width on phones. Small tiles stop being hard to read.
-13. **[SMALL]** A plain-words preview of the rule you are building as one sentence. The builder is easier to follow.
+13. **[SMALL]** A crossed-off list of theories you have ruled out. You do not test the same idea twice.
 14. **[BIG]** Reverse cases: you are given the rule and must pick the items that would prove it to someone else. You practise explaining.
 15. **[SMALL]** A Codex filter for rules you solved within par. You see where you were sharpest.
 
@@ -182,7 +182,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 1. **[BIG]** A sixth chapter to Pluto and two or three named asteroids, with data from the same sources. You get new destinations.
 2. **[BIG]** A free-flight sandbox with no goal and a large fuel tank. You can experiment with assists.
 3. **[SMALL]** Keep your two best plans per mission and draw them together. You see what the change did.
-4. **[SMALL]** A marker showing the closest approach to the goal and how far off it was. A miss tells you which way to adjust.
+4. **[SMALL]** Pin the closest point to the goal on the chart, with an arrow showing which side you passed. A miss tells you which way to adjust.
 5. **[SMALL]** Fine-tune arrows that change a burn by very small steps. Precise shots stop being fiddly.
 6. **[SMALL]** A follow-the-probe camera option during playback. You see each flyby up close.
 7. **[SMALL]** A speed graph under the chart that shows the kick from each assist. You see where the free speed came from.
@@ -212,7 +212,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 
 1. **[BIG]** A free lab where you write your own small examples and watch Pip's tree grow. You can try your own questions.
 2. **[BIG]** A tree drawing of what Pip learned that you can open after a lesson. You see the questions it asks and in what order.
-3. **[SMALL]** Step through one example down the tree, one question at a time. A wrong answer is easy to follow.
+3. **[SMALL]** Follow the path of a right answer too, not only wrong ones. You see when Pip was right for a poor reason.
 4. **[SMALL]** A before-and-after strip showing which unseen cases changed when you flipped one switch. You see what each feature does.
 5. **[BIG]** A shelf about too few examples, where you add examples from a pool to fix Pip. You learn that data matters as much as features.
 6. **[BIG]** A shelf about wrong labels, where you find and correct the mislabelled examples. You learn why clean data matters.
@@ -248,7 +248,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 5. **[SMALL]** Draw stars with brightness sizes and real colour tints, labelled in text. The chart looks like the sky.
 6. **[SMALL]** Mark a line as "maybe" with a faint style. You can try an idea and clear it in one tap.
 7. **[BIG]** Deep-sky objects (nebulae, galaxies, clusters) as bonus finds inside solved charts, with sources. There is more to discover.
-8. **[SMALL]** Pinch or scroll zoom on crowded charts. Close stars are easier to tap.
+8. **[SMALL]** Drag through several stars to draw a chain of lines in one stroke. Drawing is quicker.
 9. **[SMALL]** A replay that draws your finished figure line by line. Completing a chart feels like a reveal.
 10. **[SMALL]** A best month and hemisphere line on each atlas card. You know when you could see it outside.
 11. **[BIG]** A tonight view: give a month and rough latitude and see which of your found constellations are up, computed in the page. The game connects to the real sky without tracking you.
@@ -406,7 +406,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 8. **[SMALL]** A sickbay drawing where settled crew rest in beds and new ones wait at the door. You see the shift at a glance.
 9. **[BIG]** Station events shown a shift ahead, such as a sealed cold room or a late delivery. You plan around them with no luck.
 10. **[SMALL]** A predicted-cost line before you confirm a treatment, as an optional assist. You avoid surprise penalties.
-11. **[SMALL]** An undo for the last action before you file the shift. A mis-tap does not force a restore.
+11. **[SMALL]** A what-if copy of the shift where you try actions and then throw them away. You test a plan without touching your seal.
 12. **[SMALL]** Drag a supply onto a patient as well as tap. Treating feels direct.
 13. **[BIG]** A make-a-shift editor with the solver checking fairness. You design your own puzzles.
 14. **[SMALL]** A follow-up line from a treated crew member in a later shift. Your care has an echo.
@@ -646,7 +646,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 
 1. **[BIG]** New floors with rooms whose changes build on the room before. The station gets stranger in order.
 2. **[BIG]** A free surveyor mode that generates rooms from the drawn objects and checks each change is visible. You keep looking after 105.
-3. **[SMALL]** A side-by-side or flip toggle between the two frames. You choose how you compare.
+3. **[SMALL]** A crosshair that shows the same spot in both frames as you move. You compare positions exactly.
 4. **[SMALL]** A slider that wipes between Last Survey and Now, offered after filing the room. You admire the changes you found.
 5. **[SMALL]** Mark "I have checked this area" on the frame. You search in order.
 6. **[BIG]** Subtle motion anomalies, such as something that moves once when you look away, with a text cue and a reduced-motion form. There is a new kind to watch for.
@@ -738,7 +738,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 ## TL. Terminal Logs: general ideas
 
 1. **[BIG]** A second ship with its own file tree that answers questions the first left. There is more to explore.
-2. **[SMALL]** A search command across files you have read. You find a name fast.
+2. **[SMALL]** A command that compares two versions of a log the crew edited. You catch what someone changed.
 3. **[SMALL]** A file tree sidebar with unread marks. You see what is left.
 4. **[SMALL]** A notes file you can write in from the terminal. You keep theories.
 5. **[BIG]** A connections board that links people, events and files as you read. The story assembles.
@@ -806,7 +806,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 
 1. **[BIG]** Walk a small figure between rooms instead of jumping. The station feels like a place.
 2. **[BIG]** Each lit room gets a small animation tied to its game. Lighting a room has a payoff.
-3. **[SMALL]** A direct link on every dark room to the game and level that lights it. You go straight there.
+3. **[SMALL]** A way back to the station from a game you opened from a dark room, with that room centred. You see it light.
 4. **[SMALL]** A "newly lit since last visit" tour. You see your recent wins.
 5. **[SMALL]** Filter and search rooms by game or ring. You find a room quickly.
 6. **[BIG]** Choose décor for lit rooms from several looks. The station becomes yours.
@@ -874,7 +874,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 1. **[BIG]** Write-it-yourself repairs that start with an empty function and only tests. You move from fixing to writing.
 2. **[BIG]** A free Python desk in the same safe sandbox. You can try ideas without a task.
 3. **[SMALL]** Step through a run line by line with variable values shown. You see where it goes wrong.
-4. **[SMALL]** Show expected and actual output side by side with the difference marked. Failing tests are easier to read.
+4. **[SMALL]** A print panel that keeps what your code printed beside each test. You debug the way programmers do.
 5. **[SMALL]** A diff of your fix against the original after it passes. You see what you changed.
 6. **[SMALL]** Add your own test case and run it. You learn to check your own code.
 7. **[BIG]** A chapter on reading error messages, with each kind explained. You stop fearing red text.
@@ -934,7 +934,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 ## PM. Pattern Match: general ideas
 
 1. **[BIG]** A make-a-tape desk where you write keep and drop lines and test them. You set puzzles.
-2. **[SMALL]** Colour and underline which part of your pattern matched which part of a line. You see how it works.
+2. **[SMALL]** Colour and letter each group in your pattern and the text it caught. You see which piece did what.
 3. **[BIG]** A railroad diagram of your pattern drawn as you type. Structure becomes visible.
 4. **[SMALL]** A plain-words reading of your pattern. You check your intent.
 5. **[SMALL]** Step through the matcher on one line. Backtracking is understandable.
@@ -966,8 +966,8 @@ Ideas that would fit more than four of these games are in the first section (QG)
 
 1. **[BIG]** A new chapter on adding two trays with carry. You learn binary addition by baking.
 2. **[BIG]** A chapter on negative numbers or bit shifting with refunds and double batches. New ideas arrive.
-3. **[SMALL]** A running total display you can turn off. You practise reading binary.
-4. **[SMALL]** Number keys toggle trays and Enter rings the bell. Keyboard play is quick.
+3. **[SMALL]** A walkthrough of building a number from the biggest tray down, shown only when asked. You learn the method.
+4. **[SMALL]** A reverse slip that shows a row of trays and asks you to name the number. You read binary the other way round.
 5. **[SMALL]** A binary, decimal and hex card that updates as you flip. You see them together.
 6. **[BIG]** An order of the day spike with several slips to plan trays across. There is a small planning layer.
 7. **[SMALL]** Draw each bake distinctly in the Bake Book. Collecting looks tasty.
@@ -976,7 +976,7 @@ Ideas that would fit more than four of these games are in the first section (QG)
 10. **[SMALL]** Regular customers with names and two-line notes. Orders feel personal.
 11. **[SMALL]** A make-your-own letter cake with your word in ASCII. You play with encoding.
 12. **[BIG]** A logic oven that combines two rows with AND or OR. It links to gates.
-13. **[SMALL]** A tray-weight hint line on demand (1, 2, 4, 8). Beginners keep their footing.
+13. **[SMALL]** Order slips written as small sums to work out before baking. You add a little arithmetic.
 14. **[SMALL]** Shelf sorting and search in the Bake Book. You find bakes.
 15. **[SMALL]** Flip several trays with one drag. Large bytes are quick.
 

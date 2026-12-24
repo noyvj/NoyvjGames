@@ -3122,13 +3122,13 @@
       {
        "n": 3,
        "tag": "small",
-       "text": "Highlight the instruction being run and draw the robot's trail on the floor. You see which line did what.",
+       "text": "A fading trail on the floor behind the robot during playback. You see the path your list made.",
        "answered": false
       },
       {
        "n": 4,
        "tag": "small",
-       "text": "Set a marker on an instruction to pause playback there. You debug the middle of a long list.",
+       "text": "A trace table of each step with the robot's position and what it carries. You find the exact line that went wrong.",
        "answered": false
       },
       {
@@ -3176,7 +3176,7 @@
       {
        "n": 12,
        "tag": "small",
-       "text": "Instant-finish playback that jumps to the result. Repeat attempts are fast.",
+       "text": "Short comments you can attach to parts of your list. Long lists are easier to read.",
        "answered": false
       },
       {
@@ -3296,7 +3296,7 @@
       {
        "n": 5,
        "tag": "small",
-       "text": "A lowest-terms badge when your numbers are the smallest possible. You know your answer is clean.",
+       "text": "A line naming one element to try next on a big equation, only when asked. You are not stuck.",
        "answered": false
       },
       {
@@ -3512,7 +3512,7 @@
       {
        "n": 9,
        "tag": "small",
-       "text": "A live count of how many of your own examples your draft rule explains. You catch mistakes before naming.",
+       "text": "Show every example your draft rule gets wrong, not only the first, on request. You fix a draft in one go.",
        "answered": false
       },
       {
@@ -3536,7 +3536,7 @@
       {
        "n": 13,
        "tag": "small",
-       "text": "A plain-words preview of the rule you are building as one sentence. The builder is easier to follow.",
+       "text": "A crossed-off list of theories you have ruled out. You do not test the same idea twice.",
        "answered": false
       },
       {
@@ -3644,7 +3644,7 @@
       {
        "n": 4,
        "tag": "small",
-       "text": "A marker showing the closest approach to the goal and how far off it was. A miss tells you which way to adjust.",
+       "text": "Pin the closest point to the goal on the chart, with an arrow showing which side you passed. A miss tells you which way to adjust.",
        "answered": false
       },
       {
@@ -3800,7 +3800,7 @@
       {
        "n": 3,
        "tag": "small",
-       "text": "Step through one example down the tree, one question at a time. A wrong answer is easy to follow.",
+       "text": "Follow the path of a right answer too, not only wrong ones. You see when Pip was right for a poor reason.",
        "answered": false
       },
       {
@@ -3992,7 +3992,7 @@
       {
        "n": 8,
        "tag": "small",
-       "text": "Pinch or scroll zoom on crowded charts. Close stars are easier to tap.",
+       "text": "Drag through several stars to draw a chain of lines in one stroke. Drawing is quicker.",
        "answered": false
       },
       {
@@ -4820,7 +4820,7 @@
       {
        "n": 11,
        "tag": "small",
-       "text": "An undo for the last action before you file the shift. A mis-tap does not force a restore.",
+       "text": "A what-if copy of the shift where you try actions and then throw them away. You test a plan without touching your seal.",
        "answered": false
       },
       {
@@ -6068,7 +6068,7 @@
       {
        "n": 3,
        "tag": "small",
-       "text": "A side-by-side or flip toggle between the two frames. You choose how you compare.",
+       "text": "A crosshair that shows the same spot in both frames as you move. You compare positions exactly.",
        "answered": false
       },
       {
@@ -6548,7 +6548,7 @@
       {
        "n": 2,
        "tag": "small",
-       "text": "A search command across files you have read. You find a name fast.",
+       "text": "A command that compares two versions of a log the crew edited. You catch what someone changed.",
        "answered": false
       },
       {
@@ -6908,7 +6908,7 @@
       {
        "n": 3,
        "tag": "small",
-       "text": "A direct link on every dark room to the game and level that lights it. You go straight there.",
+       "text": "A way back to the station from a game you opened from a dark room, with that room centred. You see it light.",
        "answered": false
       },
       {
@@ -7268,7 +7268,7 @@
       {
        "n": 4,
        "tag": "small",
-       "text": "Show expected and actual output side by side with the difference marked. Failing tests are easier to read.",
+       "text": "A print panel that keeps what your code printed beside each test. You debug the way programmers do.",
        "answered": false
       },
       {
@@ -7580,7 +7580,7 @@
       {
        "n": 2,
        "tag": "small",
-       "text": "Colour and underline which part of your pattern matched which part of a line. You see how it works.",
+       "text": "Colour and letter each group in your pattern and the text it caught. You see which piece did what.",
        "answered": false
       },
       {
@@ -7748,13 +7748,13 @@
       {
        "n": 3,
        "tag": "small",
-       "text": "A running total display you can turn off. You practise reading binary.",
+       "text": "A walkthrough of building a number from the biggest tray down, shown only when asked. You learn the method.",
        "answered": false
       },
       {
        "n": 4,
        "tag": "small",
-       "text": "Number keys toggle trays and Enter rings the bell. Keyboard play is quick.",
+       "text": "A reverse slip that shows a row of trays and asks you to name the number. You read binary the other way round.",
        "answered": false
       },
       {
@@ -7808,7 +7808,7 @@
       {
        "n": 13,
        "tag": "small",
-       "text": "A tray-weight hint line on demand (1, 2, 4, 8). Beginners keep their footing.",
+       "text": "Order slips written as small sums to work out before baking. You add a little arithmetic.",
        "answered": false
       },
       {
