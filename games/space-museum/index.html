@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="space-museum" data-pc-page="pc.html" data-classic-page="index.html"></script>
+<title>Space Museum - NoyvjGames</title>
+<meta name="description" content="A quiet museum in an orbital ring. Place objects in twelve rooms, light each lamp by meeting its brief, and fill the floor plan. Nothing is timed. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-space-museum.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="space-museum"></script>
+<script src="../../shared/perf-mark.js" data-game-id="space-museum"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="space-museum"></script>
+<script src="../../shared/report-problem.js" data-game-id="space-museum" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="space-museum"></script>
+<script src="../../shared/sfx.js"></script>
+<script src="../../shared/sfx-cues.js" data-game-id="space-museum"></script>
+<script src="../../shared/site-settings.js" data-game-id="space-museum"></script>
+<script src="../../shared/night-mode.js"></script>
+<script src="settings.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<script src="../../shared/achievement-share.js" data-game-id="space-museum" data-game-name="Space Museum"></script>
+<link rel="stylesheet" href="../../shared/difficulty.css">
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#room-panel">Skip to the room</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Space Museum</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+  </div>
+  <p class="tagline">The Meridian Collection, in a quiet wing of an old orbital ring. Set things where you like them. Nothing is timed and nothing is lost.</p>
+
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change your museum or a save.</p>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="glow-checkbox" checked> Glow from lamps and ghost objects</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="motes-checkbox" checked> Drifting dust in a lit room</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
+    <div class="settings-row" id="sfx-slot"></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="space-museum-reset">Start over</button> <span class="note">Clears every layout, lamp and find. It asks first.</span></div>
+  </section>
+
+  <section id="difficulty-panel" class="panel" aria-label="Difficulty">
+    <div id="difficulty-slot"></div>
+  </section>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <div id="room-tabs" class="room-tabs" role="group" aria-label="Rooms"></div>
+
+  <section id="room-panel" class="panel room-panel" aria-labelledby="room-title" tabindex="-1">
+    <p id="room-wing" class="note room-wing"></p>
+    <h2 id="room-title">Room</h2>
+    <p id="room-blurb" class="note"></p>
+    <div id="room-holder" class="room-holder"></div>
+    <p id="room-lamp" class="strong" data-testid="space-museum-lamp"></p>
+    <ul id="slot-list" class="slot-list" aria-label="What is in this room"></ul>
+    <ul id="jobs-list" class="jobs-list" aria-label="This room's brief and arrangements"></ul>
+    <div class="nav-row">
+      <button id="prev-button" type="button">&lsaquo; Previous room</button>
+      <button id="next-button" type="button" data-testid="space-museum-next">Next room &rsaquo;</button>
+    </div>
+  </section>
+
+  <section id="card-panel" class="panel card-panel" hidden aria-labelledby="card-name">
+    <div id="card-icon" class="card-icon"></div>
+    <div class="card-words">
+      <h2 id="card-name">Object</h2>
+      <p id="card-line" class="card-line"></p>
+      <p id="card-tags" class="note"></p>
+      <p id="card-source" class="note"></p>
+      <p id="card-why" class="note"></p>
+      <p id="card-where" class="note strong"></p>
+    </div>
+    <div class="nav-row">
+      <button id="card-place" type="button" data-testid="space-museum-place">Set in a free place</button>
+      <button id="card-remove" type="button" data-testid="space-museum-remove">Back to the tray</button>
+      <button id="card-close" type="button">Put down</button>
+    </div>
+  </section>
+
+  <section id="tray-panel" class="panel" aria-labelledby="tray-heading">
+    <h2 id="tray-heading">Tray</h2>
+    <p id="tray-summary" class="note"></p>
+    <div class="filter-row">
+      <label>Theme <select id="filter-theme">
+        <option value="">Every theme</option><option>Quiet</option><option>Machines</option><option>Sea</option><option>Stars</option>
+        <option>Numbers</option><option>Words</option><option>Weather</option><option>Crew</option></select></label>
+      <label>Size <select id="filter-size"><option value="">Every size</option><option>small</option><option>medium</option><option>large</option></select></label>
+      <label>Source <select id="filter-source"></select></label>
+      <label>Find <input type="search" id="filter-text" placeholder="name"></label>
+      <label class="check"><input type="checkbox" id="filter-new"> New arrivals only</label>
+    </div>
+    <ul id="tray-list" class="tray-list"></ul>
+    <div class="nav-row">
+      <button id="more-button" type="button" hidden>Show more</button>
+      <button id="seen-button" type="button" hidden>Mark arrivals as seen</button>
+    </div>
+  </section>
+
+  <p id="engine-status" class="note" role="status">Opening the museum...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="space-museum"></script>
+<script src="../../shared/opening-screen.js" data-game-id="space-museum" data-game-name="Space Museum" data-tagline="A quiet museum to arrange. Nothing is timed."></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/difficulty.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-room.js"></script>
+<script src="app-3-tray.js"></script>
+<script src="app-4-kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
