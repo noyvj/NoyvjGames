@@ -113,12 +113,15 @@
   <section id="sheet-panel" class="panel sheet" tabindex="-1" aria-labelledby="sheet-title">
     <p id="sheet-label" class="note sheet-label"></p>
     <h2 id="sheet-title">Sheet</h2>
+    <div class="sheet-question">
     <p id="sheet-story" class="note story-text"></p>
     <div id="sheet-scene" class="scene-holder"></div>
     <ul id="sheet-givens" class="givens" aria-label="The numbers on this sheet"></ul>
     <p id="sheet-reminders" class="reminder" hidden></p>
     <p id="sheet-ask" class="ask"></p>
     <p id="sheet-sources" class="note sources-line" hidden></p>
+    </div>
+    <div class="sheet-work">
     <p id="ticked-note" class="ticked-note" hidden></p>
     <form id="answer-form" class="answer-form" autocomplete="off" hidden>
       <label for="answer-input" class="sr-only">Your answer</label>
@@ -155,6 +158,7 @@
       <button type="button" id="calc-use" hidden>Put it in the answer box</button>
     </details>
     <button id="next-button" type="button" data-testid="orbit-maths-next">Skip to the next item</button>
+    </div>
   </section>
 
   <section id="hint-box" class="panel hint-box" tabindex="-1" aria-labelledby="hints-heading">

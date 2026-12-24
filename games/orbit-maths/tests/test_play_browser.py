@@ -105,3 +105,22 @@ def test_an_achievement_toast_the_panel_and_a_real_figures_sheet(base):
         assert page.evaluate("document.documentElement.scrollWidth <= 320")
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_the_desktop_page_plays_and_a_loaded_save_redraws(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, 1366, 768)
+        page.goto(base + "pc.html#play")
+        page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        assert page.locator("#pc-side #list-panel").count() == 1 and page.locator("#pc-stage #sheet-panel").count() == 1
+        page.fill("#answer-input", "45")
+        page.press("#answer-input", "Enter")
+        page.wait_for_selector("#ticked-note:visible")
+        saved = page.evaluate("window.pyodide.globals.get('get_state')().toJs({dict_converter: Object.fromEntries})")
+        assert saved["ticked"] == ["p1"] and saved["achievements_earned"] == ["first_tick"]
+        page.evaluate("s => window.pyodide.globals.get('load_state')(window.pyodide.toPy(s))", {"ticked": ["p1", "p2"], "current": "p3"})
+        page.wait_for_function("document.querySelector('#stat-ticked').textContent === '2'")
+        assert "item 3 of 8" in page.inner_text("#sheet-label")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        assert not page.page_errors, page.page_errors
+        browser.close()

@@ -1,0 +1,116 @@
+{
+  "name": "Orbit Maths",
+  "working_title": true,
+  "blurb": "Short maths puzzles in a rocket-launch frame: ratios, speeds, fuel and orbits. Work through the launch checklist and light up the rocket, with nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#ffb45c",
+  "bg": [
+    "#142046",
+    "#070b18"
+  ],
+  "status": "All 7 folder milestones complete: you keep the numbers for one rocket at Pellam Pad; 40 checklist items in five stages (ratios, speed and units, burn, orbit, transfer), every answer checked twice, a calculator on every sheet, a hint ladder, a Notebook, a seeded Practice Pad, 12 Real figures sheets from named sources, a launch you can watch, 14 achievements, Easy/Normal/Hard, Desktop boot. Nothing is timed or lost.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "sheet",
+      "id": "p1"
+    },
+    {
+      "action": "sheet",
+      "id": "p5"
+    },
+    {
+      "action": "sheet",
+      "id": "t7"
+    },
+    {
+      "action": "sheet",
+      "id": "r2"
+    },
+    {
+      "action": "answer",
+      "text": "45"
+    },
+    {
+      "action": "answer",
+      "text": "1"
+    },
+    {
+      "action": "answer",
+      "option": 1
+    },
+    {
+      "action": "peek"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "calc",
+      "text": "30 / 2 x 3"
+    },
+    {
+      "action": "calc",
+      "text": "1/0"
+    },
+    {
+      "action": "practice",
+      "stage": 1
+    },
+    {
+      "action": "practice",
+      "stage": 5
+    },
+    {
+      "action": "practice_next",
+      "stage": 1
+    },
+    {
+      "action": "practice_next",
+      "stage": 3
+    },
+    {
+      "action": "practice_seed",
+      "text": "k7f2q"
+    },
+    {
+      "action": "practice_new"
+    },
+    {
+      "action": "launch"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    }
+  ],
+  "smoke_steps": 400
+}
