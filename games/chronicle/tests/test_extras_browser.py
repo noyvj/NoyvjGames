@@ -239,3 +239,24 @@ def test_on_a_phone_the_timeline_runs_down_and_an_empty_place_opens_a_card_tray(
         assert page.locator("#sheet-dialog[open]").count() == 0
         assert page.page_errors == []
         browser.close()
+
+
+def test_on_a_phone_two_taps_link_two_moments_with_a_bar_that_says_so(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        for _ in range(14):
+            page.evaluate(SOLVE)
+            page.evaluate("""() => { const A = window.ChronicleApp; A.act({action: 'next'});
+              const s = A.view.sections.find(s => s.unlocked && !s.cleared);
+              if (s && s.id !== A.view.puzzle.section) A.act({action: 'start', section: s.id}); }""")
+        page.evaluate("window.ChronicleApp.act({action: 'mode', mode: 'web'})")
+        page.tap("#web-cards .web-card >> nth=0")
+        assert "Now tap" in page.inner_text("#link-bar")
+        page.tap("#link-cancel-button")
+        assert page.locator("#link-bar").is_hidden()
+        page.tap("#web-cards .web-card >> nth=0")
+        page.tap("#web-cards .web-card >> nth=1")
+        assert page.locator("#web-threads li.thread").count() >= 1
+        assert page.locator("#link-bar").is_visible()
+        assert page.page_errors == []
+        browser.close()

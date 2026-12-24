@@ -99,3 +99,7 @@ dialog.sheet h2 { margin-top: 0; font-size: 1rem; }
 [data-layout="phone"] .slot { min-height: 4.2rem; position: relative; }
 [data-layout="phone"] .slot::before { content: ""; position: absolute; left: -0.95rem; top: 0.8rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--accent-ink); }
 [data-layout="phone"] .axis { display: none; }
+
+/* the phone bar while linking two moments */
+.link-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 700; display: flex; gap: 0.6rem; align-items: center; justify-content: space-between; background: var(--panel); border-top: 3px solid var(--accent-ink); padding: 0.5rem 0.8rem; font-weight: 600; }
+.link-bar button { flex: none; min-height: 44px; }
