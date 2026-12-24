@@ -94,8 +94,8 @@ def _check_new_achievements_for_toast():
     snapshot, and pops a toast for anything newly earned since then. Never
     called from _full_render() itself -- see _seed_achievement_toast_baseline
     above for why a load must never diff against a stale/empty baseline."""
-    if runstate._scarcity is not None:
-        return  # a Scarcity Run never counts for achievements, the story log or the board
+    if runstate._scarcity is not None or runstate.watch_active:
+        return  # a watched copy, like a Scarcity Run never counts for achievements, the story log or the board
     _note_full_completion()
     if _note_story_beats():
         render_story_log()

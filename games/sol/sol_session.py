@@ -14,11 +14,20 @@ from sol_scarcity_run import _scarcity_discard, _scarcity_swap_in, _scarcity_swa
 from sol_util import _today_utc
 
 
+stop_watching = None  # set by sol_watch.py, which is imported after this module
+
+
+def _stop_watching_first():
+    if runstate.watch_active and stop_watching is not None:  # QI-56
+        stop_watching()
+
+
 def get_save_state_json():
-    return json.dumps(serialize_state())
+    return json.dumps(get_state() if runstate.watch_active else serialize_state())
 
 
 def load_save_state_json(json_str):
+    _stop_watching_first()
     _scarcity_discard()
     deserialize_state(json.loads(json_str))
     _ghost_reload_live()
@@ -34,6 +43,8 @@ def load_save_state_json(json_str):
 # SOL is the reference integration for this contract; save codes created
 # under the old bespoke UI keep working, since the dict shape is unchanged.
 def get_state():
+    if runstate.watch_active:  # QI-56: a save or autosave while watching gets the real game
+        return json.loads(runstate.watch_real["save"])
     if runstate._scarcity is not None:
         # A Scarcity Run is on: the save is the real game as it was when the run began, plus the run records.
         data = json.loads(runstate._scarcity["stash"])
@@ -45,6 +56,7 @@ def get_state():
 
 
 def load_state(data):
+    _stop_watching_first()
     _scarcity_discard()
     deserialize_state(data)
     _ghost_reload_live()
@@ -56,6 +68,7 @@ def load_state(data):
 # --- the run itself ---------------------------------------------------------------------
 def start_scarcity_run(date_text, today=None):
     """Starts (or restarts) a day on a copy. Returns True, or False with a reason in `_scarcity_notice`."""
+    _stop_watching_first()
     today = today or _today_utc()
     if today is None or not challenges.playable(date_text, today):
         runstate._scarcity_notice = "That day is not open yet. Any day from 1 October 2026 up to today is."

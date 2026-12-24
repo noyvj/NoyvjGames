@@ -33,6 +33,7 @@ const SOL_PY_MODULES = [
   "sol_run.py",
   "sol_session.py",
   "sol_handlers.py",
+  "sol_watch.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.

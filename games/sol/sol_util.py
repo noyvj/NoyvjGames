@@ -240,6 +240,8 @@ def _read_local_storage_item(key):
 
 
 def _write_local_storage_item(key, value):
+    if runstate.watch_active:  # QI-56: nothing from the watched copy is stored
+        return
     try:
         import js  # noqa: PLC0415
     except ImportError:

@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "New: watch mode and strategy notes. Watch mode lets a copy of your game play itself for a second screen; your own game is kept as it was and comes back when you press Stop or Escape. Strategy notes are short tips that stay hidden until you ask for each one."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy writes a suggested opening under the goals; Hard shows one goal at a time and leaves out the suggested opening button and the clue hint buttons. Nothing in the simulation, your save or the achievements changes, and you can switch at any time."
     },
     {
