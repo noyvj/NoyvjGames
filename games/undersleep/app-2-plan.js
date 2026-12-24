@@ -47,7 +47,8 @@
     if (keys[event.key]) {
       event.preventDefault();
       A.selected = b.i;
-      A.send({ action: keys[event.key][0], i: b.i, by: keys[event.key][1] });
+      var hour = event.shiftKey && window.NOYVJ_LAYOUT === "pc" && keys[event.key][0] === "nudge" ? 4 : 1;
+      A.send({ action: keys[event.key][0], i: b.i, by: keys[event.key][1] * hour });
     } else if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault();
       A.selected = null;

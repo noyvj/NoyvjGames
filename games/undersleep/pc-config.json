@@ -31,7 +31,8 @@
   "hints": [
     ["r", "Run the day"],
     ["h", "Suggestion"],
-    ["← →", "Move a block"],
+    ["← →", "Move a block (Shift: 1 h)"],
+    ["Tab", "Next block"],
     ["Esc", "Menu"],
     ["?", "All shortcuts"]
   ],
