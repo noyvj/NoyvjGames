@@ -11405,12 +11405,12 @@
     },
     {
      "path": "games/logic-gates/app.js",
-     "bytes": 38470,
+     "bytes": 38051,
      "precached": true
     },
     {
      "path": "games/logic-gates/changelog.json",
-     "bytes": 2390,
+     "bytes": 3153,
      "precached": true
     },
     {
@@ -11429,8 +11429,53 @@
      "precached": true
     },
     {
+     "path": "games/logic-gates/desk-board.js",
+     "bytes": 8777,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-controls.js",
+     "bytes": 4116,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-file.js",
+     "bytes": 3064,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-gates.js",
+     "bytes": 1957,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-keys.js",
+     "bytes": 5039,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-menu.js",
+     "bytes": 6339,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-select.js",
+     "bytes": 10632,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-timing.js",
+     "bytes": 3788,
+     "precached": true
+    },
+    {
+     "path": "games/logic-gates/desk-wire.js",
+     "bytes": 4535,
+     "precached": true
+    },
+    {
      "path": "games/logic-gates/game.py",
-     "bytes": 28068,
+     "bytes": 34759,
      "precached": true
     },
     {
@@ -11440,7 +11485,7 @@
     },
     {
      "path": "games/logic-gates/index.html",
-     "bytes": 21508,
+     "bytes": 24794,
      "precached": true
     },
     {
@@ -11470,22 +11515,22 @@
     },
     {
      "path": "games/logic-gates/net.py",
-     "bytes": 4136,
+     "bytes": 5302,
      "precached": true
     },
     {
      "path": "games/logic-gates/pc-config.json",
-     "bytes": 1604,
+     "bytes": 1730,
      "precached": false
     },
     {
      "path": "games/logic-gates/pc.css",
-     "bytes": 4730,
+     "bytes": 8854,
      "precached": true
     },
     {
      "path": "games/logic-gates/pc.html",
-     "bytes": 23844,
+     "bytes": 27304,
      "precached": true
     },
     {
@@ -11798,7 +11843,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14496681,
+   "bytes": 14564125,
    "bytes_complete": true
   },
   "robot-script": {

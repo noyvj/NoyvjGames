@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 190;
+const SW_VERSION = 191;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,15 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/logic-gates/desk-board.js",
+  "games/logic-gates/desk-controls.js",
+  "games/logic-gates/desk-file.js",
+  "games/logic-gates/desk-gates.js",
+  "games/logic-gates/desk-keys.js",
+  "games/logic-gates/desk-menu.js",
+  "games/logic-gates/desk-select.js",
+  "games/logic-gates/desk-timing.js",
+  "games/logic-gates/desk-wire.js",
   "games/overclock/app-10-drag.js",
   "games/overclock/app-11-catalogue.js",
   "games/overclock/app-12-phone.js",

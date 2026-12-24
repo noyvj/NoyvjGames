@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 505/992 items checked off (50.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 533/992 items checked off (53.7%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -12,7 +12,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 |---|---:|---:|---|
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | PX. Lexis: made for you | 6/29 | 21% | ██░░░░░░░░ |
-| LGPC. Logic Gates: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | PU. Signal: made for you | 1/6 | 17% | ██░░░░░░░░ |
 | GR. Grid: general ideas | 2/15 | 13% | █░░░░░░░░░ |
 | PG. Grid: made for you | 1/29 | 3% | ░░░░░░░░░░ |
@@ -28,8 +27,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
-| CLPC. Chronicle: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| CLMO. Chronicle: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | PA. Aftermath: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PD. Drift: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PE. Trade Empire: made for you | 0/7 | 0% | ░░░░░░░░░░ |
@@ -64,8 +61,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 49 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 489/489 | 100% | ██████████ |
-| **All sections** | **505/992** | **50.9%** | █████░░░░░ |
+| **Done: 52 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 519/519 | 100% | ██████████ |
+| **All sections** | **533/992** | **53.7%** | █████░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1230,31 +1227,31 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-CLPC-1: (big) Show the timeline as lanes, with the main set in the middle and "what else was happening" lanes above and below that you drag to reorder. You see simultaneous history without jumping between screens. [Claude: design]
-- [ ] R4-CLPC-2: (small) Show a hover card on an event with its date and its three sources with publishers. You check the evidence before you place it. [local AI: yes]
-- [ ] R4-CLPC-3: (big) Make the cause web a free canvas where you drag cards, draw threads with the mouse and pan by scrolling. Thinking in links feels like a pinboard. [Claude: design]
-- [ ] R4-CLPC-4: (small) Add a right-click menu on a claim with Show sources, Add note and Report a problem. Common jobs sit at the cursor. [local AI: yes]
-- [ ] R4-CLPC-5: (small) Show two sources in two columns with scroll sync and a highlighter to mark phrases that show bias. Comparing accounts becomes a close reading tool. [Claude: backend]
-- [ ] R4-CLPC-6: (small) Let arrow keys move a card along the timeline and Enter place it. You can build a timeline from the keyboard. [local AI: yes]
-- [ ] R4-CLPC-7: (small) Add a notes window docked beside the game that collects your notes by set and can be exported as text. You build a study document as you play. [local AI: yes]
-- [ ] R4-CLPC-8: (small) Add a Ctrl+K palette to jump to any person, event or set by name. You find things with a few letters. [local AI: yes]
-- [ ] R4-CLPC-9: (small) Show the set picker as a library grid with progress rings and hover counts of claims and sources. Choosing a set feels like picking a game from a shelf. [local AI: yes]
-- [ ] R4-CLPC-10: (small) Add a Ctrl+P print layout that draws your finished timeline as a clean poster. You get a keepsake of what you built. [local AI: yes]
+- [x] R4-CLPC-1: (big) Show the timeline as lanes, with the main set in the middle and "what else was happening" lanes above and below that you drag to reorder. You see simultaneous history without jumping between screens. [Claude: design]
+- [x] R4-CLPC-2: (small) Show a hover card on an event with its date and its three sources with publishers. You check the evidence before you place it. [local AI: yes]
+- [x] R4-CLPC-3: (big) Make the cause web a free canvas where you drag cards, draw threads with the mouse and pan by scrolling. Thinking in links feels like a pinboard. [Claude: design]
+- [x] R4-CLPC-4: (small) Add a right-click menu on a claim with Show sources, Add note and Report a problem. Common jobs sit at the cursor. [local AI: yes]
+- [x] R4-CLPC-5: (small) Show two sources in two columns with scroll sync and a highlighter to mark phrases that show bias. Comparing accounts becomes a close reading tool. [Claude: backend]
+- [x] R4-CLPC-6: (small) Let arrow keys move a card along the timeline and Enter place it. You can build a timeline from the keyboard. [local AI: yes]
+- [x] R4-CLPC-7: (small) Add a notes window docked beside the game that collects your notes by set and can be exported as text. You build a study document as you play. [local AI: yes]
+- [x] R4-CLPC-8: (small) Add a Ctrl+K palette to jump to any person, event or set by name. You find things with a few letters. [local AI: yes]
+- [x] R4-CLPC-9: (small) Show the set picker as a library grid with progress rings and hover counts of claims and sources. Choosing a set feels like picking a game from a shelf. [local AI: yes]
+- [x] R4-CLPC-10: (small) Add a Ctrl+P print layout that draws your finished timeline as a clean poster. You get a keepsake of what you built. [local AI: yes]
 
 ## CLMO. Chronicle: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-CLMO-1: (big) Show the timeline as a vertical scroll through time, where you tap the place you want and pick a card from a bottom tray. History fits a portrait screen. [Claude: design]
-- [ ] R4-CLMO-2: (small) Link two events by tapping them one after the other. The cause web works with simple taps. [local AI: yes]
-- [ ] R4-CLMO-3: (small) Sort claims into documented, disputed and myth by swiping a claim sheet right, up or left. Judging claims is quick and tactile. [local AI: yes]
-- [ ] R4-CLMO-4: (small) Long-press a claim to open its three sources in a bottom sheet. Evidence is one gesture away. [Claude: design]
-- [ ] R4-CLMO-5: (small) Add a thin ruler at the screen edge that shows the centuries with a draggable thumb. You jump through a long timeline quickly. [Claude: design]
-- [ ] R4-CLMO-6: (small) Add a reading mode with larger text and a quiet background for sources. Long reading is easy on a phone. [local AI: yes]
-- [ ] R4-CLMO-7: (small) Zoom a card's text to a large reading size with a double-tap and back with another. Reading small dates and names gets easy. [local AI: yes]
-- [ ] R4-CLMO-8: (small) Let you take a set offline with one button that saves all its text and sources. Study works anywhere. [local AI: yes]
-- [ ] R4-CLMO-9: (small) Add a bookmarks tab where a long-press on any card saves it, listed with the set it came from. You build your own revision list as you play. [local AI: yes]
-- [ ] R4-CLMO-10: (small) In landscape, show two sources side by side for Whose account. Comparing texts is easier on a wide screen. [Claude: backend]
+- [x] R4-CLMO-1: (big) Show the timeline as a vertical scroll through time, where you tap the place you want and pick a card from a bottom tray. History fits a portrait screen. [Claude: design]
+- [x] R4-CLMO-2: (small) Link two events by tapping them one after the other. The cause web works with simple taps. [local AI: yes]
+- [x] R4-CLMO-3: (small) Sort claims into documented, disputed and myth by swiping a claim sheet right, up or left. Judging claims is quick and tactile. [local AI: yes]
+- [x] R4-CLMO-4: (small) Long-press a claim to open its three sources in a bottom sheet. Evidence is one gesture away. [Claude: design]
+- [x] R4-CLMO-5: (small) Add a thin ruler at the screen edge that shows the centuries with a draggable thumb. You jump through a long timeline quickly. [Claude: design]
+- [x] R4-CLMO-6: (small) Add a reading mode with larger text and a quiet background for sources. Long reading is easy on a phone. [local AI: yes]
+- [x] R4-CLMO-7: (small) Zoom a card's text to a large reading size with a double-tap and back with another. Reading small dates and names gets easy. [local AI: yes]
+- [x] R4-CLMO-8: (small) Let you take a set offline with one button that saves all its text and sources. Study works anywhere. [local AI: yes]
+- [x] R4-CLMO-9: (small) Add a bookmarks tab where a long-press on any card saves it, listed with the set it came from. You build your own revision list as you play. [local AI: yes]
+- [x] R4-CLMO-10: (small) In landscape, show two sources side by side for Whose account. Comparing texts is easier on a wide screen. [Claude: backend]
 
 ## UN. Undersleep: general ideas
 
@@ -1386,16 +1383,16 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-LGPC-1: (big) Let you drag a wire from one pin to another with a live preview line and a snap to the nearest pin, alongside the tap-tap path. Wiring feels like a real circuit editor. [Claude: design]
-- [ ] R4-LGPC-2: (big) Add mouse-wheel zoom and drag pan on the board, with a minimap for the big computer levels. Large circuits stay easy to navigate. [Claude: design]
+- [x] R4-LGPC-1: (big) Let you drag a wire from one pin to another with a live preview line and a snap to the nearest pin, alongside the tap-tap path. Wiring feels like a real circuit editor. [Claude: design]
+- [x] R4-LGPC-2: (big) Add mouse-wheel zoom and drag pan on the board, with a minimap for the big computer levels. Large circuits stay easy to navigate. [Claude: design]
 - [x] R4-LGPC-3: (small) Show a hover card on a wire with its live value and the truth-table rows where it is high. You can read a signal by pointing at it.
-- [ ] R4-LGPC-4: (big) Add a right-click menu on a built chip with Open inside, Duplicate and Delete, where Open inside shows its own circuit in a window. You can see how any chip you made works. [Claude: design]
-- [ ] R4-LGPC-5: (small) Let a drag-box select several parts, move them together and copy them with Ctrl+C and Ctrl+V. You can repeat a half-adder without rebuilding it. [local AI: yes]
+- [x] R4-LGPC-4: (big) Add a right-click menu on a built chip with Open inside, Duplicate and Delete, where Open inside shows its own circuit in a window. You can see how any chip you made works. [Claude: design]
+- [x] R4-LGPC-5: (small) Let a drag-box select several parts, move them together and copy them with Ctrl+C and Ctrl+V. You can repeat a half-adder without rebuilding it. [local AI: yes]
 - [x] R4-LGPC-6: (small) Dock the truth table beside the board and highlight the row for the current inputs, with a click on a row that sets the switches. You test every case fast.
-- [ ] R4-LGPC-7: (small) Add hotkeys A, O, N and X that put an AND, OR, NOT or XOR gate under the cursor. A circuit can be built with one hand on the keyboard. [local AI: yes]
-- [ ] R4-LGPC-8: (big) Add a timing-diagram window for sequence levels showing each wire's 0 and 1 over the steps like a logic analyser. You see memory and clocks the way engineers do. [local AI: in steps]
-- [ ] R4-LGPC-9: (small) Let you drop a circuit text file onto the page to load it into the sandbox. You can keep and share circuits as small files. [local AI: yes]
-- [ ] R4-LGPC-10: (small) Add a Controls tab in Settings that rebinds every Logic Gates key. The keys match your hand. [local AI: yes]
+- [x] R4-LGPC-7: (small) Add hotkeys A, O, N and X that put an AND, OR, NOT or XOR gate under the cursor. A circuit can be built with one hand on the keyboard. [local AI: yes]
+- [x] R4-LGPC-8: (big) Add a timing-diagram window for sequence levels showing each wire's 0 and 1 over the steps like a logic analyser. You see memory and clocks the way engineers do. [local AI: in steps]
+- [x] R4-LGPC-9: (small) Let you drop a circuit text file onto the page to load it into the sandbox. You can keep and share circuits as small files. [local AI: yes]
+- [x] R4-LGPC-10: (small) Add a Controls tab in Settings that rebinds every Logic Gates key. The keys match your hand. [local AI: yes]
 
 ## LGMO. Logic Gates: mobile view
 
