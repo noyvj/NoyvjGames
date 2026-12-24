@@ -34,4 +34,89 @@
   });
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
+
+  /* ---- R4-TEMO-3: press and hold a ship (strip, its panel or its dot) for a round menu of orders ---- */
+  var HOLD_MS = 500;
+  var press = null;
+  var radial = ui.el("div", "te-radial", "te-radial");
+  radial.setAttribute("role", "menu");
+  radial.hidden = true;
+  document.body.appendChild(radial);
+  function closeRadial() {
+    if (radial.hidden) return false;
+    radial.hidden = true;
+    return true;
+  }
+  ui.escape.push(closeRadial);
+  function shipAt(event) {
+    var target = event.target;
+    if (target.id === "map-canvas") return chart.hit(event.clientX, event.clientY).ship;
+    if (!target.closest || /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) return null;
+    var holder = target.closest("[data-ship-menu], [id^='ship-'][id$='-panel']");
+    if (!holder) return null;
+    return holder.getAttribute("data-ship-menu") || holder.id.split("-")[1];
+  }
+  function openRadial(id, x, y) {
+    var ship = ui.ship(id);
+    if (!ship) return;
+    var next = ship.canOrder ? ui.call("next", { ship: id, assigned: ui.assigned(id) }) : null;
+    var items = [
+      ui.button(next && next.to ? "Send to " + ui.colonyName(next.to) : "Send…", "radialSend", { ship: id, to: (next && next.to) || "" },
+        ' role="menuitem"' + (ship.canOrder ? "" : " disabled")),
+      ui.button("Assign route", "shipAssign", { ship: id }, ' role="menuitem"' + (ship.automated ? " disabled" : "")),
+      ui.button("Rename", "shipRename", { ship: id }, ' role="menuitem"')
+    ];
+    radial.setAttribute("aria-label", "Orders for " + ship.name);
+    radial.innerHTML = items.join("") + "<span class='te-radial-name'>" + ui.esc(ship.name) + "</span>";
+    radial.hidden = false;
+    var cx = Math.max(112, Math.min(x, window.innerWidth - 112));
+    var cy = Math.max(112, Math.min(y, window.innerHeight - 112));
+    radial.style.left = cx + "px";
+    radial.style.top = cy + "px";
+    var first = radial.querySelector("button:not([disabled])");
+    if (first) first.focus({ preventScroll: true });
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+  ui.openRadial = openRadial;
+  ["shipAssign", "shipRename"].forEach(function (name) {
+    var plain = ui.actions[name];
+    ui.actions[name] = function (data) { closeRadial(); plain(data); };
+  });
+  ui.actions.radialSend = function (data) {
+    closeRadial();
+    if (data.to) ui.actions.send({ ship: data.ship, to: data.to }); else ui.openShip(data.ship);
+  };
+  function cancelPress() {
+    if (press) window.clearTimeout(press.timer);
+    press = null;
+  }
+  function swallowClick(e) { e.stopPropagation(); e.preventDefault(); }
+  document.addEventListener("pointerdown", function (e) {
+    cancelPress();
+    if (!radial.hidden && !radial.contains(e.target)) closeRadial();
+    if (!phone.matches || e.pointerType === "mouse" || radial.contains(e.target)) return;
+    var id = shipAt(e);
+    if (!id) return;
+    var x = e.clientX, y = e.clientY, onChart = e.target.id === "map-canvas";
+    press = { x: x, y: y, fired: false, onChart: onChart, timer: window.setTimeout(function () {
+      press.fired = true;
+      if (onChart) chart.suppressTap = true;
+      openRadial(id, x, y);
+    }, HOLD_MS) };
+  }, true);
+  document.addEventListener("pointermove", function (e) {
+    if (press && !press.fired && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) cancelPress();
+  }, true);
+  document.addEventListener("pointerup", function () {
+    if (press && press.fired && !press.onChart) {
+      // The click that ends a long-press must not also open the ship's sheet.
+      document.addEventListener("click", swallowClick, true);
+      window.setTimeout(function () { document.removeEventListener("click", swallowClick, true); }, 50);
+    }
+    cancelPress();
+  }, true);
+  document.addEventListener("pointercancel", cancelPress, true);
+  document.addEventListener("contextmenu", function (e) {
+    if (phone.matches && ((press && press.fired) || !radial.hidden)) e.preventDefault();
+  });
 })();

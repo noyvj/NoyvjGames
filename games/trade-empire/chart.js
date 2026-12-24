@@ -242,6 +242,7 @@ window.TradeChart = (function () {
         return;
       }
       if (cancelled || done.moved) return;
+      if (chart.suppressTap) { chart.suppressTap = false; return; } // a long-press already answered this touch
       if (done.hit.ship) emit("ship", done.hit.ship, e);
       else if (done.hit.node) emit("node", done.hit.node, e);
       else emit("empty", e);

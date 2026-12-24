@@ -73,3 +73,33 @@ def test_the_ship_strip_sits_in_the_docked_panel_and_a_tap_gives_orders(base):
         assert state(page, "s.ships['1'].destination") == "ferrum"
         assert overflow(page) <= 0
         assert page.errors == []
+
+
+def long_press(page, locator_or_point, ms=700):
+    """A real touch held still, through the browser's own input pipeline."""
+    if not isinstance(locator_or_point, (tuple, list)):
+        box = locator_or_point.bounding_box()
+        locator_or_point = (box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    x, y = locator_or_point
+    session = page.context.new_cdp_session(page)
+    session.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+    page.wait_for_timeout(ms)
+    session.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+
+
+def test_a_long_press_on_a_ship_opens_a_round_menu_that_sends_assigns_and_renames(base):
+    with phone(base) as page:
+        chip = page.locator("#te-ship-strip [data-ship='1']")
+        long_press(page, chip)
+        menu = page.locator("#te-radial:not([hidden])")
+        assert [b.inner_text() for b in menu.locator("button").all()] == ["Send to Ferrum Forge", "Assign route", "Rename"]
+        assert page.locator("#te-sheet:not([hidden])").count() == 0
+        menu.locator("button", has_text="Assign route").tap()
+        assert "Route for Ship 1" in page.locator("#te-sheet:not([hidden])").inner_text()
+        page.locator("#te-sheet .te-sheet-close").tap()
+        page.evaluate("TradeUI.assign('1', ['aurum', 'ferrum'])")
+        page.wait_for_timeout(200)
+        long_press(page, chip)
+        menu.locator("button", has_text="Send to Ferrum Forge").tap()
+        assert state(page, "s.ships['1'].destination") == "ferrum"
+        assert page.errors == []

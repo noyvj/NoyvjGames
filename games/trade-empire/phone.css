@@ -1,10 +1,21 @@
 /* Trade Empire on a phone (up to 640px wide, Classic page). The Desktop page is never touched by these rules. */
-.te-phone-only { display: none; }
+.te-phone-only, #te-radial { display: none; }
 @media (max-width: 640px) {
   /* R4-TEMO-2: ships in a strip on top of the docked needs row, within a thumb's reach. */
   html:not([data-layout="pc"]) #te-ship-strip { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0 0 0.35rem; margin-bottom: 0.2rem; }
   html:not([data-layout="pc"]) #te-ship-strip .te-btn { white-space: nowrap; }
   html:not([data-layout="pc"]) body { padding-bottom: 205px; }
+  /* R4-TEMO-3: the round menu; the ships it opens from must not start a text selection on a long press. */
+  html:not([data-layout="pc"]) #te-ship-strip, html:not([data-layout="pc"]) .ship-header { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  html:not([data-layout="pc"]) #te-radial:not([hidden]) { display: block; position: fixed; z-index: 280; width: 0; height: 0; }
+  html:not([data-layout="pc"]) #te-radial .te-btn { position: absolute; width: 96px !important; height: 64px; white-space: normal; border-radius: 32px !important;
+    background: #1d2338; color: #eaeaf0; border: 1px solid #9fe0ff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55); line-height: 1.15; }
+  html:not([data-layout="pc"]) #te-radial .te-btn:disabled { opacity: 0.55; }
+  html:not([data-layout="pc"]) #te-radial .te-btn:nth-child(1) { left: -48px; top: -104px; }
+  html:not([data-layout="pc"]) #te-radial .te-btn:nth-child(2) { left: -108px; top: 4px; }
+  html:not([data-layout="pc"]) #te-radial .te-btn:nth-child(3) { left: 12px; top: 4px; }
+  .te-radial-name { position: absolute; left: -60px; width: 120px; top: -28px; text-align: center; font-size: 0.8rem; font-weight: 700;
+    background: rgba(8, 9, 16, 0.9); color: #eaeaf0; border-radius: 8px; padding: 0.15rem 0; }
   /* R4-TEMO-1: the chart stands upright (chart.js sets its shape) and the route sheet rises from the bottom. */
   html:not([data-layout="pc"]) #map-canvas.te-chart { min-height: 20rem; max-height: 75vh; }
   html:not([data-layout="pc"]) .te-sheet { left: 0; right: 0; transform: none; width: auto; bottom: 50px; max-height: min(65vh, 32rem); border-radius: 16px 16px 0 0; }
