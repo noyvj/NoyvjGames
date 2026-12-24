@@ -53,3 +53,29 @@ def test_unticking_the_tall_view_gives_the_long_page_back(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_summary_strip_opens_the_full_report_and_closes_again(base):
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, 320, 640)
+        try:
+            page.evaluate("var b = document.getElementById('content-note-ok'); if (b && b.offsetParent) b.click()")
+            assert "Night 1" in page.inner_text("#night-strip")
+            assert "Oil" in page.inner_text("#night-strip") and "Repair" in page.inner_text("#night-strip")
+            assert not page.locator("#hud").is_visible()
+            page.focus("#night-strip")
+            page.keyboard.press("Enter")
+            assert page.get_attribute("html", "data-sheet") == "full"
+            assert page.get_attribute("#night-strip", "aria-expanded") == "true"
+            assert page.locator("#hud").is_visible() and page.locator("#goals-panel").is_visible()
+            page.evaluate("document.getElementById('night-strip').click()")
+            assert page.get_attribute("html", "data-sheet") == "half"
+            assert not page.locator("#hud").is_visible()
+            page.set_viewport_size({"width": 1280, "height": 800})
+            page.wait_for_function("!document.querySelector('#night-strip')")
+            assert page.locator("#hud").is_visible()
+            assert page.evaluate("document.querySelector('.play-main > #hud') !== null")
+            assert page.page_errors == []
+        finally:
+            browser.close()
