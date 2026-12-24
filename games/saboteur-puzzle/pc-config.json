@@ -1,0 +1,41 @@
+{
+  "windows": [
+    ["log-panel", "log-toggle-button", "Pallas Log"],
+    ["files-panel", "files-toggle-button", "Crew files"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Saboteur Puzzle"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["log-toggle-button", "📓"],
+      ["files-toggle-button", "🗂️"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#case-panel"],
+    "side": ["#difficulty-slot", "#intro-card", "#goals", "#hint-box", "#lamp-panel", "#practice-panel"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Goals, hints, deck lamps and Endless",
+  "hints": [
+    ["[ ]", "Change case"],
+    ["h", "Next hint"],
+    ["n", "Name list"],
+    ["Esc", "Menu"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

@@ -1,0 +1,40 @@
+{
+  "game": "saboteur-puzzle",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Knights and knaves",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Knights_and_Knaves",
+      "read": "2026-12-24",
+      "note": "The family of logic puzzles about truth-tellers and liars, for the About page: Smullyan coined the name in 1978 and Kraitchik had an earlier similar puzzle. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "Raymond Smullyan",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Raymond_Smullyan",
+      "read": "2026-12-24",
+      "note": "Who Smullyan was. Read live when the About panel is opened."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Social deduction games",
+      "by": "the genre",
+      "note": "The idea of working out who is sabotaging a crew comes from the social deduction family of games. This game is a solo logic puzzle with its own ship, crew, rules and cases."
+    }
+  ],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

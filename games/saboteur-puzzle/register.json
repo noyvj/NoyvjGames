@@ -1,0 +1,230 @@
+{
+  "name": "Saboteur Puzzle",
+  "working_title": true,
+  "blurb": "A quiet deduction puzzle aboard an invented ship: read what the crew said, work out who could be telling the truth and name the saboteur. Forty cases, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#7f9bd1",
+  "bg": [
+    "#1a2233",
+    "#080a14"
+  ],
+  "status": "All 7 folder milestones complete: you are the quartermaster of the long-haul ship Pallas and work out who sabotaged what from the crew's statements; 40 cases in five chapters (knights and liars, a door log, Engineer and Joker, Pairs and Fainters, two saboteurs with height statements), each proved to have exactly one answer with no one-statement shortcut and no idle statement, seeded Endless cases, a notebook that only the player fills with a contradiction check, a hint ladder, 24 crew files, a Pallas Log, three goals, 14 achievements, Easy/Normal/Hard, Desktop boot. Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "dismiss_intro"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "mark_statement",
+      "i": 0,
+      "value": "T"
+    },
+    {
+      "action": "mark_statement",
+      "i": 0,
+      "value": "F"
+    },
+    {
+      "action": "mark_statement",
+      "i": 0,
+      "value": ""
+    },
+    {
+      "action": "mark_statement",
+      "i": 1,
+      "value": "T"
+    },
+    {
+      "action": "mark_statement",
+      "i": 1,
+      "value": "F"
+    },
+    {
+      "action": "mark_statement",
+      "i": 1,
+      "value": ""
+    },
+    {
+      "action": "mark_statement",
+      "i": 2,
+      "value": "T"
+    },
+    {
+      "action": "mark_statement",
+      "i": 2,
+      "value": "F"
+    },
+    {
+      "action": "mark_statement",
+      "i": 2,
+      "value": ""
+    },
+    {
+      "action": "mark_crew",
+      "p": 0,
+      "value": "H"
+    },
+    {
+      "action": "mark_crew",
+      "p": 0,
+      "value": "L"
+    },
+    {
+      "action": "mark_crew",
+      "p": 0,
+      "value": "S"
+    },
+    {
+      "action": "mark_crew",
+      "p": 0,
+      "value": ""
+    },
+    {
+      "action": "mark_crew",
+      "p": 1,
+      "value": "H"
+    },
+    {
+      "action": "mark_crew",
+      "p": 1,
+      "value": "L"
+    },
+    {
+      "action": "mark_crew",
+      "p": 1,
+      "value": "S"
+    },
+    {
+      "action": "mark_crew",
+      "p": 1,
+      "value": ""
+    },
+    {
+      "action": "mark_cell",
+      "p": 0,
+      "s": 0,
+      "r": 1,
+      "value": 1
+    },
+    {
+      "action": "mark_cell",
+      "p": 0,
+      "s": 0,
+      "r": 1,
+      "value": -1
+    },
+    {
+      "action": "clear_marks"
+    },
+    {
+      "action": "name",
+      "who": [
+        0
+      ]
+    },
+    {
+      "action": "name",
+      "who": [
+        1
+      ]
+    },
+    {
+      "action": "name",
+      "who": [
+        2
+      ]
+    },
+    {
+      "action": "name",
+      "who": [
+        3
+      ]
+    },
+    {
+      "action": "name",
+      "who": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "reopen"
+    },
+    {
+      "action": "check",
+      "on": false
+    },
+    {
+      "action": "check",
+      "on": true
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "step",
+      "by": 1
+    },
+    {
+      "action": "step",
+      "by": -1
+    },
+    {
+      "action": "case",
+      "id": "c2n3"
+    },
+    {
+      "action": "case",
+      "id": "c3n6"
+    },
+    {
+      "action": "case",
+      "id": "c4n8"
+    },
+    {
+      "action": "case",
+      "id": "c5n4"
+    },
+    {
+      "action": "case",
+      "id": "c1n1",
+      "level": "easy"
+    },
+    {
+      "action": "open",
+      "level": "normal"
+    },
+    {
+      "action": "practice"
+    },
+    {
+      "action": "code",
+      "code": "K7F2Q"
+    },
+    {
+      "action": "code",
+      "code": "zz"
+    }
+  ],
+  "smoke_steps": 150
+}
