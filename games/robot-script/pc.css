@@ -44,3 +44,15 @@ html[data-layout="pc"] .drag-ghost { position: fixed; z-index: 3000; pointer-eve
 html[data-layout="pc"] #program .gap.drop-here { background: var(--btn); border: 3px solid var(--focus); min-height: 1.9rem; color: var(--text); font-weight: 700; }
 html[data-layout="pc"] #program .gap.drop-here::after { content: " drop here"; }
 html[data-layout="pc"] #program .node-here { padding: 0.1rem 0.4rem; min-height: 2rem; line-height: 1; }
+
+/* R4-RSPC-2 and 4: the debugger panel, the current line's mark and the visited-tiles card. */
+html[data-layout="pc"] #pc-side #debug-panel { margin: 0; padding: 0.6rem 0.8rem; }
+html[data-layout="pc"] #debug-panel[hidden] { display: none; }
+html[data-layout="pc"] .debug-buttons { display: flex; gap: 0.4rem; margin-bottom: 0.3rem; }
+html[data-layout="pc"] .debug-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 0.7rem; margin: 0; font-size: 0.85rem; }
+html[data-layout="pc"] .debug-list dt { color: var(--muted); }
+html[data-layout="pc"] .debug-list dd { margin: 0; }
+html[data-layout="pc"] #program .node.running::after { content: "\25C0 now"; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+html[data-layout="pc"] .visit-card { position: fixed; z-index: 1500; width: 16rem; padding: 0.5rem 0.7rem; background: var(--panel); color: var(--text); border: 2px solid var(--focus); border-radius: 10px; font-size: 0.85rem; pointer-events: none; }
+html[data-layout="pc"] .visit-card p { margin: 0.3rem 0 0; }
+html[data-layout="pc"] .rs-visited { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: 6 4; }

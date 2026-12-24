@@ -253,6 +253,20 @@
     </ul>
   </section>
 
+  <section id="debug-panel" class="panel" aria-labelledby="debug-heading" hidden>
+    <h2 id="debug-heading">Debugger</h2>
+    <div class="debug-buttons">
+      <button id="debug-step-button" type="button">Step (F10)</button>
+      <button id="debug-restart-button" type="button">Back to start</button>
+    </div>
+    <dl class="debug-list" aria-live="polite">
+      <dt>Position</dt><dd id="debug-position">not running</dd>
+      <dt>Holding</dt><dd id="debug-holding">nothing</dd>
+      <dt>Line</dt><dd id="debug-line">press F10 to run one instruction</dd>
+      <dt>Room</dt><dd id="debug-room"></dd>
+    </dl>
+  </section>
+
   <section id="editor-panel" class="panel" aria-labelledby="editor-heading">
     <h2 id="editor-heading">Your list</h2>
     <p id="size-line" class="size-line" aria-live="polite"></p>
@@ -325,6 +339,7 @@
 <script src="zoom.js"></script>
 <script src="split.js"></script>
 <script src="pc-drag.js"></script>
+<script src="pc-debug.js"></script>
 <script src="../../shared/last-played.js" data-game-id="robot-script"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="robot-script"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -344,6 +359,7 @@
       "Backspace: remove the step before the gap; Z: undo",
       "Enter: run the list; Esc: close the open panel",
       "Tab to a gap and press Enter to choose where the next step goes",
+      "Desktop page: F10 runs one instruction; point at (or Tab into) a step to see the tiles it visited",
     ],
   });
 </script>
