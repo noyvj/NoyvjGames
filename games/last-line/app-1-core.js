@@ -57,6 +57,21 @@
 
   A.settings = function () { return window.LastLineSettings.get(); };
 
+  // Which layout this is: the Desktop page, or a phone-width window of the Classic page.
+  A.isPc = window.NOYVJ_LAYOUT === "pc";
+  A.isPhone = function () { return !A.isPc && window.matchMedia("(max-width: 640px)").matches; };
+
+  // A close look at one plinth (reach, covered route cells, hits alone). A question only: nothing changes, so it is kept until something does.
+  var peeks = {};
+  A.peek = function (cell, kind) {
+    if (!A.engine || !A.view || A.view.run.over) return null;
+    var pad = A.view.pads.filter(function (p) { return p.cell === cell; })[0];
+    if (!pad) return null;
+    var key = [A.view.run.seed, A.view.run.mode, A.view.run.wave, cell, pad.tower ? pad.tower.id + pad.tower.level : kind].join("|");
+    if (!peeks[key]) peeks[key] = JSON.parse(A.engine.handle(JSON.stringify({ action: "peek", pad: cell, kind: kind }))).peek;
+    return peeks[key];
+  };
+
   A.render = function () { A.renderers.forEach(function (fn) { fn(); }); };
 
   A.persist = function () {

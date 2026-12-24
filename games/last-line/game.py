@@ -13,6 +13,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   level {level}           start (or restart) a campaign level
   difficulty {level}      easy | normal | hard: the lives the next run or garden starts with (the page owns the choice)
   reset                   erase the run and everything remembered
+  peek {pad, kind}        a small reply, not the view: one plinth's reach, covered route cells and hits alone on the coming wave
 """
 
 import json
@@ -204,6 +205,8 @@ class Game:
         action = request.get("action")
         if action == "open":
             return self.view()
+        if action == "peek":
+            return {"peek": view_mod.peek(self.run, _cell(request.get("pad")), request.get("kind"))}
         if action == "build":
             return self.build(request.get("pad"), request.get("kind"))
         if action == "upgrade":

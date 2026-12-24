@@ -176,6 +176,7 @@
       <div class="board-wrap">
         <div id="board" class="board" role="group" aria-label="The garden, seen from above. Plinths are buttons." data-testid="last-line-board"></div>
         <div id="enemy-layer" class="enemy-layer" aria-hidden="true"></div>
+        <svg id="mark-layer" class="shot-layer mark-layer" aria-hidden="true"></svg>
         <svg id="shot-layer" class="shot-layer" aria-hidden="true"></svg>
       </div>
       <div id="replay-bar" class="replay-bar" role="group" aria-label="Replay" hidden>
@@ -249,6 +250,7 @@
 
   <p id="engine-status" class="note" role="status">Growing the hedge...</p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+  <div id="hover-card" class="hover-card" role="tooltip" hidden></div>
 </main>
 
 <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
@@ -278,6 +280,7 @@
 <script src="app-4-replay.js"></script>
 <script src="app-5-campaign.js"></script>
 <script src="app-6-kit.js"></script>
+<script src="app-marks.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="last-line"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

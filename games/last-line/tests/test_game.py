@@ -109,3 +109,17 @@ def test_the_forecast_words_match_the_engine():
     assert fore["now"] == hedge.state(g.run.maze, 0)
     assert any("%d hedge cells will grow" % len(fore["budding"]) in line for line in view["words"])
     assert set(content.TOWERS) == {s["id"] for s in view["shop"]}
+
+
+def test_peek_reads_one_plinth_without_changing_the_run():
+    g = fresh()
+    view = ask(g, action="open")
+    pad = best_pad(view)
+    before = g.to_dict()
+    look = ask(g, action="peek", pad=pad["cell"], kind="thorn")["peek"]
+    assert len(look["cells"]) == pad["cover"]["thorn"] and look["hits"] > 0 and look["reach"] == pad["reach"]["thorn"]
+    assert g.to_dict() == before and ask(g, action="open") == view
+    assert ask(g, action="peek", pad=-1, kind="thorn")["peek"] is None and ask(g, action="peek", pad=pad["cell"], kind="cannon")["peek"] is None
+    built = ask(g, action="build", pad=pad["cell"], kind="sling")
+    assert next(p for p in built["pads"] if p["cell"] == pad["cell"])["tower"]["reach"] > 0
+    assert ask(g, action="peek", pad=pad["cell"], kind="thorn")["peek"]["kind"] == "sling"

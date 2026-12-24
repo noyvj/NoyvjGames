@@ -26,6 +26,7 @@
     }
     builtSize = size;
     $("shot-layer").setAttribute("viewBox", "0 0 " + size + " " + size);
+    $("mark-layer").setAttribute("viewBox", "0 0 " + size + " " + size);
   }
 
   /* `codes` and `routes` are passed in so the replay can show the maze the wave is actually walking. */
