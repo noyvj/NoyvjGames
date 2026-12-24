@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../../shared/layout-pref.js" data-game-id="keep-talking" data-pc-page="pc.html" data-classic-page="index.html"></script>
+<title>Tern Locker - NoyvjGames</title>
+<meta name="description" content="Two halves of one puzzle: one seat sees the panel, the other holds the manual. Talk it out with a friend by invite link, or solo with a small bot. Nothing is timed. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-keep-talking.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="keep-talking"></script>
+<script src="../../shared/perf-mark.js" data-game-id="keep-talking"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="keep-talking"></script>
+<script src="../../shared/report-problem.js" data-game-id="keep-talking" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="keep-talking"></script>
+<script src="../../shared/next-achievement-auto.js" defer></script>
+<script src="../../shared/site-settings.js" data-game-id="keep-talking"></script>
+<script src="../../shared/night-mode.js"></script>
+<script src="../../shared/difficulty.js"></script>
+<script src="settings.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded after first paint, so this shell is readable before the engine is warm. -->
+<script src="../../shared/achievement-share.js" data-game-id="keep-talking" data-game-name="Tern Locker"></script>
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#case-panel">Skip to the job</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Tern Locker</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
+    <button id="wall-toggle-button" type="button" aria-expanded="false" aria-controls="wall-panel">Vault Wall</button>
+    <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
+    <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
+    <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
+  </div>
+  <p class="tagline">One seat sees the panel. The other holds the manual. Talk it out and open the vault. Nothing is timed and nothing is lost.</p>
+
+  <section id="wall-panel" class="panel" hidden aria-labelledby="wall-heading">
+    <h2 id="wall-heading">Vault Wall</h2>
+    <p id="wall-summary" class="note strong"></p>
+    <div id="wall-holder"></div>
+  </section>
+  <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
+    <h2 id="ach-heading">Achievements</h2>
+    <p id="achievements-count" class="note achievements-count"></p>
+    <p class="note">Every one can be earned in any order, with no luck and no deadline, and each shows how close you are.</p>
+    <ul id="achievements-list" class="ach-list"></ul>
+  </section>
+  <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
+    <h2 id="info-page-heading">About Tern Locker</h2>
+    <p id="info-page-framing" class="info-page-framing"></p>
+    <h3 id="how-heading"></h3>
+    <ul id="how-list" class="how-list"></ul>
+    <h3 id="facts-heading"></h3>
+    <ul id="info-page-sources" class="info-page-sources"></ul>
+    <h3 id="live-heading">Read live</h3>
+    <div id="info-live"></div>
+    <h3 id="pledge-heading"></h3>
+    <ul id="pledge-list" class="pledge-list"></ul>
+  </section>
+  <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
+    <h2 id="changelog-heading">What's New</h2>
+    <div id="changelog-entries"></div>
+  </section>
+  <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <p class="note">Display choices stay on this device. They never change a puzzle or a save.</p>
+    <div class="settings-row">
+      <span id="text-size-label">Text size</span>
+      <div class="text-size-control" role="group" aria-labelledby="text-size-label">
+        <button id="text-size-decrease-button" type="button" aria-label="Decrease text size">A&minus;</button>
+        <button id="text-size-reset-button" type="button" aria-label="Reset text size">A</button>
+        <button id="text-size-increase-button" type="button" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+    <div class="settings-row"><label><input type="checkbox" id="glow-checkbox" checked> Glow on lit lamps</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
+    <div class="settings-row" id="sfx-slot"></div>
+    <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
+    <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
+    <div class="settings-row"><button id="reset-button" type="button" data-testid="keep-talking-reset">Start over</button> <span class="note">Erases opened lockers, hints and Endless jobs. It asks first.</span></div>
+  </section>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+  <div id="difficulty-slot"></div>
+
+  <section id="intro-card" class="panel intro-card" hidden aria-labelledby="intro-heading">
+    <h2 id="intro-heading">First time? Three steps</h2>
+    <ol>
+      <li><strong>You hold one half.</strong> The panel is the thing in front of you; the manual is the rules for it.</li>
+      <li><strong>Talk.</strong> Solo, ask Pim questions. With a friend, send the invite link and talk in any app you like.</li>
+      <li><strong>Enter the answer.</strong> A wrong one costs nothing.</li>
+    </ol>
+    <button id="intro-close" type="button" data-testid="keep-talking-intro-close">Got it</button>
+  </section>
+
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Jobs opened</span><span id="stat-jobs" class="stat-value">0/36</span></div>
+    <div class="stat"><span class="stat-label">Modules</span><span id="stat-modules" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Two-player jobs</span><span id="stat-friend" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Pim questions</span><span id="stat-pim" class="stat-value">0</span></div>
+  </section>
+
+  <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
+
+  <section id="case-panel" class="panel" aria-labelledby="job-title" tabindex="-1">
+    <div id="chapter-tabs" class="chapter-tabs" role="group" aria-label="Chapters"></div>
+    <div id="job-row" class="job-row" role="group" aria-label="Jobs in this chapter"></div>
+    <p id="job-kicker" class="note job-kicker"></p>
+    <h2 id="job-title">The bench</h2>
+    <p id="chapter-intro" class="note"></p>
+    <div id="seat-row" class="seat-row" role="group" aria-label="Your seat" data-testid="keep-talking-seats"></div>
+    <div id="invite-box" class="invite-box" hidden data-testid="keep-talking-invite">
+      <p class="note">Job code <span id="invite-code" class="invite-code"></span></p>
+      <p id="invite-note" class="note"></p>
+      <div class="nav-row"><button id="copy-link-button" type="button">Copy invite link</button></div>
+      <label class="note">Invite link <input type="text" id="invite-link" readonly></label>
+      <p id="copy-status" class="note" role="status"></p>
+    </div>
+    <div id="module-tabs" class="module-tabs" role="group" aria-label="Modules of this job"></div>
+    <div class="columns">
+      <div class="half">
+        <h3 id="half-heading">Your half</h3>
+        <div id="half" data-testid="keep-talking-half"></div>
+      </div>
+      <div class="work">
+        <div id="pim-box" class="pim-box" data-testid="keep-talking-pim">
+          <h3>Ask Pim</h3>
+          <p id="pim-intro" class="note"></p>
+          <div id="pim-questions" class="pim-questions" role="group" aria-label="Questions for Pim"></div>
+          <ul id="pim-log" class="pim-log" aria-label="What Pim said"></ul>
+        </div>
+        <div id="answer-box">
+          <h3 id="entry-label">Your answer</h3>
+          <div id="entry" class="entry" data-testid="keep-talking-entry"></div>
+          <p id="answer-status" class="status" role="status" data-testid="keep-talking-status"></p>
+          <p id="tries-line" class="note"></p>
+          <div id="opened-card" class="opened-card" hidden data-testid="keep-talking-opened">
+            <p id="opened-title" class="strong"></p>
+            <p id="opened-words" class="note"></p>
+            <div class="nav-row"><button id="next-module-button" type="button">Next module</button></div>
+          </div>
+        </div>
+        <div class="nav-row">
+          <button id="prev-button" type="button">&lsaquo; Previous job</button>
+          <button id="next-button" type="button" data-testid="keep-talking-next">Next sealed job</button>
+          <button id="forward-button" type="button">Next job &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hint-box" class="panel hint-box" tabindex="-1" aria-labelledby="hints-heading">
+    <h2 id="hints-heading">Stuck?</h2>
+    <p class="note">Three small steps, one press each, only when you ask. Hints are free and take nothing away. In a two-player job the last step shows only your own half's part.</p>
+    <button id="hint-button" type="button" data-testid="keep-talking-hint">Would you like a suggestion?</button>
+    <p id="hint-nudge" class="hint-line" hidden></p>
+    <p id="hint-hint" class="hint-line" hidden></p>
+    <ol id="hint-answer" class="hint-line" hidden></ol>
+  </section>
+
+  <section id="practice-panel" class="panel" aria-labelledby="practice-heading">
+    <h2 id="practice-heading">Join or Endless</h2>
+    <p class="note">Type a job code a friend read to you, choose your half and join. Or deal a new Endless job: three modules from a fresh code.</p>
+    <div class="nav-row">
+      <label class="code-pick">Code <input type="text" id="code-input" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <button id="code-button" type="button">Open code</button>
+    </div>
+    <div class="nav-row">
+      <label class="code-pick">My half <select id="join-role"><option value="manual">Manual</option><option value="panel">Panel</option></select></label>
+      <button id="join-button" type="button" data-testid="keep-talking-join">Join a friend</button>
+    </div>
+    <div class="nav-row"><button id="practice-button" type="button" data-testid="keep-talking-practice">New Endless job</button></div>
+  </section>
+  <p id="engine-status" class="note" role="status">Waking the vault...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="keep-talking"></script>
+<script src="../../shared/opening-screen.js" data-game-id="keep-talking" data-game-name="Tern Locker" data-tagline="One sees the panel, one holds the manual. Nothing is timed."></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/sfx.js"></script>
+<script src="../../shared/sfx-cues.js" data-game-id="keep-talking"></script>
+<script>
+  // pc.js (the Desktop boot only) defines window.KEEP_TALKING_PC_TUTORIAL_STEPS, because the Classic walkthrough points at buttons the Desktop layout
+  // turns into icons and windows. app-4-kit.js asks this function which steps to run.
+  window.keepTalkingTutorialSteps = function (classicSteps) { return window.KEEP_TALKING_PC_TUTORIAL_STEPS || classicSteps; };
+</script>
+<script src="app-1-core.js"></script>
+<script src="app-2-draw.js"></script>
+<script src="app-3-bench.js"></script>
+<script src="app-4-kit.js"></script>
+<script src="app.js"></script>
+<script src="../../shared/whats-new-banner.js" data-game-id="keep-talking"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "wall-toggle-button", panel: "wall-panel" },
+      { toggle: "achievements-toggle-button", panel: "achievements-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "[ and ] : the job before and after",
+      "h : the next hint",
+      "n : go to the answer",
+      "Arrow keys: walk, when the answer buttons of a floor crossing have focus",
+      "Every control is a real button, so Tab and Shift+Tab reach everything",
+      "Esc: close the open panel",
+    ],
+  });
+</script>
+</body>
+</html>
