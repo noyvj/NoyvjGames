@@ -75,3 +75,14 @@ html[data-layout="pc"] .snippet-chip { flex: 1 1 auto; min-width: 0; display: fl
 html[data-layout="pc"] .snippet-chip code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--muted); }
 html[data-layout="pc"] .snippet-save { display: flex; gap: 0.3rem; align-items: center; }
 html[data-layout="pc"] .snippet-save input { flex: 1 1 auto; min-width: 0; }
+
+/* R4-RSPC-9: two lists side by side. */
+html[data-layout="pc"] .compare-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+html[data-layout="pc"] .compare-side { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+html[data-layout="pc"] .compare-side textarea { font: 0.9rem/1.4 ui-monospace, Menlo, monospace; background: var(--surface); color: var(--text); border: 1px solid var(--edge); border-radius: 8px; padding: 0.3rem 0.5rem; resize: vertical; }
+html[data-layout="pc"] .compare-room svg { width: 100%; max-height: 14rem; }
+html[data-layout="pc"] .rs-path { fill: none; stroke: var(--focus); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
+html[data-layout="pc"] .compare-diff table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+html[data-layout="pc"] .compare-diff caption { text-align: left; font-weight: 700; }
+html[data-layout="pc"] .compare-diff th, html[data-layout="pc"] .compare-diff td { text-align: left; padding: 0.15rem 0.4rem; border-bottom: 1px solid var(--line); }
+html[data-layout="pc"] .compare-diff tr.differs { font-weight: 700; }

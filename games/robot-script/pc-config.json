@@ -4,6 +4,7 @@
     ["achievements-panel", "achievements-toggle-button", "Achievements"],
     ["workshop-panel", "workshop-toggle-button", "Workshop"],
     ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["compare-panel", "compare-toggle-button", "Compare two lists"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Robot Script"],
     ["medals-panel", "medals-toggle-button", "Medals Table"]
@@ -13,6 +14,7 @@
       ["rooms-toggle-button", "🚪"],
       ["workshop-toggle-button", "🔧"],
       ["achievements-toggle-button", "🏆"],
+      ["compare-toggle-button", "⚖️"],
       ["settings-toggle-button", "⚙️"],
       ["medals-toggle-button", "🏅"]
     ],

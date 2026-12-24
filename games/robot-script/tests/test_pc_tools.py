@@ -137,3 +137,23 @@ def test_a_saved_routine_is_dragged_into_another_room(base):
         assert "Corner" in page.text_content("#snippet-list")
         assert page.page_errors == []
         browser.close()
+
+
+def test_two_versions_are_compared_side_by_side_without_recording(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        engine(page, action="insert", kind="F")
+        page.evaluate("document.getElementById('compare-toggle-button').click()")      # the Desktop shell shows it as an icon
+        assert page.input_value("#compare-a") == "main:\n  F"
+        page.fill("#compare-b", "F\nF")
+        tally = page.text_content("#stat-runs")
+        page.click("#compare-run-button")
+        assert "differs" in page.text_content("#compare-summary")
+        assert "only B" in page.text_content("#compare-diff") and "= same" in page.text_content("#compare-diff")
+        assert page.locator("#compare-a-room .rs-path").count() == 1 and page.locator("#compare-b-room .rs-path").count() == 1
+        assert page.text_content("#stat-runs") == tally
+        page.fill("#compare-b", "jump")
+        page.click("#compare-run-button")
+        assert "cannot run" in page.text_content("#compare-b-result")
+        assert page.page_errors == []
+        browser.close()

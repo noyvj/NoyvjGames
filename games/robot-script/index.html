@@ -106,6 +106,7 @@
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="workshop-toggle-button" type="button" aria-expanded="false" aria-controls="workshop-panel">Workshop</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel"><span class="btn-long">What's New</span><span class="btn-short" aria-hidden="true">News</span></button>
+    <button id="compare-toggle-button" type="button" aria-expanded="false" aria-controls="compare-panel" hidden>Compare</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
@@ -149,6 +150,29 @@
   <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
     <h2 id="changelog-heading">What's New</h2>
     <div id="changelog-entries"></div>
+  </section>
+  <section id="compare-panel" class="panel" hidden aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Compare two lists</h2>
+    <p class="note">Both run on this room. Comparing records nothing: no medal, best or tally changes.</p>
+    <div class="compare-sides">
+      <div class="compare-side">
+        <label for="compare-a">Version A</label>
+        <textarea id="compare-a" rows="7" wrap="off" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="compare-a-current" type="button">Use the list in the editor</button>
+        <div id="compare-a-room" class="compare-room"></div>
+        <p id="compare-a-result" class="note" role="status"></p>
+      </div>
+      <div class="compare-side">
+        <label for="compare-b">Version B</label>
+        <textarea id="compare-b" rows="7" wrap="off" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="compare-b-current" type="button">Use the list in the editor</button>
+        <div id="compare-b-room" class="compare-room"></div>
+        <p id="compare-b-result" class="note" role="status"></p>
+      </div>
+    </div>
+    <button id="compare-run-button" type="button" class="primary">Compare the two</button>
+    <p id="compare-summary" class="note" role="status" aria-live="polite"></p>
+    <div id="compare-diff" class="compare-diff"></div>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -363,6 +387,7 @@
 <script src="pc-debug.js"></script>
 <script src="pc-text.js"></script>
 <script src="pc-snippets.js"></script>
+<script src="pc-compare.js"></script>
 <script src="../../shared/last-played.js" data-game-id="robot-script"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="robot-script"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -374,6 +399,7 @@
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "workshop-toggle-button", panel: "workshop-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "compare-toggle-button", panel: "compare-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
