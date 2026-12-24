@@ -165,6 +165,21 @@ html[data-dots="off"] .hr-dot { display: none; }
   .board-holder svg { max-height: 56vh; }
 }
 
+/* R4-HRMO-4: the phone's vertical scroll of decks, each room with a small picture to tap. */
+.map-show { display: none; }
+.deck-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0; }
+.deck-jump button { min-height: 44px; font-size: 0.8rem; padding: 0.2rem 0.6rem; }
+.room-thumb { display: block; width: 100%; max-width: 8rem; aspect-ratio: 1; margin: 0 auto 0.2rem; }
+.room-thumb svg { display: block; width: 100%; height: 100%; }
+.hr-thumb-floor { fill: var(--floor-a); }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .map-show { display: block; margin: 0.4rem auto; min-height: 44px; }
+  html:not([data-layout="pc"]) #rooms-panel:not(.show-map) .map-holder,
+  html:not([data-layout="pc"]) #rooms-panel:not(.show-map) .map-readout,
+  html:not([data-layout="pc"]) #rooms-panel:not(.show-map) .map-zoom-bar { display: none; }
+  html:not([data-layout="pc"]) .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Goals: three at a time, always in view. */
 .goals { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.85rem; }
 .goals-list { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.2rem; }

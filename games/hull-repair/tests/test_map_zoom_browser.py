@@ -50,6 +50,7 @@ def test_buttons_and_keys_zoom_on_a_phone_and_nothing_overflows(base):
     with sync_playwright() as p:
         browser, page = open_game(p, base, 320, 700)
         page.click("#rooms-toggle-button")
+        page.click("#map-show-button")                     # on a phone the deck list comes first (R4-HRMO-4)
         page.wait_for_selector("#map-zoom-in-button", state="visible")
         full = page.evaluate(VIEWBOX)
         page.click("#map-zoom-in-button")

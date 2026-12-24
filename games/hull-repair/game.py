@@ -19,6 +19,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   lock {line}                  protect a finished line so nothing can cut it, or unlock it again (never saved)
   hint                         climb one more rung of the hint ladder (nudge, hint, answer) for this board
   load_answer                  lay the stored layout on the board (after the answer rung; never on Hard)
+  thumbs                       {"ok", "thumbs": {board id: svg}} only: small room pictures for the phone deck list
   cell {x, y}                  words for one cell (the keyboard cursor): the view plus `cell_text`
   reset                        start over (everything)
 """
@@ -262,6 +263,10 @@ def handle(request_json):
     if action == "reset":
         g.__init__()
         return json.dumps(g.view("Starting over.", with_svg=True))
+    if action == "thumbs":                       # not a view: nothing here may consume the board drawing (svg_due)
+        return json.dumps({"ok": True, "thumbs": {
+            bid: render.thumb_svg(boards.BY_ID[bid], g.draw.paths if bid == g.current else g.drafts.get(bid, g.best.get(bid, {})))
+            for bid in boards.ORDER}})
     if action == "difficulty":
         if request.get("level") not in DIFFICULTIES:
             return json.dumps(g.view("That is not a difficulty.", ok=False))

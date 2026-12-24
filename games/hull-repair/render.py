@@ -137,6 +137,30 @@ def board_svg(board, label=""):
     return "".join(out)
 
 
+def thumb_svg(board, paths):
+    """A small picture of a room for the phone's deck list (R4-HRMO-4): holes, ports by shape and whatever is drawn."""
+    w, h = board.w * T, board.h * T
+    out = ['<svg class="hr-thumb" xmlns="http://www.w3.org/2000/svg" viewBox="%s" aria-hidden="true" focusable="false">' % view_box(board),
+           '<rect class="hr-frame" x="%d" y="%d" width="%d" height="%d" rx="6"/>' % (-PAD, -PAD, w + 2 * PAD, h + 2 * PAD),
+           '<rect class="hr-thumb-floor" x="0" y="0" width="%d" height="%d"/>' % (w, h)]
+    for cell in sorted(board.holes, key=lambda p: (p[1], p[0])):
+        out.append(_hole(*cell))
+    for cell in sorted(board.bridges, key=lambda p: (p[1], p[0])):
+        out.append(_bridge(*cell))
+    out.append(lines_svg(board, paths, dots=False))
+    for cell, d in sorted(board.valves.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        out.append(_valve(cell[0], cell[1], d))
+    for cell in sorted(board.mixers, key=lambda p: (p[1], p[0])):
+        cx, cy = _center(cell)
+        out.append(_poly(_regular(cx, cy, 21, 6, 0), "hr-mixer-body"))
+    for c in board.lines:
+        for cell, role in ((board.src[c], "src"), (board.dst[c], "dst")):
+            if cell not in board.mixers:
+                out.append('<g class="hr-port hr-%s hr-c-%s">%s</g>' % (role, c, _shape(rules.LINE_SHAPES[c], *_center(cell), 17, "hr-shape")))
+    out.append("</svg>")
+    return "".join(out)
+
+
 # ---- the lines layer -------------------------------------------------------------------------------------------------
 def lines_svg(board, paths, ghosts=None, dots=True, locked=()):
     """The lines layer: a dot on every open cell no line touches, ghost lines (a hint), then the lines. A line drawn through

@@ -350,15 +350,43 @@
     oneMore.hidden = !r.next;
     if (r.next) oneMore.setAttribute("aria-label", "One more board: " + r.next_name);
   }
+  // R4-HRMO-4: on a phone the station is a vertical scroll of decks with a small picture of every room.
+  var phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+  function onPhone() { return Boolean(phoneQuery && phoneQuery.matches) && document.documentElement.getAttribute("data-layout") !== "pc"; }
+  function fillThumbs() {
+    if (!engine || !onPhone() || $("rooms-panel").hidden) return;
+    var thumbs = JSON.parse(engine.handle(JSON.stringify({ action: "thumbs" }))).thumbs;
+    Array.prototype.forEach.call(document.querySelectorAll("#rooms-body .room-thumb"), function (span) {
+      span.innerHTML = thumbs[span.getAttribute("data-id")] || "";
+    });
+  }
+  function deckJump(holder, decks) {
+    var nav = el("nav", "deck-jump");
+    nav.setAttribute("aria-label", "Jump to a deck");
+    decks.forEach(function (c) {
+      var b = el("button", null, c.name);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        var to = document.getElementById("deck-" + c.id);
+        if (to) { to.scrollIntoView({ block: "start" }); to.focus({ preventScroll: true }); }
+      });
+      nav.appendChild(b);
+    });
+    holder.appendChild(nav);
+  }
   function renderRooms() {
     var holder = $("rooms-body");
-    var sig = JSON.stringify(view.rooms.map(function (c) { return c.rooms.map(function (r) { return r.status + (r.current ? "c" : ""); }); }));
+    var phone = onPhone();
+    var sig = (phone ? "p" : "w") + JSON.stringify(view.rooms.map(function (c) { return c.rooms.map(function (r) { return r.status + (r.current ? "c" : ""); }); }));
     if (holder.dataset.sig === sig) return;
     holder.dataset.sig = sig;
     holder.textContent = "";
+    if (phone) deckJump(holder, view.rooms.filter(function (c) { return c.total; }));
     view.rooms.forEach(function (c) {
       if (!c.total) return;
       var sec = el("section", "chapter");
+      sec.id = "deck-" + c.id;
+      sec.tabIndex = -1;
       sec.appendChild(el("h3", null, c.name + " (" + c.patched + "/" + c.total + " patched, " + c.restored + " restored)"));
       sec.appendChild(el("p", "note", c.blurb));
       var ul = el("ul", "room-grid");
@@ -367,6 +395,11 @@
         var b = el("button", "room-btn s" + r.status + (r.current ? " current" : ""));
         b.type = "button";
         b.dataset.testid = "hull-repair-room-" + r.id;
+        if (phone) {
+          var thumb = el("span", "room-thumb");
+          thumb.setAttribute("data-id", r.id);
+          b.appendChild(thumb);
+        }
         b.appendChild(el("span", "rname", r.number + ". " + r.name));
         b.appendChild(el("span", "rmeta", r.status_name.charAt(0).toUpperCase() + r.status_name.slice(1) + " · " + r.size + " · " + plural(r.lines, "line", "lines")));
         b.setAttribute("aria-label", r.number + ", " + r.name + ". " + (r.status_name + ", " + r.size + ", " + plural(r.lines, "line", "lines")) + (r.current ? ". Current room" : ""));
@@ -383,6 +416,7 @@
       sec.appendChild(ul);
       holder.appendChild(sec);
     });
+    fillThumbs();
   }
   function renderMap() {
     var holder = $("map-holder");
@@ -897,6 +931,13 @@
     $("one-more-button").addEventListener("click", function () { send({ action: "next" }); });
     $("toast").addEventListener("click", function () { showToast(""); });
     wirePanelToggle("rooms-toggle-button", "rooms-panel");
+    $("rooms-toggle-button").addEventListener("click", fillThumbs);
+    $("map-show-button").addEventListener("click", function () {
+      var on = $("rooms-panel").classList.toggle("show-map");
+      this.setAttribute("aria-pressed", String(on));
+      this.textContent = on ? "Hide the cutaway map" : "Show the cutaway map";
+    });
+    if (phoneQuery && phoneQuery.addEventListener) phoneQuery.addEventListener("change", function () { if (view) renderRooms(); });
     wirePanelToggle("log-toggle-button", "log-panel");
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
     wirePanelToggle("changelog-toggle-button", "changelog-panel");
