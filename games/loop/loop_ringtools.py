@@ -226,3 +226,27 @@ def history_undo():
 
 def history_redo():
     return history_jump(history_list()["done"] + 1)
+
+
+def flows_text(measure):
+    """What flows into and out of one ring node, in plain words (JSON), or "null"."""
+    spec = CIRCULARITY_INVESTMENTS.get(measure)
+    if spec is None:
+        return "null"
+    chain = runstate.chain
+    supply, need = chain.measure_supply(measure), chain.material_need()
+    into = {
+        "repair": "worn or broken goods that people still want to use",
+        "reuse": "used goods handed back after their first life",
+        "recycle": "discarded goods, taken apart for their materials",
+    }[measure]
+    return json.dumps({
+        "title": spec["label"],
+        "lines": [
+            f"In: {into}.",
+            f"Out: {supply:.0f} units a cycle back to Manufacture, of the {need:.0f} the chain needs."
+            if supply > 0 else f"Out: nothing yet. Each one bought sends back {chain.supply_per_unit(measure):g} units a cycle.",
+            f"You own {chain.circularity_investment[measure]}. One more costs {chain.unit_cost(measure)}.",
+            f"Every unit it sends back is one less unit of new material: {chain.new_extraction_needed():.0f} are still new.",
+        ],
+    })
