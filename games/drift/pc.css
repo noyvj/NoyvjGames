@@ -178,3 +178,9 @@ html[data-theme="light"] .desk-data-table th { background: #f1e6d3; }
 .desk-data-table th[aria-sort="ascending"] button::after { content: " ▲"; }
 .desk-data-table th[aria-sort="descending"] button::after { content: " ▼"; }
 .desk-data-table td { text-align: right; padding: 0.15rem 0.45rem; border-bottom: 1px solid rgba(127, 127, 127, 0.25); }
+
+/* Narrow windows: nothing sticks or floats over the map. */
+@media (max-width: 700px) {
+  #desk-sticky, #desk-timeline { position: static; }
+  .desk-card { position: relative; top: auto; right: auto; width: auto; max-height: none; margin-top: 0.5rem; }
+}
