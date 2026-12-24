@@ -83,6 +83,62 @@
     ui.say("Centred on " + ui.colonyName(id));
   };
 
+  /* ---- R4-TEMO-7: half-asleep mode: one big card for the idle ship whose next run is worth most ---- */
+  var sleep = ui.el("div", "te-sleep", "te-sleep");
+  sleep.setAttribute("role", "dialog");
+  sleep.setAttribute("aria-modal", "true");
+  sleep.setAttribute("aria-label", "Half-asleep mode");
+  sleep.hidden = true;
+  sleep.innerHTML = "<div class='te-sleep-card'><p id='te-sleep-ship' class='te-sleep-ship'></p><p id='te-sleep-run' class='te-sleep-run'></p>" +
+    "<p id='te-sleep-worth' class='te-sleep-worth'></p>" + ui.button("Send", "sleepSend", {}) + "</div>" + ui.button("Wake up", "sleepClose", {});
+  document.body.appendChild(sleep);
+  var sleepSend = sleep.querySelector("[data-te-act='sleepSend']");
+  var sleepShown = "", sleepOpener = null;
+  card.insertAdjacentHTML("beforeend", "<p>" + ui.button("😴 Half-asleep mode", "sleepOpen", {}) + "</p>");
+  function drawSleep(snap) {
+    if (sleep.hidden) return;
+    var idle = snap.idle;
+    var key = idle ? idle.ship + ">" + idle.to : "";
+    sleep.querySelector("#te-sleep-ship").textContent = idle ? idle.name : "Every ship is busy";
+    sleep.querySelector("#te-sleep-run").textContent = idle ? ui.colonyName(idle.from) + " → " + ui.colonyName(idle.to) : "Nothing to do. Sleep on.";
+    sleep.querySelector("#te-sleep-worth").textContent = idle ? idle.qty + " " + idle.good + " · " + ui.money(idle.credits) + " · " + idle.ticks + " ticks" : "";
+    sleepSend.hidden = !idle;
+    if (idle) sleepSend.textContent = "Send " + idle.name;
+    if (key !== sleepShown) {
+      // A new ship has just appeared under the thumb: ignore a second sleepy tap for a moment.
+      if (sleepShown) {
+        sleepSend.disabled = true;
+        window.setTimeout(function () { sleepSend.disabled = false; }, 700);
+      }
+      sleepShown = key;
+    }
+  }
+  ui.onSnapshot(drawSleep);
+  function closeSleep() {
+    if (sleep.hidden) return false;
+    sleep.hidden = true;
+    document.documentElement.classList.remove("te-sleeping");
+    if (sleepOpener && sleepOpener.focus) sleepOpener.focus({ preventScroll: true });
+    return true;
+  }
+  ui.escape.push(closeSleep);
+  ui.actions.sleepOpen = function (data, event, target) {
+    sleepOpener = target;
+    sleepShown = "";
+    sleep.hidden = false;
+    document.documentElement.classList.add("te-sleeping");
+    ui.closeSheet();
+    ui.refresh();
+    if (ui.snap) drawSleep(ui.snap);
+    (sleepSend.hidden ? sleep.querySelector("[data-te-act='sleepClose']") : sleepSend).focus({ preventScroll: true });
+  };
+  ui.actions.sleepClose = closeSleep;
+  ui.actions.sleepSend = function () {
+    var idle = ui.snap && ui.snap.idle;
+    if (idle && idle.ship + ">" + idle.to === sleepShown) ui.actions.send({ ship: idle.ship, to: idle.to });
+  };
+  if (phone.addEventListener) phone.addEventListener("change", function () { if (!phone.matches) closeSleep(); });
+
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
 

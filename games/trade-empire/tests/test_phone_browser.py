@@ -159,3 +159,20 @@ def test_pinching_zooms_the_chart_and_a_double_tap_centres_a_colony(base):
         assert abs(centred[0] - x) < 6
         assert page.evaluate("TradeUI.routeStart") is None
         assert page.errors == []
+
+
+def test_half_asleep_mode_offers_only_the_most_valuable_idle_ship(base):
+    with phone(base, 320) as page:
+        page.locator("#te-empire-card button", has_text="Half-asleep").tap()
+        sleep = page.locator("#te-sleep:not([hidden])")
+        first = page.evaluate("TradeUI.snap.idle")
+        assert first["name"] in sleep.inner_text() and sleep.locator("button").count() == 2
+        send = sleep.locator("button", has_text="Send")
+        assert send.bounding_box()["height"] >= 100
+        send.tap()
+        assert state(page, "s.ships['" + first["ship"] + "'].destination") == first["to"]
+        page.wait_for_function("name => !document.querySelector('#te-sleep-ship').textContent.includes(name)", arg=first["name"])
+        assert overflow(page) <= 0
+        sleep.locator("button", has_text="Wake up").tap()
+        assert page.locator("#te-sleep:not([hidden])").count() == 0
+        assert page.errors == []

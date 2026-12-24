@@ -1,5 +1,5 @@
 /* Trade Empire on a phone (up to 640px wide, Classic page). The Desktop page is never touched by these rules. */
-.te-phone-only, #te-radial { display: none; }
+.te-phone-only, #te-radial, #te-sleep { display: none; }
 @media (max-width: 640px) {
   /* R4-TEMO-2: ships in a strip on top of the docked needs row, within a thumb's reach. */
   html:not([data-layout="pc"]) #te-ship-strip { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0 0 0.35rem; margin-bottom: 0.2rem; }
@@ -11,6 +11,16 @@
   #te-empire-card dt { font-size: 0.72rem; opacity: 0.8; }
   #te-empire-card dd { margin: 0; font-size: 1.05rem; font-weight: 700; }
   #te-empire-card .te-card-wide { grid-column: 1 / -1; }
+  /* R4-TEMO-7: half-asleep mode, dim, with one very large thing to press */
+  html:not([data-layout="pc"]) #te-sleep:not([hidden]) { display: flex; flex-direction: column; justify-content: center; gap: 1rem; position: fixed; inset: 0; z-index: 10000;
+    background: #05060b; color: #eaeaf0; padding: 1.2rem; text-align: center; overflow-y: auto; }
+  .te-sleep-card { border: 1px solid rgba(159, 224, 255, 0.4); border-radius: 22px; padding: 1.2rem 1rem; }
+  .te-sleep-ship { font-size: 1.9rem; font-weight: 800; margin: 0 0 0.4rem; }
+  .te-sleep-run { font-size: 1.25rem; margin: 0 0 0.4rem; }
+  .te-sleep-worth { font-size: 1.05rem; opacity: 0.85; margin: 0 0 1rem; min-height: 1.4em; }
+  html:not([data-layout="pc"]) #te-sleep .te-btn { width: 100% !important; font-size: 1.2rem; min-height: 56px; }
+  html:not([data-layout="pc"]) #te-sleep .te-sleep-card .te-btn { min-height: 120px; font-size: 1.6rem; }
+  html:not([data-layout="pc"]) #te-sleep .te-btn[hidden] { display: none; }
   /* R4-TEMO-4 */
   html:not([data-layout="pc"]) #te-send-all-row { display: block; margin-bottom: 0.3rem; }
   html:not([data-layout="pc"]) #te-send-all-row .te-btn { width: 100% !important; }
