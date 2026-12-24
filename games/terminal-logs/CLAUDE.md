@@ -15,7 +15,7 @@ Source: the Quick ideas round (D6), owner-approved: "a choose-your-own-adventure
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | File system, command rules, graph validator, first two directories (about 30 files) with tests | Not started |
+| 1 | Engine | File system, command rules, graph validator, first two directories (about 30 files) with tests | Done |
 | 2 | Terminal UI | Terminal frame, command palette, file list, rewind, ship map, save contract. Playable slice | Not started |
 | 3 | The ship fills in | Remaining directories, scripts, forks, Archive Index, hint ladder, three-goals strip | Not started |
 | 4 | Endings | The five endings, par paths, final polish of the logs. First complete game | Not started |
