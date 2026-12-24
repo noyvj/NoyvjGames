@@ -30,6 +30,7 @@
   .lg-sheet-table table.truth tr.wrong td { background: rgba(255, 120, 100, 0.2); }
   .lg-sheet-table table.truth tr.lg-first-wrong { outline: 3px solid var(--bad); outline-offset: -3px; }
   body.lg-sheet-open #game { padding-bottom: 60vh !important; }
+  body.lg-sheet-open #story-toggle { display: none; }
 }
 @media (max-width: 600px) { html:not([data-layout="pc"]) .lg-sheet { bottom: 3.5rem; } }
 
