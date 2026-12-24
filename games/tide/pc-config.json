@@ -202,6 +202,7 @@
       "#fish-recovery-banner",
       ".tide-scene",
       ".coastline-scene",
+      "#critter-row",
       "#ticker-log",
       "#harbor-quip",
       ".ticker-live-filter",
@@ -213,6 +214,7 @@
     "side": [
       "#difficulty-slot",
       "#actions-dock",
+      "#market-panel",
       "#adaptation-tier-progress",
       "#programmes-section",
       "#settlement-section"

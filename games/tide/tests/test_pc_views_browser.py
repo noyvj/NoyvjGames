@@ -158,3 +158,31 @@ def test_a_filmstrip_frame_shows_that_season_read_only(base):
         assert page.evaluate("window.TideViews.data.season") == 5
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_planner_resizes_and_pins_beside_the_harbour(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#pc-menu-button")
+        page.click("#planner-toggle-button")
+        frame = "document.querySelector('#planner-panel').parentNode"
+        width = page.evaluate(frame + ".offsetWidth")
+        page.click("#tide-planner-narrower")
+        assert page.evaluate(frame + ".offsetWidth") < width
+        page.click("#tide-planner-pin")
+        assert not page.is_visible("#pc-backdrop")
+        # the game stays playable beside it, by key and by click
+        page.locator("#planner-panel").click(position={"x": 5, "y": 5})
+        page.keyboard.press("a")
+        page.wait_for_function("window.TideViews.data.season === 2")
+        page.click("#coastline-tile-0-0")
+        box = page.evaluate(f"[{frame}.getBoundingClientRect().left, document.querySelector('#pc-stage').getBoundingClientRect().right]")
+        assert box[1] <= box[0], box
+        docked = page.evaluate(frame + ".offsetWidth")
+        page.focus("#tide-planner-grip")
+        page.keyboard.press("ArrowLeft")
+        assert page.evaluate(frame + ".offsetWidth") == docked + 20
+        page.click("#tide-planner-pin")
+        assert page.is_visible("#pc-backdrop")
+        assert page.page_errors == []
+        browser.close()

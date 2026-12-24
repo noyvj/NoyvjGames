@@ -280,5 +280,88 @@
   });
   T.onRender(drawFilm);
 
+  // ---- R4-TIPC-4: resize the Season Planner window, or pin it beside the harbour and keep playing ---------------------
+  const DOCK_KEY = "tide-planner-dock";
+  const root = document.documentElement;
+  const planner = document.getElementById("planner-panel");
+  let dock = { pinned: false, width: 360 };
+  try {
+    const raw = JSON.parse(localStorage.getItem(DOCK_KEY) || "null");
+    if (raw && typeof raw.width === "number") dock = { pinned: raw.pinned === true, width: raw.width };
+  } catch (e) { /* a convenience only */ }
+  const saveDock = () => { try { localStorage.setItem(DOCK_KEY, JSON.stringify(dock)); } catch (e) { /* ignore */ } };
+  const frameOf = () => (planner && planner.parentNode.classList.contains("pc-window-frame") ? planner.parentNode : null);
+  const clampWidth = (w) => Math.round(Math.max(280, Math.min(w, Math.min(560, window.innerWidth * 0.45))));
+
+  // The shell dims the page behind any open window. A pinned planner is part of the desk, so the dimming only stays
+  // while some other window is open.
+  function syncDock() {
+    const frame = frameOf();
+    if (!frame) return;
+    const docked = dock.pinned && !planner.hidden;
+    frame.classList.toggle("tide-pinned-frame", dock.pinned);
+    root.classList.toggle("tide-planner-docked", docked);
+    const others = Array.from(document.querySelectorAll(".pc-window-frame:not([hidden])")).some((f) => f !== frame || !dock.pinned);
+    root.classList.toggle("tide-no-backdrop", docked && !others);
+    if (dock.pinned) root.style.setProperty("--tide-dock-w", clampWidth(dock.width) + "px");
+    if (pinToggle) {
+      pinToggle.textContent = dock.pinned ? "📌 Unpin (float again)" : "📌 Pin beside the harbour";
+      pinToggle.setAttribute("aria-pressed", dock.pinned ? "true" : "false");
+    }
+  }
+  function setWidth(width) {
+    const frame = frameOf();
+    if (!frame) return;
+    if (!dock.pinned) {
+      frame.style.width = Math.round(Math.max(280, Math.min(width, window.innerWidth * 0.92))) + "px";
+      return;
+    }
+    dock.width = clampWidth(width);
+    saveDock();
+    syncDock();
+  }
+  const widthNow = () => (dock.pinned ? clampWidth(dock.width) : (frameOf() ? frameOf().offsetWidth : dock.width));
+  let pinToggle = null;
+  if (planner) {
+    pinToggle = button("", { id: "tide-planner-pin" }, () => {
+      dock.pinned = !dock.pinned;
+      saveDock();
+      syncDock();
+    });
+    const narrower = button("◀ Narrower", { id: "tide-planner-narrower" }, () => setWidth(widthNow() - 40));
+    const wider = button("Wider ▶", { id: "tide-planner-wider" }, () => setWidth(widthNow() + 40));
+    const grip = el("div", { id: "tide-planner-grip", class: "tide-planner-grip", role: "separator", tabindex: "0",
+      "aria-orientation": "vertical", "aria-label": "Planner width: drag, or use the left and right arrow keys" });
+    const bar = el("div", { class: "tide-planner-bar" }, [pinToggle, narrower, wider, grip]);
+    planner.insertBefore(bar, planner.firstChild.nextSibling);
+    let sizing = false;
+    grip.addEventListener("pointerdown", (e) => {
+      sizing = true;
+      try { grip.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
+      e.preventDefault();
+    });
+    grip.addEventListener("pointermove", (e) => {
+      if (sizing) setWidth(frameOf().getBoundingClientRect().right - e.clientX);
+    });
+    grip.addEventListener("pointerup", () => { sizing = false; });
+    grip.addEventListener("pointercancel", () => { sizing = false; });
+    grip.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      setWidth(widthNow() + (e.key === "ArrowLeft" ? 20 : -20));
+    });
+    syncDock();
+    // The shell wraps windows once the page has loaded; watch every window's open state from then on.
+    let watching = false;
+    T.onRender(() => {
+      if (!watching && frameOf()) {
+        watching = true;
+        const watcher = new MutationObserver(syncDock);
+        document.querySelectorAll(".pc-window-frame").forEach((f) => watcher.observe(f, { attributes: true, attributeFilter: ["hidden"] }));
+        syncDock();
+      }
+    });
+  }
+
   T.pc = { windowPanel: windowPanel, opener: opener, graphBlocks: graphBlocks, drawGraph: drawGraph };
 })();

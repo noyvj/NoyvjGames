@@ -182,3 +182,31 @@ html[data-theme="light"] .tide-float { background: #fbfcff; }
 .tide-frame-row--wet { background: repeating-linear-gradient(90deg, #2f6f9e 0 4px, #8fc4e8 4px 6px); }
 .tide-frame-name { font-size: 0.68rem; line-height: 1; }
 #pc-stage #scrub-section { padding-top: 0; }
+
+/* R4-TIPC-4: the planner window resizes, and pins to the right edge with the game making room for it. */
+.pc-window-frame:has(> #planner-panel) { resize: both; min-width: 280px; min-height: 240px; }
+.tide-planner-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+.tide-planner-bar button { margin: 0; padding: 0.25rem 0.6rem; font-size: 0.8rem; }
+.tide-planner-grip { display: none; }
+.pc-window-frame.tide-pinned-frame { top: 108px !important; right: 6px !important; bottom: 30px !important; left: auto !important;
+  width: var(--tide-dock-w, 360px) !important; height: auto !important; max-height: none; transform: none !important;
+  animation: none !important; resize: none; }
+.tide-pinned-frame .tide-planner-grip { display: block; position: fixed; top: 140px; bottom: 60px;
+  right: calc(var(--tide-dock-w, 360px) + 2px); width: 8px; cursor: col-resize; touch-action: none;
+  border-radius: 4px; background: rgba(160, 180, 255, 0.45); }
+.tide-pinned-frame .tide-planner-grip:focus-visible { outline: 3px solid #ffd166; }
+html.tide-planner-docked #pc-body { margin-right: var(--tide-dock-w, 360px); }
+html.tide-planner-docked.tide-no-backdrop #pc-backdrop { display: none !important; }
+html.tide-planner-docked #pc-side { padding-right: 0; }
+
+/* The scene grows to fit its tools and filmstrip (the stage scrolls if the window is short). The filmstrip stands in
+   for the Classic look-back slider, so only that section's note and "Back to live" button stay. */
+#pc-stage > .coastline-scene { flex: 1 0 auto; }
+#pc-stage > .coastline-scene .coastline-scene-sky { display: none; }
+#pc-stage > .coastline-scene .coastline-grid { min-height: 156px; }
+#pc-stage #scrub-section .scrub-label { display: none; }
+.tide-pinned-frame .planner-input-table .planner-input { width: 2.9rem; min-width: 0; }
+.tide-pinned-frame #planner-panel th, .tide-pinned-frame #planner-panel td { padding: 0.2rem 0.25rem; font-size: 0.75rem; }
+.tide-pinned-frame #planner-panel th { white-space: normal; }
+.tide-pinned-frame #planner-panel > h2 { display: none; }
+#pc-stage #scrub-section:has(#scrub-live-button[hidden]) .scrub-readout { display: none; }

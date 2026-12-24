@@ -43,7 +43,8 @@
   // so nothing happens behind it, while R and L still toggle their own panels.
   function windowOpen() {
     const backdrop = document.getElementById("pc-backdrop");
-    return Boolean(backdrop && !backdrop.hidden);
+    // A pinned planner (R4-TIPC-4) hides the backdrop: nothing sits over the game then.
+    return Boolean(backdrop && !backdrop.hidden && window.getComputedStyle(backdrop).display !== "none");
   }
 
   function press(id) {
