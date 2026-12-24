@@ -73,6 +73,7 @@ const GRID_PY_MODULES = [
   "grid_handlers_panels.py",
   "grid_handlers_play.py",
   "grid_extras_handlers.py",
+  "grid_watch.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.

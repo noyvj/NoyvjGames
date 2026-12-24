@@ -365,6 +365,8 @@ def on_sandbox_balance_reset(event=None):
 
 def sandbox_enter():
     """Sets the real game aside and starts a practice grid. True when the sandbox is on."""
+    if runstate.watch_active:  # QI-56: stop watching first; the sandbox then sets the real game aside itself
+        _sandbox_restore_real()
     if runstate.sandbox_active:
         return True
     snapshot = get_state()

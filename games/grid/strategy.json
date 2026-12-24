@@ -1,0 +1,44 @@
+{
+  "notes": [
+    {
+      "id": "spare",
+      "title": "When extra capacity is wasted",
+      "text": "You earn 2 funds for each unit of demand you meet, so capacity above demand earns nothing by itself. Demand grows 10 a round on a standard grid: build to cover the coming round, and keep the rest for upkeep."
+    },
+    {
+      "id": "price",
+      "title": "The cheapest power per unit",
+      "text": "Per unit of capacity, at starting prices: nuclear 2 funds, coal 2.5, gas 2.7, hydro 3.8, wind 5.8, solar 8. Nuclear is clean as well, but one plant costs 200 and its price never falls."
+    },
+    {
+      "id": "learning",
+      "title": "Why build renewables early",
+      "text": "Each solar, wind or hydro plant you build makes the next one of that type 5% cheaper, down to 40% of its starting price. Retiring a plant does not undo what was learned."
+    },
+    {
+      "id": "meter",
+      "title": "The emissions meter",
+      "text": "It only adds up: coal adds 3 per unit of capacity each round, gas half that. Retiring them stops the climb but takes nothing off. The disruption chance is the total divided by 2000 (at most 90%), and from 1500 a hit can wreck a fossil plant."
+    },
+    {
+      "id": "wear",
+      "title": "Keeping old plants running",
+      "text": "Plants age a step each round. Past an average age of 8, the oldest type can break down: 3% more for each step, up to 60%. Maintain costs a quarter of one plant's base price and takes 6 steps off the whole type."
+    },
+    {
+      "id": "battery",
+      "title": "What a battery is for",
+      "text": "A battery makes no power. Set it to Charge to store spare capacity and to Discharge to sell it into a shortfall at one and a half times the price. With weather variability on, it also covers renewables that fall short."
+    },
+    {
+      "id": "score",
+      "title": "How the score is counted",
+      "text": "The score is the average share of your capacity that is not coal or gas, over every round played. Nuclear counts as clean, and a dirty start stays in the average however you finish."
+    },
+    {
+      "id": "demand",
+      "title": "Trimming demand instead",
+      "text": "Demand response costs 150 and then 35% more each time. Each level takes 1.5 off the growth of every later round, but growth never drops below 3."
+    }
+  ]
+}

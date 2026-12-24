@@ -65,7 +65,9 @@
           "boss-toggle-button",
           "scenario-toggle-button",
           "career-toggle-button",
-          "sandbox-toggle-button"
+          "sandbox-toggle-button",
+          "watch-toggle-button",
+          "strategy-toggle-button"
         ]
       },
       {
