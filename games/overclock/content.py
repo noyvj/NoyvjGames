@@ -7,7 +7,7 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = ("modules", "ships", "enemies")
+FILES = ("modules", "ships", "enemies", "sectors")
 KINDS = ("attack", "defence", "support", "heat")
 INTENTS = {"attack": 1, "flare": 1, "jam": 1, "heal": 1, "guard": 1, "charge": 0, "idle": 0}
 
@@ -20,7 +20,7 @@ def read(name, folder=None):
 def load(folder=None):
     data = {}
     for name in FILES:
-        data[name] = read(name, folder)[name]
+        data[name] = read(name, folder)["regions" if name == "sectors" else name]
     return data
 
 
@@ -68,6 +68,16 @@ def problems(data):
         for step in script:
             if not step or step[0] not in INTENTS or len(step) != 1 + INTENTS[step[0]] or any(not _number(v, 1) for v in step[1:]):
                 out.append("enemy %s has a bad intent %r" % (e.get("id"), step))
+    _ids(data["sectors"], "region", out)
+    sectors = [s for region in data["sectors"] for s in region.get("sectors", [])]
+    _ids(sectors, "sector", out)
+    enemies = {e.get("id") for e in data["enemies"]}
+    for s in sectors:
+        if not _number(s.get("par"), 1) or not s.get("name") or not s.get("fights"):
+            out.append("sector %s needs a name, a par and fights" % s.get("id"))
+        for f in s.get("fights", []):
+            if f.get("enemy") not in enemies or not _number(f.get("hp"), 1):
+                out.append("sector %s has a bad fight %r" % (s.get("id"), f))
     return out
 
 
@@ -82,6 +92,9 @@ class Content:
         self.module_rows = data["modules"]
         self.ship_rows = data["ships"]
         self.enemy_rows = data["enemies"]
+        self.region_rows = data["sectors"]
+        self.sector_rows = [s for region in self.region_rows for s in region["sectors"]]
+        self.sectors = {s["id"]: s for s in self.sector_rows}
         self.modules = {m["id"]: m for m in self.module_rows}
         self.ships = {s["id"]: s for s in self.ship_rows}
         self.enemies = {e["id"]: e for e in self.enemy_rows}

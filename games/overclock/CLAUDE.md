@@ -17,7 +17,7 @@ sectors. **No deck, no randomness, no permadeath** (the owner dislikes roguelike
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
 | 1 | Reactor Ring engine | Ring rules, content as JSON with validation | Done (2026-12-24) |
-| 2 | Sectors, runs and score | 12 sectors, refit and fight flow, score, medals, solver and reference plans | Not started |
+| 2 | Sectors, runs and score | 12 sectors, refit and fight flow, score, medals, solver and reference plans | Done (2026-12-24) |
 | 3 | Skill tree and save | Cores, unlocks, `get_state`/`load_state` | Not started |
 | 4 | Playable page | First complete game in the browser | Not started |
 | 5 | Settings and confirm | Effect toggles, difficulty, confirm dialogs, story off by default | Not started |

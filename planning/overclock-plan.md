@@ -31,7 +31,7 @@ The random sector map, reward picks, permadeath, the seeded `RunRNG` (there is n
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
 | 1 | Reactor Ring engine | Pure Python rules: ring, swaps, overclock, heat, meltdown, neighbour effects, enemy intent loops; content as JSON with validation | Done (2026-12-24) |
-| 2 | Sectors, runs and score | 12 authored sectors, `handle(json)`, refit and fight flow, fight restore points, score breakdown, medals, a solver and stored reference plans | Not started |
+| 2 | Sectors, runs and score | 12 authored sectors, `handle(json)`, refit and fight flow, fight restore points, score breakdown, medals, a solver and stored reference plans | Done (2026-12-24) |
 | 3 | Skill tree and save | Shared skill-tree rules, cores from medals, `get_state`/`load_state`, loadouts and presets | Not started |
 | 4 | Playable page | Classic page: sector chart, refit, ring, intents, heat, result, skill tree; save widget. **First complete game** | Not started |
 | 5 | Settings and confirm | Display settings, effect toggles, difficulty, confirm dialogs, story text off by default | Not started |
