@@ -1,5 +1,6 @@
 /* R4-DRPC 6 and 8: the Town view's own readouts. A bar that stays at the top of the window with the wellbeing
-   band, strain and a small trend line. Reads only. */
+   band, strain and a small trend line, and a strip along the bottom where scrolling (or the arrow keys)
+   steps back through the rounds and shows the town as it was. Reads only. */
 (function () {
   "use strict";
   const desk = window.DriftDesk;
@@ -44,6 +45,54 @@
         : "No rounds yet, so no trend.");
     }
     desk.onRedraw(renderBar);
+
+    // ---- R4-DRPC-8: the timeline strip -----------------------------------------------------
+    const range = desk.el("input", { type: "range", id: "desk-time-range", min: "0", step: "1", "aria-label": "Show the town after an earlier round" });
+    const back = desk.el("button", { type: "button", class: "secondary", "aria-label": "One round earlier", text: "◀" });
+    const fwd = desk.el("button", { type: "button", class: "secondary", "aria-label": "One round later", text: "▶" });
+    const now = desk.el("button", { type: "button", class: "secondary", text: "Now" });
+    const label = desk.el("span", { class: "desk-time-label", role: "status" });
+    const strip = desk.el("div", { id: "desk-timeline" }, desk.el("span", { text: "Timeline" }), back, range, fwd, now, label);
+    body.insertBefore(strip, document.getElementById("townview-summary"));
+    let frames = [], at = 0; // at === frames.length means the present
+
+    function show(i) {
+      at = Math.max(0, Math.min(frames.length, i));
+      range.value = String(at);
+      const r = frames[at];
+      back.disabled = at === 0;
+      fwd.disabled = now.disabled = !r;
+      label.textContent = r ? `After round ${r.round}: ${Math.round(r.capacity)} capacity, ${Math.round(r.arrivals)} arrived that round, strain ${r.level}.`
+        : frames.length ? "Showing now. Scroll here to look back." : "Play a round to start the timeline.";
+      range.setAttribute("aria-valuetext", r ? "After round " + r.round : "Now");
+      api.showPast(r ? {
+        round: r.round, housing: r.cap_housing, services: r.cap_services, infrastructure: r.cap_infrastructure, community: r.community,
+        total_arrivals: r.total_arrivals, covered: r.covered, last_arrivals: r.arrivals, strain: r.level,
+      } : null);
+    }
+    function refresh() {
+      const data = desk.data();
+      if (!data) return;
+      const next = data.rows.filter((r) => r.capacity !== null);
+      const same = JSON.stringify(next) === JSON.stringify(frames);
+      if (same && range.max === String(next.length)) return;
+      frames = next;
+      range.max = String(frames.length);
+      range.disabled = !frames.length;
+      show(frames.length);
+    }
+    range.addEventListener("input", () => show(Number(range.value)));
+    back.addEventListener("click", () => show(at - 1));
+    fwd.addEventListener("click", () => show(at + 1));
+    now.addEventListener("click", () => show(frames.length));
+    strip.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (delta) show(at + (delta < 0 ? -1 : 1));
+    }, { passive: false });
+    desk.onRedraw(refresh);
+    new MutationObserver(() => { if (api.ui.panel.hidden && api.isPast()) show(frames.length); })
+      .observe(api.ui.panel, { attributes: true, attributeFilter: ["hidden"] });
   }
 
   if (window.DriftTownView && window.DriftTownView.api) start();

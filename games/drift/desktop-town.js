@@ -52,7 +52,7 @@
     function lines(b, data) {
       const town = api.shown(), now = data.now;
       const strain = `Region strain: ${Math.round(now.strain * 100)}% (${now.level}).`;
-      if (api.isPast()) return [b.detail + ".", `As it stood after round ${town.round - 1}; strain then: ${town.strain}.`];
+      if (api.isPast()) return [b.detail + ".", `As it stood after round ${town.round}; strain then: ${town.strain}.`];
       if (b.type === "home") {
         const places = Math.round(b.places), people = Math.round(b.people);
         const load = places ? Math.round((people / places) * 100) : 0;

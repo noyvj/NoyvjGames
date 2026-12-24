@@ -153,3 +153,11 @@ html[data-theme="light"] #desk-sticky { background: #fbf6ec; }
 .desk-trend-wellbeing { stroke: #2e9e5b; }
 .desk-trend-strain { stroke: #c2552f; stroke-dasharray: 4 3; }
 .desk-sticky-key { font-size: 0.72rem; opacity: 0.75; }
+
+/* R4-DRPC-8: the timeline strip under the map. */
+#desk-timeline { position: sticky; bottom: 0; z-index: 3; background: var(--pc-window-bg, #16151d); display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.4rem; padding: 0.3rem 0.5rem; border-radius: 0.5rem; border: 1px solid rgba(127, 127, 127, 0.45); font-size: 0.85rem; }
+#desk-timeline input { flex: 1 1 12rem; min-height: 2rem; }
+#desk-timeline button { margin: 0; padding: 0.3rem 0.7rem; }
+html[data-theme="light"] #desk-timeline { background: #fbf6ec; }
+.desk-time-label { flex: 1 1 100%; font-size: 0.8rem; }
+#townview-panel .townview-stage svg { max-height: 46vh; }
