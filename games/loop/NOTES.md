@@ -740,3 +740,7 @@ Opens at the first closed loop. Tiers 60 s (free), 30 s (500 funds), 15 s (1500)
 
 ## FY-36 (2026-12-24)
 - FY-36 is the GH-22 Material cards, already built. Added: each open card links its article (CC BY-SA), cards drawn as cards (`#cards-list`, `style-6-features.css`), and a partly failed live read says "N of 24 read live" rather than calling all of them live.
+
+## R4 Loop PC and phone ring tools (2026-12-25)
+
+R4-LOPC-1 to 10 and R4-LOMO-1 to 10. Python: `loop_ringtools.py` (what the tools read and buy) and `loop_history.py` (this cycle's undo and redo, never saved; `_run_action` records it, `load_state` empties it). JS: `loop-bus.js` (shared helpers, `window.loopRendered`), `loop-ring.js` (live ring), `pc-*.js` (Desktop only) and `loop-phone*.js` (phone layout only), styles in `style-7-tools.css` and `pc.css`. A swipe only changes the view, except the goods card, which asks before relabelling. All choices kept by these tools are browser preferences (`loop-splits`, `loop-goals`, `loop-layouts`, `loop-goods-pin`, `loop-split-at`, `loop-large-print`).
