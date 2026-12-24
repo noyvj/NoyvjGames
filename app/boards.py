@@ -119,8 +119,13 @@ def list_boards() -> list:
 # T-2, Thaw's is GG-2, Canopy's is GB-19).
 register_board("canopy", "community_investment", label="Daily community investment (growth)", order="desc",
                low=0.1, high=1_000_000.0, unit="growth")
+# T-2: Last Line's endless mode: the last wave a run got through (posted when the run ends).
 register_board("last-line", "endless_best_wave", label="Endless: best wave reached", order="desc",
-               low=1, high=10_000, windows=("weekly", "alltime"), integer=True, unit="waves")
+               low=1, high=2_000, windows=("weekly", "alltime"), integer=True, unit="waves")
+# S-2: Overclock: the best score of each of its 12 sectors added up. It only ever grows, so there is one all-time window;
+# the content tops out near 12,000.
+register_board("overclock", "total_score", label="Best sector scores, added up", order="desc",
+               low=1, high=20_000, windows=("alltime",), integer=True, unit="points")
 register_board("thaw", "hold_the_line", label="Hold the Line: rounds survived", order="desc",
                low=1, high=1_000, windows=("weekly", "alltime"), integer=True, unit="rounds")
 # K-10: Continuum's daily challenge (same fixed start for everyone that UTC day, so a daily window is a fair

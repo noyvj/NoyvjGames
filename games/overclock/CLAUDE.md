@@ -25,13 +25,18 @@ sectors. **No deck, no randomness, no permadeath** (the owner dislikes roguelike
 | 7 | Onboarding | Opening screen, tutorial, About, keyboard help, hints on request | Done (2026-12-24) |
 | 8 | Mobile, accessibility, performance | 320px, dock, list view, screen reader, timing | Done (2026-12-24) |
 | 9 | Hub registration | Separate step: `scripts/register_game.py overclock` | Not started |
-| 10 | Opt-in leaderboard | Separate step | Not started |
-| 11 | Pass 2 | Desktop boot, more content | Not started |
+| 10 | Opt-in leaderboard | `overclock/total_score` in `app/boards.py`, `shared/leaderboard.js` | Done (2026-12-24) |
+| 11 | Pass 2 | Desktop boot, more content | Desktop boot done (2026-12-24); more content not started |
 
 ## Working conventions
 - Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag overclock-milestone-0N`.
 - Update the Status column as work happens, and `BUILD-STATUS.md` after every milestone.
 - Hub registration is a separate step (`games/overclock/register.json`, then `scripts/register_game.py overclock`).
+
+## Leaderboard and Desktop boot
+- Board: the best score of each sector added up (`progress.total_score()`), all-time only, reported from `app-5-kit.js`; nothing is sent unless the box in the sector chart is ticked.
+- Desktop: `pc.html` is generated (`scripts/generate-pc-pages.py`) from `index.html` + `pc-config.json`; layout in `pc.css`, its tutorial in `pc.js`. Sector chart or enemy on the left,
+  ring on the right, actions, last turn and module shelf in the side column.
 
 ## For the local AI
 - Read only the file you are changing. Every file is kept small (`shared/tests/test_game_file_sizes.py`).

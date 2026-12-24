@@ -69,6 +69,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="board.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
 <script src="../../shared/error-boundary.js" data-game-id="last-line"></script>
@@ -237,6 +238,9 @@
       <input type="text" id="code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LASTLINE-K7F2Q" maxlength="24">
       <button type="button" id="code-button">Start</button>
     </div>
+    <div id="difficulty-slot"></div>
+    <p class="note">An endless run is posted to the leaderboard when it ends (the tower falls, or you start another run), and only if you have ticked the box.</p>
+    <div id="leaderboard-mount"></div>
   </section>
 
   <p id="engine-status" class="note" role="status">Growing the hedge...</p>
@@ -262,6 +266,8 @@
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/mobile-hud.js"></script>
 <script src="../../shared/level-select.js"></script>
+<script src="../../shared/difficulty.js"></script>
+<script src="../../shared/leaderboard.js" data-game-id="last-line" data-api="scores" data-board="endless_best_wave" data-order="desc" data-title="endless: best wave" data-unit="waves" data-windows="weekly,alltime" data-mount="#leaderboard-mount"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-board.js"></script>
 <script src="app-3-panel.js"></script>

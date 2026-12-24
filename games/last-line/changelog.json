@@ -1,5 +1,6 @@
 {
   "changelog": [
+    {"date": "2026-12-24", "entry": "An opt-in leaderboard for endless runs (best wave, weekly and all-time, anonymous unless you choose otherwise) and an Easy, Normal or Hard choice that changes only your starting lives."},
     {"date": "2026-12-24", "entry": "A short tutorial that teaches the forecast marks, an About page, keyboard shortcuts (press ?), an opening screen and a Desktop layout for wide windows. On a phone the Send wave button stays at the bottom of the screen."},
     {"date": "2026-12-24", "entry": "Eighteen achievements, each with a count you can watch. They are read from what you have actually done, so a loaded save and a played one always agree."},
     {"date": "2026-12-24", "entry": "The campaign is in: twelve walled gardens with their own codes and authored waves, stars for keeping your lives, two gates from garden five and raised plinths from garden ten. Every garden has been checked: three stars needs no luck."},

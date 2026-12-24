@@ -1,0 +1,30 @@
+/* Overclock, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The stage holds two
+   columns (the sector chart or the enemy on the left, the Reactor Ring on the right); the actions, the last turn and the module shelf stand beside them.
+   The frame, windows and Menu come from shared/pc-shell.css. */
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-stagebar { display: grid; grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar .stat-strip, #pc-stagebar .goals { margin: 0; }
+#pc-stagebar #toast { grid-column: 1 / -1; margin: 0; }
+#pc-stagebar #toast:empty { display: none; }
+
+#pc-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 0.8rem; }
+#pc-stage > #pc-stagebar, #pc-stage > #pc-hintbar, #pc-stage > #engine-status, #pc-stage > #result-panel { grid-column: 1 / -1; }
+#pc-stage > .panel { grid-row: 2; min-height: 0; overflow-y: auto; margin: 0; }
+#pc-stage > #chart-panel, #pc-stage > #mission-panel { grid-column: 1; }
+#pc-stage > #ring-panel { grid-column: 2; }
+#pc-stage > #result-panel { grid-row: 2; }
+#pc-stage > #engine-status { grid-row: 2; align-self: start; margin: 0; }
+#pc-stage > #engine-status:empty { display: none; }
+#pc-stage > #pc-hintbar { grid-row: 3; }
+/* The ring is a square sized by whatever height the panel really has (heading, help line and slot line take the rest). */
+#pc-stage > #ring-panel { container-type: size; }
+html[data-layout="pc"] .ring { width: min(100%, max(13rem, calc(100cqh - 7.5rem))); }
+html[data-layout="pc"][data-list-view="on"] .ring { width: 100%; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(16rem, 25vw, 23rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin: 0; flex: 0 0 auto; }
+html[data-layout="pc"] .space-bg { pointer-events: none; }
+html[data-layout="pc"] #story-toggle:not(.pc-menu-story) { display: none; }

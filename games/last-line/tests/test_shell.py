@@ -60,7 +60,7 @@ def test_the_head_and_script_order_match_the_sibling_games():
 
 
 def test_the_hub_only_pieces_are_left_for_registration():
-    assert "last-played.js" not in HTML and "serviceWorker" not in HTML + APP and "leaderboard.js" not in HTML
+    assert "last-played.js" not in HTML and "serviceWorker" not in HTML + APP
 
 
 def test_the_tutorial_teaches_the_forecast_and_points_at_real_elements():
