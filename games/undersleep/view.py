@@ -14,6 +14,7 @@ from world import S
 
 parts = []          # f(view, char, run): later features add their own keys
 home_of = lambda char: []          # replaced by shop: what stands in a character's room
+spots_of = lambda char: {}          # replaced by game: where the player moved them
 pet_of = lambda char: runs.person(char)["pet"]
 
 
@@ -89,8 +90,9 @@ def debrief_of(char, report):
     """The picture and words for the day just lived, which may belong to somebody other than tomorrow's character."""
     person = runs.person(char)
     stars = report["stars"]
+    person_id = char
     scene = art.room(person["look"], person["name"], home_of(char), pet=pet_of(char), sky="sunny" if stars == 3 else "soft" if stars == 2 else "rain",
-                     mood=80 if stars == 3 else 55 if stars == 2 else 40, owned=S.get("owned", []), stars=stars)
+                     mood=80 if stars == 3 else 55 if stars == 2 else 40, owned=S.get("owned", []), stars=stars, spots=spots_of(person_id))
     return {"report": report, "scene": scene, "name": person["name"]}
 
 
@@ -116,6 +118,7 @@ def build(level="normal", selected=None):
     }
     placed = home_of(char)
     pet = pet_of(char)
+    view["pet"] = pet
     owned = S.get("owned", [])
     view["debrief"] = debrief_of(*planner.LIVED[0]) if planner.LIVED else None
     view["roster"] = [{"id": c, "name": runs.name_of(c), "on": c == char, "blurb": runs.person(c)["blurb"],
@@ -123,7 +126,7 @@ def build(level="normal", selected=None):
                        "day": (runs.peek(c, "days") or {"body": {"day": 0}})["body"]["day"]} for c in people.ORDER]
     view["rhythm_card"] = rhythm_card(body, runs.usual_wake(char))
     view["presets"] = [{"id": k, "label": v["label"], "blurb": v["blurb"], "on": S["preset"] == k} for k, v in people.PRESETS.items()]
-    view["room"] = art.room(person["look"], person["name"], placed, pet=pet, owned=owned, mood=body["mood"],
+    view["room"] = art.room(person["look"], person["name"], placed, pet=pet, owned=owned, mood=body["mood"], spots=spots_of(char),
                             sky="winter" if S.get("season") == "winter" else "soft")
     for part in parts:
         part(view, char, run)

@@ -18,6 +18,7 @@ import hints
 import info
 import modes
 import personal
+import rooms
 import shop
 import story
 import view
@@ -64,6 +65,7 @@ register(story)
 register(personal)
 register(blockjobs)
 register(week)
+register(rooms)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
 view.parts.append(achievements.view_part)
@@ -74,7 +76,9 @@ view.parts.append(story.view_part)
 view.parts.append(personal.view_part)
 view.parts.append(cards.view_part)
 view.parts.append(week.view_part)
+view.parts.append(rooms.view_part)
 view.home_of = shop.placed_for
+view.spots_of = rooms.spots_of
 
 
 def handle(request_json):

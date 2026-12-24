@@ -96,3 +96,27 @@ def test_the_week_view_pastes_blocks_between_days_and_can_be_turned_off():
     assert [b["block"][0] for b in out["week"]["days"][2]["blocks"]] == ["meal"]
     assert call(action="week_off")["ok"] and "week" not in S["runs"]["days:you"]
     assert call(action="open")["week"] is None
+
+
+def test_things_in_the_room_snap_to_free_cells_and_old_homes_look_the_same():
+    fresh()
+    plain = call(action="open")["room"]
+    assert "us-thing" not in plain and 'transform="translate(8 102)' in plain
+    out = call(action="open", want=["room"])
+    assert 'data-item="blanket" data-col="0" data-row="3"' in out["room"] and 'data-note="Sunny' in out["room"]
+    assert not call(action="move_item", id="mug", col=0, row=3)["ok"]           # the blanket is there
+    assert not call(action="move_item", id="mug", col=8, row=0)["ok"]
+    out = call(action="move_item", id="mug", col=5, row=4, want=["room"])
+    assert 'data-item="mug" data-col="5" data-row="4"' in out["room"]
+    saved = game.get_state()
+    call(action="reset")
+    game.load_state(json.loads(json.dumps(saved)))
+    assert S["spots"] == {"you": {"mug": [5, 4]}}
+
+
+def test_every_thing_has_a_note_for_its_owner():
+    import art
+    import rooms
+    assert set(rooms.NOTES) == set(art.THINGS)
+    assert rooms.note_for("teddy", "bear", "Teddy").startswith("Teddy has known")
+    assert rooms.note_for("you", "bear", "Sunny").startswith("Sunny insists")

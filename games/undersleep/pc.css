@@ -57,4 +57,9 @@ html[data-layout="pc"] .week-block { font-size: 0.75rem; padding: 0.15rem 0.25re
 html[data-layout="pc"] .week-tools { display: flex; gap: 0.2rem; flex-wrap: wrap; }
 html[data-layout="pc"] .week-tools button { flex: 1; min-height: 36px; padding: 0.15rem 0.3rem; font-size: 0.78rem; min-width: 0; }
 html[data-layout="pc"] #ring-holder:focus-visible, html[data-layout="pc"] #strip-holder:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+html[data-layout="pc"] #room-holder { touch-action: none; }
+html[data-layout="pc"] .us-thing { cursor: grab; }
+html[data-layout="pc"] .us-thing-hit { fill: transparent; stroke: none; }
+html[data-layout="pc"] .us-thing:hover .us-thing-hit, html[data-layout="pc"] .us-thing:focus-visible .us-thing-hit { stroke: var(--focus); stroke-width: 1.5; }
+html[data-layout="pc"] .us-thing:focus { outline: none; }
 html[data-layout="pc"] .footer-note { font-size: 0.75rem; margin: 0; text-align: center; }

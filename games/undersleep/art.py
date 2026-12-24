@@ -85,9 +85,26 @@ def thing(name, x, y, size=40):
     return '<g transform="translate(%s %s) scale(%s)">%s</g>' % (x, y, round(scale, 3), THINGS[name])
 
 
-def room(look, name, placed, pet="none", sky="soft", mood=60, stars=0, owned=()):
+# The snapping grid for rearranging the room: eight columns, five rows.
+COLS, ROWS = 8, 5
+
+
+def spot(col, row):
+    return (4 + col * 40, 8 + row * 31)
+
+
+def slot_cell(index):
+    """The grid cell nearest to where the nth thing hangs or stands before anything is moved."""
+    x, y = SLOTS[index]
+    y = y - 2 if y < 100 else y - 6
+    return (max(0, min(COLS - 1, round((x - 4) / 40.0))), max(0, min(ROWS - 1, round((y - 8) / 31.0))))
+
+
+def room(look, name, placed, pet="none", sky="soft", mood=60, stars=0, owned=(), spots=None, notes=None):
     back, light = SKY[sky]
-    out = ['<svg class="us-room" viewBox="0 0 320 170" role="img" aria-label="%s">' % escape(room_words(name, placed, pet, sky)),
+    spots = spots or {}
+    out = ['<svg class="us-room" viewBox="0 0 320 170" role="%s" aria-label="%s">'
+           % ("group" if notes is not None else "img", escape(room_words(name, placed, pet, sky))),
            '<rect width="320" height="170" class="us-wall"/><rect y="138" width="320" height="32" class="us-floor"/>',
            '<rect x="122" y="14" width="56" height="50" rx="4" fill="%s" class="us-frame"/>' % back]
     if sky == "rain":
@@ -98,8 +115,19 @@ def room(look, name, placed, pet="none", sky="soft", mood=60, stars=0, owned=())
     out.append('<path d="M150 14V64M122 39H178" class="us-frame" fill="none"/>')
     if "curtains" in owned:
         out.append(thing("curtains", 112, 8, 76))
-    for slot, item in zip(SLOTS, placed):
-        out.append(thing(item, slot[0], slot[1] - 2 if slot[1] < 100 else slot[1] - 6, 36))
+    for index, (slot, item) in enumerate(zip(SLOTS, placed)):
+        x, y = slot[0], slot[1] - 2 if slot[1] < 100 else slot[1] - 6
+        col, row = slot_cell(index)
+        if item in spots:
+            col, row = spots[item]
+            x, y = spot(col, row)
+        if notes is None:
+            out.append(thing(item, x, y, 36))
+            continue
+        out.append('<g class="us-thing" tabindex="0" data-item="%s" data-col="%d" data-row="%d" data-x="%d" data-y="%d" '
+                   'data-note="%s" role="button" aria-label="%s">%s<rect x="%d" y="%d" width="36" height="36" class="us-thing-hit"/></g>'
+                   % (item, col, row, x, y, escape(notes.get(item, "")), escape(ITEM_NAMES[item] + ". Arrow keys move it."),
+                      thing(item, x, y, 36), x, y))
     out.append('<g transform="translate(128 74) scale(1)">%s</g>' % face_bits(look, mood))
     if pet in PETS and PETS[pet]:
         out.append('<g transform="translate(196 122)">%s</g>' % PETS[pet])

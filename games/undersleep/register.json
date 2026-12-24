@@ -220,6 +220,12 @@
     },
     {
       "action": "week_off"
+    },
+    {
+      "action": "move_item",
+      "id": "mug",
+      "col": 4,
+      "row": 4
     }
   ],
   "smoke_steps": 200
