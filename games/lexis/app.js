@@ -47,6 +47,19 @@
     window.NoyvjDifficulty.onChange(function (d) { if (d.game === "lexis") renderTip(); });
   }
 
+  // QI-54: the shared hint ladder, one for whichever planet is up. Free; the engine is asked only for its words.
+  var ladder = null;
+  function wireHints() {
+    if (!window.NoyvjHints) return;
+    ladder = window.NoyvjHints.mount("#hint-slot", {
+      game: "lexis",
+      getPuzzle: function () {
+        if (!A.engine || !A.view) return null;
+        return JSON.parse(A.engine.handle(JSON.stringify({ action: "hint", planet: A.currentPlanet }))).ladder || null;
+      }
+    });
+  }
+
   function send(request) {
     request.planet = request.planet || A.currentPlanet;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
@@ -55,6 +68,7 @@
     A.view = result;
     render();
     renderTip();
+    if (ladder) ladder.refresh();
     persist();
     return result;
   }
@@ -314,6 +328,7 @@
   }
 
   wireDifficulty();
+  wireHints();
   wire();
   boot().catch(function (err) {
     $("engine-status").textContent = "The station could not start (" + err + "). Reload to try again.";

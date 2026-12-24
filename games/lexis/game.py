@@ -27,6 +27,7 @@ Every request carries `"planet"` (default "pulse"). Actions:
                              The answer is the view plus `sender_result` {case, right, text}
   tune_star {id}             tune in a star signal by its star_map.STAR_MAP id: the answer is the view plus
                              `tuned_star` {id, x, y, strength, label}; an unknown id answers {"error": "unknown signal"}
+  hint                       {"ladder": {id, nudge, hint, answer}} for that planet (shared/hint-ladder.js); read only
   reset                      start over (everything)
 """
 
@@ -268,6 +269,90 @@ def _bridge_truth(letter):
     return MARKERS.get(letter)
 
 
+# --- the hint ladder (QI-54) ----------------------------------------------------------------------
+# Rungs for shared/hint-ladder.js, asked for with {"action": "hint"} so no view ever carries an answer. Signs are
+# named as the page names them (by the order first seen), and a sign not yet received is not described.
+_NUDGES = {
+    "pulse": "Find two transmissions that differ in only one place and compare what the station did.",
+    "compound": "Hold one part of a sign still and watch what changes when the other part differs.",
+    "bridge": "Look for something new beside signs you already know, and see how the counter changes.",
+    "tally": "Learn the single signs first, then see what a second sign adds to the wall.",
+    "turning": "Follow one shape across the transmissions, and note which side of the sign it is on.",
+}
+_MARKER_WORDS = {"plural": "more than one (a number follows it)", "negate": "none of that: it is taken away",
+                 "ask": "asks how many there are"}
+_BEHIND_WORDS = {"add": "adds", "take": "takes away", "set": "sets it to exactly that many"}
+
+
+def _seen_counts(planet):
+    if planet == "tally":
+        return state.tally_scenes_seen, len(far.TSCENES)
+    if planet == "turning":
+        return state.turning_scenes_seen, len(far.USCENES)
+    if planet == "compound":
+        return state.compound_scenes_seen, len(CSCENES)
+    if planet == "bridge":
+        return state.bridge_scenes_seen, len(BSCENES)
+    return state.scenes_seen, len(SCENES)
+
+
+def _pulse_hint():
+    words = ", ".join(f"{w.form} {w.meaning}" for w in PULSE.words)
+    return ("The first mark sorts the groups into two kinds. Groups that start with 0 are all the same sort of thing.",
+            "A group starting 0 is a number: its other three marks are binary, biggest place first. "
+            f"The words are {words}.")
+
+
+def _compound_hint():
+    letters = _letters_seen()
+    if not letters:
+        return ("Every sign has two parts. Receive a transmission to see the first ones.",
+                "Receive a transmission, then ask again.")
+    named = [f"part {i + 1} means {COMPONENTS[c][0]}" for i, c in enumerate(letters)]
+    return (f"The first part of a sign says what a thing is, the second its size. Part 1 means {COMPONENTS[letters[0]][0]}.",
+            "First what it is, then its size: " + "; ".join(named) + ".")
+
+
+def _bridge_hint():
+    _nouns, markers = _bridge_nouns_and_markers()
+    if not markers:
+        return ("The new things here are small signs after a noun. Receive a transmission that has one.",
+                "Receive a transmission with a small sign in it, then ask again.")
+    named = [f"small sign {i + 1}: {_MARKER_WORDS[MARKERS[c]]}" for i, c in enumerate(markers)]
+    return (f"Small sign 1 comes after a noun. It means {_MARKER_WORDS[MARKERS[markers[0]]]}.",
+            "Things are named as on planet 2 and numbers are written as on planet 1. " + "; ".join(named) + ".")
+
+
+def _tally_hint():
+    digits = far.view(state, "tally")["digits"]
+    if not digits:
+        return ("These are numbers, but not written as planet 1 wrote them. Receive a transmission.",
+                "Receive a transmission, then ask again.")
+    named = [f"number sign {i + 1} is {far.tally.DIGITS[c]}" for i, c in enumerate(digits)]
+    return ("There are five steps to a place, and the smallest place comes first.",
+            "Five to a place, smallest place first. " + "; ".join(named) + ".")
+
+
+def _turning_hint():
+    shapes = far.view(state, "turning")["shapes"]
+    if not shapes:
+        return ("A sign is two shapes, then a number. Receive a transmission.", "Receive a transmission, then ask again.")
+    front, behind = far.turning.FRONT, far.turning.BEHIND
+    named = [f"shape {i + 1} is {front[c]} in front and {_BEHIND_WORDS[behind[c]]} behind" for i, c in enumerate(shapes)]
+    return ("Where a shape sits changes what it does: the front one names a thing, the back one says what happens to it.",
+            "Thing, then action, then a planet-4 number. " + "; ".join(named) + ".")
+
+
+def _hint_ladder(planet):
+    seen, total = _seen_counts(planet)
+    hint, answer = {"pulse": _pulse_hint, "compound": _compound_hint, "bridge": _bridge_hint,
+                    "tally": _tally_hint, "turning": _turning_hint}[planet]()
+    nudge = _NUDGES[planet]
+    if seen < total:
+        nudge += f" You have {seen} of {total} transmissions, so there is more to watch."
+    return {"id": "lexis:" + planet, "nudge": nudge, "hint": hint, "answer": answer}
+
+
 # --- the one entry point --------------------------------------------------------------------------
 def handle(request_json):
     global station, tray, stock
@@ -281,6 +366,8 @@ def handle(request_json):
         return json.dumps({"error": f"unknown planet {planet!r}"})
     if not unlocked(planet):
         return json.dumps({"error": "that planet is not in range yet"})
+    if action == "hint":                       # read only: nothing changes, nothing is saved
+        return json.dumps({"ladder": _hint_ladder(planet)})
     compound_planet = planet == "compound"
     bridge_planet = planet == "bridge"
     far_planet = planet in far.PLANETS

@@ -32,6 +32,9 @@ Planet 3 contact opens planet 4; planet 4 contact opens planet 5. Tabs 4 and 5 s
 - Guesses there accept ordinary synonyms (`answers.SAME_AS`). Save: `tally`, `turning`, `wall`, `store` and the two extra `contact` keys are written only when non-default; version stays 3 and old saves load unchanged.
 - Report rows and museum cases for these worlds appear only once they are reached, so nothing is given away early. No About-page facts for them yet.
 
+## Hint ladder (QI-54, 2026-12-24)
+`#hint-slot` under the goal lines (`wireHints` in app.js). Words come from `handle({action: "hint", planet})` (`game._hint_ladder`), never from the view. Free; no save fields.
+
 ## One-line pitch
 A sci-fi language-deduction puzzle: a message arrives as bare pulses; learn each language by watching what its signs do, then use it. Deduction first, the story is what pulls you forward.
 
