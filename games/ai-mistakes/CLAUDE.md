@@ -16,7 +16,7 @@ Source: the Quick ideas round (G7), owner-approved: "spot where a simple AI woul
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
 | 1 | Engine | Tiny models, case format, counterfactual and rubric proofs, chapter 1 (6 cases) with tests | Done |
-| 2 | Bench UI | Pip, training grid, verdict and kind pickers, Fix step, result card, save contract. Playable slice | Not started |
+| 2 | Bench UI | Pip, training grid, verdict and kind pickers, Fix step, result card, save contract. Playable slice | Done |
 | 3 | Chapters 2-4, field guide, hints | 18 more cases, Field Guide, hint ladder, three-goals strip | Not started |
 | 4 | Chapters 5-6 | 12 more cases (36 in all), all 12 failure kinds. First complete game | Not started |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources, What's New, keyboard help, light theme, accessibility pass | Not started |

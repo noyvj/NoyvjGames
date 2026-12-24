@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Mistakes - NoyvjGames</title>
+<meta name="description" content="A small, honest machine called Pip makes guesses. Check each one, decide whether it is a mistake, say why, then change what it learned and watch the answer move. Invented data, nothing timed or lost. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-ai-mistakes.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/goals-panel.css">
+<link rel="stylesheet" href="../../shared/hint-ladder.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="ai-mistakes"></script>
+<script src="../../shared/perf-mark.js" data-game-id="ai-mistakes"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="ai-mistakes"></script>
+<script src="../../shared/announcer.js"></script>
+<script src="../../shared/report-problem.js" data-game-id="ai-mistakes" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="ai-mistakes"></script>
+<script src="../../shared/site-settings.js" data-game-id="ai-mistakes"></script>
+<script src="../../shared/night-mode.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<!-- Pyodide is loaded before app.js, so this shell is readable before the engine is warm. -->
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<a class="skip-link" href="#case-panel">Skip to the case</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>AI Mistakes</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="cases-toggle-button" type="button" aria-expanded="false" aria-controls="cases-panel" data-testid="aim-cases-toggle"><span class="btn-long">Lab Wall</span><span class="btn-short" aria-hidden="true">Wall</span></button>
+  </div>
+  <p class="tagline">The Tallow Street Lab, and Pip, a very small machine in a desk lamp. It has learned from a tiny pile you can read. Check its guess: fine, or a mistake? Say why, then change what it learned and watch it move. Nothing is timed and nothing is lost.</p>
+
+  <section id="cases-panel" class="panel" hidden aria-labelledby="cases-heading">
+    <h2 id="cases-heading">Lab Wall</h2>
+    <p id="wall-count" class="note" data-testid="aim-wall-count"></p>
+    <progress id="wall-bar" max="100" value="0" aria-label="Cases checked"></progress>
+    <p class="note">Every chapter and case is open from the start. A blank card is a case you have not checked; a filled one keeps your best mark.</p>
+    <div id="wall-list" class="chapters"></div>
+  </section>
+
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="stats" class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Cases checked</span><span id="stat-checked" class="stat-value" data-testid="aim-stat-checked">0</span></div>
+    <div class="stat"><span class="stat-label">Mistakes spotted</span><span id="stat-spotted" class="stat-value" data-testid="aim-stat-spotted">0</span></div>
+    <div class="stat"><span class="stat-label">Kinds known</span><span id="stat-kinds" class="stat-value" data-testid="aim-stat-kinds">0</span></div>
+    <div class="stat"><span class="stat-label">Fixes tried</span><span id="stat-fixes" class="stat-value" data-testid="aim-stat-fixes">0</span></div>
+  </section>
+
+  <section id="case-panel" class="panel case-panel" aria-labelledby="case-title" tabindex="-1">
+    <p id="case-kicker" class="note kicker"></p>
+    <h2 id="case-title">Case</h2>
+    <p id="case-story" class="note"></p>
+
+    <div class="pip-row">
+      <svg id="pip" class="pip" viewBox="0 0 140 130" role="img" aria-labelledby="pip-title" data-lights="0" focusable="false">
+        <title id="pip-title">Pip, a small desk lamp with three lights for a face</title>
+        <polygon points="34,120 106,120 96,108 44,108" class="pip-base"/>
+        <polygon points="66,108 76,108 92,72 82,68" class="pip-arm"/>
+        <polygon points="82,68 92,72 70,42 62,48" class="pip-arm-upper"/>
+        <polygon points="16,34 56,8 112,30 100,70 36,74" class="pip-shade"/>
+        <polygon points="16,34 56,8 62,44 36,74" class="pip-facet-a"/>
+        <polygon points="56,8 112,30 62,44" class="pip-facet-b"/>
+        <circle cx="48" cy="54" r="7" class="pip-light l1"/>
+        <circle cx="67" cy="54" r="7" class="pip-light l2"/>
+        <circle cx="86" cy="54" r="7" class="pip-light l3"/>
+      </svg>
+      <div class="pip-words">
+        <p id="case-question" class="question"></p>
+        <p class="pip-says">Pip says: <strong id="pip-label" data-testid="aim-pip-label"></strong></p>
+        <div class="conf-row"><progress id="conf-bar" max="100" value="0" aria-label="How sure Pip says it is"></progress> <span id="conf-words" class="conf-words"></span></div>
+      </div>
+    </div>
+
+    <div class="input-card">
+      <h3>The new one</h3>
+      <p id="input-name" class="input-name"></p>
+      <div id="input-chips" class="chips"></div>
+    </div>
+    <p id="case-note" class="case-note" hidden></p>
+
+    <details id="working-details" class="text-alt">
+      <summary id="working-summary">Show Pip's working</summary>
+      <p id="model-line" class="note"></p>
+      <ul id="working-list" class="working"></ul>
+    </details>
+
+    <div id="after-box" class="box after-box" hidden>
+      <h3>With your change</h3>
+      <p id="after-change" class="note"></p>
+      <p id="after-says" class="status-line" data-testid="aim-after"></p>
+      <ul id="after-working" class="working"></ul>
+      <div class="button-row"><button id="reset-change-button" type="button" data-testid="aim-reset-change" aria-keyshortcuts="R">Put the pile back</button></div>
+    </div>
+
+    <details id="train-details" class="text-alt" open>
+      <summary id="train-summary">What Pip learned from</summary>
+      <p class="note">These are all the examples Pip has. Changing one is free and never affects your mark.</p>
+      <ul id="train-list" class="tiles"></ul>
+    </details>
+    <details id="spare-details" class="text-alt">
+      <summary id="spare-summary">Add an example</summary>
+      <ul id="spare-list" class="tiles"></ul>
+    </details>
+
+    <fieldset id="verdict-box" class="verdict-box">
+      <legend>Is Pip's first answer fine?</legend>
+      <p class="note">Mistake means the answer is wrong, or Pip got there for a bad reason. Fine means both are sound.</p>
+      <div class="button-row">
+        <button id="fine-button" type="button" class="primary" data-testid="aim-fine" aria-keyshortcuts="F">Fine</button>
+        <button id="mistake-button" type="button" class="primary" data-testid="aim-mistake" aria-keyshortcuts="M">Mistake</button>
+      </div>
+      <div id="kind-box" hidden>
+        <p id="kind-question" class="kind-question">What kind of mistake is it?</p>
+        <ol id="kind-list" class="kind-list"></ol>
+      </div>
+    </fieldset>
+    <p id="status-line" class="status-line" role="status" data-testid="aim-status"></p>
+
+    <div id="result-card" class="done-card" hidden role="status">
+      <p id="result-title" class="done-title" data-testid="aim-result-title"></p>
+      <p id="result-kind"></p>
+      <p id="result-why" class="note"></p>
+      <p id="result-fix" class="note"></p>
+      <div class="button-row">
+        <button id="result-next-button" type="button" class="primary" data-testid="aim-result-next">Next case</button>
+        <button id="retry-button" type="button" data-testid="aim-retry">Check it again</button>
+      </div>
+    </div>
+
+    <div id="hint-box" class="hint-box">
+      <div id="hints"></div>
+      <button id="show-me-button" type="button" hidden data-testid="aim-show-me">Show me</button>
+    </div>
+
+    <div class="button-row case-nav">
+      <button id="prev-button" type="button" aria-keyshortcuts="P">&larr; Prev</button>
+      <button id="next-button" type="button" aria-keyshortcuts="N" data-testid="aim-next">Next &rarr;</button>
+    </div>
+    <p class="note keys-note">Keys: F fine, M mistake, 1 to 4 pick a kind, W Pip's working, H suggestion, R put the pile back, N next, P previous, ? all keys. Everything is also a button you can tab to.</p>
+  </section>
+
+  <p id="engine-status" class="note" role="status">Switching the lamp on...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="ai-mistakes"></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/hint-ladder.js"></script>
+<script src="app-case.js"></script>
+<script src="app-panels.js"></script>
+<script src="app.js"></script>
+<script src="../../shared/last-played.js" data-game-id="ai-mistakes"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../../sw.js").catch(function () { /* offline support is optional */ });
+  }
+</script>
+</body>
+</html>
