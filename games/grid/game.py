@@ -118,6 +118,7 @@ _PART_NAMES = (
     "grid_daily_ui",
     "grid_siting_ui",
     "grid_weekly",
+    "grid_viewdata",
     "grid_renderer",
     "grid_loading",
     "grid_handlers_panels",

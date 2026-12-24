@@ -1,0 +1,26 @@
+/* Styles for the pieces the page's own scripts draw (both layouts). The Desktop-only ones live in pc.css, the phone
+   ones in mobile.css. */
+
+/* R4-GRPC-4: supply against demand. */
+.supplychart-panel > summary { cursor: pointer; font-weight: 600; }
+.supplychart-legend { margin: 0.3rem 0; font-size: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; justify-content: center; }
+.sc-key--demand { color: #ffa562; }
+.sc-key--supply { color: #62cfff; }
+.supplychart-graphic { height: 170px; width: 100%; min-width: 0; overflow: hidden; }
+.supplychart-graphic svg { display: block; max-width: none; }
+.sc-grid { stroke: currentColor; opacity: 0.15; }
+.sc-label { fill: currentColor; font-size: 10px; opacity: 0.75; }
+.sc-line { fill: none; stroke-width: 2.5; }
+.sc-line.sc-demand { stroke: #ffa562; }
+.sc-line.sc-supply { stroke: #62cfff; stroke-width: 3.5; }
+.sc-line--forecast { stroke-dasharray: 6 5; }
+.sc-dot.sc-demand { fill: #ffa562; }
+.sc-dot.sc-supply { fill: #62cfff; }
+.sc-dot--forecast { opacity: 0.65; }
+.supplychart-caption { margin: 0.3rem 0 0; }
+html[data-theme="light"] .sc-key--demand { color: #9a4a00; }
+html[data-theme="light"] .sc-key--supply { color: #00628a; }
+html[data-theme="light"] .sc-line.sc-demand { stroke: #b85a00; }
+html[data-theme="light"] .sc-line.sc-supply { stroke: #0077a8; }
+html[data-theme="light"] .sc-dot.sc-demand { fill: #b85a00; }
+html[data-theme="light"] .sc-dot.sc-supply { fill: #0077a8; }

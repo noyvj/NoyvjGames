@@ -68,6 +68,7 @@ const GRID_PY_MODULES = [
   "grid_daily_ui.py",
   "grid_siting_ui.py",
   "grid_weekly.py",
+  "grid_viewdata.py",
   "grid_renderer.py",
   "grid_loading.py",
   "grid_handlers_panels.py",

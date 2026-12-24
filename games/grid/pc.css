@@ -137,3 +137,16 @@ html[data-layout="pc"] .ambient-bg { overflow: hidden; }
 #pc-side > .grant-banner:not([hidden]) { display: block; }
 /* C-13: in its window the run-slots panel needs no fold-away summary. */
 #slots-panel > summary { display: none; }
+
+/* R4-GRPC-4: the supply chart in the centre. Narrower desktops show it above the plant board; from 1600px it takes the
+   middle column between the board and the side column. */
+#pc-stage > .supplychart-panel { padding: 0.4rem 0.8rem; }
+@media (min-width: 1600px) {
+  #pc-stage { display: grid; grid-template-columns: minmax(36rem, 1fr) minmax(24rem, 1fr); grid-auto-rows: min-content; align-content: start; column-gap: 0.6rem; }
+  #pc-stage > * { grid-column: 1; }
+  #pc-stage > .supplychart-panel { grid-column: 2; grid-row: 1 / span 12; align-self: stretch; display: flex; flex-direction: column; }
+  #pc-stage > .supplychart-panel::details-content { display: flex; flex-direction: column; flex: 1 1 auto; }
+  #pc-stage > #pc-hintbar { grid-column: 1 / -1; }
+  #supplychart-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 24rem; }
+  #supplychart-body .supplychart-graphic { flex: 1 1 16rem; height: auto; min-height: 16rem; max-height: 34rem; }
+}
