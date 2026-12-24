@@ -86,3 +86,11 @@ html[data-layout="pc"] .compare-diff table { width: 100%; border-collapse: colla
 html[data-layout="pc"] .compare-diff caption { text-align: left; font-weight: 700; }
 html[data-layout="pc"] .compare-diff th, html[data-layout="pc"] .compare-diff td { text-align: left; padding: 0.15rem 0.4rem; border-bottom: 1px solid var(--line); }
 html[data-layout="pc"] .compare-diff tr.differs { font-weight: 700; }
+
+/* R4-RSPC-10: the Controls tab. */
+html[data-layout="pc"] .settings-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; }
+html[data-layout="pc"] .settings-tabs[hidden] { display: none; }
+html[data-layout="pc"] .settings-tabs [aria-selected="true"] { border-width: 3px; font-weight: 800; text-decoration: underline; }
+html[data-layout="pc"] .keys-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.3rem; max-width: 22rem; }
+html[data-layout="pc"] .keys-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+html[data-layout="pc"] .keys-list button { min-width: 7rem; }

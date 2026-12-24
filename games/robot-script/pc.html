@@ -181,6 +181,11 @@
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
+    <div id="settings-tabs" class="settings-tabs" role="tablist" aria-label="Settings sections" hidden>
+      <button id="settings-tab-display" type="button" role="tab" aria-selected="true" aria-controls="settings-display">Display</button>
+      <button id="settings-tab-controls" type="button" role="tab" aria-selected="false" aria-controls="settings-controls" tabindex="-1">Controls</button>
+    </div>
+    <div id="settings-display">
     <p class="note">Display choices stay on this device. They never change a room or a save.</p>
     <div class="settings-row">
       <span id="text-size-label">Text size</span>
@@ -198,6 +203,13 @@
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="settings-row"><button id="reset-button" type="button" data-testid="robot-script-reset">Start the whole deck over</button> <span class="note">Erases your medals and lists. It asks first.</span></div>
+    </div>
+    <div id="settings-controls" role="tabpanel" aria-labelledby="settings-tab-controls" hidden>
+      <p class="note">Desktop keys, kept on this device. Press a key button, then the new key. Escape cancels. If another action uses that key, the two swap.</p>
+      <ul id="keys-list" class="keys-list"></ul>
+      <p id="keys-message" class="note" role="status" aria-live="polite"></p>
+      <button id="keys-reset-button" type="button">Reset the keys</button>
+    </div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
@@ -393,6 +405,7 @@
 <script src="pc-text.js"></script>
 <script src="pc-snippets.js"></script>
 <script src="pc-compare.js"></script>
+<script src="pc-keys.js"></script>
 <script src="../../shared/last-played.js" data-game-id="robot-script"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="robot-script"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -413,6 +426,7 @@
       "Backspace: remove the step before the gap; Z: undo",
       "Enter: run the list; Esc: close the open panel",
       "Tab to a gap and press Enter to choose where the next step goes",
+      "Desktop page: Settings, Controls changes the keys for F, L, R, G, P, S and Run",
       "Desktop page, text view: type the list as lines; Ctrl+Enter runs it",
       "Desktop page: F10 runs one instruction; point at (or Tab into) a step to see the tiles it visited",
     ],

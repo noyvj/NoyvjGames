@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "New tools on the Desktop page: drag instructions into the list and into repeat blocks, step through a run with F10, see the tiles each step visited, type your list as text and run it with Ctrl+Enter, keep routines as snippets for other rooms, compare two lists side by side, and change the keys in Settings, Controls."
+    },
+    {
       "date": "2026-12-24",
       "entry": "On a phone: hold it upright and the room sits on top with your list below, with a divider you can drag (or move with the arrow keys or the two buttons beside it). Turn it sideways and the room goes left, the list right. Come back later and you are in the same room with your unfinished list, at the same gap."
     },

@@ -157,3 +157,33 @@ def test_two_versions_are_compared_side_by_side_without_recording(base):
         assert "cannot run" in page.text_content("#compare-b-result")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_controls_tab_rebinds_the_keys(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.evaluate("document.getElementById('settings-toggle-button').click()")
+        page.click("#settings-tab-controls")
+        assert page.is_hidden("#settings-display")
+        page.click("#keys-list button[data-action=F]")
+        page.keyboard.press("z")
+        assert "already used" in page.text_content("#keys-message")
+        page.keyboard.press("w")
+        assert "Forward is now W" in page.text_content("#keys-message")
+        page.click("#keys-list button[data-action=run]")
+        page.keyboard.press("x")
+        page.evaluate("document.getElementById('settings-toggle-button').click()")
+        page.evaluate("document.activeElement.blur()")
+        page.keyboard.press("f")
+        page.keyboard.press("w")
+        assert text_of(page) == "main:\n  F"                        # only the new key adds Forward
+        assert page.text_content("#pc-hintbar span kbd") == "W L R"
+        page.keyboard.press("x")
+        page.wait_for_function("!document.querySelector('#result-card').hidden", timeout=30000)
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_selector("#room-holder svg", state="attached")
+        page.keyboard.press("w")
+        assert text_of(page).count("F") == 2
+        assert page.page_errors == []
+        browser.close()
