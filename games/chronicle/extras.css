@@ -41,3 +41,6 @@ dialog textarea { width: 100%; }
 .compare-scroll { height: 9.5rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0 0.7rem; font-size: 1.1rem; }
 .compare-col input { flex: 1 1 8rem; min-width: 0; }
 mark.hl { background: transparent; color: inherit; border-bottom: 3px solid var(--accent-ink); box-shadow: inset 0 -0.55em 0 var(--glow); cursor: pointer; }
+
+/* a picked-up card carried by the arrow keys */
+.slot.target:focus::after { content: "\25B6  Enter puts it here"; font-weight: 700; font-size: 0.8rem; color: var(--accent-ink); }

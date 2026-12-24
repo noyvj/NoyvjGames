@@ -138,3 +138,17 @@ def test_two_passages_side_by_side_take_highlights_by_selection_and_by_phrase(ba
         assert page.locator("#compare-view mark.hl").count() == 1
         assert page.page_errors == []
         browser.close()
+
+
+def test_arrow_keys_carry_a_card_along_the_timeline_and_enter_places_it(base):
+    with sync_playwright() as p:
+        browser, page = start(p, base)
+        title = page.inner_text("#tray .card >> nth=0")
+        page.locator("#tray .card").first.focus()
+        page.keyboard.press("ArrowRight")
+        page.keyboard.press("ArrowRight")
+        assert page.evaluate("document.activeElement.getAttribute('data-slot')") == "1"
+        page.keyboard.press("Enter")
+        assert page.inner_text("#slots .slot[data-slot='1'] .slot-card") == title
+        assert page.page_errors == []
+        browser.close()

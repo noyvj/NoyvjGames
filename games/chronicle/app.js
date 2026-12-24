@@ -275,12 +275,33 @@
       if (s && s.card && !s.locked && A.view.puzzle.status === "playing") { ev.preventDefault(); unplaceSlot(i); }
       return;
     }
+    if (mode === "timeline" && /^Arrow/.test(ev.key) && moveCard(ev)) return;
     if (ev.target.classList && ev.target.classList.contains("slot") && /^Arrow/.test(ev.key)) {
       var cur = parseInt(ev.target.getAttribute("data-slot"), 10);
       var next = (ev.key === "ArrowRight" || ev.key === "ArrowDown") ? cur + 1 : cur - 1;
       var t = document.querySelector('[data-slot="' + next + '"]');
       if (t) { ev.preventDefault(); t.focus(); }
     }
+  }
+
+  // Arrow keys carry a card along the timeline: from a card in the tray (which picks it up) or, once a card is picked
+  // up, from any slot. The focused slot shows where it would go; Enter or Space puts it there.
+  function moveCard(ev) {
+    var t = ev.target;
+    var onTray = t.classList && t.classList.contains("card") && t.hasAttribute("data-card");
+    var onSlotEl = t.classList && t.classList.contains("slot");
+    if (!(onTray || (onSlotEl && A.selected)) || A.view.puzzle.status !== "playing") return false;
+    ev.preventDefault();
+    if (onTray && !(A.selected && A.selected.id === t.getAttribute("data-card"))) onCard(t.getAttribute("data-card"));
+    var free = A.view.puzzle.slots.filter(function (s) { return !s.locked; }).map(function (s) { return s.index; });
+    if (!free.length) return true;
+    var forward = ev.key === "ArrowRight" || ev.key === "ArrowDown";
+    var from = onSlotEl ? parseInt(t.getAttribute("data-slot"), 10) : (forward ? -1 : A.view.puzzle.size);
+    var ahead = free.filter(function (i) { return forward ? i > from : i < from; });
+    var to = ahead.length ? (forward ? ahead[0] : ahead[ahead.length - 1]) : from;
+    var slot = document.querySelector('#slots .slot[data-slot="' + to + '"]');
+    if (slot) { slot.focus(); announce(slot.getAttribute("aria-label") + ". Press Enter to put the card here."); }
+    return true;
   }
 
   // Called by game.py's load_state() after the save widget loads a save.
