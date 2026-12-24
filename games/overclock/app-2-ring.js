@@ -116,7 +116,7 @@
       centre.appendChild(el("span", "ring-centre-arrow", "↻"));
       holder.appendChild(centre);
     });
-    A.setText($("ring-help"), A.editing() ? "Slot 1 fires first, then clockwise. Pick two slots to swap them."
+    A.setText($("ring-help"), A.editing() ? "Slot 1 fires first, then clockwise. Pick two slots to swap them." + (window.NOYVJ_LAYOUT === "pc" ? " Wheel over a slot to change its module." : "")
       : "Pick a slot, then a neighbour, to swap. " + v.run.swaps_left + " of " + v.run.swaps_max + " swaps left.");
     var shown = sel === null ? slots[0] : slots[sel];
     A.setText($("slot-info"), shown.name + ": " + shown.text + (shown.notes.length ? " (" + shown.notes.join(", ") + ")" : "") +

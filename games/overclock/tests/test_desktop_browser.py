@@ -113,3 +113,27 @@ def test_a_module_card_names_its_neighbour_bonuses(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_wheel_over_a_slot_cycles_owned_modules_between_fights(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            page.click('[data-sector="s01"]')
+            slot = '#ring [data-slot="1"]'
+            page.hover(slot)
+            page.mouse.wheel(0, 120)
+            page.wait_for_function("document.querySelector('#ring [data-slot=\\'1\\']').dataset.module !== 'shield'")
+            first = page.get_attribute(slot, "data-module")
+            assert page.is_visible("#hover-card")
+            page.keyboard.press("2")
+            page.keyboard.press("[")
+            assert page.get_attribute(slot, "data-module") == "shield" and first != "shield"
+            page.click("#engage-button")
+            page.hover(slot)
+            page.mouse.wheel(0, 120)
+            page.wait_for_timeout(300)
+            assert page.get_attribute(slot, "data-module") == "shield"
+            assert page.page_errors == []
+        finally:
+            browser.close()
