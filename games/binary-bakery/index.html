@@ -37,10 +37,13 @@
     <h1>Binary Bakery</h1>
   </div>
   <div class="game-toolbar">
+    <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="book-toggle-button" type="button" aria-expanded="false" aria-controls="book-panel">Bake Book</button>
     <button id="shop-toggle-button" type="button" aria-expanded="false" aria-controls="shop-panel">Shop front</button>
     <button id="practice-toggle-button" type="button" aria-expanded="false" aria-controls="practice-panel">Practice Counter</button>
+    <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
   </div>
   <p class="tagline">The night counter at Two's Bakery, where everything is baked in powers of two. Nothing is timed and nobody is in a hurry.</p>
 
@@ -74,6 +77,22 @@
     </div>
     <p id="practice-status" class="note strong"></p>
     <div id="practice-recent" class="settings-row"></div>
+  </section>
+  <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
+    <h2 id="info-page-heading">About Binary Bakery</h2>
+    <p id="info-page-framing" class="info-page-framing"></p>
+    <h3 id="how-heading"></h3>
+    <ul id="how-list" class="how-list"></ul>
+    <h3 id="facts-heading"></h3>
+    <ul id="info-page-sources" class="info-page-sources"></ul>
+    <h3 id="live-heading">Read live</h3>
+    <div id="info-live"></div>
+    <h3 id="pledge-heading"></h3>
+    <ul id="pledge-list" class="pledge-list"></ul>
+  </section>
+  <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
+    <h2 id="changelog-heading">What's New</h2>
+    <div id="changelog-entries"></div>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -177,14 +196,38 @@
        data-ad-slot="XXXXXXXXXX"></ins>
 </div>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/tutorial.js"></script>
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="binary-bakery"></script>
+<script src="../../shared/opening-screen.js" data-game-id="binary-bakery" data-game-name="Binary Bakery" data-tagline="Flip the trays, make the number, ring the bell. Nothing is timed."></script>
+<script src="../../shared/story-toggle.js" data-game-id="binary-bakery" data-story-selectors=".story-text"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/sfx.js"></script>
 <script src="../../shared/seed.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-counter.js"></script>
 <script src="app-3-panels.js"></script>
+<script src="app-4-kit.js"></script>
 <script src="app.js"></script>
+<script src="../../shared/whats-new-banner.js" data-game-id="binary-bakery"></script>
+<script src="../../shared/keyboard-shortcuts.js"></script>
+<script>
+  window.KeyboardShortcuts.init({
+    panels: [
+      { toggle: "book-toggle-button", panel: "book-panel" },
+      { toggle: "shop-toggle-button", panel: "shop-panel" },
+      { toggle: "practice-toggle-button", panel: "practice-panel" },
+      { toggle: "changelog-toggle-button", panel: "changelog-panel" },
+      { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "info-page-toggle-button", panel: "info-page-panel" },
+    ],
+    extra: [
+      "Trays: the number keys 1 to 8 flip a tray counted from the right (1 is the smallest) on the row you are in",
+      "B rings the bell, R starts the slip again, N takes the next slip",
+      "Left and right arrows move between switches; every control is a real button, so Tab and Shift+Tab reach everything",
+      "Esc: close the open panel",
+    ],
+  });
+</script>
 </body>
 </html>

@@ -169,6 +169,7 @@
   A.flip = function (row, i) {
     var result = A.send({ action: "flip", row: row, i: i });
     if (result && result.ok) A.sound(result.counter.rows[row].trays[i].on ? "click_high" : "click_low");
+    return result;
   };
   A.ring = function () {
     var result = A.send({ action: "ring" });
@@ -199,7 +200,12 @@
     if (/^[1-9]$/.test(e.key)) {
       var r = keyRow();
       var i = A.view.counter.rows[r].trays.length - Number(e.key);
-      if (i >= 0) { A.flip(r, i); e.preventDefault(); }
+      if (i >= 0) {
+        var switchNode = $("rows").querySelector('.switch[data-row="' + r + '"][data-i="' + i + '"]');
+        var said = A.flip(r, i);
+        if (said && said.ok && document.activeElement !== switchNode) A.announce(said.message);
+        e.preventDefault();
+      }
       return;
     }
     var k = e.key.toLowerCase();

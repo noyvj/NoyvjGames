@@ -12,8 +12,10 @@ Updated after every milestone. Read `planning/binary-bakery-plan.md`, `CLAUDE.md
 
 - M4: `orders_6.py` (42 slips in all), `practice.py` (uses `shared/seed.py`), Practice Counter panel.
 
+- M5: `info.py`, `app-4-kit.js`, `sources.json`, `changelog.json`; opening screen, tutorial, About with live Wikipedia reads, keyboard help, light theme.
+
 ## Next
-- M5 Standard kit.
+- M6 Achievements.
 
 ## Open problems / notes
 - (none yet)

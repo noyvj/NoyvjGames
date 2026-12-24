@@ -150,6 +150,15 @@ html[data-glow="on"] .tray.on .bk-trayart { filter: drop-shadow(0 0 4px var(--fi
 .bk-shop { display: block; width: 100%; height: auto; border-radius: 10px; }
 html[data-glow="on"] .bk-lamp.lit { filter: drop-shadow(0 0 5px #ffd075); }
 
+/* What's New and About. */
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pledge-list, .how-list { padding-left: 1.2rem; margin: 0.3rem 0 0.8rem; }
+.pledge-list li, .how-list li { margin: 0.3rem 0; }
+.info-page-sources { list-style: none; padding: 0; }
+input[type="text"] { width: 100%; max-width: 18rem; font-family: ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; }
+
 /* The helper switches (settings.js sets these attributes). */
 html[data-helper-sum="off"] .helper-sum { display: none !important; }
 html[data-helper-binary="off"] .helper-binary { display: none !important; }
