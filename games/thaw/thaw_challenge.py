@@ -7,12 +7,13 @@ nothing in it is random. The rules themselves (a unit cap, a locked lever, a bli
 import json
 
 import thaw_runstate as runstate
+from thaw_coldrules import cold_case
 from js import document
 from pyodide.ffi import create_proxy
 from thaw_bridge import _escape, _num, _read_local_storage_item, _write_local_storage_item
 from thaw_events import add_note
 from thaw_mechanics import unranked_reasons
-from thaw_model import average_saved, challenge_blind_now, challenge_def, deg, region, region_b, region_c, region_d
+from thaw_model import average_saved, challenge_blind_now, challenge_def, cold_active, deg, region, region_b, region_c, region_d
 from thaw_rules import (
     CHALLENGE_BY_KEY, CHALLENGE_MEDALS, CHALLENGE_STORAGE_KEY, CHALLENGES, DIFFICULTIES,
 )
@@ -26,7 +27,7 @@ _records = {}  # id -> {"saved", "medal"}, read from localStorage once and kept 
 _loaded = []
 _screen = []  # the shared level-select screen, built on first use
 _proxies = []
-_hooks = {"start": None}  # thaw_handlers sets this: it starts the challenge and redraws the page
+_hooks = {"start": None, "daily_status": None}  # thaw_handlers sets "start"; thaw_coldcase sets "daily_status"
 
 
 def new_challenge(key):
@@ -82,22 +83,26 @@ def medal_count():
 # ---------------------------------------------------------------------------------------------------------------------
 # Starting, dropping and finishing a run
 # ---------------------------------------------------------------------------------------------------------------------
-def start_problem():
-    """"" when a ladder run can start now, otherwise one sentence saying why not."""
+def set_daily_status(fn):
+    _hooks["daily_status"] = fn
+
+
+def start_problem(what="A ladder run"):
+    """"" when a ladder run (or a Cold Case) can start now, otherwise one sentence saying why not."""
     fresh = (
         not runstate.run_over and all(r.round_number == 1 for r in _ALL)
         and all(sum(r.capacity.values()) == 0 for r in (region, region_b, region_c))
         and region.policy_stance is None and runstate.loadout is None
     )
     if not fresh:
-        return "A ladder run starts on a fresh game, before round 1 and before anything is invested or chosen. Start a new game from the opening screen first."
+        return f"{what} starts on a fresh game, before round 1 and before anything is invested or chosen. Start a new game from the opening screen first."
     if runstate.challenge is not None:
-        return "A ladder challenge is already chosen for this game. Drop it first to pick another."
+        return "A challenge is already chosen for this game. Drop it first to pick another."
     if (
         runstate.hold_the_line or runstate.long_game or runstate.difficulty != "standard" or runstate.crises["on"]
         or runstate.grants["on"] or runstate.stabilise["on"] or runstate.survey["on"] or runstate.boon_in_run or runstate.boon_monitor_discount
     ):
-        return "Switch off Hold the Line, the long game, crisis events, research grants, sensor routing, survey mode, the daily boon and any difficulty but Standard first: a ladder run starts plain."
+        return f"Switch off Hold the Line, the long game, crisis events, research grants, sensor routing, survey mode, the daily boon and any difficulty but Standard first: {what.lower().replace('cold case', 'Cold Case')} starts plain."
     return ""
 
 
@@ -118,11 +123,19 @@ def start_challenge(key):
     if c is None or start_problem():
         return False
     runstate.challenge = new_challenge(key)
+    apply_start(c)
+    _log_action("A", f"the ladder challenge {c['title']} was started: {c['rounds']} rounds.")
+    return True
+
+
+def apply_start(c):
+    """The starting changes of a challenge (or a Cold Case): the preset, the funds and any start temperatures."""
     if "difficulty" in c["mods"]:
         runstate.difficulty = c["mods"]["difficulty"]
     _shift_funds(_start_shift(c))
-    _log_action("A", f"the ladder challenge {c['title']} was started: {c['rounds']} rounds.")
-    return True
+    if "starts" in c:
+        for r, start in zip(_ALL, c["starts"] + c["starts"][:1]):  # Region D starts with Region A
+            r.temperature = r.counterfactual_temperature = start
 
 
 def can_drop():
@@ -137,6 +150,9 @@ def drop_challenge():
     _shift_funds(-_start_shift(c))
     if "difficulty" in c["mods"]:
         runstate.difficulty = "standard"
+    if "starts" in c:
+        for r in _ALL:
+            r.temperature = r.counterfactual_temperature = 0.0
     runstate.challenge = None
     return True
 
@@ -148,7 +164,7 @@ def rounds_played():
 def check_challenge_end():
     """Called once per Advance Round after every region has advanced: the run ends when its last round has been played."""
     c = challenge_def()
-    if c is None or runstate.challenge["done"] or runstate.run_over or rounds_played() < c["rounds"]:
+    if c is None or cold_active() or runstate.challenge["done"] or runstate.run_over or rounds_played() < c["rounds"]:
         return False
     saved = round(average_saved(), 3)
     medal = medal_for(c, saved)
@@ -290,6 +306,8 @@ def rule_text(c):
 
 def challenge_status_text():
     c = challenge_def()
+    if cold_active():
+        return _hooks["daily_status"]() if _hooks["daily_status"] else c["title"]
     if c is None:
         return "No challenge chosen. Open the ladder to pick one before round 1 on a fresh game: a fixed number of rounds with one twist, scored in degrees saved, with bronze, silver and gold medals. A ladder run is unranked."
     if runstate.challenge["done"]:
@@ -339,7 +357,7 @@ def handle_ladder_action(action):
 
 def ladder_desk_html():
     d = runstate.challenge["done"] if runstate.challenge else None
-    if not d:
+    if not d or cold_active():
         return ""
     c = challenge_def()
     nxt = next((n for n, floor in zip(CHALLENGE_MEDALS, c["medals"]) if d["saved"] < floor), None)
@@ -374,6 +392,9 @@ def export_challenge_state(state):
     c = runstate.challenge
     if c is not None:
         state["challenge"] = {"id": c["id"], "done": dict(c["done"]) if c["done"] else None}
+        # GG-7: a counted Cold Case score, write-only, for the community comparison (never read back).
+        if cold_active() and c["done"] and c["done"].get("counted"):
+            state["cold_case"] = {"date": c["id"][len("cold:"):], "saved": c["done"]["saved"], "score": c["done"]["score"]}
 
 
 def import_challenge_state(data, problems):
@@ -382,7 +403,10 @@ def import_challenge_state(data, problems):
     runstate.challenge = None
     if raw is None:
         return
-    ok = isinstance(raw, dict) and raw.get("id") in CHALLENGE_BY_KEY
+    rung = None
+    if isinstance(raw, dict) and isinstance(raw.get("id"), str):
+        rung = CHALLENGE_BY_KEY.get(raw["id"]) or cold_case(raw["id"])
+    ok = rung is not None
     done = raw.get("done") if ok else None
     if ok and done is not None and not (
         isinstance(done, dict) and _num(done.get("saved"), -1000000, 1000000000) and done.get("medal") in _RANK
@@ -394,5 +418,7 @@ def import_challenge_state(data, problems):
     runstate.challenge = new_challenge(raw["id"])
     if done is not None:
         runstate.challenge["done"] = {"saved": float(done["saved"]), "medal": done["medal"]}
+        if "starts" in rung and _num(done.get("score"), 0, 1000000):
+            runstate.challenge["done"].update(score=int(done["score"]), counted=done.get("counted") is True)
         runstate.run_over = True
-        runstate.run_result = {"survived": CHALLENGE_BY_KEY[raw["id"]]["rounds"], "saved": float(done["saved"]), "reason": "limit"}
+        runstate.run_result = {"survived": rung["rounds"], "saved": float(done["saved"]), "reason": "limit"}

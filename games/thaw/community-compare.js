@@ -21,6 +21,33 @@
     const el = document.getElementById("community-compare-display");
     if (el && text) el.textContent = text;
   }
+  // GG-7: the daily Cold Case score (percent of the day's reference plan), read from the save's write-only
+  // `cold_case.score`. Answers through the game's own `on_cold_compare`; a field the stats backend does not list
+  // yet (or too few scores, or no connection) gives no percentile, and the game then says so.
+  const coldCache = new Map();
+  function coldAnswer(score, percentile, count) {
+    const py = window.pyodide;
+    if (!py) return;
+    try {
+      const fn = py.globals.get("on_cold_compare");
+      if (fn) { fn(score, percentile, count); if (fn.destroy) fn.destroy(); }
+    } catch (e) { /* the comparison is a nicety */ }
+  }
+  window.thawColdCompare = function (score) {
+    let pending = coldCache.get(score);
+    if (!pending) {
+      pending = fetch(`${API_BASE}/stats/games/thaw/percentile?field=cold_case.score&value=${Number(score)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (d && !d.suppressed && typeof d.percentile === "number" ? [d.percentile, d.count] : null))
+        .catch(() => null);
+      coldCache.set(score, pending);
+    }
+    pending.then((d) => {
+      if (!d) coldCache.delete(score);
+      coldAnswer(score, d ? d[0] : null, d ? d[1] : null);
+    });
+  };
+
   window.thawCompare = function (accelerationFactor) {
     const key = Math.round(accelerationFactor * 100) / 100;
     const hit = cache.get(key);

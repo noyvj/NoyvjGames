@@ -8,7 +8,7 @@ from js import document
 
 import thaw_runstate as runstate
 from thaw_bridge import _num, _read_local_storage_item, _write_local_storage_item
-from thaw_model import deg, region
+from thaw_model import cold_active, deg, region
 
 
 # ===========================================================================
@@ -66,6 +66,8 @@ _ghost_sentence_cache = {"key": None, "text": ""}
 
 def pace_trace(record=None):
     """The shared ghost trace for a stored best run (the session's baseline by default), or None."""
+    if record is None and cold_active():  # GG-7: a hot-start Cold Case is not compared with ordinary runs
+        return None
     record = pace_baseline if record is None else record
     if not record:
         return None
@@ -88,7 +90,7 @@ def pace_values(rounds):
 def _maybe_update_pace():
     """Called every render(): when Region A has saved more degrees than the stored best run, store this
     run's path as the new best (the baseline line on screen does not change until next time)."""
-    if runstate.sandbox is not None:  # GG-8: the Director sandbox never banks a record
+    if runstate.sandbox is not None or cold_active():  # GG-8 sandbox and GG-7 Cold Case never bank a record
         return
     saved = region.temperature_saved()
     history = region.temperature_history
@@ -164,7 +166,7 @@ def ghost_sentence():
 
 def render_pace():
     document.getElementById("pace-display").innerText = pace_text()
-    document.getElementById("pace-display").hidden = pace_baseline is None
+    document.getElementById("pace-display").hidden = pace_baseline is None or cold_active()
     note = document.getElementById("ghost-sentence")   # Z-3e3
     if note is not None:
         note.innerText = ghost_sentence()

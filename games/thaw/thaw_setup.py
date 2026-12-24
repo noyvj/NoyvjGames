@@ -22,6 +22,7 @@ from thaw_stabilise import (
     stabilise_desk_html, stabilise_setup_text,
 )
 from thaw_challenge import export_challenge_state, handle_ladder_action, ladder_desk_html, ladder_setup_html
+from thaw_coldcase import cold_desk_html, cold_setup_html, handle_cold_action
 from thaw_director import desk_html as director_desk_html, handle_action as handle_director_action, is_active as sandbox_on, setup_note_html
 from thaw_survey import (
     export_survey_state, handle_action as handle_survey_action, import_survey_state, survey_desk_html, survey_setup_html,
@@ -336,14 +337,14 @@ def _write_if_changed(element_id, html):
 def run_setup_html():
     if sandbox_on():  # GG-8: the other run settings are paused inside the Director sandbox
         return setup_note_html()
-    return "".join(f'<div class="setup-block">{part}</div>' for part in (_difficulty_html(), _loadout_html(), _boon_html(), _events_html(), survey_setup_html(), ladder_setup_html()))
+    return "".join(f'<div class="setup-block">{part}</div>' for part in (cold_setup_html(), _difficulty_html(), _loadout_html(), _boon_html(), _events_html(), survey_setup_html(), ladder_setup_html()))
 
 
 def desk_html():
     """Everything waiting at the station desk (later sections add their cards here)."""
     if sandbox_on():
         return director_desk_html()
-    return "".join((crises_desk_html(), grants_desk_html(), stabilise_desk_html(), survey_desk_html(), ladder_desk_html(), _boon_desk_html()))
+    return "".join((crises_desk_html(), grants_desk_html(), stabilise_desk_html(), survey_desk_html(), ladder_desk_html(), cold_desk_html(), _boon_desk_html()))
 
 
 def render_run_setup():
@@ -367,6 +368,8 @@ def handle_setup_action(action):
         return handle_survey_action(action)
     if kind == "ladder":
         return handle_ladder_action(action)
+    if kind == "cold":
+        return handle_cold_action(action)
     if kind == "stabilise-toggle" or kind.startswith("stab-"):
         return handle_stabilise_action(action)
     if kind == "difficulty":

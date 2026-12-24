@@ -55,6 +55,7 @@ This game exists to simulate what happens if things continue as they are. Unlike
 | `game.py` | Entry point. Imports the parts, re-exports every name (`game.<name>` still works for tests and the page), forwards live state, and `setup()` wires the buttons. Ask for it only to add a button listener. |
 | `thaw_runstate.py` | The variables that get REPLACED while playing (`hard_mode`, `carbon_bank`, `run_over`, panel-open flags, forecast counters ...) and `LIVE_NAMES`. |
 | `thaw_rules.py` | Fixed numbers and tables: costs, thresholds, policy stances, tiers, titles, storage keys, planner and forecast limits. |
+| `thaw_coldrules.py` | The daily Cold Case's twists, start temperatures and the UTC date-seeded scenario (pure). |
 | `thaw_model.py` | `RegionState` (one region: funds, temperature, melt feedback, restoration, rescue), `region`, `region_b`, `region_c`, `region_d`, the warming-rate helpers and the run-mode helpers. The feedback-loop maths lives here. |
 | `thaw_bridge.py` | Tiny helpers: localStorage read/write, HTML escape, number cleaning, curve decimation. |
 | `thaw_sciencelog.py` | The scientist's log (events, pinning, filter, search, text export) and the automated Region D play. |
@@ -75,6 +76,7 @@ This game exists to simulate what happens if things continue as they are. Unlike
 | `thaw_savestate.py` | `get_state()`, `steward_summary()`, the developer history readout. |
 | `thaw_renderer.py` | `render()`: redraws the whole page, calling every panel's render function. |
 | `thaw_share.py` | Challenge codes (G-8): remembered positions, the code, taking over a friend's run. |
+| `thaw_coldcase.py` | The daily Cold Case in play (after `thaw_challenge.py`): start, reference plans (par, medals), end, local best per day, community line, its setup block and desk card. |
 | `thaw_loading.py` | `load_state()`: restores a save, then redraws. |
 | `thaw_handlers.py` | Every `on_*` click handler and the `_make_*_handler` factories. A new handler goes here. |
 
@@ -104,6 +106,9 @@ Thaw has no `handle()` and no view dict: it is DOM-driven. The regions are objec
 - **GG-16 research grants / GG-4 crises (`thaw_events.py`):** both opt-in, chosen before round 1 (`set_grants`, `set_crises`), state in `runstate.grants` / `runstate.crises` (dicts, replaced on load), written to the save only while on (`export_events_state` / `import_events_state`, validated), both make the run unranked. Rolls are `event_roll(salt, round)` (crc32, never random). `on_advance_round` calls `resolve_crises()` then `resolve_grants()` after Region D has played; their sentences reach the screen-reader announcement through `take_announcements()`. Desk cards come from `grants_desk_html()` / `crises_desk_html()`.
 - **GG-11 story mode (`thaw_story.py`):** `#station-crew` (own element, listed in the shared story toggle's `data-story-selectors`, so the Story switch hides it). `CREW_LINES[label][mood]` (two lines each, picked by round parity), `region_mood()`, `ending_key()` (two or more critical = thin, none critical and spread within `STORY_SPREAD_EVEN` = holds, else uneven). Derived from the live regions every render; nothing saved.
 - **G-7 run report (`thaw_report.py`, `run-report.js`):** `run_report()` (a global the page reads by name) returns `{svg, summary}`; the SVG is standalone (plain attributes, light colours) so PNG export and print need no page CSS. `run-report.js` builds the button, the `.print-summary` poster (shared/print-summary.css prints only it) and the Print / Save PNG buttons (SVG file fallback). Desktop: `#run-report` is a member of the archive window.
+
+## GG-7 daily Cold Case
+The id `cold:YYYY-MM-DD` lives in `runstate.challenge` (the ladder's run state and rule keys); `cold_active()` in `thaw_model.py` tells the two apart. Normal records (personal best, climate archive, pace line) skip it. A finished counted run writes a write-only `cold_case: {date, saved, score}` save block; `score` is percent of the day's par so days compare. The community line asks the stats backend for field `cold_case.score` (`community-compare.js`), which shows nothing until `app/stats.py` lists that field for `thaw`. Changing a twist, a start temperature or the maths changes past days' scenarios. Tests `tests/test_cold_case.py`.
 
 ## G-8 challenge codes (`thaw_share.py`, after `thaw_director.py`)
 The `#share-run` section (static markup; `render_share()`): make, copy, take over, go back. A code is the shared run code (`run_code`, mode `takeover`, score = degrees saved x100, stats = hand-over and target round, data = zlib JSON of Regions A to C, numbers only). Positions are remembered in memory at the start of each round (`checkpoints`, cleared by `load_state`). Taking over uses the Director sandbox's set-aside with `runstate.sandbox["friend"]`, so anything new that must ignore friend runs tests `sandbox is not None`, and Director-only code tests `directing()`. A new game variable that changes round numbers must be added to the code (and `SAMPLE_STEPS` still has to fit `run_code.MAX_DATA`) or listed in `handover_problem()`. Tests `tests/test_share_codes.py`.

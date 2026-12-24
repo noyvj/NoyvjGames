@@ -11,6 +11,7 @@ from thaw_achievements import (
 )
 from thaw_events import resolve_crises, resolve_grants, take_announcements
 from thaw_challenge import challenge_status_text, check_challenge_end, start_challenge, start_problem
+from thaw_coldcase import check_cold_case_end, set_cold_compare
 from thaw_rules import CHALLENGE_BY_KEY
 from thaw_stabilise import move_cursor, offer_puzzles
 from thaw_director import after_round as director_after_round, before_round as director_before_round, directing, enter as director_enter, is_active as sandbox_is_active, leave as director_leave
@@ -144,7 +145,7 @@ def on_run_setup_click(event=None):
     if handle_setup_action(action):
         render()
         _check_new_achievements_for_toast()
-        _refocus_action(action)
+        _refocus_action("cold:drop" if action == "cold:start" else action)  # GG-7: the Start button becomes Drop
 
 
 def on_ladder_start(level_id):
@@ -156,6 +157,12 @@ def on_ladder_start(level_id):
         render()
     else:
         document.getElementById("sr-announcer").innerText = start_problem() or "That ladder challenge could not start."
+
+
+def on_cold_compare(score, percentile=None, count=None):
+    """GG-7: cold-compare.js answers with the community percentile for a Cold Case score (None when there is none)."""
+    if set_cold_compare(int(score), percentile, count):
+        render()
 
 
 def on_desk_keydown(event=None):
@@ -514,6 +521,7 @@ def on_advance_round(event=None):
         _announce_escalation(escalation_level(region.round_number))
     check_run_end()
     check_challenge_end()  # GG-9: a ladder run ends after its last round
+    check_cold_case_end()  # GG-7: so does the daily Cold Case
     if directing():
         director_after_round()  # GG-8
     after_friend_round()  # G-8
