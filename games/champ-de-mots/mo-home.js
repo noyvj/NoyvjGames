@@ -68,6 +68,13 @@
   }
 
   build();
+  // Floating over the farm it is only a glance: the first touch anywhere else puts it away.
+  document.addEventListener("pointerdown", (e) => {
+    if (dismissed || !card.classList.contains("champ-home--floating") || !card.isConnected) return;
+    if (card.contains(e.target) || (e.target.closest && e.target.closest("#opening-screen"))) return;
+    dismissed = true;
+    card.remove();
+  }, true);
   new MutationObserver(seat).observe(document.body, { childList: true });
   window.ChampPhone.watch(seat);
 
