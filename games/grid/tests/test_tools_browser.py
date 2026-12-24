@@ -90,3 +90,20 @@ def test_number_keys_enter_and_backspace_play_from_the_keyboard(base):
         assert page.locator("#solar-count").inner_text() == "1"
         assert page.page_errors == []
         browser.close()
+
+
+def test_function_key_bar_works_by_key_and_by_click(base):
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        assert page.locator("#pc-fkeys .pc-fkey").count() >= 6
+        page.click("#pc-fkey-f3")
+        assert "Pick a plant" in page.locator(".pc-fkeys-note").inner_text()
+        page.keyboard.press("1")
+        page.keyboard.press("F3")
+        assert page.locator("#coal-count").inner_text() == "1"
+        page.click("#pc-fkey-f8")
+        assert "2" in page.locator("#round-display").text_content()
+        page.keyboard.press("F6")
+        assert page.locator("#weather-log-panel").is_visible()
+        assert page.page_errors == []
+        browser.close()
