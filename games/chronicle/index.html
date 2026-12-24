@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 </head>
 <body>
 <a class="skip-link" id="skip-link" href="#puzzle-panel">Skip to the timeline</a>
@@ -54,6 +55,7 @@
   </div>
 
   <section id="howto-panel" class="panel" hidden></section>
+  <div id="difficulty-slot"></div>
 
   <section id="archive-panel" class="panel" hidden aria-labelledby="archive-heading">
     <h2 id="archive-heading">Archive</h2>
@@ -137,6 +139,7 @@
     <button id="mode-review-button" type="button" role="tab" aria-selected="false" aria-controls="review-panel" tabindex="-1">Review</button>
   </div>
   <p class="note mode-hint">Switch mode with the tabs, or press T, W, M, A, D or R.</p>
+  <p id="method-tip" class="note" hidden></p>
 
   <nav id="sections" class="sections" aria-label="Sections"></nav>
 
@@ -284,6 +287,7 @@
 <script src="../../shared/hub-auth.js"></script>
 <script src="../../shared/save-widget.js" data-game-id="chronicle"></script>
 <script src="../../shared/opening-screen.js" data-game-id="chronicle" data-game-name="Chronicle" data-tagline="Put the moments of history in order. Every fact names its sources."></script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-render.js"></script>
 <script src="app-3-modes.js"></script>

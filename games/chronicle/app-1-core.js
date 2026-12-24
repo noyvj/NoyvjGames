@@ -61,6 +61,11 @@
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
   function announce(text) { $("announce").textContent = ""; setTimeout(function () { $("announce").textContent = text; }, 30); }
 
+  // ---- difficulty (AN-17, shared/difficulty.js). Page only: no puzzle, grade or save differs between the levels. ----
+  function level() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("chronicle") : "normal"; }
+  // Easy always shows the earlier / later arrows, Hard never does, Normal follows the player's own saved setting.
+  function hintsOn(saved) { return level() === "easy" ? true : (level() === "hard" ? false : !!saved); }
+
   // ---- static catalogs (the shared whats-new banner reads window.CHANGELOG_JSON) --------------------------
   var catalogPromise = Promise.all([
     fetch("achievements.json").then(function (r) { return r.text(); }),
@@ -270,5 +275,5 @@
   A.applyResponse = applyResponse; A.catalog = catalog; A.clear = clear; A.el = el; A.jsonParse = jsonParse;
   A.lsGet = lsGet; A.lsRemove = lsRemove; A.lsSet = lsSet; A.persistState = persistState; A.plural = plural;
   A.renderAchievements = renderAchievements; A.send = send; A.setStatus = setStatus; A.showToast = showToast;
-  A.startEngine = startEngine;
+  A.startEngine = startEngine; A.level = level; A.hintsOn = hintsOn;
 })();
