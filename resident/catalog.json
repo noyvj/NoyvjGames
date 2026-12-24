@@ -11,11 +11,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A case has: a model type, a training pile, an input, Pip's computed output and confidence, the truth (what a careful person would say), and the intended failure kind if Pip is wrong. Some cases are Fine (to keep the player honest).",
    "listed": false,
    "name": "AI Mistakes",
-   "pitch": "a very small, very honest machine called Pip makes guesses; you check each one, decide whether it is a mistake, and say why, then change what it learned and watch it fix itself.",
+   "pitch": "A small, honest machine called Pip makes guesses. Check each one, decide whether it is a mistake, say why, then change what it learned and watch the answer move. Invented data, nothing timed or lost.",
    "slug": "ai-mistakes"
   },
   {
@@ -65,7 +65,7 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Parts: wire, battery, resistor, lamp, LED (with a resistor warning), switch, push button, potentiometer, capacitor, diode, ground, voltmeter, ammeter, buzzer-lamp (visual only).",
    "listed": false,
    "name": "Circuit Playground",
@@ -218,11 +218,11 @@
   },
   {
    "adapter": false,
-   "built": false,
-   "how": "Classic tower defense: place and upgrade defenses along a winding path against escalating waves; chase a personal-best wave-survived count. Arcade-strategy fun, leaderboard-friendly, no narrative or lesson. Fun-first; no BCM tag.",
+   "built": true,
+   "how": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, you read the forecast and place towers on stone plinths, then send the wave. Nothing is timed.",
    "listed": false,
    "name": "Last Line",
-   "pitch": "Classic tower defense: place and upgrade defenses along a winding path against escalating waves; chase a personal-best wave-survived count. Arcade-strategy fun, leaderboard-friendly, no narrative or lesson. Fun-first; no BCM tag.",
+   "pitch": "Turn-based tower defense in a living hedge maze: the hedge grows and dies back between waves, you read the forecast and place towers on stone plinths, then send the wave. Nothing is timed.",
    "slug": "last-line"
   },
   {
@@ -272,11 +272,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A brief has 1 to 3 parts; each part has constraints on properties (at least, at most, between) and sometimes an ordering rule (\"lightest that meets the limits\"). A pick satisfies a part if all its constraints hold.",
    "listed": false,
    "name": "Material Match",
-   "pitch": "a station workshop needs a hammer head, a window and a hull plate; the right material is on the shelf, and its numbers will tell you which.",
+   "pitch": "A quiet workshop puzzle: pick the right material for a hammer head, a window or a hull plate from real properties, each read from a named source. Nothing is timed.",
    "slug": "material-match"
   },
   {
@@ -317,11 +317,11 @@
   },
   {
    "adapter": false,
-   "built": false,
-   "how": "a space roguelike built around the Reactor Ring (no deck). The rest of this paragraph is the round-2 framing: draft a run-specific build each attempt, fight through procedurally arranged encounters of escalating difficulty, permadeath-and-retry.",
+   "built": true,
+   "how": "A space skill-tree puzzle: arrange modules on your ship's Reactor Ring, watch what the enemy will do, swap and overclock. No deck, no luck, nothing lost.",
    "listed": false,
    "name": "Overclock",
-   "pitch": "a space roguelike built around the Reactor Ring (no deck). The rest of this paragraph is the round-2 framing: draft a run-specific build each attempt, fight through procedurally arranged encounters of escalating difficulty, permadeath-and-retry.",
+   "pitch": "A space skill-tree puzzle: arrange modules on your ship's Reactor Ring, watch what the enemy will do, swap and overclock. No deck, no luck, nothing lost.",
    "slug": "overclock"
   },
   {

@@ -319,3 +319,12 @@ Recommended: yes unless the wording reads oddly when you play it.
 ### OC1. Overclock (not on the hub yet): difficulty is on the easy side. A player who looks one turn ahead clears 11 of 12 sectors. Keep it, or raise enemy health and tighten par?
 
 Recommended: keep it (you asked for games that are easy to 100%).
+
+### Oh1. Resident (Ohm): create its account on the site with a username starting `aitest` (keeps its saves out of statistics), then put the sign-in in `.resident-account` (format in resident/README.md). Done?
+
+Recommended: do it when you want Ohm to have save files; everything else works without it.
+
+### Oh2. Resident (Ohm): the learned-only rule is in, but Ohm still starts with a grudge against one Signal corner (A1), as the plan says. Keep that starting grudge?
+
+Recommended: drop it, so every dislike comes from play.
+
