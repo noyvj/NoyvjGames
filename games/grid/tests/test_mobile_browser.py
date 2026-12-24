@@ -162,3 +162,26 @@ def test_long_press_on_a_gauge_explains_it_with_recent_values(base):
         assert sheet.is_visible()
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+def test_dragging_along_the_chart_reads_each_round(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        for element_id in ["coal-build-button"] + ["advance-round-button"] * 4:
+            click(page, element_id)
+        page.locator("#supplychart-graphic").scroll_into_view_if_needed()
+        page.wait_for_timeout(300)
+        drag = """share => { const g = document.getElementById('supplychart-graphic'); const b = g.getBoundingClientRect();
+          for (const name of ['pointerdown', 'pointermove']) g.dispatchEvent(new PointerEvent(name, {bubbles: true,
+            pointerId: 3, isPrimary: true, pointerType: 'touch', clientX: b.left + b.width * share, clientY: b.top + 60})); }"""
+        page.evaluate(drag, 0.0)
+        bubble = page.locator("#m-chart-bubble")
+        assert bubble.is_visible() and "Round 1:" in bubble.inner_text()
+        page.evaluate(drag, 1.0)
+        assert "forecast" in bubble.inner_text()
+        page.focus("#supplychart-graphic")
+        page.keyboard.press("ArrowLeft")
+        assert "Round 5 (forecast)" in bubble.inner_text()
+        assert page.locator("#m-chart-bubble").bounding_box()["width"] <= 320
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

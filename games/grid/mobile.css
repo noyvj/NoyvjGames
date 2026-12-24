@@ -78,4 +78,10 @@
   .m-gauge-help { width: 100%; min-height: 44px; justify-content: center; }
   .m-gauge-values { margin: 0.3rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
   .m-sheet-body .m-gauge-now { font-weight: 700; }
+
+  /* R4-GRMO-3: reading the chart by touch. */
+  .m-chart-holder { position: relative; padding-top: 3rem; }
+  html:not([data-layout="pc"]) .supplychart-graphic { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html:not([data-layout="pc"]) .m-bubble.m-only:not([hidden]) { display: block !important; position: absolute; top: 0; max-width: 100%; box-sizing: border-box; padding: 0.3rem 0.6rem; border-radius: 10px; border: 1px solid rgba(216, 164, 92, 0.6); background: #16151d; color: #f2f2f7; font-size: 0.78rem; line-height: 1.3; pointer-events: none; width: 15rem; }
+  .sc-cursor { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 2 3; }
 }
