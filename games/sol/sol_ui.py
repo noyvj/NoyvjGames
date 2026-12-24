@@ -11,9 +11,11 @@ from sol_codex import goals_list
 from sol_econ import generator_cost, production_multiplier, recycler_cost, research_node_cost, research_node_status, _yield_multiplier
 from sol_overview import update_overview_display
 from sol_panels import update_governor_report_display
+from sol_planner import _add_build_step, update_build_plan_display
+from sol_rhythm import CHAINS
 from sol_rules import (
-    PLANETS, PLANET_DISPLAY_NAMES, RESEARCH_NODES, RESEARCH_TIERS, SPECIALIZATION_OUTPUT_BONUS, TERRAFORM_MAX,
-    _specialization, planet_state, prestige_has, researched_nodes,
+    BUILD_PLAN_MAX_LEN, PLANETS, PLANET_DISPLAY_NAMES, RESEARCH_NODES, RESEARCH_TIERS, SPECIALIZATION_OUTPUT_BONUS,
+    TERRAFORM_MAX, _specialization, build_plan, planet_state, prestige_has, researched_nodes,
 )
 from sol_runmods import anomaly_factor, megaproject_factor, sky_city_bonus_per_city
 from sol_scarcity import scarcity_yield
@@ -100,3 +102,30 @@ def ui_travel(planet):
     update_overview_display()
     update_governor_report_display()
     return bool(moved)
+
+
+def ui_plan_step(text):
+    """Adds a Build Plan step once. False when it is already there or the plan is full."""
+    text = str(text).strip()[:BUILD_PLAN_MAX_LEN]
+    if any(step["text"] == text for step in build_plan):
+        return False
+    added = _add_build_step(text)
+    update_build_plan_display()
+    return added
+
+
+def ui_plan_remove(text):
+    for index, step in enumerate(build_plan):
+        if step["text"] == text:
+            del build_plan[index]
+            update_build_plan_display()
+            return True
+    return False
+
+
+def ui_chains_for(kind, planet):
+    """Positions (in the Chain Reactions page's order) of the chains that use this action on this world."""
+    return json.dumps([
+        index for index, chain in enumerate(CHAINS)
+        if any(step == kind and where in (None, "*", planet) for step, where in chain["steps"])
+    ])
