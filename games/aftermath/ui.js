@@ -511,7 +511,6 @@
     if (window.NOYVJ_LAYOUT === "pc" && ui) ui.element.querySelector("details").open = false;   // the Desktop page does not scroll
     const wanted = {};   // checkbox id -> the state it should take when it can be changed
     function apply() {
-      if (!document.getElementById("fog-toggle")) return;   // the engine has not built the Run options yet
       Object.keys(wanted).forEach(function (id) {
         const box = document.getElementById(id);
         if (!box || box.disabled) return;

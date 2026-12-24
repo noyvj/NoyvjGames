@@ -119,8 +119,10 @@ def walk_numbers(obj, path=""):
 # Extra paths that may legitimately be negative in one game (regex over the state path). Used by the smoke
 # tests and by scripts/generate-save-fixtures.py.
 # Lighthouse: a night's reputation change is a signed delta by design.
+# Saboteur Puzzle: a notebook cell is -1 (ruled out), 0 or 1.
 # Slingshot: a burn's pass side is a signed value (which side of the body the craft goes by).
-SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$"}
+SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$",
+             "saboteur-puzzle": r"/attempts/[^/]+/marks/g/"}
 
 
 def state_problems(state, signed_ok=(), where=""):
