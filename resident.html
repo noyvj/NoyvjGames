@@ -9,7 +9,7 @@
 <!-- Deliberately not linked from the hub nav or listed anywhere except the owner-only menu that
      shared/owner-links.js builds for the signed-in owner (same as the other owner pages), and not in
      sitemap.xml. Reads three owner notes written by resident/sync.py on the owner's Mac
-     (GET /owner/notes/resident-state, resident-diary and resident-usage, with the owner's session token) and
+     (GET /owner/notes/resident-state, resident-diary, resident-usage and resident-dreams, with the owner's session token) and
      shows them as plain text: moods, biases, the diary, memories and a usage line. Nothing is written from
      here yet (the wish buttons are RES-7). Text only: no art, no animation. -->
 <link rel="icon" href="icons/icon-192.png">
@@ -61,6 +61,12 @@
       <p class="muted" id="wishes-note">No wish buttons yet.</p>
       <!-- RES-7: the single active wish and its finish / dismiss buttons go inside this container. -->
       <div id="wishes-body"></div>
+    </section>
+
+    <section aria-labelledby="h-dreams">
+      <h2 id="h-dreams">Dream journal <span class="count" id="dream-count"></span></h2>
+      <p class="muted">Each dream joins two or three real memories, quoted underneath.</p>
+      <div id="dreams"></div>
     </section>
 
     <section aria-labelledby="h-diary">

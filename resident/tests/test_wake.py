@@ -49,14 +49,14 @@ def test_a_wake_writes_state_diary_and_usage(tmp_path):
         assert (tmp_path / name).exists()
     state, notes = st.load_state(str(tmp_path / "state.json"))
     assert notes == [] and state["history"]["sessions"] == 1 and state["counters"]["wakes"] == 1
-    assert len(state["memories"]) == 1 and state["memories"][0]["id"] == "m0001"
+    assert len(state["memories"]) == 2 and state["memories"][0]["id"] == "m0001"
     assert state != st.default_state() and state["moods"] != st.default_state()["moods"]
     diary_text = (tmp_path / "diary.md").read_text(encoding="utf-8")
     assert diary_text.startswith("# Ohm's diary") and "## 2026-12-23, wake 1 of 2" in diary_text
     records = UsageLog(str(tmp_path)).read()
     assert len(records) == 1 and records[0]["kind"] == "wake"
     rec = records[0]
-    assert rec["calls"] == res["calls"] == res["moves"] + 1  # every pick is a call, plus one for the diary
+    assert rec["calls"] == res["calls"] == res["moves"] + 2  # every pick is a call, plus the dream and the diary
     assert rec["moves"] == res["moves"] and rec["provider"] == "fake" and rec["wake_of_day"] == 1
     assert len(rec["call_log"]) == rec["calls"] and rec["call_log"][-1] == ["diary", 0.25]   # every call and its seconds
     assert rec["seconds"] == 0.25 * (2 * rec["calls"] + 1)
@@ -122,14 +122,14 @@ def test_forty_moves_per_game_is_enforced(tmp_path, monkeypatch):
     res = run(tmp_path, mode="daily_hard", date="2026-12-23")
     assert res["moves"] == 40 and res["capped"].startswith("move cap")
     assert res["signals"]["finished"] and not res["signals"]["won"] and res["signals"]["capped"]
-    assert res["calls"] == 41 and "ended it" not in res["diary_entry"] and "ran out of room" in res["diary_entry"]
+    assert res["calls"] == 42 and "ended it" not in res["diary_entry"] and "ran out of room" in res["diary_entry"]
 
 
 def test_eighty_model_calls_per_wake_is_enforced(tmp_path, monkeypatch):
     monkeypatch.setattr(wake, "FakePlayer", Stubborn)
     res = run(tmp_path, mode="daily_hard", date="2026-12-23", caps=caps_mod.Caps(max_moves=500))
-    assert res["calls"] == 80 and res["moves"] == 79 and "model-call cap" in res["capped"]
-    assert UsageLog(str(tmp_path)).read()[0]["calls"] == 80
+    assert res["moves"] == 80 - wake.RESERVE and "model-call cap" in res["capped"] and res["calls"] <= 80
+    assert UsageLog(str(tmp_path)).read()[0]["calls"] == res["calls"]
 
 
 def test_a_small_call_cap_still_ends_cleanly(tmp_path):

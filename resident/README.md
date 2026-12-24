@@ -47,6 +47,7 @@ folder installs nothing. No live model has been called yet: the tests use stub s
 | `state.json` | moods, biases, memories, history | versioned (`schema`), written atomically; a corrupt file is copied to `state.json.corrupt` and the defaults are used, never a crash |
 | `diary.md` | one entry per wake, newest at the bottom | plain markdown |
 | `diary.jsonl` | the same diary entries as structured records (id, date, wake, text, mood numbers); what the sync reads | one JSON line per wake, written next to `diary.md` |
+| `dreams.json` | the dream journal (the newest 200); every dream cites the memory ids it used | a model dream without two real citations is rejected, retried once, then dropped |
 | `usage.jsonl` | one JSON line per wake: provider, calls, each call's seconds, moves, mode, seed | also what the wakes-per-day cap reads |
 
 ## Sync to the owner page (RES-4)
@@ -63,6 +64,7 @@ private notes in the owner notes store (`GET/PUT /owner/notes/<key>`, 1 MB each;
 | `resident-state` | moods, biases, memories, history, counters, `wish` (a null placeholder until RES-7) |
 | `resident-diary` | newest diary entries (id, date, wake, text, mood snapshot); oldest dropped first when too big; each text cut at 4,000 chars |
 | `resident-usage` | the newest 200 usage records |
+| `resident-dreams` | the dream journal |
 
 Merge, so a second machine does not wipe the first: diary and usage are unions by id/record; state takes the scalars from
 the side with the newer `updated`, unions the memories and never overwrites `wish`/`wishes` (the owner page's keys). The

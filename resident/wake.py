@@ -7,11 +7,11 @@
 One wake: load the state, pick a mode from the moods and the style fit (or take --mode), play ONE game with the chosen
 model (model.py: fake, ollama or claude) under the caps, fold the session into the state (moods, biases, history, one memory), save it, append one
 diary entry and one usage record. Everything is a local file in --state-dir (default resident/data/, git-ignored):
-state.json, diary.md, usage.jsonl. Nothing is posted anywhere: the game is a local copy of the engine.
+state.json, diary.md, dreams.json, usage.jsonl. Nothing is posted anywhere: the game is a local copy of the engine.
 
 Caps (resident/caps.py), all enforced here:
   40 moves per game (every pick counts, legal or not)
-  80 model calls per wake (every player pick and the diary writer; 1 call is reserved for the diary)
+  80 model calls per wake (every pick, dream and diary; a few calls are reserved for what comes after the game)
   2 wakes per day (counted from usage.jsonl by the real UTC day the wake happens)
 
 Exit codes: 0 done, 2 bad arguments (or a provider or mode that is not available), 3 the daily wake cap is reached,
@@ -33,7 +33,7 @@ import zlib
 if __package__ in (None, ""):  # run as a script: make `import resident` work
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from resident import diary, fit, prompts, state as st  # noqa: E402
+from resident import diary, dreams, fit, memory, prompts, state as st  # noqa: E402
 from resident.caps import Caps  # noqa: E402
 from resident.games.signal_adapter import MODES, SignalGame  # noqa: E402
 from resident.model import PROVIDERS, Calls, ModelError, Request, load_settings, make_model  # noqa: E402
@@ -47,6 +47,7 @@ STATE_FILE = "state.json"
 DAILY_MODES = ("daily_easy", "daily_hard")
 DIARY_CALLS = 1  # model calls reserved for writing the diary entry
 DIARY_LIMIT = 1500  # characters of model prose kept in one entry
+RESERVE = DIARY_CALLS + dreams.ATTEMPTS  # calls the game may not use: the diary and the dream
 GAME = "signal"
 
 
@@ -80,23 +81,6 @@ def _pick_reason(state, scores, mode, chosen_by_user):
     if moods["curiosity"] >= 0.6 and mode not in hist["recent_modes"]:
         return "I was curious about it."
     return "It had the most room for careful play."
-
-
-def _memory_text(signals, label_by_key, triggers):
-    """One templated specific moment from the session."""
-    mode = signals["mode"]
-    log = signals["ping_log"]
-    if signals["par_beaten"]:
-        return "Beat par on %s: %d pings against par %d." % (mode, signals["pings_used"], signals["par"])
-    if triggers and log:
-        key = triggers[0]
-        return "Met %s while playing %s. Still do not like it." % (label_by_key.get(key, key), mode)
-    if signals["finished"] and not signals["won"]:
-        return "Lost %s after %d pings. %d percent of the markers were right." % (
-            mode, signals["pings_used"], int(round(signals["fraction_solved"] * 100)))
-    if log:
-        return "Opened %s with %s, which read %d, and finished in %d pings." % (mode, log[0][0], log[0][1], signals["pings_used"])
-    return "Played %s and used %d pings." % (mode, signals["pings_used"])
 
 
 def _write_entry(calls, state, ctx, seed):
@@ -168,7 +152,7 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     game = SignalGame(mode, date=puzzle_date, seed=seed)
     try:
         transcript, info = play_game(game, ModelPlayer(calls, state), max_moves=caps.max_moves,
-                                     budget=calls.reserved(DIARY_CALLS))
+                                     budget=calls.reserved(RESERVE))
     except ModelError as exc:
         log.append({"kind": "failed", "at": now.isoformat(), "day": day, "provider": model.name, "reason": str(exc),
                     "calls": len(calls.log), "call_log": calls.log})
@@ -185,14 +169,18 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
     if state["biases"]["grudge"]:
         grudge_key = state["biases"]["grudge"]["key"]
         label_by_key[grudge_key] = state["biases"]["grudge"]["label"]
-    memory = st.add_memory(state, _memory_text(signals, label_by_key, facts["triggers"]), GAME,
-                           [mode, result["verdict"]] + facts["triggers"], now=now.isoformat())
+    kept = [st.add_memory(state, text, GAME, [mode, result["verdict"]] + facts["triggers"], now=now.isoformat())
+            for text in memory.moments(signals, label_by_key, facts["triggers"])]
+    news = []
+    dream, dreams_rejected = dreams.dream(calls, state, state_dir, seed, day, wake_of_day, keep=DIARY_CALLS)
+    if dream:
+        news.append("I had a dream. It is in the dream journal.")
 
     ctx = {
         "day": day, "wake_of_day": wake_of_day, "max_wakes": caps.max_wakes_per_day, "mode": mode,
         "pick_reason": reason, "signals": signals, "fit": result,
         "triggers": [(label_by_key[k], "grudge" if grudge_key == k else "dislike") for k in facts["triggers"] if k in label_by_key],
-        "moods": state["moods"], "history": state["history"], "memory_text": memory["text"],
+        "moods": state["moods"], "history": state["history"], "memory_text": kept[0]["text"], "news": news,
         "mistakes_today": st.mistakes_in(signals), "moves": info["moves"],
     }
     entry = _write_entry(calls, state, ctx, seed)
@@ -205,6 +193,8 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
               "wake_of_day": wake_of_day, "calls": len(calls.log), "moves": info["moves"], "seconds": seconds,
               "provider": model.name, "model": model.detail, "call_log": calls.log, "won": signals["won"],
               "capped": info["capped"]}
+    if dreams_rejected:
+        record["dreams_rejected"] = dreams_rejected
     if calls.errors:
         record["model_errors"] = calls.errors[:5]
     log.append(record)
@@ -213,7 +203,7 @@ def run_wake(state_dir, fake=True, mode=None, date=None, seed=None, caps=None, c
         "moves": info["moves"], "seconds": seconds, "capped": info["capped"], "diary_entry": entry,
         "transcript": transcript.render(), "state": state, "notes": notes, "wake_of_day": wake_of_day,
         "paths": {"state": state_path, "diary": diary_path, "usage": log.path}, "provider": model.name,
-        "model_errors": list(calls.errors),
+        "model_errors": list(calls.errors), "memories": kept, "dream": dream, "news": news,
     }
 
 

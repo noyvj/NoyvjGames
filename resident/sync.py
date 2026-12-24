@@ -34,12 +34,16 @@ import urllib.request
 import zlib
 
 from resident import diary as diary_mod
+from resident import books
 from resident import state as st
 
 DEFAULT_BASE_URL = "https://noyvjgames.fastapicloud.dev"
 NOTE_STATE = "resident-state"
 NOTE_DIARY = "resident-diary"
 NOTE_USAGE = "resident-usage"
+NOTE_DREAMS = "resident-dreams"
+# Notes that hold a list of records with ids: (note, local file, list name)
+ITEM_NOTES = ((NOTE_DREAMS, "dreams.json", "dreams"),)
 NOTE_VERSION = 1
 SERVER_NOTE_LIMIT = 1000000          # the backend's cap per note (app/routes_owner.py), counted on ASCII-escaped JSON
 NOTE_SIZE_CAP = 600000               # what this module keeps a note under, well below the server's limit
@@ -209,6 +213,9 @@ def local_snapshots(state_dir, machine):
     usage = UsageLog(state_dir).read()
     if usage:
         out["usage"] = {"version": NOTE_VERSION, "updated": str(usage[-1].get("at") or ""), "records": usage[-MAX_USAGE_RECORDS:]}
+    for _key, name, list_key in ITEM_NOTES:
+        items = books.read_items(state_dir, name, list_key)
+        out[list_key] = {"version": NOTE_VERSION, list_key: items} if items else None
     return out
 
 
@@ -293,6 +300,24 @@ def merge_usage(remote, local):
     return {"version": NOTE_VERSION, "updated": updated, "records": records[-MAX_USAGE_RECORDS:]}
 
 
+def merge_items(remote, local, list_key):
+    """Union by id. A closed record beats an open one (so an old copy cannot reopen it), else this machine's wins."""
+    by_id = {}
+    for source in (remote, local):
+        for item in _list((source or {}).get(list_key)):
+            if isinstance(item, dict) and isinstance(item.get("id"), str):
+                old = by_id.get(item["id"])
+                if old is not None and _closed(old) and not _closed(item):
+                    continue
+                by_id[item["id"]] = item
+    items = sorted(by_id.values(), key=lambda i: (str(i.get("created") or i.get("date") or ""), i["id"]))
+    return {"version": NOTE_VERSION, list_key: items}
+
+
+def _closed(item):
+    return item.get("status") not in (None, "active", "open")
+
+
 def fit_to_size(value, list_key, limit=NOTE_SIZE_CAP):
     """Drop the oldest items of ``value[list_key]`` (the front of the list) until the note is under ``limit`` bytes; the newest one always stays."""
     items = value.get(list_key)
@@ -306,6 +331,9 @@ def fit_to_size(value, list_key, limit=NOTE_SIZE_CAP):
 # ------------------------------------------------------------------------------------------------ the sync
 
 def _describe(key, value):
+    for note, _name, list_key in ITEM_NOTES:
+        if key == note:
+            return "%s %d" % (list_key, len(_list((value or {}).get(list_key))))
     if key == NOTE_DIARY:
         return "diary %d entries" % len(_list((value or {}).get("entries")))
     if key == NOTE_USAGE:
@@ -338,6 +366,8 @@ def sync_resident(state_dir, base_url=None, admin_token="", owner_token="", mach
     notes = {}
     plan = ((NOTE_STATE, "state", merge_state, "memories"), (NOTE_DIARY, "diary", merge_diary, "entries"),
             (NOTE_USAGE, "usage", merge_usage, "records"))
+    for note, _name, list_name in ITEM_NOTES:
+        plan += ((note, list_name, lambda r, mine, k=list_name: merge_items(r, mine, k), list_name),)
     for key, slot, merger, list_key in plan:
         if local[slot] is None:
             continue

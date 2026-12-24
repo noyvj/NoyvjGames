@@ -36,8 +36,8 @@ class ModelStub:
                     answer = {"message": {"role": "assistant", "content": text}, "done": True}
                 else:
                     text = outer.reply(body["system"], body["messages"][0]["content"])
-                    answer = {"stop_reason": outer.stop_reason, "content": [{"type": "thinking", "thinking": ""},
-                                                                           {"type": "text", "text": text}]}
+                    blocks = [{"type": "thinking", "thinking": ""}, {"type": "text", "text": text}]
+                    answer = {"stop_reason": outer.stop_reason, "content": blocks}
                 raw = json.dumps(answer if outer.status == 200 else {"error": "x " + KEY}).encode("utf-8")
                 self.send_response(outer.status)
                 self.send_header("Content-Length", str(len(raw)))

@@ -14,7 +14,7 @@
   "use strict";
   const API = "https://noyvjgames.fastapicloud.dev";
   const TOKEN_KEY = "hub_bearer_token";
-  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage" };
+  const NOTES = { state: "resident-state", diary: "resident-diary", usage: "resident-usage", dreams: "resident-dreams" };
   const PAGE = 20;
   const MOODS = [
     ["boredom", "Boredom", "how much it wants a change"],
@@ -176,6 +176,25 @@
     }
   }
 
+  function renderDreams(note) {
+    const box = $("dreams");
+    box.replaceChildren();
+    const dreams = isObj(note) ? arr(note.dreams).filter((d) => isObj(d) && typeof d.text === "string") : [];
+    $("dream-count").textContent = dreams.length ? "(" + dreams.length + ")" : "";
+    if (!dreams.length) { box.appendChild(el("p", "muted", "No dreams yet.")); return; }
+    for (const d of dreams.slice().reverse().slice(0, PAGE)) {
+      const art = el("article", "entry");
+      art.append(el("h3", null, str(d.date, 10) || "undated"), el("p", "text", str(d.text, 800)));
+      const quoted = arr(d.quoted).filter((q) => isObj(q) && typeof q.text === "string");
+      if (quoted.length) {
+        const ul = el("ul", "quoted");
+        for (const q of quoted) ul.appendChild(el("li", null, str(q.id, 12) + ": " + str(q.text, 300)));
+        art.appendChild(ul);
+      }
+      box.appendChild(art);
+    }
+  }
+
   function sortedDiary(note) {
     const entries = isObj(note) ? arr(note.entries).filter((e) => isObj(e) && typeof e.text === "string") : [];
     return entries.sort((a, b) => {
@@ -203,8 +222,8 @@
       show("problem"); setStatus("");
       return;
     }
-    const [state, diary, usage] = await Promise.all([loadNote(NOTES.state, bearer), loadNote(NOTES.diary, bearer), loadNote(NOTES.usage, bearer)]);
-    const results = [state, diary, usage];
+    const results = await Promise.all(Object.values(NOTES).map((key) => loadNote(key, bearer)));
+    const [state, diary, usage, dreams] = results;
     const failed = results.filter((r) => !r.ok).map((r) => r.reason);
     if (failed.length === results.length) {
       $("problem-text").textContent = "The server did not answer for " + failed.join(", ") + ". Nothing is shown rather than something out of date.";
@@ -220,6 +239,7 @@
     renderMoods(stateValue);
     renderLikes(stateValue);
     renderUsage(usage.ok ? usage.value : null);
+    renderDreams(dreams.ok ? dreams.value : null);
     renderDiary();
     renderMemories(stateValue);
     show("content");
