@@ -222,6 +222,9 @@ class RegionState:
         # (or rescue) pulled the projected next-round acceleration back under
         # the critical tier. Transient: never saved.
         self.just_pulled_back = False
+        # R4-THMO-9: units bought through invest() this round, and in the round before, so "Skip ahead" can repeat them.
+        self.round_buys = {}
+        self.last_buys = {}
         # G-16: the feedback dampening in effect at the end of each round, parallel to
         # temperature_history (older saves have none, which the hover readout says plainly).
         self.dampening_history = []
@@ -321,6 +324,7 @@ class RegionState:
         was_headed_critical = intervention and self.projected_next_acceleration() >= CRITICAL_ACCELERATION_FACTOR
         self.funds -= cost
         self.capacity[category] += 1
+        self.round_buys[category] = self.round_buys.get(category, 0) + 1
         if intervention:
             self.just_invested_intervention = True
             if was_headed_critical and self.projected_next_acceleration() < CRITICAL_ACCELERATION_FACTOR:
@@ -478,6 +482,7 @@ class RegionState:
         self.counterfactual_temperature += counterfactual_rate
 
         self.round_number += 1
+        self.last_buys, self.round_buys = self.round_buys, {}
         self.temperature_history.append(self.temperature)
         self.dampening_history.append(round(self.feedback_dampening_fraction(), 3))
         self.acceleration_history.append(round(self.acceleration_factor(), 3))

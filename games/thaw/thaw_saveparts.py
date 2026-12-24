@@ -351,6 +351,7 @@ def _apply_region_state(r, data):
     else:
         r.acceleration_history = []
     r.just_pulled_back = False
+    r.round_buys, r.last_buys = {}, {}  # R4-THMO-9: not part of the save (see thaw_handlers.skip_ahead)
     saved_damp = data.get("dampening_history")
     if (
         isinstance(saved_damp, list)

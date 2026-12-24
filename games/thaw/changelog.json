@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "On a phone: a bottom tab bar for the four regions (swipe sideways too), a log you can clear by swiping cards away, two regions overlaid on one chart by pinching or tapping them, and Skip ahead 3 rounds with one summary. Old saves load as they were."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy writes the next-round preview out under Advance Round. Hard switches hard mode on (no previews or forecast planner), which only changes before round 1. No numbers or medal bars change, every achievement stays open and old saves load as they were."
   },
   {
