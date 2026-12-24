@@ -150,7 +150,7 @@ def test_the_five_minute_set_button_runs_ten_words_and_shows_a_summary(page):
 def test_the_games_tab_is_a_lobby_of_large_cards_with_best_scores(page):
     page.click("#champ-tabs [data-tab=games]")
     cards = page.locator("#champ-sheet .champ-game-card")
-    assert cards.count() == 15
+    assert cards.count() == 16
     assert cards.nth(0).bounding_box()["height"] >= 80 and cards.nth(0).bounding_box()["width"] > 270
     page.click("#champ-tabs [data-tab=farm]")
     page.evaluate("() => { document.getElementById('blitz-score-display').innerText = 'Score: 240'; }")
@@ -226,3 +226,41 @@ def test_gender_garden_sorts_a_noun_by_tapping_a_bed(page):
     page.click("#champ-tabs [data-tab=games]")
     page.click("#champ-tabs [data-tab=farm]")
     page.wait_for_selector("#gg-panel", state="hidden")
+
+
+def test_tutorial_remix_takes_a_round_by_tapping_and_typing(page):
+    page.click("#champ-tabs [data-tab=games]")
+    page.click("#champ-sheet [data-for=remix-toggle-button]")
+    page.click("#remix-start-button")
+    for _ in range(40):
+        if page.locator("#remix-again-button").count():
+            break
+        if page.locator("#remix-input").count():
+            page.fill("#remix-input", "Tu")
+            page.click("#remix-panel .accent-key >> nth=0")
+            assert page.input_value("#remix-input") == "Tué"
+            page.press("#remix-input", "Enter")
+        elif page.locator("#remix-option-0").count():
+            page.click("#remix-option-0")
+        else:
+            french = page.locator("#remix-panel [id^=remix-fr-]:not([disabled])")
+            french.first.click()
+            for index in range(4):
+                english = page.locator(f"#remix-en-{index}")
+                if english.is_enabled():
+                    english.click()
+                    if page.locator(f"#remix-en-{index}").count() == 0 or page.locator(f"#remix-en-{index}").is_disabled():
+                        break
+    assert page.locator("#remix-again-button").count() == 1
+    page.click("#champ-tabs [data-tab=farm]")
+    page.click("#champ-tabs [data-tab=farm]")
+
+
+def test_the_floating_home_card_goes_away_at_the_first_touch_elsewhere(page, base):
+    fresh = page.context.new_page()
+    fresh.goto(base + "index.html#play")
+    fresh.wait_for_selector("#champ-home", state="visible", timeout=90000)
+    fresh.wait_for_selector("#champ-tabs", state="visible", timeout=90000)
+    fresh.click("#champ-tabs [data-tab=study]")
+    assert fresh.locator("#champ-home").count() == 0
+    fresh.close()

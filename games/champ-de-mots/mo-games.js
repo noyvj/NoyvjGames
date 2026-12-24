@@ -10,7 +10,7 @@
     ["racer", "🏁", "Race the rival with verbs"], ["boutique", "👗", "Serve clothes and colours"], ["cafe", "☕", "Take café orders"],
     ["pairs", "🧩", "Match French and English"], ["gaps", "🕳️", "Fill the grammar gap"], ["listenpick", "🎧", "Hear it, pick it"],
     ["wordorder", "🔀", "Put the words in order"], ["amis", "🎭", "Spot the false friends"],
-    ["gg", "🌷", "Sort nouns into le and la beds"], ["crossword", "✏️", "Today's mots croisés"],
+    ["gg", "🌷", "Sort nouns into le and la beds"], ["remix", "🔁", "Tutorial formats, your weeks"], ["crossword", "✏️", "Today's mots croisés"],
     ["market", "🧺", "Market day"], ["village", "🏘️", "Village requests"], ["voyage", "⛵", "A voyage"],
   ];
 

@@ -7,3 +7,5 @@
 .gg-bed--f { background: #4d3050; border-color: #8c5c90; }
 .gg-bed-title { margin: 0 0 0.3rem; font-size: 0.95rem; color: inherit; }
 .gg-plant { display: inline-block; margin: 0.1rem 0.35rem 0.1rem 0; font-size: 0.85rem; overflow-wrap: anywhere; }
+.remix-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.remix-pairs button { min-width: 0; min-height: 3rem; margin: 0; white-space: normal; overflow-wrap: anywhere; }

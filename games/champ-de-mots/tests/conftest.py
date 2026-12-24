@@ -172,6 +172,8 @@ ELEMENT_IDS = [
     "matrix-panel",
     "gg-toggle-button",
     "gg-panel",
+    "remix-toggle-button",
+    "remix-panel",
     "crossword-toggle-button",
     "crossword-panel",
     "layout-toggle-button",

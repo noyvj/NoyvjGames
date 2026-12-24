@@ -176,6 +176,11 @@
       "Gender Garden"
     ],
     [
+      "remix-panel",
+      "remix-toggle-button",
+      "Tutorial Remix"
+    ],
+    [
       "layout-panel",
       "layout-toggle-button",
       "Farm layout"
@@ -355,6 +360,7 @@
       "#matrix-toggle-button",
       "#crossword-toggle-button",
       "#gg-toggle-button",
+      "#remix-toggle-button",
       "#layout-toggle-button",
       "#market-toggle-button",
       "#village-toggle-button",
