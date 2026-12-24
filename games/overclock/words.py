@@ -40,6 +40,18 @@ def intent_long(kind, value):
     return "It does nothing."
 
 
+# What each kind of log line is about, so the Desktop page can point at it.
+LOG_TARGETS = {"fire": "ring", "offline": "ring", "jam": "ring", "hit": "enemy", "mend": "enemy", "guard": "enemy", "won": "enemy", "struck": "hull",
+               "heal": "hull", "meltdown": "heat", "heat": "heat", "cool": "heat", "flare": "heat", "shield": "status", "mark": "status",
+               "decoy": "status", "decoyed": "intent", "charge": "intent", "lost": "hull"}
+
+
+def turn_targets(log):
+    """One {on, module} for every line of turn_lines(log), in the same order."""
+    return [{"on": LOG_TARGETS[kind], "module": detail if LOG_TARGETS[kind] == "ring" else ""}
+            for kind, _number, detail in log if kind in LOG_TARGETS]
+
+
 def turn_lines(log):
     """Turn the engine's log into short sentences."""
     out = []

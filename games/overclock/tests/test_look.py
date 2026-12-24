@@ -53,3 +53,15 @@ def test_arranging_preview_lists_the_neighbour_effects_of_a_move():
     placed = ask(game, about="arrange", b=0, module="repair")
     assert placed["lines"][0] == "Repair goes to slot 1."
     assert ask(game, about="arrange", a=0, b=0) is None and ask(game, about="arrange", b=0, module="nope") is None
+
+
+def test_every_log_line_has_a_target():
+    from words import turn_lines, turn_targets
+    game = fighting()
+    game.fire(True)
+    log = game.run.log
+    assert len(turn_targets(log)) == len(turn_lines(log))
+    assert turn_targets(log)[0] == {"on": "ring", "module": "laser"}
+    for _ in range(4):
+        game.fire(False)
+        assert len(turn_targets(game.run.log)) == len(turn_lines(game.run.log))

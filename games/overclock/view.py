@@ -4,7 +4,7 @@ import skill_tree
 from content import CONTENT
 from engine import CHARGE, ID, MELT_LIMIT, OFF, Fight
 from run import COOL_LIMIT, MAX_COPIES, MEDAL_NAMES, MEDALS
-from words import intent_long, intent_text, name_of, turn_lines
+from words import intent_long, intent_text, name_of, turn_lines, turn_targets
 
 
 def slot_rows(slots, fight=None):
@@ -82,7 +82,7 @@ def run_view(run, intents_shown):
         "can_undo": run.phase == "fight" and bool(run.swapped),
         "intents": [{"kind": k, "value": v, "text": intent_text(k, v, preview.ring), "long": intent_long(k, v)}
                     for k, v in preview.intents(intents_shown)],
-        "log": turn_lines(run.log),
+        "log": turn_lines(run.log), "log_targets": turn_targets(run.log),
     }
     if run.phase == "fight":
         top = preview.ring[0]

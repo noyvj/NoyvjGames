@@ -179,3 +179,20 @@ def test_a_module_can_be_dragged_from_the_shelf_between_fights(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_pressing_a_log_line_rings_what_happened(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            engage(page)
+            page.click("#fire-button")
+            page.click('#log-list button:has-text("Enemy takes")')
+            assert page.locator(".enemy-card.log-lit").count() == 1
+            page.click('#log-list button:has-text("Laser fires")')
+            assert page.locator(".enemy-card.log-lit").count() == 0 and page.locator("#ring [data-module='laser'].log-lit").count() == 2
+            page.click('#log-list button:has-text("Laser fires")')
+            assert page.locator(".log-lit").count() == 0
+            assert page.page_errors == []
+        finally:
+            browser.close()

@@ -37,3 +37,10 @@ html[data-layout="pc"] #heat-gauge { position: absolute; top: 3rem; bottom: 0.6r
 /* The drop preview lies over the foot of the side column, clear of the ring. */
 html[data-layout="pc"] #drop-info { left: auto; top: auto; right: 0.5rem; bottom: 4.5rem; width: clamp(15rem, 24vw, 22rem); }
 html[data-layout="pc"] #shelf .module { user-select: none; touch-action: none; }
+
+/* The fight log, docked in the side column: press a line and its subject is ringed. */
+html[data-layout="pc"] #log-list { list-style: none; padding-left: 0; }
+html[data-layout="pc"] .log-line { width: 100%; min-height: 1.9rem; padding: 0.1rem 0.5rem; text-align: left; background: transparent; border-color: transparent; font-size: 0.86rem; }
+html[data-layout="pc"] .log-line:hover { border-color: var(--hover-edge); }
+html[data-layout="pc"] .log-line[aria-pressed="true"] { border-color: var(--focus); background: var(--surface); }
+html[data-layout="pc"] .log-lit { outline: 3px dashed var(--focus); outline-offset: 3px; }

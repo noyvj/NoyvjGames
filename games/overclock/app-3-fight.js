@@ -114,8 +114,35 @@
     var lines = v.run ? v.run.log : [];
     $("log-panel").hidden = !lines.length || v.phase === "cleared";
     var list = $("log-list");
-    A.rebuild(list, lines.join("|"), function () { lines.forEach(function (t) { list.appendChild(el("li", null, t)); }); });
+    var pressable = window.NOYVJ_LAYOUT === "pc";          // Desktop: pressing a line points at what it is about
+    A.rebuild(list, lines.join("|"), function () {
+      lines.forEach(function (t, k) {
+        var li = el("li", null, pressable ? undefined : t);
+        if (pressable) {
+          var b = A.button("log-line", t);
+          b.setAttribute("data-key", "log-" + k);
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () { A.lightLog(b, v.run.log_targets[k]); });
+          li.appendChild(b);
+        }
+        list.appendChild(li);
+      });
+    });
   }
+
+  // Ring a line's subject: the enemy, your hull, the heat, the shield line, the enemy's next moves or the module that did it.
+  var LOG_PLACES = { enemy: [".enemy-card"], hull: [".meter-hull"], heat: [".meter-heat", "#heat-gauge"], status: ["#status-line"], intent: ["#intents"] };
+  A.lightLog = function (button, target) {
+    var was = button.getAttribute("aria-pressed") === "true";
+    Array.prototype.forEach.call(document.querySelectorAll(".log-lit"), function (n) { n.classList.remove("log-lit"); });
+    Array.prototype.forEach.call($("log-list").querySelectorAll("button"), function (n) { n.setAttribute("aria-pressed", "false"); });
+    if (was || !target) return;
+    button.setAttribute("aria-pressed", "true");
+    var places = target.on === "ring" ? ['#ring [data-module="' + target.module + '"]', '#next-three [data-module="' + target.module + '"]'] : LOG_PLACES[target.on];
+    places.forEach(function (selector) {
+      Array.prototype.forEach.call(document.querySelectorAll(selector), function (n) { n.classList.add("log-lit"); });
+    });
+  };
 
   function renderResult(v) {
     var result = v.phase === "cleared" ? v.result : null;
