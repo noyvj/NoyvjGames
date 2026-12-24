@@ -39,7 +39,7 @@ THEME_TAG = re.compile(r'^([ \t]*)<script src="((?:\.\./\.\./)?shared/)theme\.js
 
 
 def game_scripts(prefix, slug):
-    return [
+    scripts = [
         f'<script src="{prefix}lite-mode.js"></script>',
         f'<script src="{prefix}error-boundary.js" data-game-id="{slug}"></script>',
         f'<script src="{prefix}perf-mark.js" data-game-id="{slug}"></script>',
@@ -52,12 +52,15 @@ def game_scripts(prefix, slug):
         # it for a Menu > Help entry (scripts/generate-pc-pages.py).
         f'<script src="{prefix}report-problem.js" data-game-id="{slug}" data-mount=".game-toolbar"></script>',
         f'<script src="{prefix}profile.js" data-game-id="{slug}"></script>',
-    ] + ([] if slug in NEXT_UP_LATER or not (ROOT / "games" / slug / "achievements.json").exists() else
-         # H-24 next-up achievement chip: needs no code in the game (it reads the panel rows or the Python summary).
-         [f'<script src="{prefix}next-achievement-auto.js" defer></script>']) + ([] if slug in SFX_LATER else
-         # AU-3 generated sound (off unless the player turns it on): the synthesizer, then the shared achievement
-         # and level-complete cues. No code in the game.
-         [f'<script src="{prefix}sfx.js"></script>', f'<script src="{prefix}sfx-cues.js" data-game-id="{slug}"></script>'])
+    ]
+    # H-24 next-up achievement chip: needs no code in the game (it reads the panel rows or the Python summary).
+    if slug not in NEXT_UP_LATER and (ROOT / "games" / slug / "achievements.json").exists():
+        scripts.append(f'<script src="{prefix}next-achievement-auto.js" defer></script>')
+    # AU-3 generated sound (off unless the player turns it on): the synthesizer, then the shared achievement
+    # and level-complete cues. No code in the game.
+    if slug not in SFX_LATER:
+        scripts += [f'<script src="{prefix}sfx.js"></script>', f'<script src="{prefix}sfx-cues.js" data-game-id="{slug}"></script>']
+    return scripts
 
 
 def game_styles(prefix):
