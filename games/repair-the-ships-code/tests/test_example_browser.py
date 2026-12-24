@@ -37,3 +37,20 @@ def test_the_first_system_can_be_repaired_by_tapping_on_a_narrow_screen(base):
         assert page.evaluate("document.documentElement.scrollWidth") <= 320
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_hint_ladder_apply_and_bestiary(base):
+    with sync_playwright() as p:
+        browser, page = open_game(p, base)
+        for _ in range(3):
+            page.click("#hint-button")
+        assert "return full - used" in page.text_content("#hint-answer")
+        page.click("#apply-button")
+        page.click("#run-button")
+        page.wait_for_selector("#level-online", state="visible")
+        page.click("#bestiary-toggle-button")
+        assert "Wrong operator" in page.text_content("#bestiary-list")
+        page.click("#next-button")
+        assert page.text_content("#level-title") == "Air planner"
+        assert page.page_errors == []
+        browser.close()

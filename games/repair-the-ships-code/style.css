@@ -164,4 +164,6 @@ p.test-error { border: 0; font-weight: 700; }
   .ship-map { padding: 0.5rem 0.3rem; clip-path: none; border-radius: 8px; }
   .deck { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
   .gutter, #code { font-size: 0.85rem; }
+  button.test-head { flex-wrap: wrap; gap: 0.1rem 0.6rem; }
+  .test-words { flex-basis: 100%; }
 }
