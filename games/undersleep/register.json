@@ -1,0 +1,13 @@
+{
+  "name": "Undersleep",
+  "working_title": true,
+  "blurb": "A cozy puzzle about fitting a day together: fill a 24-hour ring, keep a gentle body clock and make a home that feels like you. Nothing timed. Working title.",
+  "tags": ["puzzle"],
+  "tag_labels": ["Puzzle"],
+  "glow": "#f2c078",
+  "bg": ["#2c2545", "#17131f"],
+  "session": "short",
+  "status": "In progress",
+  "smoke_actions": [{"action": "reset"}, {"action": "open"}, {"action": "run"}, {"action": "choose", "i": 0}],
+  "smoke_steps": 200
+}

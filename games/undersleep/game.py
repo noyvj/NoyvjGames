@@ -14,6 +14,7 @@ import day
 import events
 import hints
 import info
+import modes
 import shop
 import view
 import world
@@ -53,11 +54,13 @@ def register(module):
 register(events)
 register(shop)
 register(hints)
+register(modes)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
 view.parts.append(achievements.view_part)
 view.parts.append(hints.view_part)
 view.parts.append(info.view_part)
+view.parts.append(modes.view_part)
 view.home_of = shop.placed_for
 
 

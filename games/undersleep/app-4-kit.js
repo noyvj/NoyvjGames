@@ -19,6 +19,27 @@
     fill($("pledge-list"), info.pledge);
   }
 
+  function renderModes() {
+    var v = A.view, row = $("mode-row");
+    var on = v.modes.filter(function (m) { return m.on; })[0];
+    setText($("mode-name"), on.name);
+    setText($("challenge-line"), v.challenge);
+    $("restart-button").hidden = !v.can_restart;
+    if (!A.changed(row, JSON.stringify(v.modes))) return;
+    v.modes.forEach(function (m) {
+      var card = el("div", "good" + (m.on ? " owned" : ""));
+      card.appendChild(el("strong", null, m.name));
+      card.appendChild(el("span", "note", m.about));
+      var b = A.button("", m.on ? "\u2713 Playing" : "Play", "m-" + m.id, function () {
+        A.selected = null; A.forgetDebrief(); A.send({ action: "set_mode", id: m.id });
+      });
+      b.setAttribute("aria-pressed", String(m.on));
+      card.appendChild(b);
+      row.appendChild(card);
+    });
+    A.restoreFocus(row);
+  }
+
   function renderGoals() {
     var list = $("goals-list");
     if (!A.changed(list, JSON.stringify(A.view.goals))) return;
@@ -110,6 +131,10 @@
 
   A.wireKit = function () {
     ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+    $("restart-button").addEventListener("click", function () {
+      A.askThen("undersleep-restart", "Start this one again from day one? Only this run is cleared.", "Start again",
+        function () { A.selected = null; A.send({ action: "restart" }); });
+    });
     $("hint-button").addEventListener("click", function () { A.send({ action: "hint" }); });
     $("hint-apply").addEventListener("click", function () { A.selected = null; var r = A.send({ action: "apply_hint" }); if (r) A.showToast(r.message); });
     if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
@@ -119,5 +144,5 @@
       }
     });
   };
-  A.renderers.push(renderInfo, renderGoals, renderHint, renderAchievements);
+  A.renderers.push(renderInfo, renderModes, renderGoals, renderHint, renderAchievements);
 })();

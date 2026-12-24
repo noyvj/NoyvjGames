@@ -31,9 +31,12 @@ def usual_wake(char):
 def fresh_run(char, mode):
     wake = usual_wake(char)
     body = sim.new_body(person(char)["chronotype"], wake)
+    plan = people.template_plan("gentle", wake)
     if mode == "jetlag":
         body["shift"] = max(-720, min(719, body["shift"] + 360))
-    return {"body": body, "plan": people.template_plan("gentle", wake), "pending": None, "last": None, "history": [], "follow": []}
+    if mode == "shift":
+        plan = [["sleep", 420, 480], ["meal", 915, 45], ["walk", 975, 30], ["hobby", 1050, 90], ["meal", 1200, 45]]
+    return {"body": body, "plan": plan, "pending": None, "last": None, "history": [], "follow": []}
 
 
 def key_for(mode, char):

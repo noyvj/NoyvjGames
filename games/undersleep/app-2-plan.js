@@ -203,7 +203,7 @@
     $("plan-panel").focus({ preventScroll: true });
     $("plan-panel").scrollIntoView({ block: "start" });
   }
-  A.forgetDebrief = function () { dismissed = null; };
+  A.forgetDebrief = function () { dismissed = null; };      // the next view's debrief counts as already read
 
   // ---- the ring: press a block to pick it up, drag it round; press empty ring to add the chosen block there ----------------------
   function minutesAt(event) {
