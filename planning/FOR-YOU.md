@@ -517,3 +517,7 @@ Recommended: yes, and lower it later if it never fills.
 
 Recommended: read them before pushing.
 
+### LX10. Lexis: the sender descriptions on the Evidence board for planets 2 and 3 are a draft. Happy with them as written?
+
+Recommended: yes, unless one reads oddly when you play it.
+

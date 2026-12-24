@@ -7891,12 +7891,12 @@
    "files": [
     {
      "path": "games/lexis/achievements.json",
-     "bytes": 3131,
+     "bytes": 3342,
      "precached": true
     },
     {
      "path": "games/lexis/achievements.py",
-     "bytes": 4801,
+     "bytes": 5067,
      "precached": true
     },
     {
@@ -7906,7 +7906,7 @@
     },
     {
      "path": "games/lexis/app-1-core.js",
-     "bytes": 12295,
+     "bytes": 12353,
      "precached": true
     },
     {
@@ -7921,7 +7921,7 @@
     },
     {
      "path": "games/lexis/app-4-boards.js",
-     "bytes": 14804,
+     "bytes": 19499,
      "precached": true
     },
     {
@@ -7951,7 +7951,7 @@
     },
     {
      "path": "games/lexis/changelog.json",
-     "bytes": 2530,
+     "bytes": 2838,
      "precached": true
     },
     {
@@ -7980,6 +7980,11 @@
      "precached": true
     },
     {
+     "path": "games/lexis/deduce_senders.py",
+     "bytes": 2320,
+     "precached": true
+    },
+    {
      "path": "games/lexis/deduce_tally.py",
      "bytes": 3314,
      "precached": true
@@ -7996,7 +8001,7 @@
     },
     {
      "path": "games/lexis/game.py",
-     "bytes": 21590,
+     "bytes": 22586,
      "precached": true
     },
     {
@@ -8011,7 +8016,7 @@
     },
     {
      "path": "games/lexis/index.html",
-     "bytes": 29346,
+     "bytes": 29513,
      "precached": true
     },
     {
@@ -8051,7 +8056,7 @@
     },
     {
      "path": "games/lexis/pc.html",
-     "bytes": 32039,
+     "bytes": 32206,
      "precached": true
     },
     {
@@ -8072,6 +8077,11 @@
     {
      "path": "games/lexis/scenes.py",
      "bytes": 2032,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/senders.py",
+     "bytes": 6656,
      "precached": true
     },
     {
@@ -8096,7 +8106,7 @@
     },
     {
      "path": "games/lexis/style.css",
-     "bytes": 22588,
+     "bytes": 23333,
      "precached": true
     },
     {
@@ -8359,7 +8369,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14554964,
+   "bytes": 14571553,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -24469,7 +24479,7 @@
     },
     {
      "path": "games/saboteur-puzzle/sources.json",
-     "bytes": 1648,
+     "bytes": 1645,
      "precached": true
     },
     {
@@ -24702,7 +24712,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418729,
+   "bytes": 14418726,
    "bytes_complete": true
   },
   "keep-talking": {
@@ -24829,7 +24839,7 @@
     },
     {
      "path": "games/keep-talking/sources.json",
-     "bytes": 1220,
+     "bytes": 1217,
      "precached": true
     },
     {
@@ -25057,7 +25067,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14364096,
+   "bytes": 14364093,
    "bytes_complete": true
   },
   "undersleep": {
@@ -25659,7 +25669,7 @@
     },
     {
      "path": "games/terminal-logs/sources.json",
-     "bytes": 1308,
+     "bytes": 1305,
      "precached": true
     },
     {
@@ -25892,7 +25902,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14373087,
+   "bytes": 14373084,
    "bytes_complete": true
   },
   "trade-empire": {
