@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy adds a short method tip; Hard is the Hard Mode you already had in Settings. Old saves load as they were, and you can change your mind at any time."
+  },
+  {
     "date": "2026-10-11",
     "entry": "New: look at another settlement. Under Civic Planning there is a new \"Another settlement (anonymous)\" section: press Show another settlement and the game fetches one other player's settlement, drawn as a dashed line beside yours (sustainability score or people, your choice) with a one-line comparison such as \"At season 30 they had 41 people and a score of 62; you have 38 people and a score of 57.\" It is a comparison, not a ranking: nobody is named and nothing is ever stored in your save. You can hide it, or report one that looks wrong. To let others see yours, Settings has an optional, off-by-default switch (it needs an account) that shares only a list of numbers per season (season, era, people, score), with no name or save; switching it off removes it. If the server is unreachable you just get a plain message."
   },

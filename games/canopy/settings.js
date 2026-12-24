@@ -188,7 +188,74 @@
     return format;
   }
 
+  // AN-17 (shared/difficulty.js): the start choice maps onto what Canopy already has. Easy switches the Coach hints on,
+  // Hard is the existing Forest ranger entry of the Difficulty menu (which starts a new forest, so a played one is
+  // asked about first). Mounted once the engine is up, so there is always a real forest to look at.
+  function watchDifficulty() {
+    const api = window.NoyvjDifficulty;
+    const select = document.getElementById("difficulty-select");
+    if (!api || !select || !document.getElementById("difficulty-slot")) return;
+    if (!window.pyodide || !window.pyodide.globals.get("get_state")) { setTimeout(watchDifficulty, 300); return; }
+
+    function played() {
+      const proxy = window.pyodide.globals.get("get_state")();
+      const state = proxy.toJs({ dict_converter: Object.fromEntries });
+      if (proxy.destroy) proxy.destroy();
+      return state.total_income > 0 || state.forest_tick > 30 || (state.forest_log || []).length > 0;
+    }
+    function setSelect(value) {
+      if (select.value === value) return;
+      select.value = value;
+      select.dispatchEvent(new Event("change"));
+    }
+    function setCoach(on) {
+      const box = document.getElementById("coach-hints-checkbox");
+      if (box && box.checked !== on) { box.checked = on; box.dispatchEvent(new Event("change")); }
+    }
+    function mirror() {   // the menu (or a loaded save) may say otherwise: the radio group shows what the forest is
+      if (select.value === "ranger") api.set("canopy", "hard", { force: true });
+      else if (api.get("canopy") === "hard") api.set("canopy", "normal", { force: true });
+    }
+    if (api.get("canopy") === "hard" && select.value !== "ranger" && !played()) setSelect("ranger");
+    else mirror();
+
+    const ui = api.mount("#difficulty-slot", {
+      game: "canopy", collapsible: true,
+      descriptions: {
+        easy: "Coach hints are switched on in the Session Summary: short notes about what your forest is doing.",
+        normal: "The game as designed.",
+        hard: "Forest ranger: each clear harms the soil twice as much. It starts a new forest, and a forest you have played is asked about first.",
+      },
+      note: "Normal is the game as designed. Every achievement stays open there, and you can change your mind at any time.",
+    });
+    if (!ui) return;
+    const details = ui.element.querySelector("details");
+    if (window.NOYVJ_LAYOUT === "pc") details.open = false;   // the Desktop page does not scroll
+    details.addEventListener("toggle", function () { if (details.open && api.has("canopy")) mirror(); });
+    api.setGuard("canopy", function (next) {
+      const resets = next && (next === "hard") !== (select.value === "ranger");
+      if (!resets || !window.ConfirmDialog || !played()) return true;
+      window.ConfirmDialog.ask({
+        id: "canopy-difficulty-new-forest", allowSkip: false, confirmLabel: "Start a new forest",
+        message: "Changing between Forest ranger and the other difficulties starts a new forest. Your current forest is lost unless you have saved it.",
+        onConfirm: function () { api.set("canopy", next, { force: true }); },
+      });
+      return false;
+    });
+    api.onChange(function (d) {
+      if (d.game !== "canopy") return;
+      if (d.level === "easy" || d.previous === "easy") setCoach(d.level === "easy");
+      if (d.level === "hard") setSelect("ranger");
+      else if (select.value === "ranger") setSelect("normal");
+    });
+    select.addEventListener("change", function () {
+      if (select.value === "ranger") api.set("canopy", "hard", { force: true });
+      else if (api.get("canopy") === "hard") api.set("canopy", "normal", { force: true });
+    });
+  }
+
   function init() {
+    watchDifficulty();
     let scale = readStoredScale();
     applyScale(scale);
     let reduced = readStoredMotion();

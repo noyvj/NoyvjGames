@@ -76,6 +76,8 @@
       ".game-toolbar"
     ],
     "stagebar": [
+      "#difficulty-slot",
+      "#method-tip",
       "#toast",
       "#engine-status"
     ],

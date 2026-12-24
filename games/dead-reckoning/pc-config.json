@@ -92,6 +92,7 @@
       ".game-toolbar"
     ],
     "stagebar": [
+      "#difficulty-slot",
       "#chart-head",
       "#toast",
       "#engine-status"

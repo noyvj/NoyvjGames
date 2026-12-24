@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy switches the Resilience mentor on; Hard starts your runs in the fog of war, which you can still untick. No numbers change, every achievement stays open, and a run already under way keeps what it began with."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: Mutation of the Day. Tick it in the Modifiers panel to play today's named change (for example High Water: floods hit harder and growth is a little cheaper) on the Classic mix. Everyone gets the same one on the same UTC date. Left unticked it is a normal run, and a mutated run is kept off records and the leaderboard."
   },
   {

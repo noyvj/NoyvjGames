@@ -91,6 +91,7 @@
 <script src="../../shared/achievement-share.js" data-game-id="dead-reckoning" data-game-name="Dead Reckoning"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
 </head>
 <body>
@@ -187,6 +188,7 @@
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
 
+  <div id="difficulty-slot"></div>
   <section id="chart-head" class="chart-head" aria-labelledby="chart-title">
     <h2 id="chart-title">Gull Sound</h2>
     <p id="chart-goal" class="note goal" aria-live="polite"></p>
@@ -271,6 +273,7 @@
         <button id="current-flag-button" type="button">Steer to the flag allowing for the chart</button>
       </div>
       <p id="helper-note" class="note"></p>
+      <p id="method-tip" class="note" hidden></p>
       <details class="ruler" id="ruler">
         <summary>Ruler: bearing and distance to a point</summary>
         <p class="note">Tap the chart to mark a point P, or type its position. The ruler measures from where your plot ends.</p>
@@ -354,6 +357,7 @@
 <script src="daily.js"></script>
 <script src="swipe-legs.js"></script>
 <script src="replay-panel.js"></script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>

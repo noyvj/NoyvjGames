@@ -90,6 +90,7 @@
 <script src="../../shared/mobile-hud.js"></script>
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
@@ -162,6 +163,8 @@
            so it's persisted to localStorage rather than the save file. -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
+    <div id="difficulty-slot"></div>
+    <p id="method-tip" class="progress-code-label" hidden>Method: before you advance a season, look for what is falling, fix that first, and spend what is left on research.</p>
     <div id="howto-panel" class="section" hidden></div>
     <!-- K27: keyboard cheat-sheet, toggled with the ? key. -->
     <div id="shortcuts-panel" class="section shortcuts-panel" hidden>
@@ -861,6 +864,7 @@
        ContinuumVisual.init(pyodide) after game.py has booted. -->
   <script src="render3d-scenes.js"></script>
   <script src="render3d.js"></script>
+  <script src="../../shared/difficulty.js"></script>
   <script src="settings.js"></script>
   <!-- U2: the Hamlet view's browser half (overlay positioning, 3D buildings, picking). -->
   <script src="hamlet.js"></script>

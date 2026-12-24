@@ -492,7 +492,47 @@
     strip.addEventListener("focusout", reset);
   }
 
+  // AN-17 (shared/difficulty.js): Easy and Hard map onto two options the game already has, the Resilience mentor and
+  // the fog of war. Nothing new is saved and no number changes. The boxes are only touched once the engine has built
+  // them; a box that is disabled (a run under way) is set as soon as it can be changed again.
+  function watchDifficulty() {
+    const api = window.NoyvjDifficulty;
+    if (!api || !document.getElementById("difficulty-slot")) return;
+    const ui = api.mount("#difficulty-slot", {
+      game: "aftermath", collapsible: true,
+      descriptions: {
+        easy: "The Resilience mentor's advice is switched on.",
+        normal: "The game as designed. The mentor and the fog of war are your own choice.",
+        hard: "Fog of war: events stay hidden until they arrive, or until your skills see them. A run already under way keeps what it began with.",
+      },
+      note: "Normal is the game as designed. Easy and Hard only tick the mentor or the fog for you, and you can untick either. " +
+        "Every achievement stays open and you can change your mind at any time.",
+    });
+    if (window.NOYVJ_LAYOUT === "pc" && ui) ui.element.querySelector("details").open = false;   // the Desktop page does not scroll
+    const wanted = {};   // checkbox id -> the state it should take when it can be changed
+    function apply() {
+      if (!document.getElementById("fog-toggle")) return;   // the engine has not built the Run options yet
+      Object.keys(wanted).forEach(function (id) {
+        const box = document.getElementById(id);
+        if (!box || box.disabled) return;
+        const want = wanted[id];
+        delete wanted[id];
+        if (box.checked !== want) { box.checked = want; box.dispatchEvent(new Event("change")); }
+      });
+    }
+    function choose(level, previous) {
+      if (level === "easy" || previous === "easy") wanted["mentor-toggle"] = level === "easy";
+      if (level === "hard" || previous === "hard") wanted["fog-toggle"] = level === "hard";
+      apply();
+    }
+    api.onChange(function (d) { if (d.game === "aftermath") choose(d.level, d.previous); });
+    const body = document.getElementById("run-options-body");
+    if (body) new MutationObserver(apply).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
+    if (api.get("aftermath") === "hard") wanted["fog-toggle"] = true;
+  }
+
   function start() {
+    watchDifficulty();
     watchPopup();
     watchAchievementStrip();
     watchSchedule();

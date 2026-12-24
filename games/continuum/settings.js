@@ -437,3 +437,63 @@
     MAX_SCALE: MAX_SCALE,
   };
 })();
+
+// AN-17 (shared/difficulty.js): the start choice maps onto what Continuum already has. Hard is the existing Hard Mode
+// switch (K18), Easy adds a short method tip, Normal is neither. No number, rule or save field is new.
+(function () {
+  "use strict";
+  function watchDifficulty() {
+    const api = window.NoyvjDifficulty;
+    const button = document.getElementById("hard-mode-toggle-button");
+    if (!api || !button || !document.getElementById("difficulty-slot")) return;
+    if (!window.pyodide || !window.pyodide.globals.get("get_state") || button.textContent.indexOf("Hard Mode") === -1) {
+      setTimeout(watchDifficulty, 300);
+      return;
+    }
+    const py = function (code) { return window.pyodide.runPython(code); };
+    const hardOn = function () { return button.classList.contains("active"); };
+    const inChallenge = function () {
+      return !!py("import challengerun, continuum_runstate\nchallengerun.active(continuum_runstate.campaign.ui) is not None");
+    };
+    function tip() {
+      const line = document.getElementById("method-tip");
+      line.hidden = api.get("continuum") !== "easy";
+    }
+    let syncing = false;
+    function mirror() {   // the settings switch, a loaded save or a new settlement may say otherwise
+      syncing = true;
+      if (hardOn()) api.set("continuum", "hard", { force: true });
+      else if (api.get("continuum") === "hard") api.set("continuum", "normal", { force: true });
+      syncing = false;
+      tip();
+    }
+    // A stored Hard choice applies to a settlement that has not advanced a season yet; otherwise show what is set.
+    if (api.get("continuum") === "hard" && !hardOn() && py("import continuum_runstate\ncontinuum_runstate.state.season") <= 1) button.click();
+    mirror();
+
+    const ui = api.mount("#difficulty-slot", {
+      game: "continuum", collapsible: true,
+      descriptions: {
+        easy: "A short method tip about what to look at before you advance a season.",
+        normal: "The game as designed.",
+        hard: "Hard Mode: tighter sustainability penalties and higher score thresholds. It is the same switch as in Settings.",
+      },
+      note: "Normal is the game as designed. Every era and achievement is open there, and you can change your mind at any time.",
+    });
+    if (!ui) return;
+    if (window.NOYVJ_LAYOUT === "pc") ui.element.querySelector("details").open = false;   // the Desktop page does not scroll
+    api.setGuard("continuum", function (next) {
+      if (next && (next === "hard") !== hardOn() && inChallenge()) {
+        return { allowed: false, reason: "" };   // a challenge run fixes Hard Mode so its par stays comparable
+      }
+      return true;
+    });
+    api.onChange(function (d) {
+      if (d.game !== "continuum") return;
+      if (!syncing && (d.level === "hard") !== hardOn()) button.click();
+      tip();
+    });
+    new MutationObserver(mirror).observe(button, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+  window.addEventListener("load", watchDifficulty);
+})();

@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy adds a short method tip on every screen; Hard hides the odds and scores while you plan, so you judge each action from your crew's skills. Jobs, dice and achievements are the same, and you can change your mind at any time."
+    },
+    {
       "date": "2026-10-12",
       "entry": "Every career now has a seed you can copy from the board (Career seed), and you can start a career from someone else's seed to see the same contracts, offers and trouble. Your Daily Job results stay. Older careers keep working as they were."
     },

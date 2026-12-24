@@ -308,8 +308,23 @@
     });
   }
 
+  var DIFF_TEXT = {
+    easy: "A short method tip for each way to play, and the earlier / later arrows are always on.",
+    normal: "The game as before. The earlier / later arrows follow your own setting.",
+    hard: "No earlier / later arrows on the timeline: a check only says which cards are in the right place.",
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", {
+      game: "chronicle", collapsible: true, descriptions: DIFF_TEXT,
+      note: "Normal is the game as designed. Every puzzle and achievement is open at every level, and you can change your mind at any time.",
+    });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "chronicle") render(); });
+  }
+
   function init() {
     wire();
+    wireDifficulty();
     mountCopyResult();
     var cached = jsonParse(lsGet(LS_VIEW) || "null");
     if (cached && cached.puzzle && cached.set) {
