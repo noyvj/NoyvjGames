@@ -88,3 +88,34 @@ def test_wheel_zoom_keys_drag_pan_and_minimap(base):
         page.click("#lg-desk-zoom-out")
         assert page.inner_text("#lg-desk-zoom") != fitted
         assert page.locator("#lg-board").count() == 1, "the minimap copy has no duplicate id"
+
+
+def test_drag_a_wire_snaps_to_the_nearest_pin_both_ways_and_tapping_still_works(base):
+    with desk(base) as page:
+        ax, ay = centre(page, "[data-pin='s:in:A']")
+        yx, yy = centre(page, "[data-pin='d:out:Y']")
+        page.mouse.move(ax, ay)
+        page.mouse.down()
+        page.mouse.move(yx - 60, yy + 40, steps=4)
+        assert page.is_visible(".lg-drag-line") and page.is_hidden(".lg-drag-ring")
+        page.mouse.up()
+        assert view(page)["board"]["wires"] == 0 and view(page)["armed"] is None, "letting go in empty space does nothing"
+        page.mouse.move(ax, ay)
+        page.mouse.down()
+        page.mouse.move(yx - 25, yy + 10, steps=4)
+        assert page.is_visible(".lg-drag-ring"), "near a pin it snaps"
+        page.mouse.up()
+        assert view(page)["board"]["lamps"][0]["src"] == "in:A" and view(page)["armed"] is None
+        page.evaluate("window.LogicGatesPage.send({action: 'wire', dest: 'out:Y', src: ''})")
+        ax, ay = centre(page, "[data-pin='s:in:A']")
+        yx, yy = centre(page, "[data-pin='d:out:Y']")
+        page.mouse.move(yx, yy)
+        page.mouse.down()
+        page.mouse.move(ax, ay, steps=4)
+        page.mouse.up()
+        assert view(page)["board"]["lamps"][0]["src"] == "in:A", "dragging from the input end works too"
+        page.evaluate("window.LogicGatesPage.send({action: 'wire', dest: 'out:Y', src: ''})")
+        page.click("[data-pin='s:in:A']")
+        assert view(page)["armed"] == "in:A"
+        page.click("[data-pin='d:out:Y']")
+        assert view(page)["board"]["lamps"][0]["src"] == "in:A"
