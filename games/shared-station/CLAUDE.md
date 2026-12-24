@@ -19,7 +19,7 @@ Source: the Quick ideas round (E2), owner-approved: "friends' finished puzzles l
 | 2 | Station UI | SVG station, camera moves between rooms, plaques, save contract. Playable slice | Done |
 | 3 | All 60 rooms | Full deed table and plaques, Next lights, percentage bar, hint ladder, three-goals strip. First complete game | Done |
 | 4 | Visitor mode | Station Card codec, sample crews, waves and guest shelf | Done |
-| 5 | Standard kit | Opening screen, tutorial, settings, About with the privacy note, What's New, keyboard help, light theme, accessibility pass | Not started |
+| 5 | Standard kit | Opening screen, tutorial, settings, About with the privacy note, What's New, keyboard help, light theme, accessibility pass | Done |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 
