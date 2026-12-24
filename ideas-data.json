@@ -488,6 +488,11 @@
        "n": "Hb2",
        "text": "**Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "SB1",
+       "text": "**Saboteur Puzzle (not on the hub yet): the contradiction check only judges the items you have marked, so it can never reveal an answer. OK?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

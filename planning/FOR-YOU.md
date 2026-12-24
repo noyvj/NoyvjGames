@@ -428,3 +428,8 @@ Recommended: yes, otherwise doing little often passes.
 ### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
 
 Recommended: yes.
+
+### SB1. Saboteur Puzzle (not on the hub yet): the contradiction check only judges the items you have marked, so it can never reveal an answer. OK?
+
+Recommended: yes.
+
