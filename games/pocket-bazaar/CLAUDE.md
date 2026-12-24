@@ -122,3 +122,6 @@ Desktop page only (`pc.js`): a "Saved stalls" window lists six files (`localStor
 
 ## Double-tap (R4-PBMO-8)
 Phones (600px and under): a second tap on the same piece within 400ms keeps it picked up; a double-tap on a customer hands over a good on the counter that their order asks for. Single taps, D and the Hand over button work as before. Test: `tests/test_double_tap.py`.
+
+## Night market (R4-PBMO-10)
+Settings > "Night market" (per device, `localStorage["pocket-bazaar-night"]`, `html[data-night-market]`; `data-night` belongs to the shared night mode): on phones, a dim lantern-lit palette that overrides the light theme too, with larger pieces. Test: `tests/test_night_market.py`.
