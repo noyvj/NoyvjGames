@@ -181,6 +181,11 @@
       "Market day"
     ],
     [
+      "village-panel",
+      "village-toggle-button",
+      "The village"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -335,6 +340,7 @@
       "#crossword-toggle-button",
       "#layout-toggle-button",
       "#market-toggle-button",
+      "#village-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

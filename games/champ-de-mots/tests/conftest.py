@@ -176,6 +176,8 @@ ELEMENT_IDS = [
     "layout-panel",
     "market-toggle-button",
     "market-panel",
+    "village-toggle-button",
+    "village-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",

@@ -26,6 +26,7 @@ from champ_planner import _planner_cache, _validated_exam_plan
 from champ_crossword import crossword_state, load_crossword
 from champ_layout import farm_layout, load_layout
 from champ_boss import load_market
+from champ_village import load_village, village_state
 from champ_achievements import market_wins
 
 
@@ -109,6 +110,8 @@ def get_state():
         **({"farm_layout": dict(farm_layout)} if farm_layout else {}),
         # L-2: chapter markets won, only once there is one.
         **({"market_wins": sorted(market_wins)} if market_wins else {}),
+        # L-5: village friendships, only once one has started.
+        **({"village": village_state()} if village_state() else {}),
         # L-25: plots answered correctly under Hardcore mode, only once there is one.
         **({"hardcore_done": sorted(hardcore_done)} if hardcore_done else {}),
         # L-1 (shop): coins and skins, only once a coin has been earned.
@@ -154,6 +157,7 @@ def load_state(data):
     load_crossword(data.get("crossword"))
     load_layout(data.get("farm_layout"))
     load_market(data.get("market_wins"))
+    load_village(data.get("village"))
     _planner_cache.clear()
     # Z11 "My Reports" -- an old save predating this feature simply has no
     # "report_log" key, which sanitize() already treats as "empty list",

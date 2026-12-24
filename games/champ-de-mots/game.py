@@ -132,6 +132,7 @@ _PART_NAMES = (
     "champ_layout",
     "champ_quiz",
     "champ_boss",
+    "champ_village",
     "champ_practice",
     "champ_wateropts",
     "champ_farm",
