@@ -365,3 +365,7 @@ html.reduce-motion .lucky-break { animation: none; }
 
 /* GI-10: the What-if controls are full-size targets. */
 #scrubber-panel select, #scrubber-panel button { min-height: 44px; margin: 4px 0; }
+
+/* AN-17: Hard leaves out the two planning boxes. */
+html[data-drift-difficulty="hard"] details:has(> #forecast-display),
+html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; }
