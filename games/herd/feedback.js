@@ -17,6 +17,21 @@
   let answer = null;
   let decouplingAnswer = null;
 
+  // "sent", "queued" (kept on this device until online, shared/offline-status.js) or "failed".
+  async function sendFeedback(body) {
+    if (window.NoyvjOffline) return window.NoyvjOffline.send({ path: "/ratings", body });
+    try {
+      const res = await fetch(`${RATINGS_API_BASE}/ratings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      return res.ok ? "sent" : "failed";
+    } catch (err) {
+      return "failed";
+    }
+  }
+
   function updateSubmitState() {
     if (answer && decouplingAnswer) {
       submitButton.disabled = false;
@@ -51,16 +66,14 @@
 
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
-    try {
-      const res = await fetch(`${RATINGS_API_BASE}/ratings`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ game_slug: "herd", response }),
-      });
-      if (!res.ok) throw new Error(`status ${res.status}`);
+    const result = await sendFeedback({ game_slug: "herd", response });
+    if (result === "sent") {
       statusEl.textContent = "Thanks for the feedback!";
       submitButton.textContent = "Submitted — thanks!";
-    } catch (err) {
+    } else if (result === "queued") {
+      statusEl.textContent = "Saved on this device. It will be sent when you are back online.";
+      submitButton.textContent = "Saved — thanks!";
+    } else {
       statusEl.textContent = "Feedback submission failed — try again.";
       submitButton.disabled = false;
       submitButton.textContent = "Submit feedback";

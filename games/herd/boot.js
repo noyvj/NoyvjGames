@@ -38,6 +38,7 @@ const HERD_PY_MODULES = [
   "herd_settings_code.py",
   "herd_summary.py",
   "herd_modes.py",
+  "herd_week.py",
   "herd_renderer.py",
   "herd_loading.py",
   "herd_handlers_play.py",

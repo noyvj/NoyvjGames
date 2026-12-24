@@ -3217,22 +3217,22 @@
     },
     {
      "path": "games/herd/boot.js",
-     "bytes": 4001,
+     "bytes": 4019,
      "precached": true
     },
     {
      "path": "games/herd/changelog.json",
-     "bytes": 27901,
+     "bytes": 28375,
      "precached": false
     },
     {
      "path": "games/herd/community-compare.js",
-     "bytes": 2938,
+     "bytes": 3110,
      "precached": true
     },
     {
      "path": "games/herd/community-stat.js",
-     "bytes": 1582,
+     "bytes": 1654,
      "precached": true
     },
     {
@@ -3242,12 +3242,12 @@
     },
     {
      "path": "games/herd/feedback.js",
-     "bytes": 2834,
+     "bytes": 3348,
      "precached": true
     },
     {
      "path": "games/herd/game.py",
-     "bytes": 15224,
+     "bytes": 15403,
      "precached": true
     },
     {
@@ -3456,8 +3456,13 @@
      "precached": true
     },
     {
+     "path": "games/herd/herd_week.py",
+     "bytes": 13932,
+     "precached": true
+    },
+    {
      "path": "games/herd/index.html",
-     "bytes": 58433,
+     "bytes": 58742,
      "precached": true
     },
     {
@@ -3467,7 +3472,7 @@
     },
     {
      "path": "games/herd/pc-config.json",
-     "bytes": 3451,
+     "bytes": 3472,
      "precached": false
     },
     {
@@ -3477,7 +3482,7 @@
     },
     {
      "path": "games/herd/pc.html",
-     "bytes": 62154,
+     "bytes": 62478,
      "precached": true
     },
     {
@@ -3527,7 +3532,7 @@
     },
     {
      "path": "games/herd/style-5-round7.css",
-     "bytes": 15626,
+     "bytes": 16072,
      "precached": true
     },
     {
@@ -3538,6 +3543,11 @@
     {
      "path": "games/herd/tutorial-steps.js",
      "bytes": 3408,
+     "precached": true
+    },
+    {
+     "path": "games/herd/week.js",
+     "bytes": 1438,
      "precached": true
     }
    ],
@@ -3665,6 +3675,11 @@
     {
      "path": "shared/night-mode.js",
      "bytes": 10663,
+     "precached": true
+    },
+    {
+     "path": "shared/offline-status.js",
+     "bytes": 9162,
      "precached": true
     },
     {
@@ -3810,7 +3825,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15010392,
+   "bytes": 15037453,
    "bytes_complete": true
   },
   "thaw": {

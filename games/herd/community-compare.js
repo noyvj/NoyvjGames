@@ -19,7 +19,10 @@
       el.title = title || "";
     }
   }
+  let lastMethane = null;
+  window.addEventListener("online", () => { if (lastMethane !== null) window.herdCompare(lastMethane); });
   window.herdCompare = function (methane) {
+    lastMethane = methane;
     const key = Math.round(methane);
     const hit = cache.get(key);
     if (hit && Date.now() - hit.at < 60000) { show(hit.text, hit.title); return; }
@@ -56,6 +59,6 @@
         cache.set(key, { at: Date.now(), text, title });
         show(text, title);
       })
-      .catch(() => { cache.set(key, { at: Date.now(), text: null, title: "" }); });
+      .catch(() => { cache.delete(key); }); // offline or unreachable: the next call asks again
   };
 })();

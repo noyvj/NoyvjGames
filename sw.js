@@ -461,6 +461,9 @@ const PRECACHE_URLS = [
   "games/herd/herd_modes.py",
   "games/herd/herd_modes_state.py",
   "games/herd/herd_modifiers.py",
+  "games/herd/herd_week.py",
+  "games/herd/week.js",
+  "shared/offline-status.js",
   "games/herd/herd_paddocks.py",
   "games/herd/herd_snapshot.py",
   "games/herd/legacy-tree.js",
@@ -1617,6 +1620,46 @@ function runtimeResponse(event) {
     })
   );
 }
+
+// F-12: a page that has finished loading (shared/offline-status.js) lists the files it used, so they are kept even when
+// they were fetched before this worker was in control (the very first visit): the Python runtime goes into the runtime
+// cache, this site's own files into the site cache. Already-stored files are left alone, nothing else is accepted.
+const WARM_MAX_URLS = 250;
+
+function warmOne(href) {
+  let url;
+  try {
+    url = new URL(href);
+  } catch (e) {
+    return Promise.resolve();
+  }
+  url.hash = "";
+  const isRuntime = url.origin !== self.location.origin && runtimeUrl(url);
+  const isOwn = url.href.startsWith(new URL("./", self.location.href).href);
+  if (!isRuntime && !isOwn) return Promise.resolve();
+  return caches.open(isRuntime ? RUNTIME_CACHE : CACHE_NAME).then((cache) =>
+    cache.match(url.href)
+      .then((hit) => hit || (isRuntime ? caches.open(CACHE_NAME).then((live) => live.match(url.href)) : null))
+      .then((hit) => {
+        if (hit) return null;
+        const options = isRuntime ? { mode: "cors", credentials: "omit" } : { cache: "no-cache" };
+        return fetch(url.href, options).then((response) => {
+          const size = Number(response.headers.get("content-length"));
+          if (!response.ok || response.status !== 200 || (isRuntime && size > RUNTIME_MAX_ENTRY_BYTES)) return null;
+          return cache.put(url.href, response).then(() => (isRuntime ? trimRuntimeCache(cache) : null));
+        });
+      })
+  ).catch(() => null);
+}
+
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || data.type !== "warm-cache" || !Array.isArray(data.urls)) return;
+  // One at a time, so a slow connection is not flooded.
+  event.waitUntil(
+    data.urls.slice(0, WARM_MAX_URLS).reduce((chain, href) => chain.then(() => warmOne(String(href))), Promise.resolve())
+  );
+});
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;

@@ -37,6 +37,7 @@ from herd_savegame import on_recovery_dismiss
 from herd_settings_code import on_settings_export
 from herd_summary import on_toggle_report_card
 from herd_renderer import render
+from herd_week import on_week_click, render_week
 from herd_handlers_modes import on_modes_click, on_snapshot_load, on_snapshot_make
 from herd_handlers_play import (
     _make_bulk_handler, _make_decoupling_handler, _make_perk_handler, _make_policy_handler,
@@ -93,6 +94,7 @@ _PART_NAMES = (
     "herd_settings_code",
     "herd_summary",
     "herd_modes",
+    "herd_week",
     "herd_renderer",
     "herd_loading",
     "herd_handlers_play",
@@ -288,6 +290,8 @@ def setup():
         )
     for kind in EXPLAIN_KINDS:
         document.getElementById(f"explain-{kind}-button").addEventListener("click", create_proxy(_make_explain_handler(kind)))
+    document.getElementById("week-box").addEventListener("click", create_proxy(on_week_click))
+    render_week()
     render()
     _seed_achievement_toast_baseline()
 

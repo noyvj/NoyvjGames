@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-24",
+    "entry": "New: Ranch of the Week, a 20-round challenge with one handicap and three farm events, shown before you start and the same for everybody that week. It is played on a separate farm, keeps your weekly best scores, and has an opt-in weekly leaderboard. Herd also copes better offline: it says when community stats are paused, keeps unsent feedback and scores until you reconnect, and opens without a connection after one visit."
+  },
+  {
     "date": "2026-12-23",
     "entry": "Changed: farm event cards are now a fixed part of each round instead of a dice roll. The same farm always meets the same card in the same round (still about one round in five), so a replay or a restored game shows what you saw before."
   },
