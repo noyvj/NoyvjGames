@@ -243,7 +243,7 @@
     $("scan-button").addEventListener("click", function () { A.scan(false); });
     document.addEventListener("keydown", function (e) {
       if (!A.engine || !A.view || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.target.closest && e.target.closest("input, select, textarea, [role=dialog], [role=alertdialog]")) return;
+      if (e.target.closest && e.target.closest("input, select, textarea, [role=dialog]:not([hidden]), [role=alertdialog]:not([hidden])")) return;
       if (document.querySelector("#opening-screen, .tutorial-overlay")) return;
       var ring = A.view.ring === null ? roomById(A.view.selected).ring : A.view.ring;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") A.send({ action: "step", by: e.key === "ArrowLeft" ? -1 : 1 });

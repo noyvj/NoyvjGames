@@ -1,0 +1,43 @@
+{
+ "asked": {
+  "e:SABOTEURPUZZ-K7F2Q": 1
+ },
+ "attempts": {
+  "c1n1": {
+   "checked": true,
+   "marks": {
+    "c": {
+     "0": "S"
+    },
+    "g": {
+     "0.0.1": -1
+    }
+   },
+   "tries": 1
+  },
+  "c3n6": {
+   "tries": 1
+  },
+  "c4n7": {
+   "checked": true
+  },
+  "e:SABOTEURPUZZ-K7F2Q": {
+   "checked": true,
+   "marks": {
+    "c": {
+     "0": "H"
+    },
+    "s": {
+     "1": "F",
+     "2": "T"
+    }
+   },
+   "rung": 1,
+   "tries": 3
+  }
+ },
+ "current": "c5n4",
+ "intro_seen": true,
+ "next_code": 2,
+ "schema": 1
+}

@@ -1,0 +1,112 @@
+{
+  "windows": [
+    [
+      "wall-panel",
+      "wall-toggle-button",
+      "Vault Wall"
+    ],
+    [
+      "achievements-panel",
+      "achievements-toggle-button",
+      "Achievements"
+    ],
+    [
+      "changelog-panel",
+      "changelog-toggle-button",
+      "What's New"
+    ],
+    [
+      "settings-panel",
+      "settings-toggle-button",
+      "Settings"
+    ],
+    [
+      "info-page-panel",
+      "info-page-toggle-button",
+      "About Tern Locker"
+    ]
+  ],
+  "toolbar": {
+    "icons": [
+      [
+        "wall-toggle-button",
+        "🔐"
+      ],
+      [
+        "achievements-toggle-button",
+        "🏆"
+      ],
+      [
+        "settings-toggle-button",
+        "⚙️"
+      ]
+    ],
+    "menu": [
+      {
+        "heading": "Help",
+        "ids": [
+          "tutorial-restart-button",
+          "info-page-toggle-button",
+          "credits-link"
+        ]
+      },
+      {
+        "heading": "Records",
+        "ids": [
+          "changelog-toggle-button"
+        ]
+      }
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [
+      ".hub-back-link",
+      "h1",
+      ".game-toolbar"
+    ],
+    "stagebar": [
+      "#stats",
+      "#toast"
+    ],
+    "stage": [
+      "#case-panel"
+    ],
+    "side": [
+      "#difficulty-slot",
+      "#intro-card",
+      "#goals",
+      "#hint-box",
+      "#practice-panel"
+    ],
+    "hidden": [
+      ".tagline"
+    ]
+  },
+  "readouts": [],
+  "side_label": "Goals, hints, joining and Endless",
+  "hints": [
+    [
+      "[ ]",
+      "Change job"
+    ],
+    [
+      "h",
+      "Next hint"
+    ],
+    [
+      "n",
+      "Answer"
+    ],
+    [
+      "Esc",
+      "Menu"
+    ],
+    [
+      "?",
+      "All shortcuts"
+    ]
+  ],
+  "notify": null
+}

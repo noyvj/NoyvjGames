@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy writes the next-round preview out under Advance Round. Hard switches hard mode on (no previews or forecast planner), which only changes before round 1. No numbers or medal bars change, every achievement stays open and old saves load as they were."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: Station upgrades, under Run setup. Each ladder run or Cold Case you finish earns 1 research credit. Spend them on an early warning card (1), a little starting dampening for new runs (2, those runs are unranked), a fourth preset for Regions B and C (2) or wider mini-graphs (3). Refund any of them whenever you like."
   },
   {

@@ -1,0 +1,82 @@
+"""The 24-hour ring, drawn in SVG. Midnight is at the top and time runs clockwise. Nothing is told by colour alone: every block
+carries its icon and a fill pattern, and the body-clock wave has its high and low points written on it."""
+
+import math
+
+import curve
+from blocks import BLOCKS, clock
+
+C = 170.0
+BLOCK_IN, BLOCK_OUT = 112.0, 142.0
+WAVE_LOW, WAVE_SPAN = 56.0, 48.0
+
+
+def point(minutes, radius):
+    angle = 2 * math.pi * minutes / curve.DAY - math.pi / 2
+    return (round(C + radius * math.cos(angle), 2), round(C + radius * math.sin(angle), 2))
+
+
+def sector(start, length, inner, outer):
+    end = start + min(length, curve.DAY - 1)
+    big = 1 if length > curve.DAY / 2 else 0
+    a, b = point(start, outer), point(end, outer)
+    c, d = point(end, inner), point(start, inner)
+    return "M%s %s A%s %s 0 %d 1 %s %s L%s %s A%s %s 0 %d 0 %s %s Z" % (
+        a[0], a[1], outer, outer, big, b[0], b[1], c[0], c[1], inner, inner, big, d[0], d[1])
+
+
+PATTERNS = (
+    '<pattern id="us-stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" class="us-ink"/></pattern>'
+    '<pattern id="us-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" class="us-ink"/></pattern>'
+    '<pattern id="us-cross" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4H8M4 0V8" class="us-line"/></pattern>'
+    '<pattern id="us-waves" width="12" height="7" patternUnits="userSpaceOnUse"><path d="M0 4Q3 1 6 4T12 4" class="us-line" fill="none"/></pattern>'
+)
+
+
+def wave(phase, rhythm):
+    pts = []
+    for i in range(97):
+        value = curve.alertness(i / 4.0, phase, rhythm)
+        pts.append("%s,%s" % point(i * 15, WAVE_LOW + WAVE_SPAN * value / 100.0))
+    return '<polygon class="us-wave" points="%s"/>' % " ".join(pts)
+
+
+def extremes(phase, rhythm):
+    values = [(curve.alertness(i / 4.0, phase, rhythm), i * 15) for i in range(96)]
+    return max(values), min(values)
+
+
+def ring(day, phase, rhythm, selected=None, locked_label=True):
+    out = ['<svg class="us-ring" viewBox="0 0 340 340" role="img" aria-label="The day as a 24-hour ring, with your blocks around a wave '
+           'that shows when the body clock is brightest">', "<defs>", PATTERNS, "</defs>",
+           '<circle class="us-face" cx="170" cy="170" r="%s"/>' % (BLOCK_IN - 3), wave(phase, rhythm),
+           '<circle class="us-track" cx="170" cy="170" r="%s"/>' % ((BLOCK_IN + BLOCK_OUT) / 2)]
+    for hour in range(24):
+        inner, outer = point(hour * 60, BLOCK_OUT + 1), point(hour * 60, BLOCK_OUT + (7 if hour % 3 == 0 else 4))
+        out.append('<line class="us-tick" x1="%s" y1="%s" x2="%s" y2="%s"/>' % (inner + outer))
+        if hour % 3 == 0:
+            x, y = point(hour * 60, BLOCK_OUT + 17)
+            out.append('<text class="us-hour" x="%s" y="%s">%02d</text>' % (x, y + 4, hour))
+    for block in day:
+        info = BLOCKS[block["kind"]]
+        attrs = 'data-i="%d"' % block["i"]
+        classes = "us-block" + (" us-locked" if block["i"] < 0 else "") + (" us-selected" if block["i"] == selected else "")
+        path = sector(block["start"], block["length"], BLOCK_IN, BLOCK_OUT)
+        title = "%s %s to %s" % (info["label"], clock(block["start"]), clock(block["start"] + block["length"]))
+        out.append('<g class="%s" %s><title>%s</title><path d="%s" fill="%s"/>' % (classes, attrs, title, path, info["colour"]))
+        if info["pattern"] != "plain":
+            out.append('<path d="%s" fill="url(#us-%s)" class="us-pattern"/>' % (path, info["pattern"]))
+        x, y = point(block["start"] + block["length"] / 2.0, (BLOCK_IN + BLOCK_OUT) / 2)
+        glyph = "\U0001f512" if block["i"] < 0 and locked_label else info["icon"]
+        out.append('<text class="us-icon" x="%s" y="%s">%s</text></g>' % (x, y + 5, glyph))
+    high, low = extremes(phase, rhythm)
+    for (value, minutes), word in ((high, "peak"), (low, "low")):
+        x, y = point(minutes, WAVE_LOW + WAVE_SPAN * value / 100.0)
+        out.append('<circle class="us-mark" cx="%s" cy="%s" r="3"/>' % (x, y))
+        tx, ty = point(minutes, 46 if word == "peak" else 34)
+        out.append('<text class="us-word" x="%s" y="%s">%s %02d</text>' % (tx, ty + 4, word, minutes // 60))
+    wake = curve.wrap(curve.REFERENCE_WAKE + phase * 60)
+    a, b = point(wake, BLOCK_IN - 10), point(wake, BLOCK_IN - 2)
+    out.append('<line class="us-wake" x1="%s" y1="%s" x2="%s" y2="%s"><title>The clock expects to wake at %s</title></line>' % (a + b + (clock(wake),)))
+    out.append("</svg>")
+    return "".join(out)

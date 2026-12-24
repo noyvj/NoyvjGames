@@ -39,3 +39,12 @@ Source: the Quick ideas round (E2), owner-approved: "friends' finished puzzles l
   `account_games` (they keep no local save). No backend change. `tests/test_deeds.py` fails if a game starts or stops keeping a local save.
 - The memory only grows: `load_state` merges, so an older save takes nothing away. "Clear the station's memory" is the one way to forget.
 - After editing `index.html` or `pc-config.json`, rebuild only this game's `pc.html` (`build()` in `scripts/generate-pc-pages.py`).
+
+## For the local AI (exact names; every one was checked against the code)
+- File map: `game.py` (`handle(json)`, `get_state`, `load_state`), `station.py` (rooms and rings), `deeds.py` + `deeds.json` (which deed lights
+  which room), `reader.py` (reads other games' saves, read-only), `progress.py`, `card.py` (Station Card link), `crews.py`, `hints.py`,
+  `achievements.py`, `render.py` (SVG), `info.py`. Page: `index.html`, `app-1-core.js` (`ENGINE_MODULES`), `app-2-station.js`, `app-3-kit.js`,
+  `app.js`, `settings.js`, `style.css`; Desktop: `pc-config.json`, `pc.css`, `pc.js`, `pc.html` (generated).
+- New browser tests: copy `tests/test_example_browser.py` (`from browser_helpers import open_game`; `base` comes from `tests/conftest.py`).
+- Do not: write to another game's save, dim a room that was lit, or add a clock, timer or luck.
+

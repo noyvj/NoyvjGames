@@ -429,7 +429,19 @@ Recommended: yes, otherwise doing little often passes.
 
 Recommended: yes.
 
-### CC1. Difficulty: in Canopy and Continuum, Hard uses the modes they already had (Forest ranger, Hard Mode), which change rules or scoring, not just the help you get. OK?
+### TL1. The two-player game listed as Keep Talking is called Tern Locker (not on the hub yet). Keep the name?
 
-Recommended: yes, rather than adding a second kind of "hard" to each game.
+Recommended: yes.
+
+### TL2. Tern Locker: the "Together" achievements can be earned alone by using two screens. OK?
+
+Recommended: yes, so nobody needs a second person to reach 100%.
+
+### US1. Undersleep (not on the hub yet): you can retire a character after 14 days, not the 30 the plan said. Keep 14?
+
+Recommended: yes, 30 days is a long grind for one badge.
+
+### US2. Undersleep: a story hands over to the next person only after two of your own days. Keep that?
+
+Recommended: yes.
 

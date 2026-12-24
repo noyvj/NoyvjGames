@@ -156,7 +156,30 @@ def tag_loaded_systems():
         tag_opt_in_run()
 
 
+def easy_tip_text():
+    """AN-17, Easy only: the capacity still short of everyone expected. It ranks no purchase, so it tags nothing."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        level = str(window.NoyvjDifficulty.get("drift"))
+    except (ImportError, AttributeError):
+        level = "normal"
+    if level != "easy":
+        return ""
+    need = region.total_arrivals + region.arrivals_this_round() - region.coverage_bonus() - region.community_spaces
+    gap = need - sum(region.capacity.values())
+    if gap <= 0:
+        return "Tip: your capacity already covers everyone here and this round's arrivals."
+    return (
+        f"Tip: {gap:.0f} more capacity would cover everyone here and this round's arrivals. "
+        "Only Integration Services moves people from pending to integrated."
+    )
+
+
 def render_assist():
+    tip = document.getElementById("easy-tip")
+    tip.innerText = easy_tip_text()
+    tip.hidden = tip.innerText == ""
     for mode in ASSIST_MODES:
         button = document.getElementById(f"assist-{mode}-button")
         button.setAttribute("aria-pressed", "true" if mode == runstate.assist_mode else "false")
