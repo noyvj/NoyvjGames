@@ -13,7 +13,7 @@ from aftermath_pastruns import expected_next_event_damage
 from aftermath_persist import VERY_BAD_RUN_SCORE, _el, _now
 from aftermath_rules import (
     EVENT_BASE_DAMAGE, EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, FLAWLESS_BONUS_KNOWLEDGE,
-    FLAWLESS_DAMAGE_FRACTION, GROWTH_COST, GROWTH_INCOME_PER_UNIT, MAX_MITIGATION, RESILIENCE_COST,
+    FLAWLESS_DAMAGE_FRACTION, GROWTH_INCOME_PER_UNIT, MAX_MITIGATION, RESILIENCE_COST,
     SCENARIOS, adjusted_text, entry_is_flawless, entry_mitigation, entry_prevented, flawless_count,
     held_streak, severity_label,
 )
@@ -592,7 +592,7 @@ COUNTDOWN_STAGE_1_UNITS = 4
 
 def purchases_left(run_state):
     """How many more single units the current resources could buy at the cheaper price (growth)."""
-    return int(max(0.0, run_state.resources) // min(RESILIENCE_COST, GROWTH_COST))
+    return int(max(0.0, run_state.resources) // min(RESILIENCE_COST, run_state.growth_cost()))
 
 
 def countdown_stage(run_state):

@@ -5,6 +5,7 @@ from js import document
 import aftermath_runstate as runstate
 from aftermath_boss import BOSS_NAME, boss_intro_text
 from aftermath_citizens import CITIZEN_MAX, CITIZENS, offer_text
+from aftermath_mutation import MUTATIONS, mutation_for_date, mutation_text, today_utc
 from aftermath_custom import CUSTOM_SLIDERS, clean_tuning, cycled, knowledge_multiplier, standard_tuning, tuning_text
 from aftermath_gauntletui import build_gauntlet_list, render_gauntlet_list
 from aftermath_persist import _el, run_log_history
@@ -20,7 +21,7 @@ CURSE_IDS = {key: f"curse-{key}-toggle" for key in CURSES}
 SLIDER_IDS = {key: f"custom-{key}-slider" for key in CUSTOM_SLIDERS}
 RUN_OPTION_IDS = (
     ("twist-select", "omens-toggle", "insight-toggle", "boss-toggle", "districts-toggle", "fog-toggle", "custom-toggle")
-    + tuple(SLIDER_IDS.values()) + tuple(CURSE_IDS.values()) + tuple(f"citizen-{key}-toggle" for key in CITIZENS)
+    + tuple(SLIDER_IDS.values()) + tuple(CURSE_IDS.values()) + tuple(f"citizen-{key}-toggle" for key in CITIZENS) + ("mutation-toggle",)
 )  # the controls whose change event applies the options (game.py wires them)
 INTRO = (
     "Optional ways to start a run. Pick them before your first event; a run under way keeps what it began with. "
@@ -86,6 +87,7 @@ def build_run_options():
     _check_row(body, "fog-toggle", "Fog of war, hard mode (events stay hidden until they arrive, or until your skills see them)")  # FY-34
     body.appendChild(_make("p", "fog-blurb", "comparison-message"))
     _build_custom_rules(body)  # E-6
+    _build_mutation(body)  # GE-19
     _build_citizens(body)  # GE-9
     group = _make("fieldset", "curses-group", "run-option-group")
     group.appendChild(_make("legend", None, "", "Cursed seasons (optional, up to three)"))
@@ -97,6 +99,41 @@ def build_run_options():
     status.setAttribute("role", "status")
     body.appendChild(status)
     build_gauntlet_list(body)  # GE-11
+
+
+def _build_mutation(body):
+    """GE-19: one tick-box; unticked is a normal run."""
+    group = _make("fieldset", "mutation-group", "run-option-group")
+    group.appendChild(_make("legend", None, "", "Mutation of the Day (optional daily scenario)"))
+    row = _make("label", None, "run-option-check")
+    box = _make("input", "mutation-toggle")
+    box.setAttribute("type", "checkbox")
+    row.appendChild(box)
+    row.appendChild(_make("span", "mutation-label", "", "Play today's mutation"))
+    group.appendChild(row)
+    group.appendChild(_make("p", "mutation-blurb", "comparison-message"))
+    body.appendChild(group)
+
+
+def _render_mutation(editable):
+    run = runstate.run
+    box = _el("mutation-toggle")
+    if box is None:
+        return
+    free = run.can_change_options() and not run.normalised
+    classic = run.scenario == DEFAULT_SCENARIO and not run.custom_events
+    if free and run.mutation:
+        box.checked = True
+    box.disabled = not editable or not classic
+    shown = run.mutation if (run.mutation and not run.is_complete()) else mutation_for_date(today_utc())
+    _el("mutation-label").innerText = f"Play today's mutation, {mutation_text(shown)}"
+    if run.mutation:
+        blurb = "On. This run is kept off records, ghosts, run codes and the leaderboard."
+    elif not classic:
+        blurb = "Played on the Classic mix only: choose it above to take today's mutation."
+    else:
+        blurb = "Off: a normal run. The mutation changes at midnight UTC and is the same for everyone that day."
+    _el("mutation-blurb").innerText = blurb
 
 
 def _build_citizens(body):
@@ -258,6 +295,7 @@ def apply_run_options(run):
     run.set_omens(_checked("omens-toggle"))  # GE-27
     run.set_insight(_checked("insight-toggle"))  # GE-28
     run.set_tuning(chosen_tuning())  # E-6: before the boss, whose phases go after the schedule this builds
+    run.set_mutation(mutation_for_date(today_utc()) if _checked("mutation-toggle") else "")  # GE-19
     run.set_citizens(chosen_citizens())  # GE-9: after the sliders, which set the purse the wages come from
     run.set_boss(_checked("boss-toggle"))  # GE-4
     run.set_fog(_checked("fog-toggle"))  # FY-34
@@ -361,6 +399,7 @@ def render_run_options():
         insight_number = run.run_number if not editable else next_run_number()
         insight_blurb.innerText = insight_line(insight_number, len(run.schedule), run.insight if not editable else _checked("insight-toggle"))
     _render_custom_rules(editable)  # E-6
+    _render_mutation(editable)  # GE-19
     _render_citizens(editable)  # GE-9
     boss_box = _el("boss-toggle")  # GE-4
     if boss_box is not None:
@@ -420,7 +459,7 @@ def render_run_options():
         blurb.innerText = _twist_line()
     status = _el("run-options-status")
     if status is not None:
-        parts = ([SCENARIOS[run.scenario]["label"] + " scenario"] if run.scenario != DEFAULT_SCENARIO and not run.custom_events else []) + (["Extended run"] if run.extended else []) + ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Fog of war"] if run.fog else []) + (["Settlement districts"] if run.layout is not None else []) + (["Custom rules"] if run.tuning else []) + [CITIZENS[key]["name"] for key in run.citizens] + [CURSES[key]["label"] + " curse" for key in run.curses]
+        parts = ([SCENARIOS[run.scenario]["label"] + " scenario"] if run.scenario != DEFAULT_SCENARIO and not run.custom_events else []) + (["Extended run"] if run.extended else []) + ([TWISTS[run.twist]["label"]] if run.twist != DEFAULT_TWIST else []) + (["Lucky breaks and dark omens"] if run.omens else []) + (["Critical insights"] if run.insight else []) + ([BOSS_NAME + " boss"] if run.boss else []) + (["Fog of war"] if run.fog else []) + (["Settlement districts"] if run.layout is not None else []) + (["Custom rules"] if run.tuning else []) + ([MUTATIONS[run.mutation]["name"]] if run.mutation else []) + [CITIZENS[key]["name"] for key in run.citizens] + [CURSES[key]["label"] + " curse" for key in run.curses]
         status.innerText = (
             "Active in this run: " + ", ".join(parts) + "." if parts else "No modifiers are active in this run."
         )

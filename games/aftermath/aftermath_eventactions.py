@@ -4,6 +4,7 @@ from js import document
 
 import aftermath_runstate as runstate
 from aftermath_citizens import CITIZENS, GAMBLER_LOSS, fate_sentence, gamble_fails
+from aftermath_mutation import mutation_text
 from aftermath_boss import boss_hint
 from aftermath_persist import _el
 from aftermath_rules import SKILLS
@@ -35,6 +36,10 @@ def build_event_actions():
     if box is None:
         return
     box.innerHTML = ""
+    daily = _make("p", "mutation-note", "comparison-message")  # GE-19: the daily mutation in force
+    daily.setAttribute("role", "status")
+    daily.hidden = True
+    box.appendChild(daily)
     crew = _make("p", "citizens-note", "comparison-message")  # GE-9: who is serving, and what happened to them last
     crew.setAttribute("role", "status")
     crew.hidden = True
@@ -138,6 +143,10 @@ def render_event_actions():
     box.hidden = run.is_complete() or run.normalised
     if box.hidden:
         return
+    daily = _el("mutation-note")
+    if daily is not None:
+        daily.innerText = f"Mutation of the Day. {mutation_text(run.mutation)}." if run.mutation else ""
+        daily.hidden = not run.mutation
     crew = _el("citizens-note")
     if crew is not None:
         crew.innerText = citizens_note(run)

@@ -19,6 +19,7 @@ from aftermath_chronicle import _chronicle_payout_notes, chronicle_note
 from aftermath_citizens import (
     CITIZENS, GAMBLER_BONUS_PER_UNIT, GAMBLER_LOSS, citizen_bonus, clean_citizens, fates, remember, wage,
 )
+from aftermath_mutation import MUTATIONS, clean_mutation
 from aftermath_custom import clean_tuning, cycled, knowledge_multiplier
 from aftermath_districts import (
     DEFAULT_DISTRICT, DISTRICT_HITS, DISTRICT_MITIGATION_PER_UNIT, DISTRICT_ORDER, auto_layout, income_units, placed, resilience_part,
@@ -133,6 +134,8 @@ class RunState:
         self.insight = False
         # E-6: opt-in custom rules ({"events", "resources", "damage", "income"}); None is a standard run (saved only when set).
         self.tuning = None
+        # GE-19: the Mutation of the Day this run plays under ("" for a normal run), fixed once chosen.
+        self.mutation = ""
         # GE-9: the named citizens serving this run and the wages paid for them (saved only when there are any).
         self.citizens = ()
         self.citizen_wages = 0
@@ -148,9 +151,9 @@ class RunState:
 
     @property
     def off_records(self):
-        """A boss (GE-4), districts (GE-8), custom-rules (E-6) or citizens (GE-9) run plays by different numbers, so it is
-        kept off records, ghosts, codes and the leaderboard."""
-        return bool(self.boss or self.layout is not None or self.tuning or self.citizens)
+        """A boss (GE-4), districts (GE-8), custom-rules (E-6), citizens (GE-9) or mutation (GE-19) run plays by different
+        numbers, so it is kept off records, ghosts, codes and the leaderboard."""
+        return bool(self.boss or self.layout is not None or self.tuning or self.citizens or self.mutation)
 
     def _scenario_schedule(self):
         """The scenario's own list of events (twice over for an Extended Run)."""
@@ -212,6 +215,20 @@ class RunState:
         if self.layout is not None:  # GE-8: the starting units follow the twist
             self.layout = auto_layout(self.resilience_capacity, self.growth_capacity)
         return True
+
+    # ---- GE-19: the Mutation of the Day ------------------------------------------------------------
+    def set_mutation(self, key):
+        """Plays (or with "" stops playing) a daily mutation. Classic mix only, so every row has its event in it."""
+        key = clean_mutation(key)
+        if self.normalised or not self.can_change_options():
+            return False
+        if key and (self.scenario != DEFAULT_SCENARIO or self.custom_events):
+            key = ""
+        self.mutation = key
+        return True
+
+    def growth_cost(self):
+        return MUTATIONS[self.mutation]["growth_cost"] if self.mutation else GROWTH_COST
 
     # ---- GE-9: citizens ----------------------------------------------------------------------------
     def set_citizens(self, keys):
@@ -473,6 +490,8 @@ class RunState:
             factor *= BOSS_SEVERITY_FACTOR
         if self.tuning:  # E-6
             factor *= self.tuning["damage"] / 100.0
+        if self.mutation and self.schedule[index] == MUTATIONS[self.mutation]["event"]:  # GE-19
+            factor *= MUTATIONS[self.mutation]["severity"]
         if "lucky_break" in self.mystery_hits(index):  # GE-17: a fixed one event in ten has its damage halved
             factor *= MYSTERY_NODES["lucky_break"]["damage_factor"]
         return factor
@@ -553,9 +572,9 @@ class RunState:
         return True
 
     def invest_growth(self, record=True):
-        if self.growth_locked() or self.resources < GROWTH_COST:
+        if self.growth_locked() or self.resources < self.growth_cost():
             return False
-        self.resources -= GROWTH_COST
+        self.resources -= self.growth_cost()
         self.growth_capacity += 1
         if self.layout is not None:
             self.layout["grow"][self.district_cursor] += 1
@@ -610,10 +629,10 @@ class RunState:
             self.resilience_capacity -= units[0]
             self.resources += RESILIENCE_COST * units[0]
             self.growth_capacity -= units[1]
-            self.resources += GROWTH_COST * units[1]
+            self.resources += self.growth_cost() * units[1]
         else:
             self.growth_capacity -= units
-            self.resources += GROWTH_COST * units
+            self.resources += self.growth_cost() * units
         if self.layout is not None:
             self._trim_layout(district)  # GE-8
         return True
@@ -640,7 +659,7 @@ class RunState:
         """Units one click buys at this step size: 1, 5 or "max". x1 keeps
         the original rule (one unit whenever it is affordable); x5 and Max
         stop at the resource limit and, for resilience, at the 85% cap."""
-        cost = RESILIENCE_COST if kind == "resilience" else GROWTH_COST
+        cost = RESILIENCE_COST if kind == "resilience" else self.growth_cost()
         if kind == "growth" and self.growth_locked():  # GE-24
             return 0
         affordable = int(self.resources // cost)
@@ -848,6 +867,7 @@ class RunState:
                         **({"omens": True} if self.omens else {}),
                         **({"insight": True} if self.insight else {}),
                         **({"citizens": list(self.citizens)} if self.citizens else {}),  # GE-9
+                        **({"mutation": self.mutation} if self.mutation else {}),  # GE-19
                         **({"fog": True} if self.fog else {}),  # FY-34
                         **({"curses": list(self.curses)} if self.curses else {}),
                         **({"boss": True} if self.boss else {}),

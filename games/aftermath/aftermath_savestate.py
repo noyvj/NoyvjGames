@@ -13,6 +13,7 @@ from aftermath_actions import challenge_run_from_code
 from aftermath_bonuses import TIMER_MAX_SECONDS, run_timer_enabled
 from aftermath_challenges import _load_resources_log, daily_seed_of_code, ghost_run_eligible
 from aftermath_citizens import CITIZEN_MAX, CITIZEN_WAGE, clean_citizens
+from aftermath_mutation import clean_mutation
 from aftermath_districts import clean_layout, layout_to_lists
 from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
@@ -88,6 +89,8 @@ def get_state():
         **({"omens": True} if runstate.run.omens else {}),
         # GE-28: critical insights, only when switched on.
         **({"insight": True} if runstate.run.insight else {}),
+        # GE-19: the daily mutation this run is played under.
+        **({"mutation": runstate.run.mutation} if runstate.run.mutation else {}),
         # GE-9: the citizens serving and the wages paid for them (the resources are saved net of them).
         **({"citizens": {"ids": list(runstate.run.citizens), "wages": runstate.run.citizen_wages}} if runstate.run.citizens else {}),
         # E-6: the custom sliders, only for a custom-rules run.
@@ -172,6 +175,8 @@ def load_state(data):
     runstate.run.resources_log = _load_resources_log(data.get("resources_log"), runstate.run.event_index)  # Z-3d: absent in older saves
     if not runstate.run.normalised:  # GE-8: absent from older saves; a layout that does not fit the saved units is dropped
         runstate.run.layout = clean_layout(data.get("districts"), runstate.run.resilience_capacity, runstate.run.growth_capacity)
+    if not runstate.run.normalised:  # GE-19: absent from older saves; an unknown name is a normal run
+        runstate.run.mutation = clean_mutation(data.get("mutation"))
     saved_crew = data.get("citizens")  # GE-9: absent from older saves; unknown names drop out
     if isinstance(saved_crew, dict) and not runstate.run.normalised:
         runstate.run.citizens = clean_citizens(saved_crew.get("ids"))

@@ -62,13 +62,13 @@ def growth_income_now(growth_capacity, lost=0, scale=1.0):
     return int(max(0, growth_capacity - lost) * GROWTH_INCOME_PER_UNIT * scale)
 
 
-def growth_button_label(growth_capacity, units=1, lost=0, scale=1.0):
+def growth_button_label(growth_capacity, units=1, lost=0, scale=1.0, cost=GROWTH_COST):
     """E20: the button shows the real current payoff and what one more
     unit would make it, instead of a static per-unit number. E-15: with a
     bigger step the label names the units and the total cost."""
     count = f" x{units}" if units > 1 else ""
     return (
-        f"Invest in Growth{count} ({GROWTH_COST * units}) · +{growth_income_now(growth_capacity, lost, scale)}"
+        f"Invest in Growth{count} ({cost * units}) · +{growth_income_now(growth_capacity, lost, scale)}"
         f" → +{growth_income_now(growth_capacity + units, lost, scale)} resources/event"
     )
 

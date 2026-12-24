@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: Mutation of the Day. Tick it in the Modifiers panel to play today's named change (for example High Water: floods hit harder and growth is a little cheaper) on the Classic mix. Everyone gets the same one on the same UTC date. Left unticked it is a normal run, and a mutated run is kept off records and the leaderboard."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: citizens. In the Modifiers panel, choose up to three named people from the shown pool before a run: specialists take a small wage and soften one kind of event, and the Gambler raises growth income but fails on every third event. Their deeds and setbacks are remembered; three deeds make a specialist a veteran who asks no wage. A run with citizens is kept off records and the leaderboard."
   },
   {

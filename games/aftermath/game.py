@@ -59,6 +59,7 @@ _PART_NAMES = (
     "aftermath_variants",
     "aftermath_custom",
     "aftermath_citizens",
+    "aftermath_mutation",
     "aftermath_boss",
     "aftermath_gauntlet",
     "aftermath_mystery",

@@ -8,6 +8,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_variants.py",
   "aftermath_custom.py",
   "aftermath_citizens.py",
+  "aftermath_mutation.py",
   "aftermath_boss.py",
   "aftermath_gauntlet.py",
   "aftermath_mystery.py",
