@@ -6,6 +6,8 @@ from core import HELP, S, SETS, SET_ORDER, _claim_view, _prog, event_start_text
 from setdata import format_date, parse_date
 
 MAIN_LANE = "set"
+NOTE_MAX = 500
+NOTES_PER_SET = 200
 
 
 def _date_sources(cset, event_id):
@@ -46,3 +48,75 @@ def card(cset, event_id):
         out["date_label"] = format_date(event_start_text(cset.events[event_id]))
         out["sources"] = sources
     return out
+
+
+# ---- notes (kept in the save)
+
+
+def _clean_note(cset, raw):
+    if not isinstance(raw, dict) or not isinstance(raw.get("text"), str):
+        return None
+    text = raw["text"].strip()[:NOTE_MAX]
+    if not text:
+        return None
+    note = {"text": text}
+    if isinstance(raw.get("claim"), str) and raw["claim"] in cset.claims:
+        note["claim"] = raw["claim"]
+    return note
+
+
+def note_add(cset, text, claim_id=None):
+    """Add a note to a set; returns an error sentence, or None when it was saved."""
+    note = _clean_note(cset, {"text": text, "claim": claim_id})
+    if note is None:
+        return "Write something first."
+    notes = S["notes"].setdefault(cset.id, [])
+    if note in notes:
+        return "That note is already there."
+    if len(notes) >= NOTES_PER_SET:
+        return "This set has its full 200 notes. Delete one first."
+    notes.append(note)
+    return None
+
+
+def note_delete(cset, number):
+    notes = S["notes"].get(cset.id, [])
+    if isinstance(number, bool) or not isinstance(number, int) or not 0 <= number < len(notes):
+        return "No such note."
+    notes.pop(number)
+    if not notes:
+        del S["notes"][cset.id]
+    return None
+
+
+def notes_view():
+    out = []
+    for set_id in SET_ORDER:
+        cset = SETS[set_id]
+        for n, note in enumerate(S["notes"].get(set_id, [])):
+            claim = cset.claims.get(note.get("claim"))
+            out.append({"set": set_id, "set_title": cset.title, "n": n, "text": note["text"],
+                        "claim": note.get("claim"), "about": claim["text"] if claim else None})
+    return out
+
+
+# ---- the save: only what is not empty
+
+
+def saved():
+    out = {}
+    if S["notes"]:
+        out["notes"] = {k: [dict(n) for n in v] for k, v in sorted(S["notes"].items())}
+    return out
+
+
+def merge(data):
+    """Union saved notes into the state; anything malformed is dropped."""
+    notes = data.get("notes") if isinstance(data.get("notes"), dict) else {}
+    for set_id, raw in list(notes.items())[:50]:
+        if set_id not in SETS or not isinstance(raw, list):
+            continue
+        for item in raw[:NOTES_PER_SET]:
+            note = _clean_note(SETS[set_id], item)
+            if note is not None:
+                note_add(SETS[set_id], note["text"], note.get("claim"))

@@ -28,3 +28,9 @@
 .canvas-threads .thread-line.tried { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 5; }
 .canvas-threads .thread-line.drawing { stroke-dasharray: 4 4; }
 .canvas-on #web-diagram { display: none; }
+
+/* right-click menu on a claim */
+.context-menu { position: fixed; z-index: 950; display: flex; flex-direction: column; min-width: 12rem; background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; padding: 0.3rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.context-menu button { text-align: left; border-color: transparent; background: transparent; }
+.context-menu button:hover, .context-menu button:focus-visible { background: var(--btn); border-color: var(--hover-edge); }
+dialog textarea { width: 100%; }

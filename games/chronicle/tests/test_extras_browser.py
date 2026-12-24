@@ -93,3 +93,25 @@ def test_the_cause_web_is_a_canvas_where_cards_move_and_a_dragged_handle_draws_a
         assert page.locator("#web-cards.web-canvas").count() == 0
         assert page.page_errors == []
         browser.close()
+
+
+def test_right_click_on_a_claim_opens_sources_note_and_report(base):
+    with sync_playwright() as p:
+        browser, page = start(p, base)
+        page.evaluate(SOLVE)
+        claim = page.locator("#result-body .claim").first
+        claim.locator(".conf").click(button="right")
+        assert page.locator("#claim-menu [role=menuitem]").all_inner_texts() == ["Show sources", "Add note", "Report a problem"]
+        page.keyboard.press("Enter")
+        assert claim.locator("details.sources").get_attribute("open") is not None
+        claim.locator(".conf").click(button="right")
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("Enter")
+        page.fill("#note-text", "Compare the two libraries")
+        page.click("#note-save-button")
+        assert page.evaluate("window.ChronicleApp.view.notes[0].text") == "Compare the two libraries"
+        claim.locator(".conf").click(button="right")
+        page.click("#claim-menu >> text=Report a problem")
+        assert page.locator("#report-dialog[open]").count() == 1
+        assert page.page_errors == []
+        browser.close()

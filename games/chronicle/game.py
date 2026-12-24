@@ -45,6 +45,8 @@ Requests: {"action": ..., ...}. Actions
   review_day                    let a day pass (the review schedule's own day counter; there is no real clock)
   ack                           the player has seen the introduction
   reset                         erase all progress
+  note_add {set?, text, claim?}   keep a note (500 characters) under a set
+  note_delete {set?, n}           delete note number n of a set
 Every response: {"ok", "error", "view", "new" (achievements just earned), "dirty" (state changed)}.
 """
 
@@ -64,7 +66,7 @@ from views import (REVIEW_LABELS, _review_explainer, _account_unlocked, _decisio
 from actions import (_Bad, _act_account_answer, _act_account_check, _act_account_next, _act_account_show,
                      _act_account_start, _act_ack, _act_bookmark, _act_check, _act_choose_set, _act_decision_pick,
                      _act_decision_start, _act_entry, _act_info, _act_mode, _act_myth_check, _act_myth_next,
-                     _act_myth_show, _act_myth_sort, _act_myth_start, _act_next, _act_place, _act_report, _act_reset,
+                     _act_myth_show, _act_myth_sort, _act_note_add, _act_note_delete, _act_myth_start, _act_next, _act_place, _act_report, _act_reset,
                      _act_review_answer, _act_review_day, _act_review_next, _act_settings, _act_show_answer,
                      _act_start, _act_unbookmark, _act_unplace, _act_view_claim, _act_web_link, _act_web_next, _act_web_show,
                      _act_web_start, _act_year, _archive, _set_for)
@@ -126,6 +128,7 @@ _MUTATORS = {
     "mode": _act_mode, "web_start": _act_web_start, "web_link": _act_web_link, "web_show": _act_web_show, "web_next": _act_web_next,
     "myth_start": _act_myth_start, "myth_sort": _act_myth_sort, "myth_check": _act_myth_check, "myth_show": _act_myth_show,
     "myth_next": _act_myth_next,
+    "note_add": _act_note_add, "note_delete": _act_note_delete,
     "account_start": _act_account_start, "account_answer": _act_account_answer, "account_check": _act_account_check,
     "account_show": _act_account_show, "account_next": _act_account_next,
     "decision_start": _act_decision_start, "decision_pick": _act_decision_pick,
@@ -168,7 +171,7 @@ def get_state():
     for set_id, raw in S["unknown"].items():
         sets.setdefault(set_id, raw)
     sess = S["session"]
-    return {
+    return dict(study.saved(), **{
         "schema": SCHEMA, "sets": sets, "viewed": sorted(S["viewed"]),
         "settings": dict(S["settings"]), "flags": dict(S["flags"]),
         "session": json.loads(json.dumps(sess)) if sess else None,
@@ -178,7 +181,7 @@ def get_state():
         "decision_session": dict(S["dsession"]) if S["dsession"] else None,
         "day": S["day"],
         "achievements_earned": _earned_now(),
-    }
+    })
 
 
 def _clean_session(raw):
@@ -488,6 +491,7 @@ def load_state(data):
     dsession = _clean_dsession(data.get("decision_session"))
     if dsession is not None:
         S["dsession"] = dsession
+    study.merge(data)
     S["rfeedback"] = None
     _refresh_view()
     return True

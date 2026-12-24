@@ -31,3 +31,27 @@ def test_a_card_never_dates_a_moment_that_has_not_been_found(p):
     assert shown["found"] and shown["date_label"] and len(shown["sources"]) >= 3
     assert all(s["institution"] and s["url"] for s in shown["sources"])
     assert not p.call("card", event="no-such")["ok"]
+
+
+def test_notes_are_kept_saved_and_merged_and_old_saves_load(p):
+    g = p.m
+    assert "notes" not in g.get_state()
+    claim = next(iter(g.SETS["presidents-sample"].claims))
+    assert p.call("note_add", text="  Check this again  ", claim=claim)["view"]["notes"][0]["text"] == "Check this again"
+    assert not p.call("note_add", text="   ")["ok"]
+    assert not p.call("note_add", text="Check this again", claim=claim)["ok"]
+    state = g.get_state()
+    assert state["notes"] == {"presidents-sample": [{"text": "Check this again", "claim": claim}]}
+    g.reset_engine()
+    g.load_state(state)
+    g.load_state(state)
+    assert g.get_state()["notes"] == state["notes"]
+    g.load_state({"notes": {"presidents-sample": [{"text": 5}, "x", {"text": "kept", "claim": "nope"}], "other": [1]}})
+    assert [n["text"] for n in g.get_state()["notes"]["presidents-sample"]] == ["Check this again", "kept"]
+    old = {k: v for k, v in state.items() if k != "notes"}
+    g.reset_engine()
+    g.load_state(old)
+    assert "notes" not in g.get_state()
+    p.call("note_add", text="one")
+    assert p.call("note_delete", n=0)["view"]["notes"] == []
+    assert not p.call("note_delete", n=0)["ok"]
