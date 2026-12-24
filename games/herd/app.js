@@ -261,7 +261,42 @@
     advance.addEventListener("click", function () { bar.hidden = true; });
   }
 
+  // ---- R4-HEMO-9: the Report Card as a stack of cards (phone) ----
+  // The engine writes the four groups (herd_summary.py); this moves between them and keeps your place when the card
+  // is written again (it redraws after every action).
+  function initReportStack() {
+    var panel = document.getElementById("report-card-panel");
+    if (!panel) return;
+    var at = 0;
+    function stack() { return panel.querySelector(".report-stack"); }
+    function count() {
+      var label = panel.querySelector(".report-count");
+      if (label) label.textContent = "Card " + (at + 1) + " of " + panel.querySelectorAll(".report-page").length;
+    }
+    function show(smooth) {
+      var box = stack();
+      var page = box && box.querySelectorAll(".report-page")[at];
+      if (page) box.scrollTo({ left: page.offsetLeft - box.offsetLeft, behavior: smooth && !reducedMotion() ? "smooth" : "auto" });
+      count();
+    }
+    panel.addEventListener("click", function (e) {
+      var button = e.target.closest && e.target.closest("[data-report-step]");
+      if (!button) return;
+      at = Math.max(0, Math.min(panel.querySelectorAll(".report-page").length - 1, at + Number(button.getAttribute("data-report-step"))));
+      show(true);
+    });
+    // a swipe scrolls the stack itself: read the place back from it ("scroll" does not bubble, hence the capture)
+    panel.addEventListener("scroll", function (e) {
+      var box = stack();
+      if (e.target !== box || !box.clientWidth) return;
+      at = Math.round(box.scrollLeft / box.clientWidth);
+      count();
+    }, true);
+    if (window.MutationObserver) new MutationObserver(function () { show(false); }).observe(panel, { childList: true });
+  }
+
   function init() {
+    initReportStack();
     initFlipCard();
     initPullToAdvance();
     initUndoBar();

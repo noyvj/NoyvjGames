@@ -77,3 +77,20 @@ def test_a_pull_down_only_brings_up_the_tick_and_the_tick_advances(base):
         page.click("#pull-confirm-yes")
         assert page.is_hidden("#pull-confirm") and page.inner_text("#round-display") == "Round 2"
         assert no_sideways_scroll(page)
+
+
+def test_the_report_card_is_one_card_per_screen(base):
+    with phone(base) as page:
+        click(page, "#report-card-toggle-button")
+        assert page.locator(".report-page").count() == 4
+        assert page.locator(".report-page-title").all_text_contents() == ["Score", "Methane", "Funds", "Herd"]
+        box = page.locator(".report-stack").bounding_box()
+        assert page.locator(".report-page").first.bounding_box()["width"] >= box["width"] - 2
+        page.locator("[data-report-step='1']").click()
+        page.wait_for_function("document.querySelector('.report-count').textContent === 'Card 2 of 4'")
+        click(page, "#grow-herd-button")                       # the card is written again: the place is kept
+        page.wait_for_function("document.querySelector('.report-stack').scrollLeft > 0")
+        assert page.inner_text(".report-count") == "Card 2 of 4"
+        page.evaluate("document.querySelector('.report-stack').scrollLeft = 0")
+        page.wait_for_function("document.querySelector('.report-count').textContent === 'Card 1 of 4'")
+        assert no_sideways_scroll(page)

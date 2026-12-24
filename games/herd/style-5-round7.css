@@ -314,6 +314,8 @@ html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop {
    The elements are made by app.js (index.html has no room for more markup), so wide screens simply
    never show them. */
 .buy-undo-bar, .pull-confirm, .farm-flip { display: none; }
+.report-stack, .report-page { display: contents; }
+.report-page-title, .report-nav { display: none; }
 @media (max-width: 600px) {
   .buy-undo-bar { position: fixed; left: 0.5rem; right: 0.5rem; bottom: 4.2rem; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
     padding: 0.4rem 0.4rem 0.4rem 0.9rem; border-radius: 12px; font-size: 0.85rem; background: #232a45; color: #f2f4ff; border: 1px solid rgba(170, 190, 255, 0.45); }
@@ -334,5 +336,12 @@ html[data-reduced-motion="true"] .crate-pop, html[data-lite="true"] .crate-pop {
   .pull-confirm:not([hidden]) { position: fixed; left: 0.5rem; right: 0.5rem; bottom: 7.8rem; z-index: 61; display: flex; gap: 0.5rem; padding: 0.5rem; border-radius: 14px; background: #232a45; border: 1px solid #aebcff; }
   .pull-confirm button { flex: 1; min-height: 52px; margin: 0; font-weight: 700; border-radius: 10px; border: 1px solid #aebcff; color: #f2f4ff; background: #3a4678; }
   .pull-confirm button#pull-confirm-yes { background: #1d6b43; border-color: #7fd6a3; color: #fff; }
+
+  /* HEMO-9: the Report Card, one card per screen */
+  .report-stack { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .report-page { display: block; flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; padding: 0.7rem; border-radius: 14px; border: 1px solid rgba(140, 160, 255, 0.4); }
+  .report-page-title { display: block; margin: 0 0 0.4rem; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .report-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin: 0.4rem 0; font-size: 0.8rem; }
+  .report-nav button { width: auto; min-height: 44px; margin: 0; }
 }
 @keyframes farm-flip { 0% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
