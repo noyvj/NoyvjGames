@@ -44,6 +44,7 @@ const TIDE_PY_MODULES = [
   "tide_actions.py",
   "tide_handlers.py",
   "tide_watch.py",
+  "tide_views.py",
 ];
 
 // AN-17: the difficulty choice (shared/difficulty.js). Page only: the settlement, scores and achievements are the same on

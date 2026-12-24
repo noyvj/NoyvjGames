@@ -111,6 +111,7 @@ class SettlementTownMixin:
         # D-3: purchases per resolved season ([output, reduction, adaptation]) and the running season's counts, so a
         # finished run can be shared as a run code.
         self.season_buys = []
+        self.income_log = []  # [season, income] per resolved season, for the phone's season strip
         self.buys_now = [0, 0, 0]
         # D29: a light diegetic layer -- an optional player-chosen name
         # plus a short chronicle of the settlement's notable moments.

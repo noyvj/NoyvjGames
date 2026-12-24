@@ -54,6 +54,16 @@
       "info-page-panel",
       "info-page-toggle-button",
       "The Real Story"
+    ],
+    [
+      "tide-graphs-panel",
+      null,
+      "Sea level and acidity graphs"
+    ],
+    [
+      "tide-wipe-panel",
+      null,
+      "Coastline: then and now"
     ]
   ],
   "toolbar": {
@@ -192,6 +202,7 @@
       "#fish-recovery-banner",
       ".tide-scene",
       ".coastline-scene",
+      "#critter-row",
       "#ticker-log",
       "#harbor-quip",
       ".ticker-live-filter",
@@ -203,6 +214,7 @@
     "side": [
       "#difficulty-slot",
       "#actions-dock",
+      "#market-panel",
       "#adaptation-tier-progress",
       "#programmes-section",
       "#settlement-section"

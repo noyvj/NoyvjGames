@@ -33,7 +33,7 @@
   // Anything modal in front of the game: the opening screen, tutorial, a confirm dialog or the
   // "?" list. Keys do nothing until it is gone.
   function modalShown() {
-    const selectors = "#opening-screen, #tutorial-card, #confirm-dialog-overlay:not([hidden]), .confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden])";
+    const selectors = "#opening-screen, #tutorial-card, #confirm-dialog-overlay:not([hidden]), .confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden]), #tide-sheet:not([hidden]), .tide-overlay:not([hidden])";
     return Array.from(document.querySelectorAll(selectors)).some(function (node) {
       return node.getBoundingClientRect().width > 0;
     });
@@ -43,7 +43,8 @@
   // so nothing happens behind it, while R and L still toggle their own panels.
   function windowOpen() {
     const backdrop = document.getElementById("pc-backdrop");
-    return Boolean(backdrop && !backdrop.hidden);
+    // A pinned planner (R4-TIPC-4) hides the backdrop: nothing sits over the game then.
+    return Boolean(backdrop && !backdrop.hidden && window.getComputedStyle(backdrop).display !== "none");
   }
 
   function press(id) {
@@ -579,7 +580,7 @@
 
   // A swipe moves one step along Coast, Meters, Log. It does nothing on "All", and it never starts on
   // something that already scrolls or drags sideways (graphs, sliders, text fields, tables).
-  const SWIPE_BLOCK = "input, select, textarea, svg[data-crosshair], .mini-graph, table, [role=slider], #actions-dock, #kb-shortcuts-panel, dialog";
+  const SWIPE_BLOCK = "input, select, textarea, svg[data-crosshair], .mini-graph, table, [role=slider], #actions-dock, .tide-palette, #tide-rail, #kb-shortcuts-panel, dialog";
   let swipeStart = null;
 
   function scrollsSideways(node) {
