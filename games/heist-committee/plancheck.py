@@ -115,6 +115,31 @@ def check(content, target_id, crew_ids, plan, gear_ids=(), relations=None, hidde
     return messages, preview, pairs
 
 
+def chain_notes(content, action, start, span, known_ids):
+    """R4-HCPC-1: what this action could set off, as plain sentences. Only trouble the player already knows about
+    (scouted or met before) is named, so the card never gives away more than the case file."""
+    good = list(action.get("emits_success", []))
+    bad = list(action.get("emits_fail", []))
+    noise = int(action.get("noise", 0))
+    if noise >= 2 and "noise" not in good:
+        good.append("noise")
+    if noise >= 1 and "noise" not in bad:
+        bad.append("noise")
+    out = []
+    for when, tags in (("Doing it", good), ("If it goes badly", [t for t in bad if t not in good])):
+        for tag in tags:
+            names = []
+            for cid in known_ids:
+                comp = content.complications[cid]
+                wanted = list(comp.get("requires", [])) + list(comp.get("requires_any", []))
+                lo, hi = comp["beats"]
+                if tag in wanted and hi >= start + 1 and lo <= start + span + 1:
+                    names.append(comp["name"])
+            if names:
+                out.append("%s raises %s, which could set off: %s." % (when, content.tag_label(tag).lower(), ", ".join(names)))
+    return out
+
+
 def _sketch(content, crew_ids, plan):
     """A plan in words, one sentence per crew member with anything to do."""
     out = []

@@ -127,3 +127,11 @@ html[data-layout="pc"] .pc-readout { color: var(--text); }
 #controls-tab .settings-row { margin-bottom: 0.4rem; }
 #controls-tab input[type="text"] { width: 60%; padding: 0.3rem; font-family: monospace; font-size: 0.9rem; background: var(--bg-input, #fff); border: 1px solid var(--input-border, #ccc); border-radius: 4px; }
 html[data-theme="light"][data-layout="pc"] #controls-tab input[type="text"] { background: #fff; color: var(--text); }
+
+/* R4-HCPC-1: the hover card on a timeline cell. */
+.pc-cell-card { position: fixed; z-index: 9000; width: 17rem; max-height: 70vh; overflow: hidden; box-sizing: border-box; padding: 0.55rem 0.7rem; font-size: 0.8rem; line-height: 1.35; background: #161a2b; color: #e8e9f0; border: 1px solid #8fd8ff; border-radius: 10px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5); pointer-events: none; }
+.pc-cell-card h4 { margin: 0 0 0.2rem; font-size: 0.88rem; }
+.pc-cell-card h5 { margin: 0.4rem 0 0.1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.8; }
+.pc-cell-card p { margin: 0.1rem 0; }
+.pc-cell-card[hidden] { display: none; }
+html[data-theme="light"] .pc-cell-card { background: #fbf6ec; color: #1b1710; border-color: #2c5a86; }

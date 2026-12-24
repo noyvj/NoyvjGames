@@ -167,7 +167,7 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
     else if (e.key === "ArrowRight") delta = 1;
     else {
       var controls = window.HeistCommitteePC && window.HeistCommitteePC.getControls ? window.HeistCommitteePC.getControls() : null;
-      if (controls) {
+      if (controls && controls.arm) {
         var isControlKey = controls.arm.indexOf(e.key) !== -1 ||
                            controls.standby.indexOf(e.key) !== -1 ||
                            controls.delete.indexOf(e.key) !== -1;
@@ -522,4 +522,107 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
       }
     });
   })();
+})();
+
+/* R4-HCPC-1: a hover card on every timeline cell: the odds in words, who clashes there and what it could set off.
+   Hovering or focusing a cell shows it; Escape or moving away hides it. It only reads the view the engine sent.
+   This file runs in the head, so everything waits for the page (and for app.js's HC). */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var HC = window.HC;
+    if (!HC) return;
+    var card = document.createElement("div");
+    card.id = "pc-cell-card";
+    card.className = "pc-cell-card";
+    card.setAttribute("role", "tooltip");
+    card.hidden = true;
+    document.body.appendChild(card);
+    var shownFor = null;
+
+    function add(tag, text, className) {
+      var node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      card.appendChild(node);
+      return node;
+    }
+
+    function fill(view, lane, beat) {
+      var c = view.plan.lanes[lane][beat];
+      if (c.role === "cont") { beat = c.of; c = view.plan.lanes[lane][beat]; }
+      var crew = view.crew[lane];
+      card.textContent = "";
+      add("h4", crew.short + ", beat " + (beat + 1) + ": " + view.beats[beat].name);
+      if (c.role !== "start") {
+        add("p", "Nothing planned here.");
+      } else {
+        add("p", c.icon + " " + c.name + (c.arg_label ? " for " + c.arg_label : "") + (c.span > 1 ? ", " + c.span + " beats" : ""));
+        if (c.odds) {
+          add("p", HC.showOdds() ? "Odds: " + c.odds.label + " (score " + (c.odds.margin > 0 ? "+" : "") + c.odds.margin + ")"
+            : "Odds: hidden on Hard.", "pc-cell-odds");
+        } else {
+          add("p", c.kind === "standby" ? "No odds: it absorbs the first matching trouble." : "No odds: it is a gamble when trouble lands.", "pc-cell-odds");
+        }
+      }
+      var last = beat + Math.max(1, c.span || 1) - 1;
+      var pairs = view.plan.pairs.filter(function (p) {
+        return p.beat >= beat && p.beat <= last && (p.lane === lane || p.partner === lane);
+      });
+      add("h5", "Between the crew here");
+      if (!pairs.length) add("p", "Nobody clashes or helps.");
+      pairs.forEach(function (p) {
+        add("p", (p.value < 0 ? "\u26a1 Clash: " : p.value > 0 ? "\u2665 Helps: " : "\u2022 ") + p.text);
+      });
+      add("h5", "Could set off");
+      if (c.role === "start") {
+        if (!c.chains.length) add("p", "No trouble you know of.");
+        c.chains.forEach(function (line) { add("p", line); });
+      } else {
+        var due = view.scout.complications.filter(function (x) { return x.beats[0] <= beat + 1 && x.beats[1] >= beat + 1; });
+        add("p", due.length ? "Known trouble that can land in this beat: " + due.map(function (x) { return x.name; }).join(", ") + "."
+          : "No trouble you know of.");
+      }
+    }
+
+    function show(cell) {
+      var view = HC.view;
+      if (!view || view.phase !== "plan" || !cell.closest("#timeline")) return;
+      fill(view, +cell.dataset.lane, +cell.dataset.beat);
+      card.hidden = false;
+      shownFor = cell;
+      cell.setAttribute("aria-describedby", "pc-cell-card");
+      var r = cell.getBoundingClientRect();
+      var width = card.offsetWidth, height = card.offsetHeight;
+      var left = r.right + 8;
+      if (left + width > window.innerWidth - 4) left = Math.max(4, r.left - width - 8);
+      card.style.left = left + "px";
+      card.style.top = Math.max(4, Math.min(r.top, window.innerHeight - height - 4)) + "px";
+    }
+
+    function hide() {
+      card.hidden = true;
+      if (shownFor) shownFor.removeAttribute("aria-describedby");
+      shownFor = null;
+    }
+
+    function cellOf(target) {
+      return target && target.closest ? target.closest("#timeline .cell[data-lane]") : null;
+    }
+    document.addEventListener("mouseover", function (e) {
+      var cell = cellOf(e.target);
+      if (cell && cell !== shownFor && !e.buttons) show(cell);
+      else if (!cell && shownFor && shownFor !== document.activeElement) hide();
+    });
+    document.addEventListener("focusin", function (e) {
+      var cell = cellOf(e.target);
+      if (cell) show(cell); else hide();
+    });
+    document.addEventListener("pointerdown", hide, true);
+    document.addEventListener("scroll", hide, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); }, true);
+    HC.onRender.push(hide);
+    new MutationObserver(function () { if (shownFor && !shownFor.isConnected) hide(); })
+      .observe(document.getElementById("timeline"), { childList: true });
+  });
 })();

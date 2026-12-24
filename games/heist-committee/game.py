@@ -338,6 +338,7 @@ def _plan_view(job):
     messages, preview, pairs = plancheck.check(C, job["target"], crew_ids, plan, job.get("gear", []), _relations(),
                                                _hidden_quirks(job))
     slots_by_lane, _ = engine.build_slots(C, plan, n)
+    known = _known_complications(job)
     lanes = []
     for lane in range(LANES):
         cells = [{"cell": None, "role": "empty", "span": 1} for _ in range(n)]
@@ -350,12 +351,12 @@ def _plan_view(job):
                      "arg": arg, "arg_label": C.kinds[arg]["label"] if arg in C.kinds else "",
                      "arg_icon": C.kinds[arg]["icon"] if arg in C.kinds else "",
                      "odds": ({"word": odds["word"], "label": C.lines["odds_words"][odds["word"]], "margin": odds["margin"],
-                               "parts": [[p[0], p[1]] for p in odds["parts"]]} if odds else None)}
+                               "parts": [[p[0], p[1]] for p in odds["parts"]]} if odds else None),
+                     "chains": plancheck.chain_notes(C, slot["action"], slot["start"], slot["dur"], known)}
             cells[slot["start"]] = entry
             for b in range(slot["start"] + 1, slot["end"] + 1):
                 cells[b] = {"cell": None, "role": "cont", "span": 1, "of": slot["start"]}
         lanes.append(cells)
-    known = _known_complications(job)
     scouted_kinds = set()
     for cid in known:
         scouted_kinds.update(C.complications[cid].get("kinds", []))
