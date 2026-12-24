@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "Desktop: rebindable keys, number keys and Tab to move between worlds, dockable windows with saved Mining and Research layouts, a star chart Overview, Ctrl+K search, resource hover cards, a right-click menu on buildings, a Load game screen and a captain's log strip on very wide screens. Phone: swipe between worlds, a bottom buy bar, long-press building details, pull down for the Governor Report, swipe research onto the Build Plan, back where you were, a summary card in the installed app, calm mode, compact numbers and an optional buzz."
+    },
+    {
       "date": "2026-12-24",
       "entry": "New: watch mode and strategy notes. Watch mode lets a copy of your game play itself for a second screen; your own game is kept as it was and comes back when you press Stop or Escape. Strategy notes are short tips that stay hidden until you ask for each one."
     },

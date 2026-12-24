@@ -75,6 +75,8 @@
   "hints": [
     ["Space", "Pause / resume"],
     ["[ ]", "Slower / faster"],
+    ["1-8", "Go to a world"],
+    ["Tab", "Next world"],
     ["?", "All shortcuts"],
     ["Esc", "Menu / close window"]
   ],

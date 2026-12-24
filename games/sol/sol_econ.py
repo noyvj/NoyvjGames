@@ -233,9 +233,27 @@ def update_resource_display(planet):
     # the floored display lag a whole unit behind the real total. A tiny
     # epsilon nudge keeps the display honest without affecting real progress.
     state = planet_state[planet]
-    document.getElementById(_dom_id(planet, "resource-count")).innerText = str(
-        math.floor(state["resource_count"] + 1e-9)
-    )
+    value = math.floor(state["resource_count"] + 1e-9)
+    element = document.getElementById(_dom_id(planet, "resource-count"))
+    if runstate.compact_numbers and value >= 1000:
+        number, word = compact_parts(value)
+        element.innerText = number + " "
+        unit = document.createElement("span")
+        unit.className = "num-unit"
+        unit.innerText = word
+        element.appendChild(unit)
+    else:
+        element.innerText = str(value)
+
+
+def compact_parts(value):
+    """4200000 -> ("4.2", "million"). Rounds down, so it never shows more than you have."""
+    for size, word in ((10 ** 15, "quadrillion"), (10 ** 12, "trillion"), (10 ** 9, "billion"), (10 ** 6, "million"),
+                       (10 ** 3, "thousand")):
+        if value >= size:
+            tenths = int(value) * 10 // size
+            return f"{tenths // 10}.{tenths % 10}", word
+    return str(value), ""
 
 
 def update_generator_display(planet):

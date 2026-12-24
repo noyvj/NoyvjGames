@@ -30,6 +30,7 @@ def load_save_state_json(json_str):
     _stop_watching_first()
     _scarcity_discard()
     deserialize_state(json.loads(json_str))
+    runstate.load_count += 1
     _ghost_reload_live()
     _full_render()
     _show_welcome_back_toast()
@@ -59,6 +60,7 @@ def load_state(data):
     _stop_watching_first()
     _scarcity_discard()
     deserialize_state(data)
+    runstate.load_count += 1
     _ghost_reload_live()
     _full_render()
     _show_welcome_back_toast()

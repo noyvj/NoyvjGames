@@ -151,9 +151,7 @@
     <!-- Z-3d3: the same race as one sentence from the shared ghost, for screen readers (visually hidden, a polite status). -->
     <p id="ghost-sentence" class="ghost-sentence" role="status" hidden></p>
     <div id="howto-panel" class="section" hidden></div>
-    <!-- Settings panel (site-wide goal, planning/TODO.md): text-scale + reduced-motion,
-         consolidated into one panel per settings.js. A browser preference, not game
-         state -- see settings.js's own header comment. -->
+    <!-- Settings panel (settings.js): browser preferences, not game state. -->
     <div id="settings-panel" class="section settings-panel" hidden>
       <h2 class="settings-panel-heading">Display Settings</h2>
       <div class="settings-row">
@@ -284,10 +282,7 @@
     <div id="scarcity-panel" class="section chains-panel scarcity-panel" hidden></div>
     <!-- A-7 / A-8: Governor Doctrines (shown once Automation Basics is researched). -->
     <div id="doctrine-panel" class="section chains-panel" hidden></div>
-    <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md, origin K16):
-         newest-first highlights pulled from CLAUDE.md's own milestone table, not a
-         full duplicate of the dev logs. Same hidden-until-opened .section idiom as
-         achievements/stats/governor-report/settings above. -->
+    <!-- "What's New" changelog panel (sol_panels.py). -->
     <div id="changelog-panel" class="section changelog-panel" hidden></div>
 
     <!-- A9: multi-planet overview dashboard. Cards are built once per structure
@@ -1413,6 +1408,7 @@
   <script src="goals-mount.js"></script>
   <script src="../../shared/keyboard-shortcuts.js"></script>
   <script src="shortcuts.js"></script>
+  <script src="extras.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("../../sw.js");

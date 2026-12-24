@@ -1,0 +1,94 @@
+/* SOL phone views (loaded by extras.js on the Classic page). */
+.sol-setting-note { display: block; font-size: 0.75rem; opacity: 0.75; }
+#sol-toast { position: fixed; left: 50%; bottom: 9rem; transform: translateX(-50%); z-index: 10005; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 10px; padding: 0.5rem 0.9rem; font-size: 0.85rem; width: max-content; max-width: 86vw; }
+#sol-toast[hidden] { display: none; }
+#sol-toast button { margin-left: 0.5rem; min-height: 44px; min-width: 44px; cursor: pointer; }
+
+/* World carousel. */
+#sol-pager, #sol-buy-bar { display: none; }
+html[data-carousel="on"] #game { display: flex; flex-direction: column; }
+html[data-carousel="on"] #game > .hub-back-link { order: -6; }
+html[data-carousel="on"] #game > h1 { order: -5; margin: 0.2rem 0; font-size: 1.4rem; }
+html[data-carousel="on"] #sol-pager { order: -4; display: flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0; }
+html[data-carousel="on"] #game > [id$="-panel"], html[data-carousel="on"] #game > #captains-log[open] { order: -2; }
+html[data-carousel="on"] #game > #away-report, html[data-carousel="on"] #game > #win-banner { order: -3; }
+html[data-carousel="on"] #game > [id$="-view"] { order: -1; min-height: calc(100vh - 230px); min-height: calc(100dvh - 230px); }
+/* The toolbar sits below the world card; the pager's Menu button brings it up top. */
+html[data-carousel="on"].sol-menu-open #game > .game-toolbar { order: -3; }
+#sol-pager button { min-height: 44px; min-width: 44px; margin: 0; width: auto; border-radius: 10px; border: 1px solid rgba(90, 111, 176, 0.6);
+  background: rgba(40, 50, 90, 0.85); color: #fff; font-size: 1rem; cursor: pointer; padding: 0 0.6rem; }
+#sol-pager button:disabled { opacity: 0.4; }
+.sol-pager-middle { flex: 1; min-width: 0; text-align: center; display: grid; }
+#sol-world-dots { font-size: 0.5rem; letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 360px) { #sol-pager { gap: 0.25rem !important; } #sol-pager button { padding: 0 0.4rem; font-size: 0.85rem; } }
+html[data-carousel="on"] #sol-buy-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.35rem; position: fixed; left: 0; right: 0; bottom: 50px;
+  z-index: 800; padding: 0.4rem; background: rgba(14, 16, 28, 0.96); border-top: 1px solid rgba(90, 111, 176, 0.5); }
+#sol-buy-bar button { min-height: 58px; min-width: 0; margin: 0; padding: 0.2rem; border-radius: 12px; border: 1px solid #5a6fb0; background: #2a3a6c;
+  color: #fff; font: inherit; font-weight: 700; font-size: 0.86rem; line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-wrap: anywhere; }
+#sol-buy-bar button small { font-weight: 400; font-size: 0.74rem; }
+#sol-buy-bar button:active { background: #1b2650; }
+#sol-buy-bar button.sol-cannot { opacity: 0.55; }
+html[data-carousel="on"] body { padding-bottom: 130px; }
+html[data-carousel="on"] #story-toggle { bottom: 130px; }
+html[data-carousel="on"] .achievement-toast { bottom: 135px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) .sol-slide-next { animation: sol-slide-next 180ms ease-out; }
+  html:not([data-reduced-motion="true"]) .sol-slide-prev { animation: sol-slide-prev 180ms ease-out; }
+}
+@keyframes sol-slide-next { from { transform: translateX(40px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes sol-slide-prev { from { transform: translateX(-40px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+
+/* Building bottom sheet. */
+.sol-details { display: none; }
+@media (max-width: 700px) {
+  .sol-holdable { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .sol-details { display: inline-block; margin-left: 0.4rem; min-height: 44px; min-width: 44px; padding: 0 0.6rem; border-radius: 10px; font-size: 0.78rem; cursor: pointer;
+    border: 1px solid rgba(90, 111, 176, 0.6); background: transparent; color: inherit; }
+}
+#sol-sheet { position: fixed; inset: 0; z-index: 10002; background: rgba(6, 7, 12, 0.6); display: flex; align-items: flex-end; }
+#sol-sheet[hidden] { display: none; }
+.sol-sheet-card { width: 100%; max-height: 75vh; overflow-y: auto; background: #171a29; color: #eaeaf0; border-radius: 18px 18px 0 0; border-top: 1px solid #5a6fb0;
+  padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); box-sizing: border-box; display: grid; gap: 0.5rem; text-align: left; }
+.sol-sheet-card h2 { margin: 0; font-size: 1.15rem; }
+.sol-sheet-card p { margin: 0.2rem 0; }
+.sol-sheet-card button { min-height: 48px; border-radius: 12px; border: 1px solid #5a6fb0; background: #2a3a6c; color: #fff; font: inherit; cursor: pointer; }
+#sol-sheet-close { background: transparent; }
+
+/* Pull down for the Governor Report. The browser's own pull-to-refresh would take the gesture. */
+@media (max-width: 700px) { html, body { overscroll-behavior-y: contain; } }
+#sol-pull-hint { position: fixed; top: 3.2rem; left: 50%; transform: translateX(-50%); z-index: 10001; width: max-content; max-width: 90vw; background: #171a29; color: #eaeaf0;
+  border: 1px solid #5a6fb0; border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.82rem; pointer-events: none; }
+#sol-pull-hint[hidden] { display: none; }
+
+/* Swipe a research card right to plan it. */
+.sol-plan-button { display: none; }
+@media (max-width: 700px) {
+  #research-node-list .research-node { touch-action: pan-y; }
+  .sol-plan-button { display: inline-block; margin: 0.3rem 0 0 0.3rem; min-height: 44px; min-width: 44px; padding: 0 0.8rem; border-radius: 10px; cursor: pointer;
+    border: 1px solid rgba(90, 111, 176, 0.6); background: transparent; color: inherit; }
+}
+.research-node.sol-swipe-ready { outline: 3px solid #5ad18a; }
+
+/* "Back where you were" chip and the installed app's summary card. */
+#sol-back-chip { position: fixed; top: 3.2rem; left: 50%; transform: translateX(-50%); z-index: 10001; width: max-content; max-width: 90vw; display: flex; align-items: center;
+  gap: 0.4rem; background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0; border-radius: 999px; padding: 0.1rem 0.2rem 0.1rem 0.9rem; font-size: 0.82rem; }
+#sol-back-chip button { min-width: 44px; min-height: 44px; background: transparent; color: inherit; border: 0; cursor: pointer; }
+#sol-summary { position: fixed; inset: 0; z-index: 10050; background: #0b0d18; color: #eaeaf0; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+.sol-summary-card { width: min(22rem, 100%); border: 1px solid #5a6fb0; border-radius: 18px; padding: 1.2rem; background: #171a29; display: grid; gap: 0.5rem; text-align: left; }
+.sol-summary-card h2, .sol-summary-card p { margin: 0; }
+.sol-summary-card small { opacity: 0.75; }
+.sol-summary-card button { min-height: 48px; border-radius: 12px; border: 1px solid #5a6fb0; background: #2a3a6c; color: #fff; font: inherit; cursor: pointer; }
+
+/* Battery-saver calm mode. */
+html[data-calm="on"] *, html[data-calm="on"] *::before, html[data-calm="on"] *::after { animation: none !important; transition: none !important;
+  box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; }
+html[data-calm="on"], html[data-calm="on"] body { background: #000 !important; color: #b9bccb !important; }
+html[data-calm="on"] .space-bg, html[data-calm="on"] .spark-layer, html[data-calm="on"] .planet-visual-glow { display: none !important; }
+html[data-calm="on"] #game, html[data-calm="on"] #game .section, html[data-calm="on"] #game button, html[data-calm="on"] #game .resource-count,
+html[data-calm="on"] #game .resource-label, html[data-calm="on"] #game .ecology-label, html[data-calm="on"] #game .ecology-percent { background: #07080d !important; color: #b9bccb !important; border-color: #252a3d !important; }
+html[data-calm="on"] .planet-visual-body { filter: brightness(0.55); }
+
+/* Compact numbers. */
+html[data-compact="on"] #game .resource-count { font-size: 3.8rem; line-height: 1.05; }
+.num-unit { display: block; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.04em; }

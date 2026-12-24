@@ -151,6 +151,15 @@ def tick(*args):
     _scarcity_tick()
     _ghost_tick()
 
+    if runstate.calm_mode and runstate.total_ticks % 10 != 0:
+        # Battery-saver calm mode: the simulation and the records above and below run every tick, the screen is
+        # only redrawn once a second.
+        _check_missions()
+        _check_codex()
+        _update_comet()
+        _check_new_achievements_for_toast()
+        return
+
     for planet in PLANETS:
         update_resource_display(planet)
         update_generator_display(planet)
