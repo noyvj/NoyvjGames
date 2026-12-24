@@ -28,6 +28,18 @@
     // A narrow phone, or one turned sideways.
     phoneQuery: "(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (max-width: 960px)",
     onRender(fn) { subscribers.push(fn); },
+    // A one-finger flick across `target`: fn(-1) to the left, fn(1) to the right. Scrolling up and down is left alone.
+    swipe(target, fn) {
+      let from = null;
+      target.addEventListener("pointerdown", (e) => { from = e.isPrimary ? [e.clientX, e.clientY, e.target] : null; });
+      target.addEventListener("pointercancel", () => { from = null; });
+      target.addEventListener("pointerup", (e) => {
+        if (!from || !e.isPrimary) return;
+        const dx = e.clientX - from[0];
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > 1.5 * Math.abs(e.clientY - from[1])) fn(dx < 0 ? -1 : 1, from[2]);
+        from = null;
+      });
+    },
     refresh: schedule,
     call,
     read(name, ...args) {

@@ -69,3 +69,16 @@ body.loop-phone .loop-ring-view { position: relative; touch-action: pan-y; }
 .loop-pin[data-band="closed"] { background: repeating-linear-gradient(0deg, #2fa36b 0 8px, #248254 8px 16px); }
 /* The save pill steps down below the pinned number. */
 @media (max-width: 640px) { html body.loop-phone #save-widget { --save-widget-top: 96px; top: 96px; } }
+.loop-compare, #loop-compare-button { display: none; }
+body.loop-phone #loop-compare-button { display: block; margin: 0.3rem auto; min-height: 44px; }
+body.loop-phone .loop-ring-view--compare .loop-ring { display: none; }
+body.loop-phone .loop-compare:not([hidden]) { display: flex; gap: 0.4rem; align-items: center; justify-content: center; }
+.loop-compare figure { flex: 1 1 0; min-width: 0; max-width: 220px; margin: 0; text-align: center; }
+.loop-compare svg { width: 100%; height: auto; }
+.loop-compare figcaption { font-size: 0.85rem; font-weight: 700; }
+.loop-mini-empty { flex: 1 1 0; font-size: 0.85rem; }
+.loop-mini-track { fill: none; stroke: #7fd6a3; stroke-opacity: 0.45; stroke-width: 1; stroke-dasharray: 3 3; }
+.loop-mini-node { fill: #20222f; stroke: #8f94b8; stroke-width: 0.8; }
+.loop-mini-icon { font-size: 10px; text-anchor: middle; }
+.loop-mini-units { font-size: 9px; font-weight: 700; text-anchor: middle; fill: #fff; }
+.loop-mini-percent { font-size: 13px; font-weight: 700; text-anchor: middle; fill: currentColor; }

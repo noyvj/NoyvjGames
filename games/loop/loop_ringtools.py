@@ -72,6 +72,7 @@ def ring_state():
         "last": None if last is None else {
             k: last[k] for k in ("cycle", "repair", "reuse", "recycle", "trade", "extraction")
         },
+        "last_fraction": chain.circular_fraction_log[-1] if chain.circular_fraction_log else None,
     })
     return json.dumps(data)
 

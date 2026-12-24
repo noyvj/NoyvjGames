@@ -21,6 +21,19 @@ def open_phone(p, base, width=360, height=740, tab="Invest"):
     return browser, page
 
 
+def swipe(page, element, dx, dy=0):
+    """A real one-finger flick (touch events and pointer events, as a phone sends them) from the middle of `element`."""
+    box = element.bounding_box()
+    x, y = box["x"] + box["width"] / 2 - dx / 2, box["y"] + box["height"] / 2 - dy / 2
+    cdp = page.context.new_cdp_session(page)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+    for step in range(1, 9):
+        point = {"x": x + dx * step / 8, "y": y + dy * step / 8}
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [point]})
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    cdp.detach()
+
+
 def test_tapping_a_node_opens_a_sheet_with_one_slider_and_only_buy_spends(base):
     with sync_api.sync_playwright() as p:
         browser, page = open_phone(p, base)
@@ -65,5 +78,25 @@ def test_the_circular_percent_is_pinned_with_a_band_pattern_and_word(base):
         page.wait_for_function("document.getElementById('loop-pin').dataset.band === 'closed'")
         page.evaluate("window.scrollTo(0, 2000)")
         assert page.locator("#loop-pin").bounding_box()["y"] == 44
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
+        browser.close()
+
+
+def test_a_swipe_on_the_ring_shows_last_cycle_beside_this_one(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320, height=640)
+        page.tap("#repair-invest-button")
+        page.tap("#loop-dock-advance")
+        page.tap("#repair-invest-button")
+        view = page.locator("#loop-ring-view")
+        view.scroll_into_view_if_needed()
+        swipe(page, view, -120)
+        page.wait_for_selector(".loop-compare:visible")
+        assert page.locator(".loop-compare figure").count() == 2
+        assert "Last cycle (1)" in page.inner_text(".loop-compare") and "Now (2)" in page.inner_text(".loop-compare")
+        assert page.evaluate("document.body.dataset.loopActive") == "invest"  # the tabs did not move
+        assert not page.is_visible("#loop-sheet")
+        page.tap("#loop-compare-button")
+        page.wait_for_selector("#loop-ring-view .loop-ring", state="visible")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
         browser.close()
