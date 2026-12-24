@@ -1,7 +1,7 @@
 /* Undersleep, phone layout only (html[data-phone="true"], set by app-phone-ring.js; never set on the Desktop page). */
-html[data-phone="true"] .us-grip-hit { display: inline; fill: transparent; stroke: none; }
-html[data-phone="true"] .us-grip { display: inline; fill: var(--text); stroke: var(--panel); stroke-width: 3; pointer-events: none; }
-html[data-phone="true"] .us-selected .us-grip { fill: var(--focus); }
+html[data-phone="true"] #ring-holder .us-grip-hit { display: inline; fill: transparent; stroke: none; }
+html[data-phone="true"] #ring-holder .us-grip { display: inline; fill: var(--text); stroke: var(--panel); stroke-width: 3; pointer-events: none; }
+html[data-phone="true"] #ring-holder .us-selected .us-grip { fill: var(--focus); }
 html[data-phone="true"] .us-now-hand { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: 5 3; pointer-events: none; }
 html[data-phone="true"] .us-now-hit { fill: transparent; }
 html[data-phone="true"] .us-now-knob { fill: var(--focus); stroke: var(--panel); stroke-width: 3; pointer-events: none; }
@@ -37,7 +37,7 @@ html[data-phone="true"] .page-list { columns: 2; padding-left: 1.1rem; font-size
 html[data-phone="true"][data-dim] #dim-veil { display: block; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: multiply; background: rgb(225, 195, 160); }
 html[data-phone="true"][data-dim="lark"] #dim-veil { background: rgb(225, 185, 180); }
 html[data-phone="true"][data-dim="owl"] #dim-veil { background: rgb(190, 175, 220); }
-html[data-phone="true"] .top-row .room-thumb { margin-left: auto; padding: 2px; width: 92px; height: 52px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+html[data-phone="true"] .top-row .room-thumb { padding: 2px; width: 92px; height: 52px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 html[data-phone="true"] .room-thumb span { display: block; width: 100%; }
 html[data-phone="true"] .room-thumb .us-room { border: 0; border-radius: 6px; }
 html[data-phone="true"] #home-panel { scroll-margin-top: 52px; }
