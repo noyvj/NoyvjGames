@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 365/992 items checked off (36.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 383/992 items checked off (38.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -11,7 +11,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | Section | Done | % | |
 |---|---:|---:|---|
 | PX. Lexis: made for you | 6/29 | 21% | ██░░░░░░░░ |
-| HEPC. Herd: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | LGPC. Logic Gates: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | PU. Signal: made for you | 1/6 | 17% | ██░░░░░░░░ |
 | GR. Grid: general ideas | 2/15 | 13% | █░░░░░░░░░ |
@@ -29,7 +28,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | SO. SOL: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
-| THPC. Thaw: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | TEPC. Trade Empire: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TEMO. Trade Empire: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -78,8 +76,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 35 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEMO, THMO, LOPC, LOMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 349/349 | 100% | ██████████ |
-| **All sections** | **365/992** | **36.8%** | ████░░░░░░ |
+| **Done: 37 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 369/369 | 100% | ██████████ |
+| **All sections** | **383/992** | **38.6%** | ████░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -562,16 +560,16 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-HEPC-1: (big) Draw the farm as a pasture you can click: hover a paddock to see herd size, methane and income, and click to apply a lever such as feed change or capture. The levers sit on the farm instead of in a list. [Claude: design]
-- [ ] R4-HEPC-2: (small) Show a hover card on each gauge with its last five rounds and what moved it most. You see cause and effect without opening the report. [local AI: yes]
+- [x] R4-HEPC-1: (big) Draw the farm as a pasture you can click: hover a paddock to see herd size, methane and income, and click to apply a lever such as feed change or capture. The levers sit on the farm instead of in a list. [Claude: design]
+- [x] R4-HEPC-2: (small) Show a hover card on each gauge with its last five rounds and what moved it most. You see cause and effect without opening the report. [local AI: yes]
 - [x] R4-HEPC-3: (small) Add a right-click menu on a lever with Buy, Pin as a goal, Show cost over time and Compare with baseline farm. You get tools at your cursor.
 - [x] R4-HEPC-4: (small) Hold I to label every part of the pasture with what it is and which lever affects it. New players learn the farm by pointing.
-- [ ] R4-HEPC-5: (big) Add a baseline-farm ghost mode where a second, greyed pasture beside yours shows the "grow unchecked" farm round by round with a drag handle between them. You see the decoupling payoff directly. [Claude: backend]
-- [ ] R4-HEPC-6: (small) Let you resize the Report Card and dock it beside the pasture. You read your score while choosing levers. [local AI: yes]
-- [ ] R4-HEPC-7: (big) Add a three-round lever planner where you queue levers for the next rounds and see a projected methane line before you commit. You can plan ahead like a strategy game. [needs you]
-- [ ] R4-HEPC-8: (small) Show the Collection and lever history as a sortable table with a click that replays that round's state. You can browse your farm's story like a save file. [local AI: yes]
-- [ ] R4-HEPC-9: (small) Add a big-screen live graph of herd, methane and funds that fills the lower centre on wide monitors. Trends are always visible. [local AI: yes]
-- [ ] R4-HEPC-10: (small) Add a UI scale slider and a high-contrast outline mode in Settings. The game stays readable on any monitor. [local AI: yes]
+- [x] R4-HEPC-5: (big) Add a baseline-farm ghost mode where a second, greyed pasture beside yours shows the "grow unchecked" farm round by round with a drag handle between them. You see the decoupling payoff directly. [Claude: backend]
+- [x] R4-HEPC-6: (small) Let you resize the Report Card and dock it beside the pasture. You read your score while choosing levers. [local AI: yes]
+- [x] R4-HEPC-7: (big) Add a three-round lever planner where you queue levers for the next rounds and see a projected methane line before you commit. You can plan ahead like a strategy game. [needs you]
+- [x] R4-HEPC-8: (small) Show the Collection and lever history as a sortable table with a click that replays that round's state. You can browse your farm's story like a save file. [local AI: yes]
+- [x] R4-HEPC-9: (small) Add a big-screen live graph of herd, methane and funds that fills the lower centre on wide monitors. Trends are always visible. [local AI: yes]
+- [x] R4-HEPC-10: (small) Add a UI scale slider and a high-contrast outline mode in Settings. The game stays readable on any monitor. [local AI: yes]
 
 ## HEMO. Herd: mobile view
 
@@ -609,16 +607,16 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-THPC-1: (big) Show the four regions as four panes with one shared time cursor, so dragging on one temperature graph moves the cursor on all four. You compare the same round across regions at a glance. [local AI: in steps]
-- [ ] R4-THPC-2: (small) Add pattern markers and a clickable legend on the temperature chart to hide or show each region's line. You declutter the chart in one click. [needs you]
-- [ ] R4-THPC-3: (small) Add a right-click menu on a region with Focus (hide the others), Pin to the side column and Show its science log. You can give one region the whole screen. [local AI: yes]
-- [ ] R4-THPC-4: (small) Let you click a funding amount and type a number, with the arrow keys for fine steps and Shift for big steps. Setting a split is quick on a keyboard. [local AI: yes]
-- [ ] R4-THPC-5: (small) Show the Carbon Bank as a wide table with sortable columns for deposit, round and dampening effect, plus a total row. You can read the lever like a ledger. [local AI: yes]
-- [ ] R4-THPC-6: (small) Add mouse-wheel zoom on the temperature graph to switch between the last 10 rounds and the whole run. You choose how close to look. [needs you]
-- [ ] R4-THPC-7: (small) Add a Data window that lists every round's raw numbers in a table with a Copy as CSV button. You get a mod-style data viewer for your own analysis. [local AI: yes]
-- [ ] R4-THPC-8: (small) Add named window layouts such as "Forecasting" and "Review" that switch with F1 and F2. Each sitting gets the screen it needs. [local AI: yes]
-- [ ] R4-THPC-9: (small) Double-click a point on a graph to open that round's full details in a window. You inspect any past moment. [local AI: yes]
-- [ ] R4-THPC-10: (small) Add a science-log window with filters for region and event type and a search box. You find a specific warming event fast. [local AI: yes]
+- [x] R4-THPC-1: (big) Show the four regions as four panes with one shared time cursor, so dragging on one temperature graph moves the cursor on all four. You compare the same round across regions at a glance. [local AI: in steps]
+- [x] R4-THPC-2: (small) Add pattern markers and a clickable legend on the temperature chart to hide or show each region's line. You declutter the chart in one click. [needs you]
+- [x] R4-THPC-3: (small) Add a right-click menu on a region with Focus (hide the others), Pin to the side column and Show its science log. You can give one region the whole screen. [local AI: yes]
+- [x] R4-THPC-4: (small) Let you click a funding amount and type a number, with the arrow keys for fine steps and Shift for big steps. Setting a split is quick on a keyboard. [local AI: yes]
+- [x] R4-THPC-5: (small) Show the Carbon Bank as a wide table with sortable columns for deposit, round and dampening effect, plus a total row. You can read the lever like a ledger. [local AI: yes]
+- [x] R4-THPC-6: (small) Add mouse-wheel zoom on the temperature graph to switch between the last 10 rounds and the whole run. You choose how close to look. [needs you]
+- [x] R4-THPC-7: (small) Add a Data window that lists every round's raw numbers in a table with a Copy as CSV button. You get a mod-style data viewer for your own analysis. [local AI: yes]
+- [x] R4-THPC-8: (small) Add named window layouts such as "Forecasting" and "Review" that switch with F1 and F2. Each sitting gets the screen it needs. [local AI: yes]
+- [x] R4-THPC-9: (small) Double-click a point on a graph to open that round's full details in a window. You inspect any past moment. [local AI: yes]
+- [x] R4-THPC-10: (small) Add a science-log window with filters for region and event type and a search box. You find a specific warming event fast. [local AI: yes]
 
 ## THMO. Thaw: mobile view
 
