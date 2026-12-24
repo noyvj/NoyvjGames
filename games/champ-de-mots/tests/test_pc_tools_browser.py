@@ -178,3 +178,21 @@ def test_shift_f1_shows_the_keymap_and_types_a_letter(page):
     page.wait_for_selector("#pc-keymap", state="hidden")
     assert page.is_visible("#review-answer-input")
     page.click("#review-close-button")
+
+
+def test_ctrl_k_jumps_to_a_word_a_week_or_a_game(page):
+    page.keyboard.press("Control+k")
+    page.wait_for_selector("#pc-palette", state="visible")
+    page.keyboard.type("universite")
+    assert "université" in page.inner_text("#pc-palette-list")
+    page.keyboard.press("Enter")
+    page.wait_for_selector("#pc-palette", state="hidden")
+    assert focused(page).startswith("plot-")
+    page.keyboard.press("Control+k")
+    page.keyboard.type("week 9")
+    page.keyboard.press("Enter")
+    assert page.evaluate("() => document.activeElement.closest('.row').id") == "row-9"
+    page.keyboard.press("Control+k")
+    page.keyboard.type("verb racer")
+    page.keyboard.press("Enter")
+    page.wait_for_selector("#racer-panel", state="visible")

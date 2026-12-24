@@ -84,3 +84,12 @@ body.champ-desk-open:not(:has(.pc-window-frame:not([hidden]):not(.champ-desked))
 .champ-keymap-table th, .champ-keymap-table td { padding: 0.3rem 0.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); text-align: left; }
 .champ-keymap kbd { font-family: ui-monospace, monospace; }
 .champ-keymap-note { margin: 0.2rem 0 0.6rem; opacity: 0.8; }
+
+/* Command palette and search. */
+.champ-find-input { width: 100%; box-sizing: border-box; padding: 0.55rem 0.7rem; border-radius: 8px; font: inherit; }
+.champ-palette-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.champ-palette-item { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0.5rem; border-radius: 8px; cursor: pointer; }
+.champ-palette-item[aria-selected="true"], .champ-palette-item:hover { background: rgba(255, 213, 74, 0.18); }
+.champ-palette-kind { min-width: 5.5rem; font-size: 0.72rem; opacity: 0.7; text-transform: uppercase; }
+.champ-palette-detail { opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#farm .plot.champ-found { outline: 3px solid #ffd54a; outline-offset: 3px; }
