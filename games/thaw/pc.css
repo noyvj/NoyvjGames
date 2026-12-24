@@ -163,3 +163,6 @@ html[data-theme="light"] .desk-menu { background: #fbf6ec; color: #1b1710; }
 .desk-fund p { margin: 0.2rem 0; }
 .desk-fund input { width: 6rem; font: inherit; padding: 0.2rem 0.3rem; }
 .desk-fund .desk-tools button { width: auto; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); }
+.desk-toast { position: fixed; left: 50%; bottom: 3.5rem; transform: translateX(-50%); z-index: 1300; margin: 0; padding: 0.45rem 0.9rem; border-radius: 10px; font-size: 0.85rem; background: var(--pc-window-bg, #16151d); border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); }
+.desk-toast[hidden] { display: none !important; }
+html[data-theme="light"] .desk-toast { background: #fbf6ec; color: #1b1710; }
