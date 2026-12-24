@@ -200,3 +200,59 @@
   });
   desk.onRender(draw);
 })();
+
+// R4-HEPC-9: on a wide monitor, a live graph of herd, methane and funds fills the lower centre. Each line has its own
+// scale (the figures differ too much to share one) and its own dash pattern; CSS shows it only when there is room.
+(function () {
+  "use strict";
+  const desk = window.HerdDesk;
+  if (!desk) return;
+  const { el, fixed } = desk;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs, text) => {
+    const node = document.createElementNS(NS, tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const LINES = [["herd", "Herd"], ["methane", "Methane"], ["funds", "Funds"]];
+  const W = 900, H = 220;
+
+  const legend = el("div", { class: "desk-live-legend" });
+  const art = el("div", { class: "desk-live-art" });
+  const graph = el("section", { id: "desk-live", class: "desk-live", "aria-label": "Herd, methane and funds, round by round" }, legend, art);
+
+  function draw() {
+    if (!graph.isConnected || !graph.offsetWidth) return; // hidden on a narrower window
+    const rows = desk.py("desk_series");
+    if (!rows) return;
+    const first = rows[0], last = rows[rows.length - 1];
+    const x = (round) => 6 + ((round - first.round) / Math.max(1, last.round - first.round)) * (W - 12);
+    const picture = svg("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", role: "img" });
+    const words = [];
+    legend.textContent = "";
+    LINES.forEach(([key, name]) => {
+      const values = rows.map((r) => r[key]);
+      const top = Math.max(1, ...values), low = Math.min(0, ...values);
+      const points = rows.map((r) => `${x(r.round).toFixed(1)},${(H - 8 - ((r[key] - low) / (top - low)) * (H - 16)).toFixed(1)}`);
+      picture.append(svg("polyline", { class: "desk-live-line desk-live--" + key, points: points.join(" ") }));
+      const swatch = svg("svg", { viewBox: "0 0 30 8", "aria-hidden": "true", class: "desk-live-swatch" });
+      swatch.append(svg("line", { class: "desk-live-line desk-live--" + key, x1: 0, y1: 4, x2: 30, y2: 4 }));
+      legend.append(el("span", null, swatch, ` ${name} ${fixed(last[key])} (top of its scale ${fixed(top)})`));
+      words.push(`${name} from ${fixed(first[key])} to ${fixed(last[key])}`);
+    });
+    legend.append(el("span", { class: "desk-hint", text: `Rounds ${first.round} to ${last.round}` }));
+    picture.setAttribute("aria-label", `Rounds ${first.round} to ${last.round}: ${words.join("; ")}.`);
+    art.textContent = "";
+    art.append(picture);
+  }
+
+  window.addEventListener("load", () => {
+    const stage = document.getElementById("pc-stage");
+    if (!stage) return;
+    stage.append(graph);
+    draw();
+  });
+  window.addEventListener("resize", () => desk.refresh());
+  desk.onRender(draw);
+})();

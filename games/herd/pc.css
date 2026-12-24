@@ -227,3 +227,18 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 .desk-replay-gauge { flex: 0 0 7rem; }
 .desk-replay-gauge:empty { display: none; }
 .desk-replay-gauge svg { width: 100%; height: auto; }
+
+/* --- R4-HEPC-9: the big-screen graph -------------------------------------------------------- */
+.desk-live { display: none !important; }
+@media (min-width: 1500px) and (min-height: 850px) {
+  #pc-stage > .desk-live { display: flex !important; flex: 1 1 12rem; flex-direction: column; gap: 0.3rem; min-height: 11rem; padding: 0.5rem 0.7rem; border-radius: 12px; border: 1px solid rgba(140, 160, 255, 0.35); }
+}
+.desk-live-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: center; font-size: 0.82rem; }
+.desk-live-legend .desk-hint { margin: 0 0 0 auto; }
+.desk-live-swatch { width: 30px; height: 8px; vertical-align: middle; }
+.desk-live-art { flex: 1 1 auto; min-height: 0; position: relative; }
+.desk-live-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.desk-live-line { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.desk-live--herd { stroke: #4f7df0; }
+.desk-live--methane { stroke: #d9822b; stroke-dasharray: 8 4; }
+.desk-live--funds { stroke: #3f9e5a; stroke-dasharray: 2 3; }

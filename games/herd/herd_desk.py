@@ -286,3 +286,9 @@ def desk_replay(round_number):
     told = replay_text(frame).split(": ", 1)[1]
     return json.dumps({"text": f"After round {round_number}: {told}", "markers": replay_marker_items(frame),
                        "gauge": gauge})
+
+
+# --- HEPC-9: the big-screen graph ---------------------------------------------------------------------------------
+def desk_series():
+    """Herd, methane and funds for every round that has figures, ending with the farm as it is now."""
+    return json.dumps([{key: row[key] for key in ("round", "herd", "methane", "funds")} for row in desk_rounds()])
