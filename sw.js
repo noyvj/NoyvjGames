@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 181;
+const SW_VERSION = 182;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,28 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/loop/loop-bus.js",
+  "games/loop/loop-ring.js",
+  "games/loop/loop-phone-bar.js",
+  "games/loop/loop-phone-card.js",
+  "games/loop/loop-phone-compare.js",
+  "games/loop/loop-phone-goods.js",
+  "games/loop/loop-phone-pin.js",
+  "games/loop/loop-phone-print.js",
+  "games/loop/loop-phone-sleep.js",
+  "games/loop/loop-phone-wide.js",
+  "games/loop/loop-phone-zoom.js",
+  "games/loop/loop-phone.js",
+  "games/loop/loop_history.py",
+  "games/loop/loop_ringtools.py",
+  "games/loop/style-7-tools.css",
+  "games/loop/pc-goals.js",
+  "games/loop/pc-goods.js",
+  "games/loop/pc-history.js",
+  "games/loop/pc-layouts.js",
+  "games/loop/pc-map.js",
+  "games/loop/pc-plan.js",
+  "games/loop/pc-windows.js",
   "games/aftermath/aftermath_views.py",
   "games/aftermath/view-common.js",
   "games/aftermath/view-desktop.js",

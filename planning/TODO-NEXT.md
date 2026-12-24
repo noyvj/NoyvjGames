@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 326/992 items checked off (32.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 346/992 items checked off (34.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -31,8 +31,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | SOPC. SOL: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | THPC. Thaw: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| LOPC. Loop: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| LOMO. Loop: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | TEPC. Trade Empire: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TEMO. Trade Empire: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -82,8 +80,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 31 sections at 100%** (CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 310/310 | 100% | ██████████ |
-| **All sections** | **326/992** | **32.9%** | ███░░░░░░░ |
+| **Done: 33 sections at 100%** (CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEMO, THMO, LOPC, LOMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 330/330 | 100% | ██████████ |
+| **All sections** | **346/992** | **34.9%** | ███░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -660,31 +658,31 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-LOPC-1: (big) Let you drag a handle on each ring node to set how much goes to repair, reuse and recycle, with the flow lines redrawing as you drag. You shape the loop by hand and watch it change. [local AI: after split]
-- [ ] R4-LOPC-2: (small) Let Shift plus 1, 2 or 3 apply a saved spending split to the round. You can run a favourite plan with one chord. [local AI: yes]
-- [ ] R4-LOPC-3: (small) Add mouse-wheel zoom and drag pan on the trade network. Large networks stay readable on a monitor. [local AI: after split]
-- [ ] R4-LOPC-4: (small) Add a right-click menu on a goods category with Relabel, Pin, Show its chain and Compare with last cycle. Common jobs sit at your cursor. [local AI: yes]
-- [ ] R4-LOPC-5: (small) Add a split view with the chain diagram on the left, a table of materials per cycle on the right and a draggable divider. You see the picture and the numbers together. [local AI: yes]
-- [ ] R4-LOPC-6: (small) Add Ctrl+Z and Ctrl+Y across a cycle's investment changes with a small history list you can click. You can try ideas and step back freely. [local AI: yes]
-- [ ] R4-LOPC-7: (small) Hold Alt over a ring node to show a ghost of what would change if you added one more unit of spending. You preview a choice without making it. [Claude: backend]
-- [ ] R4-LOPC-8: (small) Add a pinned goal bar with three circular-share markers you set yourself (for example 40, 60 and 80 percent). Your three goals are always visible. [local AI: yes]
-- [ ] R4-LOPC-9: (small) Save the layout of your open windows as "Planning" or "Review" and switch with F1 and F2. The screen fits the sitting. [local AI: yes]
-- [ ] R4-LOPC-10: (small) Let a middle-click on a node invest one step and a Shift-click invest ten. Mouse players get fast bulk changes. [local AI: yes]
+- [x] R4-LOPC-1: (big) Let you drag a handle on each ring node to set how much goes to repair, reuse and recycle, with the flow lines redrawing as you drag. You shape the loop by hand and watch it change. [local AI: after split]
+- [x] R4-LOPC-2: (small) Let Shift plus 1, 2 or 3 apply a saved spending split to the round. You can run a favourite plan with one chord. [local AI: yes]
+- [x] R4-LOPC-3: (small) Add mouse-wheel zoom and drag pan on the trade network. Large networks stay readable on a monitor. [local AI: after split]
+- [x] R4-LOPC-4: (small) Add a right-click menu on a goods category with Relabel, Pin, Show its chain and Compare with last cycle. Common jobs sit at your cursor. [local AI: yes]
+- [x] R4-LOPC-5: (small) Add a split view with the chain diagram on the left, a table of materials per cycle on the right and a draggable divider. You see the picture and the numbers together. [local AI: yes]
+- [x] R4-LOPC-6: (small) Add Ctrl+Z and Ctrl+Y across a cycle's investment changes with a small history list you can click. You can try ideas and step back freely. [local AI: yes]
+- [x] R4-LOPC-7: (small) Hold Alt over a ring node to show a ghost of what would change if you added one more unit of spending. You preview a choice without making it. [Claude: backend]
+- [x] R4-LOPC-8: (small) Add a pinned goal bar with three circular-share markers you set yourself (for example 40, 60 and 80 percent). Your three goals are always visible. [local AI: yes]
+- [x] R4-LOPC-9: (small) Save the layout of your open windows as "Planning" or "Review" and switch with F1 and F2. The screen fits the sitting. [local AI: yes]
+- [x] R4-LOPC-10: (small) Let a middle-click on a node invest one step and a Shift-click invest ten. Mouse players get fast bulk changes. [local AI: yes]
 
 ## LOMO. Loop: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-LOMO-1: (big) Let you tap a ring node to open a bottom sheet where you drag one slider to split spending. The loop can be redesigned with a thumb. [local AI: after split]
-- [ ] R4-LOMO-2: (small) Keep the Advance Cycle button as a wide bar at the bottom with a thin ring around it showing the circular share. The main action and goal share one control. [local AI: yes]
-- [ ] R4-LOMO-3: (small) Show the circular percent as a large number that changes colour band with a pattern as well, pinned at the top. The main goal is always visible. [local AI: yes]
-- [ ] R4-LOMO-4: (small) Let a swipe on the ring show last cycle's ring beside this one. Progress appears as a before and after. [local AI: yes]
-- [ ] R4-LOMO-5: (small) Swipe a goods card left to relabel it. A common job becomes a gesture. [local AI: after split]
-- [ ] R4-LOMO-6: (small) Add a large-print mode that enlarges node labels and flow numbers while keeping the diagram on one screen. The ring stays readable for tired eyes. [local AI: yes]
-- [ ] R4-LOMO-7: (small) Turn the phone sideways to show the loop diagram on the left and the investments on the right. Landscape becomes a workshop view. [local AI: yes]
-- [ ] R4-LOMO-8: (small) Double-tap the diagram to fit it to the screen and pinch to zoom into a node. The ring stays legible on small phones. [local AI: after split]
-- [ ] R4-LOMO-9: (small) Let a long-press on a node show a plain-words card of what flows in and out. Detail comes without a hover. [local AI: yes]
-- [ ] R4-LOMO-10: (small) Add a half-asleep one-button mode that applies your last split and advances. A tired player still moves the loop forward. [local AI: yes]
+- [x] R4-LOMO-1: (big) Let you tap a ring node to open a bottom sheet where you drag one slider to split spending. The loop can be redesigned with a thumb. [local AI: after split]
+- [x] R4-LOMO-2: (small) Keep the Advance Cycle button as a wide bar at the bottom with a thin ring around it showing the circular share. The main action and goal share one control. [local AI: yes]
+- [x] R4-LOMO-3: (small) Show the circular percent as a large number that changes colour band with a pattern as well, pinned at the top. The main goal is always visible. [local AI: yes]
+- [x] R4-LOMO-4: (small) Let a swipe on the ring show last cycle's ring beside this one. Progress appears as a before and after. [local AI: yes]
+- [x] R4-LOMO-5: (small) Swipe a goods card left to relabel it. A common job becomes a gesture. [local AI: after split]
+- [x] R4-LOMO-6: (small) Add a large-print mode that enlarges node labels and flow numbers while keeping the diagram on one screen. The ring stays readable for tired eyes. [local AI: yes]
+- [x] R4-LOMO-7: (small) Turn the phone sideways to show the loop diagram on the left and the investments on the right. Landscape becomes a workshop view. [local AI: yes]
+- [x] R4-LOMO-8: (small) Double-tap the diagram to fit it to the screen and pinch to zoom into a node. The ring stays legible on small phones. [local AI: after split]
+- [x] R4-LOMO-9: (small) Let a long-press on a node show a plain-words card of what flows in and out. Detail comes without a hover. [local AI: yes]
+- [x] R4-LOMO-10: (small) Add a half-asleep one-button mode that applies your last split and advances. A tired player still moves the loop forward. [local AI: yes]
 
 ## DR. Drift: general ideas
 

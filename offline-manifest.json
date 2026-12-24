@@ -5047,12 +5047,12 @@
     },
     {
      "path": "games/loop/boot.js",
-     "bytes": 6311,
+     "bytes": 6355,
      "precached": true
     },
     {
      "path": "games/loop/changelog.json",
-     "bytes": 22538,
+     "bytes": 23157,
      "precached": true
     },
     {
@@ -5072,12 +5072,17 @@
     },
     {
      "path": "games/loop/game.py",
-     "bytes": 13800,
+     "bytes": 13842,
      "precached": true
     },
     {
      "path": "games/loop/index.html",
-     "bytes": 55558,
+     "bytes": 54895,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-bus.js",
+     "bytes": 3349,
      "precached": true
     },
     {
@@ -5087,7 +5092,7 @@
     },
     {
      "path": "games/loop/loop-dock.js",
-     "bytes": 5264,
+     "bytes": 5303,
      "precached": true
     },
     {
@@ -5098,6 +5103,61 @@
     {
      "path": "games/loop/loop-levels.js",
      "bytes": 888,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-bar.js",
+     "bytes": 1997,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-card.js",
+     "bytes": 3153,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-compare.js",
+     "bytes": 3541,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-goods.js",
+     "bytes": 2906,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-pin.js",
+     "bytes": 1123,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-print.js",
+     "bytes": 1346,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-sleep.js",
+     "bytes": 2974,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-wide.js",
+     "bytes": 3133,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone-zoom.js",
+     "bytes": 5027,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-phone.js",
+     "bytes": 5819,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop-ring.js",
+     "bytes": 3357,
      "precached": true
     },
     {
@@ -5122,7 +5182,7 @@
     },
     {
      "path": "games/loop/loop_bridge.py",
-     "bytes": 3460,
+     "bytes": 3844,
      "precached": true
     },
     {
@@ -5162,7 +5222,12 @@
     },
     {
      "path": "games/loop/loop_handlers.py",
-     "bytes": 21797,
+     "bytes": 21900,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_history.py",
+     "bytes": 4494,
      "precached": true
     },
     {
@@ -5192,7 +5257,7 @@
     },
     {
      "path": "games/loop/loop_loading.py",
-     "bytes": 12047,
+     "bytes": 12145,
      "precached": true
     },
     {
@@ -5227,7 +5292,12 @@
     },
     {
      "path": "games/loop/loop_renderer.py",
-     "bytes": 23124,
+     "bytes": 23188,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_ringtools.py",
+     "bytes": 10440,
      "precached": true
     },
     {
@@ -5282,17 +5352,52 @@
     },
     {
      "path": "games/loop/pc-config.json",
-     "bytes": 3884,
+     "bytes": 4034,
      "precached": false
     },
     {
+     "path": "games/loop/pc-goals.js",
+     "bytes": 2692,
+     "precached": true
+    },
+    {
+     "path": "games/loop/pc-goods.js",
+     "bytes": 6296,
+     "precached": true
+    },
+    {
+     "path": "games/loop/pc-history.js",
+     "bytes": 2346,
+     "precached": true
+    },
+    {
+     "path": "games/loop/pc-layouts.js",
+     "bytes": 4136,
+     "precached": true
+    },
+    {
+     "path": "games/loop/pc-map.js",
+     "bytes": 4257,
+     "precached": true
+    },
+    {
+     "path": "games/loop/pc-plan.js",
+     "bytes": 12278,
+     "precached": true
+    },
+    {
+     "path": "games/loop/pc-windows.js",
+     "bytes": 4111,
+     "precached": true
+    },
+    {
      "path": "games/loop/pc.css",
-     "bytes": 9809,
+     "bytes": 16289,
      "precached": true
     },
     {
      "path": "games/loop/pc.html",
-     "bytes": 58990,
+     "bytes": 58411,
      "precached": true
     },
     {
@@ -5312,7 +5417,7 @@
     },
     {
      "path": "games/loop/shortcuts.js",
-     "bytes": 2111,
+     "bytes": 2219,
      "precached": true
     },
     {
@@ -5358,6 +5463,11 @@
     {
      "path": "games/loop/style-6-features.css",
      "bytes": 21734,
+     "precached": true
+    },
+    {
+     "path": "games/loop/style-7-tools.css",
+     "bytes": 13988,
      "precached": true
     },
     {
@@ -5685,7 +5795,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15177176,
+   "bytes": 15286828,
    "bytes_complete": true
   },
   "drift": {
