@@ -38,6 +38,7 @@
     if (v.run && v.phase !== "cleared") return v.run.slots;
     return v.hangar.slots;
   }
+  A.ringSlots = ringData;
   A.ringSize = function () { return ringData().length; };
   A.editing = function () { return A.view.phase === "map" || A.view.phase === "refit"; };
 

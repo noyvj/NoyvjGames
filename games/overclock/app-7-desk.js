@@ -68,6 +68,33 @@
     A.undoSwap();
   }
 
+  // The three modules that will reach the top next, updated by every swap. A jam coming this turn is flagged.
+  function renderNext() {
+    var box = $("next-strip");
+    box.hidden = A.view.phase === "cleared";
+    if (box.hidden) return;
+    var slots = A.ringSlots(), n = slots.length;
+    var run = A.view.phase === "fight" ? A.view.run : null;
+    var jam = run && !run.decoy && run.intents[0].kind === "jam" ? run.intents[0].value % n : -1;
+    var rows = [0, 1, 2].map(function (i) {
+      var s = slots[i % n];
+      var flag = s.off ? "offline" : jam === i && i > 0 ? "will be jammed" : s.amp ? "boosted" : "";
+      return { id: s.id, name: s.name, flag: flag, off: s.off };
+    });
+    var list = $("next-three");
+    A.rebuild(list, JSON.stringify(rows), function () {
+      rows.forEach(function (row, i) {
+        var li = A.el("li", row.off ? "off" : "");
+        li.setAttribute("data-module", row.id);
+        li.appendChild(A.glyph(row.id));
+        li.appendChild(A.el("span", null, (i + 1) + ". " + row.name));
+        if (row.flag) li.appendChild(A.el("span", "next-flag", row.flag));
+        list.appendChild(li);
+      });
+    });
+  }
+  if (PC) A.renderers.push(renderNext);
+
   if (PC) {
     document.addEventListener("keydown", onUndo);
     document.addEventListener("keydown", onKey, true);

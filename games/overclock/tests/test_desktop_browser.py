@@ -54,3 +54,18 @@ def test_ctrl_z_takes_back_one_swap_at_a_time(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_next_three_strip_follows_every_swap(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            engage(page)
+            names = "[...document.querySelectorAll('#next-three li')].map(li => li.dataset.module)"
+            assert page.evaluate(names) == ["laser", "shield", "laser"]
+            page.keyboard.press("1")
+            page.keyboard.press("2")
+            assert page.evaluate(names) == ["shield", "laser", "laser"]
+            assert page.page_errors == []
+        finally:
+            browser.close()
