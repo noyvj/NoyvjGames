@@ -525,3 +525,7 @@ Recommended: yes, unless one reads oddly when you play it.
 
 Recommended: no, hints stay free; the site's rule is that nothing is lost.
 
+### QA9. The main list is down to the QA section, which you said to leave until closing time. Is it closing time, so I should start the code review, bug check, cleanup and load-time passes?
+
+Recommended: yes.
+

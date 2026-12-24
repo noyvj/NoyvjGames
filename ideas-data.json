@@ -608,6 +608,11 @@
        "n": "SG5",
        "text": "**Signal now has a hint ladder. Should using a hint affect your daily streak?** Recommended: no, hints stay free; the site's rule is that nothing is lost.",
        "answered": false
+      },
+      {
+       "n": "QA9",
+       "text": "**The main list is down to the QA section, which you said to leave until closing time. Is it closing time, so I should start the code review, bug check, cleanup and load-time passes?** Recommended: yes.",
+       "answered": false
       }
      ]
     }
