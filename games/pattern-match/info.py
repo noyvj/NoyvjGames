@@ -24,11 +24,12 @@ def _wiki(title, page):
 
 FACTS = (
     {"id": "kleene", "heading": "Where they came from",
-     "fact": "The idea of a regular expression began in the 1950s, when the mathematician Stephen Cole Kleene described what he called regular events.",
+     "fact": "The mathematician Stephen Cole Kleene described them in 1951, calling the things they match regular events, while studying early artificial "
+             "neural networks.",
      "tie_in": "The * you type is often called the Kleene star.", "source": _wiki("Regular expression", "Regular_expression")},
     {"id": "thompson", "heading": "Into the text editor",
-     "fact": "In the late 1960s Ken Thompson built regular expression search into the QED text editor, and it later carried into the Unix tool ed and "
-             "the program grep.",
+     "fact": "From 1968 Ken Thompson built Kleene's notation into the QED text editor, later added it to the Unix editor ed, and that work led to the "
+             "program grep.",
      "tie_in": "Filtering lines, as this receiver does, is what grep is for.", "source": _wiki("Regular expression", "Regular_expression")},
     {"id": "python", "heading": "The same marks in Python",
      "fact": "Python's re module reads these marks. This game has its own small matcher for a subset of them, checked by tests to agree with re on that "

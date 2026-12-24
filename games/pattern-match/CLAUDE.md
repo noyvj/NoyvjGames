@@ -16,9 +16,9 @@ Source: the Quick ideas round (G3), owner-approved: "learn regular expressions b
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
 | 1 | Engine | Matcher with step budget, conformance tests against `re`, tape checker, chapter 1 (6 tapes) with tempting-wrong proofs | Done |
-| 2 | Receiver UI | Pattern field, live marking, status words, signal log, save contract. Playable slice | Not started |
-| 3 | Chapters 2-4, toolbox, hints | 18 more tapes, Toolbox, hint ladder, three-goals strip | Not started |
-| 4 | Chapters 5-6 and Practice Static | 12 more tapes (36 in all), extract tapes, seeded practice. First complete game | Not started |
+| 2 | Receiver UI | Pattern field, live marking, status words, signal log, save contract. Playable slice | Done |
+| 3 | Chapters 2-4, toolbox, hints | 18 more tapes, Toolbox, hint ladder, three-goals strip | Done |
+| 4 | Chapters 5-6 and Practice Static | 12 more tapes (36 in all), extract tapes, seeded practice. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources, What's New, keyboard help, light theme, accessibility pass | Not started |
 | 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |

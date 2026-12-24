@@ -1,0 +1,36 @@
+{
+  "game": "pattern-match",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Regular expression",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Regular_expression",
+      "read": "2026-12-24",
+      "note": "Kleene's regular events and Ken Thompson's use of regular expressions in early editors and grep, for the About page. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "Stephen Cole Kleene",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stephen_Cole_Kleene",
+      "read": "2026-12-24",
+      "note": "Who first described regular expressions. Read live when the About panel is opened."
+    },
+    {
+      "title": "Regular Expression HOWTO",
+      "by": "Python documentation",
+      "url": "https://docs.python.org/3/howto/regex.html",
+      "read": "2026-12-24",
+      "note": "The marks the game's subset shares with Python's re module."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    }
+  ]
+}

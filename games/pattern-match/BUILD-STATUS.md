@@ -6,8 +6,11 @@ Updated after every milestone. Read `planning/pattern-match-plan.md`, `CLAUDE.md
 - Folder started with `scripts/new_game.py`.
 - M1 Engine: `matcher.py`, `check.py`, `tapes_1..6.py` + `tapes.py` (all 36 tapes already written and proved), `toolbox.py`, `tools/shortest.py`, tests.
 
+- M2 Receiver UI: `game.py`, `index.html`, `app*.js`, `style.css`, save contract, browser tests.
+- M3 Chapters 2-4, Toolbox, hint ladder, three goals. M4 chapters 5-6 and Practice Static (`gen.py`).
+
 ## Next
-- M2 Receiver UI (`game.py`, page, save).
+- M5 checks of the standard kit (most is already in the page), M6 achievements tests, M7 Desktop, register.json.
 
 ## Open problems / notes
 - The plan asks that removing any keep or drop line lets a wrong pattern pass. With 3-6 wrong patterns and 8-16 lines per tape that cannot hold;
