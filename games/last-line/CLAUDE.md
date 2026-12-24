@@ -15,7 +15,7 @@ Classic tower defense: place and upgrade defenses along a winding path against e
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Seeded maze generator | `base_maze`, connectivity, braiding, pads, gates, property tests, timing report. Text/ASCII print of a map | Not started |
+| 1 | Seeded maze generator | `base_maze`, connectivity, braiding, pads, gates, property tests, timing report. Text/ASCII print of a map | Done: `grid.py`, `maze.py`, `pads.py` (+ `tools/mapdump.py`); property tests (LASTLINE_FULL=1 for 10,000 seeds); about 23 ms median per map in CPython |
 | 2 | Living hedge + forecast | `hedge_state`, `repair`, novelty check, forecast markers, tests over 1,000 seeds x 200 waves | Not started |
 | 3 | Wave resolver | `resolve_wave` (fixed-step sim inside), one placeholder tower and enemy, event log. Tests: determinism, bounded log | Not started |
 | 4 | Board UI + replay | DOM grid, pads, build/sell, forecast display, Send wave, log replay with 1x/2x/4x/pause/skip | Not started |

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 GAME_DIR = Path(__file__).resolve().parent.parent
-for path in (GAME_DIR, GAME_DIR / "tools"):
+SHARED_DIR = GAME_DIR.parents[1] / "shared"
+for path in (GAME_DIR, GAME_DIR / "tools", SHARED_DIR, Path(__file__).resolve().parent):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
