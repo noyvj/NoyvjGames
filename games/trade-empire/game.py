@@ -104,6 +104,7 @@ _PART_NAMES = (
     "trade_handlers_features",
     "trade_handlers_modes",
     "trade_tick",
+    "trade_watch",
     "trade_setup",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]

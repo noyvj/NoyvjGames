@@ -292,6 +292,8 @@ def _apply_state(data):
 
 def sandbox_enter():
     """Sets the real corporation aside and starts a practice one. True when the sandbox is on."""
+    if runstate.watch_active:  # QI-56: stop watching first; the sandbox then sets the real game aside itself
+        sandbox_leave()
     if runstate.sandbox_active and (runstate.crisis_active is not None or runstate.chain_active is not None):
         sandbox_leave()  # J-9, J-5: leave a crisis or a chain puzzle first, then start the sandbox from the real game
     if runstate.sandbox_active:
@@ -308,6 +310,7 @@ def _sandbox_restore_real(apply_snapshot=True):
     """Puts the real corporation back exactly as it was. With apply_snapshot False the caller loads a save instead."""
     real = runstate._sandbox_real
     runstate.sandbox_active = False
+    runstate.watch_active = False
     runstate._sandbox_real = None
     _crisis_clear()
     _chain_clear()

@@ -1518,3 +1518,8 @@ Added readability and feedback features to Thaw without adding screen clutter: t
 **Game:** chronicle
 **Did:** Split the 2,313-line `game.py` (about 28k tokens) into `core.py` (constants, sets, state, derived facts), `views.py`, `actions.py` and a slim `game.py` (handle, save and load), each under 10k tokens, so the local AI can work on every file. Whole functions were moved by a script; the only logic change is that the shared state is refilled in place instead of replaced, so all four files see the same state. No player-visible change.
 **Result:** 437 tests pass, as before; the page boots and switches modes in the browser with no errors. It was the warm-up for splitting the big games (Loop next); Chronicle was the easy case, with one state object and almost no `global` statements.
+
+### 2026-12-24 (Continuum, watch mode and strategy notes)
+**Game:** continuum
+**Did:** Added watch mode (a plain caretaker in `watch.py` plays a throwaway copy of the settlement, built on the practice sandbox's set-aside so nothing can be saved over) and a hidden-until-asked strategy notes window. Every note is checked against the engine by `tests/test_strategy_notes.py`; writing them turned up how small the land's lasting carrying capacity is before the Digital Age.
+**Result:** both are on the toolbar; the caretaker reaches the Relay Age from a new game in about 700 seasons on ordinary rules.

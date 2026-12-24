@@ -47,6 +47,8 @@ def render_clock():
     document.getElementById("season-progress-fill").style.width = f"{fraction * 100:.0f}%"
     if runstate.campaign.revisiting:
         text = "Looking back \u2014 time is held while you view a past era."
+    elif runstate.watch_active:
+        text = "Watch mode \u2014 the caretaker moves the seasons on."
     elif runstate.sim_speed == 0:
         text = "Paused \u2014 choose 1x, 2x or 4x to let seasons pass."
     else:

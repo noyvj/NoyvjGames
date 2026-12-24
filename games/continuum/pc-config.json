@@ -130,6 +130,8 @@
       {
         "heading": "Game",
         "ids": [
+          "watch-toggle-button",
+          "strategy-toggle-button",
           "challenge-toggle-button",
           "orders-toggle-button",
           "dynasty-toggle-button",

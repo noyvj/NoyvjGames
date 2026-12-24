@@ -114,6 +114,8 @@
       <button id="howto-toggle-button" class="secondary" type="button">📖 How to Play</button>
       <button id="achievements-toggle-button" class="secondary" type="button">🏆 Achievements</button>
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
+      <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
+      <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your game runs itself. Yours is not changed.">👁 Watch mode</button>
       <button id="summary-toggle-button" class="secondary" type="button">📊 Summary</button>
       <button id="charter-toggle-button" class="secondary" type="button" aria-controls="charter-panel" aria-expanded="false">📜 Charter</button>
       <button id="captains-toggle-button" class="secondary" type="button" aria-controls="captains-panel" aria-expanded="false">🎖️ Captains</button>
@@ -1317,6 +1319,8 @@
   <!-- Z4 (site-wide goal): "?" shows a keyboard-shortcuts help overlay,
        Esc closes whichever panel is open. See shared/keyboard-shortcuts.js. -->
   <script src="../../shared/time-controls.js" data-game-id="trade-empire" data-container="#time-controls"></script>
+  <script src="../../shared/watch-mode.js" data-game-id="trade-empire" data-seconds="3" data-time="true"></script>
+  <script src="../../shared/strategy-notes.js" data-game-id="trade-empire"></script>
   <script src="../../shared/pause-hidden.js" data-game-id="trade-empire"></script>
   <script src="../../shared/keyboard-shortcuts.js"></script>
   <script src="crisis-key.js"></script>
