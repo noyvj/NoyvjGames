@@ -59,8 +59,8 @@ def test_the_head_and_script_order_match_the_sibling_games():
     assert [tail.index(n) for n in order] == sorted(tail.index(n) for n in order)
 
 
-def test_the_hub_only_pieces_are_left_for_registration():
-    assert "last-played.js" not in HTML and "serviceWorker" not in HTML + APP
+def test_the_game_is_marked_as_played_for_the_hub_and_registers_no_service_worker():
+    assert "shared/last-played.js" in HTML and "serviceWorker" not in HTML + APP
 
 
 def test_the_tutorial_teaches_the_forecast_and_points_at_real_elements():
