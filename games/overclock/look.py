@@ -4,7 +4,7 @@ every answer is worked out on a copy of the fight with the same rules the game p
 import json
 
 from engine import Fight
-from words import turn_lines
+from words import name_of, turn_lines
 
 
 def preview_fight(game):
@@ -50,12 +50,66 @@ def intent(game, k, overclock):
     return {"title": title, "lines": out, "note": "If you keep this ring and make no more swaps."}
 
 
+def _ring_on_chart(game):
+    """The ring on the sector chart against a plain unarmoured target, so a module can still be asked about."""
+    from content import CONTENT
+    ship = game.progress.ship
+    return Fight(game.progress.ring_for(ship), "picket", swaps=CONTENT.ships[ship]["swaps"])
+
+
+def neighbour_lines(ring, i):
+    """What the modules beside slot `i` do for it, and what it does for them."""
+    n = len(ring)
+    mid, before, after = ring[i][0], ring[i - 1], ring[(i + 1) % n]
+    lines = []
+    if ring[i][2]:
+        lines.append("Offline: it skips its next turn.")
+    if before[0] == "amplifier" and not before[2]:
+        lines.append("Boosted by the Amp before it: half again as strong.")
+    cool = any(o[0] == "coolant" and not o[2] for o in (before, after))
+    if cool:
+        lines.append("Coolant beside it: overclock costs 1 less heat.")
+    if mid == "amplifier" and not ring[i][2]:
+        lines.append("Boosts %s, the module after it." % name_of(after[0]))
+    if mid == "coolant" and not ring[i][2]:
+        lines.append("Makes %s and %s cheaper to overclock." % (name_of(before[0]), name_of(after[0])))
+    if mid == "radiator" and not ring[i][2]:
+        lines.append("While aboard, heat falls 1 faster.")
+    if not lines:
+        lines.append("No neighbour changes it, and it changes none.")
+    return lines
+
+
+def slot(game, i):
+    """A module's card: what it is, what its neighbours change and what firing it now would do."""
+    from content import CONTENT
+    fight = preview_fight(game) or _ring_on_chart(game)
+    if isinstance(i, bool) or not isinstance(i, int) or not 0 <= i < len(fight.ring):
+        return None
+    spec = CONTENT.modules[fight.ring[i][0]]
+    lines = [spec["text"]] + neighbour_lines(fight.ring, i)
+    if spec["id"] == "capacitor" and game.run:
+        lines.append("Charge now: %d of %d." % (fight.ring[i][1], spec["max_charge"]))
+    offline = fight.ring[i][2]
+    plain = []
+    fight.preview_fire(i, False, plain)
+    lines.append("Fire it now: " + " ".join(turn_lines(plain)))
+    if not offline:
+        over = []
+        fight.preview_fire(i, True, over)
+        lines.append("Overclocked: " + " ".join(turn_lines(over)))
+    note = "Against %s." % CONTENT.enemies[fight.enemy]["name"] if preview_fight(game) else "Against a plain unarmoured target."
+    return {"title": "Slot %d: %s" % (i + 1, spec["name"]), "lines": lines, "note": note}
+
+
 def answer(game, request_json):
     try:
         request = json.loads(request_json)
         about = request.get("about")
     except (TypeError, ValueError, AttributeError):
         return json.dumps(None)
+    if about == "slot":
+        return json.dumps(slot(game, request.get("i")))
     if about == "intent":
         return json.dumps(intent(game, request.get("k"), request.get("overclock") is True))
     return json.dumps(None)

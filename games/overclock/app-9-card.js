@@ -1,4 +1,4 @@
-/* Overclock, part 9: the hover card (Desktop). Pointing at, or tabbing to, an enemy intent shows what it would do to the ring you have now. The answer is
+/* Overclock, part 9: the hover card (Desktop). Pointing at, or tabbing to, a module on the ring or an enemy intent shows what it would do now. The answer is
    the engine's (look.py, through A.peek); this file only draws it. Escape hides the card. Glue only. */
 (function () {
   "use strict";
@@ -41,10 +41,12 @@
   A.cardFor = function (node) {
     var k = node.getAttribute("data-intent");
     if (k !== null) return A.peek({ about: "intent", k: Number(k), overclock: A.ui.overclock });
+    var i = node.getAttribute("data-slot");
+    if (i !== null) return A.peek({ about: "slot", i: Number(i) });
     return null;
   };
 
-  function target(node) { return node && node.closest ? node.closest("[data-intent]") : null; }
+  function target(node) { return node && node.closest ? node.closest("[data-intent], #ring [data-slot]") : null; }
 
   function open(node) {
     var t = target(node);
@@ -59,7 +61,7 @@
     });
     document.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) open(e.target); });
     document.addEventListener("focusout", function (e) { if (target(e.target)) A.hideCard(); });
-    document.addEventListener("click", function (e) { open(e.target); });
+    document.addEventListener("click", function (e) { if (target(e.target)) open(document.activeElement); });
     // Escape puts the card away first; the Desktop menu does not also open for that press.
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape" || $("hover-card").hidden) return;

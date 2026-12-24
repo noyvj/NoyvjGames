@@ -30,3 +30,15 @@ def test_bad_questions_are_answered_with_nothing():
     assert ask(game, about="intent", k=9) is None and ask(game, about="nonsense") is None
     assert answer(game, "{") == "null"
     assert ask(Game(), about="intent", k=0) is None
+
+
+def test_a_module_card_says_what_neighbours_change_and_what_firing_would_do():
+    game = fighting()
+    before = game.to_data()
+    laser = ask(game, about="slot", i=0)
+    assert laser["title"] == "Slot 1: Laser" and "Fire it now: Laser fires. Enemy takes 5." in laser["lines"]
+    coolant = ask(game, about="slot", i=4)
+    assert any("Boosted by the Amp" in line for line in coolant["lines"])
+    assert game.to_data() == before
+    assert ask(Game(), about="slot", i=0)["note"] == "Against a plain unarmoured target."
+    assert ask(game, about="slot", i=99) is None

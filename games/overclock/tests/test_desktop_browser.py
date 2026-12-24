@@ -98,3 +98,18 @@ def test_pointing_at_an_intent_previews_the_damage(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_a_module_card_names_its_neighbour_bonuses(base):
+    with sync_playwright() as p:
+        browser, page = open_desk(p, base)
+        try:
+            engage(page)
+            page.hover('#ring [data-slot="4"]')
+            text = page.inner_text("#hover-card")
+            assert "Slot 5: Coolant" in text and "Boosted by the Amp" in text and "Fire it now:" in text
+            page.mouse.move(5, 790)
+            assert not page.is_visible("#hover-card")
+            assert page.page_errors == []
+        finally:
+            browser.close()
