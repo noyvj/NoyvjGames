@@ -1,5 +1,5 @@
 // Phone layout: reopening SOL puts you back on the same world, scroll position and open panel ("back where you
-// were").
+// were"), and the installed app first shows a one-card summary while the game loads.
 (function () {
   "use strict";
   const ui = window.SolUI;
@@ -8,10 +8,45 @@
   const PANELS = ["overview", "governor-report", "achievements", "stats", "build-plan", "chains", "charter", "observatory",
     "capsules", "scarcity", "splits", "prestige-tree", "changelog", "howto", "settings"];
   const PLACE = "sol-place";
+  const SUMMARY = "sol-summary";
   let recording = false;
+
+  // ---- the summary card (installed app only), shown at once from what was noted last time -----------
+  function showSummary() {
+    const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const last = ui.get(SUMMARY, null);
+    if (!installed || !last) return;
+    const open = el("button", { type: "button", id: "sol-summary-open", text: "Open SOL" });
+    const card = el("div", { id: "sol-summary", class: "sol-modal", role: "dialog", "aria-modal": "true", "aria-label": "Your system at a glance" },
+      [el("div", { class: "sol-summary-card" }, [
+        el("h2", { text: "Your system" }),
+        el("p", { text: last.finished + " of 8 worlds finished" }),
+        el("p", { text: last.goal ? "Next goal: " + last.goal : "Every goal is done" }),
+        el("p", { text: last.income ? "Income per second: " + last.income : "Nothing is producing yet" }),
+        el("small", { text: "As of " + new Date(last.at).toLocaleString() }),
+        open,
+      ])]);
+    open.addEventListener("click", () => card.remove());
+    document.body.append(card);
+    open.focus();
+  }
+  showSummary();
+
+  function note() {
+    const data = ui.data();
+    const earning = data.worlds.filter((w) => w.unlocked && w.rate > 0).sort((a, b) => b.rate - a.rate);
+    ui.set(SUMMARY, {
+      at: Date.now(),
+      finished: data.finished,
+      goal: data.goal && data.goal.label + " (" + data.goal.current + " of " + data.goal.target + ")",
+      income: earning.slice(0, 3).map((w) => "+" + Math.round(w.rate * 10) / 10 + " " + w.resource).join(", ") +
+        (earning.length > 3 ? " and " + (earning.length - 3) + " more" : ""),
+    });
+  }
 
   function remember() {
     if (!recording) return;
+    note();
     if (!narrow.matches) return;
     const panel = PANELS.find((name) => { const node = byId(name + "-panel"); return node && !node.hidden; });
     ui.set(PLACE, { world: ui.data().worlds.find((w) => w.current).key, scroll: Math.round(window.scrollY), panel: panel || null });

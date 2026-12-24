@@ -70,7 +70,12 @@ html[data-carousel="on"] .achievement-toast { bottom: 135px; }
 }
 .research-node.sol-swipe-ready { outline: 3px solid #5ad18a; }
 
-/* "Back where you were" chip. */
+/* "Back where you were" chip and the installed app's summary card. */
 #sol-back-chip { position: fixed; top: 3.2rem; left: 50%; transform: translateX(-50%); z-index: 10001; width: max-content; max-width: 90vw; display: flex; align-items: center;
   gap: 0.4rem; background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0; border-radius: 999px; padding: 0.1rem 0.2rem 0.1rem 0.9rem; font-size: 0.82rem; }
 #sol-back-chip button { min-width: 44px; min-height: 44px; background: transparent; color: inherit; border: 0; cursor: pointer; }
+#sol-summary { position: fixed; inset: 0; z-index: 10050; background: #0b0d18; color: #eaeaf0; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+.sol-summary-card { width: min(22rem, 100%); border: 1px solid #5a6fb0; border-radius: 18px; padding: 1.2rem; background: #171a29; display: grid; gap: 0.5rem; text-align: left; }
+.sol-summary-card h2, .sol-summary-card p { margin: 0; }
+.sol-summary-card small { opacity: 0.75; }
+.sol-summary-card button { min-height: 48px; border-radius: 12px; border: 1px solid #5a6fb0; background: #2a3a6c; color: #fff; font: inherit; cursor: pointer; }
