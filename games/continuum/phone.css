@@ -91,3 +91,17 @@ html[data-theme="light"] .cx-era-rail .cx-era { background: #fffaf0; color: #2a1
 /* --- R4-COMO-10: the 3D quality rows are a phone setting --- */
 .cx-quality { display: none; }
 @media (max-width: 640px) { .cx-quality { display: block; } .cx-quality select { min-height: 44px; } }
+
+/* --- R4-COMO-5: first-run display choices --- */
+.cx-firstrun { position: fixed; left: 0.5rem; right: 0.5rem; bottom: 204px; z-index: 750; max-height: calc(100vh - 250px); overflow: auto; padding: 0.8rem 1rem; border-radius: 14px; background: #16151d; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.6); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.cx-firstrun[hidden] { display: none; }
+.cx-firstrun h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.cx-pick { display: flex; gap: 0.3rem; margin: 0 0 0.5rem; padding: 0; border: 0; }
+.cx-pick legend { font-size: 0.8rem; margin-bottom: 0.2rem; }
+.cx-pick-option { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 44px; border: 1px solid rgba(216, 164, 92, 0.45); border-radius: 10px; font-size: 0.85rem; }
+.cx-pick-option:has(input:checked) { background: rgba(216, 164, 92, 0.28); font-weight: 700; }
+.cx-pick-option { padding: 0 0.15rem; }
+.cx-pick-option input { width: 14px; height: 14px; min-width: 0; min-height: 0; margin: 0; }
+.cx-firstrun p { margin: 0; font-size: 0.8rem; }
+.cx-firstrun .cx-firstrun-done { width: 100%; min-height: 44px; margin: 0.4rem 0 0; }
+html[data-theme="light"] .cx-firstrun { background: #fffaf0; color: #2a1d0a; }

@@ -20,6 +20,8 @@ def test_watch_mode_and_strategy_notes_at_320px(base):
         page.wait_for_timeout(700)
         if page.locator("#cx-scene-town").is_visible():  # phones open on the full-screen scene (R4-COMO-1)
             page.click("#cx-scene-town")
+        if page.locator("#cx-firstrun").is_visible():  # a first visit on a phone offers display choices (R4-COMO-5)
+            page.click("#cx-firstrun .cx-firstrun-done")
         before, store = page.evaluate(SAVE), page.evaluate(STORE)
 
         page.click("#strategy-toggle-button")

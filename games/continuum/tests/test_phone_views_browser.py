@@ -9,7 +9,9 @@ from pointer_helpers import fits, open_page  # noqa: E402
 
 
 def phone(p, base, width=360, height=740, storage=None):
-    return open_page(p, base, "index.html", width, height, touch=True, storage=storage)
+    """A returning player by default; pass storage={} for a first visit."""
+    seen = {"continuum-first-run": "done"} if storage is None else storage
+    return open_page(p, base, "index.html", width, height, touch=True, storage=seen)
 
 
 def test_four_tabs_fit_320px_and_show_their_own_section(base):
@@ -206,4 +208,31 @@ def test_frame_rate_and_pixel_density_can_be_capped_in_settings(base):
         stored = page.evaluate("() => JSON.parse(localStorage.getItem('continuum-render-v1'))")
         assert stored["fps"] == 30 and stored["ratio"] == 1
         assert fits(page) and page.errors == []
+        browser.close()
+
+
+def test_first_run_picker_sets_text_size_and_detail_once(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, width=320, height=640, storage={})
+        page.wait_for_selector("#cx-firstrun:visible")
+        assert page.evaluate("() => JSON.stringify(window.ContinuumQuality.get())") == (
+            '{"fps":45,"ratio":1.5,"lowPower":false,"detail":"standard"}')
+        page.check("#cx-firstrun input[name=cx-text][value=large]")
+        page.check("#cx-firstrun input[name=cx-detail][value=small]")
+        assert page.evaluate("() => localStorage.getItem('continuum-text-scale')") == "1.2"
+        assert page.evaluate("() => window.ContinuumQuality.get().ratio") == 1
+        assert fits(page)
+        page.click("#cx-firstrun .cx-firstrun-done")
+        assert page.locator("#cx-firstrun").count() == 0
+        page.reload()
+        page.wait_for_function("() => !!window.ContinuumUI && !!window.pyodide", timeout=90000)
+        page.wait_for_timeout(1500)
+        assert page.locator("#cx-firstrun").count() == 0 and page.errors == []
+        browser.close()
+
+
+def test_a_returning_player_is_not_asked(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base, storage={"last-played:continuum": "1"})
+        assert page.locator("#cx-firstrun").count() == 0
         browser.close()
