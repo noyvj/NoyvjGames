@@ -1,0 +1,76 @@
+/* Site Codex and Trophy Room (QI-42, QI-43). */
+.col-main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem 3rem; box-sizing: border-box; overflow-wrap: anywhere; }
+.col-summary { font-size: 1rem; margin: 0.5rem 0; }
+.col-note { font-size: 0.85rem; opacity: 0.85; margin: 0.4rem 0 1rem; }
+.col-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.6rem 0 1rem; }
+.col-controls button { width: auto; min-height: 44px; padding: 0.6rem 1rem; font-size: 0.9rem; }
+.col-controls button[aria-pressed="true"] { border-color: #ffd866; box-shadow: inset 0 0 0 1px #ffd866; }
+.col-meter, .col-bar { display: block; height: 10px; border-radius: 6px; background: rgba(140, 160, 255, 0.22); overflow: hidden; }
+.col-meter > span, .col-bar-fill { display: block; height: 100%; background: #6f8fe0; }
+.col-empty { font-size: 0.9rem; opacity: 0.85; }
+
+.codex-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.codex-chapter { background: rgba(14, 16, 28, 0.78); border: 1px solid rgba(140, 160, 255, 0.2); border-radius: 10px; padding: 0.3rem 0.8rem; }
+.codex-chapter summary { cursor: pointer; min-height: 44px; display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.8rem; align-content: center; padding: 0.3rem 0; }
+.codex-chapter-name { font-weight: 700; }
+.codex-chapter-count { font-size: 0.85rem; opacity: 0.85; text-align: right; }
+.codex-chapter summary .col-bar { grid-column: 1 / -1; height: 5px; }
+.codex-entries { list-style: none; margin: 0.4rem 0; padding: 0; }
+.codex-entry { border-left: 3px solid #6f8fe0; padding: 0.2rem 0 0.2rem 0.7rem; margin: 0.7rem 0; }
+.codex-entry--inspiration { border-left-style: dashed; }
+.codex-kind { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+.codex-title { display: block; }
+.codex-by { display: block; font-size: 0.8rem; opacity: 0.8; }
+.codex-text { font-size: 0.88rem; margin: 0.25rem 0; }
+.codex-link, .codex-links a { display: inline-block; min-height: 24px; font-size: 0.85rem; }
+.codex-locked { font-size: 0.85rem; opacity: 0.85; border: 1px dashed rgba(140, 160, 255, 0.4); border-radius: 8px; padding: 0.5rem 0.7rem; }
+.codex-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+
+/* The room: a faceted wall made of flat triangles, and each shelf a wooden plank with a bevel. */
+.tr-room { border-radius: 14px; padding: 0.6rem 0.9rem 1.4rem; border: 1px solid rgba(140, 160, 255, 0.2);
+  background:
+    linear-gradient(155deg, transparent 0 38%, rgba(255, 255, 255, 0.035) 38% 61%, transparent 61%),
+    linear-gradient(25deg, rgba(255, 255, 255, 0.03) 0 22%, transparent 22% 74%, rgba(0, 0, 0, 0.16) 74%),
+    linear-gradient(105deg, transparent 0 55%, rgba(0, 0, 0, 0.12) 55% 82%, transparent 82%),
+    #1b1e31; }
+.tr-section h2 { font-size: 1.05rem; margin: 0.8rem 0 0.4rem; }
+.tr-hint { font-size: 0.8rem; opacity: 0.8; margin: 0 0 0.4rem; }
+.tr-shelf-block { margin: 0 0 0.9rem; }
+.tr-shelf-block h3 { font-size: 0.9rem; margin: 0.4rem 0 0.2rem; }
+/* Each row of a wrapped shelf stands on its own plank: the background repeats every row pitch (58px + 10px gap). */
+.tr-shelf, .tr-ghosts { list-style: none; margin: 0; padding: 0 0.3rem 10px; display: flex; flex-wrap: wrap; column-gap: 2px; row-gap: 10px; align-items: flex-end;
+  background: repeating-linear-gradient(to bottom, transparent 0 58px, #94694a 58px 61px, #6b4a33 61px 66px, transparent 66px 68px); }
+.tr-model { position: relative; width: 48px; min-width: 44px; height: 58px; box-sizing: border-box; padding: 0; margin: 0; display: flex; align-items: flex-end; justify-content: center;
+  background: none; border: 2px solid transparent; border-radius: 8px; cursor: pointer; color: inherit; font: inherit; }
+.tr-model svg { width: 44px; height: 48px; display: block; transition: transform 0.15s; }
+.tr-model:hover svg { transform: translateY(-3px); }
+.tr-model[aria-pressed="true"] { border-color: #ffd866; background: rgba(255, 216, 102, 0.12); }
+.tr-model:focus-visible { outline: 3px solid #ffd866; outline-offset: 1px; }
+.tr-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tr-caption { font-size: 0.85rem; margin: 0.4rem 0 0; min-height: 1.3em; }
+.tr-empty { font-size: 0.88rem; opacity: 0.85; margin: 0.3rem 0; }
+.tr-ghosts svg { width: 44px; height: 58px; opacity: 0.45; }
+.tr-room[data-view="list"] .tr-shelf { display: block; background: none; }
+.tr-room[data-view="list"] .tr-model { width: 100%; height: auto; min-height: 44px; justify-content: flex-start; align-items: center; gap: 0.6rem; padding: 0 0.4rem; text-align: left; }
+.tr-room[data-view="list"] .tr-model svg { width: 28px; height: 30px; flex: none; }
+.tr-room[data-view="list"] .tr-name { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+
+html[data-theme="light"] .codex-chapter { background: rgba(255, 255, 255, 0.94); border-color: rgba(60, 85, 160, 0.4); }
+html[data-theme="light"] .col-meter, html[data-theme="light"] .col-bar { background: rgba(60, 85, 160, 0.2); }
+html[data-theme="light"] .col-meter > span, html[data-theme="light"] .col-bar-fill { background: #34509a; }
+html[data-theme="light"] .codex-entry { border-left-color: #34509a; }
+html[data-theme="light"] .col-controls button[aria-pressed="true"] { border-color: #8a5a00; box-shadow: inset 0 0 0 1px #8a5a00; }
+html[data-theme="light"] .tr-room { border-color: rgba(60, 85, 160, 0.35);
+  background:
+    linear-gradient(155deg, transparent 0 38%, rgba(255, 255, 255, 0.55) 38% 61%, transparent 61%),
+    linear-gradient(25deg, rgba(255, 255, 255, 0.4) 0 22%, transparent 22% 74%, rgba(60, 70, 120, 0.08) 74%),
+    linear-gradient(105deg, transparent 0 55%, rgba(60, 70, 120, 0.06) 55% 82%, transparent 82%),
+    #e9e6f2; }
+html[data-theme="light"] .tr-model[aria-pressed="true"] { border-color: #8a5a00; background: rgba(138, 90, 0, 0.1); }
+html[data-theme="light"] .tr-model:focus-visible { outline-color: #8a5a00; }
+html[data-theme="light"] .tr-model svg polygon { stroke: rgba(20, 20, 40, 0.45); stroke-width: 0.6; }
+
+@media (prefers-reduced-motion: reduce) { .tr-model svg { transition: none; } .tr-model:hover svg { transform: none; } }
+html[data-hub-reduced-motion="true"] .tr-model svg, html[data-lite="true"] .tr-model svg { transition: none; transform: none; }
+@media (max-width: 480px) { .col-main { padding: 0 0.7rem 2rem; } .tr-room { padding: 0.4rem 0.4rem 1rem; } }
+.col-main [hidden] { display: none !important; }

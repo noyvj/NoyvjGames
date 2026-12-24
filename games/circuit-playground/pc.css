@@ -21,3 +21,6 @@ html[data-layout="pc"] #bench-panel > .note:first-of-type { margin: 0; }
 
 /* The toast floats over the bench on the Desktop layout, so a message never makes the page scroll. */
 html[data-layout="pc"] #toast.on { position: fixed; left: 50%; bottom: 4.5rem; transform: translateX(-50%); z-index: 30; max-width: 36rem; margin: 0; }
+
+/* AN-17: keep the side column's hidden labels inside its own scroll area (the Difficulty panel makes it taller). */
+html[data-layout="pc"] #pc-side { position: relative; }

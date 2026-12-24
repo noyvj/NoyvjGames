@@ -25,7 +25,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#stats", "#goals"],
     "stage": ["#bench-panel"],
-    "side": ["#job-card", "#drawer-panel", "#part-card", "#readings", "#how-bench"],
+    "side": ["#job-card", "#drawer-panel", "#part-card", "#readings", "#how-bench", "#difficulty-panel"],
     "hidden": [".tagline"]
   },
   "readouts": [],

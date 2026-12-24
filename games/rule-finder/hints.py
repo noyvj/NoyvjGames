@@ -9,6 +9,9 @@ Everything is derived from the case and what has been seen, so it is the same ev
 
 import lang
 
+# AN-17: the highest rung the ladder opens at each difficulty (Hard has no answer step).
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}
+
 
 def nudge_text(case):
     fams = [lang.FAMILIES[f][1] for f in lang.families(case.kind, case.rule)]
@@ -36,7 +39,8 @@ def hint_view(case, seen):
     return {"text": "Try sending this one next. It is a good test: its answer rules a lot out.", "item": key, "label": lang.item_words(case.kind, key)}
 
 
-def view(case, rung, seen):
+def view(case, rung, seen, top=3):
+    rung = min(rung, top)
     out = {"rung": rung, "nudge": "", "hint": None, "answer": None}
     if rung >= 1:
         out["nudge"] = nudge_text(case)

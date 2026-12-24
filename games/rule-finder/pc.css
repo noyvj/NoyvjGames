@@ -22,3 +22,6 @@ html[data-layout="pc"] .gate-holder { max-width: min(100%, 26rem); }
 
 html[data-layout="pc"] #story-toggle { top: 0.6rem !important; left: auto !important; right: 12rem !important; }
 html[data-layout="pc"] .map-holder { max-width: 36rem; }
+
+/* AN-17: keep the side column's hidden labels inside its own scroll area (the Difficulty panel makes it taller). */
+html[data-layout="pc"] #pc-side { position: relative; }

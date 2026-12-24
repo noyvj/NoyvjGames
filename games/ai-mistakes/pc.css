@@ -25,3 +25,6 @@ html[data-layout="pc"] .stat { display: flex; flex-direction: column; }
 
 #pc-topbar > .hub-back-link { min-height: 0; align-items: flex-start; }
 html[data-layout="pc"] #toast.on { position: fixed; left: 50%; transform: translateX(-50%); bottom: 4.2rem; z-index: 60; max-width: min(44rem, 90vw); text-align: center; }
+
+/* AN-17: keep the side column's hidden labels inside its own scroll area (the Difficulty panel makes it taller). */
+html[data-layout="pc"] #pc-side { position: relative; }

@@ -5,6 +5,7 @@ import bits
 import solver
 
 RUNGS = 3
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}   # AN-17: Hard has no answer step
 
 
 def _half(n):
@@ -54,9 +55,10 @@ def answer_text(order, answer):
     return " ".join(_named(order, row, "%s." % bits.words(row["trays"], answer[r])) for r, row in _movable_rows(order))
 
 
-def view(order, settings, rung, done):
+def view(order, settings, rung, done, top=RUNGS):
     """What the hint box shows. `rung` is how many steps have been opened for this slip."""
-    out = {"rung": rung, "max": RUNGS, "can_ask": rung < RUNGS and not done, "shown": rung > 0 and not done, "nudge": "", "hint": "", "answer": "",
+    rung = min(rung, top)
+    out = {"rung": rung, "max": top, "can_ask": rung < top and not done, "shown": rung > 0 and not done, "nudge": "", "hint": "", "answer": "",
            "ghosts": {}}
     if rung and not done:
         answer = solver.nearest(order, settings)

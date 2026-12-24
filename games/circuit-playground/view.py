@@ -45,17 +45,17 @@ def card(board, sol, part):
     return out
 
 
-def job_card(bench, sol, cols):
+def job_card(bench, sol, cols, top=hints.MAX_RUNG):
     job = jobs.BY_ID.get(bench.job)
     if job is None:
         return None
     set_name = next(name for _i, name, members in jobs.SETS if job in members)
     return {"id": job["id"], "name": job["name"], "set": set_name, "brief": job["brief"], "done": job["id"] in bench.jobs,
             "checks": [{"words": w, "met": m} for w, m in jobs.results(job, bench.board, sol)],
-            "hint": hints.view(job, bench.hints.get(job["id"], 0), cols)}
+            "hint": hints.view(job, bench.hints.get(job["id"], 0), cols, top)}
 
 
-def build(bench, sol, cols, message="", ok=True, can_undo=False, news=()):
+def build(bench, sol, cols, message="", ok=True, can_undo=False, news=(), top=hints.MAX_RUNG):
     board = bench.board
     values = achievements.facts(bench)
     return {
@@ -71,7 +71,7 @@ def build(bench, sol, cols, message="", ok=True, can_undo=False, news=()):
                    for k in parts.ORDER],
         "totals": {"met": len(bench.met), "of_parts": len(parts.ORDER), "built": len(bench.built), "jobs": len(bench.jobs),
                    "of_jobs": len(jobs.ALL), "found": len(bench.found), "of_found": len(discoveries.ALL)},
-        "news": list(news), "job": job_card(bench, sol, cols), "job_sets": wall.job_sets(bench), "wall": wall.view(bench),
+        "news": list(news), "job": job_card(bench, sol, cols, top), "job_sets": wall.job_sets(bench), "wall": wall.view(bench),
         "goals": goals.next_goals(bench), "info": info.view(),
         "has_capacitor": bool(board.of("capacitor")), "can_undo": can_undo,
     }

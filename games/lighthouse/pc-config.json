@@ -24,7 +24,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#goals-panel", "#toast", "#engine-status", "#content-note-panel"],
     "stage": ["#scene-panel", "#log-panel"],
-    "side": ["#phase-panels", "#station-panel"],
+    "side": ["#difficulty-slot", "#phase-panels", "#station-panel"],
     "hidden": [".tagline", "#hud"]
   },
   "readouts": [

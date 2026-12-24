@@ -5,6 +5,7 @@ import board as boards
 import render
 
 MAX_RUNG = 3
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}   # AN-17: the highest rung the ladder opens at each difficulty (Hard has no answer step)
 
 
 def half(board):
@@ -16,8 +17,9 @@ def half(board):
     return out
 
 
-def view(job, rung, cols):
-    out = {"rung": rung, "can_ask": rung < MAX_RUNG, "nudge": "", "ghost": "", "lines": [], "place": rung >= MAX_RUNG}
+def view(job, rung, cols, top=MAX_RUNG):
+    rung = min(rung, top)
+    out = {"rung": rung, "can_ask": rung < top, "nudge": "", "ghost": "", "lines": [], "place": rung >= MAX_RUNG}
     if rung >= 1:
         out["nudge"] = job["nudge"]
     if rung >= 2:

@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy opens the nudge and the hint together on the first press; Hard has no answer step. Lessons, the notebook, goals and achievements are the same on all three, and you can change your mind at any time."
+    },
+    {
       "date": "2026-12-23",
       "entry": "Teach the Machine now has a Desktop layout for wide windows with a mouse. The lesson fills the window, and a column on the right holds your three goals, the suggestion button, Pip's tree and the unseen cases with their Why buttons. The icons open the lessons, the Failure Notebook, the achievements and Settings, and the Menu holds the tutorial, About and What's New. The Classic layout is unchanged, and both share the same save."
     },

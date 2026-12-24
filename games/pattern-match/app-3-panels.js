@@ -82,7 +82,7 @@
   function renderHints() {
     var t = A.view.tape, h = t.hint;
     var btn = $("hint-button");
-    btn.hidden = h.rung >= 3;
+    btn.hidden = h.rung >= A.view.hint_top;
     setText(btn, h.rung === 0 ? "Would you like a suggestion?" : (h.rung === 1 ? "Another hint: which tool" : "Show the answer"));
     $("hint-nudge").hidden = !h.nudge;
     setText($("hint-nudge"), h.nudge ? "Nudge: " + h.nudge : "");

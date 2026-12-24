@@ -17,6 +17,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   aside {case}            set a training example aside (or put it back): Pip will not study it. Only in the lessons that say their
                           log may hold a wrong answer (at most MAX_ASIDE at a time); throws away the tree like a switch does
   hint {confirm}          press the hint ladder once (only ever on a press): 1 nudge, 2 hint, 3 answer (see hints.py; rung 3 needs confirm true)
+  difficulty {level}      easy | normal | hard (never saved; only changes the hint ladder)
   hint_apply              after the answer rung: set the best switches and set aside the wrong examples
   options {fair}          the Fair Treatment shelf on or off (told by the page from a setting, never saved)
   reset                   start over (everything)
@@ -58,6 +59,9 @@ def _range_words(f):
     if f["kind"] == "number":
         return "a number, %d to %d%s" % (f["lo"], f["hi"], (" " + f["unit"]) if f.get("unit") else "")
     return "one of: " + ", ".join(f["values"])
+
+
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
 
 
 class Game:
@@ -296,7 +300,7 @@ class Game:
         return {
             "ok": ok, "message": self.message, "say": self.say, "lesson": self._lesson_view(), "just": self.just,
             "shelves": self._shelves(), "notebook": self._notebook(), "gallery": self._gallery(), "tally": dict(t),
-            "hint": self._hint_view(), "hint_ui": self._hint_ui(), "achievements": achievements.view(self.facts()), "options": {"fair": self.fair_on},
+            "hint": self._hint_view(), "hint_ui": self._hint_ui(), "difficulty": difficulty, "achievements": achievements.view(self.facts()), "options": {"fair": self.fair_on},
             "goals": goals.queue(self.cleared, t["whys"], sum(1 for c in why.CATEGORY_IDS if self.notebook.get(c)), t["trains"], self.fair_on),
             "totals": {"lessons": self._visible_total(), "cleared": self._visible_cleared(), "hints": t["hints"], "shelves": len(lessons.SHELVES),
                        "shelves_open": sum(1 for s in range(len(lessons.SHELVES)) if lessons.shelf_open(self.cleared, s)),
@@ -442,12 +446,15 @@ class Game:
         h = self.hint
         if h is None or h["lid"] != self.current:
             return None
-        return {"rung": h["rung"], "nudge": h["nudge"], "hint": h["hint"] if h["rung"] >= 2 else "", "mark": h["mark"] if h["rung"] >= 2 else None,
-                "answer": h["answer"] if h["rung"] >= 3 else "", "can_apply": h["rung"] >= 3 and h["apply"]}
+        rung = min(h["rung"], hints.TOP_RUNG[difficulty])
+        return {"rung": rung, "nudge": h["nudge"], "hint": h["hint"] if rung >= 2 else "", "mark": h["mark"] if rung >= 2 else None,
+                "answer": h["answer"] if rung >= 3 else "", "can_apply": rung >= 3 and h["apply"]}
 
     def _hint_ui(self):
         rung = self.hint["rung"] if self.hint and self.hint["lid"] == self.current else 0
-        return {"next": rung + 1 if rung < 3 else 0, "label": hints.button_label(rung) if rung < 3 else "", "confirm": rung == 2, "rung": rung}
+        top = hints.TOP_RUNG[difficulty]
+        rung = min(rung, top)
+        return {"next": rung + 1 if rung < top else 0, "label": hints.button_label(rung) if rung < top else "", "confirm": rung == 2 and top > 2, "rung": rung}
 
     def ask_hint(self, confirm=False):
         lsn = self.lesson
@@ -458,18 +465,19 @@ class Game:
             answer, apply_ok = hints.answer_text(lsn, on, aside)
             h = {"lid": lsn["id"], "rung": 0, "nudge": hints.nudge_text(lsn, on, aside), "hint": words, "mark": mark, "answer": answer, "apply": apply_ok}
             self.hint = h
-        if h["rung"] >= 3:
-            return self.view("That was the last suggestion.", ok=False)
+        if h["rung"] >= hints.TOP_RUNG[difficulty]:
+            return self.view("Hard has no answer step: the nudge and the hint are all there is." if difficulty == "hard" else "That was the last suggestion.", ok=False)
         if h["rung"] == 2 and confirm is not True:
             return self.view("The answer asks first: press again and confirm.", ok=False)
-        h["rung"] += 1
+        both = difficulty == "easy" and h["rung"] == 0          # AN-17: on Easy the first press opens two rungs
+        h["rung"] = 2 if both else h["rung"] + 1
         self.tally["hints"] += 1
-        text = {1: h["nudge"], 2: h["hint"], 3: h["answer"]}[h["rung"]]
+        text = h["nudge"] + " " + h["hint"] if both else {1: h["nudge"], 2: h["hint"], 3: h["answer"]}[h["rung"]]
         return self.view(text)
 
     def apply_hint(self):
         lsn = self.lesson
-        if not self.hint or self.hint["lid"] != lsn["id"] or self.hint["rung"] < 3 or not self.hint["apply"]:
+        if not self.hint or self.hint["lid"] != lsn["id"] or min(self.hint["rung"], hints.TOP_RUNG[difficulty]) < 3 or not self.hint["apply"]:
             return self.view("Ask for the answer first.", ok=False)
         if set(lsn["best"]) == set(lsn["start"]):
             self.sel.pop(lsn["id"], None)
@@ -517,6 +525,14 @@ class Game:
 game = Game()
 
 
+def set_difficulty(g, level):
+    global difficulty
+    if level not in hints.TOP_RUNG:
+        return g.view("That is not a difficulty.", ok=False)
+    difficulty = level
+    return g.view("")
+
+
 def handle(request_json):
     try:
         request = json.loads(request_json)
@@ -524,6 +540,8 @@ def handle(request_json):
     except (ValueError, AttributeError):
         return json.dumps({"error": "bad request"})
     g = game
+    if action == "difficulty":
+        return json.dumps(set_difficulty(g, request.get("level")))
     if action == "open":
         return json.dumps(g.view())
     if action == "reset":

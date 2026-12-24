@@ -16,6 +16,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   undo | clear                clear keeps everything found and can be undone
   job {id} | job_leave        work on a Workbench job (it completes by itself when every check is met)
   job_fresh                   an empty board for the job (can be undone)
+  difficulty {level}          easy | normal | hard (never saved; only changes the hint ladder)
   hint                        the next rung of the job's ladder: nudge, half a board, the whole board
   place_answer                put the suggested board down (only once the third rung is open; can be undone)
   reset                       forget everything and start again
@@ -38,6 +39,7 @@ import watch
 
 bench = state.Bench()
 cols = 4
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
 _undo = []
 UNDO_LIMIT = 100
 
@@ -49,7 +51,8 @@ def _solve():
 def _view(message="", ok=True):
     sol = _solve()
     news = watch.observe(bench, sol)
-    return view.build(bench, sol, cols, " ".join([message] + news).strip(), ok, bool(_undo), news)
+    out = view.build(bench, sol, cols, " ".join([message] + news).strip(), ok, bool(_undo), news, hints.TOP_RUNG[difficulty])
+    return out
 
 
 def _no(message):
@@ -260,15 +263,17 @@ def hint(_request):
     if bench.job is None:
         return _no("Pick a Workbench job first: hints are about a job.")
     rung = bench.hints.get(bench.job, 0)
-    if rung >= hints.MAX_RUNG:
-        return _no("That is every hint there is for this job.")
-    bench.hints[bench.job] = rung + 1
+    if rung >= hints.TOP_RUNG[difficulty]:
+        return _no("Hard has no whole-board step: the nudge and half a board are all there is." if difficulty == "hard" else
+                   "That is every hint there is for this job.")
+    rung = 2 if difficulty == "easy" and rung == 0 else rung + 1
+    bench.hints[bench.job] = rung
     words = ("Nudge opened.", "Half of a working board is drawn below.", "The whole board is drawn below, with a button to place it.")
-    return _view(words[rung])
+    return _view(words[rung - 1])
 
 
 def place_answer(_request):
-    if bench.job is None or bench.hints.get(bench.job, 0) < hints.MAX_RUNG:
+    if bench.job is None or min(bench.hints.get(bench.job, 0), hints.TOP_RUNG[difficulty]) < hints.MAX_RUNG:
         return _no("Open all three hint steps first.")
     _remember()
     bench.board = boards.from_text(jobs.BY_ID[bench.job]["ref"])
@@ -290,7 +295,15 @@ def reset(_request):
     return _view("Everything is put away. A fresh bench.")
 
 
-ACTIONS = {"open": lambda _r: _view(), "layout": layout, "place": place, "remove": remove, "move": move, "flip": flip, "value": value,
+def set_difficulty(request):
+    global difficulty
+    if request.get("level") not in hints.TOP_RUNG:
+        return _no("That is not a difficulty.")
+    difficulty = request["level"]
+    return _view()
+
+
+ACTIONS = {"difficulty": set_difficulty, "open": lambda _r: _view(), "layout": layout, "place": place, "remove": remove, "move": move, "flip": flip, "value": value,
            "toggle": toggle, "hold": hold, "pot": pot, "wire": wire, "unwire": unwire, "step": step, "discharge": discharge,
            "undo": undo, "clear": clear, "job": pick_job, "job_leave": job_leave, "job_fresh": job_fresh, "hint": hint,
            "place_answer": place_answer, "reset": reset}

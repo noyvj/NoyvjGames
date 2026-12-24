@@ -17,17 +17,23 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   hint                     open the next rung: nudge, hint, answer
   apply                    after the answer rung: put the repaired code in the editor (Run still has to be pressed)
   restart                  erase everything
+  difficulty {level}       easy | normal | hard (never saved; only changes the suggestion ladder)
 """
 
 import json
 
 import achievements
 import check
+import hints
 import levels
 import state as states
 import tokens
 import view as views
 from sandbox_limits import MAX_SOURCE
+
+
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so restart and load leave it alone
+UNAIDED_UP_TO = {"easy": 2, "normal": 1, "hard": 1}   # a system fixed with at most this many rungs counts as fixed without help
 
 
 class Game:
@@ -61,7 +67,7 @@ class Game:
     def view(self, message="", ok=True):
         kept = self.results.get(self.lid)
         result = kept[1] if kept else None
-        return views.build(self.state, result, bool(kept) and kept[0] != self.code, message, ok)
+        return views.build(self.state, result, bool(kept) and kept[0] != self.code, message, ok, difficulty)
 
     # ---- actions ------------------------------------------------------------------------------------------------------
     def open_level(self, lid):
@@ -126,7 +132,7 @@ class Game:
         add("fixed")
         if attempt["runs"] == 1:
             add("clean")
-        if attempt["rung"] <= 1:
+        if attempt["rung"] <= UNAIDED_UP_TO[difficulty]:
             add("unaided")
         if tidy(levels.BY_ID[lid], self.code):
             add("tidy")
@@ -167,15 +173,15 @@ class Game:
 
     def hint(self):
         attempt = self.attempt()
-        if attempt["rung"] >= 3:
-            return self.view("That is every hint there is for this system.", ok=False)
-        attempt["rung"] += 1
+        if attempt["rung"] >= hints.TOP_RUNG[difficulty]:
+            return self.view("Hard has no answer step: the nudge and the hint are all there is." if difficulty == "hard" else "That is every hint there is for this system.", ok=False)
+        attempt["rung"] = 2 if difficulty == "easy" and attempt["rung"] == 0 else attempt["rung"] + 1
         self.state["tally"]["hints"] += 1
         self.state["rungs"][self.lid] = max(attempt["rung"], self.state["rungs"].get(self.lid, 0))
         return self.view(("Nudge opened.", "Hint opened.", "Answer opened.")[attempt["rung"] - 1])
 
     def apply(self):
-        if self.state["attempt"].get(self.lid, {}).get("rung", 0) < 3:
+        if min(self.state["attempt"].get(self.lid, {}).get("rung", 0), hints.TOP_RUNG[difficulty]) < 3:
             return self.view("Open the answer first.", ok=False)
         self.state["tally"]["applied"] += 1
         self.set_code(self.level["fix"])
@@ -194,6 +200,8 @@ game = Game()
 
 
 def _dispatch(g, action, request):
+    if action == "difficulty":
+        return set_difficulty(request.get("level"))
     if action == "open":
         return g.view()
     if action == "level":
@@ -220,6 +228,14 @@ def _dispatch(g, action, request):
         g.__init__()
         return g.view("Starting over.")
     return {"error": "unknown action " + repr(action)}
+
+
+def set_difficulty(level):
+    global difficulty
+    if level not in hints.TOP_RUNG:
+        return game.view("That is not a difficulty.", ok=False)
+    difficulty = level
+    return game.view("")
 
 
 def handle(request_json):

@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "letters-panel", "toggle": "letters-toggle-button", "title": "Letters, sailors and the room"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About the Light"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#goals-panel", "#toast", "#engine-status", "#content-note-panel"], "stage": ["#scene-panel", "#log-panel"], "side": ["#phase-panels", "#station-panel"], "hidden": [".tagline", "#hud"]}; window.NOYVJ_PC_HINTS = [["Space", "Pause or resume the night"], ["[ ]", "Slower or faster"], ["1-4", "Lamp level (at night)"], ["W", "Wind the clockwork"], ["T", "See to trouble"], ["Tab", "Next control"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["J / K", "Previous / next letter in the mail reader"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["letters-toggle-button", "✉️"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": ["eerie-toggle-button"]}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = [["#hud-night", "🌙", "Night"], ["#hud-clock", "🕗", "Clock"], ["#hud-oil", "🛢️", "Oil"], ["#hud-energy", "❤️", "Energy"], ["#hud-rep", "★", "The Light"], ["#hud-salvage", "⚓", "Salvage"]]; window.NOYVJ_PC_SIDE_LABEL = "Plan, report and the station";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "letters-panel", "toggle": "letters-toggle-button", "title": "Letters, sailors and the room"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About the Light"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#goals-panel", "#toast", "#engine-status", "#content-note-panel"], "stage": ["#scene-panel", "#log-panel"], "side": ["#difficulty-slot", "#phase-panels", "#station-panel"], "hidden": [".tagline", "#hud"]}; window.NOYVJ_PC_HINTS = [["Space", "Pause or resume the night"], ["[ ]", "Slower or faster"], ["1-4", "Lamp level (at night)"], ["W", "Wind the clockwork"], ["T", "See to trouble"], ["Tab", "Next control"], ["?", "All shortcuts"], ["Esc", "Menu / close window"], ["J / K", "Previous / next letter in the mail reader"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["letters-toggle-button", "✉️"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": ["eerie-toggle-button"]}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = [["#hud-night", "🌙", "Night"], ["#hud-clock", "🕗", "Clock"], ["#hud-oil", "🛢️", "Oil"], ["#hud-energy", "❤️", "Energy"], ["#hud-rep", "★", "The Light"], ["#hud-salvage", "⚓", "Salvage"]]; window.NOYVJ_PC_SIDE_LABEL = "Plan, report and the station";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="lighthouse" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Lighthouse - NoyvjGames (Desktop)</title>
@@ -73,6 +73,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/pc-shell.css">
 <link rel="stylesheet" href="pc.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/time-controls.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
@@ -309,6 +310,8 @@
 
   </div>
   <div class="play-side">
+  <div id="difficulty-slot"></div>
+
   <div id="phase-panels">
     <section id="evening-panel" class="panel phase-panel" hidden aria-labelledby="evening-heading">
       <h2 id="evening-heading">Evening: plan night <span id="evening-night">1</span></h2>
@@ -330,6 +333,7 @@
         <p class="note">One lamp level for each part of the night. Brighter reaches further and helps in fog, and burns more oil.</p>
         <div id="plan-blocks" class="plan-blocks"></div>
         <p id="plan-estimate" class="note" aria-live="polite"></p>
+        <p id="plan-tip" class="note" aria-live="polite" hidden></p>
       </fieldset>
       <div class="settings-row">
         <label for="ration-select">Oil ration for the night</label>
@@ -494,6 +498,7 @@
 <script src="../../shared/story-toggle.js" data-game-id="lighthouse" data-story-selectors="#letters-panel, #letters-toggle-button, #room-panel, #content-note-panel, .sailor-note, .odd-detail, .story-line, #story-chapters"></script>
 <script src="../../shared/time-controls.js" data-game-id="lighthouse" data-container="#time-controls"></script>
 <script src="../../shared/pause-hidden.js" data-game-id="lighthouse"></script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-scene.js"></script>
 <script src="app-3-story.js"></script>

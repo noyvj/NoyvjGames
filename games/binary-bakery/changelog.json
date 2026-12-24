@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy opens the nudge and the marked trays together on the first press; Hard has no answer step (the Second Opinion achievement needs all three steps, so earn it on Easy or Normal). Slips, the Bake Book and every count are the same, and you can change your mind at any time."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Binary Bakery is complete for now: fourteen achievements that each show how close you are, and a Desktop layout with the counter as the stage, the order spike and hints beside it and everything else in icons and a Menu."
     },
     {
