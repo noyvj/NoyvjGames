@@ -367,7 +367,115 @@
   // A strip built while hidden (a wide window) has nowhere to scroll: go to the newest season on turning phone.
   if (T.phoneQuery && T.phoneQuery.addEventListener) T.phoneQuery.addEventListener("change", () => { strip.scrollLeft = strip.scrollWidth; });
 
-  T.phone = { openSheet: openSheet, closeSheet: closeSheet, seasonFacts: seasonFacts, viewThen: viewThen,
+  // A row of phone views under the season strip, and the full-screen overlays they open.
+  const quick = el("div", { id: "tide-quick", class: "tide-quick tide-phone-only", role: "group", "aria-label": "Phone views" });
+  if (heading) heading.parentNode.insertBefore(quick, strip.nextSibling);
+  function overlay(id, className, label) {
+    const node = el("div", { id: id, class: "tide-overlay tide-phone-only " + className, role: "dialog", "aria-modal": "true",
+      "aria-label": label });
+    node.hidden = true;
+    document.body.appendChild(node);
+    let from = null;
+    // Everything behind goes inert, so Tab and a screen reader stay inside the overlay.
+    const behind = () => ["game", "actions-dock", "tide-gauge"].map((n) => document.getElementById(n)).filter(Boolean);
+    node.open = (opener) => {
+      from = opener || null;
+      node.hidden = false;
+      behind().forEach((n) => { n.inert = true; });
+      root.classList.add("tide-overlay-open");
+    };
+    node.close = () => {
+      if (node.hidden) return;
+      node.hidden = true;
+      behind().forEach((n) => { n.inert = false; });
+      root.classList.remove("tide-overlay-open");
+      if (from && document.contains(from)) from.focus({ preventScroll: true });
+    };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !node.hidden) { e.preventDefault(); node.close(); } });
+    if (T.phoneQuery && T.phoneQuery.addEventListener) T.phoneQuery.addEventListener("change", () => { if (!T.isPhone()) node.close(); });
+    return node;
+  }
+
+  // ---- R4-TIMO-6: the three meters as swipeable cards, one to a screen, the graph on the back ---------------------------
+  const cards = overlay("tide-cards", "tide-cards", "Meter cards");
+  const track = el("div", { class: "tide-card-track" });
+  const counter = el("span", { class: "tide-card-counter", role: "status" });
+  let cardAt = 0;
+  const METERS = [
+    ["acidity", "Ocean acidity", "Acidity bites the fishing a few seasons after you raise it."],
+    ["fish", "Fishing yield", "This answers to the acidity of three seasons ago."],
+    ["sea", "Sea level", "The sea rises whatever you do; adaptation only softens the damage."],
+  ];
+  const meterCards = METERS.map((meter) => {
+    const value = el("p", { class: "tide-card-value" });
+    const fill = el("span", { class: "tide-card-fill" });
+    const front = el("div", { class: "tide-card-face" }, [value, el("div", { class: "tide-card-meter", "aria-hidden": "true" }, [fill]),
+      el("p", { text: meter[2] })]);
+    const graph = el("div", { class: "mini-graph tide-card-graph" });
+    const back = el("div", { class: "tide-card-face" }, [graph]);
+    back.hidden = true;
+    const flip = button("📈 Flip to the graph", { class: "secondary tide-card-flip", "aria-pressed": "false" }, () => {
+      const toBack = back.hidden;
+      back.hidden = !toBack;
+      front.hidden = toBack;
+      flip.textContent = toBack ? "↩ Flip to the meter" : "📈 Flip to the graph";
+      flip.setAttribute("aria-pressed", toBack ? "true" : "false");
+      if (toBack) drawCardGraph(meter[0], graph);
+    });
+    const card = el("section", { class: "tide-card", "data-meter": meter[0], "aria-label": meter[1] },
+      [el("h2", { text: meter[1] }), front, back, flip]);
+    track.appendChild(card);
+    return { kind: meter[0], card: card, value: value, fill: fill, back: back, graph: graph };
+  });
+  function drawCardGraph(kind, node) {
+    node.innerHTML = T.py("view_graph", kind) || "<p>The graph appears after two seasons.</p>";
+  }
+  function fillCards() {
+    if (cards.hidden) return;
+    const data = T.data;
+    const top = Math.max.apply(null, data.thresholds);
+    const shown = {
+      acidity: [data.acidity.toFixed(1), Math.min(1, data.acidity / 100)],
+      fish: [Math.round(data.fish_yield * 100) + "%", Math.min(1, data.fish_yield)],
+      sea: [String(Math.round(data.sea_level)), Math.min(1, data.sea_level / top)],
+    };
+    meterCards.forEach((c) => {
+      c.value.textContent = shown[c.kind][0];
+      c.fill.style.width = Math.round(shown[c.kind][1] * 100) + "%";
+      if (!c.back.hidden) drawCardGraph(c.kind, c.graph);
+    });
+  }
+  // Only the card on screen can be reached by Tab or a screen reader.
+  function showCard(index, scroll) {
+    cardAt = Math.max(0, Math.min(meterCards.length - 1, index));
+    meterCards.forEach((c, i) => { c.card.inert = i !== cardAt; });
+    counter.textContent = METERS[cardAt][1] + ", card " + (cardAt + 1) + " of " + meterCards.length;
+    prev.disabled = cardAt === 0;
+    next.disabled = cardAt === meterCards.length - 1;
+    if (scroll) track.scrollLeft = cardAt * track.clientWidth;
+  }
+  const prev = button("◀", { class: "secondary", "aria-label": "Previous card" }, () => showCard(cardAt - 1, true));
+  const next = button("▶", { class: "secondary", "aria-label": "Next card" }, () => showCard(cardAt + 1, true));
+  const cardsClose = button("✕ Close", { id: "tide-cards-close" }, () => cards.close());
+  cards.append(track, el("div", { class: "tide-card-nav" }, [prev, counter, next, cardsClose]));
+  track.addEventListener("scroll", () => {
+    const at = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    if (at !== cardAt) showCard(at, false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (cards.hidden) return;
+    if (e.key === "ArrowRight") showCard(cardAt + 1, true);
+    else if (e.key === "ArrowLeft") showCard(cardAt - 1, true);
+  });
+  quick.appendChild(button("📊 Meter cards", { id: "tide-open-cards", class: "secondary" }, (e) => {
+    cards.open(e.currentTarget);
+    showCard(cardAt, true);
+    fillCards();
+    cardsClose.focus({ preventScroll: true });
+  }));
+  T.onRender(fillCards);
+
+  T.phone = { overlay: overlay, quick: quick, openSheet: openSheet, closeSheet: closeSheet, seasonFacts: seasonFacts, viewThen: viewThen,
     sheet: sheet, read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
 })();

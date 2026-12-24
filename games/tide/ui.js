@@ -33,7 +33,7 @@
   // Anything modal in front of the game: the opening screen, tutorial, a confirm dialog or the
   // "?" list. Keys do nothing until it is gone.
   function modalShown() {
-    const selectors = "#opening-screen, #tutorial-card, #confirm-dialog-overlay:not([hidden]), .confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden]), #tide-sheet:not([hidden])";
+    const selectors = "#opening-screen, #tutorial-card, #confirm-dialog-overlay:not([hidden]), .confirm-dialog-overlay, #kb-shortcuts-panel:not([hidden]), #tide-sheet:not([hidden]), .tide-overlay:not([hidden])";
     return Array.from(document.querySelectorAll(selectors)).some(function (node) {
       return node.getBoundingClientRect().width > 0;
     });

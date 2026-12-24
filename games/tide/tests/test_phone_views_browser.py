@@ -128,3 +128,25 @@ def test_the_season_strip_opens_a_season(base):
         assert page.evaluate("document.documentElement.scrollWidth") <= 320
         assert page.page_errors == []
         browser.close()
+
+
+def test_meter_cards_swipe_flip_and_close(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320, height=640)
+        for _ in range(3):
+            page.click("#advance-season-button")
+        page.click("#tide-open-cards")
+        assert "card 1 of 3" in page.inner_text(".tide-card-counter")
+        page.evaluate("document.querySelector('.tide-card-track').scrollLeft = 320")
+        page.wait_for_function("document.querySelector('.tide-card-counter').textContent.includes('card 2 of 3')")
+        page.click(".tide-card[data-meter='fish'] .tide-card-flip")
+        assert page.locator(".tide-card[data-meter='fish'] svg").count() == 1
+        page.click("#tide-cards [aria-label='Next card']")
+        assert "card 3 of 3" in page.inner_text(".tide-card-counter")
+        page.keyboard.press("a")
+        assert page.evaluate("window.TideViews.data.season") == 4
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#tide-cards")
+        assert page.evaluate("document.getElementById('game').inert") is False
+        assert page.page_errors == []
+        browser.close()
