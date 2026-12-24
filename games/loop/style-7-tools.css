@@ -54,3 +54,18 @@ body.loop-phone .loop-ring-view { position: relative; touch-action: pan-y; }
   body.loop-tabs #theme-toggle-floating { bottom: calc(176px + 3.2rem) !important; }
   body.loop-tabs .achievement-toast { bottom: 184px; }
 }
+.loop-pin { display: none; }
+@media (max-width: 640px) {
+  body.loop-phone { padding-top: 92px !important; }
+  body.loop-phone .loop-pin { display: flex; position: fixed; top: 44px; left: 0; right: 0; height: 48px; z-index: 60; align-items: center; justify-content: center; }
+}
+.loop-pin-plate { display: flex; align-items: baseline; gap: 0.5rem; padding: 0 0.8rem; border-radius: 8px; background: rgba(8, 9, 16, 0.92); color: #fff; line-height: 1.2; }
+.loop-pin-number { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.loop-pin-word { font-size: 0.85rem; }
+.loop-pin[data-band="line"] { background: repeating-linear-gradient(90deg, #6d3b34 0 2px, #4a2a26 2px 18px); }
+.loop-pin[data-band="start"] { background: repeating-linear-gradient(45deg, #9a6a12 0 4px, #6d4a0c 4px 14px); }
+.loop-pin[data-band="half"] { background: repeating-linear-gradient(-45deg, #2c6b8a 0 6px, #1c475c 6px 12px); }
+.loop-pin[data-band="near"] { background: repeating-radial-gradient(circle at 8px 8px, #3f8f5c 0 4px, #24573a 4px 16px); }
+.loop-pin[data-band="closed"] { background: repeating-linear-gradient(0deg, #2fa36b 0 8px, #248254 8px 16px); }
+/* The save pill steps down below the pinned number. */
+@media (max-width: 640px) { html body.loop-phone #save-widget { --save-widget-top: 96px; top: 96px; } }

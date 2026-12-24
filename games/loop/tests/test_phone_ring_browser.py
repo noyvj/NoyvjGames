@@ -52,3 +52,18 @@ def test_advance_is_a_wide_bar_with_the_circular_share_round_it(base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_circular_percent_is_pinned_with_a_band_pattern_and_word(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320, height=640)
+        page.wait_for_selector("#loop-pin:visible")
+        assert "0%" in page.inner_text("#loop-pin") and "Straight line" in page.inner_text("#loop-pin")
+        page.locator("#loop-ring-node-recycle").tap()
+        page.locator("#loop-sheet-slider").fill("100")
+        page.click(".loop-sheet-buy")
+        page.wait_for_function("document.getElementById('loop-pin').dataset.band === 'closed'")
+        page.evaluate("window.scrollTo(0, 2000)")
+        assert page.locator("#loop-pin").bounding_box()["y"] == 44
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
+        browser.close()
