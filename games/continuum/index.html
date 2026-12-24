@@ -162,6 +162,9 @@
            same category as champ-de-mots' accent-sensitivity toggle --
            so it's persisted to localStorage rather than the save file. -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
+      <!-- QI-55 / QI-56: strategy notes (strategy.json) and watch mode (watch.py on a throwaway copy). -->
+      <button id="strategy-toggle-button" class="secondary" type="button" data-strategy-toggle>💡 Strategy notes</button>
+      <button id="watch-toggle-button" class="secondary" type="button" data-watch-toggle title="A copy of your settlement plays itself slowly. Your own game is not changed or saved over.">👁 Watch mode</button>
     </div>
     <div id="difficulty-slot"></div>
     <p id="method-tip" class="progress-code-label" hidden>Method: before you advance a season, look for what is falling, fix that first, and spend what is left on research.</p>
@@ -618,16 +621,16 @@
            scene exists and only while the 3D view is active -- same
            gating as the camera-preset row below, since a snapshot of the
            2D CSS diorama wouldn't be this feature's point. -->
-      <button id="visual-snapshot-button" class="secondary visual-snapshot-button" type="button" hidden title="Downloads the current 3D view as a PNG image.">📸 Save Snapshot</button>
+      <button data-watch-allow id="visual-snapshot-button" class="secondary visual-snapshot-button" type="button" hidden title="Downloads the current 3D view as a PNG image.">📸 Save Snapshot</button>
       <!-- K-21: the 3D city on its own, slowly turning, all other UI hidden (render3d.js).
            Shown only while a real 3D scene exists, like the snapshot button. -->
-      <button id="screensaver-button" class="secondary screensaver-button" type="button" hidden title="Show only the 3D city, slowly turning, full screen: handy for a second monitor. Click or press Esc to leave." aria-label="Screensaver: show only the 3D city, slowly turning, full screen. Click or press Escape to leave.">🌙 Screensaver</button>
+      <button data-watch-allow id="screensaver-button" class="secondary screensaver-button" type="button" hidden title="Show only the 3D city, slowly turning, full screen: handy for a second monitor. Click or press Esc to leave." aria-label="Screensaver: show only the 3D city, slowly turning, full screen. Click or press Escape to leave.">🌙 Screensaver</button>
       <!-- K6 (planning/TODO.md): named camera presets for the 3D scene.
            render3d.js shows this row only once a real WebGL scene exists
            (same gating as the 2D/3D toggle above) and wires each button to
            a fixed yaw/pitch/distance rather than leaving orbit as the only
            way to see the settlement from a useful angle. -->
-      <div id="camera-preset-buttons" class="camera-preset-buttons" role="group" aria-label="Camera presets" hidden>
+      <div data-watch-allow id="camera-preset-buttons" class="camera-preset-buttons" role="group" aria-label="Camera presets" hidden>
         <button id="camera-preset-overview-button" class="secondary camera-preset-button" type="button">🔭 Overview</button>
         <button id="camera-preset-closeup-button" class="secondary camera-preset-button" type="button">🔍 Close-up</button>
         <button id="camera-preset-aerial-button" class="secondary camera-preset-button" type="button">🛰 Aerial</button>
@@ -885,6 +888,8 @@
   <script src="../../shared/save-widget.js" data-game-id="continuum"></script>
   <!-- Z-18: the practice sandbox toggle and its banner (rules in sandbox.py; sandbox_enter / sandbox_leave / sandbox_is_active in game.py). -->
   <script src="../../shared/sandbox-mode.js" data-game-id="continuum"></script>
+  <script src="../../shared/watch-mode.js" data-game-id="continuum" data-seconds="6"></script>
+  <script src="../../shared/strategy-notes.js" data-game-id="continuum"></script>
   <script src="../../shared/opening-screen.js" data-game-id="continuum" data-tagline="Grow one settlement from a tribe to a region reaching off-world." data-game-name="Continuum"></script>
   <script src="../../shared/story-toggle.js" data-game-id="continuum" data-story-selectors="#log, #advisors-panel, #advisors-toggle-button, #citizens-panel, #citizens-toggle-button, #citizen-spotlight"></script>
   <script src="../../shared/last-played.js" data-game-id="continuum"></script>

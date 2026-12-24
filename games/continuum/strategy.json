@@ -1,0 +1,44 @@
+{
+  "notes": [
+    {
+      "id": "opening",
+      "title": "The first ten seasons",
+      "text": "The opening crew (3 Foragers, 2 Gatherers) goes hungry within about seven seasons if you leave it alone, because newcomers arrive unassigned. Give each new person a job, food first, and keep at least one Keeper: knowledge is the only way to study, and keeping takes nothing from the land."
+    },
+    {
+      "id": "stores",
+      "title": "Why nobody is being born",
+      "text": "A birth needs a full season of food (2 per person) still in store after everyone has eaten, a free roof, and land above 30%. The starting stores hold 30, so without a Storage Pit or a storage discovery you stop at 16 people."
+    },
+    {
+      "id": "carrying",
+      "title": "How many people the land can feed",
+      "text": "The land wears when a season's food and materials harvest passes what it can give back. With every discovery of the eras so far, and nothing else, the fields feed for good about: Tribal 18 people, Agrarian 33, Classical 39, Medieval 66, Industrial 86. Bigger yields mean fewer workers, not more food from the land."
+    },
+    {
+      "id": "protect",
+      "title": "Which discoveries to study first",
+      "text": "Look for the ones that let the land regrow faster or make a harvest take less from it, such as Seasonal Rounds, Irrigation Channels and Crop Rotation. Once every discovery up to the end of the Digital Age is studied, harvesting stops wearing the land at all."
+    },
+    {
+      "id": "borrow",
+      "title": "Reaching the next era",
+      "text": "The next eras ask for 15, 25, 40, 60, 100, 150 and 250 people, two discoveries from the era's first tier and at least a Strained score. A few of those numbers are more than the land feeds for good (40 and 100 especially). Borrow from it for a while: build the roofs, farm hard from healthy land with full stores, then ease off while it recovers."
+    },
+    {
+      "id": "crafting",
+      "title": "Where did my materials go?",
+      "text": "Each Crafter turns about one material a season into tools, straight from what was just gathered. If they can use everything the Gatherers bring, your saved total never rises: move Crafters elsewhere while you save for a building."
+    },
+    {
+      "id": "surplus",
+      "title": "The pile of surplus",
+      "text": "From the Agrarian era, part of the food that does not fit in store is banked as surplus. Hoarding it costs equity: up to 30 points once there are 20 units per person. Nothing eats it until the Relay Age, so from then on harvest close to what you need."
+    },
+    {
+      "id": "staffed",
+      "title": "Buildings that need people",
+      "text": "A canal adds nothing without Administrators (2 fill one canal). A Habitat Ring counts for nothing without Habitat Architects (3 fill one ring), and rings do not add roofs: keep building Shelters."
+    }
+  ]
+}

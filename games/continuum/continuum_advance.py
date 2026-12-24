@@ -73,7 +73,7 @@ def on_advance_season(event=None):
             effects = current_effects()
     runstate.found_status = ""
     report = runstate.state.advance_season(effects)
-    if runstate.sandbox_active:  # Z-18: resources are not binding and the settlement cannot collapse
+    if runstate.sandbox_active and not runstate.watch_active:  # Z-18: resources are not binding and the settlement cannot collapse
         sandbox.relief(runstate.state, effects)
     if runstate.campaign.revisiting is None:
         settle = techdebt.after_season(runstate.campaign.ui, runstate.state)

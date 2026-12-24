@@ -68,7 +68,7 @@ def _sandbox_notify_page():
 
 
 def sandbox_is_active():
-    return runstate.sandbox_active
+    return runstate.sandbox_active and not runstate.watch_active
 
 
 def _sandbox_era_choice():
@@ -89,6 +89,8 @@ def _sandbox_swap_in(new_campaign):
 
 def sandbox_enter():
     """Sets the real settlement aside and starts a practice one. True when the sandbox is on."""
+    if runstate.watch_active:  # QI-56: stop watching first; the sandbox then sets the real game aside itself
+        _sandbox_restore_real()
     if runstate.sandbox_active:
         return True
     era = _sandbox_era_choice()
@@ -115,6 +117,7 @@ def _sandbox_restore_real():
     """Puts the real settlement back exactly as it was (no render; callers do that)."""
     real = runstate._sandbox_real
     runstate.sandbox_active = False
+    runstate.watch_active = False
     runstate._sandbox_real = None
     if real is None:
         return

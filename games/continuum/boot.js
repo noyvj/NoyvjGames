@@ -51,6 +51,7 @@ const ENGINE_MODULES = [
   "geography.py",
   "sandbox.py",
   "peers.py",
+  "watch.py",
   // the split parts of sim.py and research.py
   "continuum_sim_tables.py",
   "continuum_sim_numbers.py",
@@ -87,6 +88,7 @@ const ENGINE_MODULES = [
   "continuum_advance.py",
   "continuum_advisors.py",
   "continuum_renderer.py",
+  "continuum_watch.py",
   "continuum_setup.py",
 ];
 
