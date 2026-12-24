@@ -57,3 +57,20 @@ def test_the_coast_has_a_right_click_menu_and_a_button_for_it(base):
         assert page.evaluate("window.TideViews.data.funds") == funds
         assert page.page_errors == []
         browser.close()
+
+
+def test_middle_click_and_p_flip_between_previews_without_spending(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        ghost = "document.querySelector('.tide-ghost-unit').getAttribute('data-ghost')"
+        page.click("#coastline-tile-2-2", button="middle")
+        assert page.evaluate(ghost) == "🧱"
+        page.click("#coastline-tile-2-2", button="middle")
+        assert page.evaluate(ghost) == "🌾"
+        page.focus("#tide-stretch-2")
+        page.keyboard.press("p")
+        assert page.evaluate(ghost) == "🧱"
+        assert page.evaluate("window.TideViews.data.owned") == 0
+        assert "Preview only" in page.inner_text("#tide-map-info")
+        assert page.page_errors == []
+        browser.close()

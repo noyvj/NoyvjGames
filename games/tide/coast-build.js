@@ -178,6 +178,7 @@
   }
   function act(col, kind) {
     chosen = col;
+    window.TideViews.clearPreview();
     if (kind === "look") { show(col); render(); return; }
     const result = place(col, kind);
     render();
@@ -271,8 +272,52 @@
   });
   document.addEventListener("pointerdown", (e) => { if (!menu.contains(e.target)) closeMenu(false); });
 
+  // ---- R4-TIPC-7: middle-click (or P, or the Preview button) flips a stretch between seawall and wetland previews --
+  let preview = null; // { col, kind }
+  function drawPreview() {
+    grid.querySelectorAll(".tide-ghost-unit").forEach((t) => { t.classList.remove("tide-ghost-unit"); t.removeAttribute("data-ghost"); });
+    if (!preview || !data || data.scrubbed) return;
+    const tiles = columnTiles(preview.col);
+    const dry = tiles.filter((t) => t.classList.contains("coastline-land"));
+    const tile = dry[dry.length - 1] || tiles[tiles.length - 1];
+    if (!tile) return;
+    tile.classList.add("tide-ghost-unit");
+    tile.setAttribute("data-ghost", ICON[preview.kind]);
+  }
+  function flipPreview(col) {
+    preview = { col: col, kind: preview && preview.col === col && preview.kind === "wall" ? "wetland" : "wall" };
+    chosen = col;
+    highlight(col, true);
+    drawPreview();
+    render();
+    info.textContent = "Preview only, nothing built: a " + WORD[preview.kind] + " on stretch " + NAMES[col] + ". "
+      + (preview.kind === "wall" ? "A hard wall that holds the line. " : "Marsh that soaks up waves and shelters wildlife. ")
+      + "In this game both do the same: " + rangeText(col);
+  }
+  function clearPreview() { preview = null; drawPreview(); }
+  grid.addEventListener("mousedown", (e) => { if (e.button === 1 && tilePos(e.target)) e.preventDefault(); });
+  grid.addEventListener("auxclick", (e) => {
+    const at = tilePos(e.target);
+    if (!at || e.button !== 1) return;
+    e.preventDefault();
+    flipPreview(at.col);
+  });
+  const previewButton = button("👁 Preview", { id: "tide-preview", title: "Flip the chosen stretch between seawall and wetland previews (middle-click, or P)" },
+    () => flipPreview(chosen == null ? 0 : chosen));
+  tools.appendChild(previewButton);
+  [grid, row].forEach((node) => node.addEventListener("keydown", (e) => {
+    if (e.key.toLowerCase() !== "p" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const at = tilePos(e.target);
+    const stretch = e.target.closest("[id^='tide-stretch-']");
+    const col = at ? at.col : stretch ? Number(stretch.id.slice("tide-stretch-".length)) : null;
+    if (col == null) return;
+    e.preventDefault();
+    flipPreview(col);
+  }));
+  Object.assign(window.TideViews, { clearPreview: clearPreview, redrawPreview: drawPreview });
+
   Object.assign(window.TideViews, { map: { act: act, show: show, setTool: setTool, tools: tools, info: info,
     get tool() { return tool; }, get chosen() { return chosen; }, set chosen(col) { chosen = col; render(); } } });
-  window.TideViews.onRender(() => { render(); show(chosen); });
+  window.TideViews.onRender(() => { render(); show(chosen); window.TideViews.redrawPreview(); });
   setTool("look");
 })();
