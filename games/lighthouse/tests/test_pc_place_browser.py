@@ -69,3 +69,25 @@ def test_the_storm_scope_toggles_moves_docks_and_is_remembered(base):
         page.keyboard.press("Escape")
         assert page.is_hidden("#pc-scope") and not page.is_visible("#pc-menu-panel") and page.page_errors == []
         browser.close()
+
+
+def test_c_cycles_the_three_camera_views(base):
+    box = "document.getElementById('scene').getAttribute('viewBox')"
+    drift = "getComputedStyle(document.getElementById('scene')).animationName"
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        assert page.evaluate(box) == "0 0 900 420" and page.evaluate(drift) == "none"
+        page.keyboard.press("c")
+        assert "gallery" in page.inner_text("#pc-camera-button") and page.evaluate(box) != "0 0 900 420"
+        assert page.get_attribute("#pc-cam-gallery", "display") == "inline" and page.evaluate(drift) == "pc-drift"
+        page.keyboard.press("c")
+        assert "lantern room" in page.inner_text("#pc-camera-button")
+        assert page.get_attribute("#pc-hot-lamp", "display") is None
+        assert page.get_attribute("#pc-hot-clockwork", "display") == "none"
+        page.emulate_media(reduced_motion="reduce")
+        page.evaluate("document.documentElement.setAttribute('data-reduced-motion', 'true')")
+        assert page.evaluate(drift) == "none"
+        page.click("#pc-camera-button")
+        assert "the sea" in page.inner_text("#pc-camera-button") and page.evaluate(box) == "0 0 900 420"
+        assert page.get_attribute("#pc-hot-clockwork", "display") is None and page.page_errors == []
+        browser.close()

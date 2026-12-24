@@ -379,7 +379,8 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
 
   // the label sits to the left of its spot, so the wide ones never leave the picture
   function place(g, x, y, words) {
-    g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    var zoom = Number(document.getElementById("scene").getAttribute("data-zoom")) || 1;      // the camera (R4-LHPC-7)
+    g.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + zoom + ")");
     g.setAttribute("aria-label", words);
     var label = g.querySelector(".pc-hot-label");
     var text = label.querySelector("text");
@@ -472,7 +473,15 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
       place(spots.trouble, at[0], at[1], trouble.length > 74 ? "Trouble here: see to it" : trouble);
       spots.trouble.setAttribute("aria-label", trouble);
     } else spots.trouble.setAttribute("display", "none");
+    // a spot the camera is not looking at is put away, so the keyboard never lands on something off the picture
+    var box = svg().viewBox.baseVal;
+    [["lamp", 700, 116], ["clockwork", 700, 178], ["trouble"].concat(at || [0, 0])].forEach(function (s) {
+      var inside = s[1] >= box.x && s[1] <= box.x + box.width && s[2] >= box.y && s[2] <= box.y + box.height;
+      if (s[0] === "trouble" && !trouble) return;
+      if (inside) spots[s[0]].removeAttribute("display"); else spots[s[0]].setAttribute("display", "none");
+    });
   }
+  function svg() { return document.getElementById("scene"); }
 
   window.addEventListener("load", function () {
     var svg = document.getElementById("scene");
@@ -500,6 +509,7 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
     if (api() && api().view()) update(api().view());
   });
   document.addEventListener("lighthouse-view", function (e) { update(e.detail); });
+  document.addEventListener("lighthouse-camera", function () { if (api()) update(api().view()); });
 })();
 
 /* The row of view buttons under the picture, and the rule for the single-key shortcuts both use. */
@@ -654,4 +664,96 @@ window.lighthousePcScene = {
     show(state.open);
   });
   document.addEventListener("lighthouse-view", function (e) { draw(e.detail); });
+})();
+
+/* R4-LHPC-7: C (or the button) walks a camera round three fixed views: the sea, the gallery and the lantern room, each
+   with a slow drift that stops while you point at the picture, and never with reduced motion or effects off. */
+(function () {
+  "use strict";
+  var KEY = "lighthouse-pc-camera";
+  var NS = "http://www.w3.org/2000/svg";
+  var VIEWS = [
+    { id: "sea", name: "the sea" },
+    { id: "gallery", name: "the gallery", cx: 505, cy: 156, w: 500 },
+    { id: "lantern", name: "the lantern room", cx: 700, cy: 119, w: 150 }
+  ];
+  var GLOW = { dim: 0.35, standard: 0.55, bright: 0.8, storm: 1 };
+  var at = 0, svg = null, button = null, layers = {}, chosen = false;
+
+  function node(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    parent.appendChild(n);
+    return n;
+  }
+  function build() {
+    var before = document.getElementById("dark-wash");
+    function layer(id) {
+      var g = node("g", { id: "pc-cam-" + id, "class": "pc-cam", "aria-hidden": "true", display: "none" }, svg);
+      svg.insertBefore(g, before);
+      layers[id] = g;
+      return g;
+    }
+    var rail = layer("gallery");           // drawn upward from the bottom middle of the view
+    node("rect", { "class": "pc-cam-iron", x: -270, y: -9, width: 540, height: 14 }, rail);
+    for (var x = -260; x <= 260; x += 40) node("rect", { "class": "pc-cam-iron", x: x, y: -34, width: 4, height: 28 }, rail);
+    node("rect", { "class": "pc-cam-brass", x: -270, y: -38, width: 540, height: 5, rx: 2 }, rail);
+    var room = layer("lantern");           // drawn round the middle of the glass
+    [[7, 9], [11, 15], [15, 21]].forEach(function (r) { node("ellipse", { "class": "pc-cam-lens", rx: r[0], ry: r[1] }, room); });
+    node("ellipse", { "class": "pc-cam-flame", rx: 3, ry: 6 }, room);
+    [-52, -22, 19, 49].forEach(function (mx) { node("rect", { "class": "pc-cam-iron", x: mx, y: -60, width: 3, height: 120 }, room); });
+    node("rect", { "class": "pc-cam-iron", x: -90, y: -40, width: 180, height: 16 }, room);
+    node("rect", { "class": "pc-cam-brass", x: -90, y: -25, width: 180, height: 1.5 }, room);
+    node("rect", { "class": "pc-cam-iron", x: -90, y: 24, width: 180, height: 16 }, room);
+    node("rect", { "class": "pc-cam-brass", x: -90, y: 23, width: 180, height: 1.5 }, room);
+  }
+  function lens(v) {
+    if (!layers.lantern || !v) return;
+    var glow = v.phase === "night" && v.beam.lit ? GLOW[v.beam.level] || 0.5 : 0;
+    layers.lantern.style.setProperty("--glow", String(glow));
+  }
+  function frame() {
+    var v = VIEWS[at];
+    var zoom = 1, box = [0, 0, 900, 420];
+    Object.keys(layers).forEach(function (id) { layers[id].setAttribute("display", id === v.id ? "inline" : "none"); });
+    if (v.w) {
+      var shape = svg.clientWidth && svg.clientHeight ? Math.max(1.6, Math.min(3.2, svg.clientWidth / svg.clientHeight)) : 900 / 420;
+      var h = v.w / shape;
+      box = [v.cx - v.w / 2, v.cy - h / 2, v.w, h];
+      zoom = v.w / 900;
+      if (v.id === "gallery") layers.gallery.setAttribute("transform", "translate(" + v.cx + " " + (v.cy + h / 2) + ")");
+      else layers.lantern.setAttribute("transform", "translate(" + v.cx + " " + v.cy + ")");
+    }
+    svg.setAttribute("viewBox", box.map(function (n) { return Math.round(n * 10) / 10; }).join(" "));
+    svg.setAttribute("data-zoom", String(zoom));
+    if (chosen) svg.setAttribute("data-camera", v.id);      // the drift starts once you have used the camera
+    button.textContent = "Camera: " + v.name + " (C)";
+    document.dispatchEvent(new CustomEvent("lighthouse-camera"));
+  }
+  function next() {
+    at = (at + 1) % VIEWS.length;
+    chosen = true;
+    try { window.localStorage.setItem(KEY, VIEWS[at].id); } catch (e) { /* kept for this visit */ }
+    frame();
+    if (window.lighthouseApi) window.lighthouseApi.announce("Camera: " + VIEWS[at].name + ".");
+  }
+
+  window.addEventListener("load", function () {
+    svg = document.getElementById("scene");
+    var tools = window.lighthousePcScene.tools();
+    if (!svg || !tools) return;
+    build();
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = "pc-camera-button";
+    tools.appendChild(button);
+    button.addEventListener("click", next);
+    document.addEventListener("keydown", function (e) { if (window.lighthousePcScene.isShortcut(e, "c")) { e.preventDefault(); next(); } });
+    var saved = null;
+    try { saved = window.localStorage.getItem(KEY); } catch (e) { saved = null; }
+    VIEWS.forEach(function (v, i) { if (v.id === saved) { at = i; chosen = true; } });
+    frame();
+    if (window.ResizeObserver) new ResizeObserver(function () { if (VIEWS[at].w) frame(); }).observe(svg);
+  });
+  document.addEventListener("lighthouse-view", function (e) { lens(e.detail); });
 })();

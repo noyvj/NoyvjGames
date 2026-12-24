@@ -43,6 +43,7 @@
     ["Click", "The lamp, clockwork or trouble in the picture"],
     ["W", "Wind the clockwork"],
     ["O", "Storm scope"],
+    ["C", "Camera view"],
     ["T", "See to trouble"],
     ["Tab", "Next control"],
     ["?", "All shortcuts"],

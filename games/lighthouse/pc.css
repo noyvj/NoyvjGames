@@ -181,3 +181,14 @@ html[data-layout="pc"] .pc-scope-weather { top: 24px; font-weight: 700; }
 html[data-layout="pc"] .pc-scope-more { bottom: 46px; }
 html[data-layout="pc"] .pc-scope-buttons { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 0.3rem; }
 html[data-layout="pc"] .pc-scope-buttons button { font-size: 0.72rem; padding: 0.1rem 0.5rem; min-height: 1.7rem; }
+
+/* R4-LHPC-7: the camera's two close views and its slow drift */
+html[data-layout="pc"] .pc-cam { pointer-events: none; }
+html[data-layout="pc"] .pc-cam-iron { fill: #141d26; }
+html[data-layout="pc"] .pc-cam-brass { fill: #b8903f; }
+html[data-layout="pc"] .pc-cam-lens { fill: none; stroke: #ffe9a8; stroke-width: 1.2; opacity: calc(0.35 + var(--glow, 0) * 0.65); }
+html[data-layout="pc"] .pc-cam-flame { fill: #fff3c4; opacity: var(--glow, 0); }
+html[data-layout="pc"]:not([data-reduced-motion="true"]):not([data-effects="off"]) #scene[data-camera] { animation: pc-drift 24s ease-in-out infinite alternate; }
+html[data-layout="pc"] #scene-wrap:hover > #scene,
+html[data-layout="pc"] #scene-wrap:focus-within > #scene { animation-play-state: paused; }
+@keyframes pc-drift { from { transform: scale(1.04) translate(-0.9%, 0.4%); } to { transform: scale(1.04) translate(0.9%, -0.4%); } }
