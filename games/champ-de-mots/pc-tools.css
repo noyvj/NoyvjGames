@@ -39,3 +39,32 @@ html[data-layout="pc"] #farm .plot--current { box-shadow: 0 0 0 2px #ffd54a; }
 .champ-menu input { width: 100%; box-sizing: border-box; padding: 0.4rem; border-radius: 6px; font: inherit; }
 .champ-menu-row { display: flex; gap: 0.4rem; }
 .champ-menu-message, .champ-menu-text { margin: 0.2rem; }
+
+/* Study desk: three columns over the farm; question windows still open above it. */
+.champ-desk {
+  position: fixed; z-index: 890; left: 2vw; top: 5vh; width: 96vw; height: 90vh; min-width: 40rem; min-height: 20rem;
+  max-width: 98vw; max-height: 94vh; resize: both; overflow: hidden; display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 0.7rem; box-sizing: border-box; border-radius: 14px; background: #14131c; color: #f2f2f7;
+  border: 1px solid rgba(216, 164, 92, 0.45); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.champ-desk[hidden] { display: none; }
+.champ-desk-top { display: flex; align-items: center; gap: 0.6rem; }
+.champ-desk-top h2 { margin: 0; font-size: 1.05rem; color: inherit; }
+.champ-desk-hint { flex: 1; font-size: 0.75rem; opacity: 0.75; }
+.champ-desk-top button, .champ-desk-head button { margin: 0; flex: none; }
+.champ-desk-tray { display: flex; gap: 0.4rem; }
+.champ-desk-tray:empty { display: none; }
+.champ-desk-chip { cursor: grab; }
+.champ-desk-grid { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+.champ-desk-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-radius: 10px; border: 1px solid rgba(140, 160, 255, 0.25); }
+.champ-desk-col.is-over { border-color: #ffd54a; border-style: dashed; }
+.champ-desk-head { display: flex; align-items: center; gap: 0.25rem; padding: 0.3rem 0.5rem; cursor: grab; border-bottom: 1px solid rgba(140, 160, 255, 0.25); }
+.champ-desk-head h3 { flex: 1; margin: 0; font-size: 0.9rem; color: inherit; min-width: 0; }
+.champ-desk-body { flex: 1; min-height: 0; overflow: auto; }
+.champ-desk-body > div.dashboard-panel { margin: 0; border-radius: 0 0 10px 10px; max-width: none; background: #fbf7ee; color: #33291f; }
+html[data-visual-style="highdef"]:not([data-theme="light"]) .champ-desk-body :is(.dashboard-health-row, .achievements-hub-link) { color: #33291f; }
+.champ-desk-empty { margin: auto; opacity: 0.7; font-size: 0.85rem; }
+.champ-desk-divider { cursor: col-resize; border-radius: 4px; margin: 1rem 0.2rem; background: rgba(140, 160, 255, 0.25); }
+.champ-desk-divider:focus-visible { outline: 2px solid #ffd54a; }
+.pc-window-frame.champ-desked { display: none !important; }
+body.champ-desk-open:not(:has(.pc-window-frame:not([hidden]):not(.champ-desked))) #pc-backdrop { display: none; }

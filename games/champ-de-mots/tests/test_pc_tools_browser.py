@@ -131,3 +131,30 @@ def test_right_click_menu_waters_notes_flags_and_shows_culture(page):
     cell.click(button="right")
     page.keyboard.press("Enter")
     page.wait_for_selector("#practice-panel", state="visible")
+
+
+def desk_columns(page):
+    return page.evaluate("() => [...document.querySelectorAll('.champ-desk-col')].map(c => "
+                         "(c.querySelector('.champ-desk-body > div') || {}).id || null)")
+
+
+def test_the_study_desk_holds_three_panels_drags_them_and_remembers(page):
+    page.click("#pc-desk-button")
+    page.wait_for_selector("#pc-desk", state="visible")
+    assert desk_columns(page) == ["planner-panel", "phrasebook-panel", "dashboard-panel"]
+    assert page.is_visible("#planner-date-input") and page.is_hidden("#pc-backdrop")
+    page.drag_and_drop(".champ-desk-col[data-column='0'] .champ-desk-head h3", ".champ-desk-col[data-column='2']")
+    assert desk_columns(page) == ["dashboard-panel", "phrasebook-panel", "planner-panel"]
+    page.click("button[aria-label='Move Phrasebook left']")
+    assert desk_columns(page)[0] == "phrasebook-panel"
+    page.click("button[aria-label='Take Phrasebook off the desk']")
+    assert desk_columns(page)[0] is None
+    page.click(".champ-desk-chip")
+    assert desk_columns(page)[0] == "phrasebook-panel"
+    page.focus(".champ-desk-divider")
+    page.keyboard.press("ArrowRight")
+    saved = page.evaluate("() => JSON.parse(localStorage.getItem('champ-desk'))")
+    assert saved["cols"][0] == "phrasebook" and saved["widths"][0] > 1
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#pc-desk", state="hidden")
+    assert page.is_hidden("#planner-panel") and page.is_hidden("#dashboard-panel") and page.is_hidden("#pc-backdrop")
