@@ -28,7 +28,7 @@ def new_slot(module_id):
 class Fight:
     __slots__ = ("ring", "swaps_max", "enemy", "enemy_hp_max", "enemy_hp", "enemy_shield", "script_i", "hull", "hull_max", "shield",
                  "heat", "peak_heat", "mark", "decoy", "turn", "swaps_used", "meltdowns", "overclocks", "last", "best_hit",
-                 "hit_shift", "outcome")
+                 "difficulty", "outcome")
 
     def __init__(self, ring_ids, enemy_id, difficulty="normal", swaps=2, hull=None, enemy_hp=None):
         spec = CONTENT.enemies[enemy_id]
@@ -52,7 +52,7 @@ class Fight:
         self.overclocks = 0
         self.last = []               # what the module that fired last turn did: [(effect, amount)]
         self.best_hit = 0            # the most damage done by one firing
-        self.hit_shift = HIT_SHIFT[difficulty]
+        self.difficulty = difficulty
         self.outcome = ""            # "", "won" or "lost"
 
     def clone(self):
@@ -88,7 +88,7 @@ class Fight:
             for name in ("swaps_max", "enemy_hp_max", "enemy_hp", "enemy_shield", "script_i", "hull", "hull_max", "shield", "heat",
                          "peak_heat", "mark", "decoy", "turn", "swaps_used", "meltdowns", "overclocks", "best_hit"):
                 setattr(fight, name, _whole(data[name], 0, 10 ** 6))
-            fight.hit_shift = _whole(data["hit_shift"], -5, 5)
+            fight.difficulty = data["difficulty"] if data["difficulty"] in HIT_SHIFT else "normal"
             fight.last = [(str(a), _whole(b, 0, 999)) for a, b in data["last"]]
             fight.outcome = data["outcome"] if data["outcome"] in ("", "won", "lost") else ""
             return fight
@@ -111,7 +111,7 @@ class Fight:
             step = self.script[(self.script_i + k) % len(self.script)]
             value = step[1] if len(step) > 1 else 0
             if step[0] == "attack":
-                value = max(1, value + self.hit_shift)
+                value = max(1, value + HIT_SHIFT[self.difficulty])
             out.append((step[0], value))
         return out
 

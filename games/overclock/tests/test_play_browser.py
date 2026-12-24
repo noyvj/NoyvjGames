@@ -71,6 +71,10 @@ def test_clear_a_sector_unlock_a_module_save_and_load(base):
             assert page.get_attribute('#shelf [data-module="missile"]', "aria-disabled") == "false"
             saved = page.evaluate("JSON.stringify(window.pyodide.globals.get('get_state')().toJs({dict_converter: Object.fromEntries}))")
             assert "missile" in json.loads(saved)["progress"]["nodes"]
+            page.reload()                                           # the browser's own copy comes back
+            page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+            assert page.inner_text("#stat-cleared") == "1/12"
+            assert page.get_attribute('#shelf [data-module="missile"]', "aria-disabled") == "false"
             page.evaluate("localStorage.clear()")
             page.reload()
             page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)

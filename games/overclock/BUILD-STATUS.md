@@ -11,9 +11,13 @@ Updated after every milestone. Read `planning/overclock-plan.md`, `CLAUDE.md` he
 - M5 Settings (text size, animation, glow, shake, reduced motion, contrast, list view, theme), difficulty, confirm dialogs, Start over, story off by default, sound switch; content JSON validation was done in M1/M3.
 - M6 15 achievements (all proved earnable by play), Collection page with percent, What's New and changelog.json.
 - M7 Opening screen, 11 step tutorial, About panel, keyboard play with a ? help card, suggestions only on request (a nudge, then a move), sources.json.
+- M8 320px phone layout with the forecast and Fire docked above the ad bar, list view, screen-reader turn reports, keyboard focus kept on the next button, 8 slot ship checked; actions take under 5 ms.
 
 ## Next
-- M8 mobile, accessibility and performance.
+- Separate steps: hub registration (register.json is ready), leaderboard, Desktop boot and Pass 2.
 
 ## Open problems / notes
-- (none yet)
+- Until the game is registered, `shared/tests/test_smoke_everything.py::test_every_game_folder_is_covered` fails for it; `scripts/register_game.py overclock` adds it (register.json has the fuzzer requests).
+- Medals are proved earnable with the starting ship (Wren) only. Skiff and Heron are extra ways to play, not needed for any medal.
+- Balance: firing with no swaps loses; a player who looks one turn ahead clears most sectors, so it sits on the easy side.
+- Difficulty changes hull and enemy hit strength only, so the Hard reference plans work on every difficulty.

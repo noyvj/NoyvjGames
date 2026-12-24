@@ -162,12 +162,16 @@
   </section>
 
   <section id="action-panel" class="panel action-panel" aria-label="Actions" hidden>
-    <p id="forecast" class="forecast"></p>
-    <div class="action-row">
-      <button id="engage-button" type="button" class="primary" data-testid="overclock-engage">Engage</button>
-      <button id="overclock-button" type="button" aria-pressed="false" data-testid="overclock-overclock">Overclock: off</button>
-      <button id="fire-button" type="button" class="primary" data-testid="overclock-fire">Fire</button>
-      <button id="swap-button" type="button">Swap</button>
+    <div id="action-main">
+      <p id="forecast" class="forecast"></p>
+      <div id="main-row" class="action-row">
+        <button id="engage-button" type="button" class="primary" data-testid="overclock-engage">Engage</button>
+        <button id="overclock-button" type="button" aria-pressed="false" data-testid="overclock-overclock">Overclock: off</button>
+        <button id="fire-button" type="button" class="primary" data-testid="overclock-fire">Fire</button>
+        <button id="swap-button" type="button">Swap</button>
+      </div>
+    </div>
+    <div id="more-row" class="action-row more-row">
       <button id="reset-turn-button" type="button">Undo swaps</button>
       <button id="hint-button" type="button" data-testid="overclock-hint">Suggestion?</button>
       <button id="retry-button" type="button" data-testid="overclock-retry">Restart fight</button>
@@ -221,6 +225,7 @@
 <script src="../../shared/save-widget.js" data-game-id="overclock"></script>
 <script src="../../shared/opening-screen.js" data-game-id="overclock" data-game-name="Overclock" data-tagline="Set your Reactor Ring. No deck, no luck, nothing lost."></script>
 <script src="../../shared/story-toggle.js" data-game-id="overclock" data-story-selectors=".story-text"></script>
+<script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/difficulty.js"></script>
 <script src="../../shared/sfx.js"></script>

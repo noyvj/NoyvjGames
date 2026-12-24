@@ -116,6 +116,11 @@
     }).catch(function () { renderChangelog([]); });
   };
 
+  // On a narrow screen the forecast and the main buttons sit at the foot of the screen, above the ad bar.
+  A.initMobile = function () {
+    if (window.MobileDock) window.MobileDock.init("#action-main", { breakpoint: 600 });
+  };
+
   A.wireKit = function () {
     ["achievements", "collection", "changelog"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
     if (window.NoyvjDifficulty) {

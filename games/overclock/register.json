@@ -1,0 +1,257 @@
+{
+  "name": "Overclock",
+  "working_title": true,
+  "blurb": "A space puzzle about one machine: set your Reactor Ring, see what the enemy will do next, then swap, overclock and fire. Twelve sectors, no deck, no luck, nothing timed. Working title.",
+  "tags": [
+    "space",
+    "quick"
+  ],
+  "tag_labels": [
+    "Space",
+    "Quick"
+  ],
+  "glow": "#ffb454",
+  "bg": [
+    "#1d1636",
+    "#0b0918"
+  ],
+  "status": "Baseline milestones 1-8 complete: arrange a ring of ship modules and win short deterministic fights by reading the enemy's next moves (12 sectors of 3 fights, medals Clear/Quick/Cool each proved earnable with the starting modules, a skill tree of new modules and ships, a collection page, 15 achievements, suggestions only on request, Easy/Normal/Hard, effect toggles and a list view). No deck, no luck, nothing timed or lost.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "open"
+    },
+    {
+      "action": "reset"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "chart"
+    },
+    {
+      "action": "leave"
+    },
+    {
+      "action": "start",
+      "sector": "s01"
+    },
+    {
+      "action": "start",
+      "sector": "s02"
+    },
+    {
+      "action": "start",
+      "sector": "s06"
+    },
+    {
+      "action": "start",
+      "sector": "s12"
+    },
+    {
+      "action": "start",
+      "sector": "nope"
+    },
+    {
+      "action": "ship",
+      "ship": "wren"
+    },
+    {
+      "action": "ship",
+      "ship": "skiff"
+    },
+    {
+      "action": "ship",
+      "ship": "heron"
+    },
+    {
+      "action": "set",
+      "slot": 0,
+      "module": "shield"
+    },
+    {
+      "action": "set",
+      "slot": 1,
+      "module": "amplifier"
+    },
+    {
+      "action": "set",
+      "slot": 2,
+      "module": "coolant"
+    },
+    {
+      "action": "set",
+      "slot": 3,
+      "module": "missile"
+    },
+    {
+      "action": "set",
+      "slot": 7,
+      "module": "laser"
+    },
+    {
+      "action": "set",
+      "slot": 5,
+      "module": null
+    },
+    {
+      "action": "move",
+      "a": 0,
+      "b": 1
+    },
+    {
+      "action": "move",
+      "a": 2,
+      "b": 4
+    },
+    {
+      "action": "move",
+      "a": 5,
+      "b": 0
+    },
+    {
+      "action": "engage"
+    },
+    {
+      "action": "engage"
+    },
+    {
+      "action": "engage"
+    },
+    {
+      "action": "engage"
+    },
+    {
+      "action": "engage"
+    },
+    {
+      "action": "engage"
+    },
+    {
+      "action": "swap",
+      "slot": 0
+    },
+    {
+      "action": "swap",
+      "slot": 1
+    },
+    {
+      "action": "swap",
+      "slot": 3
+    },
+    {
+      "action": "swap",
+      "slot": 5
+    },
+    {
+      "action": "swap",
+      "slot": 9
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire"
+    },
+    {
+      "action": "fire",
+      "overclock": true
+    },
+    {
+      "action": "fire",
+      "overclock": true
+    },
+    {
+      "action": "fire",
+      "overclock": true
+    },
+    {
+      "action": "fire",
+      "overclock": true
+    },
+    {
+      "action": "fire",
+      "overclock": true
+    },
+    {
+      "action": "fire",
+      "overclock": true
+    },
+    {
+      "action": "reset_turn"
+    },
+    {
+      "action": "retry"
+    },
+    {
+      "action": "buy",
+      "node": "missile"
+    },
+    {
+      "action": "buy",
+      "node": "lance"
+    },
+    {
+      "action": "buy",
+      "node": "scanner"
+    },
+    {
+      "action": "buy",
+      "node": "presets"
+    },
+    {
+      "action": "buy",
+      "node": "skiff"
+    },
+    {
+      "action": "buy",
+      "node": "heron"
+    },
+    {
+      "action": "preset_save",
+      "n": 0
+    },
+    {
+      "action": "preset_load",
+      "n": 0
+    },
+    {
+      "action": "preset_load",
+      "n": 2
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    }
+  ],
+  "smoke_steps": 300
+}

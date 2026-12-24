@@ -14,6 +14,7 @@ html[data-theme="light"] {
 }
 html[data-high-contrast="true"] { --line: #c4bbe6; --edge: #f3f0ff; --muted: #f3f0ff; }
 html[data-high-contrast="true"][data-theme="light"] { --line: #2d2650; --edge: #140f28; --muted: #140f28; }
+html[data-theme="light"] #overclock-button[aria-pressed="true"] { color: #ffffff; }
 html[data-high-contrast="true"] .panel, html[data-high-contrast="true"] button { border-width: 2px; }
 
 * { box-sizing: border-box; }

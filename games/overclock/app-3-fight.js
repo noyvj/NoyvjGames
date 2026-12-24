@@ -54,8 +54,14 @@
     $("action-panel").hidden = phase === "map" || phase === "cleared";
     $("engage-button").hidden = phase !== "refit";
     ["overclock-button", "fire-button", "swap-button", "reset-turn-button"].forEach(function (id) { $(id).hidden = !fight; });
-    $("retry-button").hidden = !(fight || phase === "lost");
+    var retry = $("retry-button");
+    retry.hidden = !(fight || phase === "lost");
     $("leave-button").hidden = !v.run;
+    // After a loss the one thing to press moves up beside the other main buttons.
+    if (phase === "lost" && retry.parentNode !== $("main-row")) $("main-row").appendChild(retry);
+    if (phase !== "lost" && retry.parentNode !== $("more-row")) $("more-row").insertBefore(retry, $("leave-button"));
+    var main = $("action-main");                       // docked at the foot of a phone screen: hide it with the panel
+    main.hidden = $("action-panel").hidden;
     setText($("retry-button"), phase === "lost" ? "Retry fight" : "Restart fight");
     var line = "";
     if (phase === "refit") line = "Refit: change the ring, then engage " + v.run.enemy.name + ".";
@@ -68,7 +74,11 @@
       var oc = $("overclock-button");
       oc.setAttribute("aria-pressed", String(A.ui.overclock));
       oc.setAttribute("aria-disabled", String(!can));
-      setText(oc, "Overclock: " + (A.ui.overclock ? "on" : "off") + (can ? " (+" + v.run.overclock_heat + " heat)" : ""));
+      var cost = can ? " (+" + v.run.overclock_heat + " heat)" : "";
+      A.rebuild(oc, (A.ui.overclock ? "on" : "off") + cost, function () {
+        oc.appendChild(el("span", null, "Overclock: " + (A.ui.overclock ? "on" : "off")));
+        oc.appendChild(el("span", "button-extra", cost));        // left off on a phone: the forecast line says where heat ends
+      });
       $("reset-turn-button").setAttribute("aria-disabled", String(v.run.swaps_left === v.run.swaps_max));
       var swap = $("swap-button");
       var sel = A.ui.selected, n = v.run.slots.length;
@@ -122,6 +132,7 @@
 
   function render() {
     var v = A.view;
+    $("game").setAttribute("data-phase", v.phase);
     var inRun = v.run && v.phase !== "cleared";
     $("mission-panel").hidden = !inRun;
     if (inRun) renderMission(v.run);
@@ -142,7 +153,10 @@
     var after = next.run;
     A.sound(next.phase === "cleared" ? "success" : overclock ? "confirm" : "tap");
     if (window.OverclockFx && after) window.OverclockFx.turned(before, after, next.phase);
-    if (next.phase === "cleared") $("result-heading").focus();
+    // The Fire button may have gone: keep a keyboard or screen reader player on the next thing to press.
+    if (next.phase === "cleared") { $("result-heading").focus(); A.scrollTo("result-panel"); }
+    else if (next.phase === "refit") $("engage-button").focus();
+    else if (next.phase === "lost") $("retry-button").focus();
   };
   A.toggleOverclock = function () {
     if (!A.view || A.view.phase !== "fight" || !A.view.run.can_overclock) return;
@@ -160,7 +174,12 @@
 
   A.wireFight = function () {
     $("hint-button").addEventListener("click", A.askHint);
-    $("engage-button").addEventListener("click", function () { A.ui.selected = null; A.send({ action: "engage" }); $("fire-button").focus(); });
+    $("engage-button").addEventListener("click", function () {
+      A.ui.selected = null;
+      A.send({ action: "engage" });
+      $("fire-button").focus({ preventScroll: true });
+      A.scrollTo("mission-panel");
+    });
     $("fire-button").addEventListener("click", A.fire);
     $("overclock-button").addEventListener("click", A.toggleOverclock);
     $("swap-button").addEventListener("click", A.swapSelected);
