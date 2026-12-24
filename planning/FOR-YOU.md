@@ -72,10 +72,6 @@ I wrote them from fetched page summaries, not whole pages, so a skim by you is t
 
 I cannot hear audio, so only you can judge it. Say "yes" if the tones are fine as they are. Otherwise say what to change in a comment: too loud or too quiet, too sharp or too dull, which cue (gate click, patch tone, bell, hum) or which game, and whether the Lighthouse hum should stay on by default.
 
-### Se1. Google Search Console token (TODO Y-8, action for you)
-
-The sitemap, robots file and per-game JSON-LD are done; the last step needs a verification token only you can get. Sign in to Google Search Console with your own account, add `https://noyvj.github.io/NoyvjGames/` as a property, choose the HTML-tag or HTML-file method and paste the token (or the file name) here. Say "later" to leave it parked.
-
 ### La8. Chronicle: three new draft sets (History of Computing with 8 claims, Ancient Greece with 7, History of Food with 3) have three sources per claim. Once they are built, will you skim them on `games/chronicle/review.html` and say which count as reviewed?
 
 Recommended: yes. Mark Computing and Greece reviewed if the wording looks fair, and keep Food as a draft until it has more than 3 events. Say "later" to leave all three as drafts.
@@ -292,10 +288,6 @@ Recommended: yes, perk runs are tagged as assisted and would otherwise earn noth
 
 Recommended: yes, adjust after playtesting.
 
-### Dr8. GI-27 is on hold because it overlaps the new Legacy Points. Drop it?
-
-Recommended: yes, unless you can say what it should add.
-
 ### LL1. Last Line: play it (not on the hub yet, open games/last-line/ on a local server). Does the difficulty feel right? Bows alone stop being enough around gardens 6 to 9.
 
 Recommended: fine as it is unless it feels unfair to you.
@@ -374,10 +366,6 @@ Recommended: yes.
 Recommended: yes.
 
 ### Th9. May the backend keep a "degrees saved" field for the daily Cold Case, so Thaw can show how you compare (GG-7)?
-
-Recommended: yes.
-
-### Th10. May Thaw's research item GG-3 come off hold, with 1 credit per finished ladder run or Cold Case and upgrades costing 1, 2, 2 and 3?
 
 Recommended: yes.
 

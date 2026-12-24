@@ -55,11 +55,6 @@
        "answered": false
       },
       {
-       "n": "Se1",
-       "text": "**Google Search Console token (TODO Y-8, action for you)** The sitemap, robots file and per-game JSON-LD are done; the last step needs a verification token only you can get. Sign in to Google Search Console with your own account, add `https://noyvj.github.io/NoyvjGames/` as a property, choose the HTML-tag or HTML-file method and paste the token (or the file name) here. Say \"later\" to leave it parked.",
-       "answered": false
-      },
-      {
        "n": "La8",
        "text": "**Chronicle: three new draft sets (History of Computing with 8 claims, Ancient Greece with 7, History of Food with 3) have three sources per claim. Once they are built, will you skim them on `games/chronicle/review.html` and say which count as reviewed?** Recommended: yes. Mark Computing and Greece reviewed if the wording looks fair, and keep Food as a draft until it has more than 3 events. Say \"later\" to leave all three as drafts.",
        "answered": false
@@ -330,11 +325,6 @@
        "answered": false
       },
       {
-       "n": "Dr8",
-       "text": "**GI-27 is on hold because it overlaps the new Legacy Points. Drop it?** Recommended: yes, unless you can say what it should add.",
-       "answered": false
-      },
-      {
        "n": "LL1",
        "text": "**Last Line: play it (not on the hub yet, open games/last-line/ on a local server). Does the difficulty feel right? Bows alone stop being enough around gardens 6 to 9.** Recommended: fine as it is unless it feels unfair to you.",
        "answered": false
@@ -432,11 +422,6 @@
       {
        "n": "Th9",
        "text": "**May the backend keep a \"degrees saved\" field for the daily Cold Case, so Thaw can show how you compare (GG-7)?** Recommended: yes.",
-       "answered": false
-      },
-      {
-       "n": "Th10",
-       "text": "**May Thaw's research item GG-3 come off hold, with 1 credit per finished ladder run or Cold Case and upgrades costing 1, 2, 2 and 3?** Recommended: yes.",
        "answered": false
       },
       {
