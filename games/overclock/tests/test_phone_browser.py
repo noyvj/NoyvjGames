@@ -228,3 +228,32 @@ def test_fast_fights_skip_animation_and_show_one_line_of_results(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_the_dim_cockpit_darkens_the_screen_and_grows_the_modules_without_overlap(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, 320, 640)
+        try:
+            page.evaluate("""() => { const h = window.pyodide.globals.get('handle');
+                window.pyodide.runPython("GAME.progress.medals = {s['id']: ['clear','quick','cool'] for s in CONTENT.sector_rows}");
+                for (const n of ['skiff','heron']) h(JSON.stringify({action:'buy', node:n}));
+                h(JSON.stringify({action:'ship', ship:'heron'})); window.overclockRefresh(); }""")
+            page.tap("#settings-toggle-button")
+            engage_size = "document.querySelector('#ring .slot').getBoundingClientRect().width"
+            page.check("#cockpit-checkbox")
+            page.tap("#settings-toggle-button")
+            engage(page)
+            page.wait_for_timeout(300)
+            big = page.evaluate(engage_size)
+            boxes = [page.locator('#ring [data-slot="%d"]' % i).bounding_box() for i in range(8)]
+            for i, a in enumerate(boxes):
+                for b in boxes[i + 1:]:
+                    assert a["x"] + a["width"] <= b["x"] + 1 or b["x"] + b["width"] <= a["x"] + 1 or \
+                        a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1, ("slots overlap", a, b)
+            assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 0
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(5, 4, 9)"
+            page.evaluate("document.querySelector('#cockpit-checkbox').click()")
+            assert page.evaluate(engage_size) < big
+            assert page.page_errors == []
+        finally:
+            browser.close()
