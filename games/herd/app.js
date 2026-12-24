@@ -219,8 +219,51 @@
     update();
   }
 
+  // ---- R4-HEMO-6: pull down on the farm, then tick to advance (phone) ----
+  // The pull only brings up the tick: nothing advances until it is tapped, and the Advance Round button stays.
+  var PULL_PX = 60;
+  function initPullToAdvance() {
+    var pasture = document.getElementById("pasture-visual");
+    var advance = document.getElementById("advance-round-button");
+    if (!pasture || !advance) return;
+    var bar = make("div", "pull-confirm", "pull-confirm calm-keep");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Advance the round?");
+    bar.hidden = true;
+    var yes = make("button", "pull-confirm-yes", "primary", "\u2713 Advance round");
+    var no = make("button", "pull-confirm-no", "secondary", "Not yet");
+    bar.appendChild(yes);
+    bar.appendChild(no);
+    document.body.appendChild(bar);
+    var start = null, pulled = 0;
+    function reset() { start = null; pulled = 0; pasture.classList.remove("pasture-pulling"); }
+    pasture.addEventListener("touchstart", function (e) {
+      reset();
+      if (e.touches.length === 1) start = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    pasture.addEventListener("touchmove", function (e) {
+      if (!start || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - start.x, dy = e.touches[0].clientY - start.y;
+      if (dy <= 0 || dy < Math.abs(dx)) { pulled = 0; return; }     // an upward or sideways drag scrolls as usual
+      e.preventDefault();
+      pulled = dy;
+      pasture.classList.toggle("pasture-pulling", dy >= PULL_PX);
+    }, { passive: false });
+    pasture.addEventListener("touchend", function () {
+      var far = pulled >= PULL_PX;
+      reset();
+      if (far && !advance.disabled) { bar.hidden = false; yes.focus({ preventScroll: true }); }
+    });
+    pasture.addEventListener("touchcancel", reset);
+    yes.addEventListener("click", function () { bar.hidden = true; advance.click(); });
+    no.addEventListener("click", function () { bar.hidden = true; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") bar.hidden = true; });
+    advance.addEventListener("click", function () { bar.hidden = true; });
+  }
+
   function init() {
     initFlipCard();
+    initPullToAdvance();
     initUndoBar();
     initTopStrip();
     initThermometer();

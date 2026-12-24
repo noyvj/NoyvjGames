@@ -50,3 +50,30 @@ def test_the_flip_card_turns_to_the_unchecked_farm_and_back(base):
         page.click("#farm-flip")
         assert page.inner_text("#farm-flip-title") == "Your farm"
         assert no_sideways_scroll(page)
+
+
+PULL = """([dx, dy]) => {
+  const el = document.getElementById('pasture-visual'), r = el.getBoundingClientRect(), x = r.left + 40, y = r.top + 10;
+  const t = (a, b) => new Touch({ identifier: 1, target: el, clientX: a, clientY: b });
+  const fire = (type, list) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: list, changedTouches: list }));
+  fire('touchstart', [t(x, y)]);
+  fire('touchmove', [t(x + dx, y + dy)]);
+  fire('touchend', []);
+}"""
+
+
+def test_a_pull_down_only_brings_up_the_tick_and_the_tick_advances(base):
+    with phone(base) as page:
+        page.evaluate(PULL, [0, -90])
+        page.evaluate(PULL, [90, 20])
+        page.evaluate(PULL, [0, 30])
+        assert page.is_hidden("#pull-confirm")
+        page.evaluate(PULL, [0, 90])
+        assert page.is_visible("#pull-confirm")
+        assert page.inner_text("#round-display") == "Round 1"       # the pull itself advances nothing
+        page.click("#pull-confirm-no")
+        assert page.is_hidden("#pull-confirm") and page.inner_text("#round-display") == "Round 1"
+        page.evaluate(PULL, [0, 90])
+        page.click("#pull-confirm-yes")
+        assert page.is_hidden("#pull-confirm") and page.inner_text("#round-display") == "Round 2"
+        assert no_sideways_scroll(page)
