@@ -40,6 +40,7 @@ const CANOPY_PY_MODULES = [
   "canopy_gbstate.py",
   "canopy_survey.py",
   "canopy_hazards.py",
+  "canopy_desktop.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",

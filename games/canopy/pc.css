@@ -89,3 +89,17 @@ html[data-layout="pc"] .stakeholder-badge { top: 4rem; right: 1.2rem; }
 /* GB batch 2: the season forecast and the challenge status share the stage bar with the season line. */
 #pc-stagebar > #season-forecast { margin: 0; font-size: 0.78rem; }
 #pc-stagebar > #challenge-status { margin: 0; padding: 0.15rem 0.55rem; font-size: 0.78rem; }
+
+/* --- Desktop tools (desktop-*.js) ----------------------------------------------------------- */
+/* R4-CAPC-1: the hover card replaces the one-line plot tooltip. */
+html[data-layout="pc"] #plot-tooltip { display: none !important; }
+#desk-card { position: fixed; z-index: 700; width: 17rem; padding: 0.55rem 0.75rem; border-radius: 10px; pointer-events: none;
+  background: var(--pc-window-bg, #16151d); border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); font-size: 0.8rem; line-height: 1.35; text-align: left; }
+#desk-card h3 { margin: 0 0 0.3rem; font-size: 0.9rem; }
+#desk-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.6rem; margin: 0; }
+#desk-card dt { opacity: 0.7; }
+#desk-card dd { margin: 0; }
+#desk-card p { margin: 0.35rem 0 0; }
+#desk-card .desk-card-click { font-weight: 600; }
+html[data-theme="light"] #desk-card { background: #fbf6ec; color: #1b1710; }
