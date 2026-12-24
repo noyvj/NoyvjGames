@@ -21,6 +21,30 @@
       lsSet(STORE_KEY, JSON.stringify(obj));
     } catch (e) { /* the save is a convenience until the save widget is wired */ }
   }
+  // ---- difficulty (AN-17, shared/difficulty.js). Page only: no language, scene or save differs between the levels. ----
+  var DIFF_TEXT = {
+    easy: "A short method tip under the crew's request on each planet.",
+    normal: "The game as designed.",
+    hard: "No tip, and Check needs at least three ticked entries, so one guess cannot be tested alone."
+  };
+  var METHOD_TIPS = {
+    pulse: "Tip: find two transmissions that differ in only one place and compare what the station did.",
+    compound: "Tip: hold one part of a sign still and watch what changes when the other part differs.",
+    bridge: "Tip: look for something new beside signs you already know, and see how the counter changes."
+  };
+  var HARD_CHECK_MIN = 3;
+  function level() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("lexis") : "normal"; }
+  function renderTip() {
+    var tip = $("method-tip");
+    tip.hidden = level() !== "easy";
+    setText(tip, tip.hidden ? "" : METHOD_TIPS[A.currentPlanet] || "");
+  }
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "lexis", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "lexis") renderTip(); });
+  }
+
   function send(request) {
     request.planet = request.planet || A.currentPlanet;
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
@@ -28,6 +52,7 @@
     if (result.right !== undefined) return result;   // a confirm: not a view
     A.view = result;
     render();
+    renderTip();
     persist();
     return result;
   }
@@ -62,6 +87,7 @@
       var forms = checkedForms(listId);
       var out = $(resultId);
       if (!forms.length) { setText(out, "Tick some entries first."); return; }
+      if (level() === "hard" && forms.length < HARD_CHECK_MIN) { setText(out, "On Hard, tick at least " + HARD_CHECK_MIN + " entries before checking."); return; }
       var result = send({ action: "confirm", forms: forms });
       var text = result ? result.right + " of the " + result.chosen + " ticked entries are right." : "";
       out.textContent = "";
@@ -281,6 +307,7 @@
     if (window.GameTutorial) window.GameTutorial.init(window.lexisTutorialSteps ? window.lexisTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "lexis" });
   }
 
+  wireDifficulty();
   wire();
   boot().catch(function (err) {
     $("engine-status").textContent = "The station could not start (" + err + "). Reload to try again.";

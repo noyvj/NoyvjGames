@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "crew-log-panel", "toggle": "crew-log-toggle-button", "title": "Crew log"}, {"panel": "museum-panel", "toggle": "museum-toggle-button", "title": "Glyph museum"}, {"panel": "star-map-panel", "toggle": "star-map-toggle-button", "title": "Star map"}, {"panel": "report-panel", "toggle": "report-toggle-button", "title": "Contact report"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Lexis"}, {"panel": "evidence-board-panel", "toggle": "evidence-toggle-button", "title": "Evidence board"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#planet-tabs", "#goal-line", "#toast", "#engine-status"], "stage": ["#planet-pulse", "#planet-compound", "#planet-bridge"], "side": [], "hidden": [".tagline", "#contact-line"]}; window.NOYVJ_PC_HINTS = [["Tab", "Next control"], ["S / L", "Short tick / long bar (Planet 1 Transmit)"], ["⌫", "Remove last"], ["Del", "Clear signal"], ["←→", "Along a row of buttons"], ["?", "All shortcuts"], ["Ctrl+Z / Ctrl+Y", "Undo / redo in transmit line"], ["Esc", "Menu / close window"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["crew-log-toggle-button", "📓"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": []}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["museum-toggle-button", "star-map-toggle-button", "evidence-toggle-button", "report-toggle-button", "changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = [["#contact-line", "📡", "Contact"]]; window.NOYVJ_PC_SIDE_LABEL = "Notebook and transmit";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "crew-log-panel", "toggle": "crew-log-toggle-button", "title": "Crew log"}, {"panel": "museum-panel", "toggle": "museum-toggle-button", "title": "Glyph museum"}, {"panel": "star-map-panel", "toggle": "star-map-toggle-button", "title": "Star map"}, {"panel": "report-panel", "toggle": "report-toggle-button", "title": "Contact report"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Lexis"}, {"panel": "evidence-board-panel", "toggle": "evidence-toggle-button", "title": "Evidence board"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#planet-tabs", "#difficulty-slot", "#goal-line", "#method-tip", "#toast", "#engine-status"], "stage": ["#planet-pulse", "#planet-compound", "#planet-bridge"], "side": [], "hidden": [".tagline", "#contact-line"]}; window.NOYVJ_PC_HINTS = [["Tab", "Next control"], ["S / L", "Short tick / long bar (Planet 1 Transmit)"], ["⌫", "Remove last"], ["Del", "Clear signal"], ["←→", "Along a row of buttons"], ["?", "All shortcuts"], ["Ctrl+Z / Ctrl+Y", "Undo / redo in transmit line"], ["Esc", "Menu / close window"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["crew-log-toggle-button", "📓"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": []}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["museum-toggle-button", "star-map-toggle-button", "evidence-toggle-button", "report-toggle-button", "changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = [["#contact-line", "📡", "Contact"]]; window.NOYVJ_PC_SIDE_LABEL = "Notebook and transmit";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="lexis" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Lexis - NoyvjGames (Desktop)</title>
@@ -73,6 +73,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/pc-shell.css">
 <link rel="stylesheet" href="pc.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -181,7 +182,9 @@
     <button id="tab-compound" type="button" aria-pressed="false" disabled>Planet 2 (not in range yet)</button>
     <button id="tab-bridge" type="button" aria-pressed="false" disabled>Planet 3 (not in range yet)</button>
   </nav>
+  <div id="difficulty-slot"></div>
   <p id="goal-line" class="note goal" aria-live="polite"></p>
+  <p id="method-tip" class="note goal" aria-live="polite" hidden></p>
   <p id="contact-line" class="note contact" aria-live="polite"></p>
   <div id="globe-container" class="planet-globe"></div>
 
@@ -377,6 +380,7 @@
   // panels the Desktop layout moves into windows. app.js asks this function which steps to run.
   window.lexisTutorialSteps = function (classicSteps) { return window.LEXIS_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-station.js"></script>
 <script src="app-3-bridge.js"></script>
