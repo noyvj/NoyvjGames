@@ -199,3 +199,17 @@ def test_night_study_dims_the_farm_and_shows_one_big_question(page):
     assert "brightness" in page.evaluate("() => getComputedStyle(document.getElementById('game')).filter")
     page.click("#champ-night-chip")
     assert page.evaluate("() => !document.documentElement.classList.contains('champ-night')")
+
+
+def test_landscape_typing_keeps_question_box_and_accents_together(page):
+    page.set_viewport_size({"width": 640, "height": 320})
+    page.wait_for_timeout(300)
+    page.evaluate("() => { document.getElementById('water-options-toggle-button').click(); document.getElementById('water-opt-typed-button').click(); }")
+    page.wait_for_selector("#review-answer-input", state="visible")
+    prompt, field = box(page, "#review-prompt"), box(page, "#review-answer-input")
+    bar, check = box(page, "#accent-bar-review"), box(page, "#review-submit-button")
+    assert prompt["y"] < field["y"] < bar["y"] and bar["y"] + bar["height"] <= 320
+    assert abs(field["y"] - check["y"]) < 12  # the box and Check share one row
+    assert bar["height"] < 60  # one row of accent keys
+    page.click("#review-close-button")
+    page.set_viewport_size({"width": 320, "height": 640})
