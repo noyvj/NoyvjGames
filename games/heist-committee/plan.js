@@ -106,7 +106,8 @@
       if (armed) node.classList.add("armed-target");
       node.addEventListener("click", function () { onCell(lane, beat); });
       node.addEventListener("focus", function () { cursor = { lane: lane, beat: beat }; });
-      if (c.role !== "empty") node.addEventListener("pointerdown", function (e) { startDrag(e, { cell: { lane: lane, beat: ownerBeat(view, lane, beat) } }); });
+      // on a phone one crew row shows at a time (mobile-plan.js): its sheet moves actions, so a swipe is never a drag
+      if (c.role !== "empty") node.addEventListener("pointerdown", function (e) { if (!(HC.phoneRows && HC.phoneRows())) startDrag(e, { cell: { lane: lane, beat: ownerBeat(view, lane, beat) } }); });
     }
     return node;
   }
@@ -443,7 +444,7 @@
 
   document.addEventListener("pointerdown", function (e) {
     var cell = e.target.closest(".cell[data-lane]");
-    if (!cell || !HC.view || HC.view.phase !== "plan") return;
+    if (!cell || !HC.view || HC.view.phase !== "plan" || (HC.phoneRows && HC.phoneRows())) return;
     if (_oddsSheet) closeOddsSheet();
 
     var lane = +cell.dataset.lane;
