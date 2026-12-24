@@ -94,3 +94,11 @@ First rating for every quick-idea game that is built and on the hub (TODO C-2). 
 | Keep Talking | 3 | 20 | Complete, but never tried by two real people and the two-player side is its whole point |
 | Shared Station | 3 | 20 | 60 rooms and visitor mode; little to do inside the station and friend ties are link-only |
 | Saboteur Puzzle | 4 | 15 | 40 proved cases and endless; extras only |
+| Repair the Ship's Code | 4 | 15 | 36 repairs and Bug Bestiary; no write-from-scratch or free desk |
+| Query the Archive | 4 | 15 | 36 slips and a free desk; extras only |
+| Pattern Match | 4 | 15 | 36 tapes, practice and toolbox; extras only |
+| Binary Bakery | 4 | 15 | 42 slips, 48 bakes and practice; extras only |
+| Orbit Maths | 4 | 15 | 40 sheets, practice and real figures; extras only |
+| Circuit Playground | 4 | 15 | Sandbox, 30 jobs, 20 discoveries; DC only |
+| AI Mistakes | 4 | 15 | 36 cases and field guide; extras only |
+| Material Match | 4 | 15 | 30 materials, 40 briefs; extras only |

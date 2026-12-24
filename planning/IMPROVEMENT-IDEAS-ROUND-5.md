@@ -868,3 +868,251 @@ Ideas that would fit more than four of these games are in the first section (QG)
 8. **[SMALL]** A short four-crew case button. It suits under 20 minutes.
 9. **[SMALL]** A dark red-alert theme with shape-coded statements. It is moody and readable.
 10. **[SMALL]** Dry ship-computer lines on wrong accusations. They keep misses light.
+
+## RC. Repair the Ship's Code: general ideas
+
+1. **[BIG]** Write-it-yourself repairs that start with an empty function and only tests. You move from fixing to writing.
+2. **[BIG]** A free Python desk in the same safe sandbox. You can try ideas without a task.
+3. **[SMALL]** Step through a run line by line with variable values shown. You see where it goes wrong.
+4. **[SMALL]** Show expected and actual output side by side with the difference marked. Failing tests are easier to read.
+5. **[SMALL]** A diff of your fix against the original after it passes. You see what you changed.
+6. **[SMALL]** Add your own test case and run it. You learn to check your own code.
+7. **[BIG]** A chapter on reading error messages, with each kind explained. You stop fearing red text.
+8. **[BIG]** A repair chain where one fixed function is used by the next system. You feel code build up.
+9. **[SMALL]** Syntax colouring and matching brackets in the editor. Typing is easier.
+10. **[SMALL]** A short names-of-things card (loop, list, return) linked from each repair. Words are one tap away.
+11. **[SMALL]** A tidy medal for a fix that changes the fewest lines. You get an optional goal.
+12. **[SMALL]** Keep your solved code per repair and show it again. You have a personal reference.
+13. **[BIG]** An endless fault bay of generated bugs proved fixable. You keep practising.
+14. **[SMALL]** A "what I learned" line per chapter with one outside link from a named source. You can read more.
+15. **[SMALL]** A plain "explain this line" tap on the given code. You understand before changing.
+
+## RCP. Repair the Ship's Code: made for you
+
+1. **[BIG]** The Wren's repair drone reacts to passing and failing tests without speaking. It is your robot.
+2. **[BIG]** A low-poly Wren cutaway where each repair visibly restarts a system. You see it work.
+3. **[BIG]** A damaged ship mind sends notes as systems return, and you decide what to trust. It is your story.
+4. **[SMALL]** A "your code did something odd" log for unusual passing fixes. It rewards cheeky solutions.
+5. **[BIG]** A programmable drone room where code you wrote moves the drone. You watch your code act.
+6. **[BIG]** Pair repair: one sees the tests, the other sees the code. You must communicate.
+7. **[SMALL]** A tap-token mode with bigger tokens for bed. Coding is possible on a phone.
+8. **[SMALL]** A Home Run replay screen for a second monitor. You can watch your ship fly.
+9. **[SMALL]** A one-bug quick visit button. It suits short sessions.
+10. **[SMALL]** A dark terminal theme with green passing lights. It gives your mood.
+
+## QR. Query the Archive: general ideas
+
+1. **[BIG]** A schema map showing tables and how they join. You plan queries by looking.
+2. **[BIG]** New shelves for subqueries, HAVING and ordering with limits. You learn the next steps.
+3. **[SMALL]** Highlight which rows differ from the expected answer, as an optional assist. You fix queries faster.
+4. **[SMALL]** A query history with one-tap reuse. You build on earlier work.
+5. **[SMALL]** Save named queries to a personal drawer. You keep useful ones.
+6. **[BIG]** A visual builder with draggable clause blocks beside typing. Both styles work.
+7. **[SMALL]** A plain-words reading of your query. You check that it says what you mean.
+8. **[SMALL]** Step-through of a query showing rows after each clause. You see how SQL thinks.
+9. **[SMALL]** Sort and freeze columns in result tables. Long results are readable.
+10. **[BIG]** Investigation slips that need several queries to solve one question. You do detective work.
+11. **[SMALL]** A charts view of a grouped result. Numbers become pictures.
+12. **[BIG]** A second archive from another station with different data. You apply the same skills.
+13. **[BIG]** An endless request tray of generated slips checked against the twin copy. You keep practising.
+14. **[SMALL]** A friendly message naming the likely slip-up, such as a missing join condition, on request. Errors are less frustrating.
+15. **[SMALL]** A card-style result view on phones. Tables fit narrow screens.
+
+## QRP. Query the Archive: made for you
+
+1. **[BIG]** Records slowly reveal what happened to one crew member, and you decide what to file. It is your mystery.
+2. **[BIG]** A silent archive robot that fetches the drawers you query. It is your companion.
+3. **[BIG]** An archive hall that gains shelves as you file slips. Progress is a scene.
+4. **[SMALL]** An "odd record" collection for strange rows you stumble on. You collect one of each.
+5. **[BIG]** A request from a stranger on a weak signal whose answers hint it is you. It is your story sketch.
+6. **[SMALL]** A shortest-query hall for slips solved under the model length. It rewards the clever build.
+7. **[BIG]** A two-clerk request where each can only query half the tables. You swap findings.
+8. **[SMALL]** Clause chips big enough to build a whole query by tapping. You can do it from bed.
+9. **[SMALL]** A helper note on each slip saying who your answer helps. It gives the helper role.
+10. **[SMALL]** An amber terminal look with a toggle. It suits your old-computer mood.
+
+## PM. Pattern Match: general ideas
+
+1. **[BIG]** A make-a-tape desk where you write keep and drop lines and test them. You set puzzles.
+2. **[SMALL]** Colour and underline which part of your pattern matched which part of a line. You see how it works.
+3. **[BIG]** A railroad diagram of your pattern drawn as you type. Structure becomes visible.
+4. **[SMALL]** A plain-words reading of your pattern. You check your intent.
+5. **[SMALL]** Step through the matcher on one line. Backtracking is understandable.
+6. **[BIG]** A new chapter on groups and replace to rewrite garbled lines. You transform, not only filter.
+7. **[SMALL]** A character chip keyboard for symbols. Phone typing is easier.
+8. **[SMALL]** Keep your best pattern per tape and compare after clearing. You see improvement.
+9. **[SMALL]** After clearing, show the shortest known pattern explained piece by piece. You learn new tricks.
+10. **[SMALL]** A scratch test line where you type your own text. You experiment safely.
+11. **[SMALL]** A toolbox mark page with a live example each. You practise a mark before needing it.
+12. **[BIG]** Real-world style tapes such as dates and codes with invented data. Skills feel useful.
+13. **[SMALL]** A line counter of how many are still wrong. You know how close you are.
+14. **[BIG]** Trap tapes where a greedy pattern catches too much, explained after. You learn the classic pitfall.
+15. **[SMALL]** Highlight the sky map path of cleared tapes into named star shapes. Progress is prettier.
+
+## PMP. Pattern Match: made for you
+
+1. **[BIG]** The garbled lines slowly turn out to be one person calling, and you choose whether to answer. It is your signal story.
+2. **[SMALL]** A receiver robot whose antenna perks up when your pattern is right. It is your silent robot.
+3. **[BIG]** A low-poly listening post in deep space that lights up with cleared tapes. You see progress.
+4. **[SMALL]** A "pattern too clever" log for very short or odd passing patterns. It rewards breaking it.
+5. **[SMALL]** A message shelf of decoded lines you can reread. You collect them.
+6. **[BIG]** A two-player tape: one sees keep lines, one sees drop lines. You describe them to each other.
+7. **[BIG]** A skill tree of marks where you choose which to learn next. You get branches.
+8. **[SMALL]** A quick-static button for a single short tape. It suits short sessions.
+9. **[SMALL]** A night scope theme with soft glow you can switch off. It is moody.
+10. **[SMALL]** Dry receiver-log remarks when a pattern catches everything. It gives your humour.
+
+## BB. Binary Bakery: general ideas
+
+1. **[BIG]** A new chapter on adding two trays with carry. You learn binary addition by baking.
+2. **[BIG]** A chapter on negative numbers or bit shifting with refunds and double batches. New ideas arrive.
+3. **[SMALL]** A running total display you can turn off. You practise reading binary.
+4. **[SMALL]** Number keys toggle trays and Enter rings the bell. Keyboard play is quick.
+5. **[SMALL]** A binary, decimal and hex card that updates as you flip. You see them together.
+6. **[BIG]** An order of the day spike with several slips to plan trays across. There is a small planning layer.
+7. **[SMALL]** Draw each bake distinctly in the Bake Book. Collecting looks tasty.
+8. **[BIG]** A shop decorating mode using what you have baked. The shop becomes yours.
+9. **[SMALL]** A fewest-flips readout per slip. You chase clean solutions.
+10. **[SMALL]** Regular customers with names and two-line notes. Orders feel personal.
+11. **[SMALL]** A make-your-own letter cake with your word in ASCII. You play with encoding.
+12. **[BIG]** A logic oven that combines two rows with AND or OR. It links to gates.
+13. **[SMALL]** A tray-weight hint line on demand (1, 2, 4, 8). Beginners keep their footing.
+14. **[SMALL]** Shelf sorting and search in the Bake Book. You find bakes.
+15. **[SMALL]** Flip several trays with one drag. Large bytes are quick.
+
+## BBP. Binary Bakery: made for you
+
+1. **[BIG]** A small baker robot slides trays and shows pride or worry without words. It is your companion.
+2. **[BIG]** The bakery is on a space station and crew come in between shifts. It gives your theme.
+3. **[BIG]** A side-on cutaway of the shop with ovens, shelves and customers. You watch it work.
+4. **[BIG]** Recipes handed to you as chapter rewards that open new bakes. You collect all.
+5. **[BIG]** One regular whose orders spell a message over many nights of play, with no daily requirement. It is your secret signal.
+6. **[SMALL]** A "that is not how you bake" log for strange correct settings. It rewards poking.
+7. **[SMALL]** A leave-it-on window view with rain and warm light. It is calm second-screen watching.
+8. **[BIG]** A two-baker shift where each controls half the byte. You talk the number out.
+9. **[SMALL]** Big one-handed tray switches. You can bake from bed.
+10. **[SMALL]** A night-counter routine card of three small tasks you can tick. It gives a routine you know by heart.
+
+## OM. Orbit Maths: general ideas
+
+1. **[BIG]** A second rocket to a different target with its own checklist. There is more to work out.
+2. **[BIG]** A rocket designer where your numbers decide how your own rocket flies. Maths has a visible effect.
+3. **[SMALL]** A scratchpad per sheet for working. You keep your steps.
+4. **[SMALL]** A diagram for every sheet showing the quantities named. You picture the problem.
+5. **[SMALL]** A formula card drawer collected as you meet each one. You look things up.
+6. **[SMALL]** An estimate-first prompt that counts a good guess as a bonus. You build number sense.
+7. **[SMALL]** Unit chips you can drag to check that units cancel. Mistakes are visible.
+8. **[SMALL]** Show your answer against the right one on a number line when wrong. You see how far off you were.
+9. **[BIG]** An angles and trigonometry stage, optional. It goes further for those who want it.
+10. **[SMALL]** A replayable launch that uses your checklist results. You watch again.
+11. **[BIG]** A flight phase after launch with a few sheets to reach the target. The story continues.
+12. **[SMALL]** A larger number pad layout. Phone entry is easier.
+13. **[SMALL]** A real-figure comparison on each stage with a named source. You connect to real rockets.
+14. **[SMALL]** A review list of sheets you needed hints on. You know what to practise.
+15. **[BIG]** A make-a-sheet tool checked for enough information. You set your own puzzles.
+
+## OMP. Orbit Maths: made for you
+
+1. **[BIG]** A silent pad robot that moves parts onto Heron as sheets are ticked. It is your companion.
+2. **[BIG]** A low-poly launch pad that builds up stage by stage. You see your work.
+3. **[BIG]** One launch crew member who made a past calculation error and is wary, seen over the checklist. No one is all good.
+4. **[BIG]** A probe that sends back signals after launch that slowly get strange. It is your space mystery.
+5. **[SMALL]** A mission patch sticker book per stage and per real figure. You collect them.
+6. **[BIG]** Science-fiction sheets with a clearly invented drive and its own maths. It explains made-up science.
+7. **[SMALL]** A "short cut found" note when you solve in fewer steps than the method. It rewards cleverness.
+8. **[BIG]** A two-person checklist where each holds half the figures. You must share.
+9. **[SMALL]** A one-sheet quick visit. It suits short sessions.
+10. **[SMALL]** A night-launch palette with a mission-overlay goals window. It is moody and game-like.
+
+## CP. Circuit Playground: general ideas
+
+1. **[BIG]** An AC mode with a signal source and a scope. You can explore beyond direct current.
+2. **[BIG]** A larger board with pan and zoom. You can build bigger projects.
+3. **[BIG]** Logic and transistor parts to build gates from switches. You see where computers come from.
+4. **[SMALL]** Drag a part to move it with its wires. Rearranging is natural.
+5. **[SMALL]** Animated current dots with a toggle. You see where current flows.
+6. **[SMALL]** Save and name several boards. You keep your builds.
+7. **[SMALL]** Export and import a board as a file. Your work is portable.
+8. **[SMALL]** Two probe clips that read the voltage between any two points. Measuring is like a real bench.
+9. **[SMALL]** A live graph of one value over capacitor steps. Change over time is visible.
+10. **[BIG]** Fault-finding jobs where a built board has one broken part. You diagnose.
+11. **[SMALL]** A schematic view of your board using standard symbols. You learn to read diagrams.
+12. **[SMALL]** A "why is it dark?" helper on request for a lamp. Beginners are not stuck.
+13. **[SMALL]** A formula readout for Ohm's law on the selected part. The maths appears when you want it.
+14. **[BIG]** A make-a-job tool that stores a reference board and near-misses. You set challenges.
+15. **[SMALL]** Sourced notes on where each part is used in real devices. Facts on demand.
+
+## CPP. Circuit Playground: made for you
+
+1. **[BIG]** Your boards power a dark station room: lamps light, fans turn, a door opens. You see the effect.
+2. **[BIG]** A broken robot you revive circuit by circuit that reacts without words. It is your companion.
+3. **[SMALL]** A "burned it beautifully" log of funny overloads with no damage kept. It rewards experimenting.
+4. **[BIG]** A part tree where finished jobs open branches of new and odd parts. You get a big tree.
+5. **[BIG]** Invented science-fiction parts in a separate labelled drawer with their own rules. You get made-up science explained.
+6. **[BIG]** A radio you build that receives more of a mystery message with each better circuit. It is your signal story.
+7. **[BIG]** A two-person bench where one has the job and the other the parts. You talk.
+8. **[SMALL]** A workshop idle view of your wall with lamps glowing. It suits a second screen.
+9. **[SMALL]** A tap-to-wire mode with large pins. It works from bed.
+10. **[SMALL]** A trophy shelf of one token per part and discovery. You collect them all.
+
+## AI. AI Mistakes: general ideas
+
+1. **[BIG]** A make-a-case tool where you train Pip on your own tiny examples and label its mistake. You learn by building one.
+2. **[SMALL]** A picture of why Pip decided, with the examples it leaned on highlighted. The cause is visible.
+3. **[BIG]** New case kinds with words and simple pictures as data. Mistakes look more varied.
+4. **[SMALL]** Before-and-after view when you change one example. The answer move is clear.
+5. **[SMALL]** A guess-the-fix step before you apply it. You predict first.
+6. **[SMALL]** Field Guide cards with a small diagram each. Kinds are easier to remember.
+7. **[SMALL]** A compare screen for two mistake kinds that look alike. You tell them apart.
+8. **[SMALL]** Sort finished cases by kind with a count. You see coverage.
+9. **[BIG]** Multi-step cases where fixing one mistake reveals another. You dig deeper.
+10. **[SMALL]** A plain glossary for training, example, bias and label. Terms are one tap away.
+11. **[BIG]** A chapter based on well-documented real incidents with invented data and named sources. You connect to the world.
+12. **[SMALL]** A confidence meter on Pip's answers, explained as a toy. You learn that sure is not right.
+13. **[SMALL]** A card stack view of the training grid on phones. It is easier to read.
+14. **[BIG]** An endless case tray generated and checked so only one kind fits. You keep practising.
+15. **[SMALL]** A "what would you do with Pip?" note per chapter showing several views. You think about use.
+
+## AIP. AI Mistakes: made for you
+
+1. **[BIG]** Pip as a small robot that shows embarrassment or relief in posture only. You grow fond of it.
+2. **[BIG]** Pip's memory of your fixes builds across chapters into an optional story about what it wants to be. It is your gentle character.
+3. **[BIG]** Pip is used on a space station, and each chapter's mistake would have affected a crew member. You help people.
+4. **[SMALL]** A museum of mistakes, one exhibit per kind, with a percentage. You collect them.
+5. **[SMALL]** A "break Pip" challenge log for the smallest change that flips an answer. It is build-breaking fun.
+6. **[BIG]** A party round where friends argue Fine or Mistake before reveal. It is your banter.
+7. **[SMALL]** One-case quick checks. They suit short sessions.
+8. **[SMALL]** Dry, dark lab-report captions. You get the humour.
+9. **[SMALL]** Large verdict buttons for one thumb. It plays from bed.
+10. **[SMALL]** A night-lab theme with Pip's lamp as the only warm light. It is moody.
+
+## MM. Material Match: general ideas
+
+1. **[BIG]** A free design bench where you set requirements and see which materials pass. You explore.
+2. **[SMALL]** A scatter chart of two properties with each material as a lettered point. Trade-offs are visible.
+3. **[SMALL]** Compare two or three material cards side by side. Choosing is easier.
+4. **[BIG]** A second round of materials with more figures sourced. There is more to collect.
+5. **[BIG]** A test rig animation that bends, heats or drops your choice. You see why it failed or held.
+6. **[BIG]** Briefs with a cost and weight budget where you minimise one. There is an optimising layer.
+7. **[SMALL]** A meaning card for each property with an everyday example. Terms are clear.
+8. **[SMALL]** Pin favourite materials to the top of the shelf. Sorting is faster.
+9. **[SMALL]** Show which requirement each material fails, on request. You learn from wrong picks.
+10. **[BIG]** Alloy and composite briefs where you combine two materials with stated rules. You design.
+11. **[SMALL]** A source link on each figure in one tap. You can check.
+12. **[SMALL]** A count of valid answers found per brief. There is a reason to revisit.
+13. **[BIG]** An endless order book of generated briefs checked against the table. You keep practising.
+14. **[SMALL]** A unit switch for the figures. You read them your way.
+15. **[SMALL]** A compact card list for phones with the needed figures first. Less scrolling.
+
+## MMP. Material Match: made for you
+
+1. **[BIG]** A workshop robot that tries your part and reacts silently. It is your companion.
+2. **[BIG]** A low-poly station where each cleared brief installs the part you chose. You see your work.
+3. **[SMALL]** A sample shelf with a little block of every material and a percentage. You collect them.
+4. **[BIG]** Science-fiction materials in a clearly separate invented drawer with explained properties. You get made-up science.
+5. **[BIG]** A repair story where a damaged ship needs parts and your choices are mentioned later, revisitable. It is your branching story.
+6. **[SMALL]** A "this should not work but does" log for odd valid picks. It rewards the clever choice.
+7. **[BIG]** A two-person brief: one sees the needs, the other the shelf. You describe materials.
+8. **[BIG]** A large crafting tree of parts unlocked by materials. You get many branches.
+9. **[SMALL]** A one-brief visit button. It suits under 20 minutes.
+10. **[SMALL]** A warm workshop night theme with one-word buttons. It is comfortable late.

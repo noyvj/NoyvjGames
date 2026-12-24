@@ -7242,6 +7242,1302 @@
        "answered": false
       }
      ]
+    },
+    {
+     "code": "RC",
+     "title": "Repair the Ship's Code: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Write-it-yourself repairs that start with an empty function and only tests. You move from fixing to writing.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A free Python desk in the same safe sandbox. You can try ideas without a task.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Step through a run line by line with variable values shown. You see where it goes wrong.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Show expected and actual output side by side with the difference marked. Failing tests are easier to read.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A diff of your fix against the original after it passes. You see what you changed.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Add your own test case and run it. You learn to check your own code.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A chapter on reading error messages, with each kind explained. You stop fearing red text.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A repair chain where one fixed function is used by the next system. You feel code build up.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Syntax colouring and matching brackets in the editor. Typing is easier.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A short names-of-things card (loop, list, return) linked from each repair. Words are one tap away.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A tidy medal for a fix that changes the fewest lines. You get an optional goal.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Keep your solved code per repair and show it again. You have a personal reference.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "An endless fault bay of generated bugs proved fixable. You keep practising.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A \"what I learned\" line per chapter with one outside link from a named source. You can read more.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A plain \"explain this line\" tap on the given code. You understand before changing.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RCP",
+     "title": "Repair the Ship's Code: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The Wren's repair drone reacts to passing and failing tests without speaking. It is your robot.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A low-poly Wren cutaway where each repair visibly restarts a system. You see it work.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A damaged ship mind sends notes as systems return, and you decide what to trust. It is your story.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A \"your code did something odd\" log for unusual passing fixes. It rewards cheeky solutions.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A programmable drone room where code you wrote moves the drone. You watch your code act.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Pair repair: one sees the tests, the other sees the code. You must communicate.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A tap-token mode with bigger tokens for bed. Coding is possible on a phone.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A Home Run replay screen for a second monitor. You can watch your ship fly.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A one-bug quick visit button. It suits short sessions.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A dark terminal theme with green passing lights. It gives your mood.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "QR",
+     "title": "Query the Archive: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A schema map showing tables and how they join. You plan queries by looking.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "New shelves for subqueries, HAVING and ordering with limits. You learn the next steps.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Highlight which rows differ from the expected answer, as an optional assist. You fix queries faster.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A query history with one-tap reuse. You build on earlier work.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Save named queries to a personal drawer. You keep useful ones.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A visual builder with draggable clause blocks beside typing. Both styles work.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A plain-words reading of your query. You check that it says what you mean.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Step-through of a query showing rows after each clause. You see how SQL thinks.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Sort and freeze columns in result tables. Long results are readable.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "Investigation slips that need several queries to solve one question. You do detective work.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A charts view of a grouped result. Numbers become pictures.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "A second archive from another station with different data. You apply the same skills.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "An endless request tray of generated slips checked against the twin copy. You keep practising.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A friendly message naming the likely slip-up, such as a missing join condition, on request. Errors are less frustrating.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A card-style result view on phones. Tables fit narrow screens.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "QRP",
+     "title": "Query the Archive: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Records slowly reveal what happened to one crew member, and you decide what to file. It is your mystery.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A silent archive robot that fetches the drawers you query. It is your companion.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "An archive hall that gains shelves as you file slips. Progress is a scene.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "An \"odd record\" collection for strange rows you stumble on. You collect one of each.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A request from a stranger on a weak signal whose answers hint it is you. It is your story sketch.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A shortest-query hall for slips solved under the model length. It rewards the clever build.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-clerk request where each can only query half the tables. You swap findings.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Clause chips big enough to build a whole query by tapping. You can do it from bed.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A helper note on each slip saying who your answer helps. It gives the helper role.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "An amber terminal look with a toggle. It suits your old-computer mood.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "PM",
+     "title": "Pattern Match: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A make-a-tape desk where you write keep and drop lines and test them. You set puzzles.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "Colour and underline which part of your pattern matched which part of a line. You see how it works.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A railroad diagram of your pattern drawn as you type. Structure becomes visible.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A plain-words reading of your pattern. You check your intent.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Step through the matcher on one line. Backtracking is understandable.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A new chapter on groups and replace to rewrite garbled lines. You transform, not only filter.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A character chip keyboard for symbols. Phone typing is easier.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Keep your best pattern per tape and compare after clearing. You see improvement.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "After clearing, show the shortest known pattern explained piece by piece. You learn new tricks.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A scratch test line where you type your own text. You experiment safely.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A toolbox mark page with a live example each. You practise a mark before needing it.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "Real-world style tapes such as dates and codes with invented data. Skills feel useful.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A line counter of how many are still wrong. You know how close you are.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "Trap tapes where a greedy pattern catches too much, explained after. You learn the classic pitfall.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Highlight the sky map path of cleared tapes into named star shapes. Progress is prettier.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "PMP",
+     "title": "Pattern Match: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The garbled lines slowly turn out to be one person calling, and you choose whether to answer. It is your signal story.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A receiver robot whose antenna perks up when your pattern is right. It is your silent robot.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A low-poly listening post in deep space that lights up with cleared tapes. You see progress.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A \"pattern too clever\" log for very short or odd passing patterns. It rewards breaking it.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A message shelf of decoded lines you can reread. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A two-player tape: one sees keep lines, one sees drop lines. You describe them to each other.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A skill tree of marks where you choose which to learn next. You get branches.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A quick-static button for a single short tape. It suits short sessions.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A night scope theme with soft glow you can switch off. It is moody.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "Dry receiver-log remarks when a pattern catches everything. It gives your humour.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "BB",
+     "title": "Binary Bakery: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A new chapter on adding two trays with carry. You learn binary addition by baking.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A chapter on negative numbers or bit shifting with refunds and double batches. New ideas arrive.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A running total display you can turn off. You practise reading binary.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Number keys toggle trays and Enter rings the bell. Keyboard play is quick.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A binary, decimal and hex card that updates as you flip. You see them together.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "An order of the day spike with several slips to plan trays across. There is a small planning layer.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Draw each bake distinctly in the Bake Book. Collecting looks tasty.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A shop decorating mode using what you have baked. The shop becomes yours.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A fewest-flips readout per slip. You chase clean solutions.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "Regular customers with names and two-line notes. Orders feel personal.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A make-your-own letter cake with your word in ASCII. You play with encoding.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "big",
+       "text": "A logic oven that combines two rows with AND or OR. It links to gates.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A tray-weight hint line on demand (1, 2, 4, 8). Beginners keep their footing.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "Shelf sorting and search in the Bake Book. You find bakes.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Flip several trays with one drag. Large bytes are quick.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "BBP",
+     "title": "Binary Bakery: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A small baker robot slides trays and shows pride or worry without words. It is your companion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "The bakery is on a space station and crew come in between shifts. It gives your theme.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A side-on cutaway of the shop with ovens, shelves and customers. You watch it work.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "Recipes handed to you as chapter rewards that open new bakes. You collect all.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "One regular whose orders spell a message over many nights of play, with no daily requirement. It is your secret signal.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"that is not how you bake\" log for strange correct settings. It rewards poking.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A leave-it-on window view with rain and warm light. It is calm second-screen watching.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A two-baker shift where each controls half the byte. You talk the number out.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Big one-handed tray switches. You can bake from bed.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A night-counter routine card of three small tasks you can tick. It gives a routine you know by heart.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "OM",
+     "title": "Orbit Maths: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A second rocket to a different target with its own checklist. There is more to work out.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A rocket designer where your numbers decide how your own rocket flies. Maths has a visible effect.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A scratchpad per sheet for working. You keep your steps.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A diagram for every sheet showing the quantities named. You picture the problem.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A formula card drawer collected as you meet each one. You look things up.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "An estimate-first prompt that counts a good guess as a bonus. You build number sense.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Unit chips you can drag to check that units cancel. Mistakes are visible.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Show your answer against the right one on a number line when wrong. You see how far off you were.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "An angles and trigonometry stage, optional. It goes further for those who want it.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A replayable launch that uses your checklist results. You watch again.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "A flight phase after launch with a few sheets to reach the target. The story continues.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A larger number pad layout. Phone entry is easier.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A real-figure comparison on each stage with a named source. You connect to real rockets.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A review list of sheets you needed hints on. You know what to practise.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "big",
+       "text": "A make-a-sheet tool checked for enough information. You set your own puzzles.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "OMP",
+     "title": "Orbit Maths: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A silent pad robot that moves parts onto Heron as sheets are ticked. It is your companion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A low-poly launch pad that builds up stage by stage. You see your work.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "One launch crew member who made a past calculation error and is wary, seen over the checklist. No one is all good.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A probe that sends back signals after launch that slowly get strange. It is your space mystery.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A mission patch sticker book per stage and per real figure. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Science-fiction sheets with a clearly invented drive and its own maths. It explains made-up science.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A \"short cut found\" note when you solve in fewer steps than the method. It rewards cleverness.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A two-person checklist where each holds half the figures. You must share.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A one-sheet quick visit. It suits short sessions.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A night-launch palette with a mission-overlay goals window. It is moody and game-like.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "CP",
+     "title": "Circuit Playground: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "An AC mode with a signal source and a scope. You can explore beyond direct current.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A larger board with pan and zoom. You can build bigger projects.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "Logic and transistor parts to build gates from switches. You see where computers come from.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Drag a part to move it with its wires. Rearranging is natural.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Animated current dots with a toggle. You see where current flows.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Save and name several boards. You keep your builds.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Export and import a board as a file. Your work is portable.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Two probe clips that read the voltage between any two points. Measuring is like a real bench.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A live graph of one value over capacitor steps. Change over time is visible.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "Fault-finding jobs where a built board has one broken part. You diagnose.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A schematic view of your board using standard symbols. You learn to read diagrams.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A \"why is it dark?\" helper on request for a lamp. Beginners are not stuck.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A formula readout for Ohm's law on the selected part. The maths appears when you want it.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "A make-a-job tool that stores a reference board and near-misses. You set challenges.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Sourced notes on where each part is used in real devices. Facts on demand.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "CPP",
+     "title": "Circuit Playground: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Your boards power a dark station room: lamps light, fans turn, a door opens. You see the effect.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A broken robot you revive circuit by circuit that reacts without words. It is your companion.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A \"burned it beautifully\" log of funny overloads with no damage kept. It rewards experimenting.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A part tree where finished jobs open branches of new and odd parts. You get a big tree.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "Invented science-fiction parts in a separate labelled drawer with their own rules. You get made-up science explained.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A radio you build that receives more of a mystery message with each better circuit. It is your signal story.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-person bench where one has the job and the other the parts. You talk.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A workshop idle view of your wall with lamps glowing. It suits a second screen.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A tap-to-wire mode with large pins. It works from bed.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A trophy shelf of one token per part and discovery. You collect them all.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "AI",
+     "title": "AI Mistakes: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A make-a-case tool where you train Pip on your own tiny examples and label its mistake. You learn by building one.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A picture of why Pip decided, with the examples it leaned on highlighted. The cause is visible.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "New case kinds with words and simple pictures as data. Mistakes look more varied.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Before-and-after view when you change one example. The answer move is clear.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A guess-the-fix step before you apply it. You predict first.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Field Guide cards with a small diagram each. Kinds are easier to remember.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A compare screen for two mistake kinds that look alike. You tell them apart.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Sort finished cases by kind with a count. You see coverage.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Multi-step cases where fixing one mistake reveals another. You dig deeper.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A plain glossary for training, example, bias and label. Terms are one tap away.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "A chapter based on well-documented real incidents with invented data and named sources. You connect to the world.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A confidence meter on Pip's answers, explained as a toy. You learn that sure is not right.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A card stack view of the training grid on phones. It is easier to read.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "An endless case tray generated and checked so only one kind fits. You keep practising.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A \"what would you do with Pip?\" note per chapter showing several views. You think about use.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "AIP",
+     "title": "AI Mistakes: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Pip as a small robot that shows embarrassment or relief in posture only. You grow fond of it.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Pip's memory of your fixes builds across chapters into an optional story about what it wants to be. It is your gentle character.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "Pip is used on a space station, and each chapter's mistake would have affected a crew member. You help people.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A museum of mistakes, one exhibit per kind, with a percentage. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A \"break Pip\" challenge log for the smallest change that flips an answer. It is build-breaking fun.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A party round where friends argue Fine or Mistake before reveal. It is your banter.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "One-case quick checks. They suit short sessions.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Dry, dark lab-report captions. You get the humour.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Large verdict buttons for one thumb. It plays from bed.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A night-lab theme with Pip's lamp as the only warm light. It is moody.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "MM",
+     "title": "Material Match: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A free design bench where you set requirements and see which materials pass. You explore.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A scatter chart of two properties with each material as a lettered point. Trade-offs are visible.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Compare two or three material cards side by side. Choosing is easier.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A second round of materials with more figures sourced. There is more to collect.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A test rig animation that bends, heats or drops your choice. You see why it failed or held.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Briefs with a cost and weight budget where you minimise one. There is an optimising layer.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A meaning card for each property with an everyday example. Terms are clear.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Pin favourite materials to the top of the shelf. Sorting is faster.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "Show which requirement each material fails, on request. You learn from wrong picks.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "Alloy and composite briefs where you combine two materials with stated rules. You design.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A source link on each figure in one tap. You can check.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A count of valid answers found per brief. There is a reason to revisit.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "An endless order book of generated briefs checked against the table. You keep practising.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A unit switch for the figures. You read them your way.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A compact card list for phones with the needed figures first. Less scrolling.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "MMP",
+     "title": "Material Match: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A workshop robot that tries your part and reacts silently. It is your companion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A low-poly station where each cleared brief installs the part you chose. You see your work.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A sample shelf with a little block of every material and a percentage. You collect them.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "Science-fiction materials in a clearly separate invented drawer with explained properties. You get made-up science.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "A repair story where a damaged ship needs parts and your choices are mentioned later, revisitable. It is your branching story.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"this should not work but does\" log for odd valid picks. It rewards the clever choice.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-person brief: one sees the needs, the other the shelf. You describe materials.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A large crafting tree of parts unlocked by materials. You get many branches.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A one-brief visit button. It suits under 20 minutes.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A warm workshop night theme with one-word buttons. It is comfortable late.",
+       "answered": false
+      }
+     ]
     }
    ]
   },
