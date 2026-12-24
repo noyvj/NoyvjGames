@@ -552,5 +552,23 @@
     update: function (state) { if (floatBox && !floatBox.hidden) fillCodex(floatBody, state); },
   });
 
+  // ---- R4-AFPC-10: above 1800px the run, the tree and the Codex are three columns that stay open ------
+  let codexColumn = null;
+  parts.push({
+    build: function () {
+      const body = V.byId("pc-body");
+      if (!body) return;
+      codexColumn = V.el("aside");
+      codexColumn.id = "view-codex-column";
+      codexColumn.setAttribute("aria-label", "Disaster Codex column");
+      codexColumn.tabIndex = 0;
+      codexColumn.appendChild(V.el("h2", "", "Disaster Codex"));
+      codexColumn.appendChild(V.el("div", "view-codex-column-body"));
+      body.appendChild(codexColumn);
+      body.classList.add("view-has-codex");
+    },
+    update: function (state) { if (codexColumn) fillCodex(codexColumn.lastChild, state); },
+  });
+
   V.onUpdate(start);
 })();
