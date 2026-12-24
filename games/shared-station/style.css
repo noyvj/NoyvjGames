@@ -1,0 +1,146 @@
+/* Shared Station. Every colour is a variable so the light theme (html[data-theme="light"], set by shared/theme.js) is a second set of values. Nothing is
+   told by colour alone: a lit room has a solid edge, a lamp and the word "lit"; a dark one a dashed edge and the word "dark". A calm dark station with
+   faceted rooms and a warm lantern light. */
+:root {
+  --bg: #070912; --bg-top: #151a33; --panel-fill: rgba(14, 17, 34, 0.95); --surface: #151a31;
+  --btn: #1e2546; --btn-primary: #6b4a12; --on-primary: #fff6e2;
+  --line: #2b3358; --edge: #8d99c6; --text: #e8ecff; --muted: #aab3d6;
+  --accent: #ffc86b; --focus: #9fe8ff; --hover-edge: #ffc86b; --warn: #ffbf80; --ok: #ffc86b;
+  --room-dark: #131a30; --room-dark-edge: #7d8ac4; --room-lit: #c98a2e; --room-lit-edge: #ffe3ad; --room-lit-text: #160f02; --hub: #222a4d;
+}
+html[data-theme="light"] {
+  --bg: #eef0f7; --bg-top: #fbfbfe; --panel-fill: rgba(255, 255, 255, 0.97); --surface: #eef1f9;
+  --btn: #e1e6f4; --btn-primary: #7a4e06; --on-primary: #ffffff;
+  --line: #c5cbe2; --edge: #4d5880; --text: #141a30; --muted: #3e4766;
+  --accent: #7a4a00; --focus: #0b4f8a; --hover-edge: #7a4a00; --warn: #8a4500; --ok: #7a4a00;
+  --room-dark: #dfe3f2; --room-dark-edge: #414c78; --room-lit: #ffc34d; --room-lit-edge: #5a3600; --room-lit-text: #1c1100; --hub: #cfd5ec;
+}
+html[data-high-contrast="true"] { --line: #b6bfe4; --edge: #eef1ff; --muted: #eef1ff; --room-dark-edge: #eef1ff; }
+html[data-high-contrast="true"][data-theme="light"] { --line: #2a3150; --edge: #141a30; --muted: #141a30; --room-dark-edge: #141a30; }
+html[data-high-contrast="true"] .panel, html[data-high-contrast="true"] button { border-width: 2px; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: calc(100% * var(--text-scale, 1)); color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; background: var(--bg); }
+body { margin: 0; background: radial-gradient(ellipse at top, var(--bg-top), var(--bg) 60%); color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif; min-height: 100vh; }
+#game { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 3rem; display: block; }
+html[data-theme="light"] #game { background: transparent; border: 0; box-shadow: none; }
+a, html[data-theme="light"] a, html[data-theme="light"] .hub-back-link { color: var(--accent); }
+.hub-back-link { color: var(--accent); text-decoration: underline; font-size: 0.85rem; }
+h1 { margin: 0.3rem 0 0; letter-spacing: 0.16em; font-weight: 300; text-transform: uppercase; font-size: 1.5rem; }
+html[data-theme="light"] h1 { background: none; color: var(--text); -webkit-text-fill-color: currentColor; text-shadow: none; }
+.tagline, .note { color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0; }
+.strong { font-weight: 700; }
+.panel { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.8rem; margin: 0.7rem 0; min-width: 0; }
+html[data-theme="light"] .panel { box-shadow: 0 4px 16px rgba(30, 40, 90, 0.1); }
+.panel h2 { margin: 0 0 0.4rem; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); overflow-wrap: anywhere; }
+h3 { margin: 0.6rem 0 0.3rem; font-size: 1rem; }
+button, input[type="text"], select { font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--edge); border-radius: 8px; padding: 0.4rem 0.8rem; min-height: 44px; min-width: 44px; max-width: 100%; }
+button { cursor: pointer; }
+button:hover { border-color: var(--hover-edge); }
+button.primary { background: var(--btn-primary); color: var(--on-primary); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible, .panel:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 1000; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--surface); color: var(--text); border: 2px solid var(--focus); }
+.skip-link:focus { top: 0.5rem; }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.8rem; }
+.game-toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.toast { min-height: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
+.toast:empty { min-height: 0; margin: 0; }
+.toast.on { background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 0.25rem 0.6rem; }
+.settings-row, .nav-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--btn-primary); vertical-align: middle; }
+.text-size-control { display: inline-flex; gap: 0.3rem; }
+.pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; min-width: 0; max-width: 100%; }
+.pick.wide { flex: 1 1 14rem; }
+.pick.wide input, .pick.wide select { flex: 1 1 10rem; min-width: 0; width: 100%; }
+.problem { color: var(--warn); font-weight: 600; margin: 0.3rem 0; }
+.problem:empty { margin: 0; }
+
+.stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
+.stat { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 0.3rem; text-align: center; min-width: 0; }
+.stat-label { display: block; font-size: 0.64rem; color: var(--muted); line-height: 1.15; overflow-wrap: anywhere; }
+.stat-value { display: block; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.goals { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.85rem; min-width: 0; }
+.goals-list, .next-list, .chip-list, .crew-list, .card-list, .shelf-list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+.light-btn { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.6rem; width: 100%; text-align: left; font-size: 0.85rem; padding: 0.25rem 0.6rem; }
+.light-btn .light-room { color: var(--muted); flex: 1 1 8rem; }
+.bar, .progress-bar { display: inline-block; height: 0.55rem; border: 1px solid var(--edge); border-radius: 3px; overflow: hidden; background: var(--surface); }
+.light-btn .bar { flex: 0 0 4rem; }
+.bar-fill { display: block; height: 100%; background: var(--accent); }
+.chip-list { display: flex; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.crew-list li, .shelf-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem 0.6rem; background: var(--surface); }
+.crew-list li.visited { border-style: double; border-width: 4px; }
+
+/* The station. */
+.station-panel { padding: 0.5rem 0.6rem; }
+.progress-row { display: flex; align-items: center; gap: 0.7rem; font-size: 0.85rem; }
+.progress-bar { flex: 1 1 auto; }
+.station-holder { display: flex; justify-content: center; }
+.ss-station { display: block; width: 100%; max-width: 34rem; aspect-ratio: 1; height: auto; cursor: pointer; }
+.ss-spoke { stroke: var(--line); stroke-width: 6; }
+.ss-hub { fill: var(--hub); stroke: var(--edge); stroke-width: 1.5; }
+.ss-lantern { fill: var(--room-dark); stroke: var(--room-dark-edge); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ss-lantern.lit { fill: var(--room-lit); stroke: var(--room-lit-edge); stroke-dasharray: none; }
+.ss-core { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.ss-module.complete .ss-core { stroke: var(--room-lit-edge); stroke-width: 4; }
+.ss-room polygon { fill: var(--room-dark); stroke: var(--room-dark-edge); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.ss-room.lit polygon { fill: var(--room-lit); stroke: var(--room-lit-edge); stroke-width: 1.8; stroke-dasharray: none; }
+.ss-room text { fill: var(--text); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.ss-room.lit text { fill: var(--room-lit-text); }
+.ss-room .ss-lamp { fill: var(--room-lit-text); }
+.ss-room.fresh polygon { stroke: var(--text); stroke-width: 3; }
+.ss-station:not(.overview) .ss-room.selected polygon { stroke: var(--focus); stroke-width: 4; stroke-dasharray: none; }
+.ss-station.overview .ss-room text { display: none; }
+/* Zoomed on one ring, the neighbours that would poke into the corners are left out. */
+.ss-station:not(.overview) .ss-module:not(.shown), .ss-station:not(.overview) > .ss-spoke, .ss-station:not(.overview) > .ss-hub, .ss-station:not(.overview) > .ss-lantern { visibility: hidden; }
+.ss-ring-name, .ss-ring-count { fill: var(--text); text-anchor: middle; dominant-baseline: central; pointer-events: none; font-size: 12px; font-weight: 700; }
+.ss-station.overview .ss-ring-name { font-size: 17px; }
+.ss-station.overview .ss-ring-count { font-size: 16px; }
+html[data-glow="on"] .ss-room.lit polygon, html[data-glow="on"] .ss-lantern.lit { filter: drop-shadow(0 0 5px var(--room-lit)); }
+
+.ring-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; margin: 0.4rem 0; }
+.ring-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 0.2rem 0.1rem; min-width: 0; font-size: 0.72rem; overflow-wrap: anywhere; }
+.ring-btn[aria-pressed="true"] { border-width: 3px; border-color: var(--focus); }
+.ring-btn.complete { border-style: double; border-width: 4px; border-color: var(--accent); }
+.ring-count { font-size: 0.68rem; color: var(--muted); }
+.room-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.25rem; }
+.room-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; padding: 0.15rem 0; min-width: 0; border-style: dashed; background: var(--room-dark); }
+.room-btn.lit { border-style: solid; background: var(--room-lit); color: var(--room-lit-text); border-color: var(--room-lit-edge); }
+.room-btn.current { border-width: 3px; border-style: solid; border-color: var(--focus); }
+.room-mark { font-size: 0.6rem; white-space: nowrap; }
+.room-card { border: 1px dashed var(--edge); border-radius: 12px; padding: 0.3rem 0.8rem; margin: 0.6rem 0; background: var(--surface); }
+.room-card.lit { border: 2px solid var(--accent); }
+.room-card p { margin: 0.3rem 0; }
+.room-card h3 { margin: 0.1rem 0; font-size: 1.15rem; }
+.kicker { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+.room-state { font-weight: 800; }
+.plaque { font-style: italic; font-size: 1.05rem; }
+.room-card .nav-row button { flex: 1 1 8rem; }
+.scan-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.scan-row .note { flex: 1 1 14rem; margin: 0; }
+.hint-line { margin: 0.4rem 0; font-size: 0.95rem; }
+.visit-banner { border: 3px double var(--accent); }
+
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.how-list { padding-left: 1.2rem; margin: 0.3rem 0 0.8rem; }
+.how-list li { margin: 0.3rem 0; }
+.ach-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border-color: var(--accent); border-width: 2px; }
+.ach-list .tick { display: inline-block; min-width: 4rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
+.ach-list li.earned .tick { border-style: double; border-width: 3px; }
+
+@media (max-width: 640px) {
+  #game { padding: 0.5rem 0.4rem 2.5rem; }
+  .panel { padding: 0.5rem 0.45rem; }
+  .tagline { display: none; }
+  .goals { padding: 0.3rem 0.5rem; }
+  .ring-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .room-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

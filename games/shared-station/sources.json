@@ -1,0 +1,19 @@
+{
+  "game": "shared-station",
+  "updated": "2026-12-24",
+  "research": [],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the station's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API. Sound is off unless you turn it on; there are no audio files."
+    }
+  ]
+}

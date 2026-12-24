@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_light",
+      "label": "First Light",
+      "description": "Light your first room."
+    },
+    {
+      "id": "ten_lights",
+      "label": "Ten Lights",
+      "description": "Light 10 rooms."
+    },
+    {
+      "id": "thirty_lights",
+      "label": "Thirty Lights",
+      "description": "Light 30 rooms."
+    },
+    {
+      "id": "ring_lit",
+      "label": "Ring Lit",
+      "description": "Light every room of one ring."
+    },
+    {
+      "id": "three_rings",
+      "label": "Three Rings",
+      "description": "Light three whole rings."
+    },
+    {
+      "id": "whole_station",
+      "label": "Whole Station",
+      "description": "Light all 60 rooms."
+    },
+    {
+      "id": "all_games_seen",
+      "label": "All Games Seen",
+      "description": "Have a lit room from 10 different games."
+    },
+    {
+      "id": "card_sent",
+      "label": "Card Sent",
+      "description": "Make a Station Card."
+    },
+    {
+      "id": "first_visit",
+      "label": "First Visit",
+      "description": "Visit a friend's station or a sample crew."
+    },
+    {
+      "id": "all_crews",
+      "label": "All Three Crews",
+      "description": "Visit all three sample crews."
+    },
+    {
+      "id": "guest_shelf",
+      "label": "Guest Shelf",
+      "description": "Receive a wave (a sample crew waves back when you wave)."
+    },
+    {
+      "id": "waved_back",
+      "label": "Waved Back",
+      "description": "Leave a wave on a station you are visiting."
+    },
+    {
+      "id": "quiet_corner",
+      "label": "Quiet Corner",
+      "description": "Look into all 60 rooms."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open every step of a suggestion for one room."
+    }
+  ]
+}
