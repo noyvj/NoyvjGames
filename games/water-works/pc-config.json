@@ -1,0 +1,126 @@
+{
+  "windows": [
+    [
+      "atlas-panel",
+      "atlas-toggle-button",
+      "Valley Atlas"
+    ],
+    [
+      "book-panel",
+      "book-toggle-button",
+      "Voices Book"
+    ],
+    [
+      "achievements-panel",
+      "achievements-toggle-button",
+      "Achievements"
+    ],
+    [
+      "changelog-panel",
+      "changelog-toggle-button",
+      "What's New"
+    ],
+    [
+      "settings-panel",
+      "settings-toggle-button",
+      "Settings"
+    ],
+    [
+      "info-page-panel",
+      "info-page-toggle-button",
+      "About Water Works"
+    ]
+  ],
+  "toolbar": {
+    "icons": [
+      [
+        "atlas-toggle-button",
+        "🗺️"
+      ],
+      [
+        "book-toggle-button",
+        "📓"
+      ],
+      [
+        "achievements-toggle-button",
+        "🏆"
+      ],
+      [
+        "settings-toggle-button",
+        "⚙️"
+      ]
+    ],
+    "menu": [
+      {
+        "heading": "Help",
+        "ids": [
+          "tutorial-restart-button",
+          "info-page-toggle-button",
+          "credits-link"
+        ]
+      },
+      {
+        "heading": "Records",
+        "ids": [
+          "changelog-toggle-button"
+        ]
+      }
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [
+      ".hub-back-link",
+      "h1",
+      ".game-toolbar"
+    ],
+    "stagebar": [
+      "#stats",
+      "#toast"
+    ],
+    "stage": [
+      "#table-panel"
+    ],
+    "side": [
+      "#works-panel",
+      "#voices-panel",
+      "#hint-box",
+      "#goals",
+      "#difficulty-panel",
+      "#tally-line"
+    ],
+    "hidden": [
+      ".tagline"
+    ]
+  },
+  "readouts": [],
+  "side_label": "Works, voices and suggestions",
+  "hints": [
+    [
+      "1-9",
+      "Buy or remove"
+    ],
+    [
+      "Y",
+      "Other year"
+    ],
+    [
+      "U",
+      "Undo"
+    ],
+    [
+      "H",
+      "Suggestion"
+    ],
+    [
+      "Esc",
+      "Menu"
+    ],
+    [
+      "?",
+      "All shortcuts"
+    ]
+  ],
+  "notify": null
+}
