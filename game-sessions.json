@@ -46,6 +46,8 @@
     "robot-repair-shop": "medium",
     "robot-script": "medium",
     "rule-finder": "medium",
+    "saboteur-puzzle": "short",
+    "shared-station": "short",
     "signal": "short",
     "slingshot": "medium",
     "sol": "long",

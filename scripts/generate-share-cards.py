@@ -93,6 +93,8 @@ THEMES = {
     "anomaly-catalogue": (["#1b2030", "#0b0d12"], "stars", "#a9c8ff", "#141a24", ("letter", "A", "#ffffff")),
     "food-bank": (["#2a1f17", "#120e0b"], "stars", "#ffcf7a", "#141a24", ("letter", "F", "#ffffff")),
     "housing-board": (["#2c241d", "#14110f"], "stars", "#f0c580", "#141a24", ("letter", "H", "#ffffff")),
+    "shared-station": (["#151a33", "#070912"], "stars", "#ffc86b", "#141a24", ("letter", "S", "#ffffff")),
+    "saboteur-puzzle": (["#1a2233", "#080a14"], "stars", "#7f9bd1", "#141a24", ("letter", "S", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

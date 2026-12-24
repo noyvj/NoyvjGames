@@ -2964,3 +2964,29 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #f0c580;
 }
+
+/* Shared Station: registered by scripts/register_game.py; colours from games/shared-station/register.json. */
+.title-card-thumb--shared-station {
+  --thumb-glow: #ffc86b;
+  background: radial-gradient(circle at 50% 45%, #ffc86b33 0 30%, transparent 31%), linear-gradient(160deg, #151a33 0%, #070912 100%);
+}
+.title-card-thumb--shared-station::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffc86b;
+}
+
+/* Saboteur Puzzle: registered by scripts/register_game.py; colours from games/saboteur-puzzle/register.json. */
+.title-card-thumb--saboteur-puzzle {
+  --thumb-glow: #7f9bd1;
+  background: radial-gradient(circle at 50% 45%, #7f9bd133 0 30%, transparent 31%), linear-gradient(160deg, #1a2233 0%, #080a14 100%);
+}
+.title-card-thumb--saboteur-puzzle::before {
+  content: "S";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #7f9bd1;
+}

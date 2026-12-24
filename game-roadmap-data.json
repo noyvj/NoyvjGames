@@ -10,30 +10,30 @@
       ]
     },
     "ai-mistakes": {
-      "commit_count": 10,
+      "commit_count": 11,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "AI Mistakes: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
         "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 7: Desktop boot and wrap-up"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "anomaly-catalogue": {
-      "commit_count": 5,
+      "commit_count": 7,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Milestone 7: Anomaly Catalogue Desktop boot and wrap-up",
-        "Milestones 5-6: Anomaly Catalogue standard kit and 14 achievements",
-        "Milestones 2-4: Anomaly Catalogue room UI, filing and saves, Field Catalogue binder, hints and goals"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
+        "Milestone 7: Anomaly Catalogue Desktop boot and wrap-up"
       ]
     },
     "binary-bakery": {
-      "commit_count": 10,
+      "commit_count": 12,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 7: Desktop boot and wrap-up"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Binary Bakery: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "canopy": {
@@ -64,12 +64,12 @@
       ]
     },
     "circuit-playground": {
-      "commit_count": 10,
+      "commit_count": 12,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 7: Desktop boot and wrap-up"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Circuit Playground: Easy/Normal/Hard choice for the hint ladder (AN-17)",
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "constellations": {
@@ -107,21 +107,21 @@
       ]
     },
     "derelict-garden": {
-      "commit_count": 10,
+      "commit_count": 11,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
-        "Derelict Garden: add the shared achievement and level sound cues and say in Sources that they are generated",
-        "Milestone 7: Derelict Garden Desktop boot, register.json and docs (not registered on the hub)"
+        "Derelict Garden: add the shared achievement and level sound cues and say in Sources that they are generated"
       ]
     },
     "drift": {
-      "commit_count": 147,
+      "commit_count": 149,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Merge Drift batch (GI-4, GI-8, GI-9, GI-10, GI-12, GI-16, GI-28, I-2, I-6)",
-        "Drift GI-9: make Hard Mode harder by slowing integration"
+        "Merge branch 'main' into worktree-agent-a54fded8b7192cfa7",
+        "Drift I-7: Desktop Town view (pan/zoom, round lighting, arrival dots along roads, keyboard, motion settings)",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "evidence-hunt": {
@@ -134,28 +134,30 @@
       ]
     },
     "fog-rescue": {
-      "commit_count": 8,
+      "commit_count": 9,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
-        "Milestone 7: Fog Rescue Desktop boot, register.json and docs",
-        "Milestone 6: Fog Rescue fourteen achievements with manifest and reachability tests"
+        "Milestone 7: Fog Rescue Desktop boot, register.json and docs"
       ]
     },
     "food-bank": {
-      "commit_count": 7,
+      "commit_count": 9,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Milestone 7: Food Bank Desktop boot and wrap-up",
-        "Milestone 6: Food Bank achievements",
-        "Milestone 5: Food Bank standard kit"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
+        "Milestone 7: Food Bank Desktop boot and wrap-up"
       ]
     },
     "glitch-hunter": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 6,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Glitch Hunter Desktop boot, registration data and docs",
+        "Milestone 6: Glitch Hunter achievements manifest and reachability test",
+        "Milestone 5: Glitch Hunter standard kit checks (shell, browser, narrow screen)"
       ]
     },
     "grid": {
@@ -177,21 +179,21 @@
       ]
     },
     "herd": {
-      "commit_count": 156,
+      "commit_count": 158,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Herd: correct a comment about the work split's curve",
-        "Herd: fit the work split on a phone and word the missing median honestly"
+        "Merge main; keep main's F-12, add only its gaps; keep GF-6",
+        "F-12: offline-first polish, starting with Herd; GF-6: Herd Ranch of the Week",
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
       ]
     },
     "housing-board": {
-      "commit_count": 6,
+      "commit_count": 8,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Milestone 7: Housing Board Desktop boot, register.json, favicon and docs (QI-20-7)",
-        "Milestone 6: Housing Board 14 achievements, manifest and reachability test (QI-20-6)",
-        "Milestone 5: Housing Board standard kit: sources, What's New, kit tests (QI-20-5)"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
+        "Milestone 7: Housing Board Desktop boot, register.json, favicon and docs (QI-20-7)"
       ]
     },
     "hull-repair": {
@@ -211,37 +213,39 @@
       ]
     },
     "last-line": {
-      "commit_count": 13,
+      "commit_count": 17,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 10: Onboarding, mobile, performance and Desktop boot"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Merge main into the leaderboard work (T-2, S-2)",
+        "Last Line: local-AI notes and the example browser test (fixes two failing shared checks)"
       ]
     },
     "lexis": {
-      "commit_count": 62,
+      "commit_count": 63,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Lexis: Easy/Normal/Hard choice, page only (AN-17)",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "lighthouse": {
-      "commit_count": 58,
+      "commit_count": 59,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Lighthouse: Easy/Normal/Hard choice, page only (AN-17)",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "loadout-lab": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 8,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Loadout Lab Desktop boot and wrap-up",
+        "Milestone 6: Loadout Lab achievements",
+        "Milestone 5: Loadout Lab standard kit"
       ]
     },
     "logic-gates": {
@@ -254,39 +258,39 @@
       ]
     },
     "loop": {
-      "commit_count": 123,
+      "commit_count": 124,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "FY-36: Loop material cards link their article, look like cards, report partial live reads",
         "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Loop and Grid batch: precache; next-up chip in the last four games; tick GH-7, GH-26, GH-27, H-11, H-24, GC-29, GC-7, R4-GR-3; FOR-YOU Gr9, Gr10, Lo8",
-        "Loop H-24 (Loop part): the shared next-up achievement chip"
+        "Loop and Grid batch: precache; next-up chip in the last four games; tick GH-7, GH-26, GH-27, H-11, H-24, GC-29, GC-7, R4-GR-3; FOR-YOU Gr9, Gr10, Lo8"
       ]
     },
     "material-match": {
-      "commit_count": 10,
+      "commit_count": 12,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 7: Desktop boot and wrap-up"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Material Match: Easy/Normal/Hard choice for the hint ladder (AN-17)",
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "memory-archivist": {
-      "commit_count": 9,
+      "commit_count": 11,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Memory Archivist: difficulty note matches the game (no medals here)",
-        "Milestone 7: Memory Archivist Desktop boot and wrap-up",
-        "Milestone 6: Memory Archivist achievements"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Register Memory Archivist, Anomaly Catalogue, Food Bank and Housing Board (51 games); hub row tests read index.html; tick QI-18 to QI-21; FOR-YOU Mr1, An1, Fb1, Fb2, Hb1, Hb2",
+        "Memory Archivist: difficulty note matches the game (no medals here)"
       ]
     },
     "mirror-lab": {
-      "commit_count": 29,
+      "commit_count": 30,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "night-cameras": {
@@ -297,30 +301,30 @@
       ]
     },
     "orbit-maths": {
-      "commit_count": 10,
+      "commit_count": 11,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 7: Desktop boot and wrap-up"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "overclock": {
-      "commit_count": 12,
+      "commit_count": 15,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 8: phone layout, accessibility and performance"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Merge main into the leaderboard work (T-2, S-2)",
+        "Milestone 10: opt-in leaderboard and Desktop boot (Overclock, S-2)"
       ]
     },
     "pattern-match": {
-      "commit_count": 10,
+      "commit_count": 12,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 7: Desktop boot, register.json, docs; keyboard focus kept on rebuilt tabs"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Pattern Match: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "picture-grid": {
@@ -342,21 +346,21 @@
       ]
     },
     "query-the-archive": {
-      "commit_count": 10,
+      "commit_count": 12,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Milestone 7: Desktop boot and wrap-up (Query the Archive: pc.html, register.json, docs)"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Query the Archive: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "radio-decode": {
-      "commit_count": 14,
+      "commit_count": 15,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
-        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
+        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
       ]
     },
     "reaction-bench": {
@@ -369,53 +373,57 @@
       ]
     },
     "repair-the-ships-code": {
-      "commit_count": 13,
+      "commit_count": 15,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "Test line rewrites at 320px and by keyboard"
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
+        "Repair the Ship's Code: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "robot-repair-shop": {
-      "commit_count": 14,
+      "commit_count": 15,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
-        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
+        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test"
       ]
     },
     "robot-script": {
-      "commit_count": 54,
+      "commit_count": 55,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "FY-D7 (Robot Script): repeat, until and if blocks get the hold-and-drag grip",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "rule-finder": {
-      "commit_count": 29,
+      "commit_count": 31,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
-        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
+        "Rule Finder: keep the Desktop page from scrolling with the Difficulty panel (AN-17)",
+        "Rule Finder: Easy/Normal/Hard choice for the suggestion ladder (AN-17)",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
       ]
     },
     "saboteur-puzzle": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 6,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Saboteur Puzzle: local-AI notes and the browser test example",
+        "Milestone 3 to 7: chapters, Endless, standard kit, achievements, Desktop boot, tests; contradiction check judges only marked things",
+        "Milestone 2: case desk page (sheet, deck plan, notebook, scratch grid, naming, result, save contract)"
       ]
     },
     "shared-station": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 6,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Desktop boot, register.json, docs",
+        "Milestone 6: 14 achievements, panel and toast, manifest and reachability tests",
+        "Milestone 5: standard kit checks (tutorial, keyboard help, themes, contrast, shell)"
       ]
     },
     "signal": {
@@ -437,12 +445,12 @@
       ]
     },
     "sol": {
-      "commit_count": 113,
+      "commit_count": 114,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "SOL: Easy/Normal/Hard choice, page only (AN-17)",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "space-museum": {
@@ -453,12 +461,12 @@
       ]
     },
     "station-medic": {
-      "commit_count": 78,
+      "commit_count": 80,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
-        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
+        "FY-D4 (Station Medic): shared replay format with a read-only Replay panel",
+        "LZ-5 (Station Medic): chapters 2-8 load when first opened",
+        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
       ]
     },
     "stranded": {
@@ -471,12 +479,12 @@
       ]
     },
     "teach-the-machine": {
-      "commit_count": 25,
+      "commit_count": 26,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Teach the Machine: Easy/Normal/Hard choice for the hint ladder (AN-17)",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "terminal-logs": {
@@ -487,12 +495,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 146,
+      "commit_count": 148,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Thaw GG-7 (part): a daily Cold Case with warm start temperatures and one twist",
-        "Thaw G-10: keyboard-only audit; presses never drop focus and every control shows a ring"
+        "Thaw GG-3: Station upgrades (research credits from ladder runs and Cold Cases, four upgrades on the shared skill tree)",
+        "Thaw GG-7: wire the daily Cold Case's community comparison (write-only cold_case save block, field cold_case.saved)",
+        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
       ]
     },
     "the-quiet-program": {
@@ -510,12 +518,12 @@
       ]
     },
     "tide": {
-      "commit_count": 118,
+      "commit_count": 122,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Merge social batch (FY-55 friend run codes, FY-D5, CH-6 claim reports, Y-11 feed, Z-8 cameos, C-25 Grid grade); tick C-25, Z-8, Y-11, CH-6, FY-D5; FOR-YOU So1-So4",
-        "Loop and Grid batch: precache; next-up chip in the last four games; tick GH-7, GH-26, GH-27, H-11, H-24, GC-29, GC-7, R4-GR-3; FOR-YOU Gr9, Gr10, Lo8"
+        "FY-22/23: keep the new Tide styles above the light-theme-only section",
+        "FY-23: Tide achievements as medal cards with shape and words",
+        "FY-22: Tide plain labels for acidity, lag and dampening with the science in a tooltip"
       ]
     },
     "trade-empire": {
@@ -536,24 +544,24 @@
       ]
     },
     "water-works": {
-      "commit_count": 7,
+      "commit_count": 8,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "Register Fog Rescue, Water Works and Derelict Garden (47 games); tick QI-15, QI-16, QI-17; FOR-YOU Fg-R1, Fg-R2, Ww1, Ww2, Dg1",
-        "Milestone 7: Water Works Desktop boot, register.json, favicon and docs (QI-16-7)",
-        "Milestone 6: Water Works 14 achievements, manifest and reachability test (QI-16-6)"
+        "Milestone 7: Water Works Desktop boot, register.json, favicon and docs (QI-16-7)"
       ]
     },
     "zero-g-shift": {
-      "commit_count": 17,
+      "commit_count": 18,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
         "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound",
-        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap"
+        "Tests: favicons live in the root icons folder after hub registration; Reaction Bench is registered; skip the hub tour in the challenge-note test"
       ]
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 3000
+  "total_commits": 3090
 }

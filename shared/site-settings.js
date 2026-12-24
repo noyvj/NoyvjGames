@@ -108,6 +108,8 @@
     "anomaly-catalogue": { scale: "anomaly-catalogue-text-scale", motion: "anomaly-catalogue-reduced-motion" },
     "food-bank": { scale: "food-bank-text-scale", motion: "food-bank-reduced-motion" },
     "housing-board": { scale: "housing-board-text-scale", motion: "housing-board-reduced-motion" },
+    "shared-station": { scale: "shared-station-text-scale", motion: "shared-station-reduced-motion" },
+    "saboteur-puzzle": { scale: "saboteur-puzzle-text-scale", motion: "saboteur-puzzle-reduced-motion" },
     "stranded": { scale: "stranded-text-scale", motion: "stranded-reduced-motion" },
     "station-medic": { scale: "station-medic-text-scale", motion: "station-medic-reduced-motion" },
     "hull-repair": { scale: "hull-repair-text-scale", motion: "hull-repair-reduced-motion" },

@@ -247,6 +247,18 @@
    "pyodide_ms": 4540,
    "total_kb": 5845.4
   },
+  "saboteur-puzzle": {
+   "first_interactive_ms": 5967,
+   "own_kb": 581.3,
+   "pyodide_ms": 5956,
+   "total_kb": 6021.7
+  },
+  "shared-station": {
+   "first_interactive_ms": 3344,
+   "own_kb": 517.4,
+   "pyodide_ms": 3320,
+   "total_kb": 5957.7
+  },
   "signal": {
    "first_interactive_ms": 1260,
    "own_kb": 301.7,
