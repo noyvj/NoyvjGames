@@ -39,3 +39,14 @@ def test_a_reset_empties_the_queue_and_it_is_never_saved(game_env):
     assert "tend_queue" not in module.get_state()
     module.reset_session()
     assert module.tend_queue_length() == 0
+
+
+def test_tend_all_puts_recovering_plots_first_and_names_the_bare_ones(game_env):
+    module = game_env.module
+    module.plots[0].state = "bare"
+    module.plots[5].state = "replanting"
+    module.plots[5].replant_ticks_remaining = 30
+    text = module.queue_tend_all()
+    assert "Queued Tend for 35 plots" in text and "1 bare plot skipped" in text
+    assert module.plots[5].tend_ticks_left > 0
+    assert "Nothing new" in module.queue_tend_all()

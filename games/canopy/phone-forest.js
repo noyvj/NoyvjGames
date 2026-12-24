@@ -225,6 +225,77 @@
     target.addEventListener("touchcancel", end);
   }
 
+  // --- R4-CAMO-10: pull down on the handle above the forest for Tend All ------------------------------------------
+  // A pull only opens the question: the queue is started by a tap (a swipe downwards must never spend anything).
+  var pull = null;
+  var allBox = null;
+
+  function closeAll() {
+    if (!allBox) return;
+    allBox.remove();
+    allBox = null;
+    document.removeEventListener("keydown", allKey, true);
+    if (pull) pull.focus({ preventScroll: true });
+  }
+
+  function allKey(e) {
+    if (e.key !== "Escape") return;
+    e.preventDefault();
+    e.stopPropagation();
+    closeAll();
+  }
+
+  function askTendAll() {
+    if (allBox) return;
+    allBox = document.createElement("div");
+    allBox.id = "tend-all-sheet";
+    allBox.className = "tend-all-sheet";
+    allBox.setAttribute("role", "dialog");
+    allBox.setAttribute("aria-label", "Tend all");
+    var text = document.createElement("p");
+    text.setAttribute("role", "status");
+    text.textContent = "Tend every standing plot, one after another?";
+    var go = button("Tend all", "Queue Tend on every standing plot", function () {
+      text.textContent = String(python("queue_tend_all") || "The forest is still loading.");
+      go.hidden = true;
+      cancel.textContent = "Done";
+      cancel.setAttribute("aria-label", "Close");
+      cancel.focus();
+    });
+    var cancel = button("Not now", "Close without queueing anything", closeAll);
+    allBox.appendChild(text);
+    allBox.appendChild(go);
+    allBox.appendChild(cancel);
+    document.body.appendChild(allBox);
+    document.addEventListener("keydown", allKey, true);
+    go.focus();
+  }
+
+  function pullHandle() {
+    var handle = button("\u2b07 Pull down: Tend all", "Tend all standing plots", askTendAll);
+    handle.id = "tend-all-pull";
+    handle.className = "secondary tend-all-pull";
+    var startY = null;
+    handle.addEventListener("touchstart", function (e) { startY = e.touches[0].clientY; }, { passive: true });
+    handle.addEventListener("touchmove", function (e) {
+      if (startY === null) return;
+      var drop = Math.max(0, Math.min(48, e.touches[0].clientY - startY));
+      handle.style.transform = "translateY(" + drop + "px)";
+    }, { passive: true });
+    function release(e) {
+      var far = startY !== null && e.type === "touchend" && e.changedTouches[0].clientY - startY > 40;
+      startY = null;
+      handle.style.transform = "";
+      if (far) {
+        e.preventDefault();
+        askTendAll();
+      }
+    }
+    handle.addEventListener("touchend", release);
+    handle.addEventListener("touchcancel", release);
+    return handle;
+  }
+
   function mount() {
     if (viewport) return;
     tools = document.createElement("div");
@@ -241,10 +312,12 @@
     stop.hidden = true;
     tools.appendChild(row);
     tools.appendChild(stop);
+    pull = pullHandle();
     viewport = document.createElement("div");
     viewport.id = "forest-viewport";
     viewport.className = "forest-viewport";
     grid.parentNode.insertBefore(tools, grid);
+    grid.parentNode.insertBefore(pull, grid);
     grid.parentNode.insertBefore(viewport, grid);
     viewport.appendChild(grid);
     viewport.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -258,6 +331,9 @@
     viewport.parentNode.insertBefore(grid, viewport);
     viewport.remove();
     tools.remove();
+    closeAll();
+    pull.remove();
+    pull = null;
     viewport = null;
     tools = null;
     pair = null;

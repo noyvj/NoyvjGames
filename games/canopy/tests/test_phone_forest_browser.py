@@ -85,3 +85,21 @@ def test_tend_row_button_is_the_tap_and_keyboard_way(base):
         assert page.evaluate("window.pyodide.globals.get('tend_queue_length')()") == 5
         assert page.page_errors == []
         browser.close()
+
+
+def test_pulling_the_handle_asks_first_and_a_tap_queues_the_whole_forest(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320)
+        page.eval_on_selector("#tend-all-pull", "e => e.scrollIntoView({block: 'center'})")
+        x, y, w, h = box(page, "#tend-all-pull")
+        x, y = x + w / 2, y + h / 2
+        touch(page, [[(x, y)], [(x, y + 30)], [(x, y + 70)]])
+        page.wait_for_selector("#tend-all-sheet")
+        assert page.evaluate("window.pyodide.globals.get('tend_queue_length')()") == 0, "the pull alone queues nothing"
+        page.click("#tend-all-sheet button[aria-label='Queue Tend on every standing plot']")
+        assert "Queued Tend for 36 plots" in page.inner_text("#tend-all-sheet")
+        assert page.evaluate("window.pyodide.globals.get('tend_queue_length')()") == 35
+        page.keyboard.press("Escape")
+        assert page.query_selector("#tend-all-sheet") is None
+        assert page.page_errors == []
+        browser.close()

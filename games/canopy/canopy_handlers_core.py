@@ -13,7 +13,7 @@ from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best
 from canopy_regions import note_wetland_wildlife, wetland_plot_coordinate_label, wetland_plot_flooded
 from canopy_renderer import render, reset_session
 from canopy_rules import (
-    BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
+    BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, REPLANTING, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
     SPECIES_MANGROVE, SPECIES_STANDARD, species_planted,
 )
 from canopy_survey import _leave_survey_mode, _survey_find, survey_can_queue, survey_queue
@@ -163,6 +163,21 @@ def queue_tend_row(index=None):
         return 0
     first = index - index % runstate.GRID_COLS
     return queue_tend(range(first, min(first + runstate.GRID_COLS, len(runstate.plots))))
+
+
+def queue_tend_all():
+    """R4-CAMO-10: queues Tend on every standing or recovering plot (recovering ones first, they gain the most) and
+    says in one short line what that changed. Nothing about Tend itself changes: one plot at a time."""
+    order = sorted(range(len(runstate.plots)), key=lambda i: runstate.plots[i].state != REPLANTING)
+    bare = sum(1 for plot in runstate.plots if not plot.blocked and plot.state == BARE)
+    added = queue_tend(order)
+    if added:
+        text = f"Queued Tend for {added} plot{'s' if added != 1 else ''}. Tend works on one plot at a time, so the queue carries on by itself."
+    else:
+        text = "Nothing new to queue: every standing plot is already tended or waiting."
+    if bare:
+        text += f" {bare} bare plot{'s' if bare != 1 else ''} skipped: replant first."
+    return text
 
 
 def clear_tend_queue():
