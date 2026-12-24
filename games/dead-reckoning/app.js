@@ -837,10 +837,11 @@
   };
   function wireDifficulty() {
     if (!window.NoyvjDifficulty) return;
-    window.NoyvjDifficulty.mount("#difficulty-slot", {
+    var ui = window.NoyvjDifficulty.mount("#difficulty-slot", {
       game: "dead-reckoning", collapsible: true, descriptions: DIFF_TEXT,
       note: "Normal is the game as designed. Every chart, star and achievement is open at every level, and you can change your mind at any time.",
     });
+    if (window.NOYVJ_LAYOUT === "pc" && ui) ui.element.querySelector("details").open = false;   // the Desktop page does not scroll
     window.NoyvjDifficulty.onChange(function (d) { if (d.game === "dead-reckoning" && engine && view) send({ action: "open" }); });
   }
 
