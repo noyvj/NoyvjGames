@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 485/992 items checked off (48.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 505/992 items checked off (50.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -30,8 +30,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | CLPC. Chronicle: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | CLMO. Chronicle: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
-| OCPC. Overclock: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| OCMO. Overclock: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | PA. Aftermath: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PD. Drift: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PE. Trade Empire: made for you | 0/7 | 0% | ░░░░░░░░░░ |
@@ -66,8 +64,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 47 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, UNPC, UNMO, LLPC, LLMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 469/469 | 100% | ██████████ |
-| **All sections** | **485/992** | **48.9%** | █████░░░░░ |
+| **Done: 49 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 489/489 | 100% | ██████████ |
+| **All sections** | **505/992** | **50.9%** | █████░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1358,31 +1356,31 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-OCPC-1: (big) Let you drag modules around the ring with a ring-shaped drop zone that shows the neighbour effects as you hover. Arranging the machine feels hands-on. [local AI: after the game is built]
-- [ ] R4-OCPC-2: (small) Show a hover card on a module with its neighbour bonuses and what firing it would do now. You see why an arrangement works. [local AI: after the game is built]
-- [ ] R4-OCPC-3: (small) Show a hover preview on an enemy intent that shows the damage after your current ring. You can plan against the real result. [local AI: after the game is built]
-- [ ] R4-OCPC-4: (small) Let arrow keys select a slot, Enter swap with the next, O overclock and Space end the turn. A whole fight can be played from the keyboard. [local AI: after the game is built]
-- [ ] R4-OCPC-5: (small) Show the next three firing modules as a strip above the ring that updates as you swap. You see the rotation before it happens. [local AI: after the game is built]
-- [ ] R4-OCPC-6: (small) Add Ctrl+Z to undo the two adjustments within a turn. You can try a swap and take it back. [local AI: after the game is built]
-- [ ] R4-OCPC-7: (big) Add a parts catalogue window with filters, detail cards and the modules you have found. You can browse your toolbox like a mod list. [local AI: after the game is built]
-- [ ] R4-OCPC-8: (small) Show heat as a big vertical gauge with a ghost marker for the heat after an overclock. You see the risk before you take it. [Claude: backend]
-- [ ] R4-OCPC-9: (small) Dock the fight log as a side panel where a click on a line highlights what happened. You can review a turn. [local AI: after the game is built]
-- [ ] R4-OCPC-10: (small) Let the mouse wheel over a slot cycle through the modules you own, with a hover card for each. You try combinations quickly. [local AI: after the game is built]
+- [x] R4-OCPC-1: (big) Let you drag modules around the ring with a ring-shaped drop zone that shows the neighbour effects as you hover. Arranging the machine feels hands-on. [local AI: after the game is built]
+- [x] R4-OCPC-2: (small) Show a hover card on a module with its neighbour bonuses and what firing it would do now. You see why an arrangement works. [local AI: after the game is built]
+- [x] R4-OCPC-3: (small) Show a hover preview on an enemy intent that shows the damage after your current ring. You can plan against the real result. [local AI: after the game is built]
+- [x] R4-OCPC-4: (small) Let arrow keys select a slot, Enter swap with the next, O overclock and Space end the turn. A whole fight can be played from the keyboard. [local AI: after the game is built]
+- [x] R4-OCPC-5: (small) Show the next three firing modules as a strip above the ring that updates as you swap. You see the rotation before it happens. [local AI: after the game is built]
+- [x] R4-OCPC-6: (small) Add Ctrl+Z to undo the two adjustments within a turn. You can try a swap and take it back. [local AI: after the game is built]
+- [x] R4-OCPC-7: (big) Add a parts catalogue window with filters, detail cards and the modules you have found. You can browse your toolbox like a mod list. [local AI: after the game is built]
+- [x] R4-OCPC-8: (small) Show heat as a big vertical gauge with a ghost marker for the heat after an overclock. You see the risk before you take it. [Claude: backend]
+- [x] R4-OCPC-9: (small) Dock the fight log as a side panel where a click on a line highlights what happened. You can review a turn. [local AI: after the game is built]
+- [x] R4-OCPC-10: (small) Let the mouse wheel over a slot cycle through the modules you own, with a hover card for each. You try combinations quickly. [local AI: after the game is built]
 
 ## OCMO. Overclock: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-OCMO-1: (small) Swap two modules by tapping one and then its neighbour, or by dragging between them. Two ways to swap suit different thumbs. [local AI: after the game is built]
-- [ ] R4-OCMO-2: (big) Make the ring fill the phone width with enemy intents in a row above and actions in a thumb bar below. A fight fits one portrait screen. [local AI: after the game is built]
-- [ ] R4-OCMO-3: (small) Add a thump when a module fires and a rising buzz as heat grows, where the browser allows. The reactor is felt. [local AI: after the game is built]
-- [ ] R4-OCMO-4: (small) Long-press a module to open its card in a bottom sheet. Detail comes without a hover. [local AI: after the game is built]
-- [ ] R4-OCMO-5: (small) Show enemy intents as a swipeable row of three cards that expand into a damage preview on tap. Threat reading is thumb-sized. [local AI: after the game is built]
-- [ ] R4-OCMO-6: (small) Add a Lock-in bar and an Undo button at thumb height so swaps show at once but only count when you lock them in. Mis-taps cost nothing. [local AI: after the game is built]
-- [ ] R4-OCMO-7: (small) Show heat as a thick vertical bar down the screen edge. The main risk is always at the edge of your eye. [local AI: after the game is built]
-- [ ] R4-OCMO-8: (small) Use a slide-to-confirm control for Overclock so a stray tap cannot trigger it. A risky action needs a deliberate gesture. [local AI: after the game is built]
-- [ ] R4-OCMO-9: (small) Add a fast-fights toggle that skips animation and shows only results. Short sessions get faster. [local AI: after the game is built]
-- [ ] R4-OCMO-10: (small) Add a dim cockpit theme with large modules. Bed-time fights are easy on the eyes. [local AI: after the game is built]
+- [x] R4-OCMO-1: (small) Swap two modules by tapping one and then its neighbour, or by dragging between them. Two ways to swap suit different thumbs. [local AI: after the game is built]
+- [x] R4-OCMO-2: (big) Make the ring fill the phone width with enemy intents in a row above and actions in a thumb bar below. A fight fits one portrait screen. [local AI: after the game is built]
+- [x] R4-OCMO-3: (small) Add a thump when a module fires and a rising buzz as heat grows, where the browser allows. The reactor is felt. [local AI: after the game is built]
+- [x] R4-OCMO-4: (small) Long-press a module to open its card in a bottom sheet. Detail comes without a hover. [local AI: after the game is built]
+- [x] R4-OCMO-5: (small) Show enemy intents as a swipeable row of three cards that expand into a damage preview on tap. Threat reading is thumb-sized. [local AI: after the game is built]
+- [x] R4-OCMO-6: (small) Add a Lock-in bar and an Undo button at thumb height so swaps show at once but only count when you lock them in. Mis-taps cost nothing. [local AI: after the game is built]
+- [x] R4-OCMO-7: (small) Show heat as a thick vertical bar down the screen edge. The main risk is always at the edge of your eye. [local AI: after the game is built]
+- [x] R4-OCMO-8: (small) Use a slide-to-confirm control for Overclock so a stray tap cannot trigger it. A risky action needs a deliberate gesture. [local AI: after the game is built]
+- [x] R4-OCMO-9: (small) Add a fast-fights toggle that skips animation and shows only results. Short sessions get faster. [local AI: after the game is built]
+- [x] R4-OCMO-10: (small) Add a dim cockpit theme with large modules. Bed-time fights are easy on the eyes. [local AI: after the game is built]
 
 ## LGPC. Logic Gates: PC view
 
