@@ -30,7 +30,7 @@ from thaw_panels import (
     render_climate_scientist, render_info_page, update_changelog_display, update_community_compare_panel,
 )
 from thaw_presets import (
-    PRESET_WEIGHTS, _guard_spend, _preset_spend, apply_custom_preset, apply_preset, custom_preset_weights,
+    _guard_spend, _preset_weights, _preset_spend, apply_custom_preset, apply_preset, custom_preset_weights,
     render_confirm_threshold, save_custom_preset, set_confirm_threshold, set_hard_mode,
 )
 from thaw_readouts import (
@@ -49,6 +49,7 @@ from thaw_sciencelog import (
     science_log, science_log_text, set_log_filter, set_log_pinned, set_log_query,
 )
 from thaw_settingscode import export_settings_code, import_settings_code, settings_code_message
+from thaw_station import station_owns
 from thaw_timeline import UNDO_COST, can_undo, render_planner, render_replay, replay_rounds, replay_selected
 from thaw_views import _focus_key, _focus_region_for, render_board, render_focus, set_board_sort
 
@@ -455,11 +456,17 @@ def _make_rescue_handler(prefix):
     return handler
 
 
+def apply_station_preset(prefix):
+    """GG-3: the fourth preset button (station.js), with the same spend confirmation as the other three."""
+    if str(prefix) in SECONDARY_REGIONS and station_owns("steady-preset"):
+        _make_preset_handler(str(prefix), "steady")()
+
+
 def _make_preset_handler(prefix, preset_name):
     def handler(event=None):
         r = SECONDARY_REGIONS[prefix]
         if _guard_spend(
-            _preset_spend(r, PRESET_WEIGHTS.get(preset_name)),
+            _preset_spend(r, _preset_weights(preset_name)),
             f"Spend {{amount}} funds on the {preset_name} preset in Region {prefix.upper()}?",
             "thaw-preset", lambda: _finish_preset(prefix, preset_name),
         ):

@@ -5,6 +5,7 @@ import json
 from js import document
 
 import thaw_runstate as runstate
+from thaw_station import station_owns
 from thaw_bridge import _escape
 from thaw_model import deg, invest_block_reason, invest_cost, previews_hidden, region, region_d
 from thaw_presets import PRESET_WEIGHTS, preset_preview_text, preset_tooltip_text, render_custom_preset
@@ -80,6 +81,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
 
     G-16: a named graph is also a hover and keyboard crosshair (see the page script): it carries
     its points as `data-pts` and a hidden cross line and dot the script moves."""
+    width = MINI_GRAPH_WIDTH * (2 if station_owns("wide-graph") else 1)  # GG-3: the Wider mini-graphs upgrade
     if len(history) < 2:
         return ""
     n = len(history)
@@ -90,7 +92,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
         ys = [MINI_GRAPH_HEIGHT / 2 for _ in history]
     else:
         ys = [MINI_GRAPH_HEIGHT - ((v - lo) / (hi - lo)) * MINI_GRAPH_HEIGHT for v in history]
-    xs = [i * (MINI_GRAPH_WIDTH / (n - 1)) for i in range(n)]
+    xs = [i * (width / (n - 1)) for i in range(n)]
     keep = graph_indexes(history)  # G-11: long histories are drawn as summary points
     points = " ".join(f"{xs[i]:.1f},{ys[i]:.1f}" for i in keep)
 
@@ -98,7 +100,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
     if hi - lo >= 1e-9 and lo <= MELT_THRESHOLD <= hi:
         threshold_y = MINI_GRAPH_HEIGHT - ((MELT_THRESHOLD - lo) / (hi - lo)) * MINI_GRAPH_HEIGHT
         threshold_line = (
-            f'<line x1="0" y1="{threshold_y:.1f}" x2="{MINI_GRAPH_WIDTH}" y2="{threshold_y:.1f}" '
+            f'<line x1="0" y1="{threshold_y:.1f}" x2="{width}" y2="{threshold_y:.1f}" '
             f'class="mini-temp-threshold-line" />'
             f'<text x="2" y="{max(threshold_y - 2, 7):.1f}" class="mini-temp-threshold-label">'
             f"{deg(MELT_THRESHOLD, 0, plus=True)}</text>"
@@ -116,7 +118,7 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
         title = f"<title>{_escape(ghost_note)}</title>" if ghost_note else ""
         pace_line = (
             f'<g class="ghost-line" data-testid="ghost-line"><polyline points="{pace_points}" class="mini-pace-line">{title}</polyline>'
-            f'<text x="{MINI_GRAPH_WIDTH - 2}" y="7" text-anchor="end" class="mini-pace-label">Ghost: best run (dashed)</text></g>'
+            f'<text x="{width - 2}" y="7" text-anchor="end" class="mini-pace-label">Ghost: best run (dashed)</text></g>'
         )
 
     aria = ""
@@ -135,13 +137,13 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
         key = GRAPH_REGION_KEYS.get(name, "")
         if key:
             key = f" graph-region-{key}"
-            marker = _graph_end_marker(key[-1], xs[-1], ys[-1])
+            marker = _graph_end_marker(key[-1], xs[-1], ys[-1], width)
         cross = (
             f'<line x1="0" y1="0" x2="0" y2="{MINI_GRAPH_HEIGHT}" class="mini-cross" />'
             f'<circle cx="0" cy="0" r="2.2" class="mini-dot" />'
         )
     return (
-        f'<svg viewBox="0 0 {MINI_GRAPH_WIDTH} {MINI_GRAPH_HEIGHT}" class="mini-temp-graph-svg{key}"{aria}>'
+        f'<svg viewBox="0 0 {width} {MINI_GRAPH_HEIGHT}" class="mini-temp-graph-svg{key}"{aria}>'
         f"{threshold_line}{pace_line}"
         f'<polyline points="{points}" class="mini-temp-line" />'
         f"{marker}{cross}"
@@ -155,9 +157,9 @@ def mini_temp_graph_svg(history, name=None, dampening=None, pace=None, ghost_not
 GRAPH_REGION_KEYS = {"Region A": "a", "Region B": "b", "Region C": "c", "Region D": "d"}
 
 
-def _graph_end_marker(key, x, y):
+def _graph_end_marker(key, x, y, width=MINI_GRAPH_WIDTH):
     r = 3.2
-    x = min(max(x, r), MINI_GRAPH_WIDTH - r)
+    x = min(max(x, r), width - r)
     y = min(max(y, r), MINI_GRAPH_HEIGHT - r)
     if key == "a":  # circle
         shape = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" />'

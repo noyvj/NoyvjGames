@@ -20,6 +20,7 @@ from thaw_rules import (
     CHALLENGE_BY_KEY, CHALLENGE_MEDALS, CHALLENGE_STORAGE_KEY, CHALLENGES, COLD_CASE_KEEP, COLD_CASE_STORAGE_KEY,
     DIFFICULTIES,
 )
+from thaw_station import award_research_credit
 from thaw_runs import record_field_note
 from thaw_sciencelog import _log_action
 
@@ -196,6 +197,8 @@ def check_challenge_end():
         text = f"the ladder challenge {c['title']} is over: {deg(saved)} saved on average, {MEDAL_MARK[medal]}."
     _log_action("A", text)
     add_note(text[0].upper() + text[1:])
+    if award_research_credit():  # GG-3
+        add_note("1 research credit earned: spend it under Run setup, Station upgrades.")
     sync_ladder()
     return True
 

@@ -16,6 +16,7 @@ import run_code
 from js import document
 
 import thaw_runstate as runstate
+from thaw_station import dampening_on
 from thaw_bridge import _num
 from thaw_director import enter as director_enter, leave as director_leave
 from thaw_model import average_saved, deg, region, region_b, region_c, region_d
@@ -43,6 +44,8 @@ checkpoints = []         # [{"round", "game": [...], "regions": [{...}]}], oldes
 # ---------------------------------------------------------------------------------------------------------------------
 def handover_problem():
     """"" when this run can be handed to a friend, else one sentence saying why not."""
+    if dampening_on():
+        return "A run with the starter dampening upgrade can't be handed over: refund it under Station upgrades, then start a new game."
     if runstate.sandbox is not None:
         return "This is not your own game (a sandbox or a friend's run), so there is nothing of yours to hand over."
     if (runstate.hold_the_line or runstate.challenge is not None or runstate.crises["on"] or runstate.grants["on"]

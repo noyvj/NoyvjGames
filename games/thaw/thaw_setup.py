@@ -25,6 +25,7 @@ from thaw_challenge import (
     cold_setup_html, export_challenge_state, handle_cold_action, handle_ladder_action, ladder_desk_html, ladder_setup_html,
 )
 from thaw_director import desk_html as director_desk_html, handle_action as handle_director_action, is_active as sandbox_on, setup_note_html
+from thaw_station import dampening_on, station_warning_html
 from thaw_survey import (
     export_survey_state, handle_action as handle_survey_action, import_survey_state, survey_desk_html, survey_setup_html,
 )
@@ -345,7 +346,7 @@ def desk_html():
     """Everything waiting at the station desk (later sections add their cards here)."""
     if sandbox_on():
         return director_desk_html()
-    return "".join((crises_desk_html(), grants_desk_html(), stabilise_desk_html(), survey_desk_html(), ladder_desk_html(), _boon_desk_html()))
+    return "".join((crises_desk_html(), grants_desk_html(), stabilise_desk_html(), survey_desk_html(), ladder_desk_html(), station_warning_html(), _boon_desk_html()))
 
 
 def render_run_setup():
@@ -400,6 +401,8 @@ def export_setup_state(state):
         state["boon"] = True
     if runstate.loadout:
         state["loadout"] = runstate.loadout
+    if dampening_on():
+        state["station_dampening"] = True  # GG-3: this run started with the upgrade
     export_stabilise_state(state)
     export_challenge_state(state)
     export_survey_state(state)
@@ -413,6 +416,9 @@ def import_setup_state(data, problems):
         runstate.difficulty = "standard"
         if "difficulty" in data:
             problems.append("difficulty")
+    runstate.station_run = data.get("station_dampening") is True
+    if "station_dampening" in data and data.get("station_dampening") is not True:
+        problems.append("station upgrade flag")
     import_stabilise_state(data, problems)
     import_survey_state(data, problems)
     runstate.boon_in_run = data.get("boon") is True

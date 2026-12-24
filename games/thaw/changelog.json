@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: Station upgrades, under Run setup. Each ladder run or Cold Case you finish earns 1 research credit. Spend them on an early warning card (1), a little starting dampening for new runs (2, those runs are unranked), a fourth preset for Regions B and C (2) or wider mini-graphs (3). Refund any of them whenever you like."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "Better: a closed Cold Case can now be compared with other players' results. The line under the case result fills in once enough results have been saved; until then it says there is nothing to show yet."
   },
   {
