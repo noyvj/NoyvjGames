@@ -8,8 +8,10 @@ Updated after every milestone. Read `planning/binary-bakery-plan.md`, `CLAUDE.md
 
 - M2 Counter UI: `state.py`, `view.py`, `render.py`, `game.py`, `index.html`, `style.css`, `settings.js`, `app-1-core.js`, `app-2-counter.js`, `app.js`, favicon. Real-browser test serves slips and reloads.
 
+- M3: `orders_3.py` to `orders_5.py`, `bakebook.py`, `render_bakes.py` (bakes and shop front), `hints.py`, `achievements.py` (rules; the panel comes in M6), `app-3-panels.js`.
+
 ## Next
-- M3 Chapters 3-5, Bake Book, hints.
+- M4 Chapter 6 and Practice Counter.
 
 ## Open problems / notes
 - (none yet)

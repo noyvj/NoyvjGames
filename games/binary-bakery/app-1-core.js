@@ -10,7 +10,8 @@
     STORE_KEY: "binary-bakery:state",
     BACKUP_KEY: "binary-bakery:state-backup",
     BEFORE_NEW_KEY: "binary-bakery:before-new",     // what was here when New Game was chosen
-    ENGINE_MODULES: ["bits.py", "slips.py", "orders_1.py", "orders_2.py", "orders.py", "solver.py", "customers.py", "render.py", "state.py", "view.py"]
+    ENGINE_MODULES: ["bits.py", "slips.py", "orders_1.py", "orders_2.py", "orders_3.py", "orders_4.py", "orders_5.py", "orders.py", "solver.py", "customers.py", "bakebook.py", "render.py",
+                     "render_bakes.py", "hints.py", "achievements.py", "state.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

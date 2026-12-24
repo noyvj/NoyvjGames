@@ -1,7 +1,10 @@
 """Binary Bakery -- what the player has done, and how it is saved. Only facts are kept (which slips are served, the switches on the counter, counts);
 everything else (bakes, goals, achievements) is worked out from them. A fresh game saves as {}, and load() checks every field on its own."""
 
+import achievements
+import bakebook
 import bits
+import hints
 import orders
 import solver
 
@@ -70,6 +73,7 @@ class State:
         self.first_ring = []             # ids ever served on the first ring of the bell
         self.best = {}                   # id -> fewest flips it has been served with
         self.tally = {key: 0 for key in TALLY_KEYS}
+        self.rungs = {}                  # id -> hint steps opened (1 to 3)
 
     # ---- the counter -----------------------------------------------------------------------------------------------
     @property
@@ -101,6 +105,17 @@ class State:
         """Ids served with the fewest flips the slip allows."""
         return [oid for oid in self.served if oid in self.best and self.best[oid] <= solver.fewest(orders.BY_ID[oid])]
 
+    # ---- what follows from the facts --------------------------------------------------------------------------------
+    def bakes(self):
+        return bakebook.found({orders.BY_ID[oid]["number"] for oid in self.served})
+
+    def practice_count(self):
+        return 0
+
+    def facts(self):
+        return achievements.facts(self.served, self.first_ring, self.quick(), len(self.bakes()), self.practice_count(),
+                                  any(n >= hints.RUNGS for n in self.rungs.values()))
+
     # ---- save ------------------------------------------------------------------------------------------------------
     def to_dict(self):
         data = {}
@@ -119,6 +134,11 @@ class State:
         tally = {k: v for k, v in self.tally.items() if v}
         if tally:
             data["tally"] = tally
+        if self.rungs:
+            data["rungs"] = dict(sorted(self.rungs.items()))
+        earned = achievements.earned(self.facts())
+        if earned:
+            data["achievements_earned"] = earned          # written for the hub's dashboard, never read back
         if data:
             data["schema"] = SCHEMA
         return data
@@ -142,3 +162,5 @@ class State:
         self.best = {oid: whole(n) for oid, n in raw.items() if oid in self.served and whole(n) is not None}
         tally = data.get("tally") if isinstance(data.get("tally"), dict) else {}
         self.tally = {key: whole(tally.get(key), default=0) for key in TALLY_KEYS}
+        raw = data.get("rungs") if isinstance(data.get("rungs"), dict) else {}
+        self.rungs = {oid: whole(n, 1, hints.RUNGS) for oid, n in raw.items() if oid in orders.BY_ID and whole(n, 1, hints.RUNGS)}

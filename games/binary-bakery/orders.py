@@ -4,9 +4,12 @@ in the orders_*.py modules and checked by the solver (solver.py) in the tests. E
 import bits
 import orders_1
 import orders_2
+import orders_3
+import orders_4
+import orders_5
 import slips
 
-MODULES = (orders_1, orders_2)
+MODULES = (orders_1, orders_2, orders_3, orders_4, orders_5)
 LETTERS = "abcdefgh"
 
 CHAPTERS = []

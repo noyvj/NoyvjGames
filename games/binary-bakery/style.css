@@ -100,7 +100,7 @@ html[data-glow="on"] .bk-fire { filter: drop-shadow(0 0 6px var(--fire)); }
 .row-readout { font-variant-numeric: tabular-nums; }
 .binary { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.15em; }
 .trays { display: grid; gap: 0.3rem; margin-top: 0.2rem; grid-template-columns: repeat(var(--cols, 4), minmax(0, 6rem)); justify-content: center; }
-.tray { display: flex; flex-direction: column; align-items: stretch; min-width: 0; text-align: center; }
+.tray { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; min-width: 0; text-align: center; }
 .tray-size { font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .tray-size small { display: block; font-weight: 400; font-size: 0.62rem; color: var(--muted); }
 .bk-trayart { display: block; width: 100%; height: auto; max-height: 5rem; }
@@ -126,6 +126,29 @@ html[data-glow="on"] .tray.on .bk-trayart { filter: drop-shadow(0 0 4px var(--fi
 .thanks-title { font-weight: 800; }
 .legend summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; min-height: 44px; display: flex; align-items: center; }
 .legend ul { padding-left: 1.2rem; font-size: 0.9rem; }
+
+/* Goals strip and hint box. */
+.goals { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.85rem; }
+.goals-list { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.2rem; }
+.goals-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.4rem; }
+.goals-list .bar { display: inline-block; flex: 0 0 5rem; height: 0.55rem; border: 1px solid var(--edge); border-radius: 3px; overflow: hidden; background: var(--surface); }
+.bar-fill { display: block; height: 100%; background: var(--accent); }
+.goal-count { font-variant-numeric: tabular-nums; font-weight: 700; }
+.hint-box:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hint-line { margin: 0.4rem 0; font-size: 0.95rem; }
+
+/* The Bake Book and the shop front. */
+.book-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.book-card { border: 1px dashed var(--edge); border-radius: 10px; padding: 0.3rem 0.4rem; background: var(--surface); text-align: center; min-width: 0; }
+.book-card.made { border-style: solid; border-width: 2px; border-color: var(--ok); }
+.book-card p { margin: 0.1rem 0; font-size: 0.78rem; overflow-wrap: anywhere; }
+.book-card .book-name { font-weight: 700; font-size: 0.85rem; }
+.book-card button { width: 100%; padding: 0.2rem; font-size: 0.8rem; }
+.bk-bake { display: block; width: 100%; max-width: 6rem; height: auto; margin: 0 auto; }
+.shop-bar { height: 0.7rem; border: 1px solid var(--edge); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.shop-art { max-width: 34rem; margin: 0.4rem auto 0; }
+.bk-shop { display: block; width: 100%; height: auto; border-radius: 10px; }
+html[data-glow="on"] .bk-lamp.lit { filter: drop-shadow(0 0 5px #ffd075); }
 
 /* The helper switches (settings.js sets these attributes). */
 html[data-helper-sum="off"] .helper-sum { display: none !important; }

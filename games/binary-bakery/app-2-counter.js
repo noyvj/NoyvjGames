@@ -99,6 +99,9 @@
         btn.setAttribute("aria-label", tray.size + " tray" + (tray.spare ? " (spare)" : "") + ", " + tray.word);
         if (tray.movable) btn.removeAttribute("aria-disabled"); else btn.setAttribute("aria-disabled", "true");
         setText(btn.querySelector(".word"), tray.word);
+        var ghost = ((A.view.hint.ghosts || {})[String(r)] || []).indexOf(i) !== -1;
+        btn.classList.toggle("ghost", ghost);
+        if (ghost) btn.setAttribute("aria-label", btn.getAttribute("aria-label") + ", the hint says turn on");
       });
     });
   }
@@ -156,7 +159,9 @@
 
   function renderStats() {
     setText($("stat-served"), A.view.totals.served + "/" + A.view.totals.total);
+    setText($("stat-bakes"), A.view.totals.bakes + "/" + A.view.totals.bakes_total);
     setText($("stat-flips"), A.view.totals.flips);
+    setText($("stat-practice"), A.view.totals.practice);
   }
 
   // ---- input -------------------------------------------------------------------------------------------------------

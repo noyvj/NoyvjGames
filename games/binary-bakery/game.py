@@ -10,13 +10,18 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   flip {row, i}           flip switch i (0 is the leftmost) of row `row`
   clear                   start this slip again: switches back, flips and rings back to none
   ring                    ring the bell: serve the slip if it is right
+  hint                    open the next step of this slip's hint ladder (nudge, hint, answer); free
+  set_answer              set every switch to the answer (only after the answer step has been opened)
   next                    the next slip not yet served
   reset                   start the whole bakery over
 """
 
 import json
 
+import bakebook
+import hints
 import orders
+import solver
 import state as states
 import view as views
 
@@ -24,13 +29,15 @@ game = states.State()
 
 
 def view(message="", ok=True, **extra):
-    out = {"ok": ok, "message": message, "counter": views.counter(game), "spike": views.spike(game), "totals": totals(), "tally": dict(game.tally)}
+    out = {"ok": ok, "message": message, "counter": views.counter(game), "spike": views.spike(game), "totals": totals(), "tally": dict(game.tally),
+           "hint": views.hint_box(game), "book": views.book(game), "goals": views.goals(game)}
     out.update(extra)
     return out
 
 
 def totals():
-    return {"served": len(game.served), "total": orders.TOTAL, "flips": game.tally["flips"]}
+    return {"served": len(game.served), "total": orders.TOTAL, "flips": game.tally["flips"], "bakes": len(game.bakes()), "bakes_total": bakebook.TOTAL,
+            "practice": game.practice_count()}
 
 
 def take(order_id):
@@ -81,7 +88,34 @@ def ring():
     if not orders.filled(order, work["switches"]):
         return view("The bell stays quiet: %s. Nothing is lost." % wrong_words(order, work["switches"]), ok=False)
     first = game.serve(order, work)
-    return view("Ding. %s %s" % (order["thanks"], "Slip %d is served." % order["number"] if first else "Served again."), rang=True)
+    words = "Slip %d is served." % order["number"] if first else "Served again."
+    if first:
+        words += " New in the Bake Book: %s." % " and ".join(b["name"] for b in bakebook.for_slip(order["number"]))
+    return view("Ding. %s %s" % (order["thanks"], words), rang=True)
+
+
+def hint():
+    order = game.order
+    if game.work_of(order)["done"]:
+        return view("This order is already in the drawer.", ok=False)
+    rung = game.rungs.get(order["id"], 0)
+    if rung >= hints.RUNGS:
+        return view("That is every hint there is for this slip.", ok=False)
+    game.rungs[order["id"]] = rung + 1
+    return view(["Nudge opened.", "Hint opened: the bigger trays to turn on are marked.", "Answer opened."][rung])
+
+
+def set_answer():
+    order = game.order
+    work = game.touch(order)
+    if work["done"] or game.rungs.get(order["id"], 0) < hints.RUNGS:
+        return view("Open the answer step first.", ok=False)
+    answer = solver.nearest(order, work["switches"])
+    moved = solver.flips(order, work["switches"], answer)
+    work["switches"] = list(answer)
+    work["flips"] += moved
+    game.tally["flips"] += moved
+    return view("The trays are set. Ring the bell when you like.")
 
 
 def next_slip():
@@ -118,6 +152,10 @@ def _dispatch(action, request):
         return view("The counter is clear. Take your time.")
     if action == "ring":
         return ring()
+    if action == "hint":
+        return hint()
+    if action == "set_answer":
+        return set_answer()
     if action == "next":
         return next_slip()
     return {"error": "unknown action " + repr(action)}

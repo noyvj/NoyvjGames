@@ -1,9 +1,13 @@
 """Binary Bakery -- turns the state into what the page draws. Nothing here changes anything."""
 
+import achievements
+import bakebook
 import bits
 import customers
+import hints
 import orders
 import render
+import render_bakes
 import solver
 
 ASCII_CARD = [[chr(c), c] for c in range(ord("A"), ord("Z") + 1)]
@@ -61,7 +65,9 @@ def _row_view(order, row, setting, done):
         trays.append({"size": size, "on": on, "stuck": stuck, "movable": orders.movable(row, i) and not done, "word": word,
                       "spare": bool(size & (size - 1)), "art": render.tray_svg(size, on)})
     made = bits.value(row["trays"], setting)
-    return {"label": row["label"], "trays": trays, "made": made, "binary": bits.string(setting), "sum": bits.words(row["trays"], setting),
+    spares = sum(1 for t in trays if t["spare"])
+    binary = bits.string(setting) if not spares else "%s | %s" % (bits.string(setting[:-spares]), bits.string(setting[-spares:]))
+    return {"label": row["label"], "trays": trays, "made": made, "binary": binary, "sum": bits.words(row["trays"], setting),
             "target": row["target"] if order["kind"] in ("letter", "hex") else None, "fixed": row["fixed"] is not None}
 
 
@@ -94,3 +100,25 @@ def spike(state):
               "customer": customers.BY_ID[orders.BY_ID[oid]["customer"]]["name"], "served": oid in state.served, "current": oid == state.current}
              for oid in chapter["ids"]]
     return {"chapters": chapters, "slips": slips, "blurb": chapter["blurb"], "title": chapter["title"]}
+
+
+def hint_box(state):
+    order = state.order
+    work = state.work_of(order)
+    return hints.view(order, work["switches"], state.rungs.get(order["id"], 0), work["done"])
+
+
+def book(state):
+    made = {b["id"] for b in state.bakes()}
+    served = {orders.BY_ID[oid]["number"] for oid in state.served}
+    cards = [{"id": b["id"], "made": b["id"] in made, "name": b["name"] if b["id"] in made else "", "note": b["note"] if b["id"] in made else "",
+              "slip": b["slip"], "slip_id": orders.ALL[b["slip"] - 1]["id"], "art": render_bakes.bake_svg(b, b["id"] in made)}
+             for b in bakebook.BAKES]
+    label = "The shop window: %d of %d bakes on the shelves, %d of %d lamps lit" % (
+        len(made), bakebook.TOTAL, render_bakes.lamps_lit(len(made), bakebook.TOTAL), render_bakes.LAMPS)
+    return {"cards": cards, "made": len(made), "total": bakebook.TOTAL, "served": len(served),
+            "shop": render_bakes.shop_svg(bakebook.BAKES, made, label), "shop_label": label}
+
+
+def goals(state):
+    return achievements.next_goals(state.facts())

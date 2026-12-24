@@ -37,10 +37,24 @@
     <h1>Binary Bakery</h1>
   </div>
   <div class="game-toolbar">
+    <button id="book-toggle-button" type="button" aria-expanded="false" aria-controls="book-panel">Bake Book</button>
+    <button id="shop-toggle-button" type="button" aria-expanded="false" aria-controls="shop-panel">Shop front</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">The night counter at Two's Bakery, where everything is baked in powers of two. Nothing is timed and nobody is in a hurry.</p>
 
+  <section id="book-panel" class="panel" hidden aria-labelledby="book-heading">
+    <h2 id="book-heading">The Bake Book</h2>
+    <p id="book-summary" class="note strong"></p>
+    <p class="note">One page for every bake. Serve its slip to fill it in.</p>
+    <ul id="book-list" class="book-list"></ul>
+  </section>
+  <section id="shop-panel" class="panel" hidden aria-labelledby="shop-heading">
+    <h2 id="shop-heading">The shop front</h2>
+    <div class="shop-bar" aria-hidden="true"><span id="shop-bar-fill" class="bar-fill"></span></div>
+    <p id="shop-summary" class="note strong"></p>
+    <div id="shop-art" class="shop-art"></div>
+  </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
     <p class="note">Display choices stay on this device. They never change an order or a save.</p>
@@ -69,8 +83,13 @@
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Slips served</span><span id="stat-served" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Bakes</span><span id="stat-bakes" class="stat-value">0</span></div>
     <div class="stat"><span class="stat-label">Trays flipped</span><span id="stat-flips" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Practice slips</span><span id="stat-practice" class="stat-value">0</span></div>
   </section>
+
+  <div id="goals" class="goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
 
   <section id="spike-panel" class="panel" aria-labelledby="spike-heading">
     <h2 id="spike-heading">The order spike</h2>
@@ -105,6 +124,15 @@
     </div>
   </section>
 
+  <section id="hint-box" class="panel hint-box" tabindex="-1" aria-labelledby="hints-heading">
+    <h2 id="hints-heading">Stuck?</h2>
+    <p class="note">Three small steps, one press each, only when you ask. Hints are free and take nothing away.</p>
+    <button id="hint-button" type="button" data-testid="binary-bakery-hint">Would you like a suggestion?</button>
+    <p id="hint-nudge" class="note hint-line" hidden></p>
+    <p id="hint-hint" class="note hint-line" hidden></p>
+    <p id="hint-answer" class="note hint-line" hidden></p>
+    <button id="set-answer-button" type="button" hidden>Set these trays</button>
+  </section>
   <details class="panel legend">
     <summary>How the counter works</summary>
     <ul>
@@ -135,6 +163,7 @@
 <script src="../../shared/sfx.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-counter.js"></script>
+<script src="app-3-panels.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
