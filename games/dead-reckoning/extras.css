@@ -10,4 +10,9 @@
   background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-size: 0.75rem; line-height: 1.4; pointer-events: none; }
 .view-scale i { display: block; height: 0.5rem; border: 2px solid var(--text); border-top: 0; }
 html[data-layout="pc"] #pc-stage > #chart-panel .chart-tools { flex: 0 0 auto; }
-@media print { .chart-tools, .view-scale { display: none !important; } }
+
+/* ---- the readout under the cursor (chart-tools.js) ---------------------------------------------- */
+.hover-readout { min-height: 3em; margin: 0.3rem 0 0; font-variant-numeric: tabular-nums; }
+html[data-layout="pc"] #pc-stage > #chart-panel .hover-readout { flex: 0 0 auto; }
+
+@media print { .chart-tools, .view-scale, .hover-readout { display: none !important; } }

@@ -342,6 +342,7 @@ def _view():
     view = _view_phase()
     view["ladder"] = _ladder(_chart())
     view["daily"] = _daily_view()
+    view["sea"] = render.sea_data(_chart())
     view["picker"] = _picker()
     view["story"] = {"intro": _chart().get("intro", ""), "log": _story()}
     view["progress"] = _progress()

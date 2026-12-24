@@ -41,3 +41,24 @@ def test_wheel_zooms_drag_pans_and_c_recentres(base):
         assert view_box() == whole
         assert page.page_errors == []
         browser.close()
+
+
+def test_hovering_reads_the_position_and_the_charted_stream(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.evaluate("DeadReckoningApp.send({action: 'start', chart_id: 'open-03'})")
+        page.wait_for_function("DeadReckoningApp.view().chart.id === 'open-03'")
+        zone = page.evaluate("DeadReckoningApp.view().sea.zones[0]")
+        at = page.evaluate("""([z]) => {
+            const f = DeadReckoningApp.view().frame, s = document.querySelector('#dr-chart');
+            const x = (z.rect[0] + z.rect[2]) / 2, y = (z.rect[1] + z.rect[3]) / 2;
+            const p = s.createSVGPoint(); p.x = f.left + x * f.s; p.y = f.top + (f.size - y) * f.s;
+            const q = p.matrixTransform(s.getScreenCTM()); return [q.x, q.y];
+        }""", [zone])
+        page.mouse.move(*at)
+        page.wait_for_function("document.querySelector('#hover-readout').textContent.indexOf('Cursor:') === 0")
+        text = page.text_content("#hover-readout")
+        assert zone["name"] in text and "east" in text and "kn" in text
+        assert "true_set" not in str(page.evaluate("DeadReckoningApp.view().sea"))
+        assert page.page_errors == []
+        browser.close()
