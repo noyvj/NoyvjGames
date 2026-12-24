@@ -101,13 +101,7 @@ async function main() {
   if (window.GameTutorial) {
     GameTutorial.init(window.AFTERMATH_PC_TUTORIAL_STEPS || AFTERMATH_TUTORIAL_STEPS, { gameId: "aftermath" });
   }
-  if (window.MobileHud) {
-    MobileHud.init([
-      { selector: "#resources-display", label: "" },
-      { selector: "#resilience-display", label: "" },
-      { selector: "#growth-display", label: "" },
-    ]);
-  }
+  // The phone page's own thin top strip (knowledge, resilience, resources) is view-phone.js (R4-AFMO-9).
   if (window.MobileDock) {
     // E1 (planning/TODO.md's mobile-dock rollout): docks the whole
     // Resilience/Growth/Face-Next-Event/Start-New-Run cluster as one

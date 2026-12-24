@@ -1,1 +1,28 @@
-/* Aftermath, narrow Classic page only: the helpers view-phone.js adds. */
+/* Aftermath, narrow Classic page only: what view-phone.js adds. All of it is hidden on wider screens and on the
+   Desktop page. */
+#view-strip { display: none; }
+
+@media (max-width: 640px) {
+  /* R4-AFMO-9 */
+  html:not([data-layout="pc"]) body { padding-top: 34px; }
+  html:not([data-layout="pc"]) #view-strip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9000;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 32px;
+    padding: 0.25rem 0.5rem;
+    background: rgba(8, 9, 16, 0.95);
+    border-bottom: 1px solid rgba(216, 164, 92, 0.4);
+    color: #f1eee6;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
