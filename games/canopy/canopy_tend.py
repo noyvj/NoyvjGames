@@ -2,7 +2,7 @@
 
 import canopy_runstate as runstate
 from canopy_effects import expedition_tend_cooldown
-from canopy_helpers import _el, _gb_hash, _gb_toast, _log_event, _neighbour_indices, _plot_ref
+from canopy_helpers import _buzz, _el, _gb_hash, _gb_toast, _log_event, _neighbour_indices, _plot_ref
 from canopy_rules import ACCRUING_STATES, BARE, DIFFICULTY_RANGER, REPLANTING, STAKEHOLDER_KIND_CLEAR
 from canopy_worldvars import (
     GOLDEN_SEEDLING_GAP_SPREAD, GOLDEN_SEEDLING_MIN_GAP, GOLDEN_SEEDLING_RECOVERY_TICKS,
@@ -54,6 +54,7 @@ def collect_golden_seedling(index=None):
                 _log_event("recovered", f"{_plot_ref(plot.index)} finished recovering", plot.index)
                 break
     _pending_golden_bursts.add(plot.index)
+    _buzz()  # R4-CAMO-3
     _log_event("golden", f"Caught a golden seedling on {_plot_ref(plot.index)}", plot.index)
     return True
 

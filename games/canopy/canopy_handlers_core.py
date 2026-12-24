@@ -7,7 +7,7 @@ from canopy_clearcut import CLEAR_CUT_BONUS, _note_harvester_badge
 from canopy_expedition import expedition_payout_multiplier
 from canopy_forecast import _hotkey_refusal, render_announcer
 from canopy_hazards import relieve_blight
-from canopy_helpers import _announce, _log_event, _plot_ref, _write_local_storage_item, plot_coordinate_label
+from canopy_helpers import _announce, _buzz, _log_event, _plot_ref, _write_local_storage_item, plot_coordinate_label
 from canopy_plotsheet import close_plot_sheet
 from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best
 from canopy_regions import note_wetland_wildlife, wetland_plot_coordinate_label, wetland_plot_flooded
@@ -37,7 +37,8 @@ def on_highland_clear(event=None):
 def on_highland_replant(event=None):
     if runstate.highland_selected_index is None:
         return
-    runstate.highland_plots[runstate.highland_selected_index].replant()
+    if runstate.highland_plots[runstate.highland_selected_index].replant():
+        _buzz()
     render()
 
 
@@ -56,7 +57,8 @@ def on_wetland_replant(event=None):
     if wetland_plot_flooded(runstate.wetland_selected_index):  # GB-24: no seedlings under water
         _announce("That plot is under water: plant a mangrove, or wait for the tide to turn.")
         return
-    runstate.wetland_plots[runstate.wetland_selected_index].replant()
+    if runstate.wetland_plots[runstate.wetland_selected_index].replant():
+        _buzz()
     render()
 
 
@@ -348,6 +350,7 @@ def on_replant(event=None):
         return
     if runstate.plots[runstate.selected_index].replant(species=runstate.species_choice if runstate.species_choice != SPECIES_MANGROVE else None):  # GB-6
         runstate.total_replants += 1
+        _buzz()  # R4-CAMO-3
         if runstate.species_choice != SPECIES_STANDARD:
             species_planted.add(runstate.species_choice)
         label = SPECIES[runstate.species_choice]["label"].lower() if runstate.species_choice != SPECIES_STANDARD else ""
