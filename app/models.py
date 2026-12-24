@@ -592,3 +592,28 @@ class BoardGroupMember(Base):
     user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     hide_score = Column(Boolean, nullable=False, default=False, server_default=false())
     joined_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class HintWish(Base):
+    """QI-47: "I am stuck on this game", posted by the player so friends may send a nudge (nudges.py). One per
+    (account, game); ignored and pruned after a week. A new table, so create_all builds it."""
+
+    __tablename__ = "hint_wishes"
+    __table_args__ = (UniqueConstraint("user_id", "game_id", name="uq_hint_wish"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    game_id = Column(String, nullable=False)
+    day = Column(String, nullable=False)  # "YYYY-MM-DD" (UTC)
+
+
+class HintNudge(Base):
+    """QI-47: one friend's nudge for one wish. No text of any kind. A new table, so create_all builds it."""
+
+    __tablename__ = "hint_nudges"
+    __table_args__ = (UniqueConstraint("wish_id", "sender_id", name="uq_hint_nudge"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    wish_id = Column(String, ForeignKey("hint_wishes.id"), nullable=False, index=True)
+    sender_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    day = Column(String, nullable=False)

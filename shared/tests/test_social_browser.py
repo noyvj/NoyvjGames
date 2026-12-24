@@ -52,3 +52,21 @@ def test_an_older_server_hides_the_cards(harness):
     h.page.wait_for_selector("#fr-app:not([hidden])")
     h.page.wait_for_timeout(300)
     assert h.page.locator(".sc-card:visible").count() == 0 and h.errors == []
+
+
+def test_nudges_ask_and_answer(harness):
+    data = {"wishes": [{"game": "canopy", "date": "2026-12-24", "from": ["mara"]}],
+            "friends": [{"username": "ivo", "game": "signal", "date": "2026-12-24", "sent": False}], "max_wishes": 3}
+    h = open_page(harness, {("GET", "/users/me/nudges"): data, ("POST", "/users/me/nudges"): {"sent": True},
+                            ("PUT", "/users/me/nudges/wishes/sol"): data}, size=(360, 740))
+    card = h.page.locator("#sc-nudges")
+    card.wait_for()
+    assert "mara sent you a nudge" in card.inner_text() and "ivo is stuck on Signal." in card.inner_text()
+    h.page.click("#sc-nudges button:has-text('Ask my friends')")
+    h.page.wait_for_function("document.querySelector('#sc-nudges .sc-status').textContent === 'Asked.'")
+    h.page.click("#sc-nudges button:has-text('Send a nudge')")
+    h.page.wait_for_function("document.querySelector('#sc-nudges .sc-status').textContent === 'Nudge sent.'")
+    assert sent(h) == [("PUT", "/users/me/nudges/wishes/sol", {"opt_in": True}),
+                       ("POST", "/users/me/nudges", {"username": "ivo", "game": "signal"})]
+    assert h.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert h.errors == []

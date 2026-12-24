@@ -3,6 +3,7 @@
  *   <div id="social-mount" data-parts="groups"></div>
  *   <script src="shared/hub-auth.js"></script> <script src="shared/social.js"></script>
  *   groups     private board groups joined with an invite code (signed in)
+ *   nudges     "I am stuck on <game>" for friends, and the one-tap nudge they can send back (signed in)
  * Everything here is opt-in, nothing a player types is ever shown to another player (an invite code is the only
  * thing typed), and every name or line from the server is written with textContent. A card stays hidden when the
  * server cannot answer it (asleep or not updated yet), so the page around it is never broken.
@@ -236,7 +237,69 @@
     await load();
   }
 
-  const PARTS = { groups: groupsPart };
+  function gameSelect(labelText) {
+    const label = el("label", "", labelText + " ");
+    const select = document.createElement("select");
+    games.forEach((g) => {
+      const opt = el("option", "", g.name);
+      opt.value = g.slug;
+      select.append(opt);
+    });
+    label.append(select);
+    return { label, select };
+  }
+
+  // ---- QI-47: hint nudges -----------------------------------------------------------------
+  async function nudgesPart() {
+    if (!token()) return;
+    const section = card("sc-nudges", "Hint nudges");
+    section.append(el("p", "hub-note", "Stuck on a puzzle? Say which game, and your friends can each send one nudge: a friendly tap with no words. Your friends see the game you pick, for a week."));
+    const pick = gameSelect("I am stuck on");
+    const ask = button("Ask my friends for a nudge");
+    const row = el("div", "sc-row");
+    row.append(pick.label, ask);
+    const status = statusLine();
+    const mine = el("ul", "sc-list");
+    mine.setAttribute("aria-label", "Your requests");
+    const theirs = el("ul", "sc-list");
+    theirs.setAttribute("aria-label", "Friends asking for a nudge");
+    section.append(row, status, mine, el("p", "hub-note", "Friends asking:"), theirs);
+
+    async function act(method, path, body, okText) {
+      const res = await api(method, path, body);
+      status.textContent = res.ok ? okText : failText(res);
+      if (res.ok) await load();
+    }
+    ask.addEventListener("click", () => act("PUT", "/users/me/nudges/wishes/" + encodeURIComponent(pick.select.value), { opt_in: true }, "Asked."));
+
+    async function load() {
+      const res = await api("GET", "/users/me/nudges");
+      if (!res.ok || !res.data || !Array.isArray(res.data.wishes) || !Array.isArray(res.data.friends)) return;
+      section.hidden = false;
+      mine.textContent = "";
+      res.data.wishes.forEach((w) => {
+        const text = w.from.length
+          ? gameName(w.game) + ": " + w.from.join(", ") + " sent you a nudge. Have another go, and take one step on the game's hint button if it has one."
+          : gameName(w.game) + ": waiting for a nudge.";
+        const li = el("li", "", text);
+        li.append(button("Remove", "Remove your request for " + gameName(w.game), () => act("DELETE", "/users/me/nudges/wishes/" + encodeURIComponent(w.game), null, "Removed.")));
+        mine.append(li);
+      });
+      theirs.textContent = "";
+      res.data.friends.forEach((f) => {
+        const li = el("li", "", f.username + " is stuck on " + gameName(f.game) + ".");
+        const send = button(f.sent ? "Nudge sent" : "Send a nudge", "Send " + f.username + " a nudge for " + gameName(f.game), () =>
+          act("POST", "/users/me/nudges", { username: f.username, game: f.game }, "Nudge sent."));
+        send.disabled = Boolean(f.sent);
+        li.append(send);
+        theirs.append(li);
+      });
+      if (!res.data.friends.length) theirs.append(el("li", "", "Nobody at the moment."));
+    }
+    await load();
+  }
+
+  const PARTS = { groups: groupsPart, nudges: nudgesPart };
 
   async function start() {
     style();
