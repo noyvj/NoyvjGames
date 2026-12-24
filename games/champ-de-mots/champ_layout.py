@@ -92,11 +92,11 @@ def farm_card_svg(day=None, weeks=None, layout=None, title="Le Champ de Mots"):
     planted = sum(sum(counts[1:]) for counts in weeks)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
-        f'role="img" aria-label="Farm card: day {day}, {planted} plots planted, {automated} automated, '
+        f'role="img" aria-label="Farm card: day {day + 1}, {planted} plots planted, {automated} automated, '
         f'{len(layout)} pieces of decor" font-family="sans-serif">',
         f'<rect width="{width}" height="{height}" rx="12" fill="#f6f1de"/>',
         f'<text x="{pad}" y="34" font-size="22" font-weight="bold" fill="#2f4a1c">{escape(title)}</text>',
-        f'<text x="{width - pad}" y="34" font-size="14" text-anchor="end" fill="#3b2a14">Day {day}</text>',
+        f'<text x="{width - pad}" y="34" font-size="14" text-anchor="end" fill="#3b2a14">Day {day + 1}</text>',
         f'<rect x="{pad}" y="{top}" width="{GRID_COLS * cell}" height="{GRID_ROWS * cell}" rx="8" fill="#cfe3b0"/>',
     ]
     field_w, field_h = len(FIELD_COLS) * cell, len(FIELD_ROWS) * cell
@@ -216,4 +216,4 @@ def load_layout(raw):
             farm_layout[key] = decor_id
 
 
-register_extra("layout", "Farm layout", "🪴", _render_body)
+register_extra("layout", "Farm layout", "🪴", _render_body, growth_note="")  # decoration, not practice

@@ -1,7 +1,6 @@
 """L-12 client: what is shared, the read-only visit, care packages, and a quiet failure without the server."""
 
 import re
-import sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[3] / "app" / "farm_visits.py"

@@ -19,10 +19,6 @@ from champ_rules import STAGE_SEED
 from champ_util import _element
 
 
-# render() is defined in champ_renderer, which comes later in the module list; champ_renderer puts it here when it
-# loads (see the end of champ_renderer.py). Calls below find it at run time.
-render = None
-
 CROSSWORD_CLOCK = "crossword"
 WORDS_MAX = 8
 GRID_MAX = 11

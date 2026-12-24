@@ -58,7 +58,7 @@ def test_the_card_is_a_well_formed_self_contained_picture(game_env):
     svg = lay.farm_card_svg()
     document = xml.dom.minidom.parseString(svg)
     assert document.documentElement.tagName == "svg"
-    assert "1 pieces of decor" in svg and "http" not in svg.replace("http://www.w3.org/2000/svg", "")
+    assert ">Day 1<" in svg and "1 pieces of decor" in svg and "http" not in svg.replace("http://www.w3.org/2000/svg", "")
 
 
 def test_the_panel_places_by_click(game_env):
