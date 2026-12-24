@@ -1,0 +1,55 @@
+/* Housing Board, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The table is the stage, with
+   the homes on the left and the list on the right; the side column holds the board's voices, the suggestions, the goals and the difficulty. The frame,
+   windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #toast { margin: 0; align-self: center; }
+
+#pc-stage > #table-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+/* Homes on the left, the list on the right, so both are in view together. */
+html[data-layout="pc"] #table-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0.9rem; align-content: start; align-items: start; grid-auto-rows: max-content; }
+html[data-layout="pc"] #table-panel > * { grid-column: 1 / -1; min-width: 0; }
+html[data-layout="pc"] #table-panel > #chapter-tabs { grid-row: 1; }
+html[data-layout="pc"] #table-panel > #round-row { grid-row: 2; }
+html[data-layout="pc"] #table-panel > #chapter-intro { grid-row: 3; }
+html[data-layout="pc"] #table-panel > #facts-box { grid-row: 4; }
+html[data-layout="pc"] #table-panel > #round-kicker { grid-row: 5; }
+html[data-layout="pc"] #table-panel > #round-title { grid-row: 6; }
+html[data-layout="pc"] #table-panel > #round-note { grid-row: 7; }
+html[data-layout="pc"] #table-panel > #stamp-line { grid-row: 8; }
+html[data-layout="pc"] #table-panel > #status { grid-row: 9; }
+html[data-layout="pc"] #table-panel > #homes-heading { grid-column: 1; grid-row: 10; }
+html[data-layout="pc"] #table-panel > #list-heading { grid-column: 2; grid-row: 10; }
+html[data-layout="pc"] #table-panel > #list-note { display: none; }      /* the key bar and the tutorial say the same */
+html[data-layout="pc"] #table-panel > #homes-list { grid-column: 1; grid-row: 11; }
+html[data-layout="pc"] #table-panel > #households-list { grid-column: 2; grid-row: 11; }
+html[data-layout="pc"] .homes-list, html[data-layout="pc"] .households-list { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); align-content: start; }
+html[data-layout="pc"] .hb-plan { max-width: 7rem; }
+html[data-layout="pc"] .household-words .note { display: none; }
+html[data-layout="pc"] #table-panel > #place-bar { grid-row: 13; bottom: 0; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(19rem, 30vw, 27rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+/* The difficulty's screen-reader line is absolutely placed; without a placed parent inside this scrolling column it would stretch the whole page. */
+#pc-side .noyvj-diff { position: relative; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #table-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #table-panel { display: block; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}
