@@ -169,3 +169,18 @@ def test_the_view_carries_the_wave_and_waking_time_for_the_phone_marker():
     out = fresh()
     assert len(out["curve"]) == 96 and max(out["curve"]) <= 100 and out["curve"][out["wake"] // 15] >= 0
     assert out["wake"] == 450 and out["chronotype"] == "neither"
+
+
+def test_undo_takes_back_the_last_block_change_and_a_whole_drag():
+    fresh()
+    assert call(action="add", kind="walk", start=480)["undo"].startswith("Daylight walk added")
+    assert call(action="undo")["blocks"] == [] and not call(action="undo")["ok"]
+    call(action="add", kind="walk", start=480)
+    for start in (495, 510, 525):
+        out = call(action="move", i=0, start=start, g=7)
+    assert out["undo"]
+    assert [r["time"] for r in call(action="undo")["blocks"]] == ["08:00 to 08:30"]
+    call(action="remove", i=0)
+    assert [r["time"] for r in call(action="undo")["blocks"]] == ["08:00 to 08:30"]
+    call(action="nudge", i=0, by=1)
+    assert call(action="clear_plan")["undo"] == ""          # something else changed the ring since

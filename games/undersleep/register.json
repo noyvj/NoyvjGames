@@ -236,6 +236,9 @@
           "mode": "days"
         }
       ]
+    },
+    {
+      "action": "undo"
     }
   ],
   "smoke_steps": 200

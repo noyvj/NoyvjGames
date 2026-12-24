@@ -7,6 +7,7 @@
   var chosen = "work";
   var held = null;           // the debrief on screen until it is closed
   var drag = null;
+  var gesture = 0;           // one number per drag, so the whole drag is one undo step
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function clock(m) { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
@@ -237,7 +238,7 @@
         if (i < 0) return;
         var block = A.view.blocks.filter(function (b) { return b.i === i; })[0];
         if (!block) return;
-        drag = { i: i, offset: (at.minutes - block.start + 1440) % 1440, start: block.start, moved: false };
+        drag = { i: i, offset: (at.minutes - block.start + 1440) % 1440, start: block.start, moved: false, g: ++gesture };
         A.selected = i;
         holder.setPointerCapture(event.pointerId);
         A.send({ action: "open" });
@@ -249,7 +250,7 @@
       if (!drag) return;
       var start = (locate(event).minutes - drag.offset + 1440) % 1440;
       if (start === drag.start) return;
-      var result = A.send({ action: "move", i: drag.i, start: start });
+      var result = A.send({ action: "move", i: drag.i, start: start, g: drag.g });
       if (result && result.ok) drag.start = start;
       else A.showToast("");
     });

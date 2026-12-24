@@ -348,6 +348,12 @@
     <div id="picker-kinds" class="sheet-kinds" role="group" aria-label="Blocks"></div>
   </div>
 
+  <div id="undo-bar" class="undo-bar phone-only" role="region" aria-label="Undo" hidden>
+    <span id="undo-words" class="undo-words"></span>
+    <button id="undo-button" type="button">Undo</button>
+    <button id="undo-close" type="button" aria-label="Hide the undo bar">&#10005;</button>
+  </div>
+
   <p class="sr-only" aria-hidden="true"><span id="hud-energy"></span><span id="hud-mood"></span><span id="hud-rhythm"></span></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
@@ -398,6 +404,7 @@
 <script src="app-phone-cards.js"></script>
 <script src="app-phone-feel.js"></script>
 <script src="app-phone-run.js"></script>
+<script src="app-phone-undo.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

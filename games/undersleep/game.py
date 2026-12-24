@@ -24,6 +24,7 @@ import rooms
 import shop
 import slots
 import story
+import undo
 import view
 import week
 import world
@@ -70,6 +71,8 @@ register(blockjobs)
 register(week)
 register(rooms)
 register(slots)
+ACTIONS.update({name: undo.watched(ACTIONS[name]) for name in undo.CHANGES})
+register(undo)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
 view.parts.append(achievements.view_part)
@@ -83,6 +86,7 @@ view.parts.append(week.view_part)
 view.parts.append(rooms.view_part)
 view.parts.append(compare.view_part)
 view.parts.append(slots.view_part)
+view.parts.append(undo.view_part)
 view.home_of = shop.placed_for
 day.after_run.append(receipts.after_run)      # last, after every module that adds lines
 view.parts.append(receipts.view_part)
