@@ -144,3 +144,14 @@ html[data-theme="light"] #desk-card { background: #fbf6ec; color: #1b1710; }
 #desk-inspect ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
 #desk-inspect .desk-inspect-buttons { display: flex; gap: 0.5rem; justify-content: flex-end; }
 html[data-theme="light"] #desk-menu, html[data-theme="light"] #desk-inspect { background: #fbf6ec; color: #1b1710; }
+
+/* R4-CAPC-4: the row under the forest (cursor spots, then the seasons scrub bar). */
+#desk-underbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; flex: 0 0 auto; font-size: 0.78rem; }
+#desk-spots { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.desk-spots-title { opacity: 0.7; }
+.desk-spot { display: inline-flex; align-items: center; gap: 1px; }
+#desk-spots button { margin: 0; padding: 0.15rem 0.45rem; font-size: 0.78rem; cursor: pointer; }
+#desk-spots button:disabled { opacity: 0.55; cursor: default; }
+#desk-spots kbd { font: 700 0.72rem system-ui, sans-serif; margin-right: 0.3rem; }
+#desk-spots input { width: 10rem; font-size: 0.78rem; padding: 0.15rem 0.3rem; }
+.desk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

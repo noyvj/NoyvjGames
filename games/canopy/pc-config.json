@@ -103,6 +103,8 @@
     ["K", "Clear-cut selected"],
     ["A", "Adopt selected"],
     ["I", "Inspect"],
+    ["Ctrl+1–4", "Save spot"],
+    ["1–4", "Jump to spot"],
     ["U", "Undo clear"],
     ["P", "Drive off poacher"],
     ["N", "Requested plot"],
