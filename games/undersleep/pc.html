@@ -150,6 +150,12 @@
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
     <div class="settings-row" id="sfx-slot"></div>
     <div class="settings-row phone-only"><label><input type="checkbox" id="thump-checkbox" checked> Soft thump when a block lands on a good hour</label></div>
+    <div class="settings-row phone-only"><label for="dim-select">Evening dim</label>
+      <select id="dim-select">
+        <option value="off">Off</option>
+        <option value="rhythm">Around my character's bedtime</option>
+        <option value="on">Always on</option>
+      </select></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="settings-row"><button id="reset-button" type="button" data-testid="undersleep-reset">Start over</button> <span class="note">Erases every day, the home and the stories. It asks first.</span></div>
@@ -368,6 +374,8 @@
     </div>
   </div>
 
+  <div id="dim-veil" aria-hidden="true"></div>
+
   <p class="sr-only" aria-hidden="true"><span id="hud-energy"></span><span id="hud-mood"></span><span id="hud-rhythm"></span></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
@@ -420,6 +428,7 @@
 <script src="app-phone-run.js"></script>
 <script src="app-phone-undo.js"></script>
 <script src="app-phone-pages.js"></script>
+<script src="app-phone-dim.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
