@@ -649,3 +649,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 - Tree (8 marks): Sandbag start 2 (a Charter run begins with Adaptation capacity 3, the first tier, no funds spent: yes, a starting sandbag tier is a purchasable unlock), Second monitor charge 2 (one extra monitoring report inside the 2-season cooldown, once per cooldown), Stone pier 1, Lantern pier 1 (needs Stone), Coral pier 2 (needs Lantern). The pier styles are cosmetic (`#tide-pier` with `data-pier` on `#tide-scene`, no animation, so nothing to turn off) and free to wear on any run. Marks are never lost: every perk can be refunded.
 - A Charter run (`state.charter`, saved as `charter`) is started with the board's "Start a Charter run" button (asks once before replacing a run in progress) and is `keeps_records_out()`, like custom rules, because the head start would make records unfair.
 - Tests: `tests/test_harbor_trials.py`, `tests/test_harbor_charter.py`, `tests/test_harbor_charter_browser.py`.
+
+## FY-21, FY-22, FY-23 (2026-12-24)
+
+- **FY-21** The D-13 living scene already followed season and acidity. Added: up to 6 fish (`fish_count`, from the lagged fishing yield), and the scene is `role="img"` with the caption as its label while the Living scene switch is on (hidden from screen readers when off). The caption moved to the top of the picture so it does not cover the water.
+- **FY-22** `ui.js` `TERMS`: a plain-words line under the acidity, fishing yield and adaptation readouts, with the science in a tooltip (hover, keyboard focus or tap; Escape). The facts are the game's own monitoring reports and info page. The D-29 plain-language setting is unchanged.
+- **FY-23** Achievement glyphs are drawn as medals (`style.css`): round plain or bronze, six-sided silver, star gold, dashed when locked, plus an "Earned" / "Locked" line.
