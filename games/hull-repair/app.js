@@ -24,7 +24,12 @@
              document.documentElement.getAttribute("data-effects") !== "off";
     }
     return {
-      tick: function () { if (canVibrate()) navigator.vibrate(TICK_MS); },
+      tick: function (cells) {          // one soft tick for every cell the line moved over, at most six
+        if (!canVibrate()) return;
+        var pattern = [TICK_MS];
+        for (var i = 1; i < Math.min(cells || 1, 6); i++) pattern.push(30, TICK_MS);
+        navigator.vibrate(pattern);
+      },
       connect: function () { if (canVibrate()) navigator.vibrate(CONNECT_MS); }
     };
   })();
@@ -591,7 +596,7 @@
     var restored = request.action === "end" && view.result && view.result.status === 2 && !(previous.result && previous.result.status === 2);
     if (restored) window.NoyvjSfx.play("bell");
     else if (joined) { window.NoyvjSfx.play("confirm"); HR_Haptics.connect(); }
-    else if (cut) window.NoyvjSfx.play("click_low");
+    else if (cut || (request.action === "move" && view.tally.erased > previous.tally.erased)) window.NoyvjSfx.play("click_low");
   }
 
   // ---- talking to the engine --------------------------------------------------------------------------------
@@ -709,7 +714,7 @@
     drag.last = cell;
     var res = send({ action: "move", cells: steps }, true);
     if (res && res.ok === false) setText($("board-line"), res.message);
-    else HR_Haptics.tick();
+    else HR_Haptics.tick(steps.length);
     if (drag.touch) updateFingerGhost();
   }
   function onPointerUp(e) {

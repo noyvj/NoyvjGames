@@ -151,6 +151,12 @@ class Drawing:
         board = self.board
         d = self.drag
         c = d["c"]
+        joined = self.paths.get(c, [])
+        if (d["kind"] == "port" and not d["moved"] and len(joined) > 1 and joined[-1] == d["start"] and cell == joined[-2]
+                and rules.is_connected(board, c, joined)):   # dragging back from a joined line's far port trims it
+            self._remove_from(c, len(joined) - 1)
+            d["kind"], d["moved"] = "head", True
+            return True, ""
         if d["kind"] == "port" and not d["moved"] and self.paths.get(c) != [d["start"]]:
             self._remove_from(c, 0)                        # a fresh drag from a port starts that line again
             self.paths[c] = [d["start"]]
