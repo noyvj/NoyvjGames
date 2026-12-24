@@ -2,9 +2,9 @@
 .te-phone-only, #te-radial, #te-sleep { display: none; }
 @media (max-width: 640px) {
   /* R4-TEMO-2: ships in a strip on top of the docked needs row, within a thumb's reach. */
-  html:not([data-layout="pc"]) #te-ship-strip { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0 0 0.35rem; margin-bottom: 0.2rem; }
+  html:not([data-layout="pc"]) #te-ship-strip { display: flex; flex: 1 1 0; min-width: 0; gap: 0.35rem; overflow-x: auto; padding: 0 0 0.35rem; }
   html:not([data-layout="pc"]) #te-ship-strip .te-btn { white-space: nowrap; }
-  html:not([data-layout="pc"]) body { padding-bottom: 255px; }
+  html:not([data-layout="pc"]) body { padding-bottom: 205px; }
   /* R4-TEMO-5: the at-a-glance card */
   html:not([data-layout="pc"]) #te-empire-card { display: block; padding: 0.6rem 0.8rem; }
   #te-empire-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.8rem; margin: 0; text-align: left; }
@@ -14,7 +14,7 @@
   /* R4-TEMO-9: one colony, one card, three views */
   html:not([data-layout="pc"]) #colonies-panel .colony-row { grid-template-columns: 56px minmax(0, 1fr); border: 1px solid rgba(140, 160, 255, 0.28); border-radius: 14px; padding: 0.6rem; margin-bottom: 0.6rem; touch-action: pan-y; }
   html:not([data-layout="pc"]) .colony-row .te-tabs { display: flex; gap: 0.25rem; margin: 0.15rem 0 0.35rem; }
-  html:not([data-layout="pc"]) .colony-row .te-tabs .te-btn { flex: 1 1 0; min-width: 0; padding: 0 0.2rem; font-size: 0.78rem; }
+  html:not([data-layout="pc"]) #colonies-panel .te-tabs .te-btn { flex: 1 1 0; min-width: 0; padding: 0 0.2rem; font-size: 0.78rem; }
   html:not([data-layout="pc"]) .colony-row > .invest-button, html:not([data-layout="pc"]) .colony-row > .concede-button { box-sizing: border-box; max-width: 100%; }
   .colony-row[data-te-view="needs"] > .te-needs, .colony-row[data-te-view="stock"] > .te-stock { display: block; font-size: 0.82rem; }
   .colony-row[data-te-view="card"] > :is(.colony-flavor, .sparkline-slot, .colony-temperament),
@@ -35,8 +35,9 @@
   html:not([data-layout="pc"]) #te-sleep .te-sleep-card .te-btn { min-height: 120px; font-size: 1.6rem; }
   html:not([data-layout="pc"]) #te-sleep .te-btn[hidden] { display: none; }
   /* R4-TEMO-4 */
-  html:not([data-layout="pc"]) #te-send-all-row { display: block; margin-bottom: 0.3rem; }
-  html:not([data-layout="pc"]) #te-send-all-row .te-btn { width: 100% !important; }
+  html:not([data-layout="pc"]) #te-dock-row { display: flex; gap: 0.35rem; margin-bottom: 0.2rem; align-items: flex-start; }
+  html:not([data-layout="pc"]) #te-send-all-row { display: block; flex: 0 0 auto; }
+  html:not([data-layout="pc"]) #te-send-all-row .te-btn { width: 5.6rem !important; white-space: normal; line-height: 1.1; font-size: 0.75rem; }
   /* R4-TEMO-3: the round menu; the ships it opens from must not start a text selection on a long press. */
   html:not([data-layout="pc"]) #te-ship-strip, html:not([data-layout="pc"]) .ship-header { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   html:not([data-layout="pc"]) #te-radial:not([hidden]) { display: block; position: fixed; z-index: 280; width: 0; height: 0; }

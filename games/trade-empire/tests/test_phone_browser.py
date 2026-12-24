@@ -210,7 +210,11 @@ def test_a_colony_card_swipes_to_needs_and_stockpile_without_spending_anything(b
         name = page.locator("#colony-aurum-name")
         name.evaluate("e => e.scrollIntoView({block: 'center'})")
         page.wait_for_timeout(200)
-        assert row.bounding_box()["height"] < 300
+        card = row.bounding_box()
+        assert card["height"] < 300
+        for button in row.locator("button:visible").all():
+            box = button.bounding_box()
+            assert box["x"] + box["width"] <= card["x"] + card["width"]
         swipe(page, name.bounding_box(), -90)
         assert row.get_attribute("data-te-view") == "needs"
         assert "Needs Grain" in row.inner_text()

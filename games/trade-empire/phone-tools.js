@@ -35,7 +35,10 @@
   /* ---- R4-TEMO-4: one button sends every idle ship back along its route, then says what happened ---- */
   var sendAllButton = ui.el("div", "te-send-all-row", "te-phone-only");
   sendAllButton.innerHTML = ui.button("Send all idle ships", "sendAll", {});
-  strip.after(sendAllButton);
+  var dockRow = ui.el("div", "te-dock-row", "te-phone-only");
+  strip.before(dockRow);
+  dockRow.appendChild(sendAllButton);
+  dockRow.appendChild(strip);
   ui.actions.sendAll = function () {
     var out = ui.call("send_all", { assigned: ui.get("assigned", {}), priority: ui.get("priority", {}) });
     if (!out) return;
