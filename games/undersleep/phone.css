@@ -23,6 +23,16 @@ html[data-phone="true"] #run-row > button:not(#run-button) { flex: 0 0 auto; }
 html[data-phone="true"] .undo-bar:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 106px; z-index: 899; display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.5rem; background: var(--surface); border-top: 1px solid var(--edge); }
 html[data-phone="true"] .undo-words { flex: 1 1 auto; min-width: 0; font-size: 0.85rem; overflow-wrap: anywhere; }
 html[data-phone="true"] body.has-undo #game { padding-bottom: 11rem; }
+html[data-phone="true"] .pages:not([hidden]) { position: fixed; inset: 0; z-index: 10000; background: var(--bg); display: flex; flex-direction: column; padding: 0.4rem 0 calc(0.4rem + env(safe-area-inset-bottom)); }
+html[data-phone="true"] .pages-head, html[data-phone="true"] .pages-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0 0.6rem; margin: 0.2rem 0; }
+html[data-phone="true"] .pages-head h2 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+html[data-phone="true"] .pages-track { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+html[data-phone="true"] .page { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; padding: 0.4rem 0.8rem; }
+html[data-phone="true"] .page-head { display: flex; align-items: center; gap: 0.6rem; }
+html[data-phone="true"] .page-head h3 { margin: 0; }
+html[data-phone="true"] .page-ring { max-width: 20rem; margin: 0 auto; }
+html[data-phone="true"] .page-ring .us-ring { width: 100%; height: auto; }
+html[data-phone="true"] .page-list { columns: 2; padding-left: 1.1rem; font-size: 0.85rem; }
 html[data-phone="true"] .center-row { justify-content: center; }
 html[data-phone="true"] .sheet:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; max-height: 75vh; overflow-y: auto; background: var(--panel); border-top: 2px solid var(--accent); border-radius: 18px 18px 0 0; padding: 0.4rem 0.6rem calc(0.8rem + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45); }
 html[data-phone="true"] .sheet.no-scroll { touch-action: none; }

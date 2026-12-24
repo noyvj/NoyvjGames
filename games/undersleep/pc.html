@@ -235,6 +235,7 @@
 
   <section id="plan-panel" class="panel" aria-labelledby="plan-heading" tabindex="-1">
     <h2 id="plan-heading">Today</h2>
+    <div class="nav-row phone-only"><button id="pages-button" type="button" aria-haspopup="dialog">Everyone's days</button></div>
     <p id="clock-words" class="note"></p>
     <p id="routine-note" class="note strong"></p>
     <div class="plan-columns">
@@ -354,6 +355,19 @@
     <button id="undo-close" type="button" aria-label="Hide the undo bar">&#10005;</button>
   </div>
 
+  <div id="pages-overlay" class="pages phone-only" role="dialog" aria-modal="true" aria-labelledby="pages-title" hidden>
+    <div class="pages-head">
+      <h2 id="pages-title">Everyone's days</h2>
+      <button id="pages-close" type="button">Close</button>
+    </div>
+    <div id="pages-track" class="pages-track" tabindex="0" role="group" aria-label="One page per person: swipe, or use Back and Next"></div>
+    <div class="nav-row pages-nav">
+      <button id="pages-back" type="button">Back</button>
+      <span id="pages-count" class="note strong" aria-live="polite"></span>
+      <button id="pages-next" type="button">Next</button>
+    </div>
+  </div>
+
   <p class="sr-only" aria-hidden="true"><span id="hud-energy"></span><span id="hud-mood"></span><span id="hud-rhythm"></span></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
@@ -405,6 +419,7 @@
 <script src="app-phone-feel.js"></script>
 <script src="app-phone-run.js"></script>
 <script src="app-phone-undo.js"></script>
+<script src="app-phone-pages.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
