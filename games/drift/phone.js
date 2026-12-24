@@ -452,6 +452,80 @@
     });
   })();
 
+  // --- R4-DRMO-7: investment cards; a swipe to the right offers to buy, a tap on the button buys -----------------
+  // The swipe only asks: nothing is spent until "Buy" is tapped (a scroll that drifts sideways cannot spend).
+  (function swipeCards() {
+    var cards = [];
+
+    function offer(card) {
+      var real = card.querySelector("button");
+      var name = card.querySelector(".invest-name").textContent.trim();
+      var cost = /\((\d+)\)/.exec(real.textContent);
+      if (real.disabled || !cost) {
+        setText(card.querySelector(".invest-swipe-hint"),
+          cost ? "Not enough funds yet (" + cost[1] + " needed)" : "Nothing more to fund here");
+        return;
+      }
+      if (!window.ConfirmDialog) return;
+      window.ConfirmDialog.ask({
+        id: "drift-swipe-buy",
+        message: "Buy " + name + " for " + cost[1] + " funds?",
+        confirmLabel: "Buy",
+        allowSkip: false,
+        onConfirm: function () { if (!real.disabled) real.click(); },
+      });
+    }
+
+    function wire(card) {
+      var start = null;
+      function reset() {
+        start = null;
+        card.style.transform = "";
+      }
+      card.addEventListener("touchstart", function (e) {
+        start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      }, { passive: true });
+      card.addEventListener("touchmove", function (e) {
+        if (!start || !mounted) return;
+        var dx = e.touches[0].clientX - start.x;
+        var dy = e.touches[0].clientY - start.y;
+        card.style.transform = dx > 10 && dx > Math.abs(dy) ? "translateX(" + Math.round(Math.min(dx, 90)) + "px)" : "";
+      }, { passive: true });
+      card.addEventListener("touchend", function (e) {
+        if (!start || !mounted) return reset();
+        var dx = e.changedTouches[0].clientX - start.x;
+        var dy = e.changedTouches[0].clientY - start.y;
+        reset();
+        if (dx < 80 || dx < 2 * Math.abs(dy)) return;
+        e.preventDefault();
+        offer(card);
+      });
+      card.addEventListener("touchcancel", reset);
+    }
+
+    features.push({
+      mount: function () {
+        cards = Array.prototype.slice.call(document.querySelectorAll("#capacity .invest-row"));
+        cards.forEach(function (card) {
+          card.classList.add("invest-card");
+          card.appendChild(el("p", "invest-swipe-hint", "Swipe right to buy →"));
+          if (!card.__wired) wire(card);
+          card.__wired = true;
+        });
+      },
+      unmount: function () {
+        cards.forEach(function (card) {
+          card.classList.remove("invest-card");
+          card.querySelector(".invest-swipe-hint").remove();
+        });
+        cards = [];
+      },
+      refresh: function () {
+        cards.forEach(function (card) { setText(card.querySelector(".invest-swipe-hint"), "Swipe right to buy →"); });
+      },
+    });
+  })();
+
   // --- Mounting -----------------------------------------------------------------------------------------------
   var queued = false;
 

@@ -12,6 +12,18 @@ def phone(p, base, width=320):
     return browser, page
 
 
+def swipe(page, selector, dx, dy=0):
+    """One finger from near the left edge of `selector`, moving by (dx, dy)."""
+    page.eval_on_selector(selector, "e => e.scrollIntoView({block: 'center'})")
+    x, y = page.eval_on_selector(selector, "e => { const r = e.getBoundingClientRect(); return [r.x + 20, r.y + 20]; }")
+    cdp = page.context.new_cdp_session(page)
+    frames = (("touchStart", [(x, y)]), ("touchMove", [(x + dx / 2, y + dy / 2)]), ("touchMove", [(x + dx, y + dy)]),
+              ("touchEnd", []))
+    for kind, points in frames:
+        cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": a, "y": b} for a, b in points]})
+    page.wait_for_timeout(250)
+
+
 def no_sideways_scroll(page):
     return page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 
@@ -91,12 +103,8 @@ def test_a_gauge_turns_by_button_or_swipe_to_a_graph_and_an_explanation(base):
         assert "arrivals outrun the capacity" in page.inner_text(card)
         page.click(turn)
         assert page.is_visible("#service-quality-display")
-        page.eval_on_selector(card, "e => e.scrollIntoView({block: 'center'})")
-        x, y = page.eval_on_selector(card, "e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + 30]; }")
-        cdp = page.context.new_cdp_session(page)
-        for kind, points in (("touchStart", [(x + 60, y)]), ("touchMove", [(x - 40, y)]), ("touchEnd", [])):
-            cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": a, "y": b} for a, b in points]})
-        page.wait_for_timeout(200)
+        swipe(page, card + " .gauge-face:not([hidden])", -120)
+        page.wait_for_timeout(100)
         assert page.is_visible(card + " .gauge-face--graph")
         assert no_sideways_scroll(page)
         assert page.page_errors == []
@@ -119,5 +127,26 @@ def test_the_text_size_picker_previews_and_is_remembered(base):
         page.click("#text-size-decrease-button")
         assert page.get_attribute(".text-picker button:text-is('Large')", "aria-pressed") == "false"
         assert 1.1 < float(page.evaluate("localStorage.getItem('drift-text-scale')")) < 1.2
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_a_swipe_right_on_a_card_asks_before_it_buys(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        card = "#capacity .invest-row >> nth=0"
+        page.wait_for_selector("#capacity .invest-card")
+        css = "#capacity .invest-card[aria-labelledby='housing-name']"
+        swipe(page, css, 30, 120)  # a scroll that drifts sideways
+        swipe(page, css, -130)
+        assert not page.is_visible("#confirm-dialog-overlay")
+        swipe(page, css, 140)
+        assert "Buy 🏠 Housing for 20 funds?" in page.inner_text("#confirm-dialog-message")
+        assert page.inner_text("#funds-display") == "Funds: 300", "the swipe alone spends nothing"
+        page.click("#confirm-dialog-confirm")
+        page.wait_for_function("document.getElementById('funds-display').textContent === 'Funds: 280'")
+        page.click(card + " >> button")
+        page.wait_for_function("document.getElementById('funds-display').textContent === 'Funds: 260'")
+        assert no_sideways_scroll(page)
         assert page.page_errors == []
         browser.close()
