@@ -8,3 +8,11 @@
   #board-holder.lg-fit { width: 100%; }
   #board-holder.lg-fit .lg-board { margin: 0 auto; }
 }
+
+/* Move chips (phone-move.js) */
+.lg-move-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+.lg-move-panel p { flex: 1 1 100%; margin: 0; }
+.lg-move-panel button { min-height: 44px; min-width: 44px; }
+.lg-move-panel button[aria-pressed="true"] { background: var(--btn-primary); color: var(--on-primary); border-color: var(--hover-edge); }
+.lg-move-panel select { min-height: 44px; }
+.lg-chip.lg-picked-chip rect { stroke: var(--focus); stroke-width: 3.5; stroke-dasharray: 7 3; }

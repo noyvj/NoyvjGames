@@ -204,7 +204,15 @@
       <p id="wiring-status" class="note" aria-live="polite"></p>
       <div class="lg-mobile-tools">
         <button type="button" id="zoom-out-button" aria-label="Zoom out">&minus;</button><span id="zoom-level" class="lg-zoom-level" aria-live="polite">100%</span><button type="button" id="zoom-in-button" aria-label="Zoom in">+</button>
-        <button type="button" id="lg-fit-btn" aria-pressed="false" title="Scale the whole circuit to the width of the screen (or double-tap the board)">Fit board to screen</button>
+        <button type="button" id="lg-fit-btn" aria-pressed="false" title="Scale the whole circuit to the screen and centre it (or double-tap the board)">Fit and centre</button>
+        <button type="button" id="lg-move-btn" aria-pressed="false" aria-controls="lg-move-panel">Move chips</button>
+      </div>
+      <div id="lg-move-panel" class="lg-move-panel" role="group" aria-label="Move chips" hidden>
+        <p class="note">Tap a chip, then tap the spot it should go. Or pick a chip here and use the arrows (the arrow keys work too). This only changes the drawing.</p>
+        <label for="lg-move-chip">Chip</label> <select id="lg-move-chip"></select>
+        <button type="button" id="lg-move-left" aria-label="Move chip left">&larr;</button><button type="button" id="lg-move-up" aria-label="Move chip up">&uarr;</button><button type="button" id="lg-move-down" aria-label="Move chip down">&darr;</button><button type="button" id="lg-move-right" aria-label="Move chip right">&rarr;</button>
+        <button type="button" id="lg-snap-toggle" aria-pressed="true">Snap to grid</button>
+        <button type="button" id="lg-move-reset">Put chips back</button>
       </div>
       <div id="board-scroll" class="board-scroll" tabindex="0" role="group" aria-label="Circuit drawing (scrolls sideways when it is wide)">
         <div id="board-holder"></div>
@@ -295,6 +303,7 @@
 <script src="chip-drawer.js"></script>
 <script src="app.js"></script>
 <script src="phone.js"></script>
+<script src="phone-move.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

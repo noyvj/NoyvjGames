@@ -52,3 +52,33 @@ def test_zoom_buttons_keys_pinch_and_double_tap(base):
             page.click("#board-scroll", position={"x": 140, "y": 8})
         assert page.get_attribute("#lg-fit-btn", "aria-pressed") == "true"
         assert page.evaluate("document.getElementById('board-scroll').scrollWidth <= document.getElementById('board-scroll').clientWidth + 1")
+
+
+def chip_xy(page, chip=1):
+    r = page.locator("#lg-board [data-chip='%d'] rect" % chip)
+    return [float(r.get_attribute("x")), float(r.get_attribute("y"))]
+
+
+def test_move_chips_by_tap_and_arrows_and_put_back(base):
+    with phone(base) as page:
+        page.evaluate("""() => { const p = window.LogicGatesPage;
+          p.send({action: 'pick', pin: 's:in:A'}); p.send({action: 'pick', pin: 'd:out:Y'}); p.send({action: 'next'}); }""")
+        page.locator("#palette button").first.click()
+        start = chip_xy(page)
+        page.click("#lg-move-btn")
+        page.click("#lg-move-right")
+        moved = chip_xy(page)
+        assert moved != start and moved[0] % 20 == 0 and moved[1] % 20 == 0
+        page.click("#lg-snap-toggle")
+        page.click("#lg-move-down")
+        assert chip_xy(page) == [moved[0], moved[1] + 4]
+        page.click("#lg-board", position={"x": 60, "y": 130})
+        assert chip_xy(page) != [moved[0], moved[1] + 4]
+        assert page.evaluate("window.LogicGatesPage.view().board.wires") == 0      # tapping in move mode never wires
+        assert no_sideways_scroll(page)
+        page.reload()                                                             # the drawing choice stays on this device
+        page.wait_for_selector("#lg-board [data-chip='1']")
+        page.wait_for_function("document.querySelector(\"#lg-board [data-chip='1'] rect\").getAttribute('x') !== '%d'" % start[0])
+        page.click("#lg-move-btn")
+        page.click("#lg-move-reset")
+        assert chip_xy(page) == start

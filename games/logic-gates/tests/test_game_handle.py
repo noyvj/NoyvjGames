@@ -348,3 +348,21 @@ def test_a_cleared_board_is_always_restorable_even_after_leaving_the_level():
     assert v["board"]["count"] == 0 and v["can_restore"]
     v = call("restore")
     assert v["table"]["ok"]
+
+
+def test_place_moves_a_chip_on_the_drawing_only():
+    import game
+    import levels
+    from tests.helpers import call, fresh, solve
+    fresh()
+    for lv in levels.LEVELS[:2]:                    # the first boards earn a chip
+        solve(lv["id"])
+    call("start", level="sandbox")
+    call("clear")
+    v = call("add", type=call("open")["palette"][0]["type"])
+    assert not v["note"], v["note"]
+    before = game.get_state()
+    out = call("place", layout={"sandbox": {"1": [200, 100], "2": ["x", 1], "3": [-5, 9]}, "bad": 4})
+    assert '<rect x="200" y="100"' in out["svg"]
+    assert game.get_state() == before               # the layout is never part of a save
+    assert '<rect x="200" y="100"' not in call("place", layout={})["svg"]

@@ -24,6 +24,7 @@ last_result = None
 probe = {"inputs": {}, "sim": None, "step": None, "prog": None}
 difficulty = "normal"   # AN-17: easy | normal | hard, told to the engine by the page (a per-browser choice, never saved); Normal is the game as it was
 timing_on = False
+placed = {}             # {level id: {chip id: (x, y)}} chips moved by hand on a phone; the page keeps them, never saved
 
 SIXTEEN = ("FALSE", "A AND B", "A AND NOT B", "A", "NOT A AND B", "B", "A XOR B", "A OR B",
            "A NOR B", "A XNOR B", "NOT B", "A OR NOT B", "NOT A", "NOT A OR B", "A NAND B", "TRUE")
@@ -422,6 +423,23 @@ def _a_place_answer(_req):
     return None
 
 
+def _a_place(req):
+    """The page's whole chip layout (display only): anything that is not a whole number on the board is dropped."""
+    def whole(v):
+        return isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 4000
+
+    placed.clear()
+    layout = req.get("layout")
+    for lid, spots in layout.items() if isinstance(layout, dict) else []:
+        if not isinstance(spots, dict):
+            continue
+        clean = {int(cid): (xy[0], xy[1]) for cid, xy in spots.items()
+                 if cid.isdigit() and isinstance(xy, list) and len(xy) == 2 and whole(xy[0]) and whole(xy[1])}
+        if clean:
+            placed[lid] = clean
+    return "NOEVAL"
+
+
 def _a_difficulty(req):
     global difficulty
     level = req.get("level")
@@ -438,7 +456,7 @@ def _a_timing(req):
     return "NOEVAL"
 
 
-ACTIONS = {"add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
+ACTIONS = {"place": _a_place, "add": _a_add, "remove": _a_remove, "wire": _a_wire, "pick": _a_pick, "cancel": _a_clear_pick, "undo": _a_undo,
            "clear": _a_clear, "restore": _a_restore, "start": _a_start, "next": _a_next, "flip": _a_flip, "script": _a_script,
            "manual": _a_manual, "hint": _a_hint, "answer": _a_place_answer, "difficulty": _a_difficulty, "timing": _a_timing}
 READ_ONLY = ("open", "reset")
@@ -604,7 +622,8 @@ def view():
     circuit = _board()
     if probe["prog"] is None:
         _probe_rebuild()
-    svg, width = render.draw(level, circuit, _value, probe["inputs"], armed, target, _rows_high(level, circuit))
+    svg, width = render.draw(level, circuit, _value, probe["inputs"], armed, target, _rows_high(level, circuit),
+                             placed.get(meta["current"]))
     recs = meta["levels"]
     solved = sum(1 for r in recs.values() if r["solved"])
     sandbox = meta["current"] == state.SANDBOX
