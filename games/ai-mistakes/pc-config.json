@@ -1,0 +1,45 @@
+{
+  "windows": [
+    ["cases-panel", "cases-toggle-button", "Lab Wall"],
+    ["guide-panel", "guide-toggle-button", "Field Guide"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About AI Mistakes"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["cases-toggle-button", "📌"],
+      ["guide-toggle-button", "📖"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", "#stats", ".game-toolbar"],
+    "stagebar": [],
+    "stage": ["#case-panel"],
+    "side": ["#goals", "#verdict-box", "#status-line", "#result-card", "#after-box", "#hint-box"],
+    "hidden": [".tagline", ".keys-note"]
+  },
+  "readouts": [],
+  "side_label": "Goals, your verdict, the result and suggestions",
+  "hints": [
+    ["F", "Say Fine"],
+    ["M", "Say Mistake"],
+    ["1-4", "Pick the kind of mistake"],
+    ["W", "Pip's working"],
+    ["H", "Ask for a suggestion"],
+    ["R", "Put the pile back"],
+    ["N / P", "Next or previous case"],
+    ["Esc", "Menu / close window"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

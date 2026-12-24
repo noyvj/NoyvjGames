@@ -1,0 +1,27 @@
+/* AI Mistakes, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched.
+   The case (Pip, the new one and the examples) is the stage and scrolls inside its own frame; the side area is a column with the goals,
+   the verdict, the result, what your change did and the suggestions. The frame, windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title stats tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { grid-area: tools; justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+#pc-topbar > #stats { grid-area: stats; margin: 0; grid-template-columns: repeat(4, minmax(5rem, 8rem)); justify-content: center; align-self: center; }
+html[data-layout="pc"] .stat { display: flex; flex-direction: column; }
+#pc-stagebar:empty { display: none; }
+@media (max-width: 1180px) {
+  /* A narrower window: the four stats take their own row under the title and the icons. */
+  #pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools" "stats stats"; }
+  #pc-topbar > #stats { grid-template-columns: repeat(4, minmax(0, 1fr)); justify-self: stretch; }
+}
+
+#pc-stage > #case-panel { flex: 1 1 0; min-height: 0; margin: 0; overflow-y: auto; }
+#pc-body { grid-template-rows: minmax(0, 1fr); }
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(20rem, 34vw, 32rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; padding-right: 0.2rem; }
+#pc-side > * { margin: 0; flex: 0 0 auto; }
+#pc-side #goals { margin: 0; }
+#pc-side .status-line:empty { display: none; }
+
+#pc-topbar > .hub-back-link { min-height: 0; align-items: flex-start; }
+html[data-layout="pc"] #toast.on { position: fixed; left: 50%; transform: translateX(-50%); bottom: 4.2rem; z-index: 60; max-width: min(44rem, 90vw); text-align: center; }

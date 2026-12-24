@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_check",
+      "label": "First Check",
+      "description": "Check your first case."
+    },
+    {
+      "id": "ten_cases",
+      "label": "Ten Cases",
+      "description": "Check 10 cases."
+    },
+    {
+      "id": "chapter_checked",
+      "label": "Chapter Checked",
+      "description": "Check every case in one chapter."
+    },
+    {
+      "id": "whole_lab",
+      "label": "The Whole Lab",
+      "description": "Check all 36 cases."
+    },
+    {
+      "id": "sharp_eye",
+      "label": "Sharp Eye",
+      "description": "Get the verdict right first time on 10 cases."
+    },
+    {
+      "id": "right_reason",
+      "label": "Right Reason",
+      "description": "Name the kind of mistake right first time on 10 cases."
+    },
+    {
+      "id": "thirty_clean",
+      "label": "Thirty Clean",
+      "description": "Earn the Clean mark on 30 cases (checking a case again can raise its mark)."
+    },
+    {
+      "id": "fixer",
+      "label": "Fixer",
+      "description": "Use the Fix step 10 times."
+    },
+    {
+      "id": "fixed_it",
+      "label": "Fixed It",
+      "description": "Turn Pip's mistake into the right answer with one change, on 10 cases."
+    },
+    {
+      "id": "kinds_half",
+      "label": "Six Kinds",
+      "description": "Spot 6 different kinds of mistake."
+    },
+    {
+      "id": "kinds_full",
+      "label": "All Twelve",
+      "description": "Spot all 12 kinds of mistake."
+    },
+    {
+      "id": "honest_pip",
+      "label": "Honest Pip",
+      "description": "Find 5 cases where Pip was fine."
+    },
+    {
+      "id": "wrong_reason",
+      "label": "Right for the Wrong Reason",
+      "description": "Catch Pip being right for the wrong reason."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion rungs on one case."
+    }
+  ]
+}
