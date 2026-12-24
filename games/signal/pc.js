@@ -247,43 +247,55 @@ Object.defineProperty(window, "MobileDock", { configurable: true, get() { return
   });
 })();
 
-// R4-SIPC-9: Held mouse button sweeps marks across tiles
+// R4-SIPC-9: a held mouse button sweeps markers across tiles (Mark tool, or with Shift). The first tile decides whether the
+// stroke places or lifts markers; every change goes through the engine, so it is saved and can be undone.
 (function () {
-  var board = document.getElementById("board");
-  if (!board) return;
-  var sweeping = false;
-  var lastCell = null;
+  // listens on the document: this script runs in <head>, before the board exists
+  var start = null, place = true, done = null, swept = false;
 
-  function toggleSweep(cell) {
-    if (cell && cell.classList.contains("cell")) {
-      cell.classList.toggle("marked");
-      lastCell = cell;
+  function marked(cell) {
+    var A = window.SignalPage, r = +cell.getAttribute("data-r"), c = +cell.getAttribute("data-c");
+    return A.view.marks.some(function (m) { return m[0] === r && m[1] === c; });
+  }
+  function keyOf(cell) { return cell.getAttribute("data-r") + "," + cell.getAttribute("data-c"); }
+  function paint(cell) {
+    var key = keyOf(cell);
+    if (done[key]) return;
+    done[key] = true;
+    if (marked(cell) !== place) {
+      window.SignalPage.act({ action: "mark", r: +cell.getAttribute("data-r"), c: +cell.getAttribute("data-c") });
     }
   }
 
-  board.addEventListener("mousedown", function (e) {
-    if (document.documentElement.getAttribute("data-reduced-motion") === "true") return;
-    if (e.button !== 0) return;
-    var cell = e.target.closest(".cell");
-    if (cell) {
-      e.preventDefault();
-      sweeping = true;
-      toggleSweep(cell);
-    }
+  document.addEventListener("mousedown", function (e) {
+    var A = window.SignalPage, cell = e.target.closest && e.target.closest("#board .cell");
+    start = null; swept = false;
+    if (e.button !== 0 || !cell || !A || !A.view || A.view.status !== "inprogress") return;
+    if (A.tool !== "mark" && !e.shiftKey) return;   // in ping mode a drag must not mark, and a click still pings
+    e.preventDefault();
+    start = cell; done = {}; place = !marked(cell);
   });
 
-  document.addEventListener("mousemove", function (e) {
-    if (!sweeping) return;
-    var cell = e.target.closest(".cell");
-    if (cell !== lastCell) {
-      toggleSweep(cell);
+  document.addEventListener("mouseover", function (e) {
+    if (!start || !(e.buttons & 1)) return;
+    var cell = e.target.closest && e.target.closest("#board .cell");
+    if (!cell || (!swept && keyOf(cell) === keyOf(start))) return;
+    if (!swept) {
+      swept = true;
+      var first = document.querySelector('#board .cell[data-r="' + start.getAttribute("data-r") + '"][data-c="' + start.getAttribute("data-c") + '"]');
+      paint(first || start);
     }
+    paint(cell);
   });
 
   document.addEventListener("mouseup", function () {
-    sweeping = false;
-    lastCell = null;
+    start = null;
+    setTimeout(function () { swept = false; }, 0);
   });
+  // a stroke that ends back on its first tile would otherwise also count as a click there and undo it
+  document.addEventListener("click", function (e) {
+    if (swept && e.target.closest && e.target.closest("#board")) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
 })();
 
 // R4-SIPC-8: Shift ruler line
