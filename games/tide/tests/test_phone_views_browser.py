@@ -150,3 +150,19 @@ def test_meter_cards_swipe_flip_and_close(base):
         assert page.evaluate("document.getElementById('game').inert") is False
         assert page.page_errors == []
         browser.close()
+
+
+def test_calm_harbour_shows_one_word_and_no_numbers(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        page.click("#tide-open-calm")
+        assert page.inner_text(".tide-calm-word") == "Thriving"
+        assert not any(ch.isdigit() for ch in page.inner_text("#tide-calm"))
+        page.click("#tide-calm [data-invest='adaptation']")
+        assert owned(page) == 1
+        page.click("#tide-calm-advance")
+        assert page.evaluate("window.TideViews.data.season") == 2
+        page.click("#tide-calm-close")
+        assert not page.is_visible("#tide-calm")
+        assert page.page_errors == []
+        browser.close()

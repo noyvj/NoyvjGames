@@ -102,3 +102,26 @@ html.tide-overlay-open { overflow: hidden; }
 .tide-card-nav button { margin: 0; min-width: 48px; min-height: 48px; }
 .tide-card-counter { font-size: 0.8rem; }
 #tide-cards-close { width: 100%; }
+
+/* R4-TIMO-7: calm harbour. Always dim, whatever the theme; the water moves slowly. */
+html.tide-phone .tide-overlay.tide-calm:not([hidden]) { background: #070b16; color: #aab6d6; align-items: stretch;
+  justify-content: space-between; padding: 1.2rem 1rem; overflow-y: auto; }
+.tide-calm-word { margin: 1rem 0; font-size: 2.2rem; font-weight: 300; letter-spacing: 0.08em; text-align: center; }
+.tide-calm-shore { display: flex; flex-direction: column; gap: 3px; opacity: 0.55; }
+.tide-calm-row { height: 16px; border-radius: 4px; background: #2f5c45; }
+.tide-calm-row--wet { background: #1c3f63; }
+.tide-calm-waves { position: relative; height: 90px; overflow: hidden; flex: 0 0 auto; }
+.tide-calm-waves span { position: absolute; left: -50%; width: 200%; height: 60px; border-radius: 45%; opacity: 0.35;
+  background: #24507a; animation: tide-calm-sway 14s ease-in-out infinite alternate; }
+.tide-calm-waves span:nth-child(1) { top: 30px; }
+.tide-calm-waves span:nth-child(2) { top: 45px; animation-duration: 19s; animation-delay: -6s; }
+.tide-calm-waves span:nth-child(3) { top: 60px; animation-duration: 24s; animation-delay: -11s; }
+@keyframes tide-calm-sway { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@media (prefers-reduced-motion: reduce) { .tide-calm-waves span { animation: none; } }
+html[data-reduced-motion="true"] .tide-calm-waves span, html[data-lite="true"] .tide-calm-waves span { animation: none; }
+.tide-calm-waiting { min-height: 1.2em; margin: 0.3rem 0; font-size: 0.85rem; text-align: center; }
+.tide-calm-actions { display: grid; gap: 0.5rem; }
+.tide-calm-actions button { margin: 0; min-height: 48px; opacity: 0.85; }
+html.tide-phone .tide-calm .tide-calm-actions button { background: #141d36 !important; color: #c3cde8 !important;
+  border: 1px solid #2c3a63 !important; box-shadow: none; }
+html.tide-phone .tide-calm .tide-calm-actions button:disabled { opacity: 0.4; }

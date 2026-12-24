@@ -56,6 +56,20 @@ def view_plan_add():
     return True
 
 
+def view_health():
+    """One word for how the harbour is doing (the calm mode shows no numbers)."""
+    state = runstate.state
+    fish = state.fish_yield_multiplier()
+    dry = state.rows_dry_count() / max(1, len(state.coastline))
+    if fish >= 0.9 and dry >= 0.65:
+        return "Thriving"
+    if fish >= 0.7 and dry >= 0.5:
+        return "Steady"
+    if fish >= 0.4 and dry >= 0.3:
+        return "Strained"
+    return "Struggling"
+
+
 def view_data():
     state = runstate.state
     owned = _clamped_int(state.capacity.get("adaptation"), 0, 10**4)

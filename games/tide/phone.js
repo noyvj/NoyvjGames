@@ -475,6 +475,42 @@
   }));
   T.onRender(fillCards);
 
+  // ---- R4-TIMO-7: calm harbour: a dim slow scene, one health word, no numbers ---------------------------------------------
+  const calm = overlay("tide-calm", "tide-calm", "Calm harbour");
+  const word = el("p", { class: "tide-calm-word", role: "status" });
+  const shore = el("div", { class: "tide-calm-shore", "aria-hidden": "true" });
+  const waves = el("div", { class: "tide-calm-waves", "aria-hidden": "true" }, [el("span"), el("span"), el("span")]);
+  const waiting = el("p", { class: "tide-calm-waiting" });
+  const calmAdvance = button("Advance Season", { id: "tide-calm-advance", class: "secondary" }, () => document.getElementById("advance-season-button").click());
+  // The same three investments by name only: each presses the ordinary button, price and rules unchanged.
+  const calmInvest = [["output", "Build output"], ["reduction", "Cut acidity"], ["adaptation", "Strengthen the coast"]].map((pair) => {
+    const real = document.getElementById(pair[0] + "-invest-button");
+    const node = button(pair[1], { class: "secondary", "data-invest": pair[0] }, () => real.click());
+    return { real: real, node: node };
+  });
+  const calmClose = button("Leave calm mode", { id: "tide-calm-close", class: "secondary" }, () => calm.close());
+  calm.append(word, shore, waves, waiting, el("div", { class: "tide-calm-actions" },
+    calmInvest.map((i) => i.node).concat([calmAdvance, calmClose])));
+  function fillCalm() {
+    if (calm.hidden) return;
+    const health = T.py("view_health");
+    if (word.textContent !== health) word.textContent = health;
+    shore.textContent = "";
+    T.data.thresholds.forEach((threshold, r) => {
+      const wet = T.data.retreat_rows.indexOf(r) >= 0 || T.data.sea_level >= threshold;
+      shore.appendChild(el("span", { class: wet ? "tide-calm-row tide-calm-row--wet" : "tide-calm-row" }));
+    });
+    calmInvest.forEach((i) => { i.node.disabled = i.real.disabled; });
+    const market = document.getElementById("market-panel");
+    waiting.textContent = market && !market.hidden ? "A trader is waiting. Leave calm mode to answer." : "";
+  }
+  quick.appendChild(button("🌙 Calm harbour", { id: "tide-open-calm", class: "secondary" }, (e) => {
+    calm.open(e.currentTarget);
+    fillCalm();
+    calmClose.focus({ preventScroll: true });
+  }));
+  T.onRender(fillCalm);
+
   T.phone = { overlay: overlay, quick: quick, openSheet: openSheet, closeSheet: closeSheet, seasonFacts: seasonFacts, viewThen: viewThen,
     sheet: sheet, read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
