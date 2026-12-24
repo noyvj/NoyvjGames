@@ -157,7 +157,7 @@ def test_a_shift_drag_selects_ships_and_one_order_sends_them_all(base):
         page.keyboard.up("Shift")
         bar = page.locator("#te-selection:not([hidden])")
         assert "4 selected" in bar.inner_text()
-        bar.locator("select").select_option("helion")
+        bar.locator("select[name=to]").select_option("helion")
         bar.locator("button", has_text="Send").click()
         assert state(page, "Object.values(s.ships).filter(x => x.destination === 'helion').length") == 4
         page.keyboard.press("Escape")

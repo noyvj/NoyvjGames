@@ -59,3 +59,17 @@ def test_the_chart_is_upright_and_two_taps_open_a_bottom_sheet_that_assigns_a_sh
         assert state(page, "s.ships['1'].destination") == "ferrum"
         assert overflow(page) <= 0
         assert page.errors == []
+
+
+def test_the_ship_strip_sits_in_the_docked_panel_and_a_tap_gives_orders(base):
+    with phone(base) as page:
+        strip = page.locator("#mobile-needs-strip #te-ship-strip")
+        assert strip.is_visible()
+        box = strip.bounding_box()
+        assert box["y"] > 740 * 0.6 and box["height"] >= 44
+        strip.locator("[data-ship='1']").tap()
+        sheet = page.locator("#te-sheet:not([hidden])")
+        sheet.locator("button", has_text="Ferrum Forge").tap()
+        assert state(page, "s.ships['1'].destination") == "ferrum"
+        assert overflow(page) <= 0
+        assert page.errors == []

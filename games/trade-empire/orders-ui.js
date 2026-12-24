@@ -281,6 +281,63 @@ window.TradeUI = (function () {
     });
   };
 
+  /* The keyboard and tap way to assign: pick a start and a destination from two lists. */
+  ui.openAssign = function (id) {
+    ui.openSheet(function (snap) {
+      var ship = ui.ship(id);
+      if (!ship) return null;
+      function select(name, chosen) {
+        return "<select name='" + name + "' data-key='pick-" + name + "'>" + snap.colonies.map(function (c) {
+          return "<option value='" + c.id + "'" + (c.id === chosen ? " selected" : "") + ">" + ui.esc(c.name) + "</option>";
+        }).join("") + "</select>";
+      }
+      var route = ui.assigned(id) || [ship.location || ship.destination, snap.colonies[2].id];
+      return { title: "Route for " + ship.name, html:
+        "<p>Now: " + ui.esc(ui.routeText(ui.assigned(id))) + ".</p><form class='te-form' data-te-form='pick' data-ship='" + id + "'>" +
+        "<label>From " + select("from", route[0]) + "</label> <label>To " + select("to", route[1]) + "</label> " +
+        "<button type='submit' class='secondary te-btn' data-key='pick-go'>Preview route</button></form>" +
+        (ui.assigned(id) ? "<p>" + ui.button("Remove its route", "unassign", { ship: id }) + "</p>" : "") };
+    });
+  };
+  ui.forms.pick = function (form) {
+    var from = form.elements.from.value, to = form.elements.to.value;
+    if (from === to) { ui.say("Pick two different colonies"); return; }
+    ui.openRoute([from, to], form.getAttribute("data-ship"));
+    ui.redrawSheet();
+  };
+  ui.actions.unassign = function (data) { ui.assign(data.ship, null); ui.redrawSheet(); };
+
+  /* ---- one ship's orders as a sheet (R4-TEMO-2): the tap and keyboard way to everything a ship can do ---- */
+  ui.shipState = function (ship) {
+    if (ship.expedition) return "on an expedition";
+    if (ship.automated) return "automated";
+    if (!ship.location) return "to " + ui.colonyName(ship.destination) + ", " + ship.ticks + " ticks";
+    return "at " + ui.colonyName(ship.location) + (ship.loaded ? ", loaded" : ", idle");
+  };
+  ui.openShip = function (id) {
+    ui.openSheet(function (snap) {
+      var ship = ui.ship(id);
+      if (!ship) return null;
+      var html = "<p>" + ui.esc(ui.shipState(ship)) + ". Route: " + ui.esc(ui.routeText(ui.assigned(id))) + ".</p>";
+      if (ship.canOrder) {
+        html += "<h3>Send to</h3><ul class='te-list'>" + snap.colonies.filter(function (c) { return c.id !== ship.location; }).map(function (c) {
+          var est = ui.call("estimate", { ship: id, from: ship.location, to: c.id });
+          return "<li>" + ui.button(c.name + " (" + ui.money(est && est.credits) + ")", "send", { ship: id, to: c.id }) + "</li>";
+        }).join("") + "</ul>";
+      }
+      var level = ui.priority(id);
+      html += "<p>" + (ship.automated ? "" : ui.button("Assign route…", "shipAssign", { ship: id })) +
+        ui.button("Rename…", "shipRename", { ship: id }) + ui.button("History", "shipHistory", { ship: id }) +
+        ui.button(level === "high" ? "Priority: high (make normal)" : "Priority: " + level + " (make high)", "shipPriority",
+          { ship: id, level: level === "high" ? "normal" : "high" }) + "</p>";
+      return { title: ship.name, html: html };
+    });
+  };
+  ui.actions.shipRename = function (data) { ui.openRename(data.ship); };
+  ui.actions.shipHistory = function (data) { ui.openHistory(data.ship); };
+  ui.actions.shipPriority = function (data) { ui.setPriority(data.ship, data.level); ui.redrawSheet(); };
+  ui.actions.shipAssign = function (data) { ui.openAssign(data.ship); };
+
   /* ---- chart drawing: kept lines, the line being dragged, the chosen starting colony ---- */
   function line(ctx, a, b, color, width, dash) {
     ctx.strokeStyle = color;

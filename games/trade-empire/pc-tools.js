@@ -205,32 +205,6 @@
     if (ui.chipClick && ui.chipClick(data.ship, event)) return;
     ui.openAssign(data.ship);
   };
-  /* The keyboard way to assign: pick a start and a destination from two lists. */
-  ui.openAssign = function (id) {
-    ui.openSheet(function (snap) {
-      var ship = ui.ship(id);
-      if (!ship) return null;
-      function select(name, chosen) {
-        return "<select name='" + name + "' data-key='pick-" + name + "'>" + snap.colonies.map(function (c) {
-          return "<option value='" + c.id + "'" + (c.id === chosen ? " selected" : "") + ">" + ui.esc(c.name) + "</option>";
-        }).join("") + "</select>";
-      }
-      var route = ui.assigned(id) || [ship.location || ship.destination, snap.colonies[2].id];
-      return { title: "Route for " + ship.name, html:
-        "<p>Now: " + ui.esc(ui.routeText(ui.assigned(id))) + ".</p><form class='te-form' data-te-form='pick' data-ship='" + id + "'>" +
-        "<label>From " + select("from", route[0]) + "</label> <label>To " + select("to", route[1]) + "</label> " +
-        "<button type='submit' class='secondary te-btn' data-key='pick-go'>Preview route</button></form>" +
-        (ui.assigned(id) ? "<p>" + ui.button("Remove its route", "unassign", { ship: id }) + "</p>" : "") };
-    });
-  };
-  ui.forms.pick = function (form) {
-    var from = form.elements.from.value, to = form.elements.to.value;
-    if (from === to) { ui.say("Pick two different colonies"); return; }
-    ui.openRoute([from, to], form.getAttribute("data-ship"));
-    ui.redrawSheet();
-  };
-  ui.actions.unassign = function (data) { ui.assign(data.ship, null); ui.redrawSheet(); };
-
   function dropTarget(shipId, x, y) {
     if (document.elementFromPoint(x, y) !== mapCanvas) return null;
     var ship = ui.ship(shipId);
