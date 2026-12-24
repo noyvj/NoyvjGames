@@ -62,4 +62,69 @@
       body.appendChild(card);
     });
   };
+  // ---- sign tiles (R4-PX-17) -------------------------------------------------------------------
+  var tileLevel = 0, tileMoves = {};       // the moves made on each board this visit
+  var TILE_WORDS = { R: "STONE", B: "BEACON", S: "SOLID", L: "LOOSE", H: "HOME", r: "●", b: "▲" };
+
+  roomViews.tiles = function (room, body, call, result) {
+    var board = result || room.board;
+    tileLevel = board.level;
+    tileMoves[tileLevel] = board.moves;
+    var solved = room.levels.slice();
+    if (board.won) solved[board.level] = true;
+    function play(moves, key) { call("play", { level: tileLevel, moves: moves }, key); }
+    function move(letter, key) { if (!board.won) play(board.moves + letter, key); }
+
+    var picker = roomEl("div", "token-buttons");
+    picker.setAttribute("role", "group");
+    picker.setAttribute("aria-label", "Boards");
+    solved.forEach(function (done, i) {
+      var pick = roomButton((done ? "✔ " : "") + (i + 1), "tile-level" + i, function () {
+        tileLevel = i;
+        call("play", { level: i, moves: tileMoves[i] || "" });
+      });
+      pick.setAttribute("aria-label", "Board " + (i + 1) + (done ? ", done" : ""));
+      pick.setAttribute("aria-pressed", String(i === board.level));
+      picker.appendChild(pick);
+    });
+    body.appendChild(picker);
+
+    var grid = roomEl("div", "tile-grid");
+    grid.tabIndex = 0;
+    grid.dataset.key = "tile-grid";
+    grid.style.gridTemplateColumns = "repeat(" + board.width + ", minmax(0, 1fr))";
+    var described = [];
+    board.cells.forEach(function (cell) {
+      var square = roomEl("span", "tile-cell" + (cell.wall ? " tile-wall" : "") + (cell.thing && cell.thing === cell.thing.toUpperCase() ? " tile-sign" : ""));
+      square.setAttribute("aria-hidden", "true");
+      square.textContent = (cell.probe ? "◉" : "") + (TILE_WORDS[cell.thing] || "");
+      grid.appendChild(square);
+      var what = [cell.probe ? "probe" : "", cell.name].filter(Boolean).join(" on ");
+      if (what) described.push(what + " at row " + cell.y + " column " + cell.x);
+    });
+    grid.setAttribute("role", "img");
+    grid.setAttribute("aria-label", "Board " + (board.level + 1) + ". " + described.join("; ") + ". Arrow keys move the probe.");
+    grid.addEventListener("keydown", function (e) {
+      var letter = { ArrowUp: "U", ArrowDown: "D", ArrowLeft: "L", ArrowRight: "R" }[e.key];
+      if (letter) { e.preventDefault(); move(letter, "tile-grid"); }
+      else if (e.key === "Backspace" || e.key === "z") { e.preventDefault(); play(board.moves.slice(0, -1), "tile-grid"); }
+      else if (e.key === "r") { e.preventDefault(); play("", "tile-grid"); }
+    });
+    body.appendChild(grid);
+
+    var pad = roomEl("div", "builder");
+    [["U", "↑ Up"], ["L", "← Left"], ["D", "↓ Down"], ["R", "→ Right"]].forEach(function (d) {
+      pad.appendChild(roomButton(d[1], "tile-" + d[0], function () { move(d[0]); }));
+    });
+    pad.appendChild(roomButton("Undo", "tile-undo", function () { play(board.moves.slice(0, -1)); }));
+    pad.appendChild(roomButton("Restart", "tile-restart", function () { play(""); }));
+    body.appendChild(pad);
+
+    var status = roomEl("p", "station-text", (board.won ? "Board " + (board.level + 1) + " finished. " : "") +
+      "Rules now: " + (board.rules.length ? board.rules.join(", ") : "none") + ". Moves: " + board.moves.length + ".");
+    status.setAttribute("role", "status");
+    body.appendChild(status);
+    body.appendChild(roomEl("p", "note", "A thing sign with a property sign just right of it or below it makes a rule. " +
+      "◉ is your probe, ● a stone, ▲ a beacon. Arrow keys, Backspace to undo and R to restart work while the board is selected."));
+  };
 })();

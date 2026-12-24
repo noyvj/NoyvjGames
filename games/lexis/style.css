@@ -459,3 +459,9 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .tally-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
 .tally-group { fill: none; stroke: currentColor; stroke-width: 1.8; max-width: 100%; border-bottom: 1px solid currentColor; }
 .tally-input { width: 6rem; font: inherit; padding: 0.35rem; }
+
+/* R4-PX-17: the sign-tile board. */
+.tile-grid { display: grid; gap: 2px; max-width: 24rem; margin: 0.5rem 0; }
+.tile-cell { aspect-ratio: 1; min-width: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 3px; font-size: 1rem; line-height: 1; overflow: hidden; }
+.tile-wall { background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 6px); opacity: 0.55; }
+.tile-sign { border-width: 2px; border-color: currentColor; font-size: clamp(0.5rem, 2.2vw, 0.68rem); font-weight: 700; }
