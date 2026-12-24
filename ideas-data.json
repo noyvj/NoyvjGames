@@ -603,6 +603,11 @@
        "n": "LX10",
        "text": "**Lexis: the sender descriptions on the Evidence board for planets 2 and 3 are a draft. Happy with them as written?** Recommended: yes, unless one reads oddly when you play it.",
        "answered": false
+      },
+      {
+       "n": "SG5",
+       "text": "**Signal now has a hint ladder. Should using a hint affect your daily streak?** Recommended: no, hints stay free; the site's rule is that nothing is lost.",
+       "answered": false
       }
      ]
     }

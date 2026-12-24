@@ -521,3 +521,7 @@ Recommended: read them before pushing.
 
 Recommended: yes, unless one reads oddly when you play it.
 
+### SG5. Signal now has a hint ladder. Should using a hint affect your daily streak?
+
+Recommended: no, hints stay free; the site's rule is that nothing is lost.
+

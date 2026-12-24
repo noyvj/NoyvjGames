@@ -7562,12 +7562,12 @@
     },
     {
      "path": "games/signal/app-1-core.js",
-     "bytes": 8064,
+     "bytes": 8121,
      "precached": true
     },
     {
      "path": "games/signal/app-2-render.js",
-     "bytes": 19345,
+     "bytes": 19391,
      "precached": true
     },
     {
@@ -7582,12 +7582,12 @@
     },
     {
      "path": "games/signal/app.js",
-     "bytes": 24433,
+     "bytes": 24841,
      "precached": true
     },
     {
      "path": "games/signal/changelog.json",
-     "bytes": 2400,
+     "bytes": 2615,
      "precached": true
     },
     {
@@ -7597,7 +7597,7 @@
     },
     {
      "path": "games/signal/index.html",
-     "bytes": 21260,
+     "bytes": 21405,
      "precached": true
     },
     {
@@ -7612,7 +7612,7 @@
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 24225,
+     "bytes": 24370,
      "precached": true
     },
     {
@@ -7627,7 +7627,7 @@
     },
     {
      "path": "games/signal/signal_actions.py",
-     "bytes": 11475,
+     "bytes": 13743,
      "precached": true
     },
     {
@@ -7745,6 +7745,16 @@
     {
      "path": "shared/error-boundary.js",
      "bytes": 9714,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.css",
+     "bytes": 4383,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.js",
+     "bytes": 14380,
      "precached": true
     },
     {
@@ -7904,7 +7914,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 765123,
+   "bytes": 787170,
    "bytes_complete": true
   },
   "lexis": {
@@ -9771,12 +9781,12 @@
     },
     {
      "path": "games/dead-reckoning/app.js",
-     "bytes": 55402,
+     "bytes": 55891,
      "precached": true
     },
     {
      "path": "games/dead-reckoning/changelog.json",
-     "bytes": 3180,
+     "bytes": 3425,
      "precached": true
     },
     {
@@ -9862,7 +9872,7 @@
     },
     {
      "path": "games/dead-reckoning/game.py",
-     "bytes": 49969,
+     "bytes": 51742,
      "precached": true
     },
     {
@@ -9894,7 +9904,7 @@
     },
     {
      "path": "games/dead-reckoning/index.html",
-     "bytes": 24840,
+     "bytes": 24985,
      "precached": true
     },
     {
@@ -9924,7 +9934,7 @@
     },
     {
      "path": "games/dead-reckoning/pc.html",
-     "bytes": 27133,
+     "bytes": 27278,
      "precached": true
     },
     {
@@ -10078,6 +10088,16 @@
     {
      "path": "shared/error-boundary.js",
      "bytes": 9714,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.css",
+     "bytes": 4383,
+     "precached": true
+    },
+    {
+     "path": "shared/hint-ladder.js",
+     "bytes": 14380,
      "precached": true
     },
     {
@@ -10283,7 +10303,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14770876,
+   "bytes": 14792436,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -11510,7 +11530,7 @@
     },
     {
      "path": "games/station-medic/app.js",
-     "bytes": 48999,
+     "bytes": 51363,
      "precached": true
     },
     {
@@ -11582,7 +11602,7 @@
     },
     {
      "path": "games/station-medic/changelog.json",
-     "bytes": 2208,
+     "bytes": 2436,
      "precached": true
     },
     {
@@ -11592,7 +11612,7 @@
     },
     {
      "path": "games/station-medic/game.py",
-     "bytes": 28563,
+     "bytes": 31842,
      "precached": true
     },
     {
@@ -11607,7 +11627,7 @@
     },
     {
      "path": "games/station-medic/index.html",
-     "bytes": 21494,
+     "bytes": 21679,
      "precached": true
     },
     {
@@ -11637,7 +11657,7 @@
     },
     {
      "path": "games/station-medic/pc.html",
-     "bytes": 23705,
+     "bytes": 23890,
      "precached": true
     },
     {
@@ -11786,6 +11806,16 @@
     {
      "path": "shared/info-page.css",
      "bytes": 1092,
+     "precached": true
+    },
+    {
+     "path": "shared/ironman.css",
+     "bytes": 4808,
+     "precached": true
+    },
+    {
+     "path": "shared/ironman.js",
+     "bytes": 9946,
      "precached": true
     },
     {
@@ -11967,7 +11997,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14616949,
+   "bytes": 14637944,
    "bytes_complete": true
   },
   "stranded": {
