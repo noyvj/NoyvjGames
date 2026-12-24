@@ -78,7 +78,7 @@
 .summary-card-box button { width: 100%; min-height: 48px; margin-top: 1rem; font-size: 1rem; }
 
 /* R4-CAMO-7: the bed-time forest: a slow, dim canopy, one number and the season. No motion under reduced motion. */
-.night-forest {
+.night-forest:not([hidden]) {
   position: fixed; inset: 0; z-index: 10001; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
   background: #050b08; color: #9fb4a6; text-align: center;
@@ -145,7 +145,7 @@
 
 /* R4-CAMO-10: the pull handle above the forest and the Tend All question. */
 .tend-all-pull { display: block; width: 100%; min-height: 44px; margin: 0 0 0.4rem; touch-action: none; border-style: dashed; }
-.tend-all-sheet {
+.tend-all-sheet:not([hidden]) {
   position: fixed; left: 0.5rem; right: 0.5rem; bottom: 110px; z-index: 10000; max-width: 420px; margin: 0 auto;
   display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.9rem; border-radius: 12px;
   border: 2px solid #9bc873; background: #14221a; color: #f0f4ee; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.45);

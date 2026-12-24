@@ -169,14 +169,18 @@
       [parts.handle, parts.title, parts.count, parts.invest, parts.effect, parts.more, parts.close].forEach(function (node) {
         sheet.appendChild(node);
       });
-      sheet.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        e.preventDefault();
-        e.stopPropagation();
-        closeSheet(true);
-      });
       document.body.appendChild(sheet);
     }
+
+    // On the document, so Escape still closes the sheet after Invest greys out and drops the focus.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !sheet || sheet.hidden) return;
+      var confirm = document.getElementById("confirm-dialog-overlay");
+      if (confirm && !confirm.hidden) return;
+      e.preventDefault();
+      e.stopPropagation();
+      closeSheet(true);
+    }, true);
 
     document.addEventListener("pointerdown", function (e) {
       if (!sheet || sheet.hidden) return;
