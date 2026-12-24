@@ -43,3 +43,18 @@ def test_emissions_line_fills_as_emissions_grow(base):
         assert page.locator(".m-emissions-fill").bounding_box()["width"] > 0
         assert line.bounding_box()["y"] == 0 and page.page_errors == []
         browser.close()
+
+
+def test_warning_chip_opens_a_sheet_of_fixes(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        page.click("#m-strip-gap")
+        sheet = page.locator("#m-sheet")
+        assert sheet.is_visible() and "needs 100 more supply" in sheet.inner_text()
+        sheet.locator("[data-fix='coal-build-button']").click()
+        assert page.locator("#coal-count").inner_text() == "1"
+        assert "needs 80 more supply" in sheet.inner_text()
+        page.keyboard.press("Escape")
+        assert not sheet.is_visible()
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

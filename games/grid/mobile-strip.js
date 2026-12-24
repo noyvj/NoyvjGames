@@ -14,7 +14,9 @@
   round.id = "m-strip-round";
   const funds = View.el("span", "m-field");
   funds.id = "m-strip-funds";
-  const gap = View.el("span", "m-field m-gap");
+  const gap = View.el("button", "m-field m-gap"); // a warning chip when demand is, or soon will be, short (R4-GRMO-4)
+  gap.type = "button";
+  gap.disabled = true;
   gap.id = "m-strip-gap";
   strip.append(round, funds, gap);
   document.body.appendChild(strip);
@@ -33,7 +35,9 @@
     const state = gapState(data);
     round.textContent = `Round ${data.round}`;
     funds.textContent = `Funds ${document.getElementById("funds-display").textContent.includes("unlimited") ? "∞" : View.number(data.funds)}`;
-    gap.textContent = state.text;
+    gap.textContent = state.short || state.next ? `${state.text} ▸` : state.text;
+    gap.disabled = !(state.short || state.next);
+    gap.setAttribute("aria-label", gap.disabled ? state.text : `${state.text}. Show ways to fix it.`);
     strip.classList.toggle("m-strip--short", state.short);
   });
 
