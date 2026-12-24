@@ -120,3 +120,6 @@ Canopy has no `handle()` and no view dict: it is DOM-driven. The forest is `runs
 
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
+
+## Desktop tools (R4-CAPC, 2026-12-25)
+Desktop page only. `pc.js` loads them in order: `desktop-keys.js` (rebinding; `boot.js` asks `CanopyKeys.canonical(event)`), `desktop-core.js` (shared `CanopyDesk`: wait for the game, call Python, on-redraw), `desktop-card.js`, `desktop-map.js` (zoom, pan, minimap), `desktop-menu.js`, `desktop-spots.js`, `desktop-side.js` (contracts and seed trays), `desktop-scrub.js`, `desktop-graphs.js`, `desktop-trail.js`. Their Python is `canopy_desktop.py` (`desk_*` functions). One save key: `seed_tray`, only when a seedling is stored; a save without it has an empty tray. Per-device only: `canopy-cursor-spots-v1`, `canopy-keys-v1`. Tiles are rebuilt every redraw, so anything added to a tile is re-added by an on-redraw hook.
