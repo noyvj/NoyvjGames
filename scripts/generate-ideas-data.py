@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the data behind the hidden ideas answer sheet (`ideas.html`).
 
-Parses planning/IMPROVEMENT-IDEAS-ROUND-2.md and -ROUND-3.md and writes:
+Parses planning/IMPROVEMENT-IDEAS-ROUND-2.md to -ROUND-5.md and writes:
 
   ideas-data.json            committed. The questions only (section, number,
                              tag, text) plus a boolean `answered` per item, so
@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLANNING = ROOT / "planning"
 
 ROUNDS = [
+    {"id": "round-5", "title": "Round 5", "file": "IMPROVEMENT-IDEAS-ROUND-5.md", "answers_marker": r"^# PART 4"},
     {"id": "round-4", "title": "Round 4", "file": "IMPROVEMENT-IDEAS-ROUND-4.md", "answers_marker": r"^# PART 4"},
     {"id": "round-3", "title": "Round 3", "file": "IMPROVEMENT-IDEAS-ROUND-3.md", "answers_marker": r"^# PART 4"},
     {"id": "round-2", "title": "Round 2", "file": "IMPROVEMENT-IDEAS-ROUND-2.md", "answers_marker": r"^## [A-Z]{1,2}\s*$"},
