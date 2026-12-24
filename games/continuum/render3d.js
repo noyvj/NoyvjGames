@@ -246,6 +246,12 @@
   // K27: keyboard access to the presets (see the shortcuts panel).
   window.ContinuumCamera = {
     preset: applyCameraPreset,
+    // R4-COPC-5: held-key and edge-of-scene movement (pc-camera.js): drag pixels plus a turn in radians.
+    move: function (dx, dy, turn) {
+      if (!camera) return;
+      if (turn) yaw += turn;
+      panCamera(dx, dy);
+    },
     // K-21: the screensaver, for the keyboard shortcut (index.html).
     screensaver: function () {
       if (screensaverOn) exitScreensaver(); else enterScreensaver();

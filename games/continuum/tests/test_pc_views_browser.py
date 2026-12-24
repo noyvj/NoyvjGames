@@ -57,3 +57,29 @@ def test_right_click_and_menu_key_open_the_building_menu_and_its_actions_work(ba
         assert "Look back opens once you have left the Tribal era." in page.inner_text(".cx-toast")
         assert page.errors == []
         browser.close()
+
+
+def test_wasd_q_e_shift_and_the_scene_edge_move_the_camera(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        if not page.evaluate("() => !!(window.ContinuumScene && window.ContinuumScene.is3dVisible())"):
+            pytest.skip("no WebGL here")
+        state = "() => window.ContinuumScene.cameraState()"
+        for key, field, sign in (("w", "targetZ", -1), ("d", "targetX", 1), ("q", "yaw", 1)):
+            page.keyboard.press("1")
+            before = page.evaluate(state)
+            page.keyboard.down(key)
+            page.wait_for_timeout(300)
+            page.keyboard.up(key)
+            after = page.evaluate(state)
+            assert (after[field] - before[field]) * sign > 0.05, (key, before, after)
+        page.keyboard.press("1")
+        box = page.locator("#visual3d-container").bounding_box()
+        page.mouse.move(box["x"] + box["width"] - 6, box["y"] + box["height"] / 2)
+        page.wait_for_timeout(700)
+        assert page.evaluate(state)["targetX"] > 0.05
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        assert page.evaluate("() => window.ContinuumKeys.keyFor('screensaver')") == "v"
+        assert "camera" in page.evaluate("() => window.ContinuumKeys.setKey('pause', 'w').reason")
+        assert page.errors == []
+        browser.close()
