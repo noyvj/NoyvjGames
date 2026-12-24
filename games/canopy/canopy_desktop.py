@@ -9,6 +9,7 @@ import json
 import canopy_runstate as runstate
 from canopy_clearcut import soil_dip_text
 from canopy_expedition import expedition_payout_multiplier
+from canopy_hazards import fires
 from canopy_helpers import plot_coordinate_label
 from canopy_rules import (
     ACCRUING_STATES, BARE, MATURITY_TICKS, REPLANTING, STATE_LABEL,
@@ -94,3 +95,24 @@ def desk_card(plot):
 def desk_plot_card_json(index):
     index = desk_index(index)
     return json.dumps(None if index is None else desk_card(runstate.plots[index]))
+
+
+# --- R4-CAPC-2: the minimap ---------------------------------------------------------------------
+
+def desk_plot_kind(plot):
+    """One word for a plot's health: open, burning, bare, replanting, mature or standing."""
+    if plot.blocked:
+        return "open"
+    if plot.index in fires:
+        return "burning"
+    if plot.state == BARE:
+        return "bare"
+    if plot.state == REPLANTING:
+        return "replanting"
+    return "mature" if plot.maturity_fraction() >= 1.0 else "standing"
+
+
+def desk_minimap_json():
+    return json.dumps({"cols": runstate.GRID_COLS, "cells": [
+        {"kind": desk_plot_kind(p), "soil": int(round(p.productivity_multiplier() * 100))} for p in runstate.plots
+    ]})

@@ -17,8 +17,9 @@ html[data-layout="pc"] #action-dock-more { display: none !important; }
 #pc-stagebar #season-indicator > span:empty { display: none; }
 
 /* The grid keeps its tiles square and scales with the window. The shape comes from the preset
-   (data-cols is set by the game): Small 4x4, Normal 6x6, Large 8 columns x 9 rows. */
-#pc-stage > #plot-grid {
+   (data-cols is set by the game): Small 4x4, Normal 6x6, Large 8 columns x 9 rows. It sits in a
+   viewport (desktop-map.js) that clips it when zoomed. */
+#pc-stage #plot-grid {
   --pc-cols: 6;
   --pc-rows: 6;
   flex: 1 1 0;
@@ -31,10 +32,32 @@ html[data-layout="pc"] #action-dock-more { display: none !important; }
   gap: clamp(2px, 0.4vh, 5px);
   grid-auto-rows: 1fr;
 }
-#pc-stage > #plot-grid[data-cols="4"] { --pc-cols: 4; --pc-rows: 4; }
-#pc-stage > #plot-grid[data-cols="6"] { --pc-cols: 6; --pc-rows: 6; }
-#pc-stage > #plot-grid[data-cols="8"] { --pc-cols: 8; --pc-rows: 9; }
-#pc-stage > #plot-grid .plot-tile { aspect-ratio: auto; min-width: 0; min-height: 0; font-size: clamp(0.8rem, 2.4vh, 1.5rem); }
+#pc-stage #plot-grid[data-cols="4"] { --pc-cols: 4; --pc-rows: 4; }
+#pc-stage #plot-grid[data-cols="6"] { --pc-cols: 6; --pc-rows: 6; }
+#pc-stage #plot-grid[data-cols="8"] { --pc-cols: 8; --pc-rows: 9; }
+#pc-stage #plot-grid .plot-tile { aspect-ratio: auto; min-width: 0; min-height: 0; font-size: clamp(0.8rem, 2.4vh, 1.5rem); }
+#desk-viewport { position: relative; flex: 1 1 0; min-height: 10rem; overflow: hidden; display: flex; align-items: center;
+  justify-content: center; container-type: size; }
+#pc-stage #desk-viewport > #plot-grid { flex: none; margin: 0; max-width: none; transform-origin: 0 0;
+  width: min(100cqw, calc(100cqh * var(--pc-cols) / var(--pc-rows))); }
+#desk-viewport.desk-zoomed { cursor: grab; }
+#desk-viewport.desk-panning, #desk-viewport.desk-panning .plot-tile { cursor: grabbing; }
+#desk-zoom { position: absolute; top: 0.3rem; right: 0.3rem; display: flex; gap: 0.2rem; z-index: 5; }
+#desk-zoom button { min-width: 2rem; margin: 0; padding: 0.2rem 0.5rem; }
+#desk-minimap { position: absolute; right: 0.3rem; bottom: 0.3rem; z-index: 5; margin: 0; padding: 4px; width: 8rem; cursor: pointer;
+  background: rgba(16, 14, 20, 0.85); border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.6)); border-radius: 6px; }
+#desk-minimap[hidden] { display: none; }
+#desk-minimap .desk-mini-cells { display: grid; gap: 1px; position: relative; }
+#desk-minimap i { display: block; aspect-ratio: 1; font: 700 0.55rem/1.6 system-ui, sans-serif; font-style: normal; color: #fff; overflow: hidden; }
+#desk-minimap .desk-mini-open { background: transparent; }
+#desk-minimap .desk-mini-bare { background: #6d4c31; }
+#desk-minimap .desk-mini-replanting { background: #9c7a3c; }
+#desk-minimap .desk-mini-standing { background: #7cb342; color: #0d1f05; }
+#desk-minimap .desk-mini-mature { background: #2e7d32; }
+#desk-minimap .desk-mini-burning { background: #c2410c; }
+#desk-minimap .desk-mini-poor { outline: 1px solid #ffd666; outline-offset: -1px; }
+#desk-minimap .desk-mini-frame { position: absolute; border: 2px solid #fff; border-radius: 2px; pointer-events: none; box-sizing: border-box; }
+#desk-minimap .desk-mini-cells { pointer-events: none; }
 #pc-stage > #legend-panel { margin: 0; padding: 0.4rem 0.8rem; justify-content: center; }
 
 /* --- side column --------------------------------------------------------------------------- */
@@ -103,3 +126,4 @@ html[data-layout="pc"] #plot-tooltip { display: none !important; }
 #desk-card p { margin: 0.35rem 0 0; }
 #desk-card .desk-card-click { font-weight: 600; }
 html[data-theme="light"] #desk-card { background: #fbf6ec; color: #1b1710; }
+#desk-minimap .desk-mini-board { display: block; position: relative; }
