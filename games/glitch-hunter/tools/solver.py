@@ -1,7 +1,8 @@
 """Breadth-first search over every reachable state of a room (dev and tests only; the page never loads this).
 
 explore(room) -> {"glitches": {event: shortest move string}, "clean_exit": shortest move string that reaches the exit with no glitch
-(or None), "states": how many}. `without` switches one quirk flag off, to prove which flag causes a glitch."""
+(or None), "states": how many}. `without` switches one quirk flag off, to prove which flag causes a glitch; `exit_ends` stops at the
+exit, as normal play does (Free Poke does not)."""
 
 from collections import deque
 
@@ -14,7 +15,7 @@ class TooBig(Exception):
     pass
 
 
-def explore(room, without=None, cap=CAP):
+def explore(room, without=None, cap=CAP, exit_ends=False):
     if without:
         room = rules.Room(dict(room.data, quirks=tuple(f for f in room.flags if f != without)))
     glitches = {}
@@ -23,6 +24,8 @@ def explore(room, without=None, cap=CAP):
     while queue:
         state = queue.popleft()
         path = seen[state]
+        if exit_ends and path and state.you == room.exit:        # normal play: the attempt is over (Free Poke carries on)
+            continue
         for action in rules.ACTIONS:
             result = rules.step(room, state, action)
             if result is None:

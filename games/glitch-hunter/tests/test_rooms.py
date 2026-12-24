@@ -41,6 +41,13 @@ def test_the_listed_glitches_are_exactly_the_reachable_ones_at_shortest_length(r
 
 
 @pytest.mark.parametrize("rid", IDS)
+def test_normal_play_reaches_every_glitch_although_the_exit_ends_the_attempt(rid):
+    room = rooms.BY_ID[rid]
+    found = solver.explore(room, exit_ends=True)["glitches"]
+    assert {e: len(m) for e, m in found.items()} == {g["id"]: len(g["route"]) for g in room.data["glitches"]}
+
+
+@pytest.mark.parametrize("rid", IDS)
 def test_every_room_can_be_left_without_a_glitch(rid):
     room = rooms.BY_ID[rid]
     route = room.data["exit_route"]
