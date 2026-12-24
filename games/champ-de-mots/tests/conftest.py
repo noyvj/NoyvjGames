@@ -82,6 +82,7 @@ ELEMENT_IDS = [
     "shop-source-line",
     "shop-progress-line",
     "shop-list",
+    "shop-decor-list",
     "quest-display",
     "practice-slip-button",
     "practice-slip-note",

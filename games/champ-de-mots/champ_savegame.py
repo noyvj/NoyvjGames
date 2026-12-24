@@ -12,7 +12,7 @@ from champ_points import (
     _validated_golden, _validated_practice_ledger, _validated_quests, golden_plot, quest_state,
 )
 from champ_reportlog import REPORT_LOG_MAX
-from champ_watering import _validated_coins, coins_state
+from champ_watering import _validated_coins, coins_state, load_decor, saved_coins
 from champ_practice_base import close_practice
 from champ_leech import _validated_fail_run, _validated_last_watered, _validated_leech_rests
 from champ_arrange import apply_farm_arrangement
@@ -105,7 +105,7 @@ def get_state():
         # L-25: plots answered correctly under Hardcore mode, only once there is one.
         **({"hardcore_done": sorted(hardcore_done)} if hardcore_done else {}),
         # L-1 (shop): coins and skins, only once a coin has been earned.
-        **({"coins": {"earned": coins_state["earned"], "spent": coins_state["spent"], "owned": list(coins_state["owned"]), "equipped": coins_state["equipped"]}} if coins_state["earned"] else {}),
+        **({"coins": saved_coins()} if coins_state["earned"] else {}),
     }
 
 
@@ -140,6 +140,7 @@ def load_state(data):
     quest_state.update(_validated_quests(data.get("quests")))
     runstate.leech_rests = _validated_leech_rests(data.get("leech_rests"))
     coins_state.update(_validated_coins(data.get("coins")))
+    load_decor(data.get("coins"))
     load_stickers(data.get("stickers"))
     load_week_stats(data.get("recap"))
     load_hardcore_done(data.get("hardcore_done"))

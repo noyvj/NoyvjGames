@@ -105,7 +105,23 @@ PLOT_SKINS = (
     ("gilt", "Gilded frames", 120, "Gold frames with a pale inner ring."),
 )
 SKIN_IDS = {skin[0] for skin in PLOT_SKINS}
+# Cosmetic farm decor (the owner's 2026-12-23 answer La3: decor bought with the same watering coins, and nothing else
+# changes). One purchase can be placed any number of times in the Farm layout panel.
+DECOR = (
+    ("fence", "Wooden fence", 5, "🚧"),
+    ("flowers", "Flower bed", 8, "🌷"),
+    ("tree", "Apple tree", 10, "🌳"),
+    ("scarecrow", "Scarecrow", 12, "🧑‍🌾"),
+    ("bench", "Garden bench", 15, "🪑"),
+    ("lamp", "Lamp post", 20, "🏮"),
+    ("pond", "Duck pond", 25, "🦆"),
+    ("hive", "Beehive", 30, "🐝"),
+    ("fountain", "Fountain", 40, "⛲"),
+    ("windmill", "Windmill", 60, "🎡"),
+)
+DECOR_IDS = {piece[0] for piece in DECOR}
 coins_state = {"earned": 0, "spent": 0, "owned": [], "equipped": ""}
+decor_owned = []  # decor ids bought (changed in place; saved inside "coins" once there is one)
 
 
 shop_proxies = []
@@ -164,6 +180,36 @@ def equip_skin(skin_id):
     return True
 
 
+def decor_info(decor_id):
+    for piece in DECOR:
+        if piece[0] == decor_id:
+            return piece
+    return None
+
+
+def buy_decor(decor_id):
+    """"bought", "owned", "poor" (not enough coins) or "unknown"."""
+    piece = decor_info(decor_id)
+    if piece is None:
+        return "unknown"
+    if decor_id in decor_owned:
+        return "owned"
+    if coin_balance() < piece[2]:
+        return "poor"
+    coins_state["spent"] += piece[2]
+    decor_owned.append(decor_id)
+    return "bought"
+
+
+def saved_coins():
+    """The "coins" save record; "decor" is written only once a piece is owned."""
+    record = {"earned": coins_state["earned"], "spent": coins_state["spent"], "owned": list(coins_state["owned"]),
+              "equipped": coins_state["equipped"]}
+    if decor_owned:
+        record["decor"] = list(decor_owned)
+    return record
+
+
 def apply_skin():
     _element("farm").setAttribute("data-skin", coins_state["equipped"] or "none")
 
@@ -189,6 +235,15 @@ def _validated_coins(raw):
     if not isinstance(equipped, str) or equipped not in owned:
         equipped = ""
     return {"earned": earned, "spent": spent, "owned": owned, "equipped": equipped}
+
+
+def load_decor(raw):
+    """The decor owned in a saved "coins" record: known ids only, each once."""
+    pieces = raw.get("decor") if isinstance(raw, dict) else None
+    decor_owned.clear()
+    for decor_id in pieces if isinstance(pieces, list) else []:
+        if isinstance(decor_id, str) and decor_id in DECOR_IDS and decor_id not in decor_owned:
+            decor_owned.append(decor_id)
 
 
 def can_water_now(plot):
