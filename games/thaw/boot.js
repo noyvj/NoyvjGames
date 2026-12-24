@@ -13,6 +13,7 @@ const THAW_PY_MODULES = [
   "thaw_mechanics.py",
   "thaw_records.py",
   "thaw_achievements.py",
+  "thaw_scientist.py",
   "thaw_panels.py",
   "thaw_readouts.py",
   "thaw_runs.py",
@@ -88,6 +89,7 @@ async function main() {
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   await weeklyReady;
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

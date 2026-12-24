@@ -63,6 +63,7 @@ This game exists to simulate what happens if things continue as they are. Unlike
 | `thaw_mechanics.py` | Tipping cascades, carbon bank, supply crates, shared research, framing, long game, the thaw forecast mini-game. |
 | `thaw_records.py` | Personal best and the climate archive (localStorage only, never in a save). |
 | `thaw_achievements.py` | Achievements (catalog loading, checks, progress, panel, toast) and the map skins they unlock. |
+| `thaw_scientist.py` | G-9: the optional scientist view (units, footnotes, region table inside the Climate Scientist panel; per-device `thaw_scientist_view_v1`, never in a save). The one real figure is read live by `scientist-view.js` from Wikipedia and never stored: do not add a number to either file. |
 | `thaw_panels.py` | Info page render, What's New changelog, community comparison, climate scientist chart, compare history. |
 | `thaw_readouts.py` | Routing convoys, balance bonus, ice-age tier, sparklines, round announcement, rate inspector, highlights and share result, temperature unit, session note. |
 | `thaw_runs.py` | Hold the Line (run end, titles), AI stewards, Field Notes, compare overlay, run result list. |

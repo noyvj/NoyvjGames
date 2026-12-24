@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: a scientist view, in the Climate Scientist panel. It rewrites the warming lines with units and footnote numbers, shows the regions in a table, says where every number in the game comes from (they are chosen for play) and reads one real permafrost carbon figure live from Wikipedia, naming the article."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: challenge codes (under Challenge a friend). Make a code from an earlier round of your run and send it to a friend: they take over from that round and try to save more degrees than you had. Their own game is set aside while they play and comes back unchanged. The code holds numbers only, is not verified, and nothing is sent anywhere."
   },
   {
