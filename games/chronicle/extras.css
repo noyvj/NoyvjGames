@@ -107,3 +107,6 @@ dialog.sheet h2 { margin-top: 0; font-size: 1rem; }
 /* sorting by swipe */
 .swipe-card { touch-action: none; user-select: none; border: 3px solid var(--edge); border-radius: 14px; background: var(--surface); padding: 1rem; margin: 0.5rem 0; font-size: 1.1rem; cursor: grab; }
 .swipe-bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.4rem; margin-bottom: 0.6rem; }
+
+/* long press: no system callout on the things that answer to it */
+[data-layout="phone"] .claim, [data-layout="phone"] .card, [data-layout="phone"] .slot, [data-layout="phone"] .tile, [data-layout="phone"] .lane-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

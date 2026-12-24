@@ -294,3 +294,24 @@ def test_on_a_phone_statements_are_sorted_by_swiping_or_by_button_and_check_stil
         assert page.evaluate("window.ChronicleApp.view.myth.checks") == 0
         assert page.page_errors == []
         browser.close()
+
+
+def hold(page, selector, ms=700):
+    page.evaluate("""([sel, ms]) => new Promise(done => { const n = document.querySelector(sel); n.scrollIntoView({block: 'center'});
+      const r = n.getBoundingClientRect(); const x = r.x + 6, y = r.y + 6;
+      const ev = t => n.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, pointerType: 'touch', pointerId: 9, bubbles: true}));
+      ev('pointerdown'); setTimeout(() => { ev('pointerup'); n.dispatchEvent(new MouseEvent('click', {bubbles: true})); done(); }, ms); })""",
+                  [selector, ms])
+
+
+def test_on_a_phone_holding_a_claim_opens_its_three_sources(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        page.evaluate(SOLVE)
+        hold(page, "#result-body .claim p")
+        assert page.locator("#sheet-dialog[open] li").count() >= 3
+        page.tap("#sheet-close-button")
+        hold(page, "#result-body .claim p", ms=120)
+        assert page.locator("#sheet-dialog[open]").count() == 0
+        assert page.page_errors == []
+        browser.close()
