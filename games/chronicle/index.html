@@ -50,6 +50,7 @@
     <button id="howto-toggle-button" type="button">How to play</button>
     <button id="archive-toggle-button" type="button" aria-expanded="false" aria-controls="archive-panel">Archive</button>
     <button id="lanes-toggle-button" type="button" aria-expanded="false" aria-controls="lanes-panel">Timeline so far</button>
+    <button id="palette-toggle-button" type="button" aria-haspopup="dialog">Find (Ctrl+K)</button>
     <button id="notes-toggle-button" type="button" aria-expanded="false" aria-controls="notes-panel">Notes</button>
     <button id="year-toggle-button" type="button" aria-expanded="false" aria-controls="year-panel">Same year</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
@@ -314,6 +315,16 @@
   </form>
 </dialog>
 
+<dialog id="palette-dialog" class="report-dialog palette" aria-labelledby="palette-heading">
+  <form method="dialog">
+    <h2 id="palette-heading">Jump to</h2>
+    <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Name of a set, moment or person" autocomplete="off">
+    <ul id="palette-list" role="listbox" aria-label="Matches"></ul>
+    <p id="palette-note" class="note" role="status"></p>
+    <button type="submit" value="close">Close</button>
+  </form>
+</dialog>
+
 <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
 <div class="ad-bar ad-bar--bottom">
   <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
@@ -341,6 +352,7 @@
 <script src="app-9-menu.js"></script>
 <script src="app-10-compare.js"></script>
 <script src="app-11-notes.js"></script>
+<script src="app-12-palette.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -365,6 +377,7 @@
       "Arrow keys on a card: carry it along the timeline, then Enter puts it in that place",
       "Number keys 1 to 6 with a card picked up: put it in that slot",
       "Right-click a claim (or press the menu key or Shift+F10 on it): sources, note, report",
+      "Ctrl+K (Cmd+K): jump to a set, a found moment or a found person",
       "I on a focused moment: show its evidence card (on a computer, pointing at it does the same)",
       "Delete or Backspace on a filled slot: return its card to the tray",
       "Escape with a card picked up: put it down again",

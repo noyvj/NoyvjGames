@@ -74,3 +74,13 @@ def test_highlights_join_are_saved_and_need_the_passage_to_be_open(p):
     g.load_state({"marks": {"presidents-sample": {key: [[20, 25], ["a", 1]], "no/passage": [[0, 1]]}}})
     assert g.get_state()["marks"] == {"presidents-sample": {key: [[0, 9], [20, 25]]}}
     assert p.call("mark_remove", passage=key, n=0)["view"]["marks"] == {key: [[20, 25]]}
+
+
+def test_the_jump_list_names_sets_and_only_found_moments_and_people(p):
+    before = p.call("index")["index"]
+    assert [e["kind"] for e in before] == ["set"]
+    p.solve()
+    after = p.call("index")["index"]
+    learned = p.m._prog("presidents-sample")["learned"]
+    assert {e["id"] for e in after if e["kind"] == "event"} == set(learned)
+    assert any(e["kind"] == "person" for e in after)

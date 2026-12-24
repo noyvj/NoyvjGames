@@ -170,3 +170,18 @@ def test_the_notes_window_docks_groups_by_set_and_exports_text(base):
         assert "No notes yet" in page.inner_text("#notes-list")
         assert page.page_errors == []
         browser.close()
+
+
+def test_ctrl_k_finds_a_moment_and_opens_it_in_the_archive(base):
+    with sync_playwright() as p:
+        browser, page = start(p, base)
+        page.evaluate(SOLVE)
+        title = page.inner_text("#result-body h3 >> nth=0").split("New in archive")[0].strip()
+        page.keyboard.press("Control+k")
+        page.fill("#palette-input", title[:6])
+        assert page.locator("#palette-list [role=option]").count() >= 1
+        page.keyboard.press("Enter")
+        page.wait_for_selector("#archive-body .arch-detail")
+        assert page.locator("#palette-dialog[open]").count() == 0
+        assert page.page_errors == []
+        browser.close()

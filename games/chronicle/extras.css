@@ -52,3 +52,10 @@ body.notes-docked { padding-right: 20rem; }
 .note-list { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; gap: 0.5rem; }
 .note-list li { border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.6rem; overflow-wrap: anywhere; }
 .note-list p { margin: 0.2rem 0; }
+
+/* jump list */
+dialog.palette { width: min(32rem, 94vw); margin-top: 8vh; }
+#palette-input { width: 100%; }
+#palette-list { list-style: none; margin: 0.5rem 0; padding: 0; max-height: 50vh; overflow: auto; }
+.palette-item { padding: 0.35rem 0.6rem; border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+.palette-item.chosen { border-color: var(--hover-edge); background: var(--btn); }

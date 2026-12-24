@@ -51,6 +51,23 @@ def card(cset, event_id):
     return out
 
 
+def index():
+    """Everything the jump list can go to: every set, and the moments and people already found in each."""
+    out = []
+    for set_id in SET_ORDER:
+        cset = SETS[set_id]
+        out.append({"kind": "set", "set": set_id, "id": set_id, "title": cset.title, "sub": "Set"})
+        learned = _prog(set_id)["learned"]
+        for event_id in cset.event_order:
+            if event_id in learned:
+                out.append({"kind": "event", "set": set_id, "id": event_id, "title": cset.events[event_id]["title"],
+                            "sub": "%s, %s" % (format_date(event_start_text(cset.events[event_id])), cset.title)})
+        for person in sorted(HELP.people_found(set_id), key=lambda x: cset.people[x]["name"]):
+            out.append({"kind": "person", "set": set_id, "id": person, "title": cset.people[person]["name"],
+                        "sub": "Person, %s" % cset.title})
+    return out
+
+
 # ---- notes (kept in the save)
 
 
