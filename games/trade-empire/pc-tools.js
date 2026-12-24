@@ -449,6 +449,50 @@
   };
   keys.p = ui.actions.overlay;
   ui.onSnapshot(function () { if (overlayOn) ui.overlayRoutes = ranked(); });
+  /* ---- R4-TEPC-8: on a wide screen a ribbon along the bottom scrolls what each route has earned. ---- */
+  var ribbon = null, track = null, pauseButton = null, ribbonText = "", ribbonPaused = false, ribbonHeld = false;
+  function buildRibbon() {
+    var stage = document.getElementById("pc-stage"); // made by pc-shell.js after this file has run
+    if (ribbon || !stage) return;
+    ribbon = ui.el("div", "te-ribbon", "te-ribbon");
+    ribbon.setAttribute("role", "region");
+    ribbon.setAttribute("aria-label", "Route ledger: credits earned per route since you opened the game");
+    ribbon.innerHTML = ui.button("Pause", "ribbon", {}, ' aria-pressed="false"') + "<div id='te-ribbon-track' tabindex='0'></div>";
+    stage.appendChild(ribbon);
+    track = ribbon.querySelector("#te-ribbon-track");
+    pauseButton = ribbon.querySelector("button");
+    ribbon.addEventListener("pointerenter", function () { ribbonHeld = true; });
+    ribbon.addEventListener("pointerleave", function () { ribbonHeld = false; });
+    window.setInterval(function () {
+      var still = document.documentElement.classList.contains("reduce-motion") ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var copy = track.firstElementChild;
+      if (still || ribbonPaused || ribbonHeld || track.contains(document.activeElement) || !copy) return;
+      if (copy.offsetWidth <= track.clientWidth) return;
+      track.scrollLeft = track.scrollLeft >= copy.offsetWidth ? track.scrollLeft - copy.offsetWidth + 1 : track.scrollLeft + 1;
+    }, 40);
+  }
+  ui.actions.ribbon = function () {
+    ribbonPaused = !ribbonPaused;
+    pauseButton.setAttribute("aria-pressed", String(ribbonPaused));
+    pauseButton.textContent = ribbonPaused ? "Scroll" : "Pause";
+  };
+  ui.onSnapshot(function (snap) {
+    buildRibbon();
+    if (!ribbon) return;
+    var items = snap.totals.slice().sort(function (a, b) { return b.total - a.total; }).map(function (row) {
+      return "<span class='te-ribbon-item'>" + ui.esc(ui.colonyName(row.from)) + " → " + ui.esc(ui.colonyName(row.to)) + ": last " + row.last +
+        ", total " + row.total + " (" + row.trips + (row.trips === 1 ? " trip" : " trips") + ")</span>";
+    }).join("");
+    var text = items || "<span class='te-ribbon-item'>Route ledger: earnings appear here after the first delivery.</span>";
+    if (text === ribbonText) return;
+    ribbonText = text;
+    var left = track.scrollLeft;
+    track.innerHTML = "<div>" + text + "</div>";
+    if (track.firstElementChild.offsetWidth > track.clientWidth) track.innerHTML += "<div aria-hidden='true'>" + text + "</div>";
+    track.scrollLeft = left;
+  });
+
   chart.decorators.push(function (ctx, view) {
     ui.overlayRoutes.forEach(function (route) {
       var a = view.layout.nodes[route.from], b = view.layout.nodes[route.to];

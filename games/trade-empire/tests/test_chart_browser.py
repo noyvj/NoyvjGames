@@ -193,3 +193,15 @@ def test_p_toggles_a_profit_overlay_that_ranks_every_route(base):
         page.keyboard.press("p")
         assert not page.is_visible("#te-overlay-legend")
         assert page.errors == []
+
+
+def test_the_route_ledger_ribbon_reports_each_route_after_a_delivery_on_a_wide_screen(base):
+    with desktop(base) as page:
+        assert "after the first delivery" in page.locator("#te-ribbon").inner_text()
+        page.evaluate("TradeUI.actions.send({ship: '1', to: 'ferrum'})")
+        page.wait_for_function("document.querySelector('#te-ribbon').textContent.includes('Aurum Station → Ferrum Forge: last')")
+        page.click("#te-ribbon button")
+        assert page.locator("#te-ribbon button").get_attribute("aria-pressed") == "true"
+        page.set_viewport_size({"width": 1000, "height": 700})
+        assert not page.is_visible("#te-ribbon")
+        assert page.errors == []

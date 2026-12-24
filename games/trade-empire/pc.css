@@ -197,3 +197,13 @@ html[data-layout="pc"] #pc-side .ship-header { display: flex; align-items: cente
 .te-selection { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; flex: 0 0 auto; font-size: 0.78rem; }
 .te-selection[hidden] { display: none; }
 .te-selection .te-form select { min-height: 30px; font-size: 0.76rem; padding: 0.1rem 0.3rem; }
+
+/* R4-TEPC-8: the route ledger ribbon (wide monitors only) */
+.te-ribbon { display: none; }
+@media (min-width: 1200px) {
+  html[data-layout="pc"] #pc-stage > .te-ribbon { display: flex; align-items: center; gap: 0.5rem; position: sticky; bottom: 0; z-index: 20; flex: 0 0 auto; margin: 0;
+    background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.35); border-radius: 10px; padding: 0.2rem 0.5rem; font-size: 0.8rem; }
+  html[data-layout="pc"][data-theme="light"] #pc-stage > .te-ribbon { background: #ffffff; color: #1b2033; }
+}
+#te-ribbon-track { display: flex; overflow-x: auto; white-space: nowrap; flex: 1 1 auto; min-width: 0; scrollbar-width: thin; }
+#te-ribbon-track > div { display: flex; flex: 0 0 auto; gap: 1.5rem; padding-right: 1.5rem; }
