@@ -39,4 +39,14 @@
   body > #action-main .lockin-bar span { flex: 1 1 auto; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
   body > #action-main .lockin-bar button { min-width: 5.5rem; }
   html:not([data-layout="pc"]) body { padding-bottom: calc(var(--dock-h, 81px) + 70px); }
+
+  /* Overclock is a slide on a phone, so its button is put away. */
+  body > #action-main #overclock-button { display: none; }
+  body > #action-main .slide-track { --knob: 3.4rem; position: relative; height: 46px; border: 2px solid var(--hot); border-radius: 999px; background: var(--surface); }
+  body > #action-main .slide-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-left: 3rem; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  body > #action-main .slide-knob { position: absolute; top: -1px; left: 0; width: var(--knob); min-height: 44px; height: 44px; padding: 0; border-radius: 999px; background: var(--hot); border-color: var(--hot);
+    color: #1b0b05; font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; }
+  body > #action-main .slide-row { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; }
+  body > #action-main .slide-row span { font-weight: 800; color: var(--warn); }
+  body > #action-main .slide-row button { min-width: 7rem; }
 }

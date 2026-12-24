@@ -160,3 +160,32 @@ def test_swaps_wait_for_lock_in_and_can_be_undone(base):
             assert page.page_errors == []
         finally:
             browser.close()
+
+
+def test_overclock_needs_a_slide_or_two_presses(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        try:
+            engage(page)
+            page.wait_for_timeout(300)
+            armed = lambda: page.get_attribute("#overclock-button", "aria-pressed") == "true"
+            assert not page.is_visible("#overclock-button")
+            x, y = centre(page, "#slide-knob")
+            touch(page, [(x, y), (x + 60, y)])                               # a short push is not enough
+            assert not armed()
+            page.tap("#slide-knob")
+            assert page.is_visible("#slide-yes") and not armed()
+            page.tap("#slide-no")
+            x, y = centre(page, "#slide-knob")
+            track = page.locator("#slide-track").bounding_box()
+            touch(page, [(x, y), (track["x"] + track["width"] - 5, y)])
+            assert armed() and page.is_visible("#slide-armed") and "Hits 10" in page.inner_text("#forecast")
+            page.tap("#slide-off")
+            assert not armed()
+            page.focus("#slide-knob")
+            page.keyboard.press("End")
+            assert armed()
+            assert "Turns 0" in page.inner_text("#status-line")
+            assert page.page_errors == []
+        finally:
+            browser.close()

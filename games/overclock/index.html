@@ -246,6 +246,11 @@
       <p id="forecast" class="forecast"></p>
       <div id="dock-row" class="dock-row phone-only" hidden>
         <div id="lockin-bar" class="lockin-bar" hidden><span id="lockin-text" role="status"></span><button id="undo-swap-button" type="button">Undo</button><button id="lock-button" type="button" class="primary">Lock in</button></div>
+        <div id="oc-slide" class="oc-slide" hidden>
+          <div id="slide-track" class="slide-track"><span id="slide-label" class="slide-label" aria-hidden="true"></span><button id="slide-knob" type="button" class="slide-knob" role="slider" aria-label="Slide to overclock" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">»</button></div>
+          <div id="slide-confirm" class="slide-row" hidden><button id="slide-no" type="button">Cancel</button><button id="slide-yes" type="button" class="primary">Confirm overclock</button></div>
+          <div id="slide-armed" class="slide-row" hidden><span>Overclock armed</span><button id="slide-off" type="button">Turn off</button></div>
+        </div>
       </div>
       <div id="main-row" class="action-row">
         <button id="engage-button" type="button" class="primary" data-testid="overclock-engage">Engage</button>
@@ -336,6 +341,7 @@
 <script src="app-11-catalogue.js"></script>
 <script src="app-12-phone.js"></script>
 <script src="app-13-sheet.js"></script>
+<script src="app-14-slide.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="overclock"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
