@@ -346,5 +346,71 @@
     },
   });
 
+  // ---- R4-AFMO-5: the skill tree as one card per branch, each with its locked count; tap to open ---------
+  const branches = [];
+  let watcher = null;
+
+  // A search or filter hides rows; open the branches that still hold some, and drop the empty ones.
+  function syncBranches() {
+    const filtering = branches.some(function (b) { return b.rows.some(function (row) { return row.hidden; }); });
+    branches.forEach(function (b) {
+      const shownRows = b.rows.filter(function (row) { return !row.hidden; }).length;
+      if (b.box.hidden !== (shownRows === 0)) b.box.hidden = shownRows === 0;
+      if (filtering && !b.forced && shownRows) { b.forced = true; b.was = b.box.open; b.box.open = true; }
+      else if (!filtering && b.forced) { b.forced = false; b.box.open = b.was; }
+    });
+  }
+
+  function arrange(state) {
+    const reset = V.byId("reset-skill-tree-button");
+    if (!reset || branches.length) return;
+    state.skills.forEach(function (skill) {
+      const row = V.byId("skill-" + skill.id + "-row");
+      if (!row) return;
+      let branch = branches.find(function (b) { return b.group === skill.group; });
+      if (!branch) {
+        branch = { group: skill.group, label: skill.group_label, rows: [], forced: false, was: false, box: V.el("details", "view-branch") };
+        branch.summary = V.el("summary");
+        branch.box.appendChild(branch.summary);
+        branches.push(branch);
+      }
+      branch.rows.push(row);
+    });
+    branches.forEach(function (b) {
+      reset.parentNode.insertBefore(b.box, reset);
+      b.rows.forEach(function (row) { b.box.appendChild(row); });
+    });
+    watcher = new MutationObserver(syncBranches);
+    watcher.observe(V.byId("skill-tree"), { attributes: true, attributeFilter: ["hidden"], subtree: true });
+  }
+
+  parts.push({
+    update: function (state) {
+      arrange(state);
+      branches.forEach(function (b) {
+        const skills = state.skills.filter(function (s) { return s.group === b.group; });
+        const locked = skills.filter(function (s) { return !s.owned; }).length;
+        const ready = skills.filter(function (s) { return s.available; }).length;
+        b.summary.textContent = b.label + " \u00B7 " + locked + " of " + skills.length + " locked"
+          + (ready ? " \u00B7 " + ready + " ready" : "");
+      });
+      syncBranches();
+    },
+    leave: function () {
+      if (!branches.length) return;
+      // Back to the wide layout: the rows return to one list, in their original order.
+      const reset = V.byId("reset-skill-tree-button");
+      const order = V.state().skills.map(function (s) { return s.id; });
+      branches.forEach(function (b) { b.box.hidden = false; });
+      order.forEach(function (id) {
+        const row = V.byId("skill-" + id + "-row");
+        if (row && reset) reset.parentNode.insertBefore(row, reset);
+      });
+      branches.forEach(function (b) { b.box.remove(); });
+      branches.length = 0;
+      if (watcher) watcher.disconnect();
+    },
+  });
+
   V.onUpdate(start);
 })();

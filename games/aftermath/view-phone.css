@@ -185,3 +185,26 @@
   html:not([data-layout="pc"]) #view-threat-entry p { margin: 0.25rem 0; }
   html:not([data-layout="pc"]) #view-threat-entry a { color: inherit; }
 }
+
+/* R4-AFMO-5: one card per branch of the tree. */
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .view-branch {
+    margin: 0 0 0.6rem;
+    padding: 0 0.3rem;
+    border: 1px solid rgba(216, 164, 92, 0.45);
+    border-radius: 12px;
+    background: rgba(216, 164, 92, 0.06);
+  }
+  html:not([data-layout="pc"]) .view-branch[hidden] { display: none; }
+  html:not([data-layout="pc"]) .view-branch > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 52px;
+    padding: 0 0.3rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  html:not([data-layout="pc"]) .view-branch > summary::before { content: "\25B8"; }
+  html:not([data-layout="pc"]) .view-branch[open] > summary::before { content: "\25BE"; }
+}

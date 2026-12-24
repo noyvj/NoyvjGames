@@ -215,7 +215,10 @@
       row.setAttribute("aria-labelledby", "skill-" + id + "-status");
     });
     function visibleRows() {
-      return Array.prototype.filter.call(tree.querySelectorAll(".skill-row"), function (row) { return !row.hidden; });
+      // A row inside a closed branch card (the phone layout) is not on screen either.
+      return Array.prototype.filter.call(tree.querySelectorAll(".skill-row"), function (row) {
+        return !row.hidden && row.getClientRects().length > 0;
+      });
     }
     tree.addEventListener("keydown", function (event) {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
