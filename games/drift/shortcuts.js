@@ -7,6 +7,7 @@ window.KeyboardShortcuts.init({
     "P — play 5 rounds",
     "L — open or close the Round Ledger",
     "C — open or close the Region Collection",
+    ...(window.NOYVJ_LAYOUT === "pc" ? ["T — open or close the Town view (arrows pan, + and − zoom, [ and ] step through buildings)"] : []),
   ],
   panels: [
     { toggle: "howto-toggle-button", panel: "howto-panel" },
@@ -16,6 +17,7 @@ window.KeyboardShortcuts.init({
     { toggle: "scrubber-toggle-button", panel: "scrubber-panel" },
     { toggle: "scenario-toggle-button", panel: "scenario-panel" },
     { toggle: "district-toggle-button", panel: "district-panel" },
+    { toggle: "townview-toggle-button", panel: "townview-panel" },
     { toggle: "collection-toggle-button", panel: "collection-panel" },
     { toggle: "report-toggle-button", panel: "report-panel" },
     { toggle: "dual-toggle-button", panel: "dual-panel" },

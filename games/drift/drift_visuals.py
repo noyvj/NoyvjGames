@@ -1,5 +1,7 @@
 """The region picture (building counts and heights, building pop animation, strain heartbeat), the pending pipeline and small DOM helpers (_pulse, _set_pressed)."""
 
+import json
+
 from js import document, setTimeout
 from pyodide.ffi import create_proxy
 
@@ -111,6 +113,32 @@ STRAIN_LEVEL_CONSEQUENCE = {
 
 def strain_consequence_message(region_state):
     return STRAIN_LEVEL_CONSEQUENCE[region_state.strain_level()]
+
+
+# I-7: the numbers the Desktop Town view draws (townview.js, pc.html only). Reads only; nothing here changes the game.
+def townview_data():
+    return json.dumps({
+        "round": region.round_number,
+        "housing": region.capacity["housing"],
+        "services": region.capacity["services"],
+        "infrastructure": region.capacity["infrastructure"],
+        "community": region.community_spaces,
+        "total_arrivals": region.total_arrivals,
+        "covered": min(region.total_arrivals, region.total_capacity() + region.coverage_bonus()),  # what strain counts
+        "last_arrivals": region.arrivals_log[-1] if region.arrivals_log else 0,
+        "strain": region.strain_level(),
+    })
+
+
+def push_townview():
+    """Hands the numbers to the page's optional hook (window.driftTownView); the Classic page has none."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
+    except ImportError:
+        return
+    hook = getattr(window, "driftTownView", None)
+    if hook is not None:
+        hook(townview_data())
 
 
 # I15 -- lightweight, reusable pulse feedback: adds a CSS animation class
