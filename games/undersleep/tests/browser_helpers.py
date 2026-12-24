@@ -69,3 +69,11 @@ def open_game(p, base, width=1280, height=800):
     page.goto(base + "index.html#play")
     page.wait_for_function(READY, timeout=90000)
     return browser, page
+
+
+def run_day(page):
+    """Press Run the day; on a phone-width page it takes a second press on the tick."""
+    page.click("#run-button")
+    if page.evaluate("document.documentElement.getAttribute('data-phone') === 'true'"):
+        page.wait_for_timeout(450)
+        page.click("#run-button")

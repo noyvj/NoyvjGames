@@ -1,7 +1,7 @@
 """Story, Make it you, saving in this browser and the Desktop boot, in a real page."""
 
 import pytest
-from browser_helpers import open_game
+from browser_helpers import open_game, run_day
 
 playwright = pytest.importorskip("playwright.sync_api")
 
@@ -15,7 +15,7 @@ def test_story_name_and_reload(base):
             page.click('[data-testid="undersleep-story-homebody"]')
             assert page.locator("#pending-card").is_visible()
             page.click("#pending-choices button >> nth=0")
-            page.click("#run-button")
+            run_day(page)
             assert "Sunny: how the day went" in page.locator("#debrief-title").inner_text()
             page.click("#debrief-close")
             assert page.locator("#who-name").inner_text() != "Sunny"      # a day in somebody else's shoes
