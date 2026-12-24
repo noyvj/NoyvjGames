@@ -79,3 +79,21 @@ def test_a_fight_fits_one_portrait_screen(base):
                 assert page.page_errors == []
             finally:
                 browser.close()
+
+
+def test_intents_are_a_swipeable_row_that_opens_into_a_damage_preview(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        try:
+            page.evaluate("window.NoyvjDifficulty.set('overclock', 'easy')")
+            engage(page)
+            assert page.locator("#intents [data-intent]").count() == 5
+            assert page.evaluate("(() => { const l = document.querySelector('#intents'); return l.scrollWidth > l.clientWidth; })()")
+            assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 0
+            page.tap('#intents [data-intent="0"]')
+            assert "This turn" in page.inner_text("#intent-preview") and "Hull 40 to 36." in page.inner_text("#intent-preview")
+            page.tap("#intent-preview .intent-close")
+            assert not page.is_visible("#intent-preview")
+            assert page.page_errors == []
+        finally:
+            browser.close()

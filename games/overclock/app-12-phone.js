@@ -45,6 +45,37 @@
   window.addEventListener("resize", fitSoon);
   A.renderers.push(fitSoon);
 
+  // The enemy's moves are a row of cards to swipe through; a tap opens a card into what that move would do to the ring you have now.
+  var opened = null, openedFight = "";
+  function renderPreview() {
+    var box = $("intent-preview");
+    var v = A.view;
+    var fight = v.run && v.phase !== "cleared" && v.phase !== "map" ? v.run.sector.id + v.run.fight_no + v.phase : "";
+    if (fight !== openedFight) { opened = null; openedFight = fight; }
+    var buttons = $("intents").querySelectorAll("[data-intent]");
+    if (opened !== null && opened >= buttons.length) opened = null;
+    Array.prototype.forEach.call(buttons, function (b) { b.setAttribute("aria-expanded", String(Number(b.getAttribute("data-intent")) === opened)); });
+    var data = opened === null || !A.isPhone() || !fight ? null : A.peek({ about: "intent", k: opened, overclock: A.ui.overclock });
+    box.hidden = !data;
+    if (!data) { box.textContent = ""; return; }
+    A.fillCard(box, data);
+    var close = A.button("intent-close", "Close", function () { var k = opened; opened = null; renderPreview(); var b = $("intents").querySelector('[data-intent="' + k + '"]'); if (b) b.focus(); });
+    box.appendChild(close);
+  }
+  $("intents").addEventListener("click", function (event) {
+    var b = event.target.closest("[data-intent]");
+    if (!b || !A.isPhone()) return;
+    var k = Number(b.getAttribute("data-intent"));
+    opened = opened === k ? null : k;
+    renderPreview();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || opened === null) return;
+    opened = null;
+    renderPreview();
+  });
+  A.renderers.push(renderPreview);
+
   A.renderers.push(function () {
     $("game").setAttribute("data-phone", String(A.isPhone()));
     if (!A.isPhone() || A.view.phase === "cleared") return;
