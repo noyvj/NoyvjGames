@@ -8,7 +8,8 @@
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Logic Gates"],
-    ["inside-panel", "inside-close-button", "Inside a chip"]
+    ["inside-panel", "inside-close-button", "Inside a chip"],
+    ["timing-panel", "timing-toggle-button", "Timing diagram"]
   ],
   "toolbar": {
     "icons": [

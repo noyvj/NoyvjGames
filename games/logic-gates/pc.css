@@ -109,3 +109,15 @@ html[data-layout="pc"] .settings-tabs [aria-selected="true"] { background: var(-
 html[data-layout="pc"] .lg-keys-list { list-style: none; margin: 0; padding: 0; }
 html[data-layout="pc"] .lg-keys-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.6rem; align-items: center; margin: 0.2rem 0; }
 html[data-layout="pc"] .lg-keys-list button { padding: 0.1rem 0.6rem; }
+
+/* Timing diagram (R4-LGPC-8, desk-timing.js): high is a thick line on top, low a thick line underneath, plus the digit */
+html[data-layout="pc"] .lg-timing-scroll { overflow: auto; max-height: 60vh; max-width: min(46rem, 90vw); }
+html[data-layout="pc"] .lg-timing { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+html[data-layout="pc"] .lg-timing th[scope="row"] { text-align: left; font-weight: 600; padding: 0 0.7rem 0 0; white-space: nowrap; }
+html[data-layout="pc"] .lg-timing td { min-width: 2.4rem; height: 1.7rem; text-align: center; font-size: 0.75rem; color: var(--muted); border: 0 solid var(--wire-on); }
+html[data-layout="pc"] .lg-timing td.hi { border-top-width: 3px; color: var(--text); }
+html[data-layout="pc"] .lg-timing td.lo { border-bottom-width: 3px; border-bottom-color: var(--wire-off); }
+html[data-layout="pc"] .lg-timing td.edge { border-left-width: 2px; }
+html[data-layout="pc"] .lg-timing .now { background: rgba(255, 214, 102, 0.18); }
+html[data-layout="pc"] .lg-timing th button { padding: 0 0.4rem; min-width: 2rem; }
+html[data-layout="pc"] .lg-timing .lg-trace-switch th, html[data-layout="pc"] .lg-timing .lg-trace-lamp th { color: var(--accent); }

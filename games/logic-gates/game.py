@@ -690,9 +690,14 @@ def _timing():
     inputs = {n: 0 for n in level["ins"]}
     switch_bits = {n: [] for n in level["ins"]}
     lamp_bits = {n: [] for n in level["outs"]}
+    pins = [(f"{c['id']}.{pin}", f"{levels.REGISTRY[c['type']]['label']} #{c['id']} {pin}")
+            for c in circuit["chips"] for pin in levels.REGISTRY[c["type"]]["outs"]]
+    pin_bits = {src: [] for src, _name in pins}
     for step in level["steps"]:
         inputs.update(step["set"])
         sim.step(inputs)
+        for src in pin_bits:
+            pin_bits[src].append(sim.top_value(src))
         for name in level["ins"]:
             switch_bits[name].append(1 if inputs.get(name) else 0)
         for name in level["outs"]:
@@ -711,7 +716,8 @@ def _timing():
         rows.append({"name": name, "kind": "switch", "bits": switch_bits[name]})
     for name in level["outs"]:
         rows.append({"name": name, "kind": "lamp", "bits": lamp_bits[name]})
-    return {"steps": len(level["steps"]), "rows": rows}
+    wires = [{"name": name, "kind": "chip", "bits": pin_bits[src]} for src, name in pins]
+    return {"steps": len(level["steps"]), "rows": rows, "wires": wires}
 
 
 def _inside():

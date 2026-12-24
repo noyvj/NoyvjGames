@@ -182,6 +182,11 @@
       <button id="lg-keys-reset" type="button">Put every key back</button>
     </div>
   </section>
+  <section id="timing-panel" class="panel" hidden aria-labelledby="timing-heading">
+    <h2 id="timing-heading">Timing diagram</h2>
+    <p id="timing-note" class="note"></p>
+    <div id="timing-table" class="lg-timing-scroll" tabindex="0" role="group" aria-label="Timing diagram table"></div>
+  </section>
   <section id="inside-panel" class="panel" hidden aria-labelledby="inside-heading">
     <h2 id="inside-heading">Inside a chip</h2>
     <p id="inside-note" class="note"></p>
@@ -251,6 +256,7 @@
           <span id="script-status" class="note" aria-live="polite"></span>
           <button id="script-next-button" type="button">Next step</button>
           <button id="script-manual-button" type="button">Power-cycle and flip by hand</button>
+          <button id="timing-toggle-button" type="button" aria-expanded="false" aria-controls="timing-panel" hidden>Timing diagram</button>
         </div>
       </div>
       <details id="words" class="notes">
@@ -338,6 +344,7 @@
 <script src="desk-select.js"></script>
 <script src="desk-menu.js"></script>
 <script src="desk-gates.js"></script>
+<script src="desk-timing.js"></script>
 <script src="desk-controls.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
@@ -363,6 +370,7 @@
       "Desktop layout: drag from a pin to a pin to draw a wire",
       "Desktop layout: right-click a chip (or M on a picked one, or the button on its card) to open it up, duplicate or delete it",
       "Desktop layout: click a chip or Shift+drag a box to pick chips (Ctrl+A picks all); drag or arrow keys move them; Ctrl+C, Ctrl+V and Delete copy, paste and remove",
+      "Desktop layout: T opens the timing diagram on a sequence level",
       "Desktop layout: Settings, Controls changes any of these keys",
       "Round pins on the drawing are for mouse and touch; the lists in Parts do the same job from the keyboard",
     ],

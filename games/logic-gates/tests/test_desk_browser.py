@@ -292,3 +292,24 @@ def test_the_classic_page_has_no_desktop_extras(base):
         assert page.evaluate("window.LogicGatesKeys === undefined")
         assert not page.page_errors
         browser.close()
+
+
+def test_timing_window_traces_a_sequence_level_and_steps_the_board(base):
+    with desk(base) as page:
+        page.evaluate(SOLVE_ALL)
+        assert page.is_hidden("#timing-toggle-button"), "only sequence levels have steps"
+        page.evaluate("window.LogicGatesPage.send({action: 'start', level: 'latch-up'})")
+        page.click("#timing-toggle-button")
+        page.wait_for_selector("#timing-table table")
+        assert page.locator("#timing-table tr.lg-trace").count() == 4, "two switches and two lamps"
+        page.click("#timing-step-1")
+        assert view(page)["probe"]["step"] == 1
+        assert page.locator("#timing-table td.now").count() == 4
+        assert page.locator("#timing-table td.hi.edge").count() >= 1
+        page.click("#timing-step-2")
+        page.keyboard.press("t")
+        assert page.is_hidden("#timing-panel") and view(page)["timing"] is None
+        page.keyboard.press("t")
+        assert page.is_visible("#timing-panel")
+        page.keyboard.press("Escape")
+        assert page.is_hidden("#timing-panel")

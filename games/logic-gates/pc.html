@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "picker-panel", "toggle": "picker-toggle-button", "title": "Levels"}, {"panel": "shelf-panel", "toggle": "shelf-toggle-button", "title": "Chips"}, {"panel": "sandbox-panel", "toggle": "sandbox-toggle-button", "title": "Sandbox"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "log-panel", "toggle": "log-toggle-button", "title": "Station log"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Logic Gates"}, {"panel": "inside-panel", "toggle": "inside-close-button", "title": "Inside a chip"}]; window.NOYVJ_PC_ZONES = {"topbar": [".top-row", ".game-toolbar"], "stagebar": ["#status-strip", "#goals", "#level-head", "#solved-banner", "#toast", "#engine-status"], "stage": ["#board-panel"], "side": ["#difficulty-panel", "#check-panel", "#parts-panel", "#hints-panel"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["Tap a pin, then another", "Wire"], ["U", "Undo"], ["N", "Next level"], ["Esc", "Let go / menu / close window"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["picker-toggle-button", "🗺️"], ["shelf-toggle-button", "🔧"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": ["sandbox-toggle-button"]}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["log-toggle-button", "changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Result, parts and help";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "picker-panel", "toggle": "picker-toggle-button", "title": "Levels"}, {"panel": "shelf-panel", "toggle": "shelf-toggle-button", "title": "Chips"}, {"panel": "sandbox-panel", "toggle": "sandbox-toggle-button", "title": "Sandbox"}, {"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "log-panel", "toggle": "log-toggle-button", "title": "Station log"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Logic Gates"}, {"panel": "inside-panel", "toggle": "inside-close-button", "title": "Inside a chip"}, {"panel": "timing-panel", "toggle": "timing-toggle-button", "title": "Timing diagram"}]; window.NOYVJ_PC_ZONES = {"topbar": [".top-row", ".game-toolbar"], "stagebar": ["#status-strip", "#goals", "#level-head", "#solved-banner", "#toast", "#engine-status"], "stage": ["#board-panel"], "side": ["#difficulty-panel", "#check-panel", "#parts-panel", "#hints-panel"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["Tap a pin, then another", "Wire"], ["U", "Undo"], ["N", "Next level"], ["Esc", "Let go / menu / close window"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["picker-toggle-button", "🗺️"], ["shelf-toggle-button", "🔧"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Game", "ids": ["sandbox-toggle-button"]}, {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["log-toggle-button", "changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Result, parts and help";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="logic-gates" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Logic Gates - NoyvjGames (Desktop)</title>
@@ -187,6 +187,11 @@
       <button id="lg-keys-reset" type="button">Put every key back</button>
     </div>
   </section>
+  <section id="timing-panel" class="panel" hidden aria-labelledby="timing-heading">
+    <h2 id="timing-heading">Timing diagram</h2>
+    <p id="timing-note" class="note"></p>
+    <div id="timing-table" class="lg-timing-scroll" tabindex="0" role="group" aria-label="Timing diagram table"></div>
+  </section>
   <section id="inside-panel" class="panel" hidden aria-labelledby="inside-heading">
     <h2 id="inside-heading">Inside a chip</h2>
     <p id="inside-note" class="note"></p>
@@ -256,6 +261,7 @@
           <span id="script-status" class="note" aria-live="polite"></span>
           <button id="script-next-button" type="button">Next step</button>
           <button id="script-manual-button" type="button">Power-cycle and flip by hand</button>
+          <button id="timing-toggle-button" type="button" aria-expanded="false" aria-controls="timing-panel" hidden>Timing diagram</button>
         </div>
       </div>
       <details id="words" class="notes">
@@ -343,6 +349,7 @@
 <script src="desk-select.js"></script>
 <script src="desk-menu.js"></script>
 <script src="desk-gates.js"></script>
+<script src="desk-timing.js"></script>
 <script src="desk-controls.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
@@ -368,6 +375,7 @@
       "Desktop layout: drag from a pin to a pin to draw a wire",
       "Desktop layout: right-click a chip (or M on a picked one, or the button on its card) to open it up, duplicate or delete it",
       "Desktop layout: click a chip or Shift+drag a box to pick chips (Ctrl+A picks all); drag or arrow keys move them; Ctrl+C, Ctrl+V and Delete copy, paste and remove",
+      "Desktop layout: T opens the timing diagram on a sequence level",
       "Desktop layout: Settings, Controls changes any of these keys",
       "Round pins on the drawing are for mouse and touch; the lists in Parts do the same job from the keyboard",
     ],
