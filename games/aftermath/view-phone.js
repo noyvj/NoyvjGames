@@ -51,8 +51,7 @@
       top = V.el("div");
       top.id = "view-top";
       const game = V.byId("game");
-      const after = game.querySelector(".game-toolbar");
-      game.insertBefore(top, after ? after.nextSibling : game.firstChild);
+      game.insertBefore(top, game.querySelector(".game-toolbar"));
     }
     return top;
   }
@@ -165,6 +164,107 @@
       summary.textContent = !next ? "Run complete."
         : next.fogged ? "Next: hidden by the fog."
           : "Next: " + next.icon + " " + next.label + ", about " + next.damage + " damage (" + next.severity + ").";
+    },
+  });
+
+  // ---- R4-AFMO-1: the run as a stack of event cards you swipe through -----------------------------------
+  // Swiping only looks. The next card has its own button for facing the event; Invest is the bottom sheet.
+  let deck = null;
+  let track = null;
+  let where = null;
+  let shown = 0;
+  let lastKey = "";
+
+  function goCard(index, smooth) {
+    if (!track || !track.children.length) return;
+    shown = Math.max(0, Math.min(track.children.length - 1, index));
+    const card = track.children[shown];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      || document.documentElement.classList.contains("reduce-motion");
+    track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: smooth && !reduce ? "smooth" : "auto" });
+    markCard();
+  }
+
+  function markCard() {
+    const n = track.children.length;
+    where.textContent = "Card " + (shown + 1) + " of " + n;
+    deck.querySelector(".view-deck-back").disabled = shown === 0;
+    deck.querySelector(".view-deck-on").disabled = shown === n - 1;
+  }
+
+  function eventCard(card, total) {
+    const item = V.el("li", "view-card-event view-card-event--" + card.state);
+    item.appendChild(V.el("p", "view-event-state", "Event " + card.n + " of " + total + " \u00B7 "
+      + (card.state === "done" ? "faced" : card.state === "next" ? "coming next" : "later")));
+    if (card.fogged) {
+      item.appendChild(V.el("h3", "", "\u2753 Hidden by the fog"));
+      item.appendChild(V.el("p", "", "You see it when it arrives, or when your skills do."));
+    } else {
+      item.appendChild(V.el("h3", "", card.icon + " " + card.label));
+      item.appendChild(V.el("p", "", (card.state === "done" ? "Did " : "About ") + card.damage + " damage, " + card.severity));
+      item.appendChild(V.el("p", "view-event-brings", "Brings: " + card.brings));
+    }
+    if (card.state === "next") {
+      item.appendChild(V.button("view-event-face", "\u2694\uFE0F Face this event", function () { V.press("resolve-event-button"); }));
+    }
+    return item;
+  }
+
+  parts.push({
+    build: function () {
+      deck = V.el("section");
+      deck.id = "view-deck";
+      deck.setAttribute("aria-label", "This run, one card per event");
+      track = V.el("ol", "view-deck-track");
+      track.tabIndex = 0;
+      track.setAttribute("aria-label", "Event cards; left and right arrows move between them");
+      const nav = V.el("div", "view-deck-nav");
+      const back = V.button("secondary view-deck-back", "\u25C0", function () { goCard(shown - 1, true); });
+      back.setAttribute("aria-label", "Earlier card");
+      const on = V.button("secondary view-deck-on", "\u25B6", function () { goCard(shown + 1, true); });
+      on.setAttribute("aria-label", "Later card");
+      where = V.el("span", "view-deck-where");
+      where.setAttribute("role", "status");
+      nav.appendChild(back);
+      nav.appendChild(where);
+      nav.appendChild(on);
+      deck.appendChild(track);
+      deck.appendChild(nav);
+      track.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        goCard(shown + (event.key === "ArrowRight" ? 1 : -1), true);
+      });
+      let settle = null;
+      track.addEventListener("scroll", function () {
+        clearTimeout(settle);
+        settle = setTimeout(function () {
+          const step = track.children.length > 1 ? track.children[1].offsetLeft - track.children[0].offsetLeft : 1;
+          shown = Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / step)));
+          markCard();
+        }, 80);
+      }, { passive: true });
+      const stack = topStack();
+      stack.insertBefore(deck, stack.firstChild);
+    },
+    update: function (state) {
+      if (!track) return;
+      const run = state.run;
+      const key = run.number + ":" + run.event_index;
+      const hadFocus = track.contains(document.activeElement) && document.activeElement !== track;
+      track.textContent = "";
+      state.cards.forEach(function (card) { track.appendChild(eventCard(card, state.cards.length)); });
+      if (run.complete) {
+        const end = V.el("li", "view-card-event view-card-event--end");
+        end.appendChild(V.el("h3", "", "Run complete"));
+        end.appendChild(V.el("p", "", run.resources + " resources left."));
+        end.appendChild(V.button("view-event-face", "Start the next run", function () { V.press("new-run-button"); }));
+        track.appendChild(end);
+      }
+      // A new event (or a new run) brings its card to the front; other redraws leave you where you were.
+      goCard(key !== lastKey ? Math.min(run.event_index, track.children.length - 1) : shown, key !== lastKey && lastKey !== "");
+      lastKey = key;
+      if (hadFocus) track.focus({ preventScroll: true });
     },
   });
 

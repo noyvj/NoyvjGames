@@ -3,7 +3,8 @@
 #view-strip,
 #view-top,
 .view-handle,
-.view-sheet-summary { display: none; }
+.view-sheet-summary,
+#view-deck { display: none; }
 
 @media (max-width: 640px) {
   /* R4-AFMO-9 */
@@ -88,7 +89,8 @@
   html:not([data-layout="pc"]) #actions-dock.mobile-docked #resilience-invest-button,
   html:not([data-layout="pc"]) #actions-dock.mobile-docked #growth-invest-button { min-height: 4rem; font-size: 1rem; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] > #actions,
-  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] > .dock-resources { display: none; }
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="peek"] > .dock-resources,
+  html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="half"] > .dock-resources { display: none; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="half"] .info-toggle { display: none; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] { min-height: 70vh; align-content: flex-start; }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] > .view-sheet-summary {
@@ -99,4 +101,49 @@
     font-size: 0.9rem;
   }
   html:not([data-layout="pc"]) #actions-dock.mobile-docked[data-snap="full"] > .view-handle { order: -2; }
+}
+
+/* R4-AFMO-1: the event cards. The deck scrolls sideways by itself and never widens the page. */
+@media (max-width: 640px) {
+  /* width 0 + min-width 100%: the row of cards must not count toward the page's own minimum width. */
+  html:not([data-layout="pc"]) #view-deck { display: block; contain: inline-size; width: 100%; min-width: 0; margin: 0 0 0.6rem; }
+  html:not([data-layout="pc"]) .view-deck-track {
+    position: relative;
+    display: flex;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.2rem 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  html:not([data-layout="pc"]) .view-card-event {
+    box-sizing: border-box;
+    flex: 0 0 92%;
+    scroll-snap-align: start;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid rgba(216, 164, 92, 0.4);
+    border-radius: 14px;
+    background: rgba(216, 164, 92, 0.08);
+    text-align: left;
+  }
+  html:not([data-layout="pc"]) .view-card-event--next { border-color: #e0a21a; }
+  html:not([data-layout="pc"]) .view-card-event--done { border-style: dashed; }
+  html:not([data-layout="pc"]) .view-card-event h3 { margin: 0.2rem 0; font-size: 1.15rem; }
+  html:not([data-layout="pc"]) .view-card-event p { margin: 0.2rem 0; font-size: 0.88rem; }
+  html:not([data-layout="pc"]) .view-event-face {
+    width: 100%;
+    min-height: 48px;
+    margin: 0.5rem 0 0;
+    border: 1px solid rgba(216, 164, 92, 0.6);
+    border-radius: 10px;
+    background: #8a4a2a;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+  }
+  html:not([data-layout="pc"]) .view-deck-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  html:not([data-layout="pc"]) .view-deck-nav button { flex: none; width: 3rem; min-height: 44px; margin: 0; }
+  html:not([data-layout="pc"]) .view-deck-where { font-size: 0.85rem; }
 }
