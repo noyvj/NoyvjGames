@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 383/992 items checked off (38.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 403/992 items checked off (40.6%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -29,8 +29,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
-| TEPC. Trade Empire: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| TEMO. Trade Empire: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | CHPC. Le Champ de Mots: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | CHMO. Le Champ de Mots: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | CLPC. Chronicle: PC view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -76,8 +74,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 37 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 369/369 | 100% | ██████████ |
-| **All sections** | **383/992** | **38.6%** | ████░░░░░░ |
+| **Done: 39 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 389/389 | 100% | ██████████ |
+| **All sections** | **403/992** | **40.6%** | ████░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -759,31 +757,31 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-TEPC-1: (big) Make the map a full-window star chart with mouse-wheel zoom, drag pan and a click-and-drag to draw a new route from one colony to another. Building a trade network feels like a real strategy game. [Claude: design]
-- [ ] R4-TEPC-2: (small) Show a hover card on each colony with its needs, stockpile and the ships serving it. You read a colony without opening a window. [local AI: yes]
-- [ ] R4-TEPC-3: (small) Add a right-click menu on a ship with Send to colony, Set priority, Rename and Show its history. Fleet orders sit at the cursor. [local AI: yes]
-- [ ] R4-TEPC-4: (big) Let you drag ships from the Fleet Captains list onto routes on the map to assign them, with a preview of profit per trip. Assigning a fleet is direct and visual. [Claude: design]
-- [ ] R4-TEPC-5: (small) Add box-select on the map to pick several ships with a drag and give them a shared order. You can move a group in one action. [Claude: design]
-- [ ] R4-TEPC-6: (small) Add Ctrl+1 to Ctrl+9 control groups for ships and colonies, and 1 to 9 to jump to them. Experienced players get an RTS-style quick recall. [local AI: yes]
-- [ ] R4-TEPC-7: (small) Add a route-profit overlay on key P that shades routes by profit with a pattern as well as colour. You spot weak routes at a glance. [local AI: yes]
-- [ ] R4-TEPC-8: (small) Show a permanent ledger ribbon along the bottom of a wide monitor that scrolls profit per route in real time. Income is always in view. [local AI: yes]
-- [ ] R4-TEPC-9: (small) Let Alt-click on a colony open its trade-post window and Shift-click add it to the route you are drawing. The mouse does more with modifier keys. [local AI: yes]
-- [ ] R4-TEPC-10: (small) Add save slots as a file-style list with a map thumbnail, profit and automation slots for each. Loading is a proper PC menu. [local AI: yes]
+- [x] R4-TEPC-1: (big) Make the map a full-window star chart with mouse-wheel zoom, drag pan and a click-and-drag to draw a new route from one colony to another. Building a trade network feels like a real strategy game. [Claude: design]
+- [x] R4-TEPC-2: (small) Show a hover card on each colony with its needs, stockpile and the ships serving it. You read a colony without opening a window. [local AI: yes]
+- [x] R4-TEPC-3: (small) Add a right-click menu on a ship with Send to colony, Set priority, Rename and Show its history. Fleet orders sit at the cursor. [local AI: yes]
+- [x] R4-TEPC-4: (big) Let you drag ships from the Fleet Captains list onto routes on the map to assign them, with a preview of profit per trip. Assigning a fleet is direct and visual. [Claude: design]
+- [x] R4-TEPC-5: (small) Add box-select on the map to pick several ships with a drag and give them a shared order. You can move a group in one action. [Claude: design]
+- [x] R4-TEPC-6: (small) Add Ctrl+1 to Ctrl+9 control groups for ships and colonies, and 1 to 9 to jump to them. Experienced players get an RTS-style quick recall. [local AI: yes]
+- [x] R4-TEPC-7: (small) Add a route-profit overlay on key P that shades routes by profit with a pattern as well as colour. You spot weak routes at a glance. [local AI: yes]
+- [x] R4-TEPC-8: (small) Show a permanent ledger ribbon along the bottom of a wide monitor that scrolls profit per route in real time. Income is always in view. [local AI: yes]
+- [x] R4-TEPC-9: (small) Let Alt-click on a colony open its trade-post window and Shift-click add it to the route you are drawing. The mouse does more with modifier keys. [local AI: yes]
+- [x] R4-TEPC-10: (small) Add save slots as a file-style list with a map thumbnail, profit and automation slots for each. Loading is a proper PC menu. [local AI: yes]
 
 ## TEMO. Trade Empire: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-TEMO-1: (big) Make the map a portrait view where you tap a colony and then another to draw a route, with a bottom sheet to assign a ship. Route building is a two-tap job. [Claude: design]
-- [ ] R4-TEMO-2: (small) Put ships in a horizontal strip above the thumb zone that you can tap to open their orders. Fleet control is one-handed. [local AI: yes]
-- [ ] R4-TEMO-3: (small) Let a long-press on a ship open a radial menu with Send, Assign route and Rename. Fleet orders are one gesture. [local AI: yes]
-- [ ] R4-TEMO-4: (small) Add a Send all idle ships button that gives each idle ship its last route and shows a summary sheet. A short session keeps the fleet working. [local AI: yes]
-- [ ] R4-TEMO-5: (small) Add a home-screen card with profit per minute, automation slots used and the next colony need. You can check on the empire in class. [local AI: yes]
-- [ ] R4-TEMO-6: (small) Let you pinch to zoom the map and double-tap a colony to centre it. The map works like a phone map. [Claude: design]
-- [ ] R4-TEMO-7: (small) Add a half-asleep mode that shows one big card for the most valuable idle ship with a Send button. A tired player can keep the network running with a tap. [local AI: yes]
-- [ ] R4-TEMO-8: (small) Add a battery-saver mode that stops ship animation and updates positions every few seconds. The phone lasts longer. [local AI: yes]
-- [ ] R4-TEMO-9: (small) Swipe a colony card left to see its needs and right to see its stockpile. A colony fits a card. [local AI: yes]
-- [ ] R4-TEMO-10: (small) Turn the market table into cards sorted by profit with a long-press that opens a price history sheet. Trading data fits a phone. [local AI: yes]
+- [x] R4-TEMO-1: (big) Make the map a portrait view where you tap a colony and then another to draw a route, with a bottom sheet to assign a ship. Route building is a two-tap job. [Claude: design]
+- [x] R4-TEMO-2: (small) Put ships in a horizontal strip above the thumb zone that you can tap to open their orders. Fleet control is one-handed. [local AI: yes]
+- [x] R4-TEMO-3: (small) Let a long-press on a ship open a radial menu with Send, Assign route and Rename. Fleet orders are one gesture. [local AI: yes]
+- [x] R4-TEMO-4: (small) Add a Send all idle ships button that gives each idle ship its last route and shows a summary sheet. A short session keeps the fleet working. [local AI: yes]
+- [x] R4-TEMO-5: (small) Add a home-screen card with profit per minute, automation slots used and the next colony need. You can check on the empire in class. [local AI: yes]
+- [x] R4-TEMO-6: (small) Let you pinch to zoom the map and double-tap a colony to centre it. The map works like a phone map. [Claude: design]
+- [x] R4-TEMO-7: (small) Add a half-asleep mode that shows one big card for the most valuable idle ship with a Send button. A tired player can keep the network running with a tap. [local AI: yes]
+- [x] R4-TEMO-8: (small) Add a battery-saver mode that stops ship animation and updates positions every few seconds. The phone lasts longer. [local AI: yes]
+- [x] R4-TEMO-9: (small) Swipe a colony card left to see its needs and right to see its stockpile. A colony fits a card. [local AI: yes]
+- [x] R4-TEMO-10: (small) Turn the market table into cards sorted by profit with a long-press that opens a price history sheet. Trading data fits a phone. [local AI: yes]
 
 ## CO. Continuum: general ideas
 

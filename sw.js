@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 184;
+const SW_VERSION = 185;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,15 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/trade-empire/trade_orders.py",
+  "games/trade-empire/trade_bridge.py",
+  "games/trade-empire/chart.js",
+  "games/trade-empire/orders-ui.js",
+  "games/trade-empire/pc-tools.js",
+  "games/trade-empire/pc-files.js",
+  "games/trade-empire/phone-tools.js",
+  "games/trade-empire/orders.css",
+  "games/trade-empire/phone.css",
   "games/thaw/thaw_desk.py",
   "games/thaw/pc-desk.js",
   "games/thaw/pc-chart.js",
