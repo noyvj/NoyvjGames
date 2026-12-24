@@ -1,0 +1,40 @@
+/* Repair the Ship's Code, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The repair
+   bench is the stage and fills it, with the code on the left and the tests on the right; the side column holds the ship, the hint ladder and the notes;
+   the stats strip and the three goals sit above the stage. The frame, windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.3rem; letter-spacing: 0.1em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { grid-column: 1; grid-row: 1; margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#pc-stagebar #goals { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+#pc-stagebar #next-up-chip { grid-column: 1; grid-row: 2; margin: 0; }
+html[data-layout="pc"] .stat { display: flex; flex-direction: column; }
+
+#pc-stage > #work-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] #work-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; align-content: start; align-items: start; }
+html[data-layout="pc"] #tests-heading { margin-top: 0; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(19rem, 28vw, 25rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .ship-map { padding: 0.5rem 0.3rem; clip-path: none; border-radius: 8px; }
+#pc-side .deck { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+#pc-side .legend { font-size: 0.85rem; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-stagebar #stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #work-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #work-panel { display: block; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}
