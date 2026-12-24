@@ -26,6 +26,18 @@ from trade_summary import throughput_text, update_summary_display
 from trade_weather import render_weather
 
 
+def _notify_ui():
+    """Tells orders-ui.js (chart cards, phone and Desktop tools) that the page was redrawn."""
+    try:
+        from js import window  # noqa: PLC0415 -- Pyodide-only
+
+        ui = getattr(window, "TradeUI", None)
+    except ImportError:
+        return
+    if ui is not None:
+        ui.rendered()
+
+
 def render():
     # J22 -- targets the inner #profit-display-text span, not #profit-display
     # itself: the sale-spark burst appends transient children to the sibling
@@ -89,3 +101,4 @@ def render():
     throughput_el = document.getElementById("throughput-display")
     if throughput_el is not None:
         throughput_el.innerText = throughput_text()
+    _notify_ui()
