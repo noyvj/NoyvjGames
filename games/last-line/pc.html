@@ -282,11 +282,12 @@
   <p id="engine-status" class="note" role="status">Growing the hedge...</p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <div id="hover-card" class="hover-card" role="tooltip" hidden></div>
-  <div id="pad-sheet" class="pad-sheet" role="region" aria-label="Build on a plinth" hidden>
+  <div id="pad-sheet" class="pad-sheet" role="region" aria-label="Plinths and building" hidden>
     <div class="sheet-head">
       <strong id="sheet-title">Plinth</strong>
-      <button type="button" id="sheet-close-button" data-testid="last-line-sheet-close">Close</button>
+      <button type="button" id="sheet-toggle-button" aria-expanded="false" data-testid="last-line-sheet-toggle">&#9650; Open</button>
     </div>
+    <div id="sheet-chips"></div>
     <button type="button" id="sheet-range-button" class="sheet-range" aria-pressed="false" data-testid="last-line-sheet-range">Show range</button>
     <div id="quick-chips" class="quick-chips" role="group" aria-label="Your recent towers" hidden></div>
     <div id="sheet-body" class="sheet-body"></div>
