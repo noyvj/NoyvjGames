@@ -103,3 +103,7 @@ dialog.sheet h2 { margin-top: 0; font-size: 1rem; }
 /* the phone bar while linking two moments */
 .link-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 700; display: flex; gap: 0.6rem; align-items: center; justify-content: space-between; background: var(--panel); border-top: 3px solid var(--accent-ink); padding: 0.5rem 0.8rem; font-weight: 600; }
 .link-bar button { flex: none; min-height: 44px; }
+
+/* sorting by swipe */
+.swipe-card { touch-action: none; user-select: none; border: 3px solid var(--edge); border-radius: 14px; background: var(--surface); padding: 1rem; margin: 0.5rem 0; font-size: 1.1rem; cursor: grab; }
+.swipe-bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.4rem; margin-bottom: 0.6rem; }

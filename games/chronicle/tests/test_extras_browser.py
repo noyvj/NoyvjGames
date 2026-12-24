@@ -260,3 +260,37 @@ def test_on_a_phone_two_taps_link_two_moments_with_a_bar_that_says_so(base):
         assert page.locator("#link-bar").is_visible()
         assert page.page_errors == []
         browser.close()
+
+
+def to_myth(page):
+    for _ in range(14):
+        page.evaluate(SOLVE)
+        page.evaluate("""() => { const A = window.ChronicleApp; A.act({action: 'next'});
+          const s = A.view.sections.find(s => s.unlocked && !s.cleared);
+          if (s && s.id !== A.view.puzzle.section) A.act({action: 'start', section: s.id}); }""")
+    page.evaluate("window.ChronicleApp.act({action: 'mode', mode: 'myth'})")
+    page.wait_for_selector("#myth-cards .myth-card")
+
+
+def swipe(page, dx, dy):
+    page.evaluate("""([dx, dy]) => { const c = document.querySelector('.swipe-card'); const r = c.getBoundingClientRect();
+      const x = r.x + r.width / 2, y = r.y + r.height / 2;
+      const ev = (t, a, b) => c.dispatchEvent(new PointerEvent(t, {clientX: a, clientY: b, pointerId: 7, bubbles: true}));
+      ev('pointerdown', x, y); ev('pointermove', x + dx, y + dy); ev('pointerup', x + dx, y + dy); }""", [dx, dy])
+
+
+def test_on_a_phone_statements_are_sorted_by_swiping_or_by_button_and_check_still_decides(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        to_myth(page)
+        page.tap("#swipe-sort-button")
+        swipe(page, 150, 0)
+        swipe(page, 0, -150)
+        swipe(page, 10, 5)
+        bins = page.evaluate("window.ChronicleApp.view.myth.claims.map(c => c.bin)")
+        assert bins[0] == "documented" and bins[1] == "disputed" and bins[2] is None
+        page.tap("#sheet-body [data-swipe-bin='traditional-but-doubtful']")
+        assert page.evaluate("window.ChronicleApp.view.myth.claims[2].bin") == "traditional-but-doubtful"
+        assert page.evaluate("window.ChronicleApp.view.myth.checks") == 0
+        assert page.page_errors == []
+        browser.close()
