@@ -36,4 +36,56 @@ html[data-layout="pc"] #pc-stage > #pc-stagebar { position: sticky; top: 0; z-in
 html[data-layout="pc"] #pc-stage > #plan-panel { overflow: visible; }
 html[data-layout="pc"] #run-row { position: sticky; bottom: 0; z-index: 4; background: var(--panel); margin: 0.3rem -0.8rem 0; padding: 0.4rem 0.8rem; border-top: 1px solid var(--line); }
 html[data-layout="pc"] #debrief-card .scene-holder { max-width: 22rem; }
+html[data-layout="pc"] #strip-holder { margin: 0.2rem 0 0.4rem; touch-action: none; }
+html[data-layout="pc"] #strip-holder .us-strip { display: block; width: 100%; height: auto; user-select: none; }
+html[data-layout="pc"] #hover-card { position: fixed; z-index: 1200; max-width: 19rem; pointer-events: none; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 0.45rem 0.7rem; font-size: 0.85rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+html[data-layout="pc"] #hover-card p { margin: 0.2rem 0; }
+html[data-layout="pc"] #block-menu { position: fixed; z-index: 1250; display: grid; gap: 0.25rem; min-width: 13rem; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 0.4rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
+html[data-layout="pc"] #block-menu p { margin: 0 0.3rem; }
+html[data-layout="pc"] #block-menu button { text-align: left; }
+html[data-layout="pc"] .us-pinned > path:first-of-type, html[data-layout="pc"] .us-pinned > rect:first-of-type { stroke: var(--text); stroke-width: 2.5; }
+html[data-layout="pc"] .pc-window-frame:has(> #week-panel) { width: min(72rem, 96vw); }
+html[data-layout="pc"] .week-days { display: grid; grid-template-columns: repeat(7, minmax(7.5rem, 1fr)); gap: 0.4rem; overflow-x: auto; align-items: start; }
+html[data-layout="pc"] .week-day { display: flex; flex-direction: column; gap: 0.2rem; border: 1px solid var(--line); border-radius: 12px; padding: 0.3rem; background: var(--surface); min-width: 0; }
+html[data-layout="pc"] .week-day.today { border: 2px solid var(--accent); }
+html[data-layout="pc"] .week-day:focus-visible { outline: 3px solid var(--focus); }
+html[data-layout="pc"] .us-mini { display: block; width: 100%; height: auto; }
+html[data-layout="pc"] .us-mini-block { stroke: var(--panel); stroke-width: 2; }
+html[data-layout="pc"] .us-mini-hour { fill: var(--muted); font-size: 26px; text-anchor: middle; }
+html[data-layout="pc"] .us-mini-icon { font-size: 26px; text-anchor: middle; }
+html[data-layout="pc"] .week-block { font-size: 0.75rem; padding: 0.15rem 0.25rem; min-height: 32px; text-align: left; overflow-wrap: anywhere; }
+html[data-layout="pc"] .week-tools { display: flex; gap: 0.2rem; flex-wrap: wrap; }
+html[data-layout="pc"] .week-tools button { flex: 1; min-height: 36px; padding: 0.15rem 0.3rem; font-size: 0.78rem; min-width: 0; }
+html[data-layout="pc"] #ring-holder:focus-visible, html[data-layout="pc"] #strip-holder:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 12px; }
+html[data-layout="pc"] #room-holder { touch-action: none; }
+html[data-layout="pc"] .us-thing { cursor: grab; }
+html[data-layout="pc"] .us-thing-hit { fill: transparent; stroke: none; }
+html[data-layout="pc"] .us-thing:hover .us-thing-hit, html[data-layout="pc"] .us-thing:focus-visible .us-thing-hit { stroke: var(--focus); stroke-width: 1.5; }
+html[data-layout="pc"] .us-thing:focus { outline: none; }
+html[data-layout="pc"] .pc-window-frame:has(> #compare-panel) { width: min(56rem, 96vw); }
+html[data-layout="pc"] .compare-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+html[data-layout="pc"] .compare-pick { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+html[data-layout="pc"] .compare-pick button { min-height: 36px; padding: 0.15rem 0.45rem; font-size: 0.8rem; }
+html[data-layout="pc"] .compare-ring { max-width: 17rem; margin: 0 auto; }
+html[data-layout="pc"] .compare-ring .us-ring { width: 100%; height: auto; }
+html[data-layout="pc"] .compare-list { columns: 2; margin: 0.3rem 0; padding-left: 1.1rem; font-size: 0.85rem; }
+html[data-layout="pc"] .pc-icon-button[hidden] { display: none !important; }
+html[data-layout="pc"] .slot-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+html[data-layout="pc"] .slot-card { display: flex; flex-direction: column; gap: 0.4rem; border: 2px solid var(--line); border-radius: 14px; padding: 0.6rem; background: var(--surface); }
+html[data-layout="pc"] .slot-card.owned { border-color: var(--accent); }
+html[data-layout="pc"] .slot-cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.4rem; }
+html[data-layout="pc"] .slot-who { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2; }
+html[data-layout="pc"] .slot-face { width: 3.5rem; height: 3.5rem; display: block; }
+html[data-layout="pc"] .slot-card .nav-row { margin-top: auto; }
+html[data-layout="pc"] .receipts-list { list-style: none; margin: 0; padding: 0 0.2rem 0 0; max-height: 15rem; overflow-y: auto; }
+html[data-layout="pc"] .receipts-list:focus-visible { outline: 3px solid var(--focus); }
+html[data-layout="pc"] .receipt { border-top: 1px dashed var(--edge); padding: 0.35rem 0; font-size: 0.85rem; }
+html[data-layout="pc"] .receipt:first-child { border-top: 0; }
+html[data-layout="pc"] .receipt p { margin: 0.15rem 0; }
+html[data-layout="pc"] .house-map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: 0 0 0.5rem; border: 2px solid var(--edge); border-radius: 8px; padding: 2px; }
+html[data-layout="pc"] .house-room { grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; padding: 0.25rem; border-radius: 4px; min-width: 0; font-size: 0.8rem; overflow-wrap: anywhere; }
+html[data-layout="pc"] .house-room.room-living, html[data-layout="pc"] .house-room.room-shelf { grid-column: span 3; }
+html[data-layout="pc"] .house-room[aria-current="true"] { border-width: 3px; border-color: var(--accent); }
+html[data-layout="pc"] .house-room .note { margin: 0; font-size: 0.7rem; }
+html[data-layout="pc"] .house-icon { font-size: 1.2rem; }
 html[data-layout="pc"] .footer-note { font-size: 0.75rem; margin: 0; text-align: center; }

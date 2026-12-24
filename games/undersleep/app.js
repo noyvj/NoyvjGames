@@ -46,6 +46,13 @@
     });
   }
 
+  // A kept slot (Desktop) goes in the way a save from the widget does; what was in play is kept aside first.
+  A.loadStateText = function (text) {
+    A.lsSet(A.BEFORE_NEW_KEY, A.stateText());
+    A.engine.loadState(A.pyodide.toPy(JSON.parse(text)));
+    A.persist();
+  };
+
   async function source(url) {
     var response = await fetch(url, { cache: "no-cache" });
     if (!response.ok) throw new Error(url + " did not load");
@@ -54,7 +61,7 @@
 
   async function boot() {
     var changelog = A.loadChangelog ? A.loadChangelog() : null;
-    var pyodide = await window.loadPyodide();
+    var pyodide = A.pyodide = await window.loadPyodide();
     var modules = A.SHARED_MODULES.map(function (n) { return [n, "../../shared/" + n]; })
       .concat(A.ENGINE_MODULES.map(function (n) { return [n, n]; }));
     var sources = await Promise.all(modules.map(function (m) { return source(m[1]); }));

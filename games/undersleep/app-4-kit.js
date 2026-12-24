@@ -133,7 +133,7 @@
 
   var TUTORIAL_STEPS = [
     { title: "One small person", text: "Fill their day, run it, and see how it went. Nothing is timed and nothing is lost. Skip any time and reopen this from the Tutorial button." },
-    { selector: "#ring-holder", title: "The ring", text: "A whole day, midnight at the top. Press a block to pick it up and drag it round. Press empty ring to add the block you chose." },
+    { selector: "#ring-holder", title: "The ring", text: "A whole day, midnight at the top. Press a block to pick it up and drag it round. Press empty ring to add a block." },
     { selector: "#block-list", title: "Or use the list", text: "The same day as buttons. Arrow keys move and resize, Delete removes." },
     { selector: "#rhythm-card", title: "Rhythm", text: "Similar times day after day make the peaks taller. The clock drifts gently toward your routine." },
     { selector: "#run-button", title: "Run the day", text: "You may meet a small question. Either answer is fine." },

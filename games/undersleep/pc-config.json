@@ -3,10 +3,16 @@
     ["achievements-panel", "achievements-toggle-button", "Achievements"],
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["settings-panel", "settings-toggle-button", "Settings"],
-    ["info-page-panel", "info-page-toggle-button", "About Undersleep"]
+    ["info-page-panel", "info-page-toggle-button", "About Undersleep"],
+    ["week-panel", "week-toggle-button", "Week"],
+    ["compare-panel", "compare-toggle-button", "Two days"],
+    ["slots-panel", "slots-toggle-button", "Save slots"]
   ],
   "toolbar": {
     "icons": [
+      ["week-toggle-button", "📅"],
+      ["compare-toggle-button", "👥"],
+      ["slots-toggle-button", "💾"],
       ["achievements-toggle-button", "🏆"],
       ["settings-toggle-button", "⚙️"]
     ],
@@ -21,7 +27,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#who-strip", "#meters", "#toast"],
     "stage": ["#pending-card", "#debrief-card", "#plan-panel"],
-    "side": ["#difficulty-slot", "#intro-card", "#ways-details", "#challenge-line", "#story-panel", "#roster-row", "#goals", "#hint-box", "#home-panel", "#you-panel"],
+    "side": ["#difficulty-slot", "#intro-card", "#ways-details", "#challenge-line", "#story-panel", "#roster-row", "#goals", "#hint-box", "#receipts-panel", "#home-panel", "#you-panel"],
     "hidden": [".tagline"]
   },
   "readouts": [],
@@ -29,7 +35,8 @@
   "hints": [
     ["r", "Run the day"],
     ["h", "Suggestion"],
-    ["← →", "Move a block"],
+    ["← →", "Move a block (Shift: 1 h)"],
+    ["Tab", "Next block"],
     ["Esc", "Menu"],
     ["?", "All shortcuts"]
   ],

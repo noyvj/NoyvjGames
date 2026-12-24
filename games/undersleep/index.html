@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-undersleep.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
@@ -95,6 +96,7 @@
   <div class="top-row">
     <a href="../../index.html" class="hub-back-link">&larr; All games</a>
     <h1>Undersleep</h1>
+    <button id="room-thumb" type="button" class="room-thumb phone-only" aria-label="Open your home"><span id="room-thumb-art" aria-hidden="true"></span></button>
   </div>
   <div class="game-toolbar">
     <button id="tutorial-restart-button" type="button">Tutorial</button>
@@ -102,6 +104,9 @@
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    <button id="week-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="week-panel">Week</button>
+    <button id="compare-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="compare-panel" hidden>Two days</button>
+    <button id="slots-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="slots-panel">Save slots</button>
   </div>
   <p class="tagline">One small person, one day at a time. Fill the ring, keep a gentle routine and watch the home fill up. Nothing is timed and nothing is lost.</p>
 
@@ -140,9 +145,33 @@
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
     <div class="settings-row" id="sfx-slot"></div>
+    <div class="settings-row phone-only"><label><input type="checkbox" id="thump-checkbox" checked> Soft thump when a block lands on a good hour</label></div>
+    <div class="settings-row phone-only"><label for="dim-select">Evening dim</label>
+      <select id="dim-select">
+        <option value="off">Off</option>
+        <option value="rhythm">Around my character's bedtime</option>
+        <option value="on">Always on</option>
+      </select></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="settings-row"><button id="reset-button" type="button" data-testid="undersleep-reset">Start over</button> <span class="note">Erases every day, the home and the stories. It asks first.</span></div>
+  </section>
+  <section id="week-panel" class="panel pc-only" hidden aria-labelledby="week-heading">
+    <h2 id="week-heading">Week</h2>
+    <p class="note">Pick blocks on one day, press Ctrl+C (or Copy), then choose another day and press Ctrl+V (or Paste). With nothing picked, Copy takes the whole day. Delete removes what is picked.</p>
+    <p id="week-status" class="note strong" role="status"></p>
+    <div id="week-days" class="week-days"></div>
+    <div class="nav-row"><button id="week-off-button" type="button" hidden>Turn the weekly routine off</button></div>
+  </section>
+  <section id="compare-panel" class="panel pc-only" hidden aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Two days side by side</h2>
+    <p class="note">Press 1 to 6 to choose who is on the right, Shift and a number for the left. Looking changes nothing: the story still decides whose day you play.</p>
+    <div id="compare-columns" class="compare-columns"></div>
+  </section>
+  <section id="slots-panel" class="panel pc-only" hidden aria-labelledby="slots-heading">
+    <h2 id="slots-heading">Save slots</h2>
+    <p class="note">Three places to keep a whole game in this browser, beside the usual save button. Loading one replaces what is in play (it asks first).</p>
+    <div id="slot-cards" class="slot-cards"></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
   <div id="difficulty-slot"></div>
@@ -197,16 +226,31 @@
     <ul id="debrief-numbers" class="chips"></ul>
     <div id="debrief-lines" class="debrief-lines"></div>
     <div id="debrief-meanwhile" class="meanwhile" hidden></div>
+    <div id="story-cards" class="story-cards phone-only" tabindex="0" role="group" aria-label="The day as cards: swipe, or use Back and Next"></div>
+    <div id="story-nav" class="nav-row story-nav phone-only">
+      <button id="story-back" type="button">Back</button>
+      <span id="story-count" class="note strong" aria-live="polite"></span>
+      <button id="story-next" type="button">Next</button>
+    </div>
     <button id="debrief-close" type="button" class="primary" data-testid="undersleep-next-day">Plan the next day</button>
   </section>
 
   <section id="plan-panel" class="panel" aria-labelledby="plan-heading" tabindex="-1">
     <h2 id="plan-heading">Today</h2>
+    <div class="nav-row phone-only"><button id="pages-button" type="button" aria-haspopup="dialog">Everyone's days</button></div>
     <p id="clock-words" class="note"></p>
+    <p id="routine-note" class="note strong"></p>
     <div class="plan-columns">
       <div class="ring-column">
         <div id="ring-holder" class="ring-holder" data-testid="undersleep-ring"></div>
+        <div id="now-row" class="now-row phone-only">
+          <label for="now-slider">Read the wave at</label>
+          <input type="range" id="now-slider" min="0" max="95" step="1">
+          <p id="now-words" class="note" aria-live="polite"></p>
+        </div>
+        <div class="nav-row phone-only center-row"><button id="picker-button" type="button" aria-haspopup="dialog">Add a block</button></div>
         <p id="covered-line" class="note center"></p>
+        <div id="strip-holder" class="strip-holder pc-only" data-testid="undersleep-strip" hidden></div>
         <div id="rhythm-card" class="rhythm-card" aria-label="Rhythm"></div>
         <div id="preset-row" class="preset-row" role="group" aria-label="Start as" hidden></div>
       </div>
@@ -222,6 +266,7 @@
     </div>
     <div class="nav-row mobile-dock-bar" id="run-row">
       <button id="run-button" type="button" class="primary" data-testid="undersleep-run">Run the day</button>
+      <button id="run-cancel" type="button" class="phone-only" hidden>Not yet</button>
       <button id="clear-button" type="button">Clear the ring</button>
     </div>
     <details id="starts-details" class="starts"><summary>Starting days and my own day</summary>
@@ -242,9 +287,17 @@
     <button id="hint-apply" type="button" hidden>Do that for me</button>
   </section>
 
+  <section id="receipts-panel" class="panel pc-only" aria-labelledby="receipts-heading">
+    <h2 id="receipts-heading">Past days</h2>
+    <p id="receipts-empty" class="note">Each day you run leaves its receipt here.</p>
+    <ol id="receipts-list" class="receipts-list" tabindex="0" aria-label="Receipts of past days, newest first"></ol>
+  </section>
+
   <section id="home-panel" class="panel" aria-labelledby="home-heading">
     <h2 id="home-heading">Home</h2>
+    <nav id="house-map" class="house-map pc-only" aria-label="Map of the house"></nav>
     <div id="room-holder" class="room-holder" data-testid="undersleep-room"></div>
+    <p id="room-note" class="note center pc-only" aria-live="polite">Drag a thing to a new spot, or focus it and use the arrows.</p>
     <p id="wallet-line" class="note strong center"></p>
     <details id="things-details"><summary>Arrange the room</summary>
       <p class="note">Six spots. Tap a thing to put it out or put it away.</p>
@@ -289,6 +342,36 @@
     </details>
   </section>
 
+  <div id="picker-sheet" class="sheet phone-only" role="dialog" aria-labelledby="picker-title" hidden>
+    <div class="sheet-head">
+      <span class="sheet-grab" aria-hidden="true"></span>
+      <h2 id="picker-title">Add a block</h2>
+      <button id="picker-close" type="button">Close</button>
+    </div>
+    <div id="picker-kinds" class="sheet-kinds" role="group" aria-label="Blocks"></div>
+  </div>
+
+  <div id="undo-bar" class="undo-bar phone-only" role="region" aria-label="Undo" hidden>
+    <span id="undo-words" class="undo-words"></span>
+    <button id="undo-button" type="button">Undo</button>
+    <button id="undo-close" type="button" aria-label="Hide the undo bar">&#10005;</button>
+  </div>
+
+  <div id="pages-overlay" class="pages phone-only" role="dialog" aria-modal="true" aria-labelledby="pages-title" hidden>
+    <div class="pages-head">
+      <h2 id="pages-title">Everyone's days</h2>
+      <button id="pages-close" type="button">Close</button>
+    </div>
+    <div id="pages-track" class="pages-track" tabindex="0" role="group" aria-label="One page per person: swipe, or use Back and Next"></div>
+    <div class="nav-row pages-nav">
+      <button id="pages-back" type="button">Back</button>
+      <span id="pages-count" class="note strong" aria-live="polite"></span>
+      <button id="pages-next" type="button">Next</button>
+    </div>
+  </div>
+
+  <div id="dim-veil" aria-hidden="true"></div>
+
   <p class="sr-only" aria-hidden="true"><span id="hud-energy"></span><span id="hud-mood"></span><span id="hud-rhythm"></span></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
   <p class="note footer-note">Undersleep is a game. Its body clock is made up for play.</p>
@@ -325,6 +408,24 @@
 <script src="app-4-kit.js"></script>
 <script src="app-5-story.js"></script>
 <script src="app-6-you.js"></script>
+<script src="app-pc-plan.js"></script>
+<script src="app-pc-menu.js"></script>
+<script src="app-pc-week.js"></script>
+<script src="app-pc-keys.js"></script>
+<script src="app-pc-room.js"></script>
+<script src="app-pc-compare.js"></script>
+<script src="app-pc-slots.js"></script>
+<script src="app-pc-receipts.js"></script>
+<script src="app-pc-map.js"></script>
+<script src="app-phone-ring.js"></script>
+<script src="app-phone-now.js"></script>
+<script src="app-phone-cards.js"></script>
+<script src="app-phone-feel.js"></script>
+<script src="app-phone-run.js"></script>
+<script src="app-phone-undo.js"></script>
+<script src="app-phone-pages.js"></script>
+<script src="app-phone-dim.js"></script>
+<script src="app-phone-thumb.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -340,6 +441,7 @@
       "On a block in the list: Left and Right move it, Up and Down change its length, Delete removes it",
       "r : run the day",
       "h : the next suggestion",
+      "Desktop: Tab on the ring picks a block, Shift and an arrow moves it an hour, Shift+F10 opens its menu",
       "Esc: close the open panel",
     ],
   });

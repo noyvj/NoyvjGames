@@ -189,6 +189,56 @@
     },
     {
       "action": "keepsake"
+    },
+    {
+      "action": "duplicate",
+      "i": 0
+    },
+    {
+      "action": "lock",
+      "i": 1
+    },
+    {
+      "action": "split",
+      "i": 0
+    },
+    {
+      "action": "week_paste",
+      "day": 2,
+      "blocks": [
+        [
+          "walk",
+          480,
+          30
+        ]
+      ]
+    },
+    {
+      "action": "week_remove",
+      "day": 2,
+      "j": 0
+    },
+    {
+      "action": "week_off"
+    },
+    {
+      "action": "move_item",
+      "id": "mug",
+      "col": 4,
+      "row": 4
+    },
+    {
+      "action": "slot_cards",
+      "states": [
+        null,
+        {},
+        {
+          "mode": "days"
+        }
+      ]
+    },
+    {
+      "action": "undo"
     }
   ],
   "smoke_steps": 200

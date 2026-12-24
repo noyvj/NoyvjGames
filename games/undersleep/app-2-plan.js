@@ -7,6 +7,7 @@
   var chosen = "work";
   var held = null;           // the debrief on screen until it is closed
   var drag = null;
+  var gesture = 0;           // one number per drag, so the whole drag is one undo step
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function clock(m) { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
@@ -47,7 +48,8 @@
     if (keys[event.key]) {
       event.preventDefault();
       A.selected = b.i;
-      A.send({ action: keys[event.key][0], i: b.i, by: keys[event.key][1] });
+      var hour = event.shiftKey && window.NOYVJ_LAYOUT === "pc" && keys[event.key][0] === "nudge" ? 4 : 1;
+      A.send({ action: keys[event.key][0], i: b.i, by: keys[event.key][1] * hour });
     } else if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault();
       A.selected = null;
@@ -67,11 +69,14 @@
     v.blocks.forEach(function (b, n) {
       var locked = b.i < 0;
       var row = el("li", "block-row" + (locked ? " locked" : "") + (b.i === A.selected ? " selected" : ""));
+      row.dataset.start = String(b.start);
+      row.dataset.i = String(b.i);
       var main = el("div", "block-main");
       main.appendChild(el("strong", null, b.icon + " " + b.label));
       main.appendChild(el("span", "block-time", b.time + " (" + b.lasting + ")"));
       if (b.fit_words) main.appendChild(el("span", "block-fit", b.fit_words));
       if (locked) main.appendChild(el("span", "block-fit", "\uD83D\uDD12 " + b.note));
+      if (b.pinned) main.appendChild(el("span", "block-fit", "\uD83D\uDCCC Locked in place"));
       row.appendChild(main);
       if (!locked) {
         row.tabIndex = 0;
@@ -86,6 +91,12 @@
         tools.appendChild(tool("\u2212", "Shorten " + name, "s-" + n, act({ action: "resize", by: -1 })));
         tools.appendChild(tool("+", "Lengthen " + name, "g-" + n, act({ action: "resize", by: 1 })));
         tools.appendChild(tool("\u2715", "Remove " + name, "x-" + n, function () { A.selected = null; A.send({ action: "remove", i: b.i }); }));
+        if (window.NOYVJ_LAYOUT === "pc") {
+          var more = tool("\u22EF", "More for " + name, "m-" + n, null);
+          more.className = "more-button";
+          more.setAttribute("aria-haspopup", "menu");
+          tools.appendChild(more);
+        }
         row.appendChild(tools);
       }
       list.appendChild(row);
@@ -113,6 +124,7 @@
   function renderDay() {
     var v = A.view;
     setText($("clock-words"), v.clock_words);
+    setText($("routine-note"), v.routine);
     A.svg($("ring-holder"), v.ring);
     setText($("covered-line"), v.covered);
     setText($("hidden-note"), v.hidden.length ? "Sitting out today because a fixed block is in the way: " + v.hidden.join(", ") + "." : "");
@@ -214,37 +226,47 @@
     return { minutes: Math.round(((turn + 1) % 1) * 96) % 96 * 15, radius: radius };
   }
 
-  function wireRing() {
-    var holder = $("ring-holder");
+  // One drag surface for the ring and the Desktop strip: `locate` turns a pointer into a time (and whatever says it is on the track).
+  A.dragSurface = function (holder, locate, onEmpty) {
     holder.addEventListener("pointerdown", function (event) {
+      if (event.button > 0) return;
       var group = event.target.closest ? event.target.closest(".us-block") : null;
       if (!A.view || A.view.pending) return;
-      var at = minutesAt(event);
+      var at = locate(event);
       if (group) {
         var i = Number(group.getAttribute("data-i"));
         if (i < 0) return;
         var block = A.view.blocks.filter(function (b) { return b.i === i; })[0];
         if (!block) return;
-        drag = { i: i, offset: (at.minutes - block.start + 1440) % 1440, start: block.start, moved: false };
+        drag = { i: i, offset: (at.minutes - block.start + 1440) % 1440, start: block.start, moved: false, g: ++gesture };
         A.selected = i;
         holder.setPointerCapture(event.pointerId);
         A.send({ action: "open" });
-      } else if (at.radius > 109 && at.radius < 148) {
-        A.send({ action: "add", kind: chosen, start: at.minutes });
+      } else if (onEmpty) {
+        onEmpty(at, event);
       }
     });
     holder.addEventListener("pointermove", function (event) {
       if (!drag) return;
-      var start = (minutesAt(event).minutes - drag.offset + 1440) % 1440;
+      var start = (locate(event).minutes - drag.offset + 1440) % 1440;
       if (start === drag.start) return;
-      var result = A.send({ action: "move", i: drag.i, start: start });
+      var result = A.send({ action: "move", i: drag.i, start: start, g: drag.g });
       if (result && result.ok) drag.start = start;
       else A.showToast("");
     });
     function drop() { drag = null; }
     holder.addEventListener("pointerup", drop);
     holder.addEventListener("pointercancel", drop);
+  };
+
+  function wireRing() {
+    A.dragSurface($("ring-holder"), minutesAt, function (at) {
+      if (A.isPhone && A.isPhone()) return;          // on a phone a tap opens the block picker instead (app-phone-ring.js)
+      if (at.radius > 109 && at.radius < 148) A.send({ action: "add", kind: chosen, start: at.minutes });
+    });
   }
+  A.chosenKind = function () { return chosen; };
+  A.ringAt = minutesAt;
 
   A.wirePlan = function () {
     var startSelect = $("add-start");

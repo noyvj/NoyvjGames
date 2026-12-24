@@ -10,15 +10,23 @@ An unknown action returns {"error": ...}. Actions come from the ACTIONS tables o
 import json
 
 import achievements
+import blockjobs
+import compare
+import cards
 import day
 import events
 import hints
 import info
 import modes
 import personal
+import receipts
+import rooms
 import shop
+import slots
 import story
+import undo
 import view
+import week
 import world
 from world import S
 
@@ -59,6 +67,12 @@ register(hints)
 register(modes)
 register(story)
 register(personal)
+register(blockjobs)
+register(week)
+register(rooms)
+register(slots)
+ACTIONS.update({name: undo.watched(ACTIONS[name]) for name in undo.CHANGES})
+register(undo)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
 view.parts.append(achievements.view_part)
@@ -67,7 +81,16 @@ view.parts.append(info.view_part)
 view.parts.append(modes.view_part)
 view.parts.append(story.view_part)
 view.parts.append(personal.view_part)
+view.parts.append(cards.view_part)
+view.parts.append(week.view_part)
+view.parts.append(rooms.view_part)
+view.parts.append(compare.view_part)
+view.parts.append(slots.view_part)
+view.parts.append(undo.view_part)
 view.home_of = shop.placed_for
+day.after_run.append(receipts.after_run)      # last, after every module that adds lines
+view.parts.append(receipts.view_part)
+view.spots_of = rooms.spots_of
 
 
 def handle(request_json):
@@ -85,6 +108,8 @@ def handle(request_json):
             req[key] = None               # no action takes a list or object, so a bad one is simply "nothing"
     level = req.get("level") if req.get("level") in world.LEVELS else "normal"
     S["level_now"] = level
+    want = req.get("want")
+    S["want"] = tuple(w for w in want if isinstance(w, str)) if isinstance(want, list) else ()
     del day.LIVED[:]
     result = action(req)
     ok = True
