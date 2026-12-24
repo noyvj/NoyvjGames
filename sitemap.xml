@@ -19,6 +19,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://noyvj.github.io/NoyvjGames/codex.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/trophy-room.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://noyvj.github.io/NoyvjGames/steward.html</loc>
     <lastmod>2026-10-11</lastmod>
     <changefreq>monthly</changefreq>
