@@ -1,4 +1,4 @@
-// R4-THPC, Desktop only: the right-click menu on a region (THPC-3). Every action is a view choice; nothing is spent.
+// R4-THPC, Desktop only: the region menu (THPC-3: view choices only) and typed funding (THPC-4: spends only after a confirmation).
 (function () {
   "use strict";
   const desk = window.ThawDesk;
@@ -138,5 +138,113 @@
       card.prepend(button);
     });
     Object.keys(REGIONS).forEach(place);
+  });
+
+  // --- THPC-4: type how much to spend -------------------------------------------------------------------------------
+  // Click (or press Enter on) a unit count, type an amount, and confirm. Buying presses the game's own Invest button,
+  // one unit at a time, so every rule and achievement is the game's own.
+  const CATS = { output: "Output", preserve: "Preservation", monitor: "Monitoring" };
+  const SLOTS = [["", "a", "Region A"], ["b-", "b", "Region B"], ["c-", "c", "Region C"]];
+  let editor = null, target = null;
+
+  function closeEditor(refocus) {
+    if (!editor || editor.hidden) return;
+    editor.hidden = true;
+    if (refocus && target) target.count.focus();
+  }
+
+  function buildEditor() {
+    const title = el("p", { class: "desk-fund-title" });
+    const input = el("input", { type: "number", min: "0", inputmode: "numeric", "aria-label": "Funds to spend" });
+    const note = el("p", { class: "desk-hint", role: "status" });
+    const spend = el("button", { type: "button", class: "secondary", text: "Invest\u2026" });
+    const cancel = el("button", { type: "button", class: "secondary", text: "Cancel", onclick: () => closeEditor(true) });
+    editor = el("div", { id: "desk-fund", class: "desk-menu desk-fund", role: "dialog", "aria-label": "Set funding" },
+      title, el("label", null, "Funds to spend ", input), note, el("div", { class: "desk-tools" }, spend, cancel));
+    editor.hidden = true;
+    document.body.append(editor);
+    Object.assign(editor, { title_: title, input, note, spend });
+    input.addEventListener("input", preview);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); invest(); return; }
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      e.preventDefault(); // Arrow: one unit. Shift+Arrow: five.
+      const d = desk.data();
+      if (!d) return;
+      const step = d.cost[target.category] * (e.shiftKey ? 5 : 1) * (e.key === "ArrowUp" ? 1 : -1);
+      input.value = String(Math.max(0, Math.min(Number(input.max), (Number(input.value) || 0) + step)));
+      preview();
+    });
+    spend.addEventListener("click", invest);
+  }
+
+  function plan() {
+    const d = desk.data();
+    if (!d) return null;
+    const cost = d.cost[target.category], funds = d.regions[target.key].funds;
+    const units = Math.max(0, Math.min(Math.floor(funds / cost), Math.floor((Number(editor.input.value) || 0) / cost)));
+    return { cost, funds, units, over: d.runOver };
+  }
+
+  function preview() {
+    const p = plan();
+    if (!p) return;
+    editor.spend.disabled = !p.units || p.over;
+    editor.note.textContent = p.over ? "The run is over, so nothing more can be bought."
+      : `${p.units} unit${p.units === 1 ? "" : "s"} for ${p.units * p.cost} of ${Math.floor(p.funds)} funds (one costs ${p.cost}). `
+        + "Arrow keys change by one unit, Shift and arrows by five.";
+  }
+
+  function invest() {
+    const p = plan();
+    if (!p || !p.units || p.over) return;
+    const { button, category, region, count } = target;
+    const act = () => {
+      for (let i = 0; i < p.units && !button.disabled; i++) button.click();
+      count.focus();
+    };
+    closeEditor(true);
+    const message = `Spend ${p.units * p.cost} funds on ${p.units} ${CATS[category]} unit${p.units === 1 ? "" : "s"} in ${region}?`;
+    if (window.ConfirmDialog) window.ConfirmDialog.ask({ id: "thaw-desk-fund", message, confirmLabel: "Spend", onConfirm: act });
+    else act();
+  }
+
+  function openEditor(prefix, key, region, category, count) {
+    if (!editor) buildEditor();
+    const button = document.getElementById(prefix + category + "-invest-button");
+    target = { key, region, category, count, button };
+    const d = desk.data();
+    if (!d) return;
+    editor.title_.textContent = `${region}: ${CATS[category]}`;
+    editor.input.step = String(d.cost[category]);
+    editor.input.max = String(Math.floor(d.regions[key].funds / d.cost[category]) * d.cost[category]);
+    editor.input.value = "";
+    editor.hidden = false;
+    const box = count.getBoundingClientRect();
+    editor.style.left = Math.max(4, Math.min(box.left - editor.offsetWidth / 2, window.innerWidth - editor.offsetWidth - 4)) + "px";
+    editor.style.top = Math.max(4, Math.min(box.bottom + 4, window.innerHeight - editor.offsetHeight - 4)) + "px";
+    preview();
+    editor.input.focus();
+  }
+
+  SLOTS.forEach(([prefix, key, region]) => Object.keys(CATS).forEach((category) => {
+    const count = document.getElementById(prefix + category + "-count");
+    if (!count) return;
+    count.classList.add("desk-count");
+    count.setAttribute("tabindex", "0");
+    count.setAttribute("role", "button");
+    count.title = `Type how much to spend on ${CATS[category]} in ${region}`;
+    count.addEventListener("click", () => openEditor(prefix, key, region, category, count));
+    count.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      openEditor(prefix, key, region, category, count);
+    });
+  }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && editor && !editor.hidden) { e.__pcMenuOpened = true; e.preventDefault(); closeEditor(true); }
+  }, true);
+  document.addEventListener("pointerdown", (e) => {
+    if (editor && !editor.hidden && !editor.contains(e.target) && !(target && target.count.contains(e.target))) closeEditor(false);
   });
 })();

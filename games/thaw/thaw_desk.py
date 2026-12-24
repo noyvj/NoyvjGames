@@ -3,8 +3,8 @@
 import json
 
 import thaw_runstate as runstate
-from thaw_model import region, region_b, region_c, region_d
-from thaw_rules import MELT_THRESHOLD
+from thaw_model import invest_cost, region, region_b, region_c, region_d
+from thaw_rules import CATEGORIES, MELT_THRESHOLD
 from thaw_sciencelog import log_kind, science_log
 
 _REGIONS = (("a", region), ("b", region_b), ("c", region_c), ("d", region_d))
@@ -35,6 +35,8 @@ def desk_data():
         "threshold": MELT_THRESHOLD,
         "dShown": bool(runstate.worst_case_region_revealed),
         "regions": regions,
+        "cost": {category: invest_cost(category) for category in CATEGORIES},
+        "runOver": bool(runstate.run_over),
         "bank": runstate.carbon_bank,
         "ledger": [list(entry) for entry in runstate.carbon_ledger],
         "log": [
