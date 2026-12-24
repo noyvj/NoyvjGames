@@ -52,4 +52,13 @@
   html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row-actions { grid-template-columns: 1fr; gap: 0.6rem; }
   html[data-card-density="roomy"]:not([data-layout="pc"]) #plants .plant-row-actions button.secondary { min-height: 60px; font-size: 1.1rem; }
   html[data-card-density="roomy"] #plants .m-price { font-size: 1rem; }
+
+  /* R4-GRMO-6: the installed app's home card, above the opening screen until dismissed. */
+  html:not([data-layout="pc"]) .m-home.m-only:not([hidden]) { position: fixed; inset: 0; z-index: 2147483000; align-items: center; justify-content: center; padding: 1rem; background: #0b0c14; color: #f2f2f7; }
+  .m-home-card { width: 100%; max-width: 22rem; box-sizing: border-box; padding: 1.2rem; border-radius: 16px; border: 1px solid rgba(216, 164, 92, 0.5); background: #16151d; }
+  .m-home-card h2 { margin: 0 0 0.5rem; }
+  .m-home-card p { margin: 0.4rem 0; }
+  .m-home-round { font-size: 1.2rem; font-weight: 700; }
+  .m-home-small { font-size: 0.75rem; opacity: 0.7; }
+  .m-home-card button { width: 100%; min-height: 48px; margin: 0.8rem 0 0; }
 }

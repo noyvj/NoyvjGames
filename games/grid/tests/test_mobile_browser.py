@@ -1,7 +1,7 @@
 """Browser checks for the phone layout (320px wide, touch)."""
 from playwright.sync_api import sync_playwright
 
-from browser_helpers import open_game
+from browser_helpers import READY, open_game
 
 
 def open_phone(p, base):
@@ -99,5 +99,23 @@ def test_card_density_setting_changes_the_cards_and_is_remembered(base):
         assert page.evaluate("localStorage.getItem('grid-card-density')") == "roomy"
         click(page, "settings-reset-button")
         assert page.locator("#pref-card-density").input_value() == "normal"
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
+
+
+def test_installed_app_home_card_shows_the_last_grid_before_the_game(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        assert page.locator("#m-home").count() == 0
+        for element_id in ["coal-build-button", "advance-round-button"]:
+            click(page, element_id)
+        page.goto(base + "index.html?homecard=1#play")
+        card = page.locator("#m-home")
+        card.wait_for()
+        text = card.inner_text()
+        assert "Round 2" in text and "Next best build" in text and "Emissions 60" in text
+        page.click("#m-home-open")
+        assert card.count() == 0
+        page.wait_for_function(READY, timeout=90000)
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
