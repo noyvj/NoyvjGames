@@ -1319,7 +1319,7 @@ async function loadMySaves() {
 // below keeps the dashboard working.
 const ACHIEVEMENT_GAMES_FALLBACK = [
   "sol", "continuum", "canopy", "grid", "trade-empire", "tide",
-  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle",
+  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep",
 ];
 
 async function loadAchievementGameIds() {
@@ -1392,6 +1392,8 @@ const GAME_DISPLAY_NAMES = {
   "housing-board": "Housing Board",
   "shared-station": "Shared Station",
   "saboteur-puzzle": "Saboteur Puzzle",
+  "keep-talking": "Tern Locker",
+  "undersleep": "Undersleep",
 };
 
 // --- R2-Z23b: earned holiday-event badges (data contract v1) ---

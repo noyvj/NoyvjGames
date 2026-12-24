@@ -1,0 +1,60 @@
+{
+ "runs": {
+  "days:you": {
+   "body": {
+    "best_streak": 0,
+    "day": 0,
+    "debt": 0.0,
+    "energy": 70,
+    "focus": 50,
+    "mood": 60,
+    "recent": [],
+    "rhythm": 40,
+    "scrolls": 0,
+    "shift": 0,
+    "streak": 0
+   },
+   "follow": [],
+   "history": [],
+   "pending": null,
+   "plan": [
+    [
+     "sleep",
+     1350,
+     540
+    ],
+    [
+     "meal",
+     480,
+     45
+    ],
+    [
+     "hobby",
+     570,
+     90
+    ],
+    [
+     "walk",
+     690,
+     30
+    ],
+    [
+     "meal",
+     750,
+     45
+    ],
+    [
+     "work",
+     840,
+     180
+    ],
+    [
+     "rest",
+     1200,
+     90
+    ]
+   ]
+  }
+ },
+ "schema": 2
+}

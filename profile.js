@@ -57,6 +57,8 @@
     "housing-board": "Housing Board",
     "shared-station": "Shared Station",
     "saboteur-puzzle": "Saboteur Puzzle",
+    "keep-talking": "Tern Locker",
+    "undersleep": "Undersleep",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

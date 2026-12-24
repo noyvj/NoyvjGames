@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 149,
+      "commit_count": 153,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11",
-        "Aftermath: tidy an unused import and a test import line",
-        "Aftermath GE-19: opt-in Mutation of the Day, picked by UTC date and kept off records"
+        "Merge branch 'main' into worktree-agent-acca7a9961210a438",
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
+        "Fix shared-test failures: redundant Aftermath guard, Shared Station docs, example test and dialog selector, Saboteur save fixture"
       ]
     },
     "ai-mistakes": {
@@ -37,30 +37,30 @@
       ]
     },
     "canopy": {
-      "commit_count": 155,
+      "commit_count": 157,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
+        "Canopy: start difficulty choice mapped onto Coach hints and Forest ranger; reload Python's import cache at boot (AN-17)",
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 182,
+      "commit_count": 186,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Champ: L batch 4 fixes from the full suite (story chapters for the market achievements, one-word glyph names, no name clashes between modules)"
+        "Keep the Champ CLAUDE.md under its size limit",
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
+        "L-27: quickest right answer on Review and proficiency results (timed quietly by the page, never saved or graded)"
       ]
     },
     "chronicle": {
-      "commit_count": 31,
+      "commit_count": 33,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Merge social batch (FY-55 friend run codes, FY-D5, CH-6 claim reports, Y-11 feed, Z-8 cameos, C-25 Grid grade); tick C-25, Z-8, Y-11, CH-6, FY-D5; FOR-YOU So1-So4",
-        "CH-6: Chronicle claim reports can be sent and marked done on the admin page (anonymous; terms page updated)"
+        "Put the difficulty stylesheet before the site-wide sheets in three games (include-order test)",
+        "Chronicle: Easy/Normal/Hard choice, page only (AN-17)",
+        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
       ]
     },
     "circuit-playground": {
@@ -82,21 +82,21 @@
       ]
     },
     "continuum": {
-      "commit_count": 125,
+      "commit_count": 127,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
+        "Continuum: start difficulty choice mapped onto Hard Mode, plus an Easy method tip (AN-17)",
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
       ]
     },
     "dead-reckoning": {
-      "commit_count": 68,
+      "commit_count": 71,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Y-8: inline VideoGame/WebApplication JSON-LD in every hub-linked game page; refresh the sitemap",
-        "Y-7: every hub-linked game page now carries its share card and Open Graph / Twitter meta"
+        "Put the difficulty stylesheet before the site-wide sheets in three games (include-order test)",
+        "Dead Reckoning: Desktop page starts with the Difficulty panel folded (AN-17)",
+        "Dead Reckoning: Easy/Normal/Hard choice for the steering helpers (AN-17)"
       ]
     },
     "deep-descent": {
@@ -116,12 +116,12 @@
       ]
     },
     "drift": {
-      "commit_count": 149,
+      "commit_count": 150,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Drift: Easy/Normal/Hard choice for a capacity tip and the planning boxes (AN-17)",
         "Merge branch 'main' into worktree-agent-a54fded8b7192cfa7",
-        "Drift I-7: Desktop Town view (pan/zoom, round lighting, arrival dots along roads, keyboard, motion settings)",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Drift I-7: Desktop Town view (pan/zoom, round lighting, arrival dots along roads, keyboard, motion settings)"
       ]
     },
     "evidence-hunt": {
@@ -161,30 +161,30 @@
       ]
     },
     "grid": {
-      "commit_count": 190,
+      "commit_count": 192,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
+        "Grid: name the difficulty presets as Easy, Normal and Hard (AN-17)",
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
       ]
     },
     "heist-committee": {
-      "commit_count": 39,
+      "commit_count": 41,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Put the difficulty stylesheet before the site-wide sheets in three games (include-order test)",
+        "Heist Committee: Easy/Normal/Hard choice, page only (AN-17)",
+        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
       ]
     },
     "herd": {
-      "commit_count": 158,
+      "commit_count": 159,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Herd: Easy/Normal/Hard choice, kept in step with the play style (AN-17)",
         "Merge main; keep main's F-12, add only its gaps; keep GF-6",
-        "F-12: offline-first polish, starting with Herd; GF-6: Herd Ranch of the Week",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
+        "F-12: offline-first polish, starting with Herd; GF-6: Herd Ranch of the Week"
       ]
     },
     "housing-board": {
@@ -206,10 +206,12 @@
       ]
     },
     "keep-talking": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 5,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 7: Desktop boot, register.json and docs",
+        "Milestone 5: Standard kit (and Milestone 6 achievements), with tests",
+        "Milestone 2: Solo UI (with the M3 modules, hints and wall, and M4 invite links)"
       ]
     },
     "last-line": {
@@ -258,12 +260,12 @@
       ]
     },
     "loop": {
-      "commit_count": 124,
+      "commit_count": 126,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "FY-36: Loop material cards link their article, look like cards, report partial live reads",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Loop and Grid batch: precache; next-up chip in the last four games; tick GH-7, GH-26, GH-27, H-11, H-24, GC-29, GC-7, R4-GR-3; FOR-YOU Gr9, Gr10, Lo8"
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
+        "Loop: Easy/Normal/Hard choice for the tip and efficiency lines (AN-17)",
+        "FY-36: Loop material cards link their article, look like cards, report partial live reads"
       ]
     },
     "material-match": {
@@ -337,12 +339,12 @@
       ]
     },
     "pocket-bazaar": {
-      "commit_count": 61,
+      "commit_count": 62,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Pocket Bazaar: Easy/Normal/Hard choice for star bars and on-screen help (AN-17)",
         "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
       ]
     },
     "query-the-archive": {
@@ -409,30 +411,30 @@
       ]
     },
     "saboteur-puzzle": {
-      "commit_count": 6,
+      "commit_count": 7,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Shared Station and Saboteur Puzzle on the hub; tick QI-32-R and QI-33-R",
         "Saboteur Puzzle: local-AI notes and the browser test example",
-        "Milestone 3 to 7: chapters, Endless, standard kit, achievements, Desktop boot, tests; contradiction check judges only marked things",
-        "Milestone 2: case desk page (sheet, deck plan, notebook, scratch grid, naming, result, save contract)"
+        "Milestone 3 to 7: chapters, Endless, standard kit, achievements, Desktop boot, tests; contradiction check judges only marked things"
       ]
     },
     "shared-station": {
-      "commit_count": 6,
+      "commit_count": 8,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "Milestone 7: Desktop boot, register.json, docs",
-        "Milestone 6: 14 achievements, panel and toast, manifest and reachability tests",
-        "Milestone 5: standard kit checks (tutorial, keyboard help, themes, contrast, shell)"
+        "Fix shared-test failures: redundant Aftermath guard, Shared Station docs, example test and dialog selector, Saboteur save fixture",
+        "Register Shared Station and Saboteur Puzzle on the hub; tick QI-32-R and QI-33-R",
+        "Milestone 7: Desktop boot, register.json, docs"
       ]
     },
     "signal": {
-      "commit_count": 67,
+      "commit_count": 68,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
         "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Merge cross-game hub batch (H-24 next-up chip, D-16 readability switches, Y-6 game info pages, Y-7, Y-8, Y-23)",
-        "Accounts batch: tick Y-3, Y-4, Y-17, Y-20, Y-28, Z-2; Signal changelog; FOR-YOU Fr1-Fr3"
+        "Merge cross-game hub batch (H-24 next-up chip, D-16 readability switches, Y-6 game info pages, Y-7, Y-8, Y-23)"
       ]
     },
     "slingshot": {
@@ -495,12 +497,12 @@
       ]
     },
     "thaw": {
-      "commit_count": 148,
+      "commit_count": 149,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Thaw: Easy/Normal/Hard choice mapped onto hard mode and a written-out preview (AN-17)",
         "Thaw GG-3: Station upgrades (research credits from ladder runs and Cold Cases, four upgrades on the shared skill tree)",
-        "Thaw GG-7: wire the daily Cold Case's community comparison (write-only cold_case save block, field cold_case.saved)",
-        "Audio and Herd batch: sound cues in every game (AU-3); tick AU-3, F-4, F-8, GF-4, GF-26; FOR-YOU Au1, He9-He11"
+        "Thaw GG-7: wire the daily Cold Case's community comparison (write-only cold_case save block, field cold_case.saved)"
       ]
     },
     "the-quiet-program": {
@@ -518,29 +520,30 @@
       ]
     },
     "tide": {
-      "commit_count": 122,
+      "commit_count": 124,
       "last_updated": "2026-12-24",
       "recent_commits": [
-        "FY-22/23: keep the new Tide styles above the light-theme-only section",
-        "FY-23: Tide achievements as medal cards with shape and words",
-        "FY-22: Tide plain labels for acidity, lag and dampening with the science in a tooltip"
+        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
+        "Tide: Easy/Normal/Hard choice for the tip and previews (AN-17)",
+        "FY-22/23: keep the new Tide styles above the light-theme-only section"
       ]
     },
     "trade-empire": {
-      "commit_count": 114,
+      "commit_count": 115,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Trade Empire: Easy/Normal/Hard choice, Hard being the existing Blackout mode (AN-17)",
         "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "H-24: next-up achievement chip in every game through one shared include",
-        "Robot Repair Shop registered on the hub (QI-14); tick QI-14 and FY follow-ups; FOR-YOU Af7, Af8, Eh9, Rf3; help test reads the split backend file"
+        "H-24: next-up achievement chip in every game through one shared include"
       ]
     },
     "undersleep": {
-      "commit_count": 2,
-      "last_updated": "2026-10-22",
+      "commit_count": 14,
+      "last_updated": "2026-12-24",
       "recent_commits": [
-        "new_game.py: take only the plan's milestone table (skip decision tables and SUPERSEDED tables, prefer a revised one); fix the garbled milestone tables it gave Last Line and Undersleep",
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Milestone 12: polish, Desktop boot, register.json and notes",
+        "Give the debrief its own reply so hand-off days keep it",
+        "Milestone 10: make it you"
       ]
     },
     "water-works": {
@@ -563,5 +566,5 @@
     }
   },
   "generated_at": "2026-12-24",
-  "total_commits": 3090
+  "total_commits": 3151
 }

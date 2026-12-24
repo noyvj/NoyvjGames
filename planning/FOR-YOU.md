@@ -488,3 +488,8 @@ Recommended: yes.
 ### DM3. Dream game: Insight does not come from endless practice, so the skill tree stays finite and completable. OK?
 
 Recommended: yes.
+
+### PY1. Offline play: the site now downloads about 14 MB of Python the first time anyone visits, even if they only look at the hub (skipped when the browser asks to save data). Keep that?
+
+Recommended: no, fetch it only once someone opens a game, which is lighter for visitors.
+
