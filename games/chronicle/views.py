@@ -772,7 +772,7 @@ def _picker():
         found, total = _counts(set_id)
         out.append({"id": set_id, "title": cset.title, "status": cset.status, "status_label": cset.status_label,
                     "description": cset.meta.get("description", ""), "found": found, "total": total,
-                    "percent": HELP.percent(set_id)})
+                    "percent": HELP.percent(set_id), "claims": len(cset.claims), "sources": len(cset.sources)})
     return out
 
 

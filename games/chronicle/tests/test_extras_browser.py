@@ -185,3 +185,15 @@ def test_ctrl_k_finds_a_moment_and_opens_it_in_the_archive(base):
         assert page.locator("#palette-dialog[open]").count() == 0
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_set_shelf_shows_a_ring_and_counts_on_pointing(base):
+    with sync_playwright() as p:
+        browser, page = start(p, base)
+        card = page.locator("#set-grid .shelf-card").first
+        assert card.locator("svg.ring circle").count() == 2
+        assert "claims" in card.get_attribute("title") and "sources" in card.get_attribute("title")
+        card.hover()
+        assert card.locator(".shelf-counts").is_visible()
+        assert page.page_errors == []
+        browser.close()

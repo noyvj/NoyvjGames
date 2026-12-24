@@ -59,3 +59,15 @@ dialog.palette { width: min(32rem, 94vw); margin-top: 8vh; }
 #palette-list { list-style: none; margin: 0.5rem 0; padding: 0; max-height: 50vh; overflow: auto; }
 .palette-item { padding: 0.35rem 0.6rem; border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
 .palette-item.chosen { border-color: var(--hover-edge); background: var(--btn); }
+
+/* the shelf of sets */
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.shelf-card { display: grid; justify-items: center; gap: 0.15rem; border-width: 2px; border-radius: 12px; border-left-width: 8px; padding: 0.6rem; }
+.shelf-card[aria-pressed="true"] { border-color: var(--accent-ink); border-style: double; border-width: 5px; }
+.ring { width: 3.5rem; height: 3.5rem; fill: none; stroke-width: 6; }
+.ring-back { stroke: var(--line); }
+.ring-fill { stroke: var(--accent-ink); }
+.shelf-title { font-weight: 700; }
+.shelf-percent { font-size: 0.82rem; }
+.shelf-counts { font-size: 0.8rem; color: var(--muted); visibility: hidden; }
+.shelf-card:hover .shelf-counts, .shelf-card:focus-visible .shelf-counts { visibility: visible; }
