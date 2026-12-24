@@ -205,3 +205,20 @@ def test_the_route_ledger_ribbon_reports_each_route_after_a_delivery_on_a_wide_s
         page.set_viewport_size({"width": 1000, "height": 700})
         assert not page.is_visible("#te-ribbon")
         assert page.errors == []
+
+
+def test_alt_click_opens_the_trade_post_window_and_shift_click_builds_a_route_leg_by_leg(base):
+    with desktop(base) as page:
+        page.keyboard.down("Alt")
+        page.mouse.click(*node(page, "ferrum"))
+        page.keyboard.up("Alt")
+        page.wait_for_selector("#pc-market-panel:not([hidden])")
+        assert "Machinery" in page.locator("#pc-market-panel .market-row.te-here").inner_text()
+        page.keyboard.press("Escape")
+        for colony in ("aurum", "ferrum", "verdant"):
+            page.keyboard.down("Shift")
+            page.mouse.click(*node(page, colony))
+            page.keyboard.up("Shift")
+        text = page.locator("#te-sheet:not([hidden])").inner_text()
+        assert "Aurum Station to Verdant Reach" in text and "Ferrum Forge → Verdant Reach" in text
+        assert page.errors == []

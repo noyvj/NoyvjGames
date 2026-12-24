@@ -129,6 +129,7 @@ window.TradeUI = (function () {
   }
   ui.setStart = function (id) {
     ui.routeStart = id;
+    ui.stops = [];
     var hint = document.getElementById("te-route-hint");
     if (hint) {
       hint.hidden = !id;

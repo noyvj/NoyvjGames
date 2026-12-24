@@ -207,3 +207,6 @@ html[data-layout="pc"] #pc-side .ship-header { display: flex; align-items: cente
 }
 #te-ribbon-track { display: flex; overflow-x: auto; white-space: nowrap; flex: 1 1 auto; min-width: 0; scrollbar-width: thin; }
 #te-ribbon-track > div { display: flex; flex: 0 0 auto; gap: 1.5rem; padding-right: 1.5rem; }
+
+/* R4-TEPC-9: the market row a colony's Alt-click points at */
+.market-row.te-here { outline: 2px solid #9fe0ff; outline-offset: 2px; border-radius: 10px; }

@@ -358,6 +358,44 @@
   });
   ui.onSnapshot(drawSelection);
 
+  /* ---- R4-TEPC-9: Alt-click a colony for the market and trade posts; Shift-click adds it to the route being drawn. ---- */
+  function openTradePost(id) {
+    var panel = document.getElementById("pc-market-panel");
+    var colony = ui.colony(id);
+    if (!panel || !colony) return;
+    panel.hidden = false;
+    var good = ui.snap.market.filter(function (m) { return m.good === colony.produces; })[0];
+    var row = good && document.getElementById("market-" + good.key + "-display");
+    var mark = panel.querySelector(".te-here");
+    if (mark) mark.classList.remove("te-here");
+    if (row) {
+      var holder = row.closest(".market-row");
+      holder.classList.add("te-here");
+      holder.scrollIntoView({ block: "center" });
+    }
+    var post = document.getElementById("trade-post-button");
+    if (post && !post.hidden) post.focus({ preventScroll: true });
+    ui.say("Market and trade posts: " + colony.name + " makes " + colony.produces);
+  }
+  function addStop(id) {
+    var stops = ui.stops && ui.stops.length ? ui.stops.slice() : (ui.routeStart ? [ui.routeStart] : []);
+    if (stops[stops.length - 1] === id) return;
+    stops.push(id);
+    ui.setStart(stops.length === 1 ? id : null);
+    ui.stops = stops;
+    if (stops.length > 1) ui.openRoute(stops.slice());
+    ui.say("Route: " + stops.map(ui.colonyName).join(", then "));
+  }
+  function modified(id, event) {
+    if (!event) return false;
+    if (event.altKey) { ui.showCard(null); openTradePost(id); return true; }
+    if (event.shiftKey) { ui.showCard(null); addStop(id); return true; }
+    return false;
+  }
+  var plainNode = chart.on.node;
+  chart.on.node = function (id, event) { if (!modified(id, event)) plainNode(id, event); };
+  chart.on.colonyButton = modified;
+
   /* ---- R4-TEPC-6: control groups. Ctrl+1..9 saves the selected ships (or the colony last pressed); 1..9 goes back. ---- */
   var groupBar = ui.el("div", "te-groups", "te-tools");
   groupBar.setAttribute("role", "group");
