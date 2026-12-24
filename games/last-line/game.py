@@ -11,6 +11,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   send                    send the next wave: it is resolved at once and the reply carries its event log for the replay
   new {code?}             a new endless run, with a fresh garden or the one a code names
   level {level}           start (or restart) a campaign level
+  difficulty {level}      easy | normal | hard: the lives the next run or garden starts with (the page owns the choice)
   reset                   erase the run and everything remembered
 """
 
@@ -38,6 +39,7 @@ class Game:
         self.run = run_mod.Run()
         self.meta = progress.Meta()
         self.last = None              # the summary of the last wave sent (not saved)
+        self.difficulty = "normal"    # the player's choice (shared/difficulty.js), told by the page
 
     # ---- save ------------------------------------------------------------------------------------------------------
     def to_dict(self):
@@ -60,14 +62,17 @@ class Game:
         self.meta = progress.Meta()
         self.meta.load(data.get("meta"), campaign.ORDER)
         raw = data.get("run") if isinstance(data.get("run"), dict) else {}
+        level = run_mod.clean_difficulty(raw.get("difficulty")) if raw else self.difficulty
         if raw.get("mode") == "level" and raw.get("level") in campaign.BY_ID:
-            self.run = run_mod.level_run(raw["level"])
+            self.run = run_mod.level_run(raw["level"], level)
         else:
             if raw.get("mode") == "level":
                 raw = {}                      # a level that no longer exists: start fresh rather than guess
-            self.run = run_mod.Run(run_mod.code_from_save(raw.get("seed")) if raw else run_mod.DEFAULT_SEED)
+            seed_text = run_mod.code_from_save(raw.get("seed")) if raw else run_mod.DEFAULT_SEED
+            self.run = run_mod.Run(seed_text, difficulty=level)
         if raw:
             self.run.restore(raw)
+        self._fit_difficulty()
         self.last = None
 
     def view(self, message="", ok=True, replay=None):
@@ -77,7 +82,8 @@ class Game:
         out = {"ok": ok, "message": message, "board": board, "pads": rows, "shop": view_mod.shop(run), "wave": view_mod.wave_preview(run),
                "words": view_mod.words(run, board, rows), "last": self.last,
                "run": {"mode": run.mode, "seed": run.seed, "wave": run.wave, "gold": run.gold, "lives": run.lives, "max_lives": run.max_lives,
-                       "over": run.over, "built": len(run.towers)},
+                       "over": run.over, "built": len(run.towers), "survived": run.survived(), "difficulty": run.difficulty},
+               "difficulty": self.difficulty,
                "best_wave": self.meta.best_wave, "counts": dict(self.meta.counts), "campaign": self._campaign_view(),
                "achievements": achievements.view(self.meta), "achievements_summary": achievements.summary(self.meta),
                "info": info.view()}
@@ -157,7 +163,7 @@ class Game:
     def start_level(self, level_id):
         if level_id not in campaign.BY_ID:
             return self.view("There is no such garden.", ok=False)
-        self.run = run_mod.level_run(level_id)
+        self.run = run_mod.level_run(level_id, self.difficulty)
         self.last = None
         row = campaign.BY_ID[level_id]
         return self.view("%s. %s" % (row["name"], row["blurb"]))
@@ -170,12 +176,29 @@ class Game:
             seed_text = checked["seed"]
         else:
             seed_text = noyvj_seed.new_seed(GAME_SLUG)
-        self.run = run_mod.Run(seed_text)
+        self.run = run_mod.Run(seed_text, difficulty=self.difficulty)
         self.last = None
         self.meta.bump("runs")
         if code:
             self.meta.bump("codes")
         return self.view("A new garden, code %s." % seed_text)
+
+    def _fit_difficulty(self):
+        """A run that has not started yet takes the chosen level at once; one under way keeps the lives it began with."""
+        if self.run.untouched() and self.run.difficulty != self.difficulty:
+            self.run.set_difficulty(self.difficulty)
+
+    def choose_difficulty(self, level):
+        if level not in run_mod.DIFFICULTIES:
+            return self.view("Unknown difficulty.", ok=False)
+        if level == self.difficulty and (self.run.difficulty == level or not self.run.untouched()):
+            return self.view()
+        self.difficulty = level
+        self._fit_difficulty()
+        name = level.capitalize()
+        if self.run.difficulty == level:
+            return self.view("%s: this run has %d lives." % (name, self.run.max_lives))
+        return self.view("%s applies from the next run or garden you start." % name)
 
     def dispatch(self, request):
         action = request.get("action")
@@ -189,6 +212,8 @@ class Game:
             return self.sell(request.get("pad"))
         if action == "send":
             return self.send()
+        if action == "difficulty":
+            return self.choose_difficulty(request.get("level"))
         if action == "level":
             return self.start_level(request.get("level"))
         if action == "new":

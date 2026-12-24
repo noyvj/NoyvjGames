@@ -15,6 +15,7 @@ HOW = (
     "The hedge grows and dies back between waves. Before you send a wave, the board marks what will change: a dashed square with a solid middle is budding (hedge will grow there), a crossed hedge square is withering (it will die back). The dots show the way enemies will then walk.",
     "Press Send wave. The wave is decided at once and replayed for you at 1x, 2x or 4x, with pause and skip. Nothing you do, or your computer does, during the replay changes the result.",
     "Gold comes from defeating enemies and from getting through a wave. A tower bought since the last wave sells back for its full price; an older one for most of it.",
+    "Easy, Normal and Hard change only how many lives a run or garden starts with. Gold, enemies and the hedge are the same, so a plan that holds on one holds on all.",
     "Endless runs use a garden code: the same code always grows the same hedge and sends the same waves. The campaign has twelve fixed gardens with three stars each.",
 )
 
@@ -22,6 +23,7 @@ PLEDGE = (
     "Nothing is timed. Every decision is made between waves, and you can take as long as you like.",
     "No luck is needed for any achievement or star: the campaign gardens have been checked to be holdable without losing a life.",
     "No sound, no ads inside the game, no purchases, no energy. State is always shown in shapes and words as well as colour.",
+    "The leaderboard is off until you tick its box. Then only your best wave, the garden code and the difficulty are posted, under an anonymous name unless you choose yours.",
     "Effects can be switched off: the replay itself, shot lines, smooth movement, and the board markers.",
 )
 

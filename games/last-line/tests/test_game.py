@@ -17,7 +17,8 @@ def test_the_first_view_draws_a_whole_garden():
     assert board["budding"] == board["cells"].count("b") and board["withering"] == board["cells"].count("w")
     assert board["routes"] and board["gates"][0]["length"] == len(board["routes"][0]) - 1
     assert len({p["letter"] for p in view["pads"]}) == len(view["pads"])
-    assert view["run"] == {"mode": "endless", "seed": "LASTLINE-START", "wave": 1, "gold": 150, "lives": 20, "max_lives": 20, "over": None, "built": 0}
+    assert view["run"] == {"mode": "endless", "seed": "LASTLINE-START", "wave": 1, "gold": 150, "lives": 20, "max_lives": 20, "over": None, "built": 0,
+                           "survived": 0, "difficulty": "normal"}
     assert any("Plinth A" in line for line in view["words"]) and view["wave"]["number"] == 1
 
 
