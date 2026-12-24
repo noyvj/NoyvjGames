@@ -109,7 +109,25 @@ window.championSvgImage = function (svg, filename) {
     image.src = url;
   } catch (e) { /* a picture is a nicety; never break the game */ }
 };
+// L-27: how long a Review or proficiency question took, only for the "quickest right answer" line on the results
+// screen. Nothing shows it while answering, it is never saved and it plays no part in grading.
+window.champAnswerTimer = (function () {
+  const marks = {};
+  return {
+    start: function (key) { marks[key] = performance.now(); },
+    take: function (key) {
+      const mark = marks[key];
+      delete marks[key];
+      return mark === undefined ? null : performance.now() - mark;
+    },
+  };
+})();
 window.submitAnswerReport = function (jsonPayload) {
+  // F-12: with no network, shared/offline-status.js keeps the report on this device and sends it later.
+  if (window.NoyvjOffline) {
+    window.NoyvjOffline.submit("https://noyvjgames.fastapicloud.dev/answer-reports", JSON.parse(jsonPayload)).catch(function () {});
+    return;
+  }
   fetch("https://noyvjgames.fastapicloud.dev/answer-reports", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

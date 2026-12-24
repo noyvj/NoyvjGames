@@ -1,0 +1,347 @@
+{
+ "achievements_earned": [
+  "personal_touch",
+  "made_it_mine",
+  "keepsake"
+ ],
+ "char": "juno",
+ "feats": [
+  "personal_touch",
+  "keepsake",
+  "made_it_mine"
+ ],
+ "intro_seen": true,
+ "mode": "sandbox",
+ "my_plan": [
+  [
+   "sleep",
+   1350,
+   480
+  ],
+  [
+   "meal",
+   405,
+   30
+  ],
+  [
+   "walk",
+   465,
+   30
+  ],
+  [
+   "work",
+   510,
+   240
+  ],
+  [
+   "meal",
+   750,
+   45
+  ],
+  [
+   "work",
+   810,
+   180
+  ],
+  [
+   "friends",
+   1050,
+   120
+  ],
+  [
+   "meal",
+   1185,
+   45
+  ],
+  [
+   "rest",
+   1260,
+   60
+  ]
+ ],
+ "placed": {
+  "you": [
+   "blanket",
+   "mug",
+   "bear"
+  ]
+ },
+ "preset": "owl",
+ "runs": {
+  "days:juno": {
+   "body": {
+    "best_streak": 0,
+    "day": 0,
+    "debt": 0.0,
+    "energy": 70,
+    "focus": 50,
+    "mood": 60,
+    "recent": [],
+    "rhythm": 40,
+    "scrolls": 0,
+    "shift": -60,
+    "streak": 0
+   },
+   "follow": [],
+   "history": [],
+   "pending": null,
+   "plan": [
+    [
+     "sleep",
+     1380,
+     450
+    ],
+    [
+     "meal",
+     390,
+     45
+    ],
+    [
+     "work",
+     450,
+     300
+    ],
+    [
+     "meal",
+     750,
+     45
+    ],
+    [
+     "work",
+     810,
+     210
+    ],
+    [
+     "exercise",
+     1050,
+     60
+    ],
+    [
+     "meal",
+     1125,
+     45
+    ],
+    [
+     "hobby",
+     1185,
+     90
+    ]
+   ]
+  },
+  "days:you": {
+   "body": {
+    "best_streak": 0,
+    "day": 0,
+    "debt": 0.0,
+    "energy": 70,
+    "focus": 50,
+    "mood": 60,
+    "recent": [],
+    "rhythm": 40,
+    "scrolls": 0,
+    "shift": 30,
+    "streak": 0
+   },
+   "follow": [],
+   "history": [],
+   "pending": null,
+   "plan": [
+    [
+     "sleep",
+     0,
+     480
+    ],
+    [
+     "meal",
+     495,
+     45
+    ],
+    [
+     "walk",
+     555,
+     30
+    ],
+    [
+     "work",
+     600,
+     240
+    ],
+    [
+     "meal",
+     840,
+     45
+    ],
+    [
+     "work",
+     900,
+     180
+    ],
+    [
+     "friends",
+     1140,
+     120
+    ],
+    [
+     "meal",
+     1275,
+     45
+    ],
+    [
+     "rest",
+     1350,
+     60
+    ]
+   ]
+  },
+  "jetlag": {
+   "body": {
+    "best_streak": 0,
+    "day": 0,
+    "debt": 0.0,
+    "energy": 70,
+    "focus": 50,
+    "mood": 60,
+    "recent": [],
+    "rhythm": 40,
+    "scrolls": 0,
+    "shift": 390,
+    "streak": 0
+   },
+   "follow": [],
+   "history": [],
+   "pending": null,
+   "plan": [
+    [
+     "sleep",
+     1380,
+     540
+    ],
+    [
+     "meal",
+     510,
+     45
+    ],
+    [
+     "hobby",
+     600,
+     90
+    ],
+    [
+     "walk",
+     720,
+     30
+    ],
+    [
+     "meal",
+     780,
+     45
+    ],
+    [
+     "work",
+     870,
+     180
+    ],
+    [
+     "rest",
+     1230,
+     90
+    ]
+   ]
+  },
+  "sandbox:juno": {
+   "body": {
+    "best_streak": 0,
+    "day": 0,
+    "debt": 0.0,
+    "energy": 70,
+    "focus": 50,
+    "mood": 60,
+    "recent": [],
+    "rhythm": 40,
+    "scrolls": 0,
+    "shift": -60,
+    "streak": 0
+   },
+   "follow": [],
+   "history": [],
+   "pending": null,
+   "plan": [
+    [
+     "sleep",
+     1365,
+     480
+    ],
+    [
+     "meal",
+     405,
+     30
+    ],
+    [
+     "walk",
+     465,
+     30
+    ],
+    [
+     "work",
+     510,
+     240
+    ],
+    [
+     "meal",
+     750,
+     45
+    ],
+    [
+     "work",
+     810,
+     180
+    ],
+    [
+     "friends",
+     1050,
+     120
+    ],
+    [
+     "meal",
+     1185,
+     45
+    ],
+    [
+     "rest",
+     1260,
+     60
+    ]
+   ]
+  },
+  "shift": {
+   "body": {
+    "best_streak": 0,
+    "day": 0,
+    "debt": 0.0,
+    "energy": 70,
+    "focus": 50,
+    "mood": 60,
+    "recent": [],
+    "rhythm": 40,
+    "scrolls": 0,
+    "shift": 30,
+    "streak": 0
+   },
+   "follow": [],
+   "history": [],
+   "pending": null,
+   "plan": []
+  }
+ },
+ "schema": 2,
+ "season": "winter",
+ "touches": {
+  "comfort": "bear",
+  "look": {
+   "hair": 2
+  },
+  "name": "Robin",
+  "pet": "dog",
+  "wake": 480
+ }
+}

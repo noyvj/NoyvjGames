@@ -9,6 +9,8 @@ Planets (one language each; the ladder in planning/lexis-plan.md section 6b):
   compound  planet 2: signs built from components, a tray of things; unlocks after contact with planet 1
   bridge    planet 3: nouns from planet 2, numbers from planet 1, and three marker letters (plural, negate,
             ask) after a noun; a counter of things with counts; unlocks after contact with planet 2
+  tally     planet 4: a new number system (far.py); unlocks after contact with planet 3
+  turning   planet 5: shapes that change meaning with their place (far.py); unlocks after contact with planet 4
 
 Every request carries `"planet"` (default "pulse"). Actions:
   open                       the current view of that planet
@@ -17,8 +19,8 @@ Every request carries `"planet"` (default "pulse"). Actions:
                              (compound: a component; bridge: a marker p, n or q)
   confirm {forms}            how many of the chosen entries are right, not which (answers {right, chosen,
                              confirm_stamp}, not a view)
-  speak {marks} | {glyph} | {message}   send a signal; the world answers in-world (the bridge language
-                             sends a whole message: space-separated tokens such as "ku p 0011")
+  speak {marks} | {glyph} | {message}   send a signal; the world answers in-world (planets 3 to 5 send a
+                             whole message: space-separated tokens such as "ku p 0011", "ec" or "rr e")
   name_pin {pin, text}       name what you think is sending received Pulse transmission `pin` (0-based; free text,
                              never judged; empty text clears it)
   tune_star {id}             tune in a star signal by its star_map.STAR_MAP id: the answer is the view plus
@@ -34,6 +36,7 @@ import achievements
 import deduce
 import deduce_bridge
 import deduce_compound
+import far
 import info
 import museum
 import report
@@ -53,7 +56,7 @@ SCENES = pulse_scenes()
 CSCENES = compound_scenes()
 BSCENES = bridge_scenes()
 LANGUAGE = PULSE
-PLANETS = ("pulse", "compound", "bridge")
+PLANETS = ("pulse", "compound", "bridge") + far.PLANETS
 
 MAX_PIN_TEXT = 60
 
@@ -94,6 +97,8 @@ def bridge_goal_met(st, flags):
 
 
 def unlocked(planet):
+    if planet in far.PLANETS:
+        return far.unlocked(state, planet)
     if planet == "bridge":
         return state.contact["compound"]
     return planet == "pulse" or state.contact["pulse"]
@@ -106,6 +111,7 @@ def _planets_view():
                      "contact": state.contact["compound"]},
         "bridge": {"name": "Planet 3: the counting station", "unlocked": unlocked("bridge"),
                    "contact": state.contact["bridge"]},
+        **far.planets_view(state),
     }
 
 
@@ -200,7 +206,7 @@ def _extras():
         "story": story.view(state.contact),
         "info": info.view(state.contact),
         "report": report.build(state, achievements.view(state, station, tray),
-                               {"pulse": len(SCENES), "compound": len(CSCENES), "bridge": len(BSCENES)}),
+                               {"pulse": len(SCENES), "compound": len(CSCENES), "bridge": len(BSCENES), **far.scene_totals()}),
     }
 
 
@@ -226,7 +232,11 @@ def _evidence_view():
 
 
 def _view(planet):
-    if planet == "bridge":
+    if planet in far.PLANETS:
+        view = far.view(state, planet)
+        view["planets"] = _planets_view()
+        view["achievements"] = achievements.view(state, station, tray)
+    elif planet == "bridge":
         view = _bridge_view()
     else:
         view = _compound_view() if planet == "compound" else _pulse_view()
@@ -263,8 +273,11 @@ def handle(request_json):
         return json.dumps({"error": "that planet is not in range yet"})
     compound_planet = planet == "compound"
     bridge_planet = planet == "bridge"
+    far_planet = planet in far.PLANETS
 
-    if action == "next_scene":
+    if action == "next_scene" and far_planet:
+        far.next_scene(state, planet)
+    elif action == "next_scene":
         if bridge_planet:
             state.bridge_scenes_seen = min(state.bridge_scenes_seen + 1, len(BSCENES))
         elif compound_planet:
@@ -273,7 +286,9 @@ def handle(request_json):
             state.see_next_scene(len(SCENES))
     elif action == "write":
         form, gloss = str(request.get("form", "")), request.get("gloss", "")
-        if bridge_planet:
+        if far_planet:
+            far.write(state, planet, form, gloss)
+        elif bridge_planet:
             if form in MARKERS:
                 state.bridge_notebook.write(form, gloss)
         elif compound_planet:
@@ -286,7 +301,9 @@ def handle(request_json):
         # One entry counts once however often it is named (a repeated right entry must not fake a
         # "three entries, all right" Check).
         forms = list(dict.fromkeys(str(f) for f in raw)) if isinstance(raw, list) else []
-        if bridge_planet:
+        if far_planet:
+            right = far.confirm(state, planet, forms)
+        elif bridge_planet:
             right = state.bridge_notebook.confirm(forms, truth=_bridge_truth)
         elif compound_planet:
             right = state.compound_notebook.confirm(forms, truth=_compound_truth)
@@ -295,6 +312,11 @@ def handle(request_json):
         if len(forms) >= 3 and right == len(forms):
             state.flags["perfect_check"] = True
         return json.dumps({"right": right, "chosen": len(forms), "confirm_stamp": True})
+    elif action == "speak" and far_planet:
+        reaction = far.speak(state, planet, request)
+        view = _view(planet)
+        view["reaction"] = reaction
+        return json.dumps(view)
     elif action == "speak":
         if bridge_planet:
             message = " ".join(str(request.get("message", "")).split())
@@ -375,6 +397,7 @@ def handle(request_json):
         station = Station(0, "shut")
         tray = Tray()
         stock = Stock()
+        far.reset()
     elif action != "open":
         return json.dumps({"error": f"unknown action {action!r}"})
     return json.dumps(_view(planet))
@@ -387,6 +410,7 @@ def get_state():
     data["stock"] = [[label, count] for label, count in stock.items]
     # A write-only projection for the hub's achievements dashboard, recomputed here, never read back.
     data["achievements_earned"] = achievements.earned(state, station, tray)
+    far.save_into(data)
     disc = getattr(state, "discovered_stars", None)
     if disc:
         data["discovered_stars"] = list(disc)
@@ -419,7 +443,9 @@ def load_state(data):
     state.compound_spoken = (incoming.compound_spoken
                              + [s for s in state.compound_spoken if s not in incoming.compound_spoken])[-200:]
     for planet in PLANETS:
-        state.contact[planet] = state.contact[planet] or incoming.contact[planet]
+        if incoming.contact.get(planet):
+            state.contact[planet] = True
+    far.load_from(state, incoming, data)
     state.flags.update(incoming.flags)
     try:
         station = Station.from_dict((data or {}).get("station"))

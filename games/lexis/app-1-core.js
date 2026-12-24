@@ -1,11 +1,12 @@
 /* Lexis view: glue only. The engine (game.py and its modules) holds every rule; this file draws what
    handle() returns and forwards what the player does. No game logic lives here. */
-/* The page script is cut into five classic scripts that share ONE object, window.LexisApp (see the File map in
+/* The page script is cut into six classic scripts that share ONE object, window.LexisApp (see the File map in
    CLAUDE.md). They load in this order and each is its own function, so no new global names exist:
      app-1-core.js      constants, helpers, the mobile transmit pad, the resume frame, drawing helpers (creates window.LexisApp)
      app-2-station.js   the station, scenes, notebook, transmit panel, planet tabs and planet 2 (compound language)
      app-3-bridge.js    planet 3 (bridge language), achievements, story, contact report, About page, what's new
      app-4-boards.js    number bench, star map, museum, globe, evidence board, sign keyboard, transmission cards, render()
+     app-5-far.js       planet 4 (the number language) and planet 5 (shapes that depend on their place)
      app.js             talking to the engine, wiring, keys, tutorial steps, boot (loads last)
    State that more than one part uses lives on the object: A.engine, A.view, A.currentPlanet, A.outgoing,
    A.outgoingGlyph, A.outgoingMessage, A.shownScenes, A.benchTarget, A.currentBenchA, A.currentBenchB. A function or
@@ -25,7 +26,7 @@
   A.currentBenchB = 0;
   A.benchTarget = null;
 
-  var ENGINE_MODULES = ["lang.py", "pulse.py", "parse.py", "world.py", "scenes.py", "deduce.py", "notebook.py", "compound.py", "compound_scenes.py", "deduce_compound.py", "glyphs.py", "achievements.py", "bridge.py", "bridge_scenes.py", "deduce_bridge.py", "story.py", "report.py", "info.py", "museum.py", "bench.py", "globes.py", "star_map.py"];
+  var ENGINE_MODULES = ["lang.py", "pulse.py", "parse.py", "world.py", "scenes.py", "deduce.py", "notebook.py", "compound.py", "compound_scenes.py", "deduce_compound.py", "glyphs.py", "achievements.py", "bridge.py", "bridge_scenes.py", "deduce_bridge.py", "story.py", "report.py", "info.py", "museum.py", "bench.py", "globes.py", "star_map.py", "tally.py", "tally_scenes.py", "deduce_tally.py", "turning.py", "turning_scenes.py", "deduce_turning.py", "answers.py", "far.py"];
   var STORE_KEY = "lexis:state";
   var BRIEF_KEY = "lexis:brief-seen";
   var RESUME_KEY = "lexis:resume-frame";
@@ -88,6 +89,7 @@
         if (A.currentPlanet === "pulse") A.addMarks(value);
         else if (A.currentPlanet === "compound" && A.outgoingGlyph.length < 4) { A.outgoingGlyph += value; A.renderCompound(); }
         else if (A.currentPlanet === "bridge") A.addToMessage(value);
+        else A.copyFar(value);
       }, 500);
     });
     node.addEventListener("touchend", function () { clearTimeout(timer); });

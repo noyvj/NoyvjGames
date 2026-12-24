@@ -3,8 +3,10 @@
 loaded save and a played one can never disagree. All are reachable without luck and none is hidden
 (easy to 100%)."""
 
+from answers import PLACE_KEYS, is_right, tally_truth, turning_truth
 from bridge import MARKERS
 from compound import COMPONENTS
+from tally import DIGITS
 
 ACHIEVEMENTS = (
     ("first_signal", "First Signal", "Send a signal the station understands.", "A spark in the dark, the first hello."),
@@ -19,6 +21,10 @@ ACHIEVEMENTS = (
     ("patient_listener", "Patient Listener", "Receive every transmission on both planets.", "Six scenes and four more, all received."),
     ("third_contact", "Third Contact", "Make contact with planet 3.", "Three planets answered, the journey deepens."),
     ("markers_known", "Small Signs", "Have all three of planet 3's small signs written down correctly.", "Three small signs, three big changes."),
+    ("fourth_contact", "Fourth Contact", "Make contact with planet 4.", "A wall of light says you were heard."),
+    ("five_signs", "Five Signs", "Have all five of planet 4's number signs written down correctly.", "Five marks, and every amount between."),
+    ("fifth_contact", "Fifth Contact", "Make contact with planet 5.", "The farthest voice answers last."),
+    ("both_places", "Both Places", "Have all six of planet 5's shape meanings written down correctly.", "Stand in front, stand behind, be twice yourself."),
 )
 
 SCENES_PULSE = 6
@@ -54,7 +60,19 @@ def earned(state, station, tray):
         got.add("markers_known")
     if state.scenes_seen >= SCENES_PULSE and state.compound_scenes_seen >= SCENES_COMPOUND:
         got.add("patient_listener")
+    if state.contact.get("tally"):
+        got.add("fourth_contact")
+    if state.contact.get("turning"):
+        got.add("fifth_contact")
+    if _all_right(getattr(state, "tally_notebook", None), DIGITS, tally_truth):
+        got.add("five_signs")
+    if _all_right(getattr(state, "turning_notebook", None), PLACE_KEYS, turning_truth):
+        got.add("both_places")
     return [a[0] for a in ACHIEVEMENTS if a[0] in got]
+
+
+def _all_right(notebook, forms, truth):
+    return notebook is not None and all(is_right(notebook.entries.get(f), truth(f)) for f in forms)
 
 
 def view(state, station, tray):

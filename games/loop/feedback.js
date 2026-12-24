@@ -27,14 +27,19 @@
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
     try {
-      const res = await fetch(`${RATINGS_API_BASE}/ratings`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ game_slug: "loop", response }),
-      });
-      if (!res.ok) throw new Error(`status ${res.status}`);
-      statusEl.textContent = "Thanks for the feedback!";
-      submitButton.textContent = "Submitted — thanks!";
+      // F-12: shared/offline-status.js keeps it on this device when there is no network and sends it later.
+      const url = `${RATINGS_API_BASE}/ratings`;
+      const payload = { game_slug: "loop", response };
+      let outcome = "sent";
+      if (window.NoyvjOffline) {
+        outcome = await window.NoyvjOffline.submit(url, payload);
+      } else {
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+      }
+      const queued = outcome === "queued";
+      statusEl.textContent = queued ? "Saved on this device. It will be sent when you're back online." : "Thanks for the feedback!";
+      submitButton.textContent = queued ? "Saved for later — thanks!" : "Submitted — thanks!";
     } catch (err) {
       statusEl.textContent = "Feedback submission failed — try again.";
       submitButton.disabled = false;

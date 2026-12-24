@@ -1,6 +1,6 @@
 """L-27: the highlight reel on the arcade games' result screens: best combo, quickest right answer and the toughest word
-beaten. It lives on the minigame side because only the arcade games are timed (Review and the proficiency tests keep
-no clock). Session state only, never saved, and it changes no score and no plot.
+beaten. It lives on the minigame side; Review and the proficiency tests have their own reel in champ_leech.py (there
+the page times the answers, only for the results screen). Session state only, never saved, and it changes no score and no plot.
 Part of the split of the old single-file minigames.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 

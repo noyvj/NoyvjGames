@@ -2990,3 +2990,29 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #7f9bd1;
 }
+
+/* Tern Locker: registered by scripts/register_game.py; colours from games/keep-talking/register.json. */
+.title-card-thumb--keep-talking {
+  --thumb-glow: #8d9cf0;
+  background: radial-gradient(circle at 50% 45%, #8d9cf033 0 30%, transparent 31%), linear-gradient(160deg, #1c2448 0%, #0a0d1c 100%);
+}
+.title-card-thumb--keep-talking::before {
+  content: "T";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #8d9cf0;
+}
+
+/* Undersleep: registered by scripts/register_game.py; colours from games/undersleep/register.json. */
+.title-card-thumb--undersleep {
+  --thumb-glow: #f2c078;
+  background: radial-gradient(circle at 50% 45%, #f2c07833 0 30%, transparent 31%), linear-gradient(160deg, #2c2545 0%, #17131f 100%);
+}
+.title-card-thumb--undersleep::before {
+  content: "U";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f2c078;
+}

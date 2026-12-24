@@ -709,6 +709,30 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/keep-talking/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/keep-talking/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/undersleep/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/undersleep/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/trade-empire/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>

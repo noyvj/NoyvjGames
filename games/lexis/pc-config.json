@@ -27,7 +27,7 @@
   "zones": {
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#planet-tabs", "#difficulty-slot", "#goal-line", "#method-tip", "#toast", "#engine-status"],
-    "stage": ["#planet-pulse", "#planet-compound", "#planet-bridge"],
+    "stage": ["#planet-pulse", "#planet-compound", "#planet-bridge", "#planet-tally", "#planet-turning"],
     "side": [],
     "hidden": [".tagline", "#contact-line"]
   },
