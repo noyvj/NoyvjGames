@@ -1,6 +1,7 @@
 /* Aftermath, narrow Classic page only: what view-phone.js adds. All of it is hidden on wider screens and on the
    Desktop page. */
-#view-strip { display: none; }
+#view-strip,
+#view-top { display: none; }
 
 @media (max-width: 640px) {
   /* R4-AFMO-9 */
@@ -25,4 +26,18 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
+}
+
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) #view-top { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.6rem 0; }
+  html:not([data-layout="pc"]) #view-home {
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(216, 164, 92, 0.45);
+    border-radius: 12px;
+    background: rgba(216, 164, 92, 0.08);
+    font-size: 0.9rem;
+    text-align: left;
+  }
+  html:not([data-layout="pc"]) #view-home p { margin: 0 0 0.3rem; }
+  html:not([data-layout="pc"]) .view-home-next { width: 100%; min-height: 44px; margin: 0; }
 }
