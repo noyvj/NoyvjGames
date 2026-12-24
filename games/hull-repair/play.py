@@ -125,7 +125,7 @@ class Drawing:
         if info is not None:
             if info[0] in self.locked:
                 return False, "The %s line is locked. Unlock it to change it." % rules.LINE_NAMES[info[0]]
-            self.drag = {"c": info[0], "kind": "port", "moved": False, "before": before, "start": cell}
+            self.drag = {"c": info[0], "kind": "port", "moved": False, "before": before, "tb": self.took_back, "start": cell}
             return True, ""
         if cell in board.mixers:
             return False, "Start a line from its own port; the mixer takes two lines that arrive from different sides."
@@ -135,7 +135,7 @@ class Drawing:
                 k = path.index(cell)
                 if k == 0:
                     continue
-                self.drag = {"c": c, "kind": "head" if k == len(path) - 1 else "mid", "moved": False, "before": before, "start": cell}
+                self.drag = {"c": c, "kind": "head" if k == len(path) - 1 else "mid", "moved": False, "before": before, "tb": self.took_back, "start": cell}
                 if k < len(path) - 1:
                     self._remove_from(c, k + 1)
                 return True, ""
@@ -225,6 +225,17 @@ class Drawing:
             del self.paths[key]                            # a line that is only its port is no line
         if self.paths != d["before"]:
             self._push_history(d["before"])
+
+    def cancel(self):
+        """A second finger came down during a touch (a pinch): put the layout back as it was before begin(). Not an undo step."""
+        d = self.drag
+        self.drag = None
+        if d is None:
+            return False
+        self.paths = _copy(d["before"])
+        self.took_back = d["tb"]
+        self.laid = self.erased = 0
+        return True
 
     # ---- whole-layout actions --------------------------------------------------------------------------------------
     def undo(self):

@@ -83,6 +83,8 @@ html[data-reduced-motion="true"] .stat-value.bump, html[data-effects="off"] .sta
 .line-chips .state { color: var(--muted); }
 .board-holder { max-width: 34rem; margin: 0.4rem auto; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 10px; }
 .board-holder svg { display: block; width: 100%; height: auto; max-height: 62vh; touch-action: none; }
+.zoom-bar.board-zoom-bar { display: none; }
+@media (max-width: 700px) { .zoom-bar.board-zoom-bar { display: flex; } }
 .board-line { text-align: center; min-height: 1.4em; }
 .edit-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
 .result-card { border: 2px solid var(--ok); border-radius: 12px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; background: var(--surface); text-align: center; }

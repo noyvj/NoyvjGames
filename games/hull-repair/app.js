@@ -36,6 +36,7 @@
   var boardId = null;
   var drag = null;          // {last: [x, y], active: bool} while a pointer is down
   var mapZoom = null;       // the station map's zoom and pan (R4-HRPC-1)
+  var boardZoom = null;     // pinch zoom on the board (R4-HRMO-3)
   var MAP_HINT = "Point at a room to read its state. Drag to move around a zoomed map.";
   var kbd = { x: 0, y: 0, holding: false, line: "" };
 
@@ -260,6 +261,7 @@
     var b = view.board;
     if (b.svg) {
       $("board-holder").innerHTML = b.svg;
+      if (boardZoom) boardZoom.fit();
       boardId = b.id;
       kbd = { x: Math.min(kbd.x, b.w - 1), y: Math.min(kbd.y, b.h - 1), holding: false, line: "" };
       placeCursor(false);
@@ -589,17 +591,27 @@
   function cellAt(e) {
     var svg = boardSvg();
     if (!svg || !view) return null;
-    var r = svg.getBoundingClientRect();
-    if (!r.width || !r.height) return null;
+    var m = svg.getScreenCTM();
+    if (!m) return null;
+    var p = svg.createSVGPoint();
+    p.x = e.clientX;
+    p.y = e.clientY;
+    var q = p.matrixTransform(m.inverse());   // viewBox units, so the zoom needs nothing else here
     var b = view.board;
-    var vbW = b.w * b.cell + 2 * b.pad;
-    var vbH = b.h * b.cell + 2 * b.pad;
-    var vx = (e.clientX - r.left) / r.width * vbW - b.pad;
-    var vy = (e.clientY - r.top) / r.height * vbH - b.pad;
-    var x = Math.floor(vx / b.cell);
-    var y = Math.floor(vy / b.cell);
+    var x = Math.floor(q.x / b.cell);
+    var y = Math.floor(q.y / b.cell);
     if (x < 0 || y < 0 || x >= b.w || y >= b.h) return null;
     return [x, y];
+  }
+  // R4-HRMO-3: a second finger means "zoom", so whatever the first finger had started is put back exactly.
+  function cancelTouch() {
+    if (!drag) return;
+    var was = drag;
+    drag = null;
+    var holder = $("board-holder");
+    if (holder.releasePointerCapture) { try { holder.releasePointerCapture(was.id); } catch (err) { /* ignore */ } }
+    clearFingerGhost();
+    if (was.active) send({ action: "cancel_touch" });
   }
   function stepsBetween(a, b) {
     var out = [];
@@ -723,6 +735,7 @@
     c.setAttribute("x", kbd.x * cell);
     c.setAttribute("y", kbd.y * cell);
     if (show !== false) c.removeAttribute("hidden"); else c.setAttribute("hidden", "hidden");
+    if (show !== false && boardZoom) boardZoom.show(c);
   }
   function describeCursor(prefix) {
     var res = send({ action: "cell", x: kbd.x, y: kbd.y }, true);
@@ -734,6 +747,12 @@
   }
   function onBoardKey(e) {
     if (!view || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (boardZoom && (e.key === "+" || e.key === "=" || e.key === "-" || e.key === "0")) {     // zoom without fingers
+      e.preventDefault();
+      if (e.key === "0") boardZoom.fit(); else boardZoom.zoomBy(e.key === "-" ? 0.8 : 1.25);
+      placeCursor(true);
+      return;
+    }
     var b = view.board;
     var key = e.key;
     var dirs = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
@@ -891,6 +910,16 @@
     holder.addEventListener("pointermove", onPointerMove);
     holder.addEventListener("pointerup", onPointerUp);
     holder.addEventListener("pointercancel", onPointerUp);
+    boardZoom = makeBoardZoom(holder, {
+      max: 4,
+      noDblclick: true,                          // a double tap on a line's end takes two cells back: never steal it
+      blockPan: function () { return true; },    // one finger or the mouse always draws; two fingers pan
+      onPinchStart: cancelTouch,
+      onChange: function (z) { $("board-fit-button").hidden = z <= 1.001; },
+    });
+    $("board-zoom-in-button").addEventListener("click", function () { boardZoom.zoomBy(1.25); });
+    $("board-zoom-out-button").addEventListener("click", function () { boardZoom.zoomBy(0.8); });
+    $("board-fit-button").addEventListener("click", function () { boardZoom.fit(); });
     holder.addEventListener("keydown", onBoardKey);
     holder.addEventListener("focus", function () { placeCursor(true); });
     holder.addEventListener("blur", function () { if (!kbd.holding) placeCursor(false); });
@@ -924,6 +953,12 @@
       if (!tap) return;
       for (var i = 0; i < e.touches.length && i < 2; i++) {
         if (Math.hypot(e.touches[i].clientX - tap.pts[i][0], e.touches[i].clientY - tap.pts[i][1]) > 30) { tap = null; return; }
+      }
+      if (e.touches.length === 2) {      // the same 12 px that starts a pinch (makeBoardZoom) ends the tap
+        var a = e.touches[0], b = e.touches[1], p = tap.pts;
+        var spread = Math.abs(Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) - Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]));
+        var moved = Math.hypot((a.clientX + b.clientX - p[0][0] - p[1][0]) / 2, (a.clientY + b.clientY - p[0][1] - p[1][1]) / 2);
+        if (spread >= 12 || moved >= 12) tap = null;
       }
     }
     function onBoardTouchEnd(e) {

@@ -13,6 +13,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   begin {x, y}                 put a finger on a cell (pick up a line, or start one from a port)
   move {cells: [[x, y], ...]}  the finger passed over these neighbouring cells, in order
   end                          the finger came up (a tap on a line's end takes one cell back); may carry a `result`
+  cancel_touch                 a second finger came down: the touch in progress is put back exactly (no undo step)
   undo | clear | clear_line {line}   take back the last touch | empty the board | empty one line
   redo | jump {step}           put back an undone change | go to a place in the view's `history` list (not saved)
   lock {line}                  protect a finished line so nothing can cut it, or unlock it again (never saved)
@@ -64,6 +65,7 @@ class Game:
         self.locks = {}                # board id -> locked line letters, for this visit only (never saved)
         self.svg_due = True
         self.result = None
+        self.touch_tally = None        # (laid, erased) when the current touch began, for cancel_touch (never saved)
         self._enter(self.current)
 
     # ---- the current board -----------------------------------------------------------------------------------------
@@ -287,6 +289,7 @@ def handle(request_json):
             ok, message = False, "That is not a cell."
         else:
             g.result = None
+            g.touch_tally = (g.tally["laid"], g.tally["erased"])
             ok, message = d.begin(cell)
     elif action == "move":
         cells = request.get("cells")
@@ -306,6 +309,10 @@ def handle(request_json):
         g._count()
         g._record()
         return json.dumps(g.view())
+    elif action == "cancel_touch":
+        if d.cancel() and g.touch_tally is not None:
+            g.tally["laid"], g.tally["erased"] = g.touch_tally
+        g.touch_tally = None
     elif action == "undo":
         if d.undo():
             g.tally["undos"] += 1
