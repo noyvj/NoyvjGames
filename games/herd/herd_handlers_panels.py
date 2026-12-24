@@ -168,6 +168,8 @@ def on_loadout_change(event=None):
 
 def sandbox_enter():
     """Sets the real farm aside and starts a practice farm. True when the sandbox is on."""
+    if runstate.watch_active:  # QI-56: stop watching first; the sandbox then sets the real farm aside itself
+        _sandbox_restore_real()
     if runstate.sandbox_active:
         return True
     snapshot = get_state()

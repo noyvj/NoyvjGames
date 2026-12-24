@@ -1,0 +1,34 @@
+{
+  "notes": [
+    {
+      "id": "pressure",
+      "title": "Where your income goes",
+      "text": "Methane is a running total that never falls. Each point of it takes 1% of your income as market and regulatory pressure, up to 80%."
+    },
+    {
+      "id": "order",
+      "title": "Decouple first, or grow first?",
+      "text": "Lever first. Methane from early rounds stays with you for good, so the same herd and the same levers leave you with less of it when the levers come first."
+    },
+    {
+      "id": "levers",
+      "title": "Which lever is the best buy",
+      "text": "For cutting methane per animal: Capture Systems 0.10 for 20, Herd Caps 0.06 for 20, Feed Additives 0.04 for 15. But Feed and Caps also raise welfare, and top welfare adds up to 10% to herd income."
+    },
+    {
+      "id": "cost",
+      "title": "When another animal pays off",
+      "text": "Each animal costs 2 more than the last (20, 22, 24 ...) and earns about 5 a round, so the first pays for itself in 4 rounds and the twenty-first takes 12."
+    },
+    {
+      "id": "certify",
+      "title": "Certification",
+      "text": "Hold the coupling ratio at 0.50 or lower for 5 rounds in a row and the farm is certified: herd income is 10% higher and poultry opens up."
+    },
+    {
+      "id": "pivot",
+      "title": "The plant-based pivot",
+      "text": "Each pivot costs 25 and moves 5% of output to plant-based production, up to 60%. That share makes almost no methane but earns 85% as much."
+    }
+  ]
+}

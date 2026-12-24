@@ -102,6 +102,7 @@ _PART_NAMES = (
     "herd_handlers_play",
     "herd_handlers_panels",
     "herd_handlers_modes",
+    "herd_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)

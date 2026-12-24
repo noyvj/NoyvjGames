@@ -59,7 +59,7 @@ def render():
     )
 
     document.getElementById("round-display").innerText = f"Round {runstate.farm.round_number}"
-    document.getElementById("funds-display").innerText = "Funds: unlimited (sandbox)" if runstate.sandbox_active else f"Funds: {runstate.farm.funds:.0f}"
+    document.getElementById("funds-display").innerText = "Funds: unlimited (sandbox)" if runstate.sandbox_active and not runstate.watch_active else f"Funds: {runstate.farm.funds:.0f}"
     document.getElementById("herd-display").innerText = f"Herd size: {runstate.farm.herd_size}"
     document.getElementById("methane-display").innerText = f"Methane: {runstate.farm.methane:.0f}"
     document.getElementById("coupling-display").innerText = (
@@ -71,7 +71,7 @@ def render():
     document.getElementById("methane-bar").style.width = (
         f"{min(1.0, runstate.farm.methane / pressure_scale()) * 100:.0f}%"
     )
-    document.getElementById("score-display").innerText = "Score: not counted (sandbox)" if runstate.sandbox_active else f"Score: {runstate.farm.score():.0f}"
+    document.getElementById("score-display").innerText = "Score: not counted (sandbox)" if runstate.sandbox_active and not runstate.watch_active else f"Score: {runstate.farm.score():.0f}"
 
     # GF-20: farm event card
     event_el = document.getElementById("farm-event-card")
