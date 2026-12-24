@@ -166,6 +166,36 @@
       "Conjugation matrix"
     ],
     [
+      "crossword-panel",
+      "crossword-toggle-button",
+      "Daily mots croisés"
+    ],
+    [
+      "layout-panel",
+      "layout-toggle-button",
+      "Farm layout"
+    ],
+    [
+      "market-panel",
+      "market-toggle-button",
+      "Market day"
+    ],
+    [
+      "village-panel",
+      "village-toggle-button",
+      "The village"
+    ],
+    [
+      "voyage-panel",
+      "voyage-toggle-button",
+      "Voyage"
+    ],
+    [
+      "visit-panel",
+      "visit-toggle-button",
+      "Farm visits"
+    ],
+    [
       "blitz-panel",
       "blitz-toggle-button",
       "Greetings & Basics Blitz"
@@ -317,6 +347,12 @@
       "#detective-toggle-button",
       "#cloze-toggle-button",
       "#matrix-toggle-button",
+      "#crossword-toggle-button",
+      "#layout-toggle-button",
+      "#market-toggle-button",
+      "#village-toggle-button",
+      "#voyage-toggle-button",
+      "#visit-toggle-button",
       "#blitz-toggle-button",
       "#racer-toggle-button",
       "#boutique-toggle-button",

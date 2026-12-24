@@ -118,7 +118,7 @@ The old single `game.py` (420 KB), `minigames.py` (144 KB), `index.html` and `st
 | `champ_planner.py` | 12 KB | The exam planner: the exam date, minutes a day, the projection of how many plots will be automated, and the header countdown. |
 | `champ_accent.py` | 4 KB | The on-screen accent bar under each typed-answer box. |
 | `champ_prefs.py` | 2 KB | The two settings toggles: accent sensitivity and 'Always multiple choice' (plus the plain-words format schedule). |
-| `champ_shop.py` | 4 KB | The Farm shop panel (skins bought with coins). The coin rules live in champ_watering. |
+| `champ_shop.py` | 4 KB | The Farm shop panel (skins and decor, for coins). The coin rules live in champ_watering. |
 | `champ_practice.py` | 19 KB | The main practice panel: opening a plot, answering it, the Next plot and Next day buttons, slip forgiveness and the panel's drawing. |
 | `champ_wateropts.py` | 6 KB | The 'Water options' chooser: starting a session of the chosen kind, the listening buttons and the panel's drawing. |
 | `champ_farm.py` | 13 KB | The farm grid: building it once, drawing every plot cell and the header status tiles. |
@@ -169,7 +169,7 @@ Le Champ de Mots has no `handle()` action list and no view dict: Python builds t
 - **Do not.** Invent a view key, id or action. Use `from champ_runstate import x` (use `runstate.x`; a rebound variable also goes in `LIVE_NAMES`). Put `setInterval`, `setTimeout`, `requestAnimationFrame`, `datetime` or `time.time` in the farm's Python (`game.py` and the `champ_*.py` modules except `champ_minigames_*`), `@keyframes`, `animation:` or `transition:` in the farm stylesheets, or the word "streak" in the page (the minigames own all timers), copy the workbook's own exercises (questions are generated from the catalog), or punish a wrong answer (a stage never goes down). Add a `get_state()` key unless its value is not the default. Edit `pc.html`, `sw.js` or `offline-manifest.json`.
 
 ## L-section tools (2026-12-23)
-The ten 2026-12-23 tools are in `NOTES.md` ("L-section tools"); panel kit `champ_extras.py`.
+The L tools are in `NOTES.md` ("L-section tools", "L batch 4"); panel kit `champ_extras.py`.
 
 ## Long history
 

@@ -64,6 +64,7 @@ import types
 _PART_NAMES = (
     "champ_minigames_rules",
     "champ_minigames_runstate",
+    "champ_minigames_reel",
     "champ_minigames_core",
     "champ_minigames_blitz",
     "champ_minigames_racer",

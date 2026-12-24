@@ -12,7 +12,7 @@ from champ_points import (
     _validated_golden, _validated_practice_ledger, _validated_quests, golden_plot, quest_state,
 )
 from champ_reportlog import REPORT_LOG_MAX
-from champ_watering import _validated_coins, coins_state
+from champ_watering import _validated_coins, coins_state, load_decor, saved_coins
 from champ_practice_base import close_practice
 from champ_leech import _validated_fail_run, _validated_last_watered, _validated_leech_rests
 from champ_arrange import apply_farm_arrangement
@@ -23,6 +23,12 @@ from champ_calendar import load_week_stats, week_stats, week_stats_state
 from champ_achievements import hardcore_done, load_hardcore_done
 from champ_achievements import achievement_ids_earned
 from champ_planner import _planner_cache, _validated_exam_plan
+from champ_crossword import crossword_state, load_crossword
+from champ_layout import farm_layout, load_layout
+from champ_boss import load_market
+from champ_village import load_village, village_state
+from champ_voyage import load_voyage, voyage_state
+from champ_achievements import market_wins
 
 
 # ===========================================================================
@@ -99,10 +105,20 @@ def get_state():
         **({"stickers": stickers_state()} if stickers else {}),
         # L-21: the weekly recap's tallies, only once a real week has been counted.
         **({"recap": week_stats_state()} if week_stats["week"] >= 0 else {}),
+        # L-6: today's mots croises and the count of finished grids, only once one has been opened.
+        **({"crossword": crossword_state()} if crossword_state() else {}),
+        # L-11: where the decor stands, only once a piece is placed.
+        **({"farm_layout": dict(farm_layout)} if farm_layout else {}),
+        # L-2: chapter markets won, only once there is one.
+        **({"market_wins": sorted(market_wins)} if market_wins else {}),
+        # L-5: village friendships, only once one has started.
+        **({"village": village_state()} if village_state() else {}),
+        # L-3: cities cleared on the voyage, only once one has been finished.
+        **({"voyage": voyage_state()} if voyage_state() else {}),
         # L-25: plots answered correctly under Hardcore mode, only once there is one.
         **({"hardcore_done": sorted(hardcore_done)} if hardcore_done else {}),
         # L-1 (shop): coins and skins, only once a coin has been earned.
-        **({"coins": {"earned": coins_state["earned"], "spent": coins_state["spent"], "owned": list(coins_state["owned"]), "equipped": coins_state["equipped"]}} if coins_state["earned"] else {}),
+        **({"coins": saved_coins()} if coins_state["earned"] or coins_state["owned"] else {}),
     }
 
 
@@ -137,9 +153,15 @@ def load_state(data):
     quest_state.update(_validated_quests(data.get("quests")))
     runstate.leech_rests = _validated_leech_rests(data.get("leech_rests"))
     coins_state.update(_validated_coins(data.get("coins")))
+    load_decor(data.get("coins"))
     load_stickers(data.get("stickers"))
     load_week_stats(data.get("recap"))
     load_hardcore_done(data.get("hardcore_done"))
+    load_crossword(data.get("crossword"))
+    load_layout(data.get("farm_layout"))
+    load_market(data.get("market_wins"))
+    load_village(data.get("village"))
+    load_voyage(data.get("voyage"))
     _planner_cache.clear()
     # Z11 "My Reports" -- an old save predating this feature simply has no
     # "report_log" key, which sanitize() already treats as "empty list",

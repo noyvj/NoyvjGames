@@ -10,6 +10,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import champ_minigames_runstate as runstate
+from champ_minigames_reel import note_answer, note_word, reel_text, start_run
 
 
 # render() is defined in champ_minigames_registry, which comes later in the module list; that module puts it here when
@@ -38,20 +39,24 @@ def _credit_fr(fr_texts, mode):
 
 
 def _reset_credit(mode):
+    start_run(mode)
     if runstate._credit_reset is not None:
         runstate._credit_reset(mode)
 
 
 def _with_growth(message, mode):
-    if runstate._credit_text is None:
-        return message
-    return f"{message} {runstate._credit_text(mode)}"
+    """A result screen's text: the game's own line, the plot-growth credit and the L-27 highlight reel."""
+    if runstate._credit_text is not None:
+        message = f"{message} {runstate._credit_text(mode)}"
+    reel = reel_text(mode)
+    return f"{message} {reel}" if reel else message
 
 
 def _record(mode, correct):
     """Feed one answered question into game.py's practice-progress ledger
     (see game.py's "practice progress" build note). A no-op when nothing was
     wired in, so the module stays usable standalone."""
+    note_answer(mode, bool(correct))
     if runstate._record_practice is not None:
         runstate._record_practice(mode, bool(correct))
 
@@ -284,6 +289,7 @@ def _kind_word(kind):
 def answer_note(label, correct, kinds):
     """One line about what the last answer did to its plot(s): `kinds` is the
     list of water results ("full" / "nudge" / None) for the credited plots."""
+    note_word(label, correct is not False)
     if correct is False:
         return f"Missed: {label} is unchanged." if label else "Missed: nothing changes."
     words = sorted({_kind_word(k) for k in kinds}) if kinds else []
