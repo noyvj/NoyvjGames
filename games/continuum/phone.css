@@ -70,3 +70,13 @@ html[data-theme="light"] .cx-sheet { background: #fffaf0; color: #2a1d0a; }
 .cx-era-arrows button { width: auto; min-height: 44px; margin: 0; }
 html[data-theme="light"] .cx-era-rail .cx-era { background: #fffaf0; color: #2a1d0a; }
 @media (max-width: 640px) { body.cx-phone #revisit-era-list { display: none; } }
+
+/* --- R4-COMO-8: pull down for the next season --- */
+.cx-pull { position: absolute; top: 0.3rem; left: 0.4rem; z-index: 7; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.cx-pull[hidden] { display: none; }
+.cx-pull button { width: auto; min-height: 44px; margin: 0; padding: 0.3rem 0.7rem; font-size: 0.8rem; border-radius: 999px; background: rgba(22, 21, 29, 0.88); color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.55); }
+.cx-pull .cx-pull-grip { touch-action: none; }
+.cx-pull .cx-pull-grip.cx-pull--ready { background: #d8a45c; color: #1b1206; }
+.cx-pull-confirm { display: flex; gap: 0.3rem; position: relative; z-index: 2; }
+.cx-pull-confirm[hidden] { display: none; }
+.cx-pull .cx-pull-confirm button:first-child { background: #2f6b46; color: #fff; font-weight: 700; }

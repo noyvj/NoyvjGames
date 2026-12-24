@@ -13,6 +13,7 @@ import heritage
 import sim
 
 import continuum_runstate as runstate
+from continuum_advance import on_advance_season
 from continuum_base import _citizens_on, current_effects
 from continuum_founders import settlement_name
 from continuum_panels import (
@@ -217,3 +218,14 @@ def era_cards():
             card.update(status="open", season=city.get("season"), population=city.get("population"))
         cards.append(card)
     return json.dumps(cards)
+
+
+def advance_one_season():
+    """One season on request (the phone's pull-down tick and half-asleep button), by the same step the clock takes."""
+    if runstate.watch_active:
+        return WATCHING
+    if runstate.campaign.revisiting is not None:
+        return "You are looking back. Return to the present first."
+    runstate.season_progress = 0.0
+    on_advance_season()
+    return f"Season {runstate.state.season} begins."

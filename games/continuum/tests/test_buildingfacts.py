@@ -125,3 +125,11 @@ def test_era_cards_mark_openable_current_and_later_eras(game_env):
     cards = json.loads(game_env.module.era_cards())
     assert [c["era"] for c in cards] == list(sim.ERA_ORDER)
     assert cards[0]["status"] == "now" and cards[1]["status"] == "later"
+
+
+def test_advance_one_season_steps_once_and_refuses_while_looking_back(game_env):
+    season = game_env.module.runstate.state.season
+    assert game_env.module.advance_one_season() == f"Season {season + 1} begins."
+    game_env.module.runstate.campaign.advance_to_era("agrarian")
+    game_env.module.runstate.campaign.enter_revisit("tribal")
+    assert "looking back" in game_env.module.advance_one_season()

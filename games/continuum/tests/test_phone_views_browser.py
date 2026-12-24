@@ -144,3 +144,31 @@ def test_era_cards_open_a_snapshot_and_show_what_is_ahead(base):
         assert page.get_attribute("#cx-tab-city", "aria-selected") == "true"
         assert fits(page) and page.errors == []
         browser.close()
+
+
+def test_pull_down_only_arms_and_the_tick_advances_one_season(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        scene_or_skip(page)
+        season = "() => pyodide.runPython('import continuum_runstate as r; r.state.season')"
+        box = page.locator("#cx-pull-grip").bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x, y + 30, steps=3)
+        page.mouse.up()
+        assert page.locator("#cx-pull-confirm").is_hidden(), "a short pull does nothing"
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x, y + 80, steps=5)
+        page.mouse.up()
+        assert page.locator("#cx-pull-confirm").is_visible()
+        assert page.evaluate(season) == 1, "a pull alone never advances"
+        page.click("#cx-pull-yes")
+        assert page.evaluate(season) == 2
+        page.click("#cx-pull-grip")  # the tap alternative
+        assert page.locator("#cx-pull-confirm").is_visible()
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-pull-confirm").is_hidden() and page.evaluate(season) == 2
+        assert page.errors == []
+        browser.close()
