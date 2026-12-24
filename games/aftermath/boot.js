@@ -41,6 +41,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_savestate.py",
   "aftermath_handlers.py",
   "aftermath_watch.py",
+  "aftermath_views.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -100,13 +101,7 @@ async function main() {
   if (window.GameTutorial) {
     GameTutorial.init(window.AFTERMATH_PC_TUTORIAL_STEPS || AFTERMATH_TUTORIAL_STEPS, { gameId: "aftermath" });
   }
-  if (window.MobileHud) {
-    MobileHud.init([
-      { selector: "#resources-display", label: "" },
-      { selector: "#resilience-display", label: "" },
-      { selector: "#growth-display", label: "" },
-    ]);
-  }
+  // The phone page's own thin top strip (knowledge, resilience, resources) is view-phone.js (R4-AFMO-9).
   if (window.MobileDock) {
     // E1 (planning/TODO.md's mobile-dock rollout): docks the whole
     // Resilience/Growth/Face-Next-Event/Start-New-Run cluster as one

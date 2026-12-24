@@ -1,6 +1,7 @@
 """RunState (one run: resources, events, damage, payout, scoring) and the creation of the first live run."""
 
 import copy
+import time
 import math
 
 import aftermath_runstate as runstate
@@ -855,6 +856,8 @@ class RunState:
                         # E-1: the skill-tree strength this run was played at
                         # (older logs lack it and are left out of the band stat).
                         "skill_strength": skill_tree_strength(),
+                        "skills": sorted(s for s in self._unlocked() if s in SKILLS),  # which runs used a skill
+                        "date": time.strftime("%Y-%m-%d", time.localtime(_now())),
                         "event_log": copy.deepcopy(self.event_log),
                         # E-13: runs on a player-built schedule are tagged (older logs lack the field).
                         **({"custom_schedule": self.custom_name or "Unnamed"} if self.custom_events else {}),

@@ -215,7 +215,10 @@
       row.setAttribute("aria-labelledby", "skill-" + id + "-status");
     });
     function visibleRows() {
-      return Array.prototype.filter.call(tree.querySelectorAll(".skill-row"), function (row) { return !row.hidden; });
+      // A row inside a closed branch card (the phone layout) is not on screen either.
+      return Array.prototype.filter.call(tree.querySelectorAll(".skill-row"), function (row) {
+        return !row.hidden && row.getClientRects().length > 0;
+      });
     }
     tree.addEventListener("keydown", function (event) {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -427,7 +430,8 @@
     viewport.addEventListener("pointerup", endDrag);
     viewport.addEventListener("pointercancel", endDrag);
     viewport.addEventListener("wheel", function (event) {
-      if (!event.ctrlKey && !event.metaKey) return;
+      // The Desktop page's map has its own window, so the plain wheel zooms it; in the Classic page it must scroll the page.
+      if (!event.ctrlKey && !event.metaKey && !isDesktopLayout()) return;
       event.preventDefault();
       const rect = viewport.getBoundingClientRect();
       zoom(event.deltaY < 0 ? 1.15 : 1 / 1.15, event.clientX - rect.left, event.clientY - rect.top);
