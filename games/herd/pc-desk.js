@@ -171,4 +171,30 @@
     });
     if (owner && owner.dataset.paddock && !card.hidden) showCard(owner, cardLines(owner.dataset.paddock));
   });
+
+  // --- HEPC-2: a card on each gauge with its last five rounds -------------------------------------------------------
+  const gaugeLines = (key) => () => {
+    const d = py("desk_gauge", key);
+    return d ? [d.title, ...d.lines, d.why] : null;
+  };
+  function gaugeTarget(node, key, name) {
+    if (!node) return;
+    node.classList.add("desk-gauge");
+    node.setAttribute("tabindex", "0");
+    node.setAttribute("aria-label", name + ": show the last five rounds");
+    hoverCard(node, gaugeLines(key));
+    // The shell's own tooltip would sit on top of the card.
+    node.addEventListener("pointerenter", () => node.removeAttribute("title"));
+  }
+  window.addEventListener("load", () => {
+    document.querySelectorAll("#pc-readouts .pc-readout").forEach((chip) => {
+      const name = chip.querySelector(".pc-readout-label").textContent;
+      const key = name.toLowerCase();
+      if (["funds", "herd", "methane", "coupling", "pressure", "score"].includes(key)) {
+        gaugeTarget(chip, key, name);
+        chip.removeAttribute("aria-label"); // the chip's own text is its name; the card describes it
+      }
+    });
+    gaugeTarget(document.querySelector("#gauge-section .gauge-dial-frame"), "coupling", "Coupling gauge");
+  });
 })();

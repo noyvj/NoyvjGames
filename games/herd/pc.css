@@ -165,3 +165,6 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 #pc-stage .pasture-visual-herd { bottom: 2.9rem; }
 #pc-stage .pasture-barn { bottom: calc(30px + 2.9rem); }
 #pc-stage .pasture-fence { bottom: calc(36px + 2.9rem); }
+/* R4-HEPC-2: gauges that open a five-round card */
+.desk-gauge { cursor: help; }
+.desk-gauge:focus-visible { outline: 2px solid #ffd666; outline-offset: 2px; }

@@ -18,3 +18,27 @@ def test_the_paddock_snapshot_matches_the_real_purchase(game_env):
 def test_every_paddock_names_a_real_button(game_env):
     for lever in json.loads(game_env.module.desk_paddocks())["levers"]:
         assert lever["button"] in game_env.elements
+
+
+def test_gauge_cards_cover_five_rounds_and_name_what_moved_them(game_env):
+    game = game_env.module
+    game.farm.funds = 2000
+    for _ in range(7):
+        game.farm.grow_herd()
+        game.farm.advance_round()
+    herd = json.loads(game.desk_gauge("herd"))
+    assert len(herd["lines"]) == 5 and herd["lines"][-1].startswith(f"Round {game.farm.round_number} (now): 7")
+    assert "Grow Herd" in herd["why"]
+    assert "herd size" in json.loads(game.desk_gauge("methane"))["why"]
+    game.farm.invest_decoupling("capture")
+    assert "Capture Systems" in json.loads(game.desk_gauge("coupling"))["why"]
+    for key in ("funds", "pressure", "score"):
+        assert json.loads(game.desk_gauge(key))["why"].startswith("Moved it most: ")
+    assert game.desk_gauge("nonsense") is None
+
+
+def test_gauge_cards_cope_with_rounds_an_old_save_never_recorded(game_env):
+    game = game_env.module
+    game.farm.advance_round()
+    game.farm.round_records[0] = None
+    assert len(json.loads(game.desk_gauge("funds"))["lines"]) == 1

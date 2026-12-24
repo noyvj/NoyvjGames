@@ -1,4 +1,4 @@
-"""R4-HEPC: read-only snapshots for the Desktop page's extra views (the paddocks on the farm). Nothing here changes
+"""R4-HEPC: read-only snapshots for the Desktop page's extra views (the paddocks on the farm, the gauge cards). Nothing here changes
 the farm or the save.
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
@@ -6,7 +6,10 @@ Part of the split of the old single-file game.py: see "File map" in games/herd/C
 import json
 
 import herd_runstate as runstate
-from herd_rules import LEVER_LABELS, PLANT_PIVOT_COST
+from herd_rules import (
+    DECOUPLING_MEASURES, GENETICS_RATIO_REDUCTION, LEVER_LABELS, METHANE_PENALTY_WEIGHT, PLANT_BASED_EMISSIONS_MULTIPLIER,
+    PLANT_PIVOT_COST, PLANT_PIVOT_FRACTION_PER_UNIT,
+)
 from herd_model import clone_farm
 from herd_purchases import purchase_needs_confirm
 from herd_planner import _plan_buy
@@ -53,3 +56,100 @@ def desk_paddocks():
         "herd": farm.herd_size, "methane": farm.methane_this_round(), "income": farm.income_breakdown()["total"],
         "funds": farm.funds, "levers": levers,
     })
+
+
+# --- HEPC-2: the last five rounds of one gauge and what moved it most ---------------------------------------------
+GAUGES = {"funds": "Funds", "herd": "Herd", "methane": "Methane", "coupling": "Coupling", "pressure": "Pressure",
+          "score": "Score"}
+COUPLING_LEVERS = {
+    **{key: spec["ratio_reduction"] for key, spec in DECOUPLING_MEASURES.items()},
+    "pivot": PLANT_PIVOT_FRACTION_PER_UNIT * (1 - PLANT_BASED_EMISSIONS_MULTIPLIER),
+    "genetics": GENETICS_RATIO_REDUCTION,
+}
+
+
+def desk_rounds():
+    """One dict per round that has figures, oldest first; the last one is the farm as it is now. A round an older
+    save never recorded is left out."""
+    farm = runstate.farm
+    rows = []
+    for index, record in enumerate(farm.round_records[:-1]):
+        funds = farm.funds_history[index] if index < len(farm.funds_history) else None
+        if record is None or funds is None or index >= len(farm.methane_history):
+            continue
+        methane = farm.methane_history[index]
+        rows.append({
+            "round": farm.round_number - (len(farm.round_records) - 1 - index), "herd": record[0],
+            "coupling": record[1], "pressure": record[2], "funds": funds, "methane": methane,
+            "score": funds - methane * METHANE_PENALTY_WEIGHT,
+        })
+    rows.append({
+        "round": farm.round_number, "herd": farm.herd_size, "coupling": farm.coupling_ratio(),
+        "pressure": farm.pressure_fraction(), "funds": farm.funds, "methane": farm.methane, "score": farm.score(),
+    })
+    return rows
+
+
+def _gauge_text(key, value):
+    if key == "herd":
+        return f"{value}"
+    if key == "coupling":
+        return f"{value:.2f} methane per animal"
+    if key == "pressure":
+        return f"{value * 100:.0f}% of income lost"
+    return f"{value:,.0f}"
+
+
+def _moved_most(key, rows, bought):
+    first, last = rows[0], rows[-1]
+    spent = {}
+    counts = {}
+    for _round, lever, cost in bought:
+        spent[lever] = spent.get(lever, 0) + cost
+        counts[lever] = counts.get(lever, 0) + 1
+    if key == "herd":
+        if counts.get("herd"):
+            return f"Grow Herd: {counts['herd']} bought."
+        return "No animals were bought." if last["herd"] == first["herd"] else "The herd changed through a farm event."
+    if key == "coupling":
+        effects = {lever: COUPLING_LEVERS[lever] * n for lever, n in counts.items() if lever in COUPLING_LEVERS}
+        if effects:
+            lever = max(effects, key=effects.get)
+            return f"{LEVER_LABELS[lever]}: {counts[lever]} bought."
+        if abs(last["coupling"] - first["coupling"]) > 1e-9:
+            return "Something bought earlier took effect (a breeding line matured, or a daily perk)."
+        return "Nothing bought in these rounds changes it."
+    if key in ("methane", "pressure"):
+        herd_effect = (last["herd"] - first["herd"]) * first["coupling"]
+        ratio_effect = last["herd"] * (last["coupling"] - first["coupling"])
+        lead = f"Total methane went up {last['methane'] - first['methane']:,.0f}, and pressure follows the total. " \
+            if key == "pressure" else ""
+        if abs(herd_effect) < 1e-9 and abs(ratio_effect) < 1e-9:
+            return lead + (f"Each round adds about the same: {last['herd']} animals at {last['coupling']:.2f}."
+                           if last["herd"] else "There are no animals yet.")
+        if abs(herd_effect) >= abs(ratio_effect):
+            return lead + f"The herd size: it moves each round's methane by {herd_effect:+.1f}."
+        return lead + f"Methane per animal: it moves each round's methane by {ratio_effect:+.1f}."
+    if key == "funds":
+        total = sum(spent.values())
+        earned = last["funds"] - first["funds"] + total
+        if total > earned and spent:
+            return f"Spending: {total:,.0f} spent, most of it on {LEVER_LABELS[max(spent, key=spent.get)]}."
+        return f"Income: about {earned:,.0f} came in, {total:,.0f} was spent."
+    money = last["funds"] - first["funds"]
+    smoke = -(last["methane"] - first["methane"]) * METHANE_PENALTY_WEIGHT
+    if abs(money) >= abs(smoke):
+        return f"Funds: they changed the score by {money:+,.0f} (methane by {smoke:+,.0f})."
+    return f"Methane: it changed the score by {smoke:+,.0f} (funds by {money:+,.0f})."
+
+
+def desk_gauge(key):
+    """The card for one gauge: its value in each of the last five rounds and what moved it most."""
+    if key not in GAUGES:
+        return None
+    rows = desk_rounds()[-5:]
+    bought = [entry for entry in runstate.farm.lever_log if entry[0] >= rows[0]["round"]]
+    lines = [f"Round {row['round']}{' (now)' if row is rows[-1] else ''}: {_gauge_text(key, row[key])}" for row in rows]
+    why = _moved_most(key, rows, bought) if len(rows) > 1 else "Advance a round to see what moves it."
+    return json.dumps({"title": f"{GAUGES[key]}, last {len(rows)} round{'s' if len(rows) != 1 else ''}", "lines": lines,
+                       "why": "Moved it most: " + why if len(rows) > 1 else why})
