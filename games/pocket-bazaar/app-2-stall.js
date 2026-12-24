@@ -99,8 +99,33 @@
     holder.setAttribute("aria-label", "Customers at the stall" + (d.waiting ? ", " + d.waiting + " more waiting in line" : ""));
   }
 
+  // R4-PBMO-8 (phones): a double-tap on a customer hands over a good on their order, with nothing picked up first.
+  // A tap on the same thing within 400ms of the last one is a double-tap: this returns that first tap, else null.
+  // It forgets with a short timeout, so nothing here reads a clock.
+  var lastTap = { key: null, held: null };
+  function secondTap(key) {
+    if (!window.matchMedia("(max-width: 600px)").matches) return null;
+    var first = lastTap.key === key ? lastTap : null;
+    var mine = lastTap = { key: first ? null : key, held: A.selected };
+    setTimeout(function () { mine.key = null; }, 400);
+    return first;
+  }
+  function handOverFromCounter(n) {
+    var cells = Object.keys(A.view.deliverable).map(Number).sort(function (a, b) { return a - b; });
+    for (var k = 0; k < cells.length; k++) {
+      if (A.view.deliverable[String(cells[k])].indexOf(n) !== -1) { send({ action: "deliver", from: cells[k], to: n }); return; }
+    }
+    showMessage("Nothing on the counter is on their order yet.", false);
+  }
+
   function onCustomer(n) {
     if (!A.view || A.view.phase !== "open") return;
+    var first = secondTap("customer:" + n);
+    if (first) {
+      // when the first tap already handed over the held good, the second tap of the pair does nothing more
+      if (first.held === null && A.view.customers[n]) handOverFromCounter(n);
+      return;
+    }
     if (A.selected === null) {
       var c = A.view.customers[n];
       if (c) showMessage(customerLabel(c), true);
@@ -355,6 +380,7 @@
   A.loadChangelog = loadChangelog;
   A.mountSeeds = mountSeeds;
   A.renderAbout = renderAbout;
+  A.secondTap = secondTap;
   A.renderAchievements = renderAchievements;
   A.renderClosed = renderClosed;
   A.renderQueue = renderQueue;

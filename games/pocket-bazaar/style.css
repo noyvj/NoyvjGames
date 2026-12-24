@@ -202,6 +202,8 @@ html[data-effects="off"] *, html[data-effects="off"] *::before, html[data-effect
 .patience-dots { display: none; }
 
 @media (max-width: 600px) {
+  .cell, .customer { touch-action: manipulation; }   /* R4-PBMO-8: a double-tap is a gesture here, not a zoom */
+  .cell.has-good { touch-action: none; }
   /* R4-PBMO-4: board fills phone width; queue is a tight row above. Height constrained so the whole stall fits one portrait screen. */
   .board {
     width: 100%;

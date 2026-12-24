@@ -694,7 +694,7 @@ function pbPcKeys() {
       var at = view.decor_layout[i.slot];
       return { slot: i.slot, colour: i.colour, x: at[0], y: at[1] };
     });
-    return { saved: new Date().toISOString().slice(0, 10), coins: view.coins,
+    return { saved: window.PocketBazaarMarket ? window.PocketBazaarMarket.today() : "", coins: view.coins,
              day: view.day ? view.day.number : view.next_day, open: view.phase === "open", thumb: items, state: currentState() };
   }
 

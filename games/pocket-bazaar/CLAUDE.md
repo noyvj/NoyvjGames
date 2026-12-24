@@ -119,3 +119,6 @@ Desktop page only (`pc.js`, `pc.css`): the closed card draws the stall in SVG wi
 
 ## Saved stalls (R4-PBPC-10)
 Desktop page only (`pc.js`): a "Saved stalls" window lists six files (`localStorage["pocket-bazaar:slots"]`, this computer only, separate from the account save) with coins, day, date and a small picture of the stall. Load, Save here and Delete, with arrow keys, Enter, Delete and double-click. Loading keeps the Daily Market results already recorded. The button is in `index.html` but hidden; only `pc.js` shows it. Test: `tests/test_save_files.py`.
+
+## Double-tap (R4-PBMO-8)
+Phones (600px and under): a second tap on the same piece within 400ms keeps it picked up; a double-tap on a customer hands over a good on the counter that their order asks for. Single taps, D and the Hand over button work as before. Test: `tests/test_double_tap.py`.
