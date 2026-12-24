@@ -310,5 +310,102 @@
     update: markLinked,
   });
 
+  // ---- R4-AFPC-4: Ctrl+F (Cmd+F) finds in the tree: other skills dim, Enter jumps to the next match -------
+  const finds = []; // one find bar above the list, one in the skill map window
+  let query = "";
+  let found = -1;
+
+  function matches() {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const state = V.state();
+    if (!words.length || !state) return null;
+    return state.skills.filter(function (s) {
+      const text = s.search.toLowerCase();
+      return words.every(function (w) { return text.indexOf(w) !== -1; });
+    }).map(function (s) { return s.id; });
+  }
+
+  function applyFind() {
+    const ids = matches();
+    document.querySelectorAll(".skill-row, .skill-map-node").forEach(function (node) {
+      node.classList.toggle("view-dim", Boolean(ids) && ids.indexOf(node.getAttribute("data-skill")) === -1);
+    });
+    finds.forEach(function (bar) {
+      if (bar.input.value !== query) bar.input.value = query;
+      bar.count.textContent = !ids ? "" : ids.length === 0 ? "No match"
+        : (found >= 0 ? (found % ids.length) + 1 + " of " : "") + ids.length + (ids.length === 1 ? " match" : " matches");
+    });
+  }
+
+  function jump(step, bar) {
+    const ids = matches();
+    if (!ids || !ids.length) return;
+    found = found < 0 ? (step > 0 ? 0 : ids.length - 1) : (found + step + ids.length) % ids.length;
+    const id = ids[found];
+    const prefix = bar.onMap ? "skill-map-node-" : "skill-";
+    const node = V.byId(bar.onMap ? prefix + id : prefix + id + "-row");
+    applyFind();
+    if (!node) return;
+    document.querySelectorAll(".view-found").forEach(function (n) { n.classList.remove("view-found"); });
+    node.classList.add("view-found");
+    if (!bar.onMap) node.scrollIntoView({ block: "nearest" });
+    else { node.focus(); bar.input.focus({ preventScroll: true }); }
+  }
+
+  function findBar(id, onMap) {
+    const box = V.el("div", "view-find");
+    const label = V.el("label", "", "Find in the tree (Ctrl+F)");
+    const input = V.el("input");
+    input.type = "text";
+    input.id = id;
+    input.setAttribute("autocomplete", "off");
+    input.placeholder = "A word, like flood";
+    label.htmlFor = id;
+    const count = V.el("span", "view-find-count");
+    count.setAttribute("role", "status");
+    const bar = { input: input, count: count, onMap: onMap, box: box };
+    input.addEventListener("input", function () { query = input.value; found = -1; applyFind(); });
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") { event.preventDefault(); jump(event.shiftKey ? -1 : 1, bar); }
+    });
+    box.appendChild(label);
+    box.appendChild(input);
+    box.appendChild(V.button("secondary view-find-next", "Next", function () { jump(1, bar); }));
+    box.appendChild(count);
+    finds.push(bar);
+    return box;
+  }
+
+  parts.push({
+    build: function () {
+      const tree = V.byId("skill-tree");
+      if (tree) tree.insertBefore(findBar("view-find-input", false), tree.firstChild);
+      const help = V.byId("skill-map-help");
+      if (help) help.parentNode.insertBefore(findBar("view-find-map-input", true), help);
+      window.addEventListener("keydown", function (event) {
+        const bar = finds.find(function (b) { return b.input === event.target; });
+        if (event.key === "Escape" && bar && query) {
+          query = "";
+          found = -1;
+          applyFind();
+          event.__pcMenuOpened = true;
+          event.stopPropagation();
+          return;
+        }
+        if (!(event.ctrlKey || event.metaKey) || event.altKey || String(event.key).toLowerCase() !== "f" || V.blocked()) return;
+        const map = V.byId("skill-map-panel");
+        const onMap = Boolean(map && map.getClientRects().length);
+        const target = finds.find(function (b) { return b.onMap === onMap; });
+        // Another window over the game: leave the browser's own find alone.
+        const backdrop = V.byId("pc-backdrop");
+        if (!target || (backdrop && !backdrop.hidden && !onMap)) return;
+        event.preventDefault();
+        target.input.focus();
+        target.input.select();
+      }, true);
+    },
+    update: applyFind,
+  });
+
   V.onUpdate(start);
 })();
