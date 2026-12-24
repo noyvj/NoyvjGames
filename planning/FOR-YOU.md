@@ -428,20 +428,3 @@ Recommended: yes, otherwise doing little often passes.
 ### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
 
 Recommended: yes.
-
-### SB1. Saboteur Puzzle (not on the hub yet): the contradiction check only judges the items you have marked, so it can never reveal an answer. OK?
-
-Recommended: yes.
-
-### TU1. Thaw Station upgrades: research credits are kept per device and are not given for runs you finished before this. OK?
-
-Recommended: yes.
-
-### TU2. Thaw Station upgrades: using the starter dampening (4%) makes a run unranked and switches off run codes for it. OK?
-
-Recommended: yes, so shared comparisons stay fair.
-
-### TU3. Thaw Station upgrades: the fourth preset splits Output and Preservation 50/50. OK?
-
-Recommended: yes.
-
