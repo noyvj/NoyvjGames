@@ -55,3 +55,33 @@ def test_the_thumb_arc_presses_the_real_buttons_and_swaps_sides(base):
         assert page.evaluate("document.documentElement.scrollWidth") <= 320
         assert page.page_errors == []
         browser.close()
+
+
+STANDALONE = """
+  const real = window.matchMedia.bind(window);
+  window.matchMedia = (q) => q.includes('display-mode') ? { matches: true, addEventListener() {} } : real(q);
+  localStorage.setItem('canopy-summary-v1', JSON.stringify({standing: 123.45, upright: 30, plots: 36,
+    contract: 'Replant 3 plots'}));
+"""
+
+
+def test_the_installed_app_shows_the_summary_card_at_once_and_a_tab_does_not(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 320, "height": 640}, service_workers="block")
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        ctx.route("**/cdn.jsdelivr.net/**", lambda route: route.abort())  # the card must not need the engine
+        ctx.add_init_script(STANDALONE)
+        page = ctx.new_page()
+        page.goto(base + "index.html#play")
+        page.wait_for_selector("#summary-card")
+        text = page.inner_text("#summary-card")
+        assert "123.5" in text or "123.4" in text
+        assert "30 of 36 plots standing" in text and "Replant 3 plots" in text
+        page.keyboard.press("Escape")
+        assert page.query_selector("#summary-card") is None
+        browser.close()
+        browser, page = open_phone(p, base)
+        assert page.query_selector("#summary-card") is None
+        assert '"plots": 36' in page.evaluate("window.pyodide.globals.get('summary_card_json')()")
+        browser.close()

@@ -147,5 +147,61 @@
   PHONE.addEventListener("change", applyArc);
   applyArc();
 
+  // --- R4-CAMO-6: the installed app shows the forest's last state before the game boots ---------------------------
+  var CARD_KEY = "canopy-summary-v1";
+
+  function installed() {
+    return window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+  }
+
+  function showSummaryCard() {
+    if (!PHONE.matches || !installed()) return;
+    var data = null;
+    try { data = JSON.parse(stored(CARD_KEY)); } catch (e) { data = null; }
+    if (!data || typeof data.standing !== "number") return; // nothing saved yet on this phone
+    var card = document.createElement("div");
+    card.id = "summary-card";
+    card.className = "summary-card";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-labelledby", "summary-card-title");
+    card.innerHTML = '<div class="summary-card-box"><h2 id="summary-card-title">Your forest, last time</h2>' +
+      "<dl><dt>Standing forest value</dt><dd data-part=\"standing\"></dd>" +
+      "<dt>Forest health</dt><dd data-part=\"health\"></dd>" +
+      "<dt>Next contract</dt><dd data-part=\"contract\"></dd></dl>" +
+      '<button type="button">Go to the forest</button></div>';
+    function fill(part, text) { card.querySelector('[data-part="' + part + '"]').textContent = text; }
+    fill("standing", data.standing.toFixed(1));
+    fill("health", Number(data.upright) + " of " + Number(data.plots) + " plots standing");
+    fill("contract", typeof data.contract === "string" && data.contract ? data.contract : "No open contract");
+    var close = card.querySelector("button");
+    function dismiss() {
+      card.remove();
+      document.removeEventListener("keydown", onKey, true);
+    }
+    function onKey(e) {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      dismiss();
+    }
+    close.addEventListener("click", dismiss);
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(card);
+    close.focus();
+  }
+
+  function keepSummary() {
+    var fn = window.pyodide && window.pyodide.globals.get("summary_card_json");
+    if (fn) store(CARD_KEY, fn());
+  }
+  showSummaryCard();
+  // The first write waits, so a signed-in save has had time to load over the fresh forest.
+  window.setTimeout(function () {
+    keepSummary();
+    window.setInterval(keepSummary, 5000);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) keepSummary(); });
+    window.addEventListener("pagehide", keepSummary);
+  }, 12000);
+
   buzzSetting();
 })();

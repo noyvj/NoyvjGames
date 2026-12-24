@@ -64,3 +64,15 @@
   /* The longest toolbar pickers must not push a 320px screen sideways. */
   .grid-size-label, .grid-size-label select { max-width: 100%; min-width: 0; }
 }
+
+/* R4-CAMO-6: the installed app's summary card (only ever built on a phone). */
+.summary-card:not([hidden]) {
+  position: fixed; inset: 0; z-index: 9995;
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+  background: rgba(6, 14, 10, 0.88);
+}
+.summary-card-box { width: 100%; max-width: 340px; padding: 1.1rem; border-radius: 14px; border: 2px solid #9bc873; background: #14221a; color: #f0f4ee; }
+.summary-card-box h2 { margin: 0 0 0.6rem; font-size: 1.15rem; color: inherit; }
+.summary-card-box dt { margin-top: 0.5rem; font-size: 0.75rem; opacity: 0.8; }
+.summary-card-box dd { margin: 0.1rem 0 0; font-size: 1.05rem; }
+.summary-card-box button { width: 100%; min-height: 48px; margin-top: 1rem; font-size: 1rem; }
