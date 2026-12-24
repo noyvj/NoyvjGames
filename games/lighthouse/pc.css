@@ -192,3 +192,16 @@ html[data-layout="pc"]:not([data-reduced-motion="true"]):not([data-effects="off"
 html[data-layout="pc"] #scene-wrap:hover > #scene,
 html[data-layout="pc"] #scene-wrap:focus-within > #scene { animation-play-state: paused; }
 @keyframes pc-drift { from { transform: scale(1.04) translate(-0.9%, 0.4%); } to { transform: scale(1.04) translate(0.9%, -0.4%); } }
+
+/* R4-LHPC-9: cinema framing and film grain */
+html[data-layout="pc"] #pc-cinema { border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.6rem; margin: 0.4rem 0; }
+html[data-layout="pc"] #pc-cinema label { margin-right: 0.6rem; }
+/* on a short window the framed picture narrows (bars at the sides too) rather than losing its shape */
+html[data-layout="pc"][data-cinema] #pc-stage > #scene-panel { flex: 0 0 auto; }
+html[data-layout="pc"][data-cinema] #scene-wrap { background: #000; padding: 14px 0; border-radius: 4px; }
+html[data-layout="pc"][data-cinema="16:9"] #pc-stage > #scene-panel .scene { aspect-ratio: 16 / 9; width: min(100%, calc(max(10rem, 100vh - 38rem) * 16 / 9)); height: auto; max-height: none; flex: 0 0 auto; align-self: center; }
+html[data-layout="pc"][data-cinema="21:9"] #pc-stage > #scene-panel .scene { aspect-ratio: 21 / 9; width: min(100%, calc(max(10rem, 100vh - 38rem) * 21 / 9)); height: auto; max-height: none; flex: 0 0 auto; align-self: center; }
+html[data-layout="pc"] .pc-grain { display: none; position: absolute; inset: 0; pointer-events: none; opacity: 0.22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+html[data-layout="pc"][data-grain="on"]:not([data-effects="off"]) .pc-grain { display: block; }
+html[data-layout="pc"][data-grain="on"]:not([data-reduced-motion="true"]):not([data-effects="off"]) .pc-grain { animation: pc-grain 0.6s steps(3) infinite; }
+@keyframes pc-grain { from { background-position: 0 0; } to { background-position: 47px 89px; } }

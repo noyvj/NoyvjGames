@@ -757,3 +757,54 @@ window.lighthousePcScene = {
   });
   document.addEventListener("lighthouse-view", function (e) { lens(e.detail); });
 })();
+
+/* R4-LHPC-9: cinema framing in Settings: black bars round a 16:9 or 21:9 picture, and film grain if you like it. */
+(function () {
+  "use strict";
+  var KEY = "lighthouse-pc-cinema";
+  var state = { frame: "off", grain: false };
+  try {
+    var saved = JSON.parse(window.localStorage.getItem(KEY));
+    if (saved && (saved.frame === "16:9" || saved.frame === "21:9")) state.frame = saved.frame;
+    state.grain = Boolean(saved && saved.grain === true);
+  } catch (e) { /* first visit */ }
+
+  function apply() {
+    var root = document.documentElement;
+    if (state.frame === "off") root.removeAttribute("data-cinema"); else root.setAttribute("data-cinema", state.frame);
+    if (state.grain) root.setAttribute("data-grain", "on"); else root.removeAttribute("data-grain");
+  }
+  function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* kept for this visit */ } apply(); }
+  apply();
+
+  window.addEventListener("load", function () {
+    var panel = document.getElementById("settings-panel");
+    var wrap = document.getElementById("scene-wrap");
+    if (!panel || !wrap) return;
+    var grain = document.createElement("div");
+    grain.className = "pc-grain";
+    grain.setAttribute("aria-hidden", "true");
+    wrap.appendChild(grain);
+    var set = document.createElement("fieldset");
+    set.id = "pc-cinema";
+    set.className = "settings-row";
+    set.innerHTML = "<legend>Cinema framing</legend>" +
+      [["off", "Off"], ["16:9", "16:9"], ["21:9", "21:9"]].map(function (o) {
+        return '<label><input type="radio" name="pc-cinema-frame" value="' + o[0] + '"> ' + o[1] + "</label>";
+      }).join(" ") + ' <label><input type="checkbox" id="pc-cinema-grain"> Film grain (off with effects off)</label>';
+    var before = panel.querySelector(".phone-settings");
+    panel.insertBefore(set, before);
+    var box = set.querySelector("#pc-cinema-grain");
+    function show() {
+      set.querySelector('input[value="' + state.frame + '"]').checked = true;
+      box.checked = state.grain;
+    }
+    set.addEventListener("change", function (e) {
+      if (e.target === box) state.grain = box.checked; else state.frame = e.target.value;
+      save();
+    });
+    var reset = document.getElementById("display-reset-button");
+    if (reset) reset.addEventListener("click", function () { state = { frame: "off", grain: false }; save(); show(); });
+    show();
+  });
+})();

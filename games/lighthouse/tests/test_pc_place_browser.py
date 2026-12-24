@@ -91,3 +91,26 @@ def test_c_cycles_the_three_camera_views(base):
         assert "the sea" in page.inner_text("#pc-camera-button") and page.evaluate(box) == "0 0 900 420"
         assert page.get_attribute("#pc-hot-clockwork", "display") is None and page.page_errors == []
         browser.close()
+
+
+def test_cinema_framing_and_grain_are_chosen_in_settings_and_remembered(base):
+    ratio = "(() => { const r = document.getElementById('scene').getBoundingClientRect(); return r.width / r.height; })()"
+    grain = "getComputedStyle(document.querySelector('.pc-grain')).display"
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base, 1600, 1000)
+        page.evaluate("document.getElementById('settings-toggle-button').click()")
+        assert page.is_checked("#pc-cinema input[value='off']") and page.evaluate(grain) == "none"
+        page.check("#pc-cinema input[value='16:9']")
+        assert abs(page.evaluate(ratio) - 16 / 9) < 0.05
+        page.check("#pc-cinema input[value='21:9']")
+        assert abs(page.evaluate(ratio) - 21 / 9) < 0.08
+        page.check("#pc-cinema-grain")
+        assert page.evaluate(grain) == "block"
+        page.set_viewport_size({"width": 1280, "height": 800})       # a short window keeps the shape too
+        assert abs(page.evaluate(ratio) - 21 / 9) < 0.08
+        page.uncheck("#effects-checkbox")
+        assert page.evaluate(grain) == "none"
+        page.reload()
+        page.wait_for_selector("#pc-cinema", state="attached", timeout=90000)
+        assert page.get_attribute("html", "data-cinema") == "21:9" and page.page_errors == []
+        browser.close()
