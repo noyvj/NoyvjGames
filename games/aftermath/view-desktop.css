@@ -43,3 +43,28 @@ html[data-layout="pc"] .view-key:disabled { opacity: 0.45; cursor: default; }
 html[data-layout="pc"] .view-key:focus-visible { outline: 3px solid #ffd666; outline-offset: 2px; }
 html[data-layout="pc"] .view-key.view-lit { background: #ffd666; color: #201600; border-color: #fff; opacity: 1; }
 html[data-theme="light"][data-layout="pc"] #view-hotbar { background: rgba(238, 242, 248, 0.96); }
+
+/* The shared hover card (skill map nodes, schedule slots). */
+html[data-layout="pc"] #view-card {
+  position: fixed;
+  z-index: 1400;
+  width: 19rem;
+  max-width: calc(100vw - 16px);
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(216, 164, 92, 0.6);
+  border-radius: 10px;
+  background: #16151d;
+  color: #f1eee6;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+html[data-layout="pc"] #view-card p { margin: 0.15rem 0; }
+html[data-layout="pc"] #view-card .view-card-title { font-weight: 700; font-size: 0.95rem; }
+html[data-layout="pc"] #view-card .view-card-note { opacity: 0.8; }
+html[data-theme="light"][data-layout="pc"] #view-card { background: #fbf6ec; color: #1b1710; }
+
+/* R4-AFPC-1: a roomier window for the map. */
+html[data-layout="pc"] .pc-window-frame:has(> #pc-skillmap-panel) { width: min(1200px, 94vw); max-height: 92vh; }
+html[data-layout="pc"] .pc-window-frame .skill-map-viewport { height: min(46rem, 64vh); cursor: grab; }
