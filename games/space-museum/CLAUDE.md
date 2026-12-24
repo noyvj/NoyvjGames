@@ -15,7 +15,7 @@ Source: the Quick ideas round (C4), owner-approved: "curate a museum of objects 
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Catalogue builder, tags, brief checks, layout rules, solver proof that every brief is satisfiable from finds alone, 4 rooms | Not started |
+| 1 | Engine | Catalogue builder, tags, brief checks, layout rules, solver proof that every brief is satisfiable from finds alone, 4 rooms | Done |
 | 2 | Room UI | SVG rooms, drag and keyboard placing, object cards, lamp, tray, save contract. Playable slice | Not started |
 | 3 | All 12 rooms and finds | Remaining rooms, 36 arrangements, museum finds, labels, Floor Plan, three-goals strip, hint ladder | Not started |
 | 4 | Site objects | Reader for other games' saves, donations shelf, new-arrivals tray, missing-object repair. First complete game | Not started |

@@ -4,9 +4,7 @@ Updated after every milestone. Read `planning/space-museum-plan.md`, `CLAUDE.md`
 
 ## Done
 - Folder started with `scripts/new_game.py`.
+- M1 Engine: catalogue (24 starters, 40 finds, minting), briefs, layout, solver, rooms 1-4, proof tool `tools/brief_solver.py`.
 
 ## Next
-- M1 Engine.
-
-## Open problems / notes
-- (none yet)
+- M2 Room UI.
