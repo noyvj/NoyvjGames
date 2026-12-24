@@ -1,5 +1,5 @@
-"""R4-HEPC: read-only snapshots for the Desktop page's extra views (the paddocks on the farm, the gauge cards, the unchecked farm). Nothing here changes
-the farm or the save.
+"""R4-HEPC: snapshots for the Desktop page's extra views (the paddocks on the farm, the gauge cards, the unchecked
+farm, the three-round planner). Only desk_commit() changes the farm; everything else just reads it.
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
 
@@ -11,9 +11,12 @@ from herd_rules import (
     MAX_PRESSURE, PLANT_PIVOT_COST, PLANT_PIVOT_FRACTION_PER_UNIT,
 )
 from herd_model import clone_farm, pressure_scale
+from herd_buyundo import tracked
+from herd_achievements import _check_new_achievements_for_toast
 from herd_blind import blind_hidden
-from herd_purchases import purchase_needs_confirm
-from herd_planner import _plan_buy
+from herd_purchases import _buy_bar_changed, purchase_needs_confirm
+from herd_planner import PLAN_LEVERS, _plan_buy, project_plan
+from herd_renderer import render
 
 # (lever, the place on the farm it lives, the id of its real button on the page)
 PADDOCKS = (
@@ -178,3 +181,68 @@ def desk_baseline():
             "yourFunds": funds, "yourMethane": farm.methane if now else farm.methane_history[index],
         })
     return json.dumps({"hidden": False, "rows": rows})
+
+
+# --- HEPC-7: plan three rounds, see the methane line, then commit this round ---------------------------------------
+PLAN_ROUNDS = 3
+PLAN_MOST = 20  # of one lever in one round
+
+
+def _plan_steps(columns_json):
+    """[[offset, lever, count], ...] from the page's three columns ({lever: count}); anything else is ignored."""
+    try:
+        columns = json.loads(columns_json)
+    except (TypeError, ValueError):
+        return []
+    steps = []
+    for offset, column in enumerate(columns[:PLAN_ROUNDS] if isinstance(columns, list) else []):
+        if not isinstance(column, dict):
+            continue
+        for key in PLAN_LEVERS:
+            count = column.get(key)
+            if isinstance(count, int) and not isinstance(count, bool) and count > 0:
+                steps.append([offset, key, min(PLAN_MOST, count)])
+    return steps
+
+
+def desk_plan(columns_json):
+    """Total methane now and after each of the next three rounds, with the plan and with no purchases, plus what the
+    first column would cost. A copy of the farm is played; the farm itself is untouched."""
+    farm = runstate.farm
+    steps = _plan_steps(columns_json)
+    result = project_plan(steps, PLAN_ROUNDS)
+    twin = clone_farm(farm)
+    for offset, key, count in steps:
+        if offset == 0:
+            for _ in range(count):
+                if not _plan_buy(twin, key):
+                    break
+    return json.dumps({
+        "round": farm.round_number,
+        "levers": [[key, LEVER_LABELS[key]] for key in PLAN_LEVERS],
+        "plan": [farm.methane] + [row["methane"] for row in result["rows"]],
+        "idle": [farm.methane] + [row["methane"] for row in result["idle"]],
+        "funds": [farm.funds] + [row["funds"] for row in result["rows"]],
+        "skipped": result["skipped"], "cost": farm.funds - twin.funds,
+    })
+
+
+def desk_commit(columns_json):
+    """Buys the first column (this round's) exactly as the buttons would, one unit at a time. Returns units bought."""
+    bought = 0
+    for offset, key, count in _plan_steps(columns_json):
+        if offset:
+            continue
+
+        def buy(key=key, count=count):
+            for _ in range(count):
+                if not _plan_buy(runstate.farm, key):
+                    return
+
+        before = len(runstate.farm.lever_log)
+        tracked(buy)
+        bought += len(runstate.farm.lever_log) - before
+    _buy_bar_changed()
+    render()
+    _check_new_achievements_for_toast()
+    return bought

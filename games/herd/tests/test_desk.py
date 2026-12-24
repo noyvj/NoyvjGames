@@ -72,3 +72,16 @@ def test_a_blind_run_gives_nothing_away(game_env):
     game = game_env.module
     game.farm.blind_run = True
     assert json.loads(game.desk_baseline()) == {"hidden": True, "rows": []}
+
+
+def test_planning_touches_nothing_and_committing_buys_only_this_round(game_env):
+    game = game_env.module
+    game.farm.funds = 500
+    columns = json.dumps([{"herd": 2, "capture": 1}, {"herd": 1}, {"nonsense": 3}])
+    plan = json.loads(game.desk_plan(columns))
+    assert len(plan["plan"]) == 4 and plan["cost"] > 0 and plan["plan"][-1] > 0
+    assert game.farm.herd_size == 0 and game.farm.funds == 500
+    assert game.desk_commit(columns) == 3
+    assert game.farm.herd_size == 2 and game.farm.decoupling_investment["capture"] == 1
+    assert game.farm.funds == 500 - plan["cost"]
+    assert json.loads(game.desk_plan("not json"))["cost"] == 0

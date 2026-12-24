@@ -203,3 +203,18 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 .desk-dock-body { overflow-y: auto; min-height: 0; }
 .desk-dock-body p { margin: 0.3rem 0; }
 .pc-window-bar .desk-dock-button { margin: 0 0.5rem 0 auto; width: auto; font: inherit; font-size: 0.8rem; padding: 0.25rem 0.6rem; border-radius: 8px; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); background: none; color: inherit; cursor: pointer; }
+
+/* --- R4-HEPC: windows added by pc-tools.js -------------------------------------------------- */
+.desk-panel { font-size: 0.85rem; }
+.desk-hint { font-size: 0.8rem; opacity: 0.85; margin: 0.35rem 0; }
+.desk-scroll { max-height: 48vh; overflow: auto; }
+.desk-table { width: 100%; border-collapse: collapse; }
+.desk-table th, .desk-table td { padding: 0.25rem 0.45rem; text-align: left; border-bottom: 1px solid rgba(140, 160, 255, 0.2); }
+.desk-plan input { width: 4.5rem; font: inherit; padding: 0.15rem 0.3rem; }
+.desk-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0; }
+.desk-tools button { width: auto; margin: 0; }
+.desk-plan-chart svg { width: 100%; max-height: 11rem; }
+.desk-plan-chart text { fill: currentColor; font-size: 11px; }
+.desk-line-plan { stroke: #4f7df0; stroke-width: 2.5; }
+.desk-line-idle { stroke: #d9822b; stroke-width: 2; stroke-dasharray: 7 4; }
+.desk-plan-dot { fill: #4f7df0; }

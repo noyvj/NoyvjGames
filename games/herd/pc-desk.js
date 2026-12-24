@@ -95,8 +95,24 @@
     if (e.key === "Escape" && card && !card.hidden) { e.__pcMenuOpened = true; hideCard(); }
   }, true);
 
+  // A Desktop window with its Menu button, made before the shell starts so it gets a frame like the others.
+  function windowPanel(id, title, label, group, onShow) {
+    const panel = el("div", { id, class: "section desk-panel" });
+    panel.hidden = true;
+    const button = el("button", {
+      type: "button", id: id + "-button", class: "secondary", text: label,
+      onclick: () => { panel.hidden = !panel.hidden; },
+    });
+    document.getElementById("game").append(button, panel);
+    (window.NOYVJ_PC_WINDOWS = window.NOYVJ_PC_WINDOWS || []).push({ panel: id, toggle: button.id, title });
+    const menu = ((window.NOYVJ_PC_TOOLBAR || {}).menu || []).find((g) => g.heading === group);
+    if (menu) menu.ids.push(button.id);
+    if (onShow) new MutationObserver(() => { if (!panel.hidden) onShow(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    return panel;
+  }
+
   const fixed = (v) => (Math.round(v * 10) / 10).toLocaleString("en-US");
-  window.HerdDesk = { el, load, store, py, onRender, refresh, hoverCard, hideCard, fixed };
+  window.HerdDesk = { el, load, store, py, onRender, refresh, hoverCard, hideCard, windowPanel, fixed };
 
   // --- HEPC-1: paddocks on the farm ---------------------------------------------------------------------------------
   const FARM_KEY = "herd-desk-farm-levers";
