@@ -42,6 +42,8 @@
   let dots = [];        // {node, path, start}
   let frame = 0;
   let ui = null;
+  let past = null;      // R4-DRPC-8: the numbers of an earlier round while the timeline shows it
+  const HALF = { hall: [58, 40], home: [38, 40], school: [42, 36], depot: [46, 30], community: [28, 22] };
 
   // ---- the numbers, turned into a town (also used by the tests) ------------------------------
   function layout(d) {
@@ -118,8 +120,10 @@
   }
   function lightChoice() {
     const v = ui.light.value;
-    return v === "round" ? PHASES[(Math.max(1, data.round) - 1) % PHASES.length] : PHASES[Number(v)] || PHASES[1];
+    return v === "round" ? PHASES[(Math.max(1, shown().round) - 1) % PHASES.length] : PHASES[Number(v)] || PHASES[1];
   }
+
+  function shown() { return past || data; }
 
   // ---- drawing -------------------------------------------------------------------------------
   function el(tag, attrs, parent) {
@@ -144,12 +148,14 @@
 
   function draw() {
     if (!ui || !data || ui.panel.hidden) return;
-    const town = layout(data);
+    const d = shown();
+    const town = layout(d);
     const [name, sky, ground, wash, washAlpha, lit] = lightChoice();
     stopDots();
+    const held = ui.svg.contains(document.activeElement) ? Number(document.activeElement.getAttribute("data-i")) : -1;
     ui.svg.textContent = "";
     buildings = [];
-    const back = el("g", {}, ui.svg);
+    const back = el("g", { "aria-hidden": "true" }, ui.svg);
     el("rect", { x: 0, y: 0, width: W, height: H, fill: ground }, back);
     el("rect", { x: 0, y: 0, width: W, height: 70, fill: sky }, back);
     if (name === "Night") el("circle", { cx: 1120, cy: 35, r: 18, fill: "#f4f1d0" }, back);
@@ -166,14 +172,14 @@
     el("rect", { x: 4, y: ROAD_Y - 34, width: 12, height: 68, fill: "#e8e4d4" }, back);
     label(back, 58, ROAD_Y + 34, "Arrivals", 14);
 
-    const things = el("g", {}, ui.svg);
+    const things = el("g", { "aria-hidden": "true" }, ui.svg);
     const glow = [];
     // reception hall: a long tent, a different shape from every home, with its head count
     el("path", { d: `M${HALL.x - 56} ${HALL.y + 22} L${HALL.x - 40} ${HALL.y - 22} L${HALL.x + 40} ${HALL.y - 22} L${HALL.x + 56} ${HALL.y + 22} Z`,
       fill: "#e7dcc0", stroke: "#1d1b22", "stroke-width": 2 }, things);
     label(things, HALL.x, HALL.y - 30, "Reception hall");
     label(things, HALL.x, HALL.y + 8, String(Math.round(town.waiting)), 18);
-    buildings.push({ name: "Reception hall", x: HALL.x, y: HALL.y,
+    buildings.push({ type: "hall", index: 0, people: town.waiting, name: "Reception hall", x: HALL.x, y: HALL.y,
       detail: `${Math.round(town.waiting)} people beyond the region's capacity` });
 
     town.homes.forEach((h, i) => {
@@ -182,7 +188,7 @@
       el("rect", { x: h.x - 30, y: h.y + 22, width: 60, height: 6, fill: "#f6f3ea", stroke: "#1d1b22", "stroke-width": 1 }, things);
       el("rect", { x: h.x - 30, y: h.y + 22, width: 60 * (h.places ? h.people / h.places : 0), height: 6, fill: "#1d1b22" }, things);
       glow.push([h.x - 22, h.y - 8, 3, lit && h.people > 0]);
-      buildings.push({ name: `Home ${i + 1} of ${town.homes.length}`, x: h.x, y: h.y,
+      buildings.push({ type: "home", index: i, people: h.people, places: town.places, name: `Home ${i + 1} of ${town.homes.length}`, x: h.x, y: h.y,
         detail: `${Math.round(h.people)} of ${Math.round(h.places)} places filled` });
     });
     town.schools.forEach((s, i) => {
@@ -190,23 +196,23 @@
       el("path", { d: `M${s.x} ${s.y - 22} L${s.x} ${s.y - 46} L${s.x + 18} ${s.y - 40} L${s.x} ${s.y - 34}`, fill: "#2c5f8a", stroke: "#1d1b22", "stroke-width": 2 }, things);
       label(things, s.x, s.y + 17, "School", 13);
       glow.push([s.x - 30, s.y - 14, 4, lit]);
-      buildings.push({ name: `Learning centre ${i + 1} of ${town.schools.length}`, x: s.x, y: s.y, detail: "Integration Services" });
+      buildings.push({ type: "school", index: i, name: `Learning centre ${i + 1} of ${town.schools.length}`, x: s.x, y: s.y, detail: "Integration Services" });
     });
     town.depots.forEach((p, i) => {
       el("rect", { x: p.x - 36, y: p.y - 10, width: 48, height: 32, fill: "#c8c6cf", stroke: "#1d1b22", "stroke-width": 2 }, things);
       el("circle", { cx: p.x + 26, cy: p.y - 14, r: 16, fill: "#9fb6c4", stroke: "#1d1b22", "stroke-width": 2 }, things);
       el("line", { x1: p.x + 26, y1: p.y + 2, x2: p.x + 26, y2: p.y + 22, stroke: "#1d1b22", "stroke-width": 3 }, things);
       label(things, p.x - 12, p.y + 12, "Works", 13);
-      buildings.push({ name: `Works depot ${i + 1} of ${town.depots.length}`, x: p.x, y: p.y, detail: "Infrastructure" });
+      buildings.push({ type: "depot", index: i, name: `Works depot ${i + 1} of ${town.depots.length}`, x: p.x, y: p.y, detail: "Infrastructure" });
     });
     town.community.forEach((c, i) => {
       el("path", { d: `M${c.x - 24} ${c.y + 14} A24 26 0 0 1 ${c.x + 24} ${c.y + 14} Z`, fill: "#d9c5ea", stroke: "#1d1b22", "stroke-width": 2 }, things);
       label(things, c.x, c.y + 10, "Hall", 12);
-      buildings.push({ name: `Community space ${i + 1} of ${town.community.length}`, x: c.x, y: c.y, detail: "Community space" });
+      buildings.push({ type: "community", index: i, name: `Community space ${i + 1} of ${town.community.length}`, x: c.x, y: c.y, detail: "Community space" });
     });
 
     el("rect", { x: 0, y: 0, width: W, height: H, fill: wash, opacity: washAlpha, "pointer-events": "none" }, ui.svg);
-    const lights = el("g", {}, ui.svg);
+    const lights = el("g", { "aria-hidden": "true" }, ui.svg);
     for (const [x, y, count, on] of glow) windows(lights, x, y, count, on);
     const lamps = Math.min(24, town.depots.length * 3);   // Infrastructure lights the main road
     for (let i = 0; i < lamps; i += 1) {
@@ -215,14 +221,36 @@
     if (selected >= buildings.length) selected = -1;
     if (selected >= 0) ring(lights, buildings[selected]);
 
-    const arrivals = arrivalDots(data, town);
-    const layer = el("g", { class: "townview-dots" }, ui.svg);
+    const arrivals = arrivalDots(d, town);
+    const layer = el("g", { class: "townview-dots", "aria-hidden": "true" }, ui.svg);
     dots = arrivals.list.map((a, i) => {
       const end = a.path[a.path.length - 1];
       const node = el("circle", { r: 8, cx: end[0], cy: end[1], fill: "#ffffff", stroke: "#14121a", "stroke-width": 3 }, layer);
       return { node: node, path: a.path, start: i * STAGGER_MS };
     });
-    summarise(town, arrivals, name);
+    // One clear, focusable target on top of each building, in reading order (hall, homes, centres, depots, halls).
+    const hits = el("g", { class: "townview-hits" }, ui.svg);
+    buildings.forEach((b, i) => {
+      const [hw, hh] = HALF[b.type];
+      el("rect", { x: b.x - hw, y: b.y - hh - 6, width: hw * 2, height: hh * 2 + 6, rx: 8, fill: "transparent",
+        class: "townview-hit", "data-i": i, tabindex: "0", role: "button", "aria-label": `${b.name}: ${b.detail}` }, hits);
+    });
+    summarise(town, arrivals, name, d);
+    if (held >= 0) focusBuilding(Math.min(held, buildings.length - 1));
+    ui.panel.dispatchEvent(new CustomEvent("townview-drawn"));
+  }
+
+  function focusBuilding(i) {
+    const node = ui.svg.querySelector(`.townview-hit[data-i="${i}"]`);
+    if (node) node.focus({ preventScroll: true });
+  }
+
+  /** Pans (without zooming) until a building is inside the picture. */
+  function reveal(b) {
+    const h = view.w * H / W;
+    if (b.x - 50 < view.x || b.x + 50 > view.x + view.w) view.x = b.x - view.w / 2;
+    if (b.y - 50 < view.y || b.y + 50 > view.y + h) view.y = b.y - h / 2;
+    applyView();
   }
 
   function ring(parent, b) {
@@ -232,15 +260,15 @@
 
   function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
 
-  function summarise(town, arrivals, phase) {
+  function summarise(town, arrivals, phase, d) {
     const moved = arrivals.list.length
-      ? `${Math.round(data.last_arrivals)} people arrived last round (each dot is up to ${arrivals.people}).`
+      ? `${Math.round(d.last_arrivals)} people arrived last round (each dot is up to ${arrivals.people}).`
       : "No arrivals yet.";
-    ui.summary.textContent = `Round ${data.round}, ${phase.toLowerCase()} light. ${plural(town.homes.length, "home", "homes")} `
-      + `house ${Math.round(town.housed)} of ${Math.round(data.housing)} places; ${Math.round(town.other)} more covered by other capacity; `
+    ui.summary.textContent = `${past ? "Looking back. " : ""}Round ${d.round}, ${phase.toLowerCase()} light. ${plural(town.homes.length, "home", "homes")} `
+      + `house ${Math.round(town.housed)} of ${Math.round(d.housing)} places; ${Math.round(town.other)} more covered by other capacity; `
       + `${Math.round(town.waiting)} waiting at the reception hall. `
       + `${plural(town.schools.length, "learning centre", "learning centres")}, ${plural(town.depots.length, "works depot", "works depots")}. `
-      + `Strain: ${data.strain}. ${moved}`;
+      + `Strain: ${d.strain}. ${moved}`;
     ui.replay.disabled = motionOff() || !arrivals.list.length;
     ui.replay.title = motionOff() ? "Motion is off (Reduce Motion, lite mode or Animation speed Off): the dots stand at their doors." : "";
   }
@@ -303,7 +331,11 @@
 
   function step(direction) {
     if (!buildings.length) return;
-    selected = selected < 0 ? (direction > 0 ? 0 : buildings.length - 1) : (selected + direction + buildings.length) % buildings.length;
+    select(selected < 0 ? (direction > 0 ? 0 : buildings.length - 1) : (selected + direction + buildings.length) % buildings.length);
+  }
+
+  function select(index) {
+    selected = index;
     draw();
     const b = buildings[selected];
     view.w = Math.min(view.w, 600);
@@ -370,14 +402,19 @@
   }
 
   function dragToPan(stage) {
-    let drag = null;
+    let drag = null, dragged = false;
     stage.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      try { stage.setPointerCapture(event.pointerId); } catch (e) { /* synthetic events */ }
+      dragged = false;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, sx: event.clientX, sy: event.clientY };
     });
     stage.addEventListener("pointermove", (event) => {
       if (!drag || event.pointerId !== drag.id) return;
+      if (!dragged) { // a small wobble is still a click on a building; only a real drag moves the map
+        if (Math.hypot(event.clientX - drag.sx, event.clientY - drag.sy) < 5) return;
+        dragged = true;
+        try { stage.setPointerCapture(event.pointerId); } catch (e) { /* synthetic events */ }
+      }
       const m = ui.svg.getScreenCTM();
       const scale = m && m.a ? m.a : 1;
       pan((drag.x - event.clientX) / scale, (drag.y - event.clientY) / scale);
@@ -387,6 +424,9 @@
     const end = () => { drag = null; };
     stage.addEventListener("pointerup", end);
     stage.addEventListener("pointercancel", end);
+    stage.addEventListener("click", (event) => {
+      if (dragged) { dragged = false; event.stopPropagation(); }
+    }, true);
     stage.addEventListener("wheel", (event) => {
       event.preventDefault();
       const [x, y] = worldPoint(event);
@@ -413,12 +453,12 @@
     stage.className = "townview-stage";
     stage.tabIndex = 0;
     stage.setAttribute("role", "group");
-    stage.setAttribute("aria-label", "Town map. Arrow keys pan, plus and minus zoom, 0 shows the whole town, square brackets step through the buildings.");
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true", focusable: "false" }, stage);
+    stage.setAttribute("aria-label", "Town map. Arrow keys pan, plus and minus zoom, 0 shows the whole town. Tab or square brackets step through the buildings; Enter opens one.");
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, focusable: "false" }, stage);
     const summary = paragraph("townview-summary");
     const live = paragraph("townview-building");
     live.setAttribute("role", "status");
-    const note = paragraph("", "panel-note", "A picture of your region, not a separate rule. Drag to move, scroll to zoom. The bar under each home shows how full it is.");
+    const note = paragraph("", "panel-note", "A picture of your region, not a separate rule. Drag to move, scroll to zoom, click a building to open it, right-click for actions, hold Shift over one to compare with the neighbour, Ctrl+F to find. The bar under each home shows how full it is.");
 
     ui = { panel: panel, stage: stage, svg: svg, summary: summary, live: live };
     ui.zoomIn = button(bar, "townview-zoom-in", "＋", "Zoom in", () => zoom(0.8));
@@ -431,6 +471,20 @@
     body.append(bar, stage, summary, live, note);
     stage.addEventListener("keydown", onKey);
     dragToPan(stage);
+    svg.addEventListener("focusin", (event) => {
+      const b = buildings[Number(event.target.getAttribute("data-i"))];
+      if (!b) return;
+      reveal(b);
+      live.textContent = `${b.name}: ${b.detail}.`;
+    });
+    window.DriftTownView.api = {
+      ui: ui, bar: bar, stage: stage, svg: svg, draw: draw, select: select, focus: focusBuilding, zoom: zoom,
+      mark: (i) => { selected = i; draw(); reveal(buildings[i]); },
+      buildings: () => buildings, shown: shown, isPast: () => !!past,
+      showPast: (frame) => { past = frame; if (!panel.hidden) draw(); },
+      layoutOf: layout,
+    };
+    document.dispatchEvent(new CustomEvent("townview-ready"));
 
     toggle.hidden = false;
     toggle.setAttribute("aria-expanded", "false");
@@ -470,6 +524,8 @@
   /** drift_visuals.push_townview() calls this after every redraw of the game. */
   window.driftTownView = function (json) {
     const next = JSON.parse(json);
+    if (data && next.round !== data.round) past = null;
+    document.dispatchEvent(new CustomEvent("drift-redraw"));
     const same = data && JSON.stringify(data) === JSON.stringify(next);
     const advanced = data && next.round === data.round + 1;
     data = next;

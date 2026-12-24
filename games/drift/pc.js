@@ -84,9 +84,11 @@ document.addEventListener("keydown", (e) => {
   else setTimeout(start, 0);
 })();
 
-// I-7: the Town view (townview.js) is a Desktop-only picture, so only this file loads it.
-(function () {
+// I-7: the Town view (townview.js) is a Desktop-only picture, so only this file loads it, with the other
+// Desktop tools (R4-DRPC). async=false keeps them running in this order.
+["townview.js", "desktop-core.js", "desktop-town.js"].forEach((name) => {
   const tag = document.createElement("script");
-  tag.src = "townview.js";
+  tag.src = name;
+  tag.async = false;
   document.head.appendChild(tag);
-})();
+});
