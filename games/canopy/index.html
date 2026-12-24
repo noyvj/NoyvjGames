@@ -96,6 +96,8 @@
 <script src="../../shared/mobile-hud.js"></script>
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/confirm-dialog.js"></script>
+<link rel="stylesheet" href="../../shared/difficulty.css">
+<script src="../../shared/difficulty.js"></script>
 <script src="settings.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -186,6 +188,7 @@
       <button id="reset-session-button" class="secondary" type="button">🔄 Reset Session</button>
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
+    <div id="difficulty-slot"></div>
     <!-- W-2: pause and 1x/2x/4x, mounted by shared/time-controls.js; game.py hands it the tick. -->
     <div id="time-controls"></div>
     <div id="howto-panel" class="section" hidden></div>

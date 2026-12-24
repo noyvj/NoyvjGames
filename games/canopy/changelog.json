@@ -1,6 +1,10 @@
 {
   "changelog": [
     {
+      "date": "2026-12-24",
+      "entry": "A difficulty choice: Easy, Normal or Hard. Normal is the game as before. Easy switches the Coach hints on; Hard is the Forest ranger rule you already had in the menu, which starts a new forest and asks first if yours has been played."
+    },
+    {
       "date": "2026-10-12",
       "entry": "New: a Today's run button at the top of the Expedition panel. It starts an Expedition on the UTC date's seed, so everyone who plays it that day gets the same map of rich soil, thin soil and bare plots. Starting it asks first if you would give up a forest, and pressing it while that very run is under way changes nothing. Finishing the twelve seasons counts once for the day in the hub's Today strip. A day you skip costs nothing."
     },
