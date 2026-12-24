@@ -85,6 +85,8 @@ def move_item(req):
         return False, "That is not standing in the room."
     if col is None or row is None:
         return False, "That is the edge of the room."
+    if col in (3, 4) and row in (2, 3):
+        return False, "%s is standing there." % runs.name_of(char)
     if any(other != item and cell == (col, row) for other, cell in cells.items()):
         return False, "Something is already there."
     S["spots"].setdefault(char, {})[item] = [col, row]

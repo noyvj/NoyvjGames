@@ -106,6 +106,7 @@ def test_things_in_the_room_snap_to_free_cells_and_old_homes_look_the_same():
     assert 'data-item="blanket" data-col="0" data-row="3"' in out["room"] and 'data-note="Sunny' in out["room"]
     assert not call(action="move_item", id="mug", col=0, row=3)["ok"]           # the blanket is there
     assert not call(action="move_item", id="mug", col=8, row=0)["ok"]
+    assert not call(action="move_item", id="mug", col=3, row=3)["ok"]           # nothing hides behind the person
     out = call(action="move_item", id="mug", col=5, row=4, want=["room"])
     assert 'data-item="mug" data-col="5" data-row="4"' in out["room"]
     saved = game.get_state()
