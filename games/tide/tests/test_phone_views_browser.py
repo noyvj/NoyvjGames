@@ -70,3 +70,20 @@ def test_advance_sits_bottom_centre_with_a_ring_of_seasons_left(base):
         page.wait_for_selector(".tide-ring-count", state="hidden")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_edge_gauge_stays_in_view_and_names_the_flood_line(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320)
+        assert "next row floods at 15" in page.get_attribute("#tide-gauge", "aria-label")
+        for _ in range(3):
+            page.click("#advance-season-button")
+        assert "Sea level 15" in page.get_attribute("#tide-gauge", "aria-label")
+        page.evaluate("window.scrollTo(0, 900)")
+        box = page.locator("#tide-gauge").bounding_box()
+        assert box["x"] == 0 and box["y"] == 56 and box["width"] <= 16
+        page.click("#tide-gauge")
+        assert page.is_visible("#tide-gauge-text")
+        assert page.evaluate("document.documentElement.scrollWidth") <= 320
+        assert page.page_errors == []
+        browser.close()

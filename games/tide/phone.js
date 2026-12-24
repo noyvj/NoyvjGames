@@ -200,6 +200,36 @@
     });
   }
 
+  // ---- R4-TIMO-3: a slim sea-level gauge on the screen edge, with the next flood line marked --------------------------
+  const gaugeFill = el("span", { class: "tide-gauge-fill", "aria-hidden": "true" });
+  const gaugeLine = el("span", { class: "tide-gauge-line", "aria-hidden": "true" });
+  const gauge = button("", { id: "tide-gauge", class: "tide-gauge tide-phone-only", "aria-expanded": "false" }, () => {
+    const open = bubble.hidden;
+    bubble.hidden = !open;
+    gauge.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  gauge.append(gaugeFill, gaugeLine);
+  const bubble = el("p", { id: "tide-gauge-text", class: "tide-gauge-text tide-phone-only", role: "status" });
+  bubble.hidden = true;
+  document.body.append(gauge, bubble);
+  gauge.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { bubble.hidden = true; gauge.setAttribute("aria-expanded", "false"); }
+  });
+  T.onRender(() => {
+    const data = T.data;
+    // The top of the gauge is the sea level that floods the last row.
+    const top = Math.max.apply(null, data.thresholds);
+    const part = (level) => Math.max(0, Math.min(100, (level / top) * 100)) + "%";
+    gaugeFill.style.height = part(data.sea_level);
+    const next = data.next_flood;
+    gaugeLine.hidden = next == null;
+    if (next != null) gaugeLine.style.bottom = part(next);
+    const words = "Sea level " + Math.round(data.sea_level)
+      + (next == null ? ". Every row is under water." : ". The next row floods at " + Math.round(next) + ".");
+    gauge.setAttribute("aria-label", "Sea-level gauge. " + words);
+    bubble.textContent = words;
+  });
+
   T.phone = { read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
 })();

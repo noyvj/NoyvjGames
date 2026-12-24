@@ -41,3 +41,17 @@ html.tide-phone body { padding-bottom: 210px; }
 /* The floating theme and story buttons move up clear of the dock. */
 html.tide-phone #theme-toggle-floating { bottom: 188px !important; }
 html.tide-phone #story-toggle { bottom: 240px !important; }
+
+/* R4-TIMO-3: the sea-level gauge, fixed to the screen edge so it stays in view while the page scrolls. */
+.tide-gauge { display: none; }
+html.tide-phone .tide-gauge { display: block; position: fixed; left: 0; top: 56px; bottom: 300px; width: 14px; min-width: 0;
+  min-height: 120px; margin: 0; padding: 0; z-index: 160; overflow: visible; border-radius: 0 8px 8px 0;
+  border: 1px solid rgba(143, 196, 232, 0.6); background: rgba(20, 26, 48, 0.85); }
+html.tide-phone .tide-gauge::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 28px; }
+.tide-gauge-fill { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#8fc4e8, #2f6f9e);
+  border-radius: 0 0 7px 0; }
+.tide-gauge-line { position: absolute; left: 0; width: 20px; height: 3px; margin-bottom: -1px; background: #ff8a5c; }
+.tide-gauge-line[hidden] { display: none; }
+html.tide-phone .tide-gauge-text:not([hidden]) { position: fixed; left: 20px; top: 56px; z-index: 161; margin: 0; max-width: 70vw;
+  padding: 0.4rem 0.6rem; border-radius: 8px; background: #1b2233; color: #f2f5ff; font-size: 0.82rem; }
+html.tide-phone #game { padding-left: 1.1rem; }
