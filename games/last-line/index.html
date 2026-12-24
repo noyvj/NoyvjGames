@@ -36,6 +36,7 @@
     <h1>Last Line</h1>
   </div>
   <div class="game-toolbar">
+    <button id="campaign-button" type="button" aria-haspopup="dialog">Campaign</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">Your tower stands in a hedge maze that grows and dies back between waves. Read the forecast, set towers on the stone plinths, then send the wave. Nothing is timed.</p>
@@ -77,6 +78,7 @@
   <div class="play-area">
     <section id="board-panel" class="panel" aria-labelledby="board-heading">
       <h2 id="board-heading">The garden</h2>
+      <p id="board-sub" class="note"></p>
       <div class="board-wrap">
         <div id="board" class="board" role="group" aria-label="The garden, seen from above. Plinths are buttons." data-testid="last-line-board"></div>
         <div id="enemy-layer" class="enemy-layer" aria-hidden="true"></div>
@@ -90,6 +92,15 @@
         <button type="button" id="skip-button" data-testid="last-line-skip">Skip to end</button>
       </div>
       <p id="board-message" class="note board-message"></p>
+      <div id="result-card" class="result-card" hidden>
+        <h3 id="result-title"></h3>
+        <p id="result-text" class="note"></p>
+        <div class="run-row">
+          <button type="button" id="next-level-button" class="primary" data-testid="last-line-next-level" hidden>Next garden</button>
+          <button type="button" id="retry-button" data-testid="last-line-retry" hidden>Try this garden again</button>
+          <button type="button" id="endless-button" data-testid="last-line-result-new" hidden>New endless run</button>
+        </div>
+      </div>
       <div id="send-dock" class="send-dock">
         <button type="button" id="send-button" class="primary" data-testid="last-line-send">Send wave 1</button>
       </div>
@@ -122,6 +133,7 @@
 
   <section id="run-panel" class="panel" aria-labelledby="run-heading">
     <h2 id="run-heading">Run</h2>
+    <p id="campaign-summary" class="note"></p>
     <p class="note">This garden's code is <strong id="run-code">LASTLINE-START</strong>. The same code always grows the same hedge.</p>
     <div class="run-row">
       <button type="button" id="copy-code-button">Copy code</button>
@@ -154,10 +166,12 @@
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/mobile-dock.js"></script>
 <script src="../../shared/mobile-hud.js"></script>
+<script src="../../shared/level-select.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-board.js"></script>
 <script src="app-3-panel.js"></script>
 <script src="app-4-replay.js"></script>
+<script src="app-5-campaign.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

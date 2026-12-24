@@ -5,6 +5,7 @@ same towers and the same wave number give the same wave, so a run needs no luck.
 
 import seed as noyvj_seed
 
+import campaign
 import content
 import hedge
 import pads
@@ -196,3 +197,8 @@ class Run:
 def code_from_save(value):
     checked = noyvj_seed.validate(value, "last-line") if isinstance(value, str) else {"ok": False}
     return checked["seed"] if checked["ok"] else DEFAULT_SEED
+
+
+def level_run(level_id):
+    row = campaign.BY_ID[level_id]
+    return Run(row["seed"], dict(row["params"]), "level", level_id, row["gold"], row["lives"], campaign.wave_list(row))

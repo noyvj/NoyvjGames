@@ -10,6 +10,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   sell {pad}              take a tower down (full refund if it was bought since the last wave)
   send                    send the next wave: it is resolved at once and the reply carries its event log for the replay
   new {code?}             a new endless run, with a fresh garden or the one a code names
+  level {level}           start (or restart) a campaign level
   reset                   erase the run and everything remembered
 """
 
@@ -17,6 +18,7 @@ import json
 
 import seed as noyvj_seed
 
+import campaign
 import progress
 import run as run_mod
 import view as view_mod
@@ -51,9 +53,14 @@ class Game:
     def load(self, data):
         data = data if isinstance(data, dict) else {}
         self.meta = progress.Meta()
-        self.meta.load(data.get("meta"))
+        self.meta.load(data.get("meta"), campaign.ORDER)
         raw = data.get("run") if isinstance(data.get("run"), dict) else {}
-        self.run = run_mod.Run(run_mod.code_from_save(raw.get("seed")) if raw else run_mod.DEFAULT_SEED)
+        if raw.get("mode") == "level" and raw.get("level") in campaign.BY_ID:
+            self.run = run_mod.level_run(raw["level"])
+        else:
+            if raw.get("mode") == "level":
+                raw = {}                      # a level that no longer exists: start fresh rather than guess
+            self.run = run_mod.Run(run_mod.code_from_save(raw.get("seed")) if raw else run_mod.DEFAULT_SEED)
         if raw:
             self.run.restore(raw)
         self.last = None
@@ -66,9 +73,21 @@ class Game:
                "words": view_mod.words(run, board, rows), "last": self.last,
                "run": {"mode": run.mode, "seed": run.seed, "wave": run.wave, "gold": run.gold, "lives": run.lives, "max_lives": run.max_lives,
                        "over": run.over, "built": len(run.towers)},
-               "best_wave": self.meta.best_wave, "counts": dict(self.meta.counts)}
+               "best_wave": self.meta.best_wave, "counts": dict(self.meta.counts), "campaign": self._campaign_view()}
         if replay:
             out["replay"] = replay
+        return out
+
+    def _campaign_view(self):
+        run = self.run
+        rows = [{"id": row["id"], "name": row["name"], "number": n, "kind": row.get("kind", "level"), "blurb": row["blurb"], "waves": len(row["waves"]),
+                 "stars": self.meta.stars.get(row["id"], 0)} for n, row in enumerate(campaign.LEVELS, 1)]
+        out = {"title": campaign.DATA["title"], "levels": rows, "stars": sum(self.meta.stars.values()), "max_stars": campaign.MAX_STARS, "current": None}
+        if run.mode == "level":
+            now = rows[campaign.ORDER.index(run.level)]
+            after = campaign.ORDER.index(run.level) + 1
+            out["current"] = dict(now, run_stars=campaign.stars_for(run.lives, run.max_lives) if run.over == "won" else None,
+                                  next=campaign.ORDER[after] if after < len(campaign.ORDER) else None)
         return out
 
     # ---- actions ---------------------------------------------------------------------------------------------------
@@ -110,6 +129,10 @@ class Game:
             message += " The line has fallen."
         elif run.over == "won":
             message += " The garden is safe."
+            if run.mode == "level":
+                stars = campaign.stars_for(run.lives, run.max_lives)
+                self.meta.stars[run.level] = max(stars, self.meta.stars.get(run.level, 0))
+                message += " %d of 3 stars." % stars
         return self.view(message, replay=replay)
 
     def _count(self, s):
@@ -123,6 +146,14 @@ class Game:
                 meta.bump("perfect")
             if self.run.mode == "endless":
                 meta.best_wave = max(meta.best_wave, s["wave"])
+
+    def start_level(self, level_id):
+        if level_id not in campaign.BY_ID:
+            return self.view("There is no such garden.", ok=False)
+        self.run = run_mod.level_run(level_id)
+        self.last = None
+        row = campaign.BY_ID[level_id]
+        return self.view("%s. %s" % (row["name"], row["blurb"]))
 
     def new_endless(self, code=None):
         if code:
@@ -151,6 +182,8 @@ class Game:
             return self.sell(request.get("pad"))
         if action == "send":
             return self.send()
+        if action == "level":
+            return self.start_level(request.get("level"))
         if action == "new":
             return self.new_endless(request.get("code"))
         if action == "reset":

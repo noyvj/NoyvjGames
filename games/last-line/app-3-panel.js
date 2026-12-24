@@ -104,7 +104,10 @@
   }
 
   function renderRun() {
-    setText($("run-code"), A.view.run.seed);
+    var v = A.view, c = v.campaign.current;
+    setText($("run-code"), v.run.seed);
+    setText($("board-sub"), c ? "Campaign garden " + c.number + " of " + v.campaign.levels.length + ": " + c.name : "Endless run");
+    setText($("campaign-summary"), "Campaign stars: " + v.campaign.stars + " of " + v.campaign.max_stars + ". Best endless wave: " + v.best_wave + ".");
   }
 
   function renderWords() {

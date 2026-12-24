@@ -21,7 +21,7 @@ Classic tower defense: place and upgrade defenses along a winding path against e
 | 4 | Board UI + replay | DOM grid, pads, build/sell, forecast display, Send wave, log replay with 1x/2x/4x/pause/skip | Done: `index.html`, `board.css`, `app-*.js`, `run.py`, `view.py`, `game.py`; replay with 1x/2x/4x, pause, skip |
 | 5 | Endless run + save | Rosters (3 towers, 4 enemies), economy, lives, endless scaling, `{meta, run}` save with seed + wave, shared save widget. **First complete, playable game** | Done: 3 towers and 4 enemies, economy, endless scaling, `{meta, run}` save, shared save widget, mobile dock and HUD, `tools/bot.py` (balance). **First complete playable game** |
 | 6 | Settings + confirm + content JSON | As baseline milestone 4 | Done: settings (text size, board and replay toggles, replay speed, health numbers, motion, contrast, theme), confirm dialogs for sell / new run / erase, `towers.json`, `enemies.json`, `waves.json` checked on load |
-| 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Not started |
+| 7 | Campaign | Level list with authored seeds and parameters, stars, level select, mechanics introduced every fifth level | Done: 12 gardens in `levels.json` (twin gates at 5, raised plinths at 10), stars by lives kept, `shared/level-select.js`; every level three-star proved by `tools/solve_campaign.py` plans replayed in tests |
 | 8 | Leaderboard | Register the board in `app/leaderboards.py`, `shared/leaderboard.js` include, run-end report, opt-in copy | Not started |
 | 9 | Achievements + changelog | As baseline milestone 5 | Not started |
 | 10 | Onboarding + mobile + perf | As baseline milestone 6; the tutorial must teach the forecast markers | Not started |

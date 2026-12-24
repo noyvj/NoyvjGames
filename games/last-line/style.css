@@ -90,3 +90,6 @@ button[disabled], button[aria-disabled="true"] { opacity: 0.55; cursor: default;
   .stat-strip { gap: 0.25rem; }
   .send-dock.mobile-docked { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 900; margin: 0; padding: 0.3rem; background: var(--panel); border-top: 1px solid var(--line); }
 }
+.result-card { border: 3px double var(--ok); border-radius: 12px; background: var(--surface); padding: 0.4rem 0.7rem; margin: 0.4rem 0; }
+.result-card h3 { margin: 0.1rem 0; }
+#board-sub { margin: 0 0 0.3rem; }

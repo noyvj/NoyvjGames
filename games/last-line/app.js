@@ -10,6 +10,7 @@
     A.wireBoard();
     A.wirePanel();
     A.wireReplay();
+    A.wireCampaign();
     A.settingsChanged = function () { if (A.view) A.render(); };
     // The save widget loads a save straight into the engine; this redraws afterwards.
     window.lastLineRefresh = function () {
