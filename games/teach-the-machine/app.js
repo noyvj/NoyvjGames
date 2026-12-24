@@ -633,7 +633,7 @@
       if (rb.scrollIntoView) rb.scrollIntoView({ block: "nearest" });
     }
     if (request.action === "close_why" && lastWhyButton && document.body.contains(lastWhyButton)) lastWhyButton.focus({ preventScroll: true });
-    persist();
+    if (request.action !== "difficulty") persist();
     return view;
   }
 
@@ -723,6 +723,19 @@
     });
   }
 
+  // ---- difficulty (shared/difficulty.js keeps the choice; the engine is told and only changes the suggestion ladder) ----
+  var DIFF_TEXT = {
+    easy: "The first suggestion opens the nudge and the hint together.",
+    normal: "The game as designed: nudge, then hint, then the answer.",
+    hard: "Suggestions stop at the hint; there is no answer step."
+  };
+  function wireDifficulty() {
+    if (!window.NoyvjDifficulty) return;
+    window.NoyvjDifficulty.mount("#difficulty-slot", { game: "teach-the-machine", collapsible: true, descriptions: DIFF_TEXT });
+    window.NoyvjDifficulty.onChange(function (d) { if (d.game === "teach-the-machine") send({ action: "difficulty", level: d.level }); });
+    send({ action: "difficulty", level: window.NoyvjDifficulty.get("teach-the-machine") });
+  }
+
   async function boot() {
     var changelog = loadChangelog();
     var pyodide = await window.loadPyodide();
@@ -749,6 +762,7 @@
     }
     $("engine-status").textContent = "";
     send({ action: "options", fair: fairOn() });
+    wireDifficulty();
     await changelog;
     if (window.GameTutorial) window.GameTutorial.init(window.teachTheMachineTutorialSteps ? window.teachTheMachineTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "teach-the-machine" });
   }

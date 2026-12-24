@@ -11,6 +11,7 @@ worked out when the player presses, kept until anything changes, and then thrown
 """
 
 RUNG_LABELS = {1: "Nudge", 2: "Hint", 3: "Answer"}
+TOP_RUNG = {"easy": 3, "normal": 3, "hard": 2}   # AN-17: the highest rung the ladder opens at each difficulty (Hard has no answer step)
 
 
 def situation(lesson, on, aside_ids):
