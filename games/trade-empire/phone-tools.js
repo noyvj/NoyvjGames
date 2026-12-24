@@ -55,6 +55,26 @@
     });
   };
 
+  /* ---- R4-TEMO-5: a card at the top of the page with the three figures to check first ---- */
+  var toolbar = document.querySelector(".game-toolbar");
+  var card = ui.el("div", "te-empire-card", "te-phone-only section");
+  card.setAttribute("role", "group");
+  card.setAttribute("aria-label", "Your empire at a glance");
+  card.innerHTML = "<dl><div><dt>Profit per minute</dt><dd id='te-card-rate'>0</dd></div>" +
+    "<div><dt>Automation slots used</dt><dd id='te-card-slots'>0 of 0</dd></div>" +
+    "<div class='te-card-wide'><dt>Next colony need</dt><dd id='te-card-need'>…</dd></div></dl>";
+  if (toolbar) toolbar.after(card);
+  function figure(id, text) {
+    var node = card.querySelector(id);
+    if (node && node.textContent !== text) node.textContent = text;
+  }
+  ui.onSnapshot(function (snap) {
+    figure("#te-card-rate", snap.perMinute + " credits");
+    figure("#te-card-slots", snap.slotsUsed + " of " + snap.slotsMax);
+    figure("#te-card-need", snap.nextNeed ? snap.nextNeed.colony + " needs " + snap.nextNeed.good + " (" + snap.nextNeed.pct + "% met)" :
+      "Every need is met");
+  });
+
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
 

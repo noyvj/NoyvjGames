@@ -115,3 +115,16 @@ def test_send_all_idle_ships_uses_each_route_and_lists_the_ones_without(base):
         assert state(page, "[s.ships['1'].destination, s.ships['2'].destination, s.ships['3'].location]") == ["ferrum", "cryo", "ferrum"]
         assert overflow(page) <= 0
         assert page.errors == []
+
+
+@pytest.mark.parametrize("width", [320, 360])
+def test_the_top_card_shows_profit_per_minute_slots_and_the_next_need(base, width):
+    with phone(base, width) as page:
+        card = page.locator("#te-empire-card")
+        assert card.is_visible() and card.bounding_box()["y"] < 740
+        text = card.inner_text()
+        assert "0 credits" in text and "0 of 2" in text and " needs " in text and "% met" in text
+        page.evaluate("TradeUI.actions.send({ship: '1', to: 'ferrum'})")
+        page.wait_for_function("!document.querySelector('#te-card-rate').textContent.startsWith('0 ')", timeout=60000)
+        assert overflow(page) <= 0
+        assert page.errors == []

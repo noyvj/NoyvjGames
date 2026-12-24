@@ -5,6 +5,12 @@
   html:not([data-layout="pc"]) #te-ship-strip { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0 0 0.35rem; margin-bottom: 0.2rem; }
   html:not([data-layout="pc"]) #te-ship-strip .te-btn { white-space: nowrap; }
   html:not([data-layout="pc"]) body { padding-bottom: 255px; }
+  /* R4-TEMO-5: the at-a-glance card */
+  html:not([data-layout="pc"]) #te-empire-card { display: block; padding: 0.6rem 0.8rem; }
+  #te-empire-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.8rem; margin: 0; text-align: left; }
+  #te-empire-card dt { font-size: 0.72rem; opacity: 0.8; }
+  #te-empire-card dd { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  #te-empire-card .te-card-wide { grid-column: 1 / -1; }
   /* R4-TEMO-4 */
   html:not([data-layout="pc"]) #te-send-all-row { display: block; margin-bottom: 0.3rem; }
   html:not([data-layout="pc"]) #te-send-all-row .te-btn { width: 100% !important; }
