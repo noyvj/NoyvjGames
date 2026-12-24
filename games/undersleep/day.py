@@ -229,5 +229,15 @@ def preset(req):
     return "%s it is. The clock starts near %s." % (people.PRESETS[name]["label"], clock(wake))
 
 
-ACTIONS = {"preset": preset, "add": add, "move": move, "nudge": nudge, "resize": resize, "remove": remove, "clear_plan": clear_plan,
+def set_character(req):
+    name = req.get("id")
+    if name not in people.CAST:
+        return _refuse("There is nobody by that name.")
+    if S["mode"] not in ("days", "sandbox"):
+        return _refuse("Characters are switched from ordinary days or the sandbox.")
+    S["char"] = name
+    return "Now spending the day with %s." % runs.name_of(name)
+
+
+ACTIONS = {"set_character": set_character, "preset": preset, "add": add, "move": move, "nudge": nudge, "resize": resize, "remove": remove, "clear_plan": clear_plan,
            "template": template, "save_template": save_template, "run": run_day}

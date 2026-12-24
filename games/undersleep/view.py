@@ -14,6 +14,7 @@ from world import S
 
 parts = []          # f(view, char, run): later features add their own keys
 home_of = lambda char: []          # replaced by shop: what stands in a character's room
+pet_of = lambda char: runs.person(char)["pet"]
 
 
 def look_of(char):
@@ -106,10 +107,13 @@ def build(level="normal", selected=None):
         sky = "sunny" if stars == 3 else "soft" if stars == 2 else "rain"
     else:
         sky = "soft"
+    view["roster"] = [{"id": c, "name": runs.name_of(c), "on": c == char, "blurb": runs.person(c)["blurb"],
+                       "portrait": art.portrait(look_of(c), runs.name_of(c)),
+                       "day": (runs.peek(c, "days") or {"body": {"day": 0}})["body"]["day"]} for c in people.ORDER]
     view["rhythm_card"] = rhythm_card(body, person)
     view["presets"] = [{"id": k, "label": v["label"], "blurb": v["blurb"], "on": S["preset"] == k} for k, v in people.PRESETS.items()]
     placed = home_of(char)
-    pet = S.get("pet_of", {}).get(char, "none")
+    pet = pet_of(char)
     owned = S.get("owned", [])
     view["scene"] = art.room(person["look"], person["name"], placed, pet=pet, sky=sky, mood=body["mood"], owned=owned,
                              stars=run["last"]["stars"] if run["last"] else 0)

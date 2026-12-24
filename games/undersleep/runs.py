@@ -2,6 +2,7 @@
 
 import people
 import schedule
+from blocks import BLOCKS, LOCKED_UNTIL_BOUGHT
 import sim
 import world
 from world import S, number
@@ -16,7 +17,7 @@ def person(char):
     found = dict(people.CAST[char])
     if char == "you":
         preset = people.PRESETS[S["preset"]]
-        found.update({k: preset[k] for k in ("chronotype", "ceiling", "likes", "dislikes")})
+        found.update({k: preset[k] for k in ("chronotype", "ceiling", "likes", "dislikes", "day")})
     return found
 
 
@@ -31,7 +32,7 @@ def usual_wake(char):
 def fresh_run(char, mode):
     wake = usual_wake(char)
     body = sim.new_body(person(char)["chronotype"], wake)
-    plan = people.template_plan("gentle", wake)
+    plan = people.template_plan(person(char)["day"], wake, set(BLOCKS) - set(LOCKED_UNTIL_BOUGHT))
     if mode == "jetlag":
         body["shift"] = max(-720, min(719, body["shift"] + 360))
     if mode == "shift":

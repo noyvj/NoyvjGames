@@ -10,16 +10,16 @@ from world import S, number
 
 # id: (kind of thing, name, currency "o" output or "g" goodwill, price, what it does in words, bonuses)
 UPGRADES = {
-    "curtains": ("Blackout curtains", "o", 120, "Sleep gives back a little more energy.", {"sleep": 0.08}),
-    "lamp": ("Sunrise lamp", "o", 140, "The body clock settles into a new routine faster.", {"entrain": 15}),
-    "mattress": ("Better mattress", "o", 200, "Energy can fill a little higher.", {"ceiling": 6}),
+    "curtains": ("Blackout curtains", "o", 70, "Sleep gives back a little more energy.", {"sleep": 0.08}),
+    "lamp": ("Sunrise lamp", "o", 80, "The body clock settles into a new routine faster.", {"entrain": 15}),
+    "mattress": ("Better mattress", "o", 120, "Energy can fill a little higher.", {"ceiling": 6}),
     "kettle": ("A good kettle", "g", 25, "Meals cheer a little more.", {"mood_meal": 1}),
-    "desklamp": ("Desk lamp", "o", 100, "Work earns a little more.", {"output": 0.08}),
-    "bookshelf": ("Bookshelf", "o", 130, "Hobbies cheer a little more.", {"mood_hobby": 2}),
+    "desklamp": ("Desk lamp", "o", 60, "Work earns a little more.", {"output": 0.08}),
+    "bookshelf": ("Bookshelf", "o", 80, "Hobbies cheer a little more.", {"mood_hobby": 2}),
     "dogbed": ("A dog, with a bed", "g", 45, "Daylight walks are better with company.", {"mood_walk": 4}),
     "record": ("Record player", "g", 35, "Cozy rest is cozier.", {"mood_rest": 2}),
 }
-UNLOCKS = {"deep": ("o", 80), "meeting": ("o", 50), "cook": ("g", 20), "bath": ("o", 90)}
+UNLOCKS = {"deep": ("o", 50), "meeting": ("o", 30), "cook": ("g", 20), "bath": ("o", 50)}
 COMFORT = ("blanket", "mug", "photo", "cactus", "lights", "bear", "calendar", "plant", "radio", "teapot")
 SLOTS = 6
 
@@ -31,11 +31,11 @@ HABITS = {
 
 WORKPLACES = {
     "home": ("Home desk", None, 0, "No fixed hours. The kettle is very close.", [], 0.0),
-    "office": ("The office, nine to five", "o", 60, "Weekdays have a commute and a fixed 9 to 5. Pay is a bit higher.",
+    "office": ("The office, nine to five", "o", 40, "Weekdays have a commute and a fixed 9 to 5. Pay is a bit higher.",
                [("commute", 510, 30), ("work", 540, 480)], 0.12),
-    "night": ("Night shift", "o", 150, "Weekdays run 22:00 to 06:00. The body clock will have to move. Pay is higher.",
+    "night": ("Night shift", "o", 90, "Weekdays run 22:00 to 06:00. The body clock will have to move. Pay is higher.",
               [("work", 1320, 480)], 0.25),
-    "oncall": ("On call", "o", 100, "A meeting can land at a different time each weekday. Pay is a bit higher.", [], 0.18),
+    "oncall": ("On call", "o", 60, "A meeting can land at a different time each weekday. Pay is a bit higher.", [], 0.18),
 }
 ONCALL_TIMES = (600, 840, 1140, 720, 960)
 SEASONS = {"summer": ("Summer", "Long days."), "winter": ("Winter", "Short days: the peaks sit later, and daylight walks are worth more.")}

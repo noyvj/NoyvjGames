@@ -8,6 +8,7 @@
 - M5 `shop.py`: Output and Goodwill, upgrades, new blocks, workplaces, seasons, habits, retiring (at 14 days, not 30, so it stays easy), six-spot room.
 - M6 standard kit: achievements (19, `achievements.json` must match `achievements.py`), suggestions, About, What's New, tutorial, mobile dock/HUD, sfx.
 - M7 `modes.py`: sandbox, night shift week, jet lag; copy lint (`tests/test_copy.py`); `register.json` (not registered on the hub).
+- M8 six characters with their own days, homes and pets; chooser row.
 
 ## Next
 - M3 onward: 3-10 and 12 polish. Milestone 11 (check-in) is NOT to be built.
@@ -15,3 +16,4 @@
 - M5 `shop.py`: Output and Goodwill, upgrades, new blocks, workplaces, seasons, habits, retiring (at 14 days, not 30, so it stays easy), six-spot room.
 - M6 standard kit: achievements (19, `achievements.json` must match `achievements.py`), suggestions, About, What's New, tutorial, mobile dock/HUD, sfx.
 - M7 `modes.py`: sandbox, night shift week, jet lag; copy lint (`tests/test_copy.py`); `register.json` (not registered on the hub).
+- M8 six characters with their own days, homes and pets; chooser row.

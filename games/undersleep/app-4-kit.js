@@ -40,6 +40,25 @@
     A.restoreFocus(row);
   }
 
+  function renderRoster() {
+    var v = A.view, row = $("roster-row");
+    row.hidden = !(v.mode === "days" || v.mode === "sandbox");
+    if (!A.changed(row, JSON.stringify(v.roster.map(function (r) { return [r.id, r.name, r.on, r.day, r.portrait]; })))) return;
+    v.roster.forEach(function (r) {
+      var b = A.button("person", "", "who-" + r.id, function () { A.selected = null; A.forgetDebrief(); A.send({ action: "set_character", id: r.id }); });
+      var face = el("span", "mini-face");
+      face.innerHTML = r.portrait;
+      face.setAttribute("aria-hidden", "true");
+      b.appendChild(face);
+      b.appendChild(el("span", null, (r.on ? "\u2713 " : "") + r.name));
+      b.appendChild(el("span", "small", "Day " + (r.day + 1)));
+      b.setAttribute("aria-pressed", String(r.on));
+      b.title = r.blurb;
+      row.appendChild(b);
+    });
+    A.restoreFocus(row);
+  }
+
   function renderGoals() {
     var list = $("goals-list");
     if (!A.changed(list, JSON.stringify(A.view.goals))) return;
@@ -144,5 +163,5 @@
       }
     });
   };
-  A.renderers.push(renderInfo, renderModes, renderGoals, renderHint, renderAchievements);
+  A.renderers.push(renderInfo, renderModes, renderRoster, renderGoals, renderHint, renderAchievements);
 })();
