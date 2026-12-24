@@ -37,3 +37,12 @@ html[data-theme="light"] .map-building { background: #ffffff; color: #1b2033; bo
 .region-sheet button { min-height: 44px; margin: 0; }
 .region-sheet-handle { align-self: center; min-width: 8rem; }
 html[data-theme="light"] .region-sheet:not([hidden]) { background: #ffffff; color: #1b2033; }
+
+/* R4-DRMO-4: folding investment groups. The header is moved down as you scroll (phone.js) so it stays in view. */
+.invest-group-header {
+  position: relative; z-index: 3; display: block; width: 100%; min-height: 44px; margin: 0.6rem 0 0.3rem;
+  text-align: left; font-weight: 700; white-space: normal; background: #232845; color: #eaeaf0;
+}
+.invest-group-body[hidden] { display: none; }
+.invest-group-body > .meter-label:first-child { display: none; }
+html[data-theme="light"] .invest-group-header { background: #dfe4fb; color: #1b2033; }

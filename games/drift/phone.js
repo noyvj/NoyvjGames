@@ -201,6 +201,101 @@
     });
   })();
 
+  // --- R4-DRMO-4: the investment lists fold into groups, each with a header that stays in view ------------------
+  var GROUPS_KEY = "drift-phone-groups";
+
+  function readJson(key) {
+    try { return JSON.parse(window.localStorage.getItem(key)) || {}; } catch (e) { return {}; }
+  }
+
+  function writeJson(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* blocked storage */ }
+  }
+
+  (function investGroups() {
+    var groups = [];
+
+    function capacity() { return document.getElementById("capacity"); }
+
+    // Where the sticky header stops: under the fixed bars at the top of a phone.
+    function stickTop() {
+      var top = 0;
+      ["mobile-hud-bar", "arrivals-bar"].forEach(function (id) {
+        var node = document.getElementById(id);
+        if (node && !node.hidden) top = Math.max(top, node.getBoundingClientRect().bottom);
+      });
+      return top;
+    }
+
+    // The game card sits inside a sideways scroller, where position: sticky cannot work, so the header is moved.
+    function stick() {
+      var top = stickTop();
+      groups.forEach(function (g) {
+        var rect = g.box.getBoundingClientRect();
+        var shift = Math.max(0, Math.min(top - rect.top, rect.height - g.header.offsetHeight));
+        g.header.style.transform = shift ? "translateY(" + Math.round(shift) + "px)" : "";
+      });
+    }
+
+    function paint(g) {
+      var open = !readJson(GROUPS_KEY)[g.key];
+      g.body.hidden = !open;
+      g.header.setAttribute("aria-expanded", open ? "true" : "false");
+      var total = 0;
+      Array.prototype.forEach.call(g.body.querySelectorAll(".invest-row button"), function (b) {
+        var cost = /\((\d+)\)/.exec(b.textContent);
+        if (cost) total += Number(cost[1]);
+      });
+      setText(g.header, (open ? "▾ " : "▸ ") + g.title + " · " + (total ? "one of each: " + total + " funds" : "all maxed"));
+    }
+
+    function makeGroup(key, title, nodes) {
+      var box = el("div", "invest-group");
+      var body = el("div", "invest-group-body");
+      body.id = "invest-group-" + key;
+      var g = { key: key, title: title, box: box, body: body };
+      g.header = button("secondary invest-group-header", "", function () {
+        var folded = readJson(GROUPS_KEY);
+        folded[key] = !folded[key];
+        writeJson(GROUPS_KEY, folded);
+        paint(g);
+        stick();
+      });
+      g.header.setAttribute("aria-controls", body.id);
+      nodes[0].parentNode.insertBefore(box, nodes[0]);
+      nodes.forEach(function (node) { body.appendChild(node); });
+      box.appendChild(g.header);
+      box.appendChild(body);
+      return g;
+    }
+
+    features.push({
+      mount: function () {
+        var all = Array.prototype.slice.call(capacity().children);
+        var legacy = all.indexOf(document.getElementById("legacy-capacity"));
+        var policy = legacy + 1; // the "Policy toolkit" heading follows it
+        var last = all.indexOf(document.getElementById("policy-sponsorship-button").closest(".invest-row"));
+        groups = [
+          makeGroup("capacity", "Capacity investments", all.slice(0, legacy + 1)),
+          makeGroup("policy", "Policy toolkit", all.slice(policy, last + 1)),
+        ];
+        window.addEventListener("scroll", stick, { passive: true });
+      },
+      unmount: function () {
+        window.removeEventListener("scroll", stick);
+        groups.forEach(function (g) {
+          while (g.body.firstChild) g.box.parentNode.insertBefore(g.body.firstChild, g.box);
+          g.box.remove();
+        });
+        groups = [];
+      },
+      refresh: function () {
+        groups.forEach(paint);
+        stick();
+      },
+    });
+  })();
+
   // --- Mounting -----------------------------------------------------------------------------------------------
   var queued = false;
 

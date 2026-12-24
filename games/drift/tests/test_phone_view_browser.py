@@ -52,3 +52,26 @@ def test_a_wide_window_has_no_phone_view(base):
         page.wait_for_selector("#region-map", state="detached")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_investment_groups_fold_show_a_total_and_stay_in_view(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        header = "#capacity .invest-group-header >> nth=0"
+        assert "one of each: 65 funds" in page.inner_text(header)
+        page.evaluate("document.getElementById('services-invest-button').scrollIntoView({block: 'start'})")
+        page.wait_for_timeout(200)
+        top, hud = page.evaluate("[document.querySelector('.invest-group-header').getBoundingClientRect().top, "
+                                 "document.getElementById('mobile-hud-bar').getBoundingClientRect().bottom]")
+        assert abs(top - hud) < 20, (top, hud)
+        page.click(header)
+        assert page.is_hidden("#housing-invest-button")
+        page.reload()
+        page.wait_for_selector("#region-map")
+        assert page.is_hidden("#housing-invest-button") and page.is_visible("#policy-sponsorship-button")
+        page.focus(header)
+        page.keyboard.press("Enter")
+        assert page.is_visible("#housing-invest-button")
+        assert no_sideways_scroll(page)
+        assert page.page_errors == []
+        browser.close()
