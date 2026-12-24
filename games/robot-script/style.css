@@ -322,3 +322,37 @@ html[data-layout="pc"] .speed-chip { display: none; }
   html:not([data-layout="pc"]) .undo-bar, html:not([data-layout="pc"]) #story-toggle { bottom: var(--keypad-stack); }
   html:not([data-layout="pc"]) #program .node-glyph { touch-action: none; min-width: 2.2rem; min-height: 2rem; line-height: 2rem; border-right: 2px dotted var(--edge); }
 }
+
+/* R4-RSMO-3: the upright phone split (split.js): room on top, list below, a divider between. */
+.split-bar { display: flex; gap: 0.4rem; align-items: stretch; margin: 0.3rem 0; }
+.split-bar button { min-height: 2.75rem; min-width: 4rem; padding: 0.2rem 0.4rem; font-size: 0.8rem; }
+.split-divider { flex: 1 1 auto; min-height: 2.75rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: row-resize; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-top: 3px solid var(--edge); border-bottom: 3px solid var(--edge); border-radius: 6px; color: var(--muted); font-size: 0.75rem; }
+.split-divider::before, .split-divider::after { content: "\2195"; }
+.split-divider:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+html[data-split] .room-holder { height: var(--split-room); max-width: none; margin-bottom: 0; }
+html[data-split] .room-holder svg { height: calc(100% * var(--room-zoom, 1)); max-height: none; }
+html[data-split] #program { height: var(--split-list); min-height: 0; max-height: none; }
+
+/* R4-RSMO-7: a phone on its side is a workbench: the room and Run on the left, the list and its buttons on the right. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html:not([data-layout="pc"]) #game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 0.6rem; align-items: start; max-width: none; padding-left: max(0.6rem, env(safe-area-inset-left)); padding-right: max(0.6rem, env(safe-area-inset-right)); }
+  html:not([data-layout="pc"]) #game > * { grid-column: 1 / -1; }
+  html:not([data-layout="pc"]) #game > #room-panel { grid-column: 1; grid-row: span 2; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+  html:not([data-layout="pc"]) #game > #editor-panel { grid-column: 2; padding-bottom: 0.7rem; }
+  html:not([data-layout="pc"]) #game > #tally { grid-column: 2; }
+  /* the drawing and Run come first in the left pane; the story and the words follow under them */
+  html:not([data-layout="pc"]) #room-panel > * { order: 5; flex: 0 0 auto; }
+  html:not([data-layout="pc"]) #room-panel > #room-heading { order: 0; }
+  html:not([data-layout="pc"]) #room-panel > .room-holder { order: 1; width: 100%; max-width: none; margin: 0; }
+  html:not([data-layout="pc"]) #room-panel > .zoom-fit { order: 2; align-self: center; }
+  html:not([data-layout="pc"]) #room-panel > #playback { order: 3; }
+  html:not([data-layout="pc"]) #room-panel > #run-line { order: 4; }
+  html:not([data-layout="pc"]) .room-holder svg { max-height: 58vh; }
+  html:not([data-layout="pc"]) .room-holder.room-zoomed { max-height: 58vh; }
+  html:not([data-layout="pc"]) .legend, html:not([data-layout="pc"]) .tagline { display: none; }
+  /* a small phone on its side is still under 600px wide: the keypad goes back into the list column */
+  html:not([data-layout="pc"]) #palette { position: static; display: flex; padding: 0; margin: 0.5rem 0; border: 0; box-shadow: none; background: transparent; }
+}
+@media (max-width: 600px) and (orientation: landscape) and (max-height: 500px) {
+  html:not([data-layout="pc"]) .undo-bar, html:not([data-layout="pc"]) #story-toggle { bottom: 4rem; }
+}

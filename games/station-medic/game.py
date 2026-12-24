@@ -16,6 +16,9 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   borrow {item}            a spare supply from the ring's reserve (cost 1)
   restore                  back to the start of this shift (free; refused while Ironman holds it)
   undo                     take back the last action of this unfinished shift (free; refused while Ironman holds it)
+  rewind {to}              go back to just after the shift's first `to` actions (0 = its start). The later actions stay ready
+                           to re-run until a different action is taken (free; refused while Ironman holds the shift)
+  rerun {to}               run the waiting later actions again, up to and including number `to` (same refusals)
   ironman {on}             tell the engine where the page's Ironman switch is (QI-53; never saved)
   hint                     climb one more rung of the hint ladder (nudge, hint, answer)
   hint_do                  do what the answer rung says (after the answer rung)
@@ -90,6 +93,7 @@ class Game:
     def _enter(self, sid):
         self.cur = sid
         self.tokens = list(self.runs.get(sid, []))
+        self.ahead = []                      # R4-SMPC-6: actions stepped back over, ready to re-run (this visit only, not saved)
         st, infos = sh.replay(self.case, self.tokens)
         if st is None:
             self.tokens, st, infos = [], self.case.new_state(), []
@@ -105,6 +109,59 @@ class Game:
             self.tokens, self.st, self.log = [], self.case.new_state(), []
             self.runs.pop(sid, None)
             self.attempts.discard(sid)
+
+    # ---- history (R4-SMPC-6) ------------------------------------------------------------------------------------
+    def _step_text(self, act):
+        case = self.case
+        if act[0] == "borrow":
+            return "Borrow one spare %s" % lx.ITEM_NAME[case.items[act[1]]].lower()
+        who = case.patients[act[1]].first
+        if act[0] == "scan":
+            return "%s on %s" % (lx.TEST_BY_ID[case.tests[act[2]]]["name"], who)
+        if act[0] == "treat":
+            return "%s for %s" % (lx.TX_BY_ID[case.tx[act[2]]]["name"], who)
+        return {"band": "Steadying band on %s", "robot": "Tally steadies %s", "isolate": "%s to the cold room",
+                "release": "%s back to the ward", "comfort": "Comfort care for %s"}[act[0]] % who
+
+    def history(self):
+        """Every action on this visit to the shift: the ones taken, then the ones waiting to be re-run."""
+        tokens = self.tokens + self.ahead
+        _st, infos = sh.replay(self.case, tokens)
+        steps = [{"n": k + 1, "text": self._step_text(sh.from_token(t)), "note": i["msg"], "ahead": k >= len(self.tokens)}
+                 for k, (t, i) in enumerate(zip(tokens, infos or []))]
+        return {"steps": steps, "at": len(self.tokens), "why": IRON_REFUSAL if self.locked() else ""}
+
+    def _go_to(self, count):
+        """Stand after the first `count` of the taken and waiting actions."""
+        tokens = self.tokens + self.ahead
+        st, infos = sh.replay(self.case, tokens[:count])
+        if st is None:
+            return False
+        self.tokens, self.ahead, self.st = tokens[:count], tokens[count:], st
+        self.log = [{"msg": i["msg"], "kind": i["kind"], "ok": True} for i in infos][-LOG_KEEP:]
+        self.result = None
+        self.rung = 0
+        return True
+
+    def rewind(self, to):
+        """Go back to just after action `to`; the later actions wait. Free, and like undo it keeps the Record and the tally."""
+        if self.locked():
+            return False, IRON_REFUSAL
+        if isinstance(to, bool) or not isinstance(to, int) or not 0 <= to < len(self.tokens) or not self._go_to(to):
+            return False, "There is no earlier step like that."
+        return True, "Back to the start of the shift." if to == 0 else "Back to just after step %d." % to
+
+    def rerun(self, to):
+        """Take the waiting actions again, up to number `to`. The tally does not count them a second time."""
+        if self.locked():
+            return False, IRON_REFUSAL
+        if isinstance(to, bool) or not isinstance(to, int) or not len(self.tokens) < to <= len(self.tokens) + len(self.ahead):
+            return False, "There is no later step like that."
+        if not self._go_to(to):
+            return False, "Those steps cannot be run again."
+        if self.case.done(self.st):
+            self._finish()
+        return True, "Ran again up to step %d." % to
 
     def _solver(self):
         if self.solver is None:
@@ -333,7 +390,7 @@ class Game:
             "sheet": self._sheet(), "cabinet": self._cabinet(),
             "log": self.log[-LOG_KEEP:], "result": self.result,
             "rooms": self._rooms_view(), "totals": progress.tier_totals(self.best, self.tiers, difficulty), "tally": dict(self.tally),
-            "hint": self._hint(), "about": info.view(),
+            "hint": self._hint(), "about": info.view(), "history": self.history(),
             "goals": achievements.goals(self.facts(), self.open_chapters()), "achievements": achievements.view(self.facts()),
             "record": codex.view(self.rec_cured, self.rec_cures, self.rec_tests, self.best),
             "ironman": {"on": ironman, "locked": self.locked(), "attempt": self.cur in self.attempts, "can_change": done or not self.tokens,
@@ -364,6 +421,8 @@ class Game:
             return False, info_["msg"]
         self.st = st2
         self.tokens.append(sh.to_token(act))
+        # the same action as the one waiting keeps the rest ready; anything else is a new line and drops them
+        self.ahead = self.ahead[1:] if self.ahead[:1] == self.tokens[-1:] else []
         self.rung = 0
         self._note(info_)
         kind = act[0]
@@ -455,6 +514,7 @@ class Game:
         st, infos = sh.replay(self.case, tokens)
         if st is None:
             return False, "That step cannot be taken back."
+        self.ahead = self.tokens[-1:] + self.ahead
         self.tokens = tokens
         self.st = st
         self.log = [{"msg": i["msg"], "kind": i["kind"], "ok": True} for i in infos][-LOG_KEEP:]
@@ -467,7 +527,7 @@ class Game:
             return False, IRON_REFUSAL
         self.attempts.discard(self.cur)
         self.tally["restores"] += 1
-        self.tokens = []
+        self.tokens, self.ahead = [], []
         self.st = self.case.new_state()
         self.log = [{"msg": "The shift is restored to its start.", "kind": "restore", "ok": True}]
         self.result = None
@@ -555,6 +615,8 @@ def handle(request_json):
         ironman = request.get("on") is True
     elif action == "undo":
         ok, message = g.undo()
+    elif action in ("rewind", "rerun"):
+        ok, message = (g.rewind if action == "rewind" else g.rerun)(request.get("to"))
     elif action == "difficulty":
         if request.get("level") not in sh.DIFFICULTIES:
             ok, message = False, "That is not a difficulty."

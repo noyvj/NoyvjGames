@@ -418,7 +418,10 @@
     renderCabinet();
     setText($("action-line"), say);
     announce(say);
+    if (uses.length) wantActions();
   }
+  // the phone keeps Scan, Treat and Care in a bottom drawer (mobile-ward.js), which opens when they are asked for
+  function wantActions() { document.dispatchEvent(new CustomEvent("station-medic-want-actions")); }
   function renderCabinet() {
     var cab = view.cabinet;
     var list = $("cabinet-list");
@@ -711,9 +714,17 @@
     }
   }
 
+  // R4-SMPC-1: the Desktop boot's job chips (pc.js) look at a patient and act on them with these; a shelf picked up earlier
+  // is put back first, so one gesture never uses two things
+  window.stationMedicAct = function (i, request) { if (view && view.patients[i]) { selectPatient(i); act(request); } };
+  window.stationMedicSend = function (request) { send(request); };      // R4-SMPC-6: the history list's rewind and re-run
+  window.stationMedicDropShelf = function () { if (view && pickedItem !== null) { pickedItem = null; renderCabinet(); } };
+  window.stationMedicSay = function (text) { setText($("action-line"), text); announce(text); };
+
   // ---- keyboard ------------------------------------------------------------------------------------------
   function focusFirst(rowId) {
     if ($("bedside-actions").hidden) return false;
+    wantActions();
     var b = $(rowId).querySelector("button");
     if (b) b.focus();
     return Boolean(b);
@@ -937,7 +948,9 @@
     sendIronman();
     sendDifficulty();
     await changelog;
-    if (isPhone()) TUTORIAL_STEPS.forEach(function (step) { if (step.selector === "#sheet-panel") step.selector = "#sheet-tab"; });   // the sheet itself sits off screen until opened
+    // on a phone the sheet and the scan and treat buttons sit off screen until opened, so the walkthrough points at their tabs
+    var PHONE_TARGETS = { "#sheet-panel": "#sheet-tab", "#bedside-actions": "#drawer-tab" };
+    if (isPhone()) TUTORIAL_STEPS.forEach(function (step) { step.selector = PHONE_TARGETS[step.selector] || step.selector; });
     if (window.GameTutorial) window.GameTutorial.init(window.stationMedicTutorialSteps ? window.stationMedicTutorialSteps(TUTORIAL_STEPS) : TUTORIAL_STEPS, { gameId: "station-medic" });
   }
 

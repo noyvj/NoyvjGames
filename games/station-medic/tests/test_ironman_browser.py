@@ -13,6 +13,7 @@ def test_ironman_run_blocks_restoring_and_earns_a_badge(base):
         assert not switch.is_checked()
         page.locator("#ironman-slot .noyvj-ironman-row").click()
         assert switch.is_checked()
+        page.click("#drawer-tab")                       # a phone keeps the treatments in a bottom drawer
         page.click("[data-testid='station-medic-treat-0']")
         page.wait_for_selector("#result-card", state="visible")
         assert "Ironman badge earned" in page.inner_text("#result-text")

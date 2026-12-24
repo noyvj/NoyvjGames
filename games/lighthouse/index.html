@@ -181,13 +181,15 @@
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="phone-settings">
       <h3 class="settings-sub">On a phone</h3>
-      <p class="note">Optional extras for a narrow screen. They stay off until you choose them, and they change nothing in the game itself.</p>
+      <p class="note">The tall view is on to start with; the other extras stay off until you choose them. None of them changes anything in the game itself.</p>
+      <div class="settings-row"><label><input type="checkbox" id="phone-view-checkbox" checked> Tall view: the rock on top and your panels in a bottom sheet (phone held upright; untick for one long page)</label></div>
       <div class="settings-row"><label for="phone-lamp-select">Lamp control at night</label>
         <select id="phone-lamp-select"><option value="off">The buttons only</option><option value="slider">A slider at the right edge</option><option value="rail">A rail of four buttons along the bottom</option></select></div>
       <div class="settings-row"><label><input type="checkbox" id="phone-crank-checkbox"> A crank to wind the clockwork by drawing circles (the "Wind it" button stays beside it)</label></div>
       <div class="settings-row"><label><input type="checkbox" id="phone-cards-checkbox"> Letters as paper cards you turn over with Read and file away with a swipe or the File away button (filed letters can always be shown again)</label></div>
       <div class="settings-row"><label><input type="checkbox" id="phone-edge-checkbox"> Swipe in from the left edge to open the letters drawer (the Letters button still works; some phones use that edge for Back)</label></div>
       <div class="settings-row"><label><input type="checkbox" id="battery-saver-checkbox"> Battery saver: the night keeps one still picture and the moving beam, and every other animation stops</label></div>
+      <div class="settings-row"><label><input type="checkbox" id="phone-pulse-checkbox"> A soft pulse you can feel once each time the beam sweeps (only while the beam is sweeping)</label> <span class="note" id="phone-pulse-note" hidden>This browser cannot vibrate the phone.</span></div>
     </div>
     <h3 class="settings-sub">Sound</h3>
     <div id="sfx-setting-slot" class="sfx-setting-slot"></div>
@@ -506,6 +508,8 @@
 <script src="mobile-letters.js"></script>
 <script src="swipe-letters.js"></script>
 <script src="mobile-lamp-rail.js"></script>
+<script src="mobile-pulse.js"></script>
+<script src="mobile-sheet.js"></script>
 <script src="../../shared/cameos.js" data-game-id="lighthouse" defer></script>
 <script src="../../shared/last-played.js" data-game-id="lighthouse"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="lighthouse"></script>

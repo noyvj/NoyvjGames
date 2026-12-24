@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "On a phone: hold it upright and the room sits on top with your list below, with a divider you can drag (or move with the arrow keys or the two buttons beside it). Turn it sideways and the room goes left, the list right. Come back later and you are in the same room with your unfinished list, at the same gap."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Repeat, Repeat until and If blocks can now be dragged like single steps: hold the symbol at the start of the block, drag up or down and let go. The arrow buttons still work."
     },
     {
