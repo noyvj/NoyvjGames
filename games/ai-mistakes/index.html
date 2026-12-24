@@ -37,6 +37,7 @@
   </div>
   <div class="game-toolbar">
     <button id="cases-toggle-button" type="button" aria-expanded="false" aria-controls="cases-panel" data-testid="aim-cases-toggle"><span class="btn-long">Lab Wall</span><span class="btn-short" aria-hidden="true">Wall</span></button>
+    <button id="guide-toggle-button" type="button" aria-expanded="false" aria-controls="guide-panel" data-testid="aim-guide-toggle"><span class="btn-long">Field Guide</span><span class="btn-short" aria-hidden="true">Guide</span></button>
   </div>
   <p class="tagline">The Tallow Street Lab, and Pip, a very small machine in a desk lamp. It has learned from a tiny pile you can read. Check its guess: fine, or a mistake? Say why, then change what it learned and watch it move. Nothing is timed and nothing is lost.</p>
 
@@ -48,6 +49,13 @@
     <div id="wall-list" class="chapters"></div>
   </section>
 
+  <section id="guide-panel" class="panel" hidden aria-labelledby="guide-heading">
+    <h2 id="guide-heading">Field Guide</h2>
+    <p id="guide-count" class="note" data-testid="aim-guide-count"></p>
+    <p class="note">Twelve kinds of mistake, three pages each. The first case of a kind you check opens its pages.</p>
+    <div id="guide-list" class="entries"></div>
+  </section>
+
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
@@ -56,6 +64,8 @@
     <div class="stat"><span class="stat-label">Kinds known</span><span id="stat-kinds" class="stat-value" data-testid="aim-stat-kinds">0</span></div>
     <div class="stat"><span class="stat-label">Fixes tried</span><span id="stat-fixes" class="stat-value" data-testid="aim-stat-fixes">0</span></div>
   </section>
+
+  <div id="goals" class="goals-slot"></div>
 
   <section id="case-panel" class="panel case-panel" aria-labelledby="case-title" tabindex="-1">
     <p id="case-kicker" class="note kicker"></p>
@@ -169,6 +179,7 @@
 <script src="../../shared/save-widget.js" data-game-id="ai-mistakes"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/hint-ladder.js"></script>
+<script src="../../shared/goals-panel.js"></script>
 <script src="app-case.js"></script>
 <script src="app-panels.js"></script>
 <script src="app.js"></script>

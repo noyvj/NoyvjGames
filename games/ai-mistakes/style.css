@@ -127,6 +127,25 @@ html[data-effects="on"] .pip[data-lights="3"] .pip-light { filter: drop-shadow(0
 .case-nav { justify-content: space-between; }
 .keys-note { font-size: 0.8rem; }
 
+/* The Field Guide. */
+.entries { display: grid; gap: 0.5rem; }
+.entry { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0.3rem 0.7rem; }
+.entry.found { border-style: double; border-width: 3px; border-color: var(--ok); }
+.entry.empty { border-style: dashed; }
+.entry summary { cursor: pointer; font-weight: 700; min-height: 2rem; }
+.entry .tag { font-weight: 700; font-size: 0.75rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.5rem; margin-left: 0.4rem; }
+.page { border-top: 1px solid var(--line); padding: 0.3rem 0; }
+.page h4 { margin: 0.2rem 0; font-size: 0.85rem; color: var(--muted); }
+.page p { margin: 0.3rem 0; font-size: 0.92rem; }
+.card-src { font-size: 0.8rem; color: var(--muted); }
+.live-btn { font-size: 0.85rem; }
+.info-live { border: 1px dashed var(--edge); border-radius: 8px; padding: 0.3rem 0.7rem; margin: 0.3rem 0; }
+.tiny { display: block; width: 100%; height: auto; }
+.t-fill { fill: var(--accent); }
+.t-line { fill: none; stroke: var(--text); stroke-width: 2; }
+.t-dash { stroke-dasharray: 5 4; }
+.t-text { fill: var(--text); font: 800 18px system-ui, sans-serif; }
+
 /* The lab wall. */
 #wall-bar { width: 100%; }
 .chapters { display: grid; gap: 0.7rem; }

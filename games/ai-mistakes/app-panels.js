@@ -52,9 +52,127 @@
     });
   }
 
-  A.resetPanels = function () { wallSig = ""; };
+  // ---- the Field Guide --------------------------------------------------------------------------------
+  var SVG = "http://www.w3.org/2000/svg";
+  function shape(svg, tag, attrs) {
+    var n = document.createElementNS(SVG, tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    svg.appendChild(n);
+    return n;
+  }
+  // a tiny picture: a = filled square, o = hollow circle, x = crossed, s = striped scenery, q = question, d = dashed, k = written tag
+  function picture(spec, words) {
+    var svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 " + spec.length * 34 + " 32");
+    svg.setAttribute("class", "tiny");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", words);
+    svg.style.maxWidth = spec.length * 34 + "px";
+    spec.split("").forEach(function (c, i) {
+      var x = i * 34 + 3;
+      if (c === "o") shape(svg, "circle", { cx: x + 13, cy: 16, r: 12, class: "t-line" });
+      else if (c === "a") shape(svg, "rect", { x: x, y: 3, width: 26, height: 26, rx: 4, class: "t-fill" });
+      else {
+        shape(svg, "rect", { x: x, y: 3, width: 26, height: 26, rx: 4, class: "t-line" + (c === "d" ? " t-dash" : "") });
+        if (c === "x") shape(svg, "path", { d: "M" + (x + 5) + " 8 L" + (x + 21) + " 24 M" + (x + 21) + " 8 L" + (x + 5) + " 24", class: "t-line" });
+        if (c === "s") shape(svg, "path", { d: "M" + x + " 14 L" + (x + 11) + " 3 M" + x + " 26 L" + (x + 23) + " 3 M" + (x + 9) + " 29 L" + (x + 26) + " 12", class: "t-line" });
+        if (c === "k") shape(svg, "path", { d: "M" + (x + 5) + " 12 H" + (x + 21) + " M" + (x + 5) + " 20 H" + (x + 16), class: "t-line" });
+        if (c === "q") { var t = shape(svg, "text", { x: x + 13, y: 23, "text-anchor": "middle", class: "t-text" }); t.textContent = "?"; }
+      }
+    });
+    return svg;
+  }
+
+  function sourceLine(s) {
+    var el = A.el, p = el("p", "card-src");
+    p.appendChild(document.createTextNode("Source: "));
+    var link = el("a", null, s.title);
+    link.href = s.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    p.appendChild(link);
+    p.appendChild(document.createTextNode(", " + s.publisher + ". Read on " + s.date_read + "."));
+    return p;
+  }
+
+  var guideSig = "";
+  function renderGuide(view) {
+    var el = A.el, t = view.totals;
+    A.setText(A.$("guide-count"), t.kinds + " of " + t.kinds_total + " kinds spotted.");
+    var sig = view.guide.map(function (g) { return g.found ? 1 : 0; }).join("");
+    if (sig === guideSig) return;
+    guideSig = sig;
+    var holder = A.$("guide-list");
+    holder.textContent = "";
+    view.guide.forEach(function (g) {
+      var d = el("details", "entry " + (g.found ? "found" : "empty"));
+      d.id = "guide-" + g.id;
+      var sum = el("summary", null, g.name);
+      sum.appendChild(el("span", "tag", g.found ? "3 pages open" : "Not spotted yet"));
+      d.appendChild(sum);
+      if (!g.found) d.appendChild(el("p", "note", "Check a case with this kind of mistake to open its pages."));
+      g.pages.forEach(function (page) {
+        var block = el("div", "page");
+        block.appendChild(el("h4", null, page.title));
+        if (page.picture) block.appendChild(picture(page.picture, page.picture_words));
+        block.appendChild(el("p", null, page.text));
+        (page.sources || []).forEach(function (s) {
+          block.appendChild(sourceLine(s));
+          var btn = el("button", "live-btn", "Read the " + s.title + " summary live");
+          btn.type = "button";
+          var box = el("div", "info-live");
+          box.hidden = true;
+          box.setAttribute("aria-live", "polite");
+          btn.addEventListener("click", function () { btn.hidden = true; box.hidden = false; A.liveRead(box, s); });
+          block.appendChild(btn);
+          block.appendChild(box);
+        });
+        d.appendChild(block);
+      });
+      holder.appendChild(d);
+    });
+  }
+
+  // ---- the live read of a Wikipedia summary (nothing is sent but the article's public name) ------------------
+  function firstSentences(text, max) {
+    var out = "";
+    var parts = String(text).split(/(?<=[.!?])\s+/);
+    for (var i = 0; i < parts.length; i++) {
+      if ((out + " " + parts[i]).length > max && out) break;
+      out = out ? out + " " + parts[i] : parts[i];
+    }
+    return out;
+  }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  A.liveRead = function (box, source) {
+    var el = A.el;
+    box.textContent = "";
+    box.appendChild(el("p", "note", "Reading the article summary..."));
+    var fallback = function () {
+      box.textContent = "";
+      box.appendChild(el("p", "note", "Wikipedia could not be reached just now, so the note above stands."));
+    };
+    if (typeof fetch !== "function") { fallback(); return; }
+    fetch(source.api, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) throw new Error("status " + r.status);
+      return r.json();
+    }).then(function (data) {
+      var extract = data && typeof data.extract === "string" ? data.extract.trim() : "";
+      if (!extract) throw new Error("empty");
+      box.textContent = "";
+      box.appendChild(el("p", "info-live-text", firstSentences(extract, 420)));
+      var src = el("p", "card-src");
+      src.appendChild(document.createTextNode("Source: "));
+      var link = el("a", null, source.title);
+      link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      src.appendChild(link);
+      src.appendChild(document.createTextNode(", " + source.publisher + ", text under CC BY-SA. Read live on " + today() + "."));
+      box.appendChild(src);
+    }).catch(fallback);
+  };
+
+  A.resetPanels = function () { wallSig = guideSig = ""; };
   A.renderPanels = function (view) {
     renderStats(view.totals);
     renderWall(view);
+    renderGuide(view);
   };
 })();

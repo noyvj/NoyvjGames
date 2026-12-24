@@ -35,7 +35,7 @@ class Game:
         self.say = say if say is not None else message
         return {
             "ok": ok, "message": message, "say": self.say, "case": render.case_view(self.p), "totals": render.totals(self.p),
-            "wall": render.wall(self.p),
+            "wall": render.wall(self.p), **render.extras(self.p),
         }
 
     def act(self, request):

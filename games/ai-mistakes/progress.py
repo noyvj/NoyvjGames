@@ -5,6 +5,7 @@ both right first time), Steady (2: verdict right first time; the kind took anoth
 took another go). Every mark clears the case and the best one is kept. The Fix step (one change to the pile) is free and never affects a mark.
 """
 
+import achievements
 import cases
 import fix
 import models
@@ -167,6 +168,9 @@ class Progress:
         tally = {k: v for k, v in self.tally.items() if v}
         if tally:
             data["tally"] = tally
+        earned = achievements.earned(achievements.facts_of(self))
+        if earned:
+            data["achievements_earned"] = earned             # written for the hub's dashboard, never read back
         return data
 
     def load(self, data):

@@ -1,6 +1,8 @@
 """Builds the view the page draws. It never changes anything, and until a case is solved the view says nothing about its truth or kind."""
 
+import achievements
 import cases
+import fieldguide
 import fix
 import kinds
 import models
@@ -94,6 +96,11 @@ def wall(p):
                    for n, c in enumerate(chapter["cases"])]
         out.append({"name": chapter["name"], "blurb": chapter["blurb"], "done": done, "total": len(chapter["cases"]), "cases": entries})
     return out
+
+
+def extras(p):
+    facts = achievements.facts_of(p)
+    return {"guide": fieldguide.view(known_kinds(p)), "achievements": achievements.view(facts), "goals": achievements.goals(facts)}
 
 
 def totals(p):

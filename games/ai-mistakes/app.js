@@ -1,7 +1,7 @@
 /* AI Mistakes view, part 3: boots the Python engine, sends requests and wires the buttons and keys. */
 (function () {
   "use strict";
-  var ENGINE_MODULES = ["casekit.py", "models.py", "kinds.py", "rubric.py", "fix.py", "cases_c1.py", "cases.py", "progress.py", "render.py"];
+  var ENGINE_MODULES = ["casekit.py", "models.py", "kinds.py", "rubric.py", "fix.py", "cases_c1.py", "cases_c2.py", "cases_c3.py", "cases_c4.py", "cases.py", "fieldguide.py", "achievements.py", "progress.py", "render.py"];
   var STORE_KEY = "ai-mistakes:state";
   var BACKUP_KEY = "ai-mistakes:state-backup";
   var BEFORE_NEW_KEY = "ai-mistakes:state-before-new-game";
@@ -11,6 +11,8 @@
   var view = null;
   var ladder = null;
   var attemptSerial = 0;
+  var goalsPanel = null;
+  var PANELS = ["cases", "guide"];
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* convenience only */ } }
@@ -31,6 +33,7 @@
     A.renderCase(view);
     A.renderPanels(view);
     if (ladder) ladder.refresh();
+    if (goalsPanel) goalsPanel.refresh();
     A.setText($("status-line"), view.message || "");
   }
 
@@ -90,7 +93,7 @@
   function onKey(e) {
     if (modalOpen() || e.ctrlKey || e.metaKey || e.altKey || !view) return;
     if (e.key === "Escape") {
-      if (!$("cases-panel").hidden) A.setPanel("cases-panel", "cases-toggle-button", false);
+      PANELS.forEach(function (name) { if (!$(name + "-panel").hidden) A.setPanel(name + "-panel", name + "-toggle-button", false); });
       return;
     }
     var tag = e.target && e.target.tagName;
@@ -117,7 +120,10 @@
   }
 
   function wire() {
-    $("cases-toggle-button").addEventListener("click", function () { A.setPanel("cases-panel", "cases-toggle-button", $("cases-panel").hidden); });
+    PANELS.forEach(function (name) {
+      $(name + "-toggle-button").addEventListener("click", function () { A.setPanel(name + "-panel", name + "-toggle-button", $(name + "-panel").hidden); });
+    });
+    if (window.NoyvjGoals) goalsPanel = window.NoyvjGoals.mount("#goals", { game: "ai-mistakes", title: "Goals", getGoals: function () { return view ? view.goals : []; } });
     $("toast").addEventListener("click", function () { showToast(""); });
     $("fine-button").addEventListener("click", function () { send({ action: "verdict", mistake: false }); });
     $("mistake-button").addEventListener("click", function () {

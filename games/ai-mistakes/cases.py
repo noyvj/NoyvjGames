@@ -1,9 +1,15 @@
-"""The cases, chapter by chapter. Data only; the cases_c*.py files hold them."""
+"""All 36 cases in their six chapters. Data only; the cases_c*.py files hold them."""
 
 import cases_c1
+import cases_c2
+import cases_c3
+import cases_c4
 
 CHAPTERS = (
     {"id": "few", "name": "Too Few", "blurb": "Tiny piles and one or two tired labels.", "cases": cases_c1.CASES},
+    {"id": "same", "name": "Same Old", "blurb": "Piles that are lopsided, or that only ever show one sort of thing.", "cases": cases_c2.CASES},
+    {"id": "looks", "name": "Looks Right", "blurb": "The answer is in the picture, just not where you think.", "cases": cases_c3.CASES},
+    {"id": "never", "name": "Never Seen", "blurb": "Things outside the pile, and a world that moved on.", "cases": cases_c4.CASES},
 )
 
 ALL = [c for chapter in CHAPTERS for c in chapter["cases"]]
