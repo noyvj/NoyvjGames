@@ -102,6 +102,7 @@ _PART_NAMES = (
     "loop_handlers",
     "loop_loading",
     "loop_slotactions",
+    "loop_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
