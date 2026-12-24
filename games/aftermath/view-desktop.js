@@ -570,5 +570,134 @@
     update: function (state) { if (codexColumn) fillCodex(codexColumn.lastChild, state); },
   });
 
+  // ---- R4-AFPC-6: Past Runs as a sortable table; a row opens that run's event ribbon --------------------
+  const COLUMNS = [
+    { key: "run", label: "Run" }, { key: "date", label: "Date" }, { key: "severity", label: "Severity" },
+    { key: "prevented", label: "Damage prevented" }, { key: "resilience", label: "Resilience reached" },
+    { key: "score", label: "Score" },
+  ];
+  let tableView = V.read("aftermath-runs-view") === "table";
+  let sortKey = "run";
+  let sortDown = true;
+  let openRun = null;
+  let tableBox = null;
+  const viewButtons = {};
+
+  function ribbon(row) {
+    const list = V.el("ol", "view-ribbon");
+    list.setAttribute("aria-label", "Events of run " + row.run);
+    row.events.forEach(function (e) {
+      const item = V.el("li", "view-ribbon-event view-ribbon--" + e.severity);
+      item.appendChild(V.el("span", "view-ribbon-name", e.icon + " " + e.label));
+      item.appendChild(V.el("span", "", e.damage + " damage, " + e.severity));
+      item.appendChild(V.el("span", "", e.prevented + " prevented"));
+      list.appendChild(item);
+    });
+    return list;
+  }
+
+  function drawTable() {
+    const state = V.state();
+    if (!tableBox || !state) return;
+    const listing = V.byId("past-runs-list");
+    const controls = V.byId("past-runs-controls");
+    const compare = V.byId("past-runs-compare");
+    tableBox.hidden = !tableView;
+    if (listing) listing.classList.toggle("view-off", tableView);
+    if (controls) controls.classList.toggle("view-off", tableView);
+    if (compare) compare.classList.toggle("view-off", tableView);
+    viewButtons.cards.setAttribute("aria-pressed", String(!tableView));
+    viewButtons.table.setAttribute("aria-pressed", String(tableView));
+    if (!tableView) return;
+    // Redrawing must not drop the keyboard focus.
+    const focused = tableBox.contains(document.activeElement) ? document.activeElement.getAttribute("data-focus") : null;
+    tableBox.textContent = "";
+    if (!state.past.length) {
+      tableBox.appendChild(V.el("p", "", "No finished run yet. Complete a run and it is listed here."));
+      return;
+    }
+    const rows = state.past.slice().sort(function (a, b) {
+      const x = a[sortKey];
+      const y = b[sortKey];
+      const order = x < y ? -1 : x > y ? 1 : a.run - b.run;
+      return sortDown ? -order : order;
+    });
+    const table = V.el("table", "view-runs");
+    table.appendChild(V.el("caption", "sr-only", "Past runs. Column headings sort; a run number opens its events."));
+    const head = V.el("tr");
+    COLUMNS.forEach(function (column) {
+      const th = V.el("th");
+      th.scope = "col";
+      const on = sortKey === column.key;
+      th.setAttribute("aria-sort", on ? (sortDown ? "descending" : "ascending") : "none");
+      const button = V.button("view-sort", column.label + (on ? (sortDown ? " \u25BC" : " \u25B2") : ""), function () {
+        sortDown = sortKey === column.key ? !sortDown : true;
+        sortKey = column.key;
+        drawTable();
+      });
+      button.setAttribute("data-focus", "sort-" + column.key);
+      th.appendChild(button);
+      head.appendChild(th);
+    });
+    const thead = V.el("thead");
+    thead.appendChild(head);
+    table.appendChild(thead);
+    const body = V.el("tbody");
+    rows.forEach(function (row) {
+      const line = V.el("tr", "view-run-row");
+      const first = V.el("td");
+      const open = openRun === row.run;
+      const toggle = V.button("view-run-open", "#" + row.run + (row.archived ? " (archived)" : ""));
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("data-focus", "run-" + row.run);
+      toggle.title = row.mode;
+      first.appendChild(toggle);
+      line.appendChild(first);
+      [row.date || "not noted", row.severity.toFixed(2) + "\u00D7", row.prevented, row.resilience, row.score].forEach(function (value) {
+        line.appendChild(V.el("td", "", String(value)));
+      });
+      line.addEventListener("click", function () { openRun = open ? null : row.run; drawTable(); });
+      body.appendChild(line);
+      if (open) {
+        const detail = V.el("tr", "view-run-detail");
+        const cell = V.el("td");
+        cell.colSpan = COLUMNS.length;
+        cell.appendChild(V.el("p", "", "Run #" + row.run + ": " + row.mode + ". " + row.knowledge + " knowledge earned."));
+        cell.appendChild(ribbon(row));
+        detail.appendChild(cell);
+        body.appendChild(detail);
+      }
+    });
+    table.appendChild(body);
+    tableBox.appendChild(table);
+    if (focused) {
+      const again = tableBox.querySelector("[data-focus='" + focused + "']");
+      if (again) again.focus({ preventScroll: true });
+    }
+  }
+
+  parts.push({
+    build: function () {
+      const panel = V.byId("past-runs-panel");
+      if (!panel) return;
+      const bar = V.el("div", "view-runs-switch");
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", "Past runs view");
+      ["cards", "table"].forEach(function (name) {
+        viewButtons[name] = V.button("secondary", name === "cards" ? "Cards" : "Table", function () {
+          tableView = name === "table";
+          V.write("aftermath-runs-view", name);
+          drawTable();
+        });
+        bar.appendChild(viewButtons[name]);
+      });
+      tableBox = V.el("div");
+      tableBox.id = "view-runs-table";
+      panel.insertBefore(tableBox, panel.firstChild);
+      panel.insertBefore(bar, panel.firstChild);
+    },
+    update: drawTable,
+  });
+
   V.onUpdate(start);
 })();

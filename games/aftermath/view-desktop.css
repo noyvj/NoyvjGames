@@ -195,3 +195,38 @@ html[data-layout="pc"] #view-codex-column { display: none; }
 @media (min-width: 2300px) {
   html[data-layout="pc"] #pc-body.view-has-codex #pc-stage > #status > .settlement-visual { zoom: 2.6; }
 }
+
+/* R4-AFPC-6: the Past Runs table. */
+html[data-layout="pc"] .view-off { display: none !important; }
+html[data-layout="pc"] .view-runs-switch { display: flex; gap: 0.4rem; margin: 0 0 0.6rem; }
+html[data-layout="pc"] .view-runs-switch button { width: auto; margin: 0; }
+html[data-layout="pc"] .view-runs-switch button[aria-pressed="true"] { outline: 2px solid #ffb300; font-weight: 700; }
+html[data-layout="pc"] .view-runs { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+html[data-layout="pc"] .view-runs th,
+html[data-layout="pc"] .view-runs td { padding: 0.35rem 0.5rem; border-bottom: 1px solid rgba(216, 164, 92, 0.25); text-align: left; }
+html[data-layout="pc"] .view-runs button {
+  margin: 0;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+html[data-layout="pc"] .view-run-row { cursor: pointer; }
+html[data-layout="pc"] .view-run-row:hover { background: rgba(255, 214, 102, 0.12); }
+html[data-layout="pc"] .view-run-open { text-decoration: underline; }
+html[data-layout="pc"] .view-ribbon { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.3rem 0; padding: 0; list-style: none; }
+html[data-layout="pc"] .view-ribbon-event {
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(216, 164, 92, 0.45);
+  border-left-width: 5px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+}
+html[data-layout="pc"] .view-ribbon--severe { border-style: double; border-left-width: 7px; }
+html[data-layout="pc"] .view-ribbon--mild { border-style: dashed; border-left-style: solid; }
+html[data-layout="pc"] .view-ribbon-name { font-weight: 700; }
