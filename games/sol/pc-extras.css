@@ -88,3 +88,24 @@ html.sol-stage-narrow #pc-stage > [id$="-view"] { flex: 0 0 auto; overflow: visi
 #sol-log-strip li { line-height: 1.35; border-bottom: 1px solid rgba(140, 160, 255, 0.15); padding-bottom: 0.3rem; }
 html[data-theme="light"] #sol-log-strip { background: #fbf6ec; color: #1b1710; border-color: rgba(122, 74, 18, 0.35); }
 html.sol-log-open #captains-log-latest { display: none; }
+
+/* The file-style Load game screen (pc-files.js). */
+#sol-files { position: fixed; inset: 0; z-index: 9990; background: rgba(6, 7, 12, 0.75); display: flex; align-items: center; justify-content: center; }
+#sol-files[hidden] { display: none; }
+#save-widget { z-index: 9980 !important; }
+.sol-files-card { width: min(60rem, 94vw); max-height: 84vh; overflow-y: auto; background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0; border-radius: 14px; padding: 1rem 1.2rem; }
+.sol-files-card header { display: flex; justify-content: space-between; align-items: center; }
+.sol-files-card header h2 { margin: 0; }
+.sol-files-card header button, .sol-file button, .sol-rename button { width: auto; margin: 0; padding: 0.35rem 0.7rem; font-size: 0.82rem; }
+.sol-files-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; }
+.sol-files-list > .sol-files-heading, .sol-files-list > p { grid-column: 1 / -1; margin: 0.6rem 0 0; }
+.sol-file { border: 1px solid #3a4470; border-radius: 10px; padding: 0.6rem 0.8rem; text-align: left; }
+.sol-file h3 { margin: 0 0 0.3rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.sol-file p { margin: 0.3rem 0; font-size: 0.82rem; }
+.sol-file-date { opacity: 0.75; }
+.sol-file-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.sol-rename { display: flex; gap: 0.3rem; }
+.sol-rename input { min-width: 0; flex: 1; font: inherit; }
+.sol-skyline { width: 100%; height: 2.4rem; background: #0b0d18; border-radius: 6px; }
+.sol-skyline rect { fill: #5a86d8; }
+.sol-skyline rect.done { fill: #5ad18a; }

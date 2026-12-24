@@ -76,5 +76,6 @@
     toastTimer = setTimeout(() => { box.hidden = true; }, actionLabel ? 6000 : 3000);
   }
 
-  window.SolUI = { el, byId, get, set, call, data, ready, modalOpen, typing, openPanel, toast, pc: window.NOYVJ_LAYOUT === "pc" };
+  const commands = []; // extra entries for the Desktop command palette
+  window.SolUI = { commands, el, byId, get, set, call, data, ready, modalOpen, typing, openPanel, toast, pc: window.NOYVJ_LAYOUT === "pc" };
 })();

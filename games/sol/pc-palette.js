@@ -44,6 +44,7 @@
       ui.openPanel("settings-toggle-button", "settings-panel");
       byId("settings-panel").querySelectorAll(".sol-tabs button")[1].click();
     } });
+    ui.commands.forEach((c) => out.push({ label: c.label, hint: "Command", words: c.words, run: c.run }));
     data.research.forEach((node) => out.push({
       label: node.name, hint: "Research, " + node.status, words: "research node", run: () => {
         byId("pc-research-panel").hidden = false;
