@@ -170,7 +170,7 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 .desk-gauge:focus-visible { outline: 2px solid #ffd666; outline-offset: 2px; }
 
 /* --- R4-HEPC-5: the unchecked farm beside yours (pc-compare.js) ----------------------------- */
-#pc-stage > .desk-compare { flex: 1 1 auto; display: grid; grid-template-columns: var(--desk-split, 50%) 10px minmax(0, 1fr); gap: 0.25rem; min-height: clamp(170px, 30vh, 300px); max-height: 46vh; }
+#pc-stage .desk-compare { flex: 1 1 auto; display: grid; grid-template-columns: var(--desk-split, 50%) 10px minmax(0, 1fr); gap: 0.25rem; min-height: clamp(170px, 30vh, 300px); max-height: 46vh; }
 .desk-compare > .pasture-visual { height: auto; min-width: 0; margin: 0; }
 .desk-compare .desk-paddock-name { font-size: 0.68rem; }
 .desk-compare .desk-paddocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -188,3 +188,18 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 .desk-ghost-steps[hidden] { display: none; }
 .desk-ghost-steps input { flex: 1 1 auto; min-width: 0; }
 .desk-ghost-steps button { width: auto; margin: 0; padding: 0.15rem 0.55rem; }
+
+/* --- R4-HEPC-6: the docked Report Card ------------------------------------------------------ */
+#pc-stage > .desk-dockrow { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) 10px minmax(0, var(--desk-dock, 290px)); gap: 0.25rem; min-height: clamp(190px, 34vh, 340px); max-height: 48vh; }
+.desk-dockrow > .pasture-visual { height: auto; min-width: 0; margin: 0; }
+#pc-stage .desk-dockrow > .desk-compare { min-width: 0; min-height: 0; max-height: none; }
+.desk-dockrow > .pasture-visual .desk-paddocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pc-stage .desk-dockrow > .pasture-visual .pasture-visual-herd { bottom: 5.6rem; }
+#pc-stage .desk-dockrow > .pasture-visual .pasture-barn { bottom: calc(30px + 5.6rem); }
+#pc-stage .desk-dockrow > .pasture-visual .pasture-fence { bottom: calc(36px + 5.6rem); }
+.desk-dock.report-card-panel { display: flex; flex-direction: column; gap: 0.3rem; min-height: 0; margin: 0; padding: 0.5rem 0.6rem; border-radius: 12px; border: 1px solid rgba(140, 160, 255, 0.4); font-size: 0.8rem; }
+.desk-dock-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.desk-dock-head button { width: auto; margin: 0; padding: 0.15rem 0.6rem; }
+.desk-dock-body { overflow-y: auto; min-height: 0; }
+.desk-dock-body p { margin: 0.3rem 0; }
+.pc-window-bar .desk-dock-button { margin: 0 0.5rem 0 auto; width: auto; font: inherit; font-size: 0.8rem; padding: 0.25rem 0.6rem; border-radius: 8px; border: 1px solid var(--pc-window-line, rgba(216, 164, 92, 0.35)); background: none; color: inherit; cursor: pointer; }

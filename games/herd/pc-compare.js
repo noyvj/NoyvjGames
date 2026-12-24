@@ -110,3 +110,93 @@
   });
   desk.onRender(draw);
 })();
+
+// R4-HEPC-6: the Report Card docked beside the pasture, at a width you set. The docked card is the same text the
+// Report Card window shows, redrawn as you play. Opt-in; the choice and width stay in this browser.
+(function () {
+  "use strict";
+  const desk = window.HerdDesk;
+  if (!desk) return;
+  const { el } = desk;
+
+  const ON_KEY = "herd-desk-dock", WIDTH_KEY = "herd-desk-dock-width";
+  const MIN = 200, MAX = 520;
+  let on = desk.load(ON_KEY, false) === true;
+  let width = Math.max(MIN, Math.min(MAX, Number(desk.load(WIDTH_KEY, 290)) || 290));
+  let row = null;
+
+  const body = el("div", { class: "desk-dock-body", tabindex: "0" });
+  const dock = el("section", { id: "desk-dock", class: "desk-dock report-card-panel", "aria-label": "Docked Report Card" },
+    el("div", { class: "desk-dock-head" }, el("strong", { text: "Report Card" }),
+      el("button", { type: "button", class: "secondary", text: "Undock", onclick: () => set(false) })),
+    body);
+  const handle = el("div", {
+    id: "desk-dock-handle", class: "desk-split", role: "separator", tabindex: "0", "aria-orientation": "vertical",
+    "aria-label": "Width of the docked Report Card (left arrow wider, right arrow narrower)",
+    "aria-valuemin": String(MIN), "aria-valuemax": String(MAX),
+  });
+
+  function setWidth(value) {
+    width = Math.round(Math.max(MIN, Math.min(MAX, value)));
+    handle.setAttribute("aria-valuenow", String(width));
+    if (row) row.style.setProperty("--desk-dock", width + "px");
+    desk.store(WIDTH_KEY, width);
+  }
+  handle.addEventListener("keydown", (e) => {
+    const to = { ArrowLeft: width + 20, ArrowRight: width - 20, Home: MIN, End: MAX }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    setWidth(to);
+  });
+  handle.addEventListener("pointerdown", (e) => { e.preventDefault(); handle.setPointerCapture(e.pointerId); handle.focus(); });
+  handle.addEventListener("pointermove", (e) => {
+    if (handle.hasPointerCapture(e.pointerId)) setWidth(row.getBoundingClientRect().right - e.clientX);
+  });
+
+  function draw() {
+    const html = window.pyodide && window.pyodide.globals.get("report_card_html");
+    if (!row || !html) return;
+    body.innerHTML = html();
+    // A second copy of the card must not repeat the window's ids.
+    body.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+  }
+
+  function apply() {
+    const pasture = document.getElementById("pasture-visual");
+    if (!pasture) return;
+    if (on && !row) {
+      const block = document.getElementById("desk-compare") || pasture;
+      row = el("div", { id: "desk-dockrow", class: "desk-dockrow" });
+      block.parentNode.insertBefore(row, block);
+      row.append(block, handle, dock);
+      setWidth(width);
+      draw();
+    } else if (!on && row) {
+      const block = document.getElementById("desk-compare") || pasture;
+      row.parentNode.insertBefore(block, row);
+      row.remove();
+      row = null;
+    }
+  }
+  function set(value) {
+    on = value;
+    desk.store(ON_KEY, on);
+    apply();
+  }
+
+  window.addEventListener("load", () => {
+    const panel = document.getElementById("report-card-panel");
+    const frame = panel && panel.closest(".pc-window-frame");
+    if (!frame) return;
+    const button = el("button", { type: "button", id: "desk-dock-button", class: "desk-dock-button", text: "\u{1F4CC} Dock beside the pasture" });
+    button.addEventListener("click", () => {
+      if (!panel.hidden) document.getElementById("report-card-toggle-button").click(); // close the window
+      set(true);
+      dock.querySelector("button").focus();
+    });
+    const bar = frame.querySelector(".pc-window-bar");
+    bar.insertBefore(button, bar.querySelector(".pc-window-close"));
+    apply();
+  });
+  desk.onRender(draw);
+})();
