@@ -90,7 +90,9 @@ def test_if_the_old_profile_cannot_be_stored_nothing_is_switched(game_env, monke
 
 def test_every_player_record_key_is_part_of_a_profile(game_env):
     from aftermath_profiles import PROFILE_KEYS
-    import aftermath_achievements, aftermath_persist, aftermath_rules
+    import aftermath_achievements
+    import aftermath_persist
+    import aftermath_rules
 
     stored = set()
     for module in (aftermath_achievements, aftermath_persist, aftermath_rules):

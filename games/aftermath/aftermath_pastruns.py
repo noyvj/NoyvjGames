@@ -15,8 +15,8 @@ from aftermath_persist import (
     RUN_NOTES_MAX, RUN_NOTE_MAX_CHARS, SETTLEMENT_NAME_MAX, run_log_history, save_meta, skill_tree_strength,
 )
 from aftermath_rules import (
-    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL, 
-    GROWTH_INCOME_PER_UNIT, RESILIENCE_COST, SCENARIOS, SEVERITY_LIFETIME_RANGE_CAP,
+    DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_CATEGORY, EVENT_ICON, EVENT_LABEL,
+    RESILIENCE_COST, SCENARIOS, SEVERITY_LIFETIME_RANGE_CAP,
     SEVERITY_VARIATION_RANGE_PER_SKILL, SKILLS, adjusted_score, adjusted_text, comparable_score,
     severity_bounds, severity_label,
 )
