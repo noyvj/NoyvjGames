@@ -32,3 +32,16 @@
   body.lg-sheet-open #game { padding-bottom: 60vh !important; }
 }
 @media (max-width: 600px) { html:not([data-layout="pc"]) .lg-sheet { bottom: 3.5rem; } }
+
+/* R4-LGMO-7: a phone turned sideways is a bench: the board on the left, the truth table on the right, the rest below */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  html:not([data-layout="pc"]) #game { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 0.8rem; align-content: start; }
+  html:not([data-layout="pc"]) #game > * { grid-column: 1 / -1; min-width: 0; }
+  html:not([data-layout="pc"]) .play { display: contents; }
+  html:not([data-layout="pc"]) #board-panel { grid-column: 1; order: 1; align-self: start; margin: 0.5rem 0; }
+  html:not([data-layout="pc"]) #check-panel { grid-column: 2; order: 1; align-self: start; margin: 0.5rem 0; position: sticky; top: 0; max-height: 100vh; overflow: auto; }
+  html:not([data-layout="pc"]) #check-panel table.truth { min-width: 100%; }
+  html:not([data-layout="pc"]) #parts-panel, html:not([data-layout="pc"]) #hints-panel,
+  html:not([data-layout="pc"]) #engine-status, html:not([data-layout="pc"]) #announce { order: 2; }
+  html:not([data-layout="pc"]) #board-scroll { max-height: 75vh; overflow: auto; }
+}

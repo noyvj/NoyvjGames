@@ -128,3 +128,14 @@ def test_the_result_sheet_marks_the_wrong_row_and_sets_the_switches(base):
         assert page.is_hidden("#lg-sheet")
         page.evaluate("() => { const p = window.LogicGatesPage; p.send({action: 'pick', pin: 's:in:A'}); p.send({action: 'pick', pin: 'd:out:Y'}); }")
         assert page.inner_text("#lg-sheet-btn") == "Result: all right"
+
+
+def test_sideways_is_a_bench_board_left_table_right(base):
+    with phone(base, 740, 360) as page:
+        board, table = page.locator("#board-panel").bounding_box(), page.locator("#check-panel").bounding_box()
+        assert abs(board["y"] - table["y"]) < 4 and board["x"] + board["width"] <= table["x"]
+        assert page.locator("#parts-panel").bounding_box()["y"] > board["y"]
+        assert no_sideways_scroll(page)
+        page.set_viewport_size({"width": 320, "height": 640})
+        assert page.locator("#check-panel").bounding_box()["y"] > page.locator("#parts-panel").bounding_box()["y"]
+        assert no_sideways_scroll(page)

@@ -79,8 +79,6 @@ select { font: inherit; color: var(--text); background: var(--surface); border: 
 .play { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
 .play > .panel { margin: 0.5rem 0; }
 @media (max-width: 900px) { .play { grid-template-columns: minmax(0, 1fr); } }
-/* R4-LGMO-7: a phone turned sideways (short and wide) keeps the board on the left and the check on the right */
-@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) { .play { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 table.truth tr.pickable { cursor: pointer; }
 table.truth tr.pickable:hover td { background: rgba(95, 212, 230, 0.12); }
 .board-scroll { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0.3rem; max-width: 100%; }
