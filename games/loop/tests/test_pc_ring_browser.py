@@ -111,3 +111,27 @@ def test_the_wheel_zooms_the_trade_map_and_dragging_pans_it(base):
         assert page.evaluate(view) == [0, 0, 860, 430]
         assert page.page_errors == []
         browser.close()
+
+
+def test_right_clicking_a_goods_category_offers_four_jobs(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        chip = page.locator('.loop-chip[data-goods="clothing"]')
+        chip.click(button="right")
+        assert page.locator(".loop-pop-menu button").all_inner_texts() == [
+            "Relabel as clothing", "Pin", "Show its chain", "Compare with last cycle"]
+        page.click(".loop-pop-menu >> text=Show its chain")
+        assert "a jacket" in page.inner_text(".loop-pop-card")
+        page.keyboard.press("Escape")
+        assert page.locator(".loop-pop").count() == 0 and not page.is_visible("#pc-menu-panel")
+        chip.click(button="right")
+        page.click(".loop-pop-menu >> text=Pin")
+        assert page.locator(".loop-chip").first.get_attribute("data-goods") == "clothing"
+        page.locator('.loop-chip[data-goods="furniture"]').click(button="right")
+        page.click(".loop-pop-menu >> text=Relabel")
+        page.wait_for_selector('.loop-chip[data-goods="furniture"][aria-pressed="true"]')
+        page.locator('.loop-chip[data-goods="furniture"]').click(button="right")
+        page.click(".loop-pop-menu >> text=Compare")
+        assert "no record yet" in page.inner_text(".loop-pop-card") or "best score" in page.inner_text(".loop-pop-card")
+        assert page.page_errors == []
+        browser.close()

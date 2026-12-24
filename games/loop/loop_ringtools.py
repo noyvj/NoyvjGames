@@ -6,10 +6,13 @@ rules (ChainState.invest_many inside _run_action); a plan is only a preview unti
 import json
 
 import loop_runstate as runstate
+from loop_career import career_best
 from loop_bridge import _confirm_dialog_ask, _haptic, _setting_number
 from loop_handlers import _run_action
 from loop_planner import _clone_chain
-from loop_rules import BUY_KINDS, BUY_LABELS, CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT
+from loop_rules import (
+    BUY_KINDS, BUY_LABELS, CATEGORY_LOOP_DETAIL, CIRCULARITY_INVESTMENTS, EXTRACTION_COST_PER_UNIT, GOODS_CATEGORIES,
+)
 
 MAX_STEP = 100  # no plan asks for more than this of one kind
 
@@ -57,7 +60,8 @@ def ring_state():
     data.update({
         "cycle": chain.cycle_number, "need": chain.material_need(), "target": chain.target,
         "imported": chain.imported_supply(), "surplus": chain.exportable_surplus(),
-        "decided": chain.puzzle_outcome() or "", "measures": measures,
+        "decided": chain.puzzle_outcome() or "", "measures": measures, "goods": chain.goods_category,
+        "started": chain.total_produced > 0,
         "costs": {kind: chain.unit_cost(kind) for kind in BUY_KINDS},
         "labels": dict(BUY_LABELS), "buys_now": dict(zip(BUY_KINDS, chain.buys_now)),
         "last_split": last_split(),
@@ -133,3 +137,52 @@ def apply_split(counts_json, then=None):
 
 def split_text(counts):
     return ", ".join(f"{BUY_LABELS[kind]} x{counts[kind]}" for kind in BUY_KINDS if counts.get(kind)) or "nothing"
+
+
+def goods_chain(category):
+    """One goods category's chain in plain words (JSON), or "null" for an unknown one."""
+    spec = GOODS_CATEGORIES.get(category)
+    if spec is None:
+        return "null"
+    item = spec["vignette_item"]
+    return json.dumps({
+        "title": f"The {spec['label']} chain",
+        "lines": [
+            f"Extract: raw material is mined for {item}.",
+            f"Manufacture: the material becomes {item}.",
+            f"Use: {item} is used.",
+            f"Discard: in a straight line it is then thrown away.",
+            f"Closed loop: {item} again, but {CATEGORY_LOOP_DETAIL[category]['closed'][0]}.",
+        ],
+    })
+
+
+def goods_compare(category):
+    """The chain now against the last finished cycle, with this category's best records (JSON)."""
+    spec = GOODS_CATEGORIES.get(category)
+    if spec is None:
+        return "null"
+    chain = runstate.chain
+    rows = []
+    if chain.ledger:
+        last = chain.ledger[-1]
+        rows = [
+            ["Circular share", f"{chain.circular_fraction_log[-1] * 100:.0f}%", f"{chain.circular_fraction_this_cycle() * 100:.0f}%"],
+            ["New material", f"{last['extraction']:.0f}", f"{chain.new_extraction_needed():.0f}"],
+            ["Imported", f"{last['trade']:.0f}", f"{chain.imported_supply():.0f}"],
+            ["Funds", f"{last['funds_after']:.0f}", f"{chain.funds:.0f}"],
+        ]
+    best = career_best.get(category, {})
+    notes = []
+    if "best_score" in best:
+        notes.append(f"best score {best['best_score']:.0f}")
+    if "fastest_close" in best:
+        notes.append(f"fastest close cycle {best['fastest_close']:.0f}")
+    if "best_streak" in best:
+        notes.append(f"best closed streak {best['best_streak']:.0f}")
+    return json.dumps({
+        "title": f"{spec['label'].capitalize()}: now against last cycle",
+        "current": category == chain.goods_category,
+        "rows": rows,
+        "best": ", ".join(notes) if notes else "no record yet",
+    })

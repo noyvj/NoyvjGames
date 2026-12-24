@@ -37,3 +37,12 @@ def test_the_last_split_is_the_latest_cycle_that_bought_anything(game_env):
     game_env.advance_cycle()
     game_env.advance_cycle()
     assert game.last_split() == {"repair": 2}
+
+
+def test_a_goods_category_can_show_its_chain_and_compare_cycles(game_env):
+    game = game_env.module
+    assert "a chair" in " ".join(json.loads(game.goods_chain("furniture"))["lines"])
+    assert game.goods_chain("gold") == "null" and game.goods_compare("gold") == "null"
+    assert json.loads(game.goods_compare("electronics"))["rows"] == []
+    game_env.advance_cycle()
+    assert json.loads(game.goods_compare("electronics"))["rows"][0] == ["Circular share", "0%", "0%"]

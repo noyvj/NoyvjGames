@@ -169,3 +169,17 @@ html[data-layout="pc"] #slot-switcher .slot-rename:not([open]) { align-self: cen
 .loop-map-hint { opacity: 0.8; }
 .loop-map--zoomed { cursor: grab; touch-action: none; user-select: none; }
 .loop-map--zoomed:active { cursor: grabbing; }
+.loop-goods-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.loop-goods-strip .loop-chip { flex: 1 1 auto; margin: 0; padding: 0.35rem 0.5rem; font-size: 0.82rem; }
+.loop-chip[aria-pressed="true"] { border-width: 2px; font-weight: 700; }
+.loop-goods-note { margin: 0.3rem 0 0; font-size: 0.8rem; }
+.loop-pop { position: fixed; z-index: 1200; max-width: min(22rem, 92vw); max-height: 80vh; overflow: auto; border-radius: 10px;
+  border: 1px solid rgba(216, 164, 92, 0.6); background: #16151d; color: #f0ede4; box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5); }
+.loop-pop-menu { display: flex; flex-direction: column; padding: 0.3rem; min-width: 13rem; }
+.loop-pop-menu button { margin: 0; text-align: left; border: 0; background: transparent; color: inherit; font: inherit; padding: 0.45rem 0.7rem; border-radius: 6px; cursor: pointer; }
+.loop-pop-menu button:hover, .loop-pop-menu button:focus-visible { background: rgba(169, 195, 255, 0.22); }
+.loop-pop-card { padding: 0.7rem 0.9rem; font-size: 0.86rem; }
+.loop-pop-card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.loop-pop-card ol { margin: 0 0 0.5rem; padding-left: 1.2rem; }
+.loop-pop-card td, .loop-pop-card th { padding: 0.15rem 0.5rem; text-align: left; }
+html[data-theme="light"] .loop-pop { background: #fbf6ec; color: #1b1710; }
