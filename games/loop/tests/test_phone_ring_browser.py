@@ -100,3 +100,24 @@ def test_a_swipe_on_the_ring_shows_last_cycle_beside_this_one(base):
         page.wait_for_selector("#loop-ring-view .loop-ring", state="visible")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
         browser.close()
+
+
+def test_a_left_swipe_on_a_goods_card_asks_and_then_relabels(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320, height=640, tab="Chain")
+        page.tap("#loop-dock >> text=Invest")
+        page.tap("#repair-invest-button")
+        page.tap("#loop-dock-advance")  # the chain is running: relabelling is words only from here
+        page.tap("#loop-dock >> text=Chain")
+        card = page.locator('.loop-goods-card[data-goods="clothing"]')
+        card.scroll_into_view_if_needed()
+        swipe(page, card, -110)
+        page.wait_for_selector(".loop-goods-ask")
+        assert page.evaluate("document.body.dataset.loopActive") == "chain"  # the tabs did not move
+        assert page.evaluate("window.pyodide.globals.get('get_state')().toJs().get('goods_category')") != "clothing"
+        page.tap(".loop-goods-yes")
+        page.wait_for_selector('.loop-goods-card--current[data-goods="clothing"]')
+        page.tap('.loop-goods-card[data-goods="furniture"] .loop-goods-relabel')  # no swipe needed
+        page.wait_for_selector('.loop-goods-card--current[data-goods="furniture"]')
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
+        browser.close()

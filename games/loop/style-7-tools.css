@@ -82,3 +82,14 @@ body.loop-phone .loop-compare:not([hidden]) { display: flex; gap: 0.4rem; align-
 .loop-mini-icon { font-size: 10px; text-anchor: middle; }
 .loop-mini-units { font-size: 9px; font-weight: 700; text-anchor: middle; fill: #fff; }
 .loop-mini-percent { font-size: 13px; font-weight: 700; text-anchor: middle; fill: currentColor; }
+.loop-goods-cards { display: none; }
+body.loop-phone .loop-goods-cards { display: block; }
+.loop-goods-cards h2 { margin: 0 0 0.2rem; font-size: 1rem; }
+.loop-goods-hint { margin: 0 0 0.4rem; font-size: 0.82rem; }
+.loop-goods-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-height: 56px; margin: 0.35rem 0; padding: 0.3rem 0.6rem;
+  border: 1px solid rgba(169, 195, 255, 0.4); border-radius: 12px; touch-action: pan-y; }
+.loop-goods-card--current { border-width: 3px; font-weight: 700; }
+.loop-goods-name { flex: 1 1 auto; }
+.loop-goods-card button { min-height: 44px; min-width: 44px; margin: 0; }
+.loop-goods-ask { flex: 1 1 100%; order: 2; font-weight: 700; }
+.loop-goods-ask ~ button { order: 3; flex: 1 1 0; }
