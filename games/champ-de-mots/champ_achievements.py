@@ -93,6 +93,15 @@ def hardcore_week_complete():
     return total > 0 and done == total
 
 
+# L-2: chapter keys whose market-day fight has been won (changed in place).
+market_wins = set()
+MARKET_IDS = ("market_first", "market_all")
+
+
+def market_total():
+    return len({str(row.chapter) for row in state.rows})
+
+
 def _validated_hardcore_done(raw):
     if not isinstance(raw, list):
         return set()
@@ -107,6 +116,8 @@ def load_hardcore_done(raw):
 
 ACHIEVEMENT_CHECKS = {
     HARDCORE_ACHIEVEMENT_ID: hardcore_week_complete,
+    "market_first": lambda: len(market_wins) >= 1,
+    "market_all": lambda: len(market_wins) >= market_total(),
     **{
         automated_achievement_id(t): (lambda t=t: automated_plot_count() >= t)
         for t in ACHIEVEMENT_AUTOMATED_THRESHOLDS
@@ -123,6 +134,8 @@ ACHIEVEMENT_CHECKS = {
 # numeric ones (ACHIEVEMENTS-SYSTEM-DESIGN.md §3).
 ACHIEVEMENT_PROGRESS = {
     HARDCORE_ACHIEVEMENT_ID: hardcore_week_progress,
+    "market_first": lambda: (min(len(market_wins), 1), 1),
+    "market_all": lambda: (len(market_wins), market_total()),
     **{
         automated_achievement_id(t): (lambda t=t: (automated_plot_count(), t))
         for t in ACHIEVEMENT_AUTOMATED_THRESHOLDS
@@ -175,6 +188,17 @@ def _hardcore_group():
     return {"earned": [], "next": {"id": entry["id"], "label": entry["label"], "current": done, "target": total}}
 
 
+def _market_group():
+    """Earned market achievements (newest first) and the next one still ahead."""
+    earned = [{"id": i, "label": ACHIEVEMENTS_BY_ID[i]["label"]} for i in reversed(MARKET_IDS) if ACHIEVEMENT_CHECKS[i]()]
+    upcoming = next((i for i in MARKET_IDS if not ACHIEVEMENT_CHECKS[i]()), None)
+    if upcoming is None:
+        return {"earned": earned, "next": None}
+    current, target = ACHIEVEMENT_PROGRESS[upcoming]()
+    return {"earned": earned, "next": {"id": upcoming, "label": ACHIEVEMENTS_BY_ID[upcoming]["label"], "current": current,
+                                       "target": target}}
+
+
 def achievements_summary():
     """Game-facing tiered view for the in-game panel -- kept as its own
     shape per ACHIEVEMENTS-SYSTEM-DESIGN.md §3's documented judgment call:
@@ -187,6 +211,7 @@ def achievements_summary():
         "automated": _tier_progress(ACHIEVEMENT_AUTOMATED_THRESHOLDS, automated_achievement_id),
         "rows": _tier_progress(ACHIEVEMENT_ROW_THRESHOLDS, row_achievement_id),
         "hardcore": _hardcore_group(),
+        "market": _market_group(),
     }
 
 
@@ -280,6 +305,8 @@ ACHIEVEMENT_GLYPHS = {
     'row_11': ('🍎', 'apple'),
     'row_23': ('🥖', 'baguette'),
     'hardcore_week': ('🌶️', 'chili'),
+    'market_first': ('🛒', 'shopping trolley'),
+    'market_all': ('🎪', 'fair tent'),
 }
 
 
@@ -355,6 +382,12 @@ def render_achievements():
     hardcore_heading.innerText = "Hardcore mode"
     panel.appendChild(hardcore_heading)
     _render_achievement_group(panel, summary["hardcore"])
+
+    market_heading = document.createElement("p")
+    market_heading.className = "achievement-heading"
+    market_heading.innerText = "Market day"
+    panel.appendChild(market_heading)
+    _render_achievement_group(panel, summary["market"])
 
     # A link out to the hub-wide achievements dashboard (planning/
     # ACHIEVEMENTS-SYSTEM-DESIGN.md §5, and the "roll achievements out

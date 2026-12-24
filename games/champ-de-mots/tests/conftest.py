@@ -174,6 +174,8 @@ ELEMENT_IDS = [
     "crossword-panel",
     "layout-toggle-button",
     "layout-panel",
+    "market-toggle-button",
+    "market-panel",
     "liaison-panel",
     "liaison-progress",
     "liaison-context",

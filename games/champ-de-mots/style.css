@@ -446,3 +446,7 @@ html[data-theme="light"] .semester + .semester { border-top-color: rgba(60, 70, 
 .layout-week--automated { background: #e3b341; }
 .layout-card { width: 100%; max-width: 22rem; }
 .layout-card svg { display: block; width: 100%; height: auto; }
+
+/* L-2: the two Market day reward skins. */
+#farm[data-skin="market"] .plot { --skin-ring: #c0392b; border-radius: 10px 10px 2px 2px; }
+#farm[data-skin="fete"] .plot { --skin-ring: #2e6fd0; border-radius: 3px 10px; }

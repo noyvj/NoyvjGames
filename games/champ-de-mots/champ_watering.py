@@ -104,7 +104,12 @@ PLOT_SKINS = (
     ("hedge", "Berry hedge", 80, "A purple hedge border."),
     ("gilt", "Gilded frames", 120, "Gold frames with a pale inner ring."),
 )
-SKIN_IDS = {skin[0] for skin in PLOT_SKINS}
+# Skins that are only ever earned (Market day, L-2), never sold.
+REWARD_SKINS = (
+    ("market", "Market awning", "Red-striped stall edges, earned at your first Market day."),
+    ("fete", "Festival bunting", "Blue festival edges, earned by winning every chapter's market."),
+)
+SKIN_IDS = {skin[0] for skin in PLOT_SKINS} | {skin[0] for skin in REWARD_SKINS}
 # Cosmetic farm decor (the owner's 2026-12-23 answer La3: decor bought with the same watering coins, and nothing else
 # changes). One purchase can be placed any number of times in the Farm layout panel.
 DECOR = (
@@ -208,6 +213,12 @@ def saved_coins():
     if decor_owned:
         record["decor"] = list(decor_owned)
     return record
+
+
+def unlock_skin(skin_id):
+    """Give a reward skin (it is not bought, so no coins move)."""
+    if skin_id in SKIN_IDS and skin_id not in coins_state["owned"]:
+        coins_state["owned"].append(skin_id)
 
 
 def apply_skin():

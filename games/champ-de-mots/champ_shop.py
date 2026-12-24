@@ -8,7 +8,7 @@ from pyodide.ffi import create_proxy
 import champ_runstate as runstate
 from champ_util import _element
 from champ_watering import (
-    COIN_SOURCE_TEXT, DECOR, PLOT_SKINS, apply_skin, buy_decor, buy_skin, coin_balance, coins_earned_today,
+    COIN_SOURCE_TEXT, DECOR, PLOT_SKINS, REWARD_SKINS, apply_skin, buy_decor, buy_skin, coin_balance, coins_earned_today,
     coins_state, coins_text, decor_owned, equip_skin, shop_proxies,
 )
 
@@ -106,8 +106,13 @@ def render_shop():
                 name, f"{note} {price} coins.{need}", f"Buy for {price}", not affordable, "buy", skin_id,
                 f"shop-buy-{skin_id}-button",
             ))
+    for skin_id, name, note in REWARD_SKINS:
+        if skin_id in coins_state["owned"]:
+            in_use = coins_state["equipped"] == skin_id
+            box.appendChild(_shop_row(name, note, "In use" if in_use else "Use", in_use, "equip", skin_id,
+                                      f"shop-use-{skin_id}-button"))
     _draw_decor()
-    owned = len(coins_state["owned"])
+    owned = sum(1 for skin in PLOT_SKINS if skin[0] in coins_state["owned"])
     _element("shop-progress-line").innerText = f"Skins collected: {owned} of {len(PLOT_SKINS)}."
 
 
