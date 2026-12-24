@@ -15,7 +15,7 @@ Source: the Quick ideas round (G6), owner-approved: "a free sandbox for building
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Parts, nets, nodal solver, diode and capacitor steps, Kirchhoff property tests, reference circuits | Not started |
+| 1 | Engine | Parts, nets, nodal solver, diode and capacitor steps, Kirchhoff property tests, reference circuits | Done |
 | 2 | Bench UI | SVG board, part drawer, wire drawing, live readouts, undo and clear, save contract. Playable slice (the sandbox) | Not started |
 | 3 | Jobs and Discoveries | 30 Workbench jobs, 20 Discoveries, Workshop Wall, hint ladder, three-goals strip | Not started |
 | 4 | Parts and polish | Remaining parts (potentiometer, push button, capacitor Step), warnings, Parts Drawer. First complete game | Not started |
