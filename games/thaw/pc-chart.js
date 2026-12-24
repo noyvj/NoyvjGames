@@ -40,9 +40,21 @@
     legend.append(button);
   });
 
-  // The rounds on show: indexes into the histories, inclusive.
-  function window_(n) { return [0, Math.max(0, n - 1)]; }
-  desk.chartRange = window_;
+  // THPC-6: the whole run, or the last 10 rounds. The mouse wheel over the graph (or + and -) switches.
+  const RECENT = 10, ZOOM_KEY = "thaw-desk-zoom";
+  let recent = desk.load(ZOOM_KEY, false) === true;
+  const range = (n) => [recent ? Math.max(0, n - RECENT) : 0, Math.max(0, n - 1)];
+  const whole = el("button", { type: "button", class: "secondary", text: "Whole run", onclick: () => zoom(false) });
+  const last10 = el("button", { type: "button", class: "secondary", text: "Last 10 rounds", onclick: () => zoom(true) });
+  tools.append(whole, last10, el("span", { class: "desk-hint", text: "Mouse wheel over the graph switches too." }));
+  function zoom(near) {
+    if (near !== recent) { recent = near; cursor = null; desk.store(ZOOM_KEY, recent); }
+    draw();
+  }
+  function markZoom() {
+    whole.setAttribute("aria-pressed", recent ? "false" : "true");
+    last10.setAttribute("aria-pressed", recent ? "true" : "false");
+  }
 
   function draw() {
     const d = desk.data();
@@ -55,7 +67,8 @@
     });
     const lines = KEYS.filter((key) => !hidden.has(key) && (key !== "d" || d.dShown));
     const n = Math.max(0, ...KEYS.map((key) => d.regions[key].temp.length));
-    const [first, last] = desk.chartRange(n);
+    const [first, last] = range(n);
+    markZoom();
     chart.textContent = "";
     view = null;
     if (n < 1) {
@@ -115,8 +128,14 @@
   }
 
   chart.addEventListener("pointermove", (e) => { if (view) { cursor = indexAt(e); point(); } });
+  chart.addEventListener("wheel", (e) => {
+    if (!e.deltaY) return;
+    e.preventDefault();
+    zoom(e.deltaY < 0);
+  }, { passive: false });
   chart.addEventListener("keydown", (e) => {
     if (!view) return;
+    if (e.key === "+" || e.key === "=" || e.key === "-") { e.preventDefault(); zoom(e.key !== "-"); return; }
     const next = { ArrowLeft: at() - 1, ArrowRight: at() + 1, Home: view.first, End: view.last }[e.key];
     if (e.key === "Enter") { e.preventDefault(); if (desk.openRound) desk.openRound(at() + 1); return; }
     if (next === undefined) return;

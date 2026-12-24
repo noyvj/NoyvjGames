@@ -129,3 +129,5 @@ html[data-theme="light"] .desk-mark { fill: #1d5fb4; }
 html[data-theme="light"] .desk-mark--b { fill: #9a4d00; }
 html[data-theme="light"] .desk-mark--c { fill: #5b33b5; }
 html[data-theme="light"] .desk-mark--d { fill: #a5122b; }
+.desk-tools button[aria-pressed="true"] { outline: 2px solid #ffd666; }
+.desk-hint { font-size: 0.75rem; opacity: 0.75; }
