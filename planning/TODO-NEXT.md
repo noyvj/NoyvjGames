@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 287/992 items checked off (28.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 306/992 items checked off (30.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -15,7 +15,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | LGPC. Logic Gates: PC view | 2/10 | 20% | ██░░░░░░░░ |
 | PU. Signal: made for you | 1/6 | 17% | ██░░░░░░░░ |
 | GR. Grid: general ideas | 2/15 | 13% | █░░░░░░░░░ |
-| GRMO. Grid: mobile view | 1/10 | 10% | █░░░░░░░░░ |
 | COPC. Continuum: PC view | 1/10 | 10% | █░░░░░░░░░ |
 | COMO. Continuum: mobile view | 1/10 | 10% | █░░░░░░░░░ |
 | PG. Grid: made for you | 1/29 | 3% | ░░░░░░░░░░ |
@@ -31,7 +30,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | SOPC. SOL: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| GRPC. Grid: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | AFPC. Aftermath: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | AFMO. Aftermath: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | THPC. Thaw: PC view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -86,8 +84,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 27 sections at 100%** (CAPC, CAMO, TIPC, TIMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 270/270 | 100% | ██████████ |
-| **All sections** | **287/992** | **28.9%** | ███░░░░░░░ |
+| **Done: 29 sections at 100%** (CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 290/290 | 100% | ██████████ |
+| **All sections** | **306/992** | **30.8%** | ███░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -390,31 +388,31 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-GRPC-1: (big) Let you drag plants from a parts bin straight onto a grid map and drag them off to retire them, with the cost shown as you hover. Building a power system feels like a real tycoon game. [Claude: drag UI and a map]
-- [ ] R4-GRPC-2: (small) Show a hover card on each plant with output, cost, emissions and its learning-curve price after your next build. You compare options without a calculation. [local AI: yes]
-- [ ] R4-GRPC-3: (small) Add a right-click menu on a plant to Upgrade, Retire, Pin to the plan and Show in the weather log. Common jobs sit one click from the plant. [local AI: yes]
-- [ ] R4-GRPC-4: (big) Add a live demand-versus-supply chart that fills the centre of a wide screen and shows next round's forecast as a dashed line. You see shortfalls coming on a big display. [local AI: in steps]
-- [ ] R4-GRPC-5: (small) Let number keys 1 to 6 pick plant types and Enter build the selected one, with Backspace to retire. You can play a whole round from the keyboard. [local AI: yes]
-- [ ] R4-GRPC-6: (small) Let you save window layouts such as "Planner" (chart, plants and weather log) and "Review" (summary and career), switched with F1 and F2. The screen fits the task. [local AI: yes]
-- [ ] R4-GRPC-7: (small) Add a bottom bar of F1 to F8 labelled keys (Build, Retire, Advance, Chart, Weather, Career and more) that works by key or click. Mouse and keyboard players share one clear control strip. [local AI: yes]
-- [ ] R4-GRPC-8: (big) Add a wide Plan Table window where every plant is a row with sortable columns for cost, output, emissions and payback, and a click in a row builds one. You can optimise like a spreadsheet inside the game. [local AI: in steps]
-- [ ] R4-GRPC-9: (small) Add a draggable what-if slider for the next round's weather variability that redraws the forecast chart as you move it. You test how risky a mix is before committing. [local AI: in steps]
-- [ ] R4-GRPC-10: (small) Add a compare-to-last-run strip under the chart that shows your previous run's mix as a ghost outline. You can see at once whether you are doing better. [Claude: backend]
+- [x] R4-GRPC-1: (big) Let you drag plants from a parts bin straight onto a grid map and drag them off to retire them, with the cost shown as you hover. Building a power system feels like a real tycoon game. [Claude: drag UI and a map]
+- [x] R4-GRPC-2: (small) Show a hover card on each plant with output, cost, emissions and its learning-curve price after your next build. You compare options without a calculation. [local AI: yes]
+- [x] R4-GRPC-3: (small) Add a right-click menu on a plant to Upgrade, Retire, Pin to the plan and Show in the weather log. Common jobs sit one click from the plant. [local AI: yes]
+- [x] R4-GRPC-4: (big) Add a live demand-versus-supply chart that fills the centre of a wide screen and shows next round's forecast as a dashed line. You see shortfalls coming on a big display. [local AI: in steps]
+- [x] R4-GRPC-5: (small) Let number keys 1 to 6 pick plant types and Enter build the selected one, with Backspace to retire. You can play a whole round from the keyboard. [local AI: yes]
+- [x] R4-GRPC-6: (small) Let you save window layouts such as "Planner" (chart, plants and weather log) and "Review" (summary and career), switched with F1 and F2. The screen fits the task. [local AI: yes]
+- [x] R4-GRPC-7: (small) Add a bottom bar of F1 to F8 labelled keys (Build, Retire, Advance, Chart, Weather, Career and more) that works by key or click. Mouse and keyboard players share one clear control strip. [local AI: yes]
+- [x] R4-GRPC-8: (big) Add a wide Plan Table window where every plant is a row with sortable columns for cost, output, emissions and payback, and a click in a row builds one. You can optimise like a spreadsheet inside the game. [local AI: in steps]
+- [x] R4-GRPC-9: (small) Add a draggable what-if slider for the next round's weather variability that redraws the forecast chart as you move it. You test how risky a mix is before committing. [local AI: in steps]
+- [x] R4-GRPC-10: (small) Add a compare-to-last-run strip under the chart that shows your previous run's mix as a ghost outline. You can see at once whether you are doing better. [Claude: backend]
 
 ## GRMO. Grid: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-GRMO-1: (big) Make the plant list a vertical stack of large cards where a swipe right builds one and each card shows its price change. Managing the grid works with one thumb. [Claude: swipe gesture]
-- [ ] R4-GRMO-2: (small) Pin round, funds and the supply-versus-demand gap in a thin top strip that turns bold when demand outruns supply. You see the main number without scrolling. [local AI: yes]
-- [ ] R4-GRMO-3: (small) Let you drag a finger along the demand chart to read each round's supply and demand in a floating bubble. You read the chart by touch. [Claude: pointer events, after R4-GRPC-4 merges]
-- [ ] R4-GRMO-4: (small) Show a warning chip when forecast demand exceeds supply that opens a sheet of fixes when tapped. A problem comes with a one-tap path to solve it. [local AI: yes]
-- [ ] R4-GRMO-5: (small) Add a card density option (compact, normal, roomy) in Settings. The plant cards fit your phone and your eyes. [local AI: yes]
-- [ ] R4-GRMO-6: (small) Show an installed-app home card with the current round, emissions trend and a "next best build" line before the game opens. You can glance at your grid in class. [local AI: yes]
+- [x] R4-GRMO-1: (big) Make the plant list a vertical stack of large cards where a swipe right builds one and each card shows its price change. Managing the grid works with one thumb. [Claude: swipe gesture]
+- [x] R4-GRMO-2: (small) Pin round, funds and the supply-versus-demand gap in a thin top strip that turns bold when demand outruns supply. You see the main number without scrolling. [local AI: yes]
+- [x] R4-GRMO-3: (small) Let you drag a finger along the demand chart to read each round's supply and demand in a floating bubble. You read the chart by touch. [Claude: pointer events, after R4-GRPC-4 merges]
+- [x] R4-GRMO-4: (small) Show a warning chip when forecast demand exceeds supply that opens a sheet of fixes when tapped. A problem comes with a one-tap path to solve it. [local AI: yes]
+- [x] R4-GRMO-5: (small) Add a card density option (compact, normal, roomy) in Settings. The plant cards fit your phone and your eyes. [local AI: yes]
+- [x] R4-GRMO-6: (small) Show an installed-app home card with the current round, emissions trend and a "next best build" line before the game opens. You can glance at your grid in class. [local AI: yes]
 - [x] R4-GRMO-7: (big) Add a half-asleep Auto-plan that suggests one build per round as a big single button and shows the effect in plain words. A tired player can still make steady progress. [local AI: in steps]
-- [ ] R4-GRMO-8: (small) Turn the weather log into a horizontal card strip you swipe through, one card per round. Reading the past is a thumb flick. [local AI: yes]
-- [ ] R4-GRMO-9: (small) Show emissions as a thin line along the top edge that fills across the screen as they grow. The long-term goal is visible without a panel. [local AI: yes]
-- [ ] R4-GRMO-10: (small) Let a long-press on any gauge pop up a bottom sheet with a plain-words explanation and its last five values. You get the detail without a hover. [local AI: yes]
+- [x] R4-GRMO-8: (small) Turn the weather log into a horizontal card strip you swipe through, one card per round. Reading the past is a thumb flick. [local AI: yes]
+- [x] R4-GRMO-9: (small) Show emissions as a thin line along the top edge that fills across the screen as they grow. The long-term goal is visible without a panel. [local AI: yes]
+- [x] R4-GRMO-10: (small) Let a long-press on any gauge pop up a bottom sheet with a plain-words explanation and its last five values. You get the detail without a hover. [local AI: yes]
 
 ## TI. Tide: general ideas
 

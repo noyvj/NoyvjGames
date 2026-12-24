@@ -1402,12 +1402,12 @@
     },
     {
      "path": "games/grid/boot.js",
-     "bytes": 8329,
+     "bytes": 8706,
      "precached": true
     },
     {
      "path": "games/grid/changelog.json",
-     "bytes": 26180,
+     "bytes": 26895,
      "precached": true
     },
     {
@@ -1447,7 +1447,17 @@
     },
     {
      "path": "games/grid/game.py",
-     "bytes": 16473,
+     "bytes": 16494,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid-tools.css",
+     "bytes": 2641,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid-view.js",
+     "bytes": 1557,
      "precached": true
     },
     {
@@ -1507,7 +1517,7 @@
     },
     {
      "path": "games/grid/grid_career_data.py",
-     "bytes": 14089,
+     "bytes": 14269,
      "precached": true
     },
     {
@@ -1652,7 +1662,7 @@
     },
     {
      "path": "games/grid/grid_renderer.py",
-     "bytes": 20288,
+     "bytes": 20416,
      "precached": true
     },
     {
@@ -1682,7 +1692,7 @@
     },
     {
      "path": "games/grid/grid_runs.py",
-     "bytes": 7823,
+     "bytes": 7940,
      "precached": true
     },
     {
@@ -1786,6 +1796,11 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_viewdata.py",
+     "bytes": 5405,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_views.py",
      "bytes": 11283,
      "precached": true
@@ -1807,22 +1822,87 @@
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 71967,
+     "bytes": 68278,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-cards.js",
+     "bytes": 5492,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-chart.js",
+     "bytes": 3700,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-gauges.js",
+     "bytes": 6495,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-home.js",
+     "bytes": 3383,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-sheet.js",
+     "bytes": 2211,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-strip.js",
+     "bytes": 3095,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-warning.js",
+     "bytes": 2462,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile-weather.js",
+     "bytes": 2633,
+     "precached": true
+    },
+    {
+     "path": "games/grid/mobile.css",
+     "bytes": 8278,
      "precached": true
     },
     {
      "path": "games/grid/pc-config.json",
-     "bytes": 8282,
+     "bytes": 8539,
      "precached": false
     },
     {
+     "path": "games/grid/pc-keys.js",
+     "bytes": 3953,
+     "precached": true
+    },
+    {
+     "path": "games/grid/pc-layouts.js",
+     "bytes": 4893,
+     "precached": true
+    },
+    {
+     "path": "games/grid/pc-map.js",
+     "bytes": 8749,
+     "precached": true
+    },
+    {
+     "path": "games/grid/pc-plants.js",
+     "bytes": 13630,
+     "precached": true
+    },
+    {
      "path": "games/grid/pc.css",
-     "bytes": 7834,
+     "bytes": 14681,
      "precached": true
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 78756,
+     "bytes": 75250,
      "precached": true
     },
     {
@@ -1837,7 +1917,7 @@
     },
     {
      "path": "games/grid/shortcuts.js",
-     "bytes": 920,
+     "bytes": 1144,
      "precached": true
     },
     {
@@ -1893,6 +1973,11 @@
     {
      "path": "games/grid/summary-print-and-schematic-save.js",
      "bytes": 2677,
+     "precached": true
+    },
+    {
+     "path": "games/grid/supply-chart.js",
+     "bytes": 10249,
      "precached": true
     },
     {
@@ -2225,7 +2310,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15367649,
+   "bytes": 15458146,
    "bytes_complete": true
   },
   "tide": {

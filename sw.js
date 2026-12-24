@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 179;
+const SW_VERSION = 180;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,23 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/grid/grid_viewdata.py",
+  "games/grid/grid-tools.css",
+  "games/grid/mobile.css",
+  "games/grid/grid-view.js",
+  "games/grid/supply-chart.js",
+  "games/grid/pc-plants.js",
+  "games/grid/pc-keys.js",
+  "games/grid/pc-layouts.js",
+  "games/grid/pc-map.js",
+  "games/grid/mobile-strip.js",
+  "games/grid/mobile-sheet.js",
+  "games/grid/mobile-warning.js",
+  "games/grid/mobile-cards.js",
+  "games/grid/mobile-home.js",
+  "games/grid/mobile-weather.js",
+  "games/grid/mobile-gauges.js",
+  "games/grid/mobile-chart.js",
   "games/tide/tide_views.py",
   "games/tide/coast-build.js",
   "games/tide/pc-tools.js",
