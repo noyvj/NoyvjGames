@@ -348,3 +348,7 @@ Recommended: no, the hint ladder already covers it.
 
 Recommended: keep it (you like games that are easy to 100%).
 
+### RS1. Repair the Ship's Code (not on the hub yet): the bug cards cite Wikipedia, not the ESA/NASA reports the plan names. Is that enough?
+
+Recommended: yes for now; swapping in the original reports can be a later pass.
+

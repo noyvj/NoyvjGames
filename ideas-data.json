@@ -398,6 +398,11 @@
        "n": "QA2",
        "text": "**Query the Archive: after \"Fresh page\", slips you file again still count toward the \"Clean Search\" and \"Exact Words\" achievements. Keep?** Recommended: keep it (you like games that are easy to 100%).",
        "answered": false
+      },
+      {
+       "n": "RS1",
+       "text": "**Repair the Ship's Code (not on the hub yet): the bug cards cite Wikipedia, not the ESA/NASA reports the plan names. Is that enough?** Recommended: yes for now; swapping in the original reports can be a later pass.",
+       "answered": false
       }
      ]
     }
