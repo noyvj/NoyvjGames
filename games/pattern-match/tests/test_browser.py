@@ -90,3 +90,17 @@ def test_a_nasty_pattern_is_refused_and_the_page_stays_alive(base):
         assert "still missed" in page.inner_text("#status")
         assert page.page_errors == []
         browser.close()
+
+
+def test_an_achievement_toasts_once_and_the_panel_ticks_it(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base)
+        page.fill("#pattern", "TERN")
+        page.wait_for_function("document.querySelector('#toast').textContent.includes('First Catch')")
+        page.click("#achievements-toggle-button")
+        assert page.locator('#achievements-list li.earned[data-achievement-id="first_catch"]').count() == 1
+        assert page.locator("#achievements-list li").count() == 14
+        page.reload()
+        page.wait_for_function("document.querySelector('#engine-status').textContent === ''", timeout=90000)
+        assert "unlocked" not in page.inner_text("#toast")
+        browser.close()

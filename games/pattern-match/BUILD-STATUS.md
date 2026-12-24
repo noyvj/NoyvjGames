@@ -9,8 +9,11 @@ Updated after every milestone. Read `planning/pattern-match-plan.md`, `CLAUDE.md
 - M2 Receiver UI: `game.py`, `index.html`, `app*.js`, `style.css`, save contract, browser tests.
 - M3 Chapters 2-4, Toolbox, hint ladder, three goals. M4 chapters 5-6 and Practice Static (`gen.py`).
 
+- M5 Standard kit (opening screen, tutorial, settings, About with live reads, What's New, keyboard help, light theme), browser-checked.
+- M6 14 achievements, manifest, reachability tests.
+
 ## Next
-- M5 checks of the standard kit (most is already in the page), M6 achievements tests, M7 Desktop, register.json.
+- M7 Desktop boot, register.json, docs.
 
 ## Open problems / notes
 - The plan asks that removing any keep or drop line lets a wrong pattern pass. With 3-6 wrong patterns and 8-16 lines per tape that cannot hold;

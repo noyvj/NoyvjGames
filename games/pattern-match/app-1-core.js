@@ -72,6 +72,7 @@
     var result = JSON.parse(A.engine.handle(JSON.stringify(request)));
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
+    A.lastAction = request.action;      // the status line shows the engine's sentence only for actions on the pattern itself
     A.showToast("");
     A.render();
     if (request.action !== "open") {

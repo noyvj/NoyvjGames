@@ -105,7 +105,8 @@
     if (t.par_mark) bits.push("★ par mark");
     setText($("par-line"), bits.join(" · "));
     var status = $("status");
-    var text = A.view.message && A.view.message !== "" ? A.view.message : defaultStatus(t);
+    var aboutPattern = A.lastAction === "type" || A.lastAction === "use";
+    var text = aboutPattern && A.view.message ? A.view.message : defaultStatus(t);
     setText(status, text);
     status.className = "status" + (t.status === "error" || t.status === "tangled" ? " problem" : "") + (t.cleared_now ? " done" : "");
     $("cleared-card").hidden = !t.cleared;
