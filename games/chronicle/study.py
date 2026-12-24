@@ -8,6 +8,7 @@ from setdata import format_date, parse_date
 MAIN_LANE = "set"
 NOTE_MAX = 500
 NOTES_PER_SET = 200
+MARKS_PER_PASSAGE = 40
 
 
 def _date_sources(cset, event_id):
@@ -100,6 +101,64 @@ def notes_view():
     return out
 
 
+# ---- highlights on a whose-account passage (character ranges, kept in the save)
+
+
+def _passage_text(cset, key):
+    account_id, _, passage_id = str(key).partition("/")
+    a = cset.account(account_id)
+    for passage in (a["passages"] if a else []):
+        if passage["id"] == passage_id:
+            return passage["text"]
+    return None
+
+
+def _join(ranges):
+    """Sorted ranges with the overlapping or touching ones made one."""
+    out = []
+    for start, end in sorted(ranges):
+        if out and start <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], end)
+        else:
+            out.append([start, end])
+    return out[:MARKS_PER_PASSAGE]
+
+
+def _clean_range(text, raw):
+    if not (isinstance(raw, (list, tuple)) and len(raw) == 2 and all(type(v) is int for v in raw)):
+        return None
+    start, end = raw
+    return [start, end] if 0 <= start < end <= len(text) else None
+
+
+def mark_add(cset, key, start, end):
+    text = _passage_text(cset, key)
+    if text is None or cset.account(key.partition("/")[0])["event"] not in _prog(cset.id)["learned"]:
+        return "You have not opened that passage yet."
+    span = _clean_range(text, [start, end])
+    if span is None:
+        return "Choose some words inside the passage."
+    marks = S["marks"].setdefault(cset.id, {})
+    marks[key] = _join(marks.get(key, []) + [span])
+    return None
+
+
+def mark_remove(cset, key, number):
+    ranges = S["marks"].get(cset.id, {}).get(key, [])
+    if type(number) is not int or not 0 <= number < len(ranges):
+        return "No such highlight."
+    ranges.pop(number)
+    if not ranges:
+        del S["marks"][cset.id][key]
+        if not S["marks"][cset.id]:
+            del S["marks"][cset.id]
+    return None
+
+
+def marks_view(cset):
+    return {k: [list(r) for r in v] for k, v in S["marks"].get(cset.id, {}).items()}
+
+
 # ---- the save: only what is not empty
 
 
@@ -107,11 +166,13 @@ def saved():
     out = {}
     if S["notes"]:
         out["notes"] = {k: [dict(n) for n in v] for k, v in sorted(S["notes"].items())}
+    if S["marks"]:
+        out["marks"] = {k: {p: [list(r) for r in v] for p, v in sorted(m.items())} for k, m in sorted(S["marks"].items())}
     return out
 
 
 def merge(data):
-    """Union saved notes into the state; anything malformed is dropped."""
+    """Union saved notes and highlights into the state; anything malformed is dropped."""
     notes = data.get("notes") if isinstance(data.get("notes"), dict) else {}
     for set_id, raw in list(notes.items())[:50]:
         if set_id not in SETS or not isinstance(raw, list):
@@ -120,3 +181,15 @@ def merge(data):
             note = _clean_note(SETS[set_id], item)
             if note is not None:
                 note_add(SETS[set_id], note["text"], note.get("claim"))
+    marks = data.get("marks") if isinstance(data.get("marks"), dict) else {}
+    for set_id, raw in list(marks.items())[:50]:
+        if set_id not in SETS or not isinstance(raw, dict):
+            continue
+        for key, ranges in list(raw.items())[:200]:
+            text = _passage_text(SETS[set_id], key)
+            if text is None or not isinstance(ranges, list):
+                continue
+            clean = [r for r in (_clean_range(text, x) for x in ranges[:MARKS_PER_PASSAGE]) if r]
+            if clean:
+                held = S["marks"].setdefault(set_id, {})
+                held[key] = _join(held.get(key, []) + clean)

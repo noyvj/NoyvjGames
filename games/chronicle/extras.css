@@ -34,3 +34,10 @@
 .context-menu button { text-align: left; border-color: transparent; background: transparent; }
 .context-menu button:hover, .context-menu button:focus-visible { background: var(--btn); border-color: var(--hover-edge); }
 dialog textarea { width: 100%; }
+
+/* two passages side by side */
+.compare-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0.5rem 0; }
+.compare-col { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.compare-scroll { height: 9.5rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0 0.7rem; font-size: 1.1rem; }
+.compare-col input { flex: 1 1 8rem; min-width: 0; }
+mark.hl { background: transparent; color: inherit; border-bottom: 3px solid var(--accent-ink); box-shadow: inset 0 -0.55em 0 var(--glow); cursor: pointer; }

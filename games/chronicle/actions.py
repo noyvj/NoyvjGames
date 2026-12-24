@@ -930,3 +930,17 @@ def _act_note_delete(req):
     if error:
         raise _Bad(error)
     return True
+
+
+def _act_mark_add(req):
+    error = study.mark_add(_set_for(req), _str(req, "passage"), req.get("start"), req.get("end"))
+    if error:
+        raise _Bad(error)
+    return True
+
+
+def _act_mark_remove(req):
+    error = study.mark_remove(_set_for(req), _str(req, "passage"), req.get("n"))
+    if error:
+        raise _Bad(error)
+    return True

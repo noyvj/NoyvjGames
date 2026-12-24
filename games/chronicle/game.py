@@ -47,6 +47,8 @@ Requests: {"action": ..., ...}. Actions
   reset                         erase all progress
   note_add {set?, text, claim?}   keep a note (500 characters) under a set
   note_delete {set?, n}           delete note number n of a set
+  mark_add {set?, passage, start, end}   highlight characters of a whose-account passage ("account/passage")
+  mark_remove {set?, passage, n}  remove highlight number n of a passage
 Every response: {"ok", "error", "view", "new" (achievements just earned), "dirty" (state changed)}.
 """
 
@@ -66,7 +68,8 @@ from views import (REVIEW_LABELS, _review_explainer, _account_unlocked, _decisio
 from actions import (_Bad, _act_account_answer, _act_account_check, _act_account_next, _act_account_show,
                      _act_account_start, _act_ack, _act_bookmark, _act_check, _act_choose_set, _act_decision_pick,
                      _act_decision_start, _act_entry, _act_info, _act_mode, _act_myth_check, _act_myth_next,
-                     _act_myth_show, _act_myth_sort, _act_note_add, _act_note_delete, _act_myth_start, _act_next, _act_place, _act_report, _act_reset,
+                     _act_myth_show, _act_myth_sort, _act_note_add, _act_note_delete,
+                     _act_mark_add, _act_mark_remove, _act_myth_start, _act_next, _act_place, _act_report, _act_reset,
                      _act_review_answer, _act_review_day, _act_review_next, _act_settings, _act_show_answer,
                      _act_start, _act_unbookmark, _act_unplace, _act_view_claim, _act_web_link, _act_web_next, _act_web_show,
                      _act_web_start, _act_year, _archive, _set_for)
@@ -129,6 +132,7 @@ _MUTATORS = {
     "myth_start": _act_myth_start, "myth_sort": _act_myth_sort, "myth_check": _act_myth_check, "myth_show": _act_myth_show,
     "myth_next": _act_myth_next,
     "note_add": _act_note_add, "note_delete": _act_note_delete,
+    "mark_add": _act_mark_add, "mark_remove": _act_mark_remove,
     "account_start": _act_account_start, "account_answer": _act_account_answer, "account_check": _act_account_check,
     "account_show": _act_account_show, "account_next": _act_account_next,
     "decision_start": _act_decision_start, "decision_pick": _act_decision_pick,

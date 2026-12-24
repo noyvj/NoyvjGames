@@ -115,3 +115,26 @@ def test_right_click_on_a_claim_opens_sources_note_and_report(base):
         assert page.locator("#report-dialog[open]").count() == 1
         assert page.page_errors == []
         browser.close()
+
+
+def test_two_passages_side_by_side_take_highlights_by_selection_and_by_phrase(base):
+    with sync_playwright() as p:
+        browser, page = web_page(p, base)
+        page.evaluate("window.ChronicleApp.act({action: 'mode', mode: 'account'})")
+        page.click("#compare-button")
+        assert page.locator("#compare-view .compare-scroll").count() == 2
+        page.evaluate("""() => { const t = document.querySelector('#compare-view .compare-text').firstChild;
+          const r = document.createRange(); r.setStart(t, 0); r.setEnd(t, 8);
+          getSelection().removeAllRanges(); getSelection().addRange(r); }""")
+        page.click("#compare-view >> text=Highlight selected words")
+        assert page.locator("#compare-view mark.hl").count() == 1
+        right = page.locator("#compare-view .compare-col").nth(1)
+        word = right.locator(".compare-text").inner_text().split()[2]
+        right.locator("input").fill(word)
+        right.locator("input").press("Enter")
+        assert page.locator("#compare-view mark.hl").count() == 2
+        page.locator("#compare-view mark.hl").first.focus()
+        page.keyboard.press("Delete")
+        assert page.locator("#compare-view mark.hl").count() == 1
+        assert page.page_errors == []
+        browser.close()

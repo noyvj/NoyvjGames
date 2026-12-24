@@ -217,6 +217,9 @@
     <p id="account-meta" class="note"></p>
     <div id="account-board">
       <p class="note">Each passage below is a short summary, written for this game in original words, of one real source about the same event. The questions are about the passage marked with a diamond. Pick an answer for each question, then press Check: right answers lock, and when all are right you see the sources. "Leaves out" means not in the short passage you read.</p>
+      <button id="compare-button" type="button" class="small-btn" hidden aria-expanded="false" aria-controls="compare-view">Compare side by side</button>
+      <div id="compare-view" hidden></div>
+      <p id="compare-message" class="message-line" role="status" hidden></p>
       <ol id="account-passages" class="passages" aria-label="Passages, each a short summary of one source"></ol>
       <ol id="account-questions" class="acct-questions" aria-label="Questions about the passage marked with a diamond"></ol>
       <p id="account-message" class="message-line" role="status" aria-live="polite"></p>
@@ -322,6 +325,7 @@
 <script src="app-7-hover.js"></script>
 <script src="app-8-canvas.js"></script>
 <script src="app-9-menu.js"></script>
+<script src="app-10-compare.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -350,6 +354,7 @@
       "Cause web on a computer: drag cards to arrange them, drag the arrow handle onto another card to draw a thread; Shift with the arrow keys moves a focused card",
       "Cause web: press a moment's number to pick it as the cause, then another number for the moment it led to",
       "Myth or record: with a statement focused, press 1, 2 or 3 to sort it as documented, disputed or traditional but doubtful",
+      "Whose account?, side by side: select words and press H to highlight them",
       "Whose account?: with a question focused, press 1 to 5 to choose that option",
       "Decision points and Review: press 1 to 4 to choose that option",
     ],

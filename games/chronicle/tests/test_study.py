@@ -55,3 +55,22 @@ def test_notes_are_kept_saved_and_merged_and_old_saves_load(p):
     p.call("note_add", text="one")
     assert p.call("note_delete", n=0)["view"]["notes"] == []
     assert not p.call("note_delete", n=0)["ok"]
+
+
+def test_highlights_join_are_saved_and_need_the_passage_to_be_open(p):
+    g = p.m
+    a = g.SETS["presidents-sample"].accounts[0]
+    key = "%s/%s" % (a["id"], a["passages"][0]["id"])
+    assert not p.call("mark_add", passage=key, start=0, end=5)["ok"]
+    g._prog("presidents-sample")["learned"].add(a["event"])
+    p.call("mark_add", passage=key, start=0, end=5)
+    view = p.call("mark_add", passage=key, start=3, end=9)["view"]
+    assert view["marks"] == {key: [[0, 9]]}
+    assert not p.call("mark_add", passage=key, start=9, end=9)["ok"]
+    assert not p.call("mark_add", passage=key, start=0, end=100000)["ok"]
+    state = g.get_state()
+    g.reset_engine()
+    g.load_state(state)
+    g.load_state({"marks": {"presidents-sample": {key: [[20, 25], ["a", 1]], "no/passage": [[0, 1]]}}})
+    assert g.get_state()["marks"] == {"presidents-sample": {key: [[0, 9], [20, 25]]}}
+    assert p.call("mark_remove", passage=key, n=0)["view"]["marks"] == {key: [[20, 25]]}
