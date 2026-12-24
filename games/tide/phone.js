@@ -180,6 +180,26 @@
   });
   T.onRender(syncLift);
 
+  // ---- R4-TIMO-2: a big Advance button at the bottom centre, ringed with the seasons left in the year -----------------
+  const advance = document.getElementById("advance-season-button");
+  const row = advance && advance.parentNode;
+  if (row) {
+    const ring = el("span", { class: "tide-ring", "aria-hidden": "true" });
+    const left = el("span", { class: "tide-ring-count", "aria-hidden": "true" });
+    const words = el("span", { id: "tide-year-left", class: "sr-only" });
+    const wrap = el("span", { class: "tide-ring-wrap" }, [ring, left, words]);
+    row.insertBefore(wrap, advance);
+    wrap.appendChild(advance);
+    advance.setAttribute("aria-describedby", "tide-year-left");
+    T.onRender(() => {
+      // Season 1 is spring, so a year is four seasons from there; the current one still counts as left.
+      const seasons = 4 - ((T.data.season - 1) % 4);
+      ring.style.setProperty("--tide-left", seasons / 4);
+      left.textContent = String(seasons);
+      words.textContent = seasons + (seasons === 1 ? " season left" : " seasons left") + " in this year.";
+    });
+  }
+
   T.phone = { read: read, write: write, scene: scene, say: say, get armed() { return armed; },
     get chosen() { return chosen; }, set chosen(col) { chosen = col; syncLift(); } };
 })();

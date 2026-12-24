@@ -53,3 +53,20 @@ def test_dragging_a_seawall_onto_the_coast_asks_before_it_spends(base):
         assert page.evaluate("window.TideViews.data.units") == [[2, "wall"], [5, "wetland"]]
         assert page.page_errors == []
         browser.close()
+
+
+def test_advance_sits_bottom_centre_with_a_ring_of_seasons_left(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        box = page.locator("#advance-season-button").bounding_box()
+        assert abs(box["x"] + box["width"] / 2 - 180) <= 4 and box["height"] >= 80 and box["y"] > 500
+        assert page.inner_text(".tide-ring-count") == "4"
+        for _ in range(3):
+            page.click("#advance-season-button")
+        assert page.inner_text(".tide-ring-count") == "1"
+        page.click("#advance-season-button")
+        assert page.inner_text(".tide-ring-count") == "4"
+        page.set_viewport_size({"width": 900, "height": 700})
+        page.wait_for_selector(".tide-ring-count", state="hidden")
+        assert page.page_errors == []
+        browser.close()

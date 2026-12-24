@@ -19,3 +19,25 @@ html.tide-phone #coastline-grid { touch-action: manipulation; }
 /* The dock now holds only the Advance row, so the page needs less room under it. */
 html.tide-phone #tide-phone-invest #investments { margin-bottom: 0.5rem; }
 html.tide-phone body { padding-bottom: 170px; }
+
+/* R4-TIMO-2: the Advance button sits bottom centre inside a ring of the seasons left in the year. On wider windows the
+   wrapper disappears from the layout (display: contents) and the button is as it always was. */
+.tide-ring-wrap { display: contents; }
+.tide-ring, .tide-ring-count { display: none; }
+html.tide-phone #actions-dock .advance-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; }
+html.tide-phone .tide-ring-wrap { display: grid; place-items: center; position: relative; grid-column: 2; grid-row: 1;
+  width: 104px; height: 104px; }
+html.tide-phone .tide-ring { display: block; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(#ffd166 calc(var(--tide-left, 1) * 1turn), rgba(130, 140, 170, 0.35) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); }
+html.tide-phone .advance-row #advance-season-button { width: 86px; height: 86px; min-width: 0; margin: 0; padding: 0.2rem;
+  border-radius: 50%; font-size: 0.85rem; line-height: 1.15; }
+html.tide-phone .tide-ring-count { display: block; position: absolute; top: -2px; right: -2px; min-width: 1.5rem;
+  border-radius: 999px; background: #ffd166; color: #1b2233; font-weight: 700; font-size: 0.8rem; text-align: center; z-index: 1; }
+html.tide-phone .advance-row #advance-x5-button { grid-column: 1; grid-row: 1; margin: 0; }
+html.tide-phone .advance-row #rewind-button { grid-column: 3; grid-row: 1; margin: 0; }
+html.tide-phone body { padding-bottom: 210px; }
+/* The floating theme and story buttons move up clear of the dock. */
+html.tide-phone #theme-toggle-floating { bottom: 188px !important; }
+html.tide-phone #story-toggle { bottom: 240px !important; }
