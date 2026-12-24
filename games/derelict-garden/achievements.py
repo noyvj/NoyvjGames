@@ -50,6 +50,7 @@ def view(fact_values):
     for i, label, description, fact, need in ACHIEVEMENTS:
         have = min(fact_values.get(fact, 0), need)
         out.append({"id": i, "label": label, "description": description, "earned": have >= need, "have": have, "need": need})
+        out[-1]["quiet"] = far_off(out[-1])         # kept out of the shared next-up chip too
     return out
 
 
@@ -58,8 +59,15 @@ def summary(fact_values):
     return {"earned": n, "total": TOTAL_ACHIEVEMENTS, "text": "%d of %d achievements earned" % (n, TOTAL_ACHIEVEMENTS)}
 
 
+LONG_HAUL = "moss_approves"       # a very long count: it only counts as a next goal once it is halfway there
+
+
+def far_off(entry):
+    return entry["id"] == LONG_HAUL and 2 * entry["have"] < entry["need"]
+
+
 def next_goals(fact_values, count=3):
     """The three-goals strip: the achievements not yet earned, the nearest first (ties in manifest order)."""
     open_ones = [a for a in view(fact_values) if not a["earned"]]
-    open_ones.sort(key=lambda a: -a["have"] / a["need"])
+    open_ones.sort(key=lambda a: (far_off(a), -a["have"] / a["need"]))
     return open_ones[:count]

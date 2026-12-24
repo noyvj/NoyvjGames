@@ -28,6 +28,7 @@ import state as state_module
 import view as view_module
 
 LEVELS = ("easy", "normal", "hard")
+NAMED_AT_ONCE = 3              # more news than this in one move is counted instead of listed
 difficulty = "normal"
 
 
@@ -73,15 +74,21 @@ class Game:
         parts = [message]
         said = ""
         if grown:
-            for index, stage in grown:
-                name = view_module.plant_name(self.board["plants"][index])
-                parts.append("%s: %s." % (name, ["seed", "sprouted", "in leaf", "in full bloom"][stage]))
+            if len(grown) > NAMED_AT_ONCE:
+                blooms = sum(1 for _i, stage in grown if stage >= rules.BLOOM)
+                parts.append("%d plants grew, %d of them to full bloom." % (len(grown), blooms))
+            else:
+                for index, stage in grown:
+                    name = view_module.plant_name(self.board["plants"][index])
+                    parts.append("%s: %s." % (name, ["seed", "sprouted", "in leaf", "in full bloom"][stage]))
             index = grown[-1][0]
             where = rules.plant_cells(self.board, s.layout())[index]
             cell = cell if where is None else where
             said = "Moss tilts its lamp toward the %s." % view_module.plant_name(self.board["plants"][index]).lower()
         fresh = [p for p in s.found() if p not in before_cards]
-        if fresh:
+        if len(fresh) > NAMED_AT_ONCE:
+            parts.append("%d new cards in the Greenhouse Book." % len(fresh))
+        elif fresh:
             parts.append("New in the Greenhouse Book: %s." % ", ".join(plants.BY_ID[p]["name"] for p in fresh))
         if full and not was_full:
             first = sid not in s.restored

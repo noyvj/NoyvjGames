@@ -62,8 +62,8 @@ def view(board, placed, judged, rung, level):
         else:
             row = judged[index]
             where = "in its pot, waiting for a bed" if row["cell"] is None else "in " + square_words(board, row["cell"])
-            out["nudge"] = "%s, %s, asks the most: %s." % (plants.BY_ID[row["plant"]]["name"], where,
-                                                          ", ".join(plants.need_word(n) for n in row["needs"]))
+            wants = ", ".join(plants.need_word(n) for n in row["needs"])
+            out["nudge"] = "%s, %s, asks the most: %s." % (plants.BY_ID[row["plant"]]["name"], where, wants)
     if rung >= 2:
         found = suggestion(board, placed, judged)
         if found is None:
