@@ -210,3 +210,16 @@ html[data-layout="pc"] #pc-side .ship-header { display: flex; align-items: cente
 
 /* R4-TEPC-9: the market row a colony's Alt-click points at */
 .market-row.te-here { outline: 2px solid #9fe0ff; outline-offset: 2px; border-radius: 10px; }
+
+/* R4-TEPC-10: the save-file window */
+#te-files { position: fixed; z-index: 650; inset: 8vh 0 auto 0; margin: 0 auto; width: min(44rem, calc(100vw - 2rem)); max-height: 80vh; overflow-y: auto; box-sizing: border-box;
+  background: #141726; color: #eaeaf0; border: 1px solid rgba(140, 160, 255, 0.45); border-radius: 14px; padding: 0.9rem 1rem; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65); text-align: left; }
+#te-files[hidden] { display: none; }
+#te-files ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.te-files-head { display: flex; justify-content: space-between; align-items: center; }
+.te-files-head h2 { margin: 0; font-size: 1.05rem; }
+.te-file { display: flex; gap: 0.7rem; align-items: center; border: 1px solid rgba(140, 160, 255, 0.22); border-radius: 10px; padding: 0.35rem 0.5rem; font-size: 0.82rem; }
+.te-file-thumb { width: 96px; height: 60px; flex: 0 0 auto; border-radius: 6px; background: #0b0d18; }
+.te-file-text { flex: 1 1 auto; min-width: 0; }
+.te-file-actions { display: flex; gap: 0.3rem; flex: 0 0 auto; }
+html[data-theme="light"] #te-files { background: #ffffff; color: #1b2033; }

@@ -222,3 +222,22 @@ def test_alt_click_opens_the_trade_post_window_and_shift_click_builds_a_route_le
         text = page.locator("#te-sheet:not([hidden])").inner_text()
         assert "Aurum Station to Verdant Reach" in text and "Ferrum Forge → Verdant Reach" in text
         assert page.errors == []
+
+
+def test_save_files_list_a_thumbnail_profit_and_slots_and_load_only_after_a_confirm(base):
+    with desktop(base) as page:
+        page.click("#pc-menu-button")
+        page.click("#te-save-files-button")
+        page.click("#te-files [data-te-act=fileSave][data-n='1']")
+        files = page.locator("#te-files")
+        assert "Profit 0 credits · Automation slots 0/2" in files.inner_text()
+        assert page.locator("#te-files img.te-file-thumb").get_attribute("src").startswith("data:image/jpeg")
+        page.keyboard.press("Escape")
+        page.evaluate("TradeUI.actions.send({ship: '1', to: 'ferrum'})")
+        page.click("#pc-menu-button")
+        page.click("#te-save-files-button")
+        page.click("#te-files [data-te-act=fileLoad][data-n='1']")
+        assert state(page, "s.ships['1'].location") is None
+        page.click("#confirm-dialog-confirm")
+        assert state(page, "s.ships['1'].location") == "aurum"
+        assert page.errors == []
