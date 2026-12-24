@@ -110,3 +110,5 @@ html.chart-table body { padding-bottom: calc(var(--sheet-bottom, 114px) + 72px);
 .plan-sheet-body .leg-undo-bar { bottom: 0; padding-left: 0.7rem; }
 html.chart-table #story-toggle, html.chart-table #theme-toggle-floating { display: none !important; }      /* they would sit on the chart */
 @media print { .plan-sheet { position: static; box-shadow: none; } .plan-sheet > button { display: none; } .plan-sheet-body, .plan-sheet-body[hidden] { display: block; max-height: none; } }
+.leg-card-bar { touch-action: none; cursor: grab; }
+.leg-card.at-start { top: 5rem; bottom: auto; }              /* R4-DEMO-8: slid to the top, under the floating save button */

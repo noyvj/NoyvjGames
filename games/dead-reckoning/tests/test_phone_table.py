@@ -146,3 +146,23 @@ def test_the_chart_fills_a_portrait_screen_and_the_plan_peeks_up(base):
             assert page.evaluate("document.documentElement.scrollWidth") <= width
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_leg_card_slides_to_the_top_and_back(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        cdp = page.context.new_cdp_session(page)
+        page.tap("#leg-card-button")
+        low = page.locator("#leg-card").bounding_box()["y"]
+        title = page.locator("#leg-card-title").bounding_box()
+        x, y = title["x"] + title["width"] / 2, title["y"] + title["height"] / 2
+        touch(page, cdp, "touchStart", [(x, y)])
+        for dy in (60, 150, 260):
+            touch(page, cdp, "touchMove", [(x, y - dy)])
+        touch(page, cdp, "touchEnd", [])
+        assert page.locator("#leg-card").bounding_box()["y"] < 120 < low
+        assert page.get_attribute("#leg-card-move", "aria-label").endswith("bottom")
+        page.tap("#leg-card-move")                                      # the tap way back
+        assert page.locator("#leg-card").bounding_box()["y"] == low
+        assert page.page_errors == []
+        browser.close()

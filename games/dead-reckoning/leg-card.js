@@ -11,6 +11,10 @@
   var card = $("leg-card"), button = $("leg-card-button");
   var open = false;
   var next = { heading: 90, speed: null, hours: 1 };     // the leg being set up while the plan is still empty
+  // R4-DEMO-8: the card floats over the chart; drag its bar (or press the arrows button) to slide it to the top or the bottom.
+  var POS_KEY = "dead-reckoning:leg-card-at";
+  var atStart = false;         // true: the top of a portrait screen, the left of a landscape one
+  try { atStart = localStorage.getItem(POS_KEY) === "start"; } catch (e) { /* the bottom it is */ }
 
   function steps(lo, hi, step) {
     var out = [];
@@ -97,7 +101,44 @@
   var speedWheel = makeWheel($("wheel-speed"), "speed");
   var hoursWheel = makeWheel($("wheel-hours"), "hours");
 
+  function land() { return window.matchMedia("(orientation: landscape)").matches; }
+  function position() {
+    card.classList.toggle("at-start", atStart);
+    var to = land() ? (atStart ? "right" : "left") : (atStart ? "bottom" : "top");
+    $("leg-card-move").setAttribute("aria-label", "Move the leg editor to the " + to);
+  }
+  function moveTo(start) {
+    atStart = start;
+    try { localStorage.setItem(POS_KEY, start ? "start" : "end"); } catch (e) { /* this visit only */ }
+    position();
+  }
+  function wireDrag() {
+    var bar = card.querySelector(".leg-card-bar");
+    var from = null;
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button") || !e.isPrimary) return;
+      from = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      try { bar.setPointerCapture(e.pointerId); } catch (x) { /* the drag still works inside the bar */ }
+    });
+    bar.addEventListener("pointermove", function (e) {
+      if (!from || e.pointerId !== from.id) return;
+      var dx = land() ? e.clientX - from.x : 0, dy = land() ? 0 : e.clientY - from.y;
+      card.style.transform = "translate(" + dx + "px, " + dy + "px)";
+    });
+    ["pointerup", "pointercancel"].forEach(function (type) {
+      bar.addEventListener(type, function (e) {
+        if (!from || e.pointerId !== from.id) return;
+        var moved = land() ? e.clientX - from.x : e.clientY - from.y;
+        card.style.transform = "";
+        from = null;
+        if (type === "pointerup" && Math.abs(moved) > 40) moveTo(moved < 0 ? !land() : land());
+      });
+    });
+    $("leg-card-move").addEventListener("click", function () { moveTo(!atStart); });
+  }
+
   function place() {
+    position();
     var dock = $("sail-dock");
     var docked = dock && dock.classList.contains("mobile-docked") && dock.offsetHeight;
     card.style.setProperty("--leg-card-bottom", (50 + (docked ? dock.offsetHeight : 0)) + "px");
@@ -138,6 +179,7 @@
     render(app.view());
   }
 
+  wireDrag();
   button.addEventListener("click", function () { set(!open); });
   $("leg-card-close").addEventListener("click", function () { set(false); button.focus(); });
   $("leg-card-prev").addEventListener("click", function () { app.select(index(app.view()) - 1); });
