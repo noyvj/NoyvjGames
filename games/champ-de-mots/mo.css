@@ -50,7 +50,7 @@ html.champ-phone .champ-done:not([hidden]) {
   min-width: 4.5rem; min-height: 2.75rem; margin: 0; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 /* Outside the card (other panels with a text box), the page leaves room to scroll above the keyboard. */
-html.champ-phone.champ-typing body { padding-bottom: var(--champ-keyboard, 0px); }
+html.champ-phone.champ-typing body { padding-bottom: calc(var(--champ-keyboard, 0px) + var(--champ-ad, 0px) + 4rem); }
 
 /* --- bottom tab bar and its sheets ------------------------------------------------------------------------------ */
 .champ-tabs, .champ-sheet { display: none; }
@@ -178,3 +178,4 @@ html.champ-phone.champ-night body > :is(#practice-panel, #review-panel):not([hid
   html.champ-phone body > :is(#practice-panel, #review-panel) > .practice-choices button { flex: 1 1 45%; width: auto; min-height: 2.75rem; }
   html.champ-phone body > :is(#practice-panel, #review-panel) > :is(#practice-next-button, #review-next-button) { min-height: 2.75rem; }
 }
+html.champ-phone .champ-summary-card button.champ-summary-again[hidden] { display: none; }

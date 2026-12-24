@@ -35,8 +35,9 @@
       // Once the keyboard has slid up, make sure the question and the box are both on screen.
       setTimeout(() => { if (document.activeElement === box) box.scrollIntoView({ block: "nearest" }); }, 300);
     }
-    document.addEventListener("focusin", (e) => show(e.target));
-    document.addEventListener("focusout", () => setTimeout(() => show(document.activeElement), 0));
+    document.addEventListener("focusin", (e) => { if (isText(e.target)) show(e.target); });
+    // Leaving a box: wait for the tap that did it to finish, or the tab bar would reappear under the finger.
+    document.addEventListener("focusout", () => setTimeout(() => show(document.activeElement), 350));
     window.ChampPhone.watch(() => { fit(); show(document.activeElement); });
   });
 })();
