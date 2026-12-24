@@ -69,6 +69,8 @@ class SettlementExtrasMixin:
         # GD-2: the Harbor Charter perks this run was started with ({"perks": [effect ids], "bonus": the season of the
         # report the extra monitoring charge was last used after}) or None for an ordinary run.
         self.charter = None
+        # The harbour map: [[stretch 0-7, "wall" or "wetland"], ...], one entry per placed Adaptation unit.
+        self.coast_units = []
 
     # ---- GD-10 Harbor Trials -----------------------------------------------
     def invest_allowed(self):

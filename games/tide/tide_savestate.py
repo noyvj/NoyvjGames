@@ -203,6 +203,7 @@ def get_state():
         **({"sightings": list(runstate.state.sightings)} if runstate.state.sightings else {}),  # GD-18
         **({"crew": list(runstate.state.crew)} if runstate.state.crew else {}),  # GD-11
         **({"reef": list(runstate.state.reef)} if any(runstate.state.reef) else {}),  # GD-7 (written only once a coral is planted)
+        **({"coast_plan": [list(u) for u in runstate.state.coast_units]} if runstate.state.coast_units else {}),
         **({"catch": list(runstate.state.catch_species)} if runstate.state.catch_species else {}),  # GD-13 (one species id per net cast)
         **({"chess": {"on": runstate.state.chess_mode, "runoff": list(runstate.state.runoff_queue), "dips": runstate.state.chess_dips}} if runstate.state.chess_mode else {}),  # GD-4
         **({"brace": dict(runstate.state.brace), "storm_result": runstate.state.last_storm_result}

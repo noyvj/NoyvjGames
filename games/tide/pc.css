@@ -129,3 +129,12 @@ html[data-theme="light"] #pc-stage > #population-display { color: #1b2233; opaci
 #pc-stagebar > #forecast-line { margin: 0; font-size: 0.8rem; flex: 1 1 24rem; }
 #pc-tools-panel .workshop-panel label { display: block; margin-top: 0.4rem; }
 #pc-tools-panel .workshop-panel input[type="range"] { width: 100%; max-width: 28rem; }
+
+/* R4-TIPC-1: the harbour map is the stage's wide scene: tools above, stretches and the note below. */
+#pc-stage { overflow-y: auto; }
+#pc-stage > .coastline-scene { min-height: 330px; }
+#pc-stage > .coastline-scene > .tide-map-tools,
+#pc-stage > .coastline-scene > .tide-stretches,
+#pc-stage > .coastline-scene > .tide-map-info { flex: 0 0 auto; }
+#pc-stage > .coastline-scene .coastline-grid { min-height: 170px; }
+#pc-stage > .tide-scene { height: 44px; }

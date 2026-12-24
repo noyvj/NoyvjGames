@@ -1,0 +1,62 @@
+"""The Desktop and phone views' Python side (tide_views.py): the harbour map's placement model and its save."""
+import json
+
+
+def data(game_env):
+    return json.loads(game_env.module.view_data())
+
+
+def test_placing_buys_one_adaptation_unit_at_the_usual_price(game_env):
+    funds = game_env.state.funds
+    cost = game_env.state.invest_cost("adaptation")
+    assert game_env.module.view_place(2, "wetland") is True
+    assert game_env.state.capacity["adaptation"] == 1
+    assert game_env.state.funds == funds - cost
+    assert data(game_env)["units"] == [[2, "wetland"]]
+
+
+def test_a_unit_already_bought_is_placed_for_free(game_env):
+    game_env.invest("adaptation")
+    funds = game_env.state.funds
+    assert data(game_env)["unplaced"] == 1
+    assert game_env.module.view_place(0, "wall") is True
+    assert game_env.state.funds == funds and game_env.state.capacity["adaptation"] == 1
+
+
+def test_lifting_refunds_nothing_and_the_unit_can_go_elsewhere(game_env):
+    game_env.module.view_place(1, "wall")
+    funds = game_env.state.funds
+    assert game_env.module.view_lift(1) is True
+    assert game_env.state.funds == funds and data(game_env)["unplaced"] == 1
+    assert game_env.module.view_place(7, "wetland") is True and game_env.state.funds == funds
+
+
+def test_nothing_is_placed_without_funds_or_with_bad_values(game_env):
+    game_env.state.funds = 0
+    assert game_env.module.view_place(1, "wall") is False
+    for stretch, kind in ((-1, "wall"), (8, "wall"), (1, "moat"), ("2", "wall")):
+        assert game_env.module.view_place(stretch, kind) is False
+    assert game_env.state.coast_units == []
+
+
+def test_both_kinds_count_the_same(game_env):
+    game_env.state.funds = 10**6
+    for _ in range(3):
+        game_env.module.view_place(3, "wetland")
+    assert game_env.state.dampening_fraction() == 0.3
+
+
+def test_the_map_survives_a_save_and_old_or_damaged_saves_load(game_env):
+    game_env.module.view_place(4, "wall")
+    saved = game_env.module.get_state()
+    assert saved["coast_plan"] == [[4, "wall"]]
+    old = dict(saved)
+    del old["coast_plan"]
+    assert game_env.module.load_state(old) is True and game_env.state.coast_units == []
+    bad = dict(saved, coast_plan=[[9, "wall"], "x", [True, "wall"], [1, "moat"]])
+    assert game_env.module.load_state(bad) is True and game_env.state.coast_units == []
+    assert game_env.module.load_state(saved) is True and game_env.state.coast_units == [[4, "wall"]]
+
+
+def test_a_new_game_writes_no_map_key(game_env):
+    assert "coast_plan" not in game_env.module.get_state()

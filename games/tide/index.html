@@ -97,6 +97,11 @@
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="settings.js"></script>
 <script src="ui.js" defer></script>
+<link rel="stylesheet" href="coast.css">
+<link rel="stylesheet" href="phone.css">
+<script src="coast-build.js" defer></script>
+<script src="pc-tools.js" defer></script>
+<script src="phone.js" defer></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
@@ -432,9 +437,7 @@
       <ul id="info-page-sources" class="info-page-sources"></ul>
     </div>
 
-    <!-- D-26: on a phone, show one part of the page at a time. "All" (the default) changes nothing;
-         Coast / Meters / Log hide the other parts, and a swipe left or right moves between them
-         (ui.js). Hidden on wide screens and on the Desktop page. -->
+    <!-- D-26: the phone's All / Coast / Meters / Log switch (ui.js). -->
     <div id="mobile-views" class="mobile-views" role="group" aria-label="Phone view. Swipe left or right to move between Coast, Meters and Log.">
       <button id="mview-all" class="secondary graph-chip" type="button" data-mview-pick="all" aria-pressed="true">All</button>
       <button id="mview-coast" class="secondary graph-chip" type="button" data-mview-pick="coast" aria-pressed="false">🌊 Coast</button>
@@ -539,11 +542,7 @@
       <p id="sea-level-display" class="status-line">Sea level: 0</p>
       <details class="info-toggle"><summary>i</summary><p>Sea level keeps rising every season no matter what you do — nothing stops or slows the rise itself. Adaptation investment only reduces how much economic damage that rise causes, not the rise itself.</p></details>
       <div class="meter"><div id="sea-level-bar" class="meter-fill meter-fill--sea-level"></div></div>
-      <!-- D4: purely decorative wave cue, separate from the meter fill
-           itself -- its speed (not the meter's width/text) scales with
-           sea_level_fraction() via game.py's render(). aria-hidden since
-           it carries no information beyond what the meter/text already
-           state. -->
+      <!-- D4: decorative wave cue; its speed follows the sea level. -->
       <div id="sea-level-wave-cue" class="sea-level-wave-cue" aria-hidden="true"></div>
       <!-- D8: this season's tide vs. the coastline rows (dry rows the tide
            reaches get a dashed edge on the grid below). -->
@@ -588,13 +587,7 @@
         <div class="meter" aria-hidden="true"><div id="goal-bar" class="meter-fill meter-fill--goal"></div></div>
         <p id="goal-text" class="comparison-message goal-text" role="status"></p>
       </div>
-      <!-- UI decluttering pass (planning/TODO.md closing task): D3's
-           flood countdown and D12's worst-season record are both
-           "nice to know" derived stats, not something a player needs
-           at a glance to decide this season's investment -- unlike
-           sea-level/damage/adaptation-tier above, which are. Tucked
-           behind a block-level <details>, same zero-JS pattern as this
-           game's own .ticker-history-toggle. Collapsed by default. -->
+      <!-- Nice-to-know stats, folded away. -->
       <details class="sea-level-stats-toggle">
         <summary>More stats</summary>
         <!-- D3: seasons remaining until the next currently-unflooded row
@@ -735,11 +728,7 @@
       </details>
     </div>
 
-    <!-- D1: docks the investments panel + Advance Season button to the
-         bottom of the viewport on mobile via shared/mobile-dock.js, same
-         pattern as Aftermath's #actions-dock -- the single cluster every
-         season's decisions funnel toward, kept reachable without
-         scrolling back down a long page. -->
+    <!-- D1: docked to the bottom of a phone screen by shared/mobile-dock.js. -->
     <div id="actions-dock">
       <div id="investments" class="section">
         <div class="invest-row" data-category="output">

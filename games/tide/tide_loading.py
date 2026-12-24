@@ -16,7 +16,7 @@ from tide_readouts import GOALS
 from tide_renderer import render
 from tide_rules import (
     ADAPTATION_TIERS, BRACE_STEP, CATEGORIES, CHECKPOINT_FORESIGHT_LIMIT, CHESS_RUNOFF_LAG, CHRONICLE_LIMIT,
-    CITIZEN_SCIENCE_FACTS, COASTLINE_ROWS, CREW, CREW_MAX, DIVERSIFY_COST, DIVERSIFY_MAX_LEVEL,
+    CITIZEN_SCIENCE_FACTS, COASTLINE_COLS, COASTLINE_ROWS, CREW, CREW_MAX, DIVERSIFY_COST, DIVERSIFY_MAX_LEVEL,
     DOMINO_DISCOUNT_SEASONS, HERITAGE_LOST, HERITAGE_PROTECTED, HERITAGE_UNPROTECTED, LEDGER_KEYS,
     LEDGER_LIMIT, MARKET_KINDS, OUTPUT_MIX, POP_START, RETREAT_MAX_STEPS, SEA_SCENARIOS,
     SETTLEMENT_NAME_MAX, SNAPSHOT_LIMIT, STORM_RESULT_TIERS, WORKSHOP_DEFAULTS,
@@ -336,6 +336,15 @@ def load_state(data):
     if (isinstance(saved_reef, list) and len(saved_reef) == REEF_TILES
             and all(isinstance(t, int) and not isinstance(t, bool) and REEF_BLEACHED <= t <= REEF_MAX_STAGE for t in saved_reef)):
         runstate.state.reef = list(saved_reef)
+    saved_plan = data.get("coast_plan")  # the harbour map: anything that is not [0-7, "wall" or "wetland"] is dropped
+    runstate.state.coast_units = []
+    if isinstance(saved_plan, list):
+        owned = _clamped_int(runstate.state.capacity.get("adaptation"), 0, 10**4)
+        runstate.state.coast_units = [
+            [u[0], u[1]] for u in saved_plan[:owned]
+            if isinstance(u, list) and len(u) == 2 and type(u[0]) is int and 0 <= u[0] < COASTLINE_COLS
+            and u[1] in ("wall", "wetland")
+        ]
     saved_catch = data.get("catch")  # GD-13: unknown species ids are dropped
     runstate.state.catch_species = []
     if isinstance(saved_catch, list):
