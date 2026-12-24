@@ -626,3 +626,121 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
       .observe(document.getElementById("timeline"), { childList: true });
   });
 })();
+
+/* R4-HCPC-5: a film strip under the playback timeline: one frame per beat, a draggable playhead, J back, K play or
+   pause, L forward, S speed, and the chain that led to each piece of trouble in the beat on show. Unrevealed beats
+   stay blank: looking back never spoils what has not happened yet. */
+(function () {
+  "use strict";
+  document.addEventListener("DOMContentLoaded", function () {
+    var HC = window.HC;
+    if (!HC || !HC.playback) return;
+    var el = HC.el;
+    var box = null, frames, head, speed, play, chain, dragging = false;
+
+    function build() {
+      var body = document.getElementById("playback-body");
+      var after = body && body.querySelector(".timeline-wrap");
+      if (!after) return false;
+      frames = el("div", { "class": "pc-frames", role: "group", "aria-label": "Beats of the job" });
+      head = el("input", { type: "range", id: "pc-playhead", min: "0", step: "1", "aria-label": "Playhead: beats shown" });
+      play = el("button", { type: "button", id: "pc-strip-play", "aria-keyshortcuts": "k", onclick: function () { HC.playback.toggle(); } });
+      speed = el("button", { type: "button", id: "pc-strip-speed", "aria-keyshortcuts": "s", onclick: function () { HC.playback.cycleSpeed(); } });
+      chain = el("ul", { "class": "pc-chain", "aria-live": "polite" });
+      box = el("div", { "class": "pc-filmstrip", id: "pc-filmstrip" }, [
+        frames, head,
+        el("div", { "class": "pc-strip-controls" }, [
+          el("button", { type: "button", id: "pc-strip-back", text: "J Back", "aria-keyshortcuts": "j", onclick: function () { HC.playback.back(); } }),
+          play,
+          el("button", { type: "button", id: "pc-strip-forward", text: "L Forward", "aria-keyshortcuts": "l", onclick: function () { HC.playback.forward(); } }),
+          speed,
+        ]),
+        chain,
+      ]);
+      after.parentNode.insertBefore(box, after.nextSibling);
+      head.addEventListener("input", function () { HC.playback.seek(+head.value); });
+      // dragging across the frames moves the playhead too
+      frames.addEventListener("pointerdown", function (e) { dragging = true; seekAt(e); });
+      document.addEventListener("pointermove", function (e) { if (dragging) seekAt(e); });
+      document.addEventListener("pointerup", function () { dragging = false; });
+      return true;
+    }
+
+    function seekAt(e) {
+      var node = document.elementFromPoint(e.clientX, e.clientY);
+      var frame = node && node.closest ? node.closest(".pc-frame") : null;
+      if (frame && !frame.disabled) HC.playback.seek(+frame.dataset.beat);
+    }
+
+    function marks(events, beat) {
+      var trouble = 0, failed = 0, done = 0, absorbed = 0;
+      events.forEach(function (ev) {
+        if (ev.beat !== beat) return;
+        if (ev.type === "complication") trouble++;
+        else if (ev.type === "absorb") absorbed++;
+        else if (ev.type === "goal") done++;
+        else if ((ev.type === "action" || ev.type === "support") && ev.outcome === "fail") failed++;
+      });
+      var out = [];
+      if (trouble) out.push("\u26a1" + trouble + " trouble");
+      if (absorbed) out.push("\ud83d\udee1" + absorbed + " absorbed");
+      if (failed) out.push("\u2717" + failed + " failed");
+      if (done) out.push("\u2605" + done + " done");
+      return out.join(" ") || "quiet";
+    }
+
+    function chainLines(events, beat) {
+      var byIndex = {};
+      events.forEach(function (ev) { byIndex[ev.i] = ev; });
+      return events.filter(function (ev) {
+        return ev.beat === beat && ev.cause !== null && ev.cause !== undefined && byIndex[ev.cause];
+      }).map(function (ev) {
+        var parts = [ev.text], cause = byIndex[ev.cause], guard = 0;
+        while (cause && guard++ < 8) {
+          parts.push("set off by (beat " + (cause.beat + 1) + "): " + cause.text);
+          cause = byIndex[cause.cause];
+        }
+        return parts.join(" \u2190 ");
+      });
+    }
+
+    HC.playback.onChange.push(function (view, shown) {
+      if (!box || !box.isConnected) { if (!build()) return; }
+      var pb = view.playback;
+      var sig = view.beats.length + ":" + pb.cursor;
+      if (frames.dataset.signature !== sig) {
+        frames.textContent = "";
+        view.beats.forEach(function (beat, i) {
+          var revealed = i < pb.cursor;
+          frames.appendChild(el("button", { type: "button", "class": "pc-frame", "data-beat": i + 1, disabled: revealed ? null : true,
+            onclick: function () { HC.playback.seek(i + 1); } },
+          [el("b", { text: (i + 1) + ". " + beat.name }), el("span", { text: revealed ? marks(pb.events, i) : "not yet" })]));
+        });
+        frames.dataset.signature = sig;
+      }
+      Array.prototype.forEach.call(frames.children, function (frame, i) {
+        if (i + 1 === shown) frame.setAttribute("aria-current", "true"); else frame.removeAttribute("aria-current");
+      });
+      head.max = String(pb.cursor);
+      head.value = String(shown);
+      head.setAttribute("aria-valuetext", shown ? "Beat " + shown + " of " + pb.cursor + " revealed" : "Before the first beat");
+      play.textContent = HC.playback.playing() ? "K Pause" : "K Play";
+      speed.textContent = "S Speed " + HC.playback.speed() + "\u00d7";
+      chain.textContent = "";
+      var lines = shown ? chainLines(pb.events, shown - 1) : [];
+      lines.forEach(function (line) { chain.appendChild(el("li", { text: line })); });
+      if (shown && !lines.length) chain.appendChild(el("li", { text: "Nothing chained in this beat." }));
+    });
+
+    document.addEventListener("keydown", function (e) {
+      var view = HC.view;
+      if (!view || view.phase !== "playback" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.tagName === "TEXTAREA" || t.tagName === "SELECT" || (t.tagName === "INPUT" && t.type !== "range"))) return;
+      var run = { j: HC.playback.back, k: HC.playback.toggle, l: HC.playback.forward, s: HC.playback.cycleSpeed }[String(e.key).toLowerCase()];
+      if (!run) return;
+      e.preventDefault();
+      run();
+    });
+  });
+})();

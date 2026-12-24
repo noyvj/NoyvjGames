@@ -392,7 +392,7 @@ def _playback_view(job):
         if e["type"] in ("action", "support") and e.get("start") is not None and e["lane"] is not None:
             outcome = e["outcome"] or "success"
             results["%d:%d" % (e["lane"], e["start"])] = {
-                "outcome": outcome, "icon": icons.get(outcome, "·"), "label": words.get(outcome, outcome),
+                "beat": e["beat"], "outcome": outcome, "icon": icons.get(outcome, "·"), "label": words.get(outcome, outcome),
                 "shake": outcome == "fail" and e["beat"] == cursor - 1}
     heat = result["heat_by_beat"][cursor - 1] if cursor else 0
     return {"cursor": cursor, "n": n, "done": cursor >= n, "events": events, "results": results, "heat": min(10, heat),

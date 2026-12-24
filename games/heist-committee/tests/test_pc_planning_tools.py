@@ -70,3 +70,35 @@ def test_hover_and_focus_show_the_cell_card(base):
         assert box["x"] >= 0 and box["x"] + box["width"] <= 1280 and box["y"] + box["height"] <= 800
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_film_strip_steps_back_and_forward_with_keys_and_playhead(base):
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = _open_pc(p, base)
+        _to_plan(page, [(0, 0, "sweet_talk"), (1, 1, "lockpick")])
+        page.evaluate("HC.send({action: 'start_heist'})")
+        assert page.is_visible("#pc-filmstrip")
+        for _ in range(3):
+            page.keyboard.press("l")
+        assert page.evaluate("HC.view.playback.cursor") == 3
+        page.keyboard.press("j")
+        assert page.evaluate("HC.playback.shown()") == 2 and page.evaluate("HC.view.playback.cursor") == 3
+        assert "Looking back" in page.inner_text("#pb-status")
+        assert page.locator("#pb-log li.beat-line").count() == 2
+        page.locator("#pc-playhead").fill("1")
+        assert page.locator("#pb-log li.beat-line").count() == 1
+        page.click(".pc-frame[data-beat='3']")
+        assert page.evaluate("HC.playback.shown()") == 3
+        assert page.locator(".pc-frame:disabled").count() == page.evaluate("HC.view.playback.n") - 3
+        page.keyboard.press("s")
+        assert "2" in page.inner_text("#pc-strip-speed")
+        page.keyboard.press("k")
+        assert page.evaluate("HC.playback.playing()")
+        page.keyboard.press("k")
+        assert not page.evaluate("HC.playback.playing()")
+        assert page.locator(".pc-chain li").count() >= 1
+        assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1
+        assert not page.page_errors, page.page_errors
+        browser.close()
