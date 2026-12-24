@@ -13,3 +13,4 @@ for path in (GAME_DIR, GAME_DIR / "tools", SHARED_DIR):
 TESTS_DIR = Path(__file__).resolve().parent
 if str(TESTS_DIR) not in sys.path:
     sys.path.insert(0, str(TESTS_DIR))
+from browser_helpers import base  # noqa: E402,F401  (fixture for the browser tests)

@@ -26,6 +26,7 @@ import json
 
 from content import CONTENT
 from engine import DIFFICULTIES
+from goals import goals
 from progress import Progress
 from run import Run, ring_problem
 import view as views
@@ -224,7 +225,8 @@ class Game:
     def view(self, message=""):
         out = {"phase": self.phase(), "message": message, "difficulty": difficulty,
                "map": views.map_view(self.progress), "hangar": views.hangar_view(self.progress, self.run),
-               "tree": views.tree_view(self.progress), "run": None, "result": None, "stats": dict(self.progress.stats)}
+               "tree": views.tree_view(self.progress), "goals": goals(self.progress), "run": None, "result": None,
+               "stats": dict(self.progress.stats)}
         if self.run:
             out["run"] = views.run_view(self.run, self.intents_shown())
             out["result"] = self.result

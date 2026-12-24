@@ -120,6 +120,7 @@ class Run:
         self.overclocks += fight.overclocks
         # The ring stays as the fight left it (a winning blow does not turn it).
         self.ring = [slot[ID] for slot in fight.ring]
+        self.fight = None
         if self.index + 1 >= len(self.fights):
             self.hull = fight.hull
             self.phase = "cleared"

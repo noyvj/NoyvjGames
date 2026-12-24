@@ -1,0 +1,70 @@
+/* Overclock. Every colour is a variable so the light theme (html[data-theme="light"], set by shared/theme.js) is a second set of values. Nothing is told by
+   colour alone: modules carry a glyph and a name, medals a filled or empty star, heat a number. ring.css holds the ring, meters and shelf. */
+:root {
+  --bg: #0b0816; --panel: rgba(21, 16, 36, 0.94); --surface: #1f1834; --btn: #2a2146; --btn-primary: #8a4b00; --on-primary: #fff6ea;
+  --line: #3b3060; --edge: #9d91c8; --text: #f0ecfb; --muted: #bbb2da;
+  --accent: #ffb454; --focus: #7ff0ff; --hover-edge: #ffb454; --ok: #86efac; --warn: #ff9d8a;
+  --attack: #ff9f6e; --defence: #7fd1ff; --support: #d2b4ff; --heat: #7fe8bd; --hot: #ff7a59; --enemy: #e56b9a;
+}
+html[data-theme="light"] {
+  --bg: #f1eef7; --panel: rgba(255, 255, 255, 0.97); --surface: #efebf8; --btn: #e4def3; --btn-primary: #7a3f00; --on-primary: #ffffff;
+  --line: #cbc3e4; --edge: #5c5286; --text: #1b1530; --muted: #46406a;
+  --accent: #7a3f00; --focus: #005a78; --hover-edge: #7a3f00; --ok: #10603a; --warn: #9a2412;
+  --attack: #a3420f; --defence: #0b5f8c; --support: #5b34a3; --heat: #0e6b4c; --hot: #b53414; --enemy: #a5285c;
+}
+html[data-high-contrast="true"] { --line: #c4bbe6; --edge: #f3f0ff; --muted: #f3f0ff; }
+html[data-high-contrast="true"][data-theme="light"] { --line: #2d2650; --edge: #140f28; --muted: #140f28; }
+html[data-high-contrast="true"] .panel, html[data-high-contrast="true"] button { border-width: 2px; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: calc(100% * var(--text-scale, 1)); color-scheme: dark; background: var(--bg); }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="light"] .space-bg { display: none; }
+body { margin: 0; color: var(--text); font: 1rem/1.45 system-ui, -apple-system, sans-serif; min-height: 100vh; }
+#game { max-width: 46rem; margin: 0 auto; padding: 1rem 0.75rem 3rem; display: block; }
+html[data-theme="light"] #game { background: transparent; border: 0; box-shadow: none; }
+.hub-back-link, a { color: var(--accent); }
+.hub-back-link { font-size: 0.85rem; text-decoration: underline; }
+h1 { margin: 0.2rem 0 0; letter-spacing: 0.2em; font-weight: 300; text-transform: uppercase; font-size: 1.6rem; }
+html[data-theme="light"] h1 { background: none; color: var(--text); -webkit-text-fill-color: currentColor; text-shadow: none; }
+.tagline, .note { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.8rem; margin: 0.7rem 0; }
+.panel h2 { margin: 0 0 0.4rem; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+h3 { margin: 0.7rem 0 0.3rem; font-size: 0.95rem; }
+button, select { font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--edge); border-radius: 8px; padding: 0.4rem 0.8rem; min-height: 44px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--hover-edge); }
+button.primary { background: var(--btn-primary); border-color: var(--hover-edge); color: var(--on-primary); font-weight: 700; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button[disabled], button[aria-disabled="true"] { opacity: 0.55; cursor: default; border-style: dashed; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 1000; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--bg); color: var(--text); border: 2px solid var(--focus); }
+.skip-link:focus { top: 0.5rem; }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.8rem; }
+.game-toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.toast { min-height: 1.3rem; font-weight: 600; }
+.toast:empty { min-height: 0; margin: 0; }
+.toast.on { background: var(--surface); border: 1px solid var(--ok); border-radius: 8px; padding: 0.25rem 0.6rem; }
+
+.stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.2rem 0.3rem; text-align: center; min-width: 0; }
+.stat-label { display: block; font-size: 0.68rem; color: var(--muted); }
+.stat-value { display: block; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.goals { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.85rem; }
+.goals-list { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.2rem; }
+.goals-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.4rem; }
+.bar { display: inline-block; flex: 0 0 4rem; height: 0.55rem; border: 1px solid var(--edge); border-radius: 3px; overflow: hidden; background: var(--surface); }
+.bar-fill { display: block; height: 100%; background: var(--accent); }
+.goal-count { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+.sectors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.4rem; }
+.sector { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0.1rem; padding: 0.45rem 0.6rem; }
+.sector.done { border-width: 2px; border-color: var(--ok); }
+.sector.next { border-width: 3px; border-color: var(--accent); }
+.medals { display: flex; flex-wrap: wrap; gap: 0.1rem 0.6rem; font-size: 0.82rem; }
+.medal { color: var(--muted); }
+.medal.earned { color: var(--accent); font-weight: 700; }
+.result-score { font-size: 1.3rem; font-weight: 800; margin: 0.3rem 0; }
+.result-lines, .result-medals, .log-list { margin: 0.3rem 0; padding-left: 1.2rem; font-size: 0.9rem; }
+.result-medals { list-style: none; padding-left: 0; }
+.result-medals li.earned { color: var(--accent); font-weight: 700; }

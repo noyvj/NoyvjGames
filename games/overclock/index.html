@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overclock - NoyvjGames</title>
+<meta name="description" content="A space skill-tree puzzle: arrange modules on your ship's Reactor Ring, watch what the enemy will do, swap and overclock. No deck, no luck, nothing lost. Working title.">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-overclock.svg">
+<link rel="stylesheet" href="../../shared/theme-light-games.css">
+<link rel="stylesheet" href="../../shared/space-bg.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ring.css">
+<link rel="stylesheet" href="../../shared/info-page.css">
+<link rel="stylesheet" href="../../shared/skill-tree.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
+<script src="../../shared/theme.js"></script>
+<script src="../../shared/lite-mode.js"></script>
+<script src="../../shared/error-boundary.js" data-game-id="overclock"></script>
+<script src="../../shared/perf-mark.js" data-game-id="overclock"></script>
+<script src="../../shared/debug-overlay.js"></script>
+<script src="../../shared/info-footer.js" data-game-id="overclock"></script>
+<script src="../../shared/report-problem.js" data-game-id="overclock" data-mount=".game-toolbar"></script>
+<script src="../../shared/profile.js" data-game-id="overclock"></script>
+<script src="../../shared/next-achievement-auto.js" defer></script>
+<script src="../../shared/site-settings.js" data-game-id="overclock"></script>
+<script src="../../shared/night-mode.js"></script>
+<link rel="stylesheet" href="../../ad-bar.css">
+<link rel="manifest" href="../../manifest.json">
+<link rel="stylesheet" href="../../shared/a11y.css">
+<link rel="stylesheet" href="../../shared/touch-targets.css">
+<link rel="stylesheet" href="../../shared/lite-mode.css">
+</head>
+<body>
+<div class="space-bg" aria-hidden="true"><div class="space-bg-nebula"></div></div>
+<a class="skip-link" href="#ring-panel">Skip to the ring</a>
+<main id="game">
+  <div class="top-row">
+    <a href="../../index.html" class="hub-back-link">&larr; All games</a>
+    <h1>Overclock</h1>
+  </div>
+  <div class="game-toolbar">
+    <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Unlocks</button>
+  </div>
+  <p class="tagline">Set your Reactor Ring. See what the enemy will do. Swap, overclock, fire.</p>
+  <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <section id="tree-panel" class="panel" hidden aria-labelledby="tree-heading">
+    <h2 id="tree-heading">Unlocks</h2>
+    <p class="note">Every new medal gives one core. There are more cores than the tree costs, so no choice is ever wrong.</p>
+    <div id="tree-holder"></div>
+  </section>
+
+  <section class="stat-strip" aria-label="Your progress">
+    <div class="stat"><span class="stat-label">Sectors</span><span id="stat-cleared" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Medals</span><span id="stat-medals" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Cores</span><span id="stat-cores" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+  </section>
+
+  <div id="goals" class="goals" aria-label="Next goals"><strong>Next goals</strong> <span class="note">(any order)</span>
+    <ul id="goals-list" class="goals-list"></ul></div>
+
+  <section id="chart-panel" class="panel" aria-labelledby="chart-heading" hidden>
+    <h2 id="chart-heading">Sector chart</h2>
+    <p class="note">Pick any sector. Each is three fights.</p>
+    <div id="chart"></div>
+  </section>
+
+  <section id="mission-panel" class="panel" aria-labelledby="mission-heading" hidden>
+    <h2 id="mission-heading">Sector</h2>
+    <p id="mission-intro" class="note story-text"></p>
+    <div class="enemy-card">
+      <p class="enemy-name"><strong id="enemy-name"></strong> <span id="enemy-tags" class="note"></span></p>
+      <p id="enemy-text" class="note"></p>
+      <div class="meter meter-enemy"><span class="meter-label">Enemy</span><span class="meter-track"><span id="enemy-fill" class="meter-fill"></span></span><span id="enemy-num" class="meter-num"></span></div>
+    </div>
+    <ol id="intents" class="intents" aria-label="What the enemy will do, in order"></ol>
+    <div class="meter meter-hull"><span class="meter-label">Hull</span><span class="meter-track"><span id="hull-fill" class="meter-fill"></span></span><span id="hull-num" class="meter-num"></span></div>
+    <div class="meter meter-heat"><span class="meter-label">Heat</span><span id="heat-cells" class="heat-cells" role="img"></span><span id="heat-num" class="meter-num"></span></div>
+    <p id="status-line" class="note"></p>
+  </section>
+
+  <section id="ring-panel" class="panel" aria-labelledby="ring-heading" tabindex="-1">
+    <h2 id="ring-heading">Your ring</h2>
+    <p id="ring-help" class="note"></p>
+    <div id="ring" class="ring" role="group" aria-labelledby="ring-heading"></div>
+    <p id="slot-info" class="note slot-info" aria-live="polite"></p>
+  </section>
+
+  <section id="action-panel" class="panel action-panel" aria-label="Actions" hidden>
+    <p id="forecast" class="forecast"></p>
+    <div class="action-row">
+      <button id="engage-button" type="button" class="primary" data-testid="overclock-engage">Engage</button>
+      <button id="overclock-button" type="button" aria-pressed="false" data-testid="overclock-overclock">Overclock: off</button>
+      <button id="fire-button" type="button" class="primary" data-testid="overclock-fire">Fire</button>
+      <button id="swap-button" type="button">Swap</button>
+      <button id="reset-turn-button" type="button">Undo swaps</button>
+      <button id="retry-button" type="button" data-testid="overclock-retry">Restart fight</button>
+      <button id="leave-button" type="button">Leave</button>
+    </div>
+  </section>
+
+  <section id="result-panel" class="panel" aria-labelledby="result-heading" hidden>
+    <h2 id="result-heading" tabindex="-1">Sector clear</h2>
+    <p id="result-log" class="note story-text"></p>
+    <p id="result-score" class="result-score"></p>
+    <ul id="result-lines" class="result-lines"></ul>
+    <ul id="result-medals" class="result-medals"></ul>
+    <div class="action-row">
+      <button id="next-sector-button" type="button" class="primary">Next sector</button>
+      <button id="chart-button" type="button" data-testid="overclock-chart">Sector chart</button>
+    </div>
+  </section>
+
+  <section id="shelf-panel" class="panel" aria-labelledby="shelf-heading" hidden>
+    <h2 id="shelf-heading">Modules</h2>
+    <p class="note">Pick a slot on the ring, then a module. Two of each at most.</p>
+    <div id="ship-row" class="ship-row" role="group" aria-label="Ship"></div>
+    <ul id="shelf" class="shelf"></ul>
+    <div id="preset-row" class="preset-row" hidden></div>
+  </section>
+
+  <section id="log-panel" class="panel" aria-labelledby="log-heading" hidden>
+    <h2 id="log-heading">Last turn</h2>
+    <ul id="log-list" class="log-list"></ul>
+  </section>
+
+  <p id="engine-status" class="note" role="status">Warming up the reactor...</p>
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
+<div class="ad-bar ad-bar--bottom">
+  <span class="ad-bar-label ad-bar-label-full">Advertisement — not part of the game</span>
+  <span class="ad-bar-label ad-bar-label-short">Ad</span>
+  <!-- Google AdSense manual display ad unit (placeholder client ID until the application is approved) -->
+  <ins class="adsbygoogle"
+       style="display:block; width:320px; height:50px;"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="../../shared/hub-auth.js"></script>
+<script src="../../shared/save-widget.js" data-game-id="overclock"></script>
+<script src="../../shared/confirm-dialog.js"></script>
+<script src="../../shared/skill-tree.js"></script>
+<script src="app-1-core.js"></script>
+<script src="app-2-ring.js"></script>
+<script src="app-3-fight.js"></script>
+<script src="app-4-panels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

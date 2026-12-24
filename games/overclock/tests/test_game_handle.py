@@ -59,3 +59,15 @@ def test_ship_choice_and_bad_requests():
         assert "phase" in json.loads(game.handle(json.dumps(request)))
     assert json.loads(game.handle("not json"))["error"] == "bad request"
     assert json.loads(game.handle("[]"))["error"] == "bad request"
+
+
+def test_after_a_win_the_refit_shows_the_next_enemy():
+    fresh()
+    send("start", sector="s01")
+    view = send("engage")
+    game.GAME.run.fight.enemy_hp = 1
+    view = send("fire")
+    assert view["phase"] == "refit" and view["run"]["fight_no"] == 2
+    assert view["run"]["enemy"]["hp"] == view["run"]["enemy"]["hp_max"] == 28
+    send("move", a=0, b=1)
+    assert [s["id"] for s in send("open")["run"]["slots"]] == send("open")["hangar"]["ring"]
