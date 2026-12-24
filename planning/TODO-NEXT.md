@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 164/992 items checked off (16.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 186/992 items checked off (18.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,13 +10,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
-| SMPC. Station Medic: PC view | 8/10 | 80% | ████████░░ |
-| SMMO. Station Medic: mobile view | 8/10 | 80% | ████████░░ |
-| LHMO. Lighthouse: mobile view | 7/10 | 70% | ███████░░░ |
-| RSMO. Robot Script: mobile view | 7/10 | 70% | ███████░░░ |
-| THMO. Thaw: mobile view | 6/10 | 60% | ██████░░░░ |
-| HCPC. Heist Committee: PC view | 6/10 | 60% | ██████░░░░ |
-| HCMO. Heist Committee: mobile view | 6/10 | 60% | ██████░░░░ |
 | LHPC. Lighthouse: PC view | 6/10 | 60% | ██████░░░░ |
 | HRPC. Hull Repair: PC view | 6/10 | 60% | ██████░░░░ |
 | HRMO. Hull Repair: mobile view | 6/10 | 60% | ██████░░░░ |
@@ -107,8 +100,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 6 sections at 100%** (SIPC, SIMO, LEPC, LEMO, PBPC, PBMO) | 60/60 | 100% | ██████████ |
-| **All sections** | **164/992** | **16.5%** | ██░░░░░░░░ |
+| **Done: 13 sections at 100%** (THMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHMO, PBPC, PBMO, RSMO, SMPC, SMMO) | 130/130 | 100% | ██████████ |
+| **All sections** | **186/992** | **18.8%** | ██░░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -653,15 +646,15 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-THMO-1: (small) Add a bottom tab bar with A, B, C and D for the four regions, and let you swipe sideways between them. You can check any region with one thumb. [local AI: yes]
+- [x] R4-THMO-1: (small) Add a bottom tab bar with A, B, C and D for the four regions, and let you swipe sideways between them. You can check any region with one thumb. [local AI: yes]
 - [x] R4-THMO-2: (small) Replace funding sliders with a bar you drag, plus large plus and minus steps beside it. Splitting money is easy on a small screen.
-- [ ] R4-THMO-3: (small) Let you swipe a science log card away to mark it read, with the unread count shown on the tab. The log becomes a quick inbox you clear. [local AI: yes]
+- [x] R4-THMO-3: (small) Let you swipe a science log card away to mark it read, with the unread count shown on the tab. The log becomes a quick inbox you clear. [local AI: yes]
 - [x] R4-THMO-4: (small) Add an escalating haptic pattern as temperature crosses each threshold, where the browser allows. The warming trend is something you feel.
 - [x] R4-THMO-5: (small) Turn the phone sideways to show the four regions as a 2 by 2 grid of mini graphs. Landscape becomes a comparison board.
-- [ ] R4-THMO-6: (big) Let you pinch two region graphs together to overlay them on one chart, with the gap shaded. Comparing regions works with a gesture. [Claude: design]
+- [x] R4-THMO-6: (big) Let you pinch two region graphs together to overlay them on one chart, with the gap shaded. Comparing regions works with a gesture. [Claude: design]
 - [x] R4-THMO-7: (small) Add a one-region focus mode that shows only your region and shrinks the others to dots you can tap. The screen is calm and simple.
 - [x] R4-THMO-8: (small) Let you read The Real Story as swipeable cards that work fully offline. A class break is enough to read one.
-- [ ] R4-THMO-9: (small) Add a Skip ahead three rounds button with a single summary screen at the end, using the same choices as before. A short session covers more ground. [local AI: yes]
+- [x] R4-THMO-9: (small) Add a Skip ahead three rounds button with a single summary screen at the end, using the same choices as before. A short session covers more ground. [local AI: yes]
 - [x] R4-THMO-10: (small) Pull down on the main screen to open the climate archive as a bottom sheet. History is one gesture away.
 
 ## LO. Loop: general ideas
@@ -1078,31 +1071,31 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-HCPC-1: (small) Show a hover card on each timeline cell with its odds in words, who clashes with whom there, and what chains it could set off. You plan with the facts in front of you. [local AI: yes]
+- [x] R4-HCPC-1: (small) Show a hover card on each timeline cell with its odds in words, who clashes with whom there, and what chains it could set off. You plan with the facts in front of you. [local AI: yes]
 - [x] R4-HCPC-2: (small) Add a right-click menu on a cell with Clear, Copy to another beat, Swap with and Show odds. Cell jobs sit at the cursor.
 - [x] R4-HCPC-3: (small) Let a drag-box select several cells and arrow keys nudge the whole block one beat. You can shift a plan without redoing it.
 - [x] R4-HCPC-4: (small) Add Ctrl+C and Ctrl+V to copy a block of actions from one crew row to another. You reuse a good routine.
-- [ ] R4-HCPC-5: (big) Add a playback film strip under the timeline with J, K and L stepping, a speed key and a draggable playhead. You can study exactly how a complication chained. [local AI: in steps]
+- [x] R4-HCPC-5: (big) Add a playback film strip under the timeline with J, K and L stepping, a speed key and a draggable playhead. You can study exactly how a complication chained. [local AI: in steps]
 - [x] R4-HCPC-6: (small) Highlight every cell changed since your last run with a small dot, and list them in a side panel. You can see what your edits did.
 - [x] R4-HCPC-7: (small) Add a second-screen playback log with big text you can pop out into its own window. The story plays on one screen while you plan on the other.
-- [ ] R4-HCPC-8: (built by the local AI but its toggle button was never created, so the panel cannot be opened; reopen as a small task)  (small) Add a pop-out client brief window you can park on a second monitor, listing the target's rules and complications. The brief stays visible and the timeline gets the full screen. [local AI: yes]
+- [x] R4-HCPC-8: (built by the local AI but its toggle button was never created, so the panel cannot be opened; reopen as a small task)  (small) Add a pop-out client brief window you can park on a second monitor, listing the target's rules and complications. The brief stays visible and the timeline gets the full screen. [local AI: yes]
 - [x] R4-HCPC-9: (small) Add a Controls tab in Settings that rebinds the arm keys 1 to 9, Standby and Delete. The keys fit your hand.
-- [ ] R4-HCPC-10: (small) Hover a crew portrait to show its clash and friendship pairs as small icons in the side panel. You can seat the crew without opening a screen. [Claude: backend]
+- [x] R4-HCPC-10: (small) Hover a crew portrait to show its clash and friendship pairs as small icons in the side panel. You can seat the crew without opening a screen. [Claude: backend]
 
 ## HCMO. Heist Committee: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-HCMO-1: (big) Show the timeline one crew row at a time, with swipe up and down between crew and sideways scroll for beats, and a bottom sheet to pick an action for a tapped cell. Planning works on a portrait screen. [Claude: design]
+- [x] R4-HCMO-1: (big) Show the timeline one crew row at a time, with swipe up and down between crew and sideways scroll for beats, and a bottom sheet to pick an action for a tapped cell. Planning works on a portrait screen. [Claude: design]
 - [x] R4-HCMO-2: (small) Put the action tray as a thumb-height carousel at the bottom with the odds shown as one word. You pick an action in one flick.
 - [x] R4-HCMO-3: (small) Add a short buzz for each link in a complication chain during playback, where the browser allows. A chain reaction is felt.
-- [ ] R4-HCMO-4: (big) Play the heist as full-screen story cards where a tap anywhere moves to the next beat. Playback is a one-thumb show. [Claude: design]
-- [ ] R4-HCMO-5: (small) Resume playback at the exact beat you left. A two-minute pause never loses the story. [local AI: yes]
+- [x] R4-HCMO-4: (big) Play the heist as full-screen story cards where a tap anywhere moves to the next beat. Playback is a one-thumb show. [Claude: design]
+- [x] R4-HCMO-5: (small) Resume playback at the exact beat you left. A two-minute pause never loses the story. [local AI: yes]
 - [x] R4-HCMO-6: (small) Let a long-press on a cell open a sheet that explains its odds in plain words. Detail comes without a hover.
 - [x] R4-HCMO-7: (small) Let the crew sheet slide in from the left edge with a swipe and slide away with another. The timeline gets the whole screen when you plan.
 - [x] R4-HCMO-8: (small) In landscape, show the whole timeline with crew rows and allow a pinch to zoom. Turning the phone gives the full plan view.
 - [x] R4-HCMO-9: (small) Add a dim cosy-night theme with bigger cells. Bed-time planning stays easy.
-- [ ] R4-HCMO-10: (small) Add a swipe on a past job in the career list to replay it. History is one flick away. [Claude: design]
+- [x] R4-HCMO-10: (small) Add a swipe on a past job in the career list to replay it. History is one flick away. [Claude: design]
 
 ## LH. Lighthouse: general ideas
 
@@ -1137,11 +1130,11 @@ Parked in LATER.md (you said later): PX-25.
 
 - [x] R4-LHMO-1: (small) Make lamp level a tall slider at the right edge you drag with your thumb, with four marked notches. The main control is easy to reach.
 - [x] R4-LHMO-2: (small) Wind the clockwork by drawing circles on a crank on screen. A tap job becomes a small physical act.
-- [ ] R4-LHMO-3: (small) Add an optional soft pulse once per beam sweep, off by default, where the browser allows. The light has a gentle rhythm you feel. [local AI: yes]
+- [x] R4-LHMO-3: (small) Add an optional soft pulse once per beam sweep, off by default, where the browser allows. The light has a gentle rhythm you feel. [local AI: yes]
 - [x] R4-LHMO-4: (small) Show letters as paper cards you flip with a tap and swipe away to file. Reading feels like handling mail.
-- [ ] R4-LHMO-5: (small) Keep a night summary strip in the header that expands into the full phase report when tapped. The main screen stays about the light. [local AI: yes]
+- [x] R4-LHMO-5: (small) Keep a night summary strip in the header that expands into the full phase report when tapped. The main screen stays about the light. [local AI: yes]
 - [x] R4-LHMO-6: (small) Open the letters drawer with a swipe from the left edge. Reading mail is one thumb flick away.
-- [ ] R4-LHMO-7: (big) Make the scene a tall portrait view with the lighthouse on top and phase panels in a bottom sheet. The place fits a phone. [Claude: design]
+- [x] R4-LHMO-7: (big) Make the scene a tall portrait view with the lighthouse on top and phase panels in a bottom sheet. The place fits a phone. [Claude: design]
 - [x] R4-LHMO-8: (small) Add a battery-saver night that draws one still frame and a moving beam only. The phone lasts through a long watch.
 - [x] R4-LHMO-9: (small) Keep four lamp-level buttons as a one-thumb rail on the bottom edge. Quick changes are one tap.
 - [x] R4-LHMO-10: (small) Show oil and repair as large icons with numbers in the top bar that glow gently when low, never loudly. Warnings are calm and clear.
@@ -1476,11 +1469,11 @@ Parked in LATER.md (you said later): PX-25.
 
 - [x] R4-RSMO-1: (big) Build programs from a bottom keypad of large instruction buttons, with a scrolling list above and long-press handles to reorder. Writing a program works with one thumb. [Claude: design]
 - [x] R4-RSMO-2: (small) Add a soft tick as the robot takes each step and a longer buzz at the exit, where the browser allows. Watching a run is felt.
-- [ ] R4-RSMO-3: (small) Split the screen into room on top and list below with a draggable divider. You choose how much of each you see. [local AI: yes]
+- [x] R4-RSMO-3: (small) Split the screen into room on top and list below with a draggable divider. You choose how much of each you see. [local AI: yes]
 - [x] R4-RSMO-4: (small) Swipe an instruction left to delete it with an undo bar. Editing is a flick.
-- [ ] R4-RSMO-5: (small) Reopen on the same room with your unfinished list kept. A short visit never loses a program. [local AI: yes]
+- [x] R4-RSMO-5: (small) Reopen on the same room with your unfinished list kept. A short visit never loses a program. [local AI: yes]
 - [x] R4-RSMO-6: (small) Add a run-speed chip (1x, 2x, 4x) next to Run, with a tap on the room to skip to the end. Quick runs stay quick.
-- [ ] R4-RSMO-7: (small) In landscape, put the room on the left and the list on the right. Turning the phone gives a workbench. [local AI: yes]
+- [x] R4-RSMO-7: (small) In landscape, put the room on the left and the list on the right. Turning the phone gives a workbench. [local AI: yes]
 - [x] R4-RSMO-8: (small) Show chapters as swipeable cards with medal counts. Picking a room fits a phone.
 - [x] R4-RSMO-9: (small) Add pinch to zoom for large rooms with a double-tap to fit. Bigger rooms stay tappable.
 - [x] R4-RSMO-10: (small) Show a hint as a bottom sheet that reveals one line at a time with each long-press. You choose how much help you get.
@@ -1519,12 +1512,12 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-SMPC-1: (big) Let you drag a treatment from the supply cabinet onto a patient's bed, and a scan onto a patient to run it. Treating the ward feels hands-on. [Claude: design]
+- [x] R4-SMPC-1: (big) Let you drag a treatment from the supply cabinet onto a patient's bed, and a scan onto a patient to run it. Treating the ward feels hands-on. [Claude: design]
 - [x] R4-SMPC-2: (small) Hover a sign or scan result to show which conditions on the sheet carry it. You can reason without searching.
 - [x] R4-SMPC-3: (small) Add a notepad on the Condition Sheet where a click strikes out a condition and a second click restores it. You can rule things out as you go.
 - [x] R4-SMPC-4: (small) Add a right-click menu on a patient with Scan, Treat, Isolate and Comfort. Ward jobs sit at the cursor.
 - [x] R4-SMPC-5: (small) Let 1 to 4 pick patients, S open scans, T open treatments and Z step back. A whole shift can be played from the keyboard.
-- [ ] R4-SMPC-6: (big) Show every action in a history list where a click on an earlier step rewinds to it, leaving later steps ready to re-run. You can retry from any point without restarting the shift. [local AI: in steps]
+- [x] R4-SMPC-6: (big) Show every action in a history list where a click on an earlier step rewinds to it, leaving later steps ready to re-run. You can retry from any point without restarting the shift. [local AI: in steps]
 - [x] R4-SMPC-7: (small) On wide screens, show all patient beds side by side with a permanent strip for chart notes. You can compare cases at a glance.
 - [x] R4-SMPC-8: (small) Keep a supply tray along the bottom with stock counts and a hover preview of which patient could use each item. You never open the cabinet to check.
 - [x] R4-SMPC-9: (small) Add a Ctrl+P print layout for the shift report with seal and notes. You get a clean record of the shift.
@@ -1534,10 +1527,10 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-SMMO-1: (big) Show one patient per screen with swipe left and right between beds, and scans and treatments in a bottom drawer. The ward fits a phone. [Claude: design]
+- [x] R4-SMMO-1: (big) Show one patient per screen with swipe left and right between beds, and scans and treatments in a bottom drawer. The ward fits a phone. [Claude: design]
 - [x] R4-SMMO-2: (small) Let you tap a supply chip and then a patient to use it, or drag it. Two ways to act suit different thumbs.
 - [x] R4-SMMO-3: (small) Add a soft pulse for a clean cure and a gentle double pulse when a cost is added, where the browser allows. The result is felt.
-- [ ] R4-SMMO-4: (small) Pull down to open the Condition Sheet as a bottom sheet. The reference is one gesture away. [Claude: design]
+- [x] R4-SMMO-4: (small) Pull down to open the Condition Sheet as a bottom sheet. The reference is one gesture away. [Claude: design]
 - [x] R4-SMMO-5: (small) Hold the shift title to Restore the shift with a confirm. Starting over is deliberate and easy.
 - [x] R4-SMMO-6: (small) Show each patient's signs as large icon chips whose tap lists the conditions that carry them. Reading a patient takes a glance.
 - [x] R4-SMMO-7: (small) Split the drawer into Scans and Treatments tabs with a supply count on each. You see what is left before you tap.

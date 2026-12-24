@@ -4177,7 +4177,7 @@
     },
     {
      "path": "games/thaw/changelog.json",
-     "bytes": 26853,
+     "bytes": 27152,
      "precached": true
     },
     {
@@ -4197,12 +4197,12 @@
     },
     {
      "path": "games/thaw/focus-mode.js",
-     "bytes": 1669,
+     "bytes": 4519,
      "precached": true
     },
     {
      "path": "games/thaw/game.py",
-     "bytes": 14005,
+     "bytes": 14121,
      "precached": true
     },
     {
@@ -4217,7 +4217,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59966,
+     "bytes": 59125,
      "precached": true
     },
     {
@@ -4233,6 +4233,11 @@
     {
      "path": "games/thaw/landscape-grid.js",
      "bytes": 2662,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/log-inbox.js",
+     "bytes": 4245,
      "precached": true
     },
     {
@@ -4252,12 +4257,17 @@
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 64314,
+     "bytes": 63473,
      "precached": true
     },
     {
      "path": "games/thaw/pc.js",
      "bytes": 6099,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/region-compare.js",
+     "bytes": 6137,
      "precached": true
     },
     {
@@ -4278,6 +4288,11 @@
     {
      "path": "games/thaw/shortcuts.js",
      "bytes": 707,
+     "precached": true
+    },
+    {
+     "path": "games/thaw/skip-ahead.js",
+     "bytes": 4027,
      "precached": true
     },
     {
@@ -4307,7 +4322,7 @@
     },
     {
      "path": "games/thaw/style-4-features.css",
-     "bytes": 18692,
+     "bytes": 25062,
      "precached": true
     },
     {
@@ -4352,17 +4367,17 @@
     },
     {
      "path": "games/thaw/thaw_graphs.py",
-     "bytes": 17385,
+     "bytes": 21044,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_handlers.py",
-     "bytes": 23160,
+     "bytes": 27942,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_loading.py",
-     "bytes": 8181,
+     "bytes": 8247,
      "precached": true
     },
     {
@@ -4372,7 +4387,7 @@
     },
     {
      "path": "games/thaw/thaw_model.py",
-     "bytes": 28836,
+     "bytes": 29149,
      "precached": true
     },
     {
@@ -4427,7 +4442,7 @@
     },
     {
      "path": "games/thaw/thaw_saveparts.py",
-     "bytes": 17893,
+     "bytes": 17998,
      "precached": true
     },
     {
@@ -4437,7 +4452,7 @@
     },
     {
      "path": "games/thaw/thaw_sciencelog.py",
-     "bytes": 9890,
+     "bytes": 11428,
      "precached": true
     },
     {
@@ -4795,7 +4810,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15209013,
+   "bytes": 15241838,
    "bytes_complete": true
   },
   "loop": {
@@ -7751,8 +7766,13 @@
      "precached": true
     },
     {
+     "path": "games/signal/app-5-phone.js",
+     "bytes": 10179,
+     "precached": true
+    },
+    {
      "path": "games/signal/app.js",
-     "bytes": 24841,
+     "bytes": 24912,
      "precached": true
     },
     {
@@ -7767,27 +7787,27 @@
     },
     {
      "path": "games/signal/index.html",
-     "bytes": 21405,
+     "bytes": 21597,
      "precached": true
     },
     {
      "path": "games/signal/pc-config.json",
-     "bytes": 2341,
+     "bytes": 2435,
      "precached": false
     },
     {
      "path": "games/signal/pc.css",
-     "bytes": 11273,
+     "bytes": 13726,
      "precached": true
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 24370,
+     "bytes": 24644,
      "precached": true
     },
     {
      "path": "games/signal/pc.js",
-     "bytes": 20359,
+     "bytes": 38233,
      "precached": true
     },
     {
@@ -7847,7 +7867,7 @@
     },
     {
      "path": "games/signal/style.css",
-     "bytes": 19322,
+     "bytes": 22085,
      "precached": true
     }
    ],
@@ -8084,7 +8104,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 787837,
+   "bytes": 821737,
    "bytes_complete": true
   },
   "lexis": {
@@ -8121,7 +8141,7 @@
     },
     {
      "path": "games/lexis/app-4-boards.js",
-     "bytes": 19499,
+     "bytes": 21476,
      "precached": true
     },
     {
@@ -8201,7 +8221,7 @@
     },
     {
      "path": "games/lexis/game.py",
-     "bytes": 27373,
+     "bytes": 28411,
      "precached": true
     },
     {
@@ -8306,7 +8326,7 @@
     },
     {
      "path": "games/lexis/style.css",
-     "bytes": 23333,
+     "bytes": 24079,
      "precached": true
     },
     {
@@ -8579,7 +8599,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14596117,
+   "bytes": 14599878,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -8596,7 +8616,7 @@
     },
     {
      "path": "games/heist-committee/app.js",
-     "bytes": 33007,
+     "bytes": 33022,
      "precached": true
     },
     {
@@ -8606,7 +8626,7 @@
     },
     {
      "path": "games/heist-committee/changelog.json",
-     "bytes": 1983,
+     "bytes": 2527,
      "precached": true
     },
     {
@@ -8676,7 +8696,7 @@
     },
     {
      "path": "games/heist-committee/game.py",
-     "bytes": 45316,
+     "bytes": 47470,
      "precached": true
     },
     {
@@ -8691,7 +8711,7 @@
     },
     {
      "path": "games/heist-committee/index.html",
-     "bytes": 18658,
+     "bytes": 19155,
      "precached": true
     },
     {
@@ -8700,38 +8720,53 @@
      "precached": true
     },
     {
+     "path": "games/heist-committee/mobile-plan.js",
+     "bytes": 8497,
+     "precached": true
+    },
+    {
      "path": "games/heist-committee/mobile-tray.js",
      "bytes": 1820,
      "precached": true
     },
     {
+     "path": "games/heist-committee/past-jobs.js",
+     "bytes": 4579,
+     "precached": true
+    },
+    {
+     "path": "games/heist-committee/pastjobs.py",
+     "bytes": 2371,
+     "precached": true
+    },
+    {
      "path": "games/heist-committee/pc-config.json",
-     "bytes": 2297,
+     "bytes": 2372,
      "precached": false
     },
     {
      "path": "games/heist-committee/pc.css",
-     "bytes": 7360,
+     "bytes": 9353,
      "precached": true
     },
     {
      "path": "games/heist-committee/pc.html",
-     "bytes": 20899,
+     "bytes": 21449,
      "precached": true
     },
     {
      "path": "games/heist-committee/pc.js",
-     "bytes": 20883,
+     "bytes": 38323,
      "precached": true
     },
     {
      "path": "games/heist-committee/plan.js",
-     "bytes": 25786,
+     "bytes": 25980,
      "precached": true
     },
     {
      "path": "games/heist-committee/plancheck.py",
-     "bytes": 9024,
+     "bytes": 12608,
      "precached": true
     },
     {
@@ -8741,7 +8776,7 @@
     },
     {
      "path": "games/heist-committee/play.js",
-     "bytes": 13206,
+     "bytes": 17197,
      "precached": true
     },
     {
@@ -8755,13 +8790,18 @@
      "precached": false
     },
     {
+     "path": "games/heist-committee/story-cards.js",
+     "bytes": 7007,
+     "precached": true
+    },
+    {
      "path": "games/heist-committee/story.py",
      "bytes": 5554,
      "precached": true
     },
     {
      "path": "games/heist-committee/style.css",
-     "bytes": 25671,
+     "bytes": 29732,
      "precached": true
     },
     {
@@ -9029,7 +9069,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14706672,
+   "bytes": 14764224,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -9081,7 +9121,7 @@
     },
     {
      "path": "games/lighthouse/changelog.json",
-     "bytes": 4453,
+     "bytes": 4877,
      "precached": true
     },
     {
@@ -9121,7 +9161,7 @@
     },
     {
      "path": "games/lighthouse/index.html",
-     "bytes": 35320,
+     "bytes": 35922,
      "precached": true
     },
     {
@@ -9156,7 +9196,17 @@
     },
     {
      "path": "games/lighthouse/mobile-prefs.js",
-     "bytes": 3223,
+     "bytes": 3540,
+     "precached": true
+    },
+    {
+     "path": "games/lighthouse/mobile-pulse.js",
+     "bytes": 1379,
+     "precached": true
+    },
+    {
+     "path": "games/lighthouse/mobile-sheet.js",
+     "bytes": 10094,
      "precached": true
     },
     {
@@ -9176,7 +9226,7 @@
     },
     {
      "path": "games/lighthouse/pc.html",
-     "bytes": 37748,
+     "bytes": 38350,
      "precached": true
     },
     {
@@ -9221,7 +9271,7 @@
     },
     {
      "path": "games/lighthouse/style.css",
-     "bytes": 31811,
+     "bytes": 36396,
      "precached": true
     },
     {
@@ -9529,7 +9579,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14746162,
+   "bytes": 14764165,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -9551,7 +9601,7 @@
     },
     {
      "path": "games/pocket-bazaar/app-2-stall.js",
-     "bytes": 19193,
+     "bytes": 20528,
      "precached": true
     },
     {
@@ -9561,12 +9611,12 @@
     },
     {
      "path": "games/pocket-bazaar/app-4-actions.js",
-     "bytes": 10849,
+     "bytes": 11029,
      "precached": true
     },
     {
      "path": "games/pocket-bazaar/app.js",
-     "bytes": 11045,
+     "bytes": 11104,
      "precached": true
     },
     {
@@ -9591,7 +9641,7 @@
     },
     {
      "path": "games/pocket-bazaar/decorations.py",
-     "bytes": 3269,
+     "bytes": 4099,
      "precached": true
     },
     {
@@ -9601,7 +9651,7 @@
     },
     {
      "path": "games/pocket-bazaar/game.py",
-     "bytes": 29478,
+     "bytes": 30466,
      "precached": true
     },
     {
@@ -9616,7 +9666,7 @@
     },
     {
      "path": "games/pocket-bazaar/index.html",
-     "bytes": 21840,
+     "bytes": 22530,
      "precached": true
     },
     {
@@ -9646,22 +9696,22 @@
     },
     {
      "path": "games/pocket-bazaar/pc-config.json",
-     "bytes": 1312,
+     "bytes": 1395,
      "precached": false
     },
     {
      "path": "games/pocket-bazaar/pc.css",
-     "bytes": 9205,
+     "bytes": 11737,
      "precached": true
     },
     {
      "path": "games/pocket-bazaar/pc.html",
-     "bytes": 23812,
+     "bytes": 24609,
      "precached": true
     },
     {
      "path": "games/pocket-bazaar/pc.js",
-     "bytes": 20760,
+     "bytes": 36585,
      "precached": true
     },
     {
@@ -9686,7 +9736,7 @@
     },
     {
      "path": "games/pocket-bazaar/settings.js",
-     "bytes": 7284,
+     "bytes": 7960,
      "precached": true
     },
     {
@@ -9701,7 +9751,7 @@
     },
     {
      "path": "games/pocket-bazaar/style.css",
-     "bytes": 27371,
+     "bytes": 29957,
      "precached": true
     },
     {
@@ -9954,7 +10004,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14556536,
+   "bytes": 14583117,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -10910,12 +10960,12 @@
     },
     {
      "path": "games/robot-script/app.js",
-     "bytes": 10661,
+     "bytes": 11191,
      "precached": true
     },
     {
      "path": "games/robot-script/changelog.json",
-     "bytes": 3328,
+     "bytes": 3695,
      "precached": true
     },
     {
@@ -10935,7 +10985,7 @@
     },
     {
      "path": "games/robot-script/game.py",
-     "bytes": 27693,
+     "bytes": 28466,
      "precached": true
     },
     {
@@ -10960,7 +11010,7 @@
     },
     {
      "path": "games/robot-script/index.html",
-     "bytes": 22206,
+     "bytes": 22239,
      "precached": true
     },
     {
@@ -10980,7 +11030,7 @@
     },
     {
      "path": "games/robot-script/pc.html",
-     "bytes": 24409,
+     "bytes": 24442,
      "precached": true
     },
     {
@@ -11059,8 +11109,13 @@
      "precached": false
     },
     {
+     "path": "games/robot-script/split.js",
+     "bytes": 5379,
+     "precached": true
+    },
+    {
      "path": "games/robot-script/style.css",
-     "bytes": 25480,
+     "bytes": 28741,
      "precached": true
     },
     {
@@ -11318,7 +11373,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14501061,
+   "bytes": 14511437,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -11720,7 +11775,7 @@
     },
     {
      "path": "games/station-medic/app.js",
-     "bytes": 51363,
+     "bytes": 52448,
      "precached": true
     },
     {
@@ -11792,7 +11847,7 @@
     },
     {
      "path": "games/station-medic/changelog.json",
-     "bytes": 2436,
+     "bytes": 3415,
      "precached": true
     },
     {
@@ -11802,7 +11857,7 @@
     },
     {
      "path": "games/station-medic/game.py",
-     "bytes": 31842,
+     "bytes": 35621,
      "precached": true
     },
     {
@@ -11817,7 +11872,7 @@
     },
     {
      "path": "games/station-medic/index.html",
-     "bytes": 21679,
+     "bytes": 22684,
      "precached": true
     },
     {
@@ -11828,6 +11883,11 @@
     {
      "path": "games/station-medic/lexicon.py",
      "bytes": 10788,
+     "precached": true
+    },
+    {
+     "path": "games/station-medic/mobile-ward.js",
+     "bytes": 8703,
      "precached": true
     },
     {
@@ -11842,17 +11902,17 @@
     },
     {
      "path": "games/station-medic/pc.css",
-     "bytes": 6514,
+     "bytes": 8457,
      "precached": true
     },
     {
      "path": "games/station-medic/pc.html",
-     "bytes": 23890,
+     "bytes": 24895,
      "precached": true
     },
     {
      "path": "games/station-medic/pc.js",
-     "bytes": 20447,
+     "bytes": 30821,
      "precached": true
     },
     {
@@ -11898,7 +11958,7 @@
     },
     {
      "path": "games/station-medic/style.css",
-     "bytes": 22887,
+     "bytes": 26581,
      "precached": true
     },
     {
@@ -12187,7 +12247,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14637944,
+   "bytes": 14670511,
    "bytes_complete": true
   },
   "stranded": {
