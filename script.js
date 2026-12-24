@@ -227,13 +227,21 @@ async function submitRating(widget) {
   submitButton.disabled = true;
   submitButton.textContent = "Submitting...";
   try {
-    const response = await fetch(`${RATINGS_API_BASE}/ratings`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ game_slug: slug, stars, comment: comment || null }),
-    });
-    if (!response.ok) throw new Error(`status ${response.status}`);
+    // F-12: with no network, shared/offline-status.js keeps the review on this device and sends it later.
+    const url = `${RATINGS_API_BASE}/ratings`;
+    const payload = { game_slug: slug, stars, comment: comment || null };
+    let outcome = "sent";
+    if (window.NoyvjOffline) {
+      outcome = await window.NoyvjOffline.submit(url, payload);
+    } else {
+      const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!response.ok) throw new Error(`status ${response.status}`);
+    }
     widget.querySelector(".comment-box").value = "";
+    if (outcome === "queued") {
+      submitButton.textContent = "Saved, will send when online";
+      return;
+    }
     submitButton.textContent = "Submitted — thanks!";
     await loadRatings(widget, true);
   } catch (err) {
@@ -1844,16 +1852,28 @@ siteFeedbackSubmit.addEventListener("click", async () => {
   siteFeedbackSubmit.disabled = true;
   siteFeedbackSubmit.textContent = "Submitting...";
   try {
-    const res = await fetch(`${RATINGS_API_BASE}/feedback`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...authHeaders() },
-      body: JSON.stringify({ rating, comment }),
-    });
-    if (!res.ok) throw new Error(`status ${res.status}`);
+    // F-12: only signed-out feedback can wait for the network (no sign-in token is ever kept in the outbox).
+    const url = `${RATINGS_API_BASE}/feedback`;
+    const auth = authHeaders();
+    let outcome = "sent";
+    if (window.NoyvjOffline && !auth.Authorization) {
+      outcome = await window.NoyvjOffline.submit(url, { rating, comment });
+    } else {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...auth },
+        body: JSON.stringify({ rating, comment }),
+      });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+    }
     siteFeedbackComment.value = "";
     resetStarRating(siteFeedbackStars);
-    siteFeedbackStatus.textContent = "Thanks for the feedback!";
-    await loadSiteFeedback();
+    if (outcome === "queued") {
+      siteFeedbackStatus.textContent = "Saved on this device. It will be sent when you're back online.";
+    } else {
+      siteFeedbackStatus.textContent = "Thanks for the feedback!";
+      await loadSiteFeedback();
+    }
   } catch (err) {
     siteFeedbackStatus.textContent = "Submit failed — try again.";
   } finally {
