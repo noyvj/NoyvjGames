@@ -104,6 +104,17 @@
     <div class="nav-row"><button id="restart-button" type="button" hidden>Start this one again</button></div>
   </details>
   <p id="challenge-line" class="note strong" role="status"></p>
+  <section id="story-panel" class="panel" hidden aria-labelledby="story-heading">
+    <h2 id="story-heading">Story</h2>
+    <p id="story-whose" class="strong"></p>
+    <p id="story-pick-note" class="note">Who are you in this story? Pick one. The others fill the rest of the cast.</p>
+    <div id="story-presets" class="goods"></div>
+    <details id="story-details"><summary>Threads and friendships</summary>
+      <div id="story-threads" class="goods"></div>
+      <ul id="story-bonds" class="how-list"></ul>
+      <div class="nav-row"><button id="story-restart" type="button">Begin the story again</button></div>
+    </details>
+  </section>
   <div id="roster-row" class="roster" role="group" aria-label="Whose day"></div>
 
   <section id="who-strip" class="who-strip" aria-label="Who and when">
@@ -231,6 +242,7 @@
 <script src="app-2-plan.js"></script>
 <script src="app-3-home.js"></script>
 <script src="app-4-kit.js"></script>
+<script src="app-5-story.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

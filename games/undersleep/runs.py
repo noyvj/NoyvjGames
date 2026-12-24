@@ -16,7 +16,8 @@ def person(char):
     """The cast entry for a character, with "you" shaped by the chosen preset and personal touches."""
     found = dict(people.CAST[char])
     if char == "you":
-        preset = people.PRESETS[S["preset"]]
+        story = S.get("story") or {}
+        preset = people.PRESETS[story["anchor"] if S["mode"] == "story" and story.get("anchor") else S["preset"]]
         found.update({k: preset[k] for k in ("chronotype", "ceiling", "likes", "dislikes", "day")})
     return found
 

@@ -192,10 +192,14 @@ def run_day(_req):
     char, run = active()
     if _busy(run):
         return _refuse("Answer the question first.")
+    if S["mode"] == "story" and not S["story"]["anchor"]:
+        return _refuse("Choose who you are to begin the story.")
     if not lived_day(char, run)[0]:
         return _refuse("Put at least one block on the ring first.")
     for hook in before_run:
         question = hook(char, run)
+        if question == "story":
+            return _refuse("The story is waiting for your answer first.")
         if question:
             run["pending"] = question
             return "Something came up."

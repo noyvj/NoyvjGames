@@ -9,6 +9,7 @@
 - M6 standard kit: achievements (19, `achievements.json` must match `achievements.py`), suggestions, About, What's New, tutorial, mobile dock/HUD, sfx.
 - M7 `modes.py`: sandbox, night shift week, jet lag; copy lint (`tests/test_copy.py`); `register.json` (not registered on the hub).
 - M8 six characters with their own days, homes and pets; chooser row.
+- M9 story mode: `story.py`, `threads_1.py`, `threads_2.py` (4 threads of 4 beats, 3 endings each), 3 anchor presets, hand-offs with 2 own days between.
 
 ## Next
 - M3 onward: 3-10 and 12 polish. Milestone 11 (check-in) is NOT to be built.
@@ -17,3 +18,4 @@
 - M6 standard kit: achievements (19, `achievements.json` must match `achievements.py`), suggestions, About, What's New, tutorial, mobile dock/HUD, sfx.
 - M7 `modes.py`: sandbox, night shift week, jet lag; copy lint (`tests/test_copy.py`); `register.json` (not registered on the hub).
 - M8 six characters with their own days, homes and pets; chooser row.
+- M9 story mode: `story.py`, `threads_1.py`, `threads_2.py` (4 threads of 4 beats, 3 endings each), 3 anchor presets, hand-offs with 2 own days between.

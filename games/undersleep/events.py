@@ -11,6 +11,7 @@ from events_2 import EVENTS_2
 from world import S, number
 
 EVENTS = EVENTS_1 + EVENTS_2
+story_day = lambda: False          # replaced by story: a day with a story card has no other question
 BY_ID = {e[0]: e for e in EVENTS}
 
 
@@ -57,6 +58,8 @@ def pick(char, run, run_key):
 
 
 def before_run(char, run):
+    if S["mode"] == "story" and story_day():
+        return None
     event = pick(char, run, runs.key_for(S["mode"], char))
     return "ev:" + event if event else None
 

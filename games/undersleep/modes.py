@@ -11,6 +11,7 @@ from world import S
 # id, name, what it is
 MODES = (
     ("days", "Ordinary days", "The main game: earn, make a home, meet small things."),
+    ("story", "Story", "Choose who you are. Four short threads tie the cast together; most days are yours."),
     ("sandbox", "Sandbox", "Every block, no money, no jobs. Try anything."),
     ("shift", "Night shift week", "Seven days of 22:00 to 06:00 work. Find sleep around it."),
     ("jetlag", "Jet lag", "You land six hours out of step. Keep your usual times until the clock comes home."),
