@@ -3102,7 +3102,7 @@
     },
     {
      "path": "games/aftermath/aftermath_model_run.py",
-     "bytes": 54769,
+     "bytes": 54977,
      "precached": true
     },
     {
@@ -3152,7 +3152,7 @@
     },
     {
      "path": "games/aftermath/aftermath_renderer.py",
-     "bytes": 22821,
+     "bytes": 23253,
      "precached": true
     },
     {
@@ -3201,6 +3201,11 @@
      "precached": true
     },
     {
+     "path": "games/aftermath/aftermath_views.py",
+     "bytes": 11708,
+     "precached": true
+    },
+    {
      "path": "games/aftermath/aftermath_watch.py",
      "bytes": 3859,
      "precached": true
@@ -3212,12 +3217,12 @@
     },
     {
      "path": "games/aftermath/boot.js",
-     "bytes": 5559,
+     "bytes": 5473,
      "precached": true
     },
     {
      "path": "games/aftermath/changelog.json",
-     "bytes": 34923,
+     "bytes": 35293,
      "precached": true
     },
     {
@@ -3237,17 +3242,17 @@
     },
     {
      "path": "games/aftermath/game.py",
-     "bytes": 13678,
+     "bytes": 13701,
      "precached": true
     },
     {
      "path": "games/aftermath/index.html",
-     "bytes": 58881,
+     "bytes": 59098,
      "precached": true
     },
     {
      "path": "games/aftermath/pc-config.json",
-     "bytes": 5154,
+     "bytes": 5029,
      "precached": false
     },
     {
@@ -3257,7 +3262,7 @@
     },
     {
      "path": "games/aftermath/pc.html",
-     "bytes": 63313,
+     "bytes": 63471,
      "precached": true
     },
     {
@@ -3337,7 +3342,32 @@
     },
     {
      "path": "games/aftermath/ui.js",
-     "bytes": 24858,
+     "bytes": 25142,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/view-common.js",
+     "bytes": 3525,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/view-desktop.css",
+     "bytes": 11880,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/view-desktop.js",
+     "bytes": 35723,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/view-phone.css",
+     "bytes": 13168,
+     "precached": true
+    },
+    {
+     "path": "games/aftermath/view-phone.js",
+     "bytes": 30832,
      "precached": true
     }
    ],
@@ -3650,7 +3680,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15328584,
+   "bytes": 15436901,
    "bytes_complete": true
   },
   "herd": {

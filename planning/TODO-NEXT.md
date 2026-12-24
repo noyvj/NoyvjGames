@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 306/992 items checked off (30.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 326/992 items checked off (32.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -30,8 +30,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | SOPC. SOL: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| AFPC. Aftermath: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| AFMO. Aftermath: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | THPC. Thaw: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | LOPC. Loop: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | LOMO. Loop: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -84,8 +82,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 29 sections at 100%** (CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 290/290 | 100% | ██████████ |
-| **All sections** | **306/992** | **30.8%** | ███░░░░░░░ |
+| **Done: 31 sections at 100%** (CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEMO, THMO, DRPC, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 310/310 | 100% | ██████████ |
+| **All sections** | **326/992** | **32.9%** | ███░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -521,31 +519,31 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-AFPC-1: (big) Show the skill tree as a pannable, zoomable map with the mouse wheel and a drag, with a hover card on each node showing cost, effect and which runs used it. You can plan your resilience build like in a big PC skill tree. [needs you]
-- [ ] R4-AFPC-2: (small) Add a hotkey bar along the bottom of the run screen with big keys for Invest, Face event and Undo that light up when pressed. The key bindings are visible and easy to learn. [local AI: yes]
-- [ ] R4-AFPC-3: (small) Add a right-click menu on an investment with Pin as a goal, Show linked nodes and Compare with last run. You get quick tools while planning. [local AI: yes]
-- [ ] R4-AFPC-4: (small) Add Ctrl+F search above the skill tree that dims every node except those matching a word like "flood", with Enter to jump to the next match. You find the part of the tree you want at once. [local AI: yes]
-- [ ] R4-AFPC-5: (small) Let you detach the Disaster Codex into a floating window you can resize and keep open during a run. You look up the next event type while you decide. [local AI: yes]
-- [ ] R4-AFPC-6: (big) Add a Past Runs table with sortable columns (date, severity, damage prevented, resilience reached) and a click that opens a run's event ribbon. You can analyse your history like a spreadsheet. [local AI: in steps]
-- [ ] R4-AFPC-7: (small) Add a UI scale and density setting (compact, normal, roomy) that resizes every panel together. The game fits a 1080p monitor or a 4K screen. [local AI: yes]
-- [ ] R4-AFPC-8: (small) Keep a strip of up to three pinned skill goals above the tree, each with a progress bar and a click to jump to the node. You always see your next three goals. [local AI: yes]
-- [ ] R4-AFPC-9: (small) Show a hover preview on each upcoming event slot that lists the damage types it is known to bring. You can plan against what you know. [local AI: yes]
-- [ ] R4-AFPC-10: (small) Add a wide-screen dashboard layout with run, tree and codex in three always-open columns above 1800px. A big monitor holds the whole loop at once. [local AI: yes]
+- [x] R4-AFPC-1: (big) Show the skill tree as a pannable, zoomable map with the mouse wheel and a drag, with a hover card on each node showing cost, effect and which runs used it. You can plan your resilience build like in a big PC skill tree. [needs you]
+- [x] R4-AFPC-2: (small) Add a hotkey bar along the bottom of the run screen with big keys for Invest, Face event and Undo that light up when pressed. The key bindings are visible and easy to learn. [local AI: yes]
+- [x] R4-AFPC-3: (small) Add a right-click menu on an investment with Pin as a goal, Show linked nodes and Compare with last run. You get quick tools while planning. [local AI: yes]
+- [x] R4-AFPC-4: (small) Add Ctrl+F search above the skill tree that dims every node except those matching a word like "flood", with Enter to jump to the next match. You find the part of the tree you want at once. [local AI: yes]
+- [x] R4-AFPC-5: (small) Let you detach the Disaster Codex into a floating window you can resize and keep open during a run. You look up the next event type while you decide. [local AI: yes]
+- [x] R4-AFPC-6: (big) Add a Past Runs table with sortable columns (date, severity, damage prevented, resilience reached) and a click that opens a run's event ribbon. You can analyse your history like a spreadsheet. [local AI: in steps]
+- [x] R4-AFPC-7: (small) Add a UI scale and density setting (compact, normal, roomy) that resizes every panel together. The game fits a 1080p monitor or a 4K screen. [local AI: yes]
+- [x] R4-AFPC-8: (small) Keep a strip of up to three pinned skill goals above the tree, each with a progress bar and a click to jump to the node. You always see your next three goals. [local AI: yes]
+- [x] R4-AFPC-9: (small) Show a hover preview on each upcoming event slot that lists the damage types it is known to bring. You can plan against what you know. [local AI: yes]
+- [x] R4-AFPC-10: (small) Add a wide-screen dashboard layout with run, tree and codex in three always-open columns above 1800px. A big monitor holds the whole loop at once. [local AI: yes]
 
 ## AFMO. Aftermath: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-AFMO-1: (big) Make each run a stack of event cards that you swipe through, with Invest as a bottom sheet of large buttons. A run plays as a short card-sized session. [Claude: design]
-- [ ] R4-AFMO-2: (small) Show the coming disaster as a full-width banner card at the top with its icon and a plain word for severity, and let a swipe down expand its codex entry. You see the threat before you spend. [local AI: yes]
-- [ ] R4-AFMO-3: (small) Put the Invest buttons in a bottom sheet with three snap heights (peek, half, full) that you drag between. You choose how much of the run stays visible while you decide. [Claude: design]
-- [ ] R4-AFMO-4: (small) Add a home-screen card with your resilience level, total knowledge points and the next affordable skill node. You can see where your tree stands at a glance. [local AI: yes]
-- [ ] R4-AFMO-5: (small) Put the skill tree on a vertical scroll of branch cards, each with a locked count and a tap to expand. The big tree fits a thumb. [local AI: yes]
-- [ ] R4-AFMO-6: (small) Add a swipe from a skill node to the left to pin it as a goal. Planning your next unlock is one gesture. [local AI: yes]
-- [ ] R4-AFMO-7: (small) Add a bed-time mode that dims the screen, enlarges buttons and offers one recommended investment per round. A tired player still makes sensible progress. [local AI: yes]
-- [ ] R4-AFMO-8: (small) Let a double-tap on an affordable skill node buy it, with a confirm tick. Unlocking is a gesture. [local AI: yes]
-- [ ] R4-AFMO-9: (small) Pin knowledge points and resilience in a thin top strip that stays visible while you scroll. You keep your main numbers in sight. [local AI: yes]
-- [ ] R4-AFMO-10: (small) Let a long-press on a past run open a bottom sheet with its three biggest lessons. History is readable at phone size. [local AI: yes]
+- [x] R4-AFMO-1: (big) Make each run a stack of event cards that you swipe through, with Invest as a bottom sheet of large buttons. A run plays as a short card-sized session. [Claude: design]
+- [x] R4-AFMO-2: (small) Show the coming disaster as a full-width banner card at the top with its icon and a plain word for severity, and let a swipe down expand its codex entry. You see the threat before you spend. [local AI: yes]
+- [x] R4-AFMO-3: (small) Put the Invest buttons in a bottom sheet with three snap heights (peek, half, full) that you drag between. You choose how much of the run stays visible while you decide. [Claude: design]
+- [x] R4-AFMO-4: (small) Add a home-screen card with your resilience level, total knowledge points and the next affordable skill node. You can see where your tree stands at a glance. [local AI: yes]
+- [x] R4-AFMO-5: (small) Put the skill tree on a vertical scroll of branch cards, each with a locked count and a tap to expand. The big tree fits a thumb. [local AI: yes]
+- [x] R4-AFMO-6: (small) Add a swipe from a skill node to the left to pin it as a goal. Planning your next unlock is one gesture. [local AI: yes]
+- [x] R4-AFMO-7: (small) Add a bed-time mode that dims the screen, enlarges buttons and offers one recommended investment per round. A tired player still makes sensible progress. [local AI: yes]
+- [x] R4-AFMO-8: (small) Let a double-tap on an affordable skill node buy it, with a confirm tick. Unlocking is a gesture. [local AI: yes]
+- [x] R4-AFMO-9: (small) Pin knowledge points and resilience in a thin top strip that stays visible while you scroll. You keep your main numbers in sight. [local AI: yes]
+- [x] R4-AFMO-10: (small) Let a long-press on a past run open a bottom sheet with its three biggest lessons. History is readable at phone size. [local AI: yes]
 
 ## HE. Herd: general ideas
 
