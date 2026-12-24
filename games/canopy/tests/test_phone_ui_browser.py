@@ -85,3 +85,18 @@ def test_the_installed_app_shows_the_summary_card_at_once_and_a_tab_does_not(bas
         assert page.query_selector("#summary-card") is None
         assert '"plots": 36' in page.evaluate("window.pyodide.globals.get('summary_card_json')()")
         browser.close()
+
+
+def test_the_night_forest_shows_one_number_and_leaves_on_escape(base):
+    import re
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320)
+        page.click("#night-forest-button")
+        page.wait_for_selector("#night-forest .night-value:not(:empty)")
+        text = page.inner_text("#night-forest")
+        assert len(re.findall(r"\d[\d.,k]*", text)) == 1, text
+        page.keyboard.press("Escape")
+        assert page.query_selector("#night-forest") is None
+        assert page.evaluate("document.activeElement.id") == "night-forest-button"
+        assert page.page_errors == []
+        browser.close()

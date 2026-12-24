@@ -16,7 +16,7 @@ from canopy_layout import render_carbon, render_layout_editor, render_lifetime_s
 from canopy_lifetime import render_forest_rank, render_my_forests
 from canopy_plotsheet import render_plot_note_input
 from canopy_records import _maybe_update_personal_best, render_legacy_bonus, render_personal_best
-from canopy_rules import ACCRUING_STATES, PRESERVED, RECOVERED
+from canopy_rules import ACCRUING_STATES, PRESERVED, RECOVERED, SEASON_LABEL, current_season
 from canopy_stakeholders import render_faces, render_request_history
 from canopy_summary import (
     counterfactual_message, render_replay, session_history_svg, share_snippet, state_breakdown_text,
@@ -228,3 +228,8 @@ def summary_card_json():
         "plots": len(plots),
         "contract": contract_text(contract_board[0]) if contract_board else "",
     })
+
+
+def night_view_json():
+    """R4-CAMO-7: all the bed-time forest shows: the season in words and one number, the standing forest value."""
+    return json.dumps({"season": SEASON_LABEL[current_season()], "value": fmt_num(standing_forest_value())})

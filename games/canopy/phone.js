@@ -203,5 +203,70 @@
     window.addEventListener("pagehide", keepSummary);
   }, 12000);
 
+  // --- R4-CAMO-7: the calm bed-time forest ----------------------------------------------------------------------
+  var night = null;
+  var nightTimer = 0;
+
+  function paintNight() {
+    var fn = window.pyodide && window.pyodide.globals.get("night_view_json");
+    if (!night || !fn) return;
+    var view = JSON.parse(fn());
+    var season = night.querySelector(".night-season");
+    var value = night.querySelector(".night-value");
+    if (season.textContent !== view.season) season.textContent = view.season;
+    value.textContent = view.value;
+  }
+
+  function closeNight() {
+    if (!night) return;
+    window.clearInterval(nightTimer);
+    night.remove();
+    night = null;
+    document.removeEventListener("keydown", nightKey, true);
+    var opener = document.getElementById("night-forest-button");
+    if (opener) opener.focus();
+  }
+
+  function nightKey(e) {
+    if (e.key === "Tab") { // only one button to reach
+      e.preventDefault();
+      night.querySelector("button").focus();
+      return;
+    }
+    e.stopPropagation(); // the game's keys do nothing behind the night view
+    if (e.key === "Escape") { e.preventDefault(); closeNight(); }
+  }
+
+  function openNight() {
+    if (night) return;
+    night = document.createElement("div");
+    night.id = "night-forest";
+    night.className = "night-forest";
+    night.setAttribute("role", "dialog");
+    night.setAttribute("aria-modal", "true");
+    night.setAttribute("aria-label", "Night forest");
+    var trees = "";
+    for (var i = 0; i < 9; i += 1) trees += '<span class="night-tree night-tree--' + i + '"></span>';
+    night.innerHTML = '<div class="night-canopy" aria-hidden="true">' + trees + "</div>" +
+      '<p class="night-season"></p><p class="night-label">Standing forest</p><p class="night-value"></p>' +
+      '<button type="button">Leave the night forest</button>';
+    night.querySelector("button").addEventListener("click", closeNight);
+    document.body.appendChild(night);
+    document.addEventListener("keydown", nightKey, true);
+    night.querySelector("button").focus();
+    paintNight();
+    nightTimer = window.setInterval(paintNight, 2000);
+  }
+
+  function addNightButton(tools) {
+    var button = makeButton("night-forest-button", "\ud83c\udf19 Night", "Night forest: a calm view to fall asleep to", openNight);
+    button.className = "secondary";
+    tools.appendChild(button);
+  }
+  window.addEventListener("canopy-forest-mounted", function (e) { addNightButton(e.detail.tools); });
+  var mountedTools = document.getElementById("forest-tools"); // phone-forest.js ran first
+  if (mountedTools) addNightButton(mountedTools);
+  PHONE.addEventListener("change", function () { if (!PHONE.matches) closeNight(); });
+
   buzzSetting();
 })();
