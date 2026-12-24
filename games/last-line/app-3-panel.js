@@ -84,9 +84,7 @@
         holder.appendChild(up);
         holder.appendChild(el("p", "note", "Next level: " + statLine(t.next) + "."));
       }
-      var sell = A.button(null, "Sell (" + t.sell + " gold)", function () {
-        A.askThen("last-line-sell", "Sell this " + t.name + " for " + t.sell + " gold?", "Sell it", function () { send({ action: "sell", pad: pad.cell }); }, true);
-      });
+      var sell = A.button(null, "Sell (" + t.sell + " gold)", function () { A.askSell(pad); });
       sell.disabled = over;
       sell.setAttribute("data-testid", "last-line-sell");
       holder.appendChild(sell);
@@ -102,6 +100,11 @@
       holder.appendChild(row);
     });
   }
+
+  A.askSell = function (pad) {
+    var t = pad.tower;
+    A.askThen("last-line-sell", "Sell this " + t.name + " for " + t.sell + " gold?", "Sell it", function () { send({ action: "sell", pad: pad.cell }); }, true);
+  };
 
   function renderRun() {
     var v = A.view, c = v.campaign.current;
@@ -155,12 +158,16 @@
     document.addEventListener("keydown", onKey);
   };
 
-  function onKey(e) {
-    if (e.ctrlKey || e.metaKey || e.altKey || !A.view) return;
+  // True when a key press belongs to something else: a text field, a modifier chord or an open dialog.
+  A.keysBusy = function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || !A.view) return true;
     var tag = e.target && e.target.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    var open = Array.prototype.some.call(document.querySelectorAll('[role="dialog"]:not([hidden]), [role="alertdialog"]:not([hidden])'), function (d) { return d.getClientRects().length > 0; });
-    if (open) return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+    return Array.prototype.some.call(document.querySelectorAll('[role="dialog"]:not([hidden]), [role="alertdialog"]:not([hidden])'), function (d) { return d.getClientRects().length > 0; });
+  };
+
+  function onKey(e) {
+    if (e.defaultPrevented || A.keysBusy(e)) return;
     var k = e.key.toLowerCase();
     var pads = A.view.pads;
     var at = pads.map(function (p) { return p.cell; }).indexOf(A.selected);

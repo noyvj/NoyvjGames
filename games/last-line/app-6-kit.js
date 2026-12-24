@@ -93,6 +93,8 @@
   ];
   A.TUTORIAL_STEPS = TUTORIAL_STEPS;
   A.initTutorial = function () {
+    // On a phone the plinth list lives in the bottom sheet, so the step about plinths points there.
+    if (A.isPhone()) TUTORIAL_STEPS.forEach(function (s) { if (s.selector === "#pad-panel") s.selector = "#pad-sheet"; });
     if (window.GameTutorial) window.GameTutorial.init(TUTORIAL_STEPS, { gameId: "last-line" });
   };
 

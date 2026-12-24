@@ -31,12 +31,39 @@ def cell_codes(maze, now, budding=frozenset(), withering=frozenset()):
     return "".join(out)
 
 
-def cover(maze, pad, paths, reach):
-    """How many steps of the coming routes a tower of this reach (hundredths of a cell) on this plinth could shoot at."""
+def covered(maze, pad, paths, reach):
+    """The cells of the coming routes a tower of this reach (hundredths of a cell) on this plinth could shoot at, in order of number."""
     reach += sim.HIGH_BONUS if pad in maze.high else 0
     at = xy(maze.size, pad)
     cells = {c for p in paths for c in p}
-    return sum(1 for c in cells if dist2(at, xy(maze.size, c)) * 10000 <= reach * reach)
+    return sorted(c for c in cells if dist2(at, xy(maze.size, c)) * 10000 <= reach * reach)
+
+
+def cover(maze, pad, paths, reach):
+    """How many steps of the coming routes that is."""
+    return len(covered(maze, pad, paths, reach))
+
+
+def reach_of(maze, pad, kind, level):
+    """A tower's reach in cells on this plinth (a raised one reaches further), for drawing its range ring."""
+    return (content.TOWERS[kind]["levels"][level - 1]["range"] + (sim.HIGH_BONUS if pad in maze.high else 0)) / 100
+
+
+def peek(run, pad, kind):
+    """One plinth looked at closely: its reach, the route steps it covers and the hits it would land on the coming wave, shooting alone.
+    A built plinth is read as it stands; an empty one as a level 1 tower of `kind`. Nothing in the run changes."""
+    maze = run.maze
+    if pad not in maze.pads or run.over:
+        return None
+    level = 1
+    if pad in run.towers:
+        kind, level = run.towers[pad]
+    if kind not in content.TOWERS:
+        return None
+    log = run.resolve(towers={pad: [kind, level]}, record=False, lives=10 ** 6)
+    cells = covered(maze, pad, log["routes"], content.TOWERS[kind]["levels"][level - 1]["range"])
+    return {"pad": pad, "kind": kind, "level": level, "name": content.TOWERS[kind]["name"], "reach": reach_of(maze, pad, kind, level),
+            "cells": cells, "hits": log["totals"]["hits"]}
 
 
 def tower_row(kind, level):
@@ -57,7 +84,8 @@ def pad_rows(run, paths):
     for n, pad in enumerate(maze.pads):
         x, y = xy(maze.size, pad)
         row = {"cell": pad, "letter": LETTERS[n], "x": x, "y": y, "high": pad in maze.high, "tower": None,
-               "cover": {k: cover(maze, pad, paths, t["levels"][0]["range"]) for k, t in content.TOWERS.items()}}
+               "cover": {k: cover(maze, pad, paths, t["levels"][0]["range"]) for k, t in content.TOWERS.items()},
+               "reach": {k: reach_of(maze, pad, k, 1) for k in content.TOWERS}}
         if pad in run.towers:
             kind, level = run.towers[pad]
             tower = tower_row(kind, level)
@@ -66,6 +94,7 @@ def pad_rows(run, paths):
                 tower["next"] = tower_row(kind, level + 1)
             tower["sell"] = run.refund(pad)
             tower["cover"] = cover(maze, pad, paths, content.TOWERS[kind]["levels"][level - 1]["range"])
+            tower["reach"] = reach_of(maze, pad, kind, level)
             row["tower"] = tower
         out.append(row)
     return out
@@ -93,6 +122,22 @@ def wave_preview(run):
         kinds.append({"id": kind, "name": info["name"], "plural": info.get("plural", info["name"]), "letter": info["letter"], "shape": info["shape"],
                       "blurb": info["blurb"], "count": count if run.plan is not None else None})
     return {"number": run.wave, "of": len(run.plan) if run.plan is not None else None, "kinds": kinds}
+
+
+def notes(run, keep=30):
+    """The wave notes, newest first: what each wave sent so far was made of, and what is coming (counts only where they are already known)."""
+    out = []
+    coming = wave_preview(run)
+    if coming:
+        out.append({"wave": run.wave, "coming": True, "kinds": [{"id": k["id"], "name": k["name"], "plural": k["plural"], "count": k["count"],
+                                                               "blurb": k["blurb"]} for k in coming["kinds"]]})
+    for wave in range(run.wave - 1, max(0, run.wave - 1 - keep), -1):
+        kinds = []
+        for kind, count in waves.contents(run.wave_spec(wave)):
+            info = content.ENEMIES[kind]
+            kinds.append({"id": kind, "name": info["name"], "plural": info.get("plural", info["name"]), "count": count, "blurb": info["blurb"]})
+        out.append({"wave": wave, "coming": False, "kinds": kinds})
+    return out
 
 
 def board(run):

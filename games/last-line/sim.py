@@ -80,7 +80,7 @@ def resolve_wave(size, routes, guns, spawns, enemies_data, lives, hp_pct=100, re
     paths = [path_points(size, r) for r in routes]
     alive, frames, kinds = [], [], []
     shots, died, leaked = [], [], []
-    totals = {"kills": 0, "leaked": 0, "lost": 0, "gold": 0, "slowed": 0, "by_kind": {}, "depth": 0}
+    totals = {"kills": 0, "leaked": 0, "lost": 0, "gold": 0, "slowed": 0, "hits": 0, "by_kind": {}, "depth": 0}
     start_lives = lives
     spawned, tick = 0, 0
     while tick < MAX_TICKS and lives > 0 and (alive or spawned < len(spawns)):
@@ -119,6 +119,7 @@ def resolve_wave(size, routes, guns, spawns, enemies_data, lives, hp_pct=100, re
             if splash:
                 hit = [e for e in alive if (e.x - target.x) ** 2 + (e.y - target.y) ** 2 <= splash * splash]
             shots.append([gun.pad, target.x, target.y])
+            totals["hits"] += len(hit)
             for e in hit:
                 e.hp -= max(1, stats["damage"] - e.armour)
                 if stats.get("slow"):

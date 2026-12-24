@@ -170,7 +170,7 @@ class Run:
         self.gold += bonus
         self.fresh = {}
         log["summary"] = {"wave": self.wave, "kills": totals["kills"], "leaked": totals["leaked"], "lost": totals["lost"], "gold": totals["gold"],
-                          "bonus": bonus, "slowed": totals["slowed"], "by_kind": totals["by_kind"], "lives": self.lives}
+                          "bonus": bonus, "hits": totals["hits"], "slowed": totals["slowed"], "by_kind": totals["by_kind"], "lives": self.lives}
         self.wave += 1
         if self.lives <= 0:
             self.over = "lost"

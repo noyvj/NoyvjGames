@@ -116,8 +116,7 @@
   A.startReplay = function (view) {
     var data = view.replay;
     var kindInfo = A.kindInfo || {};
-    speed = A.settings().speed;
-    Array.prototype.forEach.call(document.querySelectorAll(".speed-btn"), function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.speed) === speed)); });
+    setSpeed(A.settings().speed);
     if (!A.settings().replay) {
       A.render();
       setText($("board-message"), view.message);
@@ -136,13 +135,20 @@
     step();
   };
 
+  function setSpeed(value) {
+    speed = value;
+    Array.prototype.forEach.call(document.querySelectorAll(".speed-btn"), function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.speed) === speed)); });
+    if (A.speedChanged) A.speedChanged(speed);
+  }
+  A.setSpeed = setSpeed;
+  A.speed = function () { return speed; };
+
   A.wireReplay = function () {
     $("replay-bar").addEventListener("click", function (e) {
       var btn = e.target.closest("button");
       if (!btn || !A.replay) return;
       if (btn.dataset.speed) {
-        speed = Number(btn.dataset.speed);
-        Array.prototype.forEach.call(document.querySelectorAll(".speed-btn"), function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        setSpeed(Number(btn.dataset.speed));
       } else if (btn.id === "pause-button") {
         A.replay.paused = !A.replay.paused;
         btn.setAttribute("aria-pressed", String(A.replay.paused));

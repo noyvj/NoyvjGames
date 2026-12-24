@@ -1,5 +1,7 @@
 {
   "changelog": [
+    {"date": "2026-12-25", "entry": "Desktop: a plinth card with reach and hits, a right-click menu, a ghost of the picked tower, 1 to 9 and Q, E, Enter for a whole build from the keys, hold F for the next maze, R for gate routes, drag a box to upgrade towers together, wave notes, build orders on Shift+1 to 3, and wheel zoom with a minimap."},
+    {"date": "2026-12-25", "entry": "Phones: the garden fills the width, plinths open a sheet that peeks at the bottom, a big Send wave bar, quick chips, pinch and two-finger pan, swipe to see the next maze, long press for a tower's reach, a fast-forward chip and a short card after each wave."},
     {"date": "2026-12-24", "entry": "An opt-in leaderboard for endless runs (best wave, weekly and all-time, anonymous unless you choose otherwise) and an Easy, Normal or Hard choice that changes only your starting lives."},
     {"date": "2026-12-24", "entry": "A short tutorial that teaches the forecast marks, an About page, keyboard shortcuts (press ?), an opening screen and a Desktop layout for wide windows. On a phone the Send wave button stays at the bottom of the screen."},
     {"date": "2026-12-24", "entry": "Eighteen achievements, each with a count you can watch. They are read from what you have actually done, so a loaded save and a played one always agree."},

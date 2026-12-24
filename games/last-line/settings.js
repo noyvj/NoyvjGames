@@ -103,5 +103,14 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  window.LastLineSettings = { get: function () { return values; }, applyScale: applyScale, MIN_SCALE: MIN_SCALE, MAX_SCALE: MAX_SCALE };
+  // The phone's fast-forward chip keeps its choice for the next wave, like the Replay starts at box.
+  function setSpeed(value) {
+    if (SPEEDS.indexOf(value) < 0) return;
+    values.speed = value;
+    set("speed", value);
+    var select = document.getElementById("speed-select");
+    if (select) select.value = String(value);
+  }
+
+  window.LastLineSettings = { get: function () { return values; }, setSpeed: setSpeed, applyScale: applyScale, MIN_SCALE: MIN_SCALE, MAX_SCALE: MAX_SCALE };
 })();
