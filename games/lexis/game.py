@@ -30,6 +30,7 @@ Every request carries `"planet"` (default "pulse"). Actions:
                              `tuned_star` {id, x, y, strength, label}; an unknown id answers {"error": "unknown signal"}
   talk {talk, reply}         answer a crew talk (talks.py); changes only what the crew say
   recap                      {"recap": [line, line]} for a returning player ([] for a new one); read only
+  room [{room, op, ...}]     the side rooms (rooms.py): {"rooms": [...], "room": the open one, "result"}
   hint                       {"ladder": {id, nudge, hint, answer}} for that planet (shared/hint-ladder.js); read only
   reset                      start over (everything)
 """
@@ -48,6 +49,7 @@ import info
 import museum
 import report
 import rooms
+from roomkit import Ctx
 import talks
 import senders
 import star_map
@@ -457,6 +459,9 @@ def handle(request_json):
         return json.dumps({"error": f"unknown planet {planet!r}"})
     if not unlocked(planet):
         return json.dumps({"error": "that planet is not in range yet"})
+    if action == "room":                       # side rooms (rooms.py): never touches a planet
+        ctx = Ctx(state, station, tray, stock, {"pulse": SCENES, "compound": CSCENES, "bridge": BSCENES})
+        return json.dumps(rooms.handle(ctx, request))
     if action == "recap":                      # read only
         return json.dumps({"recap": _recap(planet)})
     if action == "hint":                       # read only: nothing changes, nothing is saved

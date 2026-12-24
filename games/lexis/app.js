@@ -71,6 +71,7 @@
     lsSet(PLANET_KEY, A.currentPlanet);       // for "Previously on Marigold" next visit
     if (ladder) ladder.refresh();
     persist();
+    A.refreshRooms();
     return result;
   }
 
@@ -353,5 +354,5 @@
   });
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.addMarks = addMarks; A.addPart = addPart; A.send = send;
+  A.addMarks = addMarks; A.addPart = addPart; A.send = send; A.persist = persist;
 })();

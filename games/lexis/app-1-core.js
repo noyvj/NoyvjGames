@@ -26,7 +26,7 @@
   A.currentBenchB = 0;
   A.benchTarget = null;
 
-  var ENGINE_MODULES = ["lang.py", "pulse.py", "parse.py", "world.py", "hail.py", "scenes.py", "deduce.py", "notebook.py", "compound.py", "compound_scenes.py", "deduce_compound.py", "glyphs.py", "achievements.py", "bridge.py", "bridge_scenes.py", "deduce_bridge.py", "talks.py", "rooms.py", "story.py", "report.py", "info.py", "museum.py", "bench.py", "globes.py", "star_map.py", "tally.py", "tally_scenes.py", "deduce_tally.py", "turning.py", "turning_scenes.py", "deduce_turning.py", "answers.py", "far.py", "senders.py", "deduce_senders.py"];
+  var ENGINE_MODULES = ["lang.py", "pulse.py", "parse.py", "world.py", "hail.py", "scenes.py", "deduce.py", "notebook.py", "compound.py", "compound_scenes.py", "deduce_compound.py", "glyphs.py", "achievements.py", "bridge.py", "bridge_scenes.py", "deduce_bridge.py", "talks.py", "roomkit.py", "room_shelf.py", "rooms.py", "story.py", "report.py", "info.py", "museum.py", "bench.py", "globes.py", "star_map.py", "tally.py", "tally_scenes.py", "deduce_tally.py", "turning.py", "turning_scenes.py", "deduce_turning.py", "answers.py", "far.py", "senders.py", "deduce_senders.py"];
   var STORE_KEY = "lexis:state";
   var BRIEF_KEY = "lexis:brief-seen";
   var RESUME_KEY = "lexis:resume-frame";

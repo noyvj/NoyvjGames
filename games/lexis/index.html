@@ -112,6 +112,7 @@
     <button id="museum-toggle-button" type="button" aria-expanded="false" aria-controls="museum-panel">Glyph museum</button>
     <button id="evidence-toggle-button" type="button" aria-expanded="false" aria-controls="evidence-board-panel">Evidence board</button>
     <button id="star-map-toggle-button" type="button" aria-expanded="false" aria-controls="star-map-panel">Star map</button>
+    <button id="rooms-toggle-button" type="button" aria-expanded="false" aria-controls="rooms-panel">Side rooms</button>
   </div>
   <section id="crew-log-panel" class="panel" hidden aria-labelledby="crew-log-heading">
     <h2 id="crew-log-heading">Crew log</h2>
@@ -156,6 +157,18 @@
     <p class="note">Faint signals drift across the sky. Click a star to tune in and reveal its place and strength.</p>
     <div id="star-map-container" class="star-map" role="img" aria-label="Star map"></div>
     <p id="star-map-info" class="note" aria-live="polite"></p>
+  </section>
+  <section id="rooms-panel" class="panel" hidden aria-labelledby="rooms-heading">
+    <h2 id="rooms-heading">Side rooms</h2>
+    <p class="note">Optional extras beside the voyage. Nothing is timed and nothing here changes a planet.</p>
+    <ul id="rooms-list" class="rooms-list"></ul>
+    <div id="room-view" hidden>
+      <button id="room-back-button" type="button">Back to the list</button>
+      <h3 id="room-title"></h3>
+      <p id="room-note" class="note"></p>
+      <div id="room-body"></div>
+      <p id="room-status" class="note" role="status" aria-live="polite"></p>
+    </div>
   </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
@@ -492,6 +505,7 @@
 <script src="app-3-bridge.js"></script>
 <script src="app-4-boards.js"></script>
 <script src="app-5-far.js"></script>
+<script src="app-6-rooms.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="lexis"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="lexis"></script>

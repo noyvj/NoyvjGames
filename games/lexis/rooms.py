@@ -2,12 +2,16 @@
 
 Each extra owns one value under `state.rooms[<name>]`, saved only once it holds something. Its module gives
 `clean(raw)` (a value or None, never raising) and `merge(mine, theirs)` (never losing what is already here).
-Nothing here ever changes a planet, a scene or a puzzle.
+Nothing here ever changes a planet, a scene or a puzzle of the main game.
 """
 
+import room_shelf
 import talks
 
-STORES = {"talks": talks}
+ROOMS = {m.ID: m for m in (room_shelf,)}
+STORES = {"talks": talks, **{name: m for name, m in ROOMS.items() if hasattr(m, "clean")}}
+
+NEEDS_WORDS = {"pulse": "planet 1", "compound": "planet 2", "bridge": "planet 3"}
 
 
 def saved(state):
@@ -24,3 +28,31 @@ def load(state, raw):
         if theirs:
             mine = state.rooms.get(name)
             state.rooms[name] = module.merge(mine, theirs) if mine else theirs
+
+
+def _locked(ctx, module):
+    need = module.NEEDS
+    if need and not ctx.state.contact.get(need):
+        return "Opens after contact with %s." % NEEDS_WORDS[need]
+    return ""
+
+
+def listing(ctx):
+    out = []
+    for name, module in ROOMS.items():
+        done, total = module.progress(ctx)
+        out.append({"id": name, "title": module.TITLE, "blurb": module.BLURB, "locked": _locked(ctx, module),
+                    "done": done, "total": total, "story": bool(getattr(module, "STORY", False))})
+    return out
+
+
+def handle(ctx, request):
+    """{"action": "room"} lists the rooms; with "room" it opens one; with "op" as well it does something there."""
+    module = ROOMS.get(str(request.get("room", "")))
+    answer = {"room": None, "result": None}
+    if module and not _locked(ctx, module):
+        if request.get("op"):
+            answer["result"] = module.act(ctx, str(request["op"]), request)
+        answer["room"] = dict(module.view(ctx), id=module.ID, title=module.TITLE, blurb=module.BLURB)
+    answer["rooms"] = listing(ctx)
+    return answer
