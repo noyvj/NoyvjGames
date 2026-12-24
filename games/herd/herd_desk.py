@@ -1,4 +1,4 @@
-"""R4-HEPC: read-only snapshots for the Desktop page's extra views (the paddocks on the farm, the gauge cards). Nothing here changes
+"""R4-HEPC: read-only snapshots for the Desktop page's extra views (the paddocks on the farm, the gauge cards, the unchecked farm). Nothing here changes
 the farm or the save.
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
@@ -8,9 +8,10 @@ import json
 import herd_runstate as runstate
 from herd_rules import (
     DECOUPLING_MEASURES, GENETICS_RATIO_REDUCTION, LEVER_LABELS, METHANE_PENALTY_WEIGHT, PLANT_BASED_EMISSIONS_MULTIPLIER,
-    PLANT_PIVOT_COST, PLANT_PIVOT_FRACTION_PER_UNIT,
+    MAX_PRESSURE, PLANT_PIVOT_COST, PLANT_PIVOT_FRACTION_PER_UNIT,
 )
-from herd_model import clone_farm
+from herd_model import clone_farm, pressure_scale
+from herd_blind import blind_hidden
 from herd_purchases import purchase_needs_confirm
 from herd_planner import _plan_buy
 
@@ -153,3 +154,27 @@ def desk_gauge(key):
     why = _moved_most(key, rows, bought) if len(rows) > 1 else "Advance a round to see what moves it."
     return json.dumps({"title": f"{GAUGES[key]}, last {len(rows)} round{'s' if len(rows) != 1 else ''}", "lines": lines,
                        "why": "Moved it most: " + why if len(rows) > 1 else why})
+
+
+# --- HEPC-5: the unchecked-growth farm, round by round ------------------------------------------------------------
+def desk_baseline():
+    """Your farm and the "grow unchecked" farm (same herd, nothing spent on cutting methane) for every round both
+    have figures for. Nothing is given away during a blind run."""
+    if blind_hidden():
+        return json.dumps({"hidden": True, "rows": []})
+    farm = runstate.farm
+    rows = []
+    for index, record in enumerate(farm.round_records):
+        now = index == len(farm.round_records) - 1
+        base = [farm.counterfactual_funds, farm.counterfactual_methane] if now else (
+            farm.baseline_records[index] if index < len(farm.baseline_records) else None)
+        funds = farm.funds if now else (farm.funds_history[index] if index < len(farm.funds_history) else None)
+        if base is None or record is None or funds is None:
+            continue
+        rows.append({
+            "round": farm.round_number - (len(farm.round_records) - 1 - index),
+            "herd": farm.herd_size if now else record[0],
+            "funds": base[0], "methane": base[1], "pressure": min(MAX_PRESSURE, base[1] / pressure_scale()),
+            "yourFunds": funds, "yourMethane": farm.methane if now else farm.methane_history[index],
+        })
+    return json.dumps({"hidden": False, "rows": rows})

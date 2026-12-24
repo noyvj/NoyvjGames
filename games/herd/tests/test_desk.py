@@ -42,3 +42,33 @@ def test_gauge_cards_cope_with_rounds_an_old_save_never_recorded(game_env):
     game.farm.advance_round()
     game.farm.round_records[0] = None
     assert len(json.loads(game.desk_gauge("funds"))["lines"]) == 1
+
+
+def test_the_unchecked_farm_is_recorded_round_by_round_and_survives_a_save(game_env):
+    game = game_env.module
+    game.farm.funds = 500
+    game.farm.grow_herd()
+    for _ in range(3):
+        game.farm.advance_round()
+    rows = json.loads(game.desk_baseline())["rows"]
+    assert [row["methane"] for row in rows] == [0, 1, 2, 3]
+    state = game.get_state()
+    assert len(state["baseline_records"]) == 4
+    game.load_state(state)
+    assert json.loads(game.desk_baseline())["rows"] == rows
+
+
+def test_an_old_save_only_knows_the_unchecked_farm_from_now_on(game_env):
+    game = game_env.module
+    game.farm.advance_round()
+    state = game.get_state()
+    del state["baseline_records"]
+    state.pop("baseline_records", None)
+    game.load_state(state)
+    assert len(json.loads(game.desk_baseline())["rows"]) == 1
+
+
+def test_a_blind_run_gives_nothing_away(game_env):
+    game = game_env.module
+    game.farm.blind_run = True
+    assert json.loads(game.desk_baseline()) == {"hidden": True, "rows": []}

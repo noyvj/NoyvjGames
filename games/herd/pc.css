@@ -168,3 +168,23 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 /* R4-HEPC-2: gauges that open a five-round card */
 .desk-gauge { cursor: help; }
 .desk-gauge:focus-visible { outline: 2px solid #ffd666; outline-offset: 2px; }
+
+/* --- R4-HEPC-5: the unchecked farm beside yours (pc-compare.js) ----------------------------- */
+#pc-stage > .desk-compare { flex: 1 1 auto; display: grid; grid-template-columns: var(--desk-split, 50%) 10px minmax(0, 1fr); gap: 0.25rem; min-height: clamp(170px, 30vh, 300px); max-height: 46vh; }
+.desk-compare > .pasture-visual { height: auto; min-width: 0; margin: 0; }
+.desk-compare .desk-paddock-name { font-size: 0.68rem; }
+.desk-compare .desk-paddocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pc-stage .desk-compare .pasture-visual-herd { bottom: 5.6rem; }
+#pc-stage .desk-compare .pasture-barn { bottom: calc(30px + 5.6rem); }
+#pc-stage .desk-compare .pasture-fence { bottom: calc(36px + 5.6rem); }
+.desk-split { cursor: col-resize; border-radius: 6px; background: rgba(216, 164, 92, 0.5); touch-action: none; }
+.desk-split:hover, .desk-split:focus-visible { background: #ffd666; }
+.desk-ghost { position: relative; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; overflow: auto; padding: 0.45rem 0.55rem; border-radius: 12px; border: 2px dashed rgba(170, 170, 170, 0.6); background: linear-gradient(#8b8d90, #6d6f6c); color: #fff; font-size: 0.78rem; }
+.desk-ghost > * { position: relative; margin: 0; }
+.desk-ghost > .desk-ghost-haze { position: absolute; inset: 0; background: rgba(60, 40, 20, 0.75); pointer-events: none; }
+.desk-ghost-cows { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px 7px; flex: 1 1 2rem; min-height: 1.5rem; }
+.desk-ghost-cow { width: 18px; height: 12px; border-radius: 48% 52% 45% 55% / 62% 58% 42% 38%; background: radial-gradient(circle at 30% 35%, #444 0 22%, transparent 23%), #cfcfcb; }
+.desk-ghost-steps { display: flex; align-items: center; gap: 0.3rem; }
+.desk-ghost-steps[hidden] { display: none; }
+.desk-ghost-steps input { flex: 1 1 auto; min-width: 0; }
+.desk-ghost-steps button { width: auto; margin: 0; padding: 0.15rem 0.55rem; }

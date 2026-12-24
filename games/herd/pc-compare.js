@@ -1,0 +1,112 @@
+// R4-HEPC, Desktop only: a greyed "grow unchecked" pasture beside yours, round by round, with a handle between the two
+// (HEPC-5). Opt-in from a button under the pasture; the choice and the handle position stay in this browser.
+(function () {
+  "use strict";
+  const desk = window.HerdDesk;
+  if (!desk) return;
+  const { el, fixed } = desk;
+
+  const ON_KEY = "herd-desk-compare", SPLIT_KEY = "herd-desk-compare-split";
+  let on = desk.load(ON_KEY, false) === true;
+  let split = Math.max(25, Math.min(75, Number(desk.load(SPLIT_KEY, 50)) || 50));
+  let data = null, shown = null; // shown: the round on view, null = the newest
+  let wrap = null, button = null;
+
+  const cows = el("div", { class: "desk-ghost-cows", "aria-hidden": "true" });
+  const haze = el("div", { class: "desk-ghost-haze", "aria-hidden": "true" });
+  const title = el("strong", { text: "Grown unchecked" });
+  const figures = el("p", { class: "desk-ghost-figures", role: "status" });
+  const slider = el("input", { type: "range", "aria-label": "Round to compare" });
+  const stepTo = (n) => {
+    const rows = data.rows;
+    const at = Math.max(0, Math.min(rows.length - 1, n));
+    shown = at === rows.length - 1 ? null : rows[at].round;
+    draw();
+  };
+  const step = (by) => el("button", {
+    type: "button", class: "secondary", text: by < 0 ? "\u25C0" : "\u25B6", "aria-label": by < 0 ? "Earlier round" : "Later round",
+    onclick: () => stepTo(Number(slider.value) + by),
+  });
+  slider.addEventListener("input", () => stepTo(Number(slider.value)));
+  const ghost = el("div", { id: "desk-ghost", class: "desk-ghost", role: "group", "aria-label": "Grow unchecked farm" },
+    haze, cows, title, figures, el("div", { class: "desk-ghost-steps" }, step(-1), slider, step(1)));
+  const handle = el("div", {
+    id: "desk-split", class: "desk-split", role: "separator", tabindex: "0", "aria-orientation": "vertical",
+    "aria-label": "Width of your farm compared with the unchecked farm (left and right arrows)",
+    "aria-valuemin": "25", "aria-valuemax": "75",
+  });
+
+  function setSplit(value) {
+    split = Math.max(25, Math.min(75, value));
+    handle.setAttribute("aria-valuenow", String(Math.round(split)));
+    if (wrap) wrap.style.setProperty("--desk-split", split + "%");
+    desk.store(SPLIT_KEY, Math.round(split));
+  }
+  handle.addEventListener("keydown", (e) => {
+    const to = { ArrowLeft: split - 5, ArrowRight: split + 5, Home: 25, End: 75 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    setSplit(to);
+  });
+  // Dragging only moves the divider: nothing in the game changes.
+  handle.addEventListener("pointerdown", (e) => { e.preventDefault(); handle.setPointerCapture(e.pointerId); handle.focus(); });
+  handle.addEventListener("pointermove", (e) => {
+    if (!handle.hasPointerCapture(e.pointerId)) return;
+    const box = wrap.getBoundingClientRect();
+    setSplit(((e.clientX - box.left) / box.width) * 100);
+  });
+
+  function draw() {
+    if (!wrap) return;
+    data = desk.py("desk_baseline");
+    if (!data) return;
+    const rows = data.rows;
+    cows.textContent = "";
+    slider.parentNode.hidden = rows.length < 2;
+    if (data.hidden || !rows.length) {
+      figures.textContent = data.hidden ? "Hidden during your blind run. Reveal it from the Baseline Farm card." : "No rounds to compare yet.";
+      haze.style.opacity = "0";
+      return;
+    }
+    let at = shown === null ? rows.length - 1 : rows.findIndex((r) => r.round === shown);
+    if (at < 0) at = rows.length - 1;
+    const row = rows[at];
+    slider.min = "0";
+    slider.max = String(rows.length - 1);
+    slider.value = String(at);
+    slider.setAttribute("aria-valuetext", "Round " + row.round);
+    for (let i = 0; i < Math.min(row.herd, 40); i++) cows.append(el("span", { class: "desk-ghost-cow" }));
+    haze.style.opacity = String(row.pressure);
+    figures.textContent = `Round ${row.round}${at === rows.length - 1 ? " (now)" : ""}, ${row.herd} head. `
+      + `Unchecked: methane ${fixed(row.methane)}, funds ${fixed(row.funds)}, ${Math.round(row.pressure * 100)}% of income lost. `
+      + `Yours: methane ${fixed(row.yourMethane)}, funds ${fixed(row.yourFunds)}.`;
+  }
+
+  function apply() {
+    const pasture = document.getElementById("pasture-visual");
+    if (!pasture) return;
+    button.textContent = on ? "\u{1FA9E} Close the unchecked farm" : "\u{1FA9E} Unchecked farm beside yours";
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on && !wrap) {
+      wrap = el("div", { id: "desk-compare", class: "desk-compare" });
+      pasture.parentNode.insertBefore(wrap, pasture);
+      wrap.append(pasture, handle, ghost);
+      setSplit(split);
+      draw();
+    } else if (!on && wrap) {
+      wrap.parentNode.insertBefore(pasture, wrap);
+      wrap.remove();
+      wrap = null;
+    }
+  }
+
+  window.addEventListener("load", () => {
+    const row = document.querySelector(".cow-chat");
+    if (!row) return;
+    button = el("button", { type: "button", id: "desk-compare-button", class: "secondary" });
+    button.addEventListener("click", () => { on = !on; desk.store(ON_KEY, on); apply(); });
+    row.append(button);
+    apply();
+  });
+  desk.onRender(draw);
+})();
