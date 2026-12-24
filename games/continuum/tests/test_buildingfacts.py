@@ -88,3 +88,13 @@ def test_every_card_of_every_era_can_be_built(game_env, era):
     for station in hamlet.stations_for_era(era):
         data = card(game_env, station["id"])
         assert data["name"] and isinstance(data["output"], list)
+
+
+def test_palette_index_lists_every_kind_and_the_node_lookup(game_env):
+    items = json.loads(game_env.module.palette_index())
+    kinds = {i["kind"] for i in items}
+    assert {"Building", "Research", "Era"} <= kinds
+    assert [i["id"] for i in items if i["kind"] == "Era"] == list(sim.ERA_ORDER)
+    node_id = next(i["id"] for i in items if i["kind"] == "Research")
+    assert json.loads(game_env.module.inspect_node(node_id))[0]["id"] == node_id
+    assert game_env.module.inspect_node("nope") == "[]"

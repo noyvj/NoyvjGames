@@ -130,22 +130,23 @@ def related_research(tree, station_id):
     return [n for n in tree.visible_nodes() if any(key in n.effects for key in wanted)]
 
 
+def research_row(tree, resources, node):
+    known = tree.is_researched(node.node_id)
+    reasons = [] if known else tree.missing_requirements(node.node_id)
+    return {
+        "id": node.node_id,
+        "name": node.name,
+        "era": sim.ERA_LABEL[node.era],
+        "effect": research.describe_effects(node),
+        "cost": tree.cost_of(node.node_id),
+        "status": "known" if known else ("locked" if reasons else "available"),
+        "affordable": tree.can_afford(node.node_id, resources),
+        "reason": " ".join(reasons),
+    }
+
+
 def research_rows(tree, resources, station_id):
-    rows = []
-    for node in related_research(tree, station_id):
-        known = tree.is_researched(node.node_id)
-        reasons = [] if known else tree.missing_requirements(node.node_id)
-        rows.append({
-            "id": node.node_id,
-            "name": node.name,
-            "era": sim.ERA_LABEL[node.era],
-            "effect": research.describe_effects(node),
-            "cost": tree.cost_of(node.node_id),
-            "status": "known" if known else ("locked" if reasons else "available"),
-            "affordable": tree.can_afford(node.node_id, resources),
-            "reason": " ".join(reasons),
-        })
-    return rows
+    return [research_row(tree, resources, node) for node in related_research(tree, station_id)]
 
 
 def card(station_id, state, tree, effects):

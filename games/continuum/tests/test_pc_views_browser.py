@@ -83,3 +83,30 @@ def test_wasd_q_e_shift_and_the_scene_edge_move_the_camera(base):
         assert "camera" in page.evaluate("() => window.ContinuumKeys.setKey('pause', 'w').reason")
         assert page.errors == []
         browser.close()
+
+
+def test_ctrl_k_palette_finds_research_buildings_and_eras(base):
+    with sync_playwright() as p:
+        browser, page = open_page(p, base)
+        page.keyboard.press("Control+k")
+        page.wait_for_selector("#cx-palette:visible")
+        page.keyboard.type("foraging lore")
+        assert "Research" in page.inner_text("#cx-palette-list")
+        page.keyboard.press("Enter")
+        page.wait_for_selector("#cx-research-window:visible")
+        assert "Foraging Lore" in page.inner_text("#cx-research-window")
+        page.keyboard.press("Escape")
+        page.click("#pc-search-button")
+        page.keyboard.type("storage pit")
+        page.keyboard.press("Enter")
+        assert page.locator("#cx-palette").is_hidden()
+        assert page.evaluate("() => document.activeElement.id") == "hamlet-granary-main"
+        page.keyboard.press("Control+k")
+        page.keyboard.type("space age era")
+        page.keyboard.press("Enter")
+        assert "Look back opens once you have left" in page.inner_text(".cx-toast")
+        page.keyboard.press("Control+k")
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-palette").is_hidden() and page.locator("#pc-menu-panel").is_hidden()
+        assert page.errors == []
+        browser.close()

@@ -244,6 +244,7 @@
       if (RESERVED.length) {
         add(["W", "A", "S", "D"], "move the camera (Shift is faster)");
         add(["Q", "E"], "turn the camera");
+        add(["Ctrl", "K"], "search buildings, research, people and eras (Command+K on a Mac)");
       }
       add(["Esc"], "close this list");
     }

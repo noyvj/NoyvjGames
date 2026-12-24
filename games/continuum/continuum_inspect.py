@@ -7,11 +7,13 @@ use, so there is one set of rules. While watch mode runs, actions are refused (t
 import json
 
 import buildingfacts
+import citizens
 import hamlet
+import heritage
 import sim
 
 import continuum_runstate as runstate
-from continuum_base import current_effects
+from continuum_base import _citizens_on, current_effects
 from continuum_panels import (
     _make_assign_handler, _make_build_handler, _make_research_handler, _make_unassign_handler,
 )
@@ -91,3 +93,36 @@ def inspect_study(node_id):
         return f"{name} is already known."
     _make_research_handler(node_id)()
     return f"Studied {name}." if runstate.tree.is_researched(node_id) else f"Not enough knowledge for {name}, or it is locked."
+
+
+def inspect_node(node_id):
+    """One research node as a one-row JSON list (the same shape as inspect_research), '[]' when unknown."""
+    node = runstate.tree.nodes.get(node_id)
+    if node is None:
+        return "[]"
+    return json.dumps([buildingfacts.research_row(runstate.tree, runstate.state.resources, node)])
+
+
+def palette_index():
+    """Everything the command palette can jump to: buildings, research, citizens, heritage sites and eras."""
+    state, tree, ui = runstate.state, runstate.tree, runstate.campaign.ui
+    items = []
+
+    def add(kind, item_id, name, detail):
+        items.append({"kind": kind, "id": item_id, "name": name, "detail": detail})
+
+    for station in hamlet.stations_for_era(state.era):
+        add("Building", station["id"], station["label"], sim.ERA_LABEL[station["era"]])
+    for node in tree.visible_nodes():
+        row = buildingfacts.research_row(tree, state.resources, node)
+        add("Research", node.node_id, node.name, f"{row['era']}, {row['status']}")
+    if _citizens_on():
+        for citizen in citizens.get(ui)["roster"]:
+            add("Citizen", citizen["born"], citizen["name"], citizens.stage_of(citizen, state.era)["title"])
+    for site in heritage.sites_before(runstate.campaign.furthest_era, ui):
+        add("Heritage", site["era"], site["name"], "standing" if site["kept"] else "demolished")
+    looking_back = set(runstate.campaign.revisitable_eras())
+    for era in sim.ERA_ORDER:
+        where = "now" if era == state.era else "look back" if era in looking_back else "not reached yet"
+        add("Era", era, f"{sim.ERA_LABEL[era]} era", where)
+    return json.dumps(items)

@@ -55,13 +55,13 @@
     UI.toast(UI.call("inspect_action", id, action));
   }
 
-  function research(id, name) {
+  function research(source, id, heading) {
     const win = UI.dialog({ id: "cx-research-window", title: "Research" });
-    win.title.textContent = "Research for " + name;
+    win.title.textContent = heading;
     draw();
     win.open();
     function draw() {
-      const rows = UI.json("inspect_research", id) || [];
+      const rows = UI.json(source, id) || [];
       win.body.textContent = "";
       if (!rows.length) win.body.appendChild(UI.el("p", "cx-dim", "No research improves this building yet."));
       rows.forEach((row) => {
@@ -84,9 +84,13 @@
 
   function lookBack(data) {
     close(false);
-    const id = "revisit-" + data.era + "-button";
+    openRevisit(data.era, data.era_label);
+  }
+
+  function openRevisit(era, label) {
+    const id = "revisit-" + era + "-button";
     if (!document.getElementById(id)) {
-      UI.toast("Look back opens once you have left the " + data.era_label + " era.");
+      UI.toast("Look back opens once you have left the " + label + " era.");
       return;
     }
     const opener = document.getElementById("pc-open-pc-log-panel"); // the Log window holds Look Back
@@ -111,7 +115,7 @@
       menu.appendChild(item("Assign a worker", () => act(id, "assign"), !data.can_assign, "Nobody is idle."));
       menu.appendChild(item("Remove a worker", () => act(id, "unassign"), !data.can_unassign, "Nobody is working there."));
     }
-    menu.appendChild(item("Show its research", () => { close(false); research(id, data.name); }));
+    menu.appendChild(item("Show its research", () => { close(false); research("inspect_research", id, "Research for " + data.name); }));
     menu.appendChild(item("Look back", () => lookBack(data)));
     menu.hidden = false;
     const w = menu.offsetWidth, h = menu.offsetHeight;
@@ -181,5 +185,11 @@
     return hit && hit.userData ? hit.userData.stationId || null : null;
   }
 
-  window.ContinuumMenu = { open, close: () => close(false), pickStation };
+  window.ContinuumMenu = {
+    open,
+    close: () => close(false),
+    pickStation,
+    study: (nodeId, name) => research("inspect_node", nodeId, name),
+    openRevisit,
+  };
 })();

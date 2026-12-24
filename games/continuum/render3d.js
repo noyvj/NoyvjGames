@@ -246,6 +246,12 @@
   // K27: keyboard access to the presets (see the shortcuts panel).
   window.ContinuumCamera = {
     preset: applyCameraPreset,
+    lookAt: function (x, z) {
+      if (!camera) return;
+      targetX = Math.max(-MAX_PAN, Math.min(MAX_PAN, x));
+      targetZ = Math.max(-MAX_PAN, Math.min(MAX_PAN, z));
+      panCamera(0, 0);
+    },
     // R4-COPC-5: held-key and edge-of-scene movement (pc-camera.js): drag pixels plus a turn in radians.
     move: function (dx, dy, turn) {
       if (!camera) return;
