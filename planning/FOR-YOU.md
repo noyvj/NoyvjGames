@@ -428,3 +428,12 @@ Recommended: yes, otherwise doing little often passes.
 ### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
 
 Recommended: yes.
+
+### TL1. The two-player game listed as Keep Talking is called Tern Locker (not on the hub yet). Keep the name?
+
+Recommended: yes.
+
+### TL2. Tern Locker: the "Together" achievements can be earned alone by using two screens. OK?
+
+Recommended: yes, so nobody needs a second person to reach 100%.
+

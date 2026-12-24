@@ -488,6 +488,16 @@
        "n": "Hb2",
        "text": "**Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "TL1",
+       "text": "**The two-player game listed as Keep Talking is called Tern Locker (not on the hub yet). Keep the name?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "TL2",
+       "text": "**Tern Locker: the \"Together\" achievements can be earned alone by using two screens. OK?** Recommended: yes, so nobody needs a second person to reach 100%.",
+       "answered": false
       }
      ]
     }
