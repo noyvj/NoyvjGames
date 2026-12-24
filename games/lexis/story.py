@@ -65,7 +65,7 @@ BEATS = (
             ("Captain Ines Varga", "The right amount of the right thing, and the station knows that we know. "
                                    "Tell them thank you."),
             ("Engineer Dov Mensah", "Now that is bookkeeping I can trust. I would hand them our whole inventory."),
-            ("Navigator Pell", "The chart is clear to the edge of our range. Nothing else is close enough to reach on this trip."),
+            ("Navigator Pell", "Something faint is sitting past the edge of the chart. Give us one night with the antenna."),
         ),
     },
     {
@@ -73,13 +73,42 @@ BEATS = (
         "lines": (
             ("Ship's log", "The Marigold holds her place above the counting station for one more night. Three "
                            "languages, three worlds, and a crew that has stopped wondering whether the signals mean "
-                           "anything. Past the edge of the chart there are more worlds, fainter and further, and "
-                           "the receivers have begun to catch the first marks of two of them. They are not ready "
-                           "to be read yet."),
-            ("Captain Ines Varga", "Log it for the next voyage: there are at least two more voices out there, and "
-                                   "they are patient. So are we."),
-            ("Engineer Dov Mensah", "I will start on the antenna. Two more worlds means a better ear."),
-            ("Navigator Pell", "Plotting the course now. It will be a long way round, and I am looking forward to it."),
+                           "anything. Past the edge of the old chart, two fainter voices have come up clear enough "
+                           "to read."),
+            ("Captain Ines Varga", "Two more out there, and they have been patient. We go and say hello."),
+            ("Engineer Dov Mensah", "The antenna work paid off. I have a clean signal from the nearer one."),
+            ("Navigator Pell", "Course plotted. It will be a long way round, and I am looking forward to it."),
+        ),
+    },
+    {
+        "id": "planet4", "planet": "tally", "title": "Planet 4: the tally moon",
+        "lines": (
+            ("Ship's log", "The tally moon answers with a wall of tiles that lights exactly as far as you tell it. "
+                           "Its numbers do not grow the way the beacon's did, and it took the whole crew a while "
+                           "to stop trusting what they had learned first."),
+            ("Captain Ines Varga", "You told it what you wanted and it showed you just that. Log contact."),
+            ("Engineer Dov Mensah", "A different way of keeping a tally. I drew it on the bulkhead twice, but it holds."),
+            ("Navigator Pell", "The last voice is close now. It uses very few shapes, and they will not hold still."),
+        ),
+    },
+    {
+        "id": "planet5", "planet": "turning", "title": "Planet 5: the turning world",
+        "lines": (
+            ("Ship's log", "The turning world speaks with a handful of shapes and makes every one of them earn "
+                           "its keep. When you answered, its store filled with exactly what the crew needed."),
+            ("Captain Ines Varga", "Five worlds, and every one of them now knows we were paying attention."),
+            ("Engineer Dov Mensah", "That is precisely what I would have loaded myself. I could work with these people."),
+            ("Navigator Pell", "The chart really is finished this time. I checked it twice."),
+        ),
+    },
+    {
+        "id": "home", "planet": "turning", "title": "Heading home",
+        "lines": (
+            ("Ship's log", "The Marigold turns for home with five languages in her notebooks. Behind her, five "
+                           "worlds that had been talking to themselves know that someone can answer."),
+            ("Captain Ines Varga", "Write it all down properly. Whoever follows us should not have to start from silence."),
+            ("Engineer Dov Mensah", "The antenna can rest now. So can I."),
+            ("Navigator Pell", "Course set for home. The long way round was worth it."),
         ),
     },
 )

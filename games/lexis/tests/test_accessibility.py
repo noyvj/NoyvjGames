@@ -295,4 +295,4 @@ def test_the_desktop_layout_keeps_both_columns_and_scrolls_inside_panels_not_the
 def test_the_planet_columns_wrap_the_four_panels_of_every_planet():
     parser = _tree()
     columns = [a.get("class") for t, a in parser.tags if t == "div" and a.get("class") in ("planet-cols", "planet-col")]
-    assert columns.count("planet-cols") == 3 and columns.count("planet-col") == 6
+    assert columns.count("planet-cols") == 5 and columns.count("planet-col") == 10

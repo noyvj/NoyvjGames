@@ -108,7 +108,7 @@
       
       var planetLabel = document.createElement("span");
       planetLabel.className = "museum-planet";
-      planetLabel.textContent = "Planet " + ({pulse: 1, compound: 2, bridge: 3}[item.planet]);
+      planetLabel.textContent = "Planet " + ({pulse: 1, compound: 2, bridge: 3, tally: 4, turning: 5}[item.planet]);
       
       var formSpan = document.createElement("div");
       formSpan.className = "museum-form";
@@ -181,9 +181,16 @@
     if (!A.view) return [];
     if (A.currentPlanet === "pulse") return seenTokens();
     if (A.currentPlanet === "compound") return A.view.letters || [];
+    if (A.currentPlanet === "tally") return A.view.digits || [];
+    if (A.currentPlanet === "turning") return (A.view.shapes || []).concat(A.view.digits || []);
     return Array.from(new Set((A.view.nouns || []).concat(A.view.markers || [], A.view.numbers || [])));
   }
   function signKeyboardButton(item) {
+    if (A.currentPlanet === "tally" || A.currentPlanet === "turning") {
+      var far = A.farSignButton(item);
+      far.className = "sign-btn";
+      return far;
+    }
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "sign-btn";
@@ -304,6 +311,7 @@
     renderSignKeyboard();
     if (A.currentPlanet === "bridge") { renderBridge(); return; }
     if (A.currentPlanet === "compound") { renderCompound(); return; }
+    if (A.currentPlanet === "tally" || A.currentPlanet === "turning") { A.renderFar(); return; }
     if (A.currentPlanet === "pulse") renderBench();
     renderStation();
     renderScenes();

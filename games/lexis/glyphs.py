@@ -31,6 +31,22 @@ MARKER_PATHS = {
 }
 
 
+# Rung 4's five number signs and rung 5's three shapes. Abstract like the rest: none looks like an amount.
+TALLY_PATHS = {
+    "a": "M17 5 C6 3 6 12 12 12 C18 12 18 21 7 19",             # an S curve
+    "b": "M6 6 L18 6 L6 18 L18 18",                              # a Z
+    "c": "M4 8 L20 8 M4 16 L20 16 M12 8 L12 16",                 # a beam
+    "d": "M12 4 C23 4 23 20 12 20 C1 20 1 4 12 4 M12 9 L12 15",  # a ring with a tick
+    "e": "M5 5 L19 19 M19 5 L13 11",                             # a broken cross
+}
+
+TURNING_PATHS = {
+    "r": "M5 21 L5 7 C5 2 19 2 19 7 L19 21",                     # an arch
+    "s": "M3 13 L9 19 L21 4",                                    # a slanted hook
+    "v": "M12 3 L12 13 M5 21 C5 11 19 11 19 21",                 # a stem over a cup
+}
+
+
 def glyph_paths(glyph):
     """The component paths of a glyph, in reading order, each with its box offset (0 for the first part)."""
     return [{"code": code, "d": COMPONENT_PATHS[code]} for code in glyph if code in COMPONENT_PATHS]

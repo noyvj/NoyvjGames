@@ -508,6 +508,76 @@
        "n": "US2",
        "text": "**Undersleep: a story hands over to the next person only after two of your own days. Keep that?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "DS1",
+       "text": "**Dream game: open the building spike (planning/dg-spike/) on your iPhone, tap Measure and tell me the numbers. Done?** Recommended: do it when you have a minute; only simulated timing exists so far.",
+       "answered": false
+      },
+      {
+       "n": "DK1",
+       "text": "**Dream game: keep the keeper names Bram, Sorrel, Odile, Teasel, Fitch and Wenna, and Tend for the caretaker?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DK2",
+       "text": "**Dream game: the settlers left because they asked too much of the caretaker. Is that the reason you want?** Recommended: yes; it ties the leaving to the character you bring back.",
+       "answered": false
+      },
+      {
+       "n": "DK3",
+       "text": "**Dream game: at the end, should the caretaker get its own choice (tend again, join the town or rest) instead of simply mending?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DK4",
+       "text": "**Dream game: Fitch opens the caretaker without asking, which touches consent. Swap it for a gentler mistake (losing one of its parts)?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DH1",
+       "text": "**Dream game: keep fight medals on a separate optional shelf, so 100% never needs a fight?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DH2",
+       "text": "**Dream game: in a fight, do the keepers help you (rather than you going alone with tools they make)?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DH3",
+       "text": "**Dream game: is switching a machine off enough of a fight (no breaking machines for extra parts)?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DM1",
+       "text": "**Dream game: mines keep producing for 72 hours while you are away. Generous enough?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DM2",
+       "text": "**Dream game: you can swap a building specialisation later for a small cost. OK?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "DM3",
+       "text": "**Dream game: Insight does not come from endless practice, so the skill tree stays finite and completable. OK?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "PY1",
+       "text": "**Offline play: the site now downloads about 14 MB of Python the first time anyone visits, even if they only look at the hub (skipped when the browser asks to save data). Keep that?** Recommended: no, fetch it only once someone opens a game, which is lighter for visitors.",
+       "answered": false
+      },
+      {
+       "n": "LX9",
+       "text": "**Lexis: planets 4 and 5 accept synonyms as answers. Should planets 1 to 3 do the same?** Recommended: yes, so all five worlds judge answers the same way.",
+       "answered": false
+      },
+      {
+       "n": "TG1",
+       "text": "**Terminal Logs (not on the hub yet): the story has one gentle loss off screen, where the navigator's tether parts during a repair. Keep it?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

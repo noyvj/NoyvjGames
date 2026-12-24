@@ -1,13 +1,13 @@
 /*
- * Offline-first polish (planning/TODO.md F-12; Herd is the first game). One tag on the page:
+ * Offline-first polish (planning/TODO.md F-12). One tag on the page:
  *
  *   <script src="../../shared/offline-status.js" data-game-id="herd"></script>
  *
- * It does three things and nothing else:
+ * It does three things and nothing else (no sign-in token is ever kept):
  *   1. A small pill, "Offline: community stats paused", while the browser says it is offline.
  *   2. An outbox: NoyvjOffline.submit(url, body) sends a JSON POST now, or, when the network is not there, keeps it
  *      on this device and sends it when the connection comes back (or on the next visit). Only the site's own
- *      ratings address is ever queued, at most MAX_QUEUE entries, and only what the player pressed Submit on.
+ *      anonymous feedback addresses (ratings, site feedback, answer reports) are ever queued, at most MAX_QUEUE entries, and only what the player pressed Submit on.
  *   3. After the game has loaded once online, it asks the browser cache to keep the Python runtime files the page
  *      just used (the same cache the service worker reads), so the game also starts offline after one visit.
  *      The files are already in the browser's own cache, so this is not a second download.
@@ -18,7 +18,7 @@
 
   var API_ORIGIN = "https://noyvjgames.fastapicloud.dev";
   var QUEUE_KEY = "noyvj-outbox-v1";
-  var QUEUEABLE = [API_ORIGIN + "/ratings"];
+  var QUEUEABLE = [API_ORIGIN + "/ratings", API_ORIGIN + "/feedback", API_ORIGIN + "/answer-reports"];
   var MAX_QUEUE = 20;
   var MAX_BODY = 4000;
   var RUNTIME_CACHE = "runtime-cdn-cache-v1";            // must match sw.js
@@ -111,6 +111,7 @@
   }
 
   function showState() {
+    if (document.getElementById("offline-banner")) return;   // the hub has its own offline banner
     var node = pill();
     var off = !online();
     node.textContent = off ? "Offline: community stats paused" : "";

@@ -227,13 +227,21 @@ async function submitRating(widget) {
   submitButton.disabled = true;
   submitButton.textContent = "Submitting...";
   try {
-    const response = await fetch(`${RATINGS_API_BASE}/ratings`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ game_slug: slug, stars, comment: comment || null }),
-    });
-    if (!response.ok) throw new Error(`status ${response.status}`);
+    // F-12: with no network, shared/offline-status.js keeps the review on this device and sends it later.
+    const url = `${RATINGS_API_BASE}/ratings`;
+    const payload = { game_slug: slug, stars, comment: comment || null };
+    let outcome = "sent";
+    if (window.NoyvjOffline) {
+      outcome = await window.NoyvjOffline.submit(url, payload);
+    } else {
+      const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!response.ok) throw new Error(`status ${response.status}`);
+    }
     widget.querySelector(".comment-box").value = "";
+    if (outcome === "queued") {
+      submitButton.textContent = "Saved, will send when online";
+      return;
+    }
     submitButton.textContent = "Submitted — thanks!";
     await loadRatings(widget, true);
   } catch (err) {
@@ -1311,7 +1319,7 @@ async function loadMySaves() {
 // below keeps the dashboard working.
 const ACHIEVEMENT_GAMES_FALLBACK = [
   "sol", "continuum", "canopy", "grid", "trade-empire", "tide",
-  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle",
+  "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs",
 ];
 
 async function loadAchievementGameIds() {
@@ -1384,6 +1392,9 @@ const GAME_DISPLAY_NAMES = {
   "housing-board": "Housing Board",
   "shared-station": "Shared Station",
   "saboteur-puzzle": "Saboteur Puzzle",
+  "keep-talking": "Tern Locker",
+  "undersleep": "Undersleep",
+  "terminal-logs": "Terminal Logs",
 };
 
 // --- R2-Z23b: earned holiday-event badges (data contract v1) ---
@@ -1844,16 +1855,28 @@ siteFeedbackSubmit.addEventListener("click", async () => {
   siteFeedbackSubmit.disabled = true;
   siteFeedbackSubmit.textContent = "Submitting...";
   try {
-    const res = await fetch(`${RATINGS_API_BASE}/feedback`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...authHeaders() },
-      body: JSON.stringify({ rating, comment }),
-    });
-    if (!res.ok) throw new Error(`status ${res.status}`);
+    // F-12: only signed-out feedback can wait for the network (no sign-in token is ever kept in the outbox).
+    const url = `${RATINGS_API_BASE}/feedback`;
+    const auth = authHeaders();
+    let outcome = "sent";
+    if (window.NoyvjOffline && !auth.Authorization) {
+      outcome = await window.NoyvjOffline.submit(url, { rating, comment });
+    } else {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...auth },
+        body: JSON.stringify({ rating, comment }),
+      });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+    }
     siteFeedbackComment.value = "";
     resetStarRating(siteFeedbackStars);
-    siteFeedbackStatus.textContent = "Thanks for the feedback!";
-    await loadSiteFeedback();
+    if (outcome === "queued") {
+      siteFeedbackStatus.textContent = "Saved on this device. It will be sent when you're back online.";
+    } else {
+      siteFeedbackStatus.textContent = "Thanks for the feedback!";
+      await loadSiteFeedback();
+    }
   } catch (err) {
     siteFeedbackStatus.textContent = "Submit failed — try again.";
   } finally {

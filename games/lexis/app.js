@@ -1,4 +1,4 @@
-/* Lexis, part 5 of 5 (loads last): talking to the engine, wiring, keys, tutorial steps and boot. */
+/* Lexis, the last part (loads last): talking to the engine, wiring, keys, tutorial steps and boot. */
 (function () {
   "use strict";
 
@@ -30,7 +30,9 @@
   var METHOD_TIPS = {
     pulse: "Tip: find two transmissions that differ in only one place and compare what the station did.",
     compound: "Tip: hold one part of a sign still and watch what changes when the other part differs.",
-    bridge: "Tip: look for something new beside signs you already know, and see how the counter changes."
+    bridge: "Tip: look for something new beside signs you already know, and see how the counter changes.",
+    tally: "Tip: learn the single signs first, then see what a second sign adds to the wall.",
+    turning: "Tip: follow one shape across the transmissions, and note which side of the sign it is on."
   };
   var HARD_CHECK_MIN = 3;
   function level() { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("lexis") : "normal"; }
@@ -135,6 +137,7 @@
     { selector: "#transmit-panel", title: "Answer", text: "Build a signal and send it. The station answers in its own terms, and when it cannot understand you, it says why." },
     { selector: "#tab-compound", title: "Planet 2", text: "When planet 1 answers, a second world comes into range. Its signs are built from parts, so learning the parts lets you read signs nobody showed you." },
     { selector: "#tab-bridge", title: "Planet 3", text: "The third world builds on the first two: things you learned on planet 2, numbers from planet 1, and a few new marks that change what a message does. Contact here needs a particular result on its counter, and the crew tells you which." },
+    { title: "Farther worlds", text: "Past planet 3 there are two fainter worlds. Each comes into range when the one before it answers. Watch, write and answer as before, and check what you think you already know." },
     { selector: "#crew-log-toggle-button", title: "Crew log", text: "Each contact adds an entry from the crew, newest first, with the mission brief at the bottom. The story never says what a sign means. The Story button, bottom left, hides it." },
     { selector: "#settings-toggle-button", title: "Settings", text: "Text size, reduced motion, an effects switch, high contrast and the light or dark theme. The page follows your system's reduced-motion and theme choices until you pick your own. The What's New button lists every change to Lexis." },
     { selector: "#info-page-toggle-button", title: "About Lexis", text: "Real-world facts behind the game, each with its source named and the date it was read. After you reach planet 3, a Contact report also appears, telling you which of your notebook entries were right." },
@@ -154,6 +157,8 @@
     bridge: { keys: {},
               back: function () { A.outgoingMessage.pop(); renderBridge(); },
               clear: function () { A.outgoingMessage = []; renderBridge(); } },
+    tally: A.farBuilders.tally,
+    turning: A.farBuilders.turning,
   };
   function focusSibling(button, step) {
     var row = button.closest(".token-buttons, .builder");
@@ -209,6 +214,7 @@
     initResumeButton();
     wireCompound();
     wireBridge();
+    A.wireFar(wireCheck);
     wirePanelToggle("achievements-toggle-button", "achievements-panel");
     wirePanelToggle("crew-log-toggle-button", "crew-log-panel");
     initCrewLogSwipe();
@@ -266,7 +272,7 @@
   }
 
   function setBusy(busy) {
-    ["next-scene-button", "check-button", "add-0", "add-1", "back-button", "clear-button", "send-button", "c-next-scene-button", "c-check-button", "c-back-button", "c-clear-button", "c-send-button", "b-next-scene-button", "b-check-button", "b-back-button", "b-clear-button", "b-send-button"].forEach(function (id) { $(id).disabled = busy; });
+    ["next-scene-button", "check-button", "add-0", "add-1", "back-button", "clear-button", "send-button", "c-next-scene-button", "c-check-button", "c-back-button", "c-clear-button", "c-send-button", "b-next-scene-button", "b-check-button", "b-back-button", "b-clear-button", "b-send-button", "t-next-scene-button", "t-check-button", "t-back-button", "t-clear-button", "t-send-button", "u-next-scene-button", "u-check-button", "u-back-button", "u-clear-button", "u-send-button"].forEach(function (id) { $(id).disabled = busy; });
   }
 
   async function boot() {

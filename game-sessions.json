@@ -26,6 +26,7 @@
     "herd": "medium",
     "housing-board": "short",
     "hull-repair": "medium",
+    "keep-talking": "short",
     "last-line": "medium",
     "lexis": "long",
     "lighthouse": "medium",
@@ -54,9 +55,11 @@
     "station-medic": "medium",
     "stranded": "medium",
     "teach-the-machine": "medium",
+    "terminal-logs": "short",
     "thaw": "medium",
     "tide": "medium",
     "trade-empire": "long",
+    "undersleep": "short",
     "water-works": "short",
     "zero-g-shift": "medium"
   }

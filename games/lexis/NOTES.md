@@ -14,3 +14,13 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: yes. Say "no" and say what you want paused.
 - **Le2** Lexis: should the Evidence board (R4-PX-19) get real message fragments on planets 2 and 3 and an actual identification step, as a new item?
   Decision: yes, later. Say "no" to leave it as the Pulse-planet pin board.
+
+## FY-13: planets 4 and 5 (built 2026-12-24)
+
+Done: engine and checkers, game.py wiring (far.py), saves, story (three new beats, closing beat reworded), report, museum, four achievements, page and Desktop boot, changelog, tests (tests/test_tally.py, test_turning.py, test_far.py, test_far_browser.py). Design is in CLAUDE.md "Planets 4 and 5".
+
+Not done:
+- sw.js needs app-5-far.js and the eight new .py files (the main session edits sw.js).
+- No About-page facts for planets 4 and 5 (each must be read live from a named source).
+- La53 (planets 2 and 3 in either order) is a separate item.
+- Already there before this work: on the Desktop page at about 1024x700 the Notebook panel overlaps Transmit (seen on planet 3 too).

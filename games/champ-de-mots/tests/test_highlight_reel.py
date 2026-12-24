@@ -64,3 +64,45 @@ def test_review_and_proficiency_stay_untimed(game_env):
     from champ_leech import session_highlights_text
 
     assert "quickest" not in session_highlights_text()
+
+
+def _page_timer(monkeypatch, times):
+    """Stands in for window.champAnswerTimer (page-hooks.js): take() hands out the given times in order."""
+    import sys
+
+    left = list(times)
+
+    class Timer:
+        def start(self, key):
+            pass
+
+        def take(self, key):
+            return left.pop(0) if left else None
+
+    class Window:
+        champAnswerTimer = Timer()
+
+    monkeypatch.setattr(sys.modules["js"], "window", Window(), raising=False)
+
+
+def test_review_results_show_the_quickest_right_answer_and_the_dashboard_does_not(game_env, monkeypatch):
+    from champ_leech import _with_highlights, note_answer_time, session_highlights_text
+
+    _page_timer(monkeypatch, [900, 4200, 2600, 3100])
+    note_answer_time("review", False)     # a wrong answer never counts, however fast
+    for _ in range(3):
+        note_answer_time("review", True)
+    assert "quickest right answer 2.6 s" in _with_highlights("Score.")
+    assert "quickest" not in session_highlights_text()
+
+
+def test_a_real_review_session_hands_the_page_time_over(game_env, monkeypatch):
+    import champ_leech
+    import champ_runstate as runstate
+
+    _page_timer(monkeypatch, [1500])
+    game = game_env.module
+    game.start_review("word")
+    assert runstate.review_question is not None
+    game.submit_review_answer(runstate.review_question["answer"])
+    assert champ_leech.session_highlights["quickest_ms"] == 1500

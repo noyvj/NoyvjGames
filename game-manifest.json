@@ -23,6 +23,7 @@
     "herd",
     "housing-board",
     "hull-repair",
+    "keep-talking",
     "last-line",
     "lexis",
     "lighthouse",
@@ -52,9 +53,11 @@
     "station-medic",
     "stranded",
     "teach-the-machine",
+    "terminal-logs",
     "thaw",
     "tide",
     "trade-empire",
+    "undersleep",
     "water-works",
     "zero-g-shift"
   ]

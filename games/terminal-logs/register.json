@@ -1,0 +1,127 @@
+{
+  "name": "Terminal Logs",
+  "working_title": true,
+  "blurb": "A quiet story told through a sleeping ship's computer: read the files, run the commands and choose how it ends. 140 files, five endings, nothing timed. Working title.",
+  "tags": [
+    "space",
+    "quick"
+  ],
+  "tag_labels": [
+    "Space",
+    "Quick"
+  ],
+  "glow": "#7ee8b2",
+  "bg": [
+    "#0d211b",
+    "#050b09"
+  ],
+  "status": "All 7 folder milestones complete: you log in to ORRERY-7, the computer of the survey ship Anselm, and piece together what happened from 140 files in nine directories using buttons or typed commands (list, read, search, unlock, run, send); six code doors, 14 scripts with 12 rewindable forks, five endings, an Archive Index, a ship map, a hint ladder, three goals, 14 achievements, Easy/Normal/Hard, Desktop boot. Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "dismiss_intro"
+    },
+    {
+      "action": "rewind",
+      "n": 0
+    },
+    {
+      "action": "rewind",
+      "n": 1
+    },
+    {
+      "action": "rewind",
+      "n": 3
+    },
+    {
+      "action": "command",
+      "text": "help"
+    },
+    {
+      "action": "command",
+      "text": "list crew"
+    },
+    {
+      "action": "command",
+      "text": "list bin"
+    },
+    {
+      "action": "command",
+      "text": "read tmp/boarding-note.txt"
+    },
+    {
+      "action": "command",
+      "text": "read crew/noor-note.txt"
+    },
+    {
+      "action": "command",
+      "text": "unlock med"
+    },
+    {
+      "action": "command",
+      "text": "read med/private-notes.txt"
+    },
+    {
+      "action": "command",
+      "text": "search noor"
+    },
+    {
+      "action": "command",
+      "text": "read bin/diag.sh"
+    },
+    {
+      "action": "command",
+      "text": "run diag"
+    },
+    {
+      "action": "command",
+      "text": "read bin/garden.sh"
+    },
+    {
+      "action": "command",
+      "text": "read crew/benedek-tray.txt"
+    },
+    {
+      "action": "command",
+      "text": "run garden water"
+    },
+    {
+      "action": "command",
+      "text": "run garden rest"
+    },
+    {
+      "action": "command",
+      "text": "read bin/restore-power.sh"
+    },
+    {
+      "action": "command",
+      "text": "run restore-power lab"
+    },
+    {
+      "action": "command",
+      "text": "run restore-power bridge"
+    },
+    {
+      "action": "command",
+      "text": "read archive/sealing-procedure.txt"
+    },
+    {
+      "action": "command",
+      "text": "send seal"
+    },
+    {
+      "action": "command",
+      "text": "nonsense"
+    }
+  ],
+  "smoke_steps": 250
+}

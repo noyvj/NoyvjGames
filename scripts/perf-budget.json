@@ -127,6 +127,12 @@
    "pyodide_ms": 1544,
    "total_kb": 5769.1
   },
+  "keep-talking": {
+   "first_interactive_ms": 3709,
+   "own_kb": 533.8,
+   "pyodide_ms": 3699,
+   "total_kb": 5974.0
+  },
   "last-line": {
    "first_interactive_ms": 3847,
    "own_kb": 530.5,
@@ -295,6 +301,12 @@
    "pyodide_ms": 4137,
    "total_kb": 5863.7
   },
+  "terminal-logs": {
+   "first_interactive_ms": 3574,
+   "own_kb": 531.2,
+   "pyodide_ms": 3574,
+   "total_kb": 5975.8
+  },
   "thaw": {
    "first_interactive_ms": 1656,
    "own_kb": 314.7,
@@ -312,6 +324,12 @@
    "own_kb": 423.9,
    "pyodide_ms": 1672,
    "total_kb": 5864.0
+  },
+  "undersleep": {
+   "first_interactive_ms": 4142,
+   "own_kb": 611.6,
+   "pyodide_ms": 4140,
+   "total_kb": 6056.2
   },
   "water-works": {
    "first_interactive_ms": 3732,
