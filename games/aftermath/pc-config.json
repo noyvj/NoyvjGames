@@ -192,6 +192,7 @@
       ".game-toolbar"
     ],
     "stagebar": [
+      "#difficulty-slot",
       ".mentor-toggle-label",
       "#achievement-tree"
     ],
