@@ -57,9 +57,9 @@
       });
     }
     var ask = $("hint-button");
-    ask.hidden = b.hint_level >= 3;
+    ask.hidden = b.hint_level >= b.hint_top;
     setText(ask, b.hint_level === 0 ? "Would you like a suggestion?" : b.hint_level === 1 ? "Another hint" : "Show the answer");
-    $("use-answer-button").hidden = b.hint_level < 3;
+    $("use-answer-button").hidden = b.hint_level < 3 || b.hint_top < 3;
   }
 
   function renderBook() {

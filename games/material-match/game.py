@@ -15,6 +15,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   sort {by, descending}         order the shelf by name or by a property
   filter {family, clear, insulator, prop, op, limit}     show only some materials; clearfilter shows them all
   note {index}                  hear one point of view on this brief
+  difficulty {level}            easy | normal | hard (never saved; only changes the hint ladder)
   hint                          the next rung of the hint ladder; useanswer puts the answer on the parts
   about                         the About panel's content
   reset                         start over (everything)
@@ -55,6 +56,9 @@ def _picks(bid, value):
     brief = briefs.BY_ID[bid]
     value = value if isinstance(value, dict) else {}
     return {p["id"]: value[p["id"]] for p in brief["parts"] if isinstance(value.get(p["id"]), str) and value[p["id"]] in materials.BY_ID}
+
+
+difficulty = "normal"            # told by the page; a per-browser choice that is never saved, so reset and load leave it alone
 
 
 class Game:
@@ -174,15 +178,16 @@ class Game:
 
     def hint(self):
         level = self.hints.get(self.brief, 0)
-        if level >= hints.RUNGS:
-            return self.view("Every rung is already showing.", ok=False)
+        if level >= hints.TOP_RUNG[difficulty]:
+            return self.view("Hard has no answer step: the nudge and the hint are all there is." if difficulty == "hard" else "Every rung is already showing.", ok=False)
+        level = 1 if difficulty == "easy" and level == 0 else level        # AN-17: on Easy the first press opens two rungs
         self.hints[self.brief] = level + 1
         brief = briefs.BY_ID[self.brief]
         said = hints.shown(brief, self.part, level + 1)[-1]
         return self.view("%s: %s" % (said["label"], said["text"]))
 
     def use_answer(self):
-        if self.hints.get(self.brief, 0) < hints.RUNGS:
+        if min(self.hints.get(self.brief, 0), hints.TOP_RUNG[difficulty]) < hints.RUNGS:
             return self.view("Ask for the answer first.", ok=False)
         brief = briefs.BY_ID[self.brief]
         self.picks[self.brief] = dict(brief["answer"])
@@ -249,7 +254,8 @@ class Game:
         self.select(bid if isinstance(bid, str) and bid in briefs.BY_ID else self.brief)
 
     def view(self, message="", ok=True):
-        out = views.build(self)
+        out = views.build(self, hints.TOP_RUNG[difficulty])
+        out["difficulty"] = difficulty
         out["ok"], out["message"] = ok, message
         return out
 
@@ -257,7 +263,17 @@ class Game:
 game = Game()
 
 
+def set_difficulty(g, level):
+    global difficulty
+    if level not in hints.TOP_RUNG:
+        return g.view("That is not a difficulty.", ok=False)
+    difficulty = level
+    return g.view("")
+
+
 def _dispatch(g, action, request):
+    if action == "difficulty":
+        return set_difficulty(g, request.get("level"))
     def text(key):
         value = request.get(key)
         return value if isinstance(value, str) else ""

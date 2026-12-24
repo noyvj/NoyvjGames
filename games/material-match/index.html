@@ -67,6 +67,7 @@
 <link rel="icon" type="image/svg+xml" href="../../icons/favicon-material-match.svg">
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/difficulty.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
 <script src="../../shared/error-boundary.js" data-game-id="material-match"></script>
@@ -105,6 +106,8 @@
   <p class="tagline">You run the supply shelf at Rook Workshop. A brief comes in; the shelf holds thirty materials; their figures say which one will do. Nothing is timed and nothing is lost.</p>
 
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
+
+  <div id="difficulty-slot"></div>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
     <div class="stat"><span class="stat-label">Briefs cleared</span><span id="stat-cleared" class="stat-value">0</span></div>
@@ -265,6 +268,7 @@
   // points at buttons the Desktop layout turns into icons and windows. app-5-kit.js asks this function which steps to run.
   window.materialMatchTutorialSteps = function (classicSteps) { return window.MATERIAL_MATCH_PC_TUTORIAL_STEPS || classicSteps; };
 </script>
+<script src="../../shared/difficulty.js"></script>
 <script src="app-1-core.js"></script>
 <script src="app-2-brief.js"></script>
 <script src="app-3-shelf.js"></script>
