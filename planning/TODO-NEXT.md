@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 197/992 items checked off (19.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 226/992 items checked off (22.8%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,10 +10,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
-| LHPC. Lighthouse: PC view | 6/10 | 60% | ██████░░░░ |
-| HRPC. Hull Repair: PC view | 6/10 | 60% | ██████░░░░ |
-| HRMO. Hull Repair: mobile view | 6/10 | 60% | ██████░░░░ |
-| DRMO. Drift: mobile view | 3/10 | 30% | ███░░░░░░░ |
 | DEPC. Dead Reckoning: PC view | 3/10 | 30% | ███░░░░░░░ |
 | DEMO. Dead Reckoning: mobile view | 3/10 | 30% | ███░░░░░░░ |
 | RSPC. Robot Script: PC view | 3/10 | 30% | ███░░░░░░░ |
@@ -39,7 +35,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | SOPC. SOL: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | CAPC. Canopy: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| CAMO. Canopy: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | GRPC. Grid: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TIPC. Tide: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | TIMO. Tide: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -98,8 +93,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 15 sections at 100%** (HEMO, THMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHMO, PBPC, PBMO, LGMO, RSMO, SMPC, SMMO) | 150/150 | 100% | ██████████ |
-| **All sections** | **197/992** | **19.9%** | ██░░░░░░░░ |
+| **Done: 20 sections at 100%** (CAMO, HEMO, THMO, DRMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, LGMO, RSMO, HRPC, HRMO, SMPC, SMMO) | 200/200 | 100% | ██████████ |
+| **All sections** | **226/992** | **22.8%** | ██░░░░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -332,16 +327,16 @@ Dropped (you said no): CA-15.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-CAMO-1: (big) Make the forest fill a portrait screen with plots sized for thumbs, so a pinch zooms the grid and a two-finger drag moves it. A big forest stays playable on a phone. [Claude: gestures]
-- [ ] R4-CAMO-2: (small) Let a swipe across a row of plots queue Tend on each plot you touch. One finger waters a whole row. [local AI: yes]
-- [ ] R4-CAMO-3: (small) Add an optional light buzz when a plot is replanted or a golden seedling is caught, where the browser allows. Good actions feel solid under your thumb. [local AI: yes]
-- [ ] R4-CAMO-4: (small) Reopen Canopy on the exact plot you last selected, with its bottom sheet already open if it was. Short sessions pick up at once. [local AI: yes]
-- [ ] R4-CAMO-5: (small) Put the three most useful buttons (Tend, Golden, Replant) in a thumb arc at the bottom right and let you swap sides for left-handed play. One hand reaches everything. [local AI: yes]
-- [ ] R4-CAMO-6: (small) Show a home-screen summary card with standing value, forest health and the next contract on opening the installed app. You can check the forest before the game boots. [local AI: yes]
-- [ ] R4-CAMO-7: (big) Add a calm bed-time forest mode that dims to a slow dark canopy, hides numbers except one, and lets the forest pass seasons quietly while you watch. A tired player still gets a pleasant screen. [needs you]
-- [ ] R4-CAMO-8: (small) Make the poacher alert a large edge-of-screen banner you can swipe away or tap to drive them off. A phone player can respond with one touch. [local AI: yes]
-- [ ] R4-CAMO-9: (small) Collapse each side panel into a bottom tab strip with icons (Plots, Contracts, Vault, Almanac) that you swipe between. You get card-sized screens instead of one long scroll. [local AI: yes]
-- [ ] R4-CAMO-10: (small) Add pull-down on the forest to run a quick Tend All with a short summary of what changed. A one-gesture upkeep pass fits a two-minute visit. [local AI: yes]
+- [x] R4-CAMO-1: (big) Make the forest fill a portrait screen with plots sized for thumbs, so a pinch zooms the grid and a two-finger drag moves it. A big forest stays playable on a phone. [Claude: gestures]
+- [x] R4-CAMO-2: (small) Let a swipe across a row of plots queue Tend on each plot you touch. One finger waters a whole row. [local AI: yes]
+- [x] R4-CAMO-3: (small) Add an optional light buzz when a plot is replanted or a golden seedling is caught, where the browser allows. Good actions feel solid under your thumb. [local AI: yes]
+- [x] R4-CAMO-4: (small) Reopen Canopy on the exact plot you last selected, with its bottom sheet already open if it was. Short sessions pick up at once. [local AI: yes]
+- [x] R4-CAMO-5: (small) Put the three most useful buttons (Tend, Golden, Replant) in a thumb arc at the bottom right and let you swap sides for left-handed play. One hand reaches everything. [local AI: yes]
+- [x] R4-CAMO-6: (small) Show a home-screen summary card with standing value, forest health and the next contract on opening the installed app. You can check the forest before the game boots. [local AI: yes]
+- [x] R4-CAMO-7: (big) Add a calm bed-time forest mode that dims to a slow dark canopy, hides numbers except one, and lets the forest pass seasons quietly while you watch. A tired player still gets a pleasant screen. [needs you]
+- [x] R4-CAMO-8: (small) Make the poacher alert a large edge-of-screen banner you can swipe away or tap to drive them off. A phone player can respond with one touch. [local AI: yes]
+- [x] R4-CAMO-9: (small) Collapse each side panel into a bottom tab strip with icons (Plots, Contracts, Vault, Almanac) that you swipe between. You get card-sized screens instead of one long scroll. [local AI: yes]
+- [x] R4-CAMO-10: (small) Add pull-down on the forest to run a quick Tend All with a short summary of what changed. A one-gesture upkeep pass fits a two-minute visit. [local AI: yes]
 
 ## GR. Grid: general ideas
 
@@ -748,16 +743,16 @@ Dropped (you said no): PG-30.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-DRMO-1: (big) Make the region visual a portrait map where a tap on a building opens a bottom sheet with Invest and details. Managing the district is a direct touch. [Claude: design]
+- [x] R4-DRMO-1: (big) Make the region visual a portrait map where a tap on a building opens a bottom sheet with Invest and details. Managing the district is a direct touch. [Claude: design]
 - [x] R4-DRMO-2: (small) Let you swipe between your region and the neighbouring district as two full-screen cards. Comparing neighbours is a flick.
 - [x] R4-DRMO-3: (small) Keep Advance Round as a large bottom button with a small strain ring around it. The key action and key risk share one control.
-- [ ] R4-DRMO-4: (small) Make long investment lists into collapsible groups with a sticky header showing the group's total cost. You skim a region's options in one screen. [local AI: yes]
-- [ ] R4-DRMO-5: (small) Let a swipe on a gauge cycle between its value, its last ten rounds as a mini graph and a plain explanation. Each gauge becomes a three-sided card. [Claude: design]
-- [ ] R4-DRMO-6: (small) Add a text size picker (small, normal, large) with a live preview, remembered on the phone. Long labels stay comfortable to read. [local AI: yes]
-- [ ] R4-DRMO-7: (small) Turn long lists of investments into cards you swipe right to buy. Choices are gestures. [Claude: design]
-- [ ] R4-DRMO-8: (small) Keep a sticky bar with the number of people arriving next round and an arrow for the trend. You always see what is coming while you scroll. [local AI: yes]
+- [x] R4-DRMO-4: (small) Make long investment lists into collapsible groups with a sticky header showing the group's total cost. You skim a region's options in one screen. [local AI: yes]
+- [x] R4-DRMO-5: (small) Let a swipe on a gauge cycle between its value, its last ten rounds as a mini graph and a plain explanation. Each gauge becomes a three-sided card. [Claude: design]
+- [x] R4-DRMO-6: (small) Add a text size picker (small, normal, large) with a live preview, remembered on the phone. Long labels stay comfortable to read. [local AI: yes]
+- [x] R4-DRMO-7: (small) Turn long lists of investments into cards you swipe right to buy. Choices are gestures. [Claude: design]
+- [x] R4-DRMO-8: (small) Keep a sticky bar with the number of people arriving next round and an arrow for the trend. You always see what is coming while you scroll. [local AI: yes]
 - [x] R4-DRMO-9: (small) Let a long-press on any term open a bottom-sheet glossary line with a link to The Real Story. Definitions fit a small screen. [local AI: yes]
-- [ ] R4-DRMO-10: (small) Add a quiet dusk mode that dims the region and hides all numbers except a single word for how the region feels. It suits bed-time play. [local AI: yes]
+- [x] R4-DRMO-10: (small) Add a quiet dusk mode that dims the region and hides all numbers except a single word for how the region feels. It suits bed-time play. [local AI: yes]
 
 ## TE. Trade Empire: general ideas
 
@@ -1111,15 +1106,15 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-LHPC-1: (big) Make the lighthouse picture clickable: hover the lamp, clockwork or trouble spot to see a glowing label and click to act. The keeper's rounds happen in the place itself. [Claude: design]
+- [x] R4-LHPC-1: (big) Make the lighthouse picture clickable: hover the lamp, clockwork or trouble spot to see a glowing label and click to act. The keeper's rounds happen in the place itself. [Claude: design]
 - [x] R4-LHPC-2: (small) Show a hover card on a ship with its name, cargo, mood toward the light and last letter. You read the sea by pointing.
 - [x] R4-LHPC-3: (small) Add a Controls tab in Settings that rebinds W, T, Space, brackets and the lamp keys. The keys fit your hand.
 - [x] R4-LHPC-4: (small) Make the letters window a two-pane mail reader with J and K to move between letters, the sailor on the left and the letter on the right. Reading is smooth.
-- [ ] R4-LHPC-5: (small) Add a small storm scope as a dockable circular window you can place anywhere. You watch the weather without changing screens. [local AI: yes]
+- [x] R4-LHPC-5: (small) Add a small storm scope as a dockable circular window you can place anywhere. You watch the weather without changing screens. [local AI: yes]
 - [x] R4-LHPC-6: (small) Add HUD scale and fade sliders in Settings, with an option to hide the HUD while nothing needs you. The scene stays cinematic.
-- [ ] R4-LHPC-7: (big) Add a camera key C that cycles three fixed views (the sea, the gallery and the lantern room) with a slow drift. The place feels like a world you look around. [Claude: design]
+- [x] R4-LHPC-7: (big) Add a camera key C that cycles three fixed views (the sea, the gallery and the lantern room) with a slow drift. The place feels like a world you look around. [Claude: design]
 - [x] R4-LHPC-8: (small) Save window arrangements such as "Keeper desk" and "Quiet night" and switch with F1 and F2. The screen fits the sitting.
-- [ ] R4-LHPC-9: (small) Add a letterbox cinema option with a choice of 16:9 or 21:9 framing and optional film grain. The scene is framed like a short film. [local AI: yes]
+- [x] R4-LHPC-9: (small) Add a letterbox cinema option with a choice of 16:9 or 21:9 framing and optional film grain. The scene is framed like a short film. [local AI: yes]
 - [x] R4-LHPC-10: (small) Add an opacity slider for each window so reports and letters can sit as see-through panels over the scene. You read while the sea stays in view.
 
 ## LHMO. Lighthouse: mobile view
@@ -1480,14 +1475,14 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-HRPC-1: (big) Draw the station as a large cutaway you can zoom with the mouse wheel and pan with a drag, where hover shows a room's status and a click opens its board. The bigger picture is something you explore. [Claude: design]
+- [x] R4-HRPC-1: (big) Draw the station as a large cutaway you can zoom with the mouse wheel and pan with a drag, where hover shows a room's status and a click opens its board. The bigger picture is something you explore. [Claude: design]
 - [x] R4-HRPC-2: (small) Hover a port to light its twin and its current path, and hover a line to show its length. You read the board by pointing.
-- [ ] R4-HRPC-3: (small) Add a lock on finished lines through a right-click so dragging cannot cut them. You can protect work as you finish others. [local AI: yes]
+- [x] R4-HRPC-3: (small) Add a lock on finished lines through a right-click so dragging cannot cut them. You can protect work as you finish others. [local AI: yes]
 - [x] R4-HRPC-4: (small) Let Tab pick the next line, arrow keys extend it, and Backspace trim it. You can route a whole board without the mouse.
-- [ ] R4-HRPC-5: (small) Add Ctrl+Z and Ctrl+Y with a clickable history list. You can step back to try another route. [local AI: yes]
+- [x] R4-HRPC-5: (small) Add Ctrl+Z and Ctrl+Y with a clickable history list. You can step back to try another route. [local AI: yes]
 - [x] R4-HRPC-6: (small) Press C to pulse the uncovered open cells gently. You see what still needs routing at a glance.
 - [x] R4-HRPC-7: (small) After a restore, replay the lines drawing in order. A neat finish shows how you solved it.
-- [ ] R4-HRPC-8: (small) Add a Ctrl+K palette where typing a room name opens its board. You reach any room in two keystrokes. [local AI: yes]
+- [x] R4-HRPC-8: (small) Add a Ctrl+K palette where typing a room name opens its board. You reach any room in two keystrokes. [local AI: yes]
 - [x] R4-HRPC-9: (small) Add a board scale slider and a focus key that hides side panels. The board fits any monitor.
 - [x] R4-HRPC-10: (small) Add arrow-key movement across the cutaway map with Enter to open the room under the cursor. You can browse the station with the keyboard.
 
@@ -1497,11 +1492,11 @@ Parked in LATER.md (you said later): PX-25.
 
 - [x] R4-HRMO-1: (small) Show a faint ghost of the line a little above your finger as you drag. Your thumb never hides the route.
 - [x] R4-HRMO-2: (small) Add a haptic tick for each cell entered and a short pulse when a line connects, where the browser allows. Routing feels tactile.
-- [ ] R4-HRMO-3: (small) Add two-finger pan and pinch zoom for 9 by 9 boards with a double-tap to fit. The biggest boards remain playable. [Claude: design]
-- [ ] R4-HRMO-4: (big) Show the station as a vertical scroll of decks, each with room thumbnails you tap to open. The bigger picture fits a phone. [Claude: design]
+- [x] R4-HRMO-3: (small) Add two-finger pan and pinch zoom for 9 by 9 boards with a double-tap to fit. The biggest boards remain playable. [Claude: design]
+- [x] R4-HRMO-4: (big) Show the station as a vertical scroll of decks, each with room thumbnails you tap to open. The bigger picture fits a phone. [Claude: design]
 - [x] R4-HRMO-5: (small) Add undo with a two-finger tap and a large undo button at thumb height. Mistakes are cheap.
-- [ ] R4-HRMO-6: (small) Let a drag backward from the end of a line trim it with a soft tick per cell. Fixing a mistake is one smooth gesture. [Claude: design]
-- [ ] R4-HRMO-7: (small) Add a home-screen card with rooms restored out of forty and the current deck. You can see how much of the station is lit. [local AI: yes]
+- [x] R4-HRMO-6: (small) Let a drag backward from the end of a line trim it with a soft tick per cell. Fixing a mistake is one smooth gesture. [Claude: design]
+- [x] R4-HRMO-7: (small) Add a home-screen card with rooms restored out of forty and the current deck. You can see how much of the station is lit. [local AI: yes]
 - [x] R4-HRMO-8: (small) Add left-hand and right-hand layouts that move the undo and next-board buttons to your thumb side. Both hands can play comfortably.
 - [x] R4-HRMO-9: (small) Add a big-shape mode that draws ports larger with their letters. Ports are easy to tell apart on small screens.
 - [x] R4-HRMO-10: (small) End each board with a One more board button that opens the next one straight away. A short session turns into a few.

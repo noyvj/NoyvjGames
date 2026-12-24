@@ -662,7 +662,7 @@
     },
     {
      "path": "games/canopy/canopy_gbstate.py",
-     "bytes": 7035,
+     "bytes": 7082,
      "precached": true
     },
     {
@@ -677,7 +677,7 @@
     },
     {
      "path": "games/canopy/canopy_handlers_core.py",
-     "bytes": 13440,
+     "bytes": 16712,
      "precached": true
     },
     {
@@ -697,7 +697,7 @@
     },
     {
      "path": "games/canopy/canopy_helpers.py",
-     "bytes": 14432,
+     "bytes": 14831,
      "precached": true
     },
     {
@@ -717,7 +717,7 @@
     },
     {
      "path": "games/canopy/canopy_levels.py",
-     "bytes": 28923,
+     "bytes": 29416,
      "precached": true
     },
     {
@@ -727,7 +727,7 @@
     },
     {
      "path": "games/canopy/canopy_loading.py",
-     "bytes": 15928,
+     "bytes": 16030,
      "precached": true
     },
     {
@@ -737,7 +737,7 @@
     },
     {
      "path": "games/canopy/canopy_plotsheet.py",
-     "bytes": 4040,
+     "bytes": 5984,
      "precached": true
     },
     {
@@ -757,7 +757,7 @@
     },
     {
      "path": "games/canopy/canopy_renderer.py",
-     "bytes": 45115,
+     "bytes": 45509,
      "precached": true
     },
     {
@@ -782,12 +782,12 @@
     },
     {
      "path": "games/canopy/canopy_sessionview.py",
-     "bytes": 8480,
+     "bytes": 9332,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_setup.py",
-     "bytes": 14032,
+     "bytes": 14121,
      "precached": true
     },
     {
@@ -807,12 +807,12 @@
     },
     {
      "path": "games/canopy/canopy_tend.py",
-     "bytes": 9168,
+     "bytes": 9337,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_tick.py",
-     "bytes": 6490,
+     "bytes": 6580,
      "precached": true
     },
     {
@@ -832,12 +832,12 @@
     },
     {
      "path": "games/canopy/canopy_worldvars.py",
-     "bytes": 14933,
+     "bytes": 15016,
      "precached": true
     },
     {
      "path": "games/canopy/changelog.json",
-     "bytes": 24727,
+     "bytes": 24983,
      "precached": true
     },
     {
@@ -877,7 +877,7 @@
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 59559,
+     "bytes": 59677,
      "precached": true
     },
     {
@@ -897,12 +897,27 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 64295,
+     "bytes": 64413,
      "precached": true
     },
     {
      "path": "games/canopy/pc.js",
      "bytes": 5195,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/phone-forest.js",
+     "bytes": 12853,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/phone.css",
+     "bytes": 9338,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/phone.js",
+     "bytes": 17968,
      "precached": true
     },
     {
@@ -1320,7 +1335,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15429048,
+   "bytes": 15477633,
    "bytes_complete": true
   },
   "grid": {
@@ -5497,7 +5512,7 @@
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 24206,
+     "bytes": 24438,
      "precached": true
     },
     {
@@ -5687,7 +5702,7 @@
     },
     {
      "path": "games/drift/drift_visuals.py",
-     "bytes": 7333,
+     "bytes": 8169,
      "precached": true
     },
     {
@@ -5707,7 +5722,7 @@
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 56669,
+     "bytes": 56745,
      "precached": true
     },
     {
@@ -5727,12 +5742,22 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 60600,
+     "bytes": 60676,
      "precached": true
     },
     {
      "path": "games/drift/pc.js",
      "bytes": 6428,
+     "precached": true
+    },
+    {
+     "path": "games/drift/phone.css",
+     "bytes": 6879,
+     "precached": true
+    },
+    {
+     "path": "games/drift/phone.js",
+     "bytes": 27164,
      "precached": true
     },
     {
@@ -5747,7 +5772,7 @@
     },
     {
      "path": "games/drift/settings.js",
-     "bytes": 12530,
+     "bytes": 12554,
      "precached": true
     },
     {
@@ -6085,7 +6110,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15144299,
+   "bytes": 15179586,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -9126,7 +9151,7 @@
     },
     {
      "path": "games/lighthouse/changelog.json",
-     "bytes": 4877,
+     "bytes": 5284,
      "precached": true
     },
     {
@@ -9221,22 +9246,22 @@
     },
     {
      "path": "games/lighthouse/pc-config.json",
-     "bytes": 1806,
+     "bytes": 1922,
      "precached": false
     },
     {
      "path": "games/lighthouse/pc.css",
-     "bytes": 7703,
+     "bytes": 14504,
      "precached": true
     },
     {
      "path": "games/lighthouse/pc.html",
-     "bytes": 38350,
+     "bytes": 38454,
      "precached": true
     },
     {
      "path": "games/lighthouse/pc.js",
-     "bytes": 13543,
+     "bytes": 37337,
      "precached": true
     },
     {
@@ -9584,7 +9609,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14764165,
+   "bytes": 14795387,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -11425,7 +11450,7 @@
     },
     {
      "path": "games/hull-repair/app.js",
-     "bytes": 37182,
+     "bytes": 52457,
      "precached": true
     },
     {
@@ -11460,12 +11485,12 @@
     },
     {
      "path": "games/hull-repair/changelog.json",
-     "bytes": 3622,
+     "bytes": 4100,
      "precached": true
     },
     {
      "path": "games/hull-repair/game.py",
-     "bytes": 16378,
+     "bytes": 18964,
      "precached": true
     },
     {
@@ -11480,7 +11505,7 @@
     },
     {
      "path": "games/hull-repair/index.html",
-     "bytes": 18524,
+     "bytes": 19901,
      "precached": true
     },
     {
@@ -11495,27 +11520,27 @@
     },
     {
      "path": "games/hull-repair/pc-config.json",
-     "bytes": 1503,
+     "bytes": 1675,
      "precached": false
     },
     {
      "path": "games/hull-repair/pc.css",
-     "bytes": 4473,
+     "bytes": 7246,
      "precached": true
     },
     {
      "path": "games/hull-repair/pc.html",
-     "bytes": 20701,
+     "bytes": 22238,
      "precached": true
     },
     {
      "path": "games/hull-repair/pc.js",
-     "bytes": 13093,
+     "bytes": 21582,
      "precached": true
     },
     {
      "path": "games/hull-repair/play.py",
-     "bytes": 9262,
+     "bytes": 14168,
      "precached": true
     },
     {
@@ -11525,7 +11550,7 @@
     },
     {
      "path": "games/hull-repair/render.py",
-     "bytes": 16575,
+     "bytes": 18565,
      "precached": true
     },
     {
@@ -11545,7 +11570,7 @@
     },
     {
      "path": "games/hull-repair/style.css",
-     "bytes": 19798,
+     "bytes": 21307,
      "precached": true
     },
     {
@@ -11793,7 +11818,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14465028,
+   "bytes": 14506120,
    "bytes_complete": true
   },
   "station-medic": {
