@@ -155,3 +155,29 @@ html[data-layout="pc"] .pc-lamp-menu { position: absolute; z-index: 5; display: 
 html[data-layout="pc"] .pc-lamp-menu[hidden] { display: none; }
 html[data-layout="pc"] .pc-lamp-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
 html[data-layout="pc"] .pc-lamp-levels button[aria-pressed="true"] { font-weight: 800; text-decoration: underline; }
+
+/* R4-LHPC-5: the row of view buttons, and the round storm scope */
+html[data-layout="pc"] .pc-scene-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0.2rem 0; flex: 0 0 auto; }
+html[data-layout="pc"] .pc-scene-tools button { font-size: 0.82rem; padding: 0.2rem 0.6rem; min-height: 2rem; }
+html[data-layout="pc"] .pc-scope { position: fixed; z-index: 40; width: 190px; height: 190px; border-radius: 50%; border: 3px solid var(--accent); background: #07131f; color: #eaf6ff; cursor: move; touch-action: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+html[data-layout="pc"] .pc-scope[hidden] { display: none; }
+html[data-layout="pc"] .pc-scope:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+html[data-layout="pc"] .pc-scope svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+html[data-layout="pc"] .pc-scope-sea { fill: #0b2236; }
+html[data-layout="pc"] .pc-scope[data-cond="2"] .pc-scope-sea { fill: #2a3540; }
+html[data-layout="pc"] .pc-scope[data-cond="3"] .pc-scope-sea,
+html[data-layout="pc"] .pc-scope[data-cond="4"] .pc-scope-sea { fill: #1c1b33; }
+html[data-layout="pc"] .pc-scope-line { fill: none; stroke: #3d6f8f; stroke-width: 1; }
+html[data-layout="pc"] .pc-scope-sweep { fill: #7fd1ff; opacity: 0.18; animation: pc-sweep 6s linear infinite; }
+@keyframes pc-sweep { to { transform: rotate(360deg); } }
+html[data-reduced-motion="true"][data-layout="pc"] .pc-scope-sweep,
+html[data-effects="off"][data-layout="pc"] .pc-scope-sweep { animation: none; }
+html[data-layout="pc"] .pc-blip { fill: #c9d4de; }
+html[data-layout="pc"] .pc-blip.lit { fill: #ffd866; }
+html[data-layout="pc"] .pc-blip-ring { fill: none; stroke: #ffd866; stroke-width: 1.5; }
+html[data-layout="pc"] .pc-scope-weather,
+html[data-layout="pc"] .pc-scope-more { position: absolute; left: 14px; right: 14px; text-align: center; pointer-events: none; font-size: 0.72rem; text-shadow: 0 0 4px #000, 0 0 4px #000; }
+html[data-layout="pc"] .pc-scope-weather { top: 24px; font-weight: 700; }
+html[data-layout="pc"] .pc-scope-more { bottom: 46px; }
+html[data-layout="pc"] .pc-scope-buttons { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 0.3rem; }
+html[data-layout="pc"] .pc-scope-buttons button { font-size: 0.72rem; padding: 0.1rem 0.5rem; min-height: 1.7rem; }

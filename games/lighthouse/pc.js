@@ -501,3 +501,157 @@ window.LIGHTHOUSE_PC_TUTORIAL_STEPS = [
   });
   document.addEventListener("lighthouse-view", function (e) { update(e.detail); });
 })();
+
+/* The row of view buttons under the picture, and the rule for the single-key shortcuts both use. */
+window.lighthousePcScene = {
+  tools: function () {
+    var row = document.getElementById("pc-scene-tools");
+    if (row) return row;
+    var panel = document.getElementById("scene-panel");
+    if (!panel) return null;
+    row = document.createElement("div");
+    row.id = "pc-scene-tools";
+    row.className = "pc-scene-tools";
+    panel.appendChild(row);
+    return row;
+  },
+  isShortcut: function (e, letter) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.key.toLowerCase() !== letter) return false;
+    var t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return false;
+    return !document.querySelector("#opening-screen, #confirm-dialog-overlay:not([hidden]), #tutorial-overlay:not([hidden])");
+  }
+};
+
+/* R4-LHPC-5: the storm scope, a small round window that stays where you put it. Drag it, move it with the arrow keys
+   (Shift for bigger steps) or send it to the next corner with its Dock button. O shows and hides it. */
+(function () {
+  "use strict";
+  var KEY = "lighthouse-pc-scope";
+  var LANES = { rowboat: 26, fisher: 8, freighter: -12, ferry: -30 };
+  var scope = null, button = null, state = { open: false, x: null, y: null, corner: 1 };
+
+  function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* kept for this visit */ } }
+  function load() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY));
+      if (saved && typeof saved === "object") {
+        state.open = saved.open === true;
+        if (isFinite(saved.x) && isFinite(saved.y)) { state.x = saved.x; state.y = saved.y; }
+        if (saved.corner >= 0 && saved.corner <= 3) state.corner = saved.corner;
+      }
+    } catch (e) { /* first visit */ }
+  }
+  function place() {
+    if (!scope || scope.hidden) return;
+    var w = scope.offsetWidth, h = scope.offsetHeight;
+    if (state.x === null) dockTo(state.corner);
+    state.x = Math.max(4, Math.min(window.innerWidth - w - 4, state.x));
+    state.y = Math.max(4, Math.min(window.innerHeight - h - 4, state.y));
+    scope.style.left = state.x + "px";
+    scope.style.top = state.y + "px";
+  }
+  function dockTo(corner) {                 // 0 top left, 1 top right, 2 bottom right, 3 bottom left
+    state.corner = corner;
+    state.x = corner === 1 || corner === 2 ? window.innerWidth - scope.offsetWidth - 12 : 12;
+    state.y = corner > 1 ? window.innerHeight - scope.offsetHeight - 72 : 72;
+  }
+  function show(open) {
+    state.open = open;
+    scope.hidden = !open;
+    button.setAttribute("aria-pressed", String(open));
+    if (open) { if (window.lighthouseApi) draw(window.lighthouseApi.view()); place(); }
+    save();
+  }
+
+  function draw(v) {
+    if (!scope || scope.hidden || !v) return;
+    var blips = "", here = [], lit = 0;
+    if (v.phase === "night") {
+      v.ships.forEach(function (s) {
+        if (!s.present || s.state !== "pending") return;
+        var x = ((s.pos - 0.5) * 2 * 62 * (s.dir > 0 ? 1 : -1)).toFixed(1), y = LANES[s.kind] || 0;
+        blips += s.lit ? '<circle class="pc-blip lit" cx="' + x + '" cy="' + y + '" r="5"/><circle class="pc-blip-ring" cx="' + x + '" cy="' + y + '" r="9"/>'
+          : '<rect class="pc-blip" x="' + (x - 4) + '" y="' + (y - 4) + '" width="8" height="8"/>';
+        here.push(s.name);
+        if (s.lit) lit++;
+      });
+    }
+    scope.querySelector(".pc-blips").innerHTML = blips;
+    var words = v.phase === "night" ? v.cond_label : "Tonight: " + v.forecast.lo_label + (v.forecast.hi !== v.forecast.lo ? " to " + v.forecast.hi_label : "");
+    var more = v.phase === "night" ? "Wind " + v.wind + " · " + (here.length ? lit + " of " + here.length + " lit" : "no ships near") : "No night yet";
+    scope.querySelector(".pc-scope-weather").textContent = (v.phase === "night" ? v.cond_icon + " " : "") + words;
+    scope.querySelector(".pc-scope-more").textContent = more;
+    scope.setAttribute("data-cond", String(v.phase === "night" ? v.cond : 0));
+    scope.setAttribute("aria-label", "Storm scope. " + words + ". " + more + (here.length ? ": " + here.join(", ") : "") + ". Arrow keys move it.");
+  }
+
+  window.addEventListener("load", function () {
+    var tools = window.lighthousePcScene.tools();
+    if (!tools) return;
+    load();
+    scope = document.createElement("div");
+    scope.id = "pc-scope";
+    scope.className = "pc-scope";
+    scope.setAttribute("role", "region");
+    scope.setAttribute("aria-label", "Storm scope");
+    scope.tabIndex = 0;
+    scope.hidden = true;
+    scope.innerHTML = '<svg viewBox="-75 -75 150 150" aria-hidden="true"><circle class="pc-scope-sea" r="72"/>' +
+      '<circle class="pc-scope-line" r="48"/><circle class="pc-scope-line" r="24"/><path class="pc-scope-line" d="M-72 0H72M0 -72V72"/>' +
+      '<path class="pc-scope-sweep" d="M0 0L0 -72A72 72 0 0 1 36 -62Z"/><g class="pc-blips"></g></svg>' +
+      '<span class="pc-scope-weather"></span><span class="pc-scope-more"></span>' +
+      '<span class="pc-scope-buttons"><button type="button" class="pc-scope-dock">Dock</button><button type="button" class="pc-scope-close" aria-label="Close the storm scope">×</button></span>';
+    document.body.appendChild(scope);
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = "pc-scope-button";
+    button.textContent = "Storm scope (O)";
+    tools.appendChild(button);
+    button.addEventListener("click", function () { show(!state.open); });
+    scope.querySelector(".pc-scope-close").addEventListener("click", function () { show(false); button.focus(); });
+    scope.querySelector(".pc-scope-dock").addEventListener("click", function () {
+      dockTo((state.corner + 1) % 4);
+      place();
+      save();
+    });
+    var from = null;
+    scope.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || e.target.closest("button")) return;
+      from = { x: e.clientX - scope.offsetLeft, y: e.clientY - scope.offsetTop, id: e.pointerId };
+      try { scope.setPointerCapture(e.pointerId); } catch (err) { /* moves still arrive */ }
+      e.preventDefault();
+      scope.focus();
+    });
+    scope.addEventListener("pointermove", function (e) {
+      if (!from || e.pointerId !== from.id) return;
+      state.x = e.clientX - from.x;
+      state.y = e.clientY - from.y;
+      place();
+    });
+    function drop() { if (from) { from = null; save(); } }
+    scope.addEventListener("pointerup", drop);
+    scope.addEventListener("pointercancel", drop);
+    scope.addEventListener("keydown", function (e) {
+      var by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (by) {
+        e.preventDefault();
+        var step = e.shiftKey ? 50 : 10;
+        state.x += by[0] * step;
+        state.y += by[1] * step;
+        place();
+        save();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        show(false);
+        button.focus();
+      }
+    });
+    window.addEventListener("keydown", function (e) { if (e.key === "Escape" && scope.contains(e.target)) { e.stopPropagation(); e.preventDefault(); show(false); button.focus(); } }, true);
+    window.addEventListener("resize", place);
+    document.addEventListener("keydown", function (e) { if (window.lighthousePcScene.isShortcut(e, "o")) { e.preventDefault(); show(!state.open); } });
+    show(state.open);
+  });
+  document.addEventListener("lighthouse-view", function (e) { draw(e.detail); });
+})();

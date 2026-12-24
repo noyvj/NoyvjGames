@@ -42,6 +42,7 @@
     ["1-4", "Lamp level (at night)"],
     ["Click", "The lamp, clockwork or trouble in the picture"],
     ["W", "Wind the clockwork"],
+    ["O", "Storm scope"],
     ["T", "See to trouble"],
     ["Tab", "Next control"],
     ["?", "All shortcuts"],

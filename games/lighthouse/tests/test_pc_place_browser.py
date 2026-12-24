@@ -37,3 +37,35 @@ def test_the_spots_plan_in_the_evening_and_act_at_night(base):
         page.wait_for_function("window.lighthouseApi.view().beam.level === 'storm'")
         assert page.is_hidden("#pc-lamp-menu") and page.page_errors == []
         browser.close()
+
+
+def test_the_storm_scope_toggles_moves_docks_and_is_remembered(base):
+    where = "[document.getElementById('pc-scope').offsetLeft, document.getElementById('pc-scope').offsetTop]"
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        assert page.is_hidden("#pc-scope")
+        page.keyboard.press("o")
+        page.wait_for_selector("#pc-scope", state="visible")
+        start = page.evaluate(where)
+        page.focus("#pc-scope")
+        page.keyboard.press("Shift+ArrowLeft")
+        assert page.evaluate(where) == [start[0] - 50, start[1]]
+        page.mouse.move(start[0] - 50 + 95, start[1] + 60)
+        page.mouse.down()
+        page.mouse.move(400, 400, steps=4)
+        page.mouse.up()
+        moved = page.evaluate(where)
+        assert moved != [start[0] - 50, start[1]]
+        page.reload()
+        page.wait_for_function("document.getElementById('engine-status').textContent === ''", timeout=90000)
+        page.wait_for_selector("#pc-scope", state="visible")
+        if page.is_visible("#opening-screen"):
+            page.click("#opening-screen button >> nth=0")
+        assert page.evaluate(where) == moved
+        page.click(".pc-scope-dock")
+        assert page.evaluate(where) != moved
+        assert "Tonight" in page.inner_text(".pc-scope-weather")
+        page.focus("#pc-scope")
+        page.keyboard.press("Escape")
+        assert page.is_hidden("#pc-scope") and not page.is_visible("#pc-menu-panel") and page.page_errors == []
+        browser.close()
