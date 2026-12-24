@@ -526,6 +526,45 @@
     });
   })();
 
+  // --- R4-DRMO-8: a bar that stays at the top: who arrives next, and which way that is going -------------------
+  var TRENDS = {
+    up: { arrow: "▲", words: "rising" },
+    down: { arrow: "▼", words: "falling" },
+    steady: { arrow: "▶", words: "steady" },
+  };
+
+  (function arrivalsBar() {
+    var bar = null;
+
+    function place() {
+      if (!bar) return;
+      var hud = document.getElementById("mobile-hud-bar");
+      bar.style.top = (hud ? Math.round(hud.getBoundingClientRect().height) : 0) + "px";
+    }
+
+    features.push({
+      mount: function () {
+        bar = el("div", "arrivals-bar");
+        bar.id = "arrivals-bar";
+        bar.setAttribute("role", "status");
+        document.body.appendChild(bar);
+        window.addEventListener("resize", place);
+      },
+      unmount: function () {
+        window.removeEventListener("resize", place);
+        bar.remove();
+        bar = null;
+      },
+      refresh: function () {
+        var now = view();
+        if (!now) return;
+        var trend = TRENDS[now.trend] || TRENDS.steady;
+        setText(bar, "Next round: " + now.arriving + " arriving " + trend.arrow + " " + trend.words);
+        place();
+      },
+    });
+  })();
+
   // --- Mounting -----------------------------------------------------------------------------------------------
   var queued = false;
 

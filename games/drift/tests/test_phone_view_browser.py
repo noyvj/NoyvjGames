@@ -74,7 +74,7 @@ def test_the_investment_groups_fold_show_a_total_and_stay_in_view(base):
         page.evaluate("document.getElementById('services-invest-button').scrollIntoView({block: 'start'})")
         page.wait_for_timeout(200)
         top, hud = page.evaluate("[document.querySelector('.invest-group-header').getBoundingClientRect().top, "
-                                 "document.getElementById('mobile-hud-bar').getBoundingClientRect().bottom]")
+                                 "document.getElementById('arrivals-bar').getBoundingClientRect().bottom]")
         assert abs(top - hud) < 20, (top, hud)
         page.click(header)
         assert page.is_hidden("#housing-invest-button")
@@ -147,6 +147,23 @@ def test_a_swipe_right_on_a_card_asks_before_it_buys(base):
         page.wait_for_function("document.getElementById('funds-display').textContent === 'Funds: 280'")
         page.click(card + " >> button")
         page.wait_for_function("document.getElementById('funds-display').textContent === 'Funds: 260'")
+        assert no_sideways_scroll(page)
+        assert page.page_errors == []
+        browser.close()
+
+
+def test_the_arrivals_bar_stays_at_the_top_and_shows_the_trend(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        assert page.inner_text("#arrivals-bar") == "Next round: 5 arriving \u25b6 steady"
+        for _ in range(8):
+            page.click("#advance-round-button")
+        page.wait_for_function("document.getElementById('arrivals-bar').textContent.includes('rising')")
+        page.evaluate("window.scrollTo(0, 1500)")
+        page.wait_for_timeout(200)
+        top, hud = page.evaluate("[document.getElementById('arrivals-bar').getBoundingClientRect().top, "
+                                 "document.getElementById('mobile-hud-bar').getBoundingClientRect().bottom]")
+        assert abs(top - hud) < 2
         assert no_sideways_scroll(page)
         assert page.page_errors == []
         browser.close()

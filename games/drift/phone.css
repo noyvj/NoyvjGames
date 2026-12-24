@@ -74,3 +74,13 @@ html.drift-phone #capacity .invest-card {
 }
 .invest-swipe-hint { flex: 1 1 100%; margin: 0.2rem 0 0; font-size: 0.75rem; opacity: 0.75; text-align: right; }
 @media (prefers-reduced-motion: no-preference) { .invest-card { transition: transform 0.12s ease-out; } }
+
+/* R4-DRMO-8: the arrivals bar, fixed under the stat bar. The arrow always comes with its word. */
+.arrivals-bar {
+  position: fixed; left: 0; right: 0; top: 44px; z-index: 150; box-sizing: border-box; height: 32px;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden;
+  font-size: 13px; font-weight: 600; background: #232845; color: #eaeaf0; border-bottom: 1px solid #5566a8;
+}
+html.drift-phone body { padding-top: 78px; }
+/* The floating save pill moves under the arrivals bar instead of covering it. */
+html.drift-phone #save-widget { --save-widget-top: 74px !important; top: 74px !important; }
