@@ -111,3 +111,38 @@ def test_the_wheels_set_speed_and_time(base):
         assert page.is_hidden("#leg-card")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_chart_fills_a_portrait_screen_and_the_plan_peeks_up(base):
+    with sync_playwright() as p:
+        browser, page = open_phone(p, base)
+        chart = page.locator("#chart-holder").bounding_box()
+        assert chart["height"] > 740 * 0.45 and chart["y"] < 140
+        tools = page.locator("#chart-tools").bounding_box()
+        grip = page.locator("#plan-sheet-grip").bounding_box()
+        assert tools["y"] + tools["height"] <= grip["y"] + 1          # the chart and its buttons are all on screen, above the sheet
+        assert page.is_hidden("#add-leg-button")
+        page.tap("#plan-sheet-grip")
+        page.tap("#add-leg-button")
+        assert "1 leg" in page.text_content("#plan-sheet-grip")
+        page.tap("#plan-sheet-grip")
+        assert page.is_hidden("#plan-sheet-body")
+        page.tap("#sail-button")
+        page.wait_for_function("document.querySelector('#plan-sheet-grip').textContent.indexOf('passage') > -1")
+        page.tap("#plan-sheet-grip")
+        assert page.is_visible("#result-panel")
+        page.tap("#table-view-button")                              # the ordinary page, remembered
+        assert page.locator("#plan-sheet").count() == 0
+        assert page.eval_on_selector("#result-panel", "n => n.parentNode.className") == "play"
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_selector("#chart-holder svg", state="attached")
+        assert page.locator("#plan-sheet").count() == 0
+        page.tap("#table-view-button")
+        assert page.locator("#plan-sheet").count() == 1
+        for width, height in ((320, 568), (375, 740)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.wait_for_timeout(200)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width
+        assert page.page_errors == []
+        browser.close()

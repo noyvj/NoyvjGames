@@ -87,3 +87,26 @@ html[data-layout="pc"] #pc-stage > #chart-panel.tide-open { position: relative; 
 html.leg-card-open body { padding-bottom: 420px; }      /* room to scroll anything out from behind the card */
 html.leg-card-open #story-toggle, html.leg-card-open #theme-toggle-floating { display: none !important; }
 @media print { .leg-card { display: none !important; } }
+
+/* ---- the chart table: a portrait phone's chart fills the screen and the plan is a bottom sheet (phone-view.js) ---- */
+html.chart-table #game { display: flex; flex-direction: column; padding-top: 0.4rem; }
+html.chart-table #game > .game-toolbar { order: -3; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0; }
+html.chart-table #game > .game-toolbar > * { flex: 0 0 auto; }
+html.chart-table #game > .panel { order: -2; }
+html.chart-table #game > .play { order: -1; display: block; }
+html.chart-table #chart-panel { margin: 0.3rem -0.5rem 0.6rem; padding: 0.3rem 0.4rem; }
+html.chart-table #chart-holder { height: var(--table-chart, 55vh); }
+html.chart-table #chart-holder svg.dr-chart { width: 100%; height: 100%; max-height: none; }
+html.chart-table #chart-tools { flex-wrap: nowrap; overflow-x: auto; }
+html.chart-table #chart-tools > * { flex: 0 0 auto; }
+html.chart-table body { padding-bottom: calc(var(--sheet-bottom, 114px) + 72px); }
+.plan-sheet { position: fixed; left: 0; right: 0; bottom: var(--sheet-bottom, 50px); z-index: 145; background: var(--panel); color: var(--text);
+  border-top: 2px solid var(--edge); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.3); }
+.plan-sheet > button { display: block; width: 100%; min-height: 3.25rem; border: 0; border-radius: 16px 16px 0 0; background: transparent; font-weight: 700; touch-action: none; }
+.plan-sheet > button::before { content: ""; display: block; width: 3rem; height: 4px; margin: 0 auto 0.35rem; border-radius: 2px; background: var(--edge); }
+.plan-sheet-body { max-height: 55vh; overflow-y: auto; overscroll-behavior: contain; padding: 0 0.5rem; }
+.plan-sheet-body[hidden] { display: none; }
+.plan-sheet-body .panel { margin: 0 0 0.6rem; }
+.plan-sheet-body .leg-undo-bar { bottom: 0; padding-left: 0.7rem; }
+html.chart-table #story-toggle, html.chart-table #theme-toggle-floating { display: none !important; }      /* they would sit on the chart */
+@media print { .plan-sheet { position: static; box-shadow: none; } .plan-sheet > button { display: none; } .plan-sheet-body, .plan-sheet-body[hidden] { display: block; max-height: none; } }

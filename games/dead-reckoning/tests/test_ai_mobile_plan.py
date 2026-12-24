@@ -49,6 +49,7 @@ READY = "document.querySelector('#engine-status') && document.querySelector('#en
 
 def _open(browser, base, errors):
     ctx = browser.new_context(viewport={"width": 360, "height": 740}, has_touch=True, is_mobile=True, service_workers="block")
+    ctx.add_init_script("localStorage.setItem('dead-reckoning:phone-view', 'page')")   # these tests drive the scrolling page, not the chart table (test_phone_table.py)
     ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)))
