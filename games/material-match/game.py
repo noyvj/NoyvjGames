@@ -22,6 +22,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 import briefs
 import check
 import extras
@@ -73,6 +74,7 @@ class Game:
         self.descending = False
         self.filter = dict(shelf.NO_FILTER)
         self.verdict = None      # the last check of the brief on screen (not saved)
+        self.unchecked = True    # no check yet since this brief was opened (not saved)
 
     def picks_of(self, bid):
         return self.picks.get(bid, self.best.get(bid, {}))
@@ -81,11 +83,10 @@ class Game:
     def select(self, bid):
         self.brief = bid
         self.verdict = None
+        self.unchecked = True
         parts = briefs.BY_ID[bid]["parts"]
         empty = [p["id"] for p in parts if p["id"] not in self.picks_of(bid)]
         self.part = empty[0] if empty else parts[0]["id"]
-        if shelf.active(self.filter):
-            self._mark_filtered()
 
     def next_brief(self):
         order = [b["id"] for b in briefs.ALL]
@@ -128,13 +129,14 @@ class Game:
             return self.view("Put a material on every part first.", ok=False)
         self.tries[self.brief] = self.tries.get(self.brief, 0) + 1
         result = self.verdict = check.judge(brief, picks)
+        first_look, self.unchecked = self.unchecked, False
         if not result["cleared"]:
             return self.view("Not yet. The notes say which figure misses; nothing is lost.")
         fresh = self.brief not in self.cleared
         if fresh:
             self.cleared.append(self.brief)
-            if self.tries[self.brief] == 1:
-                self.first.append(self.brief)
+        if first_look and self.brief not in self.first:
+            self.first.append(self.brief)
         self.best[self.brief] = picks
         for mid in picks.values():
             if mid not in self.known:
@@ -209,6 +211,9 @@ class Game:
             data["sort"] = [self.sort, self.descending]
         if shelf.active(self.filter):
             data["filter"] = dict(self.filter)
+        earned = achievements.earned(self)
+        if earned:
+            data["achievements_earned"] = earned       # for the hub's pages; worked out again on load, never read back
         if data:
             data["schema"] = SCHEMA
         return data
@@ -241,9 +246,7 @@ class Game:
             self.sort, self.descending = sort[0], sort[1] is True
         self.filter = shelf.clean_filter(data.get("filter"))
         bid = data.get("brief")
-        filtered = list(self.filtered)
         self.select(bid if isinstance(bid, str) and bid in briefs.BY_ID else self.brief)
-        self.filtered = filtered
 
     def view(self, message="", ok=True):
         out = views.build(self)

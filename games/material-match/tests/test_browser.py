@@ -71,3 +71,20 @@ def test_a_320_pixel_phone_has_no_sideways_scroll_on_any_panel(base):
         assert page.evaluate("document.documentElement.scrollWidth") <= 320
         assert page.page_errors == []
         browser.close()
+
+
+def test_an_achievement_is_announced_once(base):
+    with playwright_sync.sync_playwright() as p:
+        browser, page = open_game(p, base)
+        put(page, "steel")
+        page.click("#check-button")
+        assert "First Part" in page.inner_text("#toast")
+        page.click("#achievements-toggle-button")
+        assert "1 of 14 earned" in page.inner_text("#achievements-count")
+        page.click("#check-button")
+        assert "unlocked" not in page.inner_text("#toast")
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        assert page.inner_text("#toast").strip() == "" and "(1/14)" in page.inner_text("#achievements-toggle-button")
+        assert page.page_errors == []
+        browser.close()

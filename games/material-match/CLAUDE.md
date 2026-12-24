@@ -20,7 +20,7 @@ Source: the Quick ideas round (G8), owner-approved: "pick materials for a tool o
 | 3 | Chapters 2-4, book, hints | 24 more briefs, Materials Book, point-of-view notes, hint ladder, three-goals strip | Done |
 | 4 | Chapter 5 | 8 more briefs (40 in all), pick-two briefs. First complete game | Done |
 | 5 | Standard kit | Opening screen, tutorial, settings, About with live-read sources and value check, What's New, keyboard help, light theme, accessibility pass | Done |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
 | 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
 
 ## Working conventions

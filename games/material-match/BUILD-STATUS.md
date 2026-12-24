@@ -21,8 +21,11 @@ Updated after every milestone. Read `planning/material-match-plan.md`, `CLAUDE.m
   figures now" button, 45 of 45 found on 2026-12-24), What's New, keyboard help, light theme, `sources.json`,
   `changelog.json`, confirm dialogs, shell and browser tests. No difficulty setting (optional; left out).
 
+- M6 achievements: `achievements.py` + `achievements.json` (14), panel and toast, reachability tests. "First check" means
+  the first check since a brief was opened, so a miss never locks an achievement out.
+
 ## Next
-- M6 achievements.
+- M7 Desktop boot, register.json, docs.
 
 ## Data notes
 - No number is typed by hand: `tools/sheet.py` names the page, row and column; `build_materials.py` reads them. Refresh with

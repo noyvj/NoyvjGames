@@ -1,5 +1,6 @@
 """Material Match -- turns the game's state into the plain data the page draws. Nothing here changes anything."""
 
+import achievements
 import briefs
 import check
 import extras
@@ -122,4 +123,4 @@ def build(game):
     return {"brief": brief_view(game, brief), "shelf": shelf_cards, "hidden": materials.TOTAL - len(shelf_cards),
             "sort": game.sort, "descending": game.descending, "filter": dict(game.filter), "verdict": game.verdict,
             "chapters": chapters(game), "floor": floor(game), "totals": totals(game),
-            "book": extras.book(game), "goals": extras.goals(game)}
+            "book": extras.book(game), "goals": extras.goals(game), "achievements": achievements.progress(game)}

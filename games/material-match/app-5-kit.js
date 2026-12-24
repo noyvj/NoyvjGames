@@ -142,6 +142,34 @@
     }
   }
 
+  function renderAchievements() {
+    var list = $("achievements-list"), all = A.view.achievements, earned = [];
+    all.forEach(function (a) { if (a.earned) earned.push(a.id); });
+    if (A.changed(list, all.map(function (a) { return a.id + a.have; }).join(","))) {
+      all.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "✓ Earned" : a.have + " of " + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    }
+    setText($("achievements-count"), earned.length + " of " + all.length + " earned.");
+    setText($("achievements-toggle-button"), "Achievements (" + earned.length + "/" + all.length + ")");
+    if (A.knownEarned !== null) {
+      var fresh = all.filter(function (a) { return a.earned && A.knownEarned.indexOf(a.id) === -1; });
+      if (fresh.length) {
+        var words = "Achievement unlocked: " + fresh.map(function (a) { return a.label; }).join(", ") + ".";
+        A.showToast(words);
+        A.announce(words);
+      }
+    }
+    A.knownEarned = earned;
+  }
+
   // ---- what's new: the page sets window.CHANGELOG_JSON (the raw text of changelog.json) for shared/whats-new-banner.js ----
   function renderChangelog(entries) {
     var holder = $("changelog-entries");
@@ -180,7 +208,7 @@
   };
 
   A.wireKit = function () {
-    ["changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+    ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
     $("info-page-toggle-button").addEventListener("click", openAbout);
     $("figure-check-button").addEventListener("click", checkFigures);
     $("reset-button").addEventListener("click", function () {
@@ -192,5 +220,5 @@
     });
     if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
   };
-  A.renderers.push(renderInfo);
+  A.renderers.push(renderInfo, renderAchievements);
 })();

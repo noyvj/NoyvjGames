@@ -6,13 +6,14 @@
   var A = window.MaterialMatchApp = {
     view: null,                // the last whole view the engine returned
     catalog: null,             // every figure with its source, sent once with "open"
+    knownEarned: null,         // achievement ids already seen, so only new ones are announced
     about: null,               // the About panel's content, fetched the first time it is opened
     engine: null,
     renderers: [],             // functions each part registers; render() calls them all after every reply
     STORE_KEY: "material-match:state",
     BACKUP_KEY: "material-match:state-backup",
     BEFORE_NEW_KEY: "material-match:before-new",     // what was here when New Game was chosen
-    ENGINE_MODULES: ["materials.json", "materials.py", "rules.py", "check.py", "brief_kit.py", "briefs_c1.py", "briefs_c2.py", "briefs_c3.py", "briefs_c4.py", "briefs_c5.py", "briefs.py", "hints.py", "render.py", "extras.py",
+    ENGINE_MODULES: ["materials.json", "materials.py", "rules.py", "check.py", "brief_kit.py", "briefs_c1.py", "briefs_c2.py", "briefs_c3.py", "briefs_c4.py", "briefs_c5.py", "briefs.py", "hints.py", "render.py", "extras.py", "achievements.py",
       "shelf.py", "views.py", "info.py"]
   };
 

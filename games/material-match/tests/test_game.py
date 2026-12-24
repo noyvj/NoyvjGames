@@ -43,9 +43,19 @@ def test_a_miss_costs_nothing_and_a_hit_is_counted():
     send("put", material="aluminium")
     out = send("check")
     assert not out["verdict"]["cleared"] and out["totals"]["cleared"] == 0 and out["totals"]["known"] == 0
-    out = solve("t1")
+    send("put", material="steel")
+    out = send("check")
     assert out["totals"] == dict(out["totals"], cleared=1, parts=1, known=1)
     assert out["brief"]["tries"] == 2 and game.game.first == []
+
+
+def test_coming_back_to_a_brief_gives_another_first_check():
+    send("put", material="aluminium")
+    send("check")
+    assert solve("t1")["totals"]["cleared"] == 1
+    assert game.game.first == ["t1"]
+    solve("t1")
+    assert game.game.first == ["t1"]
 
 
 def test_a_cleared_brief_stays_cleared_when_picks_change():
