@@ -21,7 +21,7 @@ sectors. **No deck, no randomness, no permadeath** (the owner dislikes roguelike
 | 3 | Skill tree and save | Cores, unlocks, `get_state`/`load_state` | Done (2026-12-24) |
 | 4 | Playable page | First complete game in the browser | Done (2026-12-24) |
 | 5 | Settings and confirm | Effect toggles, difficulty, confirm dialogs, story off by default | Done (2026-12-24) |
-| 6 | Achievements and changelog | 15 achievements, What's New, collection | Not started |
+| 6 | Achievements and changelog | 15 achievements, What's New, collection | Done (2026-12-24) |
 | 7 | Onboarding | Opening screen, tutorial, About, keyboard help, hints on request | Not started |
 | 8 | Mobile, accessibility, performance | 320px, dock, list view, screen reader, timing | Not started |
 | 9 | Hub registration | Separate step: `scripts/register_game.py overclock` | Not started |

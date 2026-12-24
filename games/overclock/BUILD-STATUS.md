@@ -9,9 +9,10 @@ Updated after every milestone. Read `planning/overclock-plan.md`, `CLAUDE.md` he
 - M3 Skill tree and save: content/tree.json (10 nodes, 22 cores; 36 medals available), presets, get_state/load_state with field-by-field checks.
 - M4 Playable page (first complete game): index.html, style.css, ring.css, app-1..4 + app.js, goals.py, favicon; browser tests play a sector, buy an unlock, save and load.
 - M5 Settings (text size, animation, glow, shake, reduced motion, contrast, list view, theme), difficulty, confirm dialogs, Start over, story off by default, sound switch; content JSON validation was done in M1/M3.
+- M6 15 achievements (all proved earnable by play), Collection page with percent, What's New and changelog.json.
 
 ## Next
-- M6 achievements and changelog.
+- M7 onboarding.
 
 ## Open problems / notes
 - (none yet)

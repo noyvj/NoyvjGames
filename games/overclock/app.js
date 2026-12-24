@@ -45,6 +45,7 @@
     var names = A.CONTENT_FILES.map(function (n) { return "content/" + n + ".json"; }).concat(A.ENGINE_MODULES);
     var texts = await Promise.all(names.map(get));
     names.forEach(function (name, i) { pyodide.FS.writeFile(name, texts[i], { encoding: "utf8" }); });
+    pyodide.FS.writeFile("achievements.json", await get("achievements.json"), { encoding: "utf8" });
     pyodide.FS.writeFile("skill_tree.py", await get("../../shared/skill_tree.py"), { encoding: "utf8" });
     await pyodide.runPythonAsync(await get("game.py"));
     window.pyodide = pyodide;   // the shared save widget looks for it

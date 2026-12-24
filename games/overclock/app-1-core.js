@@ -11,7 +11,7 @@
     STORE_KEY: "overclock:state",
     BACKUP_KEY: "overclock:state-backup",
     BEFORE_NEW_KEY: "overclock:before-new",
-    ENGINE_MODULES: ["content.py", "engine.py", "run.py", "search.py", "progress.py", "words.py", "view.py", "goals.py"],
+    ENGINE_MODULES: ["content.py", "engine.py", "run.py", "search.py", "progress.py", "words.py", "view.py", "goals.py", "achievements.py"],
     CONTENT_FILES: ["modules", "ships", "enemies", "sectors", "tree"]
   };
 

@@ -24,6 +24,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 from content import CONTENT
 from engine import DIFFICULTIES
 from goals import goals
@@ -226,7 +227,8 @@ class Game:
         out = {"phase": self.phase(), "message": message, "difficulty": difficulty,
                "map": views.map_view(self.progress), "hangar": views.hangar_view(self.progress, self.run),
                "tree": views.tree_view(self.progress), "goals": goals(self.progress), "run": None, "result": None,
-               "stats": dict(self.progress.stats)}
+               "stats": dict(self.progress.stats), "achievements": achievements.view(self.progress),
+               "collection": achievements.collection(self.progress)}
         if self.run:
             out["run"] = views.run_view(self.run, self.intents_shown())
             out["result"] = self.result
@@ -294,7 +296,9 @@ def handle(request_json):
 
 
 def get_state():
-    return GAME.to_data()
+    state = GAME.to_data()
+    state["achievements_earned"] = achievements.earned(GAME.progress)      # written for the hub; never read back
+    return state
 
 
 def load_state(data):

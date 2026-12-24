@@ -40,6 +40,10 @@ def cool(fight):
     return fight.peak_heat <= runs.COOL_LIMIT and not fight.meltdowns
 
 
+def no_overclock(fight):
+    return fight.overclocks == 0
+
+
 def chain(sector_id, accept):
     """Play the whole sector the best way found; returns (plan, total turns) or (None, fight number that failed)."""
     attempt = runs.Run(sector_id, SHIP, list(CONTENT.ships[SHIP]["default"]), "hard")
@@ -71,6 +75,10 @@ def main(argv):
         print(sector_id, "quick", turns if quick else "FAILED at fight %d" % turns, "cool", cool_turns if cool_plan else "FAILED at fight %d" % cool_turns, flush=True)
         if quick and cool_plan:
             plans[sector_id] = {"quick": quick, "cool": cool_plan}
+            if sector_id == "s01":                                  # for the Cold Reactor achievement
+                calm, _turns = chain(sector_id, no_overclock)
+                if calm:
+                    plans[sector_id]["no_overclock"] = calm
             pars[sector_id] = turns + PAR_SLACK
     PLANS.write_text(json.dumps(plans, separators=(",", ":")) + "\n")
     if "--keep-par" not in argv:

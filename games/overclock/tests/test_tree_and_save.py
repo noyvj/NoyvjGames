@@ -15,7 +15,7 @@ def test_the_whole_tree_is_affordable_from_the_starting_kit_medals():
     assert skill_tree.validate(CONTENT.tree) == []
     provable = 0
     for sector, kinds in PLANS.items():
-        provable += 3 if set(kinds) == {"quick", "cool"} else 0
+        provable += 3 if {"quick", "cool"} <= set(kinds) else 0
     assert provable == 36 and COST == 22 <= provable
 
 

@@ -3,7 +3,7 @@
   "use strict";
 
   var A = window.OverclockApp;
-  var $ = A.$;
+  var $ = A.$, el = A.el;
   var DIFF_GAME = "overclock";
   var DIFF_TEXT = {
     easy: "40 hull, enemies hit 2 softer, and you see five moves ahead. Score counts four fifths.",
@@ -37,7 +37,87 @@
     $("difficulty-panel").hidden = A.view.phase !== "map";
   }
 
+  // ---- achievements and the collection ----
+  A.knownEarned = null;        // ids earned in the last view (null until the first view, so loading never toasts)
+  function renderAchievements() {
+    var v = A.view, list = $("achievements-list");
+    var earned = v.achievements.filter(function (a) { return a.earned; });
+    A.rebuild(list, v.achievements.map(function (a) { return a.id + a.have; }).join(), function () {
+      v.achievements.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "Earned" : a.have + "/" + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    });
+    A.setText($("achievements-count"), earned.length + " of " + v.achievements.length + " achievements earned");
+    A.setText($("achievements-toggle-button"), "Achievements (" + earned.length + "/" + v.achievements.length + ")");
+    var ids = earned.map(function (a) { return a.id; });
+    if (A.knownEarned !== null) {
+      earned.filter(function (a) { return A.knownEarned.indexOf(a.id) === -1; }).forEach(function (a) {
+        A.showToast("Achievement unlocked: " + a.label + ".");
+        A.announce("Achievement unlocked: " + a.label + ".");
+      });
+    }
+    A.knownEarned = ids;
+  }
+
+  function renderCollection() {
+    var c = A.view.collection;
+    A.setText($("collection-summary"), "Collection " + c.percent + "% complete");
+    $("collection-fill").style.width = c.percent + "%";
+    var holder = $("collection-holder");
+    A.rebuild(holder, JSON.stringify(c), function () {
+      holder.appendChild(el("p", "note", c.parts.map(function (p) { return p.name + " " + p.have + "/" + p.need; }).join(" · ")));
+      holder.appendChild(el("h3", null, "Modules"));
+      var modules = el("ul", "cards");
+      c.modules.forEach(function (m) {
+        var li = el("li", "card kind-" + m.kind + (m.fired ? " got" : ""));
+        li.appendChild(A.glyph(m.id));
+        li.appendChild(el("strong", null, m.name));
+        li.appendChild(el("span", "note", (m.fired ? "★ Fired. " : "☆ Not fired yet. ") + m.text));
+        modules.appendChild(li);
+      });
+      holder.appendChild(modules);
+      holder.appendChild(el("h3", null, "Enemies"));
+      var enemies = el("ul", "cards");
+      c.enemies.forEach(function (e) {
+        var li = el("li", "card" + (e.beaten ? " got" : ""));
+        li.appendChild(el("strong", null, e.name));
+        li.appendChild(el("span", "note", (e.beaten ? "★ Beaten. " : "☆ Not beaten yet. ") + e.text));
+        li.appendChild(el("span", "pattern", "Loop: " + e.pattern.join(" → ")));
+        enemies.appendChild(li);
+      });
+      holder.appendChild(enemies);
+    });
+  }
+
+  // ---- what's new: window.CHANGELOG_JSON (the raw text of changelog.json) is for shared/whats-new-banner.js ----
+  function renderChangelog(entries) {
+    var holder = $("changelog-entries");
+    holder.textContent = "";
+    entries.forEach(function (entry) {
+      var row = el("article", "changelog-entry");
+      row.appendChild(el("div", "changelog-date", entry.date));
+      row.appendChild(el("p", "changelog-text", entry.entry));
+      holder.appendChild(row);
+    });
+  }
+  A.loadChangelog = function () {
+    return fetch("changelog.json").then(function (r) { return r.text(); }).then(function (text) {
+      window.CHANGELOG_JSON = text;
+      var data = JSON.parse(text);
+      var list = Array.isArray(data) ? data : (data && data.changelog) || [];
+      renderChangelog(list.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }));
+    }).catch(function () { renderChangelog([]); });
+  };
+
   A.wireKit = function () {
+    ["achievements", "collection", "changelog"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
     if (window.NoyvjDifficulty) {
       window.NoyvjDifficulty.mount("#difficulty-slot", { game: DIFF_GAME, collapsible: true, descriptions: DIFF_TEXT, note: DIFF_NOTE });
       window.NoyvjDifficulty.onChange(function (d) { if (d.game === DIFF_GAME && A.engine) A.sendDifficulty(); });
@@ -51,5 +131,5 @@
       }, false);
     });
   };
-  A.renderers.push(renderDifficulty);
+  A.renderers.push(renderDifficulty, renderAchievements, renderCollection);
 })();

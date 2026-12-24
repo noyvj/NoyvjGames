@@ -34,6 +34,7 @@
 <script src="settings.js"></script>
 <link rel="stylesheet" href="../../ad-bar.css">
 <link rel="manifest" href="../../manifest.json">
+<script src="../../shared/achievement-share.js" data-game-id="overclock" data-game-name="Overclock"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -48,6 +49,9 @@
   </div>
   <div class="game-toolbar">
     <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Unlocks</button>
+    <button id="collection-toggle-button" type="button" aria-expanded="false" aria-controls="collection-panel">Collection</button>
+    <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
+    <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
   </div>
   <p class="tagline">Set your Reactor Ring. See what the enemy will do. Swap, overclock, fire.</p>
@@ -59,6 +63,21 @@
     <div id="tree-holder"></div>
   </section>
 
+  <section id="collection-panel" class="panel" hidden aria-labelledby="collection-heading">
+    <h2 id="collection-heading">Collection</h2>
+    <p id="collection-summary" class="note strong"></p>
+    <span class="meter-track wide" aria-hidden="true"><span id="collection-fill" class="meter-fill"></span></span>
+    <div id="collection-holder"></div>
+  </section>
+  <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
+    <h2 id="ach-heading">Achievements</h2>
+    <p id="achievements-count" class="note achievements-count"></p>
+    <ul id="achievements-list" class="ach-list"></ul>
+  </section>
+  <section id="changelog-panel" class="panel" hidden aria-labelledby="changelog-heading">
+    <h2 id="changelog-heading">What's New</h2>
+    <div id="changelog-entries"></div>
+  </section>
   <section id="settings-panel" class="panel" hidden aria-labelledby="settings-heading">
     <h2 id="settings-heading">Settings</h2>
     <p class="note">Display choices stay on this device. They never change the game or a save.</p>
@@ -187,5 +206,6 @@
 <script src="app-4-panels.js"></script>
 <script src="app-5-kit.js"></script>
 <script src="app.js"></script>
+<script src="../../shared/whats-new-banner.js" data-game-id="overclock"></script>
 </body>
 </html>
