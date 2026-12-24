@@ -173,7 +173,7 @@
   function zoomCamera(deltaY) {
     cameraDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, cameraDistance * (deltaY < 0 ? 1 / 1.1 : 1.1)));
     updateCameraPosition();
-    if (renderer && scene) renderer.render(scene, camera);
+    if (renderer && scene) renderMotion();
     notifyChange();
   }
 
@@ -184,7 +184,7 @@
     targetX = Math.max(-MAX_PAN, Math.min(MAX_PAN, targetX));
     targetZ = Math.max(-MAX_PAN, Math.min(MAX_PAN, targetZ));
     updateCameraPosition();
-    if (renderer && scene) renderer.render(scene, camera);
+    if (renderer && scene) renderMotion();
     notifyChange();
   }
 
@@ -391,8 +391,33 @@
     return !!(window.NoyvjLite && typeof window.NoyvjLite.on === "function" && window.NoyvjLite.on());
   }
 
+  // R4-COMO-10: a phone may cap the frame rate and pixel density (phone-quality.js writes the choice).
+  function phoneQuality() {
+    if (!window.matchMedia || !window.matchMedia("(max-width: 640px)").matches) return { fps: 0, ratio: 2 };
+    return window.ContinuumQuality ? window.ContinuumQuality.get() : { fps: 0, ratio: 2 };
+  }
+
   function canvasPixelRatio() {
-    return liteMode() ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    return liteMode() ? 1 : Math.min(window.devicePixelRatio || 1, phoneQuality().ratio);
+  }
+
+  // A redraw that is part of movement (drag, pinch, held keys, screensaver): held to the frame cap.
+  let lastMotion = 0;
+  let motionTimer = 0;
+  function renderMotion() {
+    const fps = phoneQuality().fps;
+    const wait = fps ? 1000 / fps - (performance.now() - lastMotion) : 0;
+    if (wait <= 0) {
+      lastMotion = performance.now();
+      renderer.render(scene, camera);
+    } else if (!motionTimer) {
+      motionTimer = window.setTimeout(function () {
+        motionTimer = 0;
+        lastMotion = performance.now();
+        renderer.render(scene, camera);
+        notifyChange();
+      }, wait);
+    }
   }
 
   function reducedMotion() {
@@ -432,7 +457,7 @@
     if (reducedMotion() || !renderer || !scene) return;
     yaw += SCREENSAVER_SPEED * dt;
     updateCameraPosition();
-    renderer.render(scene, camera);
+    renderMotion();
   }
 
   function useScreensaverFallback() {
@@ -601,7 +626,7 @@
           cameraDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, cameraDistance * (twoTap.gap / gap)));
           twoTap.gap = gap;
           updateCameraPosition();
-          renderer.render(scene, camera);
+          renderMotion();
           notifyChange();
         }
         return;
@@ -614,7 +639,7 @@
       yaw -= dx * 0.008;
       pitch += dy * 0.006;
       updateCameraPosition();
-      renderer.render(scene, camera);
+      renderMotion();
       notifyChange();
     });
     window.addEventListener("pointercancel", function () {
@@ -785,15 +810,7 @@
       initToonGradientMap();
 
       attachDragControls(container);
-      window.addEventListener("resize", function () {
-        const w = container.clientWidth || width;
-        const h = viewHeight();
-        renderer.setSize(w, h);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        if (scene) renderer.render(scene, camera);
-        notifyChange();
-      });
+      window.addEventListener("resize", resizeToContainer);
 
       pyodideRef = pyodide;
       ready = true;
@@ -826,7 +843,17 @@
     }
   }
 
-  window.ContinuumVisual = { init: init, capture: capture };
+  window.ContinuumVisual = {
+    init: init,
+    capture: capture,
+    // R4-COMO-10: take up a new pixel density now (the frame cap is read on every movement redraw).
+    applyQuality: function () {
+      if (!renderer) return;
+      renderer.setPixelRatio(canvasPixelRatio());
+      resizeToContainer();
+    },
+    pixelRatio: function () { return renderer ? renderer.getPixelRatio() : 0; },
+  };
 
   // U2: what hamlet.js may use. The building blocks are the same low-poly
   // helpers every era scene above is made of, so hamlet buildings match.

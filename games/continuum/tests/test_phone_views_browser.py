@@ -192,3 +192,18 @@ def test_half_asleep_mode_offers_one_action_and_next_season(base):
         page.keyboard.press("Escape")
         assert page.locator("#cx-sleep").is_hidden() and page.errors == []
         browser.close()
+
+
+def test_frame_rate_and_pixel_density_can_be_capped_in_settings(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        scene_or_skip(page)
+        page.click("#cx-scene-town")
+        page.click("#settings-toggle-button")
+        page.select_option("#quality-ratio-select", "1")
+        assert page.evaluate("() => window.ContinuumVisual.pixelRatio()") == 1
+        page.select_option("#quality-fps-select", "30")
+        stored = page.evaluate("() => JSON.parse(localStorage.getItem('continuum-render-v1'))")
+        assert stored["fps"] == 30 and stored["ratio"] == 1
+        assert fits(page) and page.errors == []
+        browser.close()
