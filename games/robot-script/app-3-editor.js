@@ -62,6 +62,14 @@
     });
     return ol;
   }
+  // FY-D7: repeat, until and if blocks carry the same hold-and-drag grip as a single step (app.js moves the whole block);
+  // the up and down buttons on the block stay the keyboard way.
+  function blockGrip(kind) {
+    var grip = el("span", "node-glyph", GLYPHS[kind]);
+    grip.title = "Hold, then drag up or down to move this whole block";
+    grip.setAttribute("aria-hidden", "true");
+    return grip;
+  }
   function buildNode(node, idx, len) {
     var name = "step " + (idx + 1);
     if (node.k.length === 1 || node.k === "call") {
@@ -79,6 +87,7 @@
     block.dataset.a = node.a;
     var head = el("div", "block-head node");
     head.dataset.a = node.a;
+    head.appendChild(blockGrip(node.k));
     if (node.k === "rep") {
       head.appendChild(el("span", null, "Repeat"));
       var count = el("span", "count");

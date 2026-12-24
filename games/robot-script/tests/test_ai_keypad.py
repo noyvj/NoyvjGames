@@ -141,6 +141,39 @@ def test_the_phone_keypad_adds_steps_and_a_held_grip_reorders_them(base):
     assert errors == []
 
 
+def test_every_block_has_a_grip():
+    editor = APP.split("function buildNode")[1].split("function renderPalette")[0]
+    assert "head.appendChild(blockGrip(node.k));" in editor and 'el("span", "node-glyph", GLYPHS[kind])' in APP
+
+
+@pytest.mark.parametrize("width,height", [(360, 740), (1440, 900)])
+def test_a_held_block_grip_moves_the_whole_block(base, width, height):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page, errors = _open(p, base, width, height)
+        page.click("#rooms-toggle-button")
+        page.click("[data-testid='robot-script-room-the-conveyor']")
+        page.wait_for_selector("[data-testid='robot-script-add-rep']", state="attached")
+        page.click("[data-testid='robot-script-add-F']")
+        page.click("[data-testid='robot-script-add-rep']")          # the cursor moves inside the block
+        page.click("[data-testid='robot-script-add-L']")
+        order = "[...document.querySelector('#program .plist').children].map(li => li.firstChild.className).filter(c => c !== 'gap' && !c.startsWith('gap '))"
+        assert page.evaluate(order) == ["node", "block"]
+        page.locator("#program").evaluate("e => e.scrollIntoView({ block: 'center' })")
+        g = page.locator("#program .block-head .node-glyph").first.bounding_box()
+        x, y = g["x"] + g["width"] / 2, g["y"] + g["height"] / 2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.wait_for_timeout(700)
+        page.mouse.move(x, y - 45, steps=4)
+        page.mouse.up()
+        assert page.evaluate(order) == ["block", "node"]
+        assert page.locator("#program .block .node-label").all_inner_texts() == ["Turn left"]     # its contents went with it
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        browser.close()
+    assert errors == []
+
+
 @pytest.mark.parametrize("page_name", ["index.html", "pc.html"])
 def test_the_palette_is_not_fixed_on_a_wide_window(base, page_name):
     from playwright.sync_api import sync_playwright

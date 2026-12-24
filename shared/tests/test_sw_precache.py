@@ -1,6 +1,7 @@
 """The service worker installs with cache.addAll, which fails as a whole on one duplicate or missing file."""
 import collections
 import pathlib
+import posixpath
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -13,7 +14,8 @@ def precache_urls():
 
 
 def test_no_url_is_precached_twice():
-    counts = collections.Counter(precache_urls())
+    # compare resolved paths: "games/x/../../shared/y.py" is the same request as "shared/y.py"
+    counts = collections.Counter(posixpath.normpath(url) if url else url for url in precache_urls())
     assert [url for url, n in counts.items() if n > 1] == []
 
 

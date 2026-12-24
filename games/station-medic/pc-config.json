@@ -3,6 +3,7 @@
     ["shifts-panel", "shifts-toggle-button", "Shifts"],
     ["record-panel", "record-toggle-button", "The Record"],
     ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["replay-panel", "replay-toggle-button", "Replay"],
     ["changelog-panel", "changelog-toggle-button", "What's New"],
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Station Medic"]
@@ -16,7 +17,7 @@
     ],
     "menu": [
       {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
-      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+      {"heading": "Records", "ids": ["replay-toggle-button", "changelog-toggle-button"]}
     ]
   },
   "composites": [],
