@@ -340,3 +340,11 @@ Recommended: yes.
 
 Recommended: yes, since each figure is dated and sourced.
 
+### QA1. Query the Archive (not on the hub yet): add Easy/Normal/Hard? Its plan has no difficulty setting.
+
+Recommended: no, the hint ladder already covers it.
+
+### QA2. Query the Archive: after "Fresh page", slips you file again still count toward the "Clean Search" and "Exact Words" achievements. Keep?
+
+Recommended: keep it (you like games that are easy to 100%).
+

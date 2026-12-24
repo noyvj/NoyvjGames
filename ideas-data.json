@@ -388,6 +388,16 @@
        "n": "OM2",
        "text": "**Orbit Maths: the real-figure sheets use stored, dated figures (NASA and SpaceX pages block browser reads; the Falcon 9 figures come from Wikipedia). OK?** Recommended: yes, since each figure is dated and sourced.",
        "answered": false
+      },
+      {
+       "n": "QA1",
+       "text": "**Query the Archive (not on the hub yet): add Easy/Normal/Hard? Its plan has no difficulty setting.** Recommended: no, the hint ladder already covers it.",
+       "answered": false
+      },
+      {
+       "n": "QA2",
+       "text": "**Query the Archive: after \"Fresh page\", slips you file again still count toward the \"Clean Search\" and \"Exact Words\" achievements. Keep?** Recommended: keep it (you like games that are easy to 100%).",
+       "answered": false
       }
      ]
     }
