@@ -179,6 +179,24 @@
       A.swallowClick();
     });
   });
+  // One finger across the garden flips between it as it stands and the maze the next wave will walk (left: next, right: back). Looking
+  // only; the Next maze button does the same. Up and down still scroll the page.
+  var swipe = null;
+  view.addEventListener("touchstart", function (e) {
+    swipe = A.isPhone() && e.touches.length === 1 && !e.target.closest("#minimap")
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  view.addEventListener("touchend", function (e) {
+    if (!swipe || e.touches.length || !A.view || A.replay) return;
+    var dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    A.swallowClick();
+    lastTap = null;
+    A.setPreview(dx < 0);
+  });
+  view.addEventListener("touchcancel", function () { swipe = null; });
+
   function doubleTap() {
     fit();
   }
