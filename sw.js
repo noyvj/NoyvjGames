@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 155;
+const SW_VERSION = 156;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -1778,6 +1778,9 @@ const PRECACHE_URLS = [
   "games/orbit-maths/pc.css",
   "games/orbit-maths/pc.js",
   "games/overclock/index.html",
+  "games/overclock/pc.html",
+  "games/overclock/pc.css",
+  "games/overclock/pc.js",
   "games/overclock/style.css",
   "games/overclock/game.py",
   "games/overclock/app.js",

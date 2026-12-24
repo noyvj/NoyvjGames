@@ -441,3 +441,11 @@ Recommended: yes for now; characters can be added later as each game lists its o
 
 Recommended: yes, since Normal is the game as designed.
 
+### LL3. Last Line leaderboard: runs on Easy count on the board (they are labelled). Keep that?
+
+Recommended: yes, the label is enough.
+
+### LL4. Last Line difficulty: Easy and Hard only change how many lives you have. Is that enough?
+
+Recommended: yes, it keeps every garden winnable by the same plan.
+

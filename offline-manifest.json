@@ -13749,7 +13749,7 @@
     },
     {
      "path": "games/mirror-lab/index.html",
-     "bytes": 18244,
+     "bytes": 18324,
      "precached": true
     },
     {
@@ -13779,7 +13779,7 @@
     },
     {
      "path": "games/mirror-lab/pc.html",
-     "bytes": 20465,
+     "bytes": 20545,
      "precached": true
     },
     {
@@ -13907,6 +13907,11 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
+     "precached": true
+    },
+    {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
      "precached": true
     },
     {
@@ -14057,7 +14062,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418143,
+   "bytes": 14429559,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -14929,7 +14934,7 @@
     },
     {
      "path": "games/zero-g-shift/index.html",
-     "bytes": 18581,
+     "bytes": 18663,
      "precached": true
     },
     {
@@ -14959,7 +14964,7 @@
     },
     {
      "path": "games/zero-g-shift/pc.html",
-     "bytes": 20558,
+     "bytes": 20640,
      "precached": true
     },
     {
@@ -15092,6 +15097,11 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
+     "precached": true
+    },
+    {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
      "precached": true
     },
     {
@@ -15242,7 +15252,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14399153,
+   "bytes": 14410573,
    "bytes_complete": true
   },
   "slingshot": {
@@ -15949,7 +15959,7 @@
     },
     {
      "path": "games/radio-decode/index.html",
-     "bytes": 19953,
+     "bytes": 20035,
      "precached": true
     },
     {
@@ -15999,7 +16009,7 @@
     },
     {
      "path": "games/radio-decode/pc.html",
-     "bytes": 22032,
+     "bytes": 22114,
      "precached": true
     },
     {
@@ -16117,6 +16127,11 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
+     "precached": true
+    },
+    {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
      "precached": true
     },
     {
@@ -16267,7 +16282,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14401288,
+   "bytes": 14412708,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -16344,7 +16359,7 @@
     },
     {
      "path": "games/robot-repair-shop/index.html",
-     "bytes": 19748,
+     "bytes": 19835,
      "precached": true
     },
     {
@@ -16364,7 +16379,7 @@
     },
     {
      "path": "games/robot-repair-shop/pc.html",
-     "bytes": 21884,
+     "bytes": 21971,
      "precached": true
     },
     {
@@ -16540,6 +16555,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -16687,7 +16707,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14403246,
+   "bytes": 14414676,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -17174,7 +17194,7 @@
     },
     {
      "path": "games/binary-bakery/index.html",
-     "bytes": 18195,
+     "bytes": 18278,
      "precached": true
     },
     {
@@ -17229,7 +17249,7 @@
     },
     {
      "path": "games/binary-bakery/pc.html",
-     "bytes": 20387,
+     "bytes": 20470,
      "precached": true
     },
     {
@@ -17362,6 +17382,11 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
+     "precached": true
+    },
+    {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
      "precached": true
     },
     {
@@ -17517,7 +17542,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14409139,
+   "bytes": 14420561,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -17614,7 +17639,7 @@
     },
     {
      "path": "games/circuit-playground/index.html",
-     "bytes": 17506,
+     "bytes": 17594,
      "precached": true
     },
     {
@@ -17659,7 +17684,7 @@
     },
     {
      "path": "games/circuit-playground/pc.html",
-     "bytes": 19593,
+     "bytes": 19681,
      "precached": true
     },
     {
@@ -17805,6 +17830,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -17947,7 +17977,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14406877,
+   "bytes": 14418309,
    "bytes_complete": true
   },
   "last-line": {
@@ -17964,7 +17994,7 @@
     },
     {
      "path": "games/last-line/app-1-core.js",
-     "bytes": 3877,
+     "bytes": 4778,
      "precached": true
     },
     {
@@ -17989,12 +18019,12 @@
     },
     {
      "path": "games/last-line/app-6-kit.js",
-     "bytes": 5974,
+     "bytes": 7195,
      "precached": true
     },
     {
      "path": "games/last-line/app.js",
-     "bytes": 2709,
+     "bytes": 2759,
      "precached": true
     },
     {
@@ -18009,7 +18039,7 @@
     },
     {
      "path": "games/last-line/changelog.json",
-     "bytes": 1093,
+     "bytes": 1318,
      "precached": true
     },
     {
@@ -18024,7 +18054,7 @@
     },
     {
      "path": "games/last-line/game.py",
-     "bytes": 9420,
+     "bytes": 10945,
      "precached": true
     },
     {
@@ -18044,12 +18074,12 @@
     },
     {
      "path": "games/last-line/index.html",
-     "bytes": 18012,
+     "bytes": 18696,
      "precached": true
     },
     {
      "path": "games/last-line/info.py",
-     "bytes": 2608,
+     "bytes": 2953,
      "precached": true
     },
     {
@@ -18079,7 +18109,7 @@
     },
     {
      "path": "games/last-line/pc.html",
-     "bytes": 19782,
+     "bytes": 20466,
      "precached": true
     },
     {
@@ -18094,7 +18124,7 @@
     },
     {
      "path": "games/last-line/run.py",
-     "bytes": 9291,
+     "bytes": 10672,
      "precached": true
     },
     {
@@ -18190,6 +18220,16 @@
      "precached": true
     },
     {
+     "path": "shared/difficulty.css",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "shared/difficulty.js",
+     "bytes": 13054,
+     "precached": true
+    },
+    {
      "path": "shared/error-boundary.js",
      "bytes": 9714,
      "precached": true
@@ -18215,8 +18255,18 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/leaderboard.js",
+     "bytes": 20875,
      "precached": true
     },
     {
@@ -18372,7 +18422,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14394624,
+   "bytes": 14450468,
    "bytes_complete": true
   },
   "material-match": {
@@ -18479,7 +18529,7 @@
     },
     {
      "path": "games/material-match/index.html",
-     "bytes": 17160,
+     "bytes": 17244,
      "precached": true
     },
     {
@@ -18509,7 +18559,7 @@
     },
     {
      "path": "games/material-match/pc.html",
-     "bytes": 19064,
+     "bytes": 19148,
      "precached": true
     },
     {
@@ -18642,6 +18692,11 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
+     "precached": true
+    },
+    {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
      "precached": true
     },
     {
@@ -18792,7 +18847,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14485824,
+   "bytes": 14497248,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -18874,7 +18929,7 @@
     },
     {
      "path": "games/orbit-maths/index.html",
-     "bytes": 19296,
+     "bytes": 19377,
      "precached": true
     },
     {
@@ -18899,7 +18954,7 @@
     },
     {
      "path": "games/orbit-maths/pc.html",
-     "bytes": 21273,
+     "bytes": 21354,
      "precached": true
     },
     {
@@ -19060,6 +19115,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -19212,7 +19272,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14437096,
+   "bytes": 14448514,
    "bytes_complete": true
   },
   "overclock": {
@@ -19244,17 +19304,17 @@
     },
     {
      "path": "games/overclock/app-4-panels.js",
-     "bytes": 7016,
+     "bytes": 7139,
      "precached": true
     },
     {
      "path": "games/overclock/app-5-kit.js",
-     "bytes": 6690,
+     "bytes": 7184,
      "precached": true
     },
     {
      "path": "games/overclock/app-6-help.js",
-     "bytes": 3769,
+     "bytes": 3825,
      "precached": true
     },
     {
@@ -19264,7 +19324,7 @@
     },
     {
      "path": "games/overclock/changelog.json",
-     "bytes": 337,
+     "bytes": 580,
      "precached": true
     },
     {
@@ -19319,8 +19379,28 @@
     },
     {
      "path": "games/overclock/index.html",
-     "bytes": 18516,
+     "bytes": 19312,
      "precached": true
+    },
+    {
+     "path": "games/overclock/pc-config.json",
+     "bytes": 1475,
+     "precached": false
+    },
+    {
+     "path": "games/overclock/pc.css",
+     "bytes": 2316,
+     "precached": false
+    },
+    {
+     "path": "games/overclock/pc.html",
+     "bytes": 21469,
+     "precached": false
+    },
+    {
+     "path": "games/overclock/pc.js",
+     "bytes": 1950,
+     "precached": false
     },
     {
      "path": "games/overclock/progress.py",
@@ -19455,6 +19535,21 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
+     "path": "shared/layout-pref.js",
+     "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/leaderboard.js",
+     "bytes": 20875,
+     "precached": true
+    },
+    {
      "path": "shared/lite-mode.css",
      "bytes": 3644,
      "precached": true
@@ -19487,6 +19582,16 @@
     {
      "path": "shared/opening-screen.js",
      "bytes": 27851,
+     "precached": true
+    },
+    {
+     "path": "shared/pc-shell.css",
+     "bytes": 7277,
+     "precached": true
+    },
+    {
+     "path": "shared/pc-shell.js",
+     "bytes": 23081,
      "precached": true
     },
     {
@@ -19607,7 +19712,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14383751,
+   "bytes": 14477569,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -19674,7 +19779,7 @@
     },
     {
      "path": "games/pattern-match/index.html",
-     "bytes": 18184,
+     "bytes": 18267,
      "precached": true
     },
     {
@@ -19699,7 +19804,7 @@
     },
     {
      "path": "games/pattern-match/pc.html",
-     "bytes": 20249,
+     "bytes": 20332,
      "precached": true
     },
     {
@@ -19850,6 +19955,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -19992,7 +20102,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14385252,
+   "bytes": 14396674,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -20074,7 +20184,7 @@
     },
     {
      "path": "games/query-the-archive/index.html",
-     "bytes": 18531,
+     "bytes": 18618,
      "precached": true
     },
     {
@@ -20094,7 +20204,7 @@
     },
     {
      "path": "games/query-the-archive/pc.html",
-     "bytes": 20572,
+     "bytes": 20659,
      "precached": true
     },
     {
@@ -20255,6 +20365,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -20402,7 +20517,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14392506,
+   "bytes": 14403936,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -20479,7 +20594,7 @@
     },
     {
      "path": "games/repair-the-ships-code/index.html",
-     "bytes": 18132,
+     "bytes": 18223,
      "precached": true
     },
     {
@@ -20539,7 +20654,7 @@
     },
     {
      "path": "games/repair-the-ships-code/pc.html",
-     "bytes": 20090,
+     "bytes": 20181,
      "precached": true
     },
     {
@@ -20677,6 +20792,11 @@
     {
      "path": "shared/keyboard-shortcuts.js",
      "bytes": 7262,
+     "precached": true
+    },
+    {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
      "precached": true
     },
     {
@@ -20822,7 +20942,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14418628,
+   "bytes": 14430066,
    "bytes_complete": true
   },
   "fog-rescue": {
@@ -20884,7 +21004,7 @@
     },
     {
      "path": "games/fog-rescue/index.html",
-     "bytes": 16073,
+     "bytes": 16153,
      "precached": true
     },
     {
@@ -20904,7 +21024,7 @@
     },
     {
      "path": "games/fog-rescue/pc.html",
-     "bytes": 18103,
+     "bytes": 18183,
      "precached": true
     },
     {
@@ -21060,6 +21180,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -21202,7 +21327,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14360622,
+   "bytes": 14372038,
    "bytes_complete": true
   },
   "water-works": {
@@ -21264,7 +21389,7 @@
     },
     {
      "path": "games/water-works/index.html",
-     "bytes": 16648,
+     "bytes": 16729,
      "precached": true
     },
     {
@@ -21294,7 +21419,7 @@
     },
     {
      "path": "games/water-works/pc.html",
-     "bytes": 18712,
+     "bytes": 18793,
      "precached": true
     },
     {
@@ -21460,6 +21585,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -21602,7 +21732,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14404298,
+   "bytes": 14415716,
    "bytes_complete": true
   },
   "derelict-garden": {
@@ -21659,7 +21789,7 @@
     },
     {
      "path": "games/derelict-garden/index.html",
-     "bytes": 17127,
+     "bytes": 17212,
      "precached": true
     },
     {
@@ -21679,7 +21809,7 @@
     },
     {
      "path": "games/derelict-garden/pc.html",
-     "bytes": 19111,
+     "bytes": 19196,
      "precached": true
     },
     {
@@ -21845,6 +21975,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -21987,7 +22122,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14399038,
+   "bytes": 14410464,
    "bytes_complete": true
   },
   "memory-archivist": {
@@ -22049,7 +22184,7 @@
     },
     {
      "path": "games/memory-archivist/index.html",
-     "bytes": 17460,
+     "bytes": 17546,
      "precached": true
     },
     {
@@ -22099,7 +22234,7 @@
     },
     {
      "path": "games/memory-archivist/pc.html",
-     "bytes": 19397,
+     "bytes": 19483,
      "precached": true
     },
     {
@@ -22215,6 +22350,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -22357,7 +22497,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14386947,
+   "bytes": 14398375,
    "bytes_complete": true
   },
   "anomaly-catalogue": {
@@ -22419,7 +22559,7 @@
     },
     {
      "path": "games/anomaly-catalogue/index.html",
-     "bytes": 17576,
+     "bytes": 17663,
      "precached": true
     },
     {
@@ -22439,7 +22579,7 @@
     },
     {
      "path": "games/anomaly-catalogue/pc.html",
-     "bytes": 19575,
+     "bytes": 19662,
      "precached": true
     },
     {
@@ -22615,6 +22755,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -22757,7 +22902,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14396551,
+   "bytes": 14407981,
    "bytes_complete": true
   },
   "food-bank": {
@@ -22829,7 +22974,7 @@
     },
     {
      "path": "games/food-bank/index.html",
-     "bytes": 17166,
+     "bytes": 17245,
      "precached": true
     },
     {
@@ -22854,7 +22999,7 @@
     },
     {
      "path": "games/food-bank/pc.html",
-     "bytes": 19232,
+     "bytes": 19311,
      "precached": true
     },
     {
@@ -23020,6 +23165,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -23162,7 +23312,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14449322,
+   "bytes": 14460736,
    "bytes_complete": true
   },
   "housing-board": {
@@ -23234,7 +23384,7 @@
     },
     {
      "path": "games/housing-board/index.html",
-     "bytes": 16845,
+     "bytes": 16928,
      "precached": true
     },
     {
@@ -23254,7 +23404,7 @@
     },
     {
      "path": "games/housing-board/pc.html",
-     "bytes": 18794,
+     "bytes": 18877,
      "precached": true
     },
     {
@@ -23420,6 +23570,11 @@
      "precached": true
     },
     {
+     "path": "shared/last-played.js",
+     "bytes": 11256,
+     "precached": true
+    },
+    {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
      "precached": true
@@ -23562,7 +23717,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14390482,
+   "bytes": 14401904,
    "bytes_complete": true
   },
   "trade-empire": {
