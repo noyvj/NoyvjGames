@@ -50,11 +50,12 @@ def tile(case, item, change, hinted):
             "was": item["label"] if relabelled else "", "removed": removed, "when": when_words(item), "hinted": item["id"] in hinted}
 
 
-def case_view(p):
+def case_view(p, top=3):
     c, a = p.case, p.attempt
     base = models.run(c)
     change = a["change"]
-    hinted = c["look"] if a["rung"] >= 2 else []
+    rung = min(a["rung"], top)
+    hinted = c["look"] if rung >= 2 else []
     idx = cases.ORDER.index(c["id"])
     chapter = cases.CHAPTERS[cases.CHAPTER_OF[c["id"]]]
     shown = None
@@ -73,7 +74,7 @@ def case_view(p):
         "spares": [dict(tile(c, e, None, []), added=e["id"] == added) for e in c["spares"]],
         "verdict_ok": a["verdict_ok"], "solved": a["solved"], "best": p.best.get(c["id"], 0),
         "best_name": progress.MARKS.get(p.best.get(c["id"], 0), ""),
-        "choices": [], "rung": a["rung"], "can_show": a["rung"] >= 3 and bool(c["kind"]),
+        "choices": [], "rung": rung, "can_show": rung >= 3 and bool(c["kind"]),
         "hints": {"nudge": c["nudge"], "hint": c["hint"], "answer": answer_text(c)},
         "result": None,
     }
