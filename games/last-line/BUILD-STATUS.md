@@ -8,6 +8,8 @@ Updated after every milestone. Read `planning/last-line-plan.md`, `CLAUDE.md` he
 
 - M8 leaderboard (opt-in, `app/boards.py`; reaches players once the backend redeploys) and Easy/Normal/Hard (lives only).
 
+- R4-LLPC-1 to 10 and R4-LLMO-1 to 10 (Desktop extras and phone layout; see the file map in `CLAUDE.md`). Checked headless at 320px, 390px and 1280px, touch gestures by synthetic events only, not on a real phone.
+
 ## Not done, on purpose
 - M11 hub registration (`register.json` is ready; `scripts/register_game.py last-line`; add `last-played.js` then).
 - M12 pass 2: prune verb, more towers and enemies, scouting upgrade, second growth style, weekly seed board, visual pass.

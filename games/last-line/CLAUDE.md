@@ -34,6 +34,11 @@ the stored three-star plans hold on every level (tested). A run that has not sta
 
 ## File map
 - Engine (no DOM): `grid.py`, `maze.py`, `pads.py`, `hedge.py`, `waves.py`, `sim.py`, `run.py`, `campaign.py`, `progress.py`, `achievements.py`, `info.py`, `view.py`, `content.py`; `game.py` is the entry point. Seeds come from `shared/seed.py`, loaded into Pyodide by `app.js`.
+- Desktop and phone extras (R4-LLPC, R4-LLMO): `app-marks.js` (range rings, hover card), `app-zoom.js` (zoom, pan, minimap, pinch, swipe, double
+  tap), `app-pc-*.js` (menu, keys and ghost, routes, group upgrade, wave notes, build orders), `app-phone-*.js` (sheet, wave card, fast-forward chip,
+  long press), `phone.css` (all under 640px and never on the Desktop page), `orders.py` (build orders, kept in `meta.orders`). Engine actions added:
+  `peek` (small reply, changes nothing), `upgrade_many`, `save_order`, `play_order`. Swipes and drags only look or select; spending is always a
+  button, key or click. A tap near a plinth counts on a phone.
 - Data: `towers.json`, `enemies.json`, `waves.json`, `levels.json` (flat in this folder, not `content/`, so the hub's precache picks them up).
 - Page: `index.html`, `style.css`, `board.css`, `settings.js`, `app-1-core.js` ... `app-6-kit.js`, `app.js`. `pc.html` is generated from `index.html` + `pc-config.json` (never edit by hand).
 - Tools: `tools/bot.py` (greedy player, balance), `tools/solve_campaign.py` (writes `tests/plans.json`, the three-star proofs: re-run after any change to towers, enemies, levels, the generator or the simulator), `tools/mapdump.py`.
