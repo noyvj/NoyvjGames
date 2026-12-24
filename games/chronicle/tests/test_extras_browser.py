@@ -50,3 +50,46 @@ def test_hover_card_gives_publishers_only_until_a_moment_is_found(base):
         assert page.locator("#hover-card a").count() >= 3
         assert page.page_errors == []
         browser.close()
+
+
+def web_page(p, base):
+    browser, page = start(p, base)
+    for _ in range(14):
+        page.evaluate(SOLVE)
+        page.evaluate("window.ChronicleApp.act({action: 'next'})")
+        page.evaluate("""() => { const A = window.ChronicleApp;
+          const s = A.view.sections.find(s => s.unlocked && !s.cleared);
+          if (s && s.id !== A.view.puzzle.section) A.act({action: 'start', section: s.id}); }""")
+    page.evaluate("window.ChronicleApp.act({action: 'mode', mode: 'web'})")
+    page.wait_for_selector("#web-cards .web-card")
+    return browser, page
+
+
+def test_the_cause_web_is_a_canvas_where_cards_move_and_a_dragged_handle_draws_a_thread(base):
+    with sync_playwright() as p:
+        browser, page = web_page(p, base)
+        assert page.locator("#web-cards.web-canvas .thread-handle").count() >= 3
+        card = page.locator("#web-cards .web-card").first
+        card.scroll_into_view_if_needed()
+        before = card.bounding_box()
+        page.mouse.move(before["x"] + 60, before["y"] + 30)
+        page.mouse.down()
+        page.mouse.move(before["x"] + 90, before["y"] + 130, steps=5)
+        page.mouse.up()
+        after = page.locator("#web-cards .web-card").first.bounding_box()
+        assert after["y"] > before["y"] + 50
+        assert page.locator("#web-cards .web-card[aria-pressed='true']").count() == 0
+        page.locator("#web-cards .web-card").first.focus()
+        page.keyboard.press("Shift+ArrowRight")
+        assert page.locator("#web-cards .web-card").first.bounding_box()["x"] > after["x"]
+        h = page.locator("#web-cards .thread-handle").first.bounding_box()
+        t = page.locator("#web-cards .web-card").nth(1).bounding_box()
+        page.mouse.move(h["x"] + 10, h["y"] + 10)
+        page.mouse.down()
+        page.mouse.move(t["x"] + 40, t["y"] + 40, steps=8)
+        page.mouse.up()
+        assert page.locator(".canvas-threads .thread-line").count() == 1
+        page.click("#web-view-button")
+        assert page.locator("#web-cards.web-canvas").count() == 0
+        assert page.page_errors == []
+        browser.close()

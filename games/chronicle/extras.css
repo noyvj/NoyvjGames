@@ -16,3 +16,15 @@
 /* the hover card on an event */
 .hover-card { position: fixed; z-index: 900; width: min(22rem, calc(100vw - 16px)); max-height: 60vh; overflow: auto; background: var(--panel); border: 2px solid var(--edge); border-radius: 10px; padding: 0.6rem 0.8rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); font-size: 0.85rem; }
 .hover-card p { margin: 0.2rem 0; }
+
+/* cause web canvas */
+.web-cards.web-canvas { display: block; position: relative; height: 28rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px var(--surface); padding: 0; cursor: grab; touch-action: none; }
+.web-canvas .web-item { position: absolute; width: 190px; z-index: 1; }
+.web-canvas .web-card { width: 100%; min-height: 112px; cursor: move; background: var(--btn); }
+.web-canvas .canvas-layer { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0; pointer-events: none; }
+.thread-handle { position: absolute; right: -10px; top: 40%; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent-ink); background: var(--panel); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; cursor: crosshair; user-select: none; }
+.canvas-threads .thread-line { stroke: var(--accent-ink); stroke-width: 3; }
+.canvas-threads .thread-line.contributing { stroke-dasharray: 9 6; }
+.canvas-threads .thread-line.tried { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.canvas-threads .thread-line.drawing { stroke-dasharray: 4 4; }
+.canvas-on #web-diagram { display: none; }

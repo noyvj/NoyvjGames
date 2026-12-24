@@ -180,6 +180,7 @@
     <p id="web-meta" class="note"></p>
     <div id="web-board">
       <p class="note">Which moment helped lead to which? Pick the earlier moment (the cause), then the moment it led to. The game confirms a thread only if this set's sources link the two, and says how strong the evidence is. Most moments have several causes, so a moment can end more than one thread. Moments are listed earliest first.</p>
+      <button id="web-view-button" type="button" class="small-btn" hidden>List view</button>
       <ol id="web-cards" class="web-cards" aria-label="Moments on the board, earliest first"></ol>
       <div id="web-diagram" class="web-diagram"></div>
       <h3 id="web-threads-heading">Threads</h3>
@@ -305,6 +306,7 @@
 <script src="app-5-kit.js"></script>
 <script src="app-6-timeline.js"></script>
 <script src="app-7-hover.js"></script>
+<script src="app-8-canvas.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -329,6 +331,7 @@
       "I on a focused moment: show its evidence card (on a computer, pointing at it does the same)",
       "Delete or Backspace on a filled slot: return its card to the tray",
       "Escape with a card picked up: put it down again",
+      "Cause web on a computer: drag cards to arrange them, drag the arrow handle onto another card to draw a thread; Shift with the arrow keys moves a focused card",
       "Cause web: press a moment's number to pick it as the cause, then another number for the moment it led to",
       "Myth or record: with a statement focused, press 1, 2 or 3 to sort it as documented, disputed or traditional but doubtful",
       "Whose account?: with a question focused, press 1 to 5 to choose that option",
