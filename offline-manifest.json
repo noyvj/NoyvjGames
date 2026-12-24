@@ -26299,12 +26299,12 @@
     },
     {
      "path": "games/undersleep/app-1-core.js",
-     "bytes": 4692,
+     "bytes": 5251,
      "precached": true
     },
     {
      "path": "games/undersleep/app-2-plan.js",
-     "bytes": 12886,
+     "bytes": 14085,
      "precached": true
     },
     {
@@ -26314,7 +26314,7 @@
     },
     {
      "path": "games/undersleep/app-4-kit.js",
-     "bytes": 8433,
+     "bytes": 8421,
      "precached": true
     },
     {
@@ -26328,13 +26328,108 @@
      "precached": true
     },
     {
+     "path": "games/undersleep/app-pc-compare.js",
+     "bytes": 3583,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-keys.js",
+     "bytes": 2753,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-map.js",
+     "bytes": 2241,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-menu.js",
+     "bytes": 4046,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-plan.js",
+     "bytes": 3388,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-receipts.js",
+     "bytes": 890,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-room.js",
+     "bytes": 3600,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-slots.js",
+     "bytes": 3445,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-pc-week.js",
+     "bytes": 4754,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-cards.js",
+     "bytes": 3157,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-dim.js",
+     "bytes": 1942,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-feel.js",
+     "bytes": 1697,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-now.js",
+     "bytes": 2694,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-pages.js",
+     "bytes": 4045,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-ring.js",
+     "bytes": 4631,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-run.js",
+     "bytes": 1774,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-thumb.js",
+     "bytes": 627,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/app-phone-undo.js",
+     "bytes": 1137,
+     "precached": true
+    },
+    {
      "path": "games/undersleep/app.js",
-     "bytes": 4664,
+     "bytes": 4951,
      "precached": true
     },
     {
      "path": "games/undersleep/art.py",
-     "bytes": 10569,
+     "bytes": 11768,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/blockjobs.py",
+     "bytes": 2403,
      "precached": true
     },
     {
@@ -26343,8 +26438,18 @@
      "precached": true
     },
     {
+     "path": "games/undersleep/cards.py",
+     "bytes": 3835,
+     "precached": true
+    },
+    {
      "path": "games/undersleep/changelog.json",
-     "bytes": 233,
+     "bytes": 697,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/compare.py",
+     "bytes": 1411,
      "precached": true
     },
     {
@@ -26354,7 +26459,7 @@
     },
     {
      "path": "games/undersleep/day.py",
-     "bytes": 8754,
+     "bytes": 9452,
      "precached": true
     },
     {
@@ -26379,17 +26484,17 @@
     },
     {
      "path": "games/undersleep/game.py",
-     "bytes": 3345,
+     "bytes": 4105,
      "precached": true
     },
     {
      "path": "games/undersleep/hints.py",
-     "bytes": 5399,
+     "bytes": 5597,
      "precached": true
     },
     {
      "path": "games/undersleep/index.html",
-     "bytes": 19763,
+     "bytes": 26175,
      "precached": true
     },
     {
@@ -26404,17 +26509,17 @@
     },
     {
      "path": "games/undersleep/pc-config.json",
-     "bytes": 1287,
+     "bytes": 1632,
      "precached": false
     },
     {
      "path": "games/undersleep/pc.css",
-     "bytes": 3124,
+     "bytes": 8897,
      "precached": true
     },
     {
      "path": "games/undersleep/pc.html",
-     "bytes": 21704,
+     "bytes": 28511,
      "precached": true
     },
     {
@@ -26433,18 +26538,33 @@
      "precached": true
     },
     {
+     "path": "games/undersleep/phone.css",
+     "bytes": 6549,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/receipts.py",
+     "bytes": 1472,
+     "precached": true
+    },
+    {
      "path": "games/undersleep/register.json",
-     "bytes": 3469,
+     "bytes": 4157,
      "precached": false
     },
     {
      "path": "games/undersleep/render.py",
-     "bytes": 4578,
+     "bytes": 9225,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/rooms.py",
+     "bytes": 4582,
      "precached": true
     },
     {
      "path": "games/undersleep/runs.py",
-     "bytes": 5227,
+     "bytes": 5964,
      "precached": true
     },
     {
@@ -26468,6 +26588,11 @@
      "precached": true
     },
     {
+     "path": "games/undersleep/slots.py",
+     "bytes": 1788,
+     "precached": true
+    },
+    {
      "path": "games/undersleep/sources.json",
      "bytes": 595,
      "precached": true
@@ -26479,7 +26604,7 @@
     },
     {
      "path": "games/undersleep/style.css",
-     "bytes": 13330,
+     "bytes": 13512,
      "precached": true
     },
     {
@@ -26493,8 +26618,18 @@
      "precached": true
     },
     {
+     "path": "games/undersleep/undo.py",
+     "bytes": 1739,
+     "precached": true
+    },
+    {
      "path": "games/undersleep/view.py",
-     "bytes": 6261,
+     "bytes": 6848,
+     "precached": true
+    },
+    {
+     "path": "games/undersleep/week.py",
+     "bytes": 4937,
      "precached": true
     },
     {
@@ -26727,7 +26862,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14452145,
+   "bytes": 14562795,
    "bytes_complete": true
   },
   "terminal-logs": {

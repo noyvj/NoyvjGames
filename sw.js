@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 187;
+const SW_VERSION = 188;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,33 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/undersleep/app-pc-compare.js",
+  "games/undersleep/app-pc-keys.js",
+  "games/undersleep/app-pc-map.js",
+  "games/undersleep/app-pc-menu.js",
+  "games/undersleep/app-pc-plan.js",
+  "games/undersleep/app-pc-receipts.js",
+  "games/undersleep/app-pc-room.js",
+  "games/undersleep/app-pc-slots.js",
+  "games/undersleep/app-pc-week.js",
+  "games/undersleep/app-phone-cards.js",
+  "games/undersleep/app-phone-dim.js",
+  "games/undersleep/app-phone-feel.js",
+  "games/undersleep/app-phone-now.js",
+  "games/undersleep/app-phone-pages.js",
+  "games/undersleep/app-phone-ring.js",
+  "games/undersleep/app-phone-run.js",
+  "games/undersleep/app-phone-thumb.js",
+  "games/undersleep/app-phone-undo.js",
+  "games/undersleep/blockjobs.py",
+  "games/undersleep/cards.py",
+  "games/undersleep/compare.py",
+  "games/undersleep/phone.css",
+  "games/undersleep/receipts.py",
+  "games/undersleep/rooms.py",
+  "games/undersleep/slots.py",
+  "games/undersleep/undo.py",
+  "games/undersleep/week.py",
   "games/champ-de-mots/champ-ui.js",
   "games/champ-de-mots/champ_desk.py",
   "games/champ-de-mots/champ_gendergarden.py",

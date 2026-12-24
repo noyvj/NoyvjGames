@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 445/992 items checked off (44.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 465/992 items checked off (46.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -30,8 +30,6 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | CLPC. Chronicle: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | CLMO. Chronicle: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
-| UNPC. Undersleep: PC view | 0/10 | 0% | ░░░░░░░░░░ |
-| UNMO. Undersleep: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | LLPC. Last Line: PC view | 0/10 | 0% | ░░░░░░░░░░ |
 | LLMO. Last Line: mobile view | 0/10 | 0% | ░░░░░░░░░░ |
 | OCPC. Overclock: PC view | 0/10 | 0% | ░░░░░░░░░░ |
@@ -70,8 +68,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 43 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 429/429 | 100% | ██████████ |
-| **All sections** | **445/992** | **44.9%** | ████░░░░░░ |
+| **Done: 45 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, UNPC, UNMO, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 449/449 | 100% | ██████████ |
+| **All sections** | **465/992** | **46.9%** | █████░░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1278,31 +1276,31 @@ Parked in LATER.md (you said later): PX-25.
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-UNPC-1: (big) Show a rectangular 24-hour strip below the ring with the circadian curve behind it, linked so dragging a block on one moves it on the other. You plan on whichever view you prefer. [local AI: after the game is built]
-- [ ] R4-UNPC-2: (small) Show a hover card on a block with its fit score, meter effects and the effect on its neighbours. You see why a placement works. [local AI: after the game is built]
-- [ ] R4-UNPC-3: (small) Add a right-click menu on a block with Duplicate to tomorrow, Lock and Split. Block jobs sit at the cursor. [local AI: after the game is built]
-- [ ] R4-UNPC-4: (big) Add a week view with seven small rings side by side that you copy and paste blocks between with Ctrl+C and Ctrl+V. You can plan a routine rather than one day. [local AI: after the game is built]
-- [ ] R4-UNPC-5: (small) Let arrow keys nudge a selected block by 15 minutes and Shift plus an arrow by an hour, with Tab to select the next block. A plan can be adjusted from the keyboard. [local AI: after the game is built]
-- [ ] R4-UNPC-6: (big) Let you drag furniture and keepsakes around the cosy home on a snapping grid, with a hover note on how each item looks to its owner. The room becomes yours. [local AI: after the game is built]
-- [ ] R4-UNPC-7: (small) Let number keys switch between characters in story mode and show two days side by side. You can compare people's rhythms. [local AI: after the game is built]
-- [ ] R4-UNPC-8: (small) Add save slots with each character's portrait, day count and rhythm score. Loading looks like a PC game character menu. [local AI: after the game is built]
-- [ ] R4-UNPC-9: (small) Show past debrief receipts as a scrolling docked list. You can browse the funny days. [local AI: after the game is built]
-- [ ] R4-UNPC-10: (small) Add a mini-map of the house with room icons that you click to jump the home view. Large homes stay easy to navigate. [local AI: after the game is built]
+- [x] R4-UNPC-1: (big) Show a rectangular 24-hour strip below the ring with the circadian curve behind it, linked so dragging a block on one moves it on the other. You plan on whichever view you prefer. [local AI: after the game is built]
+- [x] R4-UNPC-2: (small) Show a hover card on a block with its fit score, meter effects and the effect on its neighbours. You see why a placement works. [local AI: after the game is built]
+- [x] R4-UNPC-3: (small) Add a right-click menu on a block with Duplicate to tomorrow, Lock and Split. Block jobs sit at the cursor. [local AI: after the game is built]
+- [x] R4-UNPC-4: (big) Add a week view with seven small rings side by side that you copy and paste blocks between with Ctrl+C and Ctrl+V. You can plan a routine rather than one day. [local AI: after the game is built]
+- [x] R4-UNPC-5: (small) Let arrow keys nudge a selected block by 15 minutes and Shift plus an arrow by an hour, with Tab to select the next block. A plan can be adjusted from the keyboard. [local AI: after the game is built]
+- [x] R4-UNPC-6: (big) Let you drag furniture and keepsakes around the cosy home on a snapping grid, with a hover note on how each item looks to its owner. The room becomes yours. [local AI: after the game is built]
+- [x] R4-UNPC-7: (small) Let number keys switch between characters in story mode and show two days side by side. You can compare people's rhythms. [local AI: after the game is built]
+- [x] R4-UNPC-8: (small) Add save slots with each character's portrait, day count and rhythm score. Loading looks like a PC game character menu. [local AI: after the game is built]
+- [x] R4-UNPC-9: (small) Show past debrief receipts as a scrolling docked list. You can browse the funny days. [local AI: after the game is built]
+- [x] R4-UNPC-10: (small) Add a mini-map of the house with room icons that you click to jump the home view. Large homes stay easy to navigate. [local AI: after the game is built]
 
 ## UNMO. Undersleep: mobile view
 
 10 ideas on the sheet: 10 yes, 0 no, 0 later, 0 not answered yet.
 
-- [ ] R4-UNMO-1: (big) Show the ring with large handles on each block, and tap an empty arc to open a block picker sheet. Planning a day works with a thumb. [local AI: after the game is built]
-- [ ] R4-UNMO-2: (small) Add a draggable "now" marker on the ring that you move with one finger to read the curve at any hour. You read the day by touch. [local AI: after the game is built]
-- [ ] R4-UNMO-3: (small) Show debrief receipts as swipeable story cards, one per beat. A day's summary is a short flick. [local AI: after the game is built]
-- [ ] R4-UNMO-4: (small) Add a soft thump when a block snaps onto a good-fit hour, where the browser allows. Good fit is felt. [local AI: after the game is built]
-- [ ] R4-UNMO-5: (small) Open the block picker with a swipe up from the ring and close it with a swipe down. The picker stays out of the way. [local AI: after the game is built]
-- [ ] R4-UNMO-6: (small) Make Run Day a wide button at the bottom with a confirm tick. The main action is easy to reach and hard to hit by mistake. [local AI: after the game is built]
-- [ ] R4-UNMO-7: (small) Keep an undo bar for the last block placed or moved at the bottom. Mistakes are cheap. [local AI: after the game is built]
-- [ ] R4-UNMO-8: (small) Let you swipe between characters' days as full-screen pages. Story mode becomes a card flick. [local AI: after the game is built]
-- [ ] R4-UNMO-9: (small) Add a dim night theme matched to the character's rhythm. Bed-time planning is easy on the eyes. [local AI: after the game is built]
-- [ ] R4-UNMO-10: (small) Show a small cosy-room thumbnail in the header that opens the home view with a tap. Your decorated space is one tap away. [local AI: after the game is built]
+- [x] R4-UNMO-1: (big) Show the ring with large handles on each block, and tap an empty arc to open a block picker sheet. Planning a day works with a thumb. [local AI: after the game is built]
+- [x] R4-UNMO-2: (small) Add a draggable "now" marker on the ring that you move with one finger to read the curve at any hour. You read the day by touch. [local AI: after the game is built]
+- [x] R4-UNMO-3: (small) Show debrief receipts as swipeable story cards, one per beat. A day's summary is a short flick. [local AI: after the game is built]
+- [x] R4-UNMO-4: (small) Add a soft thump when a block snaps onto a good-fit hour, where the browser allows. Good fit is felt. [local AI: after the game is built]
+- [x] R4-UNMO-5: (small) Open the block picker with a swipe up from the ring and close it with a swipe down. The picker stays out of the way. [local AI: after the game is built]
+- [x] R4-UNMO-6: (small) Make Run Day a wide button at the bottom with a confirm tick. The main action is easy to reach and hard to hit by mistake. [local AI: after the game is built]
+- [x] R4-UNMO-7: (small) Keep an undo bar for the last block placed or moved at the bottom. Mistakes are cheap. [local AI: after the game is built]
+- [x] R4-UNMO-8: (small) Let you swipe between characters' days as full-screen pages. Story mode becomes a card flick. [local AI: after the game is built]
+- [x] R4-UNMO-9: (small) Add a dim night theme matched to the character's rhythm. Bed-time planning is easy on the eyes. [local AI: after the game is built]
+- [x] R4-UNMO-10: (small) Show a small cosy-room thumbnail in the header that opens the home view with a tap. Your decorated space is one tap away. [local AI: after the game is built]
 
 ## LL. Last Line: general ideas
 
