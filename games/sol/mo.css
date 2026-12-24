@@ -69,3 +69,8 @@ html[data-carousel="on"] .achievement-toast { bottom: 135px; }
     border: 1px solid rgba(90, 111, 176, 0.6); background: transparent; color: inherit; }
 }
 .research-node.sol-swipe-ready { outline: 3px solid #5ad18a; }
+
+/* "Back where you were" chip. */
+#sol-back-chip { position: fixed; top: 3.2rem; left: 50%; transform: translateX(-50%); z-index: 10001; width: max-content; max-width: 90vw; display: flex; align-items: center;
+  gap: 0.4rem; background: #171a29; color: #eaeaf0; border: 1px solid #5a6fb0; border-radius: 999px; padding: 0.1rem 0.2rem 0.1rem 0.9rem; font-size: 0.82rem; }
+#sol-back-chip button { min-width: 44px; min-height: 44px; background: transparent; color: inherit; border: 0; cursor: pointer; }

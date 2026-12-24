@@ -94,6 +94,10 @@ def ui_data_json():
     })
 
 
+def ui_load_count():
+    return runstate.load_count
+
+
 def ui_travel(planet):
     """The same travel as the buttons; False when the world is locked."""
     if planet not in PLANETS:
