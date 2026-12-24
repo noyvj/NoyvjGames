@@ -8,7 +8,7 @@
   function renderGoals() {
     var list = $("goals-list");
     if (!changed(list, "g" + A.view.goals.map(function (g) { return g.id + g.have; }).join(","))) return;
-    if (!A.view.goals.length) { list.appendChild(el("li", null, "Every goal is done. Heron is ready.")); return; }
+    if (!A.view.goals.length) { list.appendChild(el("li", null, "Every achievement is earned. Heron thanks you.")); return; }
     A.view.goals.forEach(function (g) {
       var li = el("li");
       li.appendChild(el("strong", null, g.label + ": "));

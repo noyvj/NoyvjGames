@@ -80,3 +80,28 @@ for s in catalog.ALL:
         assert page.locator(".om-flame").count() == 1 and "again" in page.inner_text("#launch-button")
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_an_achievement_toast_the_panel_and_a_real_figures_sheet(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, 900, 900)
+        page.fill("#answer-input", "45")
+        page.press("#answer-input", "Enter")
+        page.wait_for_selector("#toast.on")
+        assert "First Tick" in page.inner_text("#toast")
+        assert "(1/14)" in page.inner_text("#achievements-toggle-button")
+        page.click("#achievements-toggle-button")
+        assert page.locator("#achievements-list li").count() == 14
+        page.click('[data-sheet="r3"]')
+        assert "NIST" in page.inner_text("#sheet-sources")
+        page.locator("#calculator summary").click()
+        page.fill("#calc-input", "384400 / 299792.458")
+        page.press("#calc-input", "Enter")
+        assert page.inner_text("#calc-output").startswith("= 1.28222")
+        page.fill("#answer-input", "1.3")
+        page.click("#check-button")
+        page.wait_for_selector("#ticked-note:visible")
+        page.set_viewport_size({"width": 320, "height": 700})
+        assert page.evaluate("document.documentElement.scrollWidth <= 320")
+        assert not page.page_errors, page.page_errors
+        browser.close()

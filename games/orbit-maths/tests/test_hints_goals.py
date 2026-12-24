@@ -6,7 +6,6 @@ import pytest
 
 import catalog
 import game
-import goals
 import hints
 import notebook
 
@@ -66,10 +65,9 @@ def test_every_sheet_has_an_answer_rung_that_really_answers_it():
 
 def test_three_goals_show_and_move_on():
     view = call({"action": "open"})
-    assert [g["id"] for g in view["goals"]] == ["first", "ten", "stage"]
+    assert [g["id"] for g in view["goals"]] == ["first_tick", "ten_ticks", "stage_lit"]
     view = call({"action": "answer", "text": "45"})
-    assert [g["id"] for g in view["goals"]] == ["ten", "stage", "first_tries"] and view["pages"] == 1
-    assert goals.next_goals({"ticked": 99, "best_stage": 8, "first": 99, "pages": 99, "stages_lit": 9, "practice": 99, "launched": 1}) == []
+    assert [g["id"] for g in view["goals"]] == ["ten_ticks", "stage_lit", "rocket_standing"] and view["pages"] == 1
 
 
 def test_notebook_pages_fill_from_ticked_sheets():

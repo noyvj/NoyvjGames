@@ -43,6 +43,18 @@
     rem.hidden = !s.reminders.length;
     setText(rem, s.reminders.length ? "Reminder: " + s.reminders.join("; ") + "." : "");
     setText($("sheet-ask"), s.ask);
+    var src = $("sheet-sources");
+    src.hidden = !s.sources.length;
+    if (changed(src, s.id)) {
+      if (s.sources.length) src.appendChild(document.createTextNode("Figures from "));
+      s.sources.forEach(function (source, i) {
+        if (i) src.appendChild(document.createTextNode(" and "));
+        var a = el("a", null, source.title + " (" + source.publisher + ")");
+        a.href = source.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        src.appendChild(a);
+        src.appendChild(document.createTextNode(", read " + source.date_read));
+      });
+    }
     setText($("unit-word"), s.unit_word);
     var number = s.kind === "number";
     $("answer-form").hidden = s.ticked || !number;
@@ -215,6 +227,12 @@
       var result = A.send({ action: "practice_new" });
       if (result) setFeedback(result.message, "");
     });
+    $("real-list").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-sheet]");
+      if (!btn) return;
+      A.send({ action: "sheet", id: btn.getAttribute("data-sheet") });
+      $("sheet-panel").focus();
+    });
     $("stage-list").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-sheet]");
       if (!btn) return;
@@ -238,5 +256,17 @@
       list.appendChild(btn);
     });
   }
-  A.renderers.push(renderSheet, renderCalc, renderList, renderPad, renderPractice);
+  function renderReal() {
+    var holder = $("real-list");
+    if (!changed(holder, A.view.real.map(function (x) { return (x.ticked ? "1" : "0") + (x.current ? "c" : ""); }).join(""))) return;
+    A.view.real.forEach(function (sheet) {
+      var btn = el("button", "sheet-btn" + (sheet.ticked ? " ticked" : "") + (sheet.current ? " current" : ""), sheet.ticked ? "\u2713" + sheet.number : "R" + sheet.number);
+      btn.type = "button";
+      btn.setAttribute("data-sheet", sheet.id);
+      btn.setAttribute("aria-label", "Real figures sheet " + sheet.number + ", " + sheet.title + (sheet.ticked ? ", ticked" : ", not ticked yet"));
+      if (sheet.current) btn.setAttribute("aria-current", "true");
+      holder.appendChild(btn);
+    });
+  }
+  A.renderers.push(renderReal, renderSheet, renderCalc, renderList, renderPad, renderPractice);
 })();

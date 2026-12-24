@@ -21,11 +21,11 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 import calc
 import catalog
 import check
 import gen
-import goals
 import hints
 import info
 import notebook
@@ -68,6 +68,7 @@ class Game:
         self.practice = practice_pad.Practice()
         self.practice_first = 0   # practice sheets answered right first time
         self.launched = False
+        self.answers_seen = False  # the third hint step has been opened on some sheet (the Second Opinion achievement)
         self.calc_result = None   # the last calculation (not saved)
 
     # ---- sheets ------------------------------------------------------------------------------------------------------
@@ -82,6 +83,8 @@ class Game:
         return sheet["id"] in self.ticked
 
     def label_of(self, sheet):
+        if sheet.get("real"):
+            return "Real figures, sheet %d of %d" % (sheet["number"], len(catalog.REAL))
         if sheet.get("practice"):
             return "Practice Pad, %s, sheet %d (seed %s)" % (catalog.STAGES[sheet["stage"]]["name"], sheet["number"], self.practice.seed)
         return "Stage %d %s, item %d of %d" % (sheet["stage"] + 1, catalog.STAGES[sheet["stage"]]["name"], sheet["number"], catalog.PER_STAGE)
@@ -129,11 +132,12 @@ class Game:
         return self.view("Liftoff. Heron is away, and every number on the checklist holds. Nicely done, numbers clerk.")
 
     def next_sheet(self):
-        ids = [s["id"] for s in catalog.ALL]
+        group = catalog.REAL if self.current.startswith("r") else catalog.ALL
+        ids = [s["id"] for s in group]
         start = ids.index(self.current) + 1 if self.current in ids else 0
         waiting = [i for i in ids[start:] + ids[:start] if i not in self.ticked]
         if not waiting:
-            return self.view("Every item on the checklist is ticked.", ok=False)
+            return self.view("Every sheet in this set is ticked.", ok=False)
         return self.open_sheet(waiting[0])
 
     # ---- answering ----------------------------------------------------------------------------------------------------
@@ -172,6 +176,8 @@ class Game:
         said = sheet["answer"] if sheet["kind"] == "pick" else units.with_word(sheet["answer"], sheet["unit"])
         if sheet.get("practice"):
             return self.view("Right: %s. Practice sheets solved: %d." % (said, self.practice.solved))
+        if sheet.get("real"):
+            return self.view("Ticked. That is %s." % said)
         lit = sum(1 for s in catalog.in_stage(sheet["stage"]) if s["id"] in self.ticked) == catalog.PER_STAGE
         tail = "The whole %s stage is lit." % catalog.STAGES[sheet["stage"]]["name"] if lit else "Part of the rocket lights up."
         return self.view("Ticked. That is %s. %s" % (said, tail))
@@ -197,6 +203,8 @@ class Game:
                 return self.view("Hard has no answer step. The Difficulty panel can switch to Normal or Easy if you want it.", ok=False)
             return self.view("That is every hint there is for this item.", ok=False)
         self.rungs[sid] = new
+        if new >= 3:
+            self.answers_seen = True
         self.hints_used = min(MAX_COUNT, self.hints_used + 1)
         words = {1: "Nudge opened.", 2: "Hint opened.", 3: "Answer opened: the method is shown."}[new]
         if new == 2 and rung == 0:
@@ -210,7 +218,10 @@ class Game:
     def facts(self):
         """The numbers the goals and the achievements are read from."""
         counts = self.stage_counts()
-        return {"ticked": len([i for i in self.ticked if i in catalog.BY_ID]), "best_stage": max(counts),
+        checklist = {s["id"] for s in catalog.ALL}
+        return {"ticked": sum(1 for i in self.ticked if i in checklist), "best_stage": max(counts),
+                "half_stages": sum(1 for c in counts if c >= catalog.PER_STAGE // 2),
+                "real": sum(1 for s in catalog.REAL if s["id"] in self.ticked), "answers_seen": 1 if self.answers_seen else 0,
                 "stages_lit": sum(1 for c in counts if c >= catalog.PER_STAGE), "first": len(self.first) + self.practice_first, "practice": self.practice.solved,
                 "launched": 1 if self.launched else 0, "pages": len(self.pages())}
 
@@ -240,6 +251,11 @@ class Game:
             data["practice_first"] = self.practice_first
         if self.launched:
             data["launched"] = True
+        if self.answers_seen:
+            data["answers_seen"] = True
+        earned = achievements.earned(self.facts())
+        if earned:
+            data["achievements_earned"] = earned       # written for the hub's dashboard, never read back (load() has no line for it)
         if data:
             data["schema"] = SCHEMA
         return data
@@ -265,6 +281,7 @@ class Game:
         self.hints_used = _int(data.get("hints_used"), default=0)
         self.practice_first = _int(data.get("practice_first"), default=0)
         self.launched = data.get("launched") is True and self.facts()["stages_lit"] >= len(catalog.STAGES)
+        self.answers_seen = data.get("answers_seen") is True
 
     # ---- the view ----------------------------------------------------------------------------------------------------
     def stage_counts(self):
@@ -281,7 +298,7 @@ class Game:
         return out
 
     def _totals(self):
-        done = len([i for i in self.ticked if i in catalog.BY_ID])
+        done = self.facts()["ticked"]
         lit = sum(1 for c in self.stage_counts() if c >= catalog.PER_STAGE)
         return {"ticked": done, "total": catalog.TOTAL, "percent": 100 * done // catalog.TOTAL, "stages_lit": lit, "stages": len(catalog.STAGES)}
 
@@ -292,6 +309,10 @@ class Game:
             if name not in stage_of.setdefault(s["page"], []):
                 stage_of[s["page"]].append(name)
         return notebook.view(set(self.pages()), stage_of)
+
+    def _real(self):
+        return [{"id": s["id"], "number": s["number"], "title": s["title"], "ticked": s["id"] in self.ticked, "current": s["id"] == self.current}
+                for s in catalog.REAL]
 
     def _practice(self):
         stages = [{"number": i + 1, "name": s["name"], "sheet": self.practice.number[i], "done": self.practice.is_done(i),
@@ -306,7 +327,8 @@ class Game:
                                          catalog.STAGES[sheet["stage"]]["name"], self.label_of(sheet)),
                 "stages": self._stages(), "totals": self._totals(), "pad": rocket.pad_svg(self.stage_counts(), launched=self.launched),
                 "practice": self._practice(), "launch": {"available": self.facts()["stages_lit"] >= len(catalog.STAGES), "launched": self.launched},
-                "calc": self.calc_result, "goals": goals.next_goals(self.facts()), "notebook": self._notebook(), "difficulty": difficulty,
+                "calc": self.calc_result, "goals": achievements.next_goals(self.facts()), "real": self._real(),
+                "achievements": achievements.view(self.facts()), "achievements_summary": achievements.summary(self.facts()), "notebook": self._notebook(), "difficulty": difficulty,
                 "hint": hints.view(sheet, ticked, self.rungs.get(sheet["id"], 0), difficulty),
                 "hints_used": self.hints_used, "info": info.view(), "pages": len(self.pages())}
 

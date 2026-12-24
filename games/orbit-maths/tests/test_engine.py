@@ -9,7 +9,7 @@ import catalog
 import check
 import units
 
-ALL = catalog.ALL
+ALL = catalog.ALL + catalog.REAL
 IDS = [s["id"] for s in ALL]
 
 

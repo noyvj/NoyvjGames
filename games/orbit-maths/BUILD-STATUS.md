@@ -9,9 +9,11 @@ Updated after every milestone. Read `planning/orbit-maths-plan.md`, `CLAUDE.md` 
 - M3 Stages 2-4 (`sheets_s2/3/4.py`, 32 sheets), Notebook (`notebook.py`, 20 pages), hint ladder (`hints.py`, difficulty via shared/difficulty.js), three-goals strip (`goals.py`), `app-3-panels.js`.
 - M4 Stage 5 (`sheets_s5.py`, 40 items), Practice Pad (`gen.py`, `practice.py`, shared/seed.py; 2,000 seeds per stage proved exact), launch reveal. First complete game.
 - M5 Standard kit: opening screen, tutorial, `settings.js`, About (`info.py`, `facts.py`) with live Wikipedia reads, `sources.json`, What's New, keyboard help (and N/H keys), story toggle, optional shared sfx, `app-4-kit.js`, kit tests.
+- M6 14 achievements (`achievements.py`, `achievements.json`; they are also the three goals, so `goals.py` is gone), panel, toast, share; 12 Real figures sheets (`sheets_real.py`).
 
 ## Next
-- M6 Achievements and Real figures sheets.
+- M7 Desktop boot and wrap-up.
 
 ## Open problems / notes
 - Local Python is 3.9: no 3.10+ syntax.
+- Rocket Standing means at least half of every part (the plan's 'all five stages' is the same as All Forty).

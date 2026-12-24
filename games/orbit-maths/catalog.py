@@ -1,6 +1,7 @@
 """Orbit Maths -- the sheets put together: five stages of eight, looked up by id. Each sheet is stamped with its stage (0 to 4) and number (1 to 8)."""
 
 import check
+import sheets_real
 import sheets_s1
 import sheets_s2
 import sheets_s3
@@ -26,8 +27,15 @@ def _stamp():
     return out
 
 
-ALL = _stamp()
-BY_ID = {s["id"]: s for s in ALL}
+def _stamp_real():
+    for number, sheet in enumerate(sheets_real.SHEETS, 1):
+        sheet["stage"], sheet["number"] = -1, number
+    return list(sheets_real.SHEETS)
+
+
+ALL = _stamp()                 # the forty checklist items
+REAL = _stamp_real()           # the twelve Real figures sheets
+BY_ID = {s["id"]: s for s in ALL + REAL}
 TOTAL = len(ALL)
 PER_STAGE = 8
 
