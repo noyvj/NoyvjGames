@@ -193,3 +193,29 @@ def test_turned_sideways_the_chart_is_full_screen_with_a_floating_editor(base):
         assert page.locator("#plan-sheet").count() == 1
         assert page.page_errors == []
         browser.close()
+
+
+def test_charts_saved_for_offline_open_with_no_network(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 360, "height": 740}, has_touch=True, is_mobile=True)
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        page.page_errors = []
+        page.on("pageerror", lambda error: page.page_errors.append(str(error)))
+        page.goto(base + "index.html#play")
+        page.wait_for_function(READY, timeout=90000)
+        page.tap("#picker-toggle-button")
+        page.wait_for_function("document.querySelectorAll('#offline-list li').length > 5")
+        assert "not saved" in page.text_content("#offline-list")
+        page.tap("#offline-all-button")
+        page.wait_for_function("document.querySelector('#offline-status').textContent.indexOf('Everything is saved') === 0", timeout=240000)
+        page.wait_for_function("document.querySelector('#offline-list').textContent.indexOf('not saved') === -1")
+        ctx.set_offline(True)
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        page.wait_for_selector("#chart-holder svg", state="attached")
+        page.evaluate("DeadReckoningApp.withPacks(['practice'], () => DeadReckoningApp.send({action: 'practice', difficulty: 1, seed: 5}))")     # a lazy pack, offline
+        page.wait_for_function("DeadReckoningApp.view().chart.practice")
+        assert page.page_errors == []
+        browser.close()

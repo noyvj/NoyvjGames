@@ -151,3 +151,9 @@ html.chart-table-land.leg-card-open #sail-dock { display: none; }               
   html.chart-table-land .wheel::before, html.chart-table-land .wheel::after { height: 22px; }
   html.chart-table-land .leg-card-turn button, html.chart-table-land .leg-card-turn input { min-height: 2rem; height: 2rem; padding: 0; }
 }
+
+/* ---- R4-DEMO-10: what is saved for offline ---- */
+.offline-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.3rem; }
+.offline-list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; }
+.offline-list li span { flex: 1 1 auto; }
+.offline-list button, #offline-all-button { min-height: 2.75rem; }

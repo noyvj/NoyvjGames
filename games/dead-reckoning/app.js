@@ -717,6 +717,7 @@
   // controls here do; the rules stay in the engine.
   var hooks = [];
   window.DeadReckoningApp = {
+    engineFiles: ENGINE_MODULES,
     view: function () { return view; }, send: send, render: render, needsOf: needsOf, withPacks: withPacks, chartXY: chartXY,
     toast: showToast, hasPlan: hasPlan,
     measureHeld: function () { return measure.held; },

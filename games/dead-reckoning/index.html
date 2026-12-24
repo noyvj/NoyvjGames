@@ -132,6 +132,13 @@
       </div>
     </section>
     <p id="progress-line" class="note" aria-live="polite"></p>
+    <section id="offline-box" class="offline-box" aria-labelledby="offline-heading" hidden>
+      <h3 id="offline-heading">Saved for offline</h3>
+      <p class="note">Save what you want to sail with no signal. A site update can empty this list, so look before a journey.</p>
+      <ul id="offline-list" class="offline-list"></ul>
+      <button id="offline-all-button" type="button">Save everything for offline</button>
+      <p id="offline-status" class="note" role="status"></p>
+    </section>
   </section>
   <section id="daily-panel" class="panel" hidden aria-labelledby="daily-heading">
     <h2 id="daily-heading">Daily chart</h2>
@@ -435,6 +442,7 @@
 <script src="pc-files.js"></script>
 <script src="leg-card.js"></script>
 <script src="phone-view.js"></script>
+<script src="offline-charts.js"></script>
 <script src="../../shared/last-played.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="dead-reckoning"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
