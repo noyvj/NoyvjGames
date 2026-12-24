@@ -67,14 +67,24 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* kept for this visit only */ }
   }
 
+  async function recordsPlay(slug) {
+    try {
+      const res = await fetch("games/" + slug + "/index.html");
+      return !res.ok || (await res.text()).indexOf("shared/last-played.js") >= 0;
+    } catch (e) { return true; }
+  }
+
   // What the next locked entry needs, in words.
-  function nextHint(chapter, data) {
+  function nextHint(chapter, data, records) {
     const game = chapter.game;
-    if (chapter.filled === 0) return "Play " + game.name + " once to open this chapter.";
+    if (chapter.filled === 0) {
+      return records ? "Play " + game.name + " once to open this chapter."
+        : "This game does not record play yet: sign in and save it once to open this chapter.";
+    }
     const extra = chapter.entries.length - 1;
     const wanted = chapter.filled; // the next one is the wanted-th entry after the first
     const ways = [];
-    if (!data.logOff) {
+    if (!data.logOff && records) {
       const minutes = Math.max(1, Math.ceil((wanted * SECONDS_PER_ENTRY - game.seconds) / 60));
       ways.push("about " + minutes + " more minute" + (minutes === 1 ? "" : "s") + " of play");
     }
@@ -134,7 +144,13 @@
       if (filled) details.appendChild(list);
       const left = entries.length - filled;
       if (left) {
-        details.appendChild(el("p", "codex-locked", left + (left === 1 ? " entry" : " entries") + " still to fill. " + nextHint(chapter, data)));
+        const locked = el("p", "codex-locked");
+        const count = left + (left === 1 ? " entry" : " entries") + " still to fill. ";
+        locked.textContent = count;
+        details.appendChild(locked);
+        // Only the game's own page can say whether its play time is recorded, so it is asked before a hint
+        // promises that more minutes will help.
+        recordsPlay(game.slug).then((records) => { locked.textContent = count + nextHint(chapter, data, records); });
       }
       const links = el("p", "codex-links");
       const play = el("a", "", "Open " + game.name);

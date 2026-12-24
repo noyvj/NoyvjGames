@@ -151,3 +151,12 @@ def test_hub_menu_links_to_both_pages(harness):
     h.goto("/index.html")
     for href in ("codex.html", "trophy-room.html"):
         assert h.page.locator(f"#nav-me a[href='{href}']").count() == 1
+
+
+def test_codex_does_not_promise_minutes_for_a_game_that_records_no_play(harness):
+    h = harness(init_scripts=[QUIET])
+    h.pages["/games/tide/index.html"] = "<!doctype html><title>x</title>"
+    h.goto("/codex.html")
+    h.page.wait_for_selector("#codex-chapters li")
+    h.page.click("#tide summary")
+    h.page.wait_for_function("document.querySelector('#tide .codex-locked')?.textContent.includes('does not record play')")
