@@ -93,3 +93,29 @@ def test_graph_crosshair_names_the_season_value_and_choices(base):
         assert "Season" in page.inner_text("#tide-graph-sea .graph-readout")
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_pinned_graph_floats_updates_moves_and_survives_a_reload(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        for _ in range(2):
+            page.click("#advance-season-button")
+        page.click("#tide-open-graphs")
+        page.click("#tide-pin-sea")
+        page.keyboard.press("Escape")  # closes the graphs window; the pin stays
+        assert page.is_visible("#tide-float-sea") and page.locator("#tide-float-sea svg").count() == 1
+        before = page.inner_html("#tide-float-sea .tide-float-body")
+        page.click("#advance-season-button")
+        page.wait_for_function("html => document.querySelector('#tide-float-sea .tide-float-body').innerHTML !== html", arg=before)
+        x = page.evaluate("document.querySelector('#tide-float-sea').offsetLeft")
+        page.focus("#tide-float-sea .tide-float-bar")
+        page.keyboard.press("ArrowRight")
+        assert page.evaluate("document.querySelector('#tide-float-sea').offsetLeft") == x + 16
+        page.reload()
+        page.wait_for_selector("#tide-float-sea", timeout=90000)
+        page.focus("#tide-float-sea .tide-float-close")
+        page.keyboard.press("Escape")
+        assert page.locator("#tide-float-sea").count() == 0
+        assert not page.is_visible("#pc-menu-panel")
+        assert page.page_errors == []
+        browser.close()
