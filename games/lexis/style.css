@@ -429,3 +429,8 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 
 /* R4-PX-9: the dry line in the margin of a log entry. */
 .log-aside { margin: 0.3rem 0 0 0.8rem; font-style: italic; font-size: 0.82rem; opacity: 0.85; }
+
+/* R4-PX-21: welcome back. */
+.recap { border: 1px solid currentColor; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; font-size: 0.85rem; }
+.recap[hidden] { display: none; }
+.recap p { margin: 0 0 0.35rem; }

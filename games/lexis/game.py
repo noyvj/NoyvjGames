@@ -29,6 +29,7 @@ Every request carries `"planet"` (default "pulse"). Actions:
   tune_star {id}             tune in a star signal by its star_map.STAR_MAP id: the answer is the view plus
                              `tuned_star` {id, x, y, strength, label}; an unknown id answers {"error": "unknown signal"}
   talk {talk, reply}         answer a crew talk (talks.py); changes only what the crew say
+  recap                      {"recap": [line, line]} for a returning player ([] for a new one); read only
   hint                       {"ladder": {id, nudge, hint, answer}} for that planet (shared/hint-ladder.js); read only
   reset                      start over (everything)
 """
@@ -404,6 +405,31 @@ def _hint_ladder(planet):
     return {"id": "lexis:" + planet, "nudge": nudge, "hint": hint, "answer": answer}
 
 
+# --- previously on Marigold (R4-PX-21) -------------------------------------------------------------
+def _recap(planet):
+    """Two lines for a returning player: the last transmission received on the planet they were last on, and
+    what the crew want next. Empty for a new player. Read only."""
+    if not (state.scenes_seen or state.spoken):
+        return []
+    seen, _total = _seen_counts(planet)
+    name = _planets_view()[planet]["name"].split(":")[0]
+    if not seen:
+        first = "Previously on Marigold: you had reached %s and not yet received a transmission there." % name
+    else:
+        if planet == "compound":
+            after = describe_tray(Tray(CSCENES[seen - 1].after.items))
+        elif planet == "bridge":
+            after = describe_stock(BSCENES[seen - 1].after)
+        elif planet == "tally":
+            after = far.tally.describe_wall(far.TSCENES[seen - 1].after)
+        elif planet == "turning":
+            after = far.turning.describe_store(far.USCENES[seen - 1].after)
+        else:
+            after = describe(SCENES[seen - 1].after)
+        first = "Previously on Marigold, %s: after transmission %d, %s" % (name, seen, after[:1].lower() + after[1:])
+    return [first, "Next: " + _home_view()["goal"]]
+
+
 # --- the one entry point --------------------------------------------------------------------------
 def handle(request_json):
     global station, tray, stock
@@ -417,6 +443,8 @@ def handle(request_json):
         return json.dumps({"error": f"unknown planet {planet!r}"})
     if not unlocked(planet):
         return json.dumps({"error": "that planet is not in range yet"})
+    if action == "recap":                      # read only
+        return json.dumps({"recap": _recap(planet)})
     if action == "hint":                       # read only: nothing changes, nothing is saved
         return json.dumps({"ladder": _hint_ladder(planet)})
     compound_planet = planet == "compound"

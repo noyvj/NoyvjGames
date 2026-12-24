@@ -68,9 +68,24 @@
     A.view = result;
     render();
     renderTip();
+    lsSet(PLANET_KEY, A.currentPlanet);       // for "Previously on Marigold" next visit
     if (ladder) ladder.refresh();
     persist();
     return result;
+  }
+
+  // R4-PX-21: a two-line welcome back, about the planet you were last on.
+  var PLANET_KEY = "lexis:planet";
+  function showRecap(planet) {
+    var result = JSON.parse(A.engine.handle(JSON.stringify({ action: "recap", planet: planet || "pulse" })));
+    if (result.error) result = JSON.parse(A.engine.handle(JSON.stringify({ action: "recap" })));
+    if (!result.recap || !result.recap.length) return;
+    setText($("recap-scene"), result.recap[0]);
+    setText($("recap-next"), result.recap[1]);
+    var go = $("recap-go-button");
+    go.hidden = !planet || planet === A.currentPlanet || Boolean(!A.view.planets[planet] || !A.view.planets[planet].unlocked);
+    go.onclick = function () { A.currentPlanet = planet; send({ action: "open" }); $("recap").hidden = true; };
+    $("recap").hidden = false;
   }
 
   function addMarks(marks) {
@@ -317,7 +332,10 @@
       var toolbar = document.querySelector(".game-toolbar");
       if (toolbar) toolbar.appendChild(nightBtn);
     }
+    var lastPlanet = lsGet(PLANET_KEY);       // read before the first send overwrites it
     send({ action: "open" });
+    if (saved) showRecap(lastPlanet);
+    guard("recap-close-button", function () { $("recap").hidden = true; });
     if (lsGet(BRIEF_KEY) === null) {      // the mission brief opens by itself the first time only
       $("crew-log-panel").hidden = false;
       setToggleState("crew-log-toggle-button", "crew-log-panel");
