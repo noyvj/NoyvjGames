@@ -46,6 +46,28 @@
     });
   }
 
+  // The goals ride on the view, so they also paint from the cached board before the engine is warm.
+  function renderGoals() {
+    var goals = A.view && A.view.goals;
+    $("goals-panel").hidden = !goals;
+    if (!goals) return;
+    var list = $("goals-list");
+    list.innerHTML = "";
+    goals.forEach(function (goal) {
+      var item = el("li", "goal" + (goal.done ? " goal--done" : ""));
+      item.setAttribute("data-goal", goal.id);
+      item.appendChild(el("strong", "", (goal.done ? "✔ " : "○ ") + goal.name));
+      item.appendChild(el("span", "goal-count", goal.done ? "Done" : goal.have + " of " + goal.need));
+      var bar = el("progress");
+      bar.max = goal.need;
+      bar.value = goal.have;
+      bar.setAttribute("aria-label", goal.name + ": " + goal.have + " of " + goal.need);
+      item.appendChild(bar);
+      item.appendChild(el("p", "panel-note", goal.how + (goal.note && !goal.done ? " " + goal.note : "")));
+      list.appendChild(item);
+    });
+  }
+
   function anyOpen() { return PANELS.some(function (id) { return !$(id).hidden; }); }
 
   function refresh() {
@@ -75,5 +97,6 @@
   wireToggle("album-toggle-button", "album-panel");
 
   // what the other parts use (see the File map in CLAUDE.md)
-  A.collectionNote = collectionNote; A.refreshCollection = refresh;
+  A.collectionNote = collectionNote; A.refreshCollection = refresh; A.renderGoals = renderGoals;
+  renderGoals();
 })();

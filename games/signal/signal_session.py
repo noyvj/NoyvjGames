@@ -3,6 +3,7 @@
 import datetime
 
 import signal_runstate as runstate
+from signal_ledger import goals
 from signal_puzzle import (
     board_for, daily_puzzle, new_practice_code, parse_practice_code, possible_cells, practice_seed,
     puzzle_for_seed,
@@ -211,6 +212,7 @@ def _view():
         "guess": [list(g) for g in rec["guess"]] if (rec is not None and finished) else None,
         "result": result_view,
         "stats": stats,
+        "goals": goals(),
         "ach": {"earned": len(runstate.S["earned"]), "total": len(ACHIEVEMENTS)},
         "presets": [
             {"key": k, "label": PRESETS[k]["label"], "size": PRESETS[k]["size"], "k": PRESETS[k]["k"],

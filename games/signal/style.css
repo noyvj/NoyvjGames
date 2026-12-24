@@ -434,3 +434,10 @@ html[data-theme="light"] .replay-controls button[aria-pressed="true"] { backgrou
 .album-diagram { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 0.8rem); grid-auto-rows: 0.8rem; place-items: center; font-size: 0.7rem; line-height: 1; border: 1px solid var(--tile-edge); border-radius: 4px; padding: 2px; }
 .album-diagram .on { color: var(--amber); }
 .album-diagram span:not(.on) { color: var(--ink-dim); }
+
+/* Three goals (R4-PU-3): a done goal is ticked, worded "Done" and solid-edged. */
+.goals-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.goals-list .goal { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.5rem; border: 1px dashed var(--panel-edge); border-radius: 8px; padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+.goals-list .goal--done { border-style: solid; border-color: var(--amber); }
+.goals-list progress { grid-column: 1 / -1; width: 100%; height: 0.5rem; accent-color: var(--amber); }
+.goals-list p { grid-column: 1 / -1; margin: 0; font-size: 0.75rem; }

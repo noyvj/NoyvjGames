@@ -185,6 +185,44 @@ def clean_ledger(raw):
     return out
 
 
+# ---- the three standing goals (R4-PU-3) ------------------------------------
+
+HARD_PAR_GOAL = 10
+PAGES_GOAL = 6
+WEEKS_GOAL = 3
+WEEK_WINS = 3          # archive wins in one calendar week (Monday to Sunday) make that week count
+
+
+def _archive_weeks():
+    """{(year, week): archive wins} for the broadcast days won from the archive."""
+    weeks = {}
+    for key, rec in runstate.S["days"].items():
+        parsed = _parse_day_key(key)
+        if parsed and rec["kind"] == "archive" and rec["result"] == "won":
+            week = tuple(parse_date(parsed[0]).isocalendar()[:2])
+            weeks[week] = weeks.get(week, 0) + 1
+    return weeks
+
+
+def goals():
+    """Three goals, in any order: {id, name, how, have, need, done}."""
+    hard = sum(1 for e in ledger().values() if e["mode"] == "hard" and e["par"])
+    pages = album()["found"]
+    weeks = _archive_weeks()
+    full = sum(1 for wins in weeks.values() if wins >= WEEK_WINS)
+    best_open = max([w for w in weeks.values() if w < WEEK_WINS], default=0)
+    rows = [
+        ("hard_par", "Ten Hard solves at par", "Solve Hard using no more pings than par. Daily, archive and practice all count.",
+         hard, HARD_PAR_GOAL, ""),
+        ("album_pages", "Fill six album pages", "Finish puzzles to meet new shapes in the pattern album.", pages, PAGES_GOAL, ""),
+        ("archive_weeks", "Three archive weeks",
+         "A week counts once you win three of its puzzles from the archive (any mix of days and modes).",
+         full, WEEKS_GOAL, "Closest unfinished week: %d of %d wins." % (best_open, WEEK_WINS) if best_open else ""),
+    ]
+    return [{"id": i, "name": name, "how": how, "have": min(have, need), "need": need, "done": have >= need, "note": note}
+            for i, name, how, have, need, note in rows]
+
+
 # ---- the album -----------------------------------------------------------
 
 
