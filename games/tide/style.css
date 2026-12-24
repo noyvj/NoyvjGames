@@ -528,3 +528,18 @@ html[data-theme="light"] .fish-warning-banner { color: #5c3d00; }
 html[data-theme="light"] .run-code-text,
 html[data-theme="light"] .run-code-input,
 html[data-theme="light"] .daily-date { background: #ffffff; color: #1a2240; border-color: rgba(70, 95, 170, 0.5); }
+
+/* FY-22: plain words under a technical readout; the science opens below (hover, focus or tap; Esc closes). */
+.term-help { margin: 0 0 0.4rem; max-width: 34rem; }
+.term-help-button {
+  min-height: 44px; padding: 0.2rem 0; border: 0; background: none; box-shadow: none; color: inherit;
+  font: inherit; font-size: 0.82rem; line-height: 1.35; text-align: left; text-decoration: underline dotted;
+  text-underline-offset: 3px; cursor: help;
+}
+.term-help-button:hover { background: none; box-shadow: none; text-decoration-style: solid; }
+.term-help-tip {
+  margin: 0; padding: 0.45rem 0.65rem; border: 1px solid rgba(150, 170, 230, 0.55); border-radius: 8px;
+  background: rgba(10, 18, 40, 0.78); color: #eaf6ff; font-size: 0.82rem; line-height: 1.4;
+}
+.term-help-tip[hidden] { display: none; }
+html[data-theme="light"] .term-help-tip { background: #ffffff; color: #1a2240; border-color: rgba(70, 95, 170, 0.55); }
