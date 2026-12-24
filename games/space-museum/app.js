@@ -37,7 +37,9 @@
     });
     document.addEventListener("keydown", onKey);
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.spaceMuseumRefresh = function () { if (A.engine) { A.selected = ""; send({ action: "open" }); A.persist(); } };
+    window.spaceMuseumRefresh = function () { if (A.engine) { A.selected = ""; send({ action: "open" }); A.persist(); A.readOthers(); } };
+    // Coming back from another game: pick up anything newly earned there.
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && A.engine) A.readOthers(); });
   }
 
   function progressCount(text) {
@@ -60,6 +62,7 @@
   }
 
   async function boot() {
+    var listPromise = source("catalogue.json").catch(function () { return ""; });
     var pyodide = await window.loadPyodide();
     var sources = await Promise.all(A.ENGINE_MODULES.map(function (n) { return source(n); }));
     A.ENGINE_MODULES.forEach(function (name, i) { pyodide.FS.writeFile(name, sources[i], { encoding: "utf8" }); });
@@ -73,12 +76,15 @@
     var progress = progressCount(saved);
     if (choice === "new" && !progress) saved = null;
     A.engine = { handle: pyodide.globals.get("handle"), getState: pyodide.globals.get("get_state"), loadState: pyodide.globals.get("load_state") };
+    var list = await listPromise;
+    if (list) { try { var data = JSON.parse(list); A.catalogueSlugs = Object.keys(data.games || {}); A.send({ action: "catalogue", data: data }); } catch (e) { /* objects are topped up from the games' own lists */ } }
     if (saved && saved !== "{}") {
       A.lsSet(A.BACKUP_KEY, saved);      // kept until the next good save, so a load problem can never cost the player a museum
       try { A.engine.loadState(pyodide.toPy(JSON.parse(saved))); } catch (e) { /* a bad save never blocks play */ }
     }
     A.sendDifficulty();
     if (choice === "new" && progress) offerEmptyMuseum(saved);
+    A.readOthers();
   }
 
   wire();

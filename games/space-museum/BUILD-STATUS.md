@@ -7,6 +7,7 @@ Updated after every milestone. Read `planning/space-museum-plan.md`, `CLAUDE.md`
 - M1 Engine: catalogue (24 starters, 40 finds, minting), briefs, layout, solver, rooms 1-4, proof tool `tools/brief_solver.py`.
 - M2 Room UI, tray, card, lamps, save contract, difficulty.
 - M3 All 12 rooms (36 jobs proved), finds, signs and case cards, room colours, floor plan, goals, suggestion ladder.
+- M4 Site objects: reader.py (read only), catalogue.json (887 objects, built by tools/build_catalogue.py), ~60 hand-written names, live top-up, donations shelf, new arrivals.
 
 ## Next
-- M4 Site objects: reader, catalogue.json, donations shelf.
+- M5 Standard kit.

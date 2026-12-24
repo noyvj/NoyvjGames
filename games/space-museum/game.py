@@ -16,6 +16,9 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
   hint                               open the next step of the suggestion ladder for this room's next unmet job
   use                                set up the whole answer (after the answer step is open)
   again                              close this room's suggestions
+  catalogue {data}                   load catalogue.json (the page does this once)
+  extend {game, name, achievements}  mint objects for achievements newer than catalogue.json
+  read {account, local, today}       look for achievements earned in other games and add their objects (reads only)
   difficulty {level}                 easy | normal | hard (told by the page, never saved)
   reset                              start over (everything)
 """
@@ -26,6 +29,7 @@ import briefs
 import catalogue
 import hints
 import layout
+import reader
 import rooms
 import state
 import view
@@ -40,8 +44,10 @@ class Game:
         self.difficulty = "normal"
         self.known = set()          # finds already announced
 
-    def view(self, message="", ok=True):
-        return view.build(self.s, self.cat, self.difficulty, message, ok)
+    def view(self, message="", ok=True, unknown=None):
+        out = view.build(self.s, self.cat, self.difficulty, message, ok)
+        out["unknown"] = unknown or {}       # earned achievements with no object yet: the page fetches that game's list and asks again
+        return out
 
     # ---- progress ----------------------------------------------------------------------------------------------------
     def check_jobs(self):
@@ -157,6 +163,30 @@ class Game:
         self.s.rungs.pop(job_id, None)
         return self.view("Suggestions are closed.")
 
+    # ---- other games ---------------------------------------------------------------------------------------------------
+    def read(self, account, local, today):
+        day = today if isinstance(today, str) else ""
+        arrived, unknown = 0, {}
+        for slug, aid in reader.read(account, local):
+            oid = "s.%s.%s" % (slug, aid)
+            if oid in self.s.seen:
+                continue
+            if self.cat.get(oid) is None:
+                unknown.setdefault(slug, []).append(aid)
+                continue
+            arrived += self.s.arrive(oid, day)
+        words = "%d new arrival%s from other games." % (arrived, "" if arrived == 1 else "s") if arrived else ""
+        words = " ".join([words] + self.check_jobs()).strip()
+        return self.view(words, unknown=unknown)
+
+    def extend(self, slug, name, achievements):
+        if not (isinstance(slug, str) and reader.SLUG.match(slug)):
+            return self.view("", ok=False)
+        if isinstance(name, str) and name and slug not in self.cat.names:
+            self.cat.names[slug] = name[:60]
+        self.cat.extend(slug, achievements)
+        return self.view("")
+
     def mark_seen(self):
         self.s.new = []
         return self.view("New arrivals noted.")
@@ -181,6 +211,13 @@ def _dispatch(g, action, request):
         return g.place(request.get("object"), request.get("slot"))
     if action == "remove":
         return g.remove(request.get("object"))
+    if action == "catalogue":
+        g.cat.load(request.get("data"))
+        return g.view()
+    if action == "extend":
+        return g.extend(request.get("game"), request.get("name"), request.get("achievements"))
+    if action == "read":
+        return g.read(request.get("account"), request.get("local"), request.get("today"))
     if action == "seen":
         return g.mark_seen()
     if action == "sign":

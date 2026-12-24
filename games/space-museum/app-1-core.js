@@ -13,7 +13,7 @@
     BACKUP_KEY: "space-museum:state-backup",
     BEFORE_NEW_KEY: "space-museum:before-new",     // what was here when New Game was chosen
     ENGINE_MODULES: ["catalogue.py", "briefs.py", "rooms_1.py", "rooms_2.py", "rooms_3.py", "rooms.py", "layout.py", "solver.py", "progress.py", "hints.py",
-      "state.py", "render.py", "view.py"]
+      "reader.py", "state.py", "render.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
@@ -99,6 +99,7 @@
     } catch (e) { /* the save widget keeps the real copy */ }
   };
 
+  // These are the page talking to itself: they keep the message on screen. "read" may add arrivals, so it is saved.
   var QUIET = ["open", "difficulty", "catalogue", "extend", "read"];
   A.send = function (request) {
     if (!A.engine) return null;
@@ -106,10 +107,11 @@
     if (result.error) { $("engine-status").textContent = "Something went wrong: " + result.error; return null; }
     A.view = result;
     A.lastAction = request.action;
-    A.showToast(request.action === "open" || request.action === "difficulty" ? "" : result.message);
+    var quiet = QUIET.indexOf(request.action) !== -1;
+    if (!quiet || result.message) A.showToast(result.message);
     A.render();
-    if (request.action !== "open" && request.action !== "difficulty") A.announce(result.message);
-    if (QUIET.indexOf(request.action) === -1 || request.action === "read") A.persist();
+    if (!quiet || result.message) A.announce(result.message);
+    if (!quiet || request.action === "read") A.persist();
     return result;
   };
 })();
