@@ -262,32 +262,62 @@ html[data-lite="true"] .mascot .mascot-face { animation: none; }
 /* GG-19: the rolling temperature figure keeps its digits the same width so the line does not jitter. */
 #temperature-display { font-variant-numeric: tabular-nums; }
 
-/* R4-THMO-7: one-region focus mode for phones. The buttons are phone-only; "All" (no data-focus) is the normal page. */
+/* R4-THMO-7 and R4-THMO-1: the phone's bottom tab bar, one region at a time. "All" (no data-focus) is the normal page.
+   The bar sits on top of the fixed ad bar (50px), and the page gets room under it. */
 #focus-mode-dots { display: none; }
 @media (max-width: 600px) {
+  html:not([data-layout="pc"]) body { padding-bottom: 126px; }
   html:not([data-layout="pc"]) #focus-mode-dots {
     display: flex;
-    gap: 0.5rem;
-    margin: 0.5rem 0;
+    gap: 0.35rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 50px;
+    z-index: 99;
+    box-sizing: border-box;
+    padding: 4px 6px;
     justify-content: center;
+    background: #14161f;
+    border-top: 1px solid rgba(140, 160, 255, 0.3);
   }
+  html[data-theme="light"]:not([data-layout="pc"]) #focus-mode-dots { background: #e6ebf8; border-top-color: #c3cbe6; }
+  /* The floating Story and theme pills move up so they never sit on the bar. */
+  html:not([data-layout="pc"]) body #story-toggle { bottom: calc(4.4rem + 56px); }
+  html:not([data-layout="pc"]) body #theme-toggle-floating { bottom: calc(7.6rem + 56px); }
   .focus-dot {
+    flex: 1;
+    max-width: 90px;
     min-width: 44px;
     min-height: 44px;
+    margin: 0;
+    padding: 0.2rem;
     border-radius: 22px;
     font-size: 1rem;
   }
   .focus-dot.focus-dot--active {
     background: rgba(140, 160, 255, 0.3);
     border-color: #8fd8ff;
+    font-weight: 700;
+    text-decoration: underline;
   }
-  html:not([data-layout="pc"]) #game[data-focus="a"] #region-comparison { display: none; }
+  html:not([data-layout="pc"]) #status,
+  html:not([data-layout="pc"]) #b-region-card,
+  html:not([data-layout="pc"]) #c-region-card,
+  html:not([data-layout="pc"]) #worst-case-section { scroll-margin-top: 56px; }
+  html:not([data-layout="pc"]) #game[data-focus="a"] #region-comparison,
+  html:not([data-layout="pc"]) #game[data-focus="d"] #region-comparison { display: none; }
   html:not([data-layout="pc"]) #game[data-focus="b"] #c-region-card,
   html:not([data-layout="pc"]) #game[data-focus="c"] #b-region-card { display: none; }
   html:not([data-layout="pc"]) #game[data-focus="b"] #status,
   html:not([data-layout="pc"]) #game[data-focus="c"] #status,
+  html:not([data-layout="pc"]) #game[data-focus="d"] #status,
   html:not([data-layout="pc"]) #game[data-focus="b"] #investments,
-  html:not([data-layout="pc"]) #game[data-focus="c"] #investments { display: none; }
+  html:not([data-layout="pc"]) #game[data-focus="c"] #investments,
+  html:not([data-layout="pc"]) #game[data-focus="d"] #investments { display: none; }
+  html:not([data-layout="pc"]) #game[data-focus="a"] #worst-case-section,
+  html:not([data-layout="pc"]) #game[data-focus="b"] #worst-case-section,
+  html:not([data-layout="pc"]) #game[data-focus="c"] #worst-case-section { display: none; }
 }
 
 /* G-30, GG-23, G-25: small pieces. */

@@ -642,14 +642,6 @@
       </details>
     </div>
 
-    <!-- R4-THMO-7: one-region focus mode for phones (CSS shows the buttons under 600px). "All" is the normal view. -->
-    <div id="focus-mode-dots" class="focus-mode-dots" role="group" aria-label="Show one region at a time">
-      <button type="button" id="focus-dot-all" class="secondary focus-dot focus-dot--active" aria-pressed="true" aria-label="Show every region">All</button>
-      <button type="button" id="focus-dot-a" class="secondary focus-dot" aria-pressed="false" aria-label="Focus on Region A">A</button>
-      <button type="button" id="focus-dot-b" class="secondary focus-dot" aria-pressed="false" aria-label="Focus on Region B">B</button>
-      <button type="button" id="focus-dot-c" class="secondary focus-dot" aria-pressed="false" aria-label="Focus on Region C">C</button>
-    </div>
-
     <div id="region-comparison" class="section region-comparison">
       <p class="meter-label">Region B and Region C — a different strategy each, same background trajectory</p>
       <div class="region-comparison-row">
@@ -864,6 +856,15 @@
       <p id="feedback-status" class="feedback-status"></p>
     </div>
   </div>
+
+  <!-- R4-THMO-7 and R4-THMO-1: the phone's bottom tab bar (focus-mode.js); it sits outside #game so it can be fixed to the screen. -->
+  <nav id="focus-mode-dots" class="focus-mode-dots" aria-label="Show one region at a time">
+    <button type="button" id="focus-dot-all" class="secondary focus-dot focus-dot--active" data-region="all" aria-pressed="true" aria-label="Show every region">All</button>
+    <button type="button" id="focus-dot-a" class="secondary focus-dot" data-region="a" aria-pressed="false" aria-label="Focus on Region A">A</button>
+    <button type="button" id="focus-dot-b" class="secondary focus-dot" data-region="b" aria-pressed="false" aria-label="Focus on Region B">B</button>
+    <button type="button" id="focus-dot-c" class="secondary focus-dot" data-region="c" aria-pressed="false" aria-label="Focus on Region C">C</button>
+    <button type="button" id="focus-dot-d" class="secondary focus-dot" data-region="d" aria-pressed="false" aria-label="Focus on Region D, the worst case">D</button>
+  </nav>
 
   <a id="credits-link" class="credits-link" href="../../credits.html" style="display:block;text-align:center;font-size:0.85rem;margin:0.75rem 0;color:inherit;">Credits</a>
   <div class="ad-bar ad-bar--bottom">
