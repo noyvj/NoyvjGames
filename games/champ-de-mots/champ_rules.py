@@ -113,6 +113,11 @@ PRACTICE_MODES = {
     "detective": "Error detective",
     "cloze": "Cloze stories",
     "matrix": "Conjugation matrix",
+    "crossword": "Daily mots croisés",
+    "market": "Market day",
+    "village": "Village requests",
+    "voyage": "Voyage",
+    "carepackage": "Care packages",
     # FS-17 to FS-22: the six exam formats (formats.py), one ledger entry each
     "clock": "Clock reading",
     "truefalse": "True or false reading",

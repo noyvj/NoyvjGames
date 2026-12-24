@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_memory",
+      "label": "First Memory",
+      "description": "Restore your first memory."
+    },
+    {
+      "id": "ten_restored",
+      "label": "Ten Restored",
+      "description": "Restore 10 memories."
+    },
+    {
+      "id": "twenty_restored",
+      "label": "Twenty Restored",
+      "description": "Restore 20 memories."
+    },
+    {
+      "id": "all_forty",
+      "label": "All Forty",
+      "description": "Restore all 40 memories."
+    },
+    {
+      "id": "kitchen_done",
+      "label": "Kitchen Done",
+      "description": "Restore all eight memories of Kitchen Hours."
+    },
+    {
+      "id": "corridors_done",
+      "label": "Corridors Done",
+      "description": "Restore all eight memories of Corridors."
+    },
+    {
+      "id": "garden_done",
+      "label": "Garden Done",
+      "description": "Restore all eight memories of The Garden Deck."
+    },
+    {
+      "id": "night_done",
+      "label": "Night Done",
+      "description": "Restore all eight memories of Night Shift."
+    },
+    {
+      "id": "last_winter",
+      "label": "The Last Winter",
+      "description": "Restore all eight memories of The Last Winter."
+    },
+    {
+      "id": "clean_run",
+      "label": "Clean Run",
+      "description": "Restore 5 memories without pressing Check or opening the Answer."
+    },
+    {
+      "id": "no_hints",
+      "label": "No Hints",
+      "description": "Restore 10 memories without opening any suggestion."
+    },
+    {
+      "id": "deep_clean",
+      "label": "Deep Clean",
+      "description": "Clean 50 corrupted scraps."
+    },
+    {
+      "id": "whole_story",
+      "label": "Whole Story",
+      "description": "Open the station's timeline when every memory is restored."
+    },
+    {
+      "id": "quiet_listener",
+      "label": "Quiet Listener",
+      "description": "Read 20 restored memories to the end."
+    }
+  ]
+}

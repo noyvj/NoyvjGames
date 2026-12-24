@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CLAUDE_LIMIT = 30_000
-NOT_READY = set()
+NOT_READY = {"last-line", "material-match", "pattern-match"}  # built 2026-12-24, hub-registered before their local-AI notes
 
 
 def built_games():

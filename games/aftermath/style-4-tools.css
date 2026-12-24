@@ -259,6 +259,10 @@ html[data-high-contrast="true"][data-theme="light"] .founding-skill { background
 .run-option-check input { width: 1.2rem; height: 1.2rem; flex: 0 0 auto; }
 .run-option-group { border: 1px solid rgba(140, 160, 255, 0.25); border-radius: 8px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; }
 .run-option-group legend { font-size: 0.85rem; padding: 0 0.3rem; }
+.custom-rules-row { display: grid; grid-template-columns: 1fr auto; column-gap: 0.6rem; align-items: center; font-size: 0.85rem; margin: 0.35rem 0; }
+.custom-rules-name { grid-column: 1 / -1; }
+.custom-rules-row input[type="range"] { width: 100%; min-width: 0; min-height: 44px; margin: 0; }
+.custom-rules-value { min-width: 2.5rem; text-align: right; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse), (max-width: 640px) {
   .run-option-check { min-height: 44px; }
   .run-option-check input { width: 1.6rem; height: 1.6rem; }

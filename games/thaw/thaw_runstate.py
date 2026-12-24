@@ -19,6 +19,7 @@ difficulty = "standard"  # G-6: "gentle" | "standard" | "severe" (thaw_rules.DIF
 temp_unit = "c"
 
 worst_case_region_revealed = False
+scientist_view = False  # G-9: a per-device display setting, not saved
 # G30: the "Region D is fully automated" first-reveal note shows until the
 # player closes the panel once, then never again.
 worst_case_intro_seen = False
@@ -115,6 +116,7 @@ LIVE_NAMES = (
     "boon_monitor_discount",
     "temp_unit",
     "worst_case_region_revealed",
+    "scientist_view",
     "worst_case_intro_seen",
     "log_filter",
     "log_query",

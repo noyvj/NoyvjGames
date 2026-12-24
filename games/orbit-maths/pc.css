@@ -1,0 +1,47 @@
+/* Orbit Maths, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The sheet is the stage and
+   fills it (picture and numbers on the left, answering on the right); the side column holds the hint ladder, checklist, Pad View, Practice Pad, Real
+   figures and difficulty; the stats and three goals sit above the stage. The frame, windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#pc-stagebar #goals { margin: 0; }
+html[data-layout="pc"] .stat { display: flex; flex-direction: column; }
+
+#pc-stage > #sheet-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] #sheet-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.2rem; align-content: start; align-items: start; }
+html[data-layout="pc"] #sheet-panel > #sheet-label, html[data-layout="pc"] #sheet-panel > #sheet-title { grid-column: 1 / -1; }
+html[data-layout="pc"] #sheet-panel > .sheet-question { grid-column: 1; }
+html[data-layout="pc"] #sheet-panel > .sheet-work { grid-column: 2; }
+html[data-layout="pc"] .om-scene { height: 5.5rem; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(18rem, 27vw, 24rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .sheet-row { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#pc-side #real-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+#pc-side .sheet-btn { font-size: 0.85rem; }
+
+html[data-layout="pc"] #story-toggle { top: 0.6rem !important; bottom: auto !important; left: auto !important; right: 12rem !important; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-stagebar #stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #sheet-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #sheet-panel { display: block; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-side .sheet-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}
+
+html[data-layout="pc"] #toast.on { position: fixed; left: 1rem; bottom: 4.5rem; z-index: 50; max-width: 30rem; margin: 0; }

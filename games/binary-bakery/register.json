@@ -1,0 +1,160 @@
+{
+  "name": "Binary Bakery",
+  "working_title": true,
+  "blurb": "A calm night bakery run by switches: every order is a number, and you bake it by turning binary trays on or off. 42 slips, a Bake Book of 48 bakes, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#ffc678",
+  "bg": [
+    "#2a1a12",
+    "#140c09"
+  ],
+  "status": "All 7 folder milestones complete: you work the night counter at Two's Bakery, flipping trays of 1, 2, 4, 8 buns and more to match order slips (42 slips in six chapters from four trays to bytes, two bags, broken trays, ASCII letter cakes and hex icing, each proved fillable by trying every switch setting; a seeded Practice Counter, a Bake Book of 48 bakes with a shop front, a hint ladder, three goals, 14 achievements, live Wikipedia facts, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "slip",
+      "id": "a1"
+    },
+    {
+      "action": "slip",
+      "id": "a2"
+    },
+    {
+      "action": "slip",
+      "id": "c7"
+    },
+    {
+      "action": "slip",
+      "id": "d3"
+    },
+    {
+      "action": "slip",
+      "id": "e3"
+    },
+    {
+      "action": "slip",
+      "id": "f3"
+    },
+    {
+      "action": "chapter",
+      "number": 1
+    },
+    {
+      "action": "chapter",
+      "number": 4
+    },
+    {
+      "action": "chapter",
+      "number": 6
+    },
+    {
+      "action": "flip",
+      "row": 0,
+      "i": 0
+    },
+    {
+      "action": "flip",
+      "row": 0,
+      "i": 1
+    },
+    {
+      "action": "flip",
+      "row": 0,
+      "i": 2
+    },
+    {
+      "action": "flip",
+      "row": 0,
+      "i": 3
+    },
+    {
+      "action": "flip",
+      "row": 0,
+      "i": 6
+    },
+    {
+      "action": "flip",
+      "row": 0,
+      "i": 7
+    },
+    {
+      "action": "flip",
+      "row": 1,
+      "i": 0
+    },
+    {
+      "action": "flip",
+      "row": 1,
+      "i": 1
+    },
+    {
+      "action": "flip",
+      "row": 1,
+      "i": 2
+    },
+    {
+      "action": "flip",
+      "row": 1,
+      "i": 3
+    },
+    {
+      "action": "flip",
+      "row": 1,
+      "i": 6
+    },
+    {
+      "action": "flip",
+      "row": 1,
+      "i": 7
+    },
+    {
+      "action": "ring"
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "set_answer"
+    },
+    {
+      "action": "ring"
+    },
+    {
+      "action": "practice_start",
+      "seed": "BINARYBAKERY-K7F2Q",
+      "trays": 4
+    },
+    {
+      "action": "practice_start",
+      "seed": "BINARYBAKERY-ABCDE",
+      "trays": 8
+    },
+    {
+      "action": "practice_stop"
+    }
+  ],
+  "smoke_steps": 400
+}

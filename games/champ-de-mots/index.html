@@ -83,6 +83,8 @@
   <script src="../../shared/report-problem.js" data-game-id="champ-de-mots" data-mount=".game-toolbar"></script>
   <script src="../../shared/profile.js" data-game-id="champ-de-mots"></script>
   <script src="../../shared/next-achievement-auto.js" defer></script>
+  <script src="../../shared/sfx.js"></script>
+  <script src="../../shared/sfx-cues.js" data-game-id="champ-de-mots"></script>
   <script src="../../shared/site-settings.js" data-game-id="champ-de-mots"></script>
   <script src="../../shared/night-mode.js"></script>
   <script src="../../shared/calm-mode.js"></script>
@@ -129,17 +131,18 @@
       <button id="detective-toggle-button" class="secondary" type="button">🕵️ Error detective</button>
       <button id="cloze-toggle-button" class="secondary" type="button">📖 Cloze stories</button>
       <button id="matrix-toggle-button" class="secondary" type="button">🧮 Conjugation matrix</button>
+      <button id="crossword-toggle-button" class="secondary" type="button">✏️ Daily mots croisés</button>
+      <button id="layout-toggle-button" class="secondary" type="button">🪴 Farm layout</button>
+      <button id="market-toggle-button" class="secondary" type="button">🧺 Market day</button>
+      <button id="village-toggle-button" class="secondary" type="button">🏘️ The village</button>
+      <button id="voyage-toggle-button" class="secondary" type="button">🚂 Voyage</button>
+      <button id="visit-toggle-button" class="secondary" type="button">🚜 Farm visits</button>
       <button id="achievements-toggle-button" class="secondary" type="button">🏆 Achievements</button>
-      <!-- "What's New" changelog panel (site-wide goal, planning/TODO.md,
-           origin K16): same hidden-until-opened idiom as Achievements
-           above, populated from changelog.json newest-first. -->
+      <!-- What's New panel, filled from changelog.json. -->
       <button id="changelog-toggle-button" class="secondary" type="button">📋 What's New</button>
       <!-- LM-2: "What the colours and icons mean", a guide to every mark on the farm. Also opened by the "?" beside the farm. -->
       <button id="legend-toggle-button" class="secondary" type="button">🎨 Colours and icons</button>
-      <!-- "My Reports" (Z11, planning/TODO.md, site-wide goal): a small
-           dated feed of report-button confirmations, built on the shared
-           shared/narrative_log.py component -- see game.py's own Z11 build
-           note above render_report_log(). -->
+      <!-- My Reports: report-button confirmations. -->
       <button id="report-log-toggle-button" class="secondary" type="button">📨 My Reports</button>
       <button id="blitz-toggle-button" class="secondary" type="button">⚡ Greetings & Basics Blitz</button>
       <button id="racer-toggle-button" class="secondary" type="button">🏁 Verb Racer</button>
@@ -151,11 +154,7 @@
       <button id="listenpick-toggle-button" class="secondary" type="button">🎧 Listening Pick</button>
       <button id="wordorder-toggle-button" class="secondary" type="button">🧱 Word Order Race</button>
       <button id="amis-toggle-button" class="secondary" type="button">🕵️ Faux Amis</button>
-      <!-- planning/TODO.md's visual-style switcher: low-poly / text-based /
-           cartoon / high-def, chosen on first load (a sensible default,
-           applied automatically) and changeable here afterward. Plain JS,
-           independent of Pyodide -- see visual-style.js -- same pattern
-           games/aftermath/settings.js already established for this hub. -->
+      <!-- Settings: includes the visual-style switcher (visual-style.js). -->
       <button id="settings-toggle-button" class="secondary" type="button">⚙️ Settings</button>
     </div>
     <!-- First-run visual-style picker (TODO V-AB-1): shown once, desktop only,
@@ -658,6 +657,7 @@
       <p id="shop-source-line" class="practice-note"></p>
       <p id="shop-progress-line" class="dashboard-practice-row"></p>
       <div id="shop-list" class="water-games-list"></div>
+      <div id="shop-decor-list" class="water-games-list"></div>
       <button id="shop-close-button" class="secondary practice-close" type="button">Close</button>
     </div>
 
@@ -815,6 +815,12 @@
     <section id="detective-panel" hidden></section>
     <section id="cloze-panel" hidden></section>
     <section id="matrix-panel" hidden></section>
+    <section id="crossword-panel" hidden></section>
+    <section id="layout-panel" hidden></section>
+    <section id="market-panel" hidden></section>
+    <section id="village-panel" hidden></section>
+    <section id="voyage-panel" hidden></section>
+    <section id="visit-panel" hidden></section>
     <div id="liaison-panel" class="section practice" hidden>
       <p id="growth-marker-liaison" class="growth-marker"></p>
       <div class="panel-hero panel-hero--liaison" aria-hidden="true">🗣️</div>
@@ -1031,35 +1037,14 @@
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
-  <!--
-    GRADING-AND-REVIEW-UPDATE.md §14.2.4: the report button's actual network
-    call, same split as shared/save-widget.js — Python (game.py) decides
-    *what* to send and hands it to this function; this owns the fetch().
-    Fire-and-forget: a report that doesn't reach the server is quietly
-    dropped rather than shown as an error, since it's a "let a human know"
-    nicety, not core gameplay.
-  -->
+  <!-- Report button network call: page-hooks.js. -->
   <script src="page-hooks.js"></script>
-  <!--
-    Achievements retrofit: the unlock toast's auto-hide delay is scheduled
-    from here rather than from a Python setTimeout/setInterval call, because
-    this game's own Milestone 7 wellbeing constraint (see
-    test_nothing_in_the_game_runs_on_a_timer in tests/test_polish.py) bans a
-    literal timer call from ever appearing in game.py -- the same reason the
-    arcade minigames' 1-second tick lives in this file's own setInterval
-    below rather than in Python. show_achievement_toast() in game.py sets
-    the toast's text/visibility directly, then calls this to schedule its
-    hide, same Python-decides/JS-owns-timing split as the report sender
-    above and the minigame tick loop below.
-  -->
+  <script src="farm-visit.js"></script>
+  <!-- Achievement toast auto-hide: toast-hook.js (Python keeps no timer). -->
   <script src="toast-hook.js"></script>
   <script src="tutorial-steps.js"></script>
   <script src="boot.js"></script>
-  <!--
-    SAVE-BUTTON-INTEGRATION.md: shared save widget, the same drop-in every
-    game uses. game.py exposes get_state()/load_state(); the widget itself is
-    untouched per-game, and the boot script above exposes window.pyodide for it.
-  -->
+  <!-- Shared save widget (planning/SAVE-BUTTON-INTEGRATION.md). -->
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="champ-de-mots"></script>
   <script src="../../shared/opening-screen.js" data-game-id="champ-de-mots" data-tagline="Grow a farm of French words, one plot at a time." data-game-name="Le Champ de Mots"></script>
@@ -1069,8 +1054,7 @@
   <script src="../../shared/whats-new-banner.js" data-game-id="champ-de-mots"></script>
   <script src="../../shared/achievement-stats.js" data-game-id="champ-de-mots"></script>
   <script src="../../shared/pause-hidden.js" data-game-id="champ-de-mots" data-manual></script>
-  <!-- Z4 (site-wide goal): "?" shows a keyboard-shortcuts help overlay,
-       Esc closes whichever panel is open. See shared/keyboard-shortcuts.js. -->
+  <!-- '?' opens the keyboard-shortcuts help. -->
   <script src="../../shared/keyboard-shortcuts.js"></script>
   <script src="shortcuts.js"></script>
   <script>

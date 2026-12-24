@@ -3,10 +3,11 @@
 Updated after every milestone. Read `planning/memory-archivist-plan.md`, `CLAUDE.md` here, then this file. Hub registration is NOT part of this build.
 
 ## Done
-- Folder started with `scripts/new_game.py`.
+- All 7 folder milestones (2026-12-24). The files were written together, so only the last milestone commit is a fully runnable page.
 
 ## Next
-- M1 Constraint engine and prover.
+- Hub registration (`register.json` is written).
 
 ## Open problems / notes
-- (none yet)
+- Not played by a person yet: difficulty of the puzzles and the reading of the story are untested with a human.
+- The Desktop memory panel scrolls for longer memories (6 or more scraps) at 1440x900.

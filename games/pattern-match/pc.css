@@ -1,0 +1,43 @@
+/* Pattern Match, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The receiver is the stage;
+   the side column holds the sky map, the hint ladder, Practice Static and the list of marks; the stats and the three goals sit above the stage. The frame,
+   windows and Menu come from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #toast { margin: 0; align-self: center; }
+
+#pc-stage > #receiver-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+/* Two columns, so the whole tape stays in view beside the pattern field. */
+html[data-layout="pc"] #receiver-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; align-content: start; align-items: start; }
+html[data-layout="pc"] #receiver-panel > * { grid-column: 1; }
+html[data-layout="pc"] #receiver-panel > #chapter-tabs, html[data-layout="pc"] #receiver-panel > #tape-row { grid-column: 1 / -1; }
+html[data-layout="pc"] #receiver-panel > #lines { grid-column: 2; grid-row: 3 / span 9; margin-top: 0.6rem; }
+html[data-layout="pc"] #receiver-panel .line { grid-template-columns: minmax(0, 1fr) auto; }
+html[data-layout="pc"] #receiver-panel .kind { grid-column: 1; }
+html[data-layout="pc"] #receiver-panel .line-text { grid-column: 1; grid-row: 2; }
+html[data-layout="pc"] #receiver-panel .verdict { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+html[data-layout="pc"] #receiver-panel .pulls { grid-column: 1 / -1; grid-row: 3; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 24rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .legend { font-size: 0.85rem; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #receiver-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #receiver-panel { display: block; }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

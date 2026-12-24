@@ -1,0 +1,16 @@
+{
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "entry": "Query the Archive now has a front door and a manual: an opening screen with a short tutorial you can skip, an About page with what is real and where it was read, this What's New list, a keyboard help card (press ?), optional soft sounds, and a light theme."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "All six shelves are stocked, thirty-six request slips from a first SELECT to joins, grouping and empty cells, with a Clause Drawer of twenty query words, a three-step hint ladder on every slip and three goals always in view."
+    },
+    {
+      "date": "2026-12-24",
+      "entry": "The Archive of Cinder Station is open: seven tables of crew, logs, parts, bays, shipments, repairs and visitors. Write a query, press Search, see the table it finds. The Archive only reads, so nothing you type can harm it."
+    }
+  ]
+}

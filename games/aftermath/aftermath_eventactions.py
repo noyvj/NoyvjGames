@@ -3,6 +3,8 @@
 from js import document
 
 import aftermath_runstate as runstate
+from aftermath_citizens import CITIZENS, GAMBLER_LOSS, fate_sentence, gamble_fails
+from aftermath_mutation import mutation_text
 from aftermath_boss import boss_hint
 from aftermath_persist import _el
 from aftermath_rules import SKILLS
@@ -34,6 +36,14 @@ def build_event_actions():
     if box is None:
         return
     box.innerHTML = ""
+    daily = _make("p", "mutation-note", "comparison-message")  # GE-19: the daily mutation in force
+    daily.setAttribute("role", "status")
+    daily.hidden = True
+    box.appendChild(daily)
+    crew = _make("p", "citizens-note", "comparison-message")  # GE-9: who is serving, and what happened to them last
+    crew.setAttribute("role", "status")
+    crew.hidden = True
+    box.appendChild(crew)
     note = _make("p", "boss-note", "comparison-message boss-note")  # GE-4: what the Compound Disaster needs, while the run has one
     note.setAttribute("role", "status")
     note.hidden = True
@@ -112,6 +122,19 @@ def event_actions_status(run):
     return "Armed for the next event: " + " and ".join(parts) + "." + fog
 
 
+def citizens_note(run):
+    """GE-9: who is serving, the last event's fates and whether the Gambler loses on this one."""
+    if not run.citizens:
+        return ""
+    parts = ["With you: " + ", ".join(f"{CITIZENS[k]['name']} ({CITIZENS[k]['role']})" for k in run.citizens) + "."]
+    if run.event_log:
+        last = run.event_log[-1]
+        parts += [fate_sentence(key, fate, last["type"]) for key, fate in (last.get("citizens") or {}).items() if key in CITIZENS]
+    if "gambler" in run.citizens and gamble_fails(run.event_index):
+        parts.append(f"Juno's gamble fails on this event: {GAMBLER_LOSS} resources go after it.")
+    return " ".join(parts)
+
+
 def render_event_actions():
     box = _el("event-actions")
     if box is None:
@@ -120,6 +143,14 @@ def render_event_actions():
     box.hidden = run.is_complete() or run.normalised
     if box.hidden:
         return
+    daily = _el("mutation-note")
+    if daily is not None:
+        daily.innerText = f"Mutation of the Day. {mutation_text(run.mutation)}." if run.mutation else ""
+        daily.hidden = not run.mutation
+    crew = _el("citizens-note")
+    if crew is not None:
+        crew.innerText = citizens_note(run)
+        crew.hidden = not crew.innerText
     covers = cover_labels(run)
     for button_id, (kind, key) in EVENT_ACTION_BUTTON_IDS.items():
         button = _el(button_id)

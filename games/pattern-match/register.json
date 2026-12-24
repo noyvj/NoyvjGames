@@ -1,0 +1,143 @@
+{
+  "name": "Pattern Match",
+  "working_title": true,
+  "blurb": "A quiet pattern puzzle: write a short regular expression that catches the real transmissions and lets the static fall through. Thirty-six tapes, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#a9c1ff",
+  "bg": [
+    "#161b36",
+    "#080a14"
+  ],
+  "status": "All 7 folder milestones complete: you run the listening post Needle and learn regular expressions by filtering garbled transmissions; 36 tapes in six chapters (letters, sets, repeats, anchors, either-or, pulling values out), each proved solvable with its own small matcher that cannot freeze the page, seeded Practice Static tapes, a Toolbox of 18 marks, a Signal Log and sky map, par marks, a hint ladder, three goals, 14 achievements, Desktop boot. Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "type",
+      "pattern": ""
+    },
+    {
+      "action": "type",
+      "pattern": "T"
+    },
+    {
+      "action": "type",
+      "pattern": "ZX"
+    },
+    {
+      "action": "type",
+      "pattern": "\\d+"
+    },
+    {
+      "action": "type",
+      "pattern": "("
+    },
+    {
+      "action": "type",
+      "pattern": "^a$"
+    },
+    {
+      "action": "type",
+      "pattern": "[a-z]{2,4}"
+    },
+    {
+      "action": "type",
+      "pattern": "TERN"
+    },
+    {
+      "action": "type",
+      "pattern": "(a+)+b"
+    },
+    {
+      "action": "type",
+      "pattern": "(\\d\\d:\\d\\d)"
+    },
+    {
+      "action": "type",
+      "pattern": "a|b"
+    },
+    {
+      "action": "type",
+      "pattern": "\\bice\\b"
+    },
+    {
+      "action": "type",
+      "pattern": "(.+)+!"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "use"
+    },
+    {
+      "action": "again"
+    },
+    {
+      "action": "wipe"
+    },
+    {
+      "action": "next"
+    },
+    {
+      "action": "step",
+      "by": 1
+    },
+    {
+      "action": "step",
+      "by": -1
+    },
+    {
+      "action": "tape",
+      "id": "c1t2"
+    },
+    {
+      "action": "tape",
+      "id": "c2t1"
+    },
+    {
+      "action": "tape",
+      "id": "c3t4"
+    },
+    {
+      "action": "tape",
+      "id": "c4t3"
+    },
+    {
+      "action": "tape",
+      "id": "c5t2"
+    },
+    {
+      "action": "tape",
+      "id": "c6t6"
+    },
+    {
+      "action": "practice"
+    },
+    {
+      "action": "code",
+      "code": "K7F2Q"
+    },
+    {
+      "action": "code",
+      "code": "zz"
+    }
+  ],
+  "smoke_steps": 200
+}

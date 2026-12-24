@@ -526,6 +526,35 @@ class ClaimReport(Base):
     fixed_at = Column(DateTime(timezone=True), nullable=True)
 
 
+class FarmShare(Base):
+    """L-12: the farm picture a player chose to share (farm_visits.py): plot counts, decor, skin and day number, no
+    name and no save. One per account. A new table, so create_all builds it and patch_schema() needs no statement.
+    Removed with the account and part of its export."""
+
+    __tablename__ = "farm_shares"
+
+    user_id = Column(String, ForeignKey("users.id"), primary_key=True)
+    code = Column(String, nullable=False, unique=True, index=True)
+    farm_json = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class CarePackage(Base):
+    """L-12: up to five course word ids a signed-in visitor left on a shared farm. One per (farm owner, sender).
+    The sender is kept only to replace their earlier package and to export or delete it; the owner never sees it.
+    A new table, so create_all builds it. Removed with either account."""
+
+    __tablename__ = "care_packages"
+    __table_args__ = (UniqueConstraint("owner_id", "sender_id", name="uq_care_package"),)
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    owner_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    sender_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    words_json = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
 class ActivitySetting(Base):
     """Y-11: whether an account wants its username shown in the hub activity feed (off unless switched on).
     A new table, so create_all builds it. Removed with the account and part of its export."""

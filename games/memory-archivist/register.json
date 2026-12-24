@@ -1,0 +1,52 @@
+{
+  "name": "Memory Archivist",
+  "working_title": true,
+  "blurb": "A quiet science fiction puzzle: put the scattered scraps of a damaged caretaker AI back in order and restore forty of its memories. Nothing timed. Working title.",
+  "tags": [
+    "space",
+    "quick"
+  ],
+  "tag_labels": [
+    "Space",
+    "Quick"
+  ],
+  "glow": "#7fe3d4",
+  "bg": [
+    "#141a36",
+    "#05060c"
+  ],
+  "status": "All 7 folder milestones complete: you are the archivist at a silent survey station, putting the scraps of the caretaker AI HALCY's memories back in order (40 memories in five banks with time, state and reference clues, each proved to have exactly one order that reasoning alone finds, corrupted scraps you can clean, a Check that gives only a number, a suggestion ladder, three goals, an Archive with a station timeline, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "add", "scrap": 0},
+    {"action": "add", "scrap": 1},
+    {"action": "add", "scrap": 2},
+    {"action": "add", "scrap": 3},
+    {"action": "add", "scrap": 4},
+    {"action": "place", "scrap": 1, "slot": 0},
+    {"action": "place", "scrap": 0, "slot": 1},
+    {"action": "move", "slot": 0, "by": 1},
+    {"action": "lift", "slot": 2},
+    {"action": "scatter"},
+    {"action": "clean", "scrap": 0},
+    {"action": "clean", "scrap": 3},
+    {"action": "clean_all"},
+    {"action": "check"},
+    {"action": "hint"},
+    {"action": "place_answer"},
+    {"action": "read", "id": "k1"},
+    {"action": "timeline"},
+    {"action": "next"},
+    {"action": "step", "by": 1},
+    {"action": "step", "by": -1},
+    {"action": "memory", "id": "k3"},
+    {"action": "memory", "id": "c1"},
+    {"action": "memory", "id": "w8"},
+    {"action": "difficulty", "level": "easy"},
+    {"action": "difficulty", "level": "hard"},
+    {"action": "difficulty", "level": "normal"}
+  ],
+  "smoke_steps": 300
+}

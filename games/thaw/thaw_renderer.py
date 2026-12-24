@@ -41,6 +41,7 @@ from thaw_runs import render_field_notes, render_hold_line
 from thaw_challenge import render_blind_stretch
 from thaw_setup import render_run_setup
 from thaw_share import render_share
+from thaw_scientist import apply_scientist_labels
 from thaw_story import render_station_crew
 from thaw_saveparts import render_load_notice
 from thaw_savestate import render_history_readout
@@ -312,3 +313,4 @@ def render():
     record_skin_unlocks()  # GG-18
     render_skins()
     sync_weekly(render)  # Z-6: the weekly challenge card, when this is Thaw's week
+    apply_scientist_labels()  # G-9: last, so it replaces the friendly lines written above

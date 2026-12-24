@@ -1,0 +1,45 @@
+{
+ "achievements_earned": [
+  "first_green",
+  "tidy_fix"
+ ],
+ "attempt": {
+  "c4": {
+   "rung": 1,
+   "runs": 0
+  },
+  "n1": {
+   "rung": 1,
+   "runs": 4
+  }
+ },
+ "clean": [
+  "n1"
+ ],
+ "code": {
+  "n1": "def fuel_left(full, used):\n    return full - used"
+ },
+ "current": "n2",
+ "fixed": [
+  "n1"
+ ],
+ "green": {
+  "n1": 11
+ },
+ "rungs": {
+  "c4": 1,
+  "n1": 1,
+  "n3": 2
+ },
+ "schema": 1,
+ "tally": {
+  "hints": 4,
+  "runs": 6
+ },
+ "tidy": [
+  "n1"
+ ],
+ "unaided": [
+  "n1"
+ ]
+}

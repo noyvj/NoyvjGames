@@ -1,0 +1,39 @@
+{
+ "current": "w04",
+ "drafts": {
+  "w01": {
+   "haddad": {
+    "day": 1,
+    "items": [
+     "beans",
+     "cereal"
+    ]
+   },
+   "okafor": {
+    "day": 3,
+    "items": [
+     "apples"
+    ]
+   },
+   "reyes": {
+    "day": 3,
+    "items": [
+     "babyfood"
+    ]
+   }
+  },
+  "w02": {
+   "ada": {
+    "day": 3,
+    "items": [
+     "bread"
+    ]
+   }
+  }
+ },
+ "rungs": {
+  "w01": 1
+ },
+ "schema": 1,
+ "tally": 6
+}

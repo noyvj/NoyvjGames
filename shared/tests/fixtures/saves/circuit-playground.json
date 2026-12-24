@@ -1,0 +1,15 @@
+{
+ "board": "0:switch:::1|",
+ "built": [],
+ "flags": [],
+ "found": [],
+ "helped": [],
+ "hints": {},
+ "job": "t5",
+ "jobs": [],
+ "met": [
+  "led",
+  "switch"
+ ],
+ "v": 1
+}

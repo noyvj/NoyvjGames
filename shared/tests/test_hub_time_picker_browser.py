@@ -52,7 +52,7 @@ def test_five_minutes_lists_only_the_short_games(harness):
     open_picker(h)
     pick(h, "5")
     found = names(h)
-    assert len(found) == len(slugs_for("short")) > 0
+    assert len(found) == min(6, len(slugs_for("short"))) > 0   # the list is capped at six
     assert all("About 5 min" in n for n in found)
     assert h.page.get_attribute('.time-picker-choice[data-time="5"]', "aria-pressed") == "true"
     assert h.page.get_attribute('.time-picker-choice[data-time="15"]', "aria-pressed") == "false"
@@ -79,14 +79,16 @@ def test_all_night_lists_the_long_form_games(harness):
 
 
 def test_games_not_started_come_first_and_are_marked(harness):
-    init = "localStorage.setItem('savecode:signal', 'ABCD-1234')"
+    # Every short game but one has a save, so the one new game must lead and a started one trail (the list is capped).
+    started = sorted(slugs_for("short") - {"signal"}) if isinstance(slugs_for("short"), set) else [s for s in slugs_for("short") if s != "signal"]
+    init = "".join(f"localStorage.setItem('savecode:{s}', 'ABCD-1234');" for s in started)
     h = open_hub(harness, init=[init])
     open_picker(h)
     pick(h, "5")
     found = names(h)
     assert "(new to you)" in found[0]
+    assert "Signal" in found[0]
     assert "(new to you)" not in found[-1]
-    assert "Signal" in found[-1]
 
 
 def test_links_go_to_the_game_pages_and_text_is_plain(harness):

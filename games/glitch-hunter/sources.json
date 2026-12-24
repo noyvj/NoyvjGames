@@ -1,0 +1,53 @@
+{
+  "game": "glitch-hunter",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Pac-Man",
+      "by": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man",
+      "read": "2026-12-24",
+      "note": "That an integer overflow makes the 256th level load improperly so it cannot be completed (the kill screen). Reworded on one About card, which can read the article again on request."
+    },
+    {
+      "title": "Minus World",
+      "by": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Minus_World",
+      "read": "2026-12-24",
+      "note": "That Super Mario Bros. (1985) has a glitch level shown as World -1, reached from World 1-2, an underwater level that loops and cannot be beaten. Reworded on one About card."
+    },
+    {
+      "title": "Space Invaders",
+      "by": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Space_Invaders",
+      "read": "2026-12-24",
+      "note": "That the 1978 game speeds up as aliens are destroyed, which its creator noticed came from the processor drawing fewer of them faster. Reworded on one About card."
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Videos of players breaking games on purpose",
+      "by": "various players",
+      "kind": "show",
+      "note": "The pleasure of finding the one move a rule did not expect. No level, name, art or content is taken from any game or video."
+    }
+  ],
+  "other": [
+    {
+      "title": "Every room, rule, glitch and tester's note",
+      "by": "Glitch Hunter",
+      "note": "Made up for this game. The glitches are puzzle rules in a small grid engine; they are not real exploits of any game, browser or site."
+    },
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

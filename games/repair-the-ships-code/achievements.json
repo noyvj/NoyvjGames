@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_green",
+      "label": "First Green",
+      "description": "Fix your first system."
+    },
+    {
+      "id": "ten_systems",
+      "label": "Ten Systems",
+      "description": "Fix 10 systems."
+    },
+    {
+      "id": "chapter_online",
+      "label": "Chapter Online",
+      "description": "Fix every system in one chapter."
+    },
+    {
+      "id": "wren_awake",
+      "label": "Wren Awake",
+      "description": "Fix all 36 systems."
+    },
+    {
+      "id": "all_ticks",
+      "label": "All Ticks",
+      "description": "Fix 5 systems with every test green on the first Run (Reset gives a fresh first Run)."
+    },
+    {
+      "id": "careful_reading",
+      "label": "Careful Reading",
+      "description": "Open a failing test before you press Run, 10 times."
+    },
+    {
+      "id": "bug_hunter",
+      "label": "Bug Hunter",
+      "description": "Meet 3 kinds of bug."
+    },
+    {
+      "id": "full_bestiary",
+      "label": "Full Bestiary",
+      "description": "Meet all 12 kinds of bug."
+    },
+    {
+      "id": "no_peeking",
+      "label": "No Peeking",
+      "description": "Fix a whole chapter with no hint past the Nudge (Reset gives a fresh try)."
+    },
+    {
+      "id": "loop_tamer",
+      "label": "Loop Tamer",
+      "description": "Fix all the loop systems (the Repeats chapter)."
+    },
+    {
+      "id": "word_smith",
+      "label": "Word Smith",
+      "description": "Fix all the string systems (the Words chapter)."
+    },
+    {
+      "id": "home_run",
+      "label": "Home Run",
+      "description": "Fix the Home Run system."
+    },
+    {
+      "id": "tidy_fix",
+      "label": "Tidy Fix",
+      "description": "Fix a system by changing only the buggy lines."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "See all three hint rungs on one system."
+    }
+  ]
+}

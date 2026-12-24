@@ -6,6 +6,7 @@ import info_page
 from js import document
 
 import thaw_runstate as runstate
+from thaw_scientist import scientist_view_html
 from thaw_bridge import _escape, _num, _read_local_storage_item, _write_local_storage_item
 from thaw_mechanics import run_unranked, unranked_note
 from thaw_model import region
@@ -303,6 +304,7 @@ def render_climate_scientist():
         f'<p class="climate-scientist-source">Source: '
         f'<a href="{CLIMATE_SCIENTIST_SOURCE_URL}" target="_blank" rel="noopener">'
         f"NOAA Global Monitoring Laboratory, Trends in Atmospheric Methane</a>.</p>"
+        + scientist_view_html()  # G-9
     )
 
 

@@ -1,0 +1,178 @@
+{
+  "name": "Derelict Garden",
+  "working_title": true,
+  "blurb": "Tend a garden on an abandoned ship: set lamps, pipes and soil so the plants wake, one deck at a time. Twelve sections, sixty plants, nothing can wither. Working title.",
+  "tags": [
+    "space",
+    "quick"
+  ],
+  "tag_labels": [
+    "Space",
+    "Quick"
+  ],
+  "glow": "#9fe0c0",
+  "bg": [
+    "#16292a",
+    "#0a1110"
+  ],
+  "status": "All 7 folder milestones complete: you are the groundskeeper of the abandoned ship Verdigris; place lamps, pipes, soil bags, vents, shade panels and potted seedlings so every bed blooms (12 sections from 4x4 to 7x7, each proved by a solver to have 1 to 12 full-bloom layouts, growth that can never be lost, a Greenhouse Book of 60 plants, 40 real species with GBIF facts read live on request and 20 made-up ship rarities, a free decorate mode, a hint ladder, three goals, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost. Hub-linked, no BCM tag",
+  "session": "medium",
+  "smoke_actions": [
+    {
+      "action": "reset"
+    },
+    {
+      "action": "open"
+    },
+    {
+      "action": "book"
+    },
+    {
+      "action": "difficulty",
+      "level": "easy"
+    },
+    {
+      "action": "difficulty",
+      "level": "hard"
+    },
+    {
+      "action": "difficulty",
+      "level": "normal"
+    },
+    {
+      "action": "section",
+      "id": "s1"
+    },
+    {
+      "action": "section",
+      "id": "s2"
+    },
+    {
+      "action": "section",
+      "id": "s5"
+    },
+    {
+      "action": "section",
+      "id": "s12"
+    },
+    {
+      "action": "place",
+      "item": "soil",
+      "cell": 6
+    },
+    {
+      "action": "place",
+      "item": "lamp",
+      "cell": 10
+    },
+    {
+      "action": "place",
+      "item": "pipe",
+      "cell": 12
+    },
+    {
+      "action": "place",
+      "item": "pipe",
+      "cell": 15
+    },
+    {
+      "action": "place",
+      "item": "soil",
+      "cell": 1
+    },
+    {
+      "action": "place",
+      "item": "soil",
+      "cell": 9
+    },
+    {
+      "action": "place",
+      "item": "pipe",
+      "cell": 6
+    },
+    {
+      "action": "place",
+      "item": "lamp",
+      "cell": 13
+    },
+    {
+      "action": "place",
+      "item": "vent",
+      "cell": 9
+    },
+    {
+      "action": "place",
+      "item": "shade",
+      "cell": 10
+    },
+    {
+      "action": "place",
+      "item": "soil",
+      "cell": 12
+    },
+    {
+      "action": "place",
+      "item": "pipe",
+      "cell": 16
+    },
+    {
+      "action": "place",
+      "item": "pot:nasturtium",
+      "cell": 18
+    },
+    {
+      "action": "place",
+      "item": "lamp",
+      "cell": 0
+    },
+    {
+      "action": "place",
+      "item": "pipe",
+      "cell": 5
+    },
+    {
+      "action": "move",
+      "from": 3,
+      "to": 0
+    },
+    {
+      "action": "move",
+      "from": 5,
+      "to": 6
+    },
+    {
+      "action": "take",
+      "cell": 3
+    },
+    {
+      "action": "take",
+      "cell": 5
+    },
+    {
+      "action": "clear"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "hint"
+    },
+    {
+      "action": "apply"
+    },
+    {
+      "action": "decor",
+      "cell": 3,
+      "item": "bench"
+    },
+    {
+      "action": "decor",
+      "cell": 3,
+      "item": ""
+    }
+  ],
+  "smoke_steps": 300
+}

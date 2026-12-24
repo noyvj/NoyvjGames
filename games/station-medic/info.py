@@ -9,7 +9,7 @@ PLEDGE = (
     "Progress is only ever added. Seals only go up, and nothing expires or can be missed.",
     "No randomness anywhere: the same actions in the same shift always do the same thing.",
     "Hints are free and never touch a seal. The answer is one tap away whenever you want it.",
-    "No audio, no purchases, no leaderboards.",
+    "No audio files and no sound unless you turn it on (the few soft chimes are made in your browser and are off by default). No purchases, no leaderboards.",
 )
 
 FRAMING = ("Station Medic is a small invented place: Lowlight Station, a worn ring far from anywhere, its quiet infirmary, ten crew "

@@ -55,11 +55,6 @@
        "answered": false
       },
       {
-       "n": "Se1",
-       "text": "**Google Search Console token (TODO Y-8, action for you)** The sitemap, robots file and per-game JSON-LD are done; the last step needs a verification token only you can get. Sign in to Google Search Console with your own account, add `https://noyvj.github.io/NoyvjGames/` as a property, choose the HTML-tag or HTML-file method and paste the token (or the file name) here. Say \"later\" to leave it parked.",
-       "answered": false
-      },
-      {
        "n": "La8",
        "text": "**Chronicle: three new draft sets (History of Computing with 8 claims, Ancient Greece with 7, History of Food with 3) have three sources per claim. Once they are built, will you skim them on `games/chronicle/review.html` and say which count as reviewed?** Recommended: yes. Mark Computing and Greece reviewed if the wording looks fair, and keep Food as a draft until it has more than 3 events. Say \"later\" to leave all three as drafts.",
        "answered": false
@@ -106,7 +101,7 @@
       },
       {
        "n": "Cm5",
-       "text": "**Champ: should the farm layout sandbox's decor (L-11) be earned by achievements (coin-free, matching your answer to La3)?** Recommended: yes.",
+       "text": "**Champ: the farm decor (L-11) is now built as bought with watering coins, following your La3 answer. Is that right, or should it be earned by achievements instead?** Recommended: yes, keep it coin-bought.",
        "answered": false
       },
       {
@@ -330,11 +325,6 @@
        "answered": false
       },
       {
-       "n": "Dr8",
-       "text": "**GI-27 is on hold because it overlaps the new Legacy Points. Drop it?** Recommended: yes, unless you can say what it should add.",
-       "answered": false
-      },
-      {
        "n": "LL1",
        "text": "**Last Line: play it (not on the hub yet, open games/last-line/ on a local server). Does the difficulty feel right? Bows alone stop being enough around gardens 6 to 9.** Recommended: fine as it is unless it feels unfair to you.",
        "answered": false
@@ -372,6 +362,131 @@
       {
        "n": "Oh2",
        "text": "**Resident (Ohm): the learned-only rule is in, but Ohm still starts with a grudge against one Signal corner (A1), as the plan says. Keep that starting grudge?** Recommended: drop it, so every dislike comes from play.",
+       "answered": false
+      },
+      {
+       "n": "BB1",
+       "text": "**Binary Bakery (not on the hub yet): serving an order after using the Answer hint still counts, including for the \"Quick Hands\" achievement. Keep it?** Recommended: keep it (you like games that are easy to 100%).",
+       "answered": false
+      },
+      {
+       "n": "OM1",
+       "text": "**Orbit Maths (not on the hub yet): the \"Rocket Standing\" achievement duplicated \"All Forty\", so it now means finishing half of every part. OK?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "OM2",
+       "text": "**Orbit Maths: the real-figure sheets use stored, dated figures (NASA and SpaceX pages block browser reads; the Falcon 9 figures come from Wikipedia). OK?** Recommended: yes, since each figure is dated and sourced.",
+       "answered": false
+      },
+      {
+       "n": "QA1",
+       "text": "**Query the Archive (not on the hub yet): add Easy/Normal/Hard? Its plan has no difficulty setting.** Recommended: no, the hint ladder already covers it.",
+       "answered": false
+      },
+      {
+       "n": "QA2",
+       "text": "**Query the Archive: after \"Fresh page\", slips you file again still count toward the \"Clean Search\" and \"Exact Words\" achievements. Keep?** Recommended: keep it (you like games that are easy to 100%).",
+       "answered": false
+      },
+      {
+       "n": "RS1",
+       "text": "**Repair the Ship's Code (not on the hub yet): the bug cards cite Wikipedia, not the ESA/NASA reports the plan names. Is that enough?** Recommended: yes for now; swapping in the original reports can be a later pass.",
+       "answered": false
+      },
+      {
+       "n": "PM1",
+       "text": "**Pattern Match (not on the hub yet): \"Thirty Par\" needs par on 30 of the 36 tapes. Keep 30, or require all 36?** Recommended: keep 30 (you like games that are easy to 100%).",
+       "answered": false
+      },
+      {
+       "n": "PM2",
+       "text": "**Pattern Match: par is the shortest pattern found, so it can be shorter and odder-looking than the shown answer. Is that OK?** Recommended: yes, as long as the shown answer is enough to clear the tape.",
+       "answered": false
+      },
+      {
+       "n": "Cm6",
+       "text": "**Champ: should a right answer in the village also water its plot, as Market day and Voyage do? (Now it only adds to the practice score, like the crossword.)** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Af9",
+       "text": "**Aftermath: an Extended Run pays far more knowledge than a 7-event run (about 10 times the resources). Scale its knowledge down with the custom-rules multiplier?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Af10",
+       "text": "**Aftermath's Mutation of the Day uses gentler numbers than the TODO example (the example paid about 46% more than a normal run). Keep the gentler ones?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Th9",
+       "text": "**May the backend keep a \"degrees saved\" field for the daily Cold Case, so Thaw can show how you compare (GG-7)?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Au1",
+       "text": "**Thirteen games had promised \"no sound\". They now have the optional chimes too, off by default, and the wording says no sound unless you turn it on. Keep them?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "He9",
+       "text": "**Should Herd runs that use the new work split still count on the leaderboard?** Recommended: yes, the effect is small and the even split changes nothing.",
+       "answered": false
+      },
+      {
+       "n": "He10",
+       "text": "**The rival ranches (GF-4) are built even though He8 was unanswered, using the existing community numbers. Keep them?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "He11",
+       "text": "**Should Herd's Ranch of the Week (GF-6) be a local weekly challenge with your own history only, until a backend board exists?** Recommended: yes. ### Fg-R1. Fog Rescue: chapters open after 5 woods of the one before (your usual rule is everything open). Keep the gate, since it brings in the creatures one at a time? Recommended: yes, keep it. ### Fg-R2. Fog Rescue: a flame mark earned on Easy (up to two extra lanterns) counts the same as on Normal. Is that fine? Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Ww1",
+       "text": "**Water Works: chapters stay locked until 5 valleys of the chapter before are settled. Keep that?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Ww2",
+       "text": "**Water Works: chapters 1 to 4 also have a milder dry year (the plan only named it for chapter 5). Keep it?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Dg1",
+       "text": "**Derelict Garden: the \"Moss Approves\" achievement needs 1,000 fixture placements, far more than finishing the game takes. Lower it to 200?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Mr1",
+       "text": "**Memory Archivist: after you have played a bank or two, should later banks give fewer direct \"after:\" clues if it feels too easy?** Recommended: yes, but only after playing.",
+       "answered": false
+      },
+      {
+       "n": "An1",
+       "text": "**Anomaly Catalogue: floors open at 3 of 4 rooms, as the plan says (your usual rule is everything open). Keep that?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Fb1",
+       "text": "**Food Bank: should trying a food a household cannot eat keep counting against \"Allergy Safe\" until that week is restarted?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Fb2",
+       "text": "**Food Bank: seasons stay locked until four weeks of the one before are covered. Keep that?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Hb1",
+       "text": "**Housing Board: should a fillable empty home always block acceptance unless marked \"may be held\"?** Recommended: yes, otherwise doing little often passes.",
+       "answered": false
+      },
+      {
+       "n": "Hb2",
+       "text": "**Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?** Recommended: yes.",
        "answered": false
       }
      ]

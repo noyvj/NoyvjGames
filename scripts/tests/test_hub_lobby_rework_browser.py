@@ -7,6 +7,8 @@ the test, every other host refused. Nothing here reaches the network.
 """
 
 import json
+import re
+from pathlib import Path
 
 from hub_browser_fixtures import chromium, harness  # noqa: F401  (pytest fixtures)
 
@@ -225,6 +227,15 @@ def test_the_rating_badge_is_not_searchable(harness):
 
 # ---------------------------------------------------------------- GN-11: carousels
 
+def cards_by_row():
+    """Slug lists per first subject tag, read from index.html so registering a game needs no edit here."""
+    html = (Path(__file__).resolve().parents[2] / "index.html").read_text(encoding="utf-8")
+    out = {}
+    for tags, slug in re.findall(r'data-tags="([^"]*)">\s*<a class="title-card-link" href="games/([a-z0-9-]+)/', html):
+        out.setdefault(tags.split()[0], []).append(slug)
+    return out
+
+
 def rows(page):
     return page.evaluate("[...document.querySelectorAll('.game-row')].map(r => [r.dataset.row, [...r.querySelectorAll('.title-card .review-widget')].map(w => w.dataset.gameSlug)])")
 
@@ -233,14 +244,15 @@ def test_one_row_per_first_subject_tag_with_real_cards_inside_the_grid(harness):
     h, page = hub(harness)
     got = dict(rows(page))
     assert list(got) == ["climate", "space", "economy", "civilization", "language-learning", "quick", "deep-systems"]
-    assert got["climate"] == ["canopy", "grid", "tide", "aftermath", "herd", "thaw", "loop", "drift"]
-    assert set(got["space"]) == {"sol", "lexis", "stranded", "constellations", "zero-g-shift", "slingshot"}   # Lexis has space first, then language learning
-    assert got["economy"] == ["trade-empire"] and got["civilization"] == ["continuum"] and got["language-learning"] == ["champ-de-mots"]
-    assert sum(len(v) for v in got.values()) == 34
-    assert page.evaluate("document.querySelectorAll('#game-grid .title-card').length") == 34
+    expected = cards_by_row()
+    total = sum(len(v) for v in expected.values())
+    assert {row: sorted(games) for row, games in got.items()} == {row: sorted(games) for row, games in expected.items()}
+    assert got["climate"][:8] == ["canopy", "grid", "tide", "aftermath", "herd", "thaw", "loop", "drift"]
+    assert "lexis" in got["space"]   # Lexis has space first, then language learning
+    assert page.evaluate("document.querySelectorAll('#game-grid .title-card').length") == total
     assert page.evaluate("[...document.querySelectorAll('.game-row-title')].map(h => h.tagName).every(t => t === 'H2')")
     assert page.evaluate("[...document.querySelectorAll('.title-card-name')].every(h => h.tagName === 'H3')")
-    assert page.inner_text(".game-row[data-row='climate'] .game-row-count") == "8 games"
+    assert page.inner_text(".game-row[data-row='climate'] .game-row-count") == f"{len(expected['climate'])} games"
 
 
 def test_rows_are_keyboard_reachable_with_labelled_scroll_buttons(harness):
@@ -279,7 +291,7 @@ def test_filters_hide_rows_with_no_visible_card_and_the_empty_message_still_work
     visible = "[...document.querySelectorAll('.game-row')].filter(r => !r.hidden).map(r => r.dataset.row)"
     page.select_option("#game-tag-filter", "space")
     page.wait_for_function("document.querySelectorAll('.game-row:not([hidden])').length === 1")
-    assert page.evaluate(visible) == ["space"] and page.inner_text(".game-row[data-row='space'] .game-row-count") == "6 games"
+    assert page.evaluate(visible) == ["space"] and page.inner_text(".game-row[data-row='space'] .game-row-count") == f"{len(cards_by_row()['space'])} games"
     page.select_option("#game-tag-filter", "")
     page.wait_for_function("document.querySelectorAll('.game-row:not([hidden])').length === 7")
     page.fill("#game-search-input", "zzzzqq")
@@ -307,7 +319,7 @@ def test_calm_filter_hides_rows_it_empties(harness):
     page.wait_for_timeout(300)
     shown_cards = page.evaluate("[...document.querySelectorAll('.title-card')].filter(c => !c.hidden).length")
     shown_rows = page.evaluate("[...document.querySelectorAll('.game-row')].filter(r => !r.hidden).length")
-    assert 0 < shown_cards < 34
+    assert 0 < shown_cards < sum(len(v) for v in cards_by_row().values())
     assert shown_rows == page.evaluate("new Set([...document.querySelectorAll('.title-card')].filter(c => !c.hidden).map(c => c.closest('.game-row').dataset.row)).size")
 
 

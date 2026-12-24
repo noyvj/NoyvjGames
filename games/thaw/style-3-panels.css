@@ -336,3 +336,8 @@ html[data-high-contrast="true"][data-theme="light"] .region-card,
 html[data-high-contrast="true"][data-theme="light"] .context-blurb { background: #fff; color: #000; border-color: #000; }
 html[data-high-contrast="true"][data-theme="light"] #game * { color: #000; }
 html[data-high-contrast="true"][data-theme="light"] button { background: #fff; color: #000; border-color: #000; }
+
+/* G-10: the shared floating Story switch and opening screen draw no ring of their own. */
+html #story-toggle:focus-visible,
+html #opening-screen button:focus-visible,
+html #opening-screen a.opening-button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

@@ -1,0 +1,34 @@
+/* Memory Archivist, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is untouched. The memory is the
+   stage (strip and loose scraps side by side); difficulty, goals, suggestions and the clue key sit in the side column. The frame, windows and Menu come
+   from shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.3rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+#pc-stagebar #stats { margin: 0; }
+#pc-stagebar #toast { margin: 0; align-self: center; }
+
+#pc-stage > #memory-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] #memory-panel .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+html[data-layout="pc"] #memory-panel .scrap-buttons .mini { min-height: 36px; }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(16rem, 24vw, 22rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack everything in one column. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #memory-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] #memory-panel .work { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

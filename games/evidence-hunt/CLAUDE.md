@@ -6,7 +6,7 @@ Seed: `planning/evidence-hunt-plan.md` (Quick ideas round D5, TODO QI-29). Perso
 A quiet investigator's notebook. Each case is a haunted house drawn as a dark floor plan; you pack a few pieces of equipment, walk the rooms, take readings that come back as text, and deduce which of twelve invented spirit kinds is in the house. A solved case ends with a warm note about who the spirit was.
 
 ## Stack
-- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only. No audio, ever.
+- Pyodide Python, plain HTML/CSS, no build step. `game.py` is the single engine entry point (`handle(json) -> json`, `get_state()` / `load_state()` for the shared save widget); `app.js` is glue only. No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code).
 - Fiction notice: the spirits, rules and houses are all invented.
 
 ## Core constraints (do not violate without asking)

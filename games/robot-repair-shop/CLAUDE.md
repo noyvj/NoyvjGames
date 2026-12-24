@@ -10,7 +10,7 @@ Source: the Quick ideas round (B2), owner-approved: "fix quirky robots by solvin
 - Pyodide Python, plain HTML/CSS, no build step. Engine modules are plain Python with no DOM (the Signal / Lexis
   pattern): `game.py` is the entry point (`handle(json) -> json`, plus `get_state()` / `load_state()` for the
   shared save widget); `app.js` is glue only.
-- No audio files. Nothing timed, nothing lost, no luck needed for 100% (the site's standing rules).
+- No audio files; the only sound is the optional shared chimes (AU-3: shared/sfx.js + shared/sfx-cues.js, off by default, no game code). Nothing timed, nothing lost, no luck needed for 100% (the site's standing rules).
 
 ## Milestones
 | # | Milestone | Content | Status |

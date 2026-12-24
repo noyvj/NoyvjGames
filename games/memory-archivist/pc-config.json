@@ -1,0 +1,40 @@
+{
+  "windows": [
+    ["archive-panel", "archive-toggle-button", "Archive"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Memory Archivist"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["archive-toggle-button", "🗄️"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#memory-panel"],
+    "side": ["#difficulty-slot", "#goals", "#hint-box", ".legend"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Difficulty, goals and suggestions",
+  "hints": [
+    ["1-9", "Add a scrap"],
+    ["K", "Check"],
+    ["H", "Suggestion"],
+    ["N", "Next unrestored"],
+    ["[ ]", "Change memory"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}

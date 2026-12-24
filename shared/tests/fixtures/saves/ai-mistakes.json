@@ -1,0 +1,19 @@
+{
+ "cur": "barking-cat",
+ "fixed": [
+  "square-sandwich"
+ ],
+ "rungs": {
+  "not-good": 1,
+  "square-sandwich": 1
+ },
+ "schema": 1,
+ "sharp": [
+  "square-sandwich"
+ ],
+ "tally": {
+  "fixes": 1,
+  "hints": 2,
+  "verdicts": 4
+ }
+}

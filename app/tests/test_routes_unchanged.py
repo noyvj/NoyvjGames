@@ -113,6 +113,12 @@ EXPECTED_ROUTES = [
     ("GET", "/activity"),
     ("GET", "/users/me/activity"),
     ("PUT", "/users/me/activity"),
+    ("GET", "/users/me/farm-share"),
+    ("PUT", "/users/me/farm-share"),
+    ("DELETE", "/users/me/farm-share"),
+    ("DELETE", "/users/me/farm-share/packages/{package_id}"),
+    ("GET", "/farm-visits/{code}"),
+    ("POST", "/farm-visits/{code}/care-package"),
 ]
 
 

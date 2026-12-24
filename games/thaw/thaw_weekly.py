@@ -9,7 +9,7 @@ Nothing here changes a number, a save or a rule."""
 import weekly as weekly_lib
 
 import thaw_runstate as runstate
-from thaw_model import region
+from thaw_model import cold_case_run, region
 from thaw_rules import CRITICAL_ACCELERATION_FACTOR
 from thaw_setup import can_set_difficulty, set_difficulty
 
@@ -23,7 +23,12 @@ def _wrong_preset(preset):
     return f"This challenge needs the {preset.capitalize()} preset: it is chosen in Run setup before round 1."
 
 
+COLD_CASE_LINE = "The Cold Case starts warm, so it does not count for this challenge."
+
+
 def check_severe_calm(ctx=None):
+    if cold_case_run():  # GG-7
+        return False, COLD_CASE_LINE, ""
     if runstate.difficulty != "severe":
         return False, _wrong_preset("severe"), ""
     history = region.acceleration_history
@@ -36,6 +41,8 @@ def check_severe_calm(ctx=None):
 
 
 def check_standard_saved(ctx=None):
+    if cold_case_run():  # GG-7
+        return False, COLD_CASE_LINE, ""
     if runstate.difficulty != "standard":
         return False, _wrong_preset("standard"), ""
     saved = region.temperature_saved()

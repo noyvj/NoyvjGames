@@ -1,0 +1,55 @@
+{
+  "game": "orbit-maths",
+  "updated": "2026-12-24",
+  "research": [
+    {
+      "title": "Earth Fact Sheet",
+      "by": "NASA (NSSDC)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "read": "2026-12-24",
+      "note": "Equatorial radius, escape velocity, surface gravity and orbital speed around the Sun, used on the Real figures sheets."
+    },
+    {
+      "title": "Moon Fact Sheet",
+      "by": "NASA (NSSDC)",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+      "read": "2026-12-24",
+      "note": "Mean distance from the Earth and surface gravity of the Moon."
+    },
+    {
+      "title": "Space Station Facts and Figures",
+      "by": "NASA",
+      "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+      "read": "2026-12-24",
+      "note": "Orbit time of about 90 minutes, mass and end-to-end length."
+    },
+    {
+      "title": "Falcon 9 Full Thrust",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Falcon_9_Full_Thrust",
+      "read": "2026-12-24",
+      "note": "Liftoff mass, payload to low orbit, sea-level thrust and engine count. The maker's own vehicle page could not be read by the tool, so Wikipedia is named."
+    },
+    {
+      "title": "Speed of light in vacuum",
+      "by": "NIST",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+      "read": "2026-12-24",
+      "note": "The exact value used for the message to the Moon."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}

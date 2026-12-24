@@ -51,7 +51,7 @@ def open_page(harness, *, size=(1440, 900), owner=True, token=True, state=None, 
               theme=None, scripts=()):
     h = harness(size=size, init_scripts=[TOKEN if token else "", *(["localStorage.setItem('theme','%s')" % theme] if theme else []), *scripts])
     h.api_responses[("GET", "/users/me")] = (200, {"username": "noyvj" if owner else "someone", "id": 1})
-    for key, value in (("state", state), ("diary", diary), ("usage", usage)):
+    for key, value in (("state", state), ("diary", diary), ("usage", usage), ("dreams", None), ("wish", None), ("requests", None), ("owner", None)):
         h.api_responses[("GET", "/owner/notes/resident-" + key)] = (status, {"key": key, "value": value, "updated_at": None} if status == 200 else {"detail": "x"})
     page = h.goto("/resident.html")
     return h, page
@@ -89,7 +89,7 @@ def test_owner_sees_moods_likes_diary_memories_usage_and_an_empty_wishes_contain
     assert page.locator("#memories li").count() == 2
     assert page.inner_text("#memories li:first-child").startswith("<b>Met</b>")      # shown as text, newest first
     assert page.locator("#memories b").count() == 0
-    assert page.is_visible("#wishes") and page.inner_text("#wishes-body") == "" and page.get_attribute("#wishes", "data-step") == "RES-7"
+    assert page.is_visible("#wishes") and page.inner_text("#wishes-body") == "No wish waiting."
     assert page.is_hidden("#empty") and page.is_hidden("#problem")
     assert no_sideways_scroll(page)
     assert h.errors == [] and [m for m in h.console if m[0] == "error"] == []
@@ -217,7 +217,7 @@ def test_targets_are_44px_the_page_has_landmarks_and_headings_in_order(harness):
     assert page.locator("main").count() == 1 and page.locator("header").count() == 1
     assert page.locator("h1").count() == 1
     heads = page.eval_on_selector_all("main h2", "els => els.filter(e => e.offsetParent).map(e => e.innerText.replace(/\\s+\\(.*/, ''))")
-    assert heads == ["Mood", "Favourite, grudge and dislikes", "Usage", "Wishes", "Diary", "Memories"]
+    assert heads == ["Wish", "Requests", "Mood", "Favourite, grudge and dislikes", "Usage", "Dream journal", "Game catalogue", "Diary", "Memories"]
     assert page.get_attribute("#status", "role") == "status"
     assert page.get_attribute(".skip", "href") == "#main"
     page.keyboard.press("Tab")

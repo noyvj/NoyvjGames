@@ -72,10 +72,6 @@ I wrote them from fetched page summaries, not whole pages, so a skim by you is t
 
 I cannot hear audio, so only you can judge it. Say "yes" if the tones are fine as they are. Otherwise say what to change in a comment: too loud or too quiet, too sharp or too dull, which cue (gate click, patch tone, bell, hum) or which game, and whether the Lighthouse hum should stay on by default.
 
-### Se1. Google Search Console token (TODO Y-8, action for you)
-
-The sitemap, robots file and per-game JSON-LD are done; the last step needs a verification token only you can get. Sign in to Google Search Console with your own account, add `https://noyvj.github.io/NoyvjGames/` as a property, choose the HTML-tag or HTML-file method and paste the token (or the file name) here. Say "later" to leave it parked.
-
 ### La8. Chronicle: three new draft sets (History of Computing with 8 claims, Ancient Greece with 7, History of Food with 3) have three sources per claim. Once they are built, will you skim them on `games/chronicle/review.html` and say which count as reviewed?
 
 Recommended: yes. Mark Computing and Greece reviewed if the wording looks fair, and keep Food as a draft until it has more than 3 events. Say "later" to leave all three as drafts.
@@ -112,9 +108,9 @@ Recommended: yes.
 
 Recommended: no, keep Review untimed; the reel can use the practice screens only.
 
-### Cm5. Champ: should the farm layout sandbox's decor (L-11) be earned by achievements (coin-free, matching your answer to La3)?
+### Cm5. Champ: the farm decor (L-11) is now built as bought with watering coins, following your La3 answer. Is that right, or should it be earned by achievements instead?
 
-Recommended: yes.
+Recommended: yes, keep it coin-bought.
 
 ### Tm1. Teach the Machine: the shelves still unlock when you clear any five of the eight on the previous shelf (as the plan said). Should every lesson be open from the start instead, as with the other games?
 
@@ -292,10 +288,6 @@ Recommended: yes, perk runs are tagged as assisted and would otherwise earn noth
 
 Recommended: yes, adjust after playtesting.
 
-### Dr8. GI-27 is on hold because it overlaps the new Legacy Points. Drop it?
-
-Recommended: yes, unless you can say what it should add.
-
 ### LL1. Last Line: play it (not on the hub yet, open games/last-line/ on a local server). Does the difficulty feel right? Bows alone stop being enough around gardens 6 to 9.
 
 Recommended: fine as it is unless it feels unfair to you.
@@ -328,3 +320,111 @@ Recommended: do it when you want Ohm to have save files; everything else works w
 
 Recommended: drop it, so every dislike comes from play.
 
+### BB1. Binary Bakery (not on the hub yet): serving an order after using the Answer hint still counts, including for the "Quick Hands" achievement. Keep it?
+
+Recommended: keep it (you like games that are easy to 100%).
+
+### OM1. Orbit Maths (not on the hub yet): the "Rocket Standing" achievement duplicated "All Forty", so it now means finishing half of every part. OK?
+
+Recommended: yes.
+
+### OM2. Orbit Maths: the real-figure sheets use stored, dated figures (NASA and SpaceX pages block browser reads; the Falcon 9 figures come from Wikipedia). OK?
+
+Recommended: yes, since each figure is dated and sourced.
+
+### QA1. Query the Archive (not on the hub yet): add Easy/Normal/Hard? Its plan has no difficulty setting.
+
+Recommended: no, the hint ladder already covers it.
+
+### QA2. Query the Archive: after "Fresh page", slips you file again still count toward the "Clean Search" and "Exact Words" achievements. Keep?
+
+Recommended: keep it (you like games that are easy to 100%).
+
+### RS1. Repair the Ship's Code (not on the hub yet): the bug cards cite Wikipedia, not the ESA/NASA reports the plan names. Is that enough?
+
+Recommended: yes for now; swapping in the original reports can be a later pass.
+
+### PM1. Pattern Match (not on the hub yet): "Thirty Par" needs par on 30 of the 36 tapes. Keep 30, or require all 36?
+
+Recommended: keep 30 (you like games that are easy to 100%).
+
+### PM2. Pattern Match: par is the shortest pattern found, so it can be shorter and odder-looking than the shown answer. Is that OK?
+
+Recommended: yes, as long as the shown answer is enough to clear the tape.
+
+
+### Cm6. Champ: should a right answer in the village also water its plot, as Market day and Voyage do? (Now it only adds to the practice score, like the crossword.)
+
+Recommended: yes.
+
+### Af9. Aftermath: an Extended Run pays far more knowledge than a 7-event run (about 10 times the resources). Scale its knowledge down with the custom-rules multiplier?
+
+Recommended: yes.
+
+### Af10. Aftermath's Mutation of the Day uses gentler numbers than the TODO example (the example paid about 46% more than a normal run). Keep the gentler ones?
+
+Recommended: yes.
+
+### Th9. May the backend keep a "degrees saved" field for the daily Cold Case, so Thaw can show how you compare (GG-7)?
+
+Recommended: yes.
+
+### Au1. Thirteen games had promised "no sound". They now have the optional chimes too, off by default, and the wording says no sound unless you turn it on. Keep them?
+
+Recommended: yes.
+
+### He9. Should Herd runs that use the new work split still count on the leaderboard?
+
+Recommended: yes, the effect is small and the even split changes nothing.
+
+### He10. The rival ranches (GF-4) are built even though He8 was unanswered, using the existing community numbers. Keep them?
+
+Recommended: yes.
+
+### He11. Should Herd's Ranch of the Week (GF-6) be a local weekly challenge with your own history only, until a backend board exists?
+
+Recommended: yes.
+
+### Fg-R1. Fog Rescue: chapters open after 5 woods of the one before (your usual rule is everything open). Keep the gate, since it brings in the creatures one at a time?
+
+Recommended: yes, keep it.
+
+### Fg-R2. Fog Rescue: a flame mark earned on Easy (up to two extra lanterns) counts the same as on Normal. Is that fine?
+
+Recommended: yes.
+
+### Ww1. Water Works: chapters stay locked until 5 valleys of the chapter before are settled. Keep that?
+
+Recommended: yes.
+
+### Ww2. Water Works: chapters 1 to 4 also have a milder dry year (the plan only named it for chapter 5). Keep it?
+
+Recommended: yes.
+
+### Dg1. Derelict Garden: the "Moss Approves" achievement needs 1,000 fixture placements, far more than finishing the game takes. Lower it to 200?
+
+Recommended: yes.
+
+### Mr1. Memory Archivist: after you have played a bank or two, should later banks give fewer direct "after:" clues if it feels too easy?
+
+Recommended: yes, but only after playing.
+
+### An1. Anomaly Catalogue: floors open at 3 of 4 rooms, as the plan says (your usual rule is everything open). Keep that?
+
+Recommended: yes.
+
+### Fb1. Food Bank: should trying a food a household cannot eat keep counting against "Allergy Safe" until that week is restarted?
+
+Recommended: yes.
+
+### Fb2. Food Bank: seasons stay locked until four weeks of the one before are covered. Keep that?
+
+Recommended: yes.
+
+### Hb1. Housing Board: should a fillable empty home always block acceptance unless marked "may be held"?
+
+Recommended: yes, otherwise doing little often passes.
+
+### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
+
+Recommended: yes.

@@ -1,0 +1,107 @@
+/* Query the Archive, base: colours, page, buttons, panels and the standard kit. Every colour is a variable so the light theme (html[data-theme="light"],
+   set by shared/theme.js) is a second set of values. Nothing is told by colour alone: a filed drawer carries a tick and a double edge, the open one a
+   thick frame, and every verdict is in words. The stacks, the editor and the result table are in style-archive.css. */
+:root {
+  --bg: #090b10; --bg-top: #17202f; --panel: #10141d; --panel-fill: rgba(16, 20, 29, 0.95); --surface: #171d29;
+  --btn: #212a3a; --btn-primary: #2f5d8a; --on-primary: #f3f9ff;
+  --line: #2b364a; --edge: #8c9ab5; --text: #e9edf5; --muted: #aab4c8;
+  --accent: #8fd0ff; --focus: #ffd666; --hover-edge: #8fd0ff;
+  --ok: #7fe3b0; --warn: #ffc27a; --code-bg: #07090d;
+  --facet-a: #2a3650; --facet-b: #384766; --facet-c: #202a3f; --brass: #d9b36a;
+}
+html[data-theme="light"] {
+  --bg: #eef0f4; --bg-top: #fbfcfe; --panel: #ffffff; --panel-fill: rgba(255, 255, 255, 0.97); --surface: #eef1f6;
+  --btn: #e1e6ef; --btn-primary: #1f4c78; --on-primary: #ffffff;
+  --line: #c6cddb; --edge: #525d74; --text: #151b28; --muted: #404a5f;
+  --accent: #14568c; --focus: #7a3a00; --hover-edge: #14568c;
+  --ok: #0c5e40; --warn: #854600; --code-bg: #f6f8fb;
+  --facet-a: #c3cde0; --facet-b: #dbe2ef; --facet-c: #aebbd3; --brass: #7a5a14;
+}
+html[data-high-contrast="true"] { --line: #b9c6dd; --edge: #eef3ff; --muted: #eef3ff; }
+html[data-high-contrast="true"][data-theme="light"] { --line: #2c3650; --edge: #151b28; --muted: #151b28; }
+html[data-high-contrast="true"] .panel, html[data-high-contrast="true"] button { border-width: 2px; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: calc(100% * var(--text-scale, 1)); color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; background: var(--bg); }
+body { margin: 0; background: radial-gradient(ellipse at top, var(--bg-top), var(--bg) 60%); color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif; min-height: 100vh; }
+#game { max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 3rem; display: block; }
+html[data-theme="light"] #game { background: transparent; border: 0; box-shadow: none; }
+.hub-back-link { color: var(--accent); text-decoration: underline; font-size: 0.85rem; }
+html[data-theme="light"] .hub-back-link, html[data-theme="light"] a { color: var(--accent); }
+a { color: var(--accent); }
+h1 { margin: 0.3rem 0 0; letter-spacing: 0.12em; font-weight: 300; text-transform: uppercase; font-size: 1.5rem; }
+html[data-theme="light"] h1 { background: none; color: var(--text); -webkit-text-fill-color: currentColor; text-shadow: none; }
+.tagline, .note { color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0; }
+.strong { font-weight: 700; }
+.panel { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.8rem; margin: 0.7rem 0; min-width: 0; }
+html[data-theme="light"] .panel { box-shadow: 0 4px 16px rgba(30, 45, 80, 0.1); }
+.panel h2 { margin: 0 0 0.4rem; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+h3 { margin: 0.6rem 0 0.3rem; font-size: 0.95rem; }
+button, select, textarea { font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--edge); border-radius: 8px; padding: 0.4rem 0.8rem; min-height: 44px; }
+button, select { cursor: pointer; }
+button:hover, select:hover { border-color: var(--hover-edge); }
+button.primary { background: var(--btn-primary); border-color: var(--hover-edge); color: var(--on-primary); }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible, h2:focus-visible,
+.table-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button[disabled], button[aria-disabled="true"] { opacity: 0.55; cursor: default; border-style: dashed; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 1000; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--panel); color: var(--text); border: 2px solid var(--focus); }
+.skip-link:focus { top: 0.5rem; }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.8rem; }
+.game-toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.toast { min-height: 1.3rem; font-weight: 600; }
+.toast:empty { min-height: 0; margin: 0; }
+.toast.on { background: var(--surface); border: 1px solid var(--ok); border-radius: 8px; padding: 0.25rem 0.6rem; }
+.settings-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--btn-primary); vertical-align: middle; }
+.text-size-control { display: inline-flex; gap: 0.3rem; }
+
+.stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
+.stat { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 0.3rem; text-align: center; min-width: 0; }
+.stat-label { display: block; font-size: 0.66rem; color: var(--muted); letter-spacing: 0.02em; line-height: 1.15; overflow-wrap: anywhere; }
+.stat-value { display: block; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-value.bump { animation: bump 0.35s ease-out; }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); color: var(--accent); } 100% { transform: scale(1); } }
+html[data-reduced-motion="true"] .stat-value.bump, html[data-animate="off"] .stat-value.bump { animation: none; }
+
+.goals { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.85rem; }
+.goals-list { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.2rem; }
+.goals-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.4rem; }
+.bar { display: inline-block; flex: 0 0 5rem; height: 0.55rem; border: 1px solid var(--edge); border-radius: 3px; overflow: hidden; background: var(--surface); }
+.bar-fill { display: block; height: 100%; background: var(--accent); }
+.goal-count { font-variant-numeric: tabular-nums; font-weight: 700; }
+.hint-box:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hint-line { margin: 0.4rem 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.legend summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; min-height: 44px; display: flex; align-items: center; }
+.legend ul { padding-left: 1.2rem; font-size: 0.9rem; }
+
+/* What's New, About, achievements, the Clause Drawer. */
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pledge-list, .how-list { padding-left: 1.2rem; margin: 0.3rem 0 0.8rem; }
+.pledge-list li, .how-list li { margin: 0.3rem 0; }
+.info-page-sources { list-style: none; padding: 0; }
+.ach-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border-color: var(--ok); border-width: 2px; }
+.ach-list .tick { display: inline-block; min-width: 4rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; font-variant-numeric: tabular-nums; }
+.ach-list li.earned .tick { border-style: double; border-width: 3px; }
+.achievements-count { font-weight: 700; }
+.drawer-list { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.card { border: 1px dashed var(--edge); border-radius: 10px; padding: 0.3rem 0.6rem; background: var(--surface); }
+.card.filled { border-style: solid; border-width: 2px; border-color: var(--ok); }
+.card-name { margin: 0; font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+@media (max-width: 640px) {
+  #game { padding: 0.5rem 0.4rem 2.5rem; }
+  .panel { padding: 0.5rem 0.45rem; }
+  .tagline { display: none; }
+  .stat-strip { gap: 0.25rem; }
+  .goals { padding: 0.3rem 0.5rem; font-size: 0.78rem; }
+  .goals-list .bar { flex-basis: 3rem; }
+  .drawer-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
