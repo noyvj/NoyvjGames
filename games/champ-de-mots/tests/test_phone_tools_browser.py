@@ -43,7 +43,7 @@ def test_watering_is_a_full_screen_card_with_the_answers_at_the_bottom(page):
     page.evaluate("() => document.getElementById('water-next-button').click()")
     page.wait_for_selector("#practice-panel", state="visible")
     card = box(page, "#practice-panel")
-    assert card["x"] == 0 and card["y"] == 0 and card["width"] == 320 and card["height"] == 640
+    assert card["x"] == 0 and card["y"] == 0 and card["width"] == 320 and card["height"] >= 580
     if page.is_visible("#practice-answer-input"):
         assert box(page, "#accent-bar-practice")["y"] > 300
         assert box(page, "#accent-bar-practice .accent-key >> nth=0")["height"] >= 44
@@ -74,3 +74,42 @@ def test_a_swipe_to_the_right_on_a_plot_waters_it(page):
     swipe(page, "#farm .plot >> nth=3", -90)
     page.wait_for_timeout(300)
     assert page.is_hidden("#practice-panel")
+
+
+def test_typing_shows_a_done_key_and_fits_the_card_to_the_visible_screen(page):
+    page.evaluate("() => { document.getElementById('water-options-toggle-button').click(); document.getElementById('water-opt-typed-button').click(); }")
+    page.wait_for_selector("#review-answer-input", state="visible")
+    page.click("#review-answer-input")
+    page.wait_for_selector("#champ-done-button", state="visible")
+    assert page.get_attribute("#review-answer-input", "enterkeyhint") == "go"
+    page.set_viewport_size({"width": 320, "height": 360})  # what a keyboard leaves
+    page.wait_for_timeout(500)
+    card, field = box(page, "#review-panel"), box(page, "#review-answer-input")
+    assert card["height"] <= 360 and 0 <= field["y"] and field["y"] + field["height"] <= 360
+    page.click("#champ-done-button")
+    page.wait_for_selector("#champ-done-button", state="hidden")
+    assert page.evaluate("() => document.activeElement.id") != "review-answer-input"
+    page.set_viewport_size({"width": 320, "height": 640})
+    page.click("#review-close-button")
+
+
+def test_the_bottom_tab_bar_moves_round_the_app(page):
+    assert page.locator("#champ-tabs .champ-tab").count() == 4
+    page.click("#champ-tabs [data-tab=study]")
+    page.wait_for_selector("#champ-sheet", state="visible")
+    page.click("#champ-sheet [data-for=planner-toggle-button]")
+    page.wait_for_selector("#planner-panel", state="visible")
+    assert page.is_hidden("#champ-sheet") and page.is_visible("#champ-tabs")
+    page.click("#champ-tabs [data-tab=me]")
+    page.click("#champ-sheet [data-for=dashboard-toggle-button]")
+    page.wait_for_selector("#dashboard-panel", state="visible")
+    assert page.is_hidden("#planner-panel")
+    page.click("#champ-tabs [data-tab=farm]")
+    page.wait_for_selector("#dashboard-panel", state="hidden")
+    page.click("#champ-tabs [data-tab=study]")
+    page.click("#champ-sheet [data-for=water-next-button]")
+    page.wait_for_selector("#practice-panel", state="visible")
+    card, bar = box(page, "#practice-panel"), box(page, "#champ-tabs")
+    assert abs(card["y"] + card["height"] - bar["y"]) <= 1 and bar["y"] + bar["height"] == 640
+    page.click("#champ-tabs [data-tab=farm]")
+    page.wait_for_selector("#practice-panel", state="hidden")
