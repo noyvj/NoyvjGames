@@ -16,7 +16,7 @@ from turning_scenes import turning_scenes
 
 PLANETS = ("tally", "turning")
 NAMES = {"tally": "Planet 4: the tally moon", "turning": "Planet 5: the turning world"}
-NEEDS = {"tally": "bridge", "turning": "tally"}
+NEEDS = {"tally": ("compound", "bridge"), "turning": ("tally",)}
 
 TSCENES = tally_scenes()
 USCENES = turning_scenes()
@@ -44,7 +44,7 @@ def scene_totals():
 
 
 def unlocked(state, planet):
-    return bool(state.contact.get(NEEDS[planet]))
+    return all(state.contact.get(need) for need in NEEDS[planet])
 
 
 def planets_view(state):

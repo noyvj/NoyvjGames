@@ -159,14 +159,44 @@
   var knownUnlocked = { pulse: null, compound: null, bridge: null, tally: null, turning: null };
   var PLANET_IDS = ["pulse", "compound", "bridge", "tally", "turning"];
   function tabLabel(n, info) {
-    return "Planet " + n + (info.unlocked ? (info.contact ? " (contact made)" : "") : " (not in range yet)");
+    return "Planet " + n + " · " + info.level + (info.unlocked ? (info.contact ? " (contact made)" : "") : " (not in range yet)");
+  }
+
+  // R4-PX-7: the same short hail opens every world, written more densely the harder the world is.
+  function renderHail() {
+    var hail = A.view.hail;
+    $("hail-panel").hidden = !hail;
+    if (!hail) return;
+    setText($("hail-summary"), "The hail from this world (" + hail.level + ")");
+    var box = $("hail-signs");
+    if (box.dataset.planet === hail.planet) return;
+    box.dataset.planet = hail.planet;
+    box.textContent = "";
+    (hail.marks || hail.words).forEach(function (word, index) {
+      var group = document.createElement("span");
+      group.className = "hail-word";
+      group.setAttribute("role", "img");
+      group.setAttribute("aria-label", "Hail word " + (index + 1));
+      if (hail.marks) group.appendChild(tokenNode(word));
+      else word.forEach(function (d) {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("class", "part");
+        svg.setAttribute("aria-hidden", "true");
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+        group.appendChild(svg);
+      });
+      box.appendChild(group);
+    });
   }
 
   function renderTabs() {
     var planets = A.view.planets;
     planetsInfo = planets;
-    // Planets 4 and 5 are too faint to show until planet 3 has answered.
-    var far = planets.bridge.contact;
+    // Planets 4 and 5 are too faint to show until planets 2 and 3 have answered.
+    var far = planets.bridge.contact && planets.compound.contact;
     var known = far ? 5 : 3;
     PLANET_IDS.forEach(function (id, index) {
       var tab = $("tab-" + id);
@@ -179,6 +209,7 @@
       $("planet-" + id).hidden = A.currentPlanet !== id;
     });
     renderGoals();
+    renderHail();
     var goal = A.view.goal || "";
     var done = planets[A.currentPlanet].contact;
     var line = done ? "Contact made. The crew has what it needs from this planet." : "Crew request: " + goal;

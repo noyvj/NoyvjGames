@@ -7,9 +7,10 @@ comes back. `get_state()` / `load_state()` are the shared save widget's contract
 Planets (one language each; the ladder in planning/lexis-plan.md section 6b):
   pulse     planet 1, the quiet beacon: marks "0"/"1", a station of lamps and a door
   compound  planet 2: signs built from components, a tray of things; unlocks after contact with planet 1
+            (planets 2 and 3 open together and can be done in either order, R4-PX-7)
   bridge    planet 3: nouns from planet 2, numbers from planet 1, and three marker letters (plural, negate,
-            ask) after a noun; a counter of things with counts; unlocks after contact with planet 2
-  tally     planet 4: a new number system (far.py); unlocks after contact with planet 3
+            ask) after a noun; a counter of things with counts; unlocks after contact with planet 1
+  tally     planet 4: a new number system (far.py); unlocks after contact with planets 2 and 3
   turning   planet 5: shapes that change meaning with their place (far.py); unlocks after contact with planet 4
 
 Every request carries `"planet"` (default "pulse"). Actions:
@@ -40,6 +41,7 @@ import deduce
 import deduce_bridge
 import deduce_compound
 import far
+import hail
 import info
 import museum
 import report
@@ -108,13 +110,17 @@ def bridge_goal_met(st, flags):
 def unlocked(planet):
     if planet in far.PLANETS:
         return far.unlocked(state, planet)
-    if planet == "bridge":
-        return state.contact["compound"]
-    return planet == "pulse" or state.contact["pulse"]
+    if planet == "bridge" and state.contact["compound"]:
+        return True                                          # an older save that got there by way of planet 2
+    return planet == "pulse" or state.contact["pulse"]     # R4-PX-7: planets 2 and 3, in either order
+
+
+def _both_contacted():
+    return bool(state.contact["compound"] and state.contact["bridge"])
 
 
 def _planets_view():
-    return {
+    out = {
         "pulse": {"name": "Planet 1: the quiet beacon", "unlocked": True, "contact": state.contact["pulse"]},
         "compound": {"name": "Planet 2: the market world", "unlocked": unlocked("compound"),
                      "contact": state.contact["compound"]},
@@ -122,6 +128,9 @@ def _planets_view():
                    "contact": state.contact["bridge"]},
         **far.planets_view(state),
     }
+    for key, info_ in out.items():
+        info_["level"] = hail.LEVELS[key]
+    return out
 
 
 # --- views ----------------------------------------------------------------------------------------
@@ -174,9 +183,9 @@ def _compound_view():
 
 
 def _bridge_nouns_and_markers():
-    """What the player may build with. Planet 3 only opens after contact with planet 2, so every noun that
-    planet's parts can spell is theirs to use (the goal asks for one no transmission here shows); the
-    markers are only the ones transmissions have shown, in first-seen order."""
+    """What the player may build with: every noun planet 2's parts can spell (planet 2 is in range whenever
+    planet 3 is, and the goal asks for one no transmission here shows), and only the markers transmissions
+    have shown, in first-seen order."""
     scenes = BSCENES[:state.bridge_scenes_seen]
     markers = []
     for scene in scenes:
@@ -204,6 +213,9 @@ def _bridge_view():
         "settled": _settled("bridge", len(seen)),
         "spoken": list(state.bridge_spoken[-20:]),
         "goal": GOALS["bridge"],
+        "primer": "" if state.contact["compound"] else (
+            "Things here are named with the market world's signs. Planet 2 is in range: its transmissions show how "
+            "they are built, and you can go there and come back whenever you like."),
         "achievements": achievements.view(state, station, tray),
     }
 
@@ -212,7 +224,7 @@ def _extras():
     """Story, info and the contact report ride on every view. All three are derived from the contact flags
     and the state, never stored."""
     return {
-        "story": story.view(state.contact),
+        "story": story.view(state.contact, bool(state.flags.get("bridge_first"))),
         "info": info.view(state.contact),
         "report": report.build(state, achievements.view(state, station, tray),
                                {"pulse": len(SCENES), "compound": len(CSCENES), "bridge": len(BSCENES), **far.scene_totals()}),
@@ -250,7 +262,7 @@ def _home_view():
     """The home-screen card (R4-LEMO-7): worlds in contact, signs decoded and the next thing the crew asks for.
     A sign counts as decoded once its world is in contact, so the card never says which guesses are right."""
     planets = _planets_view()
-    known = PLANETS if planets["bridge"]["contact"] else PLANETS[:3]
+    known = PLANETS if _both_contacted() else PLANETS[:3]
     signs = museum.get_museum_data(state)
     ahead = next((p for p in known if not planets[p]["contact"]), None)
     if ahead is None:
@@ -268,7 +280,7 @@ def _home_view():
 
 def _goals_view(planets):
     """The open contact goals (R4-PX-5): every world in view, in any order, with where each one stands."""
-    known = PLANETS if planets["bridge"]["contact"] and planets["compound"]["contact"] else PLANETS[:3]
+    known = PLANETS if _both_contacted() else PLANETS[:3]
     return [{"planet": p, "number": i + 1, "goal": GOALS.get(p) or far.GOALS[p], "contact": planets[p]["contact"],
              "unlocked": planets[p]["unlocked"]} for i, p in enumerate(known)]
 
@@ -285,6 +297,7 @@ def _view(planet):
     view.update(_extras())
     view["home"] = _home_view()
     view["goals"] = _goals_view(view["planets"])
+    view["hail"] = hail.view(planet)
     view["museum"] = museum.get_museum_data(state)
     view["evidence"] = _evidence_view()
     view["senders"] = senders.view(state.flags, *_case_gates())
@@ -459,6 +472,8 @@ def handle(request_json):
             if reaction.reply:
                 state.flags["asked"] = True
             if bridge_goal_met(stock, state.flags):
+                if not state.contact["compound"] and not state.contact["bridge"]:
+                    state.flags["bridge_first"] = True       # the crew remember the order (story.py)
                 state.contact["bridge"] = True
             if reaction.understood:
                 state.flags["understood"] = True

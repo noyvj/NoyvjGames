@@ -84,7 +84,7 @@ def test_a_case_appears_with_its_planet_and_its_fragments_with_the_last_transmis
     assert req(action="open")["senders"]["cases"] == []
     req(action="speak", marks="100110101111")
     view = req(action="speak", marks="100001011111")
-    assert list(cases(view)) == ["compound"]
+    assert list(cases(view)) == ["compound", "bridge"]          # planets 2 and 3 open together (R4-PX-7)
     assert not cases(view)["compound"]["ready"] and "fragments" not in cases(view)["compound"]
     case = cases(receive_all("compound"))["compound"]
     assert case["ready"] and len(case["fragments"]) == 3 and len(case["senders"]) == 4

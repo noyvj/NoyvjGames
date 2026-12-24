@@ -77,6 +77,8 @@
     });
     if (!A.view.stock.length) stock.textContent = "Empty.";
     setText($("b-stock-text"), A.view.stock_text);
+    setText($("b-primer"), A.view.primer || "");
+    $("b-primer").hidden = !A.view.primer;
 
     var list = $("b-scene-list");
     list.textContent = "";

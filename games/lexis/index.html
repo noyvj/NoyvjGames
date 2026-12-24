@@ -184,6 +184,11 @@
     <button id="tab-turning" type="button" aria-pressed="false" disabled hidden>Planet 5 (not in range yet)</button>
   </nav>
   <ul id="contact-goals" class="contact-goals" aria-label="Contact goals, in any order"></ul>
+  <details id="hail-panel" class="hail" hidden>
+    <summary id="hail-summary">The hail from this world</summary>
+    <div id="hail-signs" class="hail-signs"></div>
+    <p class="note">Every world opens with the same short hail: the same message, only the writing changes, and it gets denser as the worlds get harder. It is not part of any puzzle.</p>
+  </details>
   <div id="difficulty-slot"></div>
   <p id="goal-line" class="note goal" aria-live="polite"></p>
   <p id="method-tip" class="note goal" aria-live="polite" hidden></p>
@@ -304,6 +309,7 @@
     <section class="panel" aria-labelledby="b-counter-heading">
       <h2 id="b-counter-heading">Planet 3: the counting station</h2>
       <p class="note">A counter shows how many of each thing the station holds. Signs here are nouns you know, numbers you know, and small new signs that change what a message means.</p>
+      <p id="b-primer" class="note" hidden></p>
       <div id="b-stock" class="tray" aria-live="polite"></div>
       <p id="b-stock-text" class="station-text"></p>
     </section>

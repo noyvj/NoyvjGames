@@ -39,8 +39,8 @@ BEATS = (
                            "responding. Whoever built it wanted a visitor to be able to learn it, and you did."),
             ("Captain Ines Varga", "That is a yes in any language. Log it as first contact."),
             ("Engineer Dov Mensah", "It did exactly what you told it, down to the last one. I like a world that does that."),
-            ("Navigator Pell", "There is a second world on the chart, a long way out, sending something stranger. "
-                               "It is not pulses. It looks more like writing."),
+            ("Navigator Pell", "Two more worlds are in range now. One sends something that looks more like writing, "
+                               "the other a station with numbers in it. Which first is your call."),
         ),
     },
     {
@@ -52,8 +52,16 @@ BEATS = (
             ("Captain Ines Varga", "They gave us something we never taught them. That is when I stop worrying "
                                    "that this is luck."),
             ("Engineer Dov Mensah", "Two things I did not expect to see on that tray, and there they are. Good."),
-            ("Navigator Pell", "A station on a third world is only a few days out. Its messages carry numbers. "
-                               "You will like those."),
+            ("Navigator Pell", "The counting station is still on my chart, whenever you like. You will go in "
+                               "knowing what it is talking about."),
+        ),
+        "second": (
+            ("Ship's log", "We came to the market world from the counting station, carrying its puzzles with us. "
+                           "Its signs are built from parts, and the parts explained half of what we had been guessing."),
+            ("Captain Ines Varga", "So that is what they were talking about out there. We did this backwards and it "
+                                   "still worked. Do not put that in the training manual."),
+            ("Engineer Dov Mensah", "I had a column of guesses from the station. I get to tidy it now."),
+            ("Navigator Pell", "Both of them answered. The order was yours, and the chart does not mind."),
         ),
     },
     {
@@ -65,13 +73,20 @@ BEATS = (
             ("Captain Ines Varga", "The right amount of the right thing, and the station knows that we know. "
                                    "Tell them thank you."),
             ("Engineer Dov Mensah", "Now that is bookkeeping I can trust. I would hand them our whole inventory."),
-            ("Navigator Pell", "Something faint is sitting past the edge of the chart. Give us one night with the antenna."),
+            ("Navigator Pell", "Nothing left to do here but be polite and move on."),
+        ),
+        "first": (
+            ("Ship's log", "We went to the counting station before the market world. Its messages name things we had "
+                           "not yet studied, so you learned the station by sending and watching what turned up."),
+            ("Captain Ines Varga", "You picked the hard one first. I would have done the same and regretted it."),
+            ("Engineer Dov Mensah", "The tally on their end is exact. Ours will be, once we have been shopping."),
+            ("Navigator Pell", "The market world is still waiting. It should read easily after this."),
         ),
     },
     {
-        "id": "closing", "planet": "bridge", "title": "Heading on",
+        "id": "closing", "planet": "bridge", "also": "compound", "title": "Heading on",
         "lines": (
-            ("Ship's log", "The Marigold holds her place above the counting station for one more night. Three "
+            ("Ship's log", "The Marigold holds her place for one more night. Three "
                            "languages, three worlds, and a crew that has stopped wondering whether the signals mean "
                            "anything. Past the edge of the old chart, two fainter voices have come up clear enough "
                            "to read."),
@@ -114,22 +129,35 @@ BEATS = (
 )
 
 
-def unlocked_beats(contact):
-    """The beats earned so far, oldest first. `contact` maps planet key to bool."""
-    return [beat for beat in BEATS if contact.get(beat["planet"])]
+def unlocked_beats(contact, bridge_first=False):
+    """The beats earned so far, oldest first. `contact` maps planet key to bool; `bridge_first` says the
+    player reached planet 3 before planet 2, which changes their order and what the crew say (R4-PX-7)."""
+    beats = [b for b in BEATS if contact.get(b["planet"]) and contact.get(b.get("also", b["planet"]))]
+    if bridge_first:
+        rank = {"planet3": 1, "planet2": 2}
+        beats.sort(key=lambda b: rank.get(b["id"], 0 if b["id"] == "planet1" else 3))
+    return beats
 
 
-def _entry(beat):
+def _entry(beat, bridge_first=False):
+    lines = beat["lines"]
+    if bridge_first:
+        lines = beat.get("first" if beat.get("id") == "planet3" else "second", lines)
     return {"id": beat.get("id", "brief"), "title": beat["title"],
-            "lines": [{"speaker": speaker, "text": text} for speaker, text in beat["lines"]]}
+            "lines": [{"speaker": speaker, "text": text} for speaker, text in lines]}
 
 
-def view(contact):
+def view(contact, bridge_first=False):
     """What the page draws: the brief (always) and the unlocked beats, newest first."""
     return {
         "brief": _entry(BRIEF),
-        "beats": [_entry(beat) for beat in reversed(unlocked_beats(contact))],
+        "beats": [_entry(b, bridge_first) for b in reversed(unlocked_beats(contact, bridge_first))],
     }
+
+
+def variant_text():
+    """The lines only the other order shows (scanned for leaks by tests/test_voyage.py)."""
+    return [text for beat in BEATS for key in ("first", "second") for _speaker, text in beat.get(key, ())]
 
 
 def all_text():

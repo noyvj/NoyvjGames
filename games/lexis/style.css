@@ -415,3 +415,9 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 .contact-goals button.goal-done { border-style: solid; }
 .contact-goals button[aria-current="true"] { border-width: 2px; }
 .contact-goals button[aria-disabled="true"] { opacity: 0.65; cursor: default; }
+
+/* R4-PX-7: the hail every world opens with. */
+.hail { margin: 0.4rem 0; font-size: 0.85rem; }
+.hail summary { cursor: pointer; min-height: 2rem; }
+.hail-signs { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.4rem 0; }
+.hail-word { display: inline-flex; flex-wrap: wrap; gap: 0.15rem; padding: 0.2rem 0.35rem; border: 1px dotted currentColor; border-radius: 6px; }
