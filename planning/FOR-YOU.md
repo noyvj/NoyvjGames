@@ -295,3 +295,11 @@ Recommended: yes, adjust after playtesting.
 ### Dr8. GI-27 is on hold because it overlaps the new Legacy Points. Drop it?
 
 Recommended: yes, unless you can say what it should add.
+
+### LL1. Last Line: play it (not on the hub yet, open games/last-line/ on a local server). Does the difficulty feel right? Bows alone stop being enough around gardens 6 to 9.
+
+Recommended: fine as it is unless it feels unfair to you.
+
+### LL2. Last Line: "New Game" on the opening screen keeps a run in progress; only "New endless run" starts over. Should "New Game" reset the run instead?
+
+Recommended: keep it, so nobody loses a run by accident.
