@@ -416,5 +416,52 @@
     T.onRender(() => { if (!filled) { filled = true; fill(""); } drawSplit(); });
   }
 
+  // ---- R4-TIPC-10: on a wide screen the Harbor Ledger stays open beside the action, scrolled to the newest season ----
+  const LEDGER_PREF = "tide-ledger-column";
+  let ledgerOn = true;
+  try { ledgerOn = localStorage.getItem(LEDGER_PREF) !== "off"; } catch (e) { /* stays on */ }
+  const column = el("aside", { id: "tide-ledger-column", class: "tide-ledger-column", "aria-label": "Harbor Ledger, newest season last" });
+  column.appendChild(el("h2", { text: "📒 Harbor Ledger" }));
+  const scroller = el("div", { class: "tide-ledger-scroll", tabindex: "0", role: "region", "aria-label": "Ledger rows" });
+  column.appendChild(scroller);
+  const columnToggle = button("📒 Ledger column", { id: "tide-ledger-toggle" }, () => {
+    ledgerOn = !ledgerOn;
+    try { localStorage.setItem(LEDGER_PREF, ledgerOn ? "on" : "off"); } catch (e) { /* ignore */ }
+    drawColumn();
+  });
+  openers.appendChild(columnToggle);
+  let lastRow = "";
+  function drawColumn() {
+    root.classList.toggle("tide-ledger-on", ledgerOn);
+    columnToggle.setAttribute("aria-pressed", ledgerOn ? "true" : "false");
+    const host = document.getElementById("pc-body");
+    if (!host || !T.data) return;
+    if (column.parentNode !== host) host.appendChild(column);
+    const rows = T.json("view_history") || [];
+    const stamp = JSON.stringify(rows.length ? rows[rows.length - 1] : null) + rows.length;
+    if (stamp === lastRow) return;
+    lastRow = stamp;
+    scroller.textContent = "";
+    if (!rows.length) { scroller.appendChild(el("p", { class: "comparison-message", text: "Advance a season and its row appears here." })); return; }
+    const table = el("table", { class: "ledger-table" });
+    const head = el("tr");
+    ["Season", "Funds", "Acidity", "Fish", "Damage", "Dry"].forEach((h) => head.appendChild(el("th", { scope: "col", text: h })));
+    table.appendChild(el("thead", {}, [head]));
+    const tbody = el("tbody");
+    rows.forEach((r) => {
+      const tr = el("tr");
+      tr.appendChild(el("th", { scope: "row", text: String(r.season) }));
+      [Math.round(r.funds), r.acidity.toFixed(1), Math.round(r.fish_yield * 100) + "%", r.damage.toFixed(1), r.rows_dry]
+        .forEach((v) => tr.appendChild(el("td", { text: String(v) })));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    scroller.appendChild(table);
+    scroller.scrollTop = scroller.scrollHeight;
+  }
+  T.onRender(drawColumn);
+  // The column has no height while it is hidden, so scroll to the newest row again when the window widens.
+  window.addEventListener("resize", () => { scroller.scrollTop = scroller.scrollHeight; });
+
   T.pc = { windowPanel: windowPanel, opener: opener, graphBlocks: graphBlocks, drawGraph: drawGraph };
 })();

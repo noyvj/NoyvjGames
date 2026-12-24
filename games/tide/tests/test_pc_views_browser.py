@@ -207,3 +207,21 @@ def test_two_named_plans_compare_in_a_split_view(base):
         assert page.locator("#tide-plan-list option").count() == 1
         assert page.page_errors == []
         browser.close()
+
+
+def test_a_wide_screen_keeps_the_ledger_open_at_the_newest_season(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base, width=1600, height=700)
+        for _ in range(30):
+            page.click("#advance-season-button")
+        assert page.is_visible("#tide-ledger-column")
+        assert page.locator("#tide-ledger-column tbody tr").count() == 30
+        at = "(() => { const s = document.querySelector('.tide-ledger-scroll'); return s.scrollHeight - s.clientHeight - s.scrollTop; })()"
+        assert page.evaluate(at) <= 1
+        page.set_viewport_size({"width": 1280, "height": 800})
+        assert not page.is_visible("#tide-ledger-column")
+        page.set_viewport_size({"width": 1600, "height": 700})
+        page.click("#tide-ledger-toggle")
+        assert not page.is_visible("#tide-ledger-column")
+        assert page.page_errors == []
+        browser.close()

@@ -218,3 +218,17 @@ html.tide-planner-docked #pc-side { padding-right: 0; }
 .tide-plan-split[hidden] { display: none; }
 .tide-plan-column { min-width: 0; overflow-x: auto; }
 .tide-plan-column h3 { margin: 0.2rem 0; font-size: 0.85rem; }
+
+/* R4-TIPC-10: the ledger column, on wide screens only (the planner takes its place when pinned). */
+.tide-ledger-column, #tide-ledger-toggle { display: none; }
+@media (min-width: 1400px) {
+  #tide-ledger-toggle { display: inline-flex; }
+  html.tide-ledger-on:not(.tide-planner-docked) #pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(19rem, 24vw, 27rem) 21rem; }
+  html.tide-ledger-on:not(.tide-planner-docked) .tide-ledger-column { display: flex; flex-direction: column; min-height: 0; }
+  .tide-ledger-column h2 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+  .tide-ledger-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .tide-ledger-column .ledger-table { width: 100%; font-size: 0.75rem; }
+  .tide-ledger-column .ledger-table th, .tide-ledger-column .ledger-table td { padding: 0.18rem 0.3rem; text-align: right; }
+  .tide-ledger-column thead th { position: sticky; top: 0; background: #11152a; }
+  html[data-theme="light"] .tide-ledger-column thead th { background: #eef2f8; }
+}
