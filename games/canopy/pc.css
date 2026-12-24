@@ -176,3 +176,22 @@ html[data-layout="pc"] #pc-stagebar { display: flex; flex-wrap: wrap; align-item
 html[data-layout="pc"] #pc-stagebar > :not([hidden]) { margin: 0; flex: 0 1 auto; min-width: 0; }
 html[data-layout="pc"] #pc-stagebar > #difficulty-slot > * { margin: 0; }
 html[data-layout="pc"] #pc-stagebar > :empty { display: none; }
+
+/* R4-CAPC-6: the seasons scrub bar and the past painted onto the grid. */
+#desk-scrub { display: flex; flex: 1 1 22rem; align-items: center; gap: 0.35rem; min-width: 0; }
+#desk-scrub button { margin: 0; padding: 0.15rem 0.45rem; font-size: 0.78rem; cursor: pointer; }
+#desk-scrub button:disabled { opacity: 0.55; cursor: default; }
+#desk-scrub input { flex: 0 1 12rem; min-width: 6rem; }
+#desk-scrub-label { min-width: 0; font-size: 0.75rem; line-height: 1.2; }
+#pc-stage #plot-grid > .plot-tile.desk-past { position: relative; background: #2e7d32 !important; background-image: none !important; color: transparent !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past > * { visibility: hidden; }
+#pc-stage #plot-grid > .plot-tile.desk-past-B { background: #6d4c31 !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past-R { background: #9c7a3c !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past-C { background: #7cb342 !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past-X { background: transparent !important; }
+#pc-stage #plot-grid > .plot-tile.desk-past::after { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: clamp(0.8rem, 2.4vh, 1.5rem); content: "🌲"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-B::after { content: "🪓"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-R::after { content: "🌱"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-C::after { content: "🌳"; }
+#pc-stage #plot-grid > .plot-tile.desk-past-X::after { content: ""; }
+#pc-stage #plot-grid.desk-in-past { filter: sepia(0.45); }

@@ -17,7 +17,7 @@ from canopy_rules import (
 )
 from canopy_tend import _heart_tree_aura, _tendable, _tended_plot
 from canopy_worldvars import (
-    CHALLENGE_NONE, HEART_TREE_AURA_BONUS, contract_board, plot_notes, rival_claims,
+    CHALLENGE_NONE, HEART_TREE_AURA_BONUS, contract_board, plot_notes, rival_claims, season_frames,
 )
 
 
@@ -188,3 +188,14 @@ def desk_contract_tray_json():
             "why": why,
         })
     return json.dumps({"closed": False, "rows": rows})
+
+
+# --- R4-CAPC-6: the seasons scrub bar -----------------------------------------------------------
+
+def desk_season_frames_json():
+    """The saved end-of-season snapshots that match the grid on screen, oldest first."""
+    size = runstate.GRID_ROWS * runstate.GRID_COLS
+    return json.dumps([
+        {"n": f["n"], "label": f.get("label", ""), "cells": f["cells"]}
+        for f in season_frames if f.get("cols") == runstate.GRID_COLS and len(f.get("cells", "")) == size
+    ])
