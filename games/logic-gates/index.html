@@ -164,6 +164,7 @@
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (follows your system setting until you choose)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="effects-checkbox" checked> Effects (the glow on a solved level and on lit lamps)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker wires and outlines)</label></div>
+    <div id="haptics-row" class="settings-row" hidden><label><input type="checkbox" id="haptics-checkbox" aria-label="Vibration" checked> Vibration (a tick when a switch flips, a longer buzz when a level solves)</label></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <h3 class="settings-sub">Sound</h3>
@@ -304,6 +305,7 @@
 <script src="app.js"></script>
 <script src="phone.js"></script>
 <script src="phone-move.js"></script>
+<script src="phone-haptics.js"></script>
 <script src="../../shared/last-played.js" data-game-id="logic-gates"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="logic-gates"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

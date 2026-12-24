@@ -82,3 +82,18 @@ def test_move_chips_by_tap_and_arrows_and_put_back(base):
         page.click("#lg-move-btn")
         page.click("#lg-move-reset")
         assert chip_xy(page) == start
+
+
+FAKE_VIBRATE = "window.__buzz = []; Object.defineProperty(navigator, 'vibrate', { value: p => { window.__buzz.push(p); return true; } });"
+
+
+def test_a_flip_ticks_a_solve_buzzes_and_the_box_turns_it_off(base):
+    with phone(base) as page:
+        page.evaluate(FAKE_VIBRATE)
+        page.click("#switch-A")
+        page.evaluate("""() => { const p = window.LogicGatesPage;
+          p.send({action: 'pick', pin: 's:in:A'}); p.send({action: 'pick', pin: 'd:out:Y'}); }""")
+        assert page.evaluate("window.__buzz") == [12, [90, 50, 140]]
+        page.evaluate("document.getElementById('haptics-checkbox').click()")
+        page.click("#switch-A")
+        assert page.evaluate("window.__buzz.length") == 2
