@@ -170,3 +170,56 @@ def test_gaps_are_read_to_one_decimal_and_a_tiny_one_is_level(game_env):
     assert m._rounded_result({"status": "behind", "lead": 0.04, "turn": 3}, 1)["status"] == "level"
     assert m._rounded_result({"status": "ended", "lead": 0, "turn": 3}, 1)["status"] == "ended"
     assert m._rounded_result(None, 1) is None
+
+
+# Z-3f: the site-median line ------------------------------------------------------------------------------------------
+MEDIAN = {"v": 1, "turns": 50, "values": [float(i) for i in range(1, 51)], "label": "site median"}
+
+
+def test_a_save_carries_the_best_normal_session_and_loading_ignores_it(game_env):
+    m = game_env.module
+    assert "best_trace" not in m.get_state()
+    _session(game_env, 40)
+    game_env.reset_session()
+    state = json.loads(json.dumps(m.get_state()))
+    stored = _stored(game_env)["normal:normal:normal"]["trace"]
+    assert state["best_trace"] == stored and state["best_trace"]["label"] == "best session"
+    game_env.local_storage.setItem(m.GHOST_STORAGE_KEY, "{}")
+    m.load_state(state)
+    assert m.load_ghosts() == {} and "best_trace" not in m.get_state()     # ghosts stay per device
+    hostile = dict(state, best_trace="<script>")
+    m.load_state(hostile)                                                 # never read
+
+
+def test_the_site_median_is_off_until_the_page_hands_one_over(game_env):
+    m = game_env.module
+    game_env.toggle_session_summary()
+    game_env.tick(5)
+    assert m.site_median_note_text() == "" and 'data-testid="median-line"' not in m.timeline_chart_svg("standing")
+    assert m.set_site_median(json.dumps(MEDIAN)) is True
+    svg = m.timeline_chart_svg("standing")
+    ET.fromstring(svg)
+    assert 'data-testid="median-line"' in svg and 'stroke-dasharray="2 4"' in svg and "Site median (dotted)" in svg
+    assert 'data-testid="median-line"' not in m.timeline_chart_svg("relations")
+    text = game_env.elements["site-median-note"].innerText
+    assert text == m.site_median_note_text() and text.startswith("Site median: ")
+    assert "the site median" in text and text.endswith(" at turn 5.")
+    assert m.set_site_median("") is False
+    assert 'data-testid="median-line"' not in m.timeline_chart_svg("standing")
+    assert game_env.elements["site-median-note"].hidden is True
+
+
+def test_the_site_median_is_only_compared_on_the_settings_it_was_made_from(game_env):
+    m = game_env.module
+    m.set_site_median(json.dumps(MEDIAN))
+    assert "play a few ticks" in m.site_median_note_text()
+    game_env.change_difficulty("ranger")
+    game_env.tick(5)
+    assert "only for Normal difficulty" in m.site_median_note_text()
+    assert 'data-testid="median-line"' not in m.timeline_chart_svg("standing")
+
+
+def test_an_unusable_line_is_refused(game_env):
+    for junk in ("not json", "5", "[]", '{"values": ["a"]}', "null"):
+        assert game_env.module.set_site_median(junk) is False, junk
+    assert game_env.module.site_median_note_text() == ""

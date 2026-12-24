@@ -53,6 +53,7 @@ EXPECTED_ROUTES = [
     ("GET", "/stats/games"),
     ("GET", "/stats/games/{game_id}"),
     ("GET", "/stats/games/{game_id}/percentile"),
+    ("GET", "/stats/games/{game_id}/ghost"),
     ("GET", "/stats/achievements"),
     ("GET", "/leaderboards/{game_id}/{board}"),
     ("PUT", "/leaderboards/{game_id}/{board}"),
@@ -138,6 +139,11 @@ EXPECTED_ROUTES = [
     ("GET", "/community"),
     ("GET", "/users/me/community"),
     ("PUT", "/users/me/community"),
+    ("GET", "/users/me/coop"),
+    ("POST", "/users/me/coop"),
+    ("POST", "/users/me/coop/join"),
+    ("POST", "/users/me/coop/{world_id}/turn"),
+    ("DELETE", "/users/me/coop/{world_id}"),
 ]
 
 

@@ -5,6 +5,7 @@ import copy
 import canopy_runstate as runstate
 from canopy_achievements import achievement_ids_earned
 from canopy_effects import vault_owned
+from canopy_ghost import best_trace_for_save
 from canopy_helpers import _index_or_none, _number_or
 from canopy_levels import crew_stats, poacher_run, spirit_run, storm_run, vault_meta
 from canopy_regions import wetland_wildlife_found
@@ -254,6 +255,12 @@ def resume_note():
     return f"{len(runstate.plots)} plots, forest worth {round(standing_forest_value())}"
 
 
+def _best_trace_fields():
+    """Z-3f: "best_trace", only once there is one. Write-only like standing_value: load_state() never reads it."""
+    trace = best_trace_for_save()
+    return {"best_trace": trace} if trace is not None else {}
+
+
 def get_state():
     return {
         "plots": [
@@ -298,4 +305,5 @@ def get_state():
         "achievements_earned": achievement_ids_earned(),
         **_wetland_state_fields(),
         **_gb_state_fields(),
+        **_best_trace_fields(),
     }

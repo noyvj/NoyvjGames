@@ -37,6 +37,7 @@ compared byte for byte before and after).
 | `routes_nudges.py`, `nudges.py` | hint nudges `/users/me/nudges...` (QI-47): a friend answers "I am stuck on <game>" once, no text | 3, 1 |
 | `routes_gifts.py`, `gifts.py` | keepsake gifts `/users/me/gifts...` (QI-48): opt-in to receive, one a day, only a keepsake the sender has collected | 3, 1 |
 | `routes_community.py`, `community.py` | the community bar `GET /community`, `/users/me/community` (QI-49): opt-in, totals only, at most 3 play days per account per day | 3, 1 |
+| `routes_coop.py`, `coop.py` | co-op forest `/users/me/coop...` (Z-16, Canopy pilot): two players by invite code, one turn each per UTC day, merged on the server; rules in `COOP-MERGE-RULES.md` | 3, 1 |
 | `catalogue.py` | the game slugs the social features accept, with each game's keepsake name (add a line per new game) | 1 |
 | `routes_friends.py` | the friends list `/users/me/friends...` (Y-4; off until switched on, mutual accept, no messages) | 3 |
 | `friends.py` | the friends rules: switches, pairs, the last-played record (only while sharing is on) | 1 |
@@ -161,7 +162,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_admin_users.py** (admin): GET /admin/users?include_test -> list of `AdminUserOut` (`id`, `username`, `email`, `is_test`, `created_at`, `save_count`); PATCH /admin/users/{user_id}: `UserTestFlagIn` (`is_test`) -> `AdminUserOut`
 
-**routes_stats.py** (public, read-only, groups smaller than `MIN_BUCKET` suppressed): GET /stats/games -> `min_bucket`, `games`; GET /stats/games/{game_id}; GET /stats/games/{game_id}/percentile?field&value -> `game_id`, `field`, `suppressed`, `min_bucket`, `count`, `percentile`; GET /stats/achievements -> `min_bucket`, `games`
+**routes_stats.py** (public, read-only, groups smaller than `MIN_BUCKET` suppressed): GET /stats/games -> `min_bucket`, `games`; GET /stats/games/{game_id}; GET /stats/games/{game_id}/percentile?field&value -> `game_id`, `field`, `suppressed`, `min_bucket`, `count`, `percentile`; GET /stats/achievements -> `min_bucket`, `games`; GET /stats/games/{game_id}/ghost?series -> `series`, `suppressed`, `min_bucket`, `count`, `trace` (Z-3f site-median ghost from the traces inside saves: canopy, grid, trade-empire; one per account)
 
 **routes_leaderboards.py**: GET /leaderboards/{game_id}/{board} -> `game_id`, `board`, `label`, `order`, `entries`, `mine`; session?. PUT same path: `LeaderboardSubmit` (`score`, `detail?`) -> `accepted`, `improved`, `score`, `rank` (or `accepted`, `reason`); session. DELETE same path -> `removed`; session
 
@@ -195,6 +196,8 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 **routes_community.py**: GET /community (public) -> `month`, `goal`, `total`, `percent`, `reached`, `last_month`; GET /users/me/community -> `joined`, `mine_this_month`, `daily_cap`; PUT /users/me/community: `joined` (false deletes the account's rows); session. Play days are noted by the profile progress post and the account slot save
 
+**routes_coop.py** (session): GET /users/me/coop -> `worlds`, `max_worlds` (also merges due days); POST /users/me/coop: `opt_in`; POST /users/me/coop/join: `code`, `opt_in` (one 404 for a wrong code and a full world); POST /users/me/coop/{world_id}/turn: `action` (tend/replant/clear), `plot` 0-24 (409 once today is merged, 422 if it does not fit); DELETE /users/me/coop/{world_id} (leave)
+
 **routes_challenges.py**: POST /challenges: `game`, `seed`, `score`, `opt_in`, `audience?` ("friends" default, or "link") -> the challenge with its `code`; session. GET /challenges -> `created` (with results), `notes` (unread "beat you"); session. POST /challenges/seen: `ids` -> `seen`; session. GET /challenges/{code} -> game, seed, score, `from` (friends only unless audience is link), `can_answer`; session?. POST /challenges/{code}/results: `score`, `opt_in` -> `recorded`, `beat`; session (friends only unless "link"). DELETE /challenges/{code}; session
 
 **routes_activity.py**: GET /activity (public) -> `days`, `lines` ({kind:"saves", game, count>=3} or, opted-in only, {kind:"player", username, game, day, achievements, profile}); GET/PUT /users/me/activity `show_username` (session)
@@ -207,7 +210,7 @@ Bodies list fields; `?` means optional. All bodies are JSON. Limits: a request b
 
 ### Models and tables (`models.py`)
 
-`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins, `FriendRun`=friend_runs, `ClaimReport`=claim_reports, `ActivitySetting`=activity_settings, `BoardGroup`=board_groups, `BoardGroupMember`=board_group_members, `HintWish`=hint_wishes, `HintNudge`=hint_nudges, `GiftSetting`=gift_settings, `KeepsakeGift`=keepsake_gifts, `CommunityMember`=community_members, `CommunityDeed`=community_deeds. Passwords are never stored: only `password_hash` (`salt$digest`).
+`Rating`=ratings, `Save`=saves, `SaveSnapshot`=save_snapshots, `User`=users (`username`, `password_hash`, `settings_json`, `email`, `is_test`), `AuthSession`=auth_sessions (`user_id`, `token`; sessions never expire), `AnswerReport`=answer_reports, `Feedback`=feedback, `LeaderboardEntry`=leaderboard_entries, `PoolDay`=pool_days, `PageView`=pageviews, `OwnerNote`=owner_notes, `ScoreEntry`=score_entries, `ScoreProfile`=score_profiles, `HelpfulVote`=helpful_votes, `BugReport`=bug_reports, `UserProfile`=user_profiles, `GhostSeries`=ghost_series, `GhostReport`=ghost_reports, `FriendLink`=friend_links, `FriendSettings`=friend_settings, `FriendActivity`=friend_activity, `Challenge`=challenges, `ChallengeResult`=challenge_results, `UpdatePins`=update_pins, `FriendRun`=friend_runs, `ClaimReport`=claim_reports, `ActivitySetting`=activity_settings, `BoardGroup`=board_groups, `BoardGroupMember`=board_group_members, `HintWish`=hint_wishes, `HintNudge`=hint_nudges, `GiftSetting`=gift_settings, `KeepsakeGift`=keepsake_gifts, `CommunityMember`=community_members, `CommunityDeed`=community_deeds, `CoopWorld`=coop_worlds, `CoopMember`=coop_members. Passwords are never stored: only `password_hash` (`salt$digest`).
 
 ### Test conventions (`tests/`)
 

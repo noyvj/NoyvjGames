@@ -667,3 +667,37 @@ class CommunityDeed(Base):
     user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
     game_id = Column(String, nullable=False)
     day = Column(String, nullable=False, index=True)  # "YYYY-MM-DD" (UTC)
+
+
+class CoopWorld(Base):
+    """Z-16: one shared co-op forest (rules: COOP-MERGE-RULES.md and coop.py). `state` holds only the forest, the
+    day and a short log by seat number: no names or account ids. New tables, so create_all builds them."""
+
+    __tablename__ = "coop_worlds"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    game_id = Column(String, nullable=False, default="canopy")
+    code = Column(String, nullable=False, unique=True, index=True)
+    state = Column(JSON, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class CoopMember(Base):
+    """Z-16: one of the (at most two) players of a co-op world, with their waiting turn. Removed when they leave
+    or delete the account."""
+
+    __tablename__ = "coop_members"
+    __table_args__ = (
+        UniqueConstraint("world_id", "user_id", name="uq_coop_member"),
+        UniqueConstraint("world_id", "seat", name="uq_coop_seat"),
+    )
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    world_id = Column(String, ForeignKey("coop_worlds.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    seat = Column(Integer, nullable=False)
+    turn_day = Column(String, nullable=True)
+    turn_action = Column(String, nullable=True)
+    turn_plot = Column(Integer, nullable=True)
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())

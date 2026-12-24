@@ -23,6 +23,11 @@ GHOST_PREF_KEY = "canopy_ghost_on"
 GHOST_MIN_TICKS = 30
 GHOST_MAX_MODES = 24
 GHOST_LABEL = "your best session"
+# Z-3f: the site-median line, built by the server from saved best sessions on the settings below only. The page
+# (site-median.js) fetches it when the player ticks the box; nothing is stored.
+SITE_MODE = "normal:normal:normal"
+SITE_LABEL = "the site median"
+_site_median = {"trace": None}
 
 
 def ghost_mode_key():
@@ -145,7 +150,13 @@ def ghost_chart_points(count):
     """[(index into the chart's last `count` points, ghost value)] for the points the ghost has a number for. Chart point
     i of `count` is session tick `turns - (count - 1 - i)`; points before this session started (a loaded save) get none."""
     entry = ghost_entry()
-    if entry is None or not _ghost_live or not ghost_enabled():
+    if entry is None or not ghost_enabled():
+        return []
+    return _points_of(entry["trace"], count)
+
+
+def _points_of(trace, count):
+    if not _ghost_live:
         return []
     turns = len(_ghost_live)
     out = []
@@ -153,7 +164,42 @@ def ghost_chart_points(count):
         session_tick = turns - (count - 1 - i)
         if session_tick < 1:
             continue
-        value = ghost_lib.value_at(entry["trace"], session_tick)
+        value = ghost_lib.value_at(trace, session_tick)
         if value is not None:
             out.append((i, value))
     return out
+
+
+def best_trace_for_save():
+    """Z-3f: the best normal-settings session, written into the save (ignored on load: ghosts stay per device) so the
+    server can draw the site median. None while there is none."""
+    entry = load_ghosts().get(SITE_MODE)
+    return None if entry is None else dict(entry["trace"], label="best session")
+
+
+def store_site_median(text):
+    """Keep the line the server sent (JSON text), or drop it ("" or anything unusable). True when one is kept."""
+    try:
+        data = json.loads(text) if text else None
+    except (ValueError, TypeError):
+        data = None
+    _site_median["trace"] = ghost_lib.load(data)
+    return _site_median["trace"] is not None
+
+
+def site_median_points(count):
+    if _site_median["trace"] is None or ghost_mode_key() != SITE_MODE:
+        return []
+    return _points_of(_site_median["trace"], count)
+
+
+def site_median_note_text():
+    """"" while the line is off."""
+    if _site_median["trace"] is None:
+        return ""
+    if ghost_mode_key() != SITE_MODE:
+        return "Site median: only for Normal difficulty, the normal grid and the normal request pace."
+    if not _ghost_live:
+        return "Site median: play a few ticks to be compared with it."
+    result = _rounded_result(ghost_lib.compare(_ghost_live, _site_median["trace"]), 1)
+    return ghost_lib.summary(result, label=SITE_LABEL).replace("ghost: ", "Site median: ", 1) + "."

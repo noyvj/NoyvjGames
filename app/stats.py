@@ -248,6 +248,72 @@ def summarize_game(game_id: str, saves: list[Any]) -> dict:
     }
 
 
+# --- Z-3f: the site-median ghost -----------------------------------------------------------------
+# Some games keep a "ghost" of the player's best run inside their save: one number per turn, in the
+# shared trace format of shared/ghost.py ({"v", "turns", "values", "label"}; app/ cannot import
+# shared/, so the few rules needed to read one are repeated here and a test pins that they agree).
+# This section turns those traces into ONE median line. Rules:
+#   * only the whitelisted paths below are read, and only numbers (a trace's label is never read);
+#   * one trace per account (anonymous saves count one each), so one player's save slots cannot
+#     make up a group on their own;
+#   * a turn has a median only while at least MIN_BUCKET traces reach it; the line stops there.
+STATS_TRACES: dict[str, dict[str, str]] = {
+    "canopy": {"standing": "best_trace"},   # written by canopy_savestate.py, normal settings only
+    "grid": {"clean": "career.ghost.clean", "funds": "career.ghost.funds"},
+    "trade-empire": {"standard": "ghost.best.standard.trace", "hard": "ghost.best.hard.trace"},
+}
+TRACE_MAX_LEN = 120        # shared/ghost.py MAX_LEN
+TRACE_MAX_TURNS = 100000   # shared/ghost.py MAX_TURNS
+TRACE_MAX_ABS = 1e12
+
+
+def read_trace(save_data: Any, path: str) -> Optional[tuple[int, list[float]]]:
+    """(turns, values) of the trace at a dotted path, or None. A trace that is not exactly the shape a
+    game writes (2 to TRACE_MAX_LEN finite numbers, turns at least that many) is ignored whole."""
+    node = save_data
+    for part in path.split("."):
+        if not isinstance(node, dict) or part not in node:
+            return None
+        node = node[part]
+    if not isinstance(node, dict):
+        return None
+    values, turns = node.get("values"), node.get("turns")
+    if not isinstance(values, list) or not 2 <= len(values) <= TRACE_MAX_LEN:
+        return None
+    if isinstance(turns, bool) or not isinstance(turns, int) or not len(values) <= turns <= TRACE_MAX_TURNS:
+        return None
+    numbers = [_finite_number(v) for v in values]
+    if any(v is None or abs(v) > TRACE_MAX_ABS for v in numbers):
+        return None
+    return turns, numbers
+
+
+def trace_value(trace: tuple[int, list[float]], turn: int) -> float:
+    """The number at a 1-based turn inside the run (the same spreading rule as ghost.value_at)."""
+    total, values = trace
+    n = len(values)
+    if total <= n:
+        return values[turn - 1]
+    return values[math.floor((turn - 1) * (n - 1) / (total - 1) + 0.5)]
+
+
+def median_trace(traces: list[tuple[int, list[float]]]) -> Optional[dict]:
+    """The per-turn median of several traces as a shared ghost trace, or None (suppressed) when fewer
+    than MIN_BUCKET traces reach turn 2."""
+    if len(traces) < MIN_BUCKET:
+        return None
+    turns = sorted((t for t, _values in traces), reverse=True)[MIN_BUCKET - 1]
+    if turns < 2:
+        return None
+    points = min(turns, TRACE_MAX_LEN)
+    values = []
+    for i in range(points):
+        turn = 1 + math.floor(i * (turns - 1) / (points - 1) + 0.5)
+        reaching = sorted(trace_value(t, turn) for t in traces if t[0] >= turn)
+        values.append(round(_quantile(reaching, 50), 2))
+    return {"v": 1, "turns": turns, "values": values, "label": "site median"}
+
+
 # --- tiny in-process TTL cache (per game). Same "in-process only, resets on
 # restart" stance as main.py's feedback rate limiter; reads are cheap enough
 # that a per-instance cache is all this needs.

@@ -45,6 +45,7 @@ from routes_groups import router as routes_groups_router
 from routes_nudges import router as routes_nudges_router
 from routes_gifts import router as routes_gifts_router
 from routes_community import router as routes_community_router
+from routes_coop import router as routes_coop_router
 
 
 logger = logging.getLogger(__name__)
@@ -137,6 +138,7 @@ app.include_router(routes_groups_router)
 app.include_router(routes_nudges_router)
 app.include_router(routes_gifts_router)
 app.include_router(routes_community_router)
+app.include_router(routes_coop_router)
 
 
 # --- Compatibility names. The old single-file main.py exposed all of these, and tests and scripts use
