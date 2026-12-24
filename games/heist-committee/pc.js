@@ -348,84 +348,130 @@ window.HEIST_COMMITTEE_PC_TUTORIAL_STEPS = [
     window.HeistCommitteePC.togglePlaybackLog = toggleLog;
   })();
 
-  /* R4-HCPC-8: Client brief panel */
+  /* R4-HCPC-8: the client brief, popped out to a second window (or shown on the page if pop-ups are blocked), with
+     the target's rules and every complication the case file knows about. It follows the job as it changes. */
   (function () {
     "use strict";
-    var _briefPanel = null;
-    var _briefContent = null;
+    document.addEventListener("DOMContentLoaded", function () {
+      var HC = window.HC;
+      var bar = document.querySelector(".game-toolbar");
+      if (!HC || !bar) return;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.id = "client-brief-button";
+      button.textContent = "\ud83d\udccb Client brief";
+      button.setAttribute("aria-expanded", "false");
+      button.hidden = true;
+      bar.appendChild(button);
+      var win = null, panel = null;
 
-    function initBriefPanel() {
-      if (_briefPanel) return;
-      _briefPanel = document.createElement("div");
-      _briefPanel.id = "pc-brief-panel";
-      _briefPanel.className = "pc-brief-panel";
-      _briefPanel.innerHTML = '<h3>Client Brief</h3><div id="pc-brief-content"></div>';
-      document.body.appendChild(_briefPanel);
-      _briefContent = document.getElementById("pc-brief-content");
-
-      var toggleBtn = document.getElementById("brief-toggle-button");
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-          _briefPanel.classList.toggle("visible");
-          if (_briefPanel.classList.contains("visible")) {
-            _updateBrief();
-          }
-        });
-      }
-    }
-
-    function _updateBrief() {
-      if (!_briefContent) return;
-      var hc = window.HeistCommittee;
-      if (!hc || !hc.content || !hc.view) return;
-      
-      var targetId = hc.view.target_id;
-      var target = hc.content.targets ? hc.content.targets[targetId] : null;
-      if (!target) {
-        _briefContent.innerHTML = "<p>No target selected.</p>";
-        return;
+      function node(doc, tag, text, className) {
+        var n = doc.createElement(tag);
+        if (text) n.textContent = text;
+        if (className) n.className = className;
+        return n;
       }
 
-      var html = '<div class="brief-section"><h4>Target: ' + (target.name || targetId) + '</h4></div>';
-      
-      if (target.rules && target.rules.length) {
-        html += '<div class="brief-section"><h4>Rules</h4><ul>';
-        target.rules.forEach(function(r) { html += '<li>' + (r.text || r) + '</li>'; });
-        html += '</ul></div>';
-      }
-      
-      if (target.complications && target.complications.length) {
-        html += '<div class="brief-section"><h4>Complications</h4><ul>';
-        target.complications.forEach(function(c) { html += '<li>' + (c.text || c) + '</li>'; });
-        html += '</ul></div>';
-      }
-
-      _briefContent.innerHTML = html;
-    }
-
-    var _briefPhaseObs = new MutationObserver(function (mutations) {
-      for (var m of mutations) {
-        if (m.attributeName === "hidden") {
-          var phase = m.target;
-          if ((phase.id === "phase-scout" || phase.id === "phase-plan") && !phase.hidden) {
-            initBriefPanel();
-            if (_briefPanel.classList.contains("visible")) {
-              _updateBrief();
-            }
-          }
+      function write(doc, host) {
+        var view = HC.view;
+        host.textContent = "";
+        function add(tag, text, className) { return host.appendChild(node(doc, tag, text, className)); }
+        function list(lines) {
+          var ul = add("ul");
+          lines.forEach(function (line) { ul.appendChild(node(doc, "li", line)); });
+        }
+        if (!view || !view.target) { add("p", "No job is open. Take one from the board."); return; }
+        add("h3", view.target.name);
+        add("p", view.target.blurb);
+        add("p", "Budget " + view.target.budget + ", prize " + view.target.prize + ".");
+        add("h4", "Rules");
+        list(view.requirements.map(function (r) {
+          return r.label + ": " + r.actions.join(" or ") + ", between beats " + r.window[0] + " and " + r.window[1] +
+            (r.value ? ", worth " + r.value : "") + (r.optional ? " (optional)" : "");
+        }));
+        add("h4", "Beats");
+        list(view.beats.map(function (b, i) {
+          return (i + 1) + ". " + b.name + (b.tags.length ? ": " + b.tags.map(function (t) { return t.label; }).join(", ") : "") +
+            (b.note ? ". " + b.note : "");
+        }));
+        add("h4", "Complications");
+        var scout = view.scout;
+        if (scout.complications.length) {
+          list(scout.complications.map(function (c) {
+            return c.name + ": beats " + c.beats[0] + " to " + c.beats[1] + (c.kinds.length ? "; " + c.kinds.map(function (k) {
+              return k.label;
+            }).join(", ") + " helps" : "");
+          }));
+        } else {
+          add("p", "None known yet.");
+        }
+        if (scout.unknown_count) add("p", scout.unknown_count + " more possible that nobody has scouted.");
+        if (scout.details.length) {
+          add("h4", "Scouting notes");
+          list(scout.details);
         }
       }
-    });
-    var mainStage = document.getElementById("main-stage");
-    if (mainStage) _briefPhaseObs.observe(mainStage, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
 
-    window.HeistCommitteePC = window.HeistCommitteePC || {};
-    window.HeistCommitteePC.toggleBrief = function(show) {
-      initBriefPanel();
-      if (show !== undefined) _briefPanel.classList.toggle("visible", show);
-      else _briefPanel.classList.toggle("visible");
-      if (_briefPanel.classList.contains("visible")) _updateBrief();
-    };
+      function popped() { return win && !win.closed; }
+
+      function update() {
+        button.hidden = !(HC.view && HC.view.target);
+        if (popped()) write(win.document, win.document.body);
+        else if (win) { win = null; button.setAttribute("aria-expanded", "false"); }
+        if (panel && !panel.hidden) write(document, panel.lastChild);
+      }
+
+      function shutPanel() {
+        if (!panel || panel.hidden) return;
+        panel.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+        button.focus({ preventScroll: true });
+      }
+
+      function onPage() {
+        if (!panel) {
+          panel = node(document, "div", "", "pc-brief-panel");
+          panel.id = "pc-brief-panel";
+          panel.setAttribute("role", "dialog");
+          panel.setAttribute("aria-label", "Client brief");
+          var close = node(document, "button", "Close");
+          close.type = "button";
+          close.id = "pc-brief-close";
+          close.addEventListener("click", shutPanel);
+          panel.appendChild(close);
+          panel.appendChild(node(document, "div"));
+          panel.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") { e.stopPropagation(); shutPanel(); }
+          });
+          document.body.appendChild(panel);
+        }
+        panel.hidden = false;
+        write(document, panel.lastChild);
+        panel.firstChild.focus({ preventScroll: true });
+      }
+
+      button.addEventListener("click", function () {
+        if (panel && !panel.hidden) { shutPanel(); return; }
+        if (popped()) { win.focus(); return; }
+        win = window.open("", "heist-brief", "width=420,height=640");
+        button.setAttribute("aria-expanded", "true");
+        if (!win) { onPage(); return; }
+        win.document.title = "Client brief";
+        if (!win.document.getElementById("brief-style")) {
+          var style = node(win.document, "style",
+            "body{margin:0;padding:1rem;font:14px/1.4 system-ui,sans-serif;background:#10131f;color:#e8e9f0}" +
+            "h3{margin:0 0 .4rem;font-size:1.2rem}h4{margin:1rem 0 .2rem}ul{margin:0;padding-left:1.1rem}");
+          style.id = "brief-style";
+          if (document.documentElement.getAttribute("data-theme") === "light") style.textContent += "body{background:#fbf6ec;color:#1b1710}";
+          win.document.head.appendChild(style);
+        }
+        update();
+        win.focus();
+      });
+      window.addEventListener("pagehide", function () { if (popped()) win.close(); });
+      HC.onRender.push(update);
+      update();
+    });
   })();
 
   /* R4-HCPC-9: Controls tab for key rebinding */

@@ -102,3 +102,36 @@ def test_film_strip_steps_back_and_forward_with_keys_and_playhead(base):
         assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_client_brief_pops_out_and_follows_the_job(base):
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = _open_pc(p, base)
+        button = page.locator("#client-brief-button")
+        assert button.is_hidden()   # no job yet
+        _to_plan(page)
+        with page.expect_popup() as opened:
+            button.click()
+        pop = opened.value
+        pop.wait_for_selector("h3")
+        text = pop.inner_text("body")
+        assert "Little Pigeon Museum" in text and "Get past the front desk" in text and "Complications" in text
+        known = page.evaluate("HC.view.scout.complications.map(c => c.name)")
+        assert all(name in text for name in known)
+        page.evaluate("HC.send({action: 'abandon'})")
+        if page.evaluate("HC.view.phase") == "board":
+            assert "No job is open" in pop.inner_text("body")
+        pop.close()
+
+        # a browser that blocks pop-ups gets the same brief on the page
+        _to_plan(page)
+        page.evaluate("window.open = () => null")
+        button.click()
+        panel = page.locator("#pc-brief-panel")
+        assert panel.is_visible() and "Get past the front desk" in panel.inner_text()
+        page.keyboard.press("Escape")
+        assert panel.is_hidden()
+        assert not page.page_errors, page.page_errors
+        browser.close()

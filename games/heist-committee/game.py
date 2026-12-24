@@ -494,7 +494,9 @@ def _view(note=None):
     view["beats"] = [{"name": b["name"], "tags": [{"id": t, "label": C.tag_label(t), "icon": C.tags[t]["icon"]}
                                                   for t in b.get("tags", [])], "note": b.get("note", "")}
                      for b in target["beats"]]
-    view["requirements"] = [{"id": r["id"], "label": r["label"], "optional": bool(r.get("optional"))} for r in target["requirements"]]
+    view["requirements"] = [{"id": r["id"], "label": r["label"], "optional": bool(r.get("optional")),
+                             "window": list(r["window"]), "value": r.get("value", 0),
+                             "actions": [C.actions[a]["name"] for a in r["actions"]]} for r in target["requirements"]]
     view["scout"] = _scout_view(job)
     view["seed"] = job["seed"]
     if is_daily:
