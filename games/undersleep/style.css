@@ -128,6 +128,19 @@ html[data-glow="on"] .us-selected, html[data-glow="on"] .us-mark { filter: drop-
 html[data-notes="off"] .debrief-lines { display: none; }
 .meanwhile { border-left: 4px solid var(--accent); padding-left: 0.6rem; margin: 0.5rem 0; }
 
+.goals { background: var(--panel-fill); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.85rem; }
+.goals-list { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.25rem; }
+.goals-list li { display: flex; flex-wrap: wrap; gap: 0.1rem 0.4rem; }
+.ach-list, .how-list, .pledge-list { margin: 0.4rem 0; padding: 0; }
+.how-list, .pledge-list { padding-left: 1.2rem; }
+.ach-list { list-style: none; display: grid; gap: 0.35rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; background: var(--surface); }
+.ach-list li.earned { border-color: var(--ok); border-width: 2px; }
+.ach-list .tick { display: inline-block; min-width: 4rem; text-align: center; font-weight: 700; font-size: 0.78rem; border: 1px solid var(--edge); border-radius: 999px; padding: 0 0.4rem; }
+.ach-list li.earned .tick { border-style: double; border-width: 3px; }
+.changelog-entry { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.6rem; }
+.changelog-entry:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.changelog-date { font-weight: 700; }
 .things-row, .goods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0.4rem; margin: 0.4rem 0; }
 .good { border: 1px solid var(--line); border-radius: 12px; padding: 0.3rem 0.6rem; background: var(--surface); display: flex; flex-direction: column; gap: 0.2rem; }
 .good.owned { border-color: var(--ok); border-width: 2px; }
@@ -138,7 +151,8 @@ html[data-notes="off"] .debrief-lines { display: none; }
   .plan-columns { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  #game { padding: 0.5rem 0.5rem 2rem; }
+  body > #run-row { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 900; margin: 0; padding: 0.35rem 0.5rem; justify-content: center; background: var(--panel); border-top: 1px solid var(--line); }
+  #game { padding: 0.5rem 0.5rem 7rem; }
   .panel { padding: 0.5rem; }
   .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

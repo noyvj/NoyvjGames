@@ -9,8 +9,11 @@ An unknown action returns {"error": ...}. Actions come from the ACTIONS tables o
 
 import json
 
+import achievements
 import day
 import events
+import hints
+import info
 import shop
 import view
 import world
@@ -49,8 +52,12 @@ def register(module):
 
 register(events)
 register(shop)
+register(hints)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
+view.parts.append(achievements.view_part)
+view.parts.append(hints.view_part)
+view.parts.append(info.view_part)
 view.home_of = shop.placed_for
 
 
@@ -77,7 +84,11 @@ def handle(request_json):
 
 
 def get_state():
-    return world.save()
+    state = world.save()
+    earned = achievements.earned()
+    if state and earned:
+        state["achievements_earned"] = earned      # written for the hub's dashboard, never read back
+    return state
 
 
 def load_state(data):

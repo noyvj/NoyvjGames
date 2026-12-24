@@ -13,6 +13,7 @@
 
   function renderWho() {
     var v = A.view;
+    v.meters.forEach(function (m) { var node = $("hud-" + m.id); if (node) setText(node, String(m.value)); });
     A.svg($("who-portrait"), v.who.portrait);
     setText($("who-name"), v.who.name);
     setText($("day-label"), "Day " + v.day);
@@ -192,7 +193,7 @@
     mean.hidden = !(r.meanwhile && r.meanwhile.length);
     mean.textContent = "";
     (r.meanwhile || []).forEach(function (t) { mean.appendChild(el("p", null, t)); });
-    if (was) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: "nearest" }); A.sound(r.stars === 3 ? "win" : "good"); }
+    if (was) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: "nearest" }); A.sound(r.stars === 3 ? "success" : "confirm"); }
   }
 
   function closeDebrief() {
