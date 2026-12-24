@@ -80,3 +80,29 @@ def test_alt_and_a_letter_types_the_french_accent_and_repeats_cycle(page):
     page.keyboard.press("Alt+Shift+KeyC")
     assert box.input_value() == "éèÇ"
     page.click("#review-close-button")
+
+
+def test_pointing_at_a_plot_shows_its_history(page):
+    cell = page.locator("#farm .plot").nth(40)
+    cell.scroll_into_view_if_needed()
+    cell.hover()
+    page.wait_for_selector("#pc-plot-card", state="visible")
+    text = page.inner_text("#pc-plot-card")
+    assert "Stage" in text and "Next review" in text and "Last answers" in text
+    plot = cell.get_attribute("id")[5:]
+    page.evaluate("(id) => { window.ChampPC.py('desk_water', id); }", plot)
+    page.wait_for_selector("#practice-panel", state="visible")
+    if page.is_visible("#practice-answer-input"):
+        page.fill("#practice-answer-input", "zzz")
+        page.keyboard.press("Enter")
+    else:
+        page.locator("#practice-choices button").first.click()
+    page.click("#practice-close-button")
+    page.mouse.move(2, 2)
+    cell.hover()
+    page.wait_for_selector("#pc-plot-card", state="visible")
+    text = page.inner_text("#pc-plot-card")
+    assert "right" in text or "wrong" in text
+    page.mouse.move(2, 2)
+    page.wait_for_selector("#pc-plot-card", state="hidden")
+    assert cell.get_attribute("title")

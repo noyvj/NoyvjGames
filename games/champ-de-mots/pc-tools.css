@@ -14,3 +14,15 @@ html[data-layout="pc"] #farm .plot--current { box-shadow: 0 0 0 2px #ffd54a; }
 .champ-altchart-list div { display: flex; gap: 0.6rem; }
 .champ-altchart-list dt { min-width: 3.2rem; opacity: 0.8; }
 .champ-altchart-list dd { margin: 0; letter-spacing: 0.15em; }
+
+/* Plot card (hover or keyboard focus). */
+.champ-card {
+  position: fixed; z-index: 1150; pointer-events: none; width: min(20rem, 90vw); padding: 0.6rem 0.75rem;
+  border-radius: 10px; font-size: 0.82rem; line-height: 1.35; text-align: left;
+  background: #16151f; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.55); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.champ-card[hidden] { display: none; }
+.champ-card-word { margin: 0 0 0.35rem; font-weight: 700; font-size: 0.95rem; }
+.champ-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.7rem; margin: 0; }
+.champ-facts dt { opacity: 0.75; }
+.champ-facts dd { margin: 0; }
