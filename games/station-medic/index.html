@@ -69,6 +69,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/info-page.css">
 <link rel="stylesheet" href="../../shared/difficulty.css">
+<link rel="stylesheet" href="../../shared/ironman.css">
 <script src="../../shared/theme.js"></script>
 <script src="../../shared/lite-mode.js"></script>
 <script src="../../shared/error-boundary.js" data-game-id="station-medic"></script>
@@ -169,6 +170,7 @@
 
   <section id="difficulty-panel" class="panel" aria-label="Difficulty">
     <div id="difficulty-slot"></div>
+    <div id="ironman-slot"></div>
   </section>
 
   <section id="stats" class="stat-strip" aria-label="Your progress">
@@ -185,6 +187,7 @@
   <section id="shift-panel" class="panel" aria-labelledby="shift-heading">
     <p id="shift-chapter" class="note shift-chapter"></p>
     <h2 id="shift-heading">First Night</h2>
+    <p id="iron-line" class="note" hidden></p>
     <p id="shift-intro" class="story-text note"></p>
     <div id="scene-holder" class="scene-holder" aria-hidden="true"></div>
     <h3 class="sub">The ward <span id="ward-count" class="note"></span></h3>
@@ -298,6 +301,7 @@
 <script src="../../shared/story-toggle.js" data-game-id="station-medic" data-story-selectors=".story-text"></script>
 <script src="../../shared/confirm-dialog.js"></script>
 <script src="../../shared/difficulty.js"></script>
+<script src="../../shared/ironman.js"></script>
 <script>
   // pc.js (the Desktop boot only) defines window.STATION_MEDIC_PC_TUTORIAL_STEPS, because the Classic walkthrough points at
   // buttons the Desktop layout turns into icons and windows. app.js asks this function which steps to run.
