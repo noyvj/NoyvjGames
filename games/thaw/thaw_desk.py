@@ -35,6 +35,8 @@ def desk_data():
         "threshold": MELT_THRESHOLD,
         "dShown": bool(runstate.worst_case_region_revealed),
         "regions": regions,
+        "bank": runstate.carbon_bank,
+        "ledger": [list(entry) for entry in runstate.carbon_ledger],
         "log": [
             {"region": e["region"], "round": e["round"], "text": e["text"], "kind": log_kind(e), "pinned": bool(e.get("pinned"))}
             for e in science_log

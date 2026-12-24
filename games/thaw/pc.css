@@ -143,3 +143,4 @@ html[data-theme="light"] .desk-table thead th { background: #fbf6ec; }
 .desk-scroll { max-height: 55vh; overflow: auto; }
 .desk-scroll .desk-table thead th { top: 0; }
 .desk-csv { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 0.75rem; }
+.desk-table tfoot th, .desk-table tfoot td { border-top: 2px solid rgba(140, 160, 255, 0.45); font-weight: 700; }

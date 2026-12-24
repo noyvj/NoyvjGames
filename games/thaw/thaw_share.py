@@ -280,6 +280,7 @@ def take_over(real_state, challenge):
     runstate.hard_mode = bool(hard_mode)
     runstate.loadout = _LOADOUT_KEYS[loadout - 1] if loadout else None
     runstate.carbon_bank = carbon
+    runstate.carbon_ledger = []  # a challenge code carries the balance only
     runstate.crates_delivered, runstate.crates_opened = delivered, opened
     for r, (row, history) in zip(_MANAGED, challenge["regions"]):
         _apply_region(r, row, history, challenge["from"])

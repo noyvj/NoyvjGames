@@ -1,4 +1,4 @@
-// R4-THPC, Desktop only: the round details (THPC-9), science log (THPC-10) and data (THPC-7) windows. Reads desk_data(); changes nothing in the run.
+// R4-THPC, Desktop only: the round details (THPC-9), science log (THPC-10), data (THPC-7) and Carbon Bank (THPC-5) windows. Reads desk_data(); changes nothing in the run.
 (function () {
   "use strict";
   const desk = window.ThawDesk;
@@ -175,4 +175,45 @@
     navigator.clipboard.writeText(csv).then(() => { dataNote.textContent = `Copied ${rows.length} rounds as CSV.`; }, byHand);
   }
   desk.onRender(() => { if (!dataPanel.hidden) showData(); });
+
+  // --- THPC-5: the Carbon Bank as a ledger --------------------------------------------------------------------------
+  const COLUMNS = [["n", "Deposit"], ["round", "Round"], ["region", "Region"], ["credits", "Credits"], ["damp", "Dampening then"]];
+  let sortKey = "round", ascending = true;
+  const bankNote = el("p", { class: "desk-hint" });
+  const bankBox = el("div", { class: "desk-scroll", tabindex: "0", role: "group", "aria-label": "Carbon Bank ledger" });
+  const bankPanel = desk.windowPanel("desk-bank-panel", "Carbon Bank ledger", "\u{1F3E6} Carbon Bank table", "Records", () => showBank());
+  bankPanel.append(bankNote, bankBox);
+
+  function showBank() {
+    const d = desk.data();
+    if (!d) return;
+    const rows = d.ledger.map((e, i) => ({ n: i + 1, round: e[0], region: e[1], credits: e[2], damp: e[3] }));
+    const listed = rows.reduce((sum, r) => sum + r.credits, 0);
+    rows.sort((a, b) => (a[sortKey] < b[sortKey] ? -1 : a[sortKey] > b[sortKey] ? 1 : a.n - b.n) * (ascending ? 1 : -1));
+    bankNote.textContent = "A deposit is one credit earned by holding warming down with Preservation; a grant takes credits out (shown as minus). "
+      + "Select a column heading to sort.";
+    bankBox.textContent = "";
+    const head = el("tr", null, ...COLUMNS.map(([key, label]) => el("th", {
+      scope: "col", "aria-sort": key === sortKey ? (ascending ? "ascending" : "descending") : "none",
+    }, el("button", {
+      type: "button", class: "desk-link", text: label + (key === sortKey ? (ascending ? " \u25B2" : " \u25BC") : ""),
+      onclick: () => {
+        ascending = key === sortKey ? !ascending : true;
+        sortKey = key;
+        showBank();
+        bankBox.querySelectorAll("thead button")[COLUMNS.findIndex((c) => c[0] === key)].focus();
+      },
+    }))));
+    const body = el("tbody", null, ...rows.map((r) => el("tr", null,
+      el("th", { scope: "row", text: (r.credits < 0 ? "Grant " : "#") + r.n }), el("td", { text: String(r.round) }),
+      el("td", { text: "Region " + r.region }), el("td", { text: (r.credits > 0 ? "+" : "") + r.credits }), el("td", { text: desk.pct(r.damp) }))));
+    // Credits a save or challenge code brought without their history.
+    if (d.bank !== listed) body.append(el("tr", null, el("th", { scope: "row", text: "Earlier" }), el("td", { text: "-" }),
+      el("td", { text: "not listed" }), el("td", { text: (d.bank > listed ? "+" : "") + (d.bank - listed) }), el("td", { text: "-" })));
+    const foot = el("tfoot", null, el("tr", null, el("th", { scope: "row", text: "Total in the bank" }), el("td"), el("td"),
+      el("td", { text: String(d.bank) }), el("td")));
+    bankBox.append(el("table", { class: "desk-table" }, el("caption", { text: rows.length ? "Deposits and grants" : "No deposits yet: hold a region's warming down with Preservation to earn credits." }),
+      el("thead", null, head), body, foot));
+  }
+  desk.onRender(() => { if (!bankPanel.hidden) showBank(); });
 })();

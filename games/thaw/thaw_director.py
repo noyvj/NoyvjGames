@@ -33,7 +33,7 @@ def _fresh_values():
     return {
         "long_game": False, "hold_the_line": False, "boon_monitor_discount": 0, "loadout": None, "grants": new_grants(),
         "crises": new_crises(), "stabilise": new_stabilise(), "challenge": None, "survey": new_survey(), "boon_in_run": False,
-        "difficulty": "standard", "hard_mode": False, "forecast_miss_total": 0.0, "carbon_bank": 0, "crates_delivered": 0,
+        "difficulty": "standard", "hard_mode": False, "forecast_miss_total": 0.0, "carbon_bank": 0, "carbon_ledger": [], "crates_delivered": 0,
         "crates_opened": 0, "_crate_just_opened": None, "forecast_guess": None, "forecast_total": 0, "forecast_hits": 0,
         "forecast_last": None, "convoys_sent": 0, "convoy_tax_lost": 0.0, "balance_bonuses": 0, "just_balanced": False,
         "run_over": False, "run_result": None, "just_escalated": 0, "undo_used": False, "_undo_snapshot": None,
