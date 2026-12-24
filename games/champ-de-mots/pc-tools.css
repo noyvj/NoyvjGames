@@ -125,3 +125,20 @@ html[data-layout="pc"] #farm .plot.champ-dim { opacity: 0.28; }
 .champ-desk-body .champ-words-columns { grid-template-columns: minmax(0, 1fr); }
 .champ-desk-body .champ-words-list { max-height: 30vh; border-right: 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
 .champ-desk-body .champ-words-detail { max-height: none; }
+
+/* Pinned side clock, wide screens only. */
+.champ-clock { display: none; }
+@media (min-width: 1200px) {
+  html[data-layout="pc"] #pc-side > .champ-clock {
+    display: flex; grid-column: 1 / -1; position: sticky; top: -0.5rem; z-index: 3; align-items: center; gap: 0.7rem;
+    padding: 0.5rem 0.7rem; border-radius: 12px; background: #1b1a26; color: #f2f2f7; border: 1px solid rgba(255, 213, 74, 0.35);
+  }
+}
+.champ-clock svg { flex: none; }
+.champ-clock-track { stroke: rgba(255, 255, 255, 0.18); }
+.champ-clock-arc { stroke: #7ed46a; }
+.champ-clock text { fill: #f2f2f7; font-size: 14px; font-weight: 700; }
+.champ-clock-words p { margin: 0; }
+.champ-clock-time { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.champ-clock-due { font-weight: 700; }
+.champ-clock-sub { font-size: 0.75rem; opacity: 0.8; }

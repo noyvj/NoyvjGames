@@ -228,3 +228,12 @@ def test_the_phrasebook_is_split_into_a_list_and_a_detail_pane(page):
     assert page.locator(".champ-words-item").count() == 1
     assert "Next review" in page.inner_text(".champ-words-detail")
     assert page.is_hidden("#phrasebook-list")
+
+
+def test_the_side_clock_shows_words_due_and_a_ring_on_wide_screens(page):
+    assert page.is_visible("#pc-clock")
+    text = page.inner_text("#pc-clock")
+    assert "due today" in text and "watered today" in text
+    page.set_viewport_size({"width": 1024, "height": 800})
+    page.wait_for_selector("#pc-clock", state="hidden")
+    page.set_viewport_size({"width": 1440, "height": 900})

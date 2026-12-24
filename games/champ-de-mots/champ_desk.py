@@ -6,13 +6,18 @@ Part of the split of the old single-file game.py: see "File map" in games/champ-
 
 import json
 
+import champ_runstate as runstate
 from champ_catalog import CULTURAL_NOTES_BY_SEQUENCE
 from champ_labels import REPORT_GAME_ID, STAGE_ICON, STAGE_LABEL
 from champ_model import answer_log, is_due, is_wilting, state
+from champ_points import study_buddy_overdue_count
 from champ_reportlog import _record_report_log_entry
+from champ_rules import STAGE_SEED
 from champ_reports import _dispatch_report
 from champ_phrasebook import in_phrasebook, toggle_phrasebook
 from champ_mnemonic import get_sticker, set_sticker
+from champ_planner import exam_days_left
+from champ_watering import water_today_text, _water_today_tally
 from champ_practice import open_practice
 from champ_renderer import render
 
@@ -107,3 +112,19 @@ def desk_toggle_phrasebook(plot_id):
     saved = toggle_phrasebook(str(plot_id))
     render()
     return saved
+
+
+def desk_summary():
+    """Today's study numbers: reviews due, what has been watered, words known and the exam countdown."""
+    days = exam_days_left()
+    return json.dumps({
+        "day": state.current_day + 1,
+        "due": study_buddy_overdue_count(),  # already planted and ready again
+        "new": sum(1 for p in state.plots if p.last_reviewed is None),
+        "watered": len(_water_today_tally()["watered"]),
+        "watered_text": water_today_text(),
+        "known": sum(1 for p in state.plots if p.stage != STAGE_SEED),
+        "total": len(state.plots),
+        "exam_date": runstate.exam_date or "",
+        "exam_days": days,
+    })
