@@ -226,3 +226,22 @@ def test_a_long_press_on_a_node_explains_its_flows_without_buying(base):
         page.wait_for_selector("#loop-sheet:visible")
         assert page.page_errors == []
         browser.close()
+
+
+def test_half_asleep_mode_is_one_button_that_repeats_and_advances(base):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_phone(p, base, width=320, height=640)
+        page.tap("#repair-invest-button")
+        page.tap("#loop-dock-advance")
+        page.wait_for_function("document.getElementById('cycle-display').innerText.includes('2')")
+        page.tap("#loop-sleep-button")
+        page.wait_for_selector("#loop-sleep:visible")
+        assert page.locator("#loop-sleep button").count() == 2  # the one big button, and Wake up
+        assert "Buy Repair ×1 again" in page.inner_text(".loop-sleep-go")
+        page.tap(".loop-sleep-go")
+        page.wait_for_function("document.querySelector('.loop-sleep-line').textContent.startsWith('Cycle 3')")
+        assert page.inner_text("#repair-count") == "2"
+        page.tap(".loop-sleep-wake")
+        page.wait_for_selector("#loop-sleep", state="hidden")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth") and page.page_errors == []
+        browser.close()

@@ -9,7 +9,7 @@ import loop_runstate as runstate
 from loop_career import career_best
 from loop_bridge import _confirm_dialog_ask, _haptic, _setting_number
 from loop_achievements import _seed_achievement_toast_baseline
-from loop_handlers import _run_action
+from loop_handlers import _run_action, on_advance_cycle
 from loop_history import history_go, history_list
 from loop_renderer import render
 from loop_planner import _clone_chain
@@ -138,6 +138,19 @@ def apply_split(counts_json, then=None):
         return "asked"
     _do()
     return "bought"
+
+
+def repeat_and_advance():
+    """One press for a tired player: buys the last split (unless something was already bought this cycle), then runs
+    the cycle. Returns apply_split()'s answer, "nothing" when it only advanced, or "finished" for a decided level."""
+    chain = runstate.chain
+    if chain.puzzle_outcome():
+        return "finished"
+    counts = {} if any(chain.buys_now) else last_split()
+    result = apply_split(counts, then=lambda: on_advance_cycle())
+    if result == "nothing":
+        on_advance_cycle()
+    return result
 
 
 def split_text(counts):

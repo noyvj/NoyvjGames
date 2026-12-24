@@ -81,3 +81,16 @@ def test_undoing_the_purchase_that_closed_the_loop_reopens_it(game_env):
     assert game.chain.first_loop_closed_cycle == 1
     game.history_undo()
     assert game.chain.first_loop_closed_cycle is None and not game.chain.is_loop_closed()
+
+
+def test_one_press_repeats_the_last_split_and_advances(game_env):
+    game = game_env.module
+    assert game.repeat_and_advance() == "nothing" and game.chain.cycle_number == 2
+    game.apply_split({"repair": 2})
+    game_env.advance_cycle()
+    owned = game.chain.circularity_investment["repair"]
+    assert game.repeat_and_advance() == "bought"
+    assert game.chain.cycle_number == 4 and game.chain.circularity_investment["repair"] == owned + 2
+    game.apply_split({"reuse": 1})  # already bought this cycle: it only runs it
+    assert game.repeat_and_advance() == "nothing"
+    assert game.chain.circularity_investment["repair"] == owned + 2 and game.chain.cycle_number == 5

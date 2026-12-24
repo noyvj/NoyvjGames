@@ -150,3 +150,14 @@ body.loop-phone .loop-ring--live .loop-ring-node { -webkit-touch-callout: none; 
 #loop-flows-card ul { margin: 0.3rem 0 0.8rem; padding-left: 1.1rem; }
 #loop-flows-card li { margin: 0.25rem 0; }
 #loop-flows-card button { display: block; width: 100%; min-height: 44px; }
+#loop-sleep-button { display: none; }
+body.loop-phone #loop-sleep-button { display: block; margin: 0.3rem auto; min-height: 44px; }
+.loop-sleep { display: none; }
+body.loop-phone .loop-sleep:not([hidden]) { display: flex; flex-direction: column; gap: 0.6rem; position: fixed; top: 0; left: 0; right: 0; bottom: 50px; z-index: 1100;
+  overflow-y: auto; box-sizing: border-box; padding: 1rem; background: #0b0c14; color: #e8e9f0; text-align: center; }
+.loop-sleep p { margin: 0; }
+.loop-sleep-percent { margin-top: auto !important; font-size: 2.2rem; font-weight: 700; }
+.loop-sleep-go { width: 100%; min-height: 40vh; margin: 0; font-size: 1.35rem; line-height: 1.35; white-space: normal; }
+.loop-sleep-said { font-size: 0.85rem; min-height: 2.4em; }
+.loop-sleep-wake { align-self: center; margin: 0 0 auto; min-height: 44px; min-width: 140px; }
+html[data-theme="light"] body.loop-phone .loop-sleep:not([hidden]) { background: #f4f6ff; color: #1b2140; }
