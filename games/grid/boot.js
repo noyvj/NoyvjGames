@@ -175,7 +175,7 @@ async function startEngine(loading) {
   if (window.GameTutorial) {
     GameTutorial.init(window.GRID_PC_TUTORIAL_STEPS || GRID_TUTORIAL_STEPS, { gameId: "grid" });
   }
-  if (window.MobileHud) {
+  if (window.MobileHud && !window.GridPhoneStrip) { // phones have Grid's own thinner strip (mobile-strip.js)
     // C-20: round and capacity join funds, demand and emissions (the bar scrolls sideways when it is full).
     MobileHud.init([
       { selector: "#round-display", label: "Round" },

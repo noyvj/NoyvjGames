@@ -1,0 +1,13 @@
+/* Grid's phone layout (index.html only, at 640px wide and below): everything the mobile-*.js scripts draw. */
+.m-only { display: none !important; }
+
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .m-only:not([hidden]) { display: flex !important; }
+
+  /* R4-GRMO-2: the thin top strip. */
+  .m-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 9998; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.6rem; min-height: 34px; box-sizing: border-box; background: rgba(8, 9, 16, 0.95); border-bottom: 1px solid rgba(140, 160, 255, 0.25); color: #eaeaf0; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .m-strip .m-field { white-space: nowrap; }
+  .m-strip--short { font-weight: 800; border-bottom: 3px solid #ffa562; }
+  .m-strip--short .m-gap { color: #ffc08f; font-size: 0.9rem; }
+  body.has-m-strip { padding-top: 40px; }
+}

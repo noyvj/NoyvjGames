@@ -1,0 +1,41 @@
+// Phone layout only (hidden above 640px by mobile.css). R4-GRMO-2: a thin top strip with the round, funds and the gap
+// between supply and demand. It takes the place of the shared key-stats bar on this game (see boot.js).
+(function () {
+  "use strict";
+  const View = window.GridView;
+  if (!View || View.isPc) return;
+  const phone = window.matchMedia("(max-width: 640px)");
+
+  const strip = View.el("div", "m-strip m-only");
+  strip.id = "m-strip";
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", "Round, funds and supply against demand");
+  const round = View.el("span", "m-field");
+  round.id = "m-strip-round";
+  const funds = View.el("span", "m-field");
+  funds.id = "m-strip-funds";
+  const gap = View.el("span", "m-field m-gap");
+  gap.id = "m-strip-gap";
+  strip.append(round, funds, gap);
+  document.body.appendChild(strip);
+  document.body.classList.add("has-m-strip");
+
+  // What the strip says about demand: the round about to be played first, then the one after it.
+  function gapState(data) {
+    const now = data.capacity - data.demand;
+    const next = data.capacity - data.demand - data.growth;
+    if (now < 0) return { short: true, text: `⚠ Short ${View.number(-now)}`, next: false };
+    if (next < 0) return { short: false, text: `Next round short ${View.number(-next)}`, next: true };
+    return { short: false, text: `Spare ${View.number(now)}`, next: false };
+  }
+
+  View.on((data) => {
+    const state = gapState(data);
+    round.textContent = `Round ${data.round}`;
+    funds.textContent = `Funds ${document.getElementById("funds-display").textContent.includes("unlimited") ? "∞" : View.number(data.funds)}`;
+    gap.textContent = state.text;
+    strip.classList.toggle("m-strip--short", state.short);
+  });
+
+  window.GridPhoneStrip = { element: strip, gap, phone, gapState };
+})();
