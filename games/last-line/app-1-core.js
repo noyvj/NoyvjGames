@@ -11,7 +11,7 @@
     replay: null,              // the running replay, or null
     STORE_KEY: "last-line:state",
     BACKUP_KEY: "last-line:state-backup",
-    ENGINE_MODULES: ["grid.py", "content.py", "maze.py", "hedge.py", "pads.py", "waves.py", "sim.py", "progress.py", "campaign.py", "achievements.py", "info.py", "run.py", "view.py"],
+    ENGINE_MODULES: ["grid.py", "content.py", "maze.py", "hedge.py", "pads.py", "waves.py", "sim.py", "progress.py", "campaign.py", "achievements.py", "info.py", "run.py", "view.py", "orders.py"],
     DATA_FILES: ["towers.json", "enemies.json", "waves.json", "levels.json"],
     SHARED_MODULES: ["seed.py"]
   };

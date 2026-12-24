@@ -85,3 +85,18 @@ def test_counts_only_grow_and_every_wave_counts():
     m = progress.Meta()
     m.load(g.meta.to_dict())
     assert m.counts == counts and m.best_wave == 1
+
+
+def test_build_orders_are_kept_and_play_on_another_garden():
+    g = fresh()
+    assert not ask(g, action="save_order", slot="1")["ok"] and not ask(g, action="play_order", slot="1")["ok"]
+    for p in sorted(ask(g, action="open")["pads"], key=lambda p: -p["cover"]["thorn"])[:2]:
+        ask(g, action="build", pad=p["cell"], kind="thorn")
+    assert ask(g, action="save_order", slot="1")["orders"]["1"] == "Thorn Bow, Thorn Bow"
+    assert reload(g).meta.orders == g.meta.orders and not ask(g, action="save_order", slot="9")["ok"]
+    ask(g, action="new", code="LASTLINE-K7F2Q")
+    out = ask(g, action="play_order", slot="1")
+    assert out["ok"] and out["run"]["built"] == 2 and out["run"]["gold"] == 50 and g.meta.counts["built"] == 4
+    bad = game.Game()
+    bad.load({"meta": {"orders": {"1": [["cannon", 1, 0], ["thorn", 9, 0], "x"], "2": [["thorn", 2, 0]], "7": []}}})
+    assert bad.meta.orders == {"2": [["thorn", 2, 0]]}

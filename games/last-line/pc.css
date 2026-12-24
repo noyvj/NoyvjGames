@@ -36,3 +36,7 @@ html[data-layout="pc"] .legend { font-size: 0.85rem; }
 .wave-notes ol { list-style: none; margin: 0.2rem 0 0; padding: 0; max-height: 11rem; overflow-y: auto; }
 .wave-notes li { padding: 0.15rem 0; border-top: 1px solid var(--line); }
 .wave-notes li.coming { border-top: 0; color: var(--accent); }
+.orders-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.order-row { display: flex; gap: 0.3rem; align-items: center; font-size: 0.82rem; }
+.order-name { flex: 1 1 auto; min-width: 0; }
+.order-row button { min-height: 2.1rem; padding: 0.2rem 0.55rem; }
