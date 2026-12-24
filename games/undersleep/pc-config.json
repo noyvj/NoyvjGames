@@ -5,12 +5,14 @@
     ["settings-panel", "settings-toggle-button", "Settings"],
     ["info-page-panel", "info-page-toggle-button", "About Undersleep"],
     ["week-panel", "week-toggle-button", "Week"],
-    ["compare-panel", "compare-toggle-button", "Two days"]
+    ["compare-panel", "compare-toggle-button", "Two days"],
+    ["slots-panel", "slots-toggle-button", "Save slots"]
   ],
   "toolbar": {
     "icons": [
       ["week-toggle-button", "📅"],
       ["compare-toggle-button", "👥"],
+      ["slots-toggle-button", "💾"],
       ["achievements-toggle-button", "🏆"],
       ["settings-toggle-button", "⚙️"]
     ],

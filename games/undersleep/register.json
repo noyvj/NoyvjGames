@@ -226,6 +226,16 @@
       "id": "mug",
       "col": 4,
       "row": 4
+    },
+    {
+      "action": "slot_cards",
+      "states": [
+        null,
+        {},
+        {
+          "mode": "days"
+        }
+      ]
     }
   ],
   "smoke_steps": 200

@@ -104,6 +104,7 @@
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="week-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="week-panel">Week</button>
     <button id="compare-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="compare-panel" hidden>Two days</button>
+    <button id="slots-toggle-button" type="button" class="pc-only" aria-expanded="false" aria-controls="slots-panel">Save slots</button>
   </div>
   <p class="tagline">One small person, one day at a time. Fill the ring, keep a gentle routine and watch the home fill up. Nothing is timed and nothing is lost.</p>
 
@@ -157,6 +158,11 @@
     <h2 id="compare-heading">Two days side by side</h2>
     <p class="note">Press 1 to 6 to choose who is on the right, Shift and a number for the left. Looking changes nothing: the story still decides whose day you play.</p>
     <div id="compare-columns" class="compare-columns"></div>
+  </section>
+  <section id="slots-panel" class="panel pc-only" hidden aria-labelledby="slots-heading">
+    <h2 id="slots-heading">Save slots</h2>
+    <p class="note">Three places to keep a whole game in this browser, beside the usual save button. Loading one replaces what is in play (it asks first).</p>
+    <div id="slot-cards" class="slot-cards"></div>
   </section>
   <p id="toast" class="note toast" role="status" aria-live="polite" title="Tap to dismiss"></p>
   <div id="difficulty-slot"></div>
@@ -348,6 +354,7 @@
 <script src="app-pc-keys.js"></script>
 <script src="app-pc-room.js"></script>
 <script src="app-pc-compare.js"></script>
+<script src="app-pc-slots.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

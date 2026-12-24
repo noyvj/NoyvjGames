@@ -21,6 +21,7 @@ import modes
 import personal
 import rooms
 import shop
+import slots
 import story
 import view
 import week
@@ -67,6 +68,7 @@ register(personal)
 register(blockjobs)
 register(week)
 register(rooms)
+register(slots)
 view.parts.append(events.view_part)
 view.parts.append(shop.view_part)
 view.parts.append(achievements.view_part)
@@ -79,6 +81,7 @@ view.parts.append(cards.view_part)
 view.parts.append(week.view_part)
 view.parts.append(rooms.view_part)
 view.parts.append(compare.view_part)
+view.parts.append(slots.view_part)
 view.home_of = shop.placed_for
 view.spots_of = rooms.spots_of
 

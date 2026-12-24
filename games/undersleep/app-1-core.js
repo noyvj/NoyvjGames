@@ -13,7 +13,7 @@
     BACKUP_KEY: "undersleep:state-backup",
     BEFORE_NEW_KEY: "undersleep:before-new",
     SHARED_MODULES: [],
-    ENGINE_MODULES: ["curve.py", "blocks.py", "schedule.py", "sim.py", "people.py", "world.py", "runs.py", "debrief.py", "day.py", "events_1.py", "events_2.py", "events.py", "shop.py", "achievements.py", "hints.py", "info.py", "modes.py", "threads_1.py", "threads_2.py", "story.py", "personal.py", "cards.py", "week.py", "blockjobs.py", "rooms.py", "compare.py", "render.py", "art.py", "view.py"]
+    ENGINE_MODULES: ["curve.py", "blocks.py", "schedule.py", "sim.py", "people.py", "world.py", "runs.py", "debrief.py", "day.py", "events_1.py", "events_2.py", "events.py", "shop.py", "achievements.py", "hints.py", "info.py", "modes.py", "threads_1.py", "threads_2.py", "story.py", "personal.py", "cards.py", "week.py", "blockjobs.py", "rooms.py", "compare.py", "slots.py", "render.py", "art.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };
@@ -80,13 +80,14 @@
 
   A.render = function () { A.renderers.forEach(function (fn) { fn(); }); };
 
+  A.stateText = function () {
+    var proxy = A.engine.getState();
+    var obj = proxy.toJs({ dict_converter: Object.fromEntries });
+    if (proxy.destroy) proxy.destroy();
+    return JSON.stringify(obj);
+  };
   A.persist = function () {
-    try {
-      var proxy = A.engine.getState();
-      var obj = proxy.toJs({ dict_converter: Object.fromEntries });
-      if (proxy.destroy) proxy.destroy();
-      A.lsSet(A.STORE_KEY, JSON.stringify(obj));
-    } catch (e) { /* the save widget keeps the real copy */ }
+    try { A.lsSet(A.STORE_KEY, A.stateText()); } catch (e) { /* the save widget keeps the real copy */ }
   };
 
   A.level = function () { return window.NoyvjDifficulty ? window.NoyvjDifficulty.get("undersleep") : "normal"; };

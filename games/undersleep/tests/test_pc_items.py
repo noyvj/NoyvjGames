@@ -131,3 +131,19 @@ def test_compare_shows_every_story_day_without_changing_anything():
     assert [d["id"] for d in days] == ["you", "juno", "teddy", "bram", "ines", "mags"]
     assert sum(d["today"] for d in days) == 1 and all(d["ring"].startswith("<svg") and d["blocks"] for d in days)
     assert json.dumps(game.get_state(), sort_keys=True) == before
+
+
+def test_slot_cards_read_a_kept_game_without_loading_it():
+    fresh()
+    call(action="touch", field="name", value="Robin")
+    call(action="set_character", id="teddy")
+    out = call(action="run")
+    if out["pending"]:
+        call(action="choose", i=0)
+    kept = json.loads(json.dumps(game.get_state()))
+    call(action="reset")
+    cards = call(action="slot_cards", states=[kept, None, "junk"])["slot_cards"]
+    assert cards[1] is None and cards[2] is None and cards[0]["days"] == 1
+    assert [(c["name"], c["days"]) for c in cards[0]["cast"]] == [("Teddy", 1)]
+    assert S["runs"] == {"days:you": S["runs"]["days:you"]} and S["runs"]["days:you"]["body"]["day"] == 0
+    assert call(action="open")["slot_cards"] is None
