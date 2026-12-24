@@ -264,6 +264,12 @@
     <button id="hint-apply" type="button" hidden>Do that for me</button>
   </section>
 
+  <section id="receipts-panel" class="panel pc-only" aria-labelledby="receipts-heading">
+    <h2 id="receipts-heading">Past days</h2>
+    <p id="receipts-empty" class="note">Each day you run leaves its receipt here.</p>
+    <ol id="receipts-list" class="receipts-list" tabindex="0" aria-label="Receipts of past days, newest first"></ol>
+  </section>
+
   <section id="home-panel" class="panel" aria-labelledby="home-heading">
     <h2 id="home-heading">Home</h2>
     <div id="room-holder" class="room-holder" data-testid="undersleep-room"></div>
@@ -355,6 +361,7 @@
 <script src="app-pc-room.js"></script>
 <script src="app-pc-compare.js"></script>
 <script src="app-pc-slots.js"></script>
+<script src="app-pc-receipts.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

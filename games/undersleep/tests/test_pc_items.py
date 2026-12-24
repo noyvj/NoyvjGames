@@ -147,3 +147,18 @@ def test_slot_cards_read_a_kept_game_without_loading_it():
     assert [(c["name"], c["days"]) for c in cards[0]["cast"]] == [("Teddy", 1)]
     assert S["runs"] == {"days:you": S["runs"]["days:you"]} and S["runs"]["days:you"]["body"]["day"] == 0
     assert call(action="open")["slot_cards"] is None
+
+
+def test_every_day_run_leaves_a_receipt_and_only_thirty_are_kept():
+    fresh()
+    call(action="set_mode", id="sandbox")
+    for _ in range(33):
+        out = call(action="run", want=["receipts"])
+        if out["pending"]:
+            out = call(action="choose", i=0, want=["receipts"])
+    assert len(out["receipts"]) == 30 and out["receipts"][0]["day"] == 33 and out["receipts"][0]["lines"]
+    saved = json.loads(json.dumps(game.get_state()))
+    call(action="reset")
+    assert call(action="open", want=["receipts"])["receipts"] == []
+    game.load_state(saved)
+    assert len(S["receipts"]) == 30

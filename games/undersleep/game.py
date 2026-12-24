@@ -19,6 +19,7 @@ import hints
 import info
 import modes
 import personal
+import receipts
 import rooms
 import shop
 import slots
@@ -83,6 +84,8 @@ view.parts.append(rooms.view_part)
 view.parts.append(compare.view_part)
 view.parts.append(slots.view_part)
 view.home_of = shop.placed_for
+day.after_run.append(receipts.after_run)      # last, after every module that adds lines
+view.parts.append(receipts.view_part)
 view.spots_of = rooms.spots_of
 
 

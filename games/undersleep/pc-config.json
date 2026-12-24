@@ -27,7 +27,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": ["#who-strip", "#meters", "#toast"],
     "stage": ["#pending-card", "#debrief-card", "#plan-panel"],
-    "side": ["#difficulty-slot", "#intro-card", "#ways-details", "#challenge-line", "#story-panel", "#roster-row", "#goals", "#hint-box", "#home-panel", "#you-panel"],
+    "side": ["#difficulty-slot", "#intro-card", "#ways-details", "#challenge-line", "#story-panel", "#roster-row", "#goals", "#hint-box", "#receipts-panel", "#home-panel", "#you-panel"],
     "hidden": [".tagline"]
   },
   "readouts": [],

@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Undersleep"}, {"panel": "week-panel", "toggle": "week-toggle-button", "title": "Week"}, {"panel": "compare-panel", "toggle": "compare-toggle-button", "title": "Two days"}, {"panel": "slots-panel", "toggle": "slots-toggle-button", "title": "Save slots"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#who-strip", "#meters", "#toast"], "stage": ["#pending-card", "#debrief-card", "#plan-panel"], "side": ["#difficulty-slot", "#intro-card", "#ways-details", "#challenge-line", "#story-panel", "#roster-row", "#goals", "#hint-box", "#home-panel", "#you-panel"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["r", "Run the day"], ["h", "Suggestion"], ["← →", "Move a block (Shift: 1 h)"], ["Tab", "Next block"], ["Esc", "Menu"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["week-toggle-button", "📅"], ["compare-toggle-button", "👥"], ["slots-toggle-button", "💾"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Ways to play, goals, suggestions and home";</script>
+<script>window.NOYVJ_LAYOUT = "pc"; window.NOYVJ_PC_WINDOWS = [{"panel": "achievements-panel", "toggle": "achievements-toggle-button", "title": "Achievements"}, {"panel": "changelog-panel", "toggle": "changelog-toggle-button", "title": "What's New"}, {"panel": "settings-panel", "toggle": "settings-toggle-button", "title": "Settings"}, {"panel": "info-page-panel", "toggle": "info-page-toggle-button", "title": "About Undersleep"}, {"panel": "week-panel", "toggle": "week-toggle-button", "title": "Week"}, {"panel": "compare-panel", "toggle": "compare-toggle-button", "title": "Two days"}, {"panel": "slots-panel", "toggle": "slots-toggle-button", "title": "Save slots"}]; window.NOYVJ_PC_ZONES = {"topbar": [".hub-back-link", "h1", ".game-toolbar"], "stagebar": ["#who-strip", "#meters", "#toast"], "stage": ["#pending-card", "#debrief-card", "#plan-panel"], "side": ["#difficulty-slot", "#intro-card", "#ways-details", "#challenge-line", "#story-panel", "#roster-row", "#goals", "#hint-box", "#receipts-panel", "#home-panel", "#you-panel"], "hidden": [".tagline"]}; window.NOYVJ_PC_HINTS = [["r", "Run the day"], ["h", "Suggestion"], ["← →", "Move a block (Shift: 1 h)"], ["Tab", "Next block"], ["Esc", "Menu"], ["?", "All shortcuts"]]; window.NOYVJ_PC_NOTIFY = null; window.NOYVJ_PC_TOOLBAR = {"icons": [["week-toggle-button", "📅"], ["compare-toggle-button", "👥"], ["slots-toggle-button", "💾"], ["achievements-toggle-button", "🏆"], ["settings-toggle-button", "⚙️"]], "menu": [{"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link", "noyvj-report-menu-button"]}, {"heading": "Records", "ids": ["changelog-toggle-button"]}]}; window.NOYVJ_PC_COMPOSITES = []; window.NOYVJ_PC_ADOPT = []; window.NOYVJ_PC_READOUTS = []; window.NOYVJ_PC_SIDE_LABEL = "Ways to play, goals, suggestions and home";</script>
 <script src="pc.js"></script>
 <script src="../../shared/layout-pref.js" data-game-id="undersleep" data-pc-page="pc.html" data-classic-page="index.html"></script>
 <title>Undersleep - NoyvjGames (Desktop)</title>
@@ -269,6 +269,12 @@
     <button id="hint-apply" type="button" hidden>Do that for me</button>
   </section>
 
+  <section id="receipts-panel" class="panel pc-only" aria-labelledby="receipts-heading">
+    <h2 id="receipts-heading">Past days</h2>
+    <p id="receipts-empty" class="note">Each day you run leaves its receipt here.</p>
+    <ol id="receipts-list" class="receipts-list" tabindex="0" aria-label="Receipts of past days, newest first"></ol>
+  </section>
+
   <section id="home-panel" class="panel" aria-labelledby="home-heading">
     <h2 id="home-heading">Home</h2>
     <div id="room-holder" class="room-holder" data-testid="undersleep-room"></div>
@@ -360,6 +366,7 @@
 <script src="app-pc-room.js"></script>
 <script src="app-pc-compare.js"></script>
 <script src="app-pc-slots.js"></script>
+<script src="app-pc-receipts.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
