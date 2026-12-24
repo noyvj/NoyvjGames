@@ -199,6 +199,12 @@
     <h3 class="sub">The ward <span id="ward-count" class="note"></span></h3>
     <div id="patients" class="patients" role="group" aria-label="Patients in the ward"></div>
     <section id="bedside" class="bedside" aria-labelledby="bedside-name" aria-live="off">
+      <div id="bed-pager" class="bed-pager" role="group" aria-label="Move between beds. You can also swipe left or right.">
+        <button id="bed-prev" type="button" aria-label="Previous bed">&lsaquo; Prev</button>
+        <span id="bed-count" class="note" aria-live="polite"></span>
+        <button id="bed-next" type="button" aria-label="Next bed">Next &rsaquo;</button>
+      </div>
+      <p id="bed-last" class="note bed-last"></p>
       <div class="bedside-head">
         <div id="bedside-portrait" class="bedside-portrait"></div>
         <div>
@@ -216,7 +222,11 @@
       <p class="bedside-label">Could be <span id="bedside-certain" class="note"></span></p>
       <ul id="bedside-matches" class="matches"></ul>
       <p id="bedside-state" class="note" role="status"></p>
-      <div id="bedside-actions" class="bedside-actions">
+      <div id="bedside-actions" class="bedside-actions" data-open="false">
+        <div id="drawer-head" class="drawer-head">
+          <div><p id="drawer-who" class="drawer-who"></p><p id="drawer-line" class="note"></p></div>
+          <button id="drawer-close" type="button">Close</button>
+        </div>
         <div><p class="bedside-label">Scan</p><div id="scan-row" class="act-row" role="group" aria-label="Scans"></div></div>
         <div><p class="bedside-label">Treat</p><div id="treat-row" class="act-row" role="group" aria-label="Treatments"></div></div>
         <div><p class="bedside-label">Care</p><div id="care-row" class="act-row" role="group" aria-label="Care"></div></div>
@@ -261,6 +271,7 @@
       <div id="borrow-row" class="act-row" role="group" aria-label="Borrow a spare"></div>
     </details>
   </section>
+  <button id="drawer-tab" class="drawer-tab" type="button" aria-controls="bedside-actions" aria-expanded="false">Scan and treat</button>
   <button id="sheet-tab" class="sheet-tab" type="button" aria-controls="sheet-panel" aria-expanded="false">Condition Sheet</button>
   <section id="sheet-panel" class="panel" aria-labelledby="sheet-heading" data-open="false">
     <button id="sheet-close-button" class="sheet-close" type="button">Close the sheet</button>

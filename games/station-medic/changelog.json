@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "A phone ward that shows one patient per screen: swipe left or right between beds (or tap Prev and Next, or a name), and open Scan and treat as a drawer at the bottom."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "On a phone, pull down to open the Condition Sheet: from the top of the page, or from the strip above the ward (tapping the strip works too, and so does the tab at the bottom)."
     },
     {
