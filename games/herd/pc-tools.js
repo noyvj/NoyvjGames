@@ -1,4 +1,4 @@
-// R4-HEPC, Desktop only: the three-round planner (HEPC-7). It returns at once elsewhere.
+// R4-HEPC, Desktop only: the three-round planner (HEPC-7) and the history table (HEPC-8). It returns at once elsewhere.
 (function () {
   "use strict";
   const desk = window.HerdDesk;
@@ -89,4 +89,60 @@
     } else act();
   }
   desk.onRender(() => { if (!panel.hidden) showPlan(); });
+
+  // --- HEPC-8: collection and lever history, sortable; a row replays its round --------------------------------------
+  const COLUMNS = [["round", "Round"], ["type", "Type"], ["what", "What"], ["cost", "Cost"]];
+  let sortKey = "round", ascending = false, picked = null;
+  const replay = el("div", { class: "desk-replay", role: "status" });
+  const box = el("div", { class: "desk-scroll", tabindex: "0", role: "group", "aria-label": "History table" });
+  const historyPanel = desk.windowPanel("desk-history-panel", "History table", "\u{1F4CB} History table", "Records", () => showHistory());
+  historyPanel.append(el("p", { class: "desk-hint", text: "Select a heading to sort, or a round to replay how the farm stood then." }), replay, box);
+
+  function play(row) {
+    picked = row.what + "|" + row.round;
+    replay.textContent = "";
+    if (row.round === null) {
+      replay.append(el("p", { text: `${row.type} ${row.what}: ${row.how}` }));
+      return;
+    }
+    const fn = window.pyodide.globals.get("desk_replay");
+    const frame = JSON.parse(fn(row.round));
+    const gauge = el("div", { class: "desk-replay-gauge" });
+    gauge.innerHTML = frame.gauge; // the game's own drawing of its gauge
+    replay.append(gauge, el("div", null, el("p", { text: frame.text }), el("ul", null, ...frame.markers.map((m) => el("li", { text: m })))));
+  }
+
+  function showHistory() {
+    const rows = desk.py("desk_history");
+    if (!rows) return;
+    const value = (r) => (r[sortKey] === null ? -1 : r[sortKey]);
+    rows.sort((a, b) => (value(a) < value(b) ? -1 : value(a) > value(b) ? 1 : 0) * (ascending ? 1 : -1));
+    box.textContent = "";
+    if (!rows.length) { box.append(el("p", { text: "Nothing yet: buy a lever and it appears here." })); return; }
+    const head = el("tr", null, ...COLUMNS.map(([key, label], at) => el("th", {
+      scope: "col", "aria-sort": key === sortKey ? (ascending ? "ascending" : "descending") : "none",
+    }, el("button", {
+      type: "button", class: "desk-link", text: label + (key === sortKey ? (ascending ? " \u25B2" : " \u25BC") : ""),
+      onclick: () => {
+        ascending = key === sortKey ? !ascending : true;
+        sortKey = key;
+        showHistory();
+        box.querySelectorAll("thead button")[at].focus();
+      },
+    }))));
+    const body = el("tbody", null, ...rows.map((row) => {
+      const button = el("button", { type: "button", class: "desk-link", text: row.round === null ? "\u2014" : "Round " + row.round,
+        "aria-label": row.round === null ? "About " + row.what : `Replay round ${row.round}, ${row.what}` });
+      const tr = el("tr", { onclick: () => play(row) }, el("td", null, button), el("td", { text: row.type }),
+        el("td", { text: row.what }), el("td", { text: row.cost === null ? "" : fixed(row.cost) }));
+      if (row.what + "|" + row.round === picked) tr.setAttribute("aria-current", "true");
+      tr.addEventListener("click", () => {
+        box.querySelectorAll("tr[aria-current]").forEach((n) => n.removeAttribute("aria-current"));
+        tr.setAttribute("aria-current", "true");
+      });
+      return tr;
+    }));
+    box.append(el("table", { class: "desk-table" }, el("thead", null, head), body));
+  }
+  desk.onRender(() => { if (!historyPanel.hidden) showHistory(); });
 })();

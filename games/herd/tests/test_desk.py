@@ -85,3 +85,17 @@ def test_planning_touches_nothing_and_committing_buys_only_this_round(game_env):
     assert game.farm.herd_size == 2 and game.farm.decoupling_investment["capture"] == 1
     assert game.farm.funds == 500 - plan["cost"]
     assert json.loads(game.desk_plan("not json"))["cost"] == 0
+
+
+def test_the_history_table_lists_purchases_and_replays_their_round(game_env):
+    game = game_env.module
+    game.farm.funds = 500
+    game.farm.grow_herd()
+    game.farm.advance_round()
+    game.farm.invest_decoupling("feed")
+    rows = json.loads(game.desk_history())
+    assert [(r["round"], r["what"]) for r in rows if r["type"] == "Lever"] == [(1, "Grow Herd"), (2, "Feed Additives")]
+    past = json.loads(game.desk_replay(1))
+    assert past["text"].startswith("After round 1: herd 1") and game.replay_index == 1
+    live = json.loads(game.desk_replay(2))
+    assert "still being played" in live["text"] and live["markers"] == ["Bought Feed Additives"]

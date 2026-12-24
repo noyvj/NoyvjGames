@@ -1,5 +1,5 @@
 """R4-HEPC: snapshots for the Desktop page's extra views (the paddocks on the farm, the gauge cards, the unchecked
-farm, the three-round planner). Only desk_commit() changes the farm; everything else just reads it.
+farm, the three-round planner, the history table). Only desk_commit() changes the farm; everything else just reads it.
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
 
@@ -8,7 +8,7 @@ import json
 import herd_runstate as runstate
 from herd_rules import (
     DECOUPLING_MEASURES, GENETICS_RATIO_REDUCTION, LEVER_LABELS, METHANE_PENALTY_WEIGHT, PLANT_BASED_EMISSIONS_MULTIPLIER,
-    MAX_PRESSURE, PLANT_PIVOT_COST, PLANT_PIVOT_FRACTION_PER_UNIT,
+    MAX_PRESSURE, PLANT_PIVOT_COST, PLANT_PIVOT_FRACTION_PER_UNIT, POLICY_OPTIONS,
 )
 from herd_model import clone_farm, pressure_scale
 from herd_buyundo import tracked
@@ -17,6 +17,8 @@ from herd_blind import blind_hidden
 from herd_purchases import _buy_bar_changed, purchase_needs_confirm
 from herd_planner import PLAN_LEVERS, _plan_buy, project_plan
 from herd_renderer import render
+from herd_collection import BREEDS, COMBOS, render_replay, replay_frame, replay_marker_items, replay_text
+from herd_visuals import coupling_gauge_svg
 
 # (lever, the place on the farm it lives, the id of its real button on the page)
 PADDOCKS = (
@@ -246,3 +248,41 @@ def desk_commit(columns_json):
     render()
     _check_new_achievements_for_toast()
     return bought
+
+
+# --- HEPC-8: the collection and lever history as one table ---------------------------------------------------------
+def desk_history():
+    """Every purchase and policy choice with its round, then the breeds and combos found (they have no round)."""
+    farm = runstate.farm
+
+    def option(key):
+        return POLICY_OPTIONS[key]["label"] if key in POLICY_OPTIONS else key
+
+    rows = [{"round": r, "type": "Lever", "what": LEVER_LABELS.get(k, k), "cost": c} for r, k, c in farm.lever_log]
+    rows += [{"round": r, "type": "Policy", "what": f"{option(t)} over {option(o)}", "cost": None}
+             for r, t, o in farm.policy_history]
+    for kind, catalog, found in (("Breed", BREEDS, runstate.breeds_collected), ("Combo", COMBOS, runstate.combos_found)):
+        rows += [{"round": None, "type": kind, "what": e["label"], "cost": None, "how": e["how"]}
+                 for e in catalog if e["id"] in found]
+    return json.dumps(rows)
+
+
+def desk_replay(round_number):
+    """The farm as it stood after `round_number`, in the replay's own words (and the replay view moves there too).
+    A round still being played has no frame yet, so it is described as it is now."""
+    farm = runstate.farm
+    round_number = int(round_number)
+    last = len(farm.methane_history) - 1
+    if round_number > last:
+        text = (f"Round {farm.round_number} is still being played: herd {farm.herd_size}, funds {farm.funds:.0f}, "
+                f"methane {farm.methane:.0f}, coupling {farm.coupling_ratio():.2f}, "
+                f"pressure haze {farm.pressure_fraction() * 100:.0f}% income loss")
+        markers = ["Bought " + LEVER_LABELS.get(k, k) for r, k, _c in farm.lever_log if r == round_number]
+        return json.dumps({"text": text, "markers": markers, "gauge": ""})
+    frame = replay_frame(max(0, round_number))
+    runstate.replay_index = max(0, round_number)
+    render_replay()
+    gauge = coupling_gauge_svg(frame["wisps"]) if frame["wisps"] is not None else ""
+    told = replay_text(frame).split(": ", 1)[1]
+    return json.dumps({"text": f"After round {round_number}: {told}", "markers": replay_marker_items(frame),
+                       "gauge": gauge})

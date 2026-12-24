@@ -218,3 +218,12 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 .desk-line-plan { stroke: #4f7df0; stroke-width: 2.5; }
 .desk-line-idle { stroke: #d9822b; stroke-width: 2; stroke-dasharray: 7 4; }
 .desk-plan-dot { fill: #4f7df0; }
+.desk-link { width: auto !important; display: inline; margin: 0 !important; padding: 0 0.2rem; min-height: 0 !important; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.desk-table tbody tr { cursor: pointer; }
+.desk-table tbody tr[aria-current] { background: rgba(216, 164, 92, 0.25); }
+.desk-replay { display: flex; gap: 0.8rem; align-items: center; }
+.desk-replay:empty { display: none; }
+.desk-replay p, .desk-replay ul { margin: 0.2rem 0; }
+.desk-replay-gauge { flex: 0 0 7rem; }
+.desk-replay-gauge:empty { display: none; }
+.desk-replay-gauge svg { width: 100%; height: auto; }
