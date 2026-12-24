@@ -378,6 +378,16 @@
        "n": "BB1",
        "text": "**Binary Bakery (not on the hub yet): serving an order after using the Answer hint still counts, including for the \"Quick Hands\" achievement. Keep it?** Recommended: keep it (you like games that are easy to 100%).",
        "answered": false
+      },
+      {
+       "n": "OM1",
+       "text": "**Orbit Maths (not on the hub yet): the \"Rocket Standing\" achievement duplicated \"All Forty\", so it now means finishing half of every part. OK?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "OM2",
+       "text": "**Orbit Maths: the real-figure sheets use stored, dated figures (NASA and SpaceX pages block browser reads; the Falcon 9 figures come from Wikipedia). OK?** Recommended: yes, since each figure is dated and sourced.",
+       "answered": false
       }
      ]
     }

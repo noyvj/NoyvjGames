@@ -332,3 +332,11 @@ Recommended: drop it, so every dislike comes from play.
 
 Recommended: keep it (you like games that are easy to 100%).
 
+### OM1. Orbit Maths (not on the hub yet): the "Rocket Standing" achievement duplicated "All Forty", so it now means finishing half of every part. OK?
+
+Recommended: yes.
+
+### OM2. Orbit Maths: the real-figure sheets use stored, dated figures (NASA and SpaceX pages block browser reads; the Falcon 9 figures come from Wikipedia). OK?
+
+Recommended: yes, since each figure is dated and sourced.
+
