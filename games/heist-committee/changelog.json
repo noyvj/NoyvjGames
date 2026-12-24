@@ -1,6 +1,14 @@
 {
   "changelog": [
     {
+      "date": "2026-12-25",
+      "entry": "On a phone: plan one crew member at a time (swipe up and down, tap a cell for a sheet of actions), watch the job as full-screen story cards that come back to the beat you left, and swipe a past job to watch it again."
+    },
+    {
+      "date": "2026-12-25",
+      "entry": "On the Desktop page: a hover card on every timeline cell, a playback film strip with J, K and L, a client brief you can pop out to a second window, and clashes and friendships when you point at a crew portrait."
+    },
+    {
       "date": "2026-12-24",
       "entry": "A hint ladder on the plan screen: a nudge, then a hint, then one full plan that works. It is free, it places nothing, and nothing shows until you ask."
     },

@@ -18,6 +18,7 @@ Requests carry `"action"`:
   confirm_crew | place {lane, beat, cell} | clear {lane, beat} | move_lane {lane, dir} | clear_plan
   undo | redo | move_cell {lane, beat, to_lane, to_beat} | abandon | back_to_board
   start_heist | step | skip | finish | retry
+  replay {index}               (a past job's events, to watch again; changes nothing, see pastjobs.py)
   daily_open {date}            (the Daily Job: a standalone night per UTC date, see daily.py)
 
 Every request may carry "today" ("YYYY-MM-DD", UTC). The engine never reads the clock: the view passes the date in.
@@ -30,6 +31,7 @@ import content as content_mod
 import achievements
 import daily
 import engine
+import pastjobs
 import info
 import plancheck
 import planops
@@ -66,6 +68,7 @@ class Career:
         self.jobs_started = 0
         self.meta = _default_meta()
         self._job = None
+        self.history = []          # R4-HCMO-10: finished jobs that can be watched again, newest first
         self.daily_job = None      # a Daily Job in progress (only ever opened from the board, so _job is None then)
         self.daily_days = {}       # {"YYYY-MM-DD": {"tier", "net", "tries"}}, kept across careers
 
@@ -488,6 +491,8 @@ def _view(note=None):
         view["next_unlock"] = _next_unlock()
         view["relationships"] = _relationship_list()
         view["daily_board"] = _daily_board()
+        view["history"] = [{"name": C.targets[e["target"]]["name"], "title": e["title"], "cls": e["cls"],
+                            "net": e["net"], "attempt": e["attempt"]} for e in career.history]
         return view
     target = C.targets[job["target"]]
     view["target"] = _target_card(job["target"])
@@ -573,6 +578,8 @@ def _dispatch(request):
             career.job = _new_job(tid)
         else:
             note = "Finish or abandon the current job first."
+    elif action == "replay":
+        return {"view": _view(), "replay": _replay(request.get("index"))}
     elif action == "daily_open":
         note = _open_daily(str(request.get("date", "")))
     elif job is None:
@@ -692,6 +699,7 @@ def _do_playback(job, action):
 
 
 def _finish(job):
+    relations = _relations()   # as they were during this night, before the night changes them
     result = _run(job)
     out = result["outcome"]
     net = out["net"]
@@ -730,6 +738,22 @@ def _finish(job):
     job["cursor"] = len(C.targets[job["target"]]["beats"])
     _learn(job)
     job["phase"] = "payout"
+    wr = writeup.build(C, job["target"], result, job["crew"], job["seed"])
+    career.history = pastjobs.record(career.history, json.loads(json.dumps(
+        {"target": job["target"], "seed": job["seed"], "crew": job["crew"], "gear": job["gear"], "plan": job["plan"],
+         "fees": _fees(job), "relations": relations, "attempt": job["attempt"], "net": net,
+         "cls": wr["cls"], "title": wr["title"]})))
+
+
+def _replay(index):
+    """A past job watched again: its beats and events. Nothing about the career changes."""
+    if type(index) is not int or not 0 <= index < len(career.history):
+        return None
+    entry = career.history[index]
+    target = C.targets[entry["target"]]
+    return {"name": target["name"], "title": entry["title"], "net": entry["net"],
+            "beats": [b["name"] for b in target["beats"]],
+            "events": [_event_view(e) for e in pastjobs.run(C, entry)["events"]]}
 
 
 def _update_relationships(job, result):
@@ -925,6 +949,8 @@ def get_state():
         data["meta"] = meta
     if career._job:
         data["job"] = json.loads(json.dumps(career._job))
+    if career.history:
+        data["history"] = json.loads(json.dumps(career.history))
     if career.daily_days:
         data["daily_days"] = json.loads(json.dumps(career.daily_days))
     if career.daily_job:
@@ -1045,6 +1071,7 @@ def load_state(data):
                           "absorbed": _int(best.get("absorbed"), 0, 99, 0)}
     fresh.job = _clean_job(data.get("job"))
     fresh.daily_days = daily.clean_days(data.get("daily_days"))
+    fresh.history = pastjobs.clean(C, data.get("history"), MAX_GEAR)
     if fresh.job is None:
         fresh.daily_job = _clean_daily_job(data.get("daily_job"))
     career = fresh

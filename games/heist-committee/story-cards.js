@@ -4,6 +4,44 @@
 (function () {
   "use strict";
   var HC = window.HC;
+  if (!HC) return;
+
+  // one beat's events on a card (also used to watch a past job again, past-jobs.js)
+  HC.paintBeat = function (card, beatName, events, index) {
+    var el = HC.el, list = el("ul");
+    card.appendChild(el("h3", { text: beatName }));
+    events.forEach(function (ev) {
+      if (ev.beat !== index) return;
+      if (ev.type === "beat") {
+        card.appendChild(el("p", { "class": "note", text: ev.text + (ev.note ? " " + ev.note : "") }));
+        return;
+      }
+      var mark = ev.outcome === "fail" ? "✗ " : ev.outcome === "partial" ? "~ " : ev.type === "complication" ? "⚡ " : ev.type === "absorb" ? "🛡 " :
+        ev.type === "goal" ? "★ " : ev.outcome === "success" || ev.outcome === "crit" ? "✓ " : "";
+      list.appendChild(el("li", {}, [el("span", { text: mark + ev.text }),
+        ev.why ? el("span", { "class": "ev-why", text: "Why: " + ev.why }) : null,
+        ev.flavor ? el("span", { "class": "ev-flavor", text: ev.flavor }) : null]));
+    });
+    card.appendChild(list);
+    card.scrollTop = 0;
+  };
+
+  // a sideways swipe on `node`: go(1) for leftwards (onward), go(-1) for rightwards
+  HC.onSwipe = function (node, go) {
+    var from = null;
+    node.addEventListener("touchstart", function (e) {
+      from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    node.addEventListener("touchend", function (e) {
+      if (!from) return;
+      var dx = e.changedTouches[0].clientX - from.x, dy = e.changedTouches[0].clientY - from.y;
+      from = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (e.cancelable) e.preventDefault();
+      go(dx < 0 ? 1 : -1);
+    });
+  };
+
   var stage = document.getElementById("playback-body");
   if (!HC || !HC.playback || !stage) return;
   var el = HC.el;
@@ -36,18 +74,7 @@
     box.hidden = true;
     document.body.appendChild(box);
     box.addEventListener("click", function (e) { if (!e.target.closest("button")) HC.playback.forward(); });
-    var from = null;
-    box.addEventListener("touchstart", function (e) {
-      from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-    }, { passive: true });
-    box.addEventListener("touchend", function (e) {
-      if (!from) return;
-      var dx = e.changedTouches[0].clientX - from.x, dy = e.changedTouches[0].clientY - from.y;
-      from = null;
-      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (e.cancelable) e.preventDefault();
-      if (dx < 0) HC.playback.forward(); else HC.playback.back();
-    });
+    HC.onSwipe(box, function (way) { if (way > 0) HC.playback.forward(); else HC.playback.back(); });
   }
 
   function paint() {
@@ -60,21 +87,7 @@
       card.appendChild(el("h3", { text: view.target.name }));
       card.appendChild(el("p", { text: "The crew are in position." }));
     } else {
-      var list = el("ul");
-      card.appendChild(el("h3", { text: view.beats[shown - 1].name }));
-      pb.events.forEach(function (ev) {
-        if (ev.beat !== shown - 1) return;
-        if (ev.type === "beat") {
-          card.appendChild(el("p", { "class": "note", text: ev.text + (ev.note ? " " + ev.note : "") }));
-          return;
-        }
-        var mark = ev.outcome === "fail" ? "✗ " : ev.outcome === "partial" ? "~ " : ev.type === "complication" ? "⚡ " : ev.type === "absorb" ? "🛡 " :
-          ev.type === "goal" ? "★ " : ev.outcome === "success" || ev.outcome === "crit" ? "✓ " : "";
-        list.appendChild(el("li", {}, [el("span", { text: mark + ev.text }),
-          ev.why ? el("span", { "class": "ev-why", text: "Why: " + ev.why }) : null,
-          ev.flavor ? el("span", { "class": "ev-flavor", text: ev.flavor }) : null]));
-      });
-      card.appendChild(list);
+      HC.paintBeat(card, view.beats[shown - 1].name, pb.events, shown - 1);
     }
     card.scrollTop = 0;
     var end = pb.done && shown >= pb.cursor;

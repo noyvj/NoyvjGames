@@ -283,6 +283,17 @@ html[data-effects="off"] *, html[data-effects="off"] *::before, html[data-effect
 .story-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 0; }
 .story-cards-row > .primary { flex: 1 1 auto; }
 
+/* R4-HCMO-10: past jobs on a phone, swiped or tapped to watch again (past-jobs.js). */
+.past-jobs { display: none; }
+@media (max-width: 640px) {
+  html:not([data-layout="pc"]) .past-jobs:not([hidden]) { display: block; }
+}
+.past-jobs ul { list-style: none; margin: 0; padding: 0; }
+.past-jobs li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0; border-top: 1px solid var(--line); touch-action: pan-y; }
+.past-jobs li > span { min-width: 0; }
+.past-jobs li small { display: block; color: var(--muted); }
+.past-jobs button { min-height: 44px; min-width: 44px; flex: none; }
+
 /* Daily Job (board panel, calendar, tally grid). Marks are letters and symbols as well as shading: nothing is colour-only. */
 .daily-panel { margin: 0 0 1rem; }
 .daily-panel .daily-line { margin: 0 0 .4rem; }

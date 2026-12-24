@@ -158,3 +158,33 @@ def test_playback_comes_back_to_the_same_beat(base):
         assert "Beat 3 of" in page.inner_text("#story-cards")
         assert not page.page_errors, page.page_errors
         browser.close()
+
+
+def test_a_past_job_is_swiped_to_watch_again(base):
+    pytest.importorskip("playwright.sync_api")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser, page = open_at(p, base)
+        assert page.locator("#past-jobs").is_hidden()
+        to_plan(page, [(0, 0, "sweet_talk")])
+        for action in ("start_heist", "skip", "finish", "back_to_board"):
+            page.evaluate("a => HC.send({action: a})", action)
+        assert page.is_visible("#past-jobs") and page.locator("#past-jobs-list li").count() == 1
+        page.locator("#past-jobs-list li").scroll_into_view_if_needed()
+        page.evaluate(SWIPE, ["#past-jobs-list li", -120, 0])
+        cards = page.locator("#past-cards")
+        assert cards.is_visible() and "beat 1 of" in cards.inner_text()
+        page.mouse.click(160, 300)
+        assert "beat 2 of" in cards.inner_text()
+        page.keyboard.press("ArrowLeft")
+        assert "beat 1 of" in cards.inner_text()
+        page.keyboard.press("Escape")
+        assert cards.is_hidden()
+        page.click("[data-testid=heist-replay-0]")
+        assert cards.is_visible()
+        page.click("[data-testid=heist-replay-close]")
+        assert page.evaluate("HC.view.phase") == "board" and no_sideways_scroll(page)
+        page.set_viewport_size({"width": 1280, "height": 800})
+        assert not page.is_visible("#past-jobs")
+        assert not page.page_errors, page.page_errors
+        browser.close()
