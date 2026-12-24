@@ -205,19 +205,21 @@ def mix_html():
         total = sum(max(0.0, row[key]) for row in rows) or 1.0
         spans = "".join(f'<span class="mix-seg mix-seg--{row["segment"]}" style="width:{max(0.0, row[key]) / total * 100:.1f}%"></span>' for row in rows)
         bars += f'<p class="mix-bar-label">{label}</p><div class="mix-bar" aria-hidden="true">{spans}</div>'
-    body = ""
+    controls = body = ""
     for row in rows:
         buttons = "".join(
             f'<button type="button" class="secondary mix-step" data-act="mix:{row["segment"]}:{step}" aria-label="{words} time on {row["label"]}">{sign}</button>'
             for step, sign, words in (("-1", "\u2212", "Less"), ("+1", "+", "More"))
         )
+        key_box = f'<span class="mix-key mix-seg--{row["segment"]}" aria-hidden="true"></span>'
+        controls += f'<p class="mix-control"><span>{key_box}{row["label"]}: <strong>{row["share"]}%</strong></span> {buttons}</p>'
         body += (
-            f'<tr><th scope="row"><span class="mix-key mix-seg--{row["segment"]}" aria-hidden="true"></span>{row["label"]}</th>'
-            f'<td>{row["share"]}% {buttons}</td><td>{row["income"]:.1f}</td><td>{row["methane"]:.1f}</td><td>{row["care"]:.0f}</td></tr>'
+            f'<tr><th scope="row">{key_box}{row["label"]}</th>'
+            f'<td>{row["income"]:.1f}</td><td>{row["methane"]:.1f}</td><td>{row["care"]:.0f}</td></tr>'
         )
-    return head + bars + (
+    return head + controls + bars + (
         '<div class="mix-scroll"><table class="mix-table"><caption>Each segment per round, before farm-wide bonuses and pressure</caption>'
-        '<thead><tr><th scope="col">Segment</th><th scope="col">Time</th><th scope="col">Income</th><th scope="col">Methane</th>'
+        '<thead><tr><th scope="col">Segment</th><th scope="col">Income</th><th scope="col">Methane</th>'
         f'<th scope="col">Care</th></tr></thead><tbody>{body}</tbody></table></div>'
         '<p class="comparison-message">More time means more output (and, for animals, more methane). Time on the plant-based line only '
         'counts once some of the herd has pivoted. Care is shown for comparison; your welfare score does not change.</p>'

@@ -64,7 +64,7 @@
     ask();
     const body = table.querySelector("tbody");
     if (failed) {
-      body.appendChild(row(["Community median", "-", "-", "not enough saved farms to show"]));
+      body.appendChild(row(["Community median", "-", "-", "not available right now"]));
     } else if (median) {
       const rival = scaled(Number(table.dataset.round), Number(table.dataset.start));
       body.appendChild(row(["Community median", String(Math.round(rival.funds)), String(Math.round(rival.methane)),
