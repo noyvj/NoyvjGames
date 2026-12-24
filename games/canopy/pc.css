@@ -195,3 +195,11 @@ html[data-layout="pc"] #pc-stagebar > :empty { display: none; }
 #pc-stage #plot-grid > .plot-tile.desk-past-C::after { content: "🌳"; }
 #pc-stage #plot-grid > .plot-tile.desk-past-X::after { content: ""; }
 #pc-stage #plot-grid.desk-in-past { filter: sepia(0.45); }
+
+/* R4-CAPC-7: the Settings tabs and the Controls list. */
+#desk-tabs { display: flex; gap: 0.35rem; margin-bottom: 0.6rem; }
+#desk-tabs [aria-selected="true"] { outline: 2px solid #ffb020; font-weight: 700; }
+#desk-tab-controls[hidden], #desk-tab-display[hidden] { display: none; }
+.desk-key-row { display: grid; grid-template-columns: minmax(0, 1fr) 4rem 14rem; align-items: center; gap: 0.6rem; margin: 0 0 0.2rem; text-align: left; font-size: 0.85rem; }
+.desk-key-row button { margin: 0; padding: 0.15rem 0.5rem; }
+.desk-key-row kbd { border: 1px solid currentColor; border-radius: 5px; text-align: center; font: 700 0.8rem system-ui, sans-serif; padding: 0.05rem 0.2rem; }
