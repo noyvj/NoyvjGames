@@ -11,6 +11,10 @@
   #te-empire-card dt { font-size: 0.72rem; opacity: 0.8; }
   #te-empire-card dd { margin: 0; font-size: 1.05rem; font-weight: 700; }
   #te-empire-card .te-card-wide { grid-column: 1 / -1; }
+  /* R4-TEMO-8: the battery saver row in Settings, and no movement while it is on. */
+  html:not([data-layout="pc"]) #te-battery-row { display: flex; flex-wrap: wrap; }
+  .battery-saver, .battery-saver *, .battery-saver *::before, .battery-saver *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   /* R4-TEMO-7: half-asleep mode, dim, with one very large thing to press */
   html:not([data-layout="pc"]) #te-sleep:not([hidden]) { display: flex; flex-direction: column; justify-content: center; gap: 1rem; position: fixed; inset: 0; z-index: 10000;
     background: #05060b; color: #eaeaf0; padding: 1.2rem; text-align: center; overflow-y: auto; }

@@ -139,6 +139,37 @@
   };
   if (phone.addEventListener) phone.addEventListener("change", function () { if (!phone.matches) closeSleep(); });
 
+  /* ---- R4-TEMO-8: battery saver: no ship animation, positions repainted every few seconds ---- */
+  var SAVER_KEY = "te-battery";
+  var settingsPanel = document.getElementById("settings-panel");
+  var saverRow = ui.el("div", "te-battery-row", "te-phone-only settings-row");
+  saverRow.innerHTML = "<span class='settings-row-label'>Battery saver</span>" +
+    ui.button("Battery saver: Off", "battery", {}, ' aria-pressed="false" aria-describedby="te-battery-note"') +
+    "<p id='te-battery-note' class='settings-note'>Stops ship animation and repaints the chart every few seconds. The game itself runs as usual.</p>";
+  var resetButton = document.getElementById("settings-reset-button");
+  if (settingsPanel) settingsPanel.insertBefore(saverRow, resetButton ? resetButton.closest(".settings-row") : null);
+  function saverWanted() {
+    try { return window.localStorage.getItem(SAVER_KEY) === "1"; } catch (e) { return false; }
+  }
+  var saver = saverWanted();
+  function applySaver() {
+    var on = saver && phone.matches;
+    document.documentElement.classList.toggle("battery-saver", on);
+    var button = saverRow.querySelector("button");
+    button.textContent = "Battery saver: " + (saver ? "On" : "Off");
+    button.setAttribute("aria-pressed", String(saver));
+    chart.redraw();
+  }
+  function setSaver(value) {
+    saver = value;
+    try { window.localStorage.setItem(SAVER_KEY, value ? "1" : "0"); } catch (e) { /* this visit only */ }
+    applySaver();
+  }
+  ui.actions.battery = function () { setSaver(!saver); ui.say("Battery saver " + (saver ? "on" : "off")); };
+  if (resetButton) resetButton.addEventListener("click", function () { setSaver(false); });
+  if (phone.addEventListener) phone.addEventListener("change", applySaver);
+  if (saver) applySaver();
+
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
 

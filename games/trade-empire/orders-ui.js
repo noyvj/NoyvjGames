@@ -17,6 +17,7 @@ window.TradeUI = (function () {
   }
   ui.call = function (action, args) {
     var fn = py("te_do");
+    if (chart && action !== "estimate" && action !== "next" && action !== "redraw") chart.force = true; // show the change at once
     return fn ? JSON.parse(fn(action, JSON.stringify(args || {}))) : null;
   };
   ui.redraw = function () { ui.call("redraw"); };

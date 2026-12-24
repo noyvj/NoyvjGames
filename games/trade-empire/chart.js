@@ -33,8 +33,14 @@ window.TradeChart = (function () {
 
   function clamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
 
+  var SAVER_MS = 4000, drawnAt = 0;
   chart.begin = function (target, ctx, dark, minX, minY, maxX, maxY) {
     canvas = target;
+    var forced = chart.force;
+    chart.force = false;
+    // R4-TEMO-8: on battery saver the ships' positions are only repainted every few seconds, unless you touch the chart.
+    if (document.documentElement.classList.contains("battery-saver") && !forced && Date.now() - drawnAt < SAVER_MS) return false;
+    drawnAt = Date.now();
     var box = dark ? [0, 0, 620, 450] : [minX - MARGIN, minY - MARGIN, maxX + MARGIN, maxY + MARGIN];
     view.box = box;
     var bw = box[2] - box[0], bh = box[3] - box[1];

@@ -176,3 +176,19 @@ def test_half_asleep_mode_offers_only_the_most_valuable_idle_ship(base):
         sleep.locator("button", has_text="Wake up").tap()
         assert page.locator("#te-sleep:not([hidden])").count() == 0
         assert page.errors == []
+
+
+def test_battery_saver_repaints_the_chart_every_few_seconds_and_is_remembered(base):
+    with phone(base) as page:
+        page.evaluate("TradeUI.actions.battery()")
+        assert page.evaluate("document.documentElement.classList.contains('battery-saver')")
+        page.evaluate("TradeUI.actions.send({ship: '1', to: 'ferrum'})")
+        count = ("() => { let n = 0; const end = TradeChart.end; TradeChart.end = function () { n++; return end.apply(this, arguments); };"
+                 " return new Promise(done => setTimeout(() => { TradeChart.end = end; done(n); }, 3500)); }")
+        assert page.evaluate(count) <= 1
+        page.reload()
+        page.wait_for_function(READY, timeout=90000)
+        assert page.evaluate("document.documentElement.classList.contains('battery-saver')")
+        page.evaluate("TradeUI.actions.battery()")
+        assert page.evaluate(count) >= 2
+        assert page.errors == []
