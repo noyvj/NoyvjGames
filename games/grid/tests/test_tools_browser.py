@@ -142,3 +142,29 @@ def test_plan_table_window_sorts_and_builds_on_a_row_click(base):
         assert page.locator("#coal-count").text_content() == "1"
         assert page.page_errors == []
         browser.close()
+
+
+def test_drag_and_drop_map_builds_and_retires_and_has_click_and_key_ways(base):
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base, 1280, 900)
+        page.click("#pc-view-switch")
+        assert page.locator("#plants").is_hidden()
+        page.wait_for_timeout(500)
+        page.locator("#pc-map-retire").scroll_into_view_if_needed()
+        page.drag_and_drop(".pc-part[data-type='solar']", "#pc-map")
+        page.drag_and_drop(".pc-part[data-type='solar']", "#pc-map")
+        assert page.locator("#solar-count").text_content() == "2"
+        assert "refunds" in (page.hover(".pc-tile[data-type='solar'] >> nth=0") or page.locator("#pc-map-status").inner_text())
+        page.drag_and_drop(".pc-tile[data-type='solar'] >> nth=0", ".pc-bin")
+        assert page.locator("#solar-count").text_content() == "1"
+        page.focus(".pc-part[data-type='coal']")
+        page.keyboard.press("Enter")  # pick the part: focus moves to the map
+        page.keyboard.press("Enter")
+        assert page.locator("#coal-count").text_content() == "1"
+        page.click(".pc-part[data-type='coal']")  # put the part down
+        page.click(".pc-tile[data-type='solar']")
+        page.keyboard.press("Delete")
+        page.click("#confirm-dialog-confirm")
+        assert page.locator("#solar-count").text_content() == "0"
+        assert page.page_errors == []
+        browser.close()

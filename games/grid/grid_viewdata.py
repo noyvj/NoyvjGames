@@ -12,7 +12,7 @@ import grid_runstate as runstate
 from grid_rules import (
     DISRUPTION_PROBABILITY_SCALE, EMISSIONS_FACTOR, EMISSIONS_METER_MAX, GENERATION_TYPES,
     MAX_DISRUPTION_PROBABILITY, PLANT_BASE_COST, PLANT_CAPACITY, PLANT_ICON, PLANT_LABEL, PLANT_TYPES,
-    RENEWABLE_TYPES, WEATHER_VARIANCE_FRACTION,
+    REFUND_FRACTION, RENEWABLE_TYPES, WEATHER_VARIANCE_FRACTION,
 )
 from grid_coach import auto_plan_suggestion
 
@@ -50,6 +50,7 @@ def plant_data(plant_type):
         "share": state.capacity_share(plant_type) if plant_type in GENERATION_TYPES else 0.0,
         "wear": state.wear_percent(plant_type) if count > 0 else 0,
         "maintain_cost": state.maintenance_cost(plant_type),
+        "refund": state._learning_curve_cost(plant_type) * REFUND_FRACTION,
     }
 
 

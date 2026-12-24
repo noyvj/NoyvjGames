@@ -194,3 +194,28 @@ html[data-grid-layout] #pc-backdrop { display: none !important; }
 #pc-plantable-panel .chart-table { width: 100%; font-size: 0.95rem; }
 #pc-plantable-panel #plan-body tr { cursor: pointer; }
 #pc-plantable-panel #plan-body tr:hover { background: rgba(255, 214, 102, 0.14); }
+
+/* R4-GRPC-1: parts bin and grid map. */
+#pc-stage > .pc-view-switch { align-self: flex-start; margin: 0; padding: 0.3rem 0.8rem; font-size: 0.82rem; width: auto; }
+html[data-layout="pc"] #plants.pc-board-off { display: none; }
+.pc-buildmap[hidden] { display: none !important; }
+#pc-stage > .pc-buildmap { display: grid; grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr); gap: 0.5rem 0.8rem; align-items: start; margin: 0; padding: 0.6rem 0.8rem; flex: 1 0 auto; }
+.pc-bin { display: flex; flex-direction: column; gap: 0.3rem; }
+.pc-bin .pc-part { display: flex; flex-direction: row; align-items: center; gap: 0.4rem; margin: 0; padding: 0.35rem 0.6rem; cursor: grab; width: 100%; font-size: 0.82rem; }
+.pc-bin .pc-part::before { content: none; }
+.pc-part-cost { margin-left: auto; font-weight: 700; }
+.pc-part--armed { outline: 2px solid #ffd666; outline-offset: 1px; }
+.pc-part--poor { opacity: 0.55; }
+.pc-map { align-self: stretch; min-height: 17rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.4rem; padding: 0.6rem; border: 2px dashed var(--pc-window-line, rgba(216, 164, 92, 0.5)); border-radius: 10px; background-image: linear-gradient(rgba(140, 160, 255, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 160, 255, 0.12) 1px, transparent 1px); background-size: 28px 28px; }
+.pc-map--over { border-color: #ffd666; background-color: rgba(255, 214, 102, 0.12); }
+.pc-map:focus-visible { outline: 2px solid #ffd666; }
+.pc-map .pc-tile { width: auto; margin: 0; padding: 0.45rem 0.6rem; font-size: 0.8rem; cursor: grab; min-width: 0; }
+.pc-map .pc-tile::before { content: none; }
+.pc-tile--chosen { outline: 2px solid #ffd666; outline-offset: 1px; }
+.pc-map-empty { margin: auto; opacity: 0.7; }
+.pc-map-status { grid-column: 1 / -1; margin: 0; min-height: 1.3em; }
+#pc-buildmap > #pc-map-retire { grid-column: 1 / -1; justify-self: start; width: auto; margin: 0; }
+html[data-theme="light"] .pc-part--armed, html[data-theme="light"] .pc-tile--chosen { outline-color: #8a5a00; }
+
+/* The floating weekly card (shared/weekly.js) sits above the function-key bar instead of over its last keys. */
+html[data-layout="pc"] .noyvj-weekly { bottom: 92px; }
