@@ -11,6 +11,15 @@
   #te-empire-card dt { font-size: 0.72rem; opacity: 0.8; }
   #te-empire-card dd { margin: 0; font-size: 1.05rem; font-weight: 700; }
   #te-empire-card .te-card-wide { grid-column: 1 / -1; }
+  /* R4-TEMO-9: one colony, one card, three views */
+  html:not([data-layout="pc"]) #colonies-panel .colony-row { grid-template-columns: 56px minmax(0, 1fr); border: 1px solid rgba(140, 160, 255, 0.28); border-radius: 14px; padding: 0.6rem; margin-bottom: 0.6rem; touch-action: pan-y; }
+  html:not([data-layout="pc"]) .colony-row .te-tabs { display: flex; gap: 0.25rem; margin: 0.15rem 0 0.35rem; }
+  html:not([data-layout="pc"]) .colony-row .te-tabs .te-btn { flex: 1 1 0; min-width: 0; padding: 0 0.2rem; font-size: 0.78rem; }
+  html:not([data-layout="pc"]) .colony-row > .invest-button, html:not([data-layout="pc"]) .colony-row > .concede-button { box-sizing: border-box; max-width: 100%; }
+  .colony-row[data-te-view="needs"] > .te-needs, .colony-row[data-te-view="stock"] > .te-stock { display: block; font-size: 0.82rem; }
+  .colony-row[data-te-view="card"] > :is(.colony-flavor, .sparkline-slot, .colony-temperament),
+  .colony-row[data-te-view="needs"] > .colony-flavor,
+  .colony-row[data-te-view="stock"] > :is(.colony-flavor, .colony-need, .meter, .sparkline-slot, .colony-development, .colony-temperament, .colony-demand, .invest-button, .concede-button) { display: none; }
   /* R4-TEMO-8: the battery saver row in Settings, and no movement while it is on. */
   html:not([data-layout="pc"]) #te-battery-row { display: flex; flex-wrap: wrap; }
   .battery-saver, .battery-saver *, .battery-saver *::before, .battery-saver *::after {

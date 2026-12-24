@@ -192,3 +192,34 @@ def test_battery_saver_repaints_the_chart_every_few_seconds_and_is_remembered(ba
         page.evaluate("TradeUI.actions.battery()")
         assert page.evaluate(count) >= 2
         assert page.errors == []
+
+
+def swipe(page, box, dx):
+    session = page.context.new_cdp_session(page)
+    x, y = box["x"] + box["width"] / 2 - dx / 2, box["y"] + box["height"] / 2
+    session.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+    for step in range(1, 6):
+        session.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x + dx * step / 5, "y": y}]})
+    session.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+
+
+@pytest.mark.parametrize("width", [320, 360])
+def test_a_colony_card_swipes_to_needs_and_stockpile_without_spending_anything(base, width):
+    with phone(base, width) as page:
+        row = page.locator("#colonies-panel .colony-row").first
+        name = page.locator("#colony-aurum-name")
+        name.evaluate("e => e.scrollIntoView({block: 'center'})")
+        page.wait_for_timeout(200)
+        assert row.bounding_box()["height"] < 300
+        swipe(page, name.bounding_box(), -90)
+        assert row.get_attribute("data-te-view") == "needs"
+        assert "Needs Grain" in row.inner_text()
+        swipe(page, name.bounding_box(), 90)
+        assert row.get_attribute("data-te-view") == "card"
+        swipe(page, name.bounding_box(), 90)
+        assert row.get_attribute("data-te-view") == "stock" and "held" in row.inner_text()
+        row.locator(".te-tabs button", has_text="Card").tap()
+        assert row.get_attribute("data-te-view") == "card"
+        assert state(page, "s.total_profit") == 0
+        assert overflow(page) <= 0
+        assert page.errors == []

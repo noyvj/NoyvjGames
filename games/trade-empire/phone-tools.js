@@ -170,6 +170,73 @@
   if (phone.addEventListener) phone.addEventListener("change", applySaver);
   if (saver) applySaver();
 
+  /* ---- R4-TEMO-9: each colony is one card; swipe left for its needs, right for its stockpile. A swipe only changes
+     the view (nothing is bought), and the three buttons on the card do the same. ---- */
+  var VIEWS = ["stock", "card", "needs"]; // left to right: swiping left moves to the view on the right
+  var cards = [];
+  Array.prototype.forEach.call(document.querySelectorAll("#colonies-panel .colony-row"), function (row) {
+    var name = row.querySelector(".colony-name");
+    if (!name) return;
+    var id = name.id.replace(/^colony-/, "").replace(/-name$/, "");
+    var tabs = ui.el("div", "te-tabs-" + id, "te-phone-only te-tabs");
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "What this card shows");
+    tabs.innerHTML = [["stock", "Stockpile"], ["card", "Card"], ["needs", "Needs"]].map(function (tab) {
+      return ui.button(tab[1], "cardView", { colony: id, view: tab[0] }, ' aria-pressed="' + (tab[0] === "card") + '"');
+    }).join("");
+    name.after(tabs);
+    var needs = ui.el("div", "te-needs-" + id, "te-phone-only te-needs");
+    var stock = ui.el("div", "te-stock-" + id, "te-phone-only te-stock");
+    row.appendChild(needs);
+    row.appendChild(stock);
+    row.setAttribute("data-te-view", "card");
+    var entry = { id: id, row: row, tabs: tabs, needs: needs, stock: stock, needsHtml: "", stockHtml: "" };
+    cards.push(entry);
+    var start = null;
+    row.addEventListener("pointerdown", function (e) {
+      start = phone.matches && e.pointerType === "touch" && !e.target.closest("button, a, summary, input")
+        ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
+    });
+    row.addEventListener("pointerup", function (e) {
+      if (!start || e.pointerId !== start.id) return;
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var at = VIEWS.indexOf(row.getAttribute("data-te-view")) + (dx < 0 ? 1 : -1);
+      showCardView(entry, VIEWS[Math.max(0, Math.min(2, at))]);
+    });
+    row.addEventListener("pointercancel", function () { start = null; });
+  });
+  function showCardView(entry, view) {
+    entry.row.setAttribute("data-te-view", view);
+    Array.prototype.forEach.call(entry.tabs.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === view));
+    });
+  }
+  ui.actions.cardView = function (data) {
+    cards.filter(function (c) { return c.id === data.colony; }).forEach(function (c) { showCardView(c, data.view); });
+  };
+  ui.actions.showOnChart = function (data) {
+    var canvas = document.getElementById("map-canvas");
+    canvas.scrollIntoView({ block: "center" });
+    chart.centreOn([data.colony], 2);
+  };
+  ui.onSnapshot(function (snap) {
+    cards.forEach(function (entry) {
+      var colony = snap.colonies.filter(function (c) { return c.id === entry.id; })[0];
+      if (!colony) return;
+      var needs = "<ul class='te-list'>" + colony.needs.map(function (n) {
+        return "<li>Needs " + ui.esc(n.good) + ": " + n.pct + "% met</li>";
+      }).join("") + "</ul>" + ui.button("Show on chart", "showOnChart", { colony: entry.id });
+      var stock = "<p>Makes " + ui.esc(colony.produces) + " (output x" + colony.output + "). Your stockpile here:</p><ul class='te-list'>" +
+        colony.stockpile.map(function (s) {
+          return "<li>" + ui.esc(s.good) + ": " + s.units + " held" + (s.price === null ? "" : ", sells at " + s.price) + "</li>";
+        }).join("") + "</ul>";
+      if (needs !== entry.needsHtml) { entry.needsHtml = needs; entry.needs.innerHTML = needs; }
+      if (stock !== entry.stockHtml) { entry.stockHtml = stock; entry.stock.innerHTML = stock; }
+    });
+  });
+
   ui.actions.openShip = function (data) { ui.openShip(data.ship); };
   chart.on.ship = function (id) { if (phone.matches) ui.openShip(id); };
 
