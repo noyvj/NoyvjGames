@@ -60,3 +60,16 @@ Same ratings as 2026-09-26 for the twelve games already in the table (every game
 | Loop | 2 | 25 |
 | Le Champ de Mots | 2 | 25 |
 
+
+## Rated 2026-12-24 (for Round 5: the quick-idea games)
+
+First rating for every quick-idea game that is built and on the hub (TODO C-2). All have their planned milestones done and no open TODO items of their own, so none is below 3; a 3 means the game is complete but has a real gap (thin content for its own goal, or a core promise only partly met). "General" is the requested size of the general list; each game also gets 10 made-for-you ideas on top, and ideas shared by more than four games sit in the sheet's own shared section (the owner's rule in `PLAYER-PROFILE.md`). Glitch Hunter and Loadout Lab are built but not yet on the hub, so they are not rated here.
+
+| Game | Rating | General ideas requested | Why |
+|---|---|---|---|
+| Logic Gates | 4 | 15 | 40 levels, sandbox, chips; the finished computer has little to do afterwards |
+| Hull Repair | 4 | 15 | 44 boards with bridges, valves and mixers; no endless or extra mode |
+| Robot Script | 4 | 15 | 42 rooms, sandbox, companion; deepening only |
+| Reaction Bench | 3 | 20 | Only 15 periodic-table tiles can light, short of the "fill a periodic table" idea |
+| Rule Finder | 4 | 15 | 48 cases with fairness proofs; no make-your-own or endless |
+| Slingshot | 4 | 15 | 36 missions and a Moon Atlas; no free flight |

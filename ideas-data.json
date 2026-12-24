@@ -2710,6 +2710,1080 @@
    ]
   },
   {
+   "id": "round-5",
+   "title": "Round 5",
+   "sections": [
+    {
+     "code": "QG",
+     "title": "Quick-idea games: shared ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A player-made level editor in the puzzle games where a built level is only accepted once the game's own solver proves it can be finished. You can make puzzles without ever shipping a broken one.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A small picture of your finished solution kept beside each solved level. You can look back at how you did it, not only that you did.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A \"show me another way\" button on solved levels that plays the stored reference solution after you have finished your own. You learn a second method without being spoiled first.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A second-solution goal: levels that have more than one answer track how many different ones you have found. You get a reason to revisit a solved board.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A warm-up button that picks three already-solved levels for a two-minute replay. You get back into the rules after a long break.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A finish scene for each chapter, a drawn picture of the room or station you fixed, kept in a shelf in that game. You see progress as a picture, not only a bar.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A hard \"one more twist\" set for each finished game that unlocks nothing and blocks nothing, only for people who want more. You get depth without a harder base game.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A \"what changed in my head\" card after each chapter that names, in two lines, the idea you just used. You notice what you have learned without a lesson.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A cross-game robot visitor from the station who appears in one room of each game when you finish a chapter, adding a mark to a shared collection. You get a reason to try the other games.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A \"where was I\" banner naming the level, your best result and the next unsolved one, with one button. You resume in a tap.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "LG",
+     "title": "Logic Gates: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A sixth chapter that extends the tiny computer with a jump instruction, so it can loop and count. You finish the game with a computer that can run a real program.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A program screen for the finished computer where you write the four instruction words yourself and watch the accumulator change. You use what you built.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A step button that lights each wire one gate at a time through the circuit. You can see how a signal reaches the output.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A failing-row pointer that jumps the input switches to the first wrong truth-table row. You find mistakes without scanning the table.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A chip count and gate depth line under each solved level, with your best of each. You can chase a smaller or a faster circuit.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A NAND-only challenge set that replays early levels with just one gate type. You learn why one gate can build everything.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A second medal for the shortest longest path through the circuit, shown next to par. You get a different puzzle from the same level.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Rename and colour your own chips. Your big circuits become easier to read.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A chip cabinet page that shows every chip you have earned with its symbol and truth table. You have one place to look up what a chip does.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "Broken-circuit levels where a wired circuit has one fault and you find the bad gate. You debug instead of building.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A tidy button that straightens wires and spaces parts without changing the logic. A messy board becomes readable.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A \"used in\" list on each chip naming the later levels that rely on it. You see how small pieces add up.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "big",
+       "text": "A station map that lights one system (lights, doors, air) as each chapter is solved. The puzzles form one bigger picture.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A note pin you can drop on the board to label a section of wiring. You keep your place in a large circuit.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A short sourced note on where each gate or memory cell is used in real hardware, shown only when you open it. You get the facts if you want them.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "LGP",
+     "title": "Logic Gates: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The dead computer wakes as a robot that barely speaks and shows feelings through its lights as you rebuild each part. You get the quiet companion you like.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A boot log that prints a dry, dark line after each solved level. You get the humour you like in one sentence at a time.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A branching radio thread: once the computer runs, it picks up a weak signal and you choose how far to trust it. You get your Lifeline-style radio story as an optional extra.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A sticker shelf of all sixteen two-input functions that fills in from the sandbox. You collect every one.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "big",
+       "text": "An \"overpowered circuit\" log that records any solve using fewer chips than the game's reference. You get credit for breaking the par.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A three-goals overlay window over the board, mission-screen style, instead of a strip beside it. You get the game-like menu you like on PC.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A two-player mode where one friend sees the truth table and the other holds the gates, joined by an invite link. You have to explain it to each other, which is the Keep Talking fun.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A half-asleep view with one large switch row and big chip buttons for iPhone. You can poke at a circuit from bed.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A free-build \"station room\" where your chips drive real things on screen such as a door, fan or lamp. You see a scene react, not a table.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A completion line that says what is left: levels, pars, sandbox functions. You can see exactly how close 100% is.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "HR",
+     "title": "Hull Repair: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A sixth deck with one-way teleport hatches that carry a line across the board. You get a new shape of puzzle.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A deck with paired switch doors, where one line passing a switch opens a gap for another. You have to think about which line to lay first.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A cell-coverage counter on the board showing how many open cells are still empty. You know how close a patched room is to restored.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Highlight every dead-end pocket that can no longer be filled, as an optional assist. You spot a wrong route before finishing it.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A pencil mode that draws a faint trial line you can keep or wipe. You test an idea without losing your board.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Mark single cells as \"this belongs to line A\" before drawing. You can plan a hard board in pieces.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "Full-deck repairs: once a deck is restored, a large board joins its rooms into one final job. Each deck ends with a payoff.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A before-and-after drawing on the station map for each restored room. You see your repair as a picture.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A fewest-strokes medal beside restored. You get a tidy-solution goal for boards you already know.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "An endless \"spare panel\" mode of generated boards that the solver checks have one answer. You have new routing when the 44 are done.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A replay button that redraws your solution line by line. It is satisfying to watch the power come on.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Rotate a board a quarter turn for a fresh look at a stuck puzzle. You see it with new eyes.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A legend card with a live example of bridges, valves and mixers that you can open on any board. You do not have to remember the rules.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "small",
+       "text": "A room name and one repair-log line shown before the board, skippable. Each board feels like a place.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Thicker lines and larger port letters as a setting. The board is easier to read on a small screen.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "HRP",
+     "title": "Hull Repair: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A low-poly cutaway of the station where lights come on room by room and crew drift back in. You watch your repairs as a scene.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A small repair drone that follows the line you draw and chirps with its lights, never words. You get the wordless robot you like.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A salvage shelf: each restored room gives one found object with a two-line note. You collect one of each.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A short branching thread where a voice from a sealed section asks you to route power to them or to the others, and you can redo it later. You get a Lifeline choice with no permanent loss.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A helper framing: each room names who can sleep or eat again because of your repair. You see that you helped someone.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Two-friend repair: each player controls half the ports on a shared board through an invite link. It needs teamwork.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A dim red emergency-light palette that turns warm as the deck is restored. The mood matches your dark taste and shows progress.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A \"quick patch\" button that offers only boards you can finish in a couple of minutes. It fits your under-20-minute sessions.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A long-shift list that queues the next unsolved rooms with no menus between them. It fits a three-hour night.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A skill-tree style station upgrade screen where restored rooms unlock branches of cosmetic station parts. You get a big branching tree that never needs a refund.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RS",
+     "title": "Robot Script: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Rooms with two robots running the same list from different starts. You get a much deeper puzzle from the same commands.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "Moving lifts and conveyor tiles on a fixed, visible pattern. You plan around motion without any timer.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Highlight the instruction being run and draw the robot's trail on the floor. You see which line did what.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "Set a marker on an instruction to pause playback there. You debug the middle of a long list.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A ghost preview of where the list so far would leave the robot, as an optional assist. You build with less trial and error.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "Drag to reorder instructions and drag a group into a repeat block. Editing a long list is quicker.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "Keep two or three lists per room and switch between them. You can try a new idea without losing a working one.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "A fewest-actions medal (robot moves taken) beside the fewest-instructions one. Short code and short paths pull in different directions.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A \"carry it forward\" library where you save a routine and reuse it in later free rooms. You build your own toolkit.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A fix-the-list chapter: rooms arrive with a broken program and you change as few lines as possible. You read code as well as write it.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A plain text view of your list that looks like real code, read only. You see the link to programming.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Instant-finish playback that jumps to the result. Repeat attempts are fast.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A par hint that tells you only which block type the best answer uses. You get a light push without the answer.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "A station map where each cleared room repairs a section the robot can walk through. The rooms become one place.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A room-painting gallery: name and keep several sandbox rooms. Your own rooms do not get overwritten.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RSP",
+     "title": "Robot Script: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "Scrap grows a bond with you: its posture and lights change as you clear rooms together, never with speech. You get a robot that shows emotion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "Robot faults log: every funny crash is filed with a dry one-line report. Mistakes become a collection.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A Workshop part tree for Scrap with many branches, earned from medals and finds, all cosmetic. You get a big skill tree and a character designer.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "A short signal story: Scrap picks up messages from another Scrap, and you decide whether to answer. It is your parallel-version radio story, optional.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A \"you broke it\" badge for any room cleared under par. It rewards finding the exploit.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "Two-friend rooms: each writes the list for one robot and both must get out. You help each other instead of competing.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A tap-only command pad with large one-word buttons for iPhone. You can code from bed.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A leave-it-running screen where Scrap loops through your solved rooms. You can watch it like a calm second-screen show.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Low-poly 3D rooms you can turn, as an optional view. You get pictures and scenes over a flat grid.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A night-ship theme with Tron-like light trails behind Scrap, toggleable. It gives a moody space look.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RB",
+     "title": "Reaction Bench: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A sixth chapter with about ten new elements (for example copper, zinc, silicon, phosphorus) so more of the table lights up. You get much more to collect.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A fill-the-rows goal that adds safe textbook orders until the first three periods are lit where chemistry allows. The table starts to look complete.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A molecule drawing for each compound on the shelf. You see how the atoms join, not just the formula.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "An atom-rearrangement animation on Run that moves each atom from the left side to the right. Balancing becomes visible.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A lowest-terms badge when your numbers are the smallest possible. You know your answer is clean.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A \"lock this dial\" toggle so you can hold one number while trying others. Big equations get easier to work.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "Work-backwards orders that give the product and ask which reactants you need. You practise the idea from the other side.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Longer routes of three or four steps that end in something familiar. You see how one compound feeds the next.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A reaction-type sorting round: name whether an order is burning, a salt, or a swap before shelving it. You learn the families.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A mass ledger beside the atom ledger showing equal weight on both sides. You see that nothing is lost.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "An element card opened from any lit tile, listing every order you used it in. The table becomes an index.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "Search and filter the shelf by element or family. You find old compounds quickly.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A \"where is this used\" line on each compound with a named source. You connect the lab to real things.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "A practice bench of generated balancing orders from a proven set of formulas. You keep practising after all 40.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "Larger dials with plus and minus buttons as a setting. Touch input is easier.",
+       "answered": false
+      },
+      {
+       "n": 16,
+       "tag": "small",
+       "text": "A printed-style lab notebook page per chapter with your shelved equations. You have revision notes for chemistry.",
+       "answered": false
+      },
+      {
+       "n": 17,
+       "tag": "big",
+       "text": "State symbols and simple conditions (gas, solid, in water) as an optional layer after balancing. You learn more without making the base game harder.",
+       "answered": false
+      },
+      {
+       "n": 18,
+       "tag": "small",
+       "text": "A side-by-side compare of two compounds with the same elements. You notice how small changes matter.",
+       "answered": false
+      },
+      {
+       "n": 19,
+       "tag": "small",
+       "text": "A first-try streak that only ever counts up in total, never resets. You get a steady number without pressure.",
+       "answered": false
+      },
+      {
+       "n": 20,
+       "tag": "big",
+       "text": "A shelf room drawing where jars appear with colours matching the real compounds where a source gives one. The collection looks like a place.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RBP",
+     "title": "Reaction Bench: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A lab robot that brings jars to the shelf and reacts silently to a balanced equation. You get a wordless companion.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A station-need story: each chapter's compounds solve a problem on the station such as water or air, so you help the crew. You get the helper role with a reason to balance.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "A sticker book page per element with a percentage filled. It feeds your collect-everything taste.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "big",
+       "text": "Recipes handed to you: a chapter card unlocks a lamp glow, a dye or a signal flare in the lab scene. Your work shows as a picture.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A glowing night-lab palette with each element family in a high-contrast colour and shape. Dark, moody and readable.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A dry lab note on wrong settings (\"the flask disagrees\"). You get the humour you like.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "A science-fiction wing with clearly labelled made-up elements and their invented rules. You get fiction that explains science that does not exist.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "A five-order quick shift for short sessions with a finish card. It fits under 20 minutes.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A \"break the bench\" list of unusual but correct settings, such as balancing with every dial doubled. You get a glitch-finder's log.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A two-friend bench where one controls the left side and one the right, over an invite link. It needs talking.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RF",
+     "title": "Rule Finder: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A make-a-rule desk where you build a rule, the game deals examples, and you save it as a case for later. You learn rules from the other side.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A new drawer of colour-and-shape items with its own clauses, each shown with a letter as well. You get fresh material.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "Two-gate cases where an item must pass one rule and then a second. You untangle layered rules.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A test history grid that groups what passed and what did not side by side. Patterns are easier to see.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A pin button to keep your most telling examples at the top. You keep your evidence close.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A notes line per case for your current guess. You do not lose a theory when you leave.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "big",
+       "text": "An opt-in \"which should you test next?\" assist that shows how many possible rules an item would rule out. You learn to test well.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "After naming a case, show the shortest set of tests beside yours. You see a cleaner method.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A live count of how many of your own examples your draft rule explains. You catch mistakes before naming.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A \"predict first\" toggle where you guess pass or stop before sending, and your score counts only upward. Every test teaches more.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "big",
+       "text": "An endless drawer of generated cases that the finder proves fair. You keep playing after 48.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A large-item view that shows the pattern or shape string at full width on phones. Small tiles stop being hard to read.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A plain-words preview of the rule you are building as one sentence. The builder is easier to follow.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "Reverse cases: you are given the rule and must pick the items that would prove it to someone else. You practise explaining.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A Codex filter for rules you solved within par. You see where you were sharpest.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "RFP",
+     "title": "Rule Finder: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The relay belongs to a stranger: each drawer of solved rules unlocks a short message and you slowly decide whether to trust them. It is your radio story.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "small",
+       "text": "A quiet gate robot that shows doubt or relief on its face plate as you name rules. It never speaks.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A two-player relay: one friend knows the rule and may only answer by opening or closing the gate. It is bad communication as a game.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A trophy sigil for every case on a signal-room wall. You collect one of each.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A \"lucky break\" log for cases named with far fewer tests than par. It rewards the clever shortcut.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A large branching map of cases grouped by the clauses they use, lit as you solve them. It looks like a skill tree and shows how much is explored.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A half-asleep mode: one random item button and two big answer marks, for poking at a case in bed. It is easy to play tired.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "small",
+       "text": "Three open goals chosen from different drawers on the opening screen as a mission window. You pick without a fixed order.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "A detective frame where each rule is a clue about one crew member's missing day. The puzzles add up to a story.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "An old-terminal look with green-on-black and an optional scan-line effect you can switch off. It suits your old-computer mood.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "SL",
+     "title": "Slingshot: general ideas",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "A sixth chapter to Pluto and two or three named asteroids, with data from the same sources. You get new destinations.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A free-flight sandbox with no goal and a large fuel tank. You can experiment with assists.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "small",
+       "text": "Keep your two best plans per mission and draw them together. You see what the change did.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A marker showing the closest approach to the goal and how far off it was. A miss tells you which way to adjust.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "Fine-tune arrows that change a burn by very small steps. Precise shots stop being fiddly.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "small",
+       "text": "A follow-the-probe camera option during playback. You see each flyby up close.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A speed graph under the chart that shows the kick from each assist. You see where the free speed came from.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Missions with two goals in one flight, such as passing Europa then reaching Ganymede. Planning gets richer.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "big",
+       "text": "Return missions that bring the probe back with samples. You use the same ideas in reverse.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "small",
+       "text": "A launch-window dial that shows where planets will be on other dates, without changing the mission. You learn why timing matters.",
+       "answered": false
+      },
+      {
+       "n": 11,
+       "tag": "small",
+       "text": "A replay of any finished mission from the picker. You can watch your best flights again.",
+       "answered": false
+      },
+      {
+       "n": 12,
+       "tag": "small",
+       "text": "A burn list in words that you can edit directly. Exact numbers are easy to enter.",
+       "answered": false
+      },
+      {
+       "n": 13,
+       "tag": "small",
+       "text": "A distance ruler on the chart. You judge a gap without guessing.",
+       "answered": false
+      },
+      {
+       "n": 14,
+       "tag": "big",
+       "text": "A historic-flight set where each mission retells a real probe's route in simplified form, with sources. You connect the puzzle to real history.",
+       "answered": false
+      },
+      {
+       "n": 15,
+       "tag": "small",
+       "text": "A score of fuel left over per chapter as a simple bar. You can see where to improve.",
+       "answered": false
+      }
+     ]
+    },
+    {
+     "code": "SLP",
+     "title": "Slingshot: made for you",
+     "items": [
+      {
+       "n": 1,
+       "tag": "big",
+       "text": "The probe carries a small robot that sends short silent pictures from each moon. You get a companion and a postcard album.",
+       "answered": false
+      },
+      {
+       "n": 2,
+       "tag": "big",
+       "text": "A low-poly dark view of each moon on arrival, kept in the Moon Atlas. You collect every world.",
+       "answered": false
+      },
+      {
+       "n": 3,
+       "tag": "big",
+       "text": "A radio story across chapters: the further you fly, the clearer a signal that sounds like your own flight log. It is your parallel-self sketch.",
+       "answered": false
+      },
+      {
+       "n": 4,
+       "tag": "small",
+       "text": "A \"cheat route\" hall that records any flight using far less fuel than the Desk's plan. It rewards finding the broken route.",
+       "answered": false
+      },
+      {
+       "n": 5,
+       "tag": "small",
+       "text": "A cruise mode that flies your finished missions slowly for a second screen. It suits long watching nights.",
+       "answered": false
+      },
+      {
+       "n": 6,
+       "tag": "big",
+       "text": "A mission-control overlay window over the chart with goals, fuel and burns, like a game menu. You get the PC-game feel.",
+       "answered": false
+      },
+      {
+       "n": 7,
+       "tag": "small",
+       "text": "A dry flight-desk remark after a big miss. It keeps a miss light.",
+       "answered": false
+      },
+      {
+       "n": 8,
+       "tag": "big",
+       "text": "Science-fiction missions with a clearly labelled invented drive and wormhole and a plain note on how they are imagined to work. You get fiction that explains made-up science.",
+       "answered": false
+      },
+      {
+       "n": 9,
+       "tag": "small",
+       "text": "A collection of space debris found on lucky flight paths, each with a two-line note. You get extra finds to collect.",
+       "answered": false
+      },
+      {
+       "n": 10,
+       "tag": "big",
+       "text": "A two-friend flight where each places alternate burns through an invite link. You fix one problem together.",
+       "answered": false
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "round-4",
    "title": "Round 4",
    "sections": [
