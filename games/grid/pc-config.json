@@ -89,6 +89,15 @@
   },
   "composites": [
     {
+      "id": "pc-plantable-panel",
+      "title": "Plan Table",
+      "members": [
+        "#plan-table"
+      ],
+      "group": "Game",
+      "label": "📋 Plan table"
+    },
+    {
       "id": "pc-compare-panel",
       "title": "Compare and connect",
       "members": [

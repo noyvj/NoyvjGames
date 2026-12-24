@@ -186,3 +186,11 @@ html[data-theme="light"] #plants .plant-row.pc-selected { outline-color: #8a5a00
 /* R4-GRPC-6: layout windows sit beside the board instead of over a dimmed one. */
 html[data-grid-layout] #pc-backdrop { display: none !important; }
 .grid-layout-window.pc-window-frame { max-height: 76vh; }
+
+/* R4-GRPC-8: the Plan Table window. */
+.pc-window-frame:has(> #pc-plantable-panel) { width: min(1100px, 94vw); }
+#pc-plantable-panel #plan-table > summary { display: none; }
+#pc-plantable-panel #plan-table { margin: 0; padding: 0.6rem 1rem 1rem; }
+#pc-plantable-panel .chart-table { width: 100%; font-size: 0.95rem; }
+#pc-plantable-panel #plan-body tr { cursor: pointer; }
+#pc-plantable-panel #plan-body tr:hover { background: rgba(255, 214, 102, 0.14); }

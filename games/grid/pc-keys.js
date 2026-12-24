@@ -37,6 +37,17 @@
     { key: "F8", label: "Advance", run: () => View.press("advance-round-button") },
   ];
 
+  // R4-GRPC-8: the wide Plan Table window (a click anywhere on a row builds one of that plant).
+  const planWindow = document.getElementById.bind(document, "pc-plantable-panel");
+  const planButton = View.el("button", "secondary pc-fkey", "📋 Plan table");
+  planButton.type = "button";
+  planButton.id = "pc-plan-open";
+  planButton.addEventListener("click", () => {
+    const panel = planWindow();
+    if (panel) panel.hidden = !panel.hidden;
+  });
+
+  const extras = [];
   const bar = View.el("nav", "pc-fkeys");
   bar.id = "pc-fkeys";
   bar.setAttribute("aria-label", "Function keys");
@@ -59,14 +70,25 @@
     return node;
   }
 
-  const extras = [];
-
   function render() {
     actions.sort((a, b) => a.key.localeCompare(b.key));
     bar.replaceChildren(...actions.map(button), ...extras, note);
   }
+  extras.push(planButton);
   render();
   game.appendChild(bar);
+
+  const planBody = document.getElementById("plan-body");
+  const planDetails = document.getElementById("plan-table");
+  if (planBody && planDetails) {
+    planDetails.open = true; // in its own window the table needs no fold-away heading
+    planBody.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return; // the row's own Build button already builds
+      const item = event.target.closest("tr");
+      const build = item && item.querySelector(".plan-build");
+      if (build && !build.disabled) build.click();
+    });
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;

@@ -126,3 +126,19 @@ def test_window_layouts_switch_and_save(base):
         assert page.locator("#summary-panel").is_visible() and page.locator("#career-panel").is_hidden()
         assert page.page_errors == []
         browser.close()
+
+
+def test_plan_table_window_sorts_and_builds_on_a_row_click(base):
+    with sync_playwright() as p:
+        browser, page = open_desktop(p, base)
+        page.click("#pc-plan-open")
+        window = page.locator("#pc-plantable-panel")
+        assert window.is_visible() and window.locator("#plan-body tr").count() == 7
+        page.click("#plan-sort-cost")
+        assert "Gas" in window.locator("#plan-body tr").first.inner_text()
+        window.locator("#plan-body tr").first.locator("th").click()
+        assert page.locator("#gas-count").text_content() == "1"
+        window.locator("#plan-body .plan-build[data-plant='coal']").click()
+        assert page.locator("#coal-count").text_content() == "1"
+        assert page.page_errors == []
+        browser.close()
