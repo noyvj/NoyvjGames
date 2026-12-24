@@ -74,3 +74,22 @@ def test_middle_click_and_p_flip_between_previews_without_spending(base):
         assert "Preview only" in page.inner_text("#tide-map-info")
         assert page.page_errors == []
         browser.close()
+
+
+def test_graph_crosshair_names_the_season_value_and_choices(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        page.click("#tide-tool-wall")
+        page.click("#coastline-tile-0-0")
+        for _ in range(3):
+            page.click("#advance-season-button")
+        page.click("#tide-open-graphs")
+        for kind, word in (("sea", "sea level"), ("acidity", "acidity")):
+            page.focus(f"#tide-graph-{kind} svg")
+            page.keyboard.press("Home")
+            text = page.inner_text(f"#tide-graph-{kind} .graph-readout")
+            assert text.startswith("Season 1:") and word in text and "bought 1 Adaptation" in text, text
+        page.hover("#tide-graph-sea svg")
+        assert "Season" in page.inner_text("#tide-graph-sea .graph-readout")
+        assert page.page_errors == []
+        browser.close()

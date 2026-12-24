@@ -60,3 +60,15 @@ def test_the_map_survives_a_save_and_old_or_damaged_saves_load(game_env):
 
 def test_a_new_game_writes_no_map_key(game_env):
     assert "coast_plan" not in game_env.module.get_state()
+
+
+def test_history_names_what_was_bought_each_season(game_env):
+    game_env.module.view_place(0, "wall")
+    game_env.advance_season()
+    game_env.invest("output")
+    game_env.advance_season()
+    rows = json.loads(game_env.module.view_history())
+    assert [r["bought"] for r in rows] == [[0, 0, 1], [1, 0, 0]]
+    assert [r["in_force"] for r in rows] == [[0, 0, 1], [1, 0, 1]]
+    assert rows[0]["sea"] == rows[0]["rise"] == 5
+    assert 'data-crosshair=' in game_env.module.view_graph("sea") and game_env.module.view_graph("nothing") == ""

@@ -138,3 +138,10 @@ html[data-theme="light"] #pc-stage > #population-display { color: #1b2233; opaci
 #pc-stage > .coastline-scene > .tide-map-info { flex: 0 0 auto; }
 #pc-stage > .coastline-scene .coastline-grid { min-height: 170px; }
 #pc-stage > .tide-scene { height: 44px; }
+
+/* R4-TIPC-2: the graphs window. */
+.tide-graphs-panel { width: min(640px, 90vw); }
+.tide-graph-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.6rem; }
+.tide-graph-head .meter-label { margin: 0; }
+.tide-graph .acidity-fish-sparkline { height: 96px; }
+.tide-graph .graph-readout { position: static; max-width: none; margin-top: 0.25rem; }

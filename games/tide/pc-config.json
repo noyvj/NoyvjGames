@@ -54,6 +54,11 @@
       "info-page-panel",
       "info-page-toggle-button",
       "The Real Story"
+    ],
+    [
+      "tide-graphs-panel",
+      null,
+      "Sea level and acidity graphs"
     ]
   ],
   "toolbar": {
