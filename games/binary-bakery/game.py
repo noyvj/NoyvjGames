@@ -1,0 +1,152 @@
+"""Binary Bakery -- the engine's single entry point.
+
+The page (app*.js) never reads engine objects: it sends one JSON string to `handle` and draws the JSON that comes back. `get_state()` / `load_state()` are
+the shared save widget's contract (planning/SAVE-BUTTON-INTEGRATION.md). Nothing here reads a clock or a random source.
+
+Actions (every request is {"action": ..., ...}; every reply is the whole view):
+  open                    the current view
+  slip {id}               take a slip off the spike
+  chapter {number}        look at another part of the spike (1 up)
+  flip {row, i}           flip switch i (0 is the leftmost) of row `row`
+  clear                   start this slip again: switches back, flips and rings back to none
+  ring                    ring the bell: serve the slip if it is right
+  next                    the next slip not yet served
+  reset                   start the whole bakery over
+"""
+
+import json
+
+import orders
+import state as states
+import view as views
+
+game = states.State()
+
+
+def view(message="", ok=True, **extra):
+    out = {"ok": ok, "message": message, "counter": views.counter(game), "spike": views.spike(game), "totals": totals(), "tally": dict(game.tally)}
+    out.update(extra)
+    return out
+
+
+def totals():
+    return {"served": len(game.served), "total": orders.TOTAL, "flips": game.tally["flips"]}
+
+
+def take(order_id):
+    game.current = order_id
+    game.chapter = game.order["chapter"]
+
+
+def flip(row, i):
+    order = game.order
+    if states.whole(row, 0, len(order["rows"]) - 1) is None or states.whole(i, 0, len(order["rows"][row]["trays"]) - 1) is None:
+        return view("There is no such switch.", ok=False)
+    spec = order["rows"][row]
+    if spec["fixed"] is not None:
+        return view("That row is already baked. It cannot change.", ok=False)
+    if i in spec["stuck"]:
+        return view("That switch is stuck %s. It will not move." % ("on" if spec["stuck"][i] else "off"), ok=False)
+    work = game.touch(order)
+    if work["done"]:
+        return view("This order is in the drawer. Press Make it again to flip these switches.", ok=False)
+    setting = list(work["switches"][row])
+    setting[i] = 1 - setting[i]
+    work["switches"][row] = tuple(setting)
+    work["flips"] += 1
+    game.tally["flips"] += 1
+    return view("%d tray %s." % (spec["trays"][i], "on" if setting[i] else "off"))
+
+
+def wrong_words(order, settings):
+    made = orders.counts(order, settings)
+    kind = order["kind"]
+    if kind == "add":
+        return "altogether that is %d, and the slip asks for %d" % (sum(made), order["total"])
+    if kind == "batch":
+        return "the rows bake %d and %d, and the bags are %d and %d" % (tuple(made) + tuple(order["bags"]))
+    if kind in ("letter", "hex"):
+        off = [str(i + 1) for i, (count, row) in enumerate(zip(made, order["rows"])) if count != row["target"]]
+        return "row %s does not match yet" % " and ".join(off)
+    return "this bakes %d, and the slip asks for %d" % (made[0], order["target"])
+
+
+def ring():
+    order = game.order
+    work = game.touch(order)
+    if work["done"]:
+        return view("Already in the drawer. Thank you.", ok=False)
+    work["rings"] += 1
+    game.tally["rings"] += 1
+    if not orders.filled(order, work["switches"]):
+        return view("The bell stays quiet: %s. Nothing is lost." % wrong_words(order, work["switches"]), ok=False)
+    first = game.serve(order, work)
+    return view("Ding. %s %s" % (order["thanks"], "Slip %d is served." % order["number"] if first else "Served again."), rang=True)
+
+
+def next_slip():
+    ids = [o["id"] for o in orders.ALL]
+    at = ids.index(game.current)
+    after = ids[at + 1:] + ids[:at + 1]
+    waiting = [oid for oid in after if oid not in game.served]
+    take(waiting[0] if waiting else after[0])
+    return view("Slip %d: %s." % (game.order["number"], views.title(game.order)))
+
+
+def _dispatch(action, request):
+    if action == "open":
+        return view()
+    if action == "reset":
+        game.__init__()
+        return view("A fresh bakery. Every slip is back on the spike.")
+    if action == "slip":
+        oid = request.get("id")
+        if not isinstance(oid, str) or oid not in orders.BY_ID:
+            return view("There is no such slip.", ok=False)
+        take(oid)
+        return view("Slip %d: %s." % (game.order["number"], views.title(game.order)))
+    if action == "chapter":
+        number = states.whole(request.get("number"), 1, len(orders.CHAPTERS))
+        if number is None:
+            return view("There is no such chapter.", ok=False)
+        game.chapter = number - 1
+        return view("%s." % orders.CHAPTERS[number - 1]["title"])
+    if action == "flip":
+        return flip(request.get("row"), request.get("i"))
+    if action == "clear":
+        game.work.pop(game.current, None)
+        return view("The counter is clear. Take your time.")
+    if action == "ring":
+        return ring()
+    if action == "next":
+        return next_slip()
+    return {"error": "unknown action " + repr(action)}
+
+
+def handle(request_json):
+    try:
+        request = json.loads(request_json)
+        action = request.get("action")
+    except (ValueError, AttributeError):
+        return json.dumps({"error": "bad request"})
+    return json.dumps(_dispatch(action, request))
+
+
+def get_state():
+    return game.to_dict()
+
+
+def load_state(data):
+    game.load(data)
+    _refresh_view()
+
+
+def _refresh_view():
+    """Ask the page to redraw after a save is loaded (the save widget calls load_state directly). Under plain CPython there is no page: a no-op."""
+    try:
+        import js
+        refresh = getattr(js.window, "binaryBakeryRefresh", None)
+        if refresh is not None:
+            refresh()
+    except Exception:
+        pass
