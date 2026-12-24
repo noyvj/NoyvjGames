@@ -17,6 +17,9 @@ def test_watch_mode_and_strategy_notes_at_320px(base):
         browser, page = open_game(p, base, width=320, height=700)
         page.evaluate("() => window.GameTutorial && document.getElementById('tutorial-overlay') && "
                       "document.getElementById('tutorial-overlay').remove()")
+        page.wait_for_timeout(700)
+        if page.locator("#cx-scene-town").is_visible():  # phones open on the full-screen scene (R4-COMO-1)
+            page.click("#cx-scene-town")
         before, store = page.evaluate(SAVE), page.evaluate(STORE)
 
         page.click("#strategy-toggle-button")

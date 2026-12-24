@@ -26,3 +26,28 @@ body.screensaver-on .cx-tabbar { display: none; }
 }
 html[data-theme="light"] .cx-tabbar { background: #fffaf0; }
 html[data-theme="light"] .cx-tabbar .cx-tab { color: #2a1d0a; }
+
+/* --- R4-COMO-1: the full-screen scene and the building sheet --- */
+@media (max-width: 640px) {
+  body.cx-scene { overflow: hidden; }
+  body.cx-scene #visual-stage { position: fixed; top: 34px; left: 0; right: 0; bottom: 202px; z-index: 80; margin: 0; height: auto; border-radius: 0; background: #1a1622; }
+  body.cx-scene #visual-stage #visual3d-container { height: 100%; margin: 0; border-radius: 0; }
+  body.cx-scene #story-toggle { display: none !important; }
+  body.cx-scene .game-toolbar, body.cx-scene #game > h1, body.cx-scene .hub-back-link { visibility: hidden; }
+}
+.cx-scenebar { position: absolute; top: 0.4rem; left: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; z-index: 5; max-width: calc(100% - 0.8rem); }
+.cx-scenebar[hidden] { display: none; }
+.cx-scenebar button { width: auto; min-height: 44px; margin: 0; padding: 0.3rem 0.6rem; font-size: 0.8rem; background: rgba(22, 21, 29, 0.88); color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.55); border-radius: 999px; }
+.cx-sheet { position: fixed; left: 0; right: 0; bottom: 50px; z-index: 800; display: flex; flex-direction: column; height: 55vh; border-radius: 16px 16px 0 0; background: #16151d; color: #f2e8d6; border: 1px solid rgba(216, 164, 92, 0.5); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); }
+.cx-sheet[hidden] { display: none; }
+.cx-sheet--full { height: calc(100vh - 90px); height: calc(100dvh - 90px); }
+.cx-sheet .cx-sheet-grip { width: 100%; min-height: 28px; margin: 0; padding: 0; border: 0; background: transparent; }
+.cx-sheet-grip::after { content: ""; display: block; width: 3rem; height: 5px; margin: 0 auto; border-radius: 3px; background: rgba(216, 164, 92, 0.7); }
+.cx-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0 0.9rem; }
+.cx-sheet-head h2 { margin: 0; font-size: 1.05rem; }
+.cx-sheet-body { overflow: auto; padding: 0.3rem 0.9rem 1rem; font-size: 0.9rem; }
+.cx-sheet-body h3 { margin: 0.6rem 0 0.2rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+.cx-sheet-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+.cx-sheet-actions button { flex: 1 1 8rem; width: auto; min-height: 44px; margin: 0; }
+.cx-sheet .cx-sheet-item { display: block; width: 100%; min-height: 44px; margin: 0 0 0.35rem; text-align: left; }
+html[data-theme="light"] .cx-sheet { background: #fffaf0; color: #2a1d0a; }

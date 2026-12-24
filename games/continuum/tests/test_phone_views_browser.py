@@ -30,3 +30,70 @@ def test_four_tabs_fit_320px_and_show_their_own_section(base):
         assert page.locator("#cx-tabbar").is_hidden() and page.locator("#log").is_visible()
         assert page.errors == []
         browser.close()
+
+
+def scene_or_skip(page):
+    page.wait_for_timeout(600)
+    if not page.evaluate("() => !!(window.ContinuumScene && window.ContinuumScene.is3dVisible())"):
+        pytest.skip("no WebGL here")
+    page.wait_for_selector("#cx-scenebar:visible")
+
+
+def station_point(page, station_id):
+    return page.evaluate("""(id) => {
+        const row = JSON.parse(pyodide.globals.get('inspect_station_list')()).find((r) => r.id === id);
+        const at = window.ContinuumScene.project(row.x, 0.3, row.z);
+        const box = document.querySelector('#visual3d-container canvas').getBoundingClientRect();
+        return { x: box.left + box.width * at.left / 100, y: box.top + box.height * at.top / 100 };
+    }""", station_id)
+
+
+def pinch(page, x, y, start, end):
+    session = page.context.new_cdp_session(page)
+    def send(kind, gap):
+        points = [] if kind == "touchEnd" else [{"x": x - gap, "y": y, "id": 1}, {"x": x + gap, "y": y, "id": 2}]
+        session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+    send("touchStart", start)
+    for step in range(1, 9):
+        send("touchMove", start + (end - start) * step / 8)
+    send("touchEnd", end)
+
+
+def test_full_screen_scene_tap_opens_the_sheet_and_pinch_zooms(base):
+    with sync_playwright() as p:
+        browser, page = phone(p, base)
+        scene_or_skip(page)
+        box = page.locator("#visual3d-container").bounding_box()
+        assert box["width"] >= 355 and box["height"] > 420
+        assert fits(page)
+        point = station_point(page, "shelter")
+        page.touchscreen.tap(point["x"], point["y"])
+        page.wait_for_selector("#cx-sheet:visible")
+        assert "Shelter" in page.inner_text("#cx-sheet")
+        page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.state.resources[\"materials\"] = 100')")
+        page.evaluate("() => window.continuumAfterRender()")
+        page.wait_for_timeout(100)
+        built = page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.state.buildings[\"shelter\"]')")
+        page.locator("#cx-sheet").get_by_role("button", name="Build (12)").click()
+        assert page.evaluate("() => pyodide.runPython('import continuum_runstate as r; r.state.buildings[\"shelter\"]')") == built + 1
+        page.click(".cx-sheet-grip")
+        assert page.locator("#cx-sheet").bounding_box()["height"] > 500
+        page.keyboard.press("Escape")
+        assert page.locator("#cx-sheet").is_hidden()
+        page.click("#cx-scene-list")
+        page.locator(".cx-sheet-item", has_text="Foragers").click()
+        assert "Assign worker" in page.inner_text("#cx-sheet")
+        page.click("#cx-sheet-close")
+        state = "() => window.ContinuumScene.cameraState()"
+        before = page.evaluate(state)["distance"]
+        pinch(page, 180, 300, 40, 120)
+        assert page.evaluate(state)["distance"] < before - 0.5
+        assert page.locator("#cx-sheet").is_hidden()
+        page.click("#cx-scene-town")
+        assert page.locator("#work").is_visible() and page.locator("#cx-scene-toggle").is_visible()
+        page.click("#cx-scene-toggle")
+        page.wait_for_selector("#cx-scenebar:visible")
+        page.click("#cx-tab-research")
+        assert page.locator("#research").is_visible() and page.locator("#visual-stage").is_hidden()
+        assert page.errors == []
+        browser.close()

@@ -212,6 +212,7 @@
     const h = viewHeight();
     renderer.setSize(w, h);
     camera.aspect = w / h;
+    camera.zoom = w < h ? Math.max(0.55, (w / h) * 0.85) : 1; // a tall (phone portrait) view would crop the sides
     camera.updateProjectionMatrix();
     if (scene) renderer.render(scene, camera);
     notifyChange();
@@ -528,6 +529,12 @@
     document.addEventListener("webkitfullscreenchange", onFullscreenChange);
   }
 
+  function fingerGap() {
+    const ids = Object.keys(touchDown);
+    if (ids.length !== 2) return 0;
+    return Math.hypot(touchDown[ids[0]].cx - touchDown[ids[1]].cx, touchDown[ids[0]].cy - touchDown[ids[1]].cy);
+  }
+
   function attachDragControls(container) {
     container.style.touchAction = "none";
     container.addEventListener("wheel", function (event) { event.preventDefault(); zoomCamera(event.deltaY); }, { passive: false });
@@ -536,14 +543,14 @@
     container.addEventListener("mousedown", function (e) { if (e.button === 1) e.preventDefault(); });
     container.addEventListener("pointerdown", function (event) {
       if (event.pointerType === "touch") {
-        touchDown[event.pointerId] = { x: event.clientX, y: event.clientY };
+        touchDown[event.pointerId] = { x: event.clientX, y: event.clientY, cx: event.clientX, cy: event.clientY };
         if (Object.keys(touchDown).length === 1) {
           // One finger still orbits, as it did before the two-finger tap existed.
           dragging = true;
           panning = false;
           lastPointer = { x: event.clientX, y: event.clientY };
         } else if (Object.keys(touchDown).length === 2) {
-          twoTap = { at: event.timeStamp, moved: false };
+          twoTap = { at: event.timeStamp, moved: false, gap: fingerGap() };
           dragging = false;
           lastPointer = null;
         } else {
@@ -573,8 +580,18 @@
     });
     window.addEventListener("pointermove", function (event) {
       if (twoTap && touchDown[event.pointerId]) {
-        if (Math.hypot(event.clientX - touchDown[event.pointerId].x, event.clientY - touchDown[event.pointerId].y) > 12) {
-          twoTap.moved = true;
+        const finger = touchDown[event.pointerId];
+        finger.cx = event.clientX;
+        finger.cy = event.clientY;
+        if (Math.hypot(finger.cx - finger.x, finger.cy - finger.y) > 12) twoTap.moved = true;
+        // R4-COMO-1: pinch to zoom, on the phone layout.
+        const gap = fingerGap();
+        if (twoTap.moved && gap > 0 && twoTap.gap > 0 && window.matchMedia("(max-width: 640px)").matches) {
+          cameraDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, cameraDistance * (twoTap.gap / gap)));
+          twoTap.gap = gap;
+          updateCameraPosition();
+          renderer.render(scene, camera);
+          notifyChange();
         }
         return;
       }
