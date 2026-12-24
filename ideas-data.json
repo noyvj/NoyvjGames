@@ -403,6 +403,16 @@
        "n": "RS1",
        "text": "**Repair the Ship's Code (not on the hub yet): the bug cards cite Wikipedia, not the ESA/NASA reports the plan names. Is that enough?** Recommended: yes for now; swapping in the original reports can be a later pass.",
        "answered": false
+      },
+      {
+       "n": "PM1",
+       "text": "**Pattern Match (not on the hub yet): \"Thirty Par\" needs par on 30 of the 36 tapes. Keep 30, or require all 36?** Recommended: keep 30 (you like games that are easy to 100%).",
+       "answered": false
+      },
+      {
+       "n": "PM2",
+       "text": "**Pattern Match: par is the shortest pattern found, so it can be shorter and odder-looking than the shown answer. Is that OK?** Recommended: yes, as long as the shown answer is enough to clear the tape.",
+       "answered": false
       }
      ]
     }

@@ -352,3 +352,11 @@ Recommended: keep it (you like games that are easy to 100%).
 
 Recommended: yes for now; swapping in the original reports can be a later pass.
 
+### PM1. Pattern Match (not on the hub yet): "Thirty Par" needs par on 30 of the 36 tapes. Keep 30, or require all 36?
+
+Recommended: keep 30 (you like games that are easy to 100%).
+
+### PM2. Pattern Match: par is the shortest pattern found, so it can be shorter and odder-looking than the shown answer. Is that OK?
+
+Recommended: yes, as long as the shown answer is enough to clear the tape.
+
