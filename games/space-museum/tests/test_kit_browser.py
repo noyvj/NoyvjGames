@@ -11,6 +11,14 @@ def test_panels_settings_difficulty_tutorial_and_start_over(base):
         browser, page = open_game(p, base)
         try:
             page.wait_for_selector('#tray-list [data-object="m.s01"]')
+            assert page.locator("#achievements-toggle-button").inner_text() == "Achievements (0/14)"
+            page.locator('#tray-list [data-object="m.s02"]').click()
+            page.locator('#room-holder [data-slot="4"]').click()
+            assert "Achievement unlocked: First Plinth." in page.locator("#toast").inner_text()
+            assert page.locator("#achievements-toggle-button").inner_text() == "Achievements (1/14)"
+            page.locator("#achievements-toggle-button").click()
+            assert page.locator('#achievements-list li.earned[data-achievement-id="first_plinth"]').count() == 1
+            page.locator("#achievements-toggle-button").click()
             page.get_by_role("radio", name="Easy").check()
             assert page.locator("#tray-list .badge.helps").count() >= 1
             page.get_by_role("radio", name="Normal").check()

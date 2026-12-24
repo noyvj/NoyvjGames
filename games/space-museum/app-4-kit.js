@@ -138,6 +138,35 @@
     $("again-button").addEventListener("click", function () { A.send({ action: "again" }); $("hint-button").focus(); });
   };
 
+  function renderAchievements() {
+    var v = A.view;
+    var list = $("achievements-list");
+    if (changed(list, v.achievements.map(function (a) { return a.id + a.have; }).join(","))) {
+      v.achievements.forEach(function (a) {
+        var li = el("li", a.earned ? "earned" : "");
+        li.setAttribute("data-achievement-id", a.id);
+        li.appendChild(el("span", "tick", a.earned ? "Earned" : a.have + "/" + a.need));
+        var name = el("strong", null, " " + a.label + " ");
+        name.setAttribute("data-achievement-label", "");
+        li.appendChild(name);
+        li.appendChild(el("span", null, a.description));
+        list.appendChild(li);
+      });
+    }
+    var earnedNow = v.achievements.filter(function (a) { return a.earned; }).map(function (a) { return a.id; });
+    setText($("achievements-count"), v.achievements_summary.text);
+    setText($("achievements-toggle-button"), "Achievements (" + earnedNow.length + "/" + v.achievements.length + ")");
+    if (A.knownEarned !== null) {
+      var fresh = v.achievements.filter(function (a) { return a.earned && A.knownEarned.indexOf(a.id) === -1; });
+      if (fresh.length) {
+        var text = "Achievement unlocked: " + fresh.map(function (a) { return a.label; }).join(", ") + ".";
+        A.showToast(($("toast").textContent + " " + text).trim());
+        A.announce((v.message + " " + text).trim());
+      }
+    }
+    A.knownEarned = earnedNow;
+  }
+
   // ---- About, What's New and the tutorial ----
   function fillList(list, lines) {
     list.textContent = "";
@@ -193,11 +222,11 @@
     if (window.GameTutorial) window.GameTutorial.init(window.spaceMuseumTutorialSteps(TUTORIAL_STEPS), { gameId: "space-museum" });
   };
   A.wireKit = function () {
-    ["changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
+    ["achievements", "changelog", "info-page"].forEach(function (name) { A.wirePanelToggle(name + "-toggle-button", name + "-panel"); });
     if (window.NoyvjSfx) $("sfx-slot").appendChild(window.NoyvjSfx.control());
   };
 
-  A.renderers.push(renderInfo);
+  A.renderers.push(renderInfo, renderAchievements);
   A.renderers.push(renderStats, renderGoals, renderFloor, renderLabels, renderHints);
 
   // ---- difficulty (shared/difficulty.js keeps the choice; the engine is told) ----

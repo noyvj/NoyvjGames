@@ -29,6 +29,7 @@ class State:
         self.cards = {}             # "r05.5" -> a card word on a case
         self.looks = {}             # room id -> 1..3 (0 is the ordinary look, not stored)
         self.rungs = {}             # job id -> suggestion rungs open
+        self.marks = {}             # what has ever happened: placed, site, opinion (True) and games, themes (most at once)
 
     # ---- what the player holds ---------------------------------------------------------------------------------------
     def held_ids(self):
@@ -45,6 +46,18 @@ class State:
         self.new.append(oid)
         return True
 
+    def note_display(self, cat):
+        """Remember the most that has ever been on display at once (achievements never go backwards)."""
+        shown = [cat.get(o) for slots in self.layout.values() for o in slots.values()]
+        shown = [o for o in shown if o]
+        if shown:
+            self.marks["placed"] = True
+        if any(o["game"] for o in shown):
+            self.marks["site"] = True
+        for key, count in (("games", len({o["game"] for o in shown if o["game"]})), ("themes", len({o["theme"] for o in shown}))):
+            if count > self.marks.get(key, 0):
+                self.marks[key] = count
+
     # ---- save --------------------------------------------------------------------------------------------------------
     def to_dict(self):
         """Only what differs from a fresh museum is written. A fresh game saves as {}."""
@@ -59,7 +72,7 @@ class State:
             data["seen"] = dict(self.seen)
         if self.new:
             data["new"] = list(self.new)
-        for key in ("signs", "cards", "looks", "rungs"):
+        for key in ("signs", "cards", "looks", "rungs", "marks"):
             value = getattr(self, key)
             if value:
                 data[key] = {k: list(v) if isinstance(v, list) else v for k, v in value.items()}
@@ -93,6 +106,13 @@ class State:
         for job, rung in _table(data, "rungs").items():
             if job in rooms.JOBS and type(rung) is int and 1 <= rung <= 3:
                 self.rungs[job] = rung
+        marks = _table(data, "marks")
+        for key in ("placed", "site", "opinion"):
+            if marks.get(key) is True:
+                self.marks[key] = True
+        for key, top in (("games", 100), ("themes", 8)):
+            if type(marks.get(key)) is int and 0 < marks[key] <= top:
+                self.marks[key] = marks[key]
         held = set(self.held_ids())
         new = data.get("new")
         self.new = []

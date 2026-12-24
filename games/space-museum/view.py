@@ -1,5 +1,6 @@
 """Space Museum -- builds the one reply the page draws. Pure: it reads the state and the catalogue and changes nothing."""
 
+import achievements
 import briefs
 import hints
 import info
@@ -56,6 +57,7 @@ def build(state, cat, difficulty, message="", ok=True):
     room_list = [{"id": i, "name": rooms.BY_ID[i]["name"], "lit": "%s.b" % i in state.done,
                   "done": sum(1 for k in rooms.KINDS if "%s.%s" % (i, k) in state.done)} for i in rooms.ORDER]
     totals = progress.totals(state)
+    values = achievements.facts(state)
     by_game = {}
     for oid in state.seen:
         obj = cat.get(oid)
@@ -77,4 +79,6 @@ def build(state, cat, difficulty, message="", ok=True):
         "objects": objects_of(state, cat, helpful),
         "shapes": render.SHAPES,
         "info": info.INFO,
+        "achievements": achievements.view(values),
+        "achievements_summary": achievements.summary(values),
     }

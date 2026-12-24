@@ -33,12 +33,13 @@
     $("reset-button").addEventListener("click", function () {
       A.askThen("space-museum-reset", "Start over? Every layout, lamp and find will be cleared.", "Clear them", function () {
         A.selected = "";
+        A.knownEarned = null;
         send({ action: "reset" });
       });
     });
     document.addEventListener("keydown", onKey);
     // The save widget loads a save straight into the engine; this redraws afterwards.
-    window.spaceMuseumRefresh = function () { if (A.engine) { A.selected = ""; send({ action: "open" }); A.persist(); A.readOthers(); } };
+    window.spaceMuseumRefresh = function () { if (A.engine) { A.selected = ""; A.knownEarned = null; send({ action: "open" }); A.persist(); A.readOthers(); } };
     // Coming back from another game: pick up anything newly earned there.
     document.addEventListener("visibilitychange", function () { if (!document.hidden && A.engine) A.readOthers(); });
   }
@@ -52,6 +53,7 @@
   function offerEmptyMuseum(saved) {
     A.askThen("space-museum-new-game", "This browser already has a museum from an earlier visit. Start empty instead? Cancel keeps it.", "Start empty", function () {
       A.lsSet(A.BEFORE_NEW_KEY, saved);
+      A.knownEarned = null;
       send({ action: "reset" });
     });
   }

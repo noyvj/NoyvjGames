@@ -181,3 +181,7 @@ html[data-motes="on"][data-reduced-motion="false"] .m-mote { animation: m-drift 
 .how-list, .pledge-list { padding-left: 1.2rem; font-size: 0.9rem; }
 .changelog-date { font-size: 0.75rem; color: var(--muted); }
 .changelog-text { margin: 0.1rem 0 0.5rem; }
+.ach-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.88rem; }
+.ach-list li { border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.5rem; }
+.ach-list li.earned { border-color: var(--ok); }
+.ach-list .tick { font-weight: 700; font-variant-numeric: tabular-nums; }

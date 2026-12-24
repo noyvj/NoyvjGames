@@ -7,13 +7,14 @@
     view: null,                // the last whole view the engine returned
     engine: null,
     renderers: [],             // functions each part registers; render() calls them all after every reply
-    selected: "",              // the object picked up in the tray or a slot (a page-only choice, never saved)
+    selected: "",
+    knownEarned: null,         // achievement ids earned in the last view (null until the first view, so loading never toasts)              // the object picked up in the tray or a slot (a page-only choice, never saved)
     DIFF_GAME: "space-museum",
     STORE_KEY: "space-museum:state",
     BACKUP_KEY: "space-museum:state-backup",
     BEFORE_NEW_KEY: "space-museum:before-new",     // what was here when New Game was chosen
     ENGINE_MODULES: ["catalogue.py", "briefs.py", "rooms_1.py", "rooms_2.py", "rooms_3.py", "rooms.py", "layout.py", "solver.py", "progress.py", "hints.py",
-      "reader.py", "state.py", "render.py", "info.py", "view.py"]
+      "reader.py", "achievements.py", "state.py", "render.py", "info.py", "view.py"]
   };
 
   var $ = A.$ = function (id) { return document.getElementById(id); };

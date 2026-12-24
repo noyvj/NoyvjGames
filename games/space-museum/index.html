@@ -18,6 +18,7 @@
 <script src="../../shared/info-footer.js" data-game-id="space-museum"></script>
 <script src="../../shared/report-problem.js" data-game-id="space-museum" data-mount=".game-toolbar"></script>
 <script src="../../shared/profile.js" data-game-id="space-museum"></script>
+<script src="../../shared/next-achievement-auto.js" defer></script>
 <script src="../../shared/sfx.js"></script>
 <script src="../../shared/sfx-cues.js" data-game-id="space-museum"></script>
 <script src="../../shared/site-settings.js" data-game-id="space-museum"></script>
@@ -42,6 +43,7 @@
   <div class="game-toolbar">
     <button id="tutorial-restart-button" type="button">Tutorial</button>
     <button id="floor-toggle-button" type="button" aria-expanded="false" aria-controls="floor-panel">Floor Plan</button>
+    <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
     <button id="settings-toggle-button" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About</button>
@@ -56,6 +58,12 @@
     <h3>Donations shelf</h3>
     <p id="donations-summary" class="note"></p>
     <ul id="donations-list" class="donations-list"></ul>
+  </section>
+  <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
+    <h2 id="ach-heading">Achievements</h2>
+    <p id="achievements-count" class="note achievements-count"></p>
+    <p class="note">Every one can be earned in any order, with no luck and no deadline, and each shows how close you are. Three of them count objects from other games.</p>
+    <ul id="achievements-list" class="ach-list"></ul>
   </section>
   <section id="info-page-panel" class="panel" hidden aria-labelledby="info-page-heading">
     <h2 id="info-page-heading">About Space Museum</h2>
@@ -225,6 +233,7 @@
   window.KeyboardShortcuts.init({
     panels: [
       { toggle: "floor-toggle-button", panel: "floor-panel" },
+      { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },

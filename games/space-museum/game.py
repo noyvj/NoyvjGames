@@ -25,6 +25,7 @@ Actions (every request is {"action": ..., ...}; every reply is the whole view):
 
 import json
 
+import achievements
 import briefs
 import catalogue
 import hints
@@ -52,6 +53,7 @@ class Game:
     # ---- progress ----------------------------------------------------------------------------------------------------
     def check_jobs(self):
         """Record every job the layout now meets. Returns sentences about what has just happened."""
+        self.s.note_display(self.cat)
         news = []
         for job_id, room, kind, _text, clauses, note in rooms.jobs():
             if job_id not in self.s.done and briefs.met(clauses, layout.placed(self.s.layout, room["id"], self.cat)):
@@ -140,6 +142,8 @@ class Game:
         if rung >= hints.TOP:
             return self.view("That is every suggestion for this one.", ok=False)
         self.s.rungs[job_id] = 2 if self.difficulty == "easy" and rung == 0 else rung + 1
+        if self.s.rungs[job_id] >= hints.TOP:
+            self.s.marks["opinion"] = True
         return self.view({1: "Nudge opened.", 2: "Hint opened.", 3: "Answer opened."}[self.s.rungs[job_id]])
 
     def use(self):
@@ -251,6 +255,9 @@ def handle(request_json):
 
 def get_state():
     data = game.s.to_dict()
+    earned = achievements.earned(achievements.facts(game.s))
+    if earned:
+        data["achievements_earned"] = earned       # written for the hub's dashboard, never read back
     if data:
         data["schema"] = state.SCHEMA
     return data

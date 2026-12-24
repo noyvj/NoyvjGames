@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_plinth",
+      "label": "First Plinth",
+      "description": "Set one object in any room."
+    },
+    {
+      "id": "lamp_on",
+      "label": "Lamp On",
+      "description": "Light one room's lamp."
+    },
+    {
+      "id": "half_rings",
+      "label": "Half the Rings",
+      "description": "Light six lamps."
+    },
+    {
+      "id": "floor_plan",
+      "label": "Whole Floor Plan",
+      "description": "Light all twelve lamps."
+    },
+    {
+      "id": "arranged",
+      "label": "Arranged",
+      "description": "Meet 12 arrangements."
+    },
+    {
+      "id": "all_thirty_six",
+      "label": "All Thirty-Six",
+      "description": "Meet all 36 briefs and arrangements."
+    },
+    {
+      "id": "forty_finds",
+      "label": "Forty Finds",
+      "description": "Receive all 40 museum finds."
+    },
+    {
+      "id": "well_labelled",
+      "label": "Well Labelled",
+      "description": "Hang a sign in every room."
+    },
+    {
+      "id": "many_games",
+      "label": "Many Games",
+      "description": "Have objects from 10 different games on display at once."
+    },
+    {
+      "id": "every_theme",
+      "label": "Every Theme",
+      "description": "Have all eight themes on display at once."
+    },
+    {
+      "id": "new_arrivals",
+      "label": "New Arrivals",
+      "description": "Set out an object that came from another game."
+    },
+    {
+      "id": "donor",
+      "label": "Donor",
+      "description": "Hold 50 objects from other games."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestion steps on one brief or arrangement."
+    },
+    {
+      "id": "closing_time",
+      "label": "Closing Time",
+      "description": "Every lamp lit and a card on every case."
+    }
+  ]
+}

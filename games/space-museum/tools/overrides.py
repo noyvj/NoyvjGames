@@ -46,6 +46,7 @@ OVERRIDES = {
     ("slingshot", "first_flight"): ("Model Probe", "Foil wrapped, two tiny antennas."),
     ("sol", "first_ore"): ("Lump of Ore", "The first thing ever dug up."),
     ("sol", "recycler_online"): ("Recycler Hopper", "Nothing goes to waste in it."),
+    ("space-museum", "first_plinth"): ("Curator's Badge", "Yours, and only slightly crooked."),
     ("station-medic", "first_shift"): ("Medic's Badge", "Worn smooth on the clip."),
     ("stranded", "first_words"): ("Text Line Handset", "The screen holds one short message."),
     ("teach-the-machine", "first_lesson"): ("Pip's Switch", "Flicks between two careful guesses."),
