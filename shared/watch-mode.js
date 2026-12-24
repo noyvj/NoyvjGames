@@ -7,6 +7,8 @@
  *   1. A button:  <button type="button" data-watch-toggle>Watch mode</button>
  *   2. One tag, after the game's save widget and sandbox:
  *        <script src="../../shared/watch-mode.js" data-game-id="continuum" data-seconds="6"></script>
+ *      A game run by shared/time-controls.js adds data-time="true": the clock runs at 1x while watching and the
+ *      player's own pause and speed come back on stopping.
  *   3. Python: watch_start() -> True when watching, watch_step() -> a short line for the bar,
  *      watch_stop(), watch_is_active().
  *
@@ -43,6 +45,7 @@
   var line = null;
   var live = null;
   var select = null;
+  var clockWas = null; // the player's own pause and speed, while the watched copy runs at 1x
 
   function reducedMotion() {
     var html = doc.documentElement;
@@ -143,6 +146,26 @@
     for (var i = 0; i < nodes.length; i += 1) nodes[i].textContent = text;
   }
 
+  function clock() {
+    return data.time && root.NoyvjTime && root.NoyvjTime.get ? root.NoyvjTime.get(gameId) : null;
+  }
+
+  function runClock() {
+    var controller = clock();
+    if (!controller) return;
+    clockWas = { paused: controller.paused, speed: controller.speed };
+    controller.setSpeed(1);
+  }
+
+  function restoreClock() {
+    var controller = clock();
+    if (controller && clockWas) {
+      controller.setSpeed(clockWas.speed);
+      if (clockWas.paused) controller.pause();
+    }
+    clockWas = null;
+  }
+
   function schedule() {
     if (timer !== null) root.clearInterval(timer);
     timer = on ? root.setInterval(function () { if (!doc.hidden) api.step(); }, seconds() * 1000) : null;
@@ -170,6 +193,7 @@
 
   function off(announce) {
     on = false;
+    restoreClock();
     if (timer !== null) { root.clearInterval(timer); timer = null; }
     if (poll !== null) { root.clearInterval(poll); poll = null; }
     bar.hidden = true;
@@ -191,6 +215,7 @@
         return false;
       }
       on = true;
+      runClock();
       if (root.NoyvjSandbox) root.NoyvjSandbox.sync();
       select.value = String(multiplier === null ? (reducedMotion() ? 2 : 1) : multiplier);
       line.textContent = "The caretaker makes a move every few seconds. Escape stops.";

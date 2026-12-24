@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: watch mode and strategy notes, next to the other buttons at the top. Watch mode lets a copy of your corporation run itself, for a second screen; your own game is not changed or saved over, and Stop or Escape ends it at once. Strategy notes are short tips that stay hidden until you ask for each one."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "A difficulty choice at the start: Easy, Normal or Hard. Normal is the game as before. Easy adds a tip under Needs at a glance naming the worst supplied colony and what its good sells for. Hard is Blackout (dark map and price ranges until you buy them back), so the choice and the Blackout switch move together. The economy, your save and the achievements are unchanged."
   },
   {

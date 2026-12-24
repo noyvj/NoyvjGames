@@ -160,6 +160,8 @@ _modes_rendered_sig = None
 
 sandbox_active = False
 _sandbox_real = None
+# QI-56: watch mode (trade_watch.py) sets the real corporation aside the same way, without the sandbox's endless credits.
+watch_active = False
 
 captain_assignments = {}  # trade_captains fills it (one 0 per captain perk) when it is imported
 
@@ -257,4 +259,5 @@ LIVE_NAMES = (
     "_modes_rendered_sig",
     "sandbox_active",
     "_sandbox_real",
+    "watch_active",
 )

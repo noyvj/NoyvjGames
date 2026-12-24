@@ -47,6 +47,7 @@ const TRADE_PY_MODULES = [
   "trade_handlers_features.py",
   "trade_handlers_modes.py",
   "trade_tick.py",
+  "trade_watch.py",
   "trade_setup.py",
 ];
 
