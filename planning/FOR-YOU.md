@@ -428,24 +428,3 @@ Recommended: yes, otherwise doing little often passes.
 ### Hb2. Housing Board: the chapter facts mix England, EU and US figures. Keep that until country settings exist?
 
 Recommended: yes.
-
-### HR1. Herd's Ranch of the Week: each cow adds 20 to the week's score (otherwise doing nothing would win), and "no capture systems" became "6 captures at most". Keep both?
-
-Recommended: keep both.
-
-### CX1. Site Codex (codex.html): it collects facts and sources from the games but has no "characters" section, because no shared data holds them. Is facts and sources enough?
-
-Recommended: yes for now; characters can be added later as each game lists its own.
-
-### DF1. Difficulty: on Hard, the "Second Opinion" achievement cannot be earned in Binary Bakery, Material Match, Circuit Playground and AI Mistakes (Hard hides the answer hint). It is earnable on Normal. OK?
-
-Recommended: yes, since Normal is the game as designed.
-
-### LL3. Last Line leaderboard: runs on Easy count on the board (they are labelled). Keep that?
-
-Recommended: yes, the label is enough.
-
-### LL4. Last Line difficulty: Easy and Hard only change how many lives you have. Is that enough?
-
-Recommended: yes, it keeps every garden winnable by the same plan.
-
