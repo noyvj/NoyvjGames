@@ -213,4 +213,32 @@
     });
     gaugeTarget(document.querySelector("#gauge-section .gauge-dial-frame"), "coupling", "Coupling gauge");
   });
+
+  // --- HEPC-10: interface size and high-contrast outlines, both in Settings -----------------------------------------
+  const SCALE_KEY = "herd-desk-scale", OUTLINE_KEY = "herd-desk-outlines";
+  function setScale(percent) {
+    const value = Math.max(80, Math.min(130, Math.round(Number(percent) / 5) * 5 || 100));
+    document.documentElement.style.setProperty("--desk-scale", String(value / 100));
+    document.documentElement.classList.toggle("desk-scaled", value !== 100);
+    return value;
+  }
+  const setOutlines = (on) => document.documentElement.classList.toggle("desk-outlines", on);
+  let scale = setScale(load(SCALE_KEY, 100));
+  setOutlines(load(OUTLINE_KEY, false) === true);
+
+  window.addEventListener("load", () => {
+    const settings = document.getElementById("settings-panel");
+    if (!settings) return;
+    const out = el("output", { for: "desk-scale-slider", text: scale + "%" });
+    const slider = el("input", { type: "range", id: "desk-scale-slider", min: "80", max: "130", step: "5", value: String(scale) });
+    slider.addEventListener("input", () => { out.textContent = slider.value + "%"; });
+    // Applied when the handle is let go (or per arrow press), so the slider does not move under the pointer.
+    slider.addEventListener("change", () => { scale = setScale(slider.value); store(SCALE_KEY, scale); out.textContent = scale + "%"; refresh(); });
+    const box = el("input", { type: "checkbox", id: "desk-outlines-checkbox" });
+    box.checked = load(OUTLINE_KEY, false) === true;
+    box.addEventListener("change", () => { setOutlines(box.checked); store(OUTLINE_KEY, box.checked); });
+    settings.append(
+      el("div", { class: "settings-row desk-scale-row" }, el("label", { class: "settings-label", for: slider.id, text: "Interface size" }), slider, out),
+      el("div", { class: "settings-row" }, el("label", { class: "settings-checkbox-label", for: box.id }, box, " High-contrast outlines around buttons, panels and gauges")));
+  });
 })();

@@ -242,3 +242,13 @@ html.desk-farm-levers #decoupling .invest-row, html.desk-farm-levers #plant-pivo
 .desk-live--herd { stroke: #4f7df0; }
 .desk-live--methane { stroke: #d9822b; stroke-dasharray: 8 4; }
 .desk-live--funds { stroke: #3f9e5a; stroke-dasharray: 2 3; }
+
+/* --- R4-HEPC-10: interface size and high-contrast outlines ---------------------------------- */
+html.desk-scaled #pc-topbar, html.desk-scaled #pc-readouts, html.desk-scaled #pc-body, html.desk-scaled #pc-hintbar,
+html.desk-scaled .pc-window-frame > div:not(.pc-window-bar) { zoom: var(--desk-scale, 1); }
+.desk-scale-row input { flex: 1 1 10rem; }
+html.desk-outlines { --desk-outline: #fff; --desk-focus: #ffd400; }
+html.desk-outlines[data-theme="light"] { --desk-outline: #000; --desk-focus: #0038c2; }
+html.desk-outlines :is(button, input, select, summary, .section, .pc-readout, .pasture-visual, .desk-ghost, .desk-dock, .desk-live, .invest-row, .gauge-dial-frame, .pc-window-frame) { outline: 2px solid var(--desk-outline) !important; outline-offset: -2px; }
+html.desk-outlines :is(button, input, select, summary, a, [tabindex]):focus-visible { outline: 4px solid var(--desk-focus) !important; outline-offset: 1px; }
+html.desk-outlines :is(.desk-hint, .invest-efficiency, .gauge-range-display) { opacity: 1; color: var(--desk-outline); }
