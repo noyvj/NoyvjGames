@@ -276,6 +276,16 @@
     <h2 id="editor-heading">Your list</h2>
     <p id="size-line" class="size-line" aria-live="polite"></p>
     <div id="routine-tabs" class="routine-tabs" role="group" aria-label="Which list you are editing"></div>
+    <button id="text-view-button" type="button" aria-pressed="false" hidden>Text view</button>
+    <div id="text-view" class="text-view" hidden>
+      <div class="text-wrap">
+        <pre id="text-gutter" aria-hidden="true"></pre>
+        <textarea id="text-program" aria-label="Your list as numbered lines you can edit" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14" wrap="off"></textarea>
+      </div>
+      <p class="note">One instruction a line: F L R G P S, rep 3 { }, until blocked { }, if part { } else { }, call A. Ctrl+Enter applies and runs.</p>
+      <p id="text-message" class="note" role="status" aria-live="polite"></p>
+      <button id="text-apply-button" type="button">Apply to the list</button>
+    </div>
     <div id="program" class="program"></div>
     <div id="palette" class="palette" role="group" aria-label="Instructions to add"></div>
     <p id="edit-line" class="note" role="status" aria-live="polite"></p>
@@ -345,6 +355,7 @@
 <script src="split.js"></script>
 <script src="pc-drag.js"></script>
 <script src="pc-debug.js"></script>
+<script src="pc-text.js"></script>
 <script src="../../shared/last-played.js" data-game-id="robot-script"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="robot-script"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>
@@ -364,6 +375,7 @@
       "Backspace: remove the step before the gap; Z: undo",
       "Enter: run the list; Esc: close the open panel",
       "Tab to a gap and press Enter to choose where the next step goes",
+      "Desktop page, text view: type the list as lines; Ctrl+Enter runs it",
       "Desktop page: F10 runs one instruction; point at (or Tab into) a step to see the tiles it visited",
     ],
   });

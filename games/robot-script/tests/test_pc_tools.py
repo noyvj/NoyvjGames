@@ -88,3 +88,26 @@ def test_f10_steps_the_debugger_and_a_step_shows_the_tiles_it_visited(base):
         assert "Last run" in page.text_content("#visit-card")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_text_view_types_a_program_and_ctrl_enter_runs_it(base):
+    with sync_playwright() as p:
+        browser, page = open_pc(p, base)
+        engine(page, action="insert", kind="F")
+        page.click("#text-view-button")
+        assert page.input_value("#text-program") == "main:\n  F"
+        assert page.text_content("#text-gutter") == "1\n2"
+        assert page.is_hidden("#program") and page.is_hidden("#palette")
+        page.fill("#text-program", "f\njump")
+        page.keyboard.press("Control+Enter")
+        assert "Line 2" in page.text_content("#text-message")
+        assert page.input_value("#text-program") == "f\njump"                  # nothing typed is lost
+        page.fill("#text-program", "f\nf")
+        page.keyboard.press("Control+Enter")
+        page.wait_for_function("!document.querySelector('#result-card').hidden", timeout=30000)
+        assert "Room cleared" in page.text_content("#result-title") or "Not finished" in page.text_content("#result-title") or "stopped" in page.text_content("#result-title")
+        assert page.input_value("#text-program") == "main:\n  F\n  F"
+        page.click("#text-view-button")
+        assert page.locator("#program .node[data-a]").count() == 2
+        assert page.page_errors == []
+        browser.close()

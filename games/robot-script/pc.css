@@ -56,3 +56,12 @@ html[data-layout="pc"] #program .node.running::after { content: "\25C0 now"; fon
 html[data-layout="pc"] .visit-card { position: fixed; z-index: 1500; width: 16rem; padding: 0.5rem 0.7rem; background: var(--panel); color: var(--text); border: 2px solid var(--focus); border-radius: 10px; font-size: 0.85rem; pointer-events: none; }
 html[data-layout="pc"] .visit-card p { margin: 0.3rem 0 0; }
 html[data-layout="pc"] .rs-visited { fill: none; stroke: var(--focus); stroke-width: 3; stroke-dasharray: 6 4; }
+
+/* R4-RSPC-5: the text view. */
+html[data-layout="pc"] #text-view-button { margin-bottom: 0.4rem; }
+html[data-layout="pc"] .text-view[hidden], html[data-layout="pc"] #program[hidden], html[data-layout="pc"] #palette[hidden] { display: none; }
+html[data-layout="pc"] .text-wrap { display: flex; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); overflow: hidden; }
+html[data-layout="pc"] #text-gutter, html[data-layout="pc"] #text-program { margin: 0; padding: 0.4rem 0.5rem; font: 0.95rem/1.5 ui-monospace, Menlo, monospace; height: 20rem; box-sizing: border-box; }
+html[data-layout="pc"] #text-gutter { min-width: 2.4rem; text-align: right; color: var(--muted); border-right: 1px solid var(--line); overflow: hidden; user-select: none; }
+html[data-layout="pc"] #text-program { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--text); resize: none; white-space: pre; }
+html[data-layout="pc"] #text-program[aria-invalid="true"] { outline: 3px dashed var(--bad); outline-offset: -3px; }
