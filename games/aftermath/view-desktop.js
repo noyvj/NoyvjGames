@@ -699,5 +699,44 @@
     update: drawTable,
   });
 
+  // ---- R4-AFPC-7: interface size, compact / normal / roomy, for every panel at once ----------------------
+  const DENSITY_KEY = "aftermath-ui-density";
+  const DENSITIES = [["compact", "Compact"], ["normal", "Normal"], ["roomy", "Roomy"]];
+  let densitySelect = null;
+
+  function setDensity(value, remember) {
+    const known = DENSITIES.some(function (d) { return d[0] === value; }) ? value : "normal";
+    if (known === "normal") document.documentElement.removeAttribute("data-density");
+    else document.documentElement.setAttribute("data-density", known);
+    if (densitySelect) densitySelect.value = known;
+    if (remember) V.write(DENSITY_KEY, known);
+  }
+
+  setDensity(V.read(DENSITY_KEY), false); // applied at once, before the engine loads
+
+  parts.push({
+    build: function () {
+      const panel = V.byId("settings-panel");
+      const reset = V.byId("settings-reset-button");
+      if (!panel || !reset) return;
+      const row = V.el("div", "settings-row");
+      const label = V.el("label", "settings-label", "Interface size (all panels)");
+      densitySelect = V.el("select");
+      densitySelect.id = "view-density-select";
+      label.htmlFor = densitySelect.id;
+      DENSITIES.forEach(function (d) {
+        const option = V.el("option", "", d[1]);
+        option.value = d[0];
+        densitySelect.appendChild(option);
+      });
+      densitySelect.addEventListener("change", function () { setDensity(densitySelect.value, true); });
+      row.appendChild(label);
+      row.appendChild(densitySelect);
+      panel.insertBefore(row, reset.parentNode);
+      reset.addEventListener("click", function () { setDensity("normal", true); });
+      setDensity(V.read(DENSITY_KEY), false);
+    },
+  });
+
   V.onUpdate(start);
 })();

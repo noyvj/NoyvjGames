@@ -230,3 +230,16 @@ html[data-layout="pc"] .view-ribbon-event {
 html[data-layout="pc"] .view-ribbon--severe { border-style: double; border-left-width: 7px; }
 html[data-layout="pc"] .view-ribbon--mild { border-style: dashed; border-left-style: solid; }
 html[data-layout="pc"] .view-ribbon-name { font-weight: 700; }
+
+/* R4-AFPC-7: interface size. Text and rem spacing scale together (the Text size setting still multiplies on top). */
+html[data-layout="pc"][data-density="compact"] { font-size: calc(13.6px * var(--text-scale, 1)); }
+html[data-layout="pc"][data-density="compact"] body { font-size: calc(13.6px * var(--text-scale, 1)); }
+html[data-layout="pc"][data-density="compact"] .section { padding: 0.55rem 0.7rem; }
+html[data-layout="pc"][data-density="compact"] #pc-stage > #status { gap: 0.25rem 1.1rem; padding: 0.6rem 0.8rem; }
+html[data-layout="pc"][data-density="compact"] #pc-side { gap: 0.35rem; }
+html[data-layout="pc"][data-density="compact"] .view-key { min-height: 2.3rem; }
+html[data-layout="pc"][data-density="roomy"] { font-size: calc(18.4px * var(--text-scale, 1)); }
+html[data-layout="pc"][data-density="roomy"] body { font-size: calc(18.4px * var(--text-scale, 1)); }
+html[data-layout="pc"][data-density="roomy"] .section { padding: 1.2rem 1.3rem; }
+html[data-layout="pc"][data-density="roomy"] #pc-stage > #status { gap: 0.6rem 1.8rem; padding: 1.4rem 1.6rem; }
+html[data-layout="pc"][data-density="roomy"] #pc-side { gap: 0.9rem; }
