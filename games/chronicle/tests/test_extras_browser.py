@@ -152,3 +152,21 @@ def test_arrow_keys_carry_a_card_along_the_timeline_and_enter_places_it(base):
         assert page.inner_text("#slots .slot[data-slot='1'] .slot-card") == title
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_notes_window_docks_groups_by_set_and_exports_text(base):
+    with sync_playwright() as p:
+        browser, page = start(p, base)
+        page.click("#notes-toggle-button")
+        assert page.locator("#notes-panel.docked").count() == 1
+        page.fill("#notes-input", "Dates to remember")
+        page.click("#notes-add-button")
+        assert "Dates to remember" in page.inner_text("#notes-list")
+        with page.expect_download() as info:
+            page.click("#notes-export-button")
+        text = open(info.value.path(), encoding="utf-8").read()
+        assert "Dates to remember" in text and "American presidents" in text
+        page.click("#notes-list button")
+        assert "No notes yet" in page.inner_text("#notes-list")
+        assert page.page_errors == []
+        browser.close()

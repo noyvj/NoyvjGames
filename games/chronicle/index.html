@@ -50,6 +50,7 @@
     <button id="howto-toggle-button" type="button">How to play</button>
     <button id="archive-toggle-button" type="button" aria-expanded="false" aria-controls="archive-panel">Archive</button>
     <button id="lanes-toggle-button" type="button" aria-expanded="false" aria-controls="lanes-panel">Timeline so far</button>
+    <button id="notes-toggle-button" type="button" aria-expanded="false" aria-controls="notes-panel">Notes</button>
     <button id="year-toggle-button" type="button" aria-expanded="false" aria-controls="year-panel">Same year</button>
     <button id="achievements-toggle-button" type="button" aria-expanded="false" aria-controls="achievements-panel">Achievements</button>
     <button id="changelog-toggle-button" type="button" aria-expanded="false" aria-controls="changelog-panel">What's New</button>
@@ -70,6 +71,19 @@
   <section id="lanes-panel" class="panel wide-panel" hidden aria-labelledby="lanes-heading">
     <h2 id="lanes-heading">Timeline so far</h2>
     <div id="lanes-body"></div>
+  </section>
+
+  <section id="notes-panel" class="panel" hidden aria-labelledby="notes-heading">
+    <div class="set-row"><h2 id="notes-heading">Notes</h2><button id="notes-close-button" type="button" class="small-btn">Close notes</button></div>
+    <div id="notes-list"></div>
+    <label for="notes-input">A new note on this set</label>
+    <textarea id="notes-input" rows="3" maxlength="500"></textarea>
+    <div class="builder">
+      <button id="notes-add-button" type="button" class="primary">Add note</button>
+      <button id="notes-export-button" type="button">Export as text</button>
+      <button id="notes-copy-button" type="button">Copy all</button>
+    </div>
+    <p id="notes-message" class="note" role="status"></p>
   </section>
 
   <section id="year-panel" class="panel" hidden aria-labelledby="year-heading"><h2 id="year-heading">Same year, around the world</h2><p class="note">Pick a year to see the moments you have found from it, in every set. Use a minus sign for BCE.</p><label for="year-input">Year</label> <input id="year-input" type="number" min="-3000" max="3000" step="1"> <button id="year-go-button" type="button">Show</button><div id="year-body" aria-live="polite"></div></section>
@@ -326,6 +340,7 @@
 <script src="app-8-canvas.js"></script>
 <script src="app-9-menu.js"></script>
 <script src="app-10-compare.js"></script>
+<script src="app-11-notes.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -336,6 +351,7 @@
       { toggle: "howto-toggle-button", panel: "howto-panel" },
       { toggle: "archive-toggle-button", panel: "archive-panel" },
       { toggle: "lanes-toggle-button", panel: "lanes-panel" },
+      { toggle: "notes-toggle-button", panel: "notes-panel" },
       { toggle: "year-toggle-button", panel: "year-panel" },
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },

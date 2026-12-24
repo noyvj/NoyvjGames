@@ -44,3 +44,11 @@ mark.hl { background: transparent; color: inherit; border-bottom: 3px solid var(
 
 /* a picked-up card carried by the arrow keys */
 .slot.target:focus::after { content: "\25B6  Enter puts it here"; font-weight: 700; font-size: 0.8rem; color: var(--accent-ink); }
+
+/* notes window, docked beside the game on a wide screen */
+#notes-panel textarea { width: 100%; }
+#notes-panel.docked { position: fixed; right: 0; top: 0; bottom: 0; width: 20rem; margin: 0; overflow: auto; z-index: 800; border-radius: 0; background: var(--panel); }
+body.notes-docked { padding-right: 20rem; }
+.note-list { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; gap: 0.5rem; }
+.note-list li { border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.6rem; overflow-wrap: anywhere; }
+.note-list p { margin: 0.2rem 0; }
