@@ -15,15 +15,27 @@ Source: the Quick ideas round (E2), owner-approved: "friends' finished puzzles l
 ## Milestones
 | # | Milestone | Content | Status |
 |---|-----------|---------|--------|
-| 1 | Engine | Deed table, reader, lit-set rules, validation against the repo, ring layout with tests | Not started |
-| 2 | Station UI | SVG station, camera moves between rooms, plaques, save contract. Playable slice | Not started |
-| 3 | All 60 rooms | Full deed table and plaques, Next lights, percentage bar, hint ladder, three-goals strip. First complete game | Not started |
-| 4 | Visitor mode | Station Card codec, sample crews, waves and guest shelf | Not started |
-| 5 | Standard kit | Opening screen, tutorial, settings, About with the privacy note, What's New, keyboard help, light theme, accessibility pass | Not started |
-| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Not started |
-| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Not started |
+| 1 | Engine | Deed table, reader, lit-set rules, validation against the repo, ring layout with tests | Done |
+| 2 | Station UI | SVG station, camera moves between rooms, plaques, save contract. Playable slice | Done |
+| 3 | All 60 rooms | Full deed table and plaques, Next lights, percentage bar, hint ladder, three-goals strip. First complete game | Done |
+| 4 | Visitor mode | Station Card codec, sample crews, waves and guest shelf | Done |
+| 5 | Standard kit | Opening screen, tutorial, settings, About with the privacy note, What's New, keyboard help, light theme, accessibility pass | Done |
+| 6 | Achievements | 14 achievements, panel and toast, manifest, reachability test | Done |
+| 7 | Desktop boot and wrap-up | `pc-config.json`, `pc.css`, `pc.js`, generated `pc.html`, docs, changelog | Done |
 
 ## Working conventions
 - Commit + tag per milestone: `git commit -m "Milestone N: <name>"` then `git tag shared-station-milestone-0N`.
 - Update the Status column as work happens, and `BUILD-STATUS.md` after every milestone.
 - Hub registration is a separate step (`games/shared-station/register.json`, then `scripts/register_game.py shared-station`).
+
+## File map and decisions (read before changing anything)
+- `deeds.json` is the whole content: 60 rooms, six rings of ten. **Never reorder or remove a row**: a room's position is its bit in every Station Card
+  already sent. Deeds are only `achievement_id` and `achievements_count`, read from `achievements_earned`, so each is as reachable as the achievement
+  behind it (the plan's `chapter_done` and `stat_at_least` types are covered by chapter achievements and were not built). Chronicle is left out because
+  it is not on the hub.
+- Engine: `deeds.py`, `reader.py`, `station.py`, `card.py`, `crews.py`, `hints.py`, `progress.py`, `achievements.py`, `render.py`, `info.py`, `game.py`.
+- Page: `app-1-core.js` (reading saves), `app-2-station.js` (picture, camera, room card, hints), `app-3-kit.js` (card, visit, shelf, standard kit), `app.js`.
+- Reading is read-only: `<slug>:state` in this browser, `GET /users/me/saves` when signed in, `GET /saves/{code}` for the twelve games in
+  `account_games` (they keep no local save). No backend change. `tests/test_deeds.py` fails if a game starts or stops keeping a local save.
+- The memory only grows: `load_state` merges, so an older save takes nothing away. "Clear the station's memory" is the one way to forget.
+- After editing `index.html` or `pc-config.json`, rebuild only this game's `pc.html` (`build()` in `scripts/generate-pc-pages.py`).
