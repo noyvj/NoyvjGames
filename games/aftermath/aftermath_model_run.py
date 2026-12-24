@@ -15,7 +15,10 @@ from aftermath_bonuses import (
     record_societal_memory, run_timer_enabled, starting_resilience_bonus, starting_resources_bonus,
 )
 from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
-from aftermath_chronicle import _chronicle_payout_notes
+from aftermath_chronicle import _chronicle_payout_notes, chronicle_note
+from aftermath_citizens import (
+    CITIZENS, GAMBLER_BONUS_PER_UNIT, GAMBLER_LOSS, citizen_bonus, clean_citizens, fates, remember, wage,
+)
 from aftermath_custom import clean_tuning, cycled, knowledge_multiplier
 from aftermath_districts import (
     DEFAULT_DISTRICT, DISTRICT_HITS, DISTRICT_MITIGATION_PER_UNIT, DISTRICT_ORDER, auto_layout, income_units, placed, resilience_part,
@@ -26,7 +29,7 @@ from aftermath_monuments import earn_monument
 from aftermath_pastruns import _report_hardest_schedule, expected_damage_range
 from aftermath_persist import (
     _now, note_curriculum_run, run_log_history, save_highest_awarded_run, save_legacy_event_counts,
-    save_legacy_events, save_run_history, save_run_log_history, skill_tree_strength, societal_memory,
+    save_legacy_events, save_meta, save_run_history, save_run_log_history, skill_tree_strength, societal_memory,
 )
 from aftermath_rules import (
     DEFAULT_SCENARIO, EVENT_BASE_DAMAGE, EVENT_LABEL, EVENT_SCHEDULE, FLAWLESS_BONUS_KNOWLEDGE, FOG_SIGHT_SKILLS, GROWTH_COST,
@@ -130,6 +133,9 @@ class RunState:
         self.insight = False
         # E-6: opt-in custom rules ({"events", "resources", "damage", "income"}); None is a standard run (saved only when set).
         self.tuning = None
+        # GE-9: the named citizens serving this run and the wages paid for them (saved only when there are any).
+        self.citizens = ()
+        self.citizen_wages = 0
         # FY-34 / GE-3: opt-in fog of war: events out of sight are hidden until they arrive (saved only when on).
         self.fog = False
         # GE-4: the opt-in Compound Disaster boss (two more events at the end of the schedule; saved only when on).
@@ -142,9 +148,9 @@ class RunState:
 
     @property
     def off_records(self):
-        """A boss (GE-4), districts (GE-8) or custom-rules (E-6) run plays by different numbers, so it is kept off records,
-        ghosts, codes and the leaderboard."""
-        return bool(self.boss or self.layout is not None or self.tuning)
+        """A boss (GE-4), districts (GE-8), custom-rules (E-6) or citizens (GE-9) run plays by different numbers, so it is
+        kept off records, ghosts, codes and the leaderboard."""
+        return bool(self.boss or self.layout is not None or self.tuning or self.citizens)
 
     def _scenario_schedule(self):
         """The scenario's own list of events (twice over for an Extended Run)."""
@@ -205,6 +211,26 @@ class RunState:
         self.twist = key
         if self.layout is not None:  # GE-8: the starting units follow the twist
             self.layout = auto_layout(self.resilience_capacity, self.growth_capacity)
+        return True
+
+    # ---- GE-9: citizens ----------------------------------------------------------------------------
+    def set_citizens(self, keys):
+        """Takes up to three citizens, paying their wages now and refunding the previous ones first. Same rules as
+        set_omens. A citizen who cannot be paid is left out."""
+        if not self.can_change_options() or self.normalised:
+            return False
+        records = runstate.meta.get("citizens", {})
+        purse = self.resources + self.citizen_wages
+        chosen, paid = [], 0
+        for key in clean_citizens(keys):
+            if paid + wage(key, records) <= purse:
+                chosen.append(key)
+                paid += wage(key, records)
+        if tuple(chosen) == self.citizens and paid == self.citizen_wages:
+            return True
+        self.citizens, self.citizen_wages = tuple(chosen), paid
+        self.resources = purse - paid
+        self.starting_resources = self.resources
         return True
 
     # ---- GE-8: settlement districts -------------------------------------------------------------
@@ -471,7 +497,10 @@ class RunState:
     def growth_scale(self):
         """What a growth unit pays compared with the standard: GE-7's Famine curse halves it, E-6 can set it."""
         curse = CURSE_GROWTH_FACTOR if "famine" in self.curses else 1.0
-        return curse * (self.tuning["income"] / GROWTH_INCOME_PER_UNIT) if self.tuning else curse
+        income = self.tuning["income"] if self.tuning else GROWTH_INCOME_PER_UNIT
+        if "gambler" in self.citizens:  # GE-9
+            income += GAMBLER_BONUS_PER_UNIT
+        return curse * income / GROWTH_INCOME_PER_UNIT
 
     @property
     def aid_given(self):
@@ -676,7 +705,8 @@ class RunState:
         """Total damage reduction for one event: the general mitigation
         plus any category-specific specialization bonus, still capped at
         MAX_MITIGATION so nothing ever reaches full immunity."""
-        return min(MAX_MITIGATION, self.mitigation_fraction(event_type) + self.category_bonus(event_type) + self.emergency_bonus())
+        return min(MAX_MITIGATION, self.mitigation_fraction(event_type) + self.category_bonus(event_type) + self.emergency_bonus()
+                   + citizen_bonus(self.citizens, event_type))  # GE-9
 
     def damage_breakdown(self, event_type, severity):
         """E-18: base damage, the severity change, each mitigation source (in
@@ -693,10 +723,11 @@ class RunState:
             ("Category skill", category_skill_bonus(event_type, self._unlocked())),
             ("Societal memory", category_memory_bonus(event_type, self._memory())),
             ("Emergency action", self.emergency_bonus()),  # GE-6
+            ("Citizens", citizen_bonus(self.citizens, event_type)),  # GE-9
         ]
         general_raw = sources[0][1] + sources[1][1] + sources[2][1]
         general = min(MAX_MITIGATION, general_raw)
-        total = min(MAX_MITIGATION, general + sources[3][1] + sources[4][1] + sources[5][1])
+        total = min(MAX_MITIGATION, general + sum(amount for _, amount in sources[3:]))
         raw_total = sum(amount for _, amount in sources)
         return {
             "type": event_type,
@@ -746,6 +777,11 @@ class RunState:
         })
         if self.tuning and self.tuning["damage"] < 100:
             self.event_log[-1]["scale"] = self.tuning["damage"] / 100.0  # E-6: flawless is judged against the scaled base
+        fate = fates(self.citizens, self.event_log[-1], self.event_index) if self.citizens else {}  # GE-9
+        if fate:
+            self.event_log[-1]["citizens"] = fate
+            if fate.get("gambler") == "lost":
+                self.resources = max(0.0, self.resources - GAMBLER_LOSS)
         if insight and entry_is_flawless(self.event_log[-1]):
             self.event_log[-1]["insight"] = True  # GE-28: only a flawless defence at an insight event earns the double
         self.event_index += 1
@@ -811,6 +847,7 @@ class RunState:
                         **({"twist": self.twist} if self.twist != DEFAULT_TWIST else {}),
                         **({"omens": True} if self.omens else {}),
                         **({"insight": True} if self.insight else {}),
+                        **({"citizens": list(self.citizens)} if self.citizens else {}),  # GE-9
                         **({"fog": True} if self.fog else {}),  # FY-34
                         **({"curses": list(self.curses)} if self.curses else {}),
                         **({"boss": True} if self.boss else {}),
@@ -824,6 +861,16 @@ class RunState:
                 save_run_log_history(run_log_history)
                 runstate.highest_awarded_run = self.run_number
                 save_highest_awarded_run(runstate.highest_awarded_run)
+                if self.citizens and not easier:  # GE-9: their fates carry into later runs
+                    records, veterans = remember(runstate.meta.get("citizens", {}), self.event_log, self.citizens)
+                    runstate.meta["citizens"] = records
+                    save_meta()
+                    for key in veterans:
+                        person = CITIZENS[key]
+                        chronicle_note(
+                            "citizen", f"{person['name']} became a veteran {person['role'].lower()} and now asks no wage.",
+                            after=self.run_number,
+                        )
                 file_run_ghost(self)  # Z-3d
                 _chronicle_payout_notes(self)  # E-7: a memory that formed and a lesson that was finished
                 earn_monument(self)  # GE-30: a top-three score leaves a monument
@@ -840,7 +887,7 @@ class RunState:
                 # re-trigger these either.
                 if easier:  # E-6: an easier-than-standard run earns no achievement from its numbers
                     return True
-                if self.resources > self.starting_resources:
+                if self.resources > self.starting_resources + self.citizen_wages:  # GE-9: wages do not lower the bar
                     _note_achievement_progress(ever_profitable_run=True)
                 if self.growth_capacity >= 3 and self.growth_capacity > self.resilience_capacity:
                     _note_achievement_progress(ever_growth_heavy_run=True)

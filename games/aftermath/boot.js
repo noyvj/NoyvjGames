@@ -7,6 +7,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_rules.py",
   "aftermath_variants.py",
   "aftermath_custom.py",
+  "aftermath_citizens.py",
   "aftermath_boss.py",
   "aftermath_gauntlet.py",
   "aftermath_mystery.py",
@@ -91,6 +92,7 @@ async function main() {
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   await weeklyReady;
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

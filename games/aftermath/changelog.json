@@ -1,6 +1,10 @@
 [
   {
     "date": "2026-12-24",
+    "entry": "New: citizens. In the Modifiers panel, choose up to three named people from the shown pool before a run: specialists take a small wage and soften one kind of event, and the Gambler raises growth income but fails on every third event. Their deeds and setbacks are remembered; three deeds make a specialist a veteran who asks no wage. A run with citizens is kept off records and the leaderboard."
+  },
+  {
+    "date": "2026-12-24",
     "entry": "New: up to three named profiles, each with its own skill tree, history, pinned skills, achievements and save code. Open the save button, then Profile. The first profile is what you already had. Settings stay shared by the whole browser, and signed-in players keep the three account save slots instead."
   },
   {

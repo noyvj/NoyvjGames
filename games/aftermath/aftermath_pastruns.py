@@ -8,6 +8,7 @@ import aftermath_runstate as runstate
 from aftermath_bonuses import (
     DEFAULT_LOOK, entry_look, entry_seconds, fastest_run_number, format_duration, look_label,
 )
+from aftermath_citizens import CITIZENS, clean_citizens
 from aftermath_custom import clean_tuning, tuning_text
 from aftermath_persist import (
     RUN_NOTES_MAX, RUN_NOTE_MAX_CHARS, SETTLEMENT_NAME_MAX, run_log_history, save_meta, skill_tree_strength,
@@ -209,7 +210,7 @@ def new_record_run_indexes():
     for index, entry in enumerate(run_log_history):
         if not isinstance(entry, dict):
             continue  # a damaged stored entry never breaks the list
-        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts") or entry.get("tuning"):  # R-31 / GE-4 / GE-8: aided, boss and districts runs are never a record and set no bar
+        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts") or entry.get("tuning") or entry.get("citizens"):  # R-31 / GE-4 / GE-8 / E-6 / GE-9: a changed run is never a record and sets no bar
             continue
         score = entry.get("score", 0)
         if best is not None and score > best:
@@ -445,6 +446,7 @@ def _past_run_card(index, entry, is_record):
         f" · {run_mode_label(entry)}"
         + (f" · neighbour aid +{entry['neighbour_aid']:.0f}" if entry.get("neighbour_aid") else "")  # R-31
         + (f" · {look_label(entry_look(entry))}" if entry_look(entry) != DEFAULT_LOOK else "")  # GE-25
+        + (" · with " + ", ".join(CITIZENS[k]["name"] for k in clean_citizens(entry.get("citizens"))) if clean_citizens(entry.get("citizens")) else "")  # GE-9
         + (" · fog of war" if entry.get("fog") else "")  # FY-34
         + (f" · \U0001F525 {curse_text(entry['curses'])}" if curse_text(entry.get("curses")) else "")  # GE-7: bragging rights
         + (f" · \u23f1 {format_duration(entry_seconds(entry))}{' (fastest)' if run_number == fastest_run_number() else ''}" if entry_seconds(entry) is not None else "")  # GE-23
@@ -690,7 +692,7 @@ def toughest_survived_run_badge_earned():
     resources -- a personal-best-style marker for surviving a genuinely
     tough schedule, separate from the per-skill badges."""
     for entry in run_log_history:
-        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts") or entry.get("tuning"):  # R-31 / GE-4 / GE-8: does not count
+        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts") or entry.get("tuning") or entry.get("citizens"):  # R-31 / GE-4 / GE-8: does not count
             continue
         if entry.get("score", 0) > 0 and severity_label(average_severity(entry.get("event_log", []))) == "severe":
             return True
@@ -701,7 +703,7 @@ def toughest_badge_title():
     """E-9: the badge's tooltip. Earned: names the run and shows the raw and adjusted score;
     not yet: says what earns it."""
     for entry in run_log_history:
-        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts") or entry.get("tuning"):  # R-31 / GE-4 / GE-8 / E-6
+        if entry.get("neighbour_aid") or entry.get("boss") or entry.get("districts") or entry.get("tuning") or entry.get("citizens"):  # R-31 / GE-4 / GE-8 / E-6
             continue
         if entry.get("score", 0) > 0 and severity_label(average_severity(entry.get("event_log", []))) == "severe":
             return (
