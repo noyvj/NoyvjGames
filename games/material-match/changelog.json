@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-24",
+      "entry": "Material Match is complete for now: fourteen achievements that each show how close you are, and a Desktop layout with the shelf as the stage, the brief beside it and everything else in icons and a Menu."
+    },
+    {
+      "date": "2026-12-24",
       "entry": "Material Match has its front door and manual: an opening screen, a short tutorial you can skip, an About page with every source and a button that looks for the Wikipedia figures again, settings, a keyboard help card (press ?), optional soft sounds and a light theme."
     },
     {

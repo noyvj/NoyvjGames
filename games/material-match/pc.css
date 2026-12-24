@@ -1,0 +1,43 @@
+/* Material Match, Desktop boot only (loaded by pc.html). Everything is scoped to the pc layout, so the Classic page is
+   untouched. The shelf is the stage and scrolls on its own; the side column holds the brief, its parts and verdict, and
+   the workshop floor; the stats strip and the three goals sit above. The frame, windows and Menu come from
+   shared/pc-shell.css. */
+
+html[data-layout="pc"] #game { padding-bottom: 0.4rem; max-width: none; }
+#pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; padding-right: 9rem; }
+#pc-topbar > .game-toolbar { justify-content: flex-end; }
+#pc-topbar > h1 { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+#pc-stagebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.6rem; align-items: center; }
+#pc-stagebar #stats { margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#pc-stagebar #goals { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+#pc-stage > #shelf-panel { flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0; }
+html[data-layout="pc"] #tray { display: none; }
+/* The message line floats over the frame, which never scrolls, instead of being cut off under it. */
+html[data-layout="pc"] #toast.on { position: fixed; left: 50%; bottom: 4.2rem; transform: translateX(-50%); z-index: 200; margin: 0; max-width: 90vw; background: var(--panel); }
+html[data-layout="pc"] .shelf-list { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+
+#pc-body.pc-has-side { grid-template-columns: minmax(0, 1fr) clamp(21rem, 33vw, 32rem); }
+#pc-side { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+#pc-side > * { margin-top: 0; margin-bottom: 0; flex: 0 0 auto; }
+#pc-side .chapter-tab { flex-basis: 5.5rem; font-size: 0.75rem; }
+#pc-side .legend { font-size: 0.85rem; }
+
+html[data-layout="pc"] #story-toggle { top: 0.6rem !important; bottom: auto !important; left: auto !important; right: 12rem !important; }
+
+/* A window too narrow for the Desktop frame (someone opened pc.html on a phone): let the page scroll and stack. */
+@media (max-width: 959px) {
+  html[data-layout="pc"], html[data-layout="pc"] body { height: auto; overflow: auto; }
+  html[data-layout="pc"] #game { height: auto; overflow: visible; }
+  html[data-layout="pc"] #pc-topbar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "tools"; padding-right: 0; }
+  html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-start; }
+  html[data-layout="pc"] #pc-stagebar { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-stagebar #stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-layout="pc"] #pc-stagebar #goals { grid-template-columns: minmax(0, 1fr); }
+  html[data-layout="pc"] #pc-body { display: flex; flex-direction: column; }
+  html[data-layout="pc"] #pc-stage > #shelf-panel { flex: 0 0 auto; overflow: visible; }
+  html[data-layout="pc"] .shelf-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
+  html[data-layout="pc"] #pc-side { overflow: visible; }
+  html[data-layout="pc"] #pc-hintbar { display: none; }
+}

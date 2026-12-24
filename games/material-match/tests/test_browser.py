@@ -88,3 +88,20 @@ def test_an_achievement_is_announced_once(base):
         assert page.inner_text("#toast").strip() == "" and "(1/14)" in page.inner_text("#achievements-toggle-button")
         assert page.page_errors == []
         browser.close()
+
+
+def test_the_desktop_layout_plays_with_the_same_save_and_opens_windows(base):
+    with playwright_sync.sync_playwright() as p:
+        browser, page = open_game(p, base, 1280, 720)
+        put(page, "steel")
+        page.click("#check-button")
+        page.goto(base + "pc.html#play")
+        page.wait_for_function(READY, timeout=90000)
+        assert page.inner_text("#stat-cleared") == "1"
+        page.get_by_role("button", name="Materials Book").first.click()
+        assert page.is_visible("#book-list")
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#book-list")
+        assert page.evaluate("document.documentElement.scrollHeight") <= 720
+        assert page.page_errors == []
+        browser.close()

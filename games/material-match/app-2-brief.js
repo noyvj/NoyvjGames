@@ -143,7 +143,9 @@
         var b = button("slot" + (slot.done ? " done" : ""), "", function () {
           shownChapter = null;
           A.send({ action: "brief", id: slot.id });
-          $("brief-panel").scrollIntoView({ block: "start" });
+          // The Desktop frame never scrolls the page itself: only the side column goes back to the top.
+          if (window.NOYVJ_LAYOUT === "pc") $("brief-panel").parentNode.scrollTop = 0;
+          else $("brief-panel").scrollIntoView({ block: "start" });
         });
         b.setAttribute("aria-label", slot.label);
         b.title = slot.label;
