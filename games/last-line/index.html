@@ -185,6 +185,7 @@
           <button type="button" id="zoom-in-button" aria-label="Zoom in" data-testid="last-line-zoom-in">+</button>
           <button type="button" id="zoom-tower-button" data-testid="last-line-zoom-tower">Centre tower</button>
           <button type="button" id="preview-button" aria-pressed="false" data-testid="last-line-preview">Next maze</button>
+          <button type="button" id="routes-button" class="pc-only" aria-pressed="false" data-testid="last-line-routes">Gate routes</button>
         </div>
       </div>
       <div id="replay-bar" class="replay-bar" role="group" aria-label="Replay" hidden>
@@ -198,6 +199,7 @@
         <span class="key-item"><span class="key-cell c-bud" aria-hidden="true"></span> Budding: hedge grows there next</span>
         <span class="key-item"><span class="key-cell c-wither" aria-hidden="true"></span> Withering: it dies back next</span>
       </p>
+      <p id="routes-note" class="note pc-only" hidden></p>
       <p id="preview-note" class="note preview-note" hidden>Showing the maze the next wave will walk, after the hedge has moved.</p>
       <p id="board-message" class="note board-message"></p>
       <div id="result-card" class="result-card" hidden>
@@ -295,6 +297,7 @@
 <script src="app-zoom.js"></script>
 <script src="app-pc-menu.js"></script>
 <script src="app-pc-keys.js"></script>
+<script src="app-pc-routes.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="last-line"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

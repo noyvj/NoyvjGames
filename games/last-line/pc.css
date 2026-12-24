@@ -24,3 +24,6 @@ html[data-layout="pc"] .legend { font-size: 0.85rem; }
 .pad-menu .menu-item { text-align: left; min-height: 2.2rem; font-size: 0.85rem; }
 .tower-palette { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
 .palette-btn { min-height: 2.2rem; padding: 0.2rem 0.55rem; font-size: 0.82rem; }
+.route-under { fill: none; stroke: #000; stroke-width: 0.42; stroke-linejoin: round; opacity: 0.65; }
+.route-line { fill: none; stroke: var(--tower-ink); stroke-width: 0.24; stroke-linejoin: round; }
+.route-label { font: 800 1.15px system-ui, sans-serif; fill: #fff; stroke: #000; stroke-width: 0.28px; paint-order: stroke; }
