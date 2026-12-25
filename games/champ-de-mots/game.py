@@ -158,6 +158,7 @@ _PART_NAMES = (
     "champ_mine_path",
     "champ_mine_guide",
     "champ_mine_crate",
+    "champ_mine_student",
     "champ_renderer",
     "champ_desk",
     "champ_setup",

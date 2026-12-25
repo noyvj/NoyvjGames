@@ -80,6 +80,7 @@ const CHAMP_PY_MODULES = [
   "champ_mine_path.py",
   "champ_mine_guide.py",
   "champ_mine_crate.py",
+  "champ_mine_student.py",
   "champ_renderer.py",
   "champ_desk.py",
   "champ_setup.py",
