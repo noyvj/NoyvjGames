@@ -67,6 +67,12 @@
       "by": "U.S. Code of Federal Regulations",
       "url": "https://www.ecfr.gov/current/title-10/section-431.196",
       "note": "Component figures in the Parts catalogue (dated copy in data/components.json). U.S. government regulation, public domain."
+    },
+    {
+      "title": "Utility frequency",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Utility_frequency",
+      "note": "Frequency falls when load outruns generation and rises when generation outruns load (Fault tracing panel)."
     }
   ],
   "inspiration": [],

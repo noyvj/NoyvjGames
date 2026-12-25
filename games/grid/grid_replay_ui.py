@@ -51,6 +51,8 @@ def make_code(state=None):
         return None, "Runs that took a gift of spare capacity have no replay code."
     if getattr(state, "convert_bonus", 0):
         return None, "Runs with unit-puzzle bonuses have no replay code."
+    if state.fault_bonus:
+        return None, "Runs with fault-tracing bonuses have no replay code."
     if state.seasons_on:
         return None, "Runs played with seasons have no replay code."
     if any(state.new_built.values()):
