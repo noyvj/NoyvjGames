@@ -1,0 +1,41 @@
+{
+  "game": "the-quiet-program",
+  "updated": "2026-12-25",
+  "research": [
+    {
+      "title": "Routing",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Routing",
+      "read": "2026-12-25",
+      "note": "The About page note on what routing and routing tables are. The About panel also reads this article's summary live when it is opened and shows the day it was read."
+    },
+    {
+      "title": "Packet switching",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Packet_switching",
+      "read": "2026-12-25",
+      "note": "The About page note on Paul Baran, Donald Davies and data passed along in addressed blocks."
+    },
+    {
+      "title": "FidoNet",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/FidoNet",
+      "read": "2026-12-25",
+      "note": "The About page note on store-and-forward mail between bulletin boards over telephone lines. Also read live when the About panel is opened."
+    }
+  ],
+  "inspiration": [],
+  "other": [
+    {
+      "title": "Pyodide",
+      "by": "The Pyodide project",
+      "url": "https://pyodide.org/",
+      "note": "Runs the game's Python rules in the browser through WebAssembly (version 0.26.4, loaded from a CDN), so the game needs no server of its own and no build step."
+    },
+    {
+      "title": "Generated sound (Web Audio)",
+      "by": "this project",
+      "note": "The optional chimes for achievements and finished levels are generated in code with the browser's Web Audio API, from plain sine tones. Sound is off unless you turn it on; there are no audio files and nothing is downloaded."
+    }
+  ]
+}
