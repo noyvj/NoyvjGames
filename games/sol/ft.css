@@ -95,3 +95,6 @@ html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !imp
 .ft-sticker { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.76rem; border: 2px solid #c9a44a; border-radius: 10px; padding: 0.3rem; }
 .ft-sticker span:first-child { font-size: 1.4rem; }
 .ft-sticker.ft-blank { border: 2px dashed #4a5170; opacity: 0.75; }
+.ft-web { list-style: none; padding: 0; margin: 0; }
+.ft-node { border-left: 3px solid #4a5170; padding: 0.15rem 0 0.15rem 0.6rem; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.ft-node-has { border-left-color: #8fe0a8; }
