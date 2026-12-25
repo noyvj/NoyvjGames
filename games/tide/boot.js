@@ -59,6 +59,7 @@ const TIDE_PY_MODULES = [
   "tide_gears.py",
   "tide_section.py",
   "tide_coast3d.py",
+  "tide_weekly.py",
   "tide_renderer.py",
   "tide_loading.py",
   "tide_actions.py",
@@ -86,6 +87,15 @@ if (window.NoyvjDifficulty) {
   window.NoyvjDifficulty.onChange(function (change) { if (change.game === "tide") tideApplyDifficulty(); });
   document.documentElement.setAttribute("data-tide-difficulty", window.NoyvjDifficulty.get("tide"));
 }
+
+// FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -120,6 +130,10 @@ async function main() {
   window.CHANGELOG_JSON = changelogJson;
   window.SPECIMENS_JSON = await fetch("data/specimens.json").then((response) => (response.ok ? response.text() : undefined));
   window.SEA_LEVEL_JSON = await fetch("data/sea_level_pathways.json").then((response) => (response.ok ? response.text() : undefined));
+  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
+  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  await weeklyReady;
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

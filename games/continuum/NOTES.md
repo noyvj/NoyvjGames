@@ -1043,3 +1043,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: the existing diorama is enough. Say yes and the item is ticked done; say "new map" to build the flat map.
 - **La67** Continuum: Lantern keeper walking mode (R4-PO-1) and collectable robot caretakers (R4-PO-4). Both need 3D art direction.
   Decision: defer both.
+
+## FY-D6 Weekly challenge (2026-12-25)
+
+`continuum_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `continuum_tribal_sprint`: the Tribal era sprint ends with any medal. Taking it on starts the sprint only while the city is at season 1; the city is set aside as for any sprint.
+
+A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.

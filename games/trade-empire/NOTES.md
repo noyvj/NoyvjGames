@@ -815,3 +815,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 
 - **La60** Trade Empire: ship minds (R4-PE-5). How should ship minds differ from the existing Fleet Captains?
   Decision: fold the minds into the captains rather than adding a second system.
+
+## FY-D6 Weekly challenge (2026-12-25)
+
+`trade_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `trade_empire_ore_to_alloy`: the Chain Builder puzzle Ore to Alloy is locked in at silver or gold in the week (an older medal does not count on its own). Taking it on opens the puzzle only before anything was sold.
+
+A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.

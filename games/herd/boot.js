@@ -43,6 +43,7 @@ const HERD_PY_MODULES = [
   "herd_summary.py",
   "herd_modes.py",
   "herd_week.py",
+  "herd_weekly.py",
   "herd_renderer.py",
   "herd_loading.py",
   "herd_handlers_play.py",
@@ -52,6 +53,15 @@ const HERD_PY_MODULES = [
   "herd_desk.py",
   "herd_more.py",
 ];
+
+// FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -91,6 +101,10 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
+  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  await weeklyReady;
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
 
   // R4-PH: the More to do panel (field notebook and the rest), added after the game so the page is ready.

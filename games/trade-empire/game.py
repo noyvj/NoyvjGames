@@ -99,6 +99,7 @@ _PART_NAMES = (
     "trade_summary",
     "trade_charter_ui",
     "trade_chain_ui",
+    "trade_weekly",
     "trade_modes",
     "trade_savestate",
     "trade_loadparts",

@@ -658,3 +658,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 
 ## R4-TI and R4-PI: the Harbour section (2026-12-25)
 TI-1 to 15 and PI-1, 3 to 9, 11 to 15, 17 to 20, 23, 26 to 30 built, one commit each. Left out: PI-2, 10, 16, 22, 24, 25 (waiting on the owner) and PI-21 (needs a server endpoint). Real-world figures: sea-level pathways from `data/sea_level_pathways.json` (IPCC AR6 Table 9.9) and pH 8.15 to 8.05 (Wikipedia, "Ocean acidification", read 2026-12-25). Signal flags are the harbour's own code, not the international one.
+
+## FY-D6 Weekly challenge (2026-12-25)
+
+`tide_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `tide_first_tide_par`: the First Tide Harbor Trial finished at par (119) or better. Taking it on presses Play for an untouched run (`tide_trials.press_play`); a run under way is left alone.
+
+A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.

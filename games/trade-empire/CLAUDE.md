@@ -97,6 +97,7 @@ The old 402 KB `game.py`, the 118 KB `index.html` and `style.css` were cut into 
 | `trade_summary.py` | 10 KB | The summary panel: trends, throughput, colony overview, route profitability, share result. |
 | `trade_charter_ui.py` | 11 KB | The charter panel, the crest, the ribbon, the captains panel. |
 | `trade_chain_ui.py` | 12 KB | Chain Builder page: signature, panel render, level select. |
+| `trade_weekly.py` | 3 KB | FY-D6 weekly challenge (Ore to Alloy at silver) over `shared/weekly.py`; `trade_handlers_modes` hands it `chain_enter`. Shows only in this game's hub week, never touches a save; rules in `NOTES.md`, tests `tests/test_weekly.py`. |
 | `trade_modes.py` | 6 KB | The Modes screen (GN-17): the ladder of game modes and its render. |
 | `trade_savestate.py` | 11 KB | get_state(): everything that goes into a save. |
 | `trade_loadparts.py` | 20 KB | The per-feature loaders that read a save back (guild, career, charter, blackout, expedition, Meridian, Cartel, hub, blueprints, exchange, weather, captains, records, ghost). |

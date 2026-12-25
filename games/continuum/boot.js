@@ -94,11 +94,21 @@ const ENGINE_MODULES = [
   "continuum_lantern.py",
   "continuum_advance.py",
   "continuum_advisors.py",
+  "continuum_weekly.py",
   "continuum_renderer.py",
   "continuum_watch.py",
   "continuum_inspect.py",
   "continuum_setup.py",
 ];
+
+// FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -149,6 +159,10 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
+  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  await weeklyReady;
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
 
   if (window.GameTutorial) {

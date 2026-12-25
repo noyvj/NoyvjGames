@@ -39,6 +39,7 @@ from herd_family import render_family_story
 from herd_profile import render_profile
 from herd_modes import render_modes
 from herd_summary import report_card_html
+from herd_weekly import sync_weekly
 
 
 def render():
@@ -180,3 +181,4 @@ def render():
     render_audit()
     render_modes()
     render_sandbox()
+    sync_weekly(render)  # FY-D6: the weekly challenge card, when this is this game's week

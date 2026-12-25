@@ -14,6 +14,7 @@ from trade_modes import (
 from trade_renderer import render
 from trade_sandbox import _reset_running_tables, _sandbox_notify_page, _sandbox_set_real_aside
 from trade_uikit import show_notice_toast
+import trade_weekly
 
 
 def crisis_enter(crisis_id):
@@ -68,6 +69,9 @@ def chain_enter(puzzle_id):
     render()
     _sandbox_notify_page()
     return True
+
+
+trade_weekly.open_puzzle = chain_enter  # FY-D6: trade_weekly is earlier in the list, so it is handed the function
 
 
 def chain_leave():

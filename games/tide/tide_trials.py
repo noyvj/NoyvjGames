@@ -223,6 +223,12 @@ def set_start_handler(handler):
     _trials_ui["start_handler"] = handler
 
 
+def press_play(trial_id):
+    """FY-D6: the same as pressing Play on the trial map, for an earlier module. False before game.py has given the handler."""
+    handler = _trials_ui.get("start_handler")
+    return bool(handler and handler(trial_id))
+
+
 # ---- the board -------------------------------------------------------------------------------------------------------
 def trial_status_text():
     state = runstate.state

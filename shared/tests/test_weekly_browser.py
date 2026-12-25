@@ -164,6 +164,15 @@ def test_the_card_on_a_phone_has_no_sideways_scroll_and_follows_the_light_theme(
     assert h.page.locator(".noyvj-weekly-toggle").get_attribute("aria-expanded") == "false"      # a phone starts with the card folded
 
 
+def test_the_card_starts_folded_on_the_desktop_layout_and_opens_on_request(harness):
+    h = open_page(harness, size=(1366, 768))
+    h.page.evaluate("(s) => { window.NOYVJ_LAYOUT = 'pc'; NoyvjWeekly.setSchedule(s); NoyvjWeekly.mountBanner('alpha'); }", FIXED)
+    toggle = h.page.locator(".noyvj-weekly-toggle")
+    assert toggle.get_attribute("aria-expanded") == "false" and "Alpha: one" in toggle.inner_text()
+    toggle.click()
+    assert toggle.get_attribute("aria-expanded") == "true" and h.page.locator("#noyvj-weekly-panel").is_visible()
+
+
 # ---- the hub card -----------------------------------------------------------------------------
 HUB_INIT = "for (const k of ['hub-onboarding-seen','hub_tour_seen','tutorial-seen:hub']) localStorage.setItem(k,'1');"
 

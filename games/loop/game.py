@@ -94,6 +94,7 @@ _PART_NAMES = (
     "loop_landfill",
     "loop_daily",
     "loop_puzzles",
+    "loop_weekly",
     "loop_autopilot",
     "loop_runoptions",
     "loop_slots",

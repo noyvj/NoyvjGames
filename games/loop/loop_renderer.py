@@ -48,6 +48,7 @@ from loop_summaries import (
     rival_status_text, secret_text, shock_banner_text, shock_status_text,
 )
 from loop_visual_maps import render_visual_views
+from loop_weekly import sync_weekly
 
 
 def render():
@@ -407,3 +408,4 @@ def render():
     render_best_ghost()
     render_puzzle()  # GH-6: last, so it can switch off what a puzzle does not offer
     _notify_rendered()
+    sync_weekly(render)  # FY-D6: the weekly challenge card, when this is this game's week
