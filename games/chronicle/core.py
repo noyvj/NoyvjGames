@@ -84,7 +84,7 @@ def _blank_state():
             "dsession": None, "day": 0, "rfeedback": None, "earned": [], "bookmarks": [],
             "notes": {}, "pins": [], "marks": {}, "practice": {},
             "restores": [], "classrun": None,
-            "boards": {}, "turns": {}}
+            "boards": {}, "turns": {}, "dug": set()}
 
 
 def reset_engine():

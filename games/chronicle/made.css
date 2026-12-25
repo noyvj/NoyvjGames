@@ -72,3 +72,9 @@ html[data-sleep="true"] #tray .card { width: 100%; max-width: none; }
 button.vault-case { background: transparent; border: 1px solid transparent; padding: 0; width: 48px; height: 48px; }
 button.vault-case:hover { border-color: #f4d98a; }
 .vault-art { width: 46px; height: 44px; }
+.dig-layer h3 { margin: 0.7rem 0 0.3rem; font-size: 0.9rem; }
+.dig-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 3.4rem)); gap: 3px; }
+button.dig-tile { padding: 0; border: 1px solid transparent; background: transparent; aspect-ratio: 1; min-width: 0; line-height: 0; }
+button.dig-tile:hover { border-color: var(--hover-edge); }
+.dig-tile svg { width: 100%; height: 100%; }
+@media (min-width: 700px) { .dig-grid { grid-template-columns: repeat(8, 3.4rem); } }

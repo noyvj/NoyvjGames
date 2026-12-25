@@ -71,6 +71,7 @@
     <button id="case-toggle-button" type="button" aria-expanded="false" aria-controls="case-panel">Case file</button>
     <button id="pair-toggle-button" type="button" aria-expanded="false" aria-controls="pair-panel">With a friend</button>
     <button id="vault-toggle-button" type="button" aria-expanded="false" aria-controls="vault-panel">Vault</button>
+    <button id="dig-toggle-button" type="button" aria-expanded="false" aria-controls="dig-panel">Dig site</button>
     <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
     <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
     <button id="sleep-toggle-button" type="button" aria-pressed="false">Bed mode</button>
@@ -175,6 +176,13 @@
     <p class="note">A case lights up for everything you have found. Press one to look.</p>
     <div id="vault-about" aria-live="polite"></div>
     <div id="vault-room"></div>
+  </section>
+
+  <section id="dig-panel" class="panel" hidden aria-labelledby="dig-heading">
+    <h2 id="dig-heading">Dig site</h2>
+    <p class="note">The newest century is on top and the oldest lies deepest. Press a square to dig. Nothing runs out and there is no wrong square.</p>
+    <p id="dig-said" class="message-line" role="status"></p>
+    <div id="dig-body"></div>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -525,6 +533,7 @@
 <script src="app-26-calm.js"></script>
 <script src="app-27-cases.js"></script>
 <script src="app-28-vault.js"></script>
+<script src="app-29-dig.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -549,6 +558,7 @@
       { toggle: "case-toggle-button", panel: "case-panel" },
       { toggle: "pair-toggle-button", panel: "pair-panel" },
       { toggle: "vault-toggle-button", panel: "vault-panel" },
+      { toggle: "dig-toggle-button", panel: "dig-panel" },
       { toggle: "logic-toggle-button", panel: "logic-panel" },
       { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },

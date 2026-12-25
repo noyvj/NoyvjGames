@@ -58,6 +58,7 @@ import json
 import account as ac
 import myth as mq
 import classrun
+import dig
 import play
 import progress
 import puzzles
@@ -83,7 +84,7 @@ from actions import (_Bad, _act_account_answer, _act_account_check, _act_account
 
 
 # the later features: each module has ACTIONS, READERS, view(cset), saved() and merge(data)
-EXTRAS = (progress, shelf, classrun, play, puzzles)
+EXTRAS = (progress, shelf, classrun, play, puzzles, dig)
 _READERS = {name: fn for mod in EXTRAS for name, fn in mod.READERS.items()}
 
 READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes", "card", "index"} | set(_READERS)

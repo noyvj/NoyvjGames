@@ -334,3 +334,33 @@ def test_a_code_that_was_changed_or_forged_does_not_read(p, g, sample):
     for bad in (code[:-1], code.replace("CH2", "CH3"), puzzles.pair_code(forged), "", None, "CH2.zz.1.------.000000.0000"):
         assert puzzles.read_code(bad) is None, bad
     assert p.call("pair_join", code="nonsense")["ok"] is False
+
+
+# ---- CLP-24: the dig site --------------------------------------------------------------------------------------------
+
+def dig_all(p, layer):
+    for tile in range(len(layer["tiles"])):
+        r = p.call("dig", century=layer["century"], tile=tile)
+        assert r["ok"]
+    return r["view"]
+
+
+def test_digging_opens_older_layers_and_labels_only_what_was_found(p, g, sample):
+    S["sets"][sample.id]["learned"].add("e-kennedy")
+    d = p.call("boot")["view"]["dig"]
+    assert [x["century"] for x in d["layers"]] == [1900, 1800, 1700] and d["total"] == len(sample.events)
+    assert [x["open"] for x in d["layers"]] == [True, False, False] and d["layers"][1]["tiles"] == []
+    assert p.call("dig", century=1700, tile=0)["ok"] is False
+    view = dig_all(p, d["layers"][0])
+    top = view["dig"]["layers"][0]
+    assert top["found"] == top["total"] and view["dig"]["layers"][1]["open"]
+    titles = [t["artefact"]["title"] for t in top["tiles"] if t["artefact"]]
+    assert titles.count(None) == len(titles) - 1 and "President Kennedy is shot in Dallas" in titles
+    assert view["understood"]["total"] == view["set"]["found"] and view["understood"]["counts"]["dig"] == top["total"]
+    assert view["set"]["found"] == 3          # digging adds nothing to the archive (Kennedy, a moment, a person, a place)
+    saved = state_json(g)
+    reload(g, saved)
+    assert p.call("boot")["view"]["dig"]["layers"][0]["found"] == top["total"]
+    g.reset_engine()
+    g.load_state({"dug": ["presidents-sample:1900:0", "presidents-sample:1900:999", "x:1:1", 5, "a"]})
+    assert S["dug"] == {"presidents-sample:1900:0"}

@@ -270,3 +270,18 @@ def test_vault(base, width, height):
         page.click("#vault-about button >> text=Open in the archive")
         assert page.locator("#archive-panel").is_visible() and no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_dig_site(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#dig-toggle-button")
+        top = page.locator("#dig-body .dig-grid").first.locator(".dig-tile")
+        for i in range(top.count()):
+            top.nth(i).click()
+        assert page.locator("#dig-body .dig-grid").count() == 2          # the next layer opened
+        assert "Artefacts dug up: " in page.inner_text("#dig-body") and page.inner_text("#dig-said")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
