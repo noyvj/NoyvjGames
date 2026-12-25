@@ -284,7 +284,7 @@ def _number_list(raw, fallback):
     return list(raw)
 
 
-RECAP_EXTRA_KEYS = ("upkeep", "neighbour_earned", "neighbour_paid")
+RECAP_EXTRA_KEYS = ("upkeep", "neighbour_earned", "neighbour_paid", "parts_income", "map_pushback")
 
 
 def _load_round_recap(raw):

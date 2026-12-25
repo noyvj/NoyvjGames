@@ -1,6 +1,8 @@
 """QA-2 regressions: a hand-edited save never leaves a grid that cannot be drawn or saved, and a load never keeps the
 previous run's supply history."""
 import json
+import re
+from pathlib import Path
 
 import pytest
 
@@ -42,6 +44,13 @@ def test_leaving_a_campaign_level_in_the_sandbox_stays_in_the_sandbox(game_env):
     assert not game_env.state.campaign_level and isinstance(game_env.state, game.SandboxGridState)
     game.on_cycle_scenario()  # crashed with "no attribute 'balance'" when a real grid had slipped in
     assert isinstance(game_env.state, game.SandboxGridState)
+
+
+def test_every_money_line_a_round_hook_books_survives_a_save(game_env):
+    booked = set()
+    for path in Path(__file__).resolve().parents[1].glob("grid_*.py"):
+        booked |= set(re.findall(r'note_money\(state, "(\w+)"', path.read_text(encoding="utf-8")))
+    assert booked and booked <= set(game_env.module.RECAP_EXTRA_KEYS)
 
 
 def test_a_damaged_legacy_line_is_dropped(game_env):

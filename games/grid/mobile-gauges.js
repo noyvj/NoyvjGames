@@ -64,6 +64,10 @@
     const gauge = GAUGES[key];
     Sheet.open(gauge.name, (body) => {
       const data = View.data;
+      if (!data) { // the game engine is still loading
+        body.replaceChildren(View.el("p", null, "Still loading. Try again in a moment."));
+        return;
+      }
       const past = gauge.past(data).reverse();
       const list = View.el("ul", "m-gauge-values");
       for (const [number, value] of past) list.appendChild(View.el("li", null, `Round ${number}: ${value}`));
