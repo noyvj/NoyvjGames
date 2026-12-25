@@ -9,7 +9,7 @@ from reach import explore, route_to, unused
 T = make_story("a", [
     scene("a", 1, [["Ilse", "Hello."]], [pick("Pay", "b", {"fairness": 1}, "paid"), pick("Wait", "b", {"reservoir": -2}, harms="dev")], facts={"x": 1}),
     scene("b", 2, [["Hamid", "Well?"]], [pick("Share", "end-share", needs=["min", "fairness", 1]), pick("Keep", "end-keep"),
-                                        pick("Own up", "end-own", needs=["flag", "nope"])], facts={"x": 1}),
+                                         pick("Own up", "end-own", needs=["flag", "nope"])], facts={"x": 1}),
 ], {"end-share": {"title": "Shared", "text": ["."]}, "end-keep": {"title": "Kept", "text": ["."]}, "end-own": {"title": "Owned", "text": ["."]}})
 
 
