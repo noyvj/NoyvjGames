@@ -231,3 +231,43 @@ def money_body(state):
 
 
 section("money", "works", "Money flow", "Where each season's funds go: fishing, upkeep, walls, reduction and the rest.", money_body)
+
+
+# ---- R4-TI-13 pH explainer ----------------------------------------------------
+# Real figures: "Between 1950 and 2026, the average pH of the ocean surface fell from approximately 8.15 to 8.05" and
+# "a change of one in pH unit is equivalent to a tenfold change in hydrogen ion concentration"
+# (Wikipedia, "Ocean acidification", read 2026-12-25). The game's acidity meter is its own scale; the pH shown for it is
+# an illustration: 0 on the meter is 8.05 and each 10 points is 0.1 pH lower.
+PH_TODAY, PH_EARLIER = 8.05, 8.15
+PH_SOURCE = "https://en.wikipedia.org/wiki/Ocean_acidification"
+
+
+def game_ph(acidity):
+    return PH_TODAY - max(0.0, acidity) * 0.01
+
+
+def ph_line(ph):
+    ratio = 10 ** (PH_EARLIER - ph)
+    return f"pH {ph:.2f}: {ratio:.2f} times the hydrogen ions of the 1950 average ({PH_EARLIER})."
+
+
+def ph_body(state):
+    ph = game_ph(state.acidity)
+    return (note(f"Your water, on the game's illustrative scale: {ph_line(ph)}")
+            + '<label for="hb-ph-slider">Try a pH (lower is more acidic)</label>'
+            + f'<input type="range" id="hb-ph-slider" min="6.15" max="8.15" step="0.05" value="8.15" data-live="ph:slide">'
+            + f'<p id="hb-ph-readout" class="comparison-message" role="status">{ph_line(PH_EARLIER)}</p>'
+            + note("Each whole step down the scale is ten times more hydrogen ions: 7.15 is 10 times, 6.15 is 100 times.")
+            + note(f"Real figures: the ocean surface averaged about {PH_EARLIER} in 1950 and about {PH_TODAY} now "
+                   f'(<a href="{PH_SOURCE}" target="_blank" rel="noopener">Wikipedia, Ocean acidification</a>, read 2026-12-25).'))
+
+
+def ph_live(name, value):
+    try:
+        ph = float(value)
+    except ValueError:
+        ph = PH_EARLIER
+    return "hb-ph-readout", ph_line(max(6.0, min(8.3, ph)))
+
+
+section("ph", "works", "What acidity means: the pH scale", "A small pH change is a big deal, because the scale counts in tenfold steps.", ph_body, live=ph_live)

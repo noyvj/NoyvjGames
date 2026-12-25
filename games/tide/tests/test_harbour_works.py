@@ -152,3 +152,10 @@ def test_money_flow_shows_where_the_season_went(game_env):
     assert flow["Crew, heritage, bracing and deals"] == -60 and "spend" not in state.harbour
     game_env.module.render()
     assert "Walls and wetlands: spent 30" in game_env.elements["hb-money-body"].innerHTML
+
+
+def test_ph_explainer_shows_tenfold_steps(game_env):
+    m = game_env.module
+    assert m.ph_line(7.15) == "pH 7.15: 10.00 times the hydrogen ions of the 1950 average (8.15)."
+    assert m.handle_harbour_live("ph:slide", "6.15") is True
+    assert m.game_ph(0) == 8.05 and round(m.game_ph(10), 2) == 7.95
