@@ -63,3 +63,16 @@
 @keyframes batpass { from { left: 0; top: 4%; } 50% { top: 22%; } to { left: calc(100% - 1.4rem); top: 6%; } }
 @media (prefers-reduced-motion: reduce) { [data-night="true"] #plot-grid::after, [data-night="true"] #plot-grid .plot-tile::after { animation: none; } }
 html.reduce-motion[data-night="true"] #plot-grid::after, html.reduce-motion[data-night="true"] #plot-grid .plot-tile::after { animation: none; }
+/* R4-PC-10 Gothic Hollow: twisted dark woods, a raven and lantern light. Same rules, another look. */
+[data-level="gothic_hollow"] #plot-grid { position: relative; background: radial-gradient(circle at 50% 45%, #3a2b18 0%, #141019 55%, #07060b 100%); border: 3px solid #2a1f2f; border-radius: 40% 40% 10px 10px / 8% 8% 10px 10px; padding: 14px 8px 8px; }
+[data-level="gothic_hollow"] #plot-grid .plot-tile {
+  border-radius: 46% 54% 40% 60% / 58% 44% 56% 42%; color: #f2e9d8; box-shadow: inset 0 0 0 100px rgba(28, 14, 34, 0.48), 0 0 10px rgba(255, 176, 70, 0.18);
+  background-image: radial-gradient(circle at 50% 50%, rgba(255, 180, 80, 0.4), transparent 62%);
+}
+[data-level="gothic_hollow"] #plot-grid .plot-tile:nth-child(7n + 3) { background-image: radial-gradient(circle at 50% 50%, rgba(255, 205, 110, 0.85), transparent 68%); animation: lantern 3.8s ease-in-out infinite alternate; }
+[data-level="gothic_hollow"] #plot-grid .plot-tile:nth-child(3n) { border-radius: 58% 42% 60% 40% / 42% 56% 44% 58%; }
+[data-level="gothic_hollow"] #plot-grid::before { content: "\1F426\200D\2B1B"; position: absolute; top: -6px; left: 8%; font-size: 1.3rem; pointer-events: none; }
+[data-level="gothic_hollow"] #plot-grid::after { content: "\1F3EE"; position: absolute; top: -8px; right: 8%; font-size: 1.3rem; pointer-events: none; filter: drop-shadow(0 0 8px #ffb046); }
+@keyframes lantern { from { filter: brightness(0.9); } to { filter: brightness(1.15); } }
+@media (prefers-reduced-motion: reduce) { [data-level="gothic_hollow"] #plot-grid .plot-tile { animation: none !important; } }
+html.reduce-motion[data-level="gothic_hollow"] #plot-grid .plot-tile { animation: none !important; }

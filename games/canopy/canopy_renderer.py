@@ -914,6 +914,7 @@ def render():
     if root is not None and hasattr(root, "setAttribute"):
         root.setAttribute("data-quiet", "true" if runstate.quiet_grove else "false")
         root.setAttribute("data-night", "true" if night_on() else "false")  # R4-PC-2
+        root.setAttribute("data-level", runstate.current_level or "")  # R4-PC-10: a level may bring its own look
     render_grid()
     render_panel()
     render_plot_note_input()  # B-24

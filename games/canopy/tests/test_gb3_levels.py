@@ -299,9 +299,9 @@ def test_ranger_trail_needs_income_as_well_as_standing_value(game_env):
 
 def test_levels_progress_text(game_env):
     m = game_env.module
-    assert m.levels_progress_text() == "0 of 15 levels complete"
+    assert m.levels_progress_text() == "0 of 16 levels complete"
     m.record_level_result("wren_hollow", 30, "30 ticks")
-    assert m.levels_progress_text() == "1 of 15 levels complete"
+    assert m.levels_progress_text() == "1 of 16 levels complete"
 
 
 # --- save state -------------------------------------------------------------------------------------------------

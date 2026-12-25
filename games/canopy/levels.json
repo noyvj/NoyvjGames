@@ -37,6 +37,8 @@
       "unlock_text": "Complete any 5 levels first" },
     { "id": "spirits_walk", "title": "The Spirit's Walk", "kind": "mode", "better": "lower", "unit": "ticks",
       "blurb": "A story level: the forest spirit sets you six small tasks and narrates each one.", "requires_count": 10,
-      "unlock_text": "Complete any 10 levels first" }
+      "unlock_text": "Complete any 10 levels first" },
+    { "id": "gothic_hollow", "title": "Gothic Hollow", "kind": "level", "better": "lower", "unit": "ticks",
+      "blurb": "Twisted dark woods, ravens and lantern light. The same rules: reach 110 a plot.", "requires": ["wren_hollow"] }
   ]
 }
