@@ -5,8 +5,9 @@ import math
 import sol_runstate as runstate
 from sol_codex import goals_list
 from sol_econ import (
-    PRICE_SUM_CAP, current_trade_destination, generator_cost, purchase_plan, recycler_cost, research_effect, research_node_cost,
-    research_node_status, sky_city_local_cost, sky_city_mars_cost, trade_route_cost, update_ecology_display,
+    PRICE_SUM_CAP, current_trade_destination, generator_cost, purchase_plan, recycler_cost, research_node_cost,
+    research_node_status, sky_city_local_cost, sky_city_mars_cost, sky_city_mars_total,
+    trade_route_cost, update_ecology_display,
     update_generator_display, update_sky_city_display,
 )
 from sol_ft import factor, home_world, prefs, view, world_open
@@ -151,15 +152,10 @@ def cheapest_fix(planet, shortfall):
     for sender in open_worlds():
         if sender == planet or routes > 20:
             continue
-        have = planet_state[sender]["trade_routes"].get(planet, 0)
-        base = PLANETS[sender]
-        price = sum(
-            math.ceil(base["trade_route_base_cost"] * base["trade_route_cost_growth"] ** (have + i)
-                      * (1.0 - research_effect("route_discount")) * factor("route_cost", sender))
-            for i in range(routes))
+        price = sum(trade_route_cost(sender, planet, i) for i in range(routes))
         options.append((price, planet_state[sender]["resource_count"] >= price,
                         f"send {routes} trade route{'s' if routes > 1 else ''} from {name_of(sender)} "
-                        f"({price} {base['resource_name']})"))
+                        f"({price} {PLANETS[sender]['resource_name']})"))
     affordable = [option for option in options if option[1]]
     return min(affordable or options, key=lambda option: option[0])[2]
 
@@ -191,7 +187,7 @@ def _waits(planet):
         waits["buy-trade-route-button"] = wait_text(trade_route_cost(planet, destination), have, rate)
     if planet in GAS_GIANT_BODIES:
         count, local = purchase_plan(planet, "sky")
-        mars = sum(sky_city_mars_cost(planet, i) for i in range(count))
+        mars = sky_city_mars_total(planet, count)
         if planet_state["Mars"]["resource_count"] >= mars:
             waits["buy-sky-city-button"] = wait_text(local, have, rate)
         else:

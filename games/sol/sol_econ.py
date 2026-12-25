@@ -191,11 +191,12 @@ def recycler_cost(planet, extra=0):
     )
 
 
-def trade_route_cost(planet, destination):
+def trade_route_cost(planet, destination, extra=0):
+    """The price of the next route (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = min(planet_state[planet]["trade_routes"].get(destination, 0), _PRICE_COUNT_CAP)
+    count = min(planet_state[planet]["trade_routes"].get(destination, 0) + extra, _PRICE_COUNT_CAP)
     return math.ceil(
         cfg["trade_route_base_cost"] * (cfg["trade_route_cost_growth"] ** count)
         * (1.0 - research_effect("route_discount")) * factor("route_cost", planet)
@@ -216,6 +217,11 @@ def sky_city_mars_cost(planet, extra=0):
     cfg = PLANETS[planet]
     count = min(planet_state[planet]["sky_city_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(cfg["sky_city_mars_base_cost"] * (cfg["sky_city_mars_cost_growth"] ** count))
+
+
+def sky_city_mars_total(planet, count):
+    """The Mars share of the next `count` Sky Cities."""
+    return sum(sky_city_mars_cost(planet, i) for i in range(count))
 
 
 PURCHASE_CAP = 200  # the most "Max" buys in one press
@@ -392,7 +398,7 @@ def update_sky_city_display(planet):
     document.getElementById(_dom_id(planet, "sky-city-bonus")).innerText = str(bonus_pct)
     count, total = purchase_plan(planet, "sky")
     what = "City" if count == 1 else f"{count} Cities"
-    mars = sum(sky_city_mars_cost(planet, i) for i in range(count))
+    mars = sky_city_mars_total(planet, count)
     document.getElementById(_dom_id(planet, "buy-sky-city-button")).innerText = (
         f"{what} ({total} {cfg['resource_name']} + {mars} {PLANETS['Mars']['resource_name']})"
     )
@@ -486,9 +492,9 @@ def update_research_node_flags():
         update_research_fork_list()  # fork prices are checked once a second
     if not _research_node_buttons:
         return
-    earth_iron = planet_state[home_world()]["resource_count"]
+    purse = planet_state[home_world()]["resource_count"]
     for button, node in _research_node_buttons:
-        want = earth_iron < research_node_cost(node)
+        want = purse < research_node_cost(node)
         if bool(button.disabled) != want:
             button.disabled = want
 
@@ -497,7 +503,7 @@ def update_research_fork_list():
     """R4-SO-4: every fork whose branch is researched, with Choose / Swap buttons (shown after its level too)."""
     container = document.getElementById("research-fork-list")
     container.innerHTML = ""
-    earth_iron = planet_state[home_world()]["resource_count"]
+    purse = planet_state[home_world()]["resource_count"]
     currency = PLANETS[home_world()]["resource_name"]
     shown = 0
     for node in FORK_NODES:
@@ -524,7 +530,7 @@ def update_research_fork_list():
             button.className = "secondary research-node-button"
             button.innerText = f"{'Swap' if swap else 'Choose'} ({cost} {currency})"
             button.setAttribute("data-node", node["id"])
-            button.disabled = earth_iron < cost
+            button.disabled = purse < cost
             row.appendChild(button)
         container.appendChild(row)
     container.hidden = shown == 0
@@ -539,7 +545,7 @@ def update_research_node_list():
     tier_index = runstate.completed_tiers
     if tier_index >= len(RESEARCH_TIERS):
         return
-    earth_iron = planet_state[home_world()]["resource_count"]
+    purse = planet_state[home_world()]["resource_count"]
     for node in RESEARCH_NODES:
         if node["tier"] != tier_index:
             continue
@@ -567,7 +573,7 @@ def update_research_node_list():
             button.className = "secondary research-node-button"
             button.innerText = f"Research ({cost} {PLANETS[home_world()]['resource_name']})"
             button.setAttribute("data-node", node["id"])
-            button.disabled = status == "locked" or earth_iron < cost
+            button.disabled = status == "locked" or purse < cost
             if status == "available":
                 _research_node_buttons.append((button, node))
             row.appendChild(button)

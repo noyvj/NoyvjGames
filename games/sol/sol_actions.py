@@ -11,7 +11,7 @@ from sol_charter import stamp_bonus
 from sol_econ import (
     _forget_close_call_history, _recompute_research, fork_swap_cost, _update_travel_progress, _yield_multiplier,
     current_trade_destination, other_real_planets, purchase_plan, research_node_cost,
-    research_node_status, sky_city_mars_cost, trade_route_cost, update_ecology_display,
+    research_node_status, sky_city_mars_total, trade_route_cost, update_ecology_display,
     update_generator_display, update_resource_display, update_sky_city_display, update_terraform_display,
     update_trade_display, update_travel_display,
 )
@@ -36,20 +36,20 @@ def research_node_action(node_id):
     node = RESEARCH_NODE_BY_ID.get(node_id)
     if node is None or research_node_status(node) != "available":
         return False
-    earth = planet_state[home_world()]  # the purse research is paid from
+    purse = planet_state[home_world()]  # research is paid from the home world
     if node.get("fork_other") in researched_nodes:  # R4-SO-4: swap a fork to this side for a small fee
         fee = fork_swap_cost(node)
-        if earth["resource_count"] < fee:
+        if purse["resource_count"] < fee:
             return False
-        earth["resource_count"] -= fee
+        purse["resource_count"] -= fee
         researched_nodes.discard(node["fork_other"])
         researched_nodes.add(node_id)
-        _player_action("research", "Earth")
+        _player_action("research", home_world())
         return True
     cost = research_node_cost(node)
-    if earth["resource_count"] < cost:
+    if purse["resource_count"] < cost:
         return False
-    earth["resource_count"] -= cost
+    purse["resource_count"] -= cost
     before = runstate.completed_tiers
     researched_nodes.add(node_id)
     _recompute_research()
@@ -73,7 +73,7 @@ def research_node_action(node_id):
                 runstate.off_the_grid_hit = True
         if runstate.completed_tiers == len(RESEARCH_TIERS) and runstate.total_ticks <= SWIFT_EXPANSION_TICKS:
             runstate.swift_expansion_hit = True
-    _player_action("research", "Earth")
+    _player_action("research", home_world())
     return True
 
 
@@ -174,7 +174,7 @@ def _buy_sky_city(planet):
     mars_state = planet_state["Mars"]
     button = document.getElementById(_dom_id(planet, "buy-sky-city-button"))
     count, local_cost = purchase_plan(planet, "sky")
-    mars_cost = sum(sky_city_mars_cost(planet, i) for i in range(count))
+    mars_cost = sky_city_mars_total(planet, count)
     if state["resource_count"] >= local_cost and mars_state["resource_count"] >= mars_cost:
         state["resource_count"] -= local_cost
         mars_state["resource_count"] -= mars_cost
