@@ -64,11 +64,6 @@ except (ValueError, OSError, NameError, KeyError):
 
 RUN_COMPLETE_TARGETS = {"run_complete_1": 1, "run_complete_5": 5, "run_complete_10": 10}
 KNOWLEDGE_TARGETS = {"knowledge_25": 25, "knowledge_100": 100}
-SKILL_ACHIEVEMENT_IDS = {
-    "reinforced_infrastructure": "unlock_reinforced_infrastructure",
-    "community_reserves": "unlock_community_reserves",
-    "early_warning": "unlock_early_warning",
-}
 
 
 def _default_achievement_progress():
@@ -207,20 +202,29 @@ def _seed_achievement_toast_baseline():
     runstate._achievements_seen_ids = set(achievement_ids_earned())
 
 
-def _display_achievement_toast(message):
-    toast = document.getElementById("achievement-toast")
-    text = document.getElementById("achievement-toast-text")
-    text.innerText = message
+_toast_turns = {}  # toast id -> how many messages it has shown, so an older timer leaves a newer message alone
+
+
+def show_toast(toast_id, text_id, message, ms):
+    """Shows a toast for `ms`; a newer message on the same toast gets its own full time."""
+    toast = document.getElementById(toast_id)
+    document.getElementById(text_id).innerText = message
     toast.hidden = False
     toast.classList.add("visible")
+    turn = _toast_turns[toast_id] = _toast_turns.get(toast_id, 0) + 1
 
     def _hide(*args):
-        toast.hidden = True
-        toast.classList.remove("visible")
+        if turn == _toast_turns[toast_id]:
+            toast.hidden = True
+            toast.classList.remove("visible")
         proxy.destroy()
 
     proxy = create_proxy(_hide)
-    setTimeout(proxy, 4000)
+    setTimeout(proxy, ms)
+
+
+def _display_achievement_toast(message):
+    show_toast("achievement-toast", "achievement-toast-text", message, 4000)
 
 
 def _check_new_achievements_for_toast():

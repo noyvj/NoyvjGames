@@ -386,3 +386,16 @@ def test_loading_a_save_with_earned_achievements_does_not_flood_toasts(game_env)
     module.load_state(snapshot)
 
     assert game_env.elements["achievement-toast"].hidden is True
+
+
+def test_an_older_timer_does_not_cut_a_newer_toast_short(game_env):
+    show = __import__("aftermath_achievements").show_toast
+    toast = game_env.elements["achievement-toast"]
+    game_env.timers.flush()
+    show("achievement-toast", "achievement-toast-text", "first", 4000)
+    show("achievement-toast", "achievement-toast-text", "second", 4000)
+    first, second = [callback for callback, _ms in game_env.timers.pending]
+    first()
+    assert toast.hidden is False and game_env.elements["achievement-toast-text"].innerText == "second"
+    second()
+    assert toast.hidden is True

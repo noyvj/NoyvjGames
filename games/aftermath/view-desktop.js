@@ -111,11 +111,6 @@
     root.addEventListener("pointerdown", hideCard);
   }
 
-  function skillById(id) {
-    const state = V.state();
-    return state && state.skills.find(function (s) { return s.id === id; });
-  }
-
   // ---- R4-AFPC-1: the skill map as a Desktop map: wheel zoom and drag (ui.js), and a card on every node ----
   function skillCardLines(skill) {
     const lines = [[skill.label, "view-card-title"], ["Cost " + skill.cost + " knowledge"], [skill.effect]];
@@ -133,7 +128,7 @@
   parts.push({
     build: function () {
       hoverCards("skill-map-viewport", ".skill-map-node", function (node) {
-        const skill = skillById(node.getAttribute("data-skill"));
+        const skill = V.skill(node.getAttribute("data-skill"));
         return skill && skillCardLines(skill);
       });
       const help = V.byId("skill-map-help");
@@ -198,7 +193,7 @@
   }
 
   function markLinked() {
-    const skill = linked && skillById(linked);
+    const skill = linked && V.skill(linked);
     const ids = skill ? skill.prereqs.concat(skill.leads, [skill.id]) : [];
     document.querySelectorAll(".skill-row, .skill-map-node").forEach(function (node) {
       node.classList.toggle("view-linked", ids.indexOf(node.getAttribute("data-skill")) !== -1);
@@ -211,7 +206,7 @@
     const opener = V.byId("pc-open-pc-skillmap-panel");
     if (opener) opener.click();
     markLinked();
-    const names = function (ids) { return ids.map(function (id) { return skillById(id).label; }).join(" and "); };
+    const names = function (ids) { return ids.map(function (id) { return V.skill(id).label; }).join(" and "); };
     showNote("Linked to " + skill.label, [
       skill.prereqs.length ? "Needs " + names(skill.prereqs) + "." : "Needs nothing first.",
       skill.leads.length ? "Leads to " + names(skill.leads) + "." : "Leads nowhere further.",
@@ -239,7 +234,7 @@
     }
     menu.textContent = "";
     menuOrigin = target;
-    const skill = skillById(target.getAttribute("data-skill"));
+    const skill = V.skill(target.getAttribute("data-skill"));
     const add = function (text, run, disabled) {
       const item = V.button("", text, function () { closeMenu(false); run(); });
       item.setAttribute("role", "menuitem");
@@ -752,7 +747,7 @@
     },
     update: function (state) {
       if (!goals) return;
-      const pinned = state.pinned.map(skillById).filter(function (s) { return s && !s.owned; }).slice(0, 3);
+      const pinned = state.pinned.map(V.skill).filter(function (s) { return s && !s.owned; }).slice(0, 3);
       const focused = goals.contains(document.activeElement) ? document.activeElement.getAttribute("data-skill") : null;
       goals.textContent = "";
       if (!pinned.length) {

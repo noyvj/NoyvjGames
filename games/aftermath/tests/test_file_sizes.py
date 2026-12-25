@@ -3,6 +3,7 @@ it) can edit them. These tests keep it that way: no editable file passes about 1
 and the Python module list the page loads matches the aftermath_*.py files on disk. See "File map" in CLAUDE.md."""
 
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -56,18 +57,36 @@ def _game_part_names():
     raise AssertionError("game.py has no _PART_NAMES")
 
 
+def _pack_modules():
+    """LZ-4: the aftermath_*.py files that are lazy packs (modules.json), not written at boot."""
+    packs = json.loads((GAME_DIR / "modules.json").read_text(encoding="utf-8"))["packs"]
+    return [p["url"] for p in packs if p["kind"] == "python"]
+
+
 def test_the_page_module_list_matches_the_python_files_on_disk():
     on_disk = sorted(path.name for path in GAME_DIR.glob("aftermath_*.py"))
-    assert sorted(_boot_modules()) == on_disk
-    assert len(set(_boot_modules())) == len(_boot_modules())
+    assert sorted(_boot_modules() + _pack_modules()) == on_disk
+    assert len(set(_boot_modules() + _pack_modules())) == len(_boot_modules() + _pack_modules())
 
 
 def test_game_py_and_the_page_list_the_modules_in_the_same_order():
-    assert _boot_modules() == _game_part_names()
+    assert _boot_modules() == [name for name in _game_part_names() if name not in _pack_modules()]
+    game = (GAME_DIR / "game.py").read_text(encoding="utf-8")
+    declared = ast.literal_eval(re.search(r"^_PACK_PART_NAMES = (\(.*?\))$", game, re.M).group(1))
+    assert sorted(f"{name}.py" for name in declared) == sorted(_pack_modules())
+
+
+def test_no_module_imports_a_lazy_pack():
+    packs = {name[:-3] for name in _pack_modules()}
+    for path in GAME_DIR.glob("aftermath_*.py"):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = [node.module] if isinstance(node, ast.ImportFrom) else (
+                [alias.name for alias in node.names] if isinstance(node, ast.Import) else [])
+            assert not packs.intersection(names), f"{path.name} imports a lazy pack"
 
 
 def test_each_module_imports_only_from_modules_listed_before_it():
-    order = [name[:-3] for name in _boot_modules()]
+    order = [name[:-3] for name in _game_part_names()]
     for position, module in enumerate(order):
         tree = ast.parse((GAME_DIR / f"{module}.py").read_text(encoding="utf-8"))
         for node in ast.walk(tree):

@@ -202,6 +202,19 @@ def start_new_run(event=None):
     _check_new_achievements_for_toast()
 
 
+def rebase_untouched_run():
+    """After progress is imported, a run nothing has been done in starts over from the imported records: the tree's
+    bonuses and a number that can still pay out. A run already under way is left exactly as it is."""
+    run = runstate.run
+    if not run_is_untouched(run) or run.normalised or run.marathon or run.is_complete():
+        return
+    runstate.run = RunState(
+        run_number=runstate.highest_awarded_run + 1, extended=run.extended, scenario=run.scenario,
+        custom_events=run.custom_events, custom_name=run.custom_name,
+    )
+    apply_run_options(runstate.run)
+
+
 def begin_second_founding():
     """Gives the tree up for a Founding star. Returns (ok, message)."""
     if not founding_ready():

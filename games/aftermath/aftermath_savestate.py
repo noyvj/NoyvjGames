@@ -17,10 +17,10 @@ from aftermath_mutation import clean_mutation
 from aftermath_districts import clean_layout, layout_to_lists
 from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
-from aftermath_persist import _now, skill_tree_strength
+from aftermath_persist import _finite, _now, skill_tree_strength
 from aftermath_profiles import sync_profile_storage
 from aftermath_renderer import render
-from aftermath_rules import DEFAULT_SCENARIO, SKILLS
+from aftermath_rules import DEFAULT_SCENARIO, EVENT_LABEL, SKILLS
 from aftermath_variants import (
     DEFAULT_TWIST, TWISTS, clean_cover, clean_curses, clean_emergency_key, clean_emergency_used, clean_twist,
 )
@@ -36,24 +36,8 @@ def steward_summary():
     ]
 
 
-# SAVE-BUTTON-INTEGRATION.md contract for the shared shared/save-widget.js:
-# get_state()/load_state() cover Aftermath's in-memory *per-run* state
-# only — the current RunState (run_number, event_index, resources,
-# resilience_capacity, growth_capacity, damage_taken, event_log) — which
-# is what needs to round-trip so a saved-and-reloaded run resumes at the
-# exact point it was saved. The persistent skill tree (SkillTreeState),
-# run_history, and legacy_events are deliberately NOT part of this
-# round trip: per CLAUDE.md's Tech notes, those are a distinct,
-# already-working persistence mechanism keyed to localStorage (not to a
-# save code) that survives across runs and browser visits on its own.
-# Folding them into this save system would mean a loaded save code could
-# silently overwrite a browser's separately-accumulated skill tree with
-# whatever it looked like at save time — the wrong behavior for state
-# that's supposed to be permanent. A save code loaded on a different
-# browser/device therefore resumes the exact in-progress run, but keeps
-# whatever skill tree/legacy history (or lack of it) already exists
-# locally — consistent with how that persistence already behaves
-# independent of any one run.
+# The save contract of shared/save-widget.js: get_state()/load_state() cover only the current run. The skill tree, run
+# history and legacy stay in this browser's storage, so loading a code never overwrites them.
 def get_state():
     """Return the current run's in-memory state as a plain JSON-safe dict.
     `event_log` is deep-copied — it's a list of dicts, and a shallow copy
@@ -127,15 +111,31 @@ def get_state():
     }
 
 
-# Direct key access (data["run_number"], etc.), no defensive handling --
-# unlike SkillTreeState.load()'s try/except. This is intentional, not an
-# oversight: a real save handed here always came from this same site's own
-# get_state() via the save widget's fetch/PUT round trip, so a malformed
-# payload means something upstream already went wrong, and a loud KeyError
-# is preferable to silently starting a run in a half-restored state. Pinned
-# by tests/test_save_system.py::test_load_state_on_a_malformed_dict_raises_rather_than_corrupting_the_run
-# so this stays a deliberate choice, not something a future change reverts.
+# The required run keys are read with data["..."] on purpose: a malformed save must raise, not start a half-restored run
+# (tests/test_save_system.py and tests/test_bad_saves.py pin it).
 stop_watching = None  # set by aftermath_watch.py, which is imported after this module
+
+
+def _number(value, name, whole=False):
+    """A required save field as a finite number (a whole one, 0 or more, when `whole`); ValueError otherwise."""
+    if not _finite(value):
+        raise ValueError(f"the save's {name} is not a number")
+    if whole and (value != int(value) or value < 0):
+        raise ValueError(f"the save's {name} is not a whole number")
+    return int(value) if whole else value
+
+
+def _event_log(value):
+    """A copy of the saved log; ValueError unless every entry has what the page draws from."""
+    if not isinstance(value, list):
+        raise ValueError("the save's event log is not a list")
+    log = copy.deepcopy(value)
+    for entry in log:
+        if not isinstance(entry, dict) or entry.get("type") not in EVENT_LABEL:
+            raise ValueError("the save's event log has an unknown event")
+        _number(entry.get("damage"), "event damage")
+        _number(entry.setdefault("severity", 1.0), "event severity")
+    return log
 
 
 def load_state(data):
@@ -144,7 +144,9 @@ def load_state(data):
     immediately. Constructs a fresh RunState (which reads current
     skill-tree bonuses, same as starting any new run) and then overwrites
     every field with the saved values, so the restored run matches
-    exactly what was saved regardless of the skill tree's state now."""
+    exactly what was saved regardless of the skill tree's state now.
+
+    A save that cannot be read raises and leaves the run being played as it was."""
     # data.get(...) rather than data["extended"] -- see get_state()'s
     # comment on this one field: it postdates this save contract, and an
     # older save code simply never was an extended run.
@@ -152,70 +154,77 @@ def load_state(data):
         stop_watching()
     sync_profile_storage()  # E-10: the save being loaded belongs to the open profile, so its records must be in place
     saved_scenario = data.get("scenario")
+    run_number = _number(data["run_number"], "run number", whole=True)
     restored = None
     if isinstance(data.get("challenge_code"), str):  # E-4: rebuild the challenge from its code
         restored, _error = challenge_run_from_code(data["challenge_code"])
         if restored is not None:
-            restored.run_number = data["run_number"]
+            restored.run_number = run_number
             if data.get("challenge_daily") is True:  # Z-5c: only a classic-mode code can be a Today's run
                 restored.challenge["daily_seed"] = daily_seed_of_code(data["challenge_code"])
     if restored is None and clean_gauntlet_key(data.get("gauntlet")):  # GE-11: absent from older saves; an unknown name is no gauntlet
-        restored = RunState(run_number=data["run_number"], gauntlet=data["gauntlet"])
+        restored = RunState(run_number=run_number, gauntlet=data["gauntlet"])
     if restored is None:
         custom = data.get("custom_events")
         restored = RunState(
-            run_number=data["run_number"], extended=data.get("extended", False),
+            run_number=run_number, extended=data.get("extended", False),
             scenario=saved_scenario if isinstance(saved_scenario, str) else DEFAULT_SCENARIO,
             custom_events=custom if isinstance(custom, list) else None,
             custom_name=data.get("custom_name") if isinstance(data.get("custom_name"), str) else None,
         )
     restored.marathon = data.get("marathon") is True and bool(restored.custom_events) and not restored.normalised  # R4-PA-5
-    runstate.run = restored
     if data.get("tuning") is not None:  # E-6: absent from older saves; anything out of range is a standard run
-        runstate.run.set_tuning(data["tuning"], force=True)
+        restored.set_tuning(data["tuning"], force=True)
     if data.get("boss") is True:  # GE-4: absent from older saves; a challenge or built schedule has no boss
-        runstate.run.set_boss(True, force=True)
-    runstate.run.event_index = data["event_index"]
-    runstate.run.resources = data["resources"]
-    runstate.run.resilience_capacity = data["resilience_capacity"]
-    runstate.run.growth_capacity = data["growth_capacity"]
-    runstate.run.damage_taken = data["damage_taken"]
-    runstate.run.event_log = copy.deepcopy(data["event_log"])
-    runstate.run.resources_log = _load_resources_log(data.get("resources_log"), runstate.run.event_index)  # Z-3d: absent in older saves
-    if not runstate.run.normalised:  # GE-8: absent from older saves; a layout that does not fit the saved units is dropped
-        runstate.run.layout = clean_layout(data.get("districts"), runstate.run.resilience_capacity, runstate.run.growth_capacity)
-    if not runstate.run.normalised:  # GE-19: absent from older saves; an unknown name is a normal run
-        runstate.run.mutation = clean_mutation(data.get("mutation"))
+        restored.set_boss(True, force=True)
+    restored.event_index = _number(data["event_index"], "event index", whole=True)
+    restored.resources = _number(data["resources"], "resources")
+    restored.resilience_capacity = _number(data["resilience_capacity"], "resilience", whole=True)
+    restored.growth_capacity = _number(data["growth_capacity"], "growth", whole=True)
+    restored.damage_taken = _number(data["damage_taken"], "damage")
+    restored.event_log = _event_log(data["event_log"])
+    restored.resources_log = _load_resources_log(data.get("resources_log"), restored.event_index)  # Z-3d: absent in older saves
+    if not restored.normalised:  # GE-8: absent from older saves; a layout that does not fit the saved units is dropped
+        restored.layout = clean_layout(data.get("districts"), restored.resilience_capacity, restored.growth_capacity)
+    if not restored.normalised:  # GE-19: absent from older saves; an unknown name is a normal run
+        restored.mutation = clean_mutation(data.get("mutation"))
     saved_crew = data.get("citizens")  # GE-9: absent from older saves; unknown names drop out
-    if isinstance(saved_crew, dict) and not runstate.run.normalised:
-        runstate.run.citizens = clean_citizens(saved_crew.get("ids"))
+    if isinstance(saved_crew, dict) and not restored.normalised:
+        restored.citizens = clean_citizens(saved_crew.get("ids"))
         paid = saved_crew.get("wages")
-        if runstate.run.citizens and isinstance(paid, int) and not isinstance(paid, bool) and 0 <= paid <= CITIZEN_MAX * CITIZEN_WAGE:
-            runstate.run.citizen_wages = paid
-            runstate.run.starting_resources -= paid
+        if restored.citizens and isinstance(paid, int) and not isinstance(paid, bool) and 0 <= paid <= CITIZEN_MAX * CITIZEN_WAGE:
+            restored.citizen_wages = paid
+            restored.starting_resources -= paid
     saved_seconds = data.get("timer_seconds")  # GE-23: absent from older saves; a bad value is ignored
     if (
         isinstance(saved_seconds, (int, float)) and not isinstance(saved_seconds, bool)
-        and 1 <= saved_seconds <= TIMER_MAX_SECONDS and not runstate.run.normalised and run_timer_enabled()
+        and 1 <= saved_seconds <= TIMER_MAX_SECONDS and not restored.normalised and run_timer_enabled()
     ):
-        runstate.run.timed, runstate.run.elapsed, runstate.run._timer_last = True, float(int(saved_seconds)), _now()
+        restored.timed, restored.elapsed, restored._timer_last = True, float(int(saved_seconds)), _now()
     saved_twist = clean_twist(data.get("twist"))  # GE-24: absent from older saves; an unknown name is no twist
-    if saved_twist != DEFAULT_TWIST and not runstate.run.normalised:
-        runstate.run.twist = saved_twist  # the saved resources, resilience and growth already contain its changes
-        runstate.run.starting_resources += TWISTS[saved_twist]["resources"]
-    runstate.run.omens = data.get("omens") is True and not runstate.run.normalised  # GE-27
-    runstate.run.insight = data.get("insight") is True and not runstate.run.normalised  # GE-28
-    runstate.run.fog = data.get("fog") is True and not runstate.run.normalised  # FY-34: absent from older saves
-    runstate.run.curses = () if runstate.run.normalised else clean_curses(data.get("curses"))  # GE-7: bad values drop out
-    if not runstate.run.normalised and not runstate.run.is_complete():  # GE-6 / GE-12: absent from older saves
-        runstate.run.emergency_used = clean_emergency_used(data.get("emergency_used"))
+    if saved_twist != DEFAULT_TWIST and not restored.normalised:
+        restored.twist = saved_twist  # the saved resources, resilience and growth already contain its changes
+        restored.starting_resources += TWISTS[saved_twist]["resources"]
+    restored.omens = data.get("omens") is True and not restored.normalised  # GE-27
+    restored.insight = data.get("insight") is True and not restored.normalised  # GE-28
+    restored.fog = data.get("fog") is True and not restored.normalised  # FY-34: absent from older saves
+    restored.curses = () if restored.normalised else clean_curses(data.get("curses"))  # GE-7: bad values drop out
+    if not restored.normalised and not restored.is_complete():  # GE-6 / GE-12: absent from older saves
+        restored.emergency_used = clean_emergency_used(data.get("emergency_used"))
         armed = clean_emergency_key(data.get("emergency_armed"))
-        runstate.run.emergency_armed = armed if armed not in runstate.run.emergency_used else None
-        runstate.run.cover = clean_cover(data.get("cover"))
-    runstate.event_badges = _clean_event_badges(data.get("event_badges"))
-    if runstate.event_badges:
-        _season_hook("aftermathAdoptBadges", json.dumps(runstate.event_badges))
-    render()
+        restored.emergency_armed = armed if armed not in restored.emergency_used else None
+        restored.cover = clean_cover(data.get("cover"))
+    badges = _clean_event_badges(data.get("event_badges"))
+    previous, previous_badges = runstate.run, runstate.event_badges
+    runstate.run, runstate.event_badges = restored, badges
+    if badges:
+        _season_hook("aftermathAdoptBadges", json.dumps(badges))
+    try:
+        render()
+    except Exception:  # a field only the page reads is damaged: put the run being played back
+        runstate.run, runstate.event_badges = previous, previous_badges
+        render()
+        raise
     # "achievements_earned" is intentionally never read back here — see
     # get_state()'s comment and ACHIEVEMENTS-SYSTEM-DESIGN.md §1. Re-seed
     # the toast baseline instead of leaving it as-is, so a loaded save with

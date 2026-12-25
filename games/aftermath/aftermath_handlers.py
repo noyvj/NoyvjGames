@@ -5,7 +5,7 @@ from js import document, localStorage
 
 import aftermath_runstate as runstate
 from aftermath_achievements import _check_new_achievements_for_toast, update_achievements_display
-from aftermath_actions import begin_second_founding, start_custom_run, start_gauntlet
+from aftermath_actions import begin_second_founding, rebase_untouched_run, start_custom_run, start_gauntlet
 from aftermath_bonuses import entry_aid, run_timer_enabled
 from aftermath_districtsui import act_on_selected, move_selection, select_district
 from aftermath_districts import DISTRICTS
@@ -132,6 +132,7 @@ def on_import_progress(event=None):
         status.innerText = "Paste a progress code first."
         return
     if import_progress_code(code):
+        rebase_untouched_run()
         status.innerText = "Progress imported successfully."
         render()
     else:

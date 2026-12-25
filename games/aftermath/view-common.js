@@ -1,9 +1,11 @@
 /* Aftermath view helpers, shared part. view-desktop.js (the Desktop page) and view-phone.js (the narrow Classic page)
    build on this. The game calls window.aftermathViewsUpdate after every redraw; the helpers then read one snapshot
-   from Python (views_state in aftermath_views.py) and redraw their own additions. No game rule lives here. */
+   from Python (views_state in aftermath_views.py) and redraw their own additions. No game rule lives here.
+   LZ-4: the two layouts are lazy packs (modules.json); only the one this screen uses is fetched. */
 (function () {
   "use strict";
   const listeners = [];
+  const redraws = [];
   let pending = false;
   let last = null;
 
@@ -11,6 +13,8 @@
     desktop: window.NOYVJ_LAYOUT === "pc",
     state: function () { return last; },
     onUpdate: function (fn) { listeners.push(fn); if (last) fn(last); },
+    // Every redraw, whether or not a layout pack (and so a snapshot) is loaded.
+    onRedraw: function (fn) { redraws.push(fn); },
     // Call a Python function of the game module by name; undefined before the engine has loaded.
     call: function (name) {
       const fn = window.pyodide && window.pyodide.globals.get(name);
@@ -30,6 +34,7 @@
       return node;
     },
     byId: function (id) { return document.getElementById(id); },
+    skill: function (id) { return last && last.skills.find(function (s) { return s.id === id; }); },
     // Press one of the game's own buttons, only when a player could press it.
     press: function (id) {
       const button = document.getElementById(id);
@@ -63,15 +68,42 @@
   };
   window.AftermathViews = V;
 
+  function tell(list, value) {
+    list.forEach(function (fn) {
+      try { fn(value); } catch (error) { window.setTimeout(function () { throw error; }, 0); }
+    });
+  }
+
   function refresh() {
     pending = false;
+    tell(redraws);
     const raw = V.call("views_state");
     if (!raw) return;
     last = JSON.parse(raw);
-    listeners.forEach(function (fn) {
-      try { fn(last); } catch (error) { window.setTimeout(function () { throw error; }, 0); }
-    });
+    tell(listeners, last);
   }
+
+  // ---- LZ-4: which layout this screen needs --------------------------------------------------------------
+  const narrow = window.matchMedia("(max-width: 640px)");
+  const asked = {};
+
+  function wantLayout() {
+    const kind = V.desktop ? "desktop" : narrow.matches ? "phone" : null;
+    const packs = window.aftermathPacks;
+    if (!kind || asked[kind] || !packs) return;
+    asked[kind] = true;
+    const again = function () { asked[kind] = false; }; // "Not now": the next screen change may ask again
+    packs.load(kind + "-css").then(function (style) {
+      // Keep the cascade: before the site-wide theme and accessibility sheets, where the <link> used to be.
+      const anchor = document.querySelector('link[href$="theme-light-games.css"]');
+      if (anchor) anchor.parentNode.insertBefore(style, anchor);
+    }).catch(again);
+    packs.part("views-engine").then(function () { return packs.load(kind + "-view"); })
+      .then(function () { window.aftermathViewsUpdate(); }, again); // looked up now: not yet defined on the first call
+  }
+
+  if (narrow.addEventListener) narrow.addEventListener("change", wantLayout);
+  wantLayout();
 
   window.aftermathViewsUpdate = function () {
     if (pending) return;

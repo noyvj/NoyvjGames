@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "game": "aftermath",
+  "packs": [
+    {
+      "id": "views-engine",
+      "label": "View helpers",
+      "kind": "python",
+      "url": "aftermath_views.py",
+      "bytes": 11708,
+      "modes": "The Desktop and phone layouts"
+    },
+    {
+      "id": "desktop-css",
+      "label": "Desktop dashboard styles",
+      "kind": "css",
+      "url": "view-desktop.css",
+      "bytes": 11880,
+      "modes": "The Desktop page"
+    },
+    {
+      "id": "desktop-view",
+      "label": "Desktop dashboard",
+      "kind": "script",
+      "url": "view-desktop.js",
+      "bytes": 35723,
+      "modes": "The Desktop page"
+    },
+    {
+      "id": "phone-css",
+      "label": "Phone layout styles",
+      "kind": "css",
+      "url": "view-phone.css",
+      "bytes": 13168,
+      "modes": "Screens up to 640 px wide"
+    },
+    {
+      "id": "phone-view",
+      "label": "Phone layout",
+      "kind": "script",
+      "url": "view-phone.js",
+      "bytes": 30832,
+      "modes": "Screens up to 640 px wide"
+    },
+    {
+      "id": "watch",
+      "label": "Watch mode",
+      "kind": "python",
+      "url": "aftermath_watch.py",
+      "bytes": 3859,
+      "modes": "Watch mode"
+    },
+    {
+      "id": "more-engine",
+      "label": "More to do",
+      "kind": "python",
+      "url": "aftermath_extras.py",
+      "bytes": 8627,
+      "modes": "More to do (read after the game starts)"
+    },
+    {
+      "id": "more",
+      "label": "More to do panel",
+      "kind": "script",
+      "url": "extras.js",
+      "bytes": 18115,
+      "modes": "More to do (read after the game starts)"
+    }
+  ]
+}
