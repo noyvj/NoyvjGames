@@ -22,3 +22,7 @@
 .panel-dark { fill: #14160f; stroke: #f4f4ec; stroke-width: 2; }
 .panel-mark { font-size: 20px; text-anchor: middle; fill: #fff; }
 .panel-hit { fill: transparent; cursor: pointer; }
+.anomaly-figure { margin: 0; flex: 1 1 200px; max-width: 320px; }
+.anomaly-scene { width: 100%; }
+.anomaly-found { stroke: #ffd166; stroke-width: 4; }
+.anomaly-places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; max-width: 320px; }

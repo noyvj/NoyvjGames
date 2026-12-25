@@ -349,3 +349,91 @@ def balance_check(answer_json):
 def balance_next():
     grove_set("balance_round", _balance_number() + 1)
     grove_set("balance_done", False)
+
+
+# --- R4-PC-29: forest anomalies ---------------------------------------------------------------------------------------
+# Two pictures of one plot: "Before" and "Now", with exactly one change. Items sit in twelve places (4 across, 3 down).
+SCENE_PLACES = 12
+SCENE_KINDS = ("pine", "oak", "bush", "rock", "mushroom", "stump", "flower", "lantern")
+ANOMALY_TYPES = {
+    "missing": "Something is gone",
+    "added": "Something new has appeared",
+    "changed": "Something has become something else",
+    "tint": "Something has changed colour",
+    "flipped": "Something is upside down",
+    "eyes": "Something is looking back",
+}
+
+
+def anomaly_scene(number):
+    """(before, now, place of the change, kind of change). A scene is a list of places holding None or an item."""
+    before = [None] * SCENE_PLACES
+    for place in range(SCENE_PLACES):
+        roll = _gb_hash(2901, number, place)
+        if roll % 4:
+            before[place] = {"kind": SCENE_KINDS[(roll >> 8) % len(SCENE_KINDS)], "tint": (roll >> 16) % 2, "flipped": False, "eyes": False}
+    kinds = sorted(ANOMALY_TYPES)
+    change = kinds[_gb_hash(2902, number) % len(kinds)]
+    filled = [i for i, item in enumerate(before) if item]
+    empty = [i for i, item in enumerate(before) if not item]
+    if change == "added" and not empty:
+        change = "missing"
+    if change != "added" and not filled:
+        change = "added"
+    pool = empty if change == "added" else filled
+    place = pool[_gb_hash(2903, number) % len(pool)]
+    now = [dict(item) if item else None for item in before]
+    if change == "added":
+        now[place] = {"kind": SCENE_KINDS[_gb_hash(2904, number) % len(SCENE_KINDS)], "tint": 0, "flipped": False, "eyes": False}
+    elif change == "missing":
+        now[place] = None
+    elif change == "changed":
+        index = SCENE_KINDS.index(now[place]["kind"])
+        now[place]["kind"] = SCENE_KINDS[(index + 1 + _gb_hash(2905, number) % (len(SCENE_KINDS) - 1)) % len(SCENE_KINDS)]
+    elif change == "tint":
+        now[place]["tint"] = 1 - now[place]["tint"]
+    elif change == "flipped":
+        now[place]["flipped"] = True
+    else:
+        now[place]["eyes"] = True
+    return before, now, place, change
+
+
+def _anomaly_state():
+    state = grove_get("anomaly", {})
+    number = state.get("number") if type(state.get("number")) is int and state.get("number") > 0 else 1
+    tried = [p for p in state.get("tried", []) if type(p) is int] if isinstance(state.get("tried"), list) else []
+    return {"number": number, "tried": tried, "found": state.get("found") is True}
+
+
+def anomaly_json():
+    state = _anomaly_state()
+    before, now, place, change = anomaly_scene(state["number"])
+    filed = grove_get("anomaly_types", [])
+    return json.dumps({
+        "number": state["number"], "before": before, "now": now, "tried": state["tried"], "found": state["found"],
+        "place": place if state["found"] else None, "change": ANOMALY_TYPES[change] if state["found"] else None,
+        "solved": grove_get("anomalies_found", 0),
+        "catalogue": [{"name": label, "filed": key in filed} for key, label in ANOMALY_TYPES.items()],
+    })
+
+
+def anomaly_pick(place):
+    state = _anomaly_state()
+    if type(place) is not int or not 0 <= place < SCENE_PLACES or state["found"]:
+        return False
+    _before, _now, right, change = anomaly_scene(state["number"])
+    if place != right:
+        if place not in state["tried"]:
+            state["tried"].append(place)
+        grove_set("anomaly", state)
+        return False
+    state["found"] = True
+    grove_set("anomaly", state)
+    grove_count("anomalies_found")
+    grove_add("anomaly_types", change)
+    return True
+
+
+def anomaly_next():
+    grove_set("anomaly", {"number": _anomaly_state()["number"] + 1, "tried": [], "found": False})
