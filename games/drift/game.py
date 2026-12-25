@@ -78,7 +78,6 @@ _PART_NAMES = (
     "drift_legacy",
     "drift_mentor",
     "drift_dual",
-    "drift_district",
     "drift_extras",
     "drift_weekly",
     "drift_slots",

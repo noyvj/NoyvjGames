@@ -4,6 +4,7 @@
 // _PART_NAMES in game.py (a test checks both against the .py files on disk).
 const GRID_PY_MODULES = [
   "grid_rules.py",
+  "grid_savecheck.py",
   "grid_runstate.py",
   "grid_state_features.py",
   "grid_challenges.py",
@@ -21,13 +22,10 @@ const GRID_PY_MODULES = [
   "grid_siting.py",
   "grid_book.py",
   "grid_city.py",
-  "grid_coop.py",
   "grid_island.py",
   "grid_moon.py",
   "grid_brownout.py",
   "grid_family.py",
-  "grid_tiles.py",
-  "grid_script.py",
   "grid_works.py",
   "grid_seasons.py",
   "grid_fault.py",
@@ -91,7 +89,6 @@ const GRID_PY_MODULES = [
   "grid_arbitrage.py",
   "grid_schematic.py",
   "grid_realgrid.py",
-  "grid_curve.py",
   "grid_catalogue.py",
   "grid_timeline.py",
   "grid_slots.py",
@@ -115,12 +112,8 @@ const GRID_PY_MODULES = [
   "grid_extras_handlers.py",
   "grid_scenarios_ui.py",
   "grid_brownout_ui.py",
-  "grid_haunt.py",
   "grid_family_ui.py",
-  "grid_tiles_ui.py",
-  "grid_script_ui.py",
-  "grid_coop_ui.py",
-  "grid_terminal.py",
+  "grid_packs.py",
   "grid_watch.py",
 ];
 
@@ -170,69 +163,64 @@ async function main() {
   }
 }
 
+// The shared Python helpers game.py imports, written beside the game's own modules so `import seed` and the rest resolve.
+const GRID_SHARED_PY = [
+  "../../shared/lazy_packs.py", // LZ-4: grid_packs.py's side of the lazy loader
+  "../../shared/info_page.py",
+  "../../shared/comparison_chart.py",
+  "../../shared/seed.py", // seeded runs
+  "../../shared/ghost.py", // the best run's clean share and funds, recorded and compared
+  "../../shared/weekly.py", // the shared weekly challenge
+  "../../shared/run_code.py", // carries a custom scenario or a replay to a friend
+  "../../shared/skill_tree.py", // the career upgrade tree's rules
+];
+
+// The window names game.py reads the JSON files from (an optional one that is missing stays undefined).
+const GRID_JSON = {
+  ACHIEVEMENTS_JSON: "achievements.json",
+  CHANGELOG_JSON: "changelog.json",
+  REFERENCE_PLANTS_JSON: "data/reference_plants.json",
+  COMPONENTS_JSON: "data/components.json",
+  SOLAR_CURVE_JSON: "data/solar_learning_curve.json",
+  CAPACITY_FACTORS_JSON: "data/capacity_factors.json",
+};
+
 async function startEngine(loading) {
+  // Every file is asked for now, while Pyodide is still downloading, instead of one after another once it is ready.
+  const text = (url) => fetch(url).then((response) => response.text());
+  const files = Promise.all([
+    Promise.all(GRID_PY_MODULES.concat(GRID_SHARED_PY).map(async (url) => [url.split("/").pop(), await text(url)])),
+    Promise.all(Object.entries(GRID_JSON).map(async ([key, url]) => {
+      const response = await fetch(url);
+      return [key, response.ok ? await response.text() : undefined];
+    })),
+    text("game.py"),
+  ]);
+  files.catch(() => {}); // a failed read is reported by the await below, not as an unhandled rejection meanwhile
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(GRID_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // Shared comparison-chart component (Z17, see
-  // shared/comparison_chart.py) -- same fetch-then-writeFile pattern
-  // as info_page.py above, so game.py's `import comparison_chart`
-  // resolves normally. Grid's own C15/global-comparison trend-graph
-  // code is the reference integration this shared module was
-  // generalized from.
-  const comparisonChartSource = await (await fetch("../../shared/comparison_chart.py")).text();
-  pyodide.FS.writeFile("comparison_chart.py", comparisonChartSource, { encoding: "utf8" });
-  // Shared seeded-run helper (shared/seed.py, Z-1) and skill-tree rules (shared/skill_tree.py, W-3):
-  // game.py's `import seed` / `import skill_tree` resolve from the virtual filesystem the same way.
-  const seedSource = await (await fetch("../../shared/seed.py")).text();
-  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
-  // Shared ghost-run trace (shared/ghost.py, Z-3c): the best run's clean share and funds are recorded and compared through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded below): this game's modifiers are campaign levels.
-  const weeklySource = await (await fetch("../../shared/weekly.py")).text();
-  pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
-  // FY-25: the site's shared run code (shared/run_code.py) carries a custom scenario to a friend.
-  const runCodeSource = await (await fetch("../../shared/run_code.py")).text();
-  pyodide.FS.writeFile("run_code.py", runCodeSource, { encoding: "utf8" });
-  const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
-  pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
-  window.ACHIEVEMENTS_JSON = achievementsJson;
-  window.CHANGELOG_JSON = changelogJson;
-  window.REFERENCE_PLANTS_JSON = await fetch('data/reference_plants.json').then((response) => (response.ok ? response.text() : undefined));
-  window.COMPONENTS_JSON = await fetch('data/components.json').then((response) => (response.ok ? response.text() : undefined));
-  window.SOLAR_CURVE_JSON = await fetch('data/solar_learning_curve.json').then((response) => (response.ok ? response.text() : undefined));
-  window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
+  const [sources, jsonFiles, code] = await files;
+  for (const [name, source] of sources) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
+  for (const [key, body] of jsonFiles) window[key] = body;
   await weeklyReady;
   loading.done(); // game.py sets its own button states as it starts
   // A script that ran Python while the files above were still being written leaves Python with a stale folder listing
   // ("No module named 'seed'"); forget it before the game imports its modules.
   pyodide.runPython("import importlib; importlib.invalidate_caches()");
   await pyodide.runPythonAsync(code);
-  // R4-GR-13: the real solar price curve, read live from Our World in Data; the dated snapshot stays if the read fails.
-  fetch("https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv")
-    .then((response) => (response.ok ? response.text() : Promise.reject()))
-    .then((csv) => {
-      window.SOLAR_CURVE_LIVE_CSV = csv;
-      window.SOLAR_CURVE_LIVE_DATE = new Date().toISOString().slice(0, 10);
-      pyodide.globals.get("render")();
-    })
-    .catch(() => {});
+  // R4-GR-13: the real solar price curve, read live from Our World in Data once its panel's pack is loaded (LZ-4, so
+  // a visit that never opens it makes no outside request); the dated snapshot stays if the read fails.
+  document.addEventListener("noyvj-pack-loaded", (event) => {
+    if (!event.detail || event.detail.id !== "solar-curve" || window.SOLAR_CURVE_LIVE_CSV) return;
+    fetch("https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv")
+      .then((response) => (response.ok ? response.text() : Promise.reject()))
+      .then((csv) => {
+        window.SOLAR_CURVE_LIVE_CSV = csv;
+        window.SOLAR_CURVE_LIVE_DATE = new Date().toISOString().slice(0, 10);
+        pyodide.globals.get("render")();
+      })
+      .catch(() => {});
+  });
 
   if (window.GameTutorial) {
     GameTutorial.init(window.GRID_PC_TUTORIAL_STEPS || GRID_TUTORIAL_STEPS, { gameId: "grid" });

@@ -17,9 +17,8 @@ from drift_collection import (
 )
 from drift_ledger import LEDGER_FILTERS, LEDGER_SORTS, _copy_to_clipboard, ledger_csv, render_ledger
 from drift_dual import render_dual
-from drift_district import render_district
 from drift_slots import switcher
-from drift_extras import action_from_event, handle_action
+from drift_extras import action_from_event, handle_action, render_district
 from drift_ghost import GHOST_PREF_KEY, _ghost_el
 from drift_legacy import buy_perk, refund_perks
 from drift_loading import render_load_note
@@ -36,7 +35,7 @@ from drift_report import (
     _celebrate_band_rise, _clear_band_note, region_report_html, region_report_text, render_report,
 )
 from drift_rules import (
-    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, INVEST_COST, NEIGHBOR_SUPPORT_AMOUNT, POLICIES, POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float, _to_int, is_week_id,
+    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, NEIGHBOR_SUPPORT_AMOUNT, POLICIES, POLICY_MAX_LEVEL, REALLOCATION_FUNDS_COST, REALLOCATION_UNITS, REGION_NAME_MAX_LENGTH, _to_float, _to_int, is_week_id,
 )
 from drift_settings import (
     CONFIRM_CHOICES, CONFIRM_STORAGE_KEY, GLOSSARY_ORDER, _guard_large_move, _note_save_activity,

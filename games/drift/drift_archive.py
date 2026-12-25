@@ -3,6 +3,7 @@ net-positive round, return on investment, where the money went, the wellbeing cu
 other on one chart. Per-browser, like the run history and the collection: never part of a save."""
 
 import json
+from html import escape
 
 import drift_runstate as runstate
 from drift_collection import COLLECTION_EXTRA_HTML, RUN_BANKED_HOOKS, _run_token
@@ -103,7 +104,15 @@ def build_order():
     rows = region.ledger[:ARCHIVE_CURVE_MAX_POINTS]
     if not rows or rows[0]["round"] != 1:
         return []
-    return [[max(0, int(round(row[t] / INVEST_COST[t]))) for t in ("housing", "services", "infrastructure")] for row in rows]
+    buys = [[max(0, int(round(row[t] / INVEST_COST[t]))) for t in ("housing", "services", "infrastructure")] for row in rows]
+    # DR-5: modular and permanent homes cost other amounts, so those rounds are counted from the decision log.
+    log = region.decision_log
+    homes_rounds = {e[0] for e in log if e[1] in ("modular", "permanent")}
+    for row, counts in zip(rows, buys):
+        if row["round"] in homes_rounds:
+            counts[0] = sum(e[3] for e in log if e[0] == row["round"] and (
+                e[1] in ("modular", "permanent") or (e[1] == "invest" and e[2] == "housing")))
+    return buys
 
 
 def bank_run(completed_round):
@@ -150,7 +159,7 @@ def archive_chart_svg(entries):
             f'<text x="{xs[-1]:.1f}" y="{max(10.0, ys[-1] - 3):.1f}" class="archive-line-label" text-anchor="end">{LINE_NAMES[index]}</text>'
         )
     summary = "; ".join(
-        f"{LINE_NAMES[i]}: {entry_title(e)}, final wellbeing {e['curve'][-1]:.0f}" for i, e in enumerate(entries)
+        f"{LINE_NAMES[i]}: {escape(entry_title(e))}, final wellbeing {e['curve'][-1]:.0f}" for i, e in enumerate(entries)
     )
     return (
         f'<svg class="archive-chart" viewBox="0 0 {CHART_WIDTH} {CHART_HEIGHT}" role="img" '
@@ -173,7 +182,7 @@ def archive_html():
     for entry in archive:
         picked = entry in chosen
         net = f"net-positive at round {entry['net_positive']}" if entry["net_positive"] else "not yet net-positive"
-        label = f"{entry_title(entry)}, {entry['difficulty']}: {entry['band']}"
+        label = f"{escape(entry_title(entry))}, {escape(entry['difficulty'])}: {entry['band']}"
         items.append(
             f"<li><strong>{label}</strong> (round {entry['round']}, wellbeing {entry['curve'][-1]:.0f}). {net}; return "
             f"{entry['roi']:.1f} per fund invested. Spent: {spend_split_text(entry)}. "
@@ -181,7 +190,7 @@ def archive_html():
             f'aria-pressed="{"true" if picked else "false"}">{"Remove from chart" if picked else "Compare on chart"}</button></li>'
         )
     legend = "".join(
-        f'<li><span class="archive-key archive-key--{i}" aria-hidden="true"></span> {LINE_NAMES[i]}: {entry_title(e)} ({e["difficulty"]}), '
+        f'<li><span class="archive-key archive-key--{i}" aria-hidden="true"></span> {LINE_NAMES[i]}: {escape(entry_title(e))} ({escape(e["difficulty"])}), '
         f"final wellbeing {e['curve'][-1]:.0f} after {len(e['curve'])} rounds</li>"
         for i, e in enumerate(chosen)
     )

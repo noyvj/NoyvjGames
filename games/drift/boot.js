@@ -37,7 +37,6 @@ const DRIFT_PY_MODULES = [
   "drift_legacy.py",
   "drift_mentor.py",
   "drift_dual.py",
-  "drift_district.py",
   "drift_extras.py",
   "drift_weekly.py",
   "drift_slots.py",
@@ -46,6 +45,46 @@ const DRIFT_PY_MODULES = [
   "drift_savestate.py",
   "drift_slotswitch.py",
 ];
+
+// LZ-4: optional parts stay out of the first load. Content packs are listed in modules.json and fetched by
+// shared/lazy-packs.js, which is itself only fetched when a pack is first asked for.
+let packLoader = null;
+function driftPackLoader() {
+  if (!packLoader) {
+    packLoader = new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.src = "../../shared/lazy-packs.js";
+      tag.onload = () => {
+        window.NoyvjPacks.register({ game: "drift", manifest: "modules.json" });
+        resolve(window.NoyvjPacks);
+      };
+      tag.onerror = () => { packLoader = null; tag.remove(); reject(new Error("The loader could not be fetched.")); };
+      document.body.appendChild(tag);
+    });
+  }
+  return packLoader;
+}
+window.driftLoadPack = (id) => {
+  const done = (ok) => window.pyodide.globals.get("district_pack_loaded")(ok);
+  driftPackLoader().then((packs) => packs.load(id)).then(() => done(true), () => done(false));
+};
+
+// R4-DRMO: the phone layout is only fetched on a phone-width screen (and never on the Desktop page).
+(function () {
+  if (window.NOYVJ_LAYOUT === "pc") return;
+  const narrow = window.matchMedia("(max-width: 600px)");
+  let asked = false;
+  function load() {
+    if (asked || !narrow.matches) return;
+    asked = true;
+    const tag = document.createElement("script");
+    tag.src = "phone.js";
+    tag.onerror = () => { asked = false; tag.remove(); };
+    document.body.appendChild(tag);
+  }
+  load();
+  narrow.addEventListener("change", load);
+})();
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
 const weeklyReady = new Promise((resolve) => {
@@ -81,37 +120,30 @@ function driftWatchDifficulty() {
   mark();
 }
 
+// Python the page writes into Pyodide's filesystem before game.py runs. The shared five: the info-page widget, the
+// weekly challenge (Z-6), the best-run ghost (Z-3e4), the skill-tree rules (GI-9) and the seeded generator (GI-12).
+const DRIFT_SHARED_PY = [
+  "../../shared/info_page.py",
+  "../../shared/weekly.py",
+  "../../shared/ghost.py",
+  "../../shared/skill_tree.py",
+  "../../shared/seed.py",
+];
+
+const fetchText = (url) => fetch(url).then((response) => response.text());
+
 async function main() {
-  const pyodide = await loadPyodide();
-  window.pyodide = pyodide; // exposed for the save/load bridge below
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above): this game's modifiers are difficulty tiers.
-  const weeklySource = await (await fetch("../../shared/weekly.py")).text();
-  pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
-  // Z-3e4: the shared best-run ghost (shared/ghost.py): the trend graph's faint dashed best-region line is built through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // GI-9: the shared skill-tree rules (the Legacy tree); the tree itself is drawn by shared/skill-tree.js via legacy.js.
-  const skillTreeSource = await (await fetch("../../shared/skill_tree.py")).text();
-  pyodide.FS.writeFile("skill_tree.py", skillTreeSource, { encoding: "utf8" });
-  // GI-12: the shared seeded generator the Region of the Week is made from.
-  const seedSource = await (await fetch("../../shared/seed.py")).text();
-  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(DRIFT_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
+  // Every file is asked for at once, alongside Pyodide itself, so the slowest one sets the wait and not their sum.
+  const files = [...DRIFT_SHARED_PY, ...DRIFT_PY_MODULES];
+  const [pyodide, sources, achievementsJson, changelogJson, code] = await Promise.all([
+    loadPyodide(),
+    Promise.all(files.map(fetchText)),
+    fetchText("achievements.json"),
+    fetchText("changelog.json"),
+    fetchText("game.py"),
   ]);
+  window.pyodide = pyodide; // exposed for the save/load bridge below
+  files.forEach((url, i) => pyodide.FS.writeFile(url.split("/").pop(), sources[i], { encoding: "utf8" }));
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   await weeklyReady;

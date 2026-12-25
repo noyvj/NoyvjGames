@@ -1,7 +1,6 @@
 """R4-PG-7 two operators: the panel. Each player opens the same code on their own screen (or passes one device round),
 keeps to their own half, and reads the other their choice number to check the plan."""
 
-import grid_runstate as runstate
 from grid_book import book_count, book_set
 from grid_coop import build_case, clean_code, new_code, outcome
 from grid_deck import btn, panel, para

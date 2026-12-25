@@ -88,7 +88,7 @@ def on_cycle_scenario(event=None):
     current = runstate.state.scenario  # a special scenario (island, Moon base ...) is not in the button's cycle
     at = SCENARIO_ORDER.index(current) if current in SCENARIO_ORDER else -1
     next_id = SCENARIO_ORDER[(at + 1) % len(SCENARIO_ORDER)]
-    if runstate.sandbox_active:  # Z-18: any time; the practice grid starts over on the new scenario
+    if runstate.sandbox_active and not runstate.watch_active:  # Z-18: any time; the practice grid starts over
         runstate.state = new_sandbox_state(next_id, runstate.state.balance)
     else:
         runstate.state.apply_scenario(next_id)
@@ -124,12 +124,7 @@ def _make_retire_handler(plant_type):
         _check_new_achievements_for_toast()
 
     def handler(event=None):
-        # C14 (planning/TODO.md's shared confirmation-dialog goal) --
-        # retiring a plant type's very last unit is a real, not-quite-free
-        # decision (refund_plant() only rebates REFUND_FRACTION of the
-        # current cost -- rebuilding costs full price again), so that one
-        # case alone is gated behind the shared confirm dialog. Retiring
-        # down from 2+ units stays exactly as instant as it always was.
+        # Only the last unit of a type asks first: rebuilding costs full price again.
         if runstate.state.plant_counts[plant_type] <= 0:
             do_retire()  # already 0 -- retire_plant() is a no-op; let it report False as usual
             return

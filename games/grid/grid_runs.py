@@ -5,6 +5,7 @@ Part of the split of the old single-file game.py: see "File map" in games/grid/C
 import grid_runstate as runstate
 from grid_rules import CAREER_HISTORY_MAX, CAREER_MIN_ROUNDS, CAREER_SERIES_POINTS, PLANT_TYPES, SEED_GAME
 from grid_state import GridState
+from grid_sandbox_state import new_sandbox_state
 from grid_whatif import what_if_results
 from grid_career_data import _sync_perks, run_ghost_traces, save_career_to_storage
 from grid_career_actions import _add_to_lifetime, run_career_points
@@ -147,11 +148,15 @@ def run_record(points, grade):
 def _start_new_run():
     """C1: replace the live GridState with a fresh one carrying the
     career's unlocked perks (seed capital is applied via the standard
-    scenario so it uses the same funds path as every other start)."""
-    runstate.state = GridState()
-    _sync_perks()
-    runstate.state.start_option = runstate.career["loadout"]
-    runstate.state.apply_scenario("standard")
+    scenario so it uses the same funds path as every other start). In the
+    practice sandbox the fresh grid is a practice one, sliders kept."""
+    if runstate.sandbox_active:
+        runstate.state = new_sandbox_state("standard", getattr(runstate.state, "balance", None))
+    else:
+        runstate.state = GridState()
+        _sync_perks()
+        runstate.state.start_option = runstate.career["loadout"]
+        runstate.state.apply_scenario("standard")
     runstate.renewable_milestone_visible = False
     runstate.retire_callout_visible = False
     runstate.maintain_callout_visible = False

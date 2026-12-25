@@ -138,7 +138,7 @@ def plan_rows():
             "cost": cost,
             "output": output,
             "emissions": output * EMISSIONS_FACTOR[plant_type],
-            "payback": cost / (output * runstate.state.revenue_per_unit) if generating else None,
+            "payback": cost / (output * runstate.state.revenue_per_unit) if generating and runstate.state.revenue_per_unit else None,
             "affordable": runstate.state.funds >= cost,
         })
     return rows

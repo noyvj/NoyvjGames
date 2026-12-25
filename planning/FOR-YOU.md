@@ -645,3 +645,15 @@ Recommended: yes.
 ### So8. SOL: should trade routes be able to point at worlds that are still locked?
 
 Recommended: no, unlocked worlds only.
+
+### Gd1. Grid: should loading a save that has no regional grid disconnect the one you have?
+
+Recommended: yes, a loaded save replaces everything.
+
+### Gd2. Grid: delete four functions that only tests use (listed in `games/grid/QA-NOTES.md`)?
+
+Recommended: yes.
+
+### Dr9. Drift: edited or very old saves are now limited to 5,000 rounds so the page cannot freeze. OK?
+
+Recommended: yes.

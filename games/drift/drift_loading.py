@@ -11,7 +11,7 @@ from drift_plans import _clean_autopilot
 from drift_regional import _new_neighbor_region
 from drift_rules import (
     AUTOPILOT_DEFAULT_RULES, CALENDAR_KINDS, CALENDAR_LOG_MAX, CAPACITY_TYPES, COUNCIL_BY_ID,
-    DRIFT_LOG_MAX_ENTRIES, LEDGER_FIELDS, LEDGER_MAX_ENTRIES, SPEND_KEYS, _finite_number, _is_number,
+    DRIFT_LOG_MAX_ENTRIES, LEDGER_FIELDS, LEDGER_MAX_ENTRIES, MAX_SAVED_ROUND, SPEND_KEYS, _finite_number, _is_number,
     _number_list, _small_int, council_next_program, scheduled_event,
 )
 
@@ -81,7 +81,7 @@ def _load_neighbor(saved):
         runstate.neighbor_support_sent = 0.0
         return
     other = _new_neighbor_region()
-    other.round_number = int(_finite_number(saved.get("round_number"), 1, 1))
+    other.round_number = min(MAX_SAVED_ROUND, int(_finite_number(saved.get("round_number"), 1, 1)))
     other.funds = _finite_number(saved.get("funds"), other.funds)
     saved_capacity = saved.get("capacity")
     if isinstance(saved_capacity, dict):
@@ -188,7 +188,8 @@ def _load_civic_state(data):
             for entry in log:
                 if (
                     isinstance(entry, dict) and _small_int(entry.get("round"), 1)
-                    and entry.get("kind") in CALENDAR_KINDS and isinstance(entry.get("braced"), bool)
+                    and isinstance(entry.get("kind"), str) and entry["kind"] in CALENDAR_KINDS
+                    and isinstance(entry.get("braced"), bool)
                     and (entry.get("held") is None or isinstance(entry.get("held"), bool))
                 ):
                     region.calendar_log.append(

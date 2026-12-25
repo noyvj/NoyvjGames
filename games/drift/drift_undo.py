@@ -5,13 +5,13 @@ import copy
 from js import document
 
 import drift_runstate as runstate
-from drift_civics import end_partner, hold_festival, run_programme, sign_partner
+from drift_civics import FESTIVALS, PARTNERS, PROGRAMMES, end_partner, hold_festival, run_programme, sign_partner
 from drift_collection import _collect_after_round
 from drift_ledger import latest_recap
 from drift_model_region import RegionState, region
 from drift_regional import _sync_spillover, neighbor_spillover
 from drift_rules import (
-    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, SCRUBBER_MIN_ROUND, STRAIN_LEVEL_THRESHOLDS,
+    CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_TYPES, COUNCIL_BY_ID, POLICIES, SCRUBBER_MIN_ROUND, STRAIN_LEVEL_THRESHOLDS,
 )
 
 
@@ -66,7 +66,8 @@ def reset_round():
     region.braced_rounds = list(snap.get("braced_rounds", region.braced_rounds))
     region.round_buys = 0
     region.last_spend = None
-    region.decision_log = [e for e in region.decision_log if e[0] != region.round_number]  # GI-10
+    # GI-10. A council pick is not a purchase and stays adopted, so it stays in the record too.
+    region.decision_log = [e for e in region.decision_log if e[0] != region.round_number or e[1] == "council"]
     if "scoped" in snap:  # GI-23: this round's votes and rebates go back too
         region.restore_round_scoped(snap["scoped"])
     runstate.neighbor = _clone_region(snap["neighbor"]) if snap["neighbor"] is not None else None
@@ -240,6 +241,8 @@ def _apply_decision(sim, verb, arg):
     if verb == "festival":
         return hold_festival(sim, arg)
     if verb == "council":
+        if arg not in COUNCIL_BY_ID:  # a damaged or edited save
+            return False
         sim.council_picks.append(arg)
         sim._log_decision("council", arg)
         return True
@@ -314,14 +317,24 @@ def scrubber_note():
 
 
 def _decision_label(verb, arg):
+    """The words for one logged decision. `arg` is whatever the save held, so an unknown one is never echoed."""
     if verb == "invest":
-        return CAPACITY_LABEL.get(arg, arg)
+        return CAPACITY_LABEL.get(arg, "purchase")
     if verb == "policy":
-        return f"policy: {(arg or '').replace('_', ' ')}"
+        return f"policy: {POLICIES[arg]['label']}" if arg in POLICIES else "policy"
     if verb == "realloc":
-        return "move capacity " + (arg or "").replace(">", " to ")
+        from_type, _, to_type = (arg or "").partition(">")
+        return f"move capacity {CAPACITY_LABEL.get(from_type, '?')} to {CAPACITY_LABEL.get(to_type, '?')}"
     if verb == "council":
-        return f"council: {(arg or '').replace('_', ' ')}"
+        return f"council: {COUNCIL_BY_ID[arg]['name']}" if arg in COUNCIL_BY_ID else "council pick"
+    if verb == "partner":
+        action, _, partner_id = (arg or "").partition(":")
+        name = PARTNERS[partner_id]["label"] if partner_id in PARTNERS else "?"
+        return f"partnership: {'end' if action == 'end' else 'sign'} {name}"
+    if verb == "festival":
+        return f"{FESTIVALS[arg]['label']} festival" if arg in FESTIVALS else "festival"
+    if verb == "volunteer":
+        return PROGRAMMES[arg]["label"] if arg in PROGRAMMES else "volunteer hours"
     named = {"community": "Community Spaces", "modular": "Modular units", "permanent": "Permanent homes"}
     return named.get(verb, "brace")
 

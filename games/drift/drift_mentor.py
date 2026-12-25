@@ -2,6 +2,8 @@
 that reached Thriving) as a faint round-by-round build order. Reaching Thriving no later than that run did banks a bonus
 Legacy Point. It is guidance, so the region is tagged like Planner assist."""
 
+from html import escape
+
 from drift_archive import ARCHIVE_CURVE_MAX_POINTS, archive, entry_title
 from drift_assist import tag_legacy_run
 from drift_legacy import BONUS_HOOKS, PANEL_HOOKS, ROW_HOOKS
@@ -71,7 +73,7 @@ def mentor_line():
 
 def row_html():
     line = mentor_line()
-    return f'<p class="comparison-message mentor-guide">{line}</p>' if line else ""
+    return f'<p class="comparison-message mentor-guide">{escape(line)}</p>' if line else ""
 
 
 def panel_html():
@@ -80,14 +82,14 @@ def panel_html():
     open_start = region.can_set_start()
     if region.mentor is not None:
         off = ('<button type="button" class="secondary" data-act="mentor:off">Stop following</button>' if open_start else "")
-        return f'<p class="comparison-message">Following {region.mentor["name"]} as your mentor guide.</p>{off}'
+        return f'<p class="comparison-message">Following {escape(region.mentor["name"])} as your mentor guide.</p>{off}'
     if not open_start:
         return ""
     if not candidates:
         return ('<p class="comparison-message">Mentor guide: finish a region (round 50) that reached Thriving and a later '
                 "region can follow its build order.</p>")
     buttons = "".join(
-        f'<button type="button" class="secondary" data-act="mentor:pick:{i}">{entry_title(e)}: {e["difficulty"]}, '
+        f'<button type="button" class="secondary" data-act="mentor:pick:{i}">{escape(entry_title(e))}: {escape(e["difficulty"])}, '
         f"Thriving at round {e['thriving']}</button>"
         for i, e in candidates[-4:]
     )
