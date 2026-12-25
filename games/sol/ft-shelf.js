@@ -39,3 +39,27 @@
     },
   });
 })();
+
+// R4-PS-28: the recipe book.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+
+  ft.register({
+    id: "recipes", title: "Recipes", group: "Collections", about: "Every conversion chain, with a tick when made",
+    render(body, data, act) {
+      body.append(ft.para("Chains made: " + data.made + " of " + data.total + "."));
+      data.recipes.forEach((recipe) => {
+        const rows = recipe.steps.map((s) => {
+          const item = ft.el("li", { class: s.done ? "ft-node ft-node-has" : "ft-node" }, [
+            ft.el("span", { text: (s.done ? "✓ " : "→ ") + s.product + " (" + s.amount + " " + s.resource + ", " + s.world + ")" }),
+          ]);
+          if (s.next) item.append(ft.button("Make", () => act("make", recipe.id), { key: "make-" + recipe.id, disabled: !s.can, title: "Make " + s.product }));
+          return item;
+        });
+        body.append(ft.card([ft.heading(recipe.name + (recipe.made ? " ✓" : "")), ft.para(recipe.note, "ft-note"), ft.el("ul", { class: "ft-web" }, rows)],
+          recipe.made ? "ft-done" : ""));
+      });
+    },
+  });
+})();

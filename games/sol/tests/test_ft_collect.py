@@ -59,3 +59,13 @@ def test_album_stickers_for_buildings_routes_and_ships_stay(game_env):
     assert data["found"] == 4  # miner, route, depot ship, relief ship
     game_env.earth.update(generator_count=0, trade_routes={})
     assert json.loads(m.ft_data("album"))["found"] == 4
+
+
+def test_recipe_steps_are_made_in_order_and_ticked(game_env):
+    m = game_env.module
+    assert json.loads(m.ft_action("recipes", "make", "fuel"))["ok"] is False
+    m.runstate.unlocked_bodies = {"Mars"}
+    m.planet_state["Mars"]["resource_count"] = 150
+    assert json.loads(m.ft_action("recipes", "make", "fuel"))["message"] == "Made: Water."
+    assert json.loads(m.ft_action("recipes", "make", "fuel"))["ok"]
+    assert json.loads(m.ft_data("recipes"))["made"] == 1 and m.planet_state["Mars"]["resource_count"] == 0

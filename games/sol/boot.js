@@ -53,6 +53,7 @@ const SOL_PY_MODULES = [
   "sol_robots.py",
   "sol_coach.py",
   "sol_shelf.py",
+  "sol_recipes.py",
   "sol_watch.py",
 ];
 
