@@ -296,3 +296,41 @@ def test_case_clues_are_true_of_the_hidden_moment_and_closing_counts(p, g, sampl
         r = p.call("case_name", event=hidden)["view"]["case"]
         assert r["status"] == "solved" and r["stars"] == 2 and r["answer"]["sources"]
     assert 1 <= r["count"] <= 10
+
+
+# ---- CLP-26: a timeline for two --------------------------------------------------------------------------------------
+
+def place_mine(p, sample):
+    board = S["boards"]["pair"]
+    cards, answer = puzzles.pair_cards(sample, board["seed"])
+    for n, card in enumerate(cards):
+        if n % 2 == board["seat"] - 1 and n not in board["slots"]:
+            assert p.call("pair_place", card=n, slot=answer.index(card))["ok"]
+
+
+def test_two_players_solve_by_passing_a_code_and_each_only_moves_their_own(p, g, sample):
+    p.call("pair_new")
+    assert p.call("pair_place", card=1, slot=0)["ok"] is False        # player 2's card
+    place_mine(p, sample)
+    code = p.call("boot")["view"]["pair"]["code"]
+    g.reset_engine()                                                   # the friend's phone
+    v = p.call("pair_join", code=code)["view"]["pair"]
+    assert v["seat"] == 2 and sum(s["card"] is not None for s in v["slots"]) == 3
+    assert p.call("pair_take", slot=next(s["n"] for s in v["slots"] if s["card"] is not None))["ok"] is False
+    place_mine(p, sample)
+    r = p.call("pair_check")["view"]
+    assert r["pair"]["solved"] and r["pair"]["count"] == 1 and r["set"]["found"] == 0
+    assert r["understood"]["practice"] == 1
+    saved = state_json(g)
+    reload(g, saved)
+    assert p.call("boot")["view"]["pair"]["solved"] is True
+
+
+def test_a_code_that_was_changed_or_forged_does_not_read(p, g, sample):
+    p.call("pair_new")
+    code = p.call("boot")["view"]["pair"]["code"]
+    assert puzzles.read_code(code)
+    forged = dict(puzzles.read_code(code), locked=[True] * 6)
+    for bad in (code[:-1], code.replace("CH2", "CH3"), puzzles.pair_code(forged), "", None, "CH2.zz.1.------.000000.0000"):
+        assert puzzles.read_code(bad) is None, bad
+    assert p.call("pair_join", code="nonsense")["ok"] is False

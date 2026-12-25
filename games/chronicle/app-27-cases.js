@@ -1,4 +1,4 @@
-/* Chronicle, extra part 27: the shortest chain between two moments, and the case file. Browser glue only. */
+/* Chronicle, extra part 27: the shortest chain between two moments, the case file, and the timeline for two friends. Browser glue only. */
 (function () {
   "use strict";
 
@@ -6,6 +6,67 @@
   var $ = A.$, el = A.el, clear = A.clear, panel = A.panel, button = A.button, exercise = A.exercise;
 
   var MEDALS = { gold: "\u2605\u2605\u2605 Gold: the shortest way", silver: "\u2605\u2605 Silver: one step longer", bronze: "\u2605 Bronze: you got there" };
+
+  var holding = null;           // the card of yours picked up on the shared timeline
+  function pairAsk(request) {
+    var res = A.act(request);
+    $("pair-error").textContent = res && !res.ok ? res.error : "";
+    return !!(res && res.ok);
+  }
+
+  var drawPair = panel("pair-toggle-button", "pair-panel", function () {
+    var p = A.view.pair, box = clear($("pair-body"));
+    box.appendChild(el("p", "note", "Shared timelines solved: " + p.count + "."));
+    if (!p.slots) return;
+    var seats = el("div", "builder");
+    seats.appendChild(el("span", null, "I am"));
+    [1, 2].forEach(function (n) {
+      var b = button("Player " + n, "pair-seat-" + n, function () { holding = null; pairAsk({ action: "pair_seat", seat: n }); });
+      b.setAttribute("aria-pressed", String(p.seat === n));
+      b.disabled = p.solved;
+      seats.appendChild(b);
+    });
+    box.appendChild(seats);
+    var ol = el("ol", "pair-slots");
+    p.slots.forEach(function (s) {
+      var li = el("li");
+      var label = s.title ? (s.locked ? "\u2714 " : "") + s.title + (s.mine ? " (yours)" : " (friend's)") : "Empty place " + (s.n + 1) + ", earlier to later";
+      var b = button(label, "pair-slot-" + s.n, function () {
+        if (s.card === null) {
+          if (holding !== null && pairAsk({ action: "pair_place", card: holding, slot: s.n })) holding = null;
+          else if (holding === null) $("pair-error").textContent = "Pick up one of your cards first.";
+          drawPair();
+        } else if (s.mine && !s.locked) pairAsk({ action: "pair_take", slot: s.n });
+      }, "opt-btn");
+      b.disabled = p.solved || (s.card !== null && (s.locked || !s.mine));
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    var hand = el("div", "class-options");
+    p.cards.filter(function (c) { return c.mine && !c.placed; }).forEach(function (c) {
+      var b = button("Your card: " + c.title, "pair-card-" + c.n, function () { holding = holding === c.n ? null : c.n; drawPair(); var again = $("pair-body").querySelector('[data-fk="pair-card-' + c.n + '"]'); if (again) again.focus(); }, "opt-btn");
+      b.setAttribute("aria-pressed", String(holding === c.n));
+      hand.appendChild(b);
+    });
+    box.appendChild(hand);
+    if (p.full && !p.solved) box.appendChild(button("Check our order", "pair-check", function () { pairAsk({ action: "pair_check" }); }, "primary"));
+    if (p.message) box.appendChild(el("p", "message-line", p.message));
+    box.appendChild(el("p", "note", "Your code to send:"));
+    box.appendChild(el("p", "pair-code", p.code));
+    box.appendChild(button("Copy code", "pair-copy", function () {
+      var fail = function () { $("pair-error").textContent = "Select the code above and copy it by hand."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.code).then(function () { $("pair-error").textContent = "Code copied."; }, fail);
+      else fail();
+    }));
+  });
+  $("pair-new-button").addEventListener("click", function () { holding = null; pairAsk({ action: "pair_new" }); });
+  function join() {
+    holding = null;
+    if (pairAsk({ action: "pair_join", code: $("pair-code-input").value })) $("pair-code-input").value = "";
+  }
+  $("pair-join-button").addEventListener("click", join);
+  $("pair-code-input").addEventListener("keydown", function (ev) { if (ev.key === "Enter") join(); });
 
   panel("case-toggle-button", "case-panel", function () {
     var c = A.view["case"], box = clear($("case-body"));

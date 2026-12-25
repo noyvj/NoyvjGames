@@ -57,3 +57,6 @@ html[data-sleep="true"] #tray .card { width: 100%; max-width: none; }
 .logic-cell { width: 44px; height: 44px; padding: 0; font-size: 1.1rem; }
 .case-clues { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; margin: 0.4rem 0; }
 .case-clue { margin: 0; border-left: 4px solid var(--accent-ink); padding-left: 0.6rem; overflow-wrap: anywhere; }
+.pair-slots { padding-left: 1.4rem; display: grid; gap: 0.3rem; }
+.pair-slots button { width: 100%; text-align: left; overflow-wrap: anywhere; }
+.pair-code { font-family: ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; border: 1px dashed var(--edge); border-radius: 8px; padding: 0.35rem 0.6rem; }

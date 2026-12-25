@@ -1,14 +1,18 @@
-"""Chronicle -- two more exercises on learned moments.
+"""Chronicle -- two more exercises on learned moments, and the two-player timeline.
+
+Shared timeline: each player holds half of six cards and places their own; the whole board travels as a short
+code, with no server and no chat. It uses any moment of the set and adds nothing to the archive.
 
 Case file: one found moment is sealed; open clues drawn from its sourced facts and name it.
 Shortest chain: join two moments through steps the set supports: a cause link the player has confirmed, a person in
 both, or the same place. Only a cause link says one led to another; the page says which kind each step is.
-Every solve counts in the practice ledger. Boards live only in memory."""
+Every solve counts in the practice ledger."""
 
 import progress
 from actions import _Bad
 from core import S, SETS, _cur_set, _prog
 from play import _board, _code, _learned, _open, _rng, _turn
+from puzzle import Rng, fnv1a64
 from setdata import event_key, year_of
 
 ACTIONS = {}
@@ -206,17 +210,176 @@ def _case_view(cset):
     return out
 
 
+# ---- a shared timeline: two players, half the cards each, passed back and forth as a short code -------------------------
+
+PAIR_SIZE = 6
+
+
+def pair_cards(cset, seed):
+    """(cards in dealing order, the right order). Player 1 holds the 1st, 3rd and 5th card, player 2 the others."""
+    rng = Rng("chronicle-pair|%s|%s|%d" % (cset.id, cset.version, seed))
+    seen, pool = set(), []
+    for event_id in rng.shuffle(cset.event_order):
+        key = event_key(cset.events[event_id])
+        if key not in seen:
+            seen.add(key)
+            pool.append(event_id)
+    cards = pool[:PAIR_SIZE]
+    return cards, sorted(cards, key=lambda e: event_key(cset.events[e]))
+
+
+def pair_code(board):
+    body = "CH2.%s.%d.%s.%s" % (board["set"], board["seed"],
+                                "".join("-" if c is None else str(c) for c in board["slots"]),
+                                "".join("1" if x else "0" for x in board["locked"]))
+    return "%s.%04x" % (body, fnv1a64(body) & 0xFFFF)
+
+
+def read_code(code):
+    """The board a code describes, or None for anything that is not exactly one this game wrote."""
+    parts = str(code).strip().split(".") if isinstance(code, str) and len(code) <= 120 else []
+    if len(parts) != 6 or parts[0] != "CH2" or parts[1] not in SETS or not parts[2].isdigit() or len(parts[2]) > 5:
+        return None
+    _magic, set_id, seed, slots, locked, _check = parts
+    if len(slots) != PAIR_SIZE or len(locked) != PAIR_SIZE or set(slots) - set("-012345") or set(locked) - set("01"):
+        return None
+    board = {"set": set_id, "seed": int(seed), "slots": [None if c == "-" else int(c) for c in slots],
+             "locked": [x == "1" for x in locked]}
+    used = [c for c in board["slots"] if c is not None]
+    cards, answer = pair_cards(SETS[set_id], board["seed"])
+    if len(used) != len(set(used)) or pair_code(board) != ".".join(parts):
+        return None
+    for n, lock in enumerate(board["locked"]):
+        if lock and (board["slots"][n] is None or cards[board["slots"][n]] != answer[n]):
+            return None
+    return dict(board, message="")
+
+
+def _pair_solved(board):
+    if all(board["locked"]):
+        progress.record("pair", "%s:%d" % (board["set"], board["seed"]))
+
+
+def _act_pair_new(_req):
+    cset = _cur_set()
+    if cset is None or len(pair_cards(cset, 0)[0]) < PAIR_SIZE:
+        raise _Bad("This set is too small for a shared timeline.")
+    seed = (_turn("pair") * 37 + progress.understood()["total"]) % 10000
+    S["boards"]["pair"] = {"set": cset.id, "seed": seed, "slots": [None] * PAIR_SIZE, "locked": [False] * PAIR_SIZE,
+                           "seat": 1, "message": "New shared timeline. You are player 1."}
+    return True
+
+
+def _act_pair_join(req):
+    board = read_code(req.get("code"))
+    if board is None:
+        raise _Bad("That code did not read. Check that all of it was copied.")
+    old = S["boards"].get("pair")
+    same = old and (old["set"], old["seed"]) == (board["set"], board["seed"])
+    board["seat"] = old["seat"] if same else 2
+    board["message"] = "Code read. You are player %d." % board["seat"]
+    S["boards"]["pair"] = board
+    S["settings"]["set"] = board["set"]
+    _pair_solved(board)
+    return True
+
+
+def _pair_open():
+    board = _board("pair")
+    if board is None or all(board["locked"]):
+        raise _Bad("Start a shared timeline or read a friend's code first.")
+    return board
+
+
+def _act_pair_seat(req):
+    board = _pair_open()
+    if req.get("seat") not in (1, 2):
+        raise _Bad("Choose player 1 or player 2.")
+    board["seat"] = req["seat"]
+    board["message"] = "You are player %d." % board["seat"]
+    return True
+
+
+def _mine(board, card):
+    return card % 2 == board["seat"] - 1
+
+
+def _act_pair_place(req):
+    board = _pair_open()
+    card, slot = req.get("card"), req.get("slot")
+    if type(card) is not int or type(slot) is not int or not (0 <= card < PAIR_SIZE and 0 <= slot < PAIR_SIZE):
+        raise _Bad("Pick one of your cards and a place.")
+    slots = board["slots"]
+    here = slots.index(card) if card in slots else None
+    if not _mine(board, card) or (here is not None and board["locked"][here]):
+        raise _Bad("That card is not yours to move.")
+    if slots[slot] is not None and slots[slot] != card:
+        raise _Bad("That place is taken.")
+    if here is not None:
+        slots[here] = None
+    slots[slot] = card
+    board["message"] = "Placed."
+    return True
+
+
+def _act_pair_take(req):
+    board = _pair_open()
+    slot = req.get("slot")
+    if type(slot) is not int or not 0 <= slot < PAIR_SIZE or board["slots"][slot] is None:
+        raise _Bad("Nothing to take back there.")
+    if board["locked"][slot] or not _mine(board, board["slots"][slot]):
+        raise _Bad("That card is not yours to move.")
+    board["slots"][slot] = None
+    board["message"] = "Taken back."
+    return True
+
+
+def _act_pair_check(_req):
+    board = _pair_open()
+    if any(c is None for c in board["slots"]):
+        raise _Bad("All six places need a card first.")
+    cards, answer = pair_cards(SETS[board["set"]], board["seed"])
+    board["locked"] = [cards[c] == answer[n] for n, c in enumerate(board["slots"])]
+    right = sum(board["locked"])
+    board["message"] = ("Solved together: all six are in order. Send the code so your friend sees it." if right == PAIR_SIZE
+                        else "%d of 6 are right and locked. Each of you can move your own cards." % right)
+    _pair_solved(board)
+    return True
+
+
+def _pair_view(cset):
+    board = _board("pair", cset)
+    out = {"count": progress.count("pair"), "slots": None}
+    if board is None:
+        return out
+    cards, _answer = pair_cards(cset, board["seed"])
+    rows = [{"n": n, "title": cset.events[e]["title"], "mine": _mine(board, n), "placed": n in board["slots"]}
+            for n, e in enumerate(cards)]
+    out.update(seat=board["seat"], code=pair_code(board), message=board["message"], solved=all(board["locked"]),
+               full=all(c is not None for c in board["slots"]), cards=rows,
+               slots=[{"n": n, "card": c, "title": None if c is None else rows[c]["title"], "locked": board["locked"][n],
+                       "mine": c is not None and rows[c]["mine"]} for n, c in enumerate(board["slots"])])
+    return out
+
+
+ACTIONS.update({"pair_new": _act_pair_new, "pair_join": _act_pair_join, "pair_seat": _act_pair_seat,
+                "pair_place": _act_pair_place, "pair_take": _act_pair_take, "pair_check": _act_pair_check})
 ACTIONS.update({"case_start": _act_case_start, "case_open": _act_case_open, "case_name": _act_case_name})
 ACTIONS.update({"chain_start": _act_chain_start, "chain_step": _act_chain_step, "chain_back": _act_chain_back})
 
 
 def view(cset):
-    return {"chain": _chain_view(cset), "case": _case_view(cset)}
+    return {"chain": _chain_view(cset), "case": _case_view(cset), "pair": _pair_view(cset)}
 
 
 def saved():
-    return {}
+    board = S["boards"].get("pair")
+    return {"pair": {"code": pair_code(board), "seat": board["seat"]}} if board else {}
 
 
-def merge(_data):
-    pass
+def merge(data):
+    raw = data.get("pair")
+    if "pair" not in S["boards"] and isinstance(raw, dict) and raw.get("seat") in (1, 2):
+        board = read_code(raw.get("code"))
+        if board:
+            S["boards"]["pair"] = dict(board, seat=raw["seat"])

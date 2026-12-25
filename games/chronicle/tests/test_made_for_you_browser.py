@@ -240,3 +240,19 @@ def test_case_file(base, width, height):
         assert "Cases closed: 1." in page.inner_text("#case-body")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_timeline_for_two(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#pair-toggle-button")
+        page.click("#pair-new-button")
+        page.locator("#pair-body .class-options button").first.click()
+        page.locator("#pair-body .pair-slots button").first.click()
+        code = page.inner_text("#pair-body .pair-code")
+        assert code.startswith("CH2.") and "(yours)" in page.inner_text("#pair-body .pair-slots")
+        page.fill("#pair-code-input", code)
+        page.press("#pair-code-input", "Enter")
+        assert page.locator("#pair-error").inner_text() == "" and no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
