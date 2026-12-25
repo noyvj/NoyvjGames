@@ -135,3 +135,4 @@ Desktop page only. `pc.js` loads them in order: `desktop-keys.js` (rebinding; `b
 - River and road maps (rules `canopy_landrules.py`, play and save `canopy_land.py`): they apply only while `runstate.land_map` is set, never change `levels.json`, and line tiles are `plot.blocked`. Details in `NOTES.md` ("R4 owner-approved features").
 - Natural regrowth (`canopy_regrowth.py`) is an opt-in Settings switch, off by default; keep it off in Pacifist, Scorched and replant contracts.
 - Forest fog (`canopy_fog.py`) is opt-in and display only: it must never disable or delay an action.
+- Wildlife rescue (`canopy_rescue.py`, `#rescue-strip`) and farmer partners (`canopy_farmers.py`): nothing timed or penalised; badges and farm boards live in the grove browser storage.

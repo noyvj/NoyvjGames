@@ -66,6 +66,7 @@ _PART_NAMES = (
     "canopy_activities",
     "canopy_puzzles",
     "canopy_places",
+    "canopy_farmers",
     "canopy_runs",
     "canopy_tales",
     "canopy_session",
