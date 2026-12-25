@@ -7,6 +7,7 @@ Part of the split of the old single-file game.py: see "File map" in games/herd/C
 
 import herd_runstate as runstate
 from herd_model import rules_unranked
+from herd_rules import METHANE_PENALTY_WEIGHT
 from herd_util import _is_finite_number
 
 MEDALS = {0: "no medal yet", 1: "bronze", 2: "silver", 3: "gold"}
@@ -84,7 +85,7 @@ def _evaluate_flock(farm):
         len(farm.methane_history) > FLOCK_WINDOW and FLOCK_WINDOW < len(farm.funds_history)
         and farm.funds_history[FLOCK_WINDOW] is not None and farm.poultry_size > 0
     ):
-        score = farm.funds_history[FLOCK_WINDOW] - farm.methane_history[FLOCK_WINDOW] * 2.0
+        score = farm.funds_history[FLOCK_WINDOW] - farm.methane_history[FLOCK_WINDOW] * METHANE_PENALTY_WEIGHT
         medal = max((m for m, need in FLOCK_SCORE.items() if score >= need), default=0)
         return {"medal": medal, "state": "done", "text": f"Finished {FLOCK_WINDOW} rounds without a cow, score {score:.0f}."}
     if not farm.poultry_unlocked():

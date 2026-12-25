@@ -47,6 +47,16 @@ def load_state(data):
     return result
 
 
+def _clear_round_leftovers():
+    """Drops what belongs to the last round played here and is never saved: the farm event card, the round-change chips
+    and the income that the next round is measured against. Without this they carry over to the farm being loaded."""
+    runstate.farm.event_active = False
+    runstate.farm.event_data = None
+    runstate.farm.event_choice_made = False
+    runstate.last_deltas = {}
+    runstate.last_round_income = None
+
+
 def _apply_state(data):
     # Every top-level field uses a .get() fallback (to the farm's current
     # live value) rather than bare data["key"] indexing -- a save missing
@@ -57,6 +67,7 @@ def _apply_state(data):
     # the same bare-indexing bug already fixed in Tide's load_state() --
     # see BCM114-DEV-LOG.md 2026-09-02.
     runstate.buy_undo = None
+    _clear_round_leftovers()
     _load_rules_from_save(data)
     # check_save has already refused anything that is not a sensible number; counts are stored as whole ints.
     runstate.farm.round_number = int(data.get("round_number", runstate.farm.round_number))

@@ -20,7 +20,7 @@ from herd_achievements import (
 )
 from herd_loadouts import audit_result_message
 from herd_succession import (
-    _report_decoupling_gap, buy_legacy_perk, celebrate_round, hand_over_farm, handover_points,
+    _apply_perk_to_farm, _report_decoupling_gap, buy_legacy_perk, celebrate_round, hand_over_farm, handover_points,
 )
 from herd_extras import SATELLITE_LEVER_KEYS, _satellite_action_cost
 from herd_round import (
@@ -88,6 +88,10 @@ def undo_last_round():
     kept = (runstate.generation, runstate.legacy_points, dict(runstate.legacy_perks), list(runstate.hall_of_fame), list(runstate.breeds_collected))
     kept_barns = (list(runstate.barns_unlocked), runstate.barn_skin, list(runstate.loadouts_unlocked), runstate.loadout_choice)  # GF-17: unlocked barns are collected for good too
     load_state(snapshot)
+    # A perk bought since the advance stays bought, so the rewound farm gets its head start again.
+    for name, level in kept[2].items():
+        for _ in range(level - runstate.legacy_perks.get(name, 0)):
+            _apply_perk_to_farm(name)
     runstate.generation, runstate.legacy_points, runstate.legacy_perks, runstate.hall_of_fame = kept[0], kept[1], kept[2], kept[3]
     for breed_id in kept[4]:
         if breed_id not in runstate.breeds_collected:
@@ -315,11 +319,10 @@ def on_advance_round(event=None):
     if runstate.farm.just_streak_bonus is not None:
         streak, bonus = runstate.farm.just_streak_bonus
         runstate.farm.just_streak_bonus = None
-        message = f"\U0001F525 Perfect-round streak of {streak}: +{bonus} funds."
-        _display_milestone_toast(f"{message} {nudge}".strip())
-    elif nudge:
+        nudge = f"\U0001F525 Perfect-round streak of {streak}: +{bonus} funds. {nudge}".strip()
+    if nudge:
         _display_milestone_toast(nudge)
-    _check_milestone_callout(audit_text)
+    _check_milestone_callout(nudge)  # a callout the same round is added to that message, not written over it
     _check_new_achievements_for_toast()
     if runstate.farm.just_flattened:
         runstate.farm.just_flattened = False

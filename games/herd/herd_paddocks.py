@@ -5,6 +5,8 @@ ratio means: the map only housing-bonuses income and trims the methane a round a
 Part of the split of the old single-file game.py: see "File map" in games/herd/CLAUDE.md.
 """
 
+from herd_rules import HERD_INCOME_PER_UNIT, POULTRY_INCOME_PER_UNIT
+
 MAP_ROWS = 3
 MAP_COLS = 4
 PLOT_KINDS = {
@@ -75,7 +77,7 @@ def map_income_bonus(farm):
     if not farm.map_plots:
         return 0.0
     herd, birds = housed_units(farm)
-    return HOUSING_BONUS * (herd * 5.0 + birds * 2.5)
+    return HOUSING_BONUS * (herd * HERD_INCOME_PER_UNIT + birds * POULTRY_INCOME_PER_UNIT)
 
 
 def map_methane_cut(farm):

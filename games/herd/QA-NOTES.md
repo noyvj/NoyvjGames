@@ -6,3 +6,19 @@
 - More to do keeps its round bookkeeping and loads by itself once a robot or a new animal is there to show.
 - Cold boot, Classic: 139 files / 1,433,773 bytes before, 134 files / 1,388,288 bytes after (the shared loader costs
   32 KB of what was saved). Desktop: 1,501,292 before, 1,502,739 after (it needs its views; it now pays the loader).
+
+## QA-2 bug check
+- Played: Classic and Desktop at 1440 and 360 wide, both themes, tutorial, lite mode, rapid clicks, undo, sandbox,
+  watch mode with a hidden tab, junk codes and junk browser storage. No page errors or sideways overflow.
+- Fixed: hand-edited saves with huge or wrong-typed values crashed or stalled the page (now refused or clamped);
+  the real-world comparison chart cut its second bar in half; some light-theme text was too faint.
+- Not verified: a real phone or screen reader, and live backend calls (blocked in the local run).
+
+## QA-1 code review
+- Fixed: loading a save (or undo) kept the last farm's event card, round chips and "better than last round" mark, so
+  an event could be applied to the wrong farm; undo after buying a legacy perk lost the perk's head start on this farm;
+  an earlier toast's timer hid a later toast; a same-round callout wrote over the streak and save message.
+- Tidied: two copy-pasted toast functions are one; three repeated numbers now use their named constants.
+- Deferred: the "buy 2 cows" event files one purchase line for two cows, so one of them counts as bought in round 1
+  (ages and hall of fame only). `test_farm_events.py` pins the one-line form, so it was left alone.
+- Deferred: barn-robot parts can be earned again by loading an old save and advancing (nothing on the farm changes).
