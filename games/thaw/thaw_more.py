@@ -1,6 +1,7 @@
 """R4-PT: the state the More to do panel (more.js) reads and the actions it can take. Everything it keeps lives in
 localStorage["thaw-more-v1"] on this device: nothing here touches a region, a save or the numbers."""
 
+import copy
 import json
 from pathlib import Path
 
@@ -8,9 +9,10 @@ import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
 from thaw_fieldrules import (
     BOARDS, DRONE_LEVELS, DRONE_MAX, KIT, LOG_ENTRIES, MISSIONS, NAME_MAX, PICKS, SKILLS, TEAM, clean_store,
-    core_fact, cores_open, lit_tiles, log_entries, mission_problems, orla_comment, tile_sides, wired, wiring_board,
+    QUIET_LINES, WINTER_MAX, core_fact, cores_open, lit_tiles, log_entries, mission_problems, orla_comment, tile_sides, wired, wiring_board,
 )
-from thaw_model import region
+from thaw_handlers import _skip_choices, _skip_regions, _units
+from thaw_model import deg, region
 from thaw_records import climate_archive
 
 STORE_KEY = "thaw-more-v1"
@@ -189,7 +191,61 @@ def _ice():
     }
 
 
+_winter = {}  # the copy being watched (never saved, never the real regions)
+
+
+def winter_start():
+    if runstate.sandbox is not None:
+        return _answer(False, "The watch waits while the Director sandbox is open.")
+    _winter.clear()
+    _winter.update({
+        "ticks": 0,
+        "regions": [(name, copy.deepcopy(r), _skip_choices(name, r)) for name, r in _skip_regions()],
+        "start": [r.temperature for _name, r in _skip_regions()],
+    })
+    plan = "; ".join(f"{name}: {_units(choices)}" for name, _r, choices in _winter["regions"] if _units(choices))
+    return _answer(True, "The long winter begins. " + (f"The saved plan is {plan}." if plan
+                                                        else "Nothing was bought last, so the plan is to wait."))
+
+
+def winter_step():
+    """One round of the watched copy, as one line."""
+    if not _winter or _winter["ticks"] >= WINTER_MAX:
+        return json.dumps({"line": "The watch is over.", "done": True})
+    news = []
+    for name, copied, choices in _winter["regions"]:
+        for category in ("preserve", "monitor", "output"):
+            for _ in range(min(choices.get(category, 0), 200)):
+                if not copied.invest(category):
+                    break
+        copied.advance_round()
+        if "melt" in copied.round_events:
+            news.append(f"{name} begins to melt")
+        elif "critical" in copied.round_events:
+            news.append(f"{name} is now critical")
+    _winter["ticks"] += 1
+    temps = " · ".join(f"{name[-1]} {deg(r.temperature, plus=True)}" for name, r, _c in _winter["regions"])
+    words = "; ".join(news) + "." if news else QUIET_LINES[_winter["ticks"] % len(QUIET_LINES)]
+    return json.dumps({"line": f"Round {_winter['regions'][0][1].round_number}: {temps}. {words}",
+                       "done": _winter["ticks"] >= WINTER_MAX})
+
+
+def winter_stop():
+    if not _winter:
+        return _answer(True, "Nothing was being watched.")
+    ticks = _winter["ticks"]
+    parts = [f"{name} went from {deg(start, plus=True)} to {deg(r.temperature, plus=True)}"
+             + (" and is melting" if r.is_melting() else " and stayed frozen")
+             for (name, r, _c), start in zip(_winter["regions"], _winter["start"])]
+    _winter.clear()
+    store = _load()
+    store["winters"] += ticks
+    _save(store)
+    return _answer(True, f"Welcome back. Over {ticks} watched rounds, " + "; ".join(parts)
+                   + ". Your real station is exactly as you left it.")
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string."""
     store = _load()
-    return json.dumps({"fleet": _fleet(store), "missions": _missions(store), "orla": _orla(store), "ice": _ice()})
+    return json.dumps({"fleet": _fleet(store), "missions": _missions(store), "orla": _orla(store), "ice": _ice(), "winter": {"watched": store["winters"]}})

@@ -131,3 +131,19 @@ def test_ice_cores_open_one_per_round_and_cite_their_source(game_env):
     assert rules.cores_open(500, 30) == 30
     after_1950 = next(c for c in data["ice_cores"] if c["dataset_newest_year_bp"] < 0)
     assert "years after 1950" in rules.core_fact(after_1950)
+
+
+def test_the_long_winter_runs_a_copy_and_leaves_the_game_alone(game_env):
+    import thaw_more
+
+    game_env.module.region.invest("preserve")
+    before = game_env.module.get_state()
+    start = json.loads(thaw_more.winter_start())
+    assert start["ok"] and "Preservation" in start["text"]
+    lines = [json.loads(thaw_more.winter_step()) for _ in range(12)]
+    assert lines[0]["line"].startswith("Round 2:") and not lines[-1]["done"]
+    stopped = json.loads(thaw_more.winter_stop())
+    assert "12 watched rounds" in stopped["text"]
+    assert game_env.module.get_state() == before
+    assert _state()["winter"]["watched"] == 12
+    assert json.loads(thaw_more.winter_step())["done"]

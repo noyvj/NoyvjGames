@@ -242,5 +242,57 @@
     },
   });
 
+  // Long winter watch: the line log scrolls by itself while this tab is open; Pause and Next line are always there.
+  const EVERY = 5000;
+  let running = false, paused = false, lines = [], ticking = 0;
+  function oneLine() {
+    const raw = P.call("winter_step");
+    if (!raw) return;
+    const step = JSON.parse(raw);
+    lines.push(step.line);
+    if (lines.length > 8) lines.shift();
+    if (step.done) paused = true;
+    const log = document.querySelector(".more-log");
+    if (log) fill(log);
+  }
+  function fill(log) {
+    log.textContent = "";
+    lines.forEach(function (line) { log.appendChild(el("p", "", line)); });
+  }
+  function halt() { window.clearInterval(ticking); ticking = 0; }
+  P.addTab({
+    id: "winter", label: "Long winter",
+    draw: function (host, s) {
+      host.appendChild(el("p", "", "Leave the station running a copy of your plan, for a second screen. It changes nothing in your game. Rounds watched: " + s.winter.watched + "."));
+      if (!running) {
+        const start = P.button("", "Start watching", function () {
+          const result = P.act("winter_start");
+          if (result && result.ok) { running = true; paused = false; lines = [result.text]; P.say(""); P.draw(); }
+        });
+        start.setAttribute("data-key", "winter-start");
+        host.appendChild(start);
+        return;
+      }
+      const log = el("div", "more-log more-orla");
+      log.setAttribute("role", "log");
+      fill(log);
+      const row = el("div", "more-row");
+      const pause = P.button("secondary", paused ? "Carry on" : "Pause", function () { paused = !paused; P.draw(); });
+      pause.setAttribute("data-key", "winter-pause");
+      const next = P.button("secondary", "Next line", oneLine);
+      next.setAttribute("data-key", "winter-next");
+      const stop = P.button("", "End watch", function () { running = false; halt(); P.act("winter_stop"); P.draw(); });
+      stop.setAttribute("data-key", "winter-stop");
+      row.append(pause, next, stop);
+      host.append(log, row);
+      if (!ticking) {
+        ticking = window.setInterval(function () {
+          if (!running || !P.isOpen() || !document.querySelector(".more-log")) { halt(); return; }
+          if (!paused && !document.hidden) oneLine();
+        }, EVERY);
+      }
+    },
+  });
+
   window.ThawMore = P;
 })();

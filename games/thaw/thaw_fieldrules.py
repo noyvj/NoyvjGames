@@ -198,6 +198,14 @@ def core_fact(core):
             f"to {end}.")
 
 
+# R4-PT-5: the long winter watch: a copy of the three regions keeps buying what you last bought, one round at a time.
+WINTER_MAX = 60
+QUIET_LINES = (
+    "The wind picks at the mast. Nothing to report.", "A raven checks the drone hangar.", "The kettle boils. No change below.",
+    "Snow settles on the sensor boxes.", "The boreholes read the same as before.", "Orla hums a test tone to herself.",
+)
+
+
 def clean_store(data):
     """The browser record behind the extras, with anything unexpected replaced by its empty form."""
     data = data if isinstance(data, dict) else {}
@@ -209,6 +217,7 @@ def clean_store(data):
     missions = data.get("missions")
     return {
         "drones": drones,
+        "winters": data["winters"] if _whole(data.get("winters")) else 0,
         "log_round": data["log_round"] if _whole(data.get("log_round")) else 0,
         "missions": sorted({m for m in missions if _whole(m, len(MISSIONS) - 1)}) if isinstance(missions, list) else [],
     }
