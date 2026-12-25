@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 762/997 items checked off (76.4%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 782/997 items checked off (78.4%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -20,13 +20,13 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | CA. Canopy: general ideas | 11/14 | 79% | ████████░░ |
 | PI. Tide: made for you | 23/30 | 77% | ████████░░ |
+| CLP. Chronicle: made for you | 20/28 | 71% | ███████░░░ |
 | PD. Drift: made for you | 5/7 | 71% | ███████░░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
 | PO. Continuum: made for you | 4/6 | 67% | ███████░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
-| CLP. Chronicle: made for you | 0/28 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
 | Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
@@ -57,7 +57,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 58 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GR, PG, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 651/651 | 100% | ██████████ |
-| **All sections** | **762/997** | **76.4%** | ████████░░ |
+| **All sections** | **782/997** | **78.4%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1189,33 +1189,33 @@ Parked in LATER.md (you said later): PX-25.
 
 30 ideas on the sheet: 27 yes, 0 no, 0 later, 3 not answered yet.
 
-- [ ] R4-CLP-1: (small) A three-goals strip always on screen, such as "find 3 more people", "clear one web chapter", "sort 5 myths". You always know the next three steps without a fixed order. (taste: three visible goals) [local AI: yes]
-- [ ] R4-CLP-2: (small) A 100% checklist page per set listing exactly which people, places, events and claims are still missing and which mode finds each. Nothing is hidden, so completing a set is reachable. (taste: collecting and 100%) [local AI: yes]
+- [x] R4-CLP-1: (small) A three-goals strip always on screen, such as "find 3 more people", "clear one web chapter", "sort 5 myths". You always know the next three steps without a fixed order. (taste: three visible goals) [local AI: yes]
+- [x] R4-CLP-2: (small) A 100% checklist page per set listing exactly which people, places, events and claims are still missing and which mode finds each. Nothing is hidden, so completing a set is reachable. (taste: collecting and 100%) [local AI: yes]
 - [ ] R4-CLP-3: (big) A quiet archivist character whom you help repair damaged records by putting scraps back in place. You play a helper whose work visibly restores a shelf. (taste: helper roles) [needs you]
-- [ ] R4-CLP-4: (big) A dark low-poly vault drawn in code, with shelves, lamps and cases where each found item sits. You walk through a moody archive that fills as you learn. (taste: dark low-poly looks) [Claude: art]
+- [x] R4-CLP-4: (big) A dark low-poly vault drawn in code, with shelves, lamps and cases where each found item sits. You walk through a moody archive that fills as you learn. (taste: dark low-poly looks) [Claude: art]
 - [ ] R4-CLP-5: (big) A history of computing set (early machines, networks, the web), every claim read live from named sources with three each. You learn the story of the machines you love. (taste: computers) [local AI: in steps]
 - [ ] R4-CLP-6: (big) A space race set showing several nations' accounts of the same milestones side by side, all sourced. You compare viewpoints for your international history studies. (taste: space and international history) [Claude: backend]
-- [ ] R4-CLP-7: (small) A Slow Gallery mode that drifts through a set one event at a time with its sources and asks for no input. You can watch and absorb in a calm moment. (taste: calm watch modes) [local AI: yes]
+- [x] R4-CLP-7: (small) A Slow Gallery mode that drifts through a set one event at a time with its sources and asks for no input. You can watch and absorb in a calm moment. (taste: calm watch modes) [local AI: yes]
 - [ ] R4-CLP-8: (big) A big world mosaic that gets one tile every time you solve any puzzle in any set. Small wins build into one large picture. (taste: short wins into a bigger picture) Your note: "We could have multiple “maps” of different eras so learning what different countries are doing at a time counts for something. Also a timeline “map” for focusing on one location." [needs you]
 - [ ] R4-CLP-9: (small) An optional friends list where finished sets show as small badges next to each friend, with no chat. You share progress quietly. (taste: optional friend ties) [Claude: backend]
-- [ ] R4-CLP-10: (big) A logic-grid puzzle where clues from claims let you deduce the order of five events like a detective grid. You solve with pure reasoning. (taste: logic puzzles) [Claude: design]
-- [ ] R4-CLP-11: (small) A silent curator droid who reacts with small glyphs and never speaks. It gives the archive a character without any talking. (taste: quiet characters) [local AI: yes]
+- [x] R4-CLP-10: (big) A logic-grid puzzle where clues from claims let you deduce the order of five events like a detective grid. You solve with pure reasoning. (taste: logic puzzles) [Claude: design]
+- [x] R4-CLP-11: (small) A silent curator droid who reacts with small glyphs and never speaks. It gives the archive a character without any talking. (taste: quiet characters) [local AI: yes]
 - [ ] R4-CLP-12: (big) A branching "letters from a witness" story of a real documented person over several days where your choices lead down different paths and then show what the person actually chose. You get Lifeline-style branching grounded in sources. (taste: branching choices) [needs you]
-- [ ] R4-CLP-13: (small) A friendly "welcome back, here is where you left off" card with the next three suggestions. Coming back after weeks feels warm. (taste: welcome-back) [Claude: backend]
-- [ ] R4-CLP-14: (small) A named restore point in any puzzle so a wrong run can be rewound to it. A mistake costs nothing you cannot get back. (taste: restore points instead of failure) [local AI: yes]
-- [ ] R4-CLP-15: (small) A half-asleep mode with big one-tap cards, a dim palette and no dragging. You can play from bed on a phone. (taste: bed-time play) [local AI: yes]
-- [ ] R4-CLP-16: (big) A case-file mode where a mystery event is hidden and you narrow it down by opening claims as clues. You get the investigative feel of ghost hunting with real history. (taste: investigative puzzles) [Claude: backend]
-- [ ] R4-CLP-17: (small) A drill where one passage has a planted wrong date, clearly labelled as an exercise, and you hunt it down against the sources. You get the fun of breaking and spotting the glitch. (taste: glitch hunting) [local AI: yes]
-- [ ] R4-CLP-18: (big) A Historian's Tree with many branches that unlocks tools (zoom, lenses, notes, map) as you use each mode. You pick your own path through a big skill tree. (taste: big skill tree) Your note: "Maybe getting access to more “classified” information or different views by being a reputable historian" [Claude: design]
-- [ ] R4-CLP-19: (small) A shortest-chain challenge in the cause web where you link two far-apart events with the fewest well-supported steps. A cleverer route earns a medal. (taste: clever solutions rewarded) [local AI: yes]
-- [ ] R4-CLP-20: (small) Dry footnotes from the archivist, switchable, that joke about paperwork and never about suffering. The tone stays dark and dry. (taste: dry dark humour) [local AI: yes]
-- [ ] R4-CLP-21: (big) A "same year around the world" view where you pick a year and see what is recorded in every set you own. You get an international history lens. (taste: international history course) [local AI: in steps]
+- [x] R4-CLP-13: (small) A friendly "welcome back, here is where you left off" card with the next three suggestions. Coming back after weeks feels warm. (taste: welcome-back) [Claude: backend]
+- [x] R4-CLP-14: (small) A named restore point in any puzzle so a wrong run can be rewound to it. A mistake costs nothing you cannot get back. (taste: restore points instead of failure) [local AI: yes]
+- [x] R4-CLP-15: (small) A half-asleep mode with big one-tap cards, a dim palette and no dragging. You can play from bed on a phone. (taste: bed-time play) [local AI: yes]
+- [x] R4-CLP-16: (big) A case-file mode where a mystery event is hidden and you narrow it down by opening claims as clues. You get the investigative feel of ghost hunting with real history. (taste: investigative puzzles) [Claude: backend]
+- [x] R4-CLP-17: (small) A drill where one passage has a planted wrong date, clearly labelled as an exercise, and you hunt it down against the sources. You get the fun of breaking and spotting the glitch. (taste: glitch hunting) [local AI: yes]
+- [x] R4-CLP-18: (big) A Historian's Tree with many branches that unlocks tools (zoom, lenses, notes, map) as you use each mode. You pick your own path through a big skill tree. (taste: big skill tree) Your note: "Maybe getting access to more “classified” information or different views by being a reputable historian" [Claude: design]
+- [x] R4-CLP-19: (small) A shortest-chain challenge in the cause web where you link two far-apart events with the fewest well-supported steps. A cleverer route earns a medal. (taste: clever solutions rewarded) [local AI: yes]
+- [x] R4-CLP-20: (small) Dry footnotes from the archivist, switchable, that joke about paperwork and never about suffering. The tone stays dark and dry. (taste: dry dark humour) [local AI: yes]
+- [x] R4-CLP-21: (big) A "same year around the world" view where you pick a year and see what is recorded in every set you own. You get an international history lens. (taste: international history course) [local AI: in steps]
 - [ ] R4-CLP-22: (big) A diplomat's seat decision mode where you see a historical treaty talk from each delegation's documented position in turn. You compare viewpoints before seeing what was signed. (taste: multiple points of view) [needs you]
-- [ ] R4-CLP-23: (small) A named puzzle seed shelf so you can bookmark and replay a puzzle layout you liked. You revisit a favourite arrangement. (taste: seeded layouts you can replay) [local AI: in steps]
-- [ ] R4-CLP-24: (big) A low-poly dig site where each layer you uncover is an older era and holds artefacts for your archive. Digging deeper feels like a mining mode. (taste: mining and collecting) [Claude: art]
-- [ ] R4-CLP-25: (small) A two-minute class review of five cards that saves itself when closed. You can fit it into a gap in class. (taste: short phone sessions) [local AI: yes]
-- [ ] R4-CLP-26: (big) A two-player timeline where each friend holds half the cards and you place them together at your own times, with no chat. You solve something together without talking. (taste: playing with a friend) [Claude: backend]
-- [ ] R4-CLP-27: (small) One steady "things I understand" total across all sets that only ever goes up. It gives a calm sense of steady progress. (taste: relaxed steady progress) [local AI: yes]
+- [x] R4-CLP-23: (small) A named puzzle seed shelf so you can bookmark and replay a puzzle layout you liked. You revisit a favourite arrangement. (taste: seeded layouts you can replay) [local AI: in steps]
+- [x] R4-CLP-24: (big) A low-poly dig site where each layer you uncover is an older era and holds artefacts for your archive. Digging deeper feels like a mining mode. (taste: mining and collecting) [Claude: art]
+- [x] R4-CLP-25: (small) A two-minute class review of five cards that saves itself when closed. You can fit it into a gap in class. (taste: short phone sessions) [local AI: yes]
+- [x] R4-CLP-26: (big) A two-player timeline where each friend holds half the cards and you place them together at your own times, with no chat. You solve something together without talking. (taste: playing with a friend) [Claude: backend]
+- [x] R4-CLP-27: (small) One steady "things I understand" total across all sets that only ever goes up. It gives a calm sense of steady progress. (taste: relaxed steady progress) [local AI: yes]
 - [ ] R4-CLP-add: When you have answered the rest of this section on the ideas sheet (3 ideas: 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## CLPC. Chronicle: PC view
