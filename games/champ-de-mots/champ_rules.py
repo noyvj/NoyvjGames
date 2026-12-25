@@ -126,6 +126,7 @@ PRACTICE_MODES = {
     "bedtime": "Bedtime ten",
     "marathon": "Marathon plan",
     "penfriend": "Pen-friend in Paris",
+    "compiler": "Verb compiler",
     # FS-17 to FS-22: the six exam formats (formats.py), one ledger entry each
     "clock": "Clock reading",
     "truefalse": "True or false reading",

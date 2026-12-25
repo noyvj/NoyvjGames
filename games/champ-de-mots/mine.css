@@ -44,3 +44,10 @@
 
 .mine-companion { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; max-width: 20rem; text-align: left; }
 .mine-companion p { margin: 0; }
+
+.mine-select { display: inline-flex; align-items: center; gap: 0.35rem; }
+.mine-select select { min-height: 44px; max-width: 11rem; }
+.mine-pass { color: #2f8f46; font-weight: 700; }
+.mine-fail { color: #c0392b; font-weight: 700; }
+html:not([data-theme="light"]) .mine-pass { color: #7ee29a; }
+html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }

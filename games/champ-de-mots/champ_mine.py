@@ -240,6 +240,30 @@ def strip_button(strip, text, handler, button_id, cls="secondary"):
     return button
 
 
+def ui_select(element_id, label, options, value, on_change):
+    """A labelled drop-down (a keyboard and tap friendly picker); on_change(value) then redraws the page."""
+    wrap = ui_text("label", label, "mine-select")
+    select = document.createElement("select")
+    select.id = element_id
+    for option_value, text in options:
+        option = document.createElement("option")
+        option.value = option_value
+        option.innerText = text
+        select.appendChild(option)
+    select.value = value
+
+    def changed(event=None):
+        on_change(str(select.value))
+        champ_extras.render()
+
+    proxy = create_proxy(changed)
+    select.addEventListener("change", proxy)
+    if champ_extras._BUILDING:
+        champ_extras._PROXIES[champ_extras._BUILDING[-1]].append(proxy)
+    wrap.appendChild(select)
+    return wrap
+
+
 def render_mine_strip():
     strip = _element("mine-strip")
     focus_id = champ_extras._focused_id()
