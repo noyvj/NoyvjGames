@@ -68,11 +68,24 @@
     return false;
   }
 
+  // Arkship mode (arkship.js) retells the page's words, except inside [data-real]: notes about the real world.
+  function arkOn() {
+    return !!(window.DriftArk && window.DriftArk.isOn());
+  }
+
+  function real(node) {
+    for (var el = node.parentNode; el && el.nodeType === 1; el = el.parentNode) {
+      if (el.hasAttribute && el.hasAttribute("data-real")) return true;
+    }
+    return false;
+  }
+
   function processText(node) {
     if (skipped(node)) return;
     var rec = shown.get(node);
     var orig = rec && node.nodeValue === rec.shown ? rec.orig : node.nodeValue;
     var next = translate(orig, vocab);
+    if (arkOn() && !real(node)) next = window.DriftArk.translate(next);
     if (next !== orig) {
       if (node.nodeValue !== next) node.nodeValue = next;
       shown.set(node, { orig: orig, shown: next });
@@ -94,7 +107,7 @@
   }
 
   function onMutations(records) {
-    if (vocab === "arrivals" && shown.size === 0) return;
+    if (vocab === "arrivals" && !arkOn() && shown.size === 0) return;
     records.forEach(function (record) {
       if (record.type === "characterData") {
         processText(record.target);
@@ -114,6 +127,13 @@
     walk(document.body);
     markGroup();
     return choice;
+  }
+
+  function refresh() {
+    shown.forEach(function (rec, node) {
+      if (!node.isConnected) shown.delete(node);
+    });
+    walk(document.body);
   }
 
   function markGroup() {
@@ -172,5 +192,5 @@
     init();
   }
 
-  window.DriftTerms = { translate: translate, setVocab: setVocab, setNumbersOnly: setNumbersOnly, VOCABS: VOCABS };
+  window.DriftTerms = { translate: translate, setVocab: setVocab, setNumbersOnly: setNumbersOnly, refresh: refresh, VOCABS: VOCABS };
 })();

@@ -3,7 +3,7 @@
 const DRIFT_TUTORIAL_STEPS = [
   {
     title: "Welcome to Drift",
-    text: "You're managing a receiving region's response to rising climate-driven displacement. This isn't about stopping the pressure — that's mostly outside your control — it's about whether your region's institutions turn it into a crisis or a manageable transition. Skip this any time, and reopen it later from the Tutorial button up top.",
+    text: "You're managing a receiving region's response to rising climate-driven displacement. This isn't about stopping the pressure — that's mostly outside your control — it's about whether your region's institutions turn it into a crisis or a manageable transition. Skip this any time, and reopen it later from the Tutorial button up top. Settings has an Arkship mode that retells the same game in space.",
   },
   {
     selector: "#status",
