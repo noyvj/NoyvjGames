@@ -304,3 +304,13 @@ def test_each_storm_kind_leaves_the_next_shell_in_order(game_env):
         state.advance_season()
     assert len(state.storm_log) == 2
     assert m.keep_ids("shells") == ["Deep-grey ark shell", "Black horse mussel"]  # undefended: both breached
+
+
+def test_stacking_waves_shows_why_they_combine(game_env):
+    m = game_env.module
+    m.WAVE_BENCH.update(tries=0, best=None)
+    assert m.wave_stack(1.0, 1.0, 0) == 2.0 and m.wave_stack(1.0, 1.0, 180) == 0.0 and m.wave_stack(3, 4, 90) == 5.0
+    assert m.wave_bench_text(1.5, 1, 0).endswith("Settings tried: 1. Highest peak found: 2.50 m.")
+    assert "Nearly opposite" in m.wave_bench_text(1.5, 1, 180)
+    click(game_env, "bench:tide", "2")
+    assert "peaks at 3.00 m" in game_env.elements["hb-bench-body"].innerHTML

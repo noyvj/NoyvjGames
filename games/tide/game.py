@@ -98,6 +98,7 @@ _PART_NAMES = (
     "tide_radio",
     "tide_friend",
     "tide_warden",
+    "tide_bench",
     "tide_renderer",
     "tide_loading",
     "tide_actions",

@@ -49,6 +49,7 @@ const TIDE_PY_MODULES = [
   "tide_radio.py",
   "tide_friend.py",
   "tide_warden.py",
+  "tide_bench.py",
   "tide_renderer.py",
   "tide_loading.py",
   "tide_actions.py",
