@@ -40,7 +40,8 @@ INFO_PAGE = {
     "mechanic_tie_in": (
         "Grid's cost curve and its global-comparison line are grounded in "
         "published wind/solar learning-rate data (roughly 15%/24% cost "
-        "decline per capacity doubling), not an invented number."
+        "decline per capacity doubling), not an invented number. The optional summer and winter split uses "
+        "how US plant output differed between the two seasons in 2025 (EIA)."
     ),
     "sources": [
         {

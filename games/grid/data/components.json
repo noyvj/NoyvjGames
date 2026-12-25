@@ -1,0 +1,694 @@
+{
+ "topic": "components",
+ "read": "2026-12-25",
+ "live_note": "Each turbine file can also be read live from the panel; the other lists are too large or need a compressed request, so this dated copy is the data.",
+ "sources": {
+  "turbines": {
+   "name": "NREL turbine-models library",
+   "url": "https://github.com/NREL/turbine-models",
+   "licence": "BSD-3-Clause"
+  },
+  "modules": {
+   "name": "CEC module list, as shipped with NREL's System Advisor Model",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv",
+   "licence": "SAM is BSD-3-Clause; the list is published by the California Energy Commission"
+  },
+  "inverters": {
+   "name": "CEC inverter list, as shipped with NREL's System Advisor Model",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Inverters.csv",
+   "licence": "SAM is BSD-3-Clause; the list is published by the California Energy Commission"
+  },
+  "transformers": {
+   "name": "10 CFR 431.196(b)(2), Table 5 (eCFR)",
+   "url": "https://www.ecfr.gov/current/title-10/section-431.196",
+   "licence": "U.S. government regulation, public domain"
+  }
+ },
+ "cards": [
+  {
+   "id": "v27",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 1,
+   "name": "Vestas V27",
+   "specs": [
+    [
+     "Rated power",
+     "225 kW"
+    ],
+    [
+     "Rotor diameter",
+     "27 m"
+    ],
+    [
+     "Starts generating at",
+     "3 m/s"
+    ],
+    [
+     "Full power from",
+     "15.5 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Distributed/VestasV27_225kW_27.yaml"
+  },
+  {
+   "id": "bergey10",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 2,
+   "name": "Bergey Excel 10",
+   "specs": [
+    [
+     "Rated power",
+     "8.9 kW"
+    ],
+    [
+     "Rotor diameter",
+     "7 m"
+    ],
+    [
+     "Starts generating at",
+     "2.5 m/s"
+    ],
+    [
+     "Full power from",
+     "11 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Distributed/BergeyExcel10_8.9kW_7.yaml"
+  },
+  {
+   "id": "nps100",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 3,
+   "name": "Northern Power NPS 100C-24",
+   "specs": [
+    [
+     "Rated power",
+     "95 kW"
+    ],
+    [
+     "Rotor diameter",
+     "24.4 m"
+    ],
+    [
+     "Starts generating at",
+     "3 m/s"
+    ],
+    [
+     "Full power from",
+     "12 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Distributed/NPS100C-24_95kW_24.4.yaml"
+  },
+  {
+   "id": "v47",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 4,
+   "name": "Vestas V47",
+   "specs": [
+    [
+     "Rated power",
+     "660 kW"
+    ],
+    [
+     "Rotor diameter",
+     "47 m"
+    ],
+    [
+     "Starts generating at",
+     "4 m/s"
+    ],
+    [
+     "Full power from",
+     "15 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Onshore/VestasV47_660kW_47.yaml"
+  },
+  {
+   "id": "ewt54",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 5,
+   "name": "EWT DW54",
+   "specs": [
+    [
+     "Rated power",
+     "900 kW"
+    ],
+    [
+     "Rotor diameter",
+     "54 m"
+    ],
+    [
+     "Starts generating at",
+     "2.5 m/s"
+    ],
+    [
+     "Full power from",
+     "13.5 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Distributed/EWT_DW54_900kW_54.yaml"
+  },
+  {
+   "id": "ge15",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 6,
+   "name": "GE 1.5 MW, 77 m (DOE model)",
+   "specs": [
+    [
+     "Rated power",
+     "1,500 kW"
+    ],
+    [
+     "Rotor diameter",
+     "77 m"
+    ],
+    [
+     "Starts generating at",
+     "3.5 m/s"
+    ],
+    [
+     "Full power from",
+     "14.5 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Onshore/DOE_GE_1.5MW_77.yaml"
+  },
+  {
+   "id": "v82",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 7,
+   "name": "Vestas V82",
+   "specs": [
+    [
+     "Rated power",
+     "1,650 kW"
+    ],
+    [
+     "Rotor diameter",
+     "82 m"
+    ],
+    [
+     "Starts generating at",
+     "3.5 m/s"
+    ],
+    [
+     "Full power from",
+     "13 m/s"
+    ],
+    [
+     "Stops at",
+     "20 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Onshore/VestasV82_1.65MW_82.yaml"
+  },
+  {
+   "id": "iea34",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 8,
+   "name": "IEA 3.4 MW reference turbine",
+   "specs": [
+    [
+     "Rated power",
+     "3,370 kW"
+    ],
+    [
+     "Rotor diameter",
+     "130 m"
+    ],
+    [
+     "Starts generating at",
+     "4 m/s"
+    ],
+    [
+     "Full power from",
+     "9.8 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Onshore/IEA_Reference_3.4MW_130.yaml"
+  },
+  {
+   "id": "nrel5",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 9,
+   "name": "NREL 5 MW offshore reference turbine",
+   "specs": [
+    [
+     "Rated power",
+     "5,000 kW"
+    ],
+    [
+     "Rotor diameter",
+     "126 m"
+    ],
+    [
+     "Starts generating at",
+     "3 m/s"
+    ],
+    [
+     "Full power from",
+     "11.4 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Offshore/NREL_Reference_5MW_126.yaml"
+  },
+  {
+   "id": "iea15",
+   "family": "Wind turbine",
+   "kind": "wind",
+   "needs": 10,
+   "name": "IEA 15 MW offshore reference turbine",
+   "specs": [
+    [
+     "Rated power",
+     "15,000 kW"
+    ],
+    [
+     "Rotor diameter",
+     "240 m"
+    ],
+    [
+     "Starts generating at",
+     "3 m/s"
+    ],
+    [
+     "Full power from",
+     "10.6 m/s"
+    ],
+    [
+     "Stops at",
+     "25 m/s"
+    ]
+   ],
+   "source": "turbines",
+   "url": "https://raw.githubusercontent.com/NREL/turbine-models/main/turbine_models/specs/Offshore/IEA_Reference_15MW_240.yaml"
+  },
+  {
+   "id": "fs6425",
+   "family": "Solar panel",
+   "kind": "solar",
+   "needs": 1,
+   "name": "First Solar Inc FS-6425-P-B-2",
+   "specs": [
+    [
+     "Power at test conditions",
+     "425 W"
+    ],
+    [
+     "Cell technology",
+     "Thin Film"
+    ],
+    [
+     "Area",
+     "2.52 m²"
+    ],
+    [
+     "Open-circuit voltage",
+     "224.83 V"
+    ],
+    [
+     "Power change per degree C",
+     "-0.23%"
+    ]
+   ],
+   "source": "modules",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv"
+  },
+  {
+   "id": "max3",
+   "family": "Solar panel",
+   "kind": "solar",
+   "needs": 2,
+   "name": "SunPower SPR-MAX3-415-COM",
+   "specs": [
+    [
+     "Power at test conditions",
+     "415 W"
+    ],
+    [
+     "Cell technology",
+     "Mono-c-Si"
+    ],
+    [
+     "Area",
+     "1.90 m²"
+    ],
+    [
+     "Open-circuit voltage",
+     "81.23 V"
+    ],
+    [
+     "Power change per degree C",
+     "-0.27%"
+    ]
+   ],
+   "source": "modules",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv"
+  },
+  {
+   "id": "jkm365",
+   "family": "Solar panel",
+   "kind": "solar",
+   "needs": 3,
+   "name": "Jinko Solar Co Ltd JKM365M-66H",
+   "specs": [
+    [
+     "Power at test conditions",
+     "365 W"
+    ],
+    [
+     "Cell technology",
+     "Mono-c-Si"
+    ],
+    [
+     "Area",
+     "1.77 m²"
+    ],
+    [
+     "Open-circuit voltage",
+     "43.66 V"
+    ],
+    [
+     "Power change per degree C",
+     "-0.38%"
+    ]
+   ],
+   "source": "modules",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv"
+  },
+  {
+   "id": "hsl270",
+   "family": "Solar panel",
+   "kind": "solar",
+   "needs": 4,
+   "name": "Hanwha Qcells (Qidong) Co Ltd HSL60P6-PB-0-270TW",
+   "specs": [
+    [
+     "Power at test conditions",
+     "270 W"
+    ],
+    [
+     "Cell technology",
+     "Multi-c-Si"
+    ],
+    [
+     "Area",
+     "1.60 m²"
+    ],
+    [
+     "Open-circuit voltage",
+     "37.8 V"
+    ],
+    [
+     "Power change per degree C",
+     "-0.46%"
+    ]
+   ],
+   "source": "modules",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv"
+  },
+  {
+   "id": "flex320",
+   "family": "Solar panel",
+   "kind": "solar",
+   "needs": 5,
+   "name": "Miasole FLEX-03 320W",
+   "specs": [
+    [
+     "Power at test conditions",
+     "320 W"
+    ],
+    [
+     "Cell technology",
+     "CIGS"
+    ],
+    [
+     "Area",
+     "2.21 m²"
+    ],
+    [
+     "Open-circuit voltage",
+     "49.5 V"
+    ],
+    [
+     "Power change per degree C",
+     "-0.52%"
+    ]
+   ],
+   "source": "modules",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv"
+  },
+  {
+   "id": "sf155",
+   "family": "Solar panel",
+   "kind": "solar",
+   "needs": 6,
+   "name": "Solar Frontier KK SF155-S-1500",
+   "specs": [
+    [
+     "Power at test conditions",
+     "155 W"
+    ],
+    [
+     "Cell technology",
+     "Thin Film"
+    ],
+    [
+     "Area",
+     "1.05 m²"
+    ],
+    [
+     "Open-circuit voltage",
+     "109 V"
+    ],
+    [
+     "Power change per degree C",
+     "-0.34%"
+    ]
+   ],
+   "source": "modules",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv"
+  },
+  {
+   "id": "iq8mc",
+   "family": "Inverter",
+   "kind": "solar",
+   "needs": 7,
+   "name": "Enphase Energy Inc: IQ8MC-72-M-US",
+   "specs": [
+    [
+     "AC power",
+     "310 W"
+    ],
+    [
+     "DC power needed for it",
+     "322.48 W"
+    ],
+    [
+     "Grid voltage",
+     "208 V"
+    ],
+    [
+     "Highest DC voltage",
+     "45 V"
+    ]
+   ],
+   "source": "inverters",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Inverters.csv"
+  },
+  {
+   "id": "gen24",
+   "family": "Inverter",
+   "kind": "solar",
+   "needs": 8,
+   "name": "Fronius International GmbH: Primo GEN24 50 208-240 Plus",
+   "specs": [
+    [
+     "AC power",
+     "5,007 W"
+    ],
+    [
+     "DC power needed for it",
+     "5,142.92 W"
+    ],
+    [
+     "Grid voltage",
+     "240 V"
+    ],
+    [
+     "Highest DC voltage",
+     "480 V"
+    ]
+   ],
+   "source": "inverters",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Inverters.csv"
+  },
+  {
+   "id": "sg2500",
+   "family": "Inverter",
+   "kind": "solar",
+   "needs": 9,
+   "name": "Sungrow Power Supply Co Ltd: SG2500U",
+   "specs": [
+    [
+     "AC power",
+     "2,500,000 W"
+    ],
+    [
+     "DC power needed for it",
+     "2,542,500 W"
+    ],
+    [
+     "Grid voltage",
+     "550 V"
+    ],
+    [
+     "Highest DC voltage",
+     "1,200 V"
+    ]
+   ],
+   "source": "inverters",
+   "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Inverters.csv"
+  },
+  {
+   "id": "xf75",
+   "family": "Transformer",
+   "kind": null,
+   "needs": 2,
+   "name": "75 kVA distribution transformer",
+   "specs": [
+    [
+     "Rating",
+     "75 kVA, three-phase, liquid-immersed"
+    ],
+    [
+     "Least efficiency allowed",
+     "99.03% at half load"
+    ],
+    [
+     "Applies to units made",
+     "2016 to April 2029 (US standard)"
+    ]
+   ],
+   "source": "transformers",
+   "url": "https://www.ecfr.gov/current/title-10/section-431.196"
+  },
+  {
+   "id": "xf500",
+   "family": "Transformer",
+   "kind": null,
+   "needs": 3,
+   "name": "500 kVA distribution transformer",
+   "specs": [
+    [
+     "Rating",
+     "500 kVA, three-phase, liquid-immersed"
+    ],
+    [
+     "Least efficiency allowed",
+     "99.35% at half load"
+    ],
+    [
+     "Applies to units made",
+     "2016 to April 2029 (US standard)"
+    ]
+   ],
+   "source": "transformers",
+   "url": "https://www.ecfr.gov/current/title-10/section-431.196"
+  },
+  {
+   "id": "xf1500",
+   "family": "Transformer",
+   "kind": null,
+   "needs": 4,
+   "name": "1,500 kVA distribution transformer",
+   "specs": [
+    [
+     "Rating",
+     "1,500 kVA, three-phase, liquid-immersed"
+    ],
+    [
+     "Least efficiency allowed",
+     "99.48% at half load"
+    ],
+    [
+     "Applies to units made",
+     "2016 to April 2029 (US standard)"
+    ]
+   ],
+   "source": "transformers",
+   "url": "https://www.ecfr.gov/current/title-10/section-431.196"
+  },
+  {
+   "id": "xf2500",
+   "family": "Transformer",
+   "kind": null,
+   "needs": 5,
+   "name": "2,500 kVA distribution transformer",
+   "specs": [
+    [
+     "Rating",
+     "2,500 kVA, three-phase, liquid-immersed"
+    ],
+    [
+     "Least efficiency allowed",
+     "99.53% at half load"
+    ],
+    [
+     "Applies to units made",
+     "2016 to April 2029 (US standard)"
+    ]
+   ],
+   "source": "transformers",
+   "url": "https://www.ecfr.gov/current/title-10/section-431.196"
+  }
+ ]
+}

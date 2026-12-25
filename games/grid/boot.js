@@ -29,6 +29,10 @@ const GRID_PY_MODULES = [
   "grid_tiles.py",
   "grid_script.py",
   "grid_works.py",
+  "grid_seasons.py",
+  "grid_fault.py",
+  "grid_parts.py",
+  "grid_continent.py",
   "grid_daily.py",
   "grid_state_round.py",
   "grid_state_extras.py",
@@ -73,6 +77,10 @@ const GRID_PY_MODULES = [
   "grid_clever.py",
   "grid_bests.py",
   "grid_works_ui.py",
+  "grid_seasons_ui.py",
+  "grid_fault_ui.py",
+  "grid_parts_ui.py",
+  "grid_continent_ui.py",
   "grid_features_ui.py",
   "grid_achievement_cards.py",
   "grid_runs.py",
@@ -207,6 +215,7 @@ async function startEngine(loading) {
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   window.REFERENCE_PLANTS_JSON = await fetch('data/reference_plants.json').then((response) => (response.ok ? response.text() : undefined));
+  window.COMPONENTS_JSON = await fetch('data/components.json').then((response) => (response.ok ? response.text() : undefined));
   window.SOLAR_CURVE_JSON = await fetch('data/solar_learning_curve.json').then((response) => (response.ok ? response.text() : undefined));
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;

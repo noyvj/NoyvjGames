@@ -1,6 +1,6 @@
 {
   "game": "grid",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "research": [
     {
       "title": "Rapid rollout of clean technologies makes energy cheaper, not more costly",
@@ -25,6 +25,54 @@
       "by": "IEA",
       "url": "https://www.iea.org/reports/breakthrough-agenda-report-2025/power",
       "note": "Current real-world electricity cost figures, grounding the global-comparison line."
+    },
+    {
+      "title": "Electric Power Monthly, Table 6.07.B: capacity factors by month",
+      "by": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_b",
+      "note": "How solar, wind and hydro output differed between summer and winter months in 2025 (Summer and winter panel; dated snapshot in data/seasonal_factors.json)."
+    },
+    {
+      "title": "Electric Power Annual, Table 4.3: existing capacity by energy source",
+      "by": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/electricity/annual/html/epa_04_03.html",
+      "note": "Net summer and net winter capacity of coal, gas and nuclear plants in 2025 (Summer and winter panel)."
+    },
+    {
+      "title": "Hourly electricity consumption varies throughout the day and across seasons",
+      "by": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=42915",
+      "note": "Air conditioning shapes summer demand and heating shapes winter demand."
+    },
+    {
+      "title": "NREL turbine-models library",
+      "by": "National Renewable Energy Laboratory",
+      "url": "https://github.com/NREL/turbine-models",
+      "note": "Component figures in the Parts catalogue (dated copy in data/components.json). BSD-3-Clause."
+    },
+    {
+      "title": "CEC module list, as shipped with NREL's System Advisor Model",
+      "by": "California Energy Commission, via NREL SAM",
+      "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Modules.csv",
+      "note": "Component figures in the Parts catalogue (dated copy in data/components.json). SAM is BSD-3-Clause; the list is published by the California Energy Commission."
+    },
+    {
+      "title": "CEC inverter list, as shipped with NREL's System Advisor Model",
+      "by": "California Energy Commission, via NREL SAM",
+      "url": "https://raw.githubusercontent.com/NREL/SAM/patch/deploy/libraries/CEC%20Inverters.csv",
+      "note": "Component figures in the Parts catalogue (dated copy in data/components.json). SAM is BSD-3-Clause; the list is published by the California Energy Commission."
+    },
+    {
+      "title": "10 CFR 431.196(b)(2), Table 5 (eCFR)",
+      "by": "U.S. Code of Federal Regulations",
+      "url": "https://www.ecfr.gov/current/title-10/section-431.196",
+      "note": "Component figures in the Parts catalogue (dated copy in data/components.json). U.S. government regulation, public domain."
+    },
+    {
+      "title": "Utility frequency",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Utility_frequency",
+      "note": "Frequency falls when load outruns generation and rises when generation outruns load (Fault tracing panel)."
     }
   ],
   "inspiration": [],

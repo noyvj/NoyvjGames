@@ -1,0 +1,71 @@
+{
+ "topic": "seasonal_factors",
+ "read": "2026-12-25",
+ "live": false,
+ "live_note": "EIA's table pages send no CORS header, so a browser cannot read them: the snapshot is the data.",
+ "source": {
+  "publisher": "U.S. Energy Information Administration (EIA)",
+  "name": "Electric Power Monthly Table 6.07.B and Electric Power Annual Table 4.3",
+  "year": 2025,
+  "monthly_url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_b",
+  "capacity_url": "https://www.eia.gov/electricity/annual/html/epa_04_03.html",
+  "demand_url": "https://www.eia.gov/todayinenergy/detail.php?id=42915",
+  "licence": "U.S. government data, public domain; EIA asks that it is cited as the source"
+ },
+ "months": {
+  "summer": [
+   "June",
+   "July",
+   "August"
+  ],
+  "winter": [
+   "January",
+   "February",
+   "December"
+  ]
+ },
+ "types": {
+  "coal": {
+   "basis": "net capacity, MW",
+   "summer": 168598.5,
+   "winter": 169643.1,
+   "summer_factor": 0.99,
+   "winter_factor": 1.0
+  },
+  "gas": {
+   "basis": "net capacity, MW",
+   "summer": 513400.6,
+   "winter": 549882.8,
+   "summer_factor": 0.93,
+   "winter_factor": 1.0
+  },
+  "nuclear": {
+   "basis": "net capacity, MW",
+   "summer": 98423.3,
+   "winter": 100885.7,
+   "summer_factor": 0.98,
+   "winter_factor": 1.0
+  },
+  "solar": {
+   "basis": "capacity factor, percent",
+   "summer": 31.17,
+   "winter": 16.0,
+   "summer_factor": 1.32,
+   "winter_factor": 0.68
+  },
+  "wind": {
+   "basis": "capacity factor, percent",
+   "summer": 27.83,
+   "winter": 37.93,
+   "summer_factor": 0.85,
+   "winter_factor": 1.15
+  },
+  "hydro": {
+   "basis": "capacity factor, percent",
+   "summer": 35.43,
+   "winter": 35.3,
+   "summer_factor": 1.0,
+   "winter_factor": 1.0
+  }
+ }
+}
