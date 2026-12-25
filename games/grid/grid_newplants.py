@@ -79,7 +79,8 @@ class GridStateNewPlants:
 
     def has_built(self):
         """True once anything at all has been built in this run (ordinary or new technology)."""
-        return any(self.cumulative_built.values()) or any(self.new_built.values())
+        return (any(self.cumulative_built.values()) or any(self.new_built.values())
+                or getattr(self, "biomass_units", 0) > 0)
 
     def new_unlocked(self, plant_type):
         return NEW_PLANTS[plant_type]["perk"] in self.perks

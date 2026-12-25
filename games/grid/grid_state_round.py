@@ -150,7 +150,7 @@ class GridStateRound:
             swing = (self.stream("offshore").random() * 2 - 1) * OFFSHORE_WEATHER_SWING
             renewable_nameplate += offshore
             renewable_actual += offshore * max(0.0, 1 + swing)
-        dispatchable_total += self.new_capacity() - offshore
+        dispatchable_total += self.new_capacity() - offshore + self.works_capacity()
 
         # TODO-C17: stash this round's nameplate/actual renewable output so
         # advance_round() can narrate it into weather_log without spending
