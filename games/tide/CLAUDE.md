@@ -69,6 +69,7 @@ You run a coastal settlement, balancing fishing/industry output against ocean he
 | `tide_runcode.py` | Shareable run codes (`shared/run_code.py`): pack, decode, replay, friend-run ghosts, the run code box. |
 | `tide_libraryview.py` | The session library panel and its comparison graph. |
 | `tide_daily.py` | The Daily Tide: fixed daily plan, records, hub tracking, copy line, panel. |
+| `tide_weekly.py` | FY-D6 weekly challenge (First Tide trial at par) over `shared/weekly.py`. Shows only in this game's hub week, never touches a save; rules in `NOTES.md`, tests `tests/test_weekly.py`. |
 | `tide_almanac.py` | The Harbor Almanac (lifetime counts and bests) and the season planner. |
 | `tide_chrome.py` | Session summary display, copy-result fields, fish warning banner, graph range chips, screen-reader announcements, tab title and favicon, copy as text. |
 | `tide_controls.py` | Output mix, sea scenario and coastline pickers, settlement history, the programmes list, storm range, bell and forecast text. |

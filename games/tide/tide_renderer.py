@@ -40,6 +40,7 @@ from tide_savestate import render_coastline_community
 from tide_scene import render_living_scene, render_scene_settings
 from tide_seasonflow import render_balance, render_run_extras
 from tide_ticker import render_ledger, render_live_ticker, render_ticker_history
+from tide_weekly import sync_weekly
 from tide_workshop import render_autosaves, render_workshop
 
 
@@ -197,6 +198,7 @@ def render():
     render_tide_oct9()
     render_coastline_community()  # R-30
     _sync_earned_and_toast()
+    sync_weekly(render)  # FY-D6: the weekly challenge card, when this is this game's week
 
 
 # Late binding: tide_libraryview calls render() but comes earlier in the module list, so it gets it from here.
