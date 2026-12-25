@@ -47,7 +47,7 @@ window.SOL_PC_TUTORIAL_STEPS = [
   {
     selector: "#pc-menu-button",
     title: "Research, Governor and the Menu",
-    text: "The four icons are Overview (every world on one screen, with travel, Governor and Focus controls), Achievements, Stats and Share, and Settings. The Menu (or Escape, when nothing else is open) holds the rest. Open Research tree there to buy nodes with Iron: branches split and rejoin, and the last node of each level unlocks new destinations. Open Governor to set the priority and budget that keep a world running while you are elsewhere. Both work from any world. Each opens as a window over the game, and Escape closes the top one.",
+    text: "The four buttons are Overview (every world on one screen, with travel, Governor and Focus controls), Achievements, Stats, and Settings. The Menu (or Escape, when nothing else is open) holds the rest. Open Research tree there to buy nodes with Iron: branches split and rejoin, and the last node of each level unlocks new destinations. Open Governor to set the priority and budget that keep a world running while you are elsewhere. Both work from any world. Each opens as a window over the game, and Escape closes the top one.",
   },
   {
     title: "You're ready",

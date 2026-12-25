@@ -147,7 +147,7 @@ def _build_overview():
         actions.className = "overview-actions"
         if planet != runstate.current_planet:
             actions.appendChild(
-                _make_button("Travel here", {"data-action": "travel", "data-planet": planet},
+                _make_button("Travel", {"data-action": "travel", "data-planet": planet},
                              "Fly to this world without going back through Earth.")
             )
         card.appendChild(actions)
@@ -238,7 +238,8 @@ def _refresh_overview_values():
 def update_overview_display():
     toggle = document.getElementById("overview-toggle-button")
     panel = document.getElementById("overview-panel")
-    toggle.innerText = "Hide Overview" if runstate.overview_open else "🌍 Overview"
+    toggle.innerText = "Overview"
+    toggle.setAttribute("aria-expanded", "true" if runstate.overview_open else "false")
     panel.hidden = not runstate.overview_open
     if not runstate.overview_open:
         runstate._overview_signature = None

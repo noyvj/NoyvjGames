@@ -11,11 +11,11 @@ def _play(m, run):
             eco, terra, miners, recyclers = run["w"][i]
             heal = worlds[i]["heal"]
             if recyclers == 0:
-                m.build(run, i, "recycler")
+                m.star_build(run, i, "recycler")
             elif miners < 3 and recyclers * heal >= (miners + 1) * 10 and eco >= 70:
-                m.build(run, i, "miner")
+                m.star_build(run, i, "miner")
             elif recyclers * heal < miners * 10:
-                m.build(run, i, "recycler")
+                m.star_build(run, i, "recycler")
         m.cycle(run)
     return None
 

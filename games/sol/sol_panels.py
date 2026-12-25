@@ -54,7 +54,8 @@ except (ValueError, OSError, NameError, KeyError):
 def update_changelog_display():
     toggle = document.getElementById("changelog-toggle-button")
     panel = document.getElementById("changelog-panel")
-    toggle.innerText = "Hide What's New" if runstate.changelog_open else "📋 What's New"
+    toggle.innerText = "News"
+    toggle.setAttribute("aria-expanded", "true" if runstate.changelog_open else "false")
     panel.hidden = not runstate.changelog_open
     if not runstate.changelog_open:
         return
@@ -87,7 +88,8 @@ def update_changelog_display():
 def update_governor_report_display():
     toggle = document.getElementById("governor-report-toggle-button")
     panel = document.getElementById("governor-report-panel")
-    toggle.innerText = "Hide Governor Report" if runstate.governor_report_open else "🎛️ Governor Report"
+    toggle.innerText = "Report"
+    toggle.setAttribute("aria-expanded", "true" if runstate.governor_report_open else "false")
     panel.hidden = not runstate.governor_report_open
     if not runstate.governor_report_open:
         return

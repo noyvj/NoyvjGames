@@ -116,7 +116,7 @@
     controls.prepend(
       el("p", { class: "sol-key-help", text: "Click a key, then press the new one. Backspace clears it, Escape keeps the old one." }),
       list,
-      el("button", { type: "button", class: "secondary", id: "sol-keys-reset", text: "Reset all keys", onclick: () => {
+      el("button", { type: "button", class: "secondary", id: "sol-keys-reset", text: "Reset", onclick: () => {
         Object.keys(custom).forEach((key) => delete custom[key]);
         save();
       } }),

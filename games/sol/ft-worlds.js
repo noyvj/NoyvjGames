@@ -54,7 +54,7 @@
       const world = data.worlds.find((w) => w.key === at) || data.worlds[0];
       if (!world) { body.append(ft.para("No world is open.")); return; }
       body.append(ft.el("div", { class: "ft-row", role: "group", "aria-label": "World" }, data.worlds.map((w) =>
-        ft.button(w.name, () => { at = w.key; ft.show("tidy"); }, { key: "tidy-" + w.key, pressed: w.key === world.key }))),
+        ft.button(ft.short(w.key, w.name), () => { at = w.key; ft.show("tidy"); }, { key: "tidy-" + w.key, pressed: w.key === world.key }))),
         ft.para("Tap a plot to change it. Put like beside like. Spare: " + world.spareMiners + " miners, " + world.spareRecyclers + " Recyclers."),
         ft.el("div", { class: "ft-plot", role: "group", "aria-label": world.name + " plot" }, world.grid.split("").map((kind, i) => {
           const cell = ft.button(LOOK[kind][0], () => act("tap", world.key + ":" + i), { key: "cell" + i });

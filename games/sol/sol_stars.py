@@ -75,7 +75,7 @@ def complete(run):
     return all(w[1] >= 100 for w in run["w"])
 
 
-def build(run, index, what):
+def star_build(run, index, what):
     worlds = system(run["seed"])
     if not 0 <= index < open_count(run) or what not in ("miner", "recycler") or complete(run):
         return False
@@ -120,7 +120,7 @@ def _start(text):
 def _build(text):
     run = state["stars_run"]
     index, _, what = text.partition(":")
-    if not run or not index.isdigit() or not build(run, int(index), what):
+    if not run or not index.isdigit() or not star_build(run, int(index), what):
         return refuse("That cannot be built yet.")
     return ""
 

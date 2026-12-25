@@ -20,10 +20,10 @@
   ],
   "toolbar": {
     "icons": [
-      ["overview-toggle-button", "🌍"],
-      ["achievements-toggle-button", "🏆"],
-      ["stats-toggle-button", "📊"],
-      ["settings-toggle-button", "⚙️"]
+      ["overview-toggle-button", "Overview"],
+      ["achievements-toggle-button", "Achievements"],
+      ["stats-toggle-button", "Stats"],
+      ["settings-toggle-button", "Settings"]
     ],
     "menu": [
       {"heading": "Game", "ids": ["build-plan-toggle-button", "charter-toggle-button", "observatory-toggle-button", "capsules-toggle-button", "scarcity-toggle-button", "doctrine-toggle-button", "more-toggle-button", "chains-toggle-button", "prestige-tree-toggle-button", "governor-report-toggle-button", "watch-toggle-button", "strategy-toggle-button"]},
@@ -37,21 +37,21 @@
       "title": "Research tree",
       "members": ["#research"],
       "group": "Game",
-      "label": "🔬 Research tree"
+      "label": "Research"
     },
     {
       "id": "pc-governor-panel",
       "title": "Governor: priority and budget",
       "members": ["#governor"],
       "group": "Game",
-      "label": "🎛️ Governor"
+      "label": "Governor"
     },
     {
       "id": "pc-log-panel",
       "title": "Captain's log",
       "members": ["#captains-log"],
       "group": "Records",
-      "label": "📜 Captain's log"
+      "label": "Log"
     }
   ],
   "adopt": [],

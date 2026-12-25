@@ -1,4 +1,4 @@
-// R4-SO-1: the "Why" view, and a "Why?" button under each world's resource count.
+// R4-SO-1: the "Why" view, and a "Why" button under each world's resource count.
 (function () {
   "use strict";
   const ft = window.SolFt;
@@ -22,7 +22,7 @@
     document.querySelectorAll('#game > [id$="-view"]').forEach((view) => {
       const count = view.querySelector(".resource-count");
       if (!count) return;
-      const why = ft.el("button", { type: "button", class: "secondary ft-why", text: "Why?", "aria-label": "Why is this world slow?" });
+      const why = ft.el("button", { type: "button", class: "secondary ft-why", text: "Why", "aria-label": "Why is this world slow?" });
       const line = ft.el("p", { class: "ft-why-line", role: "status", hidden: "" });
       why.addEventListener("click", () => {
         const data = ft.read("why");

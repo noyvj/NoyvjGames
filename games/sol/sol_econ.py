@@ -310,7 +310,7 @@ def update_generator_display(planet):
     count, total = purchase_plan(planet, "generator")
     what = cfg["generator_singular"] if count == 1 else f"{count} {cfg['generator_plural']}"
     document.getElementById(_dom_id(planet, "buy-generator-button")).innerText = (
-        f"Buy {what} ({total} {cfg['resource_name']})"
+        f"{what} ({total} {cfg['resource_name']})"
     )
 
 
@@ -328,7 +328,7 @@ def update_ecology_display(planet):
     count, total = purchase_plan(planet, "recycler")
     what = "Recycler" if count == 1 else f"{count} Recyclers"
     document.getElementById(_dom_id(planet, "buy-recycler-button")).innerText = (
-        f"Build {what} ({total} {cfg['resource_name']})"
+        f"{what} ({total} {cfg['resource_name']})"
     )
 
     status = document.getElementById(_dom_id(planet, "ecology-status"))
@@ -365,9 +365,9 @@ def update_trade_display(planet):
 
     button = document.getElementById(_dom_id(planet, "buy-trade-route-button"))
     if destination:
-        button.innerText = f"Build Trade Route ({trade_route_cost(planet, destination)} {cfg['resource_name']})"
+        button.innerText = f"Route ({trade_route_cost(planet, destination)} {cfg['resource_name']})"
     else:
-        button.innerText = "No destination available"
+        button.innerText = "Unavailable"
 
 
 def update_sky_city_display(planet):
@@ -381,10 +381,10 @@ def update_sky_city_display(planet):
     document.getElementById(_dom_id(planet, "sky-city-count")).innerText = str(state["sky_city_count"])
     document.getElementById(_dom_id(planet, "sky-city-bonus")).innerText = str(bonus_pct)
     count, total = purchase_plan(planet, "sky")
-    what = "Sky City" if count == 1 else f"{count} Sky Cities"
+    what = "City" if count == 1 else f"{count} Cities"
     mars = sum(sky_city_mars_cost(planet, i) for i in range(count))
     document.getElementById(_dom_id(planet, "buy-sky-city-button")).innerText = (
-        f"Build {what} ({total} {cfg['resource_name']} + {mars} {PLANETS['Mars']['resource_name']})"
+        f"{what} ({total} {cfg['resource_name']} + {mars} {PLANETS['Mars']['resource_name']})"
     )
 
 
@@ -597,7 +597,7 @@ def update_research_tree_display():
         name = document.createElement("button")
         name.type = "button"
         name.className = "research-tree-node-name research-tree-node-toggle"
-        name.innerText = ("▸ " if collapsed else "▾ ") + tier["name"]
+        name.innerText = ("▸ " if collapsed else "▾ ") + tier["name"].split()[0]
         name.setAttribute("data-tier", str(index))
         name.title = "Click to expand or collapse this tier"
         node.appendChild(name)

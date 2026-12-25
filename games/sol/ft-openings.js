@@ -22,7 +22,7 @@
     const row = el("div", { class: "opening-row ft-opening" }, [
       ["mars", "Mars", "New game that begins on Mars"], ["express", "Quick", "New game with a coach and a faster first research level"],
     ].map(([kind, label, about]) => el("button", {
-      type: "button", title: about, "aria-label": about, "data-opening": kind, text: label + " start", onclick: () => { flag(kind); start.click(); },
+      type: "button", title: about, "aria-label": about, "data-opening": kind, text: label, onclick: () => { flag(kind); start.click(); },
     })));
     start.after(row);
   }
@@ -50,7 +50,7 @@
     });
     let back = document.getElementById("ft-home-button");
     if (mars && !back) {
-      back = el("button", { id: "ft-home-button", type: "button", class: "secondary", text: "Home (Mars)", onclick: () => ui.call("ui_travel", "Mars") });
+      back = el("button", { id: "ft-home-button", type: "button", class: "secondary", text: "Home", onclick: () => ui.call("ui_travel", "Mars") });
       earthView.appendChild(back);
     }
     if (back) back.hidden = !mars;
@@ -58,8 +58,7 @@
 
   ui.ready.then(() => {
     const coach = el("p", { id: "ft-coach", class: "section", role: "status", hidden: "" });
-    const game = document.getElementById("game");
-    game.insertBefore(coach, document.getElementById("earth-view"));
+    document.getElementById("earth-view").before(coach);
     let dismissed = false;
     coach.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") { dismissed = true; coach.hidden = true; } });
     const update = () => {

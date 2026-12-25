@@ -227,14 +227,14 @@ def test_the_splits_panel_gets_a_ghost_section_and_a_switch_that_survives_ticks(
     _pb(game_env, 2000, [0, 50, 100, 1000])
     m.update_splits_display(force=True)
     switch = [b for b in _buttons(game_env.elements["splits-panel"]) if b.getAttribute("data-action") == "ghost-toggle"][0]
-    assert switch.innerText == "Ghost run: Off" and not switch.disabled
+    assert switch.innerText == "Ghost: Off" and not switch.disabled
     for _ in range(5):
         m.tick()
     same = [b for b in _buttons(game_env.elements["splits-panel"]) if b.getAttribute("data-action") == "ghost-toggle"][0]
     assert same is switch  # not rebuilt under the player's finger
     game_env.panel_click("splits-panel", action="ghost-toggle")
     assert game_env.local_storage.getItem("sol-ghost-on") == "on"
-    assert "Ghost run: On" in _text(game_env, "splits-panel")
+    assert "Ghost: On" in _text(game_env, "splits-panel")
     _tick_to_run_tick(game_env, 75, percent=20)
     track = _text(game_env, "splits-panel")
     assert "Split track vs your best run" in track and "ahead" in track and "+" in track

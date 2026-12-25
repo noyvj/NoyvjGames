@@ -19,15 +19,15 @@ MEASURES = {
              "Gather {n:,} more of anything"),
     "terra": (lambda: int(sum(planet_state[p]["terraform_progress"] for p in PLANETS)), "Add {n} points of terraforming"),
 }
-SIZES = {"quick": [("gens", 5), ("recs", 2), ("made", 300)], "long": [("gens", 25), ("made", 5000), ("terra", 80)]}
+SITTING_SIZES = {"quick": [("gens", 5), ("recs", 2), ("made", 300)], "long": [("gens", 25), ("made", 5000), ("terra", 80)]}
 _sitting = {}  # {"size", "start": {measure: value}}; this visit only
 
 
 def _start_sitting(size):
-    if size not in SIZES:
+    if size not in SITTING_SIZES:
         return refuse("Pick Quick or Long.")
     _sitting.clear()
-    _sitting.update(size=size, start={key: MEASURES[key][0]() for key, _n in SIZES[size]})
+    _sitting.update(size=size, start={key: MEASURES[key][0]() for key, _n in SITTING_SIZES[size]})
     return ""
 
 
@@ -35,7 +35,7 @@ def sitting_goals():
     if not _sitting:
         return []
     goals = []
-    for key, need in SIZES[_sitting["size"]]:
+    for key, need in SITTING_SIZES[_sitting["size"]]:
         have = max(0, MEASURES[key][0]() - _sitting["start"][key])
         goals.append({"text": MEASURES[key][1].format(n=need), "have": min(have, need), "need": need, "done": have >= need})
     return goals

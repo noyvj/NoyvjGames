@@ -9,7 +9,8 @@
       const run = data.run;
       if (!run) {
         data.list.forEach((r) => body.append(ft.card([
-          ft.button(r.name, () => act("open", r.id), { key: "open-" + r.id }),
+          ft.button(r.name.split(" ")[0], () => act("open", r.id), { key: "open-" + r.id, title: r.name }),
+          ft.para(r.name),
           ft.para(r.done ? "Rescued ✓" : "Not rescued yet", "ft-note"),
         ], r.done ? "ft-done" : "")));
         return;

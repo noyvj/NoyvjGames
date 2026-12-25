@@ -375,7 +375,7 @@ def _build_observatory():
         "Spend it to uncover the next region of the star chart. Nothing here is timed or random, and nothing is lost by waiting."))
     _observatory_refs["_survey"] = _make_text("chain-card-count", "")
     panel.appendChild(_observatory_refs["_survey"])
-    button = _make_button("Survey the next region", {"data-action": "survey"}, None)
+    button = _make_button("Survey", {"data-action": "survey"}, None)
     _observatory_refs["_survey_button"] = button
     panel.appendChild(button)
     panel.appendChild(_make_text("stats-panel-heading", "Star chart"))
@@ -426,7 +426,7 @@ def _refresh_observatory_values():
     survey_button = _observatory_refs["_survey_button"]
     survey_button.disabled = nxt is None or runstate.survey_data < nxt["cost"]
     survey_button.innerText = (
-        "Survey the next region" + (f" (costs {nxt['cost']} Survey Data)" if nxt else " (all done)"))
+        "Survey" + (f" ({nxt['cost']} data)" if nxt else " (done)"))
     costs = {"claim": lambda pid: CLAIM_COST, "partner": lambda pid: PARTNER_COST, "contest": contest_cost}
     for key, value in _observatory_refs.items():
         if isinstance(key, tuple):
@@ -451,7 +451,8 @@ def _refresh_observatory_values():
 def update_observatory_display():
     toggle = document.getElementById("observatory-toggle-button")
     panel = document.getElementById("observatory-panel")
-    toggle.innerText = ("Hide Observatory" if runstate.observatory_open else "\U0001f52d Observatory") + f" ({runstate.chart_revealed}/{len(CHART)})"
+    toggle.innerText = "Observatory" + f" ({runstate.chart_revealed}/{len(CHART)})"
+    toggle.setAttribute("aria-expanded", "true" if runstate.observatory_open else "false")
     panel.hidden = not runstate.observatory_open
     if not runstate.observatory_open:
         runstate._observatory_signature = None

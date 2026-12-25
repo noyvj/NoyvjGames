@@ -16,7 +16,7 @@
     const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     const last = ui.get(SUMMARY, null);
     if (!installed || !last) return;
-    const open = el("button", { type: "button", id: "sol-summary-open", text: "Open SOL" });
+    const open = el("button", { type: "button", id: "sol-summary-open", text: "Open" });
     const card = el("div", { id: "sol-summary", class: "sol-modal", role: "dialog", "aria-modal": "true", "aria-label": "Your system at a glance" },
       [el("div", { class: "sol-summary-card" }, [
         el("h2", { text: "Your system" }),

@@ -65,7 +65,7 @@
       body.append(ft.para(data.found + " of " + data.total + " sights (" + data.percent + "% complete)"), ft.meter(data.found, data.total, "Sights found"));
       data.worlds.forEach((world) => {
         const found = world.sights.filter((s) => s.open).length;
-        body.append(ft.button(world.name + " " + found + "/5", () => { openWorld = openWorld === world.key ? "" : world.key; ft.show("wonders"); },
+        body.append(ft.button(ft.short(world.key, world.name) + " " + found + "/5", () => { openWorld = openWorld === world.key ? "" : world.key; ft.show("wonders"); },
           { key: "world-" + world.key, pressed: openWorld === world.key }));
         if (openWorld !== world.key) return;
         world.sights.forEach((sight) => {

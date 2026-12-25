@@ -127,9 +127,9 @@ def _build_doctrine_panel():
     panel.appendChild(_make_text("chain-card-detail", "Preview: " + doctrine_rule_text(_doctrine_draft)))
     actions = document.createElement("div")
     actions.className = "overview-actions"
-    actions.appendChild(_make_button("Add rule", {"data-action": "add"}, None,
+    actions.appendChild(_make_button("Add", {"data-action": "add"}, None,
                                      disabled=len(doctrine_rules) >= doctrine_rule_limit()))
-    actions.appendChild(_make_button(f"Try for {DRY_RUN_TICKS} ticks", {"data-action": "dry-run"},
+    actions.appendChild(_make_button("Try", {"data-action": "dry-run"},
                                      "Runs your rules on a copy of the numbers and says how often each would fire. Nothing real changes."))
     panel.appendChild(actions)
     if runstate._doctrine_dry_text:
@@ -142,7 +142,8 @@ def update_doctrine_display():
     toggle = document.getElementById("doctrine-toggle-button")
     panel = document.getElementById("doctrine-panel")
     toggle.hidden = not doctrines_unlocked()
-    toggle.innerText = "Hide Doctrines" if runstate.doctrine_open else f"\U0001f4d0 Doctrines ({len(doctrine_rules)}/{doctrine_rule_limit()})"
+    toggle.innerText = f"Doctrines ({len(doctrine_rules)}/{doctrine_rule_limit()})"
+    toggle.setAttribute("aria-expanded", "true" if runstate.doctrine_open else "false")
     panel.hidden = not (runstate.doctrine_open and doctrines_unlocked())
     if panel.hidden:
         runstate._doctrine_signature = None
@@ -223,7 +224,7 @@ def _build_stress_section(panel):
     if runstate.stress_best_margin is not None:
         panel.appendChild(_make_text("chain-card-count", f"Best so far: {runstate.stress_best_margin:+.1f} points from the line."))
     ready = _prestige_available()
-    panel.appendChild(_make_button("Run the stress test" if ready else "Opens when every world is terraformed",
+    panel.appendChild(_make_button("Stress" if ready else "Locked",
                                    {"data-action": "stress"}, None, disabled=not ready))
     if runstate._stress_last is None:
         return
@@ -301,16 +302,16 @@ def update_blueprint_ghost():
         row.className = "build-plan-row build-plan-row--ghost"
         row.appendChild(_make_text("build-plan-text", ("\u2713 " if text in mine else "\u25cb ") + text, "span"))
         if text not in mine:
-            row.appendChild(_make_button("Add to my plan", {"data-action": "add-step", "data-step": str(index)}, None))
+            row.appendChild(_make_button("Plan", {"data-action": "add-step", "data-step": str(index)}, None))
         box.appendChild(row)
     if _ghost["steps"]:
-        box.appendChild(_make_button("Add every step", {"data-action": "add-all"}, None))
+        box.appendChild(_make_button("Add", {"data-action": "add-all"}, None))
     for rule in _ghost["rules"]:
         box.appendChild(_make_text("build-plan-text", "Rule: " + doctrine_rule_text(rule)))
     if _ghost["rules"]:
-        box.appendChild(_make_button("Add these rules to my Doctrines", {"data-action": "adopt-rules"}, None))
+        box.appendChild(_make_button("Adopt", {"data-action": "adopt-rules"}, None))
     if _ghost["mutators"]:
         names = ", ".join(MUTATOR_BY_ID[m_id]["label"] for m_id in _ghost["mutators"])
         box.appendChild(_make_text("build-plan-text", f"Mutator picks: {names}"))
-        box.appendChild(_make_button("Use these mutator picks", {"data-action": "use-mutators"}, None))
-    box.appendChild(_make_button("Clear the ghost", {"data-action": "clear"}, None))
+        box.appendChild(_make_button("Use", {"data-action": "use-mutators"}, None))
+    box.appendChild(_make_button("Clear", {"data-action": "clear"}, None))

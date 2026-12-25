@@ -3,7 +3,7 @@
 
 def test_setup_configures_button(game_env):
     button = game_env.elements["click-button"]
-    assert button.innerText == "Mine Iron"
+    assert button.innerText == "Mine"
     assert button.disabled is False
 
 

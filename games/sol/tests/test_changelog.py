@@ -46,7 +46,7 @@ def test_toggling_opens_and_closes_the_panel(game_env):
     module.on_toggle_changelog()
     assert module.changelog_open is True
     assert game_env.elements["changelog-panel"].hidden is False
-    assert "Hide" in game_env.elements["changelog-toggle-button"].innerText
+    assert game_env.elements["changelog-toggle-button"].getAttribute("aria-expanded") == "true"
 
     module.on_toggle_changelog()
     assert module.changelog_open is False

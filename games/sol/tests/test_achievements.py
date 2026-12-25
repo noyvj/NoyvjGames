@@ -289,7 +289,7 @@ def test_toggling_opens_and_closes_the_panel(game_env):
     module.on_toggle_achievements()
     assert module.achievements_open is True
     assert game_env.elements["achievements-panel"].hidden is False
-    assert "Hide" in game_env.elements["achievements-toggle-button"].innerText
+    assert game_env.elements["achievements-toggle-button"].getAttribute("aria-expanded") == "true"
 
     module.on_toggle_achievements()
     assert module.achievements_open is False

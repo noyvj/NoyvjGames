@@ -24,7 +24,7 @@ def test_asteroid_belt_resource_label_names_platinum_in_html():
 
 def test_asteroid_belt_click_button_configured(game_env):
     button = game_env.elements["asteroidbelt-click-button"]
-    assert button.innerText == "Prospect Platinum"
+    assert button.innerText == "Prospect"
     assert button.disabled is False
 
 

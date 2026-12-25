@@ -19,6 +19,10 @@
     return result;
   }
 
+  // One word for the worlds whose full names are longer, for button labels.
+  const SHORT = { AsteroidBelt: "Belt", JupiterMoons: "Jupiter", SaturnMoons: "Saturn" };
+  const short = (key, name) => SHORT[key] || name;
+
   // A button: action(label, onclick, {key, pressed, disabled, title}).
   function button(label, onclick, options) {
     const o = options || {};
@@ -161,6 +165,6 @@
     }, 1000);
   });
 
-  window.SolFt = { register, read, act, show, hide, button, para, card, heading, meter, toolbarButton, goTo, prefix, viewId, every, el };
+  window.SolFt = { short, register, read, act, show, hide, button, para, card, heading, meter, toolbarButton, goTo, prefix, viewId, every, el };
   ui.commands.push({ label: "More features", run: () => show("") });
 })();

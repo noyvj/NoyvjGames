@@ -54,7 +54,6 @@
   });
 
   ui.ready.then(() => {
-    const game = document.getElementById("game");
     const earth = document.getElementById("earth-view");
 
     const governor = document.getElementById("governor");
@@ -72,8 +71,7 @@
     // PS-6: one quiet offer per visit.
     const offer = el("div", { id: "ft-sitting", class: "section", hidden: "" });
     const plan = el("div", { id: "ft-plan", class: "section", role: "region", "aria-label": "Rescue plan", hidden: "" });
-    game.insertBefore(plan, earth);
-    game.insertBefore(offer, earth);
+    earth.before(plan, offer); // the Desktop layout wraps the views, so insert beside Earth itself
     let answered = false;
     let won = false;
     const pick = (size) => {

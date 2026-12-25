@@ -230,11 +230,11 @@ def test_the_panel_shows_masked_regions_and_an_enabled_survey_button_only_when_a
     text = _panel_text(game_env)
     assert "Unmapped region 1" in text and "Unmapped region 8" in text
     assert "Wanderer" not in text  # nothing leaks before it is uncovered
-    survey = _buttons(game_env, "Survey the next region")[0]
-    assert survey.disabled is True and "costs 1 Survey Data" in survey.innerText
+    survey = _buttons(game_env, "Survey")[0]
+    assert survey.disabled is True and "(1 data)" in survey.innerText
     m.survey_data = 1
     m.tick()
-    assert _buttons(game_env, "Survey the next region")[0].disabled is False
+    assert _buttons(game_env, "Survey")[0].disabled is False
 
 
 def test_surveying_from_the_panel_uncovers_a_region_and_rebuilds_it(game_env):
@@ -265,11 +265,11 @@ def test_the_toggle_label_counts_regions_and_closes_the_panel(game_env):
     _reveal(m, 3)
     _open(game_env)
     toggle = game_env.elements["observatory-toggle-button"]
-    assert toggle.innerText == "Hide Observatory (3/8)"
+    assert toggle.innerText == "Observatory (3/8)"
     assert game_env.elements["observatory-panel"].hidden is False
     _open(game_env)
     assert game_env.elements["observatory-panel"].hidden is True
-    assert toggle.innerText == "\U0001f52d Observatory (3/8)"
+    assert toggle.innerText == "Observatory (3/8)"
 
 
 # --- saves ----------------------------------------------------------------------------------

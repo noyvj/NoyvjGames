@@ -24,7 +24,7 @@ def test_mars_resource_label_names_water_ice_in_html():
 
 def test_mars_click_button_configured(game_env):
     button = game_env.elements["mars-click-button"]
-    assert button.innerText == "Extract Ice"
+    assert button.innerText == "Extract"
     assert button.disabled is False
 
 

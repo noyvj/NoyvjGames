@@ -40,7 +40,7 @@ def test_locked_until_every_world_is_terraformed(game_env):
     assert m.run_stress_test() is None
     game_env.elements["charter-toggle-button"].dispatch("click")
     buttons = [e for e in game_env.elements["charter-panel"].descendants() if getattr(e, "tagName", "") == "BUTTON"
-               and "Opens when every world is terraformed" in e.innerText]
+               and "Locked" in e.innerText]
     assert buttons and buttons[0].disabled is True
 
 

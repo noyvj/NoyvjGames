@@ -94,7 +94,7 @@
       world.generators + " × " + world.generatorName + ", " + world.recyclers + " Recyclers",
       world.routes + " trade route(s)"].forEach((line) => detail.append(el("p", { text: line })));
     const go = el("button", { type: "button", class: "secondary", id: "sol-map-travel",
-      text: world.current ? "You are here" : "Travel to " + world.name, onclick: () => { ui.call("ui_travel", world.key); refresh(); } });
+      text: world.current ? "Here" : "Travel", "aria-label": world.current ? "You are on " + world.name : "Travel to " + world.name, onclick: () => { ui.call("ui_travel", world.key); refresh(); } });
     go.disabled = world.current;
     detail.append(go);
     if (focused && !go.disabled) go.focus();

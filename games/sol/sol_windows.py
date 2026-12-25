@@ -10,7 +10,7 @@ from sol_rules import planet_state
 from sol_econ import update_resource_display
 
 AU = {"Venus": 0.723, "Mars": 1.524, "Ceres": 2.766, "Jupiter": 5.203, "Saturn": 9.55, "Pluto": 39.48}  # stored
-START = {"Venus": 250, "Mars": 130, "Ceres": 300, "Jupiter": 40, "Saturn": 200, "Pluto": 10}  # degrees ahead of Earth
+START_LEAD = {"Venus": 250, "Mars": 130, "Ceres": 300, "Jupiter": 40, "Saturn": 200, "Pluto": 10}  # degrees ahead of Earth
 TOLERANCE = 5
 EXTRA_TOLERANCE = 15
 EXTRA_FUEL_IRON = 100
@@ -48,7 +48,7 @@ def figures(to):
 def lead(to, day):
     """How far ahead of Earth the destination is on that day, in degrees (-180 to 180)."""
     rate = 360 / (365.25 * axis(to) ** 1.5) - 360 / 365.25
-    return (START[to] + rate * day + 180) % 360 - 180
+    return (START_LEAD[to] + rate * day + 180) % 360 - 180
 
 
 def gap(to, day):

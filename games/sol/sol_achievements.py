@@ -198,10 +198,11 @@ def update_achievements_display():
     panel = document.getElementById("achievements-panel")
     earned_count = len(achievement_ids_earned())
     toggle.innerText = (
-        f"Hide Achievements ({earned_count}/{len(ACHIEVEMENTS)})"
+        f"Achievements ({earned_count}/{len(ACHIEVEMENTS)})"
         if runstate.achievements_open
-        else f"🏆 Achievements ({earned_count}/{len(ACHIEVEMENTS)})"
+        else f"Achievements ({earned_count}/{len(ACHIEVEMENTS)})"
     )
+    toggle.setAttribute("aria-expanded", "true" if runstate.achievements_open else "false")
     panel.hidden = not runstate.achievements_open
     if not runstate.achievements_open:
         return
