@@ -66,6 +66,7 @@
     <button id="checklist-toggle-button" type="button" aria-expanded="false" aria-controls="checklist-panel">Checklist</button>
     <button id="shelf-toggle-button" type="button" aria-expanded="false" aria-controls="shelf-panel">Puzzle shelf</button>
     <button id="class-toggle-button" type="button" aria-expanded="false" aria-controls="class-panel">Class review</button>
+    <button id="logic-toggle-button" type="button" aria-expanded="false" aria-controls="logic-panel">Logic grid</button>
     <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
     <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
     <button id="sleep-toggle-button" type="button" aria-pressed="false">Bed mode</button>
@@ -132,6 +133,12 @@
     <p class="exercise-label">Exercise: one year in this passage has been changed on purpose, so one sentence is false.</p>
     <p class="note">Find it, using the sources if you like. Nothing is timed and you can try every sentence.</p>
     <div id="drill-body" aria-live="polite"></div>
+  </section>
+
+  <section id="logic-panel" class="panel" hidden aria-labelledby="logic-heading">
+    <h2 id="logic-heading">Logic grid</h2>
+    <p class="note">Five moments, one order. The clues alone are enough. Press a square to cross it out, press again to tick it, once more to clear it.</p>
+    <div id="logic-body" aria-live="polite"></div>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -500,6 +507,7 @@
       { toggle: "shelf-toggle-button", panel: "shelf-panel" },
       { toggle: "class-toggle-button", panel: "class-panel" },
       { toggle: "drill-toggle-button", panel: "drill-panel" },
+      { toggle: "logic-toggle-button", panel: "logic-panel" },
       { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],

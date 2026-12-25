@@ -50,3 +50,8 @@ html[data-sleep="true"] #tray .card, html[data-sleep="true"] #slots .slot, html[
 html[data-sleep="true"] .opt-btn, html[data-sleep="true"] .bin-btn { min-height: 3.6rem; font-size: 1.1rem; }
 html[data-sleep="true"] #tray .card { width: 100%; max-width: none; }
 .exercise-label { font-weight: 800; border: 2px dashed var(--accent-ink); border-radius: 8px; padding: 0.35rem 0.6rem; }
+.logic-key { list-style: none; padding: 0; margin: 0.4rem 0; font-weight: 700; overflow-wrap: anywhere; }
+.logic-clues { padding-left: 1.2rem; overflow-wrap: anywhere; }
+.logic-grid { border-collapse: collapse; margin: 0.5rem 0; }
+.logic-grid th, .logic-grid td { border: 1px solid var(--line); padding: 2px; text-align: center; min-width: 1.6rem; }
+.logic-cell { width: 44px; height: 44px; padding: 0; font-size: 1.1rem; }

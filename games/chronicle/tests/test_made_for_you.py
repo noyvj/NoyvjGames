@@ -4,8 +4,11 @@ import json
 import re
 from pathlib import Path
 
+import play
 import progress
 from core import S
+from puzzle import Rng
+from setdata import year_of
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 
@@ -220,3 +223,29 @@ def test_the_glitch_hunt_changes_exactly_one_year_and_counts_a_catch(p, g, sampl
         seen.add(tuple(S["boards"]["drill"]["lines"]))
     assert len(seen) > 6 and r["drill"]["count"] == 12 and r["understood"]["practice"] == 12
     assert S["sets"][sample.id]["learned"] == set(sample.events)
+
+
+# ---- CLP-10: the logic grid ------------------------------------------------------------------------------------------
+
+def test_every_logic_grid_has_exactly_one_order_and_no_spare_clue(sample):
+    pool = list(sample.events)
+    for seed in range(40):
+        answer, clues = play.make_logic(sample, pool, Rng("t%d" % seed))
+        years = {e: year_of(sample.events[e]) for e in answer}
+        assert play.solutions(clues, answer, years) == [answer]
+        for i in range(len(clues)):
+            assert len(play.solutions(clues[:i] + clues[i + 1:], answer, years)) > 1
+        assert not any(re.search(r"\b1[789]\d\d\b", play._clue(sample, *c)) for c in clues)
+
+
+def test_the_logic_grid_is_checked_and_counted(p, g, sample):
+    assert p.call("logic_start")["ok"] is False
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    v = p.call("logic_start")["view"]["logic"]
+    assert len(v["events"]) == 5 and v["clues"] and "answer" not in v
+    answer = S["boards"]["logic"]["answer"]
+    assert p.call("logic_check", order=["", "", "", "", ""])["ok"] is False
+    wrong = [answer[1], answer[0]] + answer[2:]
+    assert "3 of 5" in p.call("logic_check", order=wrong)["view"]["logic"]["message"]
+    r = p.call("logic_check", order=answer)["view"]
+    assert r["logic"]["status"] == "solved" and r["logic"]["count"] == 1 and len(r["logic"]["answer"]) == 5

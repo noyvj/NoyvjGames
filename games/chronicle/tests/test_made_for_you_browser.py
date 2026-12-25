@@ -191,3 +191,20 @@ def test_glitch_hunt(base, width, height):
         assert "Caught it" in page.inner_text("#drill-body") and "Glitches caught: 1." in page.inner_text("#drill-body")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_logic_grid(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#logic-toggle-button")
+        page.click("#logic-body button >> text=Start a grid")
+        assert page.locator("#logic-body .logic-cell").count() == 25 and page.locator("#logic-body .logic-clues li").count() >= 2
+        cell = page.locator("#logic-body .logic-cell").first
+        cell.click()
+        assert "crossed out" in page.locator("#logic-body .logic-cell").first.get_attribute("aria-label")
+        page.click("#logic-body button >> text=Check the ticks")
+        assert "Tick one place" in page.inner_text("#logic-body")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

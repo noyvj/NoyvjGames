@@ -109,6 +109,62 @@
     starter(box, d, "drill_start", d.lines ? "Another passage" : "Start a passage", "Find three moments in the timeline first: the passage is built from them.");
   });
 
+  // logic grid: the crosses and ticks are only the player's working, kept on the page
+  var marks = {}, marksFor = null;
+  var SYMBOL = ["", "\u2715", "\u2714"], WORD = ["blank", "crossed out", "ticked"];
+  var drawLogic = panel("logic-toggle-button", "logic-panel", function () {
+    var g = A.view.logic, box = clear($("logic-body"));
+    box.appendChild(el("p", "note", "Grids solved: " + g.count + "."));
+    if (g.events) {
+      if (marksFor !== g.code + ":" + g.count) { if (g.status === "playing") marks = {}; marksFor = g.code + ":" + g.count; }
+      var key = el("ul", "logic-key");
+      g.events.forEach(function (e) { key.appendChild(el("li", null, e.letter + ": " + e.title)); });
+      box.appendChild(key);
+      var clues = el("ol", "logic-clues");
+      g.clues.forEach(function (c) { clues.appendChild(el("li", null, c)); });
+      box.appendChild(clues);
+      var table = el("table", "logic-grid"), head = el("tr");
+      head.appendChild(el("th", null, ""));
+      for (var p = 1; p <= 5; p++) { var th = el("th", null, String(p)); th.scope = "col"; head.appendChild(th); }
+      table.appendChild(head);
+      g.events.forEach(function (e) {
+        var tr = el("tr"), name = el("th", null, e.letter);
+        name.scope = "row";
+        tr.appendChild(name);
+        [0, 1, 2, 3, 4].forEach(function (col) {
+          var at = e.id + "|" + col, state = marks[at] || 0, td = el("td");
+          var b = button(SYMBOL[state], "logic-" + at, function () {
+            marks[at] = ((marks[at] || 0) + 1) % 3;
+            drawLogic();
+            var again = box.querySelector('[data-fk="logic-' + at + '"]');
+            if (again) again.focus();
+          }, "logic-cell");
+          b.setAttribute("aria-label", e.letter + " in place " + (col + 1) + ": " + WORD[state]);
+          b.disabled = g.status === "solved";
+          td.appendChild(b);
+          tr.appendChild(td);
+        });
+        table.appendChild(tr);
+      });
+      box.appendChild(table);
+      if (g.status === "playing") box.appendChild(button("Check the ticks", "logic-check", function () {
+        var order = [];
+        g.events.forEach(function (e) {
+          var ticked = [0, 1, 2, 3, 4].filter(function (c) { return marks[e.id + "|" + c] === 2; });
+          if (ticked.length === 1) order[ticked[0]] = e.id;
+        });
+        var full = [0, 1, 2, 3, 4].map(function (i) { return order[i] || ""; });
+        ask({ action: "logic_check", order: full }, box);
+      }));
+      if (g.message) box.appendChild(el("p", "message-line", g.message));
+      (g.answer || []).forEach(function (row, i) {
+        box.appendChild(el("p", null, (i + 1) + ". " + row.text));
+        box.appendChild(sources(row.sources));
+      });
+    }
+    starter(box, g, "logic_start", g.events ? "Another grid" : "Start a grid", "Find five moments in the timeline first: the grid is built from them.");
+  });
+
   // what the other parts use (see the File map in CLAUDE.md)
   A.exercise = { ask: ask, focusFirst: focusFirst, sources: sources, starter: starter };
 })();
