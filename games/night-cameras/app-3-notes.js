@@ -148,6 +148,7 @@
     }
     var done = Boolean(v.result);
     $("answer-button").hidden = done;
+    holder.hidden = done;
     setText($("feedback"), v.feedback || "");
     $("result-card").hidden = !done;
     if (done) {
@@ -163,7 +164,6 @@
           notes.appendChild(box);
         });
       }
-      if (A.lastAction === "answer") A.sound("level");
     }
   }
 
@@ -172,7 +172,11 @@
       A.askThen("night-cameras-clear", "Clear every note of this case?", "Clear them", function () { send({ action: "clear_notes" }); });
     });
     $("answer-button").addEventListener("click", function () {
-      send({ action: "answer", picks: draft().map(function (row) { return { cause: row.cause, k: row.k ? Number(row.k) : 0 }; }) });
+      var reply = send({ action: "answer", picks: draft().map(function (row) { return { cause: row.cause, k: row.k ? Number(row.k) : 0 }; }) });
+      if (reply && reply.result) {
+        A.sound("level");
+        $("again-button").focus({ preventScroll: true });
+      }
     });
     $("again-button").addEventListener("click", function () {
       delete drafts[A.view.case.id];

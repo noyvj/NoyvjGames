@@ -48,7 +48,7 @@
     }
     setText($("screen-words"), s.words);
     var view = $("in-view");
-    if (changed(view, sig + "|" + Object.keys(A.view.marks).length)) {
+    if (changed(view, sig + "|" + JSON.stringify(A.view.marks))) {
       s.people.forEach(function (p) {
         var key = p.who + "|" + A.view.frame + "|" + p.room;
         var noted = A.view.marks[key] === 1;
