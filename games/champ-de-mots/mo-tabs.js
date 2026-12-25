@@ -16,7 +16,7 @@
     games: [["blitz"], ["sprint"], ["racer"], ["boutique"], ["cafe"], ["pairs"], ["gaps"], ["listenpick"], ["wordorder"], ["amis"],
       ["gg"], ["remix"], ["pinball"], ["semmap"], ["crossword"], ["market"], ["village"], ["voyage"]].map(([key]) => [key + "-toggle-button", key + "-panel"]),
     me: [["dashboard", "📊"], ["achievements"], ["calendar"], ["recap"], ["stickers"], ["shop"], ["legend"], ["settings"],
-      ["changelog"], ["report-log"], ["howto"], ["focus"], ["mascot"], ["seasons"], ["layout"], ["visit"], ["hardcore"]]
+      ["changelog"], ["report-log"], ["howto"], ["focus"], ["mascot"], ["seasons"], ["layout"], ["visit"], ["hardcore"], ["mine"]]
       .map(([key]) => [key + "-toggle-button", key + "-panel"]).concat([["tutorial-restart-button"]]),
   };
   const TITLES = { study: "Study", games: "Practice games", me: "Me" };

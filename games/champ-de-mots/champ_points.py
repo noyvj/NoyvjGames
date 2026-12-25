@@ -23,6 +23,9 @@ def practice_score():
     return sum(entry["points"] for entry in runstate.practice_ledger.values())
 
 
+practice_listeners = []    # fn(mode, correct) after every counted answer (champ_mine_badges)
+
+
 def record_practice(mode, correct, points=1, count_study=True):
     """Tally one answered question for `mode`; True if it earned a point.
     `points` is how many it is worth (1, or 2 for a golden plot or a finished
@@ -50,6 +53,8 @@ def record_practice(mode, correct, points=1, count_study=True):
             _quest_note("practice")
             if mode == "liaison":
                 _quest_note("liaison")
+    for listener in practice_listeners:
+        listener(mode, bool(correct))
     try:
         render_practice_score()
     except Exception:

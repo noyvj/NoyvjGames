@@ -28,6 +28,9 @@ def _credit(question, mode):
     return None
 
 
+route_listeners = []    # fn(mode, count): one answer that watered several plots (champ_mine_badges)
+
+
 def _credit_fr(fr_texts, mode):
     """Credit every plot behind a list of French texts; returns the list of
     results ("full" / "nudge" / None, one per text)."""
@@ -35,6 +38,10 @@ def _credit_fr(fr_texts, mode):
     if runstate._credit_item is not None:
         for fr in fr_texts:
             results.append(runstate._credit_item(fr, mode))
+    count = sum(1 for result in results if result is not None)
+    if count >= 2:
+        for listener in route_listeners:
+            listener(mode, count)
     return results
 
 
