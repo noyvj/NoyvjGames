@@ -60,5 +60,45 @@
       .map(function (a) { return a.name.toLowerCase(); });
     arrival.textContent = "New in your field notebook: " + names.join(", ") + ".";
   });
+  // Extension officer: five points of effort across three computer-run farms.
+  const LEVER_NAMES = { feed: "Feed advice", caps: "Herd size plan", capture: "Manure cover" };
+  let plan = [{}, {}, {}], planVisit = null;
+  P.addTab({
+    id: "officer", label: "Farm visits",
+    draw: function (host, s) {
+      const o = s.officer;
+      if (planVisit !== o.visit) { planVisit = o.visit; plan = [{}, {}, {}]; }
+      const spent = plan.reduce(function (sum, p) { return sum + (p.feed || 0) + (p.caps || 0) + (p.capture || 0); }, 0);
+      host.appendChild(el("p", "", "Visit " + o.visit + ". Farms helped: " + o.helped + (o.best_stars ? ", best " + "★".repeat(o.best_stars) : "") + "."));
+      host.appendChild(el("p", "", "You advise; they farm. Share " + o.effort + " points of effort (" + (o.effort - spent) + " left). More effort on the same lever helps less each time."));
+      const list = el("ul", "more-list");
+      o.farms.forEach(function (farm, i) {
+        const row = el("li", "");
+        row.appendChild(el("strong", "", farm.name + " farm"));
+        row.appendChild(el("span", "", farm.clue));
+        Object.keys(LEVER_NAMES).forEach(function (lever) {
+          const line = el("div", "more-row");
+          const count = plan[i][lever] || 0;
+          const less = P.button("secondary", "−", function () { plan[i][lever] = count - 1; P.draw(); });
+          less.disabled = !count;
+          less.setAttribute("aria-label", "Less " + LEVER_NAMES[lever] + " for " + farm.name);
+          less.setAttribute("data-key", "less-" + i + lever);
+          const more = P.button("secondary", "+", function () { plan[i][lever] = count + 1; P.draw(); });
+          more.disabled = spent >= o.effort;
+          more.setAttribute("aria-label", "More " + LEVER_NAMES[lever] + " for " + farm.name);
+          more.setAttribute("data-key", "more-" + i + lever);
+          line.append(less, el("span", "", LEVER_NAMES[lever] + ": " + count), more);
+          row.appendChild(line);
+        });
+        list.appendChild(row);
+      });
+      host.appendChild(list);
+      const send = P.button("", "Send advice", function () { P.act("officer_send", JSON.stringify(plan)); });
+      send.disabled = spent !== o.effort;
+      send.setAttribute("data-key", "officer-send");
+      host.appendChild(send);
+    },
+  });
+
   window.HerdMore = P;
 })();

@@ -4,7 +4,9 @@ localStorage["herd-nature-v1"] on this device: nothing here touches the farm, a 
 import json
 
 import herd_runstate as runstate
-from herd_nature import animals_here, clean_store, notebook_rows
+from herd_nature import (
+    EFFORT, animals_here, best_cut, clean_plan, clean_store, methane_cut, notebook_rows, visit_farms, visit_stars,
+)
 from herd_util import _read_local_storage_item, _write_local_storage_item
 
 STORE_KEY = "herd-nature-v1"
@@ -46,6 +48,34 @@ def _note_farm(store):
     return new
 
 
+def _officer(store):
+    farms = visit_farms(store["visit"])
+    return {
+        "visit": store["visit"] + 1, "effort": EFFORT, "farms": farms,
+        "helped": store["farms_helped"], "best_stars": store["best_stars"],
+    }
+
+
+def officer_send(plan_json):
+    """One finished visit: the result, the best it could have been, and on to the next three farms."""
+    store = _load()
+    try:
+        plan = clean_plan(json.loads(plan_json))
+    except ValueError:
+        plan = None
+    if plan is None:
+        return json.dumps({"ok": False, "text": f"Share all {EFFORT} points of effort first."})
+    farms = visit_farms(store["visit"])
+    cut, best = methane_cut(farms, plan), best_cut(farms)
+    stars = visit_stars(cut, best)
+    store["visit"] += 1
+    store["farms_helped"] += 3
+    store["best_stars"] = max(store["best_stars"], stars)
+    _save(store)
+    return json.dumps({"ok": True, "text": f"{'★' * stars} You cut {cut:.0f} of a possible {best:.0f} methane across "
+                                           "the three farms. Three new farms are asking."})
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string (reading it also notes anything new on the farm)."""
     store = _load()
@@ -55,4 +85,4 @@ def more_state():
         _save(store)
     notebook = notebook_rows(store["animals"])
     notebook["new"] = new
-    return json.dumps({"notebook": notebook})
+    return json.dumps({"notebook": notebook, "officer": _officer(store)})
