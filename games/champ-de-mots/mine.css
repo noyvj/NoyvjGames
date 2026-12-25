@@ -92,3 +92,8 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 
 .mine-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
 .mine-suggest p { margin: 0; flex: 1 1 100%; }
+
+.mine-handed { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.mine-handed p { margin: 0; flex: 1 1 100%; font-weight: 700; }
+.mine-card { border: 2px solid rgba(216, 167, 58, 0.8); border-radius: 0.6rem; padding: 0.5rem 0.75rem; margin: 0.25rem 0 0.6rem; text-align: left; }
+.mine-card p { margin: 0.25rem 0; }

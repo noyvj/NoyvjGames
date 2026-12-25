@@ -1,6 +1,7 @@
 """Made for you: collections. R4-PN-2, the greenhouse: every Automated plot is a small low-poly potted plant on a shelf,
 one shelf per course week (it only reads the farm, so a plant is never lost). R4-PN-12, jars of beaten words: a word that
-once became stubborn and is later got right three days running goes into a jar.
+once became stubborn and is later got right three days running goes into a jar. R4-PN-25, rule cards: each grammar topic
+hands over a one-card rule once you reach its week.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
@@ -8,7 +9,7 @@ import zlib
 
 from champ_extras import ui_button, ui_text
 from champ_leech import LEECH_THRESHOLD, leech_plots
-from champ_mine import known_plots, plot_english, plot_french, register_tool
+from champ_mine import STRIP, known_plots, plot_english, plot_french, register_tool, show_tool, strip_button
 from champ_model import state
 from champ_rules import STAGE_AUTOMATED
 
@@ -174,3 +175,95 @@ def _load_jars(raw):
 state.on_review_listeners.append(watch_stubborn)
 register_tool("jars", "Jars of beaten words", "🫙", "Collections", _render_jars,
               note="Your hardest wins, one jar each. Nothing ever leaves a jar.", save=_save_jars, load=_load_jars)
+
+
+# --- R4-PN-25: handed rule cards --------------------------------------------
+
+CARD_EXAMPLES = 2
+cards = {"seen": [], "open": None}  # grammar plot ids already taken; the card being read
+
+
+def handed_cards():
+    """The grammar plots of every week you have reached (week 1 and any week with a planted plot), in course order.
+    Every row of the farm is open from the start, so "reaching" a week means planting something in it."""
+    reached = {p.sequence for p in state.plots if p.last_reviewed is not None} | {state.plots[0].sequence}
+    return [p for p in state.plots if p.is_grammar_rule and p.sequence in reached]
+
+
+def new_cards():
+    return [p for p in handed_cards() if p.plot_id not in cards["seen"]]
+
+
+def take_card(plot_id):
+    if plot_id not in cards["seen"]:
+        cards["seen"].append(plot_id)
+    cards["open"] = plot_id
+
+
+def take_all_cards():
+    for plot in new_cards():
+        cards["seen"].append(plot.plot_id)
+
+
+def _open_card(plot_id):
+    take_card(plot_id)
+    show_tool("cards")
+
+
+def _strip_card(strip):
+    waiting = new_cards()
+    if not waiting:
+        return False
+    card = waiting[0]
+    box = ui_text("div", "", "mine-handed")
+    box.id = "mine-handed"
+    box.appendChild(ui_text("p", f"🃏 A rule card for you: {card.topic_title}"))
+    strip_button(box, "Read it", lambda: _open_card(card.plot_id), "card-read-button")
+    if len(waiting) > 1:
+        strip_button(box, f"Put all {len(waiting)} in my deck", take_all_cards, "card-all-button")
+    else:
+        strip_button(box, "Put it in my deck", take_all_cards, "card-all-button")
+    strip.appendChild(box)
+    return True
+
+
+def _render_cards(body):
+    found = handed_cards()
+    body.appendChild(ui_text("p", f"Cards handed to you: {len(found)} of {sum(p.is_grammar_rule for p in state.plots)}.",
+                             "status-line"))
+    for plot in reversed(found):
+        opened = cards["open"] == plot.plot_id
+        button = ui_button(f"{'▾' if opened else '▸'} {plot.topic_title}",
+                           lambda i=plot.plot_id, o=opened: _toggle_card(i, o), f"card-{plot.plot_id}-button")
+        button.setAttribute("aria-expanded", "true" if opened else "false")
+        body.appendChild(button)
+        if not opened:
+            continue
+        card = ui_text("div", "", "mine-card")
+        card.id = "mine-card"
+        card.appendChild(ui_text("p", plot.rule or "No written rule here: the examples are the pattern.", "mine-answer"))
+        for item in plot.items[:CARD_EXAMPLES]:
+            example = ui_text("p", f"{item['fr']}: {item['en']}")
+            card.appendChild(example)
+        body.appendChild(card)
+
+
+def _toggle_card(plot_id, opened):
+    if opened:
+        cards["open"] = None
+    else:
+        take_card(plot_id)
+
+
+def _save_cards():
+    return list(cards["seen"]) if cards["seen"] else None
+
+
+def _load_cards(raw):
+    cards.update({"seen": known_plots(raw), "open": None})
+
+
+STRIP.append(_strip_card)
+register_tool("cards", "Rule cards", "🃏", "Collections", _render_cards,
+              note="One card for each grammar topic, handed to you when you plant something in its week. Latest week first.",
+              save=_save_cards, load=_load_cards)
