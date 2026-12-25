@@ -14,7 +14,7 @@ Branch `batch/qa-site`. Findings live here; the dev logs were not appended to.
 
 ## Fixed
 
-- **Offline (`sw.js`, SW 219):** a server error (500+) now serves the cached copy; offline, a link with a query, a folder address or `index.html` for the hub opens; a response slower than 4 s is still stored; a failed worker re-registration no longer raises the "Something went wrong" panel on a game opened offline. Checked with the real worker: all files installed, server stopped, games and hub opened.
+- **Offline (`sw.js`, SW 220):** a server error (500+) now serves the cached copy; offline, a link with a query, a folder address or `index.html` for the hub opens; a response slower than 4 s is still stored; a failed worker re-registration no longer raises the "Something went wrong" panel on a game opened offline. Checked with the real worker: all files installed, server stopped, games and hub opened.
 - **`measure-perf.py`:** `own_kb` was low and random because the worker installed during the measured load. The loads now block it, negative sizes count as 0, late files are waited for, and the repeat visit waits for the worker to activate. Size budgets rebaselined with the new `--rebaseline-sizes`; timing budgets unchanged (the machine was busy). Own files are really 0.5 to 2.1 MB a game.
 - **Scripts:** `audit_local_ai.py finish` left `TODO.md` uncommitted and did not bump `SW_VERSION`; some scripts read and wrote text without UTF-8; `register_game.py` never said "nothing to do".
 - **Tests:** the resident catalogue was stale (2 failing tests); the smoke fuzzer failed Tide for listing spending as negative amounts in its money flow (allowed for that one path).
