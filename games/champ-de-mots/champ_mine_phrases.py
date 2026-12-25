@@ -1,5 +1,5 @@
 """Made for you: phrase packs, hand-written. R4-PN-22, the everyday rights pack (asking for help with health, housing and
-water, and helping others).
+water, and helping others). R4-PN-30, the banter pack (friendly things to say in a game).
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
@@ -93,3 +93,41 @@ register_tool("rights", "Everyday rights pack", "🤝", "Games",
               lambda body: _render_pack(body, rights_run, start_rights, RIGHTS, "rights"),
               note="French for asking for help with health, housing and water, and for helping someone else.",
               load=lambda raw: rights_run.clear())
+
+
+# --- R4-PN-30: banter pack ----------------------------------------------------
+
+BANTER = (
+    ("Accusing and denying", (
+        ("C'est louche !", "That is suspicious!", ""),
+        ("Ce n'est pas moi !", "It was not me!", ""),
+        ("Je te jure !", "I swear!", ""),
+        ("J'ai tout vu !", "I saw everything!", ""),
+        ("Je t'ai à l'œil.", "I have my eye on you.", ""),
+        ("Fais-moi confiance.", "Trust me.", ""),
+    )),
+    ("Disbelief", (
+        ("Tu es sérieux ?", "Are you serious?", ""),
+        ("N'importe quoi !", "What nonsense!", ""),
+        ("Tu rigoles ?", "Are you joking?", ""),
+        ("Pas du tout !", "Not at all!", ""),
+    )),
+    ("Winning and losing", (
+        ("Bien joué !", "Nicely played!", ""),
+        ("Trop fort !", "Too good!", ""),
+        ("C'est pas juste !", "That is not fair!", ""),
+        ("Tu triches !", "You are cheating!", ""),
+        ("La prochaine fois, c'est moi qui gagne.", "Next time I am the one who wins.", ""),
+    )),
+)
+banter_run = Run("banter", "banter")
+
+
+def start_banter():
+    return banter_run.start(pack_questions("Banter", BANTER, random.Random()))
+
+
+register_tool("banter", "Banter pack", "😜", "Games",
+              lambda body: _render_pack(body, banter_run, start_banter, BANTER, "banter"),
+              note="Playful French for games with friends. Kept friendly: it is for people who are in on the joke.",
+              load=lambda raw: banter_run.clear())

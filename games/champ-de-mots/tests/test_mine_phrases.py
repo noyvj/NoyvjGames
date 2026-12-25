@@ -20,3 +20,9 @@ def test_the_rights_pack_counts_and_every_word_link_exists(game_env):
     assert all(module.plot_for_fr(w) is not None for _n, rows in module.RIGHTS for _f, _e, w in rows if w)
     _play(module, module.rights_run, module.start_rights, "rights")
     assert module.pack_questions("x", module.RIGHTS, random.Random(1))
+
+
+def test_the_banter_pack_counts(game_env):
+    module = game_env.module
+    module.show_tool("banter")
+    _play(module, module.banter_run, module.start_banter, "banter")
