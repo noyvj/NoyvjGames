@@ -493,3 +493,10 @@ html[data-reduced-motion="true"] .evidence-pin { transition: none; }
 
 /* R4-PX-2: the guardian's log. */
 .guardian-entry { font-family: ui-monospace, monospace; margin: 0.3rem 0 0; }
+
+/* R4-PX-23: the postcard mural. */
+.mural { display: block; width: 100%; max-width: 30rem; border: 3px double currentColor; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.mural .mural-fill { fill: currentColor; stroke: none; }
+.mural .mural-back { fill: var(--panel, #1b2030); stroke: rgba(127, 127, 127, 0.8); stroke-width: 1; }
+.mural .mural-line { stroke: rgba(127, 127, 127, 0.8); stroke-width: 1; }
+html[data-theme="light"] .mural .mural-back { fill: #f3efe4; }

@@ -223,4 +223,35 @@
     });
     if (room.ending) body.appendChild(roomEl("p", "station-text", room.ending));
   };
+  // ---- postcard mural (R4-PX-23) ---------------------------------------------------------------
+  // The picture is drawn once from shapes; tiles not yet earned are covered by a blank postcard back.
+  function picture(svg) {
+    function add(tag, attrs) { svg.appendChild(roomSvg(tag, attrs)); }
+    for (var s = 0; s < 46; s++) add("circle", { cx: (s * 67 + 13) % 300, cy: (s * 41 + 9) % 250, r: s % 5 === 0 ? 2 : 1, "class": "mural-fill" });
+    [[48, 62, 26], [128, 36, 16], [232, 58, 34], [262, 172, 20], [56, 196, 30]].forEach(function (p, i) {
+      add("circle", { cx: p[0], cy: p[1], r: p[2] });
+      for (var k = 0; k < i; k++) add("path", { d: "M" + (p[0] - p[2] + 4) + " " + (p[1] - p[2] / 2 + k * p[2] / 4) + " q " + (p[2] - 4) + " 8 " + (2 * p[2] - 8) + " 0" });
+    });
+    add("ellipse", { cx: 232, cy: 58, rx: 52, ry: 11 });
+    add("path", { d: "M118 132 L196 118 L176 134 L196 152 Z M118 132 L176 134 M150 126 L142 104 L166 122" });
+    add("path", { d: "M48 90 C60 150 90 140 118 132 M196 140 C250 140 250 200 190 214 C150 226 110 200 86 196", "stroke-dasharray": "4 4" });
+    add("path", { d: "M0 236 C60 214 120 246 180 228 C230 214 270 236 300 226" });
+  }
+
+  roomViews.mural = function (room, body) {
+    var svg = roomSvg("svg", { viewBox: "0 0 300 250", "class": "mural", role: "img",
+      "aria-label": "Mural: " + room.open.length + " of " + room.width * room.height + " tiles showing a chart of the voyage, the ship and five worlds" });
+    picture(svg);
+    var w = 300 / room.width, h = 250 / room.height;
+    for (var i = 0; i < room.width * room.height; i++) {
+      if (room.open.indexOf(i) !== -1) continue;
+      var x = (i % room.width) * w, y = Math.floor(i / room.width) * h;
+      svg.appendChild(roomSvg("rect", { x: x, y: y, width: w, height: h, "class": "mural-back" }));
+      svg.appendChild(roomSvg("path", { d: "M" + (x + 8) + " " + (y + h / 2) + " h" + (w - 16), "class": "mural-line" }));
+    }
+    body.appendChild(svg);
+    var last = room.cards[room.cards.length - 1];
+    body.appendChild(roomEl("p", "station-text", last ? "Postcard " + last.number + " came from a message " + last.planet + " understood."
+      : "No postcards yet. Send a world something it can read."));
+  };
 })();
