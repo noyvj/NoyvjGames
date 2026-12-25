@@ -1,12 +1,15 @@
 """R4-CLP: the "made for you" features in the engine."""
 
 import json
+import letters
 import re
 from pathlib import Path
 
 import play
 import progress
 import puzzles
+import scraps
+import seat
 import tree
 from core import S
 from puzzle import Rng
@@ -408,3 +411,103 @@ def test_a_saved_tree_with_unknown_or_orphan_nodes_is_cleaned(g):
     g.reset_engine()
     g.load_state({"tree": ["decades", "nonsense", 4, "strength"]})
     assert S["tree"] == {"strength"}
+
+
+# ---- CLP-8: the world mosaic -----------------------------------------------------------------------------------------
+
+def test_every_solved_puzzle_lays_one_tile(p, g, sample):
+    assert p.call("boot")["view"]["solves"] == 0
+    use_every_mode(sample)
+    prog = S["sets"][sample.id]
+    prog["solved"]["s:1"] = {"checks": 1}
+    progress.record("dig", "not-a-puzzle")
+    assert p.call("boot")["view"]["solves"] == 1 + len(sample.decisions) + 2
+    page = (GAME_DIR / "app-31-mosaic.js").read_text()
+    land = re.findall(r'^    "([.#]{24})",$', page, re.M)
+    assert len(land) == 11 and 50 <= sum(row.count("#") for row in land) <= 130
+
+
+# ---- CLP-3: the archivist's shelves ----------------------------------------------------------------------------------
+
+def mend(p, sample):
+    board = S["boards"]["scraps"]
+    pieces = scraps.tear(sample.date_claim(board["event"])["text"])
+    for slot in range(5):
+        have = p.call("boot")["view"]["scraps"]["open"]["scraps"]
+        n = next(s["n"] for s in have if s["text"] == pieces[slot])
+        r = p.call("scraps_place", scrap=n, slot=slot)
+    return r["view"]
+
+
+def test_every_record_tears_into_five_scraps_that_join_back(sample):
+    for event_id in sample.event_ids("event"):
+        text = sample.date_claim(event_id)["text"]
+        pieces = scraps.tear(text)
+        assert len(pieces) == 5 and all(pieces) and " ".join(pieces) == " ".join(text.split())
+
+
+def test_a_shelf_opens_only_for_a_found_moment_and_is_mended_once(p, g, sample):
+    v = p.call("boot")["view"]["scraps"]
+    assert [s["state"] for s in v["shelves"]] == ["waiting"] * 3
+    assert p.call("scraps_open", shelf="s1")["ok"] is False
+    S["sets"][sample.id]["learned"].add("e-louisiana")
+    v = p.call("scraps_open", shelf="s1")["view"]["scraps"]["open"]
+    assert v["placed"] == 0 and v["record"] is None and len(v["scraps"]) == 5 and S["boards"]["scraps"]["event"] == "e-louisiana"
+    wrong = next(s["n"] for s in v["scraps"] if s["text"] != scraps.tear(sample.date_claim("e-louisiana")["text"])[0])
+    r = p.call("scraps_place", scrap=wrong, slot=0)["view"]["scraps"]["open"]
+    assert "slides back" in r["message"] and r["placed"] == 0 and len(r["scraps"]) == 5
+    view = mend(p, sample)
+    assert view["scraps"]["open"]["record"]["sources"] and view["scraps"]["restored"] == 1
+    assert view["understood"]["counts"]["scraps"] == 1 and view["solves"] == 1
+    S["sets"][sample.id]["learned"].add("e-washington-oath")          # an earlier moment does not undo the mending
+    saved = state_json(g)
+    reload(g, saved)
+    v = p.call("scraps_open", shelf="s1")["view"]["scraps"]
+    assert v["shelves"][0]["state"] == "restored" and v["open"]["placed"] == 5 and v["restored"] == 1
+    assert S["boards"]["scraps"]["event"] == "e-louisiana"
+
+
+# ---- CLP-22 and CLP-12: sourced stories ------------------------------------------------------------------------------
+
+def check_sourced(module):
+    for ident, (text, sources) in module.CLAIMS.items():
+        assert len(sources) >= 3 and len(set(sources)) == len(sources), ident
+        held = [module.SOURCES[s] for s in sources]
+        assert len({s["institution"] for s in held}) >= 2 and "\u2014" not in text
+    for s in module.SOURCES.values():
+        assert s["title"] and s["institution"] and s["url"].startswith("https://") and re.fullmatch(r"2026-\d\d-\d\d", s["read"])
+
+
+def test_the_treaty_is_sourced_and_shown_only_after_both_seats(p, g):
+    check_sourced(seat)
+    assert p.call("seat_next")["ok"] is False
+    v = p.call("seat_start")["view"]["seat"]["step"]
+    assert v["heading"] == "Castile's seat" and "370" not in json.dumps(v)
+    v = p.call("seat_next")["view"]["seat"]["step"]
+    assert v["heading"] == "Portugal's seat" and "370" not in json.dumps(v)
+    p.call("seat_next")
+    assert p.call("seat_next")["ok"] is False                     # say what you would push for first
+    p.call("seat_choose", choice=2)
+    r = p.call("seat_next")["view"]
+    assert r["seat"]["step"]["last"] and "370 leagues" in json.dumps(r["seat"]) and r["seat"]["done"]
+    assert r["understood"]["counts"]["seat"] == 1 and r["solves"] == 1
+
+
+def test_every_letter_has_a_sourced_reveal_and_the_paths_differ(p, g):
+    check_sourced(letters)
+    assert len(letters.LETTERS) == 5 and p.call("letters_next")["ok"] is False
+    p.call("letters_start")
+    replies = []
+    for n in range(5):
+        v = p.call("boot")["view"]["letters"]["letter"]
+        assert v["n"] == n and v["did"] is None and p.call("letters_next")["ok"] is False
+        v = p.call("letters_choose", choice=n % 2)["view"]["letters"]["letter"]
+        assert v["did"]["sources"] and v["reply"] == letters.LETTERS[n][2][n % 2][1]
+        assert p.call("letters_choose", choice=0)["ok"] is False
+        replies.append(v["reply"])
+        r = p.call("letters_next")["view"]
+        if n < 4:
+            assert r["letters"]["letter"]["after"] == replies[-1]
+    end = r["letters"]["ending"]
+    assert end["same"] == 2 and len(end["path"]) == 5 and "Pudding Lane" in end["start"]["text"]
+    assert r["understood"]["counts"]["letters"] == 1

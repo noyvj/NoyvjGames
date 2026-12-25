@@ -301,3 +301,71 @@ def test_historians_tree(base, width, height):
         page.click("#tree-body button >> text=View: Gap lens")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_world_mosaic(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, dict(SEED, practice={"logic": ["a", "b", "c"], "chain": ["d"]}))
+        page.click("#mosaic-toggle-button")
+        text = page.inner_text("#mosaic-body")
+        assert "Tiles laid: 4 of " in text
+        assert page.locator(".mosaic-art polygon").count() >= 2 and page.locator(".mosaic-art .mosaic-empty").count() > 20
+        page.locator("#mosaic-panel").screenshot(path="/private/tmp/claude-501/-Users-alexhart-BCM-Project-folder-bcm206/16b56002-fd33-4675-b592-acdd8a6adbd3/scratchpad/mosaic%d.png" % width)
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_archivist(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#archivist-toggle-button")
+        assert page.locator(".archivist-lamp").count() == 1
+        page.locator("#archivist-body .class-options button").first.click()
+        assert page.locator("#archivist-body .scrap").count() == 5
+        for _try in range(30):
+            left = page.locator("#archivist-body .scrap")
+            if left.count() == 0:
+                break
+            left.first.click()
+            gaps = page.locator("#archivist-body .pair-slots button:not([disabled])")
+            gaps.nth(_try % gaps.count()).click()
+        assert "Shelves restored: 1 of" in page.inner_text("#archivist-body")
+        assert "Sources (" in page.inner_text("#archivist-body")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_diplomats_seat(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#seat-toggle-button")
+        page.click("#seat-body button >> text=Take a seat")
+        page.click("#seat-body button >> text=Carry on")
+        page.click("#seat-body button >> text=Carry on")
+        page.click("#seat-body button >> text=Move the line farther west")
+        page.click("#seat-body button >> text=Carry on")
+        text = page.inner_text("#seat-body")
+        assert "370 leagues" in text and "Sources (" in text and "Move the line farther west." in text
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_letters_from_a_witness(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#letters-toggle-button")
+        page.click("#letters-body button >> text=Open the first letter")
+        for his in ("Go back to bed", "Tell the King", "Ride with the cart", "Bury them both", "down the river"):
+            page.click("#letters-body .class-options button >> text=" + his)
+            assert "What his diary says he did" in page.inner_text("#letters-body")
+            page.locator("#letters-body button.primary").click()
+        text = page.inner_text("#letters-body")
+        assert "you went his way every time" in text and "Pudding Lane" in text
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
