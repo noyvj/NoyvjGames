@@ -137,6 +137,42 @@
     if (droidOn) face("idle");
   });
 
+  // half-asleep mode: a dim palette, big cards, and one tap does the whole move (no carrying, no dragging)
+  var sleep = A.kit.recall("sleep", false) === true;
+  function applySleep() {
+    document.documentElement.setAttribute("data-sleep", String(sleep));
+    $("sleep-toggle-button").setAttribute("aria-pressed", String(sleep));
+    $("sleep-note").hidden = !sleep;
+  }
+  applySleep();
+  $("sleep-toggle-button").addEventListener("click", function () {
+    sleep = !sleep;
+    A.kit.remember("sleep", sleep);
+    A.selected = null;
+    applySleep();
+    A.render();
+    A.announce(sleep ? "Bed mode on. One tap places a card." : "Bed mode off.");
+  });
+  A.hooks.push(function () {
+    if (!sleep) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#slots .slot, #tray .card"), function (n) { n.draggable = false; });
+  });
+  document.addEventListener("click", function (ev) {
+    if (!sleep || !A.view || !A.view.puzzle || A.view.puzzle.status !== "playing" || !ev.target.closest) return;
+    var card = ev.target.closest("#tray .card"), slot = ev.target.closest("#slots .slot");
+    if (card) {
+      var free = A.view.puzzle.slots.filter(function (s) { return !s.card; })[0];
+      if (!free) return;
+      ev.stopPropagation();
+      A.placeCard(card.getAttribute("data-card"), free.index);
+    } else if (slot) {
+      var s = A.view.puzzle.slots[parseInt(slot.getAttribute("data-slot"), 10)];
+      if (!s.card || s.locked) return;
+      ev.stopPropagation();
+      A.unplaceSlot(s.index);
+    }
+  }, true);
+
   panel("gallery-toggle-button", "gallery-panel", load);
   $("gallery-toggle-button").addEventListener("click", function () { play(!$("gallery-panel").hidden && !still()); });
   $("gallery-play-button").addEventListener("click", function () { play(!playing); });

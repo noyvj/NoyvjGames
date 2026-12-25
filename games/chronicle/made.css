@@ -37,3 +37,15 @@ html:not([data-reduced-motion="true"]) .gallery-card { animation: gallery-in 1.2
 .droid-body { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; }
 .droid-screen { fill: var(--surface); stroke: var(--edge); stroke-width: 2; }
 .droid-face { fill: currentColor; }
+/* half-asleep mode */
+html[data-sleep="true"]:root, html[data-sleep="true"][data-theme="light"], html[data-sleep="true"][data-theme="dark"] {
+  --bg: #08090d; --bg-top: #08090d; --panel: #0d0f15; --panel-fill: #0d0f15; --surface: #0b0d12;
+  --btn: #161a24; --btn-primary: #25324d; --on-primary: #e9dcc0; --line: #262c3b; --edge: #5b6176;
+  --text: #cfc6b4; --muted: #a39d8f; --accent: #c9a86a; --accent-ink: #c9a86a; --glow: rgba(201, 168, 106, 0.25);
+  --focus: #e0bd77; --hover-edge: #c9a86a; --banner-bg: #1a1710; --banner-text: #cfc09a;
+}
+html[data-sleep="true"] body { background: var(--bg); }
+html[data-sleep="true"] #tray { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+html[data-sleep="true"] #tray .card, html[data-sleep="true"] #slots .slot, html[data-sleep="true"] .action-bar button,
+html[data-sleep="true"] .opt-btn, html[data-sleep="true"] .bin-btn { min-height: 3.6rem; font-size: 1.1rem; }
+html[data-sleep="true"] #tray .card { width: 100%; max-width: none; }

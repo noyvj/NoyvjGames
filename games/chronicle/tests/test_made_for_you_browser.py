@@ -158,3 +158,20 @@ def test_droid_reacts_without_words_and_can_be_switched_off(base, width, height)
         assert page.locator("#droid").is_hidden() and page.locator("#footnote").is_hidden()
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_bed_mode_places_and_returns_with_one_tap(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#sleep-toggle-button")
+        cards = page.locator("#tray .card")
+        total = cards.count()
+        cards.first.click()
+        assert page.locator("#tray .card").count() == total - 1
+        assert page.locator("#tray .card").first.bounding_box()["height"] >= 56
+        page.locator("#slots .slot").first.click()
+        assert page.locator("#tray .card").count() == total
+        assert page.evaluate("document.querySelector('#tray .card').draggable") is False
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
