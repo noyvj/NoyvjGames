@@ -1,4 +1,4 @@
-"""The Colonies panel: wishlists and gifts (R4-PE-1). Redrawn only when its text changes, so a button is never replaced
+"""The Colonies panel: wishlists and gifts (R4-PE-1), relief runs (R4-PE-2). Redrawn only when its text changes, so a button is never replaced
 while it is being pressed."""
 
 from js import document
@@ -6,8 +6,10 @@ from js import document
 import trade_runstate as runstate
 from trade_album_data import GIFTS, WISHLISTS
 from trade_colony import active_colony_ids
-from trade_keepsakes import COLONY_LEVEL_MAX, album, colony_level, wish_text, wishes_done
-from trade_rules import ALL_COLONIES
+from trade_keepsakes import (
+    COLONY_LEVEL_MAX, album, colony_level, send_relief, short_good, thank_you_note, wish_text, wishes_done,
+)
+from trade_rules import ALL_COLONIES, GOOD_LABEL
 from trade_uikit import _html_escape
 
 
@@ -40,6 +42,32 @@ def _wishlists_html():
             f'<div class="album-grid">{"".join(cards)}</div>')
 
 
+def _relief_html():
+    under_way = album["relief"]
+    parts = ["<h3>Relief runs</h3>",
+             "<p>When a colony is short of something, send a free relief run. It costs nothing and uses none of your "
+             "ships. Each one adds goodwill: 1% more on every sale there, up to 5%.</p>"]
+    short = [(c, short_good(c)) for c in active_colony_ids() if c in WISHLISTS and short_good(c) is not None]
+    if under_way is not None:
+        parts.append(f"<p>A shuttle of {_html_escape(GOOD_LABEL[under_way['good']])} is on its way to "
+                     f"{_html_escape(ALL_COLONIES[under_way['colony']]['name'])}.</p>")
+    elif short:
+        parts.append("".join(
+            f'<button type="button" class="secondary" data-act="relief:{colony_id}">Send '
+            f"{_html_escape(GOOD_LABEL[good])} to {_html_escape(ALL_COLONIES[colony_id]['name'])}</button> "
+            for colony_id, good in short
+        ))
+    else:
+        parts.append("<p>No colony is short right now.</p>")
+    friends = [c for c in active_colony_ids() if album["goodwill"].get(c)]
+    if friends:
+        parts.append('<ul class="album-wishes">' + "".join(
+            f"<li><strong>{_html_escape(ALL_COLONIES[c]['name'])}</strong>: goodwill {album['goodwill'][c]} of 5. "
+            f"\u201c{_html_escape(thank_you_note(c))}\u201d</li>" for c in friends
+        ) + "</ul>")
+    return "".join(parts)
+
+
 def render_album():
     panel = document.getElementById("album-panel")
     toggle = document.getElementById("album-toggle-button")
@@ -50,7 +78,7 @@ def render_album():
     if not runstate.album_open:
         return
     body = document.getElementById("album-body")
-    html = _wishlists_html()
+    html = _wishlists_html() + _relief_html()
     if body.innerHTML != html:
         body.innerHTML = html
 
@@ -58,3 +86,13 @@ def render_album():
 def on_toggle_album(event=None):
     runstate.album_open = not runstate.album_open
     render_album()
+
+
+def on_album_click(event=None):
+    try:
+        node = event.target.closest("[data-act]")
+        kind, _, arg = str(node.getAttribute("data-act")).partition(":")
+    except Exception:  # noqa: BLE001 -- a click on empty space
+        return
+    if kind == "relief" and send_relief(arg):
+        render_album()

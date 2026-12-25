@@ -13,6 +13,7 @@ from trade_colony import (
 )
 from trade_effects import legacy_sale_multiplier
 from trade_hub import hub_trip_ticks
+from trade_keepsakes import goodwill_multiplier
 from trade_mapdraw import add_dock_pulse
 from trade_market import (
     INSURANCE_COVERAGE, ROUTE_HAZARD_CHANCE, current_sell_price, diplomacy_multiplier, hazard_roll,
@@ -139,6 +140,7 @@ class Ship:
         return int(round(
             qty * current_sell_price(good) * diplomacy_multiplier() * legacy_sale_multiplier() * efficiency
             * captain_proceeds_multiplier(self, destination, good) * colony_premium_multiplier(destination)
+            * goodwill_multiplier(destination)
             * archetype_for(self).get("proceeds", 1.0)
         ))
 

@@ -5,7 +5,7 @@ from pyodide.ffi import create_proxy
 
 import trade_runstate as runstate
 from trade_blackout import blackout_note_endgame
-from trade_keepsakes import album_note_delivery, album_sync
+from trade_keepsakes import album_note_delivery, album_sync, relief_tick
 from trade_cartel import cartel_tick
 from trade_charter import (
     LAB_AUTOMATION_RESEARCH_MULTIPLIER, LEDGER_MAX, background_revenue_this_tick, charter_perk,
@@ -139,7 +139,7 @@ def tick(event=None):
                 show_notice_toast(
                     f"🚚 {ship.name} arrived at {ALL_COLONIES[ship.location]['name']}."
                 )
-    for line in album_sync():
+    for line in relief_tick() + album_sync():
         show_notice_toast(line)
     age_dock_pulses()
     guild_tick()

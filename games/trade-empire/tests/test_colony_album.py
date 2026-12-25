@@ -91,3 +91,62 @@ def test_gifts_survive_a_new_charter_but_wish_progress_does_not(game_env):
     kept = m.album_lifetime()
     m.album_restore_lifetime(kept)
     assert m.album["gifts"] == {"aurum"} and m.album["wishes"] == {}
+
+
+class _Click:
+    def __init__(self, act):
+        self.target = self
+        self.act = act
+
+    def closest(self, _selector):
+        return self
+
+    def getAttribute(self, _name):
+        return self.act
+
+
+def test_a_relief_run_is_free_and_builds_goodwill(game_env):
+    m = game_env.module
+    state = _state(game_env, "cryo")
+    state.need_satisfaction = 0.1
+    before = m.total_profit
+    assert m.short_good("cryo") == m.ENERGY
+    m.on_album_click(_Click("relief:cryo"))
+    assert m.album["relief"]["colony"] == "cryo"
+    assert not m.send_relief("cryo")  # one at a time
+    game_env.tick(m.travel_ticks())
+    assert m.album["relief"] is None
+    assert m.album["goodwill"] == {"cryo": 1}
+    assert state.need_satisfaction > 0.5
+    assert m.total_profit == before
+    assert m.goodwill_multiplier("cryo") == 1.01
+    assert m.thank_you_note("cryo")
+
+
+def test_relief_needs_a_shortage_and_goodwill_tops_out(game_env):
+    m = game_env.module
+    assert not m.send_relief("aurum")
+    for _ in range(7):
+        _state(game_env, "aurum").need_satisfaction = 0.0
+        assert m.send_relief("aurum")
+        game_env.tick(m.travel_ticks())
+    assert m.album["goodwill"]["aurum"] == m.GOODWILL_MAX
+    html_env = game_env.elements["album-toggle-button"]
+    html_env.dispatch("click", None)
+    assert "goodwill 5 of 5" in game_env.elements["album-body"].innerHTML
+
+
+def test_relief_and_goodwill_save_and_load(game_env):
+    m = game_env.module
+    _state(game_env, "cryo").need_satisfaction = 0.0
+    m.send_relief("cryo")
+    m.album["goodwill"]["aurum"] = 2
+    saved = m.get_state()
+    m.album_clear()
+    m.load_state(saved)
+    assert m.album["relief"]["colony"] == "cryo"
+    assert m.album["goodwill"] == {"aurum": 2}
+    saved["album"]["relief"] = {"colony": "cryo", "good": "nothing", "left": -1}
+    saved["album"]["goodwill"] = {"aurum": 99, "nowhere": 1}
+    m.load_state(saved)
+    assert m.album["relief"] is None and m.album["goodwill"] == {}

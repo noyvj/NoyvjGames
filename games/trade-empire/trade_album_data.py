@@ -34,3 +34,12 @@ GIFTS = {
     "deep_b": "a bubble of cold in a glass",
     "deep_c": "a kite that weighs almost nothing",
 }
+
+# R4-PE-2: thank-you notes, in the order a colony sends them.
+THANK_YOU_NOTES = (
+    "Thank you. The shuttle arrived and nobody had to ration anything this week.",
+    "You came again. We have started keeping a chair for your crews at the long table.",
+    "The children drew your shuttle on the airlock wall. It is not very accurate, and we love it.",
+    "We have written your company into the colony charter, on the page about friends.",
+    "No need to ask next time. Our docks are yours whenever you want them.",
+)
