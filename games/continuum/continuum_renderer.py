@@ -134,6 +134,7 @@ import continuum_views
 import continuum_scenario
 import continuum_hamlet
 import continuum_caretakers
+import continuum_lantern
 import continuum_advance
 import continuum_advisors
 
@@ -155,6 +156,7 @@ _RENDER_USERS = (
     continuum_scenario,
     continuum_hamlet,
     continuum_caretakers,
+    continuum_lantern,
     continuum_advance,
     continuum_advisors,
 )
