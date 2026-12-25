@@ -43,6 +43,8 @@ def make_code(state=None):
     state = state or runstate.state
     if runstate.sandbox_active:
         return None, "The practice sandbox has no replay code: it never counts."
+    if getattr(state, "help_eased", False):
+        return None, "Runs where demand was eased have no replay code."
     if any(state.new_built.values()):
         return None, "Replay codes do not cover the new technology plants yet."
     if state.campaign_level or state.custom_scenario:
