@@ -22,7 +22,8 @@ field("plaques", list, clean_ids([name for name, _p, _n in SIZES]))
 
 
 def lifetime_total():
-    return runstate.lifetime_resources_mined_by_click + runstate.lifetime_resources_generated_by_automation
+    return (runstate.lifetime_resources_mined_by_click + runstate.lifetime_resources_generated_by_automation
+            + state.get("sum_bonus", 0))
 
 
 def check_shelf():

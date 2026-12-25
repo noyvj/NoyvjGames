@@ -31,3 +31,48 @@
     },
   });
 })();
+
+// R4-PS-25: mystery signals. R4-PS-27: orbit ratio sums.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+
+  ft.register({
+    id: "signals", title: "Signals", group: "Puzzles", about: "Read three instruments and name the cause",
+    render(body, data, act) {
+      body.append(ft.para("Signals named: " + data.solved + " of " + data.total + "."),
+        ft.el("ul", { class: "ft-log" }, data.causes.map((c) => ft.el("li", { text: c.name + ": " + c.hint + "." }))));
+      data.signals.forEach((signal) => {
+        const parts = [ft.heading(signal.name + (signal.done ? " ✓ " + signal.cause : ": odd readings"))];
+        if (!signal.done) {
+          signal.readings.forEach((r, i) => parts.push(r.text ? ft.para(r.instrument + ": " + r.text)
+            : ft.button(r.instrument, () => act("check", signal.world + ":" + i), { key: "read-" + signal.world + i })));
+          if (signal.readings.every((r) => r.text)) {
+            parts.push(ft.el("div", { class: "ft-row", role: "group", "aria-label": "Name the cause" }, data.causes.map((c) =>
+              ft.button(c.name, () => act("name", signal.world + ":" + c.id), { key: "name-" + signal.world + c.id }))));
+          }
+        }
+        body.append(ft.card(parts, signal.done ? "ft-done" : ""));
+      });
+    },
+  });
+
+  let typed = "";
+  ft.register({
+    id: "sums", title: "Sums", group: "Puzzles", about: "Size a shipment with a quick ratio",
+    render(body, data, act) {
+      const input = ft.el("input", { type: "text", inputmode: "numeric", id: "ft-sum", "data-key": "sum", autocomplete: "off", value: typed });
+      input.addEventListener("input", () => { typed = input.value; });
+      const send = () => {
+        const answer = input.value;
+        typed = "";
+        input.blur();
+        act("answer", answer);
+      };
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); send(); } });
+      body.append(ft.para(data.question), ft.el("label", { for: "ft-sum", text: "Your answer" }), input,
+        ft.button("Send", send, { key: "send", title: "Send your answer" }),
+        ft.para("Right answers bring " + data.bonus + " stock. Solved: " + data.solved + ", earned in all: " + data.earned + ".", "ft-note"));
+    },
+  });
+})();
