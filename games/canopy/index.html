@@ -236,6 +236,18 @@
         </label>
       </div>
       <div class="settings-row">
+        <label class="settings-checkbox-label" for="regrowth-checkbox">
+          <input type="checkbox" id="regrowth-checkbox">
+          Natural regrowth: a bare plot beside 3 or more mature plots slowly recovers for free (rests in Pacifist and Scorched Start, and while a Replant contract is on your board)
+        </label>
+      </div>
+      <div class="settings-row">
+        <label class="settings-checkbox-label" for="forest-fog-checkbox">
+          <input type="checkbox" id="forest-fog-checkbox">
+          Forest fog: plots you have not explored lie in pale mist; tending a plot clears it and its neighbours. It never blocks an action
+        </label>
+      </div>
+      <div class="settings-row">
         <label class="settings-checkbox-label" for="level-effects-checkbox">
           <input type="checkbox" id="level-effects-checkbox" checked>
           Level effects (poacher, storm and spirit animations; markers and text stay when off)
@@ -518,6 +530,7 @@
       <button id="level-leave-button" class="secondary" type="button">Leave level</button>
     </div>
     <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="rescue-strip" class="rescue-strip" role="group" aria-label="Animals waiting for a new home" hidden></div>
     <div id="plot-grid" class="plot-grid"></div>
     <div id="plot-tooltip" class="plot-tooltip" hidden></div>
 

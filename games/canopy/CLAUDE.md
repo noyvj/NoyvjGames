@@ -130,3 +130,9 @@ Desktop page only. `pc.js` loads them in order: `desktop-keys.js` (rebinding; `b
 - Python: `canopy_journal.py` (`grove_get/set/add/count`, browser storage `canopy_grove_v1`, never in a save; night animals), `canopy_activities.py` (routine, cross-section, drone, camera, nursery, explorer achievements, stag, ramp, 3D data), `canopy_puzzles.py` (mystery, grove panels, carbon balance, anomalies), `canopy_places.py` (recipes, cabin, notebook, tree gifts), `canopy_runs.py` (Valley Map), `canopy_tales.py` (stories in `data/tales.json`). `event_listeners` / `emit_event` (`canopy_helpers.py`) carry every logged action, plot selection and tick to them.
 - Save keys, only when non-default: `quiet_grove`, and per plot `scars`, `boost_ticks`, `friendship`, `gift_season`. Looks are attributes on `<html>`: `data-quiet`, `data-night`, `data-level` (Gothic Hollow is level 16), `data-ramp` (opt-in new-player ramp).
 - Carbon, wildlife and region figures come from `data/*.json` with their sources; other sources are in `sources.json`. Forager recipes and nursery kinds are made up.
+
+## River, roads, regrowth, rescue, fog, farmers (R4, 2026-12-26)
+- River and road maps (rules `canopy_landrules.py`, play and save `canopy_land.py`): they apply only while `runstate.land_map` is set, never change `levels.json`, and line tiles are `plot.blocked`. Details in `NOTES.md` ("R4 owner-approved features").
+- Natural regrowth (`canopy_regrowth.py`) is an opt-in Settings switch, off by default; keep it off in Pacifist, Scorched and replant contracts.
+- Forest fog (`canopy_fog.py`) is opt-in and display only: it must never disable or delay an action.
+- Wildlife rescue (`canopy_rescue.py`, `#rescue-strip`) and farmer partners (`canopy_farmers.py`): nothing timed or penalised; badges and farm boards live in the grove browser storage.

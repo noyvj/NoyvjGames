@@ -7,6 +7,7 @@ from js import document, setTimeout
 from pyodide.ffi import create_proxy
 
 import canopy_runstate as runstate
+from canopy_landrules import land_wildlife_factor
 from canopy_rules import (
     ACCRUING_STATES, BIODIVERSITY_ACCRUAL_PER_TICK, DIFFICULTY_RANGER, DIFFICULTY_RIVAL,
     DIFFICULTY_WILDFIRE, REPLANTING, SPECIALIST_BIODIVERSITY_MULTIPLIER, SPECIALIZATION_BIODIVERSITY,
@@ -301,7 +302,7 @@ def _plot_tooltip_detail(plot):
     """B-16: the second line of the plot card: age, biodiversity rate, clear count."""
     if plot.state in ACCRUING_STATES:
         age = f"standing {plot.ticks_intact} ticks"
-        rate = BIODIVERSITY_ACCRUAL_PER_TICK
+        rate = BIODIVERSITY_ACCRUAL_PER_TICK * land_wildlife_factor(plot)  # R4-CA-2
         if plot.specialization == SPECIALIZATION_BIODIVERSITY:
             rate *= SPECIALIST_BIODIVERSITY_MULTIPLIER
     elif plot.state == REPLANTING:

@@ -14,6 +14,7 @@ from canopy_plotsheet import close_plot_sheet
 from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best, reveal_next_find
 from canopy_regions import note_wetland_wildlife, wetland_plot_coordinate_label, wetland_plot_flooded
 from canopy_renderer import render, reset_session
+from canopy_rescue import forget_displaced
 from canopy_rules import (
     ACCRUING_STATES, BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, RECOVERED, REPLANTING, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
     SPECIES_MANGROVE, SPECIES_STANDARD, species_planted,
@@ -257,6 +258,7 @@ def undo_last_clear(event=None):
         render_undo_chip()
         return False
     plot.__dict__.update(snapshot["fields"])
+    forget_displaced(plot.index)  # R4-PC-1: its animal never had to leave
     for other, scars in zip(runstate.plots, snapshot.get("scars_before", [])):
         other.scars = scars
     if personal_best["income"] <= runstate.total_income + 1e-9 and personal_best["income"] > snapshot["best_income_before"]:

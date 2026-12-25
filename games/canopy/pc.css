@@ -55,6 +55,7 @@ html[data-layout="pc"] #action-dock-more { display: none !important; }
 #desk-minimap .desk-mini-standing { background: #7cb342; color: #0d1f05; }
 #desk-minimap .desk-mini-mature { background: #2e7d32; }
 #desk-minimap .desk-mini-burning { background: #c2410c; }
+#desk-minimap .desk-mini-mist { background: #c9d3da; color: #223; }
 #desk-minimap .desk-mini-poor { outline: 1px solid #ffd666; outline-offset: -1px; }
 #desk-minimap .desk-mini-frame { position: absolute; border: 2px solid #fff; border-radius: 2px; pointer-events: none; box-sizing: border-box; }
 #desk-minimap .desk-mini-cells { pointer-events: none; }

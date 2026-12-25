@@ -4,6 +4,7 @@ from js import document
 
 import canopy_runstate as runstate
 from canopy_records import finds_found
+from canopy_fog import in_mist
 from canopy_effects import current_perfect_streak_multiplier
 from canopy_helpers import _el, _plot_ref, _shared_announce
 from canopy_rules import (
@@ -97,6 +98,8 @@ def render_announcer():
 def selection_announcement(index):
     """What the live region says when a plot is selected (Enter, Space or a click): which plot, what it is, what keys act on it."""
     plot = runstate.plots[index]
+    if in_mist(plot):  # R4-PC-7
+        return f"Selected {_plot_ref(index)}: hidden in mist. Tend a plot beside it to clear the mist"
     text = f"Selected {_plot_ref(index)}: {STATE_LABEL[plot.state]}, value {plot.value:.1f}, soil {round(plot.productivity_multiplier() * 100)}%"
     if plot.state in ACCRUING_STATES and index != runstate.heart_tree_index:
         text += ". Press C to clear it or K to clear-cut it"

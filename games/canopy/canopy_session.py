@@ -16,6 +16,7 @@ from canopy_valuation import standing_forest_value
 # separate save-code widget is for) and the shared confirm-dialog pattern
 # the TODO's own site-wide goal describes is still just a design, not a
 # built component, elsewhere in this file.
+_KEEP_LAND = object()  # reset_session(land=...) default: Reset retries the river or road map; changing a setting leaves it
 _KEEP_LAYOUT = object()  # reset_session(layout=...) default: keep the running layout (a setting that would clash drops it)
 _KEEP_LEVEL = object()  # reset_session(level=...) default: keep the running level unless a setting is being changed
 _KEEP_EXPEDITION = object()  # reset_session(expedition=...) default: Reset retries the Expedition; changing a setting leaves it

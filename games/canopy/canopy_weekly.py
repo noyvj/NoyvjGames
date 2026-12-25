@@ -16,7 +16,7 @@ PATCHWORK_PLOTS = 8
 
 
 def _own_forest():
-    return (runstate.current_level is None and runstate.current_challenge == CHALLENGE_NONE
+    return (runstate.current_level is None and runstate.land_map is None and runstate.current_challenge == CHALLENGE_NONE
             and runstate.current_scenario == SCENARIO_NONE and not lab_active())
 
 

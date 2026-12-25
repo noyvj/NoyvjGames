@@ -91,3 +91,13 @@ html.reduce-motion[data-level="gothic_hollow"] #plot-grid .plot-tile { animation
 .grove-row > .grove-button { flex: 0 0 auto; max-width: 100%; }
 [data-night="true"] #plot-grid .tile-sprite { filter: brightness(0.42) saturate(0.6) hue-rotate(45deg); }
 [data-level="gothic_hollow"] #plot-grid .tile-sprite { filter: brightness(0.4) sepia(0.7) hue-rotate(-25deg); }
+/* R4-PC-12: the farmers' practice boards. Each square has an icon and a label, so colour is never the only clue. */
+.farm-board { display: grid; gap: 3px; width: 100%; max-width: 324px; }
+.farm-square { aspect-ratio: 1; min-width: 44px; min-height: 44px; padding: 0; margin: 0; font-size: 1.3rem; border-radius: 4px; border: 1px solid #5a6b3a; background: #b9d48a; color: #1c2410; cursor: pointer; }
+.farm-square--wheat { background: #e8d27a; }
+.farm-square--path { background: #cdbd9c; }
+.farm-square--gate { background: #d8c3a0; }
+.farm-square--brook { background: #9ed0ee; }
+.farm-square--orchard, .farm-square--your-forest, .farm-square--water-trough { background: #a3bd92; }
+.farm-square[aria-disabled="true"] { cursor: default; border-style: dashed; }
+.farm-square--planted { border: 3px solid #1f3a12; }

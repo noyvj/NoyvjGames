@@ -9,6 +9,8 @@ from canopy_effects import (
     current_perfect_streak_multiplier, current_weather_multiplier, expedition_growth_multiplier,
     expedition_recovery_ticks_saved, vault_growth_multiplier, vault_recovery_ticks_saved,
 )
+from canopy_helpers import emit_event
+from canopy_landrules import land_growth_multiplier, land_soil_factor, land_wildlife_factor
 from canopy_rules import (
     ACCRUING_STATES, BARE, BASE_ACCRUAL, BIODIVERSITY_ACCRUAL_PER_TICK, BIODIVERSITY_WILDLIFE_THRESHOLD,
     CLEAR_CUT_HEAL_TICKS, IN_SEASON_RECOVERY_FACTOR, in_planting_season, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
@@ -114,7 +116,8 @@ class Plot:
         # is flooding, not erosion) -- so it multiplies by 1.0 here.
         return max(
             MIN_PRODUCTIVITY_MULTIPLIER,
-            1 - current_degrade_per_clear() * region_degrade_multiplier * self.clear_count - clear_cut_dip_fraction(self),  # GB-21
+            1 - current_degrade_per_clear() * region_degrade_multiplier * land_soil_factor(self) * self.clear_count  # R4-CA-2
+            - clear_cut_dip_fraction(self),  # GB-21
         )
 
     def accrue_tick(self):
@@ -146,6 +149,7 @@ class Plot:
         delta *= carbon_slump_multiplier()  # GB-29: the dip after selling credits
         delta *= vault_growth_multiplier()  # GB-10: Seed Vault Roots perks (1.0 with none)
         delta *= expedition_growth_multiplier(self)  # GB-3: the Expedition's map terrain and Growth upgrades (1.0 outside one)
+        delta *= land_growth_multiplier(self)  # R4-CA-1: beside a river (1.0 off the river maps)
         if self.tend_ticks_left > 0:  # GB-4: a Tended plot grows faster for a few ticks
             delta *= TEND_GROWTH_MULTIPLIER
         if self.friendship:  # R4-PC-27: at most +10%
@@ -158,7 +162,7 @@ class Plot:
         if self.partner_share:  # B11: partner's cut comes off the top, permanently
             delta *= 1 - self.partner_share
         self.value += delta
-        biodiversity_gain = BIODIVERSITY_ACCRUAL_PER_TICK * spec["bio"]
+        biodiversity_gain = BIODIVERSITY_ACCRUAL_PER_TICK * spec["bio"] * land_wildlife_factor(self)  # R4-CA-2
         if self.specialization == SPECIALIZATION_BIODIVERSITY:
             biodiversity_gain *= SPECIALIST_BIODIVERSITY_MULTIPLIER
         self.biodiversity += biodiversity_gain
@@ -174,6 +178,9 @@ class Plot:
         if self.blocked or "clear" not in VALID_ACTIONS[self.state]:
             return None
         payout = self.value
+        if (self.region == "main" and self.has_wildlife() and self.index < len(runstate.plots)
+                and runstate.plots[self.index] is self):  # not a projection's copy
+            emit_event("displaced", self.index)  # R4-PC-1: its animal waits for a new home
         self.clear_count += 1
         self.scars = []
         self.scar_neighbours()
@@ -292,7 +299,7 @@ _payback_cache = {}
 def payback_seasons(plot):
     """R4-CA-13: seasons until a plot cleared and replanted at once is worth more again than clearing it banks now.
     None when it would take over a hundred seasons. Worked out once per plot and age."""
-    key = (plot.index, plot.region, plot.species, plot.clear_count, plot.ticks_intact // SEASON_CYCLE_TICKS)
+    key = (runstate.land_map, plot.index, plot.region, plot.species, plot.clear_count, plot.ticks_intact // SEASON_CYCLE_TICKS)
     if key not in _payback_cache:
         if len(_payback_cache) > 400:
             _payback_cache.clear()

@@ -407,6 +407,46 @@ html[data-reduced-motion="true"] .fire-mark { animation: none; }
 .plot-claimed { outline: 3px dashed #bcaaa4; outline-offset: -3px; }
 .rival-mark { position: absolute; right: 2px; bottom: 1px; font-size: 0.9em; line-height: 1; pointer-events: none; }
 
+/* R4-CA-1: the river map. Water and banks use a pattern, an edge and words, not colour alone. */
+.plot-tile.plot-river:disabled { opacity: 1; color: #eaf6ff; cursor: default; border: 0; border-radius: 0;
+  background: repeating-linear-gradient(180deg, #1f5f8b 0 7px, #2b76a8 7px 14px) !important; }
+.plot-tile.plot-riverside { box-shadow: inset 0 0 0 2px #7fd3ff; }
+.plot-tile.plot-dried { box-shadow: none; outline: 2px dashed #ffd27a; outline-offset: -3px; }
+.dry-mark { position: absolute; right: 1px; top: 0; font-size: 0.6rem; font-weight: 700; background: #3a2a0a; color: #ffe2a8; padding: 0 2px; border-radius: 3px; pointer-events: none; }
+
+/* R4-CA-2: the road map. The dashed line is the split; words and the line carry it, not colour alone. */
+.plot-tile.plot-road:disabled { opacity: 1; cursor: default; border: 0; border-radius: 0; background: #4a4640 !important; position: relative; }
+.plot-tile.plot-road::before { display: block; content: ""; position: absolute; }
+.plot-tile.plot-road--col::before { left: calc(50% - 1px); top: 0; bottom: 0; width: 0; border-left: 3px dashed #ffe9a8; }
+.plot-tile.plot-road--row::before { top: calc(50% - 1px); left: 0; right: 0; height: 0; border-top: 3px dashed #ffe9a8; }
+.plot-tile.plot-roadside { box-shadow: inset 0 0 0 2px #d9c9a0; }
+
+/* R4-CA-3: seed drifting onto a plot that may regrow. Still (but visible) under reduced motion. */
+.plot-tile.plot-seeding { outline: 2px dotted #e9ffb0; outline-offset: -3px; }
+.seed-speck { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fdf6cf; box-shadow: 0 0 3px #3a3a20; pointer-events: none; animation: seed-drift 3.6s linear infinite; }
+.seed-speck--0 { left: 18%; top: 22%; }
+.seed-speck--1 { left: 60%; top: 38%; animation-delay: -1.2s; }
+.seed-speck--2 { left: 36%; top: 64%; animation-delay: -2.4s; }
+@keyframes seed-drift { 0% { transform: translate(-6px, -6px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translate(7px, 8px); opacity: 0.2; } }
+[data-reduced-motion="true"] .seed-speck { animation: none; }
+@media (prefers-reduced-motion: reduce) { .seed-speck { animation: none; } }
+
+/* R4-PC-1: displaced animals waiting above the forest. */
+.rescue-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; justify-content: center; margin: 0.4rem 0; max-width: 100%; }
+.rescue-strip[hidden] { display: none; }
+.rescue-strip p { flex: 1 1 100%; margin: 0; font-size: 0.85rem; text-align: center; }
+.rescue-strip .rescue-animal { flex: 0 0 auto; width: auto; min-height: 44px; min-width: 44px; margin: 0; }
+.rescue-animal[aria-pressed="true"] { outline: 3px solid currentColor; font-weight: 700; }
+.plot-tile.plot-shelter { outline: 2px dashed #fff2a8; outline-offset: 1px; }
+
+/* R4-PC-7: forest fog. Pale mist over unexplored plots; it drifts slowly and is still under reduced motion. */
+.plot-tile.plot-fog { background: linear-gradient(120deg, #c5d0d6 0%, #e4eaec 35%, #b9c6ce 65%, #dde5e8 100%) !important; background-size: 220% 220% !important; animation: mist-drift 14s ease-in-out infinite alternate; }
+.plot-tile.plot-fog::before, .plot-tile.plot-fog::after { display: none; }
+.plot-tile.plot-fog > *:not(.poacher-mark):not(.golden-seedling-mark):not(.fire-mark):not(.storm-mark):not(.rival-mark) { display: none; }
+@keyframes mist-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+[data-reduced-motion="true"] .plot-tile.plot-fog { animation: none; }
+@media (prefers-reduced-motion: reduce) { .plot-tile.plot-fog { animation: none; } }
+
 /* ============================================================
    Light theme (Y11b, 2026-09-27). shared/theme-light-games.css already
    restyles the shared chrome (panels, buttons, inputs, HUD readouts);
