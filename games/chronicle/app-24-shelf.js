@@ -70,6 +70,40 @@
     if (A.engineReady) show(year);
   }
 
+  function say(text) { $("shelf-message").textContent = text; announce(text); }
+
+  function ask(request, done) {
+    var res = A.act(request);
+    if (res) say(res.ok ? done : res.error);
+    return res && res.ok;
+  }
+
+  var drawShelf = panel("shelf-toggle-button", "shelf-panel", function () {
+    $("shelf-keep-button").disabled = !A.view.can_keep;
+    var list = clear($("shelf-list"));
+    if (!A.view.shelf.length) list.appendChild(el("li", "note", "Nothing on the shelf yet."));
+    A.view.shelf.forEach(function (row, i) {
+      var li = el("li");
+      li.appendChild(el("strong", null, row.name));
+      li.appendChild(el("span", "source-meta", row.about));
+      var play = button("Play again", "shelf-play-" + i, function () {
+        if (ask({ action: "bookmark_play", name: row.name }, "Playing " + row.name + ".")) $("mode-tabs").scrollIntoView({ block: "start" });
+      });
+      play.setAttribute("aria-label", "Play again: " + row.name);
+      var drop = button("Remove", "shelf-drop-" + i, function () { ask({ action: "unbookmark", name: row.name }, "Removed " + row.name + "."); });
+      drop.setAttribute("aria-label", "Remove from the shelf: " + row.name);
+      li.appendChild(play);
+      li.appendChild(drop);
+      list.appendChild(li);
+    });
+  });
+  function keep() {
+    if (ask({ action: "bookmark", name: $("shelf-name").value }, "Kept on the shelf.")) $("shelf-name").value = "";
+    drawShelf();
+  }
+  $("shelf-keep-button").addEventListener("click", keep);
+  $("shelf-name").addEventListener("keydown", function (ev) { if (ev.key === "Enter") keep(); });
+
   panel("year-toggle-button", "year-panel", drawYears);
   $("year-go-button").addEventListener("click", ask);
   $("year-input").addEventListener("keydown", function (ev) { if (ev.key === "Enter") ask(); });

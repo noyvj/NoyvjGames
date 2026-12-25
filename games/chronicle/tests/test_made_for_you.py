@@ -106,3 +106,35 @@ def test_years_lists_only_what_has_been_found(p, g, sample):
     assert p.call("years")["years"] == [{"year": 1789, "label": "1789", "count": 2}, {"year": 1963, "label": "1963", "count": 1}]
     got = p.call("year", year=1789)["year"]["entries"]
     assert {e["id"] for e in got} == {"e-washington-oath", "c-bastille"}
+
+
+# ---- CLP-23: the puzzle shelf ----------------------------------------------------------------------------------------
+
+def test_a_kept_puzzle_is_saved_loaded_and_played_again(p, g, sample):
+    p.call("boot")
+    p.call("start", section="s1", round=2)
+    assert p.call("bookmark", name="Favourite")["view"]["shelf"][0]["about"].startswith("Timeline: Founding years, puzzle 3")
+    tray = p.call("boot")["view"]["puzzle"]["tray"]
+    saved = state_json(g)
+    reload(g, saved)
+    p.call("start", section="s1", round=0)
+    v = p.call("bookmark_play", name="Favourite")["view"]
+    assert v["puzzle"]["tray"] == tray and v["mode"] == "timeline"
+
+
+def test_other_boards_can_be_kept_and_hostile_shelf_entries_are_dropped(p, g, sample):
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    p.call("mode", mode="web")
+    assert p.call("bookmark", name="Threads")["ok"]
+    assert S["bookmarks"][0]["mode"] == "web"
+    p.call("mode", mode="timeline")
+    assert p.call("bookmark_play", name="Threads")["view"]["mode"] == "web"
+    p.call("mode", mode="review")
+    assert p.call("bookmark", name="No")["ok"] is False
+    good = {"name": "A", "set": sample.id, "section": "s1", "round": 0}
+    g.reset_engine()
+    g.load_state({"bookmarks": [good, dict(good, name=""), dict(good, name="B", section="zz"), dict(good, name="C", round=-1),
+                                dict(good, name="D", mode="dig"), 7]})
+    assert S["bookmarks"] == [good]
+    g.load_state({"bookmarks": [good]})
+    assert len(S["bookmarks"]) == 1

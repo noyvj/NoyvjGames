@@ -64,6 +64,7 @@
 
   <div class="game-toolbar more-toolbar" role="group" aria-label="More ways to explore">
     <button id="checklist-toggle-button" type="button" aria-expanded="false" aria-controls="checklist-panel">Checklist</button>
+    <button id="shelf-toggle-button" type="button" aria-expanded="false" aria-controls="shelf-panel">Puzzle shelf</button>
   </div>
 
   <section id="welcome-card" class="panel welcome-card" hidden aria-labelledby="welcome-heading">
@@ -83,6 +84,18 @@
     <h2 id="checklist-heading">100% checklist</h2>
     <p class="note">Everything still to find in this set, and which way to play finds it. Nothing is hidden or left to luck.</p>
     <div id="checklist-body"></div>
+  </section>
+
+  <section id="shelf-panel" class="panel" hidden aria-labelledby="shelf-heading">
+    <h2 id="shelf-heading">Puzzle shelf</h2>
+    <p class="note">Name the puzzle on the board to keep its layout, and play it again whenever you like.</p>
+    <div class="builder">
+      <label for="shelf-name">Name</label>
+      <input id="shelf-name" type="text" maxlength="30">
+      <button id="shelf-keep-button" type="button" class="primary">Keep this puzzle</button>
+    </div>
+    <p id="shelf-message" class="note" role="status"></p>
+    <ul id="shelf-list" class="note-list"></ul>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -435,6 +448,7 @@
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
       { toggle: "checklist-toggle-button", panel: "checklist-panel" },
+      { toggle: "shelf-toggle-button", panel: "shelf-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
     extra: [

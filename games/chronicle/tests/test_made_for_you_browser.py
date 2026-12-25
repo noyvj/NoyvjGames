@@ -83,3 +83,17 @@ def test_same_year_panel(base, width, height):
         assert "Nothing you have found" in page.inner_text("#year-body")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_puzzle_shelf(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#shelf-toggle-button")
+        page.fill("#shelf-name", "First one")
+        page.press("#shelf-name", "Enter")
+        assert "First one" in page.inner_text("#shelf-list")
+        page.click("#shelf-list button >> text=Play again")
+        assert "Playing First one" in page.inner_text("#shelf-message")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

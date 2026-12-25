@@ -19,3 +19,5 @@ html { scroll-padding-top: 7rem; }
 .year-sources summary { cursor: pointer; font-size: 0.85rem; }
 .year-sources ul { padding-left: 1.1rem; overflow-wrap: anywhere; }
 #year-input { max-width: 8rem; }
+.note-list li > button { margin: 0.25rem 0.35rem 0 0; }
+.builder input[type="text"] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; padding: 0.35rem 0.5rem; min-width: 0; flex: 1 1 8rem; }
