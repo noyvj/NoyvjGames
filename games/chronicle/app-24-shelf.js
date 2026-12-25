@@ -63,7 +63,7 @@
     if (chosenYear !== null) show(chosenYear);
   }
 
-  function ask() {
+  function askYear() {
     var year = parseInt($("year-input").value, 10);
     if (isNaN(year)) { clear($("year-body")).appendChild(el("p", "note", "Type a year first.")); return; }
     chosenYear = year;
@@ -132,6 +132,6 @@
   $("shelf-name").addEventListener("keydown", function (ev) { if (ev.key === "Enter") keep(); });
 
   panel("year-toggle-button", "year-panel", drawYears);
-  $("year-go-button").addEventListener("click", ask);
-  $("year-input").addEventListener("keydown", function (ev) { if (ev.key === "Enter") ask(); });
+  $("year-go-button").addEventListener("click", askYear);
+  $("year-input").addEventListener("keydown", function (ev) { if (ev.key === "Enter") askYear(); });
 })();
