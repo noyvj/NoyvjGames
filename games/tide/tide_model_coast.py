@@ -126,6 +126,11 @@ ACID_BOOST = 2.0
 field("acid_boost", False, c_bool)
 
 
+# R4-PI-14: clearing a drain puzzle lets the next storm or heavy rain cost a third less, once.
+DRAIN_BOOST_SHARE = 0.7
+field("drain_boost", False, c_bool)
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -161,6 +166,8 @@ class SettlementCoastMixin:
 
     def coast_surge_factor(self):
         factor = STONE_TOE_SURGE if self.has_upgrade("seawall") else 1.0
+        if hget(self, "drain_boost"):
+            factor *= DRAIN_BOOST_SHARE
         if hget(self, "warden") == "repair":
             factor *= WARDEN_SURGE
         wait = self.seasons_until_storm()
@@ -432,6 +439,19 @@ class SettlementCoastMixin:
         self._log_ticker(f"The carbonate balance was restored: acidity fell by {ACID_BOOST:g}, once this run.")
         return True
 
+    def take_drain_boost(self):
+        if hget(self, "drain_boost") or not self.extras_ok():
+            return False
+        hset(self, "drain_boost", True)
+        return True
+
+    def spend_drain_boost(self):
+        """True when a drain puzzle had a boost waiting; it is used up."""
+        if not hget(self, "drain_boost"):
+            return False
+        hset(self, "drain_boost", False)
+        return True
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
@@ -460,7 +480,8 @@ class SettlementCoastMixin:
         if hget(self, "pumps"):
             self.upkeep(hget(self, "pumps") * PUMP_UPKEEP, "Pump upkeep", parts)
         if hget(self, "rain") and self.season % RAIN_EVERY == 0:
-            cost = min(self.funds, self.rain_damage())
+            boosted = self.spend_drain_boost()
+            cost = min(self.funds, self.rain_damage() * (DRAIN_BOOST_SHARE if boosted else 1.0))
             self.funds -= cost
             if cost:
                 parts["funds"].append(("Rain flooding", -cost))
@@ -473,6 +494,8 @@ class SettlementCoastMixin:
             parts["funds"].append(("Tidal power", earned))
         self.check_goals()
         self.wash_up_shell()
+        if self.storm_log and self.storm_log[-1]["season"] == self.season:
+            self.spend_drain_boost()  # this storm was the "next one"
         return parts
 
     def _advance_stock(self):

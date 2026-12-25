@@ -327,3 +327,21 @@ def test_acid_boards_are_solvable_and_give_one_boost_a_run(game_env):
     state.acidity = 5.0
     assert click(game_env, "acid:tap", "5")[1].startswith("Balanced!")
     assert state.acidity == 3.0 and not state.take_acid_boost() and "0" in m.keep_ids("acid")
+
+
+def test_drain_puzzles_are_solvable_and_boost_the_next_storm(game_env):
+    m, state = game_env.module, game_env.state
+    for puzzle, lines in enumerate(m.DRAIN_PUZZLES):
+        cells = [c for t in lines for c in m.drain_cells(t)]
+        assert sorted(cells) == list(range(25))
+        assert all(m.adjacent(a, b) for t in lines for a, b in zip(m.drain_cells(t), m.drain_cells(t)[1:]))
+    state.set_storm_mode(True)
+    base = state.storm_surge_strength()
+    for index, line in enumerate(m.DRAIN_PUZZLES[0]):
+        for cell in m.drain_cells(line):
+            click(game_env, "drain:tap", str(cell))
+    assert m.drain_solved() and "0" in m.keep_ids("drain")
+    assert state.storm_surge_strength() == base * 0.7
+    state.season = 5
+    state.advance_season()
+    assert "drain_boost" not in state.harbour

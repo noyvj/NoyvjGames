@@ -47,3 +47,13 @@ html[data-reduced-motion="true"] .night-beam { animation: none; }
 .acid-board { display: grid; grid-template-columns: repeat(4, minmax(0, 3.6rem)); gap: 0.25rem; }
 #tide-harbour .acid-cell { aspect-ratio: 1; padding: 0; min-width: 0; font-weight: 700; }
 #tide-harbour .acid-cell--acid { border-style: double; border-width: 4px; }
+
+/* R4-PI-14 drain lines: a letter and a border style per pipe, never colour alone. */
+.drain-board { display: grid; grid-template-columns: repeat(5, minmax(0, 3rem)); gap: 2px; }
+#tide-harbour .drain-cell { aspect-ratio: 1; min-width: 0; padding: 0; font-weight: 700; }
+.drain-cell--0 { border-style: solid !important; box-shadow: inset 0 0 0 3px #2b8a8a; }
+.drain-cell--1 { border-style: dashed !important; box-shadow: inset 0 0 0 3px #a35d00; }
+.drain-cell--2 { border-style: dotted !important; box-shadow: inset 0 0 0 3px #7a3fa0; }
+.drain-cell--3 { border-style: double !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #2f7d32; }
+.drain-cell--4 { border-style: ridge !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #b02a37; }
+.drain-cell--5 { border-style: groove !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #555; }
