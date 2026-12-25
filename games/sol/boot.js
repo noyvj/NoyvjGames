@@ -40,6 +40,7 @@ const SOL_PY_MODULES = [
   "sol_skins.py",
   "sol_signatures.py",
   "sol_depot.py",
+  "sol_rescue.py",
   "sol_watch.py",
 ];
 
