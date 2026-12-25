@@ -208,3 +208,17 @@ def test_logic_grid(base, width, height):
         assert "Tick one place" in page.inner_text("#logic-body")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_shortest_chain(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#chain-toggle-button")
+        page.click("#chain-body button >> text=Start a chain")
+        assert "Goal: " in page.inner_text("#chain-body")
+        page.locator("#chain-body .opt-btn").first.click()
+        assert page.locator("#chain-body .message-line").inner_text()
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

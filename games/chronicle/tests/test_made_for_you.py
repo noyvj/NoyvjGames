@@ -6,6 +6,7 @@ from pathlib import Path
 
 import play
 import progress
+import puzzles
 from core import S
 from puzzle import Rng
 from setdata import year_of
@@ -249,3 +250,27 @@ def test_the_logic_grid_is_checked_and_counted(p, g, sample):
     assert "3 of 5" in p.call("logic_check", order=wrong)["view"]["logic"]["message"]
     r = p.call("logic_check", order=answer)["view"]
     assert r["logic"]["status"] == "solved" and r["logic"]["count"] == 1 and len(r["logic"]["answer"]) == 5
+
+
+# ---- CLP-19: the shortest chain --------------------------------------------------------------------------------------
+
+def test_a_chain_uses_only_confirmed_cause_links_and_gives_a_medal(p, g, sample):
+    assert p.call("chain_start")["ok"] is False
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    r = sample.relations[0]
+    assert not any("cause" in w for w in puzzles.links(sample, [], r["from"], r["to"]))
+    assert "led to" in puzzles.links(sample, [r["id"]], r["from"], r["to"])[0]
+    v = p.call("chain_start")["view"]["chain"]
+    board = S["boards"]["chain"]
+    start, goal, best = board["path"][0], board["goal"], board["best"]
+    assert best >= 2 and v["path"][0]["id"] == start
+    far = puzzles.distances(sample, [], list(sample.events), start)
+    path = [goal]
+    while path[0] != start:
+        path.insert(0, next(e for e in sample.events if far.get(e) == far[path[0]] - 1 and puzzles.links(sample, [], e, path[0])))
+    unreachable = next(e for e in sample.events if e != start and not puzzles.links(sample, [], start, e))
+    assert "No step" in p.call("chain_step", event=unreachable)["view"]["chain"]["message"]
+    for e in path[1:]:
+        r = p.call("chain_step", event=e)["view"]["chain"]
+    assert r["status"] == "solved" and r["medal"] == "gold" and r["count"] == 1
+    assert puzzles.medal(3, 2) == "silver" and puzzles.medal(5, 2) == "bronze"

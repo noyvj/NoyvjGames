@@ -67,6 +67,7 @@
     <button id="shelf-toggle-button" type="button" aria-expanded="false" aria-controls="shelf-panel">Puzzle shelf</button>
     <button id="class-toggle-button" type="button" aria-expanded="false" aria-controls="class-panel">Class review</button>
     <button id="logic-toggle-button" type="button" aria-expanded="false" aria-controls="logic-panel">Logic grid</button>
+    <button id="chain-toggle-button" type="button" aria-expanded="false" aria-controls="chain-panel">Shortest chain</button>
     <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
     <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
     <button id="sleep-toggle-button" type="button" aria-pressed="false">Bed mode</button>
@@ -139,6 +140,12 @@
     <h2 id="logic-heading">Logic grid</h2>
     <p class="note">Five moments, one order. The clues alone are enough. Press a square to cross it out, press again to tick it, once more to clear it.</p>
     <div id="logic-body" aria-live="polite"></div>
+  </section>
+
+  <section id="chain-panel" class="panel" hidden aria-labelledby="chain-heading">
+    <h2 id="chain-heading">Shortest chain</h2>
+    <p class="note">Join the first moment to the goal, one step at a time. A step is a cause link you have confirmed, a person in both, or the same place. Only a cause link means one led to the other. Fewer steps earn a better medal.</p>
+    <div id="chain-body" aria-live="polite"></div>
   </section>
 
   <section id="howto-panel" class="panel" hidden></section>
@@ -487,6 +494,7 @@
 <script src="app-24-shelf.js"></script>
 <script src="app-25-exercises.js"></script>
 <script src="app-26-calm.js"></script>
+<script src="app-27-cases.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -507,6 +515,7 @@
       { toggle: "shelf-toggle-button", panel: "shelf-panel" },
       { toggle: "class-toggle-button", panel: "class-panel" },
       { toggle: "drill-toggle-button", panel: "drill-panel" },
+      { toggle: "chain-toggle-button", panel: "chain-panel" },
       { toggle: "logic-toggle-button", panel: "logic-panel" },
       { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
