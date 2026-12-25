@@ -9,6 +9,7 @@ from canopy_effects import (
     current_perfect_streak_multiplier, current_weather_multiplier, expedition_growth_multiplier,
     expedition_recovery_ticks_saved, vault_growth_multiplier, vault_recovery_ticks_saved,
 )
+from canopy_helpers import emit_event
 from canopy_landrules import land_growth_multiplier, land_soil_factor, land_wildlife_factor
 from canopy_rules import (
     ACCRUING_STATES, BARE, BASE_ACCRUAL, BIODIVERSITY_ACCRUAL_PER_TICK, BIODIVERSITY_WILDLIFE_THRESHOLD,
@@ -177,6 +178,9 @@ class Plot:
         if self.blocked or "clear" not in VALID_ACTIONS[self.state]:
             return None
         payout = self.value
+        if (self.region == "main" and self.has_wildlife() and self.index < len(runstate.plots)
+                and runstate.plots[self.index] is self):  # not a projection's copy
+            emit_event("displaced", self.index)  # R4-PC-1: its animal waits for a new home
         self.clear_count += 1
         self.scars = []
         self.scar_neighbours()

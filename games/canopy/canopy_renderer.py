@@ -59,6 +59,7 @@ from canopy_plotsheet import remember_last_plot, render_plot_note_input, render_
 from canopy_regrowth import regrowth_note, regrowth_progress, seeding
 from canopy_realworld import render_carbon_readout, render_grid_size_select, render_real_world
 from canopy_records import _bank_legacy_value, _personal_best_flashed, load_legacy_bonus
+from canopy_rescue import can_shelter, held_animal, place_held_animal, render_rescue_strip, reset_rescue
 from canopy_regions import (
     _highland_tooltip_text, _wetland_tooltip_text, render_highland_panel, render_highland_stats, render_wetland_panel, render_wetland_stats, wetland_flood_loss_fraction, wetland_flood_warning_active, wetland_plot_flooded, wetland_wildlife_found, reset_biomes, biome_clear, biome_replant, biome_select, render_biome_sections,
 )
@@ -188,6 +189,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     apply_land_blocks()  # R4-CA-1: the river or road tiles
     reset_land_run()
     regrowth_progress.clear()
+    reset_rescue()  # R4-PC-1
     runstate.selected_index = None
     runstate.total_income = 0.0
     runstate.community_relations = STARTING_COMMUNITY_RELATIONS
@@ -408,6 +410,9 @@ def render_grid():
                 tile.appendChild(speck)
         if regrowth_note(plot):
             tooltip += f" \u00b7 {regrowth_note(plot)}"
+        if held_animal() and can_shelter(plot):  # R4-PC-1: where the animal in hand may go
+            tile.className += " plot-shelter"
+            tooltip += f" \u00b7 mature: the {held_animal()[1]} can settle here"
         terrain = expedition_terrain.get(plot.index) if runstate.current_expedition is not None else None
         if terrain:  # GB-3: the map's soil, as a triangle mark and words (never colour alone)
             tile.className += f" plot-terrain plot-terrain--{terrain}"
@@ -959,6 +964,7 @@ def render():
         root.setAttribute("data-night", "true" if night_on() else "false")  # R4-PC-2
         root.setAttribute("data-level", runstate.current_level or "")  # R4-PC-10: a level may bring its own look
     render_grid()
+    render_rescue_strip(render)  # R4-PC-1
     render_panel()
     render_plot_note_input()  # B-24
     render_plot_sheet()  # B-28
@@ -1011,6 +1017,7 @@ def select_plot(index):
     if runstate.golden_seedling is not None and runstate.golden_seedling["plot"] == index:
         collect_golden_seedling(index)  # GB-2: clicking the plot the seedling sits on catches it
     drive_off_poacher(index)  # GB-13: clicking the plot a poacher is working on drives it off
+    place_held_animal(index)  # R4-PC-1: an animal in hand settles on a mature plot
     runstate.selected_index = index
     remember_last_plot()  # R4-CAMO-4
     emit_event("select", index)

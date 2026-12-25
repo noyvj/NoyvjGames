@@ -1,5 +1,6 @@
 {
   "changelog": [
+    {"date": "2026-12-26", "entry": "New: wildlife rescue. Clearing a plot that had wildlife leaves its animal waiting above the forest, for as long as you like. Tap the animal, then tap any mature plot to give it a home. The first of each kind earns a shelter badge, listed in Activities."},
     {"date": "2026-12-26", "entry": "New setting: Natural regrowth (off unless you switch it on in Settings). A bare plot beside three or more mature plots catches drifting seed and slowly recovers for free. It rests in the Pacifist and Scorched Start challenges and while a Replant contract is on your board."},
     {"date": "2026-12-26", "entry": "New: road maps, in Activities. An access road splits the forest: a plot beside it is cheaper to clear (its soil loses 20% less), but wildlife builds up 20% slower on both sides. Their goals ask for harvested income as well as standing value."},
     {"date": "2026-12-26", "entry": "New: river maps, in Activities. A river runs down one column: plots beside it grow about 20% faster, and clearing one dries out the plots downstream on the same bank (about 10% slower) until you replant it. Your ordinary forest grows as before."},

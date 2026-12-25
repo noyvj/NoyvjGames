@@ -431,6 +431,14 @@ html[data-reduced-motion="true"] .fire-mark { animation: none; }
 [data-reduced-motion="true"] .seed-speck { animation: none; }
 @media (prefers-reduced-motion: reduce) { .seed-speck { animation: none; } }
 
+/* R4-PC-1: displaced animals waiting above the forest. */
+.rescue-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; justify-content: center; margin: 0.4rem 0; max-width: 100%; }
+.rescue-strip[hidden] { display: none; }
+.rescue-strip p { flex: 1 1 100%; margin: 0; font-size: 0.85rem; text-align: center; }
+.rescue-strip .rescue-animal { flex: 0 0 auto; width: auto; min-height: 44px; min-width: 44px; margin: 0; }
+.rescue-animal[aria-pressed="true"] { outline: 3px solid currentColor; font-weight: 700; }
+.plot-tile.plot-shelter { outline: 2px dashed #fff2a8; outline-offset: 1px; }
+
 /* ============================================================
    Light theme (Y11b, 2026-09-27). shared/theme-light-games.css already
    restyles the shared chrome (panels, buttons, inputs, HUD readouts);
