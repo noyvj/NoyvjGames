@@ -121,6 +121,8 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  // R4-PT-4: the ice core list (without it the archive says it could not load).
+  window.ICE_CORES_JSON = await fetch("data/ice_cores.json").then((response) => (response.ok ? response.text() : undefined), () => undefined);
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);

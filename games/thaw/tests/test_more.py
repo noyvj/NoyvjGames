@@ -114,3 +114,20 @@ def test_orlas_log_opens_with_rounds_and_comments_on_the_run(game_env):
     assert len(later["entries"]) == 7 and later["of"] == len(rules.LOG_ENTRIES)
     melting = rules.orla_comment({"round": 9, "melting": True, "protect": 0, "output": 3, "saved": 0.0})
     assert "not too late" in melting
+
+
+def test_ice_cores_open_one_per_round_and_cite_their_source(game_env):
+    import thaw_fieldrules as rules
+    import thaw_more
+
+    start = _state()["ice"]
+    assert start["of"] == 30 and start["open"] == 0 and "NOAA" in start["source"] and "name" not in start["cores"][0]
+    for _ in range(3):
+        game_env.module.region.advance_round()
+    later = _state()["ice"]
+    data = thaw_more._ice_data()
+    assert later["open"] == 3 and later["cores"][0]["name"] == data["ice_cores"][0]["site_name"]
+    assert later["cores"][0]["url"].startswith("https://www.ncei.noaa.gov/")
+    assert rules.cores_open(500, 30) == 30
+    after_1950 = next(c for c in data["ice_cores"] if c["dataset_newest_year_bp"] < 0)
+    assert "years after 1950" in rules.core_fact(after_1950)

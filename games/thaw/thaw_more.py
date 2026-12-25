@@ -2,12 +2,13 @@
 localStorage["thaw-more-v1"] on this device: nothing here touches a region, a save or the numbers."""
 
 import json
+from pathlib import Path
 
 import thaw_runstate as runstate
 from thaw_bridge import _read_local_storage_item, _write_local_storage_item
 from thaw_fieldrules import (
     BOARDS, DRONE_LEVELS, DRONE_MAX, KIT, LOG_ENTRIES, MISSIONS, NAME_MAX, PICKS, SKILLS, TEAM, clean_store,
-    lit_tiles, log_entries, mission_problems, orla_comment, tile_sides, wired, wiring_board,
+    core_fact, cores_open, lit_tiles, log_entries, mission_problems, orla_comment, tile_sides, wired, wiring_board,
 )
 from thaw_model import region
 from thaw_records import climate_archive
@@ -156,7 +157,39 @@ def _orla(store):
     return {"entries": log_entries(store["log_round"]), "of": len(LOG_ENTRIES), "comment": orla_comment(run)}
 
 
+def _ice_data():
+    """data/ice_cores.json: handed in by the boot script, or read beside this file (tests)."""
+    try:
+        import js  # noqa: PLC0415
+
+        raw = getattr(js, "ICE_CORES_JSON", None)
+        if raw is None:
+            raw = (Path(__file__).resolve().parent / "data" / "ice_cores.json").read_text(encoding="utf-8")
+        data = json.loads(str(raw))
+        return data if isinstance(data.get("ice_cores"), list) else None
+    except (ImportError, OSError, ValueError, AttributeError):
+        return None
+
+
+def _ice():
+    data = _ice_data()
+    if data is None:
+        return {"cores": [], "open": 0, "of": 0, "source": "The ice core list could not be loaded."}
+    cores = data["ice_cores"]
+    count = cores_open(_furthest(), len(cores))
+    return {
+        "open": count, "of": len(cores),
+        "source": f"Source: {data['source']['name']}, {data['source']['publisher']}; a dated snapshot read on {data['read']}. "
+                  "The age is the span of the named dataset, which can be shorter than the whole core.",
+        "cores": [{
+            "number": i + 1, "open": i < count, "round": i + 2,
+            **({"name": c["site_name"], "place": c["place"].split(">")[-1], "fact": core_fact(c),
+                "study": c["noaa_study_id"], "url": c["study_url"], "cite": c.get("publication") or ""} if i < count else {}),
+        } for i, c in enumerate(cores)],
+    }
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string."""
     store = _load()
-    return json.dumps({"fleet": _fleet(store), "missions": _missions(store), "orla": _orla(store)})
+    return json.dumps({"fleet": _fleet(store), "missions": _missions(store), "orla": _orla(store), "ice": _ice()})

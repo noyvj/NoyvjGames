@@ -188,5 +188,59 @@
     },
   });
 
+  // Ice Core Archive: the snapshot sentence always, and on request the study's own note read live from NOAA.
+  const NOAA = "https://www.ncei.noaa.gov/access/paleo-search/study/search.json?NOAAStudyId=";
+  const live = {}; // study id -> the words shown under the core
+  function shorten(text) {
+    const clean = String(text).replace(/\s+/g, " ").trim();
+    return clean.length > 240 ? clean.slice(0, 237).replace(/ [^ ]*$/, "") + "…" : clean;
+  }
+  function readLive(core) {
+    live[core.study] = "Reading from NOAA…";
+    P.draw();
+    fetch(NOAA + encodeURIComponent(core.study))
+      .then(function (response) { if (!response.ok) throw new Error("no answer"); return response.json(); })
+      .then(function (data) {
+        const study = data.study && data.study[0];
+        if (!study) throw new Error("no study");
+        const note = study.studyNotes || (study.publication && study.publication[0] && study.publication[0].title) || study.studyName;
+        live[core.study] = "Read live from NOAA just now: “" + shorten(note) + "”";
+      })
+      .catch(function () {
+        live[core.study] = "NOAA could not be reached. From the saved list: " + (core.cite || "see the study page.");
+      })
+      .then(function () { P.draw(); });
+  }
+  P.addTab({
+    id: "ice", label: "Ice cores",
+    badge: function (s) { return " " + s.ice.open + "/" + s.ice.of; },
+    draw: function (host, s) {
+      const ice = s.ice;
+      const percent = ice.of ? Math.round(100 * ice.open / ice.of) : 0;
+      host.appendChild(el("p", "", "Cores found: " + ice.open + " of " + ice.of + " (" + percent + "%). Each further round a run reaches opens one."));
+      const list = el("ul", "more-list");
+      ice.cores.filter(function (c) { return c.open; }).forEach(function (core) {
+        const row = el("li", "");
+        row.appendChild(el("strong", "", core.number + ". " + core.name + " (" + core.place + ")"));
+        row.appendChild(el("span", "", core.fact));
+        if (live[core.study]) row.appendChild(el("span", "", live[core.study]));
+        const actions = el("div", "more-row");
+        const read = P.button("secondary", "Read from NOAA", function () { readLive(core); });
+        read.setAttribute("data-key", "core-" + core.study);
+        const link = el("a", "more-link", "Study page");
+        link.href = core.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        actions.append(read, link);
+        row.appendChild(actions);
+        list.appendChild(row);
+      });
+      host.appendChild(list);
+      const next = ice.cores.find(function (c) { return !c.open; });
+      if (next) host.appendChild(el("p", "", "Next core: reach round " + next.round + " in any region."));
+      host.appendChild(el("p", "more-source", ice.source));
+    },
+  });
+
   window.ThawMore = P;
 })();

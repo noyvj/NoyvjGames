@@ -184,6 +184,20 @@ def orla_comment(run):
     return "Nothing bought yet. That is allowed. I am listening to the boreholes for you."
 
 
+# R4-PT-4: the Ice Core Archive. The thirty datasets are in data/ice_cores.json (NOAA NCEI, read on the date in the
+# file); reaching round 2 opens the first core, round 3 the second, and so on.
+def cores_open(furthest, total):
+    return min(total, max(0, furthest - 1))
+
+
+def core_fact(core):
+    """One sentence built only from the snapshot's own fields."""
+    newest = core["dataset_newest_year_bp"]
+    end = f"{newest:,} years before 1950" if newest >= 0 else f"{-newest:,} years after 1950"
+    return (f"The dataset '{core['study_name']}' reaches from {core['dataset_oldest_year_bp']:,} years before 1950 "
+            f"to {end}.")
+
+
 def clean_store(data):
     """The browser record behind the extras, with anything unexpected replaced by its empty form."""
     data = data if isinstance(data, dict) else {}
