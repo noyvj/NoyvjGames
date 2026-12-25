@@ -138,14 +138,8 @@ PLANETS = {
     },
 }
 
-# Milestone 10: the two Far Bodies whose parent bodies are gas giants get a
-# fourth building type, "Sky City" — Jupiter and Saturn themselves are not
-# separate travel destinations, this is additive to the existing
-# JupiterMoons/SaturnMoons economies. A Sky City costs both the local
-# resource AND Mars's Water Ice, making it the payoff for the trade system
-# existing at all (per the game's design doc: "gas giant buildings need Mars
-# materials"). No other planet has this concept, structurally — not just
-# hidden in the UI.
+# Sky Cities (the two gas-giant moon systems only) cost the local resource and Mars's Water Ice, which is what
+# makes trade matter.
 GAS_GIANT_BODIES = ["JupiterMoons", "SaturnMoons"]
 
 # Ecology restored on the DESTINATION planet, per Trade Route, per second.
@@ -155,19 +149,8 @@ GAS_GIANT_BODIES = ["JupiterMoons", "SaturnMoons"]
 # 8-planet roster: that framing still holds, so the value is unchanged.
 TRADE_ROUTE_RESTORE_PER_SEC = 0.5
 
-# Terraforming accrues only while a planet is under genuine sustained
-# balance — ecology health above a real "thriving" bar (not just clear of
-# the crisis threshold) AND actual economic investment present. Below that
-# bar, progress simply pauses; it never regresses, per the project's
-# "always recoverable, no dead-end states" rule. Rate scales with ecology
-# health above the bar. Reviewed in the Milestone 11 balance pass: at
-# sustained full ecology health this is 100 seconds per 10% (~1000s / ~16.7
-# minutes to fully terraform a planet), and since _simulate_planet() runs
-# every planet every tick regardless of current_planet, all 8 real
-# economies progress in parallel once each is established — so a full
-# 100%-completion win is reachable in roughly that same ~17 minutes, not
-# 8x it. That's a reasonable idle-game endgame pace, so the values are
-# unchanged.
+# Terraforming only grows while ecology is above the thriving bar and something is built; it never goes back.
+# At full health that is 10% per 100 s, and every world grows at once.
 TERRAFORM_ECOLOGY_THRESHOLD = 50.0
 TERRAFORM_BASE_RATE_PER_SEC = 0.1
 TERRAFORM_MAX = 100.0
@@ -208,21 +191,9 @@ for _gas_giant in GAS_GIANT_BODIES:
     planet_state[_gas_giant]["sky_city_count"] = 0
 
 # --- research tiers ---
-# Research isn't strictly linear — reaching a distance tier can unlock
-# several bodies in parallel rather than one planet at a time. Tiers are
-# researched in sequence (you can't fund tier 2 before tier 1 is done);
-# "unlocks" only grants travel access — each of these bodies got its own
-# economy in its own later milestone (Moon: 9b, Venus: 9c, Asteroid Belt:
-# 9d, Pluto: 9e, Jupiter's Moons: 9f, Saturn's Moons: 9g), and as of 9g
-# every one of them is built, so unlocking a body and it having a real
-# economy happen together now. See UNDEVELOPED_BODIES below for the
-# (now-empty) placeholder path that covered the gap while that was true.
-# U10: research is a real tree now, not a bar filled 50 Iron at a time. Each
-# LEVEL (Near Bodies, then Far Bodies) is a 20-node tree that splits into
-# branches and rejoins, ending at that level's own final node (researching it
-# is what unlocks the bodies). Node costs vary but every level adds up to the
-# total the old bars asked for (1000 and 5000 Iron), so the overall pace is
-# unchanged. Most nodes carry a small real bonus (effects, in percent):
+# Tiers are researched in order; finishing one opens all of its worlds. Each is a tree of nodes that splits and
+# rejoins, and its last node opens the worlds. A tier's node costs add up to 1000 and 5000.
+# Effects, in percent:
 #   yield_pct           -- more of every resource, manual and automated
 #   machinery_discount  -- cheaper Auto-Miners and Recyclers
 #   route_discount      -- cheaper trade routes
@@ -497,18 +468,7 @@ _ecology_zero_seen = set()
 
 # --- Lifetime stats (A4) + second achievement wave (A2/A13) tracked state ---
 
-# Second achievement wave (A2/A13) -- each a one-shot historical flag set at
-# the exact moment its condition first becomes true, not a live-derived
-# check, because "before you ever built a generator" and "within N minutes
-# of play" both describe something about PLAY HISTORY that current state
-# alone can't reconstruct after the fact (see ACHIEVEMENTS-SYSTEM-DESIGN.md
-# §4's own second worked example for the same class of exception).
-# Thresholds are deliberately generous per the brief's explicit constraint
-# ("keep 100% achievable without extreme grinding or huge time investment")
-# -- both speedrun windows assume ordinary active play, not frame-perfect
-# optimization, and both pure-clicker achievements ask for a playstyle
-# choice, not any grind beyond what the base game already asks of a
-# manual-only playthrough.
+# One-time flags, set the moment they come true: current state cannot say what happened earlier.
 QUICK_START_TICKS = 6_000  # 10 minutes of ticks
 SWIFT_EXPANSION_TICKS = 18_000  # 30 minutes of ticks
 MANUAL_LABOR_THRESHOLD = 100  # Earth Iron, by hand, before any generator ever existed

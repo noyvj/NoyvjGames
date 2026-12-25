@@ -2,6 +2,7 @@
 
 import copy
 import json
+import math
 
 import sol_runstate as runstate
 import sol_ft
@@ -18,9 +19,9 @@ from sol_rhythm import (
     CHAIN_BY_ID, _action_log, _chain_cooldown_until, _clean_splits, chain_counts, pb_splits, run_splits,
 )
 from sol_rules import (
-    BUILD_PLAN_MAX_LEN, BUILD_PLAN_MAX_STEPS, GOVERNOR_PERSONALITIES, PLANETS, PRESTIGE_TREE_BY_ID,
-    SPECIALIZATION_LABELS, _ecology_low_seen, _ecology_zero_seen, build_plan, planet_state,
-    researched_nodes,
+    BUILD_PLAN_MAX_LEN, BUILD_PLAN_MAX_STEPS, ECOLOGY_MAX, GOVERNOR_BUDGET_MAX,
+    GOVERNOR_BUDGET_MIN, GOVERNOR_PERSONALITIES, PLANETS, PRESTIGE_TREE_BY_ID, SPECIALIZATION_LABELS,
+    TERRAFORM_MAX, _ecology_low_seen, _ecology_zero_seen, build_plan, planet_state, researched_nodes,
 )
 from sol_runmods import ANOMALY_BY_ID, _clean_mutators, anomalies_seen, megaprojects_built, mutators_next
 from sol_scarcity import _load_scarcity, scarcity_days
@@ -28,14 +29,8 @@ from sol_story import ACHIEVEMENTS, STORY_LOG_MAX, story_line, story_log
 from sol_util import _clean_ids, _display_toast, _read_local_storage_item, _write_local_storage_item
 
 
-# --- Save system (SAVE-SYSTEM-DESIGN.md Phase 1) ---
-# Bridges to the plain-JS block in index.html: Python only ever crosses
-# the Pyodide/JS boundary as a plain string (json.dumps/json.loads),
-# never a raw dict/set — Pyodide auto-converts a returned `str` to a
-# native JS string with no proxy involved, and the reverse on the way
-# in, which sidesteps PyProxy lifetime/conversion entirely. The JS side
-# owns the actual fetch() calls to the /saves API (documented plain-JS
-# exception, same pattern as every other game's feedback prompt).
+# --- Save system ---
+# Only plain JSON strings cross to JavaScript, which owns the requests to the save API.
 
 
 def serialize_state():
@@ -128,38 +123,110 @@ def serialize_state():
     }
 
 
-def deserialize_state(data):
+# --- what a loaded value may be (QA-2) ----------------------------------------------------------------------------------
+# A hand-edited or damaged save must never stop the game. Anything of the wrong kind is dropped, so the value already
+# running stays (the same as a missing key); a number out of range is pulled back into it.
+_MAX_AMOUNT = 1e300
+_MAX_COUNT = 10 ** 15
+# Buildings on one world: far more than play can reach (that is 500 presses of Max in sandbox), and low enough that
+# the panels which add up prices one by one cannot freeze the page.
+_MAX_BUILT = 10 ** 5
+_WORLD_COUNTS = {"generator_count": _MAX_BUILT, "recycler_count": _MAX_BUILT, "sky_city_count": _MAX_BUILT}
+_WORLD_AMOUNTS = {"resource_count": _MAX_AMOUNT, "governed_resource_generated": _MAX_AMOUNT,
+                  "ecology_health": ECOLOGY_MAX, "terraform_progress": TERRAFORM_MAX}
+_COUNTS = ("total_ticks", "total_manual_clicks", "governor_tick_count", "governor_purchase_count",
+           "lifetime_generators_built", "lifetime_recyclers_built", "lifetime_trade_routes_built",
+           "lifetime_sky_cities_built", "prestige_level")
+_AMOUNTS = {"lifetime_resources_mined_by_click": _MAX_AMOUNT, "lifetime_resources_generated_by_automation": _MAX_AMOUNT,
+            "research_progress": _MAX_AMOUNT}
+_FLAGS = ("any_generator_ever_built", "quick_start_hit", "swift_expansion_hit", "manual_labor_hit",
+          "off_the_grid_hit")
 
-    # Merge in place rather than clear()+update(): a save whose
-    # planet_state is missing a body (an older save format from before
-    # that body's economy existed, or a corrupted payload) must not wipe
-    # that body's freshly-initialized state out of the dict entirely --
-    # every other function (tick() in particular) does `planet_state[p]`
-    # for every `p in PLANETS` unconditionally, so a missing key would
-    # crash the whole game on the very next tick.
-    #
-    # The same reasoning applies one level down: a body's own saved dict
-    # must be merged key-by-key too, not swapped in wholesale. A save
-    # made before a later milestone added a new per-planet field (e.g.
-    # "trade_destination" pre-9f, "terraform_progress" pre-8,
-    # "sky_city_count" pre-10) would otherwise wipe that planet's
-    # freshly-initialized default for the missing field, and the very
-    # next access (tick()'s terraform step, current_trade_destination(),
-    # _buy_sky_city()) would KeyError and crash the game.
-    #
-    # And the same reasoning applies one level further OUT: every
-    # top-level scalar (plus "planet_state" itself) is read with a
-    # `.get(..., <current live value>)` fallback rather than bare `[...]`
-    # indexing, so a save missing any single top-level field -- a
-    # corrupted payload, or a hand-edited/truncated save code -- falls
-    # back to whatever is already running instead of KeyError-ing inside
-    # deserialize_state() itself, before the game even gets as far as the
-    # next tick().
+
+def _amount(value, high, low=0.0):
+    """A finite number pulled into [low, high], or None when it is not a number at all."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return max(low, min(high, value))
+
+
+def _clean_world(planet, saved):
+    """One world's saved dict: only the keys a world has, with their values checked."""
+    cleaned = {key: value for key, value in saved.items() if key in planet_state[planet]}
+    for key, high in _WORLD_AMOUNTS.items():
+        value = _amount(cleaned.pop(key, None), high)
+        if value is not None:
+            cleaned[key] = value
+    for key, high in _WORLD_COUNTS.items():
+        value = _amount(cleaned.pop(key, None), high)
+        if value is not None:
+            cleaned[key] = int(value)
+    if "trade_routes" in cleaned:
+        routes = cleaned.pop("trade_routes")
+        if isinstance(routes, dict):
+            cleaned["trade_routes"] = {
+                destination: int(_amount(count, _MAX_BUILT))
+                for destination, count in routes.items()
+                if destination in PLANETS and _amount(count, _MAX_BUILT) is not None
+            }
+    destination = cleaned.pop("trade_destination", None)
+    if isinstance(destination, str) and destination in PLANETS:
+        cleaned["trade_destination"] = destination
+    for key in ("governor_personality", "specialization"):
+        if not isinstance(cleaned.get(key), (str, type(None))):
+            del cleaned[key]
+    return cleaned
+
+
+def _clean_save(data):
+    """A copy of a loaded save that is safe to apply."""
+    cleaned = dict(data) if isinstance(data, dict) else {}
+    worlds = cleaned.pop("planet_state", None)
+    if isinstance(worlds, dict):
+        cleaned["planet_state"] = {
+            planet: _clean_world(planet, saved)
+            for planet, saved in worlds.items() if planet in PLANETS and isinstance(saved, dict)
+        }
+    for key in _COUNTS:
+        if key in cleaned:
+            value = _amount(cleaned.pop(key), _MAX_COUNT)
+            if value is not None:
+                cleaned[key] = int(value)
+    for key, high in _AMOUNTS.items():
+        if key in cleaned:
+            value = _amount(cleaned.pop(key), high)
+            if value is not None:
+                cleaned[key] = value
+    for key in _FLAGS:
+        if key in cleaned and not isinstance(cleaned[key], bool):
+            del cleaned[key]
+    if "governor_budget_pct" in cleaned:
+        value = _amount(cleaned.pop("governor_budget_pct"), GOVERNOR_BUDGET_MAX, GOVERNOR_BUDGET_MIN)
+        if value is not None:
+            cleaned["governor_budget_pct"] = value
+    if "governor_priority" in cleaned and cleaned["governor_priority"] not in ("growth", "balance", "ecology"):
+        del cleaned["governor_priority"]
+    if "current_planet" in cleaned:
+        here = cleaned["current_planet"]
+        if not (isinstance(here, str) and here in PLANETS):
+            del cleaned["current_planet"]
+    for key in ("unlocked_bodies", "visited_bodies"):
+        if key in cleaned:
+            bodies = cleaned.pop(key)
+            if isinstance(bodies, (list, tuple, set)):
+                cleaned[key] = [p for p in bodies if isinstance(p, str) and p in PLANETS]
+    return cleaned
+
+
+def deserialize_state(data):
+    data = _clean_save(data)
+
+    # Merge, never replace: an older save lacks worlds and keys that the game needs every tick. A missing value
+    # keeps what is already running.
     for planet, saved_planet_state in data.get("planet_state", {}).items():
-        if planet in planet_state:
-            planet_state[planet].update(saved_planet_state)
-        else:
-            planet_state[planet] = saved_planet_state
+        planet_state[planet].update(saved_planet_state)
     # U10: research is a set of nodes now. A save from before the tree only
     # has (completed_tiers, research_progress); convert it without losing
     # anything, refunding any Iron the partial progress can't buy a node with.
@@ -307,7 +374,7 @@ def _load_session_additions(data):
         raw = data.get(key)
         if isinstance(raw, list):
             target.clear()
-            target.update(p for p in raw if p in PLANETS)
+            target.update(p for p in raw if isinstance(p, str) and p in PLANETS)
     plan = data.get("build_plan")
     if isinstance(plan, list):
         cleaned = []
@@ -361,7 +428,7 @@ def _load_welcome_back_snapshot():
             value = data.get(key)
             snapshot[key] = int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
         return snapshot
-    except (ValueError, TypeError, KeyError):
+    except (ValueError, TypeError, KeyError, OverflowError):
         return None
 
 

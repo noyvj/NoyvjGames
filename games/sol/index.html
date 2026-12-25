@@ -96,7 +96,6 @@
 <script src="compare.js"></script>
 <!-- AdSense: placeholder client ID until application is approved -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <link rel="stylesheet" href="../../shared/a11y.css">
 <link rel="stylesheet" href="../../shared/touch-targets.css">
 <link rel="stylesheet" href="../../shared/lite-mode.css">
@@ -165,10 +164,7 @@
       </div>
       <div class="settings-row">
         <span class="settings-label">Colour theme</span>
-        <!-- Y11b(d): the light/dark switch lives here instead of the floating pill.
-             shared/theme.js wires any #theme-toggle button (click + label + aria-pressed),
-             so there is deliberately no click handler in settings.js; the script tag above
-             omits data-floating-toggle so the pill is no longer created. -->
+        <!-- The light/dark switch: shared/theme.js wires any #theme-toggle button. -->
         <button id="theme-toggle" class="secondary theme-toggle" type="button"></button>
       </div>
       <div class="settings-row">
@@ -425,7 +421,7 @@
           <button id="priority-balance-button" class="priority-option" title="Balance: the Governor alternates turns, one turn a generator, the next a Recycler (50% / 50%), spending up to your Budget share of that world's resources.">Balance</button>
           <button id="priority-ecology-button" class="priority-option" title="Ecology: every Governor turn tries to build a Recycler (0% generators, 100% Recyclers), each restoring 2 ecology per second, spending up to your Budget share of that world's resources.">Ecology</button>
         </div>
-        <p id="governor-budget-label">Budget: <span id="governor-budget-value">50</span>% of Iron</p>
+        <p id="governor-budget-label">Budget: <span id="governor-budget-value">50</span>% of each world's stock</p>
         <div id="governor-budget-buttons">
           <button id="budget-decrease-button" class="secondary">&minus;10%</button>
           <button id="budget-increase-button" class="secondary">+10%</button>
@@ -442,12 +438,7 @@
         <button id="cycle-trade-destination-button" class="secondary" disabled>Loading...</button>
       </div>
 
-      <!-- UI decluttering pass (TODO.md closing task): every other governed
-           world's status card grouped behind one collapsed-by-default
-           disclosure instead of stacking all seven inline. Each card below
-           is untouched (same id, class, hidden attribute) -- game.py's
-           update_cross_summary() keeps toggling each one by its own id, and
-           the wrapper is purely a visual grouping. -->
+      <!-- The other worlds' status cards; update_cross_summary() shows and hides each by id. -->
       <details class="cross-summary-group">
         <summary>Other Worlds (Governed)</summary>
       <div id="mars-summary" class="section cross-summary" hidden>
@@ -1375,15 +1366,11 @@
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
+  <!-- Pyodide comes from a CDN: asked for down here so the page is drawn without waiting for it. -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="tutorial-steps.js"></script>
   <script src="boot.js"></script>
-  <!--
-    SAVE-BUTTON-INTEGRATION.md: SOL is the reference integration for the
-    shared save widget, replacing the bespoke save/load bridge that used
-    to live here. game.py exposes get_state()/load_state() (thin wrappers
-    around the pre-existing serialize_state()/deserialize_state(), so old
-    save codes keep loading); the widget itself is untouched per-game.
-  -->
+  <!-- Save and load: shared/save-widget.js calls get_state() and load_state(). -->
   <script src="../../shared/hub-auth.js"></script>
   <script src="../../shared/save-widget.js" data-game-id="sol"></script>
   <script src="../../shared/opening-screen.js" data-game-id="sol" data-tagline="Click, automate and expand outward through the solar system." data-game-name="SOL"></script>

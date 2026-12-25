@@ -8,33 +8,8 @@ import sol_runstate as runstate
 from sol_rules import RUMOR_BY_ID
 
 
-#
-# Every achievement's earned status is a pure function of state that already
-# exists elsewhere in this module (planet_state, unlocked_bodies,
-# completed_tiers, ...), recomputed fresh on every call — never a separately
-# hand-maintained "earned" flag that could drift out of sync with the state
-# that actually justifies it (same discipline Le Champ de Mots' own
-# achievements established: "derive, don't track"). Two small exceptions
-# needed one new piece of genuinely new tracked state each, both added
-# defensively (safe default, merged in on load, never crashes an older save
-# missing the field):
-#
-# - `visited_bodies` just below: SOL has no existing record of which worlds
-#   a player has ever physically traveled to (current_planet only remembers
-#   *where you are now*, and unlocked_bodies means research access, not an
-#   actual visit — a player can unlock every Far Body and still never have
-#   flown to one), so two achievements here ("Off-World", "Grand Tour")
-#   genuinely need it.
-# - `governor_purchase_count`, defined next to `governor_tick_count` at the
-#   top of this module and incremented inside governor_step()'s own buy
-#   branches: `governor_tick_count` increments the instant ANY other planet
-#   exists to govern, which is true from the very first tick of a brand-new
-#   game — it measures ticks elapsed, not the governor having actually
-#   bought anything. "Governor Appointed" needs the latter, so it checks
-#   `governor_purchase_count` instead — caught during this feature's own
-#   live verification pass, where a fresh, untouched game showed the
-#   achievement already earned after under a second of real time.
-#
+# Achievements are worked out from the state each time ("derive, don't track"). visited_bodies and
+# governor_purchase_count exist only because nothing else recorded those two things.
 ACHIEVEMENTS_FILENAME = "achievements.json"
 
 
@@ -62,34 +37,16 @@ def _read_achievements_json():
         return handle.read()
 
 
-# Defensive per Le Champ de Mots' own live-incident writeup: the real
-# Pyodide runtime executes this file's fetched text via
-# `pyodide.runPythonAsync(code)`, which never defines `__file__` the way a
-# normal file-based import does -- if `_read_achievements_json()`'s
-# window-global read ever comes back empty (a boot-script regression, a
-# renamed global, a fetch failure), its filesystem fallback crashes with a
-# bare, uncaught `NameError` that takes down this ENTIRE module import,
-# not just achievements -- exactly the bug that silently broke Le Champ de
-# Mots' whole page for every player until it was diagnosed live. Achievements
-# are additive, not core to SOL's own gameplay, so this degrades to "no
-# achievements catalog" instead, the same posture that game's own
-# supplementary-notes loading now takes.
+# Pyodide has no __file__, so the file fallback can raise NameError there. Without a catalog the game still runs.
 try:
     ACHIEVEMENTS = json.loads(_read_achievements_json())["achievements"]
 except (ValueError, OSError, NameError, KeyError):
     ACHIEVEMENTS = []
 
 
-# ===========================================================================
-# A25 -- the captain's log: a light narrative thread through the run. Every
-# first arrival at a world and every achievement earned adds one line to a log
-# (recorded whether or not story text is showing, so switching the "Story"
-# pill on later reveals the whole history). The latest line sits under the title
-# as a banner and the full log is a collapsible list; both are listed as story
-# elements for shared/story-toggle.js, so the existing Story pill turns them on
-# and off. The lines are the achievements' own descriptions plus one short
-# arrival line per world; nothing here changes any number or unlock.
-# ===========================================================================
+# --- The captain's log ---
+# One line for each first arrival and each achievement, recorded even while story text is off. It changes no
+# number or unlock.
 STORY_LOG_MAX = 80
 STORY_ARRIVAL_LINES = {
     "Earth": "Log opened. One planet, one pile of iron, and a long way to go.",

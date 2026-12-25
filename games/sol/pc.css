@@ -1,12 +1,6 @@
-/* SOL, Desktop boot (pc.html only). Everything is scoped to the pc layout, so the Classic page is untouched.
-   The current world is the stage: its picture, resource name, count and Mine button sit on the left (the
-   "hero"), and that world's panels (automation, ecology, terraforming, trade, Sky Cities, travel) are a card
-   grid beside it. The resource counts are chips under the top bar. Research, the Governor, the Overview, the
-   Build Plan, Prestige Tree, Stats, Governor Report, the Captain's log and the other long panels are windows
-   opened from the Menu or the icons. Frame, chips and windows come from shared/pc-shell.css.
-
-   A world's whole view is one hidden-or-shown block, so it cannot be split between a stage and a side column
-   from outside; the view itself is the grid, and the shell's side column is unused. */
+/* SOL, Desktop boot (pc.html only; everything is scoped to the pc layout). The current world is the stage: picture, count and Mine
+   button on the left, its panels as a card grid beside it. Long panels are windows from shared/pc-shell.css. A world's view is one
+   block that shows or hides, so the view itself is the grid and the shell's side column is unused. */
 
 html[data-layout="pc"] #pc-topbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title tools"; }
 html[data-layout="pc"] #pc-topbar > .game-toolbar { justify-content: flex-end; }
@@ -161,3 +155,4 @@ html[data-layout="pc"] #difficulty-slot .noyvj-diff-body { max-height: 26vh; ove
 html[data-layout="pc"] #difficulty-slot fieldset.noyvj-diff-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 html[data-layout="pc"] #difficulty-slot .noyvj-diff-legend { grid-column: 1 / -1; }
 html[data-layout="pc"] #difficulty-slot .noyvj-diff-opt { margin: 0; }
+@media (max-width: 700px) { html[data-layout="pc"] #difficulty-slot fieldset.noyvj-diff-set { grid-template-columns: minmax(0, 1fr); } }

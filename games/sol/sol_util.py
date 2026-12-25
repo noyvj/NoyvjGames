@@ -103,13 +103,7 @@ def _hide_all_views():
 
 
 def press_feedback(button):
-    # Called on essentially every player interaction (every click, buy,
-    # travel, governor, and destination-cycle button), so the one-shot
-    # setTimeout proxy created here must be destroyed once it fires —
-    # otherwise each press leaks a PyProxy for the rest of the session,
-    # a slow memory leak that never gets cleaned up on its own since
-    # Pyodide can't garbage-collect a JsProxy-wrapped Python callable
-    # until .destroy() is called explicitly.
+    # Called on nearly every press: destroy the one-shot proxy after it fires, or each press leaks one.
     button.classList.add("pressed")
 
     def _clear(*args):
@@ -138,14 +132,8 @@ def _fresh_planet_state(planet):
     return fresh
 
 
-# ===========================================================================
-# Session additions (planning/TODO.md "Per-game: SOL": A2, A4-A9, A12-A21,
-# A23, A24, A27, A28, A30). Panels that carry BUTTONS (overview, build plan,
-# prestige tree) use one delegated listener bound once in setup() and read
-# `data-*` attributes off event.target, and are only rebuilt when their
-# structure actually changes -- never every tick -- so a click can never land
-# on a button that was just swapped out from under the cursor.
-# ===========================================================================
+# Panels with buttons use one delegated listener bound in setup() and rebuild only when their structure changes,
+# so a click never lands on a button that was just swapped out.
 
 
 def _target_attr(event, name):

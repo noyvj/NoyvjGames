@@ -9,6 +9,7 @@ from pyodide.ffi import create_proxy
 
 import sol_runstate as runstate
 from sol_achievements import achievement_ids_earned, best_run_text
+from sol_ft import world_open
 from sol_rhythm import CHAINS, chains_found
 from sol_rules import BODY_DISPLAY_NAMES, PLANETS, RESEARCH_TIERS, TICK_INTERVAL_MS, planet_state
 from sol_runmods import MUTATOR_BY_ID, mutator_glyphs
@@ -137,27 +138,13 @@ def update_stats_panel_display():
 
 
 def update_cross_summary(viewer, target):
-    # Shows `target`'s governed stats on `viewer`'s own view — e.g. Earth's
-    # view shows a "Mars (governed)" widget, Mars's view shows an "Earth
-    # (governed)" widget, and so on for every pair of real economies, once
-    # there are more than two. Ids are viewer-prefixed (via _dom_id) so each
-    # view's widget for the same target doesn't collide with any other
-    # view's widget for that same target.
-    #
-    # The widget is hidden until `target` is unlocked (Earth is always
-    # treated as unlocked, since it's the home planet and never appears in
-    # unlocked_bodies) — enforced here so every view is consistent, not just
-    # Earth's own (which used to be the only one gated, via
-    # update_travel_display(), leaking every other view's not-yet-unlocked
-    # bodies' names/existence).
+    # `target`'s numbers on `viewer`'s page (ids are prefixed by viewer), hidden until `target` is open.
     state = planet_state[target]
 
     def widget_id(field):
         return _dom_id(viewer, f"{target.lower()}-summary-{field}")
 
-    document.getElementById(_dom_id(viewer, f"{target.lower()}-summary")).hidden = (
-        target != "Earth" and target not in runstate.unlocked_bodies
-    )
+    document.getElementById(_dom_id(viewer, f"{target.lower()}-summary")).hidden = not world_open(target)
     document.getElementById(widget_id("resource")).innerText = str(math.floor(state["resource_count"] + 1e-9))
     document.getElementById(widget_id("generators")).innerText = str(state["generator_count"])
     document.getElementById(widget_id("recyclers")).innerText = str(state["recycler_count"])
@@ -241,7 +228,10 @@ def import_stats_code(code):
         {name: vars(runstate)[name] for name in _STATS_CODE_FIELDS}, payload, _STATS_CODE_FIELDS
     )
     for name in _STATS_CODE_FIELDS:
-        vars(runstate)[name] = merged[name]
+        # Counts stay whole numbers (a fraction in total_ticks would stop every once-a-second check for good).
+        high = 1e300 if name.startswith("lifetime_resources") else 10 ** 15
+        value = min(merged[name], high)
+        vars(runstate)[name] = value if name.startswith("lifetime_resources") else int(value)
     return True, "Stats imported. Counters only ever go up."
 
 

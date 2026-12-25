@@ -74,43 +74,32 @@ const weeklyReady = new Promise((resolve) => {
   document.head.appendChild(tag);
 });
 
+// Every file is asked for at once, while Pyodide itself is still downloading, so a slow connection waits for them together.
+function sourcesOf(requests) {
+  return Promise.all(requests.map(async ([name, request]) => [name, await (await request).text()]));
+}
+
 async function main() {
+  // Written into Pyodide's file system before game.py runs, so its imports resolve: the sol_*.py modules listed above, the
+  // shared helpers (weekly, export progress, the seeded-run module, the ghost trace) and the Scarcity Run's challenges.py.
+  const python = sourcesOf([
+    ["weekly.py", fetch("../../shared/weekly.py")],
+    ["export_progress.py", fetch("../../shared/export_progress.py")],
+    ["seed.py", fetch("../../shared/seed.py")],
+    ["challenges.py", fetch("challenges.py")],
+    ["ghost.py", fetch("../../shared/ghost.py")],
+    ...SOL_PY_MODULES.map((name) => [name, fetch(name)]),
+  ]);
+  // The achievements and changelog are handed to Python as window globals (ACHIEVEMENTS-SYSTEM-DESIGN.md).
+  const data = sourcesOf([
+    ["achievements", fetch("achievements.json")],
+    ["changelog", fetch("changelog.json")],
+    ["game", fetch("game.py")],
+  ]);
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // Z-6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above): SOL's modifiers are snapshot goals read from Earth.
-  const weeklySource = await (await fetch("../../shared/weekly.py")).text();
-  pyodide.FS.writeFile("weekly.py", weeklySource, { encoding: "utf8" });
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  await Promise.all(SOL_PY_MODULES.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared "export my progress" helper (Z8, see shared/export_progress.py)
-  // -- written into Pyodide's virtual filesystem before game.py runs so
-  // `import export_progress` resolves normally, same fetch-then-write
-  // pattern Aftermath's index.html already uses for shared/info_page.py.
-  const exportProgressSource = await (await fetch("../../shared/export_progress.py")).text();
-  pyodide.FS.writeFile("export_progress.py", exportProgressSource, { encoding: "utf8" });
-  // Round-6: the Scarcity Run's pure helpers (challenges.py) and the shared seeded-run module they
-  // draw from (shared/seed.py, the same Rng every daily on the site uses), written next to game.py.
-  const [seedSource, challengesSource] = await Promise.all([
-    fetch("../../shared/seed.py").then((response) => response.text()),
-    fetch("challenges.py").then((response) => response.text()),
-  ]);
-  pyodide.FS.writeFile("seed.py", seedSource, { encoding: "utf8" });
-  pyodide.FS.writeFile("challenges.py", challengesSource, { encoding: "utf8" });
-  // Z-3d3: the shared ghost-run trace (shared/ghost.py): the Ghost Run's sentence is built through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // ACHIEVEMENTS-SYSTEM-DESIGN.md's loading contract: fetch the static
-  // catalog and hand it to Python as a window global *before* game.py
-  // runs, same pattern Le Champ de Mots established for its own JSON
-  // assets (see that game's index.html + game.py's _read_json_asset()).
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
+  for (const [name, source] of await python) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
+  const [[, achievementsJson], [, changelogJson], [, code]] = await data;
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   await weeklyReady;

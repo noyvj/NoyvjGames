@@ -11,7 +11,7 @@ from sol_charter import stamp_bonus
 from sol_econ import (
     _forget_close_call_history, _recompute_research, fork_swap_cost, _update_travel_progress, _yield_multiplier,
     current_trade_destination, other_real_planets, purchase_plan, research_node_cost,
-    research_node_status, sky_city_mars_cost, trade_route_cost, update_ecology_display,
+    research_node_status, sky_city_mars_total, trade_route_cost, update_ecology_display,
     update_generator_display, update_resource_display, update_sky_city_display, update_terraform_display,
     update_trade_display, update_travel_display,
 )
@@ -36,20 +36,20 @@ def research_node_action(node_id):
     node = RESEARCH_NODE_BY_ID.get(node_id)
     if node is None or research_node_status(node) != "available":
         return False
-    earth = planet_state[home_world()]  # the purse research is paid from
+    purse = planet_state[home_world()]  # research is paid from the home world
     if node.get("fork_other") in researched_nodes:  # R4-SO-4: swap a fork to this side for a small fee
         fee = fork_swap_cost(node)
-        if earth["resource_count"] < fee:
+        if purse["resource_count"] < fee:
             return False
-        earth["resource_count"] -= fee
+        purse["resource_count"] -= fee
         researched_nodes.discard(node["fork_other"])
         researched_nodes.add(node_id)
-        _player_action("research", "Earth")
+        _player_action("research", home_world())
         return True
     cost = research_node_cost(node)
-    if earth["resource_count"] < cost:
+    if purse["resource_count"] < cost:
         return False
-    earth["resource_count"] -= cost
+    purse["resource_count"] -= cost
     before = runstate.completed_tiers
     researched_nodes.add(node_id)
     _recompute_research()
@@ -73,7 +73,7 @@ def research_node_action(node_id):
                 runstate.off_the_grid_hit = True
         if runstate.completed_tiers == len(RESEARCH_TIERS) and runstate.total_ticks <= SWIFT_EXPANSION_TICKS:
             runstate.swift_expansion_hit = True
-    _player_action("research", "Earth")
+    _player_action("research", home_world())
     return True
 
 
@@ -174,7 +174,7 @@ def _buy_sky_city(planet):
     mars_state = planet_state["Mars"]
     button = document.getElementById(_dom_id(planet, "buy-sky-city-button"))
     count, local_cost = purchase_plan(planet, "sky")
-    mars_cost = sum(sky_city_mars_cost(planet, i) for i in range(count))
+    mars_cost = sky_city_mars_total(planet, count)
     if state["resource_count"] >= local_cost and mars_state["resource_count"] >= mars_cost:
         state["resource_count"] -= local_cost
         mars_state["resource_count"] -= mars_cost
@@ -274,26 +274,8 @@ def _return_to_earth():
 
 
 # --- Reset this world only (A18) ---
-# Distinct from a full save wipe (which the save-widget's own UI already
-# offers): this only clears ONE planet's own economy -- resources,
-# buildings, ecology, trade routes, terraforming -- back to its fresh-game
-# defaults. Research/unlocked_bodies/visited_bodies/achievements/current_
-# planet are all untouched, since re-locking a world you already unlocked
-# via research (or "unvisiting" it) isn't what "reset this world" means.
-#
-# Z22 cross-game audit: this used to gate on a native browser confirm()
-# dialog (`_confirm()`, a lazy `import js` per call). That predated
-# shared/confirm-dialog.js entirely -- SOL is one of two games flagged as
-# such (Aftermath's skill-tree reset is the other). Migrated to the shared
-# ConfirmDialog for the same reasons every other game's reset/retire-style
-# action already gets it: a native confirm() blocks Pyodide's whole event
-# loop, can't offer "don't ask me again," and looks nothing like the rest
-# of this site. Same `_confirm_dialog_ask()` helper shape as Grid's/Herd's/
-# Loop's/Trade Empire's own copies (lazy `from js import window`, fall
-# through to calling on_confirm() immediately when `window` or
-# `window.ConfirmDialog` isn't available -- which is what the pytest
-# fake-DOM harness's `js` module does by default, and what a page that
-# somehow loaded without confirm-dialog.js would do too).
+# Clears one world's economy. Research, unlocked and visited worlds, achievements and where you stand are kept.
+# Asks through shared/confirm-dialog.js; without it (tests, a page that did not load it) it goes ahead.
 def _confirm_dialog_ask(action_id, message, confirm_label, on_confirm):
     try:
         from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy

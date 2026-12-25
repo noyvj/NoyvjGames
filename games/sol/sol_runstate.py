@@ -11,24 +11,11 @@ current_planet = "Earth"
 governor_priority = "balance"  # "growth" | "balance" | "ecology"
 governor_budget_pct = 50.0
 governor_tick_count = 0
-# New tracked state (ACHIEVEMENTS-SYSTEM-DESIGN.md §4's "add new state only
-# where genuinely necessary" case): governor_tick_count increments on every
-# tick the moment ANY other planet exists to govern, which is true from the
-# very first tick of a brand-new game -- it's a measure of time elapsed, not
-# of the governor having actually done anything. governor_purchase_count
-# only increments inside governor_step()'s own buy branches below, i.e. the
-# governor genuinely spent resources managing a world while the player was
-# elsewhere -- the real thing the "Governor Appointed" achievement means to
-# reward.
+# governor_tick_count counts time with something to govern; governor_purchase_count counts what the Governor
+# actually bought ("Governor Appointed").
 governor_purchase_count = 0
 
-# TODO.md's own note leaned toward starting simple -- a permanent flat
-# bonus on restart -- over a full skill-tree prestige layer, since the
-# latter is genuinely its own milestone-sized feature. Going with that: one
-# integer that only ever goes up, and one flat production multiplier
-# derived from it. prestige_level survives a prestige reset by design (see
-# _prestige() below) -- it's the one piece of state a prestige is FOR
-# keeping, everything else about the run is what gets cleared.
+# Prestige: a level that only goes up, giving a flat production bonus. It survives the reset it causes.
 prestige_level = 0
 
 # Each prestige earns 1 point (2 if the New Game+ Challenge below was active
@@ -45,15 +32,8 @@ sandbox_mode = False
 close_call_hit = False
 back_from_brink_hit = False
 
-# All of these only ever go up (or, for the *_hit booleans, flip False->True
-# once and stay there) -- "lifetime" means lifetime, including across a
-# prestige reset (see _prestige() below, which deliberately does NOT touch
-# any of this block). total_ticks is an in-game clock (ticks * 100ms), not
-# a wall-clock timestamp -- deterministic under test, immune to a
-# backgrounded/throttled browser tab counting differently than active play,
-# and exactly what the two speedrun achievements below mean to measure
-# ("how much simulated play-time did this take", not "how much real time
-# has passed since first opening the page").
+# Lifetime records: they only go up (flags only turn on), prestige included. total_ticks is game time, not
+# the clock.
 total_ticks = 0
 # A29: the total_ticks reading the first time every world was terraformed
 # (None until then). Kept for life, like the other lifetime counters, so a
@@ -102,16 +82,8 @@ visited_bodies = {"Earth"}
 
 achievements_open = False
 
-# Achievements retrofit (TODO.md "roll achievements out everywhere" — SOL's
-# own toast/hub-link retrofit, built after the base 18-achievement rollout
-# shipped): a snapshot of which achievement ids were already earned as of
-# the last full render, so tick()'s live check can tell "newly earned this
-# tick" apart from "already earned before this page load/save load" and
-# only toast for the former. Seeded (never diffed-against-empty) inside
-# _full_render() -- both the fresh-game path (setup()) and the loaded-save
-# path (load_state()/load_save_state_json()) call _full_render(), so a save
-# that already has 12 achievements earned never floods the player with 12
-# toasts the instant it loads.
+# The achievements already earned at the last full redraw, so only new ones are announced (and a loaded save
+# does not announce them all at once).
 _achievements_seen_ids = set()
 
 click_streak = 0
@@ -126,15 +98,8 @@ chains_open = False
 
 changelog_open = False
 
-# Efficiency here means the same production_multiplier() every planet's own
-# automation already runs on every tick (100% at healthy ecology, 75% under
-# the 25%-output penalty, 0% during a full collapse) -- surfaced explicitly
-# per governed world rather than left implicit in how fast its resource
-# count climbs. "Generated while governed" is governed_resource_generated
-# (see planet_state's own comment above and _simulate_planet), a lifetime
-# total that only counts production that happened while that world was NOT
-# current_planet, i.e. genuinely produced by the governor while the player
-# was elsewhere.
+# "Efficiency" is production_multiplier(); "generated while governed" counts only what a world made while you
+# were elsewhere.
 governor_report_open = False
 
 stats_open = False

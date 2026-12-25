@@ -140,13 +140,7 @@ def other_real_planets(planet):
 
 
 def current_trade_destination(planet):
-    # Milestone 9f: the destination is now player-selectable (via the
-    # "Change Destination" button/_cycle_trade_destination) rather than
-    # always resolving to the first other real planet. It's lazily
-    # defaulted here — the first time it's asked for — to that same first
-    # other real planet, so pre-9f behavior (and pre-9f tests) still holds
-    # for anyone who's never cycled it, and it keeps working automatically
-    # as later milestones add more real economies.
+    # Chosen by the player; until then, the first other world.
     state = planet_state[planet]
     if state["trade_destination"] is None:
         others = other_real_planets(planet)
@@ -161,12 +155,18 @@ def _machinery_discount():
     return base * (1.0 - research_effect("machinery_discount")) * scarcity_cost()
 
 
+# Prices grow by powers of the number owned. Sandbox building is free, so that number can run into the thousands, and
+# past about 5,000 the power no longer fits in a float; the price stops climbing here instead.
+_PRICE_COUNT_CAP = 4000
+PRICE_SUM_CAP = 1000  # the most prices a panel adds up one by one
+
+
 def generator_cost(planet, extra=0):
     """The price of the next one (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["generator_count"] + extra
+    count = min(planet_state[planet]["generator_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(
         cfg["generator_base_cost"] * (_cost_growth(cfg, "generator_cost_growth") ** count) * _machinery_discount()
         * factor("generator_cost", planet)
@@ -178,18 +178,19 @@ def recycler_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["recycler_count"] + extra
+    count = min(planet_state[planet]["recycler_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(
         cfg["recycler_base_cost"] * (_cost_growth(cfg, "recycler_cost_growth") ** count) * _machinery_discount()
         * factor("recycler_cost", planet)
     )
 
 
-def trade_route_cost(planet, destination):
+def trade_route_cost(planet, destination, extra=0):
+    """The price of the next route (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["trade_routes"].get(destination, 0)
+    count = min(planet_state[planet]["trade_routes"].get(destination, 0) + extra, _PRICE_COUNT_CAP)
     return math.ceil(
         cfg["trade_route_base_cost"] * (cfg["trade_route_cost_growth"] ** count)
         * (1.0 - research_effect("route_discount")) * factor("route_cost", planet)
@@ -200,7 +201,7 @@ def sky_city_local_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"] + extra
+    count = min(planet_state[planet]["sky_city_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(cfg["sky_city_local_base_cost"] * (cfg["sky_city_local_cost_growth"] ** count))
 
 
@@ -208,8 +209,13 @@ def sky_city_mars_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"] + extra
+    count = min(planet_state[planet]["sky_city_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(cfg["sky_city_mars_base_cost"] * (cfg["sky_city_mars_cost_growth"] ** count))
+
+
+def sky_city_mars_total(planet, count):
+    """The Mars share of the next `count` Sky Cities."""
+    return sum(sky_city_mars_cost(planet, i) for i in range(count))
 
 
 PURCHASE_CAP = 200  # the most "Max" buys in one press
@@ -279,6 +285,10 @@ def update_resource_display(planet):
     state = planet_state[planet]
     value = math.floor(state["resource_count"] + 1e-9)
     element = document.getElementById(_dom_id(planet, "resource-count"))
+    if value >= 10 ** 7:
+        element.classList.add("resource-count--long")
+    else:
+        element.classList.remove("resource-count--long")
     if runstate.compact_numbers and value >= 1000:
         number, word = compact_parts(value)
         element.innerText = number + " "
@@ -382,7 +392,7 @@ def update_sky_city_display(planet):
     document.getElementById(_dom_id(planet, "sky-city-bonus")).innerText = str(bonus_pct)
     count, total = purchase_plan(planet, "sky")
     what = "City" if count == 1 else f"{count} Cities"
-    mars = sum(sky_city_mars_cost(planet, i) for i in range(count))
+    mars = sky_city_mars_total(planet, count)
     document.getElementById(_dom_id(planet, "buy-sky-city-button")).innerText = (
         f"{what} ({total} {cfg['resource_name']} + {mars} {PLANETS['Mars']['resource_name']})"
     )
@@ -440,7 +450,8 @@ def update_research_display():
     progress_pct = (runstate.research_progress / tier["target"]) * 100
     document.getElementById("research-bar").style.width = f"{progress_pct}%"
     progress_el.innerText = f"{math.floor(runstate.research_progress)} / {tier['target']}"
-    status.innerText = "Each node costs Iron; splits in the tree rejoin, and the last node unlocks the bodies."
+    status.innerText = (f"Each node costs {PLANETS[home_world()]['resource_name']}; "
+                        "splits in the tree rejoin, and the last node unlocks the bodies.")
     update_research_node_list()
 
 
@@ -475,9 +486,9 @@ def update_research_node_flags():
         update_research_fork_list()  # fork prices are checked once a second
     if not _research_node_buttons:
         return
-    earth_iron = planet_state[home_world()]["resource_count"]
+    purse = planet_state[home_world()]["resource_count"]
     for button, node in _research_node_buttons:
-        want = earth_iron < research_node_cost(node)
+        want = purse < research_node_cost(node)
         if bool(button.disabled) != want:
             button.disabled = want
 
@@ -486,7 +497,7 @@ def update_research_fork_list():
     """R4-SO-4: every fork whose branch is researched, with Choose / Swap buttons (shown after its level too)."""
     container = document.getElementById("research-fork-list")
     container.innerHTML = ""
-    earth_iron = planet_state[home_world()]["resource_count"]
+    purse = planet_state[home_world()]["resource_count"]
     currency = PLANETS[home_world()]["resource_name"]
     shown = 0
     for node in FORK_NODES:
@@ -513,7 +524,7 @@ def update_research_fork_list():
             button.className = "secondary research-node-button"
             button.innerText = f"{'Swap' if swap else 'Choose'} ({cost} {currency})"
             button.setAttribute("data-node", node["id"])
-            button.disabled = earth_iron < cost
+            button.disabled = purse < cost
             row.appendChild(button)
         container.appendChild(row)
     container.hidden = shown == 0
@@ -528,7 +539,7 @@ def update_research_node_list():
     tier_index = runstate.completed_tiers
     if tier_index >= len(RESEARCH_TIERS):
         return
-    earth_iron = planet_state[home_world()]["resource_count"]
+    purse = planet_state[home_world()]["resource_count"]
     for node in RESEARCH_NODES:
         if node["tier"] != tier_index:
             continue
@@ -556,7 +567,7 @@ def update_research_node_list():
             button.className = "secondary research-node-button"
             button.innerText = f"Research ({cost} {PLANETS[home_world()]['resource_name']})"
             button.setAttribute("data-node", node["id"])
-            button.disabled = status == "locked" or earth_iron < cost
+            button.disabled = status == "locked" or purse < cost
             if status == "available":
                 _research_node_buttons.append((button, node))
             row.appendChild(button)
