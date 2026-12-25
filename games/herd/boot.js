@@ -159,47 +159,32 @@ function herdMountMore(pyodide) {
   note();
 }
 
+// The shared Python helpers game.py imports: the weekly challenge (FY-D6), the info page, the real-world comparison
+// chart (F15), the best-farm ghost (Z-3e) and the settings code (F-25).
+const HERD_SHARED_MODULES = [
+  "../../shared/weekly.py",
+  "../../shared/info_page.py",
+  "../../shared/comparison_chart.py",
+  "../../shared/ghost.py",
+  "../../shared/export_progress.py",
+];
+
+function herdFetchText(url) {
+  return fetch(url).then((response) => response.text());
+}
+
 async function main() {
+  // Every file is asked for at once, while Pyodide itself is still downloading, not one after another.
+  const names = HERD_SHARED_MODULES.concat(HERD_PY_MODULES.filter((name) => HERD_IS_DESKTOP || name !== "herd_desk.py"));
+  const modules = Promise.all(names.map(async (url) => [url.split("/").pop(), await herdFetchText(url)]));
+  const data = Promise.all(["achievements.json", "changelog.json", "game.py"].map(herdFetchText));
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
-  // game.py imports these (see the list at the top of this file); same fetch-then-writeFile pattern as Continuum's ENGINE_MODULES.
-  const modules = HERD_PY_MODULES.filter((name) => HERD_IS_DESKTOP || name !== "herd_desk.py");
-  await Promise.all(modules.map(async (name) => {
-    const moduleSource = await (await fetch(name)).text();
-    pyodide.FS.writeFile(name, moduleSource, { encoding: "utf8" });
-  }));
-  // Shared info-page widget (see shared/info_page.py) -- written into
-  // Pyodide's virtual filesystem before game.py runs so `import
-  // info_page` resolves normally, same pattern as Continuum's
-  // ENGINE_MODULES loop.
-  const infoPageSource = await (await fetch("../../shared/info_page.py")).text();
-  pyodide.FS.writeFile("info_page.py", infoPageSource, { encoding: "utf8" });
-  // Shared comparison-chart component (Z17, see
-  // shared/comparison_chart.py) -- same fetch-then-writeFile pattern
-  // as info_page.py above, so game.py's `import comparison_chart`
-  // resolves normally. Powers the F15 real-world comparison chart.
-  const comparisonChartSource = await (await fetch("../../shared/comparison_chart.py")).text();
-  pyodide.FS.writeFile("comparison_chart.py", comparisonChartSource, { encoding: "utf8" });
-  // Z-3e: the shared best-farm ghost (shared/ghost.py): rounds are recorded and compared through it.
-  const ghostSource = await (await fetch("../../shared/ghost.py")).text();
-  pyodide.FS.writeFile("ghost.py", ghostSource, { encoding: "utf8" });
-  // F-25: the shared progress-code helper (shared/export_progress.py) for the settings code.
-  const exportProgressSource = await (await fetch("../../shared/export_progress.py")).text();
-  pyodide.FS.writeFile("export_progress.py", exportProgressSource, { encoding: "utf8" });
-  // ACHIEVEMENTS-SYSTEM-DESIGN.md §2/§7: fetch achievements.json
-  // alongside game.py and hand it to Python as a window global before
-  // game.py runs, same convention as SOL/Grid/Canopy.
-  // "What's New" changelog (K16, planning/TODO.md) -- same fetch
-  // convention as achievements.json above.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
-    fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
-    fetch("game.py").then((response) => response.text()),
-  ]);
-  window.ACHIEVEMENTS_JSON = achievementsJson;
-  window.CHANGELOG_JSON = changelogJson;
-  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
-  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  // game.py imports these from Pyodide's file system (the list of Herd's own modules is at the top of this file).
+  for (const [name, source] of await modules) pyodide.FS.writeFile(name, source, { encoding: "utf8" });
+  const [achievementsJson, changelogJson, code] = await data;
+  window.ACHIEVEMENTS_JSON = achievementsJson; // ACHIEVEMENTS-SYSTEM-DESIGN.md §2/§7
+  window.CHANGELOG_JSON = changelogJson; // "What's New" (K16)
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);

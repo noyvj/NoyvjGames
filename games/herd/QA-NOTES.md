@@ -28,3 +28,12 @@
   constants. The five files touched went from 75,988 to 73,643 bytes (2,345 cut, all on the boot path).
 - Checked: no unused CSS selectors or repeated rules (the apparent ones are built from parts at run time).
 - Left alone: long explanatory comments, and `_lerp_color`, which is copied in Canopy (a shared helper would fix both).
+
+## QA-4 load time
+- `boot.js` now asks for all of Herd's Python and data files at once, while Pyodide is still downloading, instead of
+  one group after another.
+- Time until the game is ready with a 100 ms delay added to every file from the site (5 cold loads, median): Classic
+  5.9 to 6.6 s before, 4.1 to 4.7 s after; Desktop 6.6 s before, 5.0 to 5.1 s after. The test machine was busy
+  (load average 12 to 16), so treat the figures as rough.
+- With no added delay `measure-perf.py` shows no difference beyond noise (4.2 to 4.3 s before, 4.3 to 5.5 s after).
+- Not done: `scripts/perf-budget.json` still holds a much older Herd baseline, so `--check` fails before and after.
