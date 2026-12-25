@@ -27,15 +27,7 @@ def load_state(data):
     load_report["fields"] = compute_load_report(data)
     load_report["loaded"] = True
 
-    # Every field is pulled with .get(..., <current live value>) rather
-    # than bare data["key"] indexing, so a save written before a later
-    # milestone/pass added a field (global_reference_emissions and
-    # global_reference_emissions_history, last_aging_event and plant_age
-    # all landed in Pass 2, after Milestone 1/2 saves already existed)
-    # can't crash load_state() with a KeyError -- a missing key just
-    # leaves that field at whatever the live state already had, the same
-    # "don't drop what the save doesn't know about" philosophy
-    # _merge_plant_dict already applies one level deeper.
+    # An older save lacks newer keys: a missing key keeps the live value (never data["key"]).
     runstate.state.round_number = data.get("round_number", runstate.state.round_number)
     runstate.state.demand = data.get("demand", runstate.state.demand)
     runstate.state.funds = data.get("funds", runstate.state.funds)

@@ -4,7 +4,7 @@ stops it, and a completion percent. Files are kept in the record book, so the co
 import grid_runstate as runstate
 from grid_after_action import on_after_action
 from grid_book import book_get, book_set, recording
-from grid_deck import notice, panel, para
+from grid_deck import panel, para
 from grid_rules import BOSS_ROUNDS, INCIDENT_FILES
 
 EXTRA_FILES = {

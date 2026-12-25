@@ -113,10 +113,6 @@ def mix_hover_text(plant_type):
 # (auto-repeating) key builds or retires only once.
 PLANT_KEY_ACTIONS = {"ArrowRight": "build", "ArrowLeft": "retire"}
 PLANT_KEY_MOVES = {"ArrowUp": -1, "ArrowDown": 1}
-PLANT_KEY_HINT = (
-    "Keyboard: with focus on a plant, Right arrow builds one, Left arrow retires one, "
-    "Up and Down arrows move between plants."
-)
 
 
 def plant_key_command(key, plant_type, target_id="", tag="", ctrl=False, alt=False, meta=False):

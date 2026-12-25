@@ -7,19 +7,12 @@ import re
 from js import document
 
 import grid_runstate as runstate
+from grid_career_data import _career_storage
 from grid_daily import daily_plan, daily_seed_for
 from grid_rules import DAILY_BLOCK, DAILY_HISTORY_KEEP, DAILY_ROUNDS, SEED_GAME
 
 HISTORY_KEY = "grid-daily-v1"
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-
-
-def _storage():
-    try:
-        import js  # noqa: PLC0415 -- Pyodide-only, deliberately lazy
-    except ImportError:
-        return None
-    return getattr(js, "localStorage", None)
 
 
 def clean_history(raw):
@@ -37,7 +30,7 @@ def clean_history(raw):
 
 
 def load_history():
-    storage = _storage()
+    storage = _career_storage()
     if storage is None:
         return {}
     try:
@@ -78,7 +71,7 @@ def note_daily_result():
     if not _better(entry, history.get(state.daily_date)):
         return
     history[state.daily_date] = entry
-    storage = _storage()
+    storage = _career_storage()
     if storage is not None:
         try:
             storage.setItem(HISTORY_KEY, json.dumps(clean_history(history)))

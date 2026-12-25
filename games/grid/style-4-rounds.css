@@ -96,19 +96,6 @@ html[data-reduced-motion="true"] *::after {
   opacity: 0.85;
 }
 
-/* C1 career panel: unlock buttons are full-width stacked rows; owned perks
-   read "Unlocked:" in text, never colour alone. */
-.career-unlocks {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin-top: 0.6rem;
-}
-.career-unlocks button {
-  text-align: left;
-  white-space: normal;
-}
-
 /* C21: the shadow grid comparison table. */
 .shadow-table { display: grid; gap: 0.2rem; margin: 0.4rem 0; }
 .shadow-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.4rem; font-size: 0.8rem; }
