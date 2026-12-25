@@ -34,3 +34,8 @@
 .cabin-spot { cursor: pointer; }
 .cabin-ring { fill: rgba(255, 255, 255, 0.35); stroke: transparent; stroke-width: 3; }
 .cabin-chosen .cabin-ring { stroke: #1d5cff; fill: rgba(255, 255, 255, 0.75); }
+.stag-companion { position: fixed; right: 8px; bottom: 56px; width: 72px; height: 65px; pointer-events: none; z-index: 40; transition: left 1.2s ease-out, top 1.2s ease-out; }
+.stag-companion[style*="left"] { right: auto; bottom: auto; }
+.stag-companion.stag-left .stag-art { transform: scaleX(-1); }
+.stag-portrait .stag-art { width: 160px; height: 144px; }
+@media (prefers-reduced-motion: reduce) { .stag-companion { transition: none; } }

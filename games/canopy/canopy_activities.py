@@ -6,6 +6,7 @@ import json
 import canopy_runstate as runstate
 from canopy_achievements import ACHIEVEMENT_CHECKS, ACHIEVEMENT_PROGRESS, achievement_ledger
 from canopy_forestlog import WILDLIFE_SPECIES, species_seen, wildlife_species_for_plot
+from canopy_hazards import fires
 from canopy_helpers import _gb_hash, event_listeners, plot_coordinate_label
 from canopy_journal import grove_add, grove_count, grove_get, grove_set
 from canopy_rules import (
@@ -356,3 +357,36 @@ ACHIEVEMENT_PROGRESS["explorer_complete"] = lambda: (
     sum(ACHIEVEMENT_CHECKS[n]() or n in achievement_ledger for n in EXPLORER_IDS), len(EXPLORER_IDS))
 
 event_listeners.append(_explorer_listener)
+
+
+# --- R4-PC-19: the silent stag ---------------------------------------------------------------------------------------
+STAG_MOODS = ("proud", "calm", "sad", "wary")
+
+
+def stag_on():
+    return grove_get("stag_on", False)
+
+
+def set_stag(on):
+    grove_set("stag_on", bool(on))
+
+
+def stag_mood():
+    """What the stag feels about the forest, told only through posture."""
+    standing = [p for p in runstate.plots if not p.blocked]
+    if fires:
+        mood = "wary"
+    elif standing and sum(p.state in (BARE, REPLANTING) for p in standing) * 4 > len(standing):
+        mood = "sad"
+    elif any(p.has_wildlife() for p in standing):
+        mood = "proud"
+    else:
+        mood = "calm"
+    return mood
+
+
+def stag_json():
+    mood = stag_mood()
+    if stag_on():
+        grove_add("stag_moods", mood)
+    return json.dumps({"on": stag_on(), "mood": mood, "seen": len(grove_get("stag_moods", [])), "total": len(STAG_MOODS)})
