@@ -659,7 +659,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -684,7 +684,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -774,7 +774,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -839,7 +839,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -849,7 +849,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -915,7 +915,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15446924,
+   "bytes": 15448352,
    "bytes_complete": true
   },
   "canopy": {
@@ -1619,7 +1619,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -1644,7 +1644,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -1699,7 +1699,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -1739,7 +1739,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -1824,12 +1824,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -1895,7 +1895,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15753528,
+   "bytes": 15756127,
    "bytes_complete": true
   },
   "grid": {
@@ -2848,7 +2848,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -2863,7 +2863,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -2918,7 +2918,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -2953,7 +2953,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -3048,7 +3048,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -3058,7 +3058,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -3114,7 +3114,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15742240,
+   "bytes": 15744839,
    "bytes_complete": true
   },
   "tide": {
@@ -3663,7 +3663,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -3688,7 +3688,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -3738,7 +3738,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -3773,7 +3773,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -3858,7 +3858,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -3868,7 +3868,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -3929,7 +3929,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15578179,
+   "bytes": 15580778,
    "bytes_complete": true
   },
   "aftermath": {
@@ -4371,7 +4371,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -4396,7 +4396,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -4456,7 +4456,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -4491,7 +4491,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -4576,7 +4576,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -4586,7 +4586,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -4642,7 +4642,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15520285,
+   "bytes": 15522884,
    "bytes_complete": true
   },
   "herd": {
@@ -5121,7 +5121,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -5146,7 +5146,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -5226,7 +5226,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -5316,7 +5316,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -5326,7 +5326,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -5387,7 +5387,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15274682,
+   "bytes": 15276110,
    "bytes_complete": true
   },
   "thaw": {
@@ -5857,7 +5857,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -5882,7 +5882,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -5972,7 +5972,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -6062,12 +6062,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -6118,7 +6118,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15383575,
+   "bytes": 15385003,
    "bytes_complete": true
   },
   "loop": {
@@ -6652,7 +6652,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -6677,7 +6677,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -6727,7 +6727,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -6772,7 +6772,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -6852,7 +6852,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -6862,7 +6862,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -6918,7 +6918,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15337354,
+   "bytes": 15339953,
    "bytes_complete": true
   },
   "drift": {
@@ -7368,7 +7368,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -7393,7 +7393,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -7473,7 +7473,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -7543,12 +7543,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -7599,7 +7599,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15316252,
+   "bytes": 15317680,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8343,7 +8343,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -8368,7 +8368,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -8408,7 +8408,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -8448,7 +8448,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -8508,12 +8508,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -8564,7 +8564,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16376936,
+   "bytes": 16379535,
    "bytes_complete": true
   },
   "continuum": {
@@ -9293,7 +9293,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -9318,7 +9318,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -9363,7 +9363,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -9403,7 +9403,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -9483,7 +9483,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -9493,7 +9493,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -9554,7 +9554,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16545498,
+   "bytes": 16548097,
    "bytes_complete": true
   },
   "signal": {
@@ -9753,7 +9753,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -9768,7 +9768,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -9823,7 +9823,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -9853,7 +9853,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -9913,7 +9913,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -9938,7 +9938,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 860357,
+   "bytes": 862869,
    "bytes_complete": true
   },
   "lexis": {
@@ -10367,7 +10367,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -10442,7 +10442,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -10497,12 +10497,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -10553,7 +10553,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14754148,
+   "bytes": 14755180,
    "bytes_complete": true
   },
   "heist-committee": {
@@ -10797,7 +10797,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -10822,7 +10822,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -10877,7 +10877,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -10907,7 +10907,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -10967,12 +10967,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -11023,7 +11023,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14765313,
+   "bytes": 14767912,
    "bytes_complete": true
   },
   "lighthouse": {
@@ -11297,7 +11297,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -11322,7 +11322,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -11367,7 +11367,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -11402,7 +11402,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -11462,12 +11462,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -11533,7 +11533,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14796476,
+   "bytes": 14799075,
    "bytes_complete": true
   },
   "pocket-bazaar": {
@@ -11752,7 +11752,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -11772,7 +11772,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -11837,7 +11837,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -11902,12 +11902,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -11958,7 +11958,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14584206,
+   "bytes": 14585634,
    "bytes_complete": true
   },
   "dead-reckoning": {
@@ -12311,7 +12311,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -12336,7 +12336,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -12401,7 +12401,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -12431,7 +12431,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -12496,12 +12496,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -12552,7 +12552,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14889214,
+   "bytes": 14891813,
    "bytes_complete": true
   },
   "logic-gates": {
@@ -12806,7 +12806,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -12826,7 +12826,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -12891,7 +12891,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -12951,12 +12951,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -13007,7 +13007,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14565214,
+   "bytes": 14566642,
    "bytes_complete": true
   },
   "robot-script": {
@@ -13291,7 +13291,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -13311,7 +13311,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -13376,7 +13376,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -13431,12 +13431,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -13487,7 +13487,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14572138,
+   "bytes": 14573566,
    "bytes_complete": true
   },
   "hull-repair": {
@@ -13676,7 +13676,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -13696,7 +13696,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -13761,7 +13761,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -13816,12 +13816,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -13872,7 +13872,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14507209,
+   "bytes": 14508637,
    "bytes_complete": true
   },
   "station-medic": {
@@ -14134,7 +14134,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -14154,7 +14154,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -14239,7 +14239,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -14305,12 +14305,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -14361,7 +14361,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14671614,
+   "bytes": 14673042,
    "bytes_complete": true
   },
   "stranded": {
@@ -14530,7 +14530,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -14550,7 +14550,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -14615,7 +14615,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -14670,12 +14670,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -14726,7 +14726,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14433828,
+   "bytes": 14435256,
    "bytes_complete": true
   },
   "evidence-hunt": {
@@ -14950,7 +14950,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -14970,7 +14970,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -15035,7 +15035,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -15095,12 +15095,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -15151,7 +15151,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14555584,
+   "bytes": 14557012,
    "bytes_complete": true
   },
   "reaction-bench": {
@@ -15325,7 +15325,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -15345,7 +15345,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -15420,7 +15420,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -15475,7 +15475,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -15526,7 +15526,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14457431,
+   "bytes": 14458772,
    "bytes_complete": true
   },
   "rule-finder": {
@@ -15720,7 +15720,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -15740,7 +15740,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -15805,7 +15805,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -15860,12 +15860,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -15916,7 +15916,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14434975,
+   "bytes": 14436403,
    "bytes_complete": true
   },
   "constellations": {
@@ -16120,7 +16120,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -16140,7 +16140,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -16215,7 +16215,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -16270,7 +16270,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -16321,7 +16321,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14647938,
+   "bytes": 14649279,
    "bytes_complete": true
   },
   "mirror-lab": {
@@ -16520,7 +16520,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -16540,7 +16540,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -16605,7 +16605,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -16660,12 +16660,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -16716,7 +16716,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14431145,
+   "bytes": 14432573,
    "bytes_complete": true
   },
   "picture-grid": {
@@ -16890,7 +16890,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -16910,7 +16910,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -16985,7 +16985,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -17040,7 +17040,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -17091,7 +17091,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14446811,
+   "bytes": 14448152,
    "bytes_complete": true
   },
   "teach-the-machine": {
@@ -17285,7 +17285,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -17305,7 +17305,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -17380,7 +17380,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -17435,7 +17435,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -17486,7 +17486,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14582690,
+   "bytes": 14584031,
    "bytes_complete": true
   },
   "zero-g-shift": {
@@ -17710,7 +17710,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -17730,7 +17730,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -17795,7 +17795,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -17850,12 +17850,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -17906,7 +17906,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14412159,
+   "bytes": 14413587,
    "bytes_complete": true
   },
   "slingshot": {
@@ -18320,7 +18320,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -18340,7 +18340,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -18415,7 +18415,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -18470,7 +18470,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -18521,7 +18521,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14562290,
+   "bytes": 14563631,
    "bytes_complete": true
   },
   "radio-decode": {
@@ -18740,7 +18740,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -18760,7 +18760,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -18825,7 +18825,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -18880,12 +18880,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -18936,7 +18936,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14414294,
+   "bytes": 14415722,
    "bytes_complete": true
   },
   "robot-repair-shop": {
@@ -19165,7 +19165,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -19185,7 +19185,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -19250,7 +19250,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -19305,12 +19305,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -19361,7 +19361,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14416262,
+   "bytes": 14417690,
    "bytes_complete": true
   },
   "ai-mistakes": {
@@ -19565,7 +19565,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -19585,7 +19585,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -19670,7 +19670,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -19725,7 +19725,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -19776,7 +19776,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14473376,
+   "bytes": 14474717,
    "bytes_complete": true
   },
   "binary-bakery": {
@@ -19995,7 +19995,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -20015,7 +20015,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -20080,7 +20080,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -20140,12 +20140,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -20196,7 +20196,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14422147,
+   "bytes": 14423575,
    "bytes_complete": true
   },
   "circuit-playground": {
@@ -20440,7 +20440,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -20460,7 +20460,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -20525,7 +20525,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -20580,7 +20580,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -20631,7 +20631,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14419895,
+   "bytes": 14421236,
    "bytes_complete": true
   },
   "last-line": {
@@ -20935,7 +20935,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -20955,7 +20955,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -21010,7 +21010,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -21045,7 +21045,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -21100,7 +21100,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -21151,7 +21151,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14537038,
+   "bytes": 14539550,
    "bytes_complete": true
   },
   "material-match": {
@@ -21385,7 +21385,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -21405,7 +21405,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -21465,7 +21465,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -21520,12 +21520,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -21576,7 +21576,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14498834,
+   "bytes": 14500262,
    "bytes_complete": true
   },
   "orbit-maths": {
@@ -21800,7 +21800,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -21820,7 +21820,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -21885,7 +21885,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -21945,12 +21945,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -22001,7 +22001,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14450100,
+   "bytes": 14451528,
    "bytes_complete": true
   },
   "overclock": {
@@ -22275,7 +22275,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -22295,7 +22295,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -22345,7 +22345,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -22375,7 +22375,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -22445,12 +22445,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -22501,7 +22501,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14563390,
+   "bytes": 14565989,
    "bytes_complete": true
   },
   "pattern-match": {
@@ -22700,7 +22700,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -22720,7 +22720,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -22785,7 +22785,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -22840,7 +22840,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -22891,7 +22891,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14398260,
+   "bytes": 14399601,
    "bytes_complete": true
   },
   "query-the-archive": {
@@ -23110,7 +23110,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -23130,7 +23130,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -23195,7 +23195,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -23250,12 +23250,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -23306,7 +23306,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14405522,
+   "bytes": 14406950,
    "bytes_complete": true
   },
   "repair-the-ships-code": {
@@ -23540,7 +23540,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -23560,7 +23560,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -23625,7 +23625,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -23680,7 +23680,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -23731,7 +23731,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14431652,
+   "bytes": 14432993,
    "bytes_complete": true
   },
   "fog-rescue": {
@@ -23925,7 +23925,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -23945,7 +23945,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -24010,7 +24010,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -24065,7 +24065,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -24116,7 +24116,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14373624,
+   "bytes": 14374965,
    "bytes_complete": true
   },
   "water-works": {
@@ -24330,7 +24330,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -24350,7 +24350,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -24415,7 +24415,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -24470,7 +24470,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -24521,7 +24521,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14417302,
+   "bytes": 14418643,
    "bytes_complete": true
   },
   "derelict-garden": {
@@ -24720,7 +24720,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -24740,7 +24740,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -24805,7 +24805,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -24860,7 +24860,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -24911,7 +24911,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14412050,
+   "bytes": 14413391,
    "bytes_complete": true
   },
   "memory-archivist": {
@@ -25095,7 +25095,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -25115,7 +25115,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -25180,7 +25180,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -25235,7 +25235,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -25286,7 +25286,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14399961,
+   "bytes": 14401302,
    "bytes_complete": true
   },
   "anomaly-catalogue": {
@@ -25500,7 +25500,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -25520,7 +25520,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -25585,7 +25585,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -25640,7 +25640,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -25691,7 +25691,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14409567,
+   "bytes": 14410908,
    "bytes_complete": true
   },
   "food-bank": {
@@ -25910,7 +25910,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -25930,7 +25930,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -25995,7 +25995,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -26050,7 +26050,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -26101,7 +26101,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14462322,
+   "bytes": 14463663,
    "bytes_complete": true
   },
   "housing-board": {
@@ -26315,7 +26315,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -26335,7 +26335,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -26400,7 +26400,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -26455,7 +26455,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -26506,7 +26506,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14403490,
+   "bytes": 14404831,
    "bytes_complete": true
   },
   "shared-station": {
@@ -26675,7 +26675,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -26695,7 +26695,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -26755,7 +26755,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -26810,7 +26810,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -26861,7 +26861,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14358897,
+   "bytes": 14360238,
    "bytes_complete": true
   },
   "saboteur-puzzle": {
@@ -27075,7 +27075,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -27095,7 +27095,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -27155,7 +27155,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -27210,7 +27210,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -27261,7 +27261,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14419362,
+   "bytes": 14420703,
    "bytes_complete": true
   },
   "keep-talking": {
@@ -27430,7 +27430,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -27450,7 +27450,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -27510,7 +27510,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -27565,7 +27565,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -27616,7 +27616,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14365056,
+   "bytes": 14366397,
    "bytes_complete": true
   },
   "undersleep": {
@@ -28010,7 +28010,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -28030,7 +28030,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -28070,7 +28070,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -28100,7 +28100,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -28155,7 +28155,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -28206,7 +28206,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14597918,
+   "bytes": 14600430,
    "bytes_complete": true
   },
   "terminal-logs": {
@@ -28405,7 +28405,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -28425,7 +28425,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -28485,7 +28485,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -28540,12 +28540,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -28596,7 +28596,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14373720,
+   "bytes": 14375148,
    "bytes_complete": true
   },
   "loadout-lab": {
@@ -28810,7 +28810,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -28830,7 +28830,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -28890,7 +28890,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -28945,7 +28945,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -28996,7 +28996,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14363602,
+   "bytes": 14364943,
    "bytes_complete": true
   },
   "glitch-hunter": {
@@ -29185,7 +29185,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -29205,7 +29205,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -29265,7 +29265,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -29320,12 +29320,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -29376,7 +29376,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14386711,
+   "bytes": 14388139,
    "bytes_complete": true
   },
   "space-museum": {
@@ -29600,7 +29600,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -29620,7 +29620,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -29685,7 +29685,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -29740,7 +29740,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -29791,7 +29791,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14587635,
+   "bytes": 14588976,
    "bytes_complete": true
   },
   "the-quiet-program": {
@@ -30015,7 +30015,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -30035,7 +30035,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -30100,7 +30100,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -30155,12 +30155,12 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -30211,7 +30211,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14439623,
+   "bytes": 14441051,
    "bytes_complete": true
   },
   "night-cameras": {
@@ -30440,7 +30440,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -30460,7 +30460,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -30525,7 +30525,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -30580,7 +30580,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -30631,7 +30631,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14433193,
+   "bytes": 14434534,
    "bytes_complete": true
   },
   "three-sides-of-the-story": {
@@ -30835,7 +30835,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -30855,7 +30855,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -30920,7 +30920,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -30975,7 +30975,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -31026,7 +31026,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14396634,
+   "bytes": 14397975,
    "bytes_complete": true
   },
   "trade-empire": {
@@ -31470,7 +31470,7 @@
     },
     {
      "path": "shared/confirm-dialog.js",
-     "bytes": 10900,
+     "bytes": 11296,
      "precached": true
     },
     {
@@ -31495,7 +31495,7 @@
     },
     {
      "path": "shared/error-boundary.js",
-     "bytes": 9714,
+     "bytes": 9888,
      "precached": true
     },
     {
@@ -31540,7 +31540,7 @@
     },
     {
      "path": "shared/mobile-dock.js",
-     "bytes": 3392,
+     "bytes": 4563,
      "precached": true
     },
     {
@@ -31575,7 +31575,7 @@
     },
     {
      "path": "shared/pc-shell.css",
-     "bytes": 7277,
+     "bytes": 7872,
      "precached": true
     },
     {
@@ -31650,7 +31650,7 @@
     },
     {
      "path": "shared/story-toggle.js",
-     "bytes": 3247,
+     "bytes": 3334,
      "precached": true
     },
     {
@@ -31660,7 +31660,7 @@
     },
     {
      "path": "shared/theme-light-games.css",
-     "bytes": 7674,
+     "bytes": 7850,
      "precached": true
     },
     {
@@ -31726,7 +31726,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15342971,
+   "bytes": 15345570,
    "bytes_complete": true
   }
  }
