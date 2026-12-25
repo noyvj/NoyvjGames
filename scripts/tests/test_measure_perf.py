@@ -73,3 +73,50 @@ def test_old_report_rows_are_read_back_in_both_layouts(tmp_path, monkeypatch):
 def test_the_report_names_the_service_worker_cache():
     text = (ROOT / "planning" / "PERF-BUDGET.md").read_text(encoding="utf-8")
     assert "With service worker" in text and "runtime-cdn-cache-v1" in text
+
+
+def test_a_negative_size_from_the_browser_never_reduces_the_total():
+    assert mp.wire_bytes({"responseBodySize": 2629, "responseHeadersSize": 190}) == 2819
+    assert mp.wire_bytes({"responseBodySize": -185, "responseHeadersSize": 0}) == 0
+    assert mp.wire_bytes({"responseBodySize": None}) == 0
+
+
+class FakeBrowser:
+    """Stands in for Playwright: records how each context was made, then refuses to load."""
+
+    def __init__(self):
+        self.contexts = []
+        self.chromium = self
+
+    def launch(self, **kwargs):
+        return self
+
+    def new_context(self, **kwargs):
+        self.contexts.append(kwargs)
+        return self
+
+    def new_page(self):
+        raise RuntimeError("no browser here")
+
+    def close(self):
+        pass
+
+
+def test_cold_loads_block_the_service_worker_so_two_runs_count_the_same_files(monkeypatch):
+    seen = []
+    monkeypatch.setattr(mp, "load_one", lambda context, *a: seen.append(1) or (None, {"own": 1024, "cdn": 2048}, None))
+    fake = FakeBrowser()
+    sizes, note = mp.measure_sizes(fake, "sol", "http://localhost:1", 5)
+    assert note is None and sizes == {"own_kb": 1.0, "total_kb": 3.0}
+    monkeypatch.setattr(mp, "load_one", lambda *a: (None, {"own": 0, "cdn": 0}, "nope"))
+    mp.measure_game(fake, "sol", "http://localhost:1", 1, 5)
+    assert [c.get("service_workers") for c in fake.contexts] == ["block", "block"]
+
+
+def test_rebaselining_sizes_leaves_the_timing_budgets_alone(monkeypatch):
+    monkeypatch.setattr(mp, "measure_sizes", lambda p, slug, *a: (None, "boom") if slug == "bad"
+                        else ({"own_kb": 900.0, "total_kb": 6500.0}, None))
+    budgets = {"games": {"sol": dict(BUDGET)}}
+    failed = mp.rebaseline_sizes(None, ["sol", "bad"], budgets, "http://x", 5)
+    assert budgets["games"]["sol"] == dict(BUDGET, own_kb=900.0, total_kb=6500.0)
+    assert failed == ["bad: boom"] and "bad" not in budgets["games"]
