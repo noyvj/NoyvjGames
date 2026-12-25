@@ -112,3 +112,25 @@ def test_reset_round_undoes_a_signing_and_a_save_keeps_it(game_env):
     saved = m.get_state()
     assert m.load_state(saved) and region.civics["partners"] == ["faith"]
     assert m.load_state(dict(saved, civics={"partners": "faith"})) and region.civics["partners"] == []
+
+
+# ---- DR-4: who is left behind ----
+
+
+def test_the_end_screen_splits_wellbeing_by_group_and_names_the_worst(game_env):
+    m, region = game_env.module, game_env.region
+    assert m.groups_html() == ""
+    for _ in range(3):
+        game_env.advance_round()
+    rows = m.group_scores()
+    assert [r[0] for r in rows] == ["Newcomers", "Long-time residents", "Local business owners", "City staff"]
+    assert min(rows, key=lambda r: r[1])[0] == "City staff"
+    html = m.document.getElementById("coda-groups").innerHTML
+    assert "Left furthest behind: City staff" in html
+    assert m.document.getElementById("report-groups").innerHTML == html
+
+
+def test_equal_groups_are_not_ranked(game_env):
+    m = game_env.module
+    assert "about the same" in m.worst_group_line([("A", 50, ""), ("B", 50.2, "")])
+    assert "A and B" in m.worst_group_line([("A", 40, ""), ("B", 40, ""), ("C", 90, "")])

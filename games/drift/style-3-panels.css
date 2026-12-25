@@ -372,3 +372,7 @@ html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; 
 
 /* R4-DR-2: the four voices after a round. */
 #voices-body .voice-line { margin: 0.35rem 0; font-size: 0.85rem; line-height: 1.45; }
+
+/* R4-DR-4: the groups table. */
+.group-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.group-table th, .group-table td { text-align: left; padding: 0.2rem 0.35rem; border-bottom: 1px solid rgba(127, 127, 127, 0.35); overflow-wrap: anywhere; }

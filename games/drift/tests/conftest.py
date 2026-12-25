@@ -45,6 +45,8 @@ ELEMENT_IDS = [
     "voices-box",
     "voices-body",
     "partners-body",
+    "coda-groups",
+    "report-groups",
     "region-week-button",
     "scenario-toggle-button",
     "slot-bar",

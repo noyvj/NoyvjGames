@@ -6,7 +6,7 @@ from js import document
 from drift_assist import tag_opt_in_run
 from drift_civics import ARRIVAL_SHAPES, PARTNERS, end_partner, set_shape, sign_partner
 from drift_model_region import region
-from drift_rules import STRAIN_LEVEL_THRESHOLDS
+from drift_rules import STRAIN_LEVEL_THRESHOLDS, THRIVING_WELLBEING_SCORE
 
 
 def shape_picker_html():
@@ -126,6 +126,44 @@ def partner_action(arg):
     return ""
 
 
+# ---- DR-4: who is left behind: the wellbeing scores split by group ----
+def group_scores():
+    """[(group, 0-100 score, what it is made of)]. Each is a plain mix of the game's own numbers, not a survey."""
+    service, economy, cohesion = region.service_quality(), region.economic_health(), region.social_cohesion()
+    return [
+        ("Newcomers", (service + cohesion) / 2, "service quality and social cohesion"),
+        ("Long-time residents", (service + economy) / 2, "service quality and economic health"),
+        ("Local business owners", (economy + cohesion) / 2, "economic health and social cohesion"),
+        ("City staff", (1 - region.strain_fraction()) * 100, "how much of everyone's need is covered today"),
+    ]
+
+
+def worst_group_line(rows):
+    lowest = min(score for _name, score, _made in rows)
+    names = [name for name, score, _made in rows if score - lowest < 0.5]
+    if len(names) == len(rows):
+        return "Every group came out about the same."
+    who = " and ".join(names)
+    if lowest >= THRIVING_WELLBEING_SCORE:
+        return f"No group was left far behind. The lowest was {who}, at {lowest:.0f}."
+    return f"Left furthest behind: {who}, at {lowest:.0f} of 100."
+
+
+def groups_html():
+    if not region.strain_log:
+        return ""
+    rows = group_scores()
+    body = "".join(
+        f'<tr><th scope="row">{name}</th><td>{score:.0f}</td><td>{made}</td></tr>' for name, score, made in rows
+    )
+    return (
+        '<p class="meter-label">Who is left behind</p>'
+        f'<p class="comparison-message">{worst_group_line(rows)}</p>'
+        '<table class="group-table" aria-label="Wellbeing by group"><thead><tr><th scope="col">Group</th>'
+        f'<th scope="col">Of 100</th><th scope="col">Made of</th></tr></thead><tbody>{body}</tbody></table>'
+    )
+
+
 def _fill(element_id, html):
     element = document.getElementById(element_id)
     element.innerHTML = html
@@ -135,6 +173,9 @@ def _fill(element_id, html):
 def render_community():
     _fill("shape-picker", shape_picker_html())
     document.getElementById("partners-body").innerHTML = partners_html()
+    groups = groups_html()
+    _fill("coda-groups", groups)
+    _fill("report-groups", groups)
     spoken = voices_html()
     document.getElementById("voices-body").innerHTML = spoken
     document.getElementById("voices-box").hidden = not spoken
