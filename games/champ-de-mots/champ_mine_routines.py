@@ -8,7 +8,7 @@ import zlib
 
 from champ_extras import ui_button, ui_text
 from champ_mine import Run, known_plots, plot_french, plot_question, register_tool, today_key, whole
-from champ_model import state
+from champ_model import is_due, state
 
 
 def word_plots():
@@ -197,3 +197,41 @@ def _render_marathon(body):
 register_tool("marathon", "Marathon plan", "🏃", "Today", _render_marathon,
               note="For a long session: four stages in any order, at your own pace. A right answer waters its plot.",
               save=_save_marathon, load=_load_marathon)
+
+
+# --- R4-PN-29: half-listening review -----------------------------------------
+
+HALF_SIZE = 8
+half_run = Run("halflisten", "halflisten", pause=True)
+
+
+def half_plots(rng):
+    """Due words you have planted, filled up with others you have, then the start of the course."""
+    words = word_plots()
+    planted = [p for p in words if p.last_reviewed is not None]
+    due = [p for p in planted if is_due(p, state.current_day)]
+    chosen = rng.sample(due, min(HALF_SIZE, len(due)))
+    for pool in (planted, words[:30]):
+        rest = [p for p in pool if p not in chosen]
+        chosen += rng.sample(rest, min(HALF_SIZE - len(chosen), len(rest)))
+    return chosen
+
+
+def start_half():
+    rng = random.Random()
+    return half_run.start(questions_for(half_plots(rng), rng, typed=False))
+
+
+def _render_half(body):
+    half_run.render(body)
+    if half_run.active:
+        body.appendChild(ui_button("Stop here", half_run.clear, "halflisten-stop-button"))
+        return
+    if half_run.done:
+        body.appendChild(ui_text("p", f"{half_run.right} of {len(half_run.items)}. That will do.", "status-line"))
+    body.appendChild(ui_button("Start a slow one", start_half, "halflisten-start-button", "primary"))
+
+
+register_tool("half", "Half-listening review", "🎧", "Today", _render_half,
+              note="For class or when half asleep: one tap per question, no typing, no combos, and it waits for you.",
+              load=lambda raw: half_run.clear())

@@ -46,3 +46,19 @@ def test_marathon_stages_tick_off_count_and_save(game_env):
     assert module.marathon_done() == []
     module.load_state(saved)
     assert module.marathon_done() == ["warm", "new", "weak", "test"]
+
+
+def test_half_listening_is_tap_only_and_waits(game_env):
+    module = game_env.module
+    module.show_tool("half")
+    assert module.start_half() and len(module.half_run.items) == 8
+    while module.half_run.active:
+        question = module.half_run.items[module.half_run.index][0]
+        assert question["mode"] == "choice"
+        module.render()
+        module.half_run.answer(question["answer"])
+        module.render()
+        assert "halflisten-next-button" in game_env.elements
+        module.half_run.next()
+    module.render()
+    assert module.practice_ledger["halflisten"]["correct"] == 8
