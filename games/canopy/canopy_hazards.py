@@ -35,7 +35,7 @@ def species_patches(plot_list=None, cols=None):
     """Connected (up, down, left, right) groups of standing plots sharing one chosen species, as lists of indexes."""
     plot_list = runstate.plots if plot_list is None else plot_list
     cols = runstate.GRID_COLS if cols is None else cols
-    by_index = {p.index: p for p in plot_list if p.state in ACCRUING_STATES and p.species}
+    by_index = {p.index: p for p in plot_list if p.state in ACCRUING_STATES and p.species and p.species != "meadow"}  # R4-CA-5: blight is a tree disease
     seen, patches = set(), []
     for start in sorted(by_index):
         if start in seen:

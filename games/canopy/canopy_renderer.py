@@ -281,7 +281,7 @@ def render_grid():
         if plot.state == RECOVERED and plot.maturity_fraction() >= 1.0:
             tile.className += " plot-fully-mature"
         tile.title = STATE_LABEL[plot.state]
-        tile.innerText = STATE_ICON[plot.state]
+        tile.innerText = "\U0001F33C" if plot.species == "meadow" and plot.state in ACCRUING_STATES else STATE_ICON[plot.state]  # R4-CA-5
         note = plot_notes.get(plot.index)
         if note:  # B-24
             tile.className += " plot-has-note"

@@ -265,6 +265,7 @@ PARTNER_SHARE_RATIO = 0.35
 # Pine recovers fast but tops out low, oak is slow but rich in value and wildlife, an orchard pays steadily but
 # attracts no wildlife. A forest mixing species grows a little faster (see mixed_forest_multiplier).
 SPECIES_STANDARD = "standard"
+SPECIES_MEADOW = "meadow"  # R4-CA-5: a meadow strip, a quick habitat with little timber value
 SPECIES_MANGROVE = "mangrove"  # GB-24: planted only in the Wetland Forest, only while a plot is flooded
 SPECIES = {
     "standard": {"label": "Standard seedling", "mark": "", "recovery": 1.0, "value": 1.0, "bio": 1.0, "steady_after": None,
@@ -273,6 +274,8 @@ SPECIES = {
              "note": "recovers in half the time, lower ceiling (-25% value)"},
     "oak": {"label": "Hardwood oak", "mark": "\u25cf", "recovery": 2.0, "value": 1.35, "bio": 1.5, "steady_after": None,
             "note": "twice the wait, +35% value and +50% biodiversity"},
+    "meadow": {"label": "Meadow strip", "mark": "\u273f", "recovery": 0.4, "value": 0.2, "bio": 1.5, "steady_after": 30,
+               "note": "a quick habitat: ready in under half the time, more wildlife, very little timber value"},
     "mangrove": {"label": "Mangrove", "mark": "\u2237", "recovery": 0.6, "value": 1.1, "bio": 1.4, "steady_after": None,
                  "note": "wetland only, planted while the plot is under water: recovers fast and floods cannot harm it"},
     "orchard": {"label": "Orchard", "mark": "\u25c6", "recovery": 1.0, "value": 1.0, "bio": 0.0, "steady_after": 30,
@@ -288,7 +291,7 @@ def species_recovery_ticks(species, base):
 
 def mixed_forest_multiplier(plot_list=None):
     """+5% growth for each distinct chosen species standing beyond the first (so +10% with all three)."""
-    standing = {p.species for p in (runstate.plots if plot_list is None else plot_list) if p.state in ACCRUING_STATES and p.species}
+    standing = {p.species for p in (runstate.plots if plot_list is None else plot_list) if p.state in ACCRUING_STATES and p.species and p.species != SPECIES_MEADOW}  # a meadow is not a tree
     return 1.0 + MIXED_FOREST_BONUS_PER_EXTRA_SPECIES * max(0, len(standing) - 1)
 
 
