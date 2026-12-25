@@ -25,3 +25,10 @@
 .more-scene { display: block; width: 100%; height: auto; border-radius: 10px; }
 .more-arrival { flex: 1 1 100%; margin: 0; text-align: center; font-size: 0.85rem; }
 .more-arrival:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .more-cow--0 > g { animation: more-graze 6s ease-in-out infinite; }
+  .more-cow--1 > g { animation: more-graze 8s ease-in-out infinite; }
+  .more-cow--2 > g { animation: more-graze 7s ease-in-out infinite; }
+  @keyframes more-graze { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, 1px); } }
+}
+html[data-lite="true"] .more-cow > g { animation: none; } /* a11y.css already stops it for reduced motion */

@@ -7,6 +7,7 @@ import herd_runstate as runstate
 from herd_nature import (
     EFFORT, animals_here, best_cut, clean_plan, clean_store, methane_cut, notebook_rows, visit_farms, visit_stars,
 )
+from herd_rules import MAX_PRESSURE
 from herd_util import _read_local_storage_item, _write_local_storage_item
 
 STORE_KEY = "herd-nature-v1"
@@ -76,6 +77,32 @@ def officer_send(plan_json):
                                            "the three farms. Three new farms are asking."})
 
 
+def _night(store):
+    """R4-PH-3: what the field looks like after dark. The haze is the farm's current pressure (0 none, 1 the most)."""
+    farm = runstate.farm
+    return {
+        "herd": farm.herd_size, "haze": round(min(1.0, farm.pressure_fraction() / MAX_PRESSURE), 2),
+        "visits": store["night_visits"], "counted": store["cows_counted"],
+    }
+
+
+def night_visit():
+    store = _load()
+    store["night_visits"] += 1
+    _save(store)
+    return json.dumps({"ok": True, "text": "The field is quiet."})
+
+
+def night_count():
+    store = _load()
+    herd = runstate.farm.herd_size
+    if not _real_farm() or not herd:
+        return json.dumps({"ok": True, "text": "No cattle out tonight. The grass is resting."})
+    store["cows_counted"] += herd
+    _save(store)
+    return json.dumps({"ok": True, "text": f"{herd} cattle, all present. They barely look up."})
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string (reading it also notes anything new on the farm)."""
     store = _load()
@@ -85,4 +112,4 @@ def more_state():
         _save(store)
     notebook = notebook_rows(store["animals"])
     notebook["new"] = new
-    return json.dumps({"notebook": notebook, "officer": _officer(store)})
+    return json.dumps({"notebook": notebook, "officer": _officer(store), "night": _night(store)})

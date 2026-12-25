@@ -45,6 +45,7 @@ def clean_store(data):
     return {
         "animals": [a for a in ANIMALS if isinstance(seen, list) and a in seen],
         "visit": number("visit"), "farms_helped": number("farms_helped"), "best_stars": min(3, number("best_stars")),
+        "night_visits": number("night_visits"), "cows_counted": number("cows_counted"),
     }
 
 

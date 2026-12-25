@@ -69,3 +69,16 @@ def test_a_visit_counts_farms_helped_and_moves_on(game_env):
     assert sent["ok"] and sent["text"].startswith("★")
     officer = _state()["officer"]
     assert officer["visit"] == 2 and officer["helped"] == 3 and officer["best_stars"] >= 1
+
+
+def test_the_night_pasture_counts_visits_and_cows(game_env):
+    import herd_more
+
+    herd_more.night_visit()
+    assert "resting" in json.loads(herd_more.night_count())["text"]
+    game_env.module.farm.funds = 500
+    for _ in range(3):
+        game_env.module.farm.grow_herd()
+    herd_more.night_count()
+    night = _state()["night"]
+    assert night["visits"] == 1 and night["counted"] == 3 and night["herd"] == 3 and night["haze"] == 0

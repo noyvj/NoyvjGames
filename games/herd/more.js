@@ -100,5 +100,52 @@
     },
   });
 
+  // Night pasture: a dark field, the herd grazing and the methane as a faint green haze. Only gentle things to do.
+  let spot = 0;
+  function nightScene(night) {
+    const picture = svg("svg", { viewBox: "0 0 320 180", role: "img", "class": "more-scene" });
+    picture.setAttribute("aria-label", "Night over the pasture: " + night.herd + " cattle grazing, "
+      + (night.haze < 0.1 ? "clear air." : night.haze < 0.5 ? "a faint green haze." : "a heavy green haze."));
+    svg("rect", { width: 320, height: 180, fill: "#060a16" }, picture);
+    for (let i = 0; i < 36; i += 1) {
+      svg("circle", { cx: (i * 71 + 13) % 320, cy: (i * 37 + 7) % 82, r: i % 5 ? 0.8 : 1.4, fill: "#d8e4ff" }, picture);
+    }
+    svg("polygon", { points: "262,18 272,22 275,32 267,40 256,36 253,25", fill: "#e8ecf6" }, picture);
+    svg("polygon", { points: "0,110 60,82 130,104 210,78 320,102 320,180 0,180", fill: "#0f1b24" }, picture);
+    svg("polygon", { points: "0,132 90,114 200,128 320,116 320,180 0,180", fill: "#142a22" }, picture);
+    for (let i = 0; i < Math.min(night.herd, 12); i += 1) {
+      const x = 14 + ((i * 67 + spot * 29) % 270), y = 122 + (i % 4) * 13;
+      const cow = svg("g", { "class": "more-cow more-cow--" + (i % 3), transform: "translate(" + x + " " + y + ")" }, picture);
+      const part = svg("g", {}, cow);
+      svg("polygon", { points: "0,4 4,0 22,0 25,6 22,12 3,12", fill: "#c9cfdc" }, part);
+      svg("polygon", { points: "6,2 12,1 14,7 8,9", fill: "#2a3040" }, part);
+      svg("polygon", { points: "22,3 30,8 30,14 24,13", fill: "#aab2c4" }, part);
+      [5, 9, 17, 21].forEach(function (leg) { svg("rect", { x: leg, y: 11, width: 2, height: 6, fill: "#8a92a6" }, part); });
+    }
+    if (night.haze > 0.02) {
+      [[0, 108, 150], [90, 96, 190], [180, 114, 150]].forEach(function (cloud) {
+        svg("ellipse", { cx: cloud[0] + 60, cy: cloud[1] + 18, rx: cloud[2] / 2, ry: 18, fill: "#6fe08a",
+          opacity: (0.06 + night.haze * 0.22).toFixed(2), "class": "more-haze" }, picture);
+      });
+    }
+    return picture;
+  }
+  P.addTab({
+    id: "night", label: "Night pasture",
+    enter: function () { P.call("night_visit"); },
+    draw: function (host, s) {
+      const n = s.night;
+      host.appendChild(nightScene(n));
+      host.appendChild(el("p", "", "Quiet visits: " + n.visits + " · Cows counted: " + n.counted));
+      const row = el("div", "more-row");
+      const count = P.button("secondary", "Count the cows", function () { P.act("night_count"); });
+      count.setAttribute("data-key", "night-count");
+      const walk = P.button("secondary", "Walk along", function () { spot += 1; P.say("A few steps along the fence."); P.draw(); });
+      walk.setAttribute("data-key", "night-walk");
+      row.append(count, walk);
+      host.appendChild(row);
+    },
+  });
+
   window.HerdMore = P;
 })();
