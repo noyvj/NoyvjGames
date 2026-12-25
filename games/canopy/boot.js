@@ -18,6 +18,7 @@ const CANOPY_PY_MODULES = [
   "canopy_plot.py",
   "canopy_forestlog.py",
   "canopy_rescue.py",
+  "canopy_fog.py",
   "canopy_gridview.py",
   "canopy_carbon.py",
   "canopy_lifetime.py",

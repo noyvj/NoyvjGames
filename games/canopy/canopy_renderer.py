@@ -27,6 +27,7 @@ from canopy_expedition import (
     expedition_points_earned, expedition_result_text, expedition_season, expedition_status_text,
     expedition_summary_text,
 )
+from canopy_fog import fog_explored, in_mist
 from canopy_forecast import (
     render_announcer, render_season_forecast, render_season_indicator, selection_announcement,
 )
@@ -41,7 +42,7 @@ from canopy_hazards import (
     FIRE_BURN_TICKS, _reset_fire, _reset_rival, blight_pressure, blight_status_for, easement_cost,
     fire_damp, fires, render_fire, render_rival,
 )
-from canopy_helpers import emit_event, _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
+from canopy_helpers import emit_event, plot_coordinate_label, _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
 from canopy_infopanels import render_info_page, update_changelog_display
 from canopy_labui import render_lab_banner, set_lab_values
 from canopy_land import apply_land_blocks, land_status_text, reset_land_run
@@ -190,6 +191,7 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     reset_land_run()
     regrowth_progress.clear()
     reset_rescue()  # R4-PC-1
+    fog_explored.clear()  # R4-PC-7
     runstate.selected_index = None
     runstate.total_income = 0.0
     runstate.community_relations = STARTING_COMMUNITY_RELATIONS
@@ -309,8 +311,11 @@ def render_grid():
         # recovery doesn't just reach parity, it visibly finishes.
         if plot.state == RECOVERED and plot.maturity_fraction() >= 1.0:
             tile.className += " plot-fully-mature"
-        tile.title = STATE_LABEL[plot.state]
-        tile.innerText = "\U0001F33C" if plot.species == "meadow" and plot.state in ACCRUING_STATES else STATE_ICON[plot.state]  # R4-CA-5
+        misty = in_mist(plot)  # R4-PC-7: the tile shows mist, not the plot (warnings stay visible)
+        if misty:
+            tile.className += " plot-fog"
+        tile.title = "Hidden in mist" if misty else STATE_LABEL[plot.state]
+        tile.innerText = "" if misty else ("\U0001F33C" if plot.species == "meadow" and plot.state in ACCRUING_STATES else STATE_ICON[plot.state])  # R4-CA-5
         note = plot_notes.get(plot.index)
         if note:  # B-24
             tile.className += " plot-has-note"
@@ -371,22 +376,22 @@ def render_grid():
             icon, name = night_animal(plot.index)
             tile.appendChild(_make_tile_mark("night-mark", icon))
             tile.title += f" \u2014 by night: a {name}"
-        tile.style.backgroundColor = plot_display_color(plot)
-        if ui_pref(UI_PREF_SPRITES_OFF) != "true":  # B-17: a small tree drawn in CSS behind the icon
+        tile.style.backgroundColor = "" if misty else plot_display_color(plot)
+        if ui_pref(UI_PREF_SPRITES_OFF) != "true" and not misty:  # B-17: a small tree drawn in CSS behind the icon
             tile.appendChild(_make_tile_mark(f"tile-sprite tile-sprite--{sprite_kind(plot)}", ""))
-        if contrast_on:  # B-8: a letter on every tile so state reads without the green gradient
+        if contrast_on and not misty:  # B-8: a letter on every tile so state reads without the green gradient
             tile.className += " plot-contrast"
             letter = MATURE_LETTER if mature_standing else STATE_LETTER[plot.state]
             letter_mark = _make_tile_mark("state-letter", letter)
             letter_mark.setAttribute("aria-hidden", "true")
             tile.appendChild(letter_mark)
-        if soil_on:  # B-10: soil quality as a coloured border band and a number
+        if soil_on and not misty:  # B-10: soil quality as a coloured border band and a number
             soil_pct, band = soil_band(plot)
             tile.className += f" plot-soil plot-soil--{band}"
             soil_mark = _make_tile_mark("soil-badge", str(soil_pct))
             soil_mark.setAttribute("aria-hidden", "true")
             tile.appendChild(soil_mark)
-        if age_on and plot.state != BARE:  # R4-CA-10: a tint by age with the age printed (seasons stood)
+        if age_on and plot.state != BARE and not misty:  # R4-CA-10: a tint by age with the age printed (seasons stood)
             seasons = plot.ticks_intact // SEASON_CYCLE_TICKS
             age_mark = _make_tile_mark(f"age-mark age-mark--{age_band(plot)}", "new" if plot.state == REPLANTING else f"{seasons}s")
             age_mark.setAttribute("aria-hidden", "true")
@@ -483,8 +488,19 @@ def render_grid():
         if plot.index // runstate.GRID_COLS in storm_rows:
             tooltip += " \u00b7 a storm front is about to cross this row" + (" (a bare neighbour leaves it exposed)" if _storm_exposed(plot.index) else "")
         detail = _plot_tooltip_detail(plot)  # B-16: second line of the plot card
-        tile.setAttribute("data-tooltip", tooltip + "\n" + detail)
-        tile.setAttribute("aria-label", tooltip + "\n" + detail)
+        card = tooltip + "\n" + detail
+        if misty:
+            card = f"Plot {plot_coordinate_label(plot.index)}: unexplored, hidden in mist. Tend a plot beside it to clear the mist."
+            if plot.index == poacher_plot:
+                card += " A POACHER is here: click this plot or press P."
+            if plot.index in fires:
+                card += " It is BURNING: select it and press Dampen."
+            if runstate.golden_seedling is not None and runstate.golden_seedling["plot"] == plot.index:
+                card += " A golden seedling is here."
+            if runstate.rival_notice is not None and runstate.rival_notice["plot"] == plot.index:
+                card += " The timber company has its eye on it."
+        tile.setAttribute("data-tooltip", card)
+        tile.setAttribute("aria-label", card)
         # B17: a brief floating "+X" pop the tick this plot's standing
         # value actually rose, computed by tick() and consumed here once.
         pop_delta = _pending_value_pops.pop(plot.index, None)

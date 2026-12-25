@@ -71,7 +71,7 @@
       frame.style.width = Math.min(1 - left, viewport.clientWidth / width) * 100 + "%";
       frame.style.height = Math.min(1 - top, viewport.clientHeight / height) * 100 + "%";
     }
-    const MARKS = { bare: "·", replanting: "~", standing: "", mature: "", burning: "F", open: "" };
+    const MARKS = { bare: "·", replanting: "~", standing: "", mature: "", burning: "F", open: "", mist: "?" };
     function renderMini() {
       const big = desk.cols() >= 8;
       mini.hidden = !(big || scale > 1);
@@ -80,7 +80,7 @@
       if (!data) return;
       cells.style.gridTemplateColumns = "repeat(" + data.cols + ", 1fr)";
       cells.replaceChildren(...data.cells.map((cell) => {
-        const poor = cell.soil < 70 && cell.kind !== "open";
+        const poor = cell.soil < 70 && cell.kind !== "open" && cell.kind !== "mist";
         return desk.el("i", { class: "desk-mini-" + cell.kind + (poor ? " desk-mini-poor" : ""), text: poor ? "!" : MARKS[cell.kind] });
       }));
       placeFrame();

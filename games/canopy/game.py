@@ -34,6 +34,7 @@ _PART_NAMES = (
     "canopy_plot",
     "canopy_forestlog",
     "canopy_rescue",
+    "canopy_fog",
     "canopy_gridview",
     "canopy_carbon",
     "canopy_lifetime",

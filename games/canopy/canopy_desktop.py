@@ -10,6 +10,7 @@ import canopy_runstate as runstate
 from canopy_clearcut import soil_dip_text
 from canopy_contracts import _contract_progress, contract_text
 from canopy_expedition import expedition_payout_multiplier
+from canopy_fog import in_mist
 from canopy_hazards import fires
 from canopy_helpers import plot_coordinate_label
 from canopy_rules import (
@@ -82,6 +83,11 @@ def desk_click_effect(plot):
 
 
 def desk_card(plot):
+    if in_mist(plot):  # R4-PC-7: the card keeps the mist's secret
+        hidden = "Hidden in mist"
+        return {"index": plot.index, "label": plot_coordinate_label(plot.index), "state": hidden, "age": hidden,
+                "gain": hidden, "value": hidden, "soil": hidden, "stage": "Tend a plot beside it to clear the mist",
+                "click": "Click selects it. Every action still works.", "note": plot_notes.get(plot.index, "")}
     standing = plot.state in ACCRUING_STATES
     return {
         "index": plot.index,
@@ -110,6 +116,8 @@ def desk_plot_kind(plot):
         return "open"
     if plot.index in fires:
         return "burning"
+    if in_mist(plot):
+        return "mist"
     if plot.state == BARE:
         return "bare"
     if plot.state == REPLANTING:

@@ -4,6 +4,7 @@ from js import document
 
 import canopy_runstate as runstate
 from canopy_clearcut import soil_dip_text
+from canopy_fog import in_mist
 from canopy_effects import clear_cut_dip_fraction, current_degrade_per_clear
 from canopy_landrules import land_soil_factor
 from canopy_helpers import plot_coordinate_label
@@ -207,7 +208,8 @@ def render_panel():
     if plot.state == REPLANTING:
         detail = f"recovering in {plot.replant_ticks_remaining} ticks"
     panel_state_el.innerText = (
-        f"Plot {plot_coordinate_label(runstate.selected_index)}: {STATE_LABEL[plot.state]} ({detail})"
+        f"Plot {plot_coordinate_label(runstate.selected_index)}: hidden in mist" if in_mist(plot)  # R4-PC-7
+        else f"Plot {plot_coordinate_label(runstate.selected_index)}: {STATE_LABEL[plot.state]} ({detail})"
     )
     soil_el.hidden = False
     soil_el.innerText = f"Soil {round(plot.productivity_multiplier() * 100)}%" + (" (healing)" if plot.soil_dip_ticks > 0 else "") + " ?"
