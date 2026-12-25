@@ -53,7 +53,7 @@
     {
       "id": "pc-about-panel",
       "title": "About this forest",
-      "members": [".tagline", ".context-blurb", "#real-world-note", "#forest-visual"],
+      "members": [".tagline", ".context-blurb", "#real-world-note", "#carbon-readout", "#forest-visual"],
       "group": "Help",
       "label": "🌍 In the real world and story"
     },

@@ -53,7 +53,7 @@ from canopy_levels import (
 from canopy_lifetime import _bank_lifetime
 from canopy_plot import Plot
 from canopy_plotsheet import remember_last_plot, render_plot_note_input, render_plot_sheet
-from canopy_realworld import render_grid_size_select, render_real_world
+from canopy_realworld import render_carbon_readout, render_grid_size_select, render_real_world
 from canopy_records import _bank_legacy_value, _personal_best_flashed, load_legacy_bonus
 from canopy_regions import (
     _highland_tooltip_text, _wetland_tooltip_text, render_highland_panel, render_highland_stats, render_wetland_panel, render_wetland_stats, wetland_flood_loss_fraction, wetland_flood_warning_active, wetland_plot_flooded, wetland_wildlife_found, reset_biomes, biome_clear, biome_replant, biome_select, render_biome_sections,
@@ -908,6 +908,7 @@ def render():
     render_stats()
     render_stakeholder_panel()
     render_real_world()
+    render_carbon_readout()  # R4-CA-8
     render_grid_size_select()
     render_reset_button()
     render_adopt_panel()

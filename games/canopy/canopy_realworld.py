@@ -2,7 +2,11 @@
 
 from js import document
 
+import json
+
 import canopy_runstate as runstate
+from canopy_helpers import read_data_json
+from canopy_rules import ACCRUING_STATES as _STANDING
 from canopy_helpers import _el
 from canopy_rules import STAKEHOLDER_KIND_CLEAR
 
@@ -111,3 +115,67 @@ def render_real_world():
     link = document.getElementById("real-world-source")
     link.innerText = f"Source: {example['source']} (read {REAL_WORLD_READ_DATE})"
     link.href = example["url"]
+
+
+# R4-CA-8: the standing forest in tonnes of CO2. One plot counts as one hectare (a game choice). The total-carbon figure
+# is a dated FAO snapshot (data/forest_carbon.json); the above-ground biomass figure is read live by the page from Our
+# World in Data (FAO), and the dated snapshot stands in when that cannot be reached.
+CO2_PER_CARBON = 44.01 / 12.011
+HECTARES_PER_PLOT = 1
+
+
+def load_forest_carbon():
+    return read_data_json("FOREST_CARBON_JSON", "forest_carbon.json")
+
+
+def standing_hectares():
+    return HECTARES_PER_PLOT * sum(1 for plot in runstate.plots if not plot.blocked and plot.state in _STANDING)
+
+
+def carbon_tonnes(hectares, data):
+    """(tonnes of carbon, tonnes of CO2) held by that many hectares at the world-average carbon density."""
+    carbon = hectares * data["fao_fra2020"]["carbon_density_t_per_ha"]["2020"]
+    return carbon, carbon * CO2_PER_CARBON
+
+
+def live_biomass():
+    """{"value", "year", "date"} set by the page after reading the source live, or None."""
+    try:
+        import js as _js  # noqa: PLC0415
+    except ImportError:
+        return None
+    raw = getattr(_js, "BIOMASS_LIVE", None)
+    try:
+        live = json.loads(str(raw)) if raw else None
+        return live if live and 0 < float(live["value"]) < 2000 else None
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def biomass_line(hectares, data, live=None):
+    if live:
+        value, year, when = float(live["value"]), live.get("year"), "read live on " + str(live.get("date"))
+    else:
+        entry = data["owid_above_ground_biomass"]["latest"]["World"]
+        value, year, when = entry["above_ground_biomass_t_per_ha"], entry["year"], "a dated snapshot read on " + data["read"]
+    return (f"Above ground, that is about {hectares * value:,.0f} tonnes of dry wood and leaves, at the world average of "
+            f"{value:g} t per hectare ({year}). Source: FAO, via Our World in Data; {when}.")
+
+
+def carbon_readout_text(data):
+    hectares = standing_hectares()
+    carbon, co2 = carbon_tonnes(hectares, data)
+    fao = data["fao_fra2020"]
+    plots = "plot" if hectares == 1 else "plots"
+    return (f"Your standing forest: {hectares} {plots}, counted as {hectares} hectares, holds about {co2:,.0f} tonnes of CO2 "
+            f"({carbon:,.0f} tonnes of carbon). World average: {fao['carbon_density_t_per_ha']['2020']:g} t carbon per "
+            f"hectare (2020). Source: {fao['name']}, {fao['publisher']}; a dated snapshot read on {data['read']}. "
+            + biomass_line(hectares, data, live_biomass()))
+
+
+def render_carbon_readout():
+    el = document.getElementById("carbon-readout")
+    if el is None:
+        return
+    data = load_forest_carbon()
+    el.innerText = carbon_readout_text(data) if data else "Forest carbon figures could not be loaded."

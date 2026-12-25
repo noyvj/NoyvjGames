@@ -43,6 +43,7 @@ ELEMENT_IDS = [
     "replant-button",
     "income-display",
     "standing-value-display",
+    "carbon-readout",
     "biodiversity-display",
     "comparison-message",
     "state-breakdown-display",

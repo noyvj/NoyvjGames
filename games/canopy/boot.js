@@ -54,6 +54,24 @@ const CANOPY_PY_MODULES = [
   "canopy_setup.py",
 ];
 
+// R4-CA-8: the world-average above-ground forest biomass, read live (FAO via Our World in Data, open to any origin).
+// Quietly keeps the dated snapshot in data/forest_carbon.json when it cannot be reached.
+function readLiveBiomass(pyodide) {
+  if (typeof fetch !== "function") return;
+  fetch("https://ourworldindata.org/grapher/above-ground-biomass-in-forest-per-hectare.csv")
+    .then((response) => (response.ok ? response.text() : ""))
+    .then((text) => {
+      const row = text.split("\n").find((line) => line.startsWith("World,"));
+      if (!row) return;
+      const [, , year, value] = row.split(",");
+      if (!(Number(value) > 0)) return;
+      window.BIOMASS_LIVE = JSON.stringify({ value: Number(value), year: Number(year), date: new Date().toISOString().slice(0, 10) });
+      const render = pyodide.globals.get("render");
+      if (render) render();
+    })
+    .catch(() => {});
+}
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
@@ -88,8 +106,10 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.FOREST_CARBON_JSON = await fetch("data/forest_carbon.json").then((response) => (response.ok ? response.text() : undefined));
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+  readLiveBiomass(pyodide);
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CANOPY_PC_TUTORIAL_STEPS || CANOPY_TUTORIAL_STEPS, { gameId: "canopy" });
