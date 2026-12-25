@@ -6,7 +6,7 @@ from js import document
 
 import thaw_runstate as runstate
 from thaw_bridge import _escape, _read_local_storage_item, _write_local_storage_item
-from thaw_graphs import _melt_status_label
+from thaw_graphs import _degrees_word, _melt_status_label
 from thaw_mechanics import CRATE_EVERY, crates_ready
 from thaw_model import deg, escalation_event_name, feedback_rate, region, region_b, region_c, warming_scale
 from thaw_presets import best_region_message, hard_mode_reveal_lines
@@ -230,7 +230,7 @@ def round_announcement():
     """G-10: the sentence an aria-live region reads after each Advance Round."""
     parts = [f"Round {region.round_number}."]
     for label, r in (("A", region), ("B", region_b), ("C", region_c)):
-        parts.append(f"Region {label} +{r.temperature:.1f} degrees, {_melt_status_label(r)}.")
+        parts.append(f"Region {label} {_degrees_word(r.temperature)}, {_melt_status_label(r)}.")
     for label, r in (("A", region), ("B", region_b), ("C", region_c)):
         if "melt" in r.round_events:
             parts.append(f"Region {label} started melting.")
@@ -273,7 +273,13 @@ def rate_breakdown(r):
         removed[key] = raw * invest_fraction * share
     removed["rescue"] = raw * (r.effective_dampening_fraction() - invest_fraction)
     net = raw - sum(removed.values())
+    extras = r.loadout_dampening or r.station_dampening
+    rescue_label = "Emergency rescue takes off"
+    if r.stabilise_rounds_left > 0:
+        rescue_label = "Emergency rescue and sensor bonus take off" if r.rescue_active() else "Sensor bonus takes off"
     return {
+        "stance_label": "Stance, loadout and station upgrades take off" if extras else "Policy stance takes off",
+        "rescue_label": rescue_label,
         "base": base, "raw_feedback": raw, "net_feedback": net,
         "preserve": removed["preserve"], "monitor": removed["monitor"],
         "stance": removed["stance"], "rescue": removed["rescue"],
@@ -289,11 +295,13 @@ def rate_breakdown_rows(b):
     for key, label in (
         ("preserve", "Permafrost Preservation takes off"),
         ("monitor", "Monitoring & Response takes off"),
-        ("stance", "Policy stance takes off"),
-        ("rescue", "Emergency rescue takes off"),
+        ("stance", b["stance_label"]),
+        ("rescue", b["rescue_label"]),
     ):
         if b[key] > 0.0005:
             rows.append((label, b[key], "-"))
+        elif key == "stance" and b[key] < -0.0005:  # GG-29: the Gambler loadout protects less than the units bought
+            rows.append(("Loadout's protection gap adds back", -b[key], "+"))
     rows.append(("Warming rate this round", b["total"], "="))
     return rows
 

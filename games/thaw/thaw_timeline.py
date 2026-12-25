@@ -128,7 +128,8 @@ def render_planner():
     if previews_hidden():  # GG-23
         document.getElementById("planner-chart").innerHTML = ""
         document.getElementById("planner-readout").innerText = (
-            "Hard mode is on, so the forecast planner is switched off. Use the forecast box to test your own read."
+            ("Hard mode is on" if runstate.hard_mode else "This challenge starts blind")
+            + ", so the forecast planner is switched off. Use the forecast box to test your own read."
         )
         return
     key, plan, repeat = _planner_inputs()

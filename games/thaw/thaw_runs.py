@@ -355,8 +355,8 @@ def compare_readout(a, b):
         f"{deg(biggest)} in round {at}."
     ]
     parts.append(
-        f"They first differ by a degree or more in round {first}." if first
-        else "They never differ by a full degree."
+        f"They first differ by {deg(1.0)} or more in round {first}." if first
+        else f"They never differ by as much as {deg(1.0)}."
     )
     return " ".join(parts)
 
@@ -378,7 +378,7 @@ def compare_chart_svg(a, b):
     melt_y = COMPARE_H - (MELT_THRESHOLD - lo) / span * COMPARE_H
     label = (
         f"Two temperature curves over up to {longest} rounds. The first ends at {deg(a[-1], plus=True)} "
-        f"and the second at {deg(b[-1], plus=True)}. The dashed line is the +{MELT_THRESHOLD:.0f} degree melt threshold."
+        f"and the second at {deg(b[-1], plus=True)}. The dashed line is the {deg(MELT_THRESHOLD, 0, plus=True)} melt threshold."
     )
     return (
         f'<svg viewBox="0 0 {COMPARE_W} {COMPARE_H}" class="compare-svg" role="img" aria-label="{label}">'

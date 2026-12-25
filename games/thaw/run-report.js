@@ -66,7 +66,9 @@
     var svgBlob = new Blob([current.svg], { type: "image/svg+xml;charset=utf-8" });
     function fallback() { save(svgBlob, "thaw-run-report.svg"); status.textContent = "Saved thaw-run-report.svg (this browser could not draw a PNG)."; }
     var img = new Image();
+    var source = URL.createObjectURL(svgBlob);
     img.onload = function () {
+      URL.revokeObjectURL(source);
       try {
         var scale = 2, canvas = document.createElement("canvas");
         canvas.width = (img.width || 720) * scale; canvas.height = (img.height || 456) * scale;
@@ -76,7 +78,7 @@
         }, "image/png");
       } catch (e) { fallback(); }
     };
-    img.onerror = fallback;
-    img.src = URL.createObjectURL(svgBlob);
+    img.onerror = function () { URL.revokeObjectURL(source); fallback(); };
+    img.src = source;
   });
 })();
