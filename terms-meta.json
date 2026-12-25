@@ -4,27 +4,27 @@
   "changes": [
     {
       "date": "2026-12-24",
-      "subject": "Backend: L-12 Champ farm visits (opt-in farm picture, read-only visit by code, care packages; export and deletion covered)"
+      "subject": "Z-16: co-op forest backend (merge rules doc, two players by code, one turn a day, export and deletion)"
     },
     {
       "date": "2026-12-24",
-      "subject": "Merge social batch (FY-55 friend run codes, FY-D5, CH-6 claim reports, Y-11 feed, Z-8 cameos, C-25 Grid grade); tick C-25, Z-8, Y-11, CH-6, FY-D5; FOR-YOU So1-So4"
+      "subject": "Z-3f: site-median ghost from the best-run traces in saves; Canopy can draw it"
     },
     {
       "date": "2026-12-24",
-      "subject": "Merge cross-game hub batch (H-24 next-up chip, D-16 readability switches, Y-6 game info pages, Y-7, Y-8, Y-23)"
+      "subject": "QI-49: opt-in community bar, totals only, on the leaderboards and friends pages"
     },
     {
       "date": "2026-12-24",
-      "subject": "Y-11: \"Around the site this week\" activity feed in the lobby (numbers only; usernames opt-in, off by default; terms page updated)"
+      "subject": "QI-48: keepsake gifts, one a day, to friends who accept them"
     },
     {
       "date": "2026-12-24",
-      "subject": "CH-6: Chronicle claim reports can be sent and marked done on the admin page (anonymous; terms page updated)"
+      "subject": "QI-47: wordless hint nudges between friends, only in answer to a request"
     },
     {
       "date": "2026-12-24",
-      "subject": "FY-D5: Report a problem can attach the run's replay code (opt-in box, shown in the preview; terms page updated)"
+      "subject": "QI-46: private board groups with invite codes and server-side hide my score"
     }
   ],
   "generated_by": "scripts/generate-terms-meta.py (from the git history of terms.html)"

@@ -157,9 +157,9 @@
    "adapter": false,
    "built": true,
    "how": "The room engine is a small deterministic rule set (move, push, pick up, drop, use key, conveyor, switch, counter).",
-   "listed": false,
+   "listed": true,
    "name": "Glitch Hunter",
-   "pitch": "A night-shift tester breaks small rooms on purpose: find the rule that gives way and log how. 36 rooms, 56 glitches, nothing timed, nothing lost.",
+   "pitch": "Break small test rooms on purpose: find the rule that gives way and log how. 36 rooms, 56 glitches, nothing timed, nothing lost.",
    "slug": "glitch-hunter"
   },
   {
@@ -247,9 +247,9 @@
    "adapter": false,
    "built": true,
    "how": "Stats: Power, Haul, Speed, Heat, Mass. Each part has base numbers, a small set of tags (e.g.",
-   "listed": false,
+   "listed": true,
    "name": "Loadout Lab",
-   "pitch": "A workshop puzzle: snap four parts together to hit exact numbers, keep every passing build in the Build Book and hunt for the Broken one. Nothing is timed.",
+   "pitch": "A workshop puzzle: snap four parts together to hit exact numbers, keep every passing build and hunt for the Broken one. Forty jobs, nothing timed.",
    "slug": "loadout-lab"
   },
   {
@@ -299,11 +299,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "The world is a small deterministic simulation: a floor-plan graph, 2 to 5 actors with fixed schedules (room per frame), and a few object states (door open or shut, box moved, light on or off). Frames are rendered from the true world.",
-   "listed": false,
+   "listed": true,
    "name": "Night Cameras",
-   "pitch": "a night desk with eight small monitors; something odd happened in the building and the footage, scrubbed frame by frame, tells you what, with a gentle answer every time.",
+   "pitch": "A quiet night desk with eight cameras: find out what happened by switching views, frame by frame. Thirty-six cases, no jump scares, nothing timed.",
    "slug": "night-cameras"
   },
   {
@@ -461,11 +461,11 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "12 rooms, each with 4 to 9 slots (plinth, wall, case, shelf). Every object has tags: its game, a theme (Quiet, Machines, Sea, Stars, Numbers, Words, Weather, Crew), a size (small, medium, large) and an era word. Placing is free and instant.",
-   "listed": false,
+   "listed": true,
    "name": "Space Museum",
-   "pitch": "a quiet museum in a decommissioned orbital ring where every achievement you earn anywhere on the site becomes an object you can place, label and arrange in themed rooms.",
+   "pitch": "A quiet museum on an old orbital ring: arrange objects in twelve rooms and light each lamp by meeting its brief. Achievements from other games arrive as new objects.",
    "slug": "space-museum"
   },
   {
@@ -515,20 +515,20 @@
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "A plan is an ordered list of advice actions. Beats are turns, not time. Each link carries one message per beat; flaky links work on odd beats only; down links never. Some messages are urgent (must arrive by a stated beat) and a few must go to two places.",
-   "listed": false,
+   "listed": true,
    "name": "The Quiet Program",
-   "pitch": "a failing network is held together by a gentle old program called Wick, and you are the one voice it listens to while it tries to deliver the last messages.",
+   "pitch": "A quiet routing puzzle: advise Wick, a gentle old program that forgets things, as it carries the last post across a failing network. Thirty Evenings, nothing timed.",
    "slug": "the-quiet-program"
   },
   {
    "adapter": false,
-   "built": false,
+   "built": true,
    "how": "Calder Weir (invented) is a small river town in the seventh week without proper rain. The reservoir is at 31%. Over seven days the council must decide how to share what is left.",
-   "listed": false,
+   "listed": true,
    "name": "Three Sides of the Story",
-   "pitch": "one dry week in a river town, lived three times, as the farmer, the water engineer and the clinic nurse, where each of them is partly right.",
+   "pitch": "One dry week in a river town, lived three times: as a fruit farmer, a water engineer and a clinic nurse. A branching text story where each of them is partly right.",
    "slug": "three-sides-of-the-story"
   },
   {
