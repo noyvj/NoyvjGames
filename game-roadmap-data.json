@@ -1,12 +1,12 @@
 {
   "games": {
     "aftermath": {
-      "commit_count": 153,
-      "last_updated": "2026-12-24",
+      "commit_count": 184,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Merge branch 'main' into worktree-agent-acca7a9961210a438",
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "Fix shared-test failures: redundant Aftermath guard, Shared Station docs, example test and dialog selector, Saboteur save fixture"
+        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
+        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs",
+        "Aftermath R4-PA-5: a 40-event marathon with save anywhere"
       ]
     },
     "ai-mistakes": {
@@ -37,30 +37,30 @@
       ]
     },
     "canopy": {
-      "commit_count": 157,
-      "last_updated": "2026-12-24",
+      "commit_count": 220,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "Canopy: start difficulty choice mapped onto Coach hints and Forest ranger; reload Python's import cache at boot (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
+        "Canopy: fix the start-simple offer vanishing after a tick, night and gothic tree shading, button wrapping",
+        "Canopy: note the Activities panel and new save keys in CLAUDE.md",
+        "Canopy R4-PC-14: a low-poly 3D view you can turn"
       ]
     },
     "champ-de-mots": {
-      "commit_count": 186,
-      "last_updated": "2026-12-24",
+      "commit_count": 212,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Keep the Champ CLAUDE.md under its size limit",
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "L-27: quickest right answer on Review and proficiency results (timed quietly by the page, never saved or graded)"
+        "R4: notes and What's New for the Desktop tools, phone tools and four minigames",
+        "R4-CHMO-3: Done key and keyboard lift, follow-up so a tap after typing is not covered by the tab bar",
+        "R4-CHMG-32: Semester Map, a town per week lit by the minigames played there"
       ]
     },
     "chronicle": {
-      "commit_count": 33,
-      "last_updated": "2026-12-24",
+      "commit_count": 57,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Put the difficulty stylesheet before the site-wide sheets in three games (include-order test)",
-        "Chronicle: Easy/Normal/Hard choice, page only (AN-17)",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Chronicle: fit the wide timeline beside the notes window; document the Desktop and phone extras",
+        "R4-CLMO-10: two passages side by side on a phone held sideways",
+        "R4-CLMO-9: bookmarks tab, long-press or B saves a card"
       ]
     },
     "circuit-playground": {
@@ -82,21 +82,21 @@
       ]
     },
     "continuum": {
-      "commit_count": 127,
-      "last_updated": "2026-12-24",
+      "commit_count": 156,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "Continuum: start difficulty choice mapped onto Hard Mode, plus an Easy method tip (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
+        "R4-PO-3: keep the light theme's boost block as before and set the night look after it",
+        "Continuum lantern keeper: keep every key inside the walk so shortcuts cannot restart the clock",
+        "Continuum: note the R4-PO ideas and log them"
       ]
     },
     "dead-reckoning": {
-      "commit_count": 71,
-      "last_updated": "2026-12-24",
+      "commit_count": 88,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Put the difficulty stylesheet before the site-wide sheets in three games (include-order test)",
-        "Dead Reckoning: Desktop page starts with the Difficulty panel folded (AN-17)",
-        "Dead Reckoning: Easy/Normal/Hard choice for the steering helpers (AN-17)"
+        "Tick Dead Reckoning and Robot Script layout items; precache their files; fix a precache test that read the wrong list",
+        "Dead Reckoning: save charts for offline use, with a list of what is saved (R4-DEMO-10)",
+        "Dead Reckoning: full-screen chart and floating leg editor in landscape (R4-DEMO-9)"
       ]
     },
     "deep-descent": {
@@ -116,12 +116,12 @@
       ]
     },
     "drift": {
-      "commit_count": 150,
-      "last_updated": "2026-12-24",
+      "commit_count": 186,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Drift: Easy/Normal/Hard choice for a capacity tip and the planning boxes (AN-17)",
-        "Merge branch 'main' into worktree-agent-a54fded8b7192cfa7",
-        "Drift I-7: Desktop Town view (pan/zoom, round lighting, arrival dots along roads, keyboard, motion settings)"
+        "Drift: note the next-list ideas in CLAUDE.md",
+        "R4-PD-6: Drift sister region from a friend's finished-run code",
+        "R4-PD-3: Drift Night watch screen for the Autopilot"
       ]
     },
     "evidence-hunt": {
@@ -161,30 +161,30 @@
       ]
     },
     "grid": {
-      "commit_count": 192,
-      "last_updated": "2026-12-24",
+      "commit_count": 259,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "Grid: name the difficulty presets as Easy, Normal and Hard (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
+        "Grid: give the new modules' public names no clashes across the game namespace",
+        "Grid: changelog entry and file-map note for the R4 idea panels",
+        "Grid R4-PG-29: haunted substation cases explained with three instruments"
       ]
     },
     "heist-committee": {
-      "commit_count": 41,
-      "last_updated": "2026-12-24",
+      "commit_count": 50,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Put the difficulty stylesheet before the site-wide sheets in three games (include-order test)",
-        "Heist Committee: Easy/Normal/Hard choice, page only (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)"
+        "Heist Committee: swipe a past job on a phone to watch it again (R4-HCMO-10)",
+        "Heist Committee: playback resumes at the exact beat you left, and pauses when hidden (R4-HCMO-5)",
+        "Heist Committee: phone playback as full-screen story cards, tap for the next beat (R4-HCMO-4)"
       ]
     },
     "herd": {
-      "commit_count": 159,
-      "last_updated": "2026-12-24",
+      "commit_count": 180,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Herd: Easy/Normal/Hard choice, kept in step with the play style (AN-17)",
-        "Merge main; keep main's F-12, add only its gaps; keep GF-6",
-        "F-12: offline-first polish, starting with Herd; GF-6: Herd Ranch of the Week"
+        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
+        "Herd and Aftermath: More to do dialog stays above the save widget; changelog and docs",
+        "Herd R4-PH-4: low-poly barn robots to collect and watch working"
       ]
     },
     "housing-board": {
@@ -197,48 +197,48 @@
       ]
     },
     "hull-repair": {
-      "commit_count": 73,
-      "last_updated": "2026-12-24",
+      "commit_count": 82,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Hull Repair: What's New entry for the PC and phone extras",
+        "Hull Repair: check the phone home card shows rooms restored and the deck (R4-HRMO-7)",
+        "Hull Repair: dragging back from a line's end trims it, with a tick per cell (R4-HRMO-6)"
       ]
     },
     "keep-talking": {
-      "commit_count": 6,
+      "commit_count": 7,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
         "Register Tern Locker and Undersleep; tick L-27 and QI-31-R; note F-12; owner question PY1",
-        "Milestone 7: Desktop boot, register.json and docs",
-        "Milestone 5: Standard kit (and Milestone 6 achievements), with tests"
+        "Milestone 7: Desktop boot, register.json and docs"
       ]
     },
     "last-line": {
-      "commit_count": 17,
-      "last_updated": "2026-12-24",
+      "commit_count": 42,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Merge main into the leaderboard work (T-2, S-2)",
-        "Last Line: local-AI notes and the example browser test (fixes two failing shared checks)"
+        "Last Line: browser tests for the Desktop and phone views, What's New and notes",
+        "Last Line layout fixes: phone toolbar scrolls from its start, minimap clear of the sheet, Desktop page no longer scrolls past the screen",
+        "Last Line R4-LLMO-10: a large Send wave bar at the bottom edge"
       ]
     },
     "lexis": {
-      "commit_count": 66,
-      "last_updated": "2026-12-24",
+      "commit_count": 98,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Lexis FY-13: planets 4 and 5 on the page and Desktop boot; browser test, changelog, docs",
-        "Lexis FY-13: planets 4 and 5 in the engine (views, saves, story, report, museum, achievements)",
-        "Lexis FY-13: engine, scenes and deducibility checkers for planets 4 and 5"
+        "R4-PX-30: show which Lexis contact setting is in play",
+        "Lexis: keep the owner's Gentle, Medium, Hard world labels",
+        "Lexis: planet 1 is labelled Starter (Gentle is a contact setting), sign-tile words fit on phones"
       ]
     },
     "lighthouse": {
-      "commit_count": 59,
-      "last_updated": "2026-12-24",
+      "commit_count": 68,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Lighthouse: Easy/Normal/Hard choice, page only (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+        "Lighthouse: What's New entry for the big-screen extras",
+        "Lighthouse: cinema framing at 16:9 or 21:9 with optional film grain (R4-LHPC-9)",
+        "Lighthouse: a camera key that cycles the sea, the gallery and the lantern room (R4-LHPC-7)"
       ]
     },
     "loadout-lab": {
@@ -251,21 +251,21 @@
       ]
     },
     "logic-gates": {
-      "commit_count": 68,
-      "last_updated": "2026-12-24",
+      "commit_count": 84,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound"
+        "Logic Gates: document the Desktop extras and add the What's New line",
+        "R4-LGPC-9: drop or choose a circuit text file to load it into the sandbox",
+        "R4-LGPC-8: timing diagram window for sequence levels"
       ]
     },
     "loop": {
-      "commit_count": 126,
-      "last_updated": "2026-12-24",
+      "commit_count": 159,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "Loop: Easy/Normal/Hard choice for the tip and efficiency lines (AN-17)",
-        "FY-36: Loop material cards link their article, look like cards, report partial live reads"
+        "Loop: raise the changelog entry cap in its test (71 entries now)",
+        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
+        "Loop: changelog and docs for More to do"
       ]
     },
     "material-match": {
@@ -312,12 +312,12 @@
       ]
     },
     "overclock": {
-      "commit_count": 15,
-      "last_updated": "2026-12-24",
+      "commit_count": 37,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Play tracking in 20 newer games (QI-58), Overclock offline Desktop page and board name; tick T-2, S-2; questions LL3, LL4",
-        "Merge main into the leaderboard work (T-2, S-2)",
-        "Milestone 10: opt-in leaderboard and Desktop boot (Overclock, S-2)"
+        "Overclock: notes and What's New for the Desktop and phone items; fit short Desktop windows",
+        "R4-OCMO-10: dim cockpit theme with larger modules (phone)",
+        "R4-OCMO-9: fast fights switch: no animation, one line of results (phone)"
       ]
     },
     "pattern-match": {
@@ -339,12 +339,12 @@
       ]
     },
     "pocket-bazaar": {
-      "commit_count": 62,
-      "last_updated": "2026-12-24",
+      "commit_count": 66,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Pocket Bazaar: Easy/Normal/Hard choice for star bars and on-screen help (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+        "Pocket Bazaar: night market theme for phones (R4-PBMO-10)",
+        "Pocket Bazaar: double-tap to pick up and hand over on phones (R4-PBMO-8)",
+        "Pocket Bazaar: file-style saved stalls on the Desktop page (R4-PBPC-10)"
       ]
     },
     "query-the-archive": {
@@ -393,12 +393,12 @@
       ]
     },
     "robot-script": {
-      "commit_count": 55,
-      "last_updated": "2026-12-24",
+      "commit_count": 66,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "FY-D7 (Robot Script): repeat, until and if blocks get the hold-and-drag grip",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+        "Robot Script: a Controls tab in Settings rebinds the keys on the Desktop page (R4-RSPC-10)",
+        "Robot Script: compare two lists side by side with a diff of their steps on the Desktop page (R4-RSPC-9)",
+        "Robot Script: snippets drawer to save a routine and drag it into any room (R4-RSPC-6)"
       ]
     },
     "rule-finder": {
@@ -411,12 +411,12 @@
       ]
     },
     "saboteur-puzzle": {
-      "commit_count": 7,
+      "commit_count": 8,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
         "Register Shared Station and Saboteur Puzzle on the hub; tick QI-32-R and QI-33-R",
-        "Saboteur Puzzle: local-AI notes and the browser test example",
-        "Milestone 3 to 7: chapters, Endless, standard kit, achievements, Desktop boot, tests; contradiction check judges only marked things"
+        "Saboteur Puzzle: local-AI notes and the browser test example"
       ]
     },
     "shared-station": {
@@ -429,12 +429,12 @@
       ]
     },
     "signal": {
-      "commit_count": 68,
-      "last_updated": "2026-12-24",
+      "commit_count": 79,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "Merge cross-game hub batch (H-24 next-up chip, D-16 readability switches, Y-6 game info pages, Y-7, Y-8, Y-23)"
+        "R4-PU-5: Signal two listeners split one board's pings by invite link",
+        "R4-PU-4: Signal distress calls sector map",
+        "R4-PU-3: Signal three standing goals panel"
       ]
     },
     "slingshot": {
@@ -447,12 +447,12 @@
       ]
     },
     "sol": {
-      "commit_count": 114,
-      "last_updated": "2026-12-24",
+      "commit_count": 174,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "SOL: Easy/Normal/Hard choice, page only (AN-17)",
-        "Merge audio and Herd batch (AU-3 cues, F-4, F-8, GF-4, GF-26)",
-        "Register ten new games on the hub (44 games): AI Mistakes, Binary Bakery, Circuit Playground, Last Line, Material Match, Orbit Maths, Overclock, Pattern Match, Query the Archive, Repair the Ship's Code"
+        "R4 SOL: changelog entry and CLAUDE.md notes for the round-4 features",
+        "R4 SOL: record and spend nothing while a Scarcity Run or other copy is on screen",
+        "R4-PS-14: every SOL button gets a one-word label; open panels are marked with aria-expanded"
       ]
     },
     "space-museum": {
@@ -463,12 +463,12 @@
       ]
     },
     "station-medic": {
-      "commit_count": 80,
-      "last_updated": "2026-12-24",
+      "commit_count": 86,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "FY-D4 (Station Medic): shared replay format with a read-only Replay panel",
-        "LZ-5 (Station Medic): chapters 2-8 load when first opened",
-        "AU-3 (part 2): the chimes reach the 13 games whose About page promised no sound"
+        "Station Medic phone ward: hidden dialogs do not count as open",
+        "Station Medic: a history list on Desktop that rewinds to any step and runs later ones again (R4-SMPC-6)",
+        "Station Medic: drag a scan or treatment from the cabinet onto a bed on Desktop (R4-SMPC-1)"
       ]
     },
     "stranded": {
@@ -490,21 +490,21 @@
       ]
     },
     "terminal-logs": {
-      "commit_count": 5,
+      "commit_count": 6,
       "last_updated": "2026-12-24",
       "recent_commits": [
+        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
         "Milestone 7: Desktop boot, register.json and docs for Terminal Logs",
-        "Milestone 5: Standard kit (also milestone 6: achievements tests and manifest)",
-        "Milestone 2: Terminal UI (also covers milestone 3 and 4: index, hints, goals, endings)"
+        "Milestone 5: Standard kit (also milestone 6: achievements tests and manifest)"
       ]
     },
     "thaw": {
-      "commit_count": 149,
-      "last_updated": "2026-12-24",
+      "commit_count": 177,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Thaw: Easy/Normal/Hard choice mapped onto hard mode and a written-out preview (AN-17)",
-        "Thaw GG-3: Station upgrades (research credits from ladder runs and Cold Cases, four upgrades on the shared skill tree)",
-        "Thaw GG-7: wire the daily Cold Case's community comparison (write-only cold_case save block, field cold_case.saved)"
+        "More to do dialogs: Escape no longer opens the Desktop menu; Loop button higher up and a fuller station look",
+        "Loop R4-PL-1: robot crew for the three stations, in a new More to do panel",
+        "Thaw: readable study page link; changelog and docs for More to do"
       ]
     },
     "the-quiet-program": {
@@ -522,30 +522,30 @@
       ]
     },
     "tide": {
-      "commit_count": 124,
-      "last_updated": "2026-12-24",
+      "commit_count": 190,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "F-12: fetch Pyodide at service-worker install, precache every file hub games load at boot, queue more feedback offline",
-        "Tide: Easy/Normal/Hard choice for the tip and previews (AN-17)",
-        "FY-22/23: keep the new Tide styles above the light-theme-only section"
+        "R4-TI/PI wrap-up: panels stay open on redraw, goal upgrades are fitted by hand, docs, changelog, Desktop page",
+        "R4-PI-29: a low-poly 3D coast you can turn, with the water drawn at the live sea level",
+        "R4-PI-15: a layered harbour cross-section of seabed, pilings, pipes and fish"
       ]
     },
     "trade-empire": {
-      "commit_count": 115,
-      "last_updated": "2026-12-24",
+      "commit_count": 148,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Trade Empire: Easy/Normal/Hard choice, Hard being the existing Blackout mode (AN-17)",
-        "AU-3 (part 1): one shared hook gives 20 games an achievement chime and a level-complete sound",
-        "H-24: next-up achievement chip in every game through one shared include"
+        "Trade Empire: move the keepsake and view buttons below the ledger so the phone's first screen keeps the empire card",
+        "Trade Empire: note the keepsakes and views in CLAUDE.md",
+        "R4-PE-6: Trade Empire low-poly galaxy view"
       ]
     },
     "undersleep": {
-      "commit_count": 15,
-      "last_updated": "2026-12-24",
+      "commit_count": 42,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Register Tern Locker and Undersleep; tick L-27 and QI-31-R; note F-12; owner question PY1",
-        "Milestone 12: polish, Desktop boot, register.json and notes",
-        "Give the debrief its own reply so hand-off days keep it"
+        "R4-UNMO-1: the tutorial's ring step fits both layouts",
+        "Docs and What's New for the Desktop and phone items",
+        "R4-UNMO-10: the room thumbnail takes its own line, clear of the save button"
       ]
     },
     "water-works": {
@@ -567,6 +567,6 @@
       ]
     }
   },
-  "generated_at": "2026-12-24",
-  "total_commits": 3162
+  "generated_at": "2026-12-25",
+  "total_commits": 3957
 }

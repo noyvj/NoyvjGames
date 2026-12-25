@@ -1,0 +1,13 @@
+{
+ "bench": {
+  "c1w1": "-1--",
+  "c1w2": "5112"
+ },
+ "current": "c1w3",
+ "schema": 1,
+ "tally": {
+  "pairs": 0,
+  "runs": 0,
+  "swaps": 6
+ }
+}

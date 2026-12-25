@@ -98,6 +98,8 @@ THEMES = {
     "keep-talking": (["#1c2448", "#0a0d1c"], "stars", "#8d9cf0", "#141a24", ("letter", "T", "#ffffff")),
     "undersleep": (["#2c2545", "#17131f"], "stars", "#f2c078", "#141a24", ("letter", "U", "#ffffff")),
     "terminal-logs": (["#0d211b", "#050b09"], "stars", "#7ee8b2", "#141a24", ("letter", "T", "#ffffff")),
+    "loadout-lab": (["#1c2233", "#0a0d14"], "stars", "#ffd66b", "#141a24", ("letter", "L", "#ffffff")),
+    "glitch-hunter": (["#1c2033", "#0d0f17"], "stars", "#c9a7ff", "#141a24", ("letter", "G", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 753/992 items checked off (75.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 753/997 items checked off (75.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -31,6 +31,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CLP. Chronicle: made for you | 0/28 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
+| Moved from the current list | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | TH. Thaw: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -58,7 +59,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 56 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 607/607 | 100% | ██████████ |
-| **All sections** | **753/992** | **75.9%** | ████████░░ |
+| **All sections** | **753/997** | **75.5%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -1617,3 +1618,13 @@ All 66 were marked yes on the "Dream game" round (ideas in `planning/DREAM-GAME-
 ## Y8. Carried over: site search listing (you, 2026-12-24: not dealing with it yet)
 
 - [ ] Y-8: Add a script generating sitemap.xml, robots.txt and VideoGame/WebApplication JSON-LD from game-manifest.json; add Search Console verification file once the owner supplies the token (FOR-YOU entry). (needs owner's Search Console token) (Partly done 2026-10-08: scripts/generate-seo.py writes sitemap.xml, robots.txt and per-game JSON-LD in share/jsonld/, hub JSON-LD inlined; still open: your Search Console token and inlining the per-game JSON-LD. Note robots.txt only counts at the domain root, which this project site does not control, so submit the sitemap in Search Console.) (Waits on FOR-YOU Se1, the Search Console token.) [needs you]
+
+## Moved from the current list (2026-12-25, your instruction)
+
+The Chronicle full sets wait for your spot-check (Ch2 to Ch5 on the ideas sheet); Ohm's live model check waits for the Alienware.
+
+- [ ] CH-11: Milestone 8, author the American presidents set in full (three sources per claim, a review page, then your review), balanced and non-partisan. [Claude: live web data] [needs you]
+- [ ] CH-12: Milestone 9, second and third sets (history of food, Ancient Greece) and the set picker. [Claude: live web data] [needs you]
+- [ ] CH-13: (Note: `scripts/generate-last-updated.py` adds chronicle to `game-manifest.json`; it was removed by hand until the game is hub-registered, so re-run the script then.) Milestone 10, polish, accessibility pass, hub registration, Desktop boot. [Claude: shared] [needs you]
+- [ ] FY-11: Ch1: Chronicle: after you spot-check the sample set, may I author the full American presidents set (three sources per claim) (you said yes: yes, then the history of food and Ancient Greece as sets 2 and 3.) [Claude: live web data] [needs you]
+- [ ] RES-5: The model interface with providers `fake`, `ollama` (host and model as settings) and optional `claude`; prompts for play, diary and dream; stub-server tests; the live check on the Alienware's Ollama when it is back. [Claude: not one game] (2026-12-24: built and stub-tested; only the live check on the Alienware is left.) [needs you]

@@ -824,6 +824,16 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, terminal_logs_request
+        elif slug == "loadout-lab":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, loadout_lab_request
+        elif slug == "glitch-hunter":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, glitch_hunter_request
         else:
             raise KeyError(slug)
 
@@ -988,9 +998,19 @@ def terminal_logs_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'hint'}, {'action': 'dismiss_intro'}, {'action': 'rewind', 'n': 0}, {'action': 'rewind', 'n': 1}, {'action': 'rewind', 'n': 3}, {'action': 'command', 'text': 'help'}, {'action': 'command', 'text': 'list crew'}, {'action': 'command', 'text': 'list bin'}, {'action': 'command', 'text': 'read tmp/boarding-note.txt'}, {'action': 'command', 'text': 'read crew/noor-note.txt'}, {'action': 'command', 'text': 'unlock med'}, {'action': 'command', 'text': 'read med/private-notes.txt'}, {'action': 'command', 'text': 'search noor'}, {'action': 'command', 'text': 'read bin/diag.sh'}, {'action': 'command', 'text': 'run diag'}, {'action': 'command', 'text': 'read bin/garden.sh'}, {'action': 'command', 'text': 'read crew/benedek-tray.txt'}, {'action': 'command', 'text': 'run garden water'}, {'action': 'command', 'text': 'run garden rest'}, {'action': 'command', 'text': 'read bin/restore-power.sh'}, {'action': 'command', 'text': 'run restore-power lab'}, {'action': 'command', 'text': 'run restore-power bridge'}, {'action': 'command', 'text': 'read archive/sealing-procedure.txt'}, {'action': 'command', 'text': 'send seal'}, {'action': 'command', 'text': 'nonsense'}]))
 
 
+def loadout_lab_request(rng, last):
+    """Loadout Lab: one of the requests listed in games/loadout-lab/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'fit', 'slot': 0, 'part': 2}, {'action': 'fit', 'slot': 1, 'part': 4}, {'action': 'fit', 'slot': 2, 'part': 2}, {'action': 'fit', 'slot': 3, 'part': 2}, {'action': 'fit', 'slot': 0, 'part': 5}, {'action': 'fit', 'slot': 1, 'part': 1}, {'action': 'fit', 'slot': 2, 'part': 1}, {'action': 'fit', 'slot': 3, 'part': -1}, {'action': 'run'}, {'action': 'hint'}, {'action': 'clue'}, {'action': 'build'}, {'action': 'load', 'code': '2422'}, {'action': 'clear'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'challenge', 'id': 'c1w3'}, {'action': 'challenge', 'id': 'c2w1'}, {'action': 'challenge', 'id': 'c5w7'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def glitch_hunter_request(rng, last):
+    """Glitch Hunter: one of the requests listed in games/glitch-hunter/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'newgame'}, {'action': 'open'}, {'action': 'log'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}, {'action': 'room', 'id': 'r01'}, {'action': 'room', 'id': 'r02'}, {'action': 'room', 'id': 'r09'}, {'action': 'room', 'id': 'r12'}, {'action': 'room', 'id': 'r32'}, {'action': 'room', 'id': 'r36'}, {'action': 'move', 'dir': 'U'}, {'action': 'move', 'dir': 'D'}, {'action': 'move', 'dir': 'L'}, {'action': 'move', 'dir': 'R'}, {'action': 'move', 'dir': 'G'}, {'action': 'reset'}, {'action': 'poke', 'on': True}, {'action': 'poke', 'on': False}, {'action': 'signoff'}, {'action': 'hint'}, {'action': 'play'}, {'action': 'replay', 'room': 'r01', 'event': 'key_spare'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

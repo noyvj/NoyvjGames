@@ -319,10 +319,15 @@ def test_foryou_dismiss_is_remembered_and_survey_blocks_it(harness):
     assert page.evaluate("document.getElementById('for-you-section').hidden") is True
 
 
+def canopy_total():
+    data = json.loads((Path(__file__).resolve().parents[2] / "games" / "canopy" / "achievements.json").read_text(encoding="utf-8"))
+    return len(data["achievements"] if isinstance(data, dict) else data)
+
+
 def test_foryou_uses_account_progress_for_finished(harness):
     h = harness(init_scripts=[SEEN, last_played("canopy"), "localStorage.setItem('hub_bearer_token','t');localStorage.setItem('hub_account_username','u');"])
     h.api_responses[("GET", "/users/me/saves")] = (200, [{"game_id": "canopy", "save_code": "A", "updated_at": "2026-10-01T00:00:00Z",
-                                                          "save_data": {"achievements_earned": [f"a{i}" for i in range(20)]}}])
+                                                          "save_data": {"achievements_earned": [f"a{i}" for i in range(canopy_total())]}}])
     page = h.goto("/index.html")
     page.wait_for_function("document.getElementById('for-you-list').textContent.includes('finished Canopy')")
 
@@ -331,7 +336,7 @@ def test_foryou_uses_account_progress_for_finished(harness):
 
 def offline_page(h, size=None):
     page = h.goto("/index.html")
-    page.wait_for_function("document.querySelectorAll('.offline-button').length >= 56")
+    page.wait_for_function("document.querySelectorAll('.offline-button').length >= 58")
     return page
 
 
@@ -356,7 +361,7 @@ def test_offline_download_and_remove(harness):
     assert any(u.endswith("pyodide.asm.wasm") for u in store)
     assert "canopy" in json.loads(page.evaluate("localStorage.getItem('hub_offline_games')"))
     page.wait_for_function("!document.getElementById('offline-storage-line').hidden")
-    assert "1 of 56 games downloaded" in page.inner_text("#offline-storage-line")
+    assert "1 of 58 games downloaded" in page.inner_text("#offline-storage-line")
     # Remove: the game's own downloaded files and the runtime go, precached files stay.
     precached = page.evaluate("HubOffline.loadManifest().then(m => m.games.canopy.files.filter(f => f.precached).map(f => f.path))")
     card.locator(".offline-button").click()
@@ -577,7 +582,7 @@ def test_collections_create_add_filter_delete(harness):
     assert page.evaluate("document.querySelector('.review-widget[data-game-slug=canopy]').closest('.title-card').dataset.tags") == "climate quick"
     page.click("#collection-manage button:has-text('Delete collection')")
     page.click("#collection-manage button:has-text('Yes, delete')")
-    assert page.evaluate("[...document.querySelectorAll('.title-card')].filter(c => !c.hidden).length") == 56
+    assert page.evaluate("[...document.querySelectorAll('.title-card')].filter(c => !c.hidden).length") == 58
     assert page.evaluate("document.getElementById('game-collection-filter').hidden") is True
     assert h.errors == []
 

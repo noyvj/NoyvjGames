@@ -569,3 +569,19 @@ Recommended: yes.
 
 Recommended: yes. Current saves, scores and achievements stay as they are, and you can drop any you dislike after trying it.
 
+
+### Lb1. Loadout Lab: each job has 1,296 possible builds (the plan guessed about 38,000). Enough?
+
+Recommended: yes, keep it.
+
+### Gl1. Glitch Hunter: signing off a room that still has a fault tells you so, with no penalty, so decoys can be found by trying. Keep it?
+
+Recommended: yes.
+
+### Sm1. Space Museum: three achievements (Many Games, New Arrivals, Donor) depend on playing other games. Keep them that way?
+
+Recommended: yes, the museum percentage never needs them.
+
+### Sm2. Space Museum: signed-out players' older save codes are not read. Leave it that way?
+
+Recommended: yes, signing in covers it.

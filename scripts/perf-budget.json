@@ -97,6 +97,12 @@
    "pyodide_ms": 3991,
    "total_kb": 6034.1
   },
+  "glitch-hunter": {
+   "first_interactive_ms": 3627,
+   "own_kb": 534.9,
+   "pyodide_ms": 3621,
+   "total_kb": 5979.5
+  },
   "grid": {
    "first_interactive_ms": 1492,
    "own_kb": 342.2,
@@ -150,6 +156,12 @@
    "own_kb": 455.5,
    "pyodide_ms": 3930,
    "total_kb": 5893.5
+  },
+  "loadout-lab": {
+   "first_interactive_ms": 3872,
+   "own_kb": 515.3,
+   "pyodide_ms": 3870,
+   "total_kb": 5959.9
   },
   "logic-gates": {
    "first_interactive_ms": 1134,

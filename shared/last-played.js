@@ -112,6 +112,13 @@
     "anomaly-catalogue": [["#room-title"], ["#room-kicker"]],
     "food-bank": [["#week-title"], ["#week-kicker"]],
     "housing-board": [["#round-title"], ["#round-kicker"]],
+    "glitch-hunter": [["#room-title"]],
+    "keep-talking": [["#job-title"]],
+    "loadout-lab": [["#job-title"]],
+    "saboteur-puzzle": [["#case-title"]],
+    "shared-station": [["#room-title"]],
+    "terminal-logs": [["#index-summary"]],
+    "undersleep": [["#week-status"]],
   };
   // Headings that only name the panel, not anything in it.
   const PLAIN_HEADINGS = ["Decoder bench"];

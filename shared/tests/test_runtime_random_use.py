@@ -20,6 +20,14 @@ USES = re.compile(
 
 # path (relative to the repo root) -> why it needs no run seed
 EXEMPT = {
+    "games/champ-de-mots/mo-offline.js": "study tool: shuffles practice questions",
+    "games/grid/grid_coop.py": "random.Random seeded by the shared code",
+    "games/grid/grid_gift.py": "makes a one-off gift code, not part of a run",
+    "games/grid/grid_script.py": "random.Random seeded by the script number",
+    "games/grid/grid_tiles.py": "random.Random seeded by the board number",
+    "games/grid/grid_units.py": "random.Random seeded by the plant index",
+    "games/lexis/room_pair.py": "random.Random seeded by the room code",
+    "games/sol/pc-files.js": "makes a local file id, not part of a run",
     "games/champ-de-mots/champ_boss.py": "study tool: question draws, not a seeded run",
     "games/champ-de-mots/champ_crossword.py": "random.Random seeded by the date: one fixed grid a day",
     "games/champ-de-mots/champ_village.py": "random.Random seeded by neighbour and in-game day",

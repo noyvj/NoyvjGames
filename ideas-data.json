@@ -663,6 +663,26 @@
        "n": "NY1",
        "text": "**Many ideas on the next list are marked \"needs you\" because they change how a game plays (for example Canopy's river, roads, regrowth and Mars level). Should I build them without asking about each one, always as an optional mode or switch that is off until the player turns it on?** Recommended: yes. Current saves, scores and achievements stay as they are, and you can drop any you dislike after trying it.",
        "answered": false
+      },
+      {
+       "n": "Lb1",
+       "text": "**Loadout Lab: each job has 1,296 possible builds (the plan guessed about 38,000). Enough?** Recommended: yes, keep it.",
+       "answered": false
+      },
+      {
+       "n": "Gl1",
+       "text": "**Glitch Hunter: signing off a room that still has a fault tells you so, with no penalty, so decoys can be found by trying. Keep it?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Sm1",
+       "text": "**Space Museum: three achievements (Many Games, New Arrivals, Donor) depend on playing other games. Keep them that way?** Recommended: yes, the museum percentage never needs them.",
+       "answered": false
+      },
+      {
+       "n": "Sm2",
+       "text": "**Space Museum: signed-out players' older save codes are not read. Leave it that way?** Recommended: yes, signing in covers it.",
+       "answered": false
       }
      ]
     }

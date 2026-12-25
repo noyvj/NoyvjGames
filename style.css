@@ -3034,3 +3034,29 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #7ee8b2;
 }
+
+/* Loadout Lab: registered by scripts/register_game.py; colours from games/loadout-lab/register.json. */
+.title-card-thumb--loadout-lab {
+  --thumb-glow: #ffd66b;
+  background: radial-gradient(circle at 50% 45%, #ffd66b33 0 30%, transparent 31%), linear-gradient(160deg, #1c2233 0%, #0a0d14 100%);
+}
+.title-card-thumb--loadout-lab::before {
+  content: "L";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffd66b;
+}
+
+/* Glitch Hunter: registered by scripts/register_game.py; colours from games/glitch-hunter/register.json. */
+.title-card-thumb--glitch-hunter {
+  --thumb-glow: #c9a7ff;
+  background: radial-gradient(circle at 50% 45%, #c9a7ff33 0 30%, transparent 31%), linear-gradient(160deg, #1c2033 0%, #0d0f17 100%);
+}
+.title-card-thumb--glitch-hunter::before {
+  content: "G";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #c9a7ff;
+}
