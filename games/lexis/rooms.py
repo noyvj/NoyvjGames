@@ -12,6 +12,7 @@ import room_filter
 import room_guardian
 import room_listen
 import room_machine
+import room_message
 import room_mural
 import room_pair
 import room_paths
@@ -24,7 +25,7 @@ import talks
 ROOMS = {m.ID: m for m in (room_shelf, room_bases, room_tiles, room_paths, room_filter, room_spectrum, room_machine,
                               room_listen, room_courier, room_guardian,
                               room_mural, room_crate, room_sketches,
-                              room_pair)}
+                              room_pair, room_message)}
 STORES = {"talks": talks, **{name: m for name, m in ROOMS.items() if hasattr(m, "clean")}}
 
 NEEDS_WORDS = {"pulse": "planet 1", "compound": "planet 2", "bridge": "planet 3"}

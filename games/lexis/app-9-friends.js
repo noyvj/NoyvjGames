@@ -132,6 +132,78 @@
     body.appendChild(card);
   };
 
+  // ---- mystery message (R4-PX-12) --------------------------------------------------------------
+  var picked = [], typed = "", made = null, read = null, note = "";
+
+  roomViews.message = function (room, body, call, result) {
+    if (result && result.made) made = result;
+    if (result && result.read) { read = result; note = ""; }
+    if (result && result.error) { read = null; note = result.error; }
+    function lineOf(line) {
+      var p = roomEl("p", "tally-line");
+      p.appendChild(roomEl("span", "note", line.planet));
+      p.appendChild(A.roomMessage(line.words));
+      if (line.meaning) p.appendChild(roomEl("strong", "", line.meaning));
+      return p;
+    }
+
+    var reader = roomEl("section", "room-card");
+    reader.appendChild(roomEl("h4", "", "Read a message"));
+    var row = roomEl("div", "builder");
+    var input = roomEl("input", "tally-input crate-thing");
+    input.placeholder = "M-...";
+    input.maxLength = 16;
+    input.value = typed;
+    input.dataset.key = "message-code";
+    input.setAttribute("aria-label", "Message code from your friend");
+    input.addEventListener("input", function () { typed = input.value; });
+    row.appendChild(input);
+    row.appendChild(roomButton("Open it", "message-read", function () { call("read", { code: typed }); }));
+    reader.appendChild(row);
+    if (note) reader.appendChild(roomEl("p", "station-text", note));
+    if (read) {
+      read.lines.forEach(function (line) { reader.appendChild(lineOf(line)); });
+      reader.appendChild(roomButton("Show what it says", "message-reveal", function () { call("read", { code: read.read, reveal: true }); }));
+    }
+    body.appendChild(reader);
+
+    var writer = roomEl("section", "room-card");
+    writer.appendChild(roomEl("h4", "", "Make a message (up to " + room.max + " lines)"));
+    picked.forEach(function (i, n) {
+      var line = room.choices.filter(function (c) { return c.index === i; })[0];
+      if (!line) return;
+      var p = lineOf(line);
+      p.appendChild(roomButton("Remove", "message-drop" + n, function () { picked.splice(n, 1); made = null; call("", {}); }));
+      writer.appendChild(p);
+    });
+    var choose = roomEl("details", "");
+    choose.open = picked.length === 0;
+    choose.appendChild(roomEl("summary", "", "Choose a line to add"));
+    var pad = roomEl("div", "token-buttons");
+    room.choices.forEach(function (line) {
+      var add = roomButton("", "message-add" + line.index, function () {
+        if (picked.length < room.max) picked.push(line.index);
+        made = null;
+        call("", {}, "message-make");
+      });
+      add.appendChild(A.roomMessage(line.words));
+      add.setAttribute("aria-label", "Add a " + line.planet + " line: " + line.words.map(function (w) { return w.label; }).join(", then "));
+      pad.appendChild(add);
+    });
+    choose.appendChild(pad);
+    writer.appendChild(choose);
+    var box = copyBox("Message to send");
+    writer.appendChild(roomButton("Make the code", "message-make", function () { if (picked.length) call("make", { lines: picked }); }));
+    if (made) {
+      writer.appendChild(roomEl("p", "station-text", "Your code: " + made.made));
+      writer.appendChild(roomButton("Copy message link", "message-copy", function () {
+        hand(box, "A mystery message from Lexis, code " + made.made + ": " + pageLink("message=" + made.made));
+      }));
+      writer.appendChild(box);
+    }
+    body.appendChild(writer);
+  };
+
   // what the other parts use (see the File map in CLAUDE.md)
   A.newCode = newCode; A.pageLink = pageLink; A.hand = hand; A.copyBox = copyBox;
 })();
