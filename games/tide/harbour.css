@@ -124,3 +124,9 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .mystery-log { margin: 0.25rem 0; padding-left: 1.2rem; }
 .mystery-log li { margin: 0.2rem 0; }
 #tide-harbour .hb-row button { white-space: normal; max-width: 100%; }
+
+/* R4-PI-22 and R4-PI-24: tap-a-square sea charts (five to seven across; fits a 320px phone). */
+.chart-board { display: grid; grid-template-columns: repeat(var(--chart-cols, 5), minmax(0, 2.8rem)); gap: 2px; max-width: 100%; }
+.chart-board .chart-cell, #tide-harbour .chart-board button.chart-cell { min-width: 0; width: 100%; aspect-ratio: 1; padding: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: 0.8rem; line-height: 1.1; }
+.chart-cell--sand { border: 1px dashed currentColor; border-radius: 0.3rem; }

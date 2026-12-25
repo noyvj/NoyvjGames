@@ -108,6 +108,7 @@ _PART_NAMES = (
     "tide_gears",
     "tide_rescue",
     "tide_mystery",
+    "tide_wreck",
     "tide_section",
     "tide_coast3d",
     "tide_weekly",
