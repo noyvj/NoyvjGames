@@ -269,10 +269,14 @@
     let tintedSky = lerpColor(skyHex, seasonalTint, SEASONAL_TINT_PULL);
     let hemiBoost = 1.0;
     let sunBoost = 1.0;
-    if (isLightTheme() && timeOfDay !== "lantern") {
+    if (isLightTheme()) {
       tintedSky = lerpColor(tintedSky, LIGHT_THEME_SKY_TINT, LIGHT_THEME_SKY_PULL);
       hemiBoost = LIGHT_THEME_HEMI_BOOST;
       sunBoost = LIGHT_THEME_SUN_BOOST;
+    }
+    if (timeOfDay === "lantern") { // the night look stays a night in either theme
+      tintedSky = lerpColor(skyHex, seasonalTint, SEASONAL_TINT_PULL);
+      hemiBoost = sunBoost = 1.0;
     }
 
     const hemi = new THREE.HemisphereLight(tintedSky, groundHex, 0.9 * brightnessFactor * hemiBoost);
