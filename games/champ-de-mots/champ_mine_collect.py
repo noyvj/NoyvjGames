@@ -1,12 +1,14 @@
 """Made for you: collections. R4-PN-2, the greenhouse: every Automated plot is a small low-poly potted plant on a shelf,
-one shelf per course week. It only reads the farm, so nothing is saved and a plant is never lost (a stage never goes down).
+one shelf per course week (it only reads the farm, so a plant is never lost). R4-PN-12, jars of beaten words: a word that
+once became stubborn and is later got right three days running goes into a jar.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
 import zlib
 
 from champ_extras import ui_button, ui_text
-from champ_mine import plot_english, plot_french, register_tool
+from champ_leech import LEECH_THRESHOLD, leech_plots
+from champ_mine import known_plots, plot_english, plot_french, register_tool
 from champ_model import state
 from champ_rules import STAGE_AUTOMATED
 
@@ -105,3 +107,70 @@ def _render_greenhouse(body):
 register_tool("greenhouse", "Greenhouse", "🪴", "Collections", _render_greenhouse,
               note="Every Automated plot grows here as a potted plant. Tap a plant to read its word.",
               on_open=lambda: greenhouse.update({"plant": None}))
+
+
+# --- R4-PN-12: jars of beaten words -----------------------------------------
+
+JAR_STREAK = 3
+jars = {"stubborn": [], "jarred": []}  # plot ids, changed in place
+
+
+def watch_stubborn(plot_id, correct):
+    """state.on_review_listeners: remember words that turn stubborn, and jar them once they are beaten."""
+    plot = state.plots_by_id[plot_id]
+    if not correct:
+        if plot.fail_run >= LEECH_THRESHOLD and plot_id not in jars["stubborn"]:
+            jars["stubborn"].append(plot_id)
+    elif plot_id in jars["stubborn"] and plot.correct_streak >= JAR_STREAK and plot_id not in jars["jarred"]:
+        jars["jarred"].append(plot_id)
+
+
+def _note_present_stubborn():
+    for plot in leech_plots():
+        if plot.plot_id not in jars["stubborn"]:
+            jars["stubborn"].append(plot.plot_id)
+
+
+def jar_svg():
+    return ('<svg viewBox="0 0 30 36" width="30" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x="7" y="2" width="16" height="6" rx="2" fill="#b98a4a"/>'
+            '<path d="M6 9 H24 L26 14 V32 Q26 35 23 35 H7 Q4 35 4 32 V14 Z" fill="rgba(160,215,235,0.35)" stroke="#8fc3d6" stroke-width="1.5"/>'
+            '<circle cx="11" cy="27" r="4" fill="#e8c34a"/><circle cx="19" cy="29" r="4" fill="#e8798a"/>'
+            '<circle cx="16" cy="21" r="4" fill="#5aa06a"/></svg>')
+
+
+def _render_jars(body):
+    _note_present_stubborn()
+    waiting = [i for i in jars["stubborn"] if i not in jars["jarred"]]
+    body.appendChild(ui_text("p", f"Jars on the shelf: {len(jars['jarred'])}. Stubborn words still to beat: {len(waiting)}.",
+                             "status-line"))
+    if not jars["jarred"]:
+        body.appendChild(ui_text("p", "The shelf is empty for now. A jar appears when a word that was once stubborn (four "
+                                 f"misses in a row) is later right {JAR_STREAK} farm days running.", "row-blurb"))
+    shelf = ui_text("div", "", "mine-jars")
+    shelf.setAttribute("role", "list")
+    for plot_id in jars["jarred"]:
+        plot = state.plots_by_id[plot_id]
+        jar = ui_text("div", "", "mine-jar")
+        jar.setAttribute("role", "listitem")
+        art = ui_text("span", "")
+        art.innerHTML = jar_svg()
+        jar.appendChild(art)
+        jar.appendChild(ui_text("p", f"{plot_french(plot)}: {plot_english(plot)}"))
+        shelf.appendChild(jar)
+    body.appendChild(shelf)
+
+
+def _save_jars():
+    return {key: list(ids) for key, ids in jars.items()} if jars["stubborn"] else None
+
+
+def _load_jars(raw):
+    raw = raw if isinstance(raw, dict) else {}
+    jars["stubborn"][:] = known_plots(raw.get("stubborn"))
+    jars["jarred"][:] = [i for i in known_plots(raw.get("jarred")) if i in jars["stubborn"]]
+
+
+state.on_review_listeners.append(watch_stubborn)
+register_tool("jars", "Jars of beaten words", "🫙", "Collections", _render_jars,
+              note="Your hardest wins, one jar each. Nothing ever leaves a jar.", save=_save_jars, load=_load_jars)

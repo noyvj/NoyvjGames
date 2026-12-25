@@ -64,3 +64,7 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 .mine-tiles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; margin: 0.5rem 0; }
 .mine-tiles .mine-tile { margin: 0; min-height: 44px; padding: 0.4rem 0.75rem; border: 2px solid rgba(140, 150, 190, 0.6); border-radius: 0.5rem; font-size: 1rem; }
 .mine-tiles span.mine-tile--fixed { display: inline-flex; align-items: center; border-style: dashed; }
+
+.mine-jars { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.mine-jar { display: flex; flex-direction: column; align-items: center; width: 7.5rem; font-size: 0.8rem; text-align: center; border-bottom: 4px solid #6b4a2f; padding-bottom: 0.25rem; }
+.mine-jar p { margin: 0.15rem 0; }

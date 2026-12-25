@@ -23,3 +23,23 @@ def test_greenhouse_shows_one_plant_per_automated_plot(game_env):
     assert "<polygon" in plant.innerHTML and plot.label in plant.getAttribute("aria-label")
     plant.dispatch("click")
     assert plot.label in game_env.elements["greenhouse-tag"].innerText
+
+
+def test_a_beaten_stubborn_word_goes_into_a_jar_and_stays(game_env):
+    module, state = game_env.module, game_env.state
+    plot = state.plots[0]
+    plot.fail_run = 4
+    state.review(plot.plot_id, False)
+    assert module.jars == {"stubborn": [plot.plot_id], "jarred": []}
+    plot.fail_run = 0
+    for _ in range(3):
+        state.advance_day(5)
+        state.review(plot.plot_id, True)
+    assert module.jars["jarred"] == [plot.plot_id]
+    _open(game_env, "jars")
+    assert "Jars on the shelf: 1." in _panel_text(game_env)
+    saved = module.get_state()
+    module.load_state({"version": 1, "current_day": 0, "plots": {}})
+    assert module.jars == {"stubborn": [], "jarred": []}
+    module.load_state(saved)
+    assert module.jars["jarred"] == [plot.plot_id]
