@@ -3,7 +3,7 @@
 import grid_runstate as runstate
 from grid_book import book_get, book_set
 from grid_deck import btn, notice, panel, para
-from grid_family import CHAPTERS, CHAPTER_EVERY, ENDINGS, chapter_due, family_ending, grid_line, mood
+from grid_family import CHAPTERS, CHAPTER_EVERY, FAMILY_ENDINGS, chapter_due, family_ending, grid_line, mood
 
 
 @notice
@@ -15,15 +15,15 @@ def family_notice():
 
 def family_body():
     state = runstate.state
-    seen = sum(1 for i in range(len(ENDINGS)) if book_get(f"end:family:{i}"))
+    seen = sum(1 for i in range(len(FAMILY_ENDINGS)) if book_get(f"end:family:{i}"))
     out = para(f"One family, six chapters, one every {CHAPTER_EVERY} rounds. Your choices shape their winter; they "
-               f"change nothing in your grid. Endings seen: {seen} of {len(ENDINGS)}.")
+               f"change nothing in your grid. Endings seen: {seen} of {len(FAMILY_ENDINGS)}.")
     if state.family:
         last = CHAPTERS[len(state.family) - 1]
         out += para(last[2][state.family[-1]][3], "status-line")
     ending = family_ending(state.family)
     if ending is not None:
-        title, text = ENDINGS[ending]
+        title, text = FAMILY_ENDINGS[ending]
         return out + f"<h4>Ending: {title}</h4>" + para(text) + btn("family-reset", "Live their winter again")
     index = chapter_due(state)
     if index is None:

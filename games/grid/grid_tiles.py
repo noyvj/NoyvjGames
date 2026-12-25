@@ -57,7 +57,7 @@ def placements(puzzle):
             yield placed
 
 
-def solutions(puzzle):
+def tile_solutions(puzzle):
     return [p for p in placements(puzzle) if solved(puzzle, build_city(puzzle, p))]
 
 

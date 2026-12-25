@@ -32,7 +32,7 @@ CHAPTERS = (
       ("Keep it for next winter", 0, 2, "A jar on the shelf, labelled by Ife: NOT FOR SWEETS."),
       ("Take a day at the coast", 2, -2, "Sand in everything. Nobody regrets it."))),
 )
-ENDINGS = (
+FAMILY_ENDINGS = (
     ("Warm and short of money", "The house was warm and full, and the jar is empty. They would say it was worth it, "
      "mostly."),
     ("Careful and close", "They came through careful: a little put by, and still on speaking terms with the heating."),

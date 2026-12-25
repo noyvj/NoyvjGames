@@ -5,7 +5,7 @@ import random
 
 LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ"
 SUPPLY_NAMES = ("Ridge wind", "Field solar", "River hydro", "Gas peaker", "Harbour battery", "Old coal unit")
-DISTRICTS = ("Riverside", "Old Town", "Docklands", "Hillview")
+COOP_DISTRICTS = ("Riverside", "Old Town", "Docklands", "Hillview")
 PROGRAMMES = ("Off-peak laundry", "Dimmed street lights", "Factory shift swap", "Pre-cooled library")
 FORECASTS = (("still", "Ridge wind", "A still evening: Ridge wind gives half."),
              ("cloud", "Field solar", "Heavy cloud: Field solar gives half."),
@@ -24,7 +24,7 @@ def new_code(rng=random):
 def _draft(rng):
     supply = [{"name": n, "output": 10 + 5 * rng.randrange(7), "cost": 10 + 5 * rng.randrange(9)} for n in SUPPLY_NAMES]
     programmes = [{"name": n, "saving": 5 + 5 * rng.randrange(4), "cost": 5 + 5 * rng.randrange(5)} for n in PROGRAMMES]
-    districts = [{"name": n, "demand": 20 + 5 * rng.randrange(8)} for n in DISTRICTS]
+    districts = [{"name": n, "demand": 20 + 5 * rng.randrange(8)} for n in COOP_DISTRICTS]
     forecast = FORECASTS[rng.randrange(len(FORECASTS))]
     return {"supply": supply, "programmes": programmes, "districts": districts, "forecast": forecast,
             "budget": 60 + 5 * rng.randrange(20)}
@@ -42,7 +42,7 @@ def outcome(case, supply_mask, programme_mask):
     return max(0, need - given), cost
 
 
-def solutions(case):
+def coop_solutions(case):
     out = []
     for s in range(2 ** len(SUPPLY_NAMES)):
         for p in range(2 ** len(PROGRAMMES)):
@@ -57,6 +57,6 @@ def build_case(code):
     rng = random.Random("grid-coop-" + code)
     while True:
         case = _draft(rng)
-        found = solutions(case)
+        found = coop_solutions(case)
         if 1 <= len(found) <= 8 and all(p for _s, p in found):
             return case

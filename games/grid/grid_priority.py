@@ -23,13 +23,13 @@ def _default():
     return list(DEFAULT_ORDER)
 
 
-def _clean_order(raw):
+def _clean_shortage_order(raw):
     if isinstance(raw, list) and sorted(str(x) for x in raw) == sorted(DEFAULT_ORDER):
         return list(raw)
     return _default()
 
 
-feature_field("shortage_order", _default, _clean_order)
+feature_field("shortage_order", _default, _clean_shortage_order)
 
 
 def supply_plan(order, capacity, demand):
