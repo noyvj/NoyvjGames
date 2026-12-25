@@ -195,6 +195,7 @@ def _make_maintain_handler(plant_type):
         if succeeded and not runstate.state.seen_maintain_callout:
             runstate.state.seen_maintain_callout = True
             runstate.maintain_callout_visible = True
+        after_action()
         render()
         _check_new_achievements_for_toast()
     return handler
@@ -247,6 +248,7 @@ def on_invest_demand_response(event=None):
         )
     else:
         announce(f"Cannot invest in demand response: it costs {cost:.0f} and you have {runstate.state.funds:.0f}")
+    after_action()
     render()
 
 

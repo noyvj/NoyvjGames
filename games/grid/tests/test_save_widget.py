@@ -144,7 +144,9 @@ def test_full_round_trip_restores_every_tracked_field(game_env):
     result = game_env.module.load_state(snapshot)
 
     assert result is True
-    assert game_env.module.get_state() == snapshot
+    restored = game_env.module.get_state()
+    restored["career"].pop("book", None)  # the cross-run record book (grid_book.py) is never rolled back by a load
+    assert restored == snapshot
     assert state.round_number == snapshot["round_number"]
     assert state.demand == snapshot["demand"]
     assert state.funds == snapshot["funds"]

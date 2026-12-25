@@ -15,6 +15,7 @@ from grid_rules import (
 from grid_career_data import _sync_perks, save_career_to_storage, validate_career
 from grid_achievements import ACHIEVEMENTS, achievement_ids_earned
 from grid_shadow import SHADOW_MAX_ACTIONS
+from grid_book import merge_books
 
 
 def _load_arbitrage_and_emergency(data):
@@ -426,11 +427,15 @@ def _load_career(data):
     runs as the live one (a stale save never rolls progress back), after
     full validation; then refresh perks."""
     saved = validate_career(data.get("career"))
+    book = merge_books(runstate.career.get("book"), saved.get("book"))  # collections are never lost by a load
     if "career" in data and saved["runs"] >= runstate.career["runs"]:
         # Keep any achievements/unlocks the live career already has.
         saved["achievements"] = sorted(set(saved["achievements"]) | set(runstate.career["achievements"]))
         saved["achievements"] = [e["id"] for e in ACHIEVEMENTS if e["id"] in saved["achievements"]]
         runstate.career = validate_career(saved)
+        save_career_to_storage()
+    if book and book != runstate.career.get("book"):
+        runstate.career["book"] = book
         save_career_to_storage()
     _sync_perks()
 
