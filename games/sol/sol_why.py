@@ -3,12 +3,17 @@
 import math
 
 import sol_runstate as runstate
-from sol_econ import current_trade_destination, generator_cost, recycler_cost, research_node_cost, research_node_status
-from sol_ft import factor, view
+from sol_codex import goals_list
+from sol_econ import (
+    current_trade_destination, generator_cost, purchase_plan, recycler_cost, research_effect, research_node_cost,
+    research_node_status, sky_city_local_cost, sky_city_mars_cost, trade_route_cost, update_ecology_display,
+    update_generator_display, update_sky_city_display,
+)
+from sol_ft import factor, prefs, view
 from sol_rules import (
     GAS_GIANT_BODIES, LOW_ECOLOGY_THRESHOLD, PLANETS, PLANET_DISPLAY_NAMES, RESEARCH_NODES,
     SPECIALIZATION_OUTPUT_DECAY_PENALTY, SPECIALIZATION_STABILITY_DECAY_CUT, TERRAFORM_ECOLOGY_THRESHOLD,
-    TERRAFORM_MAX, TICK_INTERVAL_MS, _specialization, planet_state, prestige_has,
+    TERRAFORM_MAX, TICK_INTERVAL_MS, TRADE_ROUTE_RESTORE_PER_SEC, _specialization, planet_state, prestige_has,
 )
 from sol_runmods import MUTATOR_THIN_DECAY_FACTOR, anomaly_factor, megaproject_factor, mutator_active
 from sol_scarcity import scarcity_decay
@@ -79,7 +84,6 @@ def bottleneck(planet):
         return buy(recycler_cost(planet), "buy-recycler-button", "a Recycler",
                    f"Terraforming is paused until ecology reaches {int(TERRAFORM_ECOLOGY_THRESHOLD)}%.")
     if planet in GAS_GIANT_BODIES:
-        from sol_econ import sky_city_local_cost, sky_city_mars_cost
         mars = planet_state["Mars"]["resource_count"]
         if mars < sky_city_mars_cost(planet):
             missing = short(sky_city_mars_cost(planet) - mars)
@@ -114,3 +118,147 @@ def _why_data():
 
 
 view("why", _why_data)
+
+
+# --- R4-SO-7: early warning when ecology is heading for the penalty zone ----------------------------------------------
+WARN_WITHIN_TICKS = 600  # a minute at normal speed
+
+
+def ecology_warning(planet):
+    """"Ecology reaches 10% in about N ticks. ..." or "" when nothing is heading there."""
+    state = planet_state[planet]
+    change = ecology_change(planet)
+    if change >= 0 or state["ecology_health"] <= LOW_ECOLOGY_THRESHOLD:
+        return ""
+    ticks = math.ceil((state["ecology_health"] - LOW_ECOLOGY_THRESHOLD) / -change * (1000 / TICK_INTERVAL_MS))
+    if ticks > WARN_WITHIN_TICKS:
+        return ""
+    rounded = max(10, int(math.ceil(ticks / 10.0) * 10))
+    return (f"Ecology reaches {int(LOW_ECOLOGY_THRESHOLD)}% in about {rounded} ticks. "
+            f"Cheapest fix: {cheapest_fix(planet, -change)}.")
+
+
+def cheapest_fix(planet, shortfall):
+    """Enough Recyclers here, or enough trade routes from another open world, to stop the fall."""
+    cfg = PLANETS[planet]
+    each = cfg["recycler_restore_per_sec"] * factor("restore", planet) * anomaly_factor("recycle")
+    count = max(1, math.ceil(shortfall / each - 1e-9)) if each > 0 else 1
+    cost = sum(recycler_cost(planet, i) for i in range(count))
+    options = [(cost, planet_state[planet]["resource_count"] >= cost,
+                f"build {count} Recycler{'s' if count > 1 else ''} here ({cost} {cfg['resource_name']})")]
+    routes = max(1, math.ceil(shortfall / TRADE_ROUTE_RESTORE_PER_SEC - 1e-9))
+    for sender in open_worlds():
+        if sender == planet or routes > 20:
+            continue
+        have = planet_state[sender]["trade_routes"].get(planet, 0)
+        base = PLANETS[sender]
+        price = sum(
+            math.ceil(base["trade_route_base_cost"] * base["trade_route_cost_growth"] ** (have + i)
+                      * (1.0 - research_effect("route_discount")) * factor("route_cost", sender))
+            for i in range(routes))
+        options.append((price, planet_state[sender]["resource_count"] >= price,
+                        f"send {routes} trade route{'s' if routes > 1 else ''} from {name_of(sender)} "
+                        f"({price} {base['resource_name']})"))
+    affordable = [option for option in options if option[1]]
+    return min(affordable or options, key=lambda option: option[0])[2]
+
+
+# --- R4-SO-8: "affordable in about N seconds" -----------------------------------------------------------------------------
+def wait_text(cost, have, rate):
+    if have >= cost:
+        return "Affordable now"
+    if rate <= 0:
+        return f"{short(cost - have)} short: mine by hand"
+    seconds = max(1, math.ceil((cost - have) / rate))
+    if seconds >= 3600:
+        return "Affordable in over an hour"
+    if seconds >= 120:
+        return f"Affordable in about {round(seconds / 60)} minutes"
+    return f"Affordable in about {seconds} second{'s' if seconds != 1 else ''}"
+
+
+def _waits(planet):
+    """{element id suffix: text} for the buy buttons of one world."""
+    cfg, state = PLANETS[planet], planet_state[planet]
+    have, rate = state["resource_count"], rate_of(planet)
+    waits = {
+        "buy-generator-button": wait_text(purchase_plan(planet, "generator")[1], have, rate),
+        "buy-recycler-button": wait_text(purchase_plan(planet, "recycler")[1], have, rate),
+    }
+    destination = current_trade_destination(planet)
+    if destination:
+        waits["buy-trade-route-button"] = wait_text(trade_route_cost(planet, destination), have, rate)
+    if planet in GAS_GIANT_BODIES:
+        count, local = purchase_plan(planet, "sky")
+        mars = sum(sky_city_mars_cost(planet, i) for i in range(count))
+        if planet_state["Mars"]["resource_count"] >= mars:
+            waits["buy-sky-city-button"] = wait_text(local, have, rate)
+        else:
+            waits["buy-sky-city-button"] = wait_text(mars, planet_state["Mars"]["resource_count"], rate_of("Mars"))
+    return waits
+
+
+def _hints_data():
+    planet = runstate.current_planet if runstate.current_planet in PLANETS else "Earth"
+    research = {}
+    for node in RESEARCH_NODES:
+        if research_node_status(node) == "available":
+            research[node["id"]] = wait_text(research_node_cost(node), planet_state["Earth"]["resource_count"],
+                                             rate_of("Earth"))
+    return {"world": planet, "warning": ecology_warning(planet), "waits": _waits(planet), "research": research}
+
+
+view("hints", _hints_data)
+
+
+# --- R4-SO-14: buy one, ten or as many as you can ---------------------------------------------------------------------
+def _set_step(text):
+    if text not in ("1", "10", "0"):
+        return {"ok": False, "message": "Unknown amount."}
+    prefs["buy_step"] = int(text)
+    for planet in PLANETS:
+        update_generator_display(planet)
+        update_ecology_display(planet)
+        if planet in GAS_GIANT_BODIES:
+            update_sky_city_display(planet)
+    return ""
+
+
+view("buy", lambda: {"step": prefs["buy_step"]}, step=_set_step)
+
+
+# --- R4-SO-12: the whole system in three sentences ----------------------------------------------------------------------
+def join_names(names):
+    if len(names) < 2:
+        return "".join(names)
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def status_sentences():
+    worlds = open_worlds()
+    running = [p for p in worlds if planet_state[p]["generator_count"] > 0 and planet_state[p]["ecology_health"] > 0]
+    done = sum(1 for p in PLANETS if planet_state[p]["terraform_progress"] >= TERRAFORM_MAX)
+    if running:
+        first = (f"{len(running)} of {len(worlds)} open world{'s' if len(worlds) != 1 else ''} "
+                 f"{'are' if len(running) != 1 else 'is'} running ({join_names([name_of(p) for p in running])}), "
+                 f"and {done} of {len(PLANETS)} are fully terraformed.")
+    else:
+        first = f"Nothing is running by itself yet; {done} of {len(PLANETS)} worlds are fully terraformed."
+    halted = [p for p in worlds if planet_state[p]["ecology_health"] <= 0]
+    low = [p for p in worlds if 0 < planet_state[p]["ecology_health"] < TERRAFORM_ECOLOGY_THRESHOLD]
+    idle = [p for p in worlds if planet_state[p]["generator_count"] == 0]
+    if halted:
+        second = f"Production is halted on {join_names([name_of(p) for p in halted])}."
+    elif low:
+        second = f"Ecology is short on {join_names([name_of(p) for p in low])}."
+    elif idle:
+        second = f"{join_names([name_of(p) for p in idle])} {'have' if len(idle) > 1 else 'has'} no automation yet."
+    else:
+        second = "Nothing is short right now."
+    goal = next((g for g in goals_list() if g["current"] < g["target"]), None)
+    third = (f"Next: {goal['label']} ({goal['current']} of {goal['target']})." if goal
+             else "Next: there is nothing left to chase; play on as you like.")
+    return [first, second, third]
+
+
+view("status", lambda: {"sentences": status_sentences()})

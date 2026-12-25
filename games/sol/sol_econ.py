@@ -5,7 +5,7 @@ import math
 from js import document
 
 import sol_runstate as runstate
-from sol_ft import factor
+from sol_ft import factor, prefs
 from sol_rules import (
     CLOSE_CALL_FLOOR, CLOSE_CALL_RECOVERY, LOW_ECOLOGY_PENALTY_MULTIPLIER, LOW_ECOLOGY_THRESHOLD, PLANETS,
     PLANET_DISPLAY_NAMES, RESEARCH_FUND_COST, RESEARCH_NODES, RESEARCH_NODE_BY_ID, RESEARCH_TIERS,
@@ -147,22 +147,24 @@ def _machinery_discount():
     return base * (1.0 - research_effect("machinery_discount")) * scarcity_cost()
 
 
-def generator_cost(planet):
+def generator_cost(planet, extra=0):
+    """The price of the next one (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["generator_count"]
+    count = planet_state[planet]["generator_count"] + extra
     return math.ceil(
         cfg["generator_base_cost"] * (_cost_growth(cfg, "generator_cost_growth") ** count) * _machinery_discount()
         * factor("generator_cost", planet)
     )
 
 
-def recycler_cost(planet):
+def recycler_cost(planet, extra=0):
+    """The price of the next one (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["recycler_count"]
+    count = planet_state[planet]["recycler_count"] + extra
     return math.ceil(
         cfg["recycler_base_cost"] * (_cost_growth(cfg, "recycler_cost_growth") ** count) * _machinery_discount()
         * factor("recycler_cost", planet)
@@ -180,20 +182,45 @@ def trade_route_cost(planet, destination):
     )
 
 
-def sky_city_local_cost(planet):
+def sky_city_local_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"]
+    count = planet_state[planet]["sky_city_count"] + extra
     return math.ceil(cfg["sky_city_local_base_cost"] * (cfg["sky_city_local_cost_growth"] ** count))
 
 
-def sky_city_mars_cost(planet):
+def sky_city_mars_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"]
+    count = planet_state[planet]["sky_city_count"] + extra
     return math.ceil(cfg["sky_city_mars_base_cost"] * (cfg["sky_city_mars_cost_growth"] ** count))
+
+
+PURCHASE_CAP = 200  # the most "Max" buys in one press
+
+
+def purchase_plan(planet, kind):
+    """(how many, total local cost) for one press of a building's Buy button, by the amount chosen (R4-SO-14).
+    One and Ten are all or nothing; Max is as many as can be paid for now (at least the price of one is shown)."""
+    price = {"generator": generator_cost, "recycler": recycler_cost, "sky": sky_city_local_cost}[kind]
+    step = prefs["buy_step"]
+    if step == 1:
+        return 1, price(planet)
+    if step > 1:
+        return step, sum(price(planet, i) for i in range(step))
+    have = planet_state[planet]["resource_count"]
+    mars = planet_state["Mars"]["resource_count"]
+    count = total = mars_total = 0
+    while count < PURCHASE_CAP:
+        next_total = total + price(planet, count)
+        if kind == "sky":
+            mars_total += sky_city_mars_cost(planet, count)
+        if next_total > have or (kind == "sky" and mars_total > mars):
+            break
+        total, count = next_total, count + 1
+    return (count, total) if count else (1, price(planet))
 
 
 def research_fund_cost():
@@ -266,8 +293,10 @@ def update_generator_display(planet):
     document.getElementById(_dom_id(planet, "generator-rate")).innerText = str(
         state["generator_count"] * cfg["generator_rate"]
     )
+    count, total = purchase_plan(planet, "generator")
+    what = cfg["generator_singular"] if count == 1 else f"{count} {cfg['generator_plural']}"
     document.getElementById(_dom_id(planet, "buy-generator-button")).innerText = (
-        f"Buy {cfg['generator_singular']} ({generator_cost(planet)} {cfg['resource_name']})"
+        f"Buy {what} ({total} {cfg['resource_name']})"
     )
 
 
@@ -282,8 +311,10 @@ def update_ecology_display(planet):
     document.getElementById(_dom_id(planet, "recycler-rate")).innerText = str(
         round(state["recycler_count"] * cfg["recycler_restore_per_sec"], 2)
     )
+    count, total = purchase_plan(planet, "recycler")
+    what = "Recycler" if count == 1 else f"{count} Recyclers"
     document.getElementById(_dom_id(planet, "buy-recycler-button")).innerText = (
-        f"Build Recycler ({recycler_cost(planet)} {cfg['resource_name']})"
+        f"Build {what} ({total} {cfg['resource_name']})"
     )
 
     status = document.getElementById(_dom_id(planet, "ecology-status"))
@@ -335,9 +366,11 @@ def update_sky_city_display(planet):
 
     document.getElementById(_dom_id(planet, "sky-city-count")).innerText = str(state["sky_city_count"])
     document.getElementById(_dom_id(planet, "sky-city-bonus")).innerText = str(bonus_pct)
+    count, total = purchase_plan(planet, "sky")
+    what = "Sky City" if count == 1 else f"{count} Sky Cities"
+    mars = sum(sky_city_mars_cost(planet, i) for i in range(count))
     document.getElementById(_dom_id(planet, "buy-sky-city-button")).innerText = (
-        f"Build Sky City ({sky_city_local_cost(planet)} {cfg['resource_name']} "
-        f"+ {sky_city_mars_cost(planet)} {PLANETS['Mars']['resource_name']})"
+        f"Build {what} ({total} {cfg['resource_name']} + {mars} {PLANETS['Mars']['resource_name']})"
     )
 
 

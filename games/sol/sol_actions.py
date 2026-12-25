@@ -10,8 +10,8 @@ from sol_ft import factor, on_world_reset
 from sol_charter import stamp_bonus
 from sol_econ import (
     _forget_close_call_history, _recompute_research, _update_travel_progress, _yield_multiplier,
-    current_trade_destination, generator_cost, other_real_planets, recycler_cost, research_node_cost,
-    research_node_status, sky_city_local_cost, sky_city_mars_cost, trade_route_cost, update_ecology_display,
+    current_trade_destination, other_real_planets, purchase_plan, research_node_cost,
+    research_node_status, sky_city_mars_cost, trade_route_cost, update_ecology_display,
     update_generator_display, update_resource_display, update_sky_city_display, update_terraform_display,
     update_trade_display, update_travel_display,
 )
@@ -106,11 +106,11 @@ def _mine(planet, event=None):
 def _buy_generator(planet):
     state = planet_state[planet]
     button = document.getElementById(_dom_id(planet, "buy-generator-button"))
-    cost = generator_cost(planet)
+    count, cost = purchase_plan(planet, "generator")
     if state["resource_count"] >= cost:
         state["resource_count"] -= cost
-        state["generator_count"] += 1
-        runstate.lifetime_generators_built += 1
+        state["generator_count"] += count
+        runstate.lifetime_generators_built += count
         runstate.any_generator_ever_built = True
         update_resource_display(planet)
         update_generator_display(planet)
@@ -123,11 +123,11 @@ def _buy_generator(planet):
 def _buy_recycler(planet):
     state = planet_state[planet]
     button = document.getElementById(_dom_id(planet, "buy-recycler-button"))
-    cost = recycler_cost(planet)
+    count, cost = purchase_plan(planet, "recycler")
     if state["resource_count"] >= cost:
         state["resource_count"] -= cost
-        state["recycler_count"] += 1
-        runstate.lifetime_recyclers_built += 1
+        state["recycler_count"] += count
+        runstate.lifetime_recyclers_built += count
         update_resource_display(planet)
         update_ecology_display(planet)
         update_terraform_display(planet)
@@ -162,13 +162,13 @@ def _buy_sky_city(planet):
     state = planet_state[planet]
     mars_state = planet_state["Mars"]
     button = document.getElementById(_dom_id(planet, "buy-sky-city-button"))
-    local_cost = sky_city_local_cost(planet)
-    mars_cost = sky_city_mars_cost(planet)
+    count, local_cost = purchase_plan(planet, "sky")
+    mars_cost = sum(sky_city_mars_cost(planet, i) for i in range(count))
     if state["resource_count"] >= local_cost and mars_state["resource_count"] >= mars_cost:
         state["resource_count"] -= local_cost
         mars_state["resource_count"] -= mars_cost
-        state["sky_city_count"] += 1
-        runstate.lifetime_sky_cities_built += 1
+        state["sky_city_count"] += count
+        runstate.lifetime_sky_cities_built += count
         update_resource_display(planet)
         update_resource_display("Mars")
         update_sky_city_display(planet)

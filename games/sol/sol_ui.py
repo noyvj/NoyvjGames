@@ -10,7 +10,7 @@ from sol_actions import _travel_to
 from sol_charter import stamp_bonus
 from sol_codex import goals_list
 from sol_econ import (
-    _yield_multiplier, generator_cost, production_multiplier, recycler_cost, research_node_cost, research_node_status,
+    _yield_multiplier, production_multiplier, purchase_plan, research_node_cost, research_node_status,
     update_resource_display,
 )
 from sol_overview import update_overview_display
@@ -79,8 +79,8 @@ def _world(planet):
         "generatorName": cfg["generator_singular"],
         "generatorRate": cfg["generator_rate"],
         "recyclerRate": cfg["recycler_restore_per_sec"],
-        "generatorCost": generator_cost(planet),
-        "recyclerCost": recycler_cost(planet),
+        "generatorCost": purchase_plan(planet, "generator")[1],
+        "recyclerCost": purchase_plan(planet, "recycler")[1],
         "sources": sources,
         "rate": sum(value for _label, value in sources),
     }
