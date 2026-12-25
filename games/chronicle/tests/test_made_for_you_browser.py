@@ -38,3 +38,19 @@ def test_goals_strip_shows_three_and_a_tap_goes_there(base, width, height):
         assert page.locator("#goals-strip").bounding_box()["height"] < 130
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_welcome_back_card_shows_only_with_progress(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        assert page.locator("#welcome-card").is_hidden()
+        page.evaluate("""localStorage.setItem('chronicle:state', JSON.stringify({schema: 3,
+            sets: {'presidents-sample': {learned: ['e-washington-oath']}}}))""")
+        page.reload()
+        page.wait_for_function("!document.querySelector('#welcome-card').hidden", timeout=90000)
+        assert "where you left off" in page.inner_text("#welcome-where")
+        assert page.locator("#welcome-next button").count() == 3 and no_sideways_scroll(page)
+        page.click("#welcome-close-button")
+        assert page.locator("#welcome-card").is_hidden() and page.page_errors == []
+        browser.close()

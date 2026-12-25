@@ -29,6 +29,6 @@ No `pc.html`: `app-5-kit.js` sets `html[data-layout]` to `pc` (900px+ with a mou
 - Engine: read-only `lanes`, `card`, `index`; `note_add`, `note_delete`, `mark_add`, `mark_remove`, `pin`. View keys `notes marks pins`; save keys the same, only when non-empty. **Never give out an unfound moment's date or source titles** (`study.card` gives publishers only).
 - Tests: `tests/test_study.py`, `tests/test_extras_browser.py`.
 
-## Made for you (R4-CLP, 2026-12-26)
+## Made for you (R4-CLP, 2026-12-25)
 - Later engine features live in modules listed in `EXTRAS` (game.py); each has `ACTIONS`, `READERS`, `view(cset)`, `saved()`, `merge(data)`. A save key appears only when non-empty. Page: `app-23-*.js` onward, styles in `made.css`; `A.panel(button, panel, draw)` opens a panel, `A.button(...)` makes a redraw-safe button.
 - Every exercise counts: `progress.record(kind, id)` (the practice ledger) feeds the "things I understand" total (CLP-27).

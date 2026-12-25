@@ -14,3 +14,4 @@ html { scroll-padding-top: 7rem; }
   .goals-strip li { flex: 1 1 0; }
   .goals-strip .goal-btn { font-size: 0.72rem; line-height: 1.2; }
 }
+.welcome-next { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }

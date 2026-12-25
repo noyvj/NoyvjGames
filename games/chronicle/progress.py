@@ -4,7 +4,7 @@
 The ledger only ever grows: a solve is recorded under its own id, a repeat adds nothing, and a merge unions."""
 
 from actions import _set_for
-from core import HELP, S, SETS, SET_ORDER, _counts, _prog
+from core import HELP, MODE_LABELS, S, SETS, SET_ORDER, _counts, _prog
 from setdata import year_of
 
 KINDS = ("logic", "drill", "chain", "case", "class", "pair", "dig")
@@ -81,10 +81,34 @@ def goals(cset):
     return out
 
 
+def where(cset):
+    """Where the player is: the mode and the board in play, for the welcome-back card."""
+    mode = S["settings"].get("mode", "timeline")
+    session = {"timeline": S["session"], "web": S["wsession"], "myth": S["msession"], "account": S["asession"],
+               "decision": S["dsession"]}.get(mode)
+    part = None
+    if session and session.get("set") == cset.id:
+        if mode == "timeline":
+            item = cset.section(session["section"])
+        elif mode == "web":
+            item = cset.web_chapter(session["chapter"])
+        elif mode == "myth":
+            item = cset.myth_chapter(session["chapter"])
+        elif mode == "account":
+            item = cset.account(session["account"])
+            item = {"title": cset.events[item["event"]]["title"]} if item else None
+        else:
+            item = cset.decision(session["decision"])
+            item = {"title": "a choice faced by %s" % item["who"]} if item else None
+        part = item["title"] if item else None
+    text = MODE_LABELS[mode] if mode in MODE_LABELS else MODE_LABELS["timeline"]
+    return "%s, \u201c%s\u201d, in %s" % (text, part, cset.title) if part else "%s in %s" % (text, cset.title)
+
+
 def view(cset):
     counts = {k: count(k) for k in KINDS if count(k)}
     words = ["%d %s%s" % (n, KIND_WORDS[k], "" if n == 1 else "s") for k, n in counts.items()]
-    return {"goals": goals(cset), "understood": dict(understood(), counts=counts, words=", ".join(words))}
+    return {"goals": goals(cset), "where": where(cset), "understood": dict(understood(), counts=counts, words=", ".join(words))}
 
 
 def saved():

@@ -82,6 +82,24 @@
     $("mode-tabs").scrollIntoView({ block: "start" });
   }
 
+  // shown once per visit, only to someone who arrived with progress already made
+  var welcomed = null;
+  A.hooks.push(function () {
+    if (!A.engineReady || welcomed !== null || !A.view || !A.view.understood) return;
+    welcomed = A.view.understood.total > 0;
+    if (!welcomed) return;
+    $("welcome-where").textContent = "Here is where you left off: " + A.view.where + ".";
+    var box = clear($("welcome-next"));
+    A.view.goals.forEach(function (g) {
+      var li = el("li");
+      li.appendChild(button(g.text, "welcome-" + g.id, function () { closeWelcome(); goTo(g.mode); }));
+      box.appendChild(li);
+    });
+    $("welcome-card").hidden = false;
+  });
+  function closeWelcome() { $("welcome-card").hidden = true; }
+  $("welcome-close-button").addEventListener("click", function () { closeWelcome(); $("mode-tabs").querySelector("[aria-selected='true']").focus(); });
+
   // what the other parts use (see the File map in CLAUDE.md)
   A.panel = panel; A.button = button; A.goTo = goTo;
 })();

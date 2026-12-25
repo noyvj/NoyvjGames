@@ -86,3 +86,13 @@ def test_there_are_always_three_goals_and_they_follow_what_is_open(p, g, sample)
     prog["decided"].update({d["id"]: {"picked": d["chosen"]} for d in sample.decisions})
     goals = p.call("boot")["view"]["goals"]
     assert [x["id"] for x in goals] == ["review", "day", "again"]
+
+
+# ---- CLP-13: welcome back --------------------------------------------------------------------------------------------
+
+def test_the_view_says_where_you_are_in_each_mode_without_dates(p, g, sample):
+    assert p.call("boot")["view"]["where"] == "Timeline, \u201cFounding years\u201d, in American presidents (sample)"
+    S["sets"][sample.id]["learned"] |= set(sample.events)
+    for mode, start in (("web", None), ("myth", None), ("account", None), ("decision", None), ("review", None)):
+        where = p.call("mode", mode=mode)["view"]["where"]
+        assert where.endswith("American presidents (sample)") and "186" not in where and "18" + "03" not in where
