@@ -768,6 +768,11 @@
        "n": "Gd2",
        "text": "**Grid: delete four functions that only tests use (listed in `games/grid/QA-NOTES.md`)?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "Dr9",
+       "text": "**Drift: edited or very old saves are now limited to 5,000 rounds so the page cannot freeze. OK?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

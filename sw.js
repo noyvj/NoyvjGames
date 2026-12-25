@@ -521,6 +521,7 @@ const PRECACHE_URLS = [
   "games/continuum/lantern.js",
   "games/continuum/lantern.py",
   "games/continuum/sprints.py",
+  "games/drift/modules.json",
   "games/drift/drift_civics.py",
   "games/drift/drift_community.py",
   "games/trade-empire/galaxy3d.js",

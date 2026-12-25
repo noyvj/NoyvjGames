@@ -6945,7 +6945,7 @@
     },
     {
      "path": "games/drift/boot.js",
-     "bytes": 5824,
+     "bytes": 6260,
      "precached": true
     },
     {
@@ -6995,7 +6995,7 @@
     },
     {
      "path": "games/drift/drift_archive.py",
-     "bytes": 9987,
+     "bytes": 10535,
      "precached": true
     },
     {
@@ -7010,12 +7010,12 @@
     },
     {
      "path": "games/drift/drift_civics.py",
-     "bytes": 26192,
+     "bytes": 26154,
      "precached": true
     },
     {
      "path": "games/drift/drift_collection.py",
-     "bytes": 25499,
+     "bytes": 25531,
      "precached": true
     },
     {
@@ -7025,7 +7025,7 @@
     },
     {
      "path": "games/drift/drift_decisions.py",
-     "bytes": 10692,
+     "bytes": 10732,
      "precached": true
     },
     {
@@ -7035,8 +7035,9 @@
     },
     {
      "path": "games/drift/drift_district.py",
-     "bytes": 9699,
-     "precached": true
+     "bytes": 9732,
+     "precached": true,
+     "pack": "district"
     },
     {
      "path": "games/drift/drift_dual.py",
@@ -7045,7 +7046,7 @@
     },
     {
      "path": "games/drift/drift_extras.py",
-     "bytes": 11086,
+     "bytes": 12338,
      "precached": true
     },
     {
@@ -7055,12 +7056,12 @@
     },
     {
      "path": "games/drift/drift_grants.py",
-     "bytes": 4581,
+     "bytes": 4647,
      "precached": true
     },
     {
      "path": "games/drift/drift_handlers.py",
-     "bytes": 28718,
+     "bytes": 28679,
      "precached": true
     },
     {
@@ -7075,17 +7076,17 @@
     },
     {
      "path": "games/drift/drift_loading.py",
-     "bytes": 13604,
+     "bytes": 13698,
      "precached": true
     },
     {
      "path": "games/drift/drift_mentor.py",
-     "bytes": 5306,
+     "bytes": 5363,
      "precached": true
     },
     {
      "path": "games/drift/drift_messages.py",
-     "bytes": 26466,
+     "bytes": 26455,
      "precached": true
     },
     {
@@ -7095,7 +7096,7 @@
     },
     {
      "path": "games/drift/drift_newsview.py",
-     "bytes": 8330,
+     "bytes": 8220,
      "precached": true
     },
     {
@@ -7125,12 +7126,12 @@
     },
     {
      "path": "games/drift/drift_report.py",
-     "bytes": 10802,
+     "bytes": 10687,
      "precached": true
     },
     {
      "path": "games/drift/drift_rules.py",
-     "bytes": 40600,
+     "bytes": 40857,
      "precached": true
     },
     {
@@ -7140,7 +7141,7 @@
     },
     {
      "path": "games/drift/drift_savestate.py",
-     "bytes": 14781,
+     "bytes": 16027,
      "precached": true
     },
     {
@@ -7155,12 +7156,12 @@
     },
     {
      "path": "games/drift/drift_settings.py",
-     "bytes": 8082,
+     "bytes": 7887,
      "precached": true
     },
     {
      "path": "games/drift/drift_slots.py",
-     "bytes": 3712,
+     "bytes": 3610,
      "precached": true
     },
     {
@@ -7180,7 +7181,7 @@
     },
     {
      "path": "games/drift/drift_undo.py",
-     "bytes": 17101,
+     "bytes": 18113,
      "precached": true
     },
     {
@@ -7200,17 +7201,22 @@
     },
     {
      "path": "games/drift/game.py",
-     "bytes": 11610,
+     "bytes": 11588,
      "precached": true
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 59122,
+     "bytes": 59087,
      "precached": true
     },
     {
      "path": "games/drift/legacy.js",
      "bytes": 979,
+     "precached": true
+    },
+    {
+     "path": "games/drift/modules.json",
+     "bytes": 210,
      "precached": true
     },
     {
@@ -7225,7 +7231,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 63212,
+     "bytes": 63177,
      "precached": true
     },
     {
@@ -7593,7 +7599,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15311671,
+   "bytes": 15316252,
    "bytes_complete": true
   },
   "champ-de-mots": {
