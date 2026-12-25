@@ -3,6 +3,7 @@
 // offline-manifest.json) or the page cannot import it.
 const HERD_PY_MODULES = [
   "herd_rules.py",
+  "herd_nature.py",
   "herd_runstate.py",
   "herd_util.py",
   "herd_modifiers.py",
@@ -49,6 +50,7 @@ const HERD_PY_MODULES = [
   "herd_handlers_modes.py",
   "herd_watch.py",
   "herd_desk.py",
+  "herd_more.py",
 ];
 
 async function main() {
@@ -90,6 +92,14 @@ async function main() {
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
   await pyodide.runPythonAsync(code);
+
+  // R4-PH: the More to do panel (field notebook and the rest), added after the game so the page is ready.
+  ["more-panel.js", "more.js"].forEach((src) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false; // the shell before the tabs
+    document.body.appendChild(script);
+  });
 
   if (window.GameTutorial) {
     GameTutorial.init(herdTutorialSteps(),{ gameId: "herd" });

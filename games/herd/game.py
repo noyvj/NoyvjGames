@@ -60,6 +60,7 @@ from herd_handlers_panels import (
 # ---------------------------------------------------------------------------
 _PART_NAMES = (
     "herd_rules",
+    "herd_nature",
     "herd_runstate",
     "herd_util",
     "herd_modifiers",
@@ -106,6 +107,7 @@ _PART_NAMES = (
     "herd_handlers_modes",
     "herd_watch",
     "herd_desk",
+    "herd_more",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
 _LIVE = frozenset(runstate.LIVE_NAMES)
