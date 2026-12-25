@@ -47,3 +47,46 @@ def grove_add(section, item, limit=400):
 def grove_opened(activity_id):
     if isinstance(activity_id, str) and activity_id:
         grove_add("opened", activity_id[:30])
+
+
+# --- R4-PC-2: the Night Forest ----------------------------------------------------------------------------------------
+NIGHT_ANIMALS = (
+    ("\U0001F989", "tawny owl"), ("\U0001F987", "bat"), ("\U0001F994", "hedgehog"), ("\U0001F9A1", "badger"),
+    ("\U0001F98B", "hawk moth"), ("\U0001F438", "toad"), ("\U0001F426", "nightjar"), ("\U0001F401", "dormouse"),
+)
+
+
+def night_on():
+    return grove_get("night_on", False)
+
+
+def set_night(on):
+    grove_set("night_on", bool(on))
+
+
+def night_animal(index):
+    return NIGHT_ANIMALS[index % len(NIGHT_ANIMALS)]
+
+
+def night_seen():
+    seen = grove_get("night_seen", [])
+    return [animal for animal in NIGHT_ANIMALS if animal[1] in seen]
+
+
+def meet_night_animal(index):
+    """By night, looking at a plot with wildlife files its animal in the log."""
+    if night_on():
+        grove_add("night_seen", night_animal(index)[1])
+
+
+def night_log_line():
+    seen = night_seen()
+    if not seen and not night_on():
+        return ""
+    names = " ".join(f"{icon} {name}" for icon, name in seen) if seen else "none yet"
+    return f"\nNight animals ({len(seen)}/{len(NIGHT_ANIMALS)}): {names}"
+
+
+def night_json():
+    seen = {name for _icon, name in night_seen()}
+    return json.dumps({"on": night_on(), "animals": [{"icon": i, "name": n, "seen": n in seen} for i, n in NIGHT_ANIMALS]})

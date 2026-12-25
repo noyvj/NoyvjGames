@@ -3,6 +3,7 @@
 from js import document
 
 import canopy_runstate as runstate
+from canopy_journal import night_log_line
 from canopy_forestlog import WILDLIFE_SPECIES, _rare_entry, forest_log_lines, species_seen, wildlife_fact_cards
 from canopy_ghost import (
     GHOST_PREF_KEY, ghost_chart_points, ghost_enabled, ghost_note_text, site_median_note_text, site_median_points,
@@ -234,6 +235,7 @@ def render_forest_log_panels():
             "Species seen ({}/{}): ".format(len(seen), len(WILDLIFE_SPECIES))
             + (" ".join(f"{icon} {name}" for icon, name in seen) if seen else "none yet")
         )
+        head += night_log_line()  # R4-PC-2
         rare_head = "\nRare sightings ({}/{}): ".format(len(runstate.rare_wildlife_found), len(RARE_WILDLIFE)) + (
             " ".join(f"{_rare_entry(r)[1]} {_rare_entry(r)[2]}" for r in runstate.rare_wildlife_found)
             if runstate.rare_wildlife_found else "none yet"

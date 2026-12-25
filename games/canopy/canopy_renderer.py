@@ -7,6 +7,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import canopy_runstate as runstate
+from canopy_journal import meet_night_animal, night_animal, night_on
 from canopy_desktop import seed_tray
 from canopy_achievements import _sync_earned_and_toast, update_achievements_display
 from canopy_almanac import _ghost_stag_plot_index, render_almanac, render_forest_title
@@ -254,6 +255,7 @@ def render_grid():
     # suite has no CSS engine to catch a purely visual layout bug like
     # this one.
     grid_el.style.gridTemplateColumns = f"repeat({runstate.GRID_COLS}, 1fr)"
+    night = night_on()  # R4-PC-2
     heart_aura = _heart_tree_aura()
     stag_plot = _ghost_stag_plot_index() if "ghost_stag" in runstate.rare_wildlife_found else None
     poacher_plot = _active_poacher_plot()
@@ -340,6 +342,10 @@ def render_grid():
         if plot.index == stag_plot:  # GB-20
             tile.className += " plot-ghost-stag"
             tile.appendChild(_make_tile_mark("ghost-stag-mark", "\U0001F98C"))
+        if night and plot.has_wildlife() and plot.state in ACCRUING_STATES:  # R4-PC-2
+            icon, name = night_animal(plot.index)
+            tile.appendChild(_make_tile_mark("night-mark", icon))
+            tile.title += f" \u2014 by night: a {name}"
         tile.style.backgroundColor = plot_display_color(plot)
         if ui_pref(UI_PREF_SPRITES_OFF) != "true":  # B-17: a small tree drawn in CSS behind the icon
             tile.appendChild(_make_tile_mark(f"tile-sprite tile-sprite--{sprite_kind(plot)}", ""))
@@ -907,6 +913,7 @@ def render():
     root = getattr(document, "documentElement", None)  # R4-PC-3
     if root is not None and hasattr(root, "setAttribute"):
         root.setAttribute("data-quiet", "true" if runstate.quiet_grove else "false")
+        root.setAttribute("data-night", "true" if night_on() else "false")  # R4-PC-2
     render_grid()
     render_panel()
     render_plot_note_input()  # B-24
@@ -962,5 +969,7 @@ def select_plot(index):
     runstate.selected_index = index
     remember_last_plot()  # R4-CAMO-4
     emit_event("select", index)
+    if 0 <= index < len(runstate.plots) and runstate.plots[index].has_wildlife() and runstate.plots[index].state in ACCRUING_STATES:
+        meet_night_animal(index)  # R4-PC-2
     _announce(selection_announcement(index))  # B-7: say which plot is now selected and what keys act on it
     render()
