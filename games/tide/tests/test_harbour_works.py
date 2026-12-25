@@ -252,3 +252,24 @@ def test_sea_fog_clears_row_by_row_with_buoys(game_env):
     assert m.fogged_rows(state) == [3, 4, 5]
     state.heritage["lighthouse"] = "protected"
     assert m.fogged_rows(state) == []
+
+
+def test_every_radio_story_path_reaches_an_ending(game_env):
+    m = game_env.module
+    reached = set()
+    for node, (_s, _t, replies) in m.NODES.items():
+        assert all(n in m.NODES for _r, n in replies)
+
+    def walk(node, seen):
+        assert node not in seen
+        if not m.NODES[node][2]:
+            reached.add(node)
+        for _r, n in m.NODES[node][2]:
+            walk(n, seen | {node})
+
+    walk("start", set())
+    assert reached == set(m.ENDINGS) and len(reached) == 3
+    for index in (0, 1, 0, 0, 0, 0):
+        click(game_env, "radio:reply", str(index))
+    assert m.radio_path(game_env.state)[1] == "light"
+    assert m.get_state()["harbour"]["radio"][0] == "start"
