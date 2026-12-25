@@ -160,6 +160,18 @@ DECORATORS.append(goals_watch)
 
 
 # ---- R4-PI-11 shell shelf -------------------------------------------------------
+def collect_shells(state):
+    """Each waiting storm leaves the next shell of its kind that is not on the shelf yet."""
+    for kind in state.harbour.pop("storm_wrack", []):
+        for name in SHELL_NAMES.get(kind, ()):
+            if keep_add("shells", name):
+                state._log_ticker(f"After the storm a shell washed up: {name}.")
+                break
+
+
+DECORATORS.append(collect_shells)
+
+
 def shells_body(state):
     have = keep_ids("shells")
     shelves = []

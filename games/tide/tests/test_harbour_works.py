@@ -302,7 +302,8 @@ def test_each_storm_kind_leaves_the_next_shell_in_order(game_env):
     state.set_storm_mode(True)
     for _ in range(10):
         state.advance_season()
-    assert len(state.storm_log) == 2
+    assert len(state.storm_log) == 2 and m.keep_ids("shells") == []  # nothing until the live town is drawn
+    m.render()
     assert m.keep_ids("shells") == ["Deep-grey ark shell", "Black horse mussel"]  # undefended: both breached
 
 

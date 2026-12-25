@@ -121,6 +121,13 @@ SHELL_NAMES = {
 SHELL_IDS = tuple(name for names in SHELL_NAMES.values() for name in names)
 
 
+def _clean_pending(value):
+    return [v for v in value if v in SHELL_NAMES][:20] if isinstance(value, list) else []
+
+
+field("storm_wrack", [], _clean_pending)  # storms whose shell is not on the shelf yet
+
+
 # R4-PI-13: the one-off water boost for solving the acid balance board.
 ACID_BOOST = 2.0
 field("acid_boost", False, c_bool)
@@ -421,15 +428,11 @@ class SettlementCoastMixin:
         return True
 
     # ---- R4-PI-11 shell shelf ------------------------------------------------
-    def wash_up_shell(self):
-        """After a storm: the next shell of that storm's kind that is not on the shelf yet."""
-        if not self.storm_log or self.storm_log[-1]["season"] != self.season:
-            return None
-        for name in SHELL_NAMES.get(self.last_storm_result, ()):
-            if keep_add("shells", name):
-                self._log_ticker(f"After the storm a shell washed up: {name}.")
-                return name
-        return None
+    def note_storm_wrack(self):
+        """After a storm: remember its kind. The shell goes on the shelf when the page next draws the live town, so
+        planner and rival simulations never earn one."""
+        if self.storm_log and self.storm_log[-1]["season"] == self.season:
+            hset(self, "storm_wrack", (hget(self, "storm_wrack") + [self.last_storm_result])[-20:])
 
     def take_acid_boost(self):
         if hget(self, "acid_boost") or not self.extras_ok():
@@ -493,7 +496,7 @@ class SettlementCoastMixin:
             self.funds += earned
             parts["funds"].append(("Tidal power", earned))
         self.check_goals()
-        self.wash_up_shell()
+        self.note_storm_wrack()
         if self.storm_log and self.storm_log[-1]["season"] == self.season:
             self.spend_drain_boost()  # this storm was the "next one"
         return parts
