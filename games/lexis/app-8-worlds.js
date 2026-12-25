@@ -181,4 +181,21 @@
     if (!line.heard) row.appendChild(roomButton("Mark heard", "listen-mark", function () { call("heard", { line: line.id }); }));
     body.appendChild(row);
   };
+  // ---- silent courier (R4-PX-8) ----------------------------------------------------------------
+  roomViews.courier = function (room, body, call) {
+    room.visits.forEach(function (visit) {
+      var card = roomEl("section", "room-card" + (visit.new ? "" : " room-card-done"));
+      card.appendChild(roomButton(visit.label + (visit.new ? "" : " (seen)"), "courier-" + visit.id, function () {
+        call("visit", { visit: visit.id });
+      }));
+      visit.replies.slice().reverse().forEach(function (reply) {
+        var line = roomEl("p", "tally-line");
+        line.appendChild(A.roomMessage(reply.words));
+        line.appendChild(roomEl("span", "note", reply.move));
+        card.appendChild(line);
+      });
+      body.appendChild(card);
+    });
+    body.appendChild(roomEl("p", "note", "It learns new answers as you make contact with planets 2 and 3."));
+  };
 })();
