@@ -16,3 +16,4 @@
 body:has(#game.calm-view) :is(#nuclear-row, #hydro-row, #challenge-panel, #town-panel, #storm-panel, #rnd-panel,
   #newplants-panel, #market-panel, #autopilot-panel, #campaign-panel, #custom-panel, #replay-panel, #compare-panel,
   #neighbours-panel, #dispatch-panel, #plan-table, #fleet-overview, #deck-city, #deck-plants, #deck-play) { display: none !important; }
+.deck-timeline { font-family: monospace; letter-spacing: 0.12em; font-size: 0.95rem; white-space: nowrap; overflow-x: auto; }

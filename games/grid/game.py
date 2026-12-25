@@ -112,6 +112,7 @@ _PART_NAMES = (
     "grid_schematic",
     "grid_realgrid",
     "grid_curve",
+    "grid_timeline",
     "grid_slots",
     "grid_gridley",
     "grid_callouts",

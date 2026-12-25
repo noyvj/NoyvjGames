@@ -62,6 +62,7 @@ const GRID_PY_MODULES = [
   "grid_schematic.py",
   "grid_realgrid.py",
   "grid_curve.py",
+  "grid_timeline.py",
   "grid_slots.py",
   "grid_gridley.py",
   "grid_callouts.py",
