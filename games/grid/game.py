@@ -110,6 +110,7 @@ _PART_NAMES = (
     "grid_restore",
     "grid_help",
     "grid_crew",
+    "grid_priority",
     "grid_files",
     "grid_styles",
     "grid_clever",
