@@ -130,6 +130,7 @@ PRACTICE_MODES = {
     "flow": "Word flow boards",
     "gates": "Grammar rule board",
     "duet": "Two-person translation",
+    "rescue": "Welcome-back walk",
     # FS-17 to FS-22: the six exam formats (formats.py), one ledger entry each
     "clock": "Clock reading",
     "truefalse": "True or false reading",

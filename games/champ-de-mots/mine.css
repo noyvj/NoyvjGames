@@ -71,3 +71,7 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 
 .mine-cheers { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .mine-cheer { padding: 0.3rem 0.65rem; border: 2px solid #d8a73a; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem; background: rgba(216, 167, 58, 0.15); }
+
+#farm .plot.plot--resting { filter: grayscale(0.55) brightness(0.9); border-style: dotted; }
+.mine-welcome { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.mine-welcome p { margin: 0; flex: 1 1 100%; }

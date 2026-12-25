@@ -158,6 +158,14 @@ def farm_filter_count_text():
     return f"Showing {shown} of {total} plots"
 
 
+# fn(plot) -> (css class, tooltip words) or None; the "Made for you" looks add theirs (champ_mine_*)
+PLOT_MARKS = []
+
+
+def _marks_for(plot):
+    return [mark for mark in (fn(plot) for fn in PLOT_MARKS) if mark]
+
+
 def _plot_classes(plot):
     classes = ["plot", f"plot--{plot.stage}"]
     # L16 -- a non-colour cue for the topic type (border style, see style.css).
@@ -182,6 +190,7 @@ def _plot_classes(plot):
         classes.append("plot--amis")
     if not state.is_row_unlocked(plot.sequence):
         classes.append("plot--locked")
+    classes.extend(css for css, _words in _marks_for(plot))
     return " ".join(classes)
 
 
@@ -209,4 +218,5 @@ def _plot_title(plot):
         parts.append(amis_note)
     if is_due(plot, state.current_day):
         parts.append(DUE_NOTE)
+    parts.extend(words for _css, words in _marks_for(plot))
     return " · ".join(parts)
