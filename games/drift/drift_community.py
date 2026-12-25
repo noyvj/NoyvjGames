@@ -5,6 +5,7 @@ from js import document
 
 from drift_civics import ARRIVAL_SHAPES, set_shape
 from drift_model_region import region
+from drift_rules import STRAIN_LEVEL_THRESHOLDS
 
 
 def shape_picker_html():
@@ -33,6 +34,69 @@ def shape_action(shape):
     return f'Arrival shape: {ARRIVAL_SHAPES[shape]["label"]}. {ARRIVAL_SHAPES[shape]["blurb"]}'
 
 
+# ---- DR-2: four short voices about the round just played. Groups, never named people. ----
+def last_round_focus():
+    """The capacity type the last resolved round spent most on, or "" when nothing was bought."""
+    if not region.ledger:
+        return ""
+    row = region.ledger[-1]
+    spent = {key: row.get(key, 0.0) or 0.0 for key in ("housing", "services", "infrastructure")}
+    best = max(spent, key=spent.get)
+    return best if spent[best] > 0 else ""
+
+
+def voices():
+    """[(who, line)] for the last round, from the region's own numbers only (empty before round 2)."""
+    if not region.strain_log:
+        return []
+    strain = region.strain_fraction()
+    critical = strain >= STRAIN_LEVEL_THRESHOLDS[2][0]
+    strained = strain >= STRAIN_LEVEL_THRESHOLDS[1][0]
+    waiting = region.pending_population()
+    focus = last_round_focus()
+    shortfall = max(0.0, region.total_arrivals - region.total_capacity() - region.coverage_bonus())
+
+    if focus == "services":
+        newcomers = "The new classes and job help are opening doors. More of us can start working."
+    elif waiting > 0.3 * max(region.total_arrivals, 1) and focus:
+        newcomers = "The new building helps, but the waiting list for classes did not move."
+    elif strained:
+        newcomers = "Rooms and services are stretched, and some of us are doubling up."
+    elif waiting > 0.3 * max(region.total_arrivals, 1):
+        newcomers = "We are still waiting for language classes and work access."
+    else:
+        newcomers = "Classes and work access are reaching people. A life can be built here."
+
+    if critical:
+        residents = "Clinics and buses are full. Longtime households feel it every day."
+    elif strained:
+        residents = "Queues are longer than before. Is the council building enough?"
+    elif focus in ("housing", "infrastructure"):
+        residents = "The building work is visible, and things on our streets run as usual."
+    else:
+        residents = "Things run as usual, and the region still feels like home."
+
+    if region.integrated_population >= 20:
+        business = "We can hire again: integrated people are working here."
+    elif region.funds < 60:
+        business = "The region has little to spare, so new contracts are slow."
+    else:
+        business = "We would hire more people once they can finish their language and credential steps."
+
+    if shortfall > 0:
+        staff = f"We are about {shortfall:.0f} places short, and that work lands on our desks."
+    elif focus:
+        staff = "This round's plan gave us room to keep up with caseloads."
+    else:
+        staff = "Caseloads are manageable, but nothing new was funded this round."
+    return [("Newcomers", newcomers), ("Long-time residents", residents),
+            ("Local business owners", business), ("City staff", staff)]
+
+
+def voices_html():
+    return "".join(f'<p class="voice-line"><strong>{who}:</strong> {line}</p>' for who, line in voices())
+
+
 def _fill(element_id, html):
     element = document.getElementById(element_id)
     element.innerHTML = html
@@ -41,3 +105,6 @@ def _fill(element_id, html):
 
 def render_community():
     _fill("shape-picker", shape_picker_html())
+    spoken = voices_html()
+    document.getElementById("voices-body").innerHTML = spoken
+    document.getElementById("voices-box").hidden = not spoken

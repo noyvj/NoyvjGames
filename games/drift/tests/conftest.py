@@ -42,6 +42,8 @@ ELEMENT_IDS = [
     "legacy-capacity",
     "atlas-status",
     "shape-picker",
+    "voices-box",
+    "voices-body",
     "region-week-button",
     "scenario-toggle-button",
     "slot-bar",

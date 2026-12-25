@@ -369,3 +369,6 @@ html.reduce-motion .lucky-break { animation: none; }
 /* AN-17: Hard leaves out the two planning boxes. */
 html[data-drift-difficulty="hard"] details:has(> #forecast-display),
 html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; }
+
+/* R4-DR-2: the four voices after a round. */
+#voices-body .voice-line { margin: 0.35rem 0; font-size: 0.85rem; line-height: 1.45; }

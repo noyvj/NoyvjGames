@@ -49,7 +49,7 @@
     "topbar": [".hub-back-link", "h1", ".game-toolbar"],
     "stagebar": [],
     "stage": [".region-visual", "#status", "#non-visual-tables", "#pressure", "#integration", "#wellbeing"],
-    "side": ["#difficulty-slot", "#advance-round-button", "#decision-card", "#coda-button", "#townview-toggle-button", "#atlas-status", "#shape-picker", "#capacity", "#round-tools", "#civic-tools", "#neighbor-panel", "#capacity-tools", "#slot-bar"],
+    "side": ["#difficulty-slot", "#advance-round-button", "#decision-card", "#coda-button", "#townview-toggle-button", "#atlas-status", "#shape-picker", "#voices-box", "#capacity", "#round-tools", "#civic-tools", "#neighbor-panel", "#capacity-tools", "#slot-bar"],
     "hidden": ["#round-display", "#funds-display", "#total-capacity-display"]
   },
   "readouts": [
