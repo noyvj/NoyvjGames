@@ -49,6 +49,7 @@ const CANOPY_PY_MODULES = [
   "canopy_handlers_core.py",
   "canopy_handlers_panels.py",
   "canopy_handlers_modes.py",
+  "canopy_handlers_extra.py",
   "canopy_loading.py",
   "canopy_tick.py",
   "canopy_setup.py",
@@ -95,6 +96,20 @@ function watchWildlifeLog(pyodide) {
   });
 }
 
+// Page-only features (both layouts), loaded once the game has drawn. Each file builds its own controls.
+const CANOPY_EXTRA_SCRIPTS = [
+  "paint.js",
+];
+
+function loadExtraScripts() {
+  CANOPY_EXTRA_SCRIPTS.forEach((src) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false;
+    document.body.appendChild(script);
+  });
+}
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
@@ -135,6 +150,7 @@ async function main() {
   await pyodide.runPythonAsync(code);
   readLiveBiomass(pyodide);
   watchWildlifeLog(pyodide);
+  loadExtraScripts();
 
   if (window.GameTutorial) {
     GameTutorial.init(window.CANOPY_PC_TUTORIAL_STEPS || CANOPY_TUTORIAL_STEPS, { gameId: "canopy" });

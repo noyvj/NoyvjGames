@@ -65,6 +65,7 @@ _PART_NAMES = (
     "canopy_handlers_core",
     "canopy_handlers_panels",
     "canopy_handlers_modes",
+    "canopy_handlers_extra",
     "canopy_loading",
     "canopy_tick",
     "canopy_setup",

@@ -1,0 +1,28 @@
+"""Button handlers added after the first set (R4): the paint tool and other actions that redraw the forest."""
+
+import canopy_runstate as runstate
+from canopy_handlers_core import on_clear, on_replant
+from canopy_handlers_panels import on_adopt_plot
+from canopy_renderer import render
+from canopy_survey import _survey_find, survey_queue
+
+
+def paint_plot(kind, index):
+    """R4-CA-6: the paint tool's one stroke: Clear, Replant or Adopt on one main-forest plot, by the same rules as the
+    buttons. Returns True when the plot changed (or, in Survey mode, when the plan did)."""
+    if kind not in ("clear", "replant", "adopt") or isinstance(index, bool) or not isinstance(index, int):
+        return False
+    if not 0 <= index < len(runstate.plots) or runstate.plots[index].blocked:
+        return False
+    runstate.selected_index = index
+    before = (runstate.plots[index].state, runstate.adopted_plot_index, len(survey_queue))
+    if kind == "clear" and not (runstate.survey_mode and _survey_find("clear", index)):
+        on_clear()
+    elif kind == "replant" and not (runstate.survey_mode and _survey_find("replant", index)):
+        on_replant()
+    elif kind == "adopt" and runstate.adopted_plot_index != index:
+        on_adopt_plot()
+    changed = before != (runstate.plots[index].state, runstate.adopted_plot_index, len(survey_queue))
+    if not changed:
+        render()  # still move the cursor to the plot that was touched
+    return changed

@@ -757,3 +757,9 @@ html[data-season="winter"] .ambient-bg { filter: hue-rotate(35deg) saturate(0.55
 /* R4-CA-4: the Boreal and Tropical regions (built by render_biome_sections in canopy_regions.py) */
 .biome-cause, .biome-wildlife { font-size: 0.9rem; line-height: 1.4; }
 #finds-shelf { columns: 2; font-size: 0.85rem; margin: 0.3rem 0 0; }
+
+/* R4-CA-6: paint tool */
+.paint-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.5rem; }
+.paint-button { min-height: 44px; min-width: 44px; }
+.paint-button[aria-pressed="true"] { outline: 3px solid currentColor; font-weight: 700; }
+.plot-grid--painting { cursor: crosshair; }
