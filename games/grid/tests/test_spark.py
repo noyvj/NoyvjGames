@@ -14,7 +14,7 @@ def test_its_lights_follow_the_grid_and_have_text(game_env):
     assert m.spark_mood(state) == "delighted"
     state.plant_counts["coal"] = 9
     assert m.spark_mood(state) == "content"
-    state.round_number, state.last_event = 3, {"type": "brownout"}
+    state.round_number, state.last_event = 3, {"type": "brownout", "revenue_loss": 5.0, "severity": 0.2}
     assert m.spark_mood(state) == "worried"
     m.render()
     assert 'aria-label="Spark flashes red' in notices(game_env)
