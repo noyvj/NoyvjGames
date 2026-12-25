@@ -89,3 +89,6 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 .mine-bignumber { font-size: 2.4rem; font-weight: 800; text-align: center; margin: 0.2rem 0; }
 
 .mine-road { font-size: 1.05rem; line-height: 1.6; overflow-wrap: anywhere; text-align: center; }
+
+.mine-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.mine-suggest p { margin: 0; flex: 1 1 100%; }

@@ -156,6 +156,7 @@ _PART_NAMES = (
     "champ_mine_badges",
     "champ_mine_phrases",
     "champ_mine_path",
+    "champ_mine_guide",
     "champ_renderer",
     "champ_desk",
     "champ_setup",
