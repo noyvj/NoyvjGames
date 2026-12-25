@@ -93,3 +93,18 @@ def test_zoning_cuts_damage_and_slows_growth_without_moving_anyone(game_env):
     state.population = 200
     state._update_population()
     assert state.displaced_total >= 0 and state.growth_room()[0] == state.housing_capacity() - 22
+
+
+def test_sand_brings_a_lost_row_back_only_for_a_few_seasons(game_env):
+    state = game_env.state
+    state.sea_level = 16.0  # row 6 (index 5) is under on the open coast
+    lost = state.sandable_rows()
+    assert lost and state.row_lost(lost[-1])
+    dry = state.rows_dry_count()
+    assert state.nourish(lost[-1]) and state.funds == 230
+    assert state.rows_dry_count() == dry + 1 and not state.row_lost(lost[-1])
+    game_env.module.render()
+    assert "restored with sand" in state.coastline_description()
+    for _ in range(3):
+        state.advance_season()
+    assert state.row_lost(lost[-1]) and "sand" not in state.harbour

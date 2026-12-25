@@ -205,7 +205,9 @@ class SettlementTownMixin:
     # ---- D1 managed retreat ------------------------------------------
     def row_lost(self, row):
         """True for a flooded row and for one given up by managed retreat."""
-        return row in self.retreat_rows or tile_row_state(row, self.sea_level, self.coastline) == FLOODED
+        if row in self.retreat_rows:
+            return True
+        return not self.sanded(row) and tile_row_state(row, self.sea_level, self.coastline) == FLOODED
 
     def next_retreat_row(self):
         for row in range(COASTLINE_ROWS - 1, -1, -1):

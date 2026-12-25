@@ -567,3 +567,6 @@ html[data-theme="light"] .fish-warning-banner { color: #5c3d00; }
 html[data-theme="light"] .run-code-text,
 html[data-theme="light"] .run-code-input,
 html[data-theme="light"] .daily-date { background: #ffffff; color: #1a2240; border-color: rgba(70, 95, 170, 0.5); }
+
+/* R4-TI-8: a row held up with trucked-in sand (dots, not colour alone). */
+.coastline-tile.coastline-sand { background-image: radial-gradient(#8a6d2f 18%, transparent 20%); background-size: 6px 6px; background-color: #d9bf7f; }

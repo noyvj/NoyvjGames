@@ -3,7 +3,7 @@ tide_model_coast.py."""
 
 from tide_keep import button, hget, note, section
 from tide_model_coast import (
-    KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+    SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
 
 
@@ -134,3 +134,25 @@ def zoning_act(state, name, arg):
 
 
 section("zoning", "works", "Zoning the lowest row", "Planners can stop new homes where the sea comes first. Safer later, slower growth now.", zoning_body, zoning_act)
+
+
+# ---- R4-TI-8 beach nourishment ---------------------------------------------
+def sand_body(state):
+    if locked(state):
+        return locked(state)
+    held = state.harbour.get("sand", {})
+    rows = "".join(button("sand", "row", f"Restore row {r + 1} ({SAND_COST})", arg=r, off=state.funds < SAND_COST) for r in state.sandable_rows())
+    holding = "".join(note(f"Row {int(r) + 1} holds on sand for {n} more season(s).") for r, n in sorted(held.items()))
+    if not rows and not holding:
+        rows = note("No shore row has gone under yet, so there is nothing to restore.")
+    return (note(f"Sand lasts {SAND_SEASONS} seasons. You can pay again, as often as you like, but it never stops the sea.")
+            + holding + f'<div class="hb-row">{rows}</div>')
+
+
+def sand_act(state, name, arg):
+    if arg.isdigit() and state.nourish(int(arg)):
+        return f"Row {int(arg) + 1} restored with sand for {SAND_SEASONS} seasons."
+    return "That row cannot be restored now."
+
+
+section("sand", "works", "Beach nourishment", "Pay to truck sand onto a lost shore row. A short-term fix that teaches why it is not permanent.", sand_body, sand_act)

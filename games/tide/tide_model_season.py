@@ -1,6 +1,7 @@
 """SettlementState, part 3 of 3 (SettlementSeasonMixin) and the assembled SettlementState: Harbor Ledger, snapshots and scrubber, descriptions, ticker messages and advance_season(). Creates the live settlement."""
 
 import tide_runstate as runstate
+from tide_keep import hget
 from tide_coasts import _is_seawall_row, flooded_row_count, heritage_sites, tile_row_state
 from tide_model_coast import SettlementCoastMixin
 from tide_model_economy import SettlementEconomyMixin
@@ -195,7 +196,7 @@ class SettlementSeasonMixin:
         return {
             "sea_level": self.sea_level, "tier": self.current_tier_index(),
             "heritage": self.heritage, "retreat_rows": self.retreat_rows,
-            "tidal": self.tidal_rows(),
+            "tidal": self.tidal_rows(), "sand": hget(self, "sand"),
         }
 
     def coastline_row_description(self, row, view=None, col=None):
@@ -205,6 +206,8 @@ class SettlementSeasonMixin:
         view = view or self.coast_view()
         if row in view["retreat_rows"]:
             status = "cleared by managed retreat"
+        elif view is not None and view.get("sand") and str(row) in view["sand"]:
+            status = "dry, restored with sand for now"
         elif tile_row_state(row, view["sea_level"], self.coastline) == FLOODED:
             status = "flooded"
         else:

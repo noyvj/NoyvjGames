@@ -1,8 +1,9 @@
 """SettlementCoastMixin: the harbour works that change numbers (quota and fish stock ...). Every default changes nothing,
 so the standard game and the pinned core-number tests are untouched."""
 
-from tide_rules import COASTLINE_ROWS, POP_PER_ROW, POP_PER_ROW_PER_TIER
-from tide_keep import c_bool, c_float, c_int, field, hget, hset
+from tide_coasts import tile_row_state
+from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER
+from tide_keep import c_bool, c_counts, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
 QUOTA_LEVELS = {
@@ -38,6 +39,12 @@ field("king", False, c_bool)
 # R4-TI-7: zoning bans new homes on the lowest row: less future damage, slower growth.
 ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE = 0.1, 0.5
 field("zoning", False, c_bool)
+
+
+# R4-TI-8: beach nourishment trucks sand onto a flooded shore row. It washes away again after a few seasons.
+SAND_COST, SAND_SEASONS = 70, 3
+_ROW_KEYS = {str(r) for r in range(COASTLINE_ROWS)}
+field("sand", {}, c_counts(_ROW_KEYS, 0, SAND_SEASONS))
 
 
 class SettlementCoastMixin:
@@ -145,6 +152,24 @@ class SettlementCoastMixin:
             capacity -= POP_PER_ROW + POP_PER_ROW_PER_TIER * self.current_tier_index()
         return capacity, ZONE_GROWTH_SHARE
 
+    # ---- R4-TI-8 beach nourishment ---------------------------------------
+    def sanded(self, row):
+        return str(row) in hget(self, "sand")
+
+    def sandable_rows(self):
+        """Rows the sea has taken (not ones given up by retreat) that have no sand on them now."""
+        return [r for r in range(COASTLINE_ROWS)
+                if r not in self.retreat_rows and not self.sanded(r) and tile_row_state(r, self.sea_level, self.coastline) == FLOODED]
+
+    def nourish(self, row):
+        if not self.extras_ok() or row not in self.sandable_rows() or not self.pay(SAND_COST, "Beach sand"):
+            return False
+        sand = hget(self, "sand")
+        sand[str(row)] = SAND_SEASONS
+        hset(self, "sand", sand)
+        self._log_ticker(f"Sand was trucked onto row {row + 1}. It will hold for {SAND_SEASONS} seasons, then the sea takes it back.")
+        return True
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
@@ -163,6 +188,13 @@ class SettlementCoastMixin:
             if health < 1.0:
                 self._log_ticker(f"Hatchery warning: the young are struggling at acidity {self.acidity:.1f} "
                                  f"({health * 100:.0f}% survive). Adult fish will feel this water in {self._effective_fish_lag()} seasons.")
+        sand = hget(self, "sand")
+        if sand:
+            left = {row: n - 1 for row, n in sand.items() if n > 1}
+            for row in sand:
+                if row not in left:
+                    self._log_ticker(f"The sand on row {int(row) + 1} has washed away. Nourishment buys time, not ground.")
+            hset(self, "sand", left)
         return parts
 
     def _advance_stock(self):
