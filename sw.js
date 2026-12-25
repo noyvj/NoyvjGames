@@ -524,6 +524,7 @@ const PRECACHE_URLS = [
   "games/trade-empire/trade_album_ui.py",
   "games/trade-empire/trade_keepsakes.py",
   "games/trade-empire/trade_night.py",
+  "games/thaw/modules.json",
   "games/thaw/data/ice_cores.json",
   "games/aftermath/aftermath_extras.py",
   "games/aftermath/aftermath_extrasdata.py",

@@ -621,3 +621,11 @@ Recommended: small real resources, about a tenth of one building task per parcel
 ### Dg10. Dream game: should shared fight sites be friends only, or also joinable by invite code?
 
 Recommended: friends only to start.
+
+### Th1. Thaw: after a run ends, the focus view's Invest is disabled but the main and B/C buttons still work. Should they all be disabled?
+
+Recommended: yes, disable them all.
+
+### Th2. Thaw: supply crates can go past the ladder's unit limits and closed Monitoring. Keep that?
+
+Recommended: yes, a crate is a gift.

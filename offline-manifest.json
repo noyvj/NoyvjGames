@@ -5347,7 +5347,7 @@
     },
     {
      "path": "games/thaw/boot.js",
-     "bytes": 6949,
+     "bytes": 7121,
      "precached": true
     },
     {
@@ -5363,7 +5363,8 @@
     {
      "path": "games/thaw/data/ice_cores.json",
      "bytes": 31340,
-     "precached": true
+     "precached": true,
+     "pack": "more-cores"
     },
     {
      "path": "games/thaw/feedback.js",
@@ -5377,7 +5378,7 @@
     },
     {
      "path": "games/thaw/game.py",
-     "bytes": 14268,
+     "bytes": 14228,
      "precached": true
     },
     {
@@ -5392,7 +5393,7 @@
     },
     {
      "path": "games/thaw/index.html",
-     "bytes": 59317,
+     "bytes": 59417,
      "precached": true
     },
     {
@@ -5421,19 +5422,27 @@
      "precached": true
     },
     {
-     "path": "games/thaw/more-panel.css",
-     "bytes": 3375,
+     "path": "games/thaw/modules.json",
+     "bytes": 997,
      "precached": true
+    },
+    {
+     "path": "games/thaw/more-panel.css",
+     "bytes": 3134,
+     "precached": true,
+     "pack": "more-style"
     },
     {
      "path": "games/thaw/more-panel.js",
-     "bytes": 7684,
-     "precached": true
+     "bytes": 7607,
+     "precached": true,
+     "pack": "more-panel"
     },
     {
      "path": "games/thaw/more.js",
-     "bytes": 14426,
-     "precached": true
+     "bytes": 14565,
+     "precached": true,
+     "pack": "more-tabs"
     },
     {
      "path": "games/thaw/pc-chart.js",
@@ -5467,12 +5476,12 @@
     },
     {
      "path": "games/thaw/pc.css",
-     "bytes": 11706,
+     "bytes": 12740,
      "precached": true
     },
     {
      "path": "games/thaw/pc.html",
-     "bytes": 63720,
+     "bytes": 63820,
      "precached": true
     },
     {
@@ -5532,7 +5541,7 @@
     },
     {
      "path": "games/thaw/style-3-panels.css",
-     "bytes": 13132,
+     "bytes": 12912,
      "precached": true
     },
     {
@@ -5542,22 +5551,22 @@
     },
     {
      "path": "games/thaw/style.css",
-     "bytes": 14432,
+     "bytes": 14749,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_achievements.py",
-     "bytes": 21205,
+     "bytes": 20752,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_bridge.py",
-     "bytes": 2226,
+     "bytes": 2347,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_challenge.py",
-     "bytes": 22650,
+     "bytes": 22721,
      "precached": true
     },
     {
@@ -5577,13 +5586,14 @@
     },
     {
      "path": "games/thaw/thaw_events.py",
-     "bytes": 15027,
+     "bytes": 14851,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_fieldrules.py",
      "bytes": 11435,
-     "precached": true
+     "precached": true,
+     "pack": "more-rules"
     },
     {
      "path": "games/thaw/thaw_flavour.py",
@@ -5592,7 +5602,7 @@
     },
     {
      "path": "games/thaw/thaw_graphs.py",
-     "bytes": 21044,
+     "bytes": 20595,
      "precached": true
     },
     {
@@ -5602,23 +5612,24 @@
     },
     {
      "path": "games/thaw/thaw_loading.py",
-     "bytes": 8344,
+     "bytes": 7898,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_mechanics.py",
-     "bytes": 21430,
+     "bytes": 21388,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_model.py",
-     "bytes": 29149,
+     "bytes": 28845,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_more.py",
-     "bytes": 10549,
-     "precached": true
+     "bytes": 10837,
+     "precached": true,
+     "pack": "more-engine"
     },
     {
      "path": "games/thaw/thaw_pace.py",
@@ -5627,12 +5638,12 @@
     },
     {
      "path": "games/thaw/thaw_panels.py",
-     "bytes": 17639,
+     "bytes": 16998,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_presets.py",
-     "bytes": 15899,
+     "bytes": 15913,
      "precached": true
     },
     {
@@ -5672,7 +5683,7 @@
     },
     {
      "path": "games/thaw/thaw_saveparts.py",
-     "bytes": 17998,
+     "bytes": 16618,
      "precached": true
     },
     {
@@ -5682,7 +5693,7 @@
     },
     {
      "path": "games/thaw/thaw_sciencelog.py",
-     "bytes": 11428,
+     "bytes": 9903,
      "precached": true
     },
     {
@@ -5707,7 +5718,7 @@
     },
     {
      "path": "games/thaw/thaw_stabilise.py",
-     "bytes": 17374,
+     "bytes": 17180,
      "precached": true
     },
     {
@@ -5722,12 +5733,12 @@
     },
     {
      "path": "games/thaw/thaw_survey.py",
-     "bytes": 7713,
+     "bytes": 7179,
      "precached": true
     },
     {
      "path": "games/thaw/thaw_timeline.py",
-     "bytes": 14190,
+     "bytes": 14370,
      "precached": true
     },
     {
@@ -5845,6 +5856,16 @@
     {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/lazy-packs.css",
+     "bytes": 3563,
+     "precached": true
+    },
+    {
+     "path": "shared/lazy-packs.js",
+     "bytes": 32236,
      "precached": true
     },
     {
@@ -6040,7 +6061,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15349820,
+   "bytes": 15382430,
    "bytes_complete": true
   },
   "loop": {

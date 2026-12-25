@@ -728,6 +728,16 @@
        "n": "Dg10",
        "text": "**Dream game: should shared fight sites be friends only, or also joinable by invite code?** Recommended: friends only to start.",
        "answered": false
+      },
+      {
+       "n": "Th1",
+       "text": "**Thaw: after a run ends, the focus view's Invest is disabled but the main and B/C buttons still work. Should they all be disabled?** Recommended: yes, disable them all.",
+       "answered": false
+      },
+      {
+       "n": "Th2",
+       "text": "**Thaw: supply crates can go past the ladder's unit limits and closed Monitoring. Keep that?** Recommended: yes, a crate is a gift.",
+       "answered": false
       }
      ]
     }

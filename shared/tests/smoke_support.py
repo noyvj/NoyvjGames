@@ -123,7 +123,8 @@ def walk_numbers(obj, path=""):
 # Slingshot: a burn's pass side is a signed value (which side of the body the craft goes by).
 SIGNED_OK = {"lighthouse": r"/(night_stats|report)/rep$", "slingshot": r"/pass/[a-z]+$",
              "saboteur-puzzle": r"/attempts/[^/]+/marks/g/",
-             "undersleep": r"/body/shift$|/history/[0-9]+/(energy|mood|rhythm|shift)$|/story/bonds/"}
+             "undersleep": r"/body/shift$|/history/[0-9]+/(energy|mood|rhythm|shift)$|/story/bonds/",
+             "thaw": r"/carbon_ledger/[0-9]+/2$"}
 
 
 def state_problems(state, signed_ok=(), where=""):
