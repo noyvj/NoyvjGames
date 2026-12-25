@@ -23,3 +23,20 @@ def test_an_arcade_answer_that_credits_two_plots_counts_as_a_route(game_env):
     core = __import__("champ_minigames_core")
     core._credit_fr(["une chemise", "un pull"], "boutique")
     assert module.routes["found"].get("boutique") == [2, 1]
+
+
+def test_words_seen_only_climbs_and_saves(game_env):
+    module, state = game_env.module, game_env.state
+    assert module.words_seen() == 0
+    module.record_practice("blitz", False)
+    assert module.words_seen() == 1
+    state.review(state.plots[0].plot_id, True)
+    after = module.words_seen()
+    assert after >= 2
+    module.render()
+    assert game_env.elements["mine-words"].innerText.endswith(f"{after:,}")
+    saved = module.get_state()
+    module.load_state({"version": 1, "current_day": 0, "plots": {}})
+    assert module.words_seen() == 0
+    module.load_state(saved)
+    assert module.words_seen() == after

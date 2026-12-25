@@ -84,3 +84,6 @@ html:not([data-theme="light"]) .mine-fail { color: #ff9d8f; }
 #farm[data-look="hydroponic"] :is(.row-label, .row-chapter, .row-progress, .row-lock, .row-due, .row-perfect-badge, .semester-title, .semester-progress, .semester-band h2, .semester-band h3, .semester-band summary) { color: #dfeaf7; }
 
 .mine-route { margin: 0; font-size: 0.82rem; font-weight: 700; }
+
+.mine-words { margin: 0; font-size: 0.82rem; }
+.mine-bignumber { font-size: 2.4rem; font-weight: 800; text-align: center; margin: 0.2rem 0; }
