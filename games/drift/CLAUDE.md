@@ -148,3 +148,4 @@ Rules and numbers are invented for the game (no real-world claim, so nothing new
 ## Loaded on demand (LZ-4)
 - `modules.json` lists content packs for `shared/lazy-packs.js`. One pack: `drift_district.py`. It is not in `DRIFT_PY_MODULES` or `_PART_NAMES`; `drift_extras.render_district()` asks `window.driftLoadPack("district")` (`boot.js`, which fetches the loader itself only then). Tests import it with `importlib.import_module("drift_district")`.
 - `phone.js` is fetched by `boot.js` only at 600px and under (never on the Desktop page); `phone.css` stays linked.
+- **Numbers and names from a save** (QA): read numbers with `_finite_number`/`_small_int`/`_number_list` (they reject anything over `MAX_SAVED_NUMBER`; rounds stop at `MAX_SAVED_ROUND`), check an id is a `str` before looking it up in a dict, and `html.escape` every name that goes into `innerHTML`.
