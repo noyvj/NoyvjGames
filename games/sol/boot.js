@@ -61,6 +61,7 @@ const SOL_PY_MODULES = [
   "sol_breakit.py",
   "sol_penpal.py",
   "sol_coop.py",
+  "sol_stars.py",
   "sol_watch.py",
 ];
 
