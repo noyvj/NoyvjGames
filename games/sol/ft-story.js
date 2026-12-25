@@ -17,3 +17,20 @@
     },
   });
 })();
+
+// R4-PS-4: the robots' logs.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+
+  ft.register({
+    id: "robots", title: "Robots", group: "Stories", about: "The maintenance robot on each world keeps a log",
+    render(body, data) {
+      body.append(ft.para("Log entries found: " + data.found + " of " + data.total + "."));
+      data.robots.forEach((r) => body.append(ft.card([
+        ft.heading(r.name + " · " + r.world),
+        ft.el("ol", { class: "ft-log" }, r.log.map((line) => ft.el("li", { text: line }))),
+      ])));
+    },
+  });
+})();
