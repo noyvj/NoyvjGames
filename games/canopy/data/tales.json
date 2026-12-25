@@ -1,0 +1,195 @@
+{
+ "ranger": {
+  "title": "The Long Stand",
+  "intro": "Years ago you made a call that cost the valley. You steer Rowan, the ranger who made it.",
+  "start": "letter",
+  "nodes": {
+   "letter": {
+    "text": "A letter is waiting at the ranger hut. It is from Tegan Ashby. You last saw her at nine years old, standing in her mother's yard while the barn still smoked. She is writing a history of the Long Stand fire and asks what you remember. Eleven summers ago you lit a controlled burn on a day the old forester told you was too dry. The report said the wind changed. The wind did change. That was not all.",
+    "choices": [
+     {
+      "label": "Answer her today",
+      "to": "answer"
+     },
+     {
+      "label": "Walk up to the Long Stand first",
+      "to": "stand"
+     },
+     {
+      "label": "Put the letter in the drawer",
+      "to": "drawer"
+     }
+    ]
+   },
+   "drawer": {
+    "text": "The drawer closes easily. It has had practice. A week later Tegan is at the hut door with a folder. 'I found the forester's diary,' she says. 'He wrote that he told you to wait.'",
+    "choices": [
+     {
+      "label": "Ask her in",
+      "to": "kitchen"
+     },
+     {
+      "label": "Say the diary is one old man's memory",
+      "to": "denial"
+     }
+    ]
+   },
+   "stand": {
+    "text": "The stumps are grey now and birch has come up between them, thin and bright. You stand where you stood with the drip torch. You remember checking your watch. You had leave booked and the burn was the last job before it. You had not let yourself remember that part.",
+    "choices": [
+     {
+      "label": "Write to her and include the part about the leave",
+      "to": "honest_letter"
+     },
+     {
+      "label": "Write to her about the wind",
+      "to": "wind_letter"
+     },
+     {
+      "label": "Plant here before you write anything",
+      "to": "planting"
+     }
+    ]
+   },
+   "answer": {
+    "text": "You sit with a pen. Three drafts begin with the weather. The fourth begins 'I was told to wait.' You read it aloud and your voice does something odd.",
+    "choices": [
+     {
+      "label": "Post the fourth draft",
+      "to": "honest_letter"
+     },
+     {
+      "label": "Post the first, the one about the weather",
+      "to": "wind_letter"
+     },
+     {
+      "label": "Ask to meet instead of writing",
+      "to": "kitchen"
+     }
+    ]
+   },
+   "kitchen": {
+    "text": "Tegan sits where the old forester used to sit. She does not want an apology yet. 'I want to know what happened,' she says, 'and whether it could happen again.' The district still burns on dates set months ahead. You have said nothing about that for eleven years.",
+    "choices": [
+     {
+      "label": "Tell her all of it, the leave included",
+      "to": "full_truth"
+     },
+     {
+      "label": "Tell her the forester warned you, and stop there",
+      "to": "half_truth"
+     },
+     {
+      "label": "Offer to change how burns are set, and leave the past alone",
+      "to": "rules"
+     }
+    ]
+   },
+   "honest_letter": {
+    "text": "Her reply is four lines. Her mother died believing it was bad luck, and she is not sure which is worse. She asks whether you will say it at the district meeting, where this year's burn dates are agreed.",
+    "choices": [
+     {
+      "label": "Say it at the meeting",
+      "to": "meeting"
+     },
+     {
+      "label": "Tell her you will tell her, not a room",
+      "to": "private"
+     },
+     {
+      "label": "Do not reply",
+      "to": "silence"
+     }
+    ]
+   },
+   "wind_letter": {
+    "text": "She thanks you. It is a polite letter. In spring her history comes out with your sentence about the wind in it, under your name, and with the forester's diary on the facing page.",
+    "choices": [
+     {
+      "label": "Write to correct it",
+      "to": "honest_letter"
+     },
+     {
+      "label": "Let both pages stand",
+      "to": "both_pages"
+     }
+    ]
+   },
+   "planting": {
+    "text": "You plant forty oak in the gap before dark. It is good work and it helps nothing you owe anyone. The letter is still on the table when you get home.",
+    "choices": [
+     {
+      "label": "Answer it truthfully",
+      "to": "honest_letter"
+     },
+     {
+      "label": "Keep planting, every weekend, and never answer",
+      "to": "oaks"
+     }
+    ]
+   },
+   "denial": {
+    "text": "Tegan looks at you for a long moment. 'He wrote down the time,' she says. She leaves the folder on the step.",
+    "choices": [
+     {
+      "label": "Open the folder and call her back",
+      "to": "kitchen"
+     },
+     {
+      "label": "Leave it on the step",
+      "to": "silence"
+     }
+    ]
+   },
+   "meeting": {
+    "text": "The hall smells of wet coats. You say you were warned, that you burned anyway, and why. Someone who lost grazing that year walks out. The district officer, who signed your report, does not look up.",
+    "choices": [
+     {
+      "label": "Name the officer's signature too",
+      "to": "named"
+     },
+     {
+      "label": "Speak only for yourself",
+      "to": "stood"
+     }
+    ]
+   },
+   "named": {
+    "text": "It is true and it is also a way of sharing the weight. The officer retires in the summer, loudly. Burn dates are now set the week before, on the ground. Tegan writes that she believes you about the fire and is still deciding what to think of the rest.",
+    "end": "Both names"
+   },
+   "stood": {
+    "text": "You take it alone. You lose the ranger post in autumn. The new ranger asks you to walk the Stand with her before her first burn. She waits for rain. You are allowed to watch.",
+    "end": "Alone at the front"
+   },
+   "full_truth": {
+    "text": "She writes it all down, including the leave. 'I hated you for about an hour,' she says. 'It was a very good hour.' She asks you to check her dates. You do, for three weeks, and every one of them is right.",
+    "end": "The whole account"
+   },
+   "half_truth": {
+    "text": "It is enough to fill a chapter and not enough to let you sleep. The history calls you a young ranger who misjudged. You know the word for what you did was hurried, and no one else ever will.",
+    "end": "Misjudged"
+   },
+   "rules": {
+    "text": "The new burn rule is good, and it carries your name. Tegan's history says the man who wrote it would not talk about why. Some readers guess. Most guess kindly, which you find the hardest of all.",
+    "end": "The rule without the reason"
+   },
+   "private": {
+    "text": "You tell her at her own table, everything. She hears you out and then asks you to leave. In June a card arrives with a pressed oak leaf and no writing. You do not know what it means and you do not ask.",
+    "end": "One listener"
+   },
+   "silence": {
+    "text": "The history comes out in spring. People in the shop are briefly quiet, then stop being. You keep the hut tidy and the logbook exact. Some evenings you draft the reply again. It is getting better.",
+    "end": "The drawer"
+   },
+   "both_pages": {
+    "text": "Readers can turn from your page to his and back. You do too. It was your chance to say which was true, and you left it to strangers.",
+    "end": "Facing pages"
+   },
+   "oaks": {
+    "text": "In ten years there is a young wood where the barn field was. Visitors ask who planted it and are told it was a ranger who never said why.",
+    "end": "Oak without a word"
+   }
+  }
+ }
+}

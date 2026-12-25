@@ -46,6 +46,7 @@ const CANOPY_PY_MODULES = [
   "canopy_puzzles.py",
   "canopy_places.py",
   "canopy_runs.py",
+  "canopy_tales.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",
@@ -124,6 +125,7 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove-friend.js",
   "grove-night.js",
   "grove-valley.js",
+  "grove-tales.js",
 ];
 
 function loadExtraScripts() {
@@ -171,6 +173,7 @@ async function main() {
   window.CHANGELOG_JSON = changelogJson;
   window.WILDLIFE_STATUS_JSON = await fetch("data/wildlife_status.json").then((response) => (response.ok ? response.text() : undefined));
   window.FOREST_CARBON_JSON = await fetch("data/forest_carbon.json").then((response) => (response.ok ? response.text() : undefined));
+  window.TALES_JSON = await fetch("data/tales.json").then((response) => (response.ok ? response.text() : undefined));
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   readLiveBiomass(pyodide);
