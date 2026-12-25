@@ -21,3 +21,16 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 
 ## QI-54 (2026-12-24): timeline hint ladder
 - `shared/hint-ladder.js` in `#hint-slot` of the timeline panel (`wireHints` in app.js). Rungs come from the top-level view key `ladder` (`views._ladder`): nudge (how many years the moments span), hint (where the first unlocked place's moment goes), answer (sends `show_answer`, so nothing is added to the archive). Cause web, Myth or record, Whose account? and Review have their own rungs (`views._mode_ladder`); `#hint-slot` moves under whichever board is up. Their answer rung sends that mode's Show action (Review has none: the rung only says the answer). Decision points have no ladder, since there is no right answer. No new save fields. Test: `tests/test_hint_ladder.py`.
+
+## Desktop and phone extras (R4-CLPC and R4-CLMO, 2026-12-25)
+No `pc.html`: `app-5-kit.js` sets `html[data-layout]` to `pc` (900px+ with a mouse), `phone` (640px or narrower, or touch) or `plain`; `A.kit.isPC()` / `isPhone()`. A part redraws by adding a function to `A.hooks` (run after every `render()` and `renderWeb()`). Ids used with `$()` must be static in `index.html`. No `Date.now` in page parts (`performance.now()`).
+- Computer: `app-6-timeline` (Timeline so far lanes; on a phone a column with a century ruler), `-7-hover` (I key), `-8-canvas` (cause web pinboard, List view toggle), `-9-menu` (claim right-click, note box), `-10-compare` (also a sideways phone; H highlights), `-11-notes`, `-12-palette` (Ctrl+K), `-13-shelf`, `-14-poster` (Ctrl+P); arrow keys carry a card (`moveCard` in `app.js`).
+- Phone: `-15-sheet` (bottom sheet, card tray; `A.openSheet`), `-16-link`, `-17-swipe` (fills a bin only; Check still decides), `-18-press` (long press; `A.onLongPress`), `-19-reading`, `-20-zoom` (double-tap, Z), `-21-offline` (fills the service worker's caches), `-22-pins` (long press or B).
+- Engine: read-only `lanes`, `card`, `index`; `note_add`, `note_delete`, `mark_add`, `mark_remove`, `pin`. View keys `notes marks pins`; save keys the same, only when non-empty. **Never give out an unfound moment's date or source titles** (`study.card` gives publishers only).
+- Tests: `tests/test_study.py`, `tests/test_extras_browser.py`.
+
+## Made for you (R4-CLP, 2026-12-25)
+- Later engine features live in modules listed in `EXTRAS` (game.py); each has `ACTIONS`, `READERS`, `view(cset)`, `saved()`, `merge(data)`. A save key appears only when non-empty. Page: `app-23-*.js` onward, styles in `made.css`; `A.panel(button, panel, draw)` opens a panel, `A.button(...)` makes a redraw-safe button.
+- Every exercise counts: `progress.record(kind, id)` (the practice ledger) feeds the "things I understand" total (CLP-27).
+- Modules: `progress` (ledger, checklist, goals), `shelf` (bookmarks, restore points), `classrun`, `play` (glitch hunt, logic grid), `puzzles` (shortest chain, case file, shared timeline code `CH2.`), `dig`, `tree` (Historian's Tree: one understood total point each; all node costs together stay far below the sample's total, and nothing already open is ever locked). The vault is page-only (`app-28-vault.js`) over the `archive` read.
+- Exercises give out no date or source for a moment the player has not found. The shared timeline uses any card, labelled only by title, and adds nothing to the archive.

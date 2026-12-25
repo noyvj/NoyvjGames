@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../shared/theme-light-games.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="made.css">
 <script src="../../shared/theme.js" data-floating-toggle></script>
 <script src="../../shared/lite-mode.js"></script>
 <script src="../../shared/error-boundary.js" data-game-id="chronicle"></script>
@@ -61,6 +62,137 @@
     <button id="info-page-toggle-button" type="button" aria-expanded="false" aria-controls="info-page-panel">About Chronicle</button>
   </div>
 
+  <div class="game-toolbar more-toolbar" role="group" aria-label="More ways to explore">
+    <button id="checklist-toggle-button" type="button" aria-expanded="false" aria-controls="checklist-panel">Checklist</button>
+    <button id="shelf-toggle-button" type="button" aria-expanded="false" aria-controls="shelf-panel">Puzzle shelf</button>
+    <button id="class-toggle-button" type="button" aria-expanded="false" aria-controls="class-panel">Class review</button>
+    <button id="logic-toggle-button" type="button" aria-expanded="false" aria-controls="logic-panel">Logic grid</button>
+    <button id="chain-toggle-button" type="button" aria-expanded="false" aria-controls="chain-panel">Shortest chain</button>
+    <button id="case-toggle-button" type="button" aria-expanded="false" aria-controls="case-panel">Case file</button>
+    <button id="pair-toggle-button" type="button" aria-expanded="false" aria-controls="pair-panel">With a friend</button>
+    <button id="vault-toggle-button" type="button" aria-expanded="false" aria-controls="vault-panel">Vault</button>
+    <button id="dig-toggle-button" type="button" aria-expanded="false" aria-controls="dig-panel">Dig site</button>
+    <button id="tree-toggle-button" type="button" aria-expanded="false" aria-controls="tree-panel">Historian's Tree</button>
+    <button id="drill-toggle-button" type="button" aria-expanded="false" aria-controls="drill-panel">Glitch hunt</button>
+    <button id="gallery-toggle-button" type="button" aria-expanded="false" aria-controls="gallery-panel">Slow Gallery</button>
+    <button id="sleep-toggle-button" type="button" aria-pressed="false">Bed mode</button>
+  </div>
+
+  <section id="welcome-card" class="panel welcome-card" hidden aria-labelledby="welcome-heading">
+    <h2 id="welcome-heading">Welcome back</h2>
+    <p id="welcome-where"></p>
+    <p class="note">Three things you could do next:</p>
+    <ul id="welcome-next" class="welcome-next"></ul>
+    <button id="welcome-close-button" type="button">Close</button>
+  </section>
+
+  <section id="goals-strip" class="goals-strip" aria-labelledby="goals-heading" hidden>
+    <h2 id="goals-heading">Three goals, any order</h2>
+    <ol id="goals-list"></ol>
+  </section>
+
+  <section id="checklist-panel" class="panel" hidden aria-labelledby="checklist-heading">
+    <h2 id="checklist-heading">100% checklist</h2>
+    <p class="note">Everything still to find in this set, and which way to play finds it. Nothing is hidden or left to luck.</p>
+    <div id="checklist-body"></div>
+  </section>
+
+  <section id="shelf-panel" class="panel" hidden aria-labelledby="shelf-heading">
+    <h2 id="shelf-heading">Puzzle shelf</h2>
+    <p class="note">Name the puzzle on the board to keep its layout, and play it again whenever you like.</p>
+    <div class="builder">
+      <label for="shelf-name">Name</label>
+      <input id="shelf-name" type="text" maxlength="30">
+      <button id="shelf-keep-button" type="button" class="primary">Keep this puzzle</button>
+    </div>
+    <p id="shelf-message" class="note" role="status"></p>
+    <ul id="shelf-list" class="note-list"></ul>
+    <h3>Restore points</h3>
+    <p class="note">Mark this exact spot before trying something, and rewind to it later. Nothing already in your archive is lost.</p>
+    <div class="builder">
+      <label for="restore-name">Name</label>
+      <input id="restore-name" type="text" maxlength="30">
+      <button id="restore-save-button" type="button">Mark this spot</button>
+    </div>
+    <ul id="restore-list" class="note-list"></ul>
+  </section>
+
+  <section id="class-panel" class="panel" hidden aria-labelledby="class-heading">
+    <h2 id="class-heading">Class review: five cards</h2>
+    <p class="note">Five quick cards from what you have learned. Your place is saved after every answer, so close it whenever you like.</p>
+    <div id="class-body" aria-live="polite"></div>
+  </section>
+
+  <section id="gallery-panel" class="panel" hidden aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Slow Gallery</h2>
+    <p class="note">The moments you have found, one at a time, with their sources. Nothing to answer.</p>
+    <div id="gallery-stage"></div>
+    <div class="builder">
+      <button id="gallery-back-button" type="button">Back</button>
+      <button id="gallery-play-button" type="button" aria-pressed="false">Drift</button>
+      <button id="gallery-next-button" type="button">Next</button>
+    </div>
+  </section>
+
+  <section id="drill-panel" class="panel" hidden aria-labelledby="drill-heading">
+    <h2 id="drill-heading">Glitch hunt</h2>
+    <p class="exercise-label">Exercise: one year in this passage has been changed on purpose, so one sentence is false.</p>
+    <p class="note">Find it, using the sources if you like. Nothing is timed and you can try every sentence.</p>
+    <div id="drill-body" aria-live="polite"></div>
+  </section>
+
+  <section id="logic-panel" class="panel" hidden aria-labelledby="logic-heading">
+    <h2 id="logic-heading">Logic grid</h2>
+    <p class="note">Five moments, one order. The clues alone are enough. Press a square to cross it out, press again to tick it, once more to clear it.</p>
+    <div id="logic-body" aria-live="polite"></div>
+  </section>
+
+  <section id="chain-panel" class="panel" hidden aria-labelledby="chain-heading">
+    <h2 id="chain-heading">Shortest chain</h2>
+    <p class="note">Join the first moment to the goal, one step at a time. A step is a cause link you have confirmed, a person in both, or the same place. Only a cause link means one led to the other. Fewer steps earn a better medal.</p>
+    <div id="chain-body" aria-live="polite"></div>
+  </section>
+
+  <section id="case-panel" class="panel" hidden aria-labelledby="case-heading">
+    <h2 id="case-heading">Case file</h2>
+    <p class="note">One moment you have found is sealed in the file. Open the clues you want, then name it. Fewer clues earn more stars.</p>
+    <div id="case-body" aria-live="polite"></div>
+  </section>
+
+  <section id="pair-panel" class="panel" hidden aria-labelledby="pair-heading">
+    <h2 id="pair-heading">A timeline for two</h2>
+    <p class="note">You hold three cards and your friend holds the other three. Place yours, then send the code any way you like. There is no chat and nothing is timed.</p>
+    <div class="builder">
+      <button id="pair-new-button" type="button" class="primary">Start a new one</button>
+      <label for="pair-code-input">A friend's code</label>
+      <input id="pair-code-input" type="text" maxlength="120" autocomplete="off">
+      <button id="pair-join-button" type="button">Read code</button>
+    </div>
+    <p id="pair-error" class="note" role="alert"></p>
+    <div id="pair-body" aria-live="polite"></div>
+  </section>
+
+  <section id="vault-panel" class="panel vault-panel" hidden aria-labelledby="vault-heading">
+    <h2 id="vault-heading">The vault</h2>
+    <p class="note">A case lights up for everything you have found. Press one to look.</p>
+    <div id="vault-about" aria-live="polite"></div>
+    <div id="vault-room"></div>
+  </section>
+
+  <section id="dig-panel" class="panel" hidden aria-labelledby="dig-heading">
+    <h2 id="dig-heading">Dig site</h2>
+    <p class="note">The newest century is on top and the oldest lies deepest. Press a square to dig. Nothing runs out and there is no wrong square.</p>
+    <p id="dig-said" class="message-line" role="status"></p>
+    <div id="dig-body"></div>
+  </section>
+
+  <section id="tree-panel" class="panel" hidden aria-labelledby="tree-heading">
+    <h2 id="tree-heading">Historian's Tree</h2>
+    <p class="note">Each thing you understand is one point. Spend points on new views of what you have found, along any path. There are enough for every one.</p>
+    <div id="tree-body"></div>
+    <div id="tree-lens" aria-live="polite"></div>
+  </section>
+
   <section id="howto-panel" class="panel" hidden></section>
   <div id="difficulty-slot"></div>
 
@@ -96,7 +228,7 @@
     <ul id="pins-list" class="note-list"></ul>
   </section>
 
-  <section id="year-panel" class="panel" hidden aria-labelledby="year-heading"><h2 id="year-heading">Same year, around the world</h2><p class="note">Pick a year to see the moments you have found from it, in every set. Use a minus sign for BCE.</p><label for="year-input">Year</label> <input id="year-input" type="number" min="-3000" max="3000" step="1"> <button id="year-go-button" type="button">Show</button><div id="year-body" aria-live="polite"></div></section>
+  <section id="year-panel" class="panel" hidden aria-labelledby="year-heading"><h2 id="year-heading">Same year, around the world</h2><p class="note">Pick a year to see the moments you have found from it, in every set. Use a minus sign for BCE.</p><label for="year-input">Year</label> <input id="year-input" type="number" min="-3000" max="3000" step="1"> <button id="year-go-button" type="button">Show</button><div id="year-chips" class="year-chips" role="group" aria-label="Years you have found something from"></div><div id="year-body" aria-live="polite"></div></section>
 
   <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
     <h2 id="ach-heading">Achievements</h2>
@@ -122,6 +254,8 @@
     <div class="settings-row"><label><input type="checkbox" id="reduced-motion-checkbox"> Reduce motion (no sliding or fading; follows your system setting until you choose)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="effects-checkbox" checked> Effects (the glow on a newly found entry)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="reading-checkbox"> Reading mode (larger text and a quiet background for sources)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="droid-checkbox" checked> The curator droid (a silent companion)</label></div>
+    <div class="settings-row"><label><input type="checkbox" id="footnotes-checkbox" checked> The archivist's dry footnotes (about paperwork)</label></div>
     <div class="settings-row"><label><input type="checkbox" id="high-contrast-checkbox"> High contrast (brighter text, thicker outlines)</label></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><label><input type="checkbox" id="hints-checkbox" checked> Earlier / later hints after a check (saved with your progress)</label></div>
@@ -160,6 +294,12 @@
     <p id="set-summary" class="note"></p>
     <div class="settings-row"><button id="offline-button" type="button">Save this set for offline</button></div>
     <p id="offline-message" class="note" role="status"></p>
+    <div class="curator-row">
+    <div id="droid" class="droid" aria-hidden="true" data-face="idle" hidden>
+      <svg viewBox="0 0 64 64" width="48" height="48"><path class="droid-body" d="M32 4v8M14 12h36l8 8v24l-8 8H14l-8-8V20z"/><circle class="droid-body" cx="32" cy="4" r="3"/><rect class="droid-screen" x="14" y="20" width="36" height="22" rx="5"/><g id="droid-face" class="droid-face"><circle cx="24" cy="31" r="2.5"/><circle cx="40" cy="31" r="2.5"/></g><path class="droid-body" d="M22 52v8M42 52v8M18 60h10M36 60h10"/></svg>
+    </div>
+    <p id="understood-line" class="understood-line" hidden></p>
+    </div>
     <div id="meter-wrap" class="meter-wrap">
       <progress id="meter" max="100" value="0" aria-label="Archive completion"></progress>
       <span id="meter-text" class="meter-text">0 of 0 found (0%)</span>
@@ -176,6 +316,8 @@
   </div>
   <p class="note mode-hint">Switch mode with the tabs, or press T, W, M, A, D or R.</p>
   <p id="method-tip" class="note" hidden></p>
+
+  <p id="sleep-note" class="note" hidden>Bed mode: tap a card and it goes into the next free place. Tap a placed card to take it back.</p>
 
   <nav id="sections" class="sections" aria-label="Sections"></nav>
 
@@ -291,6 +433,8 @@
     </div>
   </section>
 
+  <p id="footnote" class="footnote" hidden></p>
+
   <p id="toast" class="note toast" role="status" aria-live="polite"></p>
   <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
 </main>
@@ -391,6 +535,14 @@
 <script src="app-20-zoom.js"></script>
 <script src="app-21-offline.js"></script>
 <script src="app-22-pins.js"></script>
+<script src="app-23-progress.js"></script>
+<script src="app-24-shelf.js"></script>
+<script src="app-25-exercises.js"></script>
+<script src="app-26-calm.js"></script>
+<script src="app-27-cases.js"></script>
+<script src="app-28-vault.js"></script>
+<script src="app-29-dig.js"></script>
+<script src="app-30-tree.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>
@@ -407,6 +559,18 @@
       { toggle: "achievements-toggle-button", panel: "achievements-panel" },
       { toggle: "changelog-toggle-button", panel: "changelog-panel" },
       { toggle: "settings-toggle-button", panel: "settings-panel" },
+      { toggle: "checklist-toggle-button", panel: "checklist-panel" },
+      { toggle: "shelf-toggle-button", panel: "shelf-panel" },
+      { toggle: "class-toggle-button", panel: "class-panel" },
+      { toggle: "drill-toggle-button", panel: "drill-panel" },
+      { toggle: "chain-toggle-button", panel: "chain-panel" },
+      { toggle: "case-toggle-button", panel: "case-panel" },
+      { toggle: "pair-toggle-button", panel: "pair-panel" },
+      { toggle: "vault-toggle-button", panel: "vault-panel" },
+      { toggle: "dig-toggle-button", panel: "dig-panel" },
+      { toggle: "tree-toggle-button", panel: "tree-panel" },
+      { toggle: "logic-toggle-button", panel: "logic-panel" },
+      { toggle: "gallery-toggle-button", panel: "gallery-panel" },
       { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     ],
     extra: [

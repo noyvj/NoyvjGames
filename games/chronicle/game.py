@@ -57,7 +57,14 @@ Every response: {"ok", "error", "view", "new" (achievements just earned), "dirty
 import json
 import account as ac
 import myth as mq
+import classrun
+import dig
+import play
+import progress
+import puzzles
+import shelf
 import study
+import tree
 import puzzle as pz
 import review as rv
 import web as wb
@@ -68,16 +75,29 @@ from core import (HELP, LOAD_PROBLEMS, MAX_IDS, MODES, S, SCHEMA, SETS, SET_ORDE
 from views import (REVIEW_LABELS, _review_explainer, _account_unlocked, _decision_unlocked, _earned_now, _ensure_session, _myth_unlocked, _thread_view,  # noqa: F401
                    _view, _web_unlocked)
 from actions import (_Bad, _act_account_answer, _act_account_check, _act_account_next, _act_account_show,
-                     _act_account_start, _act_ack, _act_bookmark, _act_check, _act_choose_set, _act_decision_pick,
+                     _act_account_start, _act_ack, _act_check, _act_choose_set, _act_decision_pick,
                      _act_decision_start, _act_entry, _act_info, _act_mode, _act_myth_check, _act_myth_next,
                      _act_myth_show, _act_myth_sort, _act_note_add, _act_note_delete,
                      _act_mark_add, _act_mark_remove, _act_pin, _act_myth_start, _act_next, _act_place, _act_report, _act_reset,
                      _act_review_answer, _act_review_day, _act_review_next, _act_settings, _act_show_answer,
-                     _act_start, _act_unbookmark, _act_unplace, _act_view_claim, _act_web_link, _act_web_next, _act_web_show,
+                     _act_start, _act_unplace, _act_view_claim, _act_web_link, _act_web_next, _act_web_show,
                      _act_web_start, _act_year, _archive, _set_for)
 
 
-READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes", "card", "index"}
+# the later features: each module has ACTIONS, READERS, view(cset), saved() and merge(data)
+EXTRAS = (progress, shelf, classrun, play, puzzles, dig, tree)
+_READERS = {name: fn for mod in EXTRAS for name, fn in mod.READERS.items()}
+
+READ_ONLY = {"boot", "archive", "info", "report", "entry", "year", "lanes", "card", "index"} | set(_READERS)
+
+
+def _full_view():
+    view = _view()
+    if not view.get("empty"):
+        cset = SETS[view["set"]["id"]]
+        for mod in EXTRAS:
+            view.update(mod.view(cset))
+    return view
 
 
 def handle_dict(req):
@@ -108,6 +128,8 @@ def handle_dict(req):
             out["card"] = study.card(_set_for(req), req.get("event"))
             if out["card"] is None:
                 raise _Bad("Unknown moment.")
+        elif action in _READERS:
+            out[action] = _READERS[action](req)
         elif action == "view_claim":
             dirty = _act_view_claim(req, out)
         elif action in _MUTATORS:
@@ -117,12 +139,12 @@ def handle_dict(req):
         out["dirty"] = dirty or action in ("start", "choose_set")
         after = _earned_now()
         out["new"] = [a for a in after if a not in before]
-        out["view"] = _view()
+        out["view"] = _full_view()
     except _Bad as exc:
         out["ok"] = False
         out["error"] = str(exc)
         try:
-            out["view"] = _view()
+            out["view"] = _full_view()
         except Exception:  # noqa: BLE001
             out["view"] = None
     return out
@@ -141,8 +163,9 @@ _MUTATORS = {
     "account_show": _act_account_show, "account_next": _act_account_next,
     "decision_start": _act_decision_start, "decision_pick": _act_decision_pick,
     "review_answer": _act_review_answer, "review_next": _act_review_next, "review_day": _act_review_day,
-    "bookmark": _act_bookmark, "unbookmark": _act_unbookmark,
 }
+for _mod in EXTRAS:
+    _MUTATORS.update(_mod.ACTIONS)
 
 
 def handle(request):
@@ -179,7 +202,10 @@ def get_state():
     for set_id, raw in S["unknown"].items():
         sets.setdefault(set_id, raw)
     sess = S["session"]
-    return dict(study.saved(), **{
+    extra = dict(study.saved())
+    for mod in EXTRAS:
+        extra.update(mod.saved())
+    return dict(extra, **{
         "schema": SCHEMA, "sets": sets, "viewed": sorted(S["viewed"]),
         "settings": dict(S["settings"]), "flags": dict(S["flags"]),
         "session": json.loads(json.dumps(sess)) if sess else None,
@@ -393,6 +419,10 @@ def _clean_srs(raw, cset):
     return out
 
 
+shelf.CLEANERS.update({"timeline": _clean_session, "web": _clean_wsession, "myth": _clean_msession,
+                      "account": _clean_asession})
+
+
 def load_state(data):
     """Merge a saved state in (never replaces, never raises on garbage): learned ids are unioned, solved
     puzzles keep the fewer checks, viewed claims are unioned, and bad fields are dropped one at a time."""
@@ -500,6 +530,8 @@ def load_state(data):
     if dsession is not None:
         S["dsession"] = dsession
     study.merge(data)
+    for mod in EXTRAS:
+        mod.merge(data)
     S["rfeedback"] = None
     _refresh_view()
     return True

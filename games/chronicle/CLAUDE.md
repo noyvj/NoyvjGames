@@ -33,12 +33,8 @@ Rule for the page parts: state used by more than one part lives on the object (`
 - **Tests that pin things a task may change**: `test_script_parts.py` (part order, `A.name = name` exports and aliases), `test_file_sizes.py` (14,000 tokens per file), `test_modes_ui_ch9_ch10.py` and `test_modes_ui.py` and `test_assets_and_shell.py` (read this CLAUDE.md: milestone rows, "27 achievements", "schema: 3"), `tests/fixtures/*.json` (puzzle fixtures: change a generator only with a `SEED_VERSION` bump), `test_state_and_achievements.py`.
 - **Do not**: invent a view key or an action name (copy it from the lists above); look up an element id in JS that `index.html` or a JS builder does not create; rebind `S`, `SETS`, `SET_ORDER` or `LOAD_PROBLEMS` (change them in place); use `random`, a clock or the network in the engine; reveal an answer or `confidence` in a puzzle view before it is finished.
 
-## Desktop and phone extras (R4-CLPC and R4-CLMO, 2026-12-25)
-No `pc.html`: `app-5-kit.js` sets `html[data-layout]` to `pc` (900px+ with a mouse), `phone` (640px or narrower, or touch) or `plain`; `A.kit.isPC()` / `isPhone()`. A part redraws by adding a function to `A.hooks` (run after every `render()` and `renderWeb()`). Ids used with `$()` must be static in `index.html`. No `Date.now` in page parts (`performance.now()`).
-- Computer: `app-6-timeline` (Timeline so far lanes; on a phone a column with a century ruler), `-7-hover` (I key), `-8-canvas` (cause web pinboard, List view toggle), `-9-menu` (claim right-click, note box), `-10-compare` (also a sideways phone; H highlights), `-11-notes`, `-12-palette` (Ctrl+K), `-13-shelf`, `-14-poster` (Ctrl+P); arrow keys carry a card (`moveCard` in `app.js`).
-- Phone: `-15-sheet` (bottom sheet, card tray; `A.openSheet`), `-16-link`, `-17-swipe` (fills a bin only; Check still decides), `-18-press` (long press; `A.onLongPress`), `-19-reading`, `-20-zoom` (double-tap, Z), `-21-offline` (fills the service worker's caches), `-22-pins` (long press or B).
-- Engine: read-only `lanes`, `card`, `index`; `note_add`, `note_delete`, `mark_add`, `mark_remove`, `pin`. View keys `notes marks pins`; save keys the same, only when non-empty. **Never give out an unfound moment's date or source titles** (`study.card` gives publishers only).
-- Tests: `tests/test_study.py`, `tests/test_extras_browser.py`.
+## Page extras
+Desktop/phone extras (R4-CLPC, R4-CLMO) and the "made for you" features (R4-CLP) are described in `NOTES.md`; read it before editing `app-5-*.js` and later parts.
 
 ## One-line pitch
 A history game built from sets. A set is a folder of JSON (events, people, places, claims); the same engine plays every set, so a new topic is new data, not new code. The first set is a small SAMPLE about American presidents, marked "sample, draft until reviewed".
