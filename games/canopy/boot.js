@@ -51,6 +51,7 @@ const CANOPY_PY_MODULES = [
   "canopy_comfort.py",
   "canopy_sessionview.py",
   "canopy_savestate.py",
+  "canopy_weekly.py",
   "canopy_renderer.py",
   "canopy_handlers_core.py",
   "canopy_handlers_panels.py",
@@ -139,6 +140,15 @@ function loadExtraScripts() {
   });
 }
 
+// FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
@@ -176,6 +186,10 @@ async function main() {
   window.WILDLIFE_STATUS_JSON = await fetch("data/wildlife_status.json").then((response) => (response.ok ? response.text() : undefined));
   window.FOREST_CARBON_JSON = await fetch("data/forest_carbon.json").then((response) => (response.ok ? response.text() : undefined));
   window.TALES_JSON = await fetch("data/tales.json").then((response) => (response.ok ? response.text() : undefined));
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
+  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
+  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   readLiveBiomass(pyodide);

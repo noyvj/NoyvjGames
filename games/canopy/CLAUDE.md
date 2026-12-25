@@ -86,6 +86,7 @@ The old 499 KB `game.py`, the 95 KB `index.html` and the 92 KB `style.css` were 
 | `canopy_survey.py` | 8 KB | Tree species choice, forest switching and Survey mode (plan clears and replants, then commit). |
 | `canopy_hazards.py` | 17 KB | Blight, wildfire and the rival logging company: state, per-tick rules and renders. |
 | `canopy_session.py` | 3 KB | Reset Session confirm text and the reset button render (reset_session itself is in canopy_renderer). |
+| `canopy_weekly.py` | 2 KB | FY-D6 weekly challenge (patchwork forest) over `shared/weekly.py`. Shows only in this game's hub week, never touches a save; rules in `NOTES.md`, tests `tests/test_weekly.py`. |
 | `canopy_comfort.py` | 8 KB | Comfort features: the slow-computer guard, the coach hints and the while-away chip. |
 | `canopy_sessionview.py` | 8 KB | Saved playstyle runs and their comparison, the session summary panel and the stats line. |
 | `canopy_savestate.py` | 16 KB | get_state(): everything that goes into a save, and the plot and region dictionaries. Ask for it to change what a save holds. |

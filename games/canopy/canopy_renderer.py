@@ -73,6 +73,7 @@ from canopy_survey import render_survey
 from canopy_tend import _heart_tree_aura, collect_golden_seedling, render_tend_panel, render_undo_chip
 from canopy_valuation import standing_forest_value
 from canopy_vault import vault_crews_text, vault_summary_text
+from canopy_weekly import sync_weekly
 from canopy_worldvars import (
     UI_PREF_AGE_OVERLAY, CHALLENGE_NONE, CHALLENGE_NO_HIGHLAND, CHALLENGE_SPECS, HIGHLAND_COLS, HIGHLAND_ROWS,
     HIGHLAND_UNLOCK_STANDING_VALUE_THRESHOLD, MATURE_LETTER, PACE_NORMAL, REQUEST_PACE_FACTOR,
@@ -953,6 +954,7 @@ def render():
     update_changelog_display()
     _sync_earned_and_toast()
     render_announcer()  # B-7: last, so everything this render queued is spoken once
+    sync_weekly(render)  # FY-D6: the weekly challenge card, when this is this game's week
 
 
 def _make_select_handler(index):

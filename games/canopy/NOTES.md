@@ -1431,3 +1431,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: extra unlockable regions (at forest values 10,000 and 20,000), growing at 0.6x and 1.5x speed. These numbers are game choices; the loss causes are sourced. Say yes and the local AI can build it from the steps already written.
 - **La69** Canopy: should finding every species in the Boreal or Tropical region earn an achievement?
   Decision: not yet; it can be a later item.
+
+## FY-D6 Weekly challenge (2026-12-25)
+
+`canopy_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `canopy_patchwork`: at the same moment, 8 plots of the player's own forest are recovered with wildlife and no plot is bare or replanting. Levels, challenges, scenarios and the Forest Lab are not judged.
+
+A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.

@@ -67,6 +67,7 @@ _PART_NAMES = (
     "canopy_comfort",
     "canopy_sessionview",
     "canopy_savestate",
+    "canopy_weekly",
     "canopy_renderer",
     "canopy_handlers_core",
     "canopy_handlers_panels",
