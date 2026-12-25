@@ -708,6 +708,16 @@
        "n": "So5",
        "text": "**SOL: your earlier answer was Mars start first, Venus later; the Venus start is now built. Keep it?** Recommended: yes.",
        "answered": false
+      },
+      {
+       "n": "Sw1",
+       "text": "**Two swipes outside your swipe list also change something: Grid \"swipe right to build\" (off unless turned on) and Robot Script \"swipe left to delete\" (with Undo). Keep both?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Wk4",
+       "text": "**The weekly challenge card now starts folded on every Desktop page, because open it covered main buttons. Keep that?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

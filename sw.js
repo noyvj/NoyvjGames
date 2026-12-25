@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 212;
+const SW_VERSION = 218;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -214,6 +214,7 @@ const PRECACHE_URLS = [
   "games/canopy/index.html",
   "games/canopy/style.css",
   "games/canopy/game.py",
+  "games/canopy/canopy_weekly.py",
   "games/canopy/boot.js",
   "games/canopy/canopy_achievements.py",
   "games/canopy/canopy_almanac.py",
@@ -378,6 +379,7 @@ const PRECACHE_URLS = [
   "games/tide/index.html",
   "games/tide/style.css",
   "games/tide/game.py",
+  "games/tide/tide_weekly.py",
   "games/tide/tide_charter.py",
   "games/tide/tide_ghost.py",
   "games/tide/tide_trialdata.py",
@@ -490,6 +492,7 @@ const PRECACHE_URLS = [
   "games/herd/settings.js",
   "games/herd/style.css",
   "games/herd/game.py",
+  "games/herd/herd_weekly.py",
   "games/herd/herd_crate.py",
   "games/herd/herd_handlers_modes.py",
   "games/herd/herd_ladder.py",
@@ -1149,6 +1152,7 @@ const PRECACHE_URLS = [
   "games/loop/index.html",
   "games/loop/style.css",
   "games/loop/game.py",
+  "games/loop/loop_weekly.py",
   "games/loop/loop-daily.js",
   "games/loop/loop-dock.js",
   "games/loop/loop_daily.py",
@@ -1688,6 +1692,7 @@ const PRECACHE_URLS = [
   "games/trade-empire/index.html",
   "games/trade-empire/style.css",
   "games/trade-empire/game.py",
+  "games/trade-empire/trade_weekly.py",
   "games/trade-empire/boot.js",
   "games/trade-empire/crisis-key.js",
   "games/trade-empire/settings.js",
@@ -3077,6 +3082,7 @@ const PRECACHE_URLS = [
   "games/continuum/forecast.py",
   "games/continuum/founding.py",
   "games/continuum/game.py",
+  "games/continuum/continuum_weekly.py",
   "games/continuum/geography.py",
   "games/continuum/hamlet.py",
   "games/continuum/heritage.py",

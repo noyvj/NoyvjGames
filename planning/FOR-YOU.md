@@ -605,3 +605,11 @@ Recommended: yes.
 ### So5. SOL: your earlier answer was Mars start first, Venus later; the Venus start is now built. Keep it?
 
 Recommended: yes.
+
+### Sw1. Two swipes outside your swipe list also change something: Grid "swipe right to build" (off unless turned on) and Robot Script "swipe left to delete" (with Undo). Keep both?
+
+Recommended: yes.
+
+### Wk4. The weekly challenge card now starts folded on every Desktop page, because open it covered main buttons. Keep that?
+
+Recommended: yes.

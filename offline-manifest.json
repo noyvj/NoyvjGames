@@ -927,7 +927,7 @@
     },
     {
      "path": "games/canopy/boot.js",
-     "bytes": 28825,
+     "bytes": 29645,
      "precached": true
     },
     {
@@ -1122,7 +1122,7 @@
     },
     {
      "path": "games/canopy/canopy_renderer.py",
-     "bytes": 47945,
+     "bytes": 48074,
      "precached": true
     },
     {
@@ -1206,13 +1206,18 @@
      "precached": true
     },
     {
+     "path": "games/canopy/canopy_weekly.py",
+     "bytes": 2038,
+     "precached": true
+    },
+    {
      "path": "games/canopy/canopy_worldvars.py",
      "bytes": 19343,
      "precached": true
     },
     {
      "path": "games/canopy/changelog.json",
-     "bytes": 27736,
+     "bytes": 28065,
      "precached": true
     },
     {
@@ -1302,7 +1307,7 @@
     },
     {
      "path": "games/canopy/game.py",
-     "bytes": 3605,
+     "bytes": 3626,
      "precached": true
     },
     {
@@ -1890,7 +1895,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15750191,
+   "bytes": 15753528,
    "bytes_complete": true
   },
   "grid": {
@@ -3087,12 +3092,12 @@
     },
     {
      "path": "games/tide/boot.js",
-     "bytes": 5645,
+     "bytes": 6463,
      "precached": true
     },
     {
      "path": "games/tide/changelog.json",
-     "bytes": 24223,
+     "bytes": 24581,
      "precached": true
     },
     {
@@ -3132,7 +3137,7 @@
     },
     {
      "path": "games/tide/game.py",
-     "bytes": 18255,
+     "bytes": 18274,
      "precached": true
     },
     {
@@ -3432,7 +3437,7 @@
     },
     {
      "path": "games/tide/tide_renderer.py",
-     "bytes": 9019,
+     "bytes": 9146,
      "precached": true
     },
     {
@@ -3512,7 +3517,7 @@
     },
     {
      "path": "games/tide/tide_trials.py",
-     "bytes": 11583,
+     "bytes": 11832,
      "precached": true
     },
     {
@@ -3528,6 +3533,11 @@
     {
      "path": "games/tide/tide_watch.py",
      "bytes": 4250,
+     "precached": true
+    },
+    {
+     "path": "games/tide/tide_weekly.py",
+     "bytes": 2753,
      "precached": true
     },
     {
@@ -3885,7 +3895,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15573855,
+   "bytes": 15578179,
    "bytes_complete": true
   },
   "aftermath": {
@@ -4592,12 +4602,12 @@
     },
     {
      "path": "games/herd/boot.js",
-     "bytes": 4485,
+     "bytes": 5303,
      "precached": true
     },
     {
      "path": "games/herd/changelog.json",
-     "bytes": 30330,
+     "bytes": 30713,
      "precached": true
     },
     {
@@ -4632,7 +4642,7 @@
     },
     {
      "path": "games/herd/game.py",
-     "bytes": 15684,
+     "bytes": 15703,
      "precached": true
     },
     {
@@ -4802,7 +4812,7 @@
     },
     {
      "path": "games/herd/herd_renderer.py",
-     "bytes": 9249,
+     "bytes": 9376,
      "precached": true
     },
     {
@@ -4878,6 +4888,11 @@
     {
      "path": "games/herd/herd_week.py",
      "bytes": 13932,
+     "precached": true
+    },
+    {
+     "path": "games/herd/herd_weekly.py",
+     "bytes": 1826,
      "precached": true
     },
     {
@@ -5315,7 +5330,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15271509,
+   "bytes": 15274682,
    "bytes_complete": true
   },
   "thaw": {
@@ -6042,12 +6057,12 @@
     },
     {
      "path": "games/loop/boot.js",
-     "bytes": 6742,
+     "bytes": 7560,
      "precached": true
     },
     {
      "path": "games/loop/changelog.json",
-     "bytes": 23373,
+     "bytes": 23757,
      "precached": true
     },
     {
@@ -6067,7 +6082,7 @@
     },
     {
      "path": "games/loop/game.py",
-     "bytes": 13898,
+     "bytes": 13917,
      "precached": true
     },
     {
@@ -6302,7 +6317,7 @@
     },
     {
      "path": "games/loop/loop_renderer.py",
-     "bytes": 23188,
+     "bytes": 23315,
      "precached": true
     },
     {
@@ -6358,6 +6373,11 @@
     {
      "path": "games/loop/loop_watch.py",
      "bytes": 3460,
+     "precached": true
+    },
+    {
+     "path": "games/loop/loop_weekly.py",
+     "bytes": 2880,
      "precached": true
     },
     {
@@ -6820,7 +6840,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15333126,
+   "bytes": 15337354,
    "bytes_complete": true
   },
   "drift": {
@@ -8497,7 +8517,7 @@
     },
     {
      "path": "games/continuum/boot.js",
-     "bytes": 9931,
+     "bytes": 10754,
      "precached": true
     },
     {
@@ -8527,7 +8547,7 @@
     },
     {
      "path": "games/continuum/changelog.json",
-     "bytes": 21121,
+     "bytes": 21485,
      "precached": true
     },
     {
@@ -8662,7 +8682,7 @@
     },
     {
      "path": "games/continuum/continuum_renderer.py",
-     "bytes": 6532,
+     "bytes": 6664,
      "precached": true
     },
     {
@@ -8746,6 +8766,11 @@
      "precached": true
     },
     {
+     "path": "games/continuum/continuum_weekly.py",
+     "bytes": 2695,
+     "precached": true
+    },
+    {
      "path": "games/continuum/copy-result-wiring.js",
      "bytes": 1034,
      "precached": true
@@ -8792,7 +8817,7 @@
     },
     {
      "path": "games/continuum/game.py",
-     "bytes": 4668,
+     "bytes": 4692,
      "precached": true
     },
     {
@@ -9445,7 +9470,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16541460,
+   "bytes": 16545498,
    "bytes_complete": true
   },
   "signal": {
@@ -30929,12 +30954,12 @@
     },
     {
      "path": "games/trade-empire/boot.js",
-     "bytes": 5769,
+     "bytes": 6588,
      "precached": true
     },
     {
      "path": "games/trade-empire/changelog.json",
-     "bytes": 20863,
+     "bytes": 21244,
      "precached": true
     },
     {
@@ -30954,7 +30979,7 @@
     },
     {
      "path": "games/trade-empire/game.py",
-     "bytes": 6192,
+     "bytes": 6212,
      "precached": true
     },
     {
@@ -31179,7 +31204,7 @@
     },
     {
      "path": "games/trade-empire/trade_handlers_modes.py",
-     "bytes": 4715,
+     "bytes": 4852,
      "precached": true
     },
     {
@@ -31254,7 +31279,7 @@
     },
     {
      "path": "games/trade-empire/trade_renderer.py",
-     "bytes": 4652,
+     "bytes": 4780,
      "precached": true
     },
     {
@@ -31315,6 +31340,11 @@
     {
      "path": "games/trade-empire/trade_weather.py",
      "bytes": 6762,
+     "precached": true
+    },
+    {
+     "path": "games/trade-empire/trade_weekly.py",
+     "bytes": 2690,
      "precached": true
     },
     {
@@ -31612,7 +31642,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15338796,
+   "bytes": 15342971,
    "bytes_complete": true
   }
  }
