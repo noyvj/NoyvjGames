@@ -353,3 +353,19 @@ def test_diplomats_seat(base, width, height):
         assert "370 leagues" in text and "Sources (" in text and "Move the line farther west." in text
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_letters_from_a_witness(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#letters-toggle-button")
+        page.click("#letters-body button >> text=Open the first letter")
+        for his in ("Go back to bed", "Tell the King", "Ride with the cart", "Bury them both", "down the river"):
+            page.click("#letters-body .class-options button >> text=" + his)
+            assert "What his diary says he did" in page.inner_text("#letters-body")
+            page.locator("#letters-body button.primary").click()
+        text = page.inner_text("#letters-body")
+        assert "you went his way every time" in text and "Pudding Lane" in text
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

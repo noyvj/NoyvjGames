@@ -1,4 +1,4 @@
-/* Chronicle, extra part 33: the diplomat's seat. Browser glue only. */
+/* Chronicle, extra part 33: the diplomat's seat and the letters from a witness. Browser glue only. */
 (function () {
   "use strict";
 
@@ -30,5 +30,35 @@
       else box.appendChild(button("Carry on", "seat-next", function () { exercise.ask({ action: "seat_next" }, box); }, "primary"));
     }
     if (!step || step.last) box.appendChild(button(step ? "Sit down again" : "Take a seat", "seat-start", function () { exercise.ask({ action: "seat_start" }, box); }, step ? null : "primary"));
+  });
+
+  panel("letters-toggle-button", "letters-panel", function () {
+    var v = A.view.letters, box = clear($("letters-body")), letter = v.letter, end = v.ending;
+    if (letter) {
+      if (letter.after) box.appendChild(el("p", "note", "Last time you said: " + letter.after));
+      box.appendChild(el("h3", null, letter.heading + " (letter " + (letter.n + 1) + " of " + v.of + ")"));
+      box.appendChild(el("p", "story-letter", letter.text));
+      choices(box, "letters", letter.choices, letter.chosen, "letters_choose");
+      if (letter.did) {
+        box.appendChild(el("p", "message-line", letter.reply));
+        box.appendChild(el("h4", null, "What his diary says he did"));
+        claim(box, letter.did);
+        box.appendChild(button(letter.n + 1 < v.of ? "Next letter" : "See your path beside his", "letters-next", function () { exercise.ask({ action: "letters_next" }, box); }, "primary"));
+      }
+    }
+    if (end) {
+      box.appendChild(el("p", "checklist-total", end.line));
+      var ol = el("ol", "note-list");
+      end.path.forEach(function (p) {
+        var li = el("li");
+        li.appendChild(el("strong", null, p.heading));
+        li.appendChild(el("p", "source-meta", "You: " + p.yours));
+        claim(li, p.did);
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      claim(box, end.start);
+    }
+    if (!letter) box.appendChild(button(end ? "Read the letters again" : "Open the first letter", "letters-start", function () { exercise.ask({ action: "letters_start" }, box); }, "primary"));
   });
 })();

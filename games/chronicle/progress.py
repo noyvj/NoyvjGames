@@ -7,9 +7,9 @@ from actions import _set_for
 from core import HELP, MODE_LABELS, S, SETS, SET_ORDER, _counts, _prog
 from setdata import year_of
 
-KINDS = ("logic", "drill", "chain", "case", "class", "pair", "dig", "scraps", "seat")
+KINDS = ("logic", "drill", "chain", "case", "class", "pair", "dig", "scraps", "seat", "letters")
 KIND_WORDS = {"logic": "logic grid", "drill": "glitch hunt", "chain": "chain", "case": "case file",
-              "class": "class review", "pair": "shared timeline", "dig": "dug artefact", "scraps": "mended record", "seat": "treaty table"}
+              "class": "class review", "pair": "shared timeline", "dig": "dug artefact", "scraps": "mended record", "seat": "treaty table", "letters": "witness story"}
 NOT_UNDERSTANDING = ("dig",)          # digging collects things; it is counted, but not as something understood
 MAX_LEDGER = 5000
 

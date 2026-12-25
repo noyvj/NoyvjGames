@@ -1,6 +1,7 @@
 """R4-CLP: the "made for you" features in the engine."""
 
 import json
+import letters
 import re
 from pathlib import Path
 
@@ -490,3 +491,23 @@ def test_the_treaty_is_sourced_and_shown_only_after_both_seats(p, g):
     r = p.call("seat_next")["view"]
     assert r["seat"]["step"]["last"] and "370 leagues" in json.dumps(r["seat"]) and r["seat"]["done"]
     assert r["understood"]["counts"]["seat"] == 1 and r["solves"] == 1
+
+
+def test_every_letter_has_a_sourced_reveal_and_the_paths_differ(p, g):
+    check_sourced(letters)
+    assert len(letters.LETTERS) == 5 and p.call("letters_next")["ok"] is False
+    p.call("letters_start")
+    replies = []
+    for n in range(5):
+        v = p.call("boot")["view"]["letters"]["letter"]
+        assert v["n"] == n and v["did"] is None and p.call("letters_next")["ok"] is False
+        v = p.call("letters_choose", choice=n % 2)["view"]["letters"]["letter"]
+        assert v["did"]["sources"] and v["reply"] == letters.LETTERS[n][2][n % 2][1]
+        assert p.call("letters_choose", choice=0)["ok"] is False
+        replies.append(v["reply"])
+        r = p.call("letters_next")["view"]
+        if n < 4:
+            assert r["letters"]["letter"]["after"] == replies[-1]
+    end = r["letters"]["ending"]
+    assert end["same"] == 2 and len(end["path"]) == 5 and "Pudding Lane" in end["start"]["text"]
+    assert r["understood"]["counts"]["letters"] == 1
