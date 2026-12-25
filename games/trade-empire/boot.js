@@ -42,6 +42,7 @@ const TRADE_PY_MODULES = [
   "trade_summary.py",
   "trade_charter_ui.py",
   "trade_chain_ui.py",
+  "trade_weekly.py",
   "trade_modes.py",
   "trade_savestate.py",
   "trade_loadparts.py",
@@ -99,6 +100,15 @@ function teSetupDifficulty(pyodide) {
   new MutationObserver(follow).observe(button, { attributes: true, attributeFilter: ["aria-pressed", "disabled"] });
 }
 
+// FY-D6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
+const weeklyReady = new Promise((resolve) => {
+  const tag = document.createElement("script");
+  tag.src = "../../shared/weekly.js";
+  tag.onload = () => (window.NoyvjWeekly ? window.NoyvjWeekly.load().then(resolve, resolve) : resolve());
+  tag.onerror = () => resolve();
+  document.head.appendChild(tag);
+});
+
 async function main() {
   const pyodide = await loadPyodide();
   window.pyodide = pyodide; // exposed for the save/load bridge below
@@ -123,6 +133,10 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  // FY-D6: the shared weekly challenge (shared/weekly.py, and shared/weekly.js loaded above).
+  pyodide.FS.writeFile("weekly.py", await (await fetch("../../shared/weekly.py")).text(), { encoding: "utf8" });
+  await weeklyReady;
+  pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   teSetupDifficulty(pyodide);
 

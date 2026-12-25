@@ -26,6 +26,7 @@ from trade_sandbox import _sandbox_top_up
 from trade_ships import automated_ship_count, ships
 from trade_summary import throughput_text, update_summary_display
 from trade_weather import render_weather
+from trade_weekly import sync_weekly
 
 
 def _notify_ui():
@@ -106,3 +107,4 @@ def render():
     if throughput_el is not None:
         throughput_el.innerText = throughput_text()
     _notify_ui()
+    sync_weekly(render)  # FY-D6: the weekly challenge card, when this is this game's week
