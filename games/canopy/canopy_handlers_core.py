@@ -6,8 +6,10 @@ import canopy_runstate as runstate
 from canopy_clearcut import CLEAR_CUT_BONUS, _note_harvester_badge
 from canopy_expedition import expedition_payout_multiplier
 from canopy_forecast import _hotkey_refusal, render_announcer
+from canopy_gridview import last_payback
 from canopy_hazards import relieve_blight
 from canopy_helpers import _announce, _buzz, _log_event, _plot_ref, _write_local_storage_item, plot_coordinate_label
+from canopy_plot import payback_line, payback_seasons
 from canopy_plotsheet import close_plot_sheet
 from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best, reveal_next_find
 from canopy_regions import note_wetland_wildlife, wetland_plot_coordinate_label, wetland_plot_flooded
@@ -382,8 +384,11 @@ def _manual_clear(cut):
     before_fields = dict(plot.__dict__)
     scars_before = [p.scars for p in runstate.plots]  # R4-CA-11
     best_income_before = personal_best["income"]
+    seasons = payback_seasons(plot) if plot.value > 0 else 0  # R4-CA-13: worked out before the tree goes
     payout = plot.clear_cut() if cut else plot.clear()
     if payout is not None:
+        if seasons != 0:
+            last_payback[plot.index] = payback_line(payout, seasons)
         bonus = payout - payout / (1 + CLEAR_CUT_BONUS) if cut else 0.0
         payout *= expedition_payout_multiplier()  # GB-3: the Expedition's Trade route upgrade (1.0 outside one)
         runstate.total_income += payout

@@ -268,6 +268,34 @@ def projected_value(plot, ticks, clear_first=False):
     return clone.value
 
 
+_payback_cache = {}
+
+
+def payback_seasons(plot):
+    """R4-CA-13: seasons until a plot cleared and replanted at once is worth more again than clearing it banks now.
+    None when it would take over a hundred seasons. Worked out once per plot and age."""
+    key = (plot.index, plot.region, plot.species, plot.clear_count, plot.ticks_intact // SEASON_CYCLE_TICKS)
+    if key not in _payback_cache:
+        if len(_payback_cache) > 400:
+            _payback_cache.clear()
+        clone, ticks = copy.copy(plot), 0
+        clone.clear()
+        clone.replant()
+        while clone.value <= plot.value and ticks < 100 * SEASON_CYCLE_TICKS:
+            clone.accrue_tick()
+            clone.advance_recovery()
+            ticks += 1
+        _payback_cache[key] = None if clone.value <= plot.value else max(1, -(-ticks // SEASON_CYCLE_TICKS))
+    return _payback_cache[key]
+
+
+def payback_line(banked, seasons):
+    if seasons is None:
+        return f"Payback: the {banked:,.0f} you bank would take a replant over 100 seasons to match."
+    return (f"Payback: clearing banks {banked:,.0f}. A tree replanted at once is worth more than that after about "
+            f"{seasons} season{'s' if seasons != 1 else ''}.")
+
+
 runstate.plots = [Plot(i) for i in range(runstate.GRID_ROWS * runstate.GRID_COLS)]
 
 runstate.highland_plots = [Plot(i, region="highland") for i in range(HIGHLAND_ROWS * HIGHLAND_COLS)]

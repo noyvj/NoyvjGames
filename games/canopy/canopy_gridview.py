@@ -6,6 +6,7 @@ import canopy_runstate as runstate
 from canopy_clearcut import soil_dip_text
 from canopy_effects import clear_cut_dip_fraction, current_degrade_per_clear
 from canopy_helpers import plot_coordinate_label
+from canopy_plot import payback_line, payback_seasons
 from canopy_rules import (
     BARE, MIN_PRODUCTIVITY_MULTIPLIER, PRESERVED, RECOVERED, REPLANTING, SEASON_CYCLE_TICKS, SPECIALIZATION_LABEL, STATE_LABEL, VALID_ACTIONS,
 )
@@ -141,6 +142,27 @@ def tree_rings_svg(plot):
     return "".join(parts)
 
 
+last_payback = {}  # plot index -> the line shown after it was cleared (not saved)
+
+
+def clear_payback_text():
+    index = runstate.selected_index
+    if index is None or not 0 <= index < len(runstate.plots):
+        return ""
+    plot = runstate.plots[index]
+    if plot.state == BARE:
+        return last_payback.get(index, "") if plot.clear_count else ""
+    if plot.state == REPLANTING or plot.value <= 0 or index == runstate.heart_tree_index:
+        return ""
+    return payback_line(plot.value, payback_seasons(plot))
+
+
+def render_clear_payback():
+    el = document.getElementById("clear-payback")
+    if el is not None:
+        el.innerText = clear_payback_text()
+
+
 def render_tree_rings():
     el = document.getElementById("tree-rings")
     if el is not None:
@@ -171,6 +193,7 @@ def render_panel():
 
     soil_el = document.getElementById("soil-hint")
     render_tree_rings()  # R4-CA-11
+    render_clear_payback()  # R4-CA-13
     if runstate.selected_index is None:
         panel_state_el.innerText = "No plot selected"
         clear_button.disabled = True
