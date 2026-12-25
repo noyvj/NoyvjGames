@@ -1,0 +1,116 @@
+"""Night Cameras -- chapter 4. Written by tools/make_cases.py from tools/stories.py; see world.py for the fields."""
+
+CASES = (
+    {
+     "id": "c4n1",
+     "name": "The Box",
+     "area": "stack",
+     "report": "A box in Aisle B had been pulled off its shelf.",
+     "unknown": ["femi"],
+     "blind": [4],
+     "key": [1, 3, 7],
+     "paths": {
+         "nadia": ["cold", "c", "c", "b", "b", "c", "c", "b", "b", "b", "b", "b"],
+         "femi": ["cold", "bind", "cold", "cold", "c", "c", "cold", "bind", "bind", "bind", "bind", "b"],
+         "marta": ["b", "b", "back", "back", "b", "a", "entry", "entry", "entry", "liftl", "table", "table"],
+     },
+     "events": [
+         {"obj": "abox", "by": "nadia", "k": 8,
+          "why": "Nadia pulled the box out to reach the plug behind it for the floor polisher.",
+          "remark": "\"Whoever put a socket behind a shelf has never polished a floor.\""},
+     ],
+    },
+    {
+     "id": "c4n2",
+     "name": "The Reading Lamp",
+     "area": "stack",
+     "report": "The reading lamp was on when the day shift came.",
+     "blind": [2, 5],
+     "key": [4, 5],
+     "paths": {
+         "marta": ["a", "entry", "entry", "liftl", "table", "liftl", "liftl", "table", "liftl", "table", "liftl", "table"],
+         "sunniva": ["a", "entry", "liftl", "table", "table", "table", "a", "b", "bind", "b", "b", "c"],
+         "soot": ["b", "b", "c", "c", "back", "a", "back", "a", "b", "back", "a", "a"],
+     },
+     "events": [
+         {"obj": "rlamp", "by": "marta", "k": 10,
+          "why": "Marta read one last page under the lamp and left it for the morning.",
+          "remark": "\"The page was about a flood. I wanted to know how it ended.\""},
+     ],
+    },
+    {
+     "id": "c4n3",
+     "name": "The Old Ledger",
+     "area": "stack",
+     "report": "The old ledger lay open on the reading table.",
+     "unknown": ["nadia"],
+     "blind": [5, 8],
+     "key": [4, 5],
+     "paths": {
+         "sunniva": ["bind", "b", "bind", "bind", "table", "liftl", "entry", "liftl", "table", "a", "b", "c"],
+         "nadia": ["a", "b", "b", "bind", "bind", "bind", "cold", "cold", "cold", "c", "c", "cold"],
+         "femi": ["cold", "cold", "bind", "b", "a", "a", "back", "c", "c", "back", "c", "cold"],
+     },
+     "events": [
+         {"obj": "ledger", "by": "sunniva", "k": 9,
+          "why": "Sunniva looked up the name of a neighbour who had moved away, and left the page open.",
+          "remark": "\"We used to have tea on Sundays. I only wanted to see the address again.\""},
+     ],
+    },
+    {
+     "id": "c4n4",
+     "name": "The Cabinet Door",
+     "area": "stack",
+     "report": "The cold cabinet door was ajar.",
+     "unknown": ["marta"],
+     "blind": [4, 7],
+     "key": [1, 2, 7],
+     "paths": {
+         "femi": ["bind", "cold", "bind", "b", "b", "c", "b", "back", "c", "cold", "bind", "bind"],
+         "marta": ["entry", "entry", "a", "table", "bind", "cold", "bind", "bind", "table", "table", "a", "back"],
+         "nadia": ["table", "a", "a", "a", "entry", "entry", "liftl", "liftl", "liftl", "liftl", "liftl", "liftl"],
+     },
+     "events": [
+         {"obj": "cdoor", "by": "femi", "k": 10,
+          "why": "Femi looked inside the cabinet for moths and did not push the door quite home.",
+          "remark": "\"No moths. The catch is soft, I should have leaned on it.\""},
+     ],
+    },
+    {
+     "id": "c4n5",
+     "name": "The Drawer",
+     "area": "stack",
+     "report": "A label drawer in the binding room was pulled out.",
+     "unknown": ["femi"],
+     "blind": [7],
+     "key": [2, 6],
+     "paths": {
+         "marta": ["cold", "bind", "b", "bind", "bind", "cold", "cold", "bind", "bind", "bind", "bind", "cold"],
+         "femi": ["bind", "bind", "bind", "b", "back", "back", "back", "c", "c", "back", "c", "back"],
+         "soot": ["a", "a", "back", "back", "back", "back", "back", "back", "back", "a", "back", "back"],
+     },
+     "events": [
+         {"obj": "drawer", "by": "marta", "k": 4,
+          "why": "Marta went for spare labels, took the last one and did not push the drawer back.",
+          "remark": "\"Out of labels again. I left it open so someone would notice.\""},
+     ],
+    },
+    {
+     "id": "c4n6",
+     "name": "The Scattered Cards",
+     "area": "stack",
+     "report": "Index cards were scattered in Aisle C.",
+     "blind": [4, 7],
+     "key": [1, 2, 4],
+     "paths": {
+         "soot": ["b", "bind", "cold", "c", "b", "a", "table", "table", "liftl", "entry", "a", "b"],
+         "femi": ["a", "back", "a", "a", "back", "a", "b", "a", "b", "b", "back", "c"],
+         "tug": ["table", "a", "table", "liftl", "entry", "a", "entry", "liftl", "table", "a", "back", "a"],
+     },
+     "events": [
+         {"obj": "cards", "by": "soot", "k": 4,
+          "why": "Soot climbed to the card tray for a better view of the moth Femi had been talking about.",
+          "remark": "\"There was one moth after all. The cat found it. We found the cards.\""},
+     ],
+    },
+)

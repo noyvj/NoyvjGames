@@ -1,0 +1,115 @@
+"""Night Cameras -- chapter 5. Written by tools/make_cases.py from tools/stories.py; see world.py for the fields."""
+
+CASES = (
+    {
+     "id": "c5n1",
+     "name": "The Fuse Cupboard",
+     "area": "plant",
+     "report": "The fuse cupboard stood open.",
+     "unknown": ["femi"],
+     "down": {"2": [9, 10], "5": [9, 10]},
+     "key": [1, 3, 5, 7, 8],
+     "paths": {
+         "haru": ["loft", "tank", "tank", "loft", "boiler", "pumps", "pumps", "boiler", "corr", "fuse", "loft", "fuse"],
+         "femi": ["tank", "pumps", "tank", "loft", "fuse", "fuse", "corr", "shop", "shop", "corr", "ydoor", "ydoor"],
+         "nadia": ["tank", "pumps", "pumps", "pumps", "pumps", "boiler", "boiler", "pumps", "pumps", "boiler", "boiler", "loft"],
+     },
+     "events": [
+         {"obj": "fdoor", "by": "haru", "k": 10,
+          "why": "Haru reset a tripped switch for the corridor and left the cupboard to cool.",
+          "remark": "\"It tripped at the boiler's usual hour. I left it open to look again, then did not.\""},
+     ],
+    },
+    {
+     "id": "c5n2",
+     "name": "The Red Valve",
+     "area": "plant",
+     "report": "The red valve had been turned.",
+     "down": {"4": [7, 8, 9], "3": [7, 8, 9]},
+     "key": [1, 2, 4, 8],
+     "paths": {
+         "ivo": ["boiler", "loft", "boiler", "boiler", "pumps", "tank", "pumps", "boiler", "corr", "corr", "boiler", "pumps"],
+         "femi": ["pumps", "boiler", "corr", "boiler", "pumps", "tank", "loft", "fuse", "corr", "fuse", "loft", "tank"],
+         "tug": ["tank", "pumps", "tank", "pumps", "boiler", "corr", "ydoor", "out", "ydoor", "corr", "fuse", "corr"],
+     },
+     "events": [
+         {"obj": "valve", "by": "ivo", "k": 7,
+          "why": "Ivo heard knocking in the pipes and eased the valve a quarter turn.",
+          "remark": "\"It stopped knocking. I wrote it on my hand and then washed my hands.\""},
+     ],
+    },
+    {
+     "id": "c5n3",
+     "name": "The Yard Door",
+     "area": "plant",
+     "report": "The yard door was propped open.",
+     "unknown": ["haru"],
+     "down": {"1": [7, 8], "2": [7, 8, 9]},
+     "key": [1, 2, 8],
+     "paths": {
+         "nadia": ["corr", "corr", "corr", "corr", "corr", "ydoor", "ydoor", "corr", "corr", "shop", "shop", "corr"],
+         "haru": ["boiler", "pumps", "pumps", "boiler", "loft", "loft", "fuse", "fuse", "fuse", "fuse", "loft", "loft"],
+         "femi": ["pumps", "tank", "tank", "tank", "pumps", "pumps", "tank", "pumps", "tank", "pumps", "boiler", "boiler"],
+     },
+     "events": [
+         {"obj": "yarddoor", "by": "nadia", "k": 7,
+          "why": "Nadia propped the door to air the mop buckets in the yard.",
+          "remark": "\"They smell. I was coming back for them after the kitchen.\""},
+     ],
+    },
+    {
+     "id": "c5n4",
+     "name": "The Stool",
+     "area": "plant",
+     "report": "A stool had moved beside the boiler.",
+     "down": {"3": [6, 7, 8], "2": [4, 5, 6, 7], "4": [6, 7]},
+     "key": [1, 2, 3, 4, 8],
+     "paths": {
+         "tug": ["pumps", "tank", "pumps", "tank", "pumps", "boiler", "corr", "ydoor", "out", "ydoor", "corr", "shop"],
+         "haru": ["corr", "ydoor", "out", "ydoor", "out", "ydoor", "corr", "shop", "shop", "shop", "shop", "corr"],
+         "nadia": ["shop", "corr", "corr", "boiler", "boiler", "pumps", "pumps", "tank", "tank", "tank", "tank", "pumps"],
+     },
+     "events": [
+         {"obj": "stool", "by": "tug", "k": 6,
+          "why": "Tug pushed the stool along while looking for its old charging spot by the boiler.",
+          "remark": "\"The charger was there for a year. It goes and looks, most weeks.\""},
+     ],
+    },
+    {
+     "id": "c5n5",
+     "name": "The Rag Bag",
+     "area": "plant",
+     "report": "The rag bag in the vent loft had tipped over.",
+     "down": {"8": [4, 5], "3": [4, 5, 6]},
+     "key": [1, 2, 3, 8],
+     "paths": {
+         "soot": ["corr", "boiler", "pumps", "boiler", "loft", "tank", "loft", "boiler", "loft", "loft", "boiler", "boiler"],
+         "haru": ["loft", "boiler", "loft", "boiler", "corr", "corr", "boiler", "corr", "corr", "corr", "boiler", "loft"],
+         "femi": ["corr", "shop", "corr", "ydoor", "out", "out", "out", "out", "ydoor", "corr", "corr", "ydoor"],
+     },
+     "events": [
+         {"obj": "ragbag", "by": "soot", "k": 5,
+          "why": "Soot found the warm rags over the boiler vent and made a bed out of them.",
+          "remark": "\"Warmest spot in the building. Cannot blame them.\""},
+     ],
+    },
+    {
+     "id": "c5n6",
+     "name": "The Tank Light",
+     "area": "plant",
+     "report": "The tank room light was on.",
+     "unknown": ["nadia"],
+     "down": {"6": [3, 4], "4": [4, 5]},
+     "key": [2, 4, 6, 8],
+     "paths": {
+         "haru": ["loft", "tank", "pumps", "tank", "loft", "tank", "loft", "loft", "loft", "tank", "pumps", "pumps"],
+         "nadia": ["corr", "shop", "shop", "corr", "corr", "fuse", "fuse", "fuse", "fuse", "corr", "corr", "boiler"],
+         "ivo": ["ydoor", "out", "out", "ydoor", "ydoor", "ydoor", "corr", "boiler", "pumps", "pumps", "pumps", "boiler"],
+     },
+     "events": [
+         {"obj": "tlight", "by": "haru", "k": 4,
+          "why": "Haru checked the water level float and left the light on for the next visit.",
+          "remark": "\"I thought I was coming back with a new float. The shop was shut.\""},
+     ],
+    },
+)
