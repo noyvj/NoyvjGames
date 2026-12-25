@@ -262,6 +262,41 @@
     },
   });
 
+  // Relief convoys: pick a town, pick an amount, confirm.
+  let town = "ridgeway";
+  let pendingAmount = null;
+  api.addTab({
+    id: "convoys",
+    label: "Neighbours",
+    draw: function (host, data) {
+      const c = data.convoys;
+      host.appendChild(el("p", "", "Send some of your resources to a neighbour. A later run gets a quarter more back. You only lose what you choose to give."));
+      if (c.note) host.appendChild(el("p", "", c.note));
+      const towns = el("div", "af-row");
+      c.towns.forEach(function (t) {
+        const node = button("secondary af-tab", t.name + " · given " + t.given + " · homes strengthened " + t.level, function () { town = t.id; pendingAmount = null; draw(); });
+        node.setAttribute("aria-selected", String(town === t.id));
+        node.setAttribute("data-key", "town-" + t.id);
+        towns.appendChild(node);
+      });
+      host.appendChild(towns);
+      const row = el("div", "af-row");
+      c.amounts.forEach(function (a) {
+        const asked = pendingAmount === a.amount;
+        const node = button("secondary", asked ? "Confirm: send " + a.amount : "Send " + a.amount + " (get " + a.back + " back)", function () {
+          if (pendingAmount !== a.amount) { pendingAmount = a.amount; draw(); return; }
+          pendingAmount = null;
+          api.act("send_convoy", town, a.amount);
+        });
+        node.disabled = !a.affordable;
+        node.setAttribute("data-key", "send-" + a.amount);
+        row.appendChild(node);
+      });
+      host.appendChild(row);
+      if (c.block) host.appendChild(el("p", "", c.block));
+    },
+  });
+
   V.onUpdate(function () { refresh(); });
   refresh();
 })();

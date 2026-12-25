@@ -68,3 +68,39 @@ def night_view(damage_taken, events_faced):
     else:
         text = f"{lit} of {HOUSEHOLDS} households came through with the lights on. {dark} are dark while repairs are done; everyone is safe."
     return {"households": HOUSEHOLDS, "lit": lit, "text": text}
+
+
+# R4-PA-1: relief convoys. A settlement run by the computer gets what you choose to send; with the first event of a
+# later run it sends back a quarter more. One convoy a run.
+CONVOY_AMOUNTS = (10, 20, 40)
+CONVOY_RETURN = 1.25
+CONVOY_KEPT = 60
+TOWNS = {"ridgeway": "Ridgeway", "lowmarsh": "Lowmarsh", "alderton": "Alderton"}
+
+
+def convoy_return(sent):
+    return int(sent * CONVOY_RETURN + 0.5)
+
+
+def _whole(value):
+    return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 10**6
+
+
+def clean_extras(data):
+    """The saved extras record (meta["extras"]) with anything unexpected dropped; {} when there is nothing to keep."""
+    data = data if isinstance(data, dict) else {}
+    extras = {}
+    convoys = [
+        {"town": c["town"], "sent": c["sent"], "run": c["run"],
+         "arrived": c["arrived"] if _whole(c.get("arrived")) else None}
+        for c in (data.get("convoys") if isinstance(data.get("convoys"), list) else [])
+        if isinstance(c, dict) and c.get("town") in TOWNS and c.get("sent") in CONVOY_AMOUNTS and _whole(c.get("run"))
+    ]
+    if convoys:
+        extras["convoys"] = convoys[-CONVOY_KEPT:]
+    given = data.get("given")
+    if isinstance(given, dict):
+        given = {town: amount for town, amount in given.items() if town in TOWNS and _whole(amount) and amount}
+        if given:
+            extras["given"] = given
+    return extras

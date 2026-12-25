@@ -45,3 +45,37 @@ def test_the_night_view_darkens_windows_for_damage_but_never_all_of_them(game_en
     assert aftermath_extrasdata.night_view(10_000, 7)["lit"] == 12
     game_env.resolve_event()
     assert _extras(game_env)["night"]["lit"] == 43
+
+
+def _send(amount=20, town="lowmarsh"):
+    import aftermath_extras
+
+    return json.loads(aftermath_extras.send_convoy(town, amount))
+
+
+def test_a_convoy_costs_what_you_give_and_returns_a_quarter_more_next_run(game_env):
+    assert not _send()["ok"]  # before any event
+    game_env.resolve_event()
+    before = game_env.run.resources
+    assert _send()["ok"] and game_env.run.resources == before - 20
+    assert not _send()["ok"]  # one a run
+    assert _extras(game_env)["convoys"]["note"].startswith("Owed to you: +25")
+    while not game_env.run.is_complete():
+        game_env.resolve_event()
+    game_env.start_new_run()
+    assert "Help on the road" in _extras(game_env)["convoys"]["note"]
+    game_env.resolve_event()
+    assert game_env.run.event_log[0]["convoy"] == 25 and game_env.run.off_records
+    game_env.resolve_event()
+    assert "convoy" not in game_env.run.event_log[1]
+
+
+def test_convoy_records_are_cleaned_on_load(game_env):
+    import aftermath_extrasdata
+
+    kept = aftermath_extrasdata.clean_extras({
+        "convoys": [{"town": "ridgeway", "sent": 10, "run": 2}, {"town": "nowhere", "sent": 10, "run": 2},
+                    {"town": "ridgeway", "sent": 9999, "run": 2}],
+        "given": {"ridgeway": 10, "nowhere": 4}, "junk": 1})
+    assert kept == {"convoys": [{"town": "ridgeway", "sent": 10, "run": 2, "arrived": None}], "given": {"ridgeway": 10}}
+    assert aftermath_extrasdata.clean_extras("nonsense") == {}
