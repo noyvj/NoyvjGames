@@ -152,6 +152,8 @@
         <option value="rhythm">Around my character's bedtime</option>
         <option value="on">Always on</option>
       </select></div>
+    <div class="settings-row"><label><input type="checkbox" id="checkin-enable-checkbox"> Optional check-in (stays on this device only)</label>
+      <span id="checkin-enable-note" class="note" role="status"></span></div>
     <div class="settings-row"><button id="theme-setting-button" type="button" aria-pressed="false">Light theme</button></div>
     <div class="settings-row"><button id="display-reset-button" type="button">Reset display settings</button></div>
     <div class="settings-row"><button id="reset-button" type="button" data-testid="undersleep-reset">Start over</button> <span class="note">Erases every day, the home and the stories. It asks first.</span></div>
@@ -252,6 +254,7 @@
         <p id="covered-line" class="note center"></p>
         <div id="strip-holder" class="strip-holder pc-only" data-testid="undersleep-strip" hidden></div>
         <div id="rhythm-card" class="rhythm-card" aria-label="Rhythm"></div>
+        <p id="checkin-effects" class="note" hidden></p>
         <div id="preset-row" class="preset-row" role="group" aria-label="Start as" hidden></div>
       </div>
       <div class="list-column">
@@ -340,6 +343,43 @@
       <div class="nav-row"><button id="keepsake-button" type="button">Copy a keepsake card</button></div>
       <textarea id="keepsake-text" rows="6" readonly hidden aria-label="Keepsake card"></textarea>
     </details>
+    <details id="checkin-details" hidden><summary>Check-in (optional)</summary>
+      <p class="note">A few taps about your own day, if you feel like it. Every part is optional and blank days are fine.</p>
+      <p id="checkin-paused-note" class="note strong" hidden>Check-ins are paused. What you saved stays here, and mirror mode and the Rhythm extra are resting.</p>
+      <div id="checkin-form">
+        <label class="field">Day <input type="date" id="checkin-date" autocomplete="off"></label>
+        <div class="fields">
+          <label class="field">Went to bed <input type="time" id="checkin-bed" autocomplete="off"></label>
+          <label class="field">Woke up <input type="time" id="checkin-wake" autocomplete="off"></label>
+        </div>
+        <div class="nav-row"><button id="checkin-same" type="button">Same times as last time</button></div>
+        <div id="checkin-scales"></div>
+        <details id="checkin-more"><summary>Tags and a note</summary>
+          <div id="checkin-tags" class="preset-row" role="group" aria-label="Tags"></div>
+          <label class="field">Note, one line <input type="text" id="checkin-note" maxlength="140" autocomplete="off"></label>
+        </details>
+        <div class="nav-row"><button id="checkin-save" type="button" class="primary">Save check-in</button></div>
+      </div>
+      <p id="checkin-status" class="note strong" role="status"></p>
+      <details id="checkin-past"><summary id="checkin-past-summary">Saved check-ins</summary>
+        <ul id="checkin-list" class="checkin-list"></ul>
+        <p id="checkin-older" class="note"></p>
+      </details>
+      <h3>In the game (your own character)</h3>
+      <div class="settings-row"><label><input type="checkbox" id="checkin-mirror"> Mirror mode: a waking mark on the ring and a portrait rim</label></div>
+      <div class="settings-row"><label><input type="checkbox" id="checkin-rhythm"> Rhythm extra: up to +10, drawn on the meter only</label></div>
+      <div class="settings-row"><label><input type="checkbox" id="checkin-pause"> Pause check-ins</label></div>
+      <h3>Your check-in data</h3>
+      <p class="note">Kept in this browser only. It is never part of a save code, your account, a shared card or any figures. To move it or keep a copy, export a file. Start over leaves it alone, and clearing this browser's data removes it.</p>
+      <div class="nav-row">
+        <button id="checkin-export-json" type="button">Export a file</button>
+        <button id="checkin-export-csv" type="button">Export a table (CSV)</button>
+        <button id="checkin-import" type="button">Import a file</button>
+        <button id="checkin-delete-all" type="button">Delete all check-ins</button>
+      </div>
+      <input type="file" id="checkin-file" accept=".json,application/json" hidden>
+      <p class="note">Not health advice. Undersleep is a game: the check-in does not measure, judge or advise anything about your health.</p>
+    </details>
   </section>
 
   <div id="picker-sheet" class="sheet phone-only" role="dialog" aria-labelledby="picker-title" hidden>
@@ -426,6 +466,7 @@
 <script src="app-phone-pages.js"></script>
 <script src="app-phone-dim.js"></script>
 <script src="app-phone-thumb.js"></script>
+<script src="app-checkin.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="undersleep"></script>
 <script src="../../shared/keyboard-shortcuts.js"></script>

@@ -10,7 +10,8 @@ GAME_DIR = Path(__file__).resolve().parent.parent
 ROOT = GAME_DIR.parents[1]
 HTML = (GAME_DIR / "index.html").read_text(encoding="utf-8")
 APP = "\n".join(p.read_text(encoding="utf-8") for p in sorted(GAME_DIR.glob("app*.js")))
-LOCAL = {p.stem for p in GAME_DIR.glob("*.py") if p.stem != "game"}
+LAZY = {"checkin"}          # loaded by app-checkin.js only after the player turns the check-in on
+LOCAL = {p.stem for p in GAME_DIR.glob("*.py") if p.stem != "game"} - LAZY
 
 
 def test_the_page_loads_every_engine_module():

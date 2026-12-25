@@ -9,12 +9,17 @@ HOW = (
     "The clock drifts at most half an hour a day toward the times you keep, so a new routine takes a few days.",
     "Small things happen. Both answers are fine; some lead to something later.",
     "There is no way to fail. A rough day pays half and then it is tomorrow.",
+    "An optional check-in about your own day is off until you turn it on in Settings. Mirror mode and its Rhythm extra only change what is "
+    "drawn, never a score or a save.",
 )
 PLEDGE = (
     "Nothing is timed. Nothing is lost. No luck is needed for anything.",
     "Every achievement can be earned on any difficulty.",
     "No real money, no energy meter for playing, no reminders.",
     "Your days are saved in this browser, and in your account only if you sign in and save.",
+    "Check-ins stay in this browser only. They never go into a save code, your account, a shared card or any figures. You can export, "
+    "import and delete them.",
+    "The check-in is not health advice.",
 )
 
 

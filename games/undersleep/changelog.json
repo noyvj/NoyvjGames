@@ -2,6 +2,10 @@
   "changelog": [
     {
       "date": "2026-12-25",
+      "entry": "An optional check-in, off until you turn it on in Settings: bed and waking times, how sleep, mood and energy felt, four tags and a note, with mirror mode, a small drawn-only Rhythm extra, pause, export, import and delete. It stays on this device only."
+    },
+    {
+      "date": "2026-12-25",
       "entry": "On the Desktop page: a flat 24-hour strip, hover cards, a block menu (duplicate, lock, split), a week of rings, keyboard moves, a room you can rearrange, days side by side, three save slots, past day receipts and a map of the house. On phones: big grips and a block picker, a marker that reads the wave, story cards, a safer Run button, undo, everyone's days as pages, an evening dim and a room thumbnail."
     },
     {

@@ -160,6 +160,25 @@ textarea { width: 100%; font: inherit; color: var(--text); background: var(--sur
 .good strong { overflow-wrap: anywhere; }
 .good button { margin-top: auto; }
 
+/* The optional check-in, and what it draws on the ring (dashed, so it never reads as the character's own wave or mark). */
+.checkin-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem; margin: 0.4rem 0; }
+.checkin-label { grid-column: 1 / -1; font-size: 0.85rem; }
+.checkin-scale button { display: flex; flex-direction: column; align-items: center; padding: 0.2rem 0; min-width: 0; font-size: 0.72rem; line-height: 1.2; overflow-wrap: anywhere; }
+.checkin-number { font-weight: 800; font-size: 0.95rem; }
+.checkin-list { list-style: none; padding: 0; margin: 0; }
+.checkin-list li { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding: 0.3rem 0; overflow-wrap: anywhere; }
+.checkin-list .nav-row { margin: 0.2rem 0; }
+.us-you { pointer-events: none; }
+#meters .bar { position: relative; }
+.us-you-extra { position: absolute; top: 0; bottom: 0; border: 2px dashed var(--text); border-radius: 3px; }
+.us-you-wake { stroke: var(--ok); stroke-width: 4; stroke-dasharray: 3 2; }
+.who-portrait[data-you-mood] { box-shadow: 0 0 0 4px var(--you-mood); }
+.who-portrait[data-you-mood="1"] { --you-mood: #7f9bbf; }
+.who-portrait[data-you-mood="2"] { --you-mood: #9a8fb8; }
+.who-portrait[data-you-mood="3"] { --you-mood: #6fa3a8; }
+.who-portrait[data-you-mood="4"] { --you-mood: #8fb77a; }
+.who-portrait[data-you-mood="5"] { --you-mood: #f2c078; }
+
 @media (max-width: 760px) {
   .plan-columns { grid-template-columns: minmax(0, 1fr); }
 }
