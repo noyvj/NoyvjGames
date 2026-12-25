@@ -76,6 +76,11 @@ COOP_WRITE_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
 COOP_JOIN_LIMITER = FailureLimiter(max_failures=20, window_seconds=3600)
 COOP_JOIN_MISS_LIMITER = FailureLimiter(max_failures=30, window_seconds=15 * 60)
 
+# R4-PC-13: the shared grove. Moves and new groves, and join tries per ACCOUNT, wrong invite codes per address.
+GROVE_WRITE_LIMITER = FailureLimiter(max_failures=120, window_seconds=3600)
+GROVE_JOIN_LIMITER = FailureLimiter(max_failures=20, window_seconds=3600)
+GROVE_JOIN_MISS_LIMITER = FailureLimiter(max_failures=30, window_seconds=15 * 60)
+
 
 WRITE_LIMITERS = (
     SIGNUP_LIMITER, RATING_LIMITER, SAVE_CREATE_LIMITER, ANSWER_REPORT_LIMITER, PAGEVIEW_LIMITER, SNAPSHOT_LIMITER,
@@ -86,6 +91,7 @@ WRITE_LIMITERS = (
     GROUP_WRITE_LIMITER, GROUP_JOIN_LIMITER, GROUP_JOIN_MISS_LIMITER,
     SOCIAL_WRITE_LIMITER,
     COOP_WRITE_LIMITER, COOP_JOIN_LIMITER, COOP_JOIN_MISS_LIMITER,
+    GROVE_WRITE_LIMITER, GROVE_JOIN_LIMITER, GROVE_JOIN_MISS_LIMITER,
 )
 
 

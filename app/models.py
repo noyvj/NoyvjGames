@@ -701,3 +701,34 @@ class CoopMember(Base):
     turn_action = Column(String, nullable=True)
     turn_plot = Column(Integer, nullable=True)
     joined_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class GroveWorld(Base):
+    """R4-PC-13: one shared grove (rules: grove.py). `state` holds only the plots, a short log by seat number and two
+    help counts: no names or account ids. New tables, so create_all builds them."""
+
+    __tablename__ = "grove_worlds"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    code = Column(String, nullable=False, unique=True, index=True)
+    state = Column(JSON, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class GroveMember(Base):
+    """R4-PC-13: one of the (at most two) players of a shared grove, with today's used allowance. Removed when they
+    leave or delete the account."""
+
+    __tablename__ = "grove_members"
+    __table_args__ = (
+        UniqueConstraint("grove_id", "user_id", name="uq_grove_member"),
+        UniqueConstraint("grove_id", "seat", name="uq_grove_seat"),
+    )
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    grove_id = Column(String, ForeignKey("grove_worlds.id"), nullable=False, index=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    seat = Column(Integer, nullable=False)
+    day = Column(String, nullable=True)
+    acts_used = Column(Integer, nullable=False, default=0)
+    helps_used = Column(Integer, nullable=False, default=0)

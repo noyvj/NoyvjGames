@@ -1,5 +1,6 @@
 {
   "changelog": [
+    {"date": "2026-12-26", "entry": "New: the shared grove, in Session Summary. Two friends tend one small forest by invite link: you each have half, and once a day you can send water, a seedling or a nest box across the border. Signing in is needed, no names are shown and you can leave at any time."},
     {"date": "2026-12-26", "entry": "New: farmer partners, in Activities. Three neighbouring farmers each ask for a tree line or hedgerow and say why. Plan it on a practice board against a plain checklist; nothing is penalised and your own forest is not touched."},
     {"date": "2026-12-26", "entry": "New setting: Forest fog (off unless you switch it on in Settings). Plots you have not explored lie in pale mist; tending a plot clears it and the plots beside it. It never blocks an action, and the mist holds still when motion is reduced."},
     {"date": "2026-12-26", "entry": "New: wildlife rescue. Clearing a plot that had wildlife leaves its animal waiting above the forest, for as long as you like. Tap the animal, then tap any mature plot to give it a home. The first of each kind earns a shelter badge, listed in Activities."},
