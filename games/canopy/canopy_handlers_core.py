@@ -13,15 +13,16 @@ from canopy_records import PERSONAL_BEST_STORAGE_KEY, personal_best, reveal_next
 from canopy_regions import note_wetland_wildlife, wetland_plot_coordinate_label, wetland_plot_flooded
 from canopy_renderer import render, reset_session
 from canopy_rules import (
-    ACCRUING_STATES, BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, REPLANTING, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
+    ACCRUING_STATES, BARE, CLEAR_CUT_HEAL_TICKS, DIFFICULTY_NORMAL, RECOVERED, REPLANTING, SCENARIO_NONE, SEASON_CYCLE_TICKS, SPECIES,
     SPECIES_MANGROVE, SPECIES_STANDARD, species_planted,
 )
+from canopy_stakeholders import stakeholder_faces
 from canopy_survey import _leave_survey_mode, _survey_find, survey_can_queue, survey_queue
 from canopy_tend import (
-    _arm_undo, _clean_name, _event_value, _tendable, _tended_plot, render_tend_panel, render_undo_chip,
+    _arm_action_undo, _arm_undo, _clean_name, _event_value, _tendable, _tended_plot, render_tend_panel, render_undo_chip,
 )
 from canopy_worldvars import (
-    CHALLENGE_NONE, FOREST_NAME_MAX, NICKNAME_MAX, PACE_NORMAL, TEND_DURATION_TICKS, tend_queue,
+    CHALLENGE_NONE, FOREST_NAME_MAX, NICKNAME_MAX, PACE_NORMAL, TEND_DURATION_TICKS, request_history, tend_queue,
 )
 
 
@@ -244,6 +245,11 @@ def undo_last_clear(event=None):
     if snapshot is None:
         return False
     runstate._undo_snapshot = None
+    kind = snapshot.get("kind", "clear")
+    if kind == "replant":
+        return _undo_replant(snapshot)
+    if kind == "preserve":
+        return _undo_decline(snapshot)
     plot = runstate.plots[snapshot["plot"]]
     if plot.state != BARE or plot.clear_count != snapshot["clear_count_after"]:
         render_undo_chip()
@@ -260,6 +266,45 @@ def undo_last_clear(event=None):
     if snapshot["log_entry"] in runstate.forest_log:
         runstate.forest_log.remove(snapshot["log_entry"])
     _log_event("preserve", f"Took back the clear: {_plot_ref(plot.index)} is standing again", plot.index)
+    render()
+    return True
+
+
+def _undo_replant(snapshot):
+    """R4-CA-9: takes a replant back, as long as the plot has not been cleared again since."""
+    plot = runstate.plots[snapshot["plot"]]
+    if plot.state not in (REPLANTING, RECOVERED) or plot.clear_count != snapshot["clear_count_after"]:
+        render_undo_chip()
+        return False
+    plot.__dict__.update(snapshot["fields"])
+    runstate.total_replants = max(0, runstate.total_replants - 1)
+    if snapshot["log_entry"] in runstate.forest_log:
+        runstate.forest_log.remove(snapshot["log_entry"])
+    species_planted.clear()
+    species_planted.update(snapshot["species_planted_before"])
+    _log_event("preserve", f"Took back the replant: {_plot_ref(plot.index)} is bare again", plot.index)
+    render()
+    return True
+
+
+def _undo_decline(snapshot):
+    """R4-CA-9: takes back a Decline: the request waits again, as long as no newer one has arrived."""
+    if runstate.pending_stakeholder_request is not None:
+        render_undo_chip()
+        return False
+    plot = runstate.plots[snapshot["plot"]]
+    runstate.pending_stakeholder_request = dict(snapshot["request"])
+    plot.requests_survived = snapshot["requests_survived"]
+    runstate.community_relations = snapshot["relations"]
+    runstate.community_relations_min_ever = snapshot["relations_min"]
+    runstate.stakeholder_declines_count = max(0, runstate.stakeholder_declines_count - 1)
+    request_history[:] = snapshot["history"]
+    stakeholder_faces.clear()
+    stakeholder_faces.update(snapshot["faces"])
+    for entry in snapshot["log_entries"]:
+        if entry in runstate.forest_log:
+            runstate.forest_log.remove(entry)
+    _log_event("preserve", f"Took back the decline: the request for {_plot_ref(plot.index)} is waiting again", plot.index)
     render()
     return True
 
@@ -366,13 +411,17 @@ def on_replant(event=None):
     if runstate.survey_mode:  # B-13
         queue_survey_action("replant", runstate.selected_index)
         return
-    if runstate.plots[runstate.selected_index].replant(species=runstate.species_choice if runstate.species_choice != SPECIES_MANGROVE else None):  # GB-6
+    plot = runstate.plots[runstate.selected_index]
+    before_fields, species_before = dict(plot.__dict__), set(species_planted)
+    if plot.replant(species=runstate.species_choice if runstate.species_choice != SPECIES_MANGROVE else None):  # GB-6
         runstate.total_replants += 1
         _buzz()  # R4-CAMO-3
         if runstate.species_choice != SPECIES_STANDARD:
             species_planted.add(runstate.species_choice)
         label = SPECIES[runstate.species_choice]["label"].lower() if runstate.species_choice != SPECIES_STANDARD else ""
         _log_event("replant", f"Replanted {_plot_ref(runstate.selected_index)}" + (f" with {label}" if label else ""), runstate.selected_index)
+        _arm_action_undo("replant", plot.index, fields=before_fields, clear_count_after=plot.clear_count,
+                         log_entry=runstate.forest_log[-1], species_planted_before=species_before)  # R4-CA-9
     render()
 
 

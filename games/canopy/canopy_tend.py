@@ -208,6 +208,14 @@ def _arm_undo(plot_index, before_fields, payout, log_entry, season_cleared_befor
     }
 
 
+def _arm_action_undo(kind, plot_index, **snapshot):
+    """R4-CA-9: the same short window for a replant or a declined request (not in Forest ranger difficulty)."""
+    if runstate.current_difficulty == DIFFICULTY_RANGER:
+        runstate._undo_snapshot = None
+        return
+    runstate._undo_snapshot = dict(snapshot, kind=kind, plot=plot_index, ticks_left=UNDO_WINDOW_TICKS)
+
+
 def _advance_undo():
     """Counts the undo window down one tick; the chip is gone the tick after it hits 0."""
     if runstate._undo_snapshot is None:
@@ -228,5 +236,9 @@ def render_undo_chip():
     label = _plot_ref(runstate._undo_snapshot["plot"])
     chip.hidden = False
     seconds = max(1, runstate._undo_snapshot["ticks_left"])
-    chip.innerText = f"\u21a9 Undo clear ({label}, {seconds}s)"
-    chip.setAttribute("aria-label", f"Undo {'clear-cutting' if runstate._undo_snapshot.get('cut') else 'clearing'} {label}. About {seconds} seconds left.")
+    kind = runstate._undo_snapshot.get("kind", "clear")  # R4-CA-9
+    word = {"clear": "clear", "replant": "replant", "preserve": "decline"}[kind]
+    doing = {"clear": "clear-cutting" if runstate._undo_snapshot.get("cut") else "clearing", "replant": "replanting",
+             "preserve": "declining the request for"}[kind]
+    chip.innerText = f"\u21a9 Undo {word} ({label}, {seconds}s)"
+    chip.setAttribute("aria-label", f"Undo {doing} {label}. About {seconds} seconds left.")
