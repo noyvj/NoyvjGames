@@ -77,6 +77,10 @@
   }
 
   overlay.addEventListener("click", function (event) { if (event.target === overlay) close(); });
+  // On the window, so it runs before the Desktop page's "Escape opens the Menu" handler, which is told to stand down.
+  window.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !overlay.hidden) { event.__pcMenuOpened = true; event.stopPropagation(); close(); }
+  }, true);
   overlay.addEventListener("keydown", function (event) {
     event.stopPropagation(); // the game's own hotkeys wait while this panel is open
     if (event.key === "Escape") { close(); return; }

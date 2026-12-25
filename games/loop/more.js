@@ -5,7 +5,12 @@
   if (!window.MorePanel || !status) return;
   const P = window.MorePanel.create({
     stateName: "more_state", label: "More to do", title: "More to do in the workshop",
-    mount: function (launcher) { status.insertBefore(launcher, status.firstChild); },
+    // Near the top, outside the phone dock's tabs; the Desktop page keeps it with the status block.
+    mount: function (launcher) {
+      const top = document.getElementById("next-up-chip");
+      if (top && document.documentElement.getAttribute("data-layout") !== "pc") top.parentNode.insertBefore(launcher, top);
+      else status.insertBefore(launcher, status.firstChild);
+    },
     watch: ["cycle-display", "funds-display"],
   });
   const el = P.el, svg = P.svg;
@@ -64,14 +69,23 @@
   const banner = el("div", "loop-station-banner");
   banner.setAttribute("role", "note");
   (function () {
-    const picture = svg("svg", { viewBox: "0 0 120 40", "aria-hidden": "true" }, banner);
+    const picture = svg("svg", { viewBox: "0 0 240 80", "aria-hidden": "true" }, banner);
     const part = function (points, fill) { svg("polygon", { points: points, fill: fill }, picture); };
-    [[8, 8], [22, 30], [96, 6], [110, 26], [80, 34], [38, 5]].forEach(function (star) { svg("circle", { cx: star[0], cy: star[1], r: 1, fill: "#cfe0ff" }, picture); });
-    part("48,20 54,11 66,11 72,20 66,29 54,29", "#5a6f94");
-    part("54,11 66,11 60,20", "#86a0c8");
-    part("20,16 46,19 46,21 20,24", "#3f5a86");
-    part("74,19 100,16 100,24 74,21", "#3f5a86");
-    part("57,18 63,18 63,23 57,23", "#ffd56a");
+    svg("rect", { x: 0, y: 0, width: 240, height: 80, fill: "#070b16" }, picture);
+    [[14, 12], [30, 58], [52, 24], [76, 66], [96, 10], [152, 8], [170, 64], [196, 20], [222, 44], [228, 10]].forEach(function (star, i) {
+      svg("circle", { cx: star[0], cy: star[1], r: i % 3 ? 0.8 : 1.3, fill: "#cfe0ff" }, picture);
+    });
+    part("0,80 0,62 34,58 78,66 104,80", "#1d3358");
+    part("0,80 0,70 40,68 70,80", "#2c4a7a");
+    part("100,40 110,26 130,26 140,40 130,54 110,54", "#5a6f94");
+    part("110,26 130,26 120,40", "#86a0c8");
+    part("120,40 140,40 130,54", "#43567a");
+    part("58,33 100,37 100,43 58,47", "#3f5a86");
+    part("140,37 182,33 182,47 140,43", "#3f5a86");
+    part("115,37 125,37 125,44 115,44", "#ffd56a");
+    part("182,30 196,34 192,48 182,47", "#6b7486");
+    part("58,33 44,38 50,50 58,47", "#8a6b5a");
+    part("200,56 214,52 220,62 206,68", "#565f70");
     banner.appendChild(el("span", "", "Orbital scrap station: hulls dock in, parts ship out."));
   })();
   const flow = document.getElementById("chain-flow-section");

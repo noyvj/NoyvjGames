@@ -1,5 +1,5 @@
 /* The More to do launcher and dialog. */
-.more-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 8px; width: 100%; }
+.more-strip { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 8px; width: 100%; }
 .more-strip-extra { display: contents; }
 .more-strip button { min-height: 44px; width: auto; flex: 1 1 130px; margin: 0; }
 .more-overlay { position: fixed; inset: 0; z-index: 100000; background: rgba(6, 9, 14, 0.78); display: flex;
@@ -26,12 +26,13 @@
 .more-perk { padding: 8px; border: 1px solid #ffd56a; border-radius: 8px; }
 .loop-station-banner { display: none; }
 html[data-loop-station="true"] .loop-station-banner { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: 0.85rem; }
-.loop-station-banner svg { width: 100%; max-width: 240px; }
+.loop-station-banner svg { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 10px; }
+html[data-loop-station="true"] #game .section { border: 1px solid #4a6fa8; }
 html[data-loop-station="true"]:not([data-theme="light"]):not([data-high-contrast="true"]) {
   background: radial-gradient(1px 1px at 20px 30px, #dfe9ff 99%, transparent) 0 0 / 130px 110px,
     radial-gradient(1px 1px at 70px 80px, #9fb4de 99%, transparent) 0 0 / 190px 170px, #04060d; }
 html[data-loop-station="true"]:not([data-theme="light"]):not([data-high-contrast="true"]) #game .section {
-  background-color: rgba(13, 20, 36, 0.94); border: 1px solid #3c5a86; box-shadow: inset 0 0 18px rgba(80, 130, 210, 0.14); }
+  background-color: rgba(13, 20, 36, 0.94); box-shadow: inset 0 0 18px rgba(80, 130, 210, 0.14); }
 .more-pickup { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 8px; border: 1px solid #ffd56a; border-radius: 8px; font-size: 0.9rem; }
 .more-pickup[hidden] { display: none; }
 .more-pickup > span { flex: 1 1 200px; }

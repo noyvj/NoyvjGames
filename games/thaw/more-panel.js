@@ -171,8 +171,9 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
     // A redraw can remove the focused button: Escape must still close the panel.
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !overlay.hidden) { event.stopPropagation(); close(); }
+    // On the window, so it runs before the Desktop page's "Escape opens the Menu" handler, which is told to stand down.
+    window.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !overlay.hidden) { event.__pcMenuOpened = true; event.stopPropagation(); close(); }
     }, true);
 
     const observer = new MutationObserver(function () {
