@@ -68,7 +68,8 @@ def _clean_doctrine_rules(raw):
             if not isinstance(rule, dict):
                 continue
             planet, cond, level, action = rule.get("planet"), rule.get("cond"), rule.get("level"), rule.get("action")
-            if (planet in PLANETS and cond in DOCTRINE_CONDITIONS and action in DOCTRINE_ACTIONS
+            if (all(isinstance(v, str) for v in (planet, cond, action))
+                    and planet in PLANETS and cond in DOCTRINE_CONDITIONS and action in DOCTRINE_ACTIONS
                     and isinstance(level, int) and not isinstance(level, bool)
                     and level in DOCTRINE_CONDITIONS[cond]["levels"]):
                 cleaned.append({"planet": planet, "cond": cond, "level": level, "action": action})

@@ -161,12 +161,18 @@ def _machinery_discount():
     return base * (1.0 - research_effect("machinery_discount")) * scarcity_cost()
 
 
+# Prices grow by powers of the number owned. Sandbox building is free, so that number can run into the thousands, and
+# past about 5,000 the power no longer fits in a float; the price stops climbing here instead.
+_PRICE_COUNT_CAP = 4000
+PRICE_SUM_CAP = 1000  # the most prices a panel adds up one by one
+
+
 def generator_cost(planet, extra=0):
     """The price of the next one (`extra`: of the one after that many more)."""
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["generator_count"] + extra
+    count = min(planet_state[planet]["generator_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(
         cfg["generator_base_cost"] * (_cost_growth(cfg, "generator_cost_growth") ** count) * _machinery_discount()
         * factor("generator_cost", planet)
@@ -178,7 +184,7 @@ def recycler_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["recycler_count"] + extra
+    count = min(planet_state[planet]["recycler_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(
         cfg["recycler_base_cost"] * (_cost_growth(cfg, "recycler_cost_growth") ** count) * _machinery_discount()
         * factor("recycler_cost", planet)
@@ -189,7 +195,7 @@ def trade_route_cost(planet, destination):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["trade_routes"].get(destination, 0)
+    count = min(planet_state[planet]["trade_routes"].get(destination, 0), _PRICE_COUNT_CAP)
     return math.ceil(
         cfg["trade_route_base_cost"] * (cfg["trade_route_cost_growth"] ** count)
         * (1.0 - research_effect("route_discount")) * factor("route_cost", planet)
@@ -200,7 +206,7 @@ def sky_city_local_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"] + extra
+    count = min(planet_state[planet]["sky_city_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(cfg["sky_city_local_base_cost"] * (cfg["sky_city_local_cost_growth"] ** count))
 
 
@@ -208,7 +214,7 @@ def sky_city_mars_cost(planet, extra=0):
     if _sandbox_active():
         return 0
     cfg = PLANETS[planet]
-    count = planet_state[planet]["sky_city_count"] + extra
+    count = min(planet_state[planet]["sky_city_count"] + extra, _PRICE_COUNT_CAP)
     return math.ceil(cfg["sky_city_mars_base_cost"] * (cfg["sky_city_mars_cost_growth"] ** count))
 
 
@@ -279,6 +285,10 @@ def update_resource_display(planet):
     state = planet_state[planet]
     value = math.floor(state["resource_count"] + 1e-9)
     element = document.getElementById(_dom_id(planet, "resource-count"))
+    if value >= 10 ** 7:
+        element.classList.add("resource-count--long")
+    else:
+        element.classList.remove("resource-count--long")
     if runstate.compact_numbers and value >= 1000:
         number, word = compact_parts(value)
         element.innerText = number + " "
@@ -440,7 +450,8 @@ def update_research_display():
     progress_pct = (runstate.research_progress / tier["target"]) * 100
     document.getElementById("research-bar").style.width = f"{progress_pct}%"
     progress_el.innerText = f"{math.floor(runstate.research_progress)} / {tier['target']}"
-    status.innerText = "Each node costs Iron; splits in the tree rejoin, and the last node unlocks the bodies."
+    status.innerText = (f"Each node costs {PLANETS[home_world()]['resource_name']}; "
+                        "splits in the tree rejoin, and the last node unlocks the bodies.")
     update_research_node_list()
 
 

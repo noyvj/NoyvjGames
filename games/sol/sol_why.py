@@ -5,7 +5,7 @@ import math
 import sol_runstate as runstate
 from sol_codex import goals_list
 from sol_econ import (
-    current_trade_destination, generator_cost, purchase_plan, recycler_cost, research_effect, research_node_cost,
+    PRICE_SUM_CAP, current_trade_destination, generator_cost, purchase_plan, recycler_cost, research_effect, research_node_cost,
     research_node_status, sky_city_local_cost, sky_city_mars_cost, trade_route_cost, update_ecology_display,
     update_generator_display, update_sky_city_display,
 )
@@ -143,6 +143,7 @@ def cheapest_fix(planet, shortfall):
     cfg = PLANETS[planet]
     each = cfg["recycler_restore_per_sec"] * factor("restore", planet) * anomaly_factor("recycle")
     count = max(1, math.ceil(shortfall / each - 1e-9)) if each > 0 else 1
+    count = min(count, PRICE_SUM_CAP)  # a hopeless shortfall must not add up millions of prices
     cost = sum(recycler_cost(planet, i) for i in range(count))
     options = [(cost, planet_state[planet]["resource_count"] >= cost,
                 f"build {count} Recycler{'s' if count > 1 else ''} here ({cost} {cfg['resource_name']})")]

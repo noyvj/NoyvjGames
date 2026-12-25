@@ -161,3 +161,4 @@ html[data-layout="pc"] #difficulty-slot .noyvj-diff-body { max-height: 26vh; ove
 html[data-layout="pc"] #difficulty-slot fieldset.noyvj-diff-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 html[data-layout="pc"] #difficulty-slot .noyvj-diff-legend { grid-column: 1 / -1; }
 html[data-layout="pc"] #difficulty-slot .noyvj-diff-opt { margin: 0; }
+@media (max-width: 700px) { html[data-layout="pc"] #difficulty-slot fieldset.noyvj-diff-set { grid-template-columns: minmax(0, 1fr); } }

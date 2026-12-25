@@ -27,9 +27,12 @@ def get_save_state_json():
 
 
 def load_save_state_json(json_str):
+    data = json.loads(json_str)
+    if not isinstance(data, dict):
+        return False  # not a save at all: leave the running game alone
     _stop_watching_first()
     _scarcity_discard()
-    deserialize_state(json.loads(json_str))
+    deserialize_state(data)
     runstate.load_count += 1
     _ghost_reload_live()
     _full_render()
@@ -57,6 +60,8 @@ def get_state():
 
 
 def load_state(data):
+    if not isinstance(data, dict):
+        return False  # not a save at all: leave the running game alone
     _stop_watching_first()
     _scarcity_discard()
     deserialize_state(data)

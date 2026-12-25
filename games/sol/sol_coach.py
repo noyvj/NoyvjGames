@@ -6,7 +6,7 @@ import math
 import sol_runstate as runstate
 from sol_charter import MISSION_BY_ID, mission_slots
 from sol_codex import goals_list
-from sol_econ import recycler_cost
+from sol_econ import PRICE_SUM_CAP, recycler_cost
 from sol_ft import refuse, view
 from sol_rules import LOW_ECOLOGY_THRESHOLD, PLANETS, planet_state
 from sol_why import bottleneck, name_of, open_worlds
@@ -98,7 +98,7 @@ def rescue_plan():
     planet = next(p for p in PLANETS if p in _in_plan)
     state, cfg = planet_state[planet], PLANETS[planet]
     more = max(0, recyclers_needed(planet) - state["recycler_count"])
-    cost = sum(recycler_cost(planet, i) for i in range(more))
+    cost = sum(recycler_cost(planet, i) for i in range(min(more, PRICE_SUM_CAP)))
     have = math.floor(state["resource_count"] + 1e-9)
     return {
         "name": PLAN_NAME, "world": planet, "worldName": name_of(planet),
