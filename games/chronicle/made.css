@@ -78,3 +78,10 @@ button.dig-tile { padding: 0; border: 1px solid transparent; background: transpa
 button.dig-tile:hover { border-color: var(--hover-edge); }
 .dig-tile svg { width: 100%; height: 100%; }
 @media (min-width: 700px) { .dig-grid { grid-template-columns: repeat(8, 3.4rem); } }
+.tree-branch h3 { margin: 0.8rem 0 0.3rem; font-size: 0.9rem; }
+.tree-nodes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.tree-node { border-left: 3px solid var(--edge); padding-left: 0.5rem; display: grid; justify-items: start; }
+.tree-node.depth-1 { margin-left: 0.9rem; }
+.tree-node.depth-2 { margin-left: 1.8rem; }
+.tree-node button[aria-disabled="true"] { border-style: dashed; }
+#tree-lens { overflow-wrap: anywhere; }

@@ -7,6 +7,7 @@ from pathlib import Path
 import play
 import progress
 import puzzles
+import tree
 from core import S
 from puzzle import Rng
 from setdata import year_of
@@ -364,3 +365,46 @@ def test_digging_opens_older_layers_and_labels_only_what_was_found(p, g, sample)
     g.reset_engine()
     g.load_state({"dug": ["presidents-sample:1900:0", "presidents-sample:1900:999", "x:1:1", 5, "a"]})
     assert S["dug"] == {"presidents-sample:1900:0"}
+
+
+# ---- CLP-18: the Historian's Tree ------------------------------------------------------------------------------------
+
+def use_every_mode(sample):
+    prog = S["sets"][sample.id]
+    prog["learned"] |= set(sample.events)
+    prog["threads"] |= set(sample.web_relation_ids())
+    prog["sorted"] |= set(sample.myth_claim_ids())
+    prog["judged"] |= {"%s/%s" % (a["id"], x["id"]) for a in sample.accounts for x in a["passages"]}
+    prog["decided"].update({d["id"]: {"picked": d["options"][0]["id"]} for d in sample.decisions})
+    progress.record("class", "one")
+    progress.record("logic", "two")
+
+
+def test_the_tree_needs_the_mode_the_parent_and_points(p, g, sample):
+    t = p.call("boot")["view"]["tree"]
+    assert t["points"] == 0 and t["rank"] == "Visitor" and t["open"] == 0
+    assert p.call("tree_unlock", node="gaps")["ok"] is False and p.call("lens", node="gaps")["ok"] is False
+    use_every_mode(sample)
+    assert "first" in p.call("tree_unlock", node="decades")["error"]
+    r = p.call("tree_unlock", node="gaps")["view"]["tree"]
+    assert r["points"] == progress.understood()["total"] - 2 and r["rank"] == "Historian"
+
+
+def test_every_node_can_be_opened_in_one_set_and_shows_only_found_things(p, g, sample):
+    use_every_mode(sample)
+    for node in tree.NODES:
+        assert p.call("tree_unlock", node=node)["ok"], (node, tree.blocked(node))
+        lens = p.call("lens", node=node)["lens"]
+        assert lens["rows"], node
+    assert p.call("boot")["view"]["tree"]["open"] == len(tree.NODES)
+    saved = state_json(g)
+    reload(g, saved)
+    assert p.call("boot")["view"]["tree"]["open"] == len(tree.NODES)
+    S["sets"][sample.id]["learned"].clear()
+    assert p.call("lens", node="gaps")["lens"]["rows"] == []
+
+
+def test_a_saved_tree_with_unknown_or_orphan_nodes_is_cleaned(g):
+    g.reset_engine()
+    g.load_state({"tree": ["decades", "nonsense", 4, "strength"]})
+    assert S["tree"] == {"strength"}

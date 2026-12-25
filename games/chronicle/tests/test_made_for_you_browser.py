@@ -287,3 +287,17 @@ def test_dig_site(base, width, height):
         assert "Artefacts dug up: " in page.inner_text("#dig-body") and page.inner_text("#dig-said")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_historians_tree(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#tree-toggle-button")
+        assert "Points to spend: " in page.inner_text("#tree-body")
+        page.click("#tree-body button >> text=Open Gap lens")
+        assert "years between" in page.inner_text("#tree-lens")
+        page.click("#tree-body button >> text=View: Gap lens")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()
