@@ -414,6 +414,10 @@ def _clean_srs(raw, cset):
     return out
 
 
+shelf.CLEANERS.update({"timeline": _clean_session, "web": _clean_wsession, "myth": _clean_msession,
+                      "account": _clean_asession})
+
+
 def load_state(data):
     """Merge a saved state in (never replaces, never raises on garbage): learned ids are unioned, solved
     puzzles keep the fewer checks, viewed claims are unioned, and bad fields are dropped one at a time."""

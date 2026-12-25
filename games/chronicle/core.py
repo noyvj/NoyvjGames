@@ -82,7 +82,8 @@ def _blank_state():
     return {"sets": {}, "unknown": {}, "viewed": set(), "settings": {"set": None, "hints": True, "mode": "timeline"},
             "flags": {"onboarded": False}, "session": None, "wsession": None, "msession": None, "asession": None,
             "dsession": None, "day": 0, "rfeedback": None, "earned": [], "bookmarks": [],
-            "notes": {}, "pins": [], "marks": {}, "practice": {}}
+            "notes": {}, "pins": [], "marks": {}, "practice": {},
+            "restores": []}
 
 
 def reset_engine():

@@ -138,3 +138,23 @@ def test_other_boards_can_be_kept_and_hostile_shelf_entries_are_dropped(p, g, sa
     assert S["bookmarks"] == [good]
     g.load_state({"bookmarks": [good]})
     assert len(S["bookmarks"]) == 1
+
+
+# ---- CLP-14: restore points ------------------------------------------------------------------------------------------
+
+def test_a_restore_point_rewinds_the_board_and_keeps_what_was_found(p, g, sample):
+    p.call("boot")
+    tray = p.call("boot")["view"]["puzzle"]["tray"]
+    p.call("place", event=tray[0], slot=0)
+    assert p.call("restore_save", name="one down")["view"]["restores"][0]["name"] == "one down"
+    p.solve()
+    learned = set(S["sets"][sample.id]["learned"])
+    v = p.call("restore_load", name="one down")["view"]
+    assert v["puzzle"]["status"] == "playing" and v["puzzle"]["slots"][0]["card"] == tray[0]
+    assert S["sets"][sample.id]["learned"] == learned
+    saved = state_json(g)
+    reload(g, saved)
+    assert [r["name"] for r in S["restores"]] == ["one down"]
+    g.reset_engine()
+    g.load_state({"restores": [{"name": "x", "mode": "timeline", "data": {"set": "zz"}}, {"name": "y", "mode": "dig"}, 3]})
+    assert S["restores"] == []

@@ -97,3 +97,19 @@ def test_puzzle_shelf(base, width, height):
         assert "Playing First one" in page.inner_text("#shelf-message")
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_restore_point_rewinds(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        page.click("#shelf-toggle-button")
+        page.fill("#restore-name", "empty board")
+        page.click("#restore-save-button")
+        page.locator("#tray .card").first.click()
+        page.locator("#slots .slot").first.click()
+        left = page.locator("#tray .card").count()
+        page.click("#restore-list button >> text=Rewind to here")
+        assert page.locator("#tray .card").count() == left + 1
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

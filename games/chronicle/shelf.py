@@ -1,7 +1,10 @@
-"""Chronicle -- things to come back to: the puzzle shelf (named puzzle layouts that can be played again).
+"""Chronicle -- things to come back to: the puzzle shelf (named puzzle layouts that can be played again) and
+restore points (a named copy of the board in play, to rewind to). Rewinding never takes anything from the archive.
 
 A puzzle is a pure function of set, chapter and round, so a shelf entry only needs those. A timeline entry is
 {name, set, section, round}; the other boards add "mode" and keep the chapter or account id in "section"."""
+
+import json
 
 from actions import _Bad, _str
 from core import BOOKMARK_NAME_MAX, MAX_BOOKMARKS, S, SETS
@@ -14,6 +17,8 @@ BOARD_WORDS = {"timeline": "Timeline", "web": "Cause web", "myth": "Myth or reco
 
 ACTIONS = {}
 READERS = {}
+CLEANERS = {}          # mode -> the engine's own session check, filled by game.py
+MAX_RESTORES = 10
 
 
 def _item(cset, mode, ident):
@@ -105,6 +110,55 @@ def _act_bookmark_play(req):
     return True
 
 
+def _copy(data):
+    return json.loads(json.dumps(data))
+
+
+def _spot(name):
+    return next((i for i, e in enumerate(S["restores"]) if e["name"] == name), None)
+
+
+def _act_restore_save(req):
+    name = _str(req, "name").strip()
+    if not name or len(name) > BOOKMARK_NAME_MAX:
+        raise _Bad("Give the restore point a name of at most 30 characters.")
+    held = current()
+    if held is None:
+        raise _Bad("Open a puzzle first. Decision points and Review have nothing to rewind.")
+    entry = {"name": name, "mode": held[0], "data": _copy(held[1])}
+    i = _spot(name)
+    if i is not None:
+        S["restores"][i] = entry
+    elif len(S["restores"]) >= MAX_RESTORES:
+        raise _Bad("There are already 10 restore points. Remove one first.")
+    else:
+        S["restores"].append(entry)
+    return True
+
+
+def _act_restore_load(req):
+    i = _spot(_str(req, "name"))
+    if i is None:
+        raise _Bad("No restore point with that name.")
+    entry = S["restores"][i]
+    session = CLEANERS[entry["mode"]](_copy(entry["data"]))
+    if session is None:
+        raise _Bad("That restore point no longer fits this version of the set.")
+    S[BOARDS[entry["mode"]][0]] = session
+    S["settings"]["set"], S["settings"]["mode"] = session["set"], entry["mode"]
+    return True
+
+
+def _act_restore_remove(req):
+    i = _spot(_str(req, "name"))
+    if i is None:
+        raise _Bad("No restore point with that name.")
+    S["restores"].pop(i)
+    return True
+
+
+ACTIONS.update({"restore_save": _act_restore_save, "restore_load": _act_restore_load,
+                "restore_remove": _act_restore_remove})
 ACTIONS.update({"bookmark": _act_bookmark, "unbookmark": _act_unbookmark, "bookmark_play": _act_bookmark_play})
 
 
@@ -118,11 +172,22 @@ def view(cset):
             continue
         rows.append({"name": e["name"], "about": "%s: %s, puzzle %d, %s" %
                      (BOARD_WORDS[mode], _title(other, mode, item), e["round"] + 1, other.title)})
-    return {"shelf": rows, "can_keep": current() is not None}
+    spots = []
+    for e in S["restores"]:
+        data, mode = e["data"], e["mode"]
+        other = SETS.get(data["set"])
+        item = _item(other, mode, data[BOARDS[mode][1]]) if other else None
+        if item is not None:
+            spots.append({"name": e["name"], "about": "%s: %s, puzzle %d" %
+                          (BOARD_WORDS[mode], _title(other, mode, item), data["round"] + 1)})
+    return {"shelf": rows, "restores": spots, "can_keep": current() is not None}
 
 
 def saved():
-    return {"bookmarks": [dict(e) for e in S["bookmarks"]]} if S["bookmarks"] else {}
+    out = {"bookmarks": [dict(e) for e in S["bookmarks"]]} if S["bookmarks"] else {}
+    if S["restores"]:
+        out["restores"] = _copy(S["restores"])
+    return out
 
 
 def merge(data):
@@ -131,3 +196,12 @@ def merge(data):
         entry = _clean(item)
         if entry and _find(entry["name"]) is None and len(S["bookmarks"]) < MAX_BOOKMARKS:
             S["bookmarks"].append(entry)
+    spots = data.get("restores") if isinstance(data.get("restores"), list) else []
+    for item in spots[:MAX_RESTORES]:
+        if not isinstance(item, dict) or item.get("mode") not in BOARDS:
+            continue
+        name, mode = item.get("name"), item["mode"]
+        session = CLEANERS[mode](item.get("data"))        # the same check a saved session gets
+        if (session and isinstance(name, str) and 0 < len(name.strip()) <= BOOKMARK_NAME_MAX
+                and _spot(name) is None and len(S["restores"]) < MAX_RESTORES):
+            S["restores"].append({"name": name, "mode": mode, "data": _copy(session)})

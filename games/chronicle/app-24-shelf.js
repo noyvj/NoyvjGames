@@ -79,6 +79,7 @@
   }
 
   var drawShelf = panel("shelf-toggle-button", "shelf-panel", function () {
+    drawRestores();
     $("shelf-keep-button").disabled = !A.view.can_keep;
     var list = clear($("shelf-list"));
     if (!A.view.shelf.length) list.appendChild(el("li", "note", "Nothing on the shelf yet."));
@@ -97,6 +98,32 @@
       list.appendChild(li);
     });
   });
+  function drawRestores() {
+    $("restore-save-button").disabled = !A.view.can_keep;
+    var list = clear($("restore-list"));
+    if (!A.view.restores.length) list.appendChild(el("li", "note", "No restore points yet."));
+    A.view.restores.forEach(function (row, i) {
+      var li = el("li");
+      li.appendChild(el("strong", null, row.name));
+      li.appendChild(el("span", "source-meta", row.about));
+      var back = button("Rewind to here", "restore-load-" + i, function () {
+        A.selected = null; A.webPick = null;
+        if (ask({ action: "restore_load", name: row.name }, "Rewound to " + row.name + ".")) $("mode-tabs").scrollIntoView({ block: "start" });
+      });
+      back.setAttribute("aria-label", "Rewind to " + row.name);
+      var drop = button("Remove", "restore-drop-" + i, function () { ask({ action: "restore_remove", name: row.name }, "Removed " + row.name + "."); });
+      drop.setAttribute("aria-label", "Remove restore point: " + row.name);
+      li.appendChild(back);
+      li.appendChild(drop);
+      list.appendChild(li);
+    });
+  }
+  function mark() {
+    if (ask({ action: "restore_save", name: $("restore-name").value }, "Spot marked.")) $("restore-name").value = "";
+  }
+  $("restore-save-button").addEventListener("click", mark);
+  $("restore-name").addEventListener("keydown", function (ev) { if (ev.key === "Enter") mark(); });
+
   function keep() {
     if (ask({ action: "bookmark", name: $("shelf-name").value }, "Kept on the shelf.")) $("shelf-name").value = "";
     drawShelf();
