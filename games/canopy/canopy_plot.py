@@ -9,6 +9,7 @@ from canopy_effects import (
     current_perfect_streak_multiplier, current_weather_multiplier, expedition_growth_multiplier,
     expedition_recovery_ticks_saved, vault_growth_multiplier, vault_recovery_ticks_saved,
 )
+from canopy_land import land_growth_multiplier
 from canopy_rules import (
     ACCRUING_STATES, BARE, BASE_ACCRUAL, BIODIVERSITY_ACCRUAL_PER_TICK, BIODIVERSITY_WILDLIFE_THRESHOLD,
     CLEAR_CUT_HEAL_TICKS, IN_SEASON_RECOVERY_FACTOR, in_planting_season, MATURITY_TICKS, MIN_PRODUCTIVITY_MULTIPLIER, PARTNER_RECOVERY_TICKS,
@@ -146,6 +147,7 @@ class Plot:
         delta *= carbon_slump_multiplier()  # GB-29: the dip after selling credits
         delta *= vault_growth_multiplier()  # GB-10: Seed Vault Roots perks (1.0 with none)
         delta *= expedition_growth_multiplier(self)  # GB-3: the Expedition's map terrain and Growth upgrades (1.0 outside one)
+        delta *= land_growth_multiplier(self)  # R4-CA-1: beside a river (1.0 off the river maps)
         if self.tend_ticks_left > 0:  # GB-4: a Tended plot grows faster for a few ticks
             delta *= TEND_GROWTH_MULTIPLIER
         if self.friendship:  # R4-PC-27: at most +10%
@@ -292,7 +294,7 @@ _payback_cache = {}
 def payback_seasons(plot):
     """R4-CA-13: seasons until a plot cleared and replanted at once is worth more again than clearing it banks now.
     None when it would take over a hundred seasons. Worked out once per plot and age."""
-    key = (plot.index, plot.region, plot.species, plot.clear_count, plot.ticks_intact // SEASON_CYCLE_TICKS)
+    key = (runstate.land_map, plot.index, plot.region, plot.species, plot.clear_count, plot.ticks_intact // SEASON_CYCLE_TICKS)
     if key not in _payback_cache:
         if len(_payback_cache) > 400:
             _payback_cache.clear()

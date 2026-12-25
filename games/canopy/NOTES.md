@@ -1437,3 +1437,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
 `canopy_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `canopy_patchwork`: at the same moment, 8 plots of the player's own forest are recovered with wildlife and no plot is bare or replanting. Levels, challenges, scenarios and the Forest Lab are not judged.
 
 A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.
+
+## R4 owner-approved features (CA-1 to CA-3, PC-1, PC-7, PC-12, 2026-12-26)
+
+Each follows the "Owner decisions" lines above (La20 to La25).
+
+- **CA-1 river maps** (`canopy_land.py`, `grove-land.js`): a level set of its own (`LAND_MAPS`), not in `levels.json`, so level counts, Seed Vault points and the pinned numbers are unchanged. Banks grow 1.2x; a bare bank plot slows every bank plot below it on the same side by 0.9 (once, not stacked) until it is replanted. The water tiles are `blocked` plots. Save key `land_map` only while on a map; bests in the grove browser storage (`land_best`). Reset Session retries the map; any setting change, level, layout or expedition leaves it; "Leave map" turns the water into new plots.

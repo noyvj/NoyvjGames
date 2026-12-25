@@ -25,7 +25,7 @@ def _advance_golden_seedling():
         return
     if runstate.forest_tick < runstate._golden_next_tick:
         return
-    candidates = [p.index for p in runstate.plots if p.state in (BARE, REPLANTING)]
+    candidates = [p.index for p in runstate.plots if p.state in (BARE, REPLANTING) and not p.blocked]
     if not candidates:
         return  # nothing to grow on; try again next tick
     runstate.golden_seedling = {

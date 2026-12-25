@@ -44,6 +44,7 @@ from canopy_hazards import (
 from canopy_helpers import emit_event, _announce, _el, _log_event, _plot_tile_id, _plot_tooltip_detail, soil_band, ui_pref
 from canopy_infopanels import render_info_page, update_changelog_display
 from canopy_labui import render_lab_banner, set_lab_values
+from canopy_land import apply_land_blocks, land_spec, land_status_text, land_tile, land_tile_note, dried_out, beside_line, reset_land_run
 from canopy_layout import _update_layout_best, apply_layout_to_plots, render_layout_badge
 from canopy_levels import (
     LEVEL_SPECS, _active_poacher_plot, _burn_level_start, _js_window, _level_mode, _level_proxies,
@@ -65,7 +66,7 @@ from canopy_rules import (
     SYNERGY_PER_NEIGHBOUR, SYNERGY_REPLANT_FACTOR, UI_PREF_SYNERGY_MARKS_OFF, _is_mature_standing, carbon,
     expedition_meta, mature_neighbour_count, species_planted,
 )
-from canopy_session import _KEEP_EXPEDITION, _KEEP_LAYOUT, _KEEP_LEVEL, render_reset_button
+from canopy_session import _KEEP_EXPEDITION, _KEEP_LAND, _KEEP_LAYOUT, _KEEP_LEVEL, render_reset_button
 from canopy_sessionview import render_session_summary, render_stats
 from canopy_stakeholders import render_stakeholder_panel, stakeholder_faces
 from canopy_summary import REPLAY_START_EVERY, _replay_frames, _replay_state
@@ -85,7 +86,7 @@ from canopy_worldvars import (
 )
 
 
-def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge=None, pace=None, level=_KEEP_LEVEL, scenario=None, lab_values=None, layout=_KEEP_LAYOUT, expedition=_KEEP_EXPEDITION):
+def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge=None, pace=None, level=_KEEP_LEVEL, scenario=None, lab_values=None, layout=_KEEP_LAYOUT, expedition=_KEEP_EXPEDITION, land=_KEEP_LAND):
     """Rebuilds every module-level mutable global back to its fresh-start
     default, optionally at a different GRID_SIZE_PRESETS key. Always
     rebuilds `plots` from scratch (even on a same-size reset) rather than
@@ -149,6 +150,13 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
             or (layout is not _KEEP_LAYOUT and layout is not None)
         )
         runstate.current_expedition = None if settings_changed else _new_expedition_run(runstate.current_expedition["seed"])
+    # R4-CA-1: Reset Session retries the river or road map; changing a setting, a level, layout or expedition leaves it.
+    if land is not _KEEP_LAND:
+        runstate.land_map = land
+    elif any(value is not None for value in (grid_size, difficulty, challenge, pace, scenario)) or any(
+            value is not keep and value is not None for value, keep in
+            ((level, _KEEP_LEVEL), (layout, _KEEP_LAYOUT), (expedition, _KEEP_EXPEDITION))):
+        runstate.land_map = None
     runstate.GRID_ROWS, runstate.GRID_COLS = GRID_SIZE_PRESETS[runstate.current_grid_size]
     # B-29: a layout is for one grid size and one plain game mode. Choosing one clears any scenario, challenge or level;
     # choosing one of those, or another grid size, drops it. Everything else (difficulty, pace, Reset) keeps it.
@@ -175,6 +183,8 @@ def reset_session(grid_size=None, _render_after=True, difficulty=None, challenge
     runstate.plots = [Plot(i) for i in range(runstate.GRID_ROWS * runstate.GRID_COLS)]
     if runstate.current_layout is not None:  # B-29
         apply_layout_to_plots(runstate.current_layout["cells"])
+    apply_land_blocks()  # R4-CA-1: the river or road tiles
+    reset_land_run()
     runstate.selected_index = None
     runstate.total_income = 0.0
     runstate.community_relations = STARTING_COMMUNITY_RELATIONS
@@ -272,6 +282,11 @@ def render_grid():
             tile.disabled = True
             tile.title = "Open ground: not part of this layout"
             tile.setAttribute("aria-label", "Open ground, not part of this layout")
+            if land_tile(plot.index) == "river":  # R4-CA-1: the water, with the way it flows
+                tile.className += " plot-river"
+                tile.innerText = "\u25bc"
+                tile.title = "The river. It flows down this column"
+                tile.setAttribute("aria-label", "River, flowing downwards")
             grid_el.appendChild(tile)
             continue
         tile.className = f"plot-tile plot-{plot.state}"
@@ -370,6 +385,14 @@ def render_grid():
         tooltip = _plot_tooltip_text(plot)
         if age_on and plot.state != BARE:
             tooltip += " \u00b7 " + age_words(plot)
+        if land_spec() is not None and beside_line(plot.index):  # R4-CA-1: an edge toward the water, and words
+            tile.className += " plot-riverside"
+            if dried_out(plot.index):
+                tile.className += " plot-dried"
+                dry_mark = _make_tile_mark("dry-mark", "dry")
+                dry_mark.setAttribute("aria-hidden", "true")
+                tile.appendChild(dry_mark)
+            tooltip += f" \u00b7 {land_tile_note(plot.index)}"
         terrain = expedition_terrain.get(plot.index) if runstate.current_expedition is not None else None
         if terrain:  # GB-3: the map's soil, as a triangle mark and words (never colour alone)
             tile.className += f" plot-terrain plot-terrain--{terrain}"
@@ -688,8 +711,12 @@ def render_level_status():
     status = _el("level-status")
     if box is None or status is None:
         return
-    box.hidden = runstate.current_level is None
-    status.innerText = level_status_text()
+    on_map = land_spec() is not None  # R4-CA-1: a river or road map uses the same box
+    box.hidden = runstate.current_level is None and not on_map
+    status.innerText = land_status_text() if on_map else level_status_text()
+    leave = _el("level-leave-button")
+    if leave is not None:
+        leave.innerText = "Leave map" if on_map else "Leave level"
     spirit = _el("spirit-line")
     if spirit is not None:
         line = spirit_line_text()

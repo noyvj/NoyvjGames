@@ -130,3 +130,6 @@ Desktop page only. `pc.js` loads them in order: `desktop-keys.js` (rebinding; `b
 - Python: `canopy_journal.py` (`grove_get/set/add/count`, browser storage `canopy_grove_v1`, never in a save; night animals), `canopy_activities.py` (routine, cross-section, drone, camera, nursery, explorer achievements, stag, ramp, 3D data), `canopy_puzzles.py` (mystery, grove panels, carbon balance, anomalies), `canopy_places.py` (recipes, cabin, notebook, tree gifts), `canopy_runs.py` (Valley Map), `canopy_tales.py` (stories in `data/tales.json`). `event_listeners` / `emit_event` (`canopy_helpers.py`) carry every logged action, plot selection and tick to them.
 - Save keys, only when non-default: `quiet_grove`, and per plot `scars`, `boost_ticks`, `friendship`, `gift_season`. Looks are attributes on `<html>`: `data-quiet`, `data-night`, `data-level` (Gothic Hollow is level 16), `data-ramp` (opt-in new-player ramp).
 - Carbon, wildlife and region figures come from `data/*.json` with their sources; other sources are in `sources.json`. Forager recipes and nursery kinds are made up.
+
+## River, roads, regrowth, rescue, fog, farmers (R4, 2026-12-26)
+- River maps (`canopy_land.py`): their rules apply only while `runstate.land_map` is set, never change `levels.json`, and line tiles are `plot.blocked`. Details in `NOTES.md` ("R4 owner-approved features").

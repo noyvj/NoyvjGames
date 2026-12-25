@@ -17,6 +17,7 @@ from canopy_helpers import _el, _log_event, _plot_ref
 from canopy_levels import (
     LEVEL_SPECS, _js_window, _reset_level_run, drive_off_poacher, level_lock_reason, next_level_id,
 )
+from canopy_handlers_extra import leave_land_map
 from canopy_renderer import render, render_expedition, render_vault, reset_session, start_level
 from canopy_rules import DIFFICULTY_NORMAL, SCENARIO_NONE, expedition_meta
 from canopy_session import _confirm_dialog_ask
@@ -27,6 +28,8 @@ from canopy_worldvars import CHALLENGE_NONE, PACE_NORMAL, RIVAL_BUYOUT_COST, riv
 
 def on_leave_level(event=None):
     """Back to free play: the forest stays as it is, the level's rules and goal stop."""
+    if runstate.land_map is not None:  # R4-CA-1: the same button leaves a river or road map
+        return leave_land_map()
     if runstate.current_level is None:
         return False
     title = LEVEL_SPECS[runstate.current_level]["title"]

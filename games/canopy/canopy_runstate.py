@@ -169,6 +169,7 @@ levels_state = {"done": [], "best": {}}
 current_level = None
 level_ticks = 0
 level_done_tick = None
+land_map = None  # R4-CA-1/2: the river or road map being played (saved only then)
 
 # Ephemeral.
 vault_open = False
@@ -331,7 +332,7 @@ LIVE_NAMES = (
     "levels_state",
     "current_level",
     "level_ticks",
-    "level_done_tick",
+    "level_done_tick", "land_map",
     "vault_open",
     "_crew_tend_wait",
     "_crew_replant_clock",

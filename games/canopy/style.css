@@ -589,3 +589,10 @@ html[data-theme="light"] .soil-dip-mark { background: rgba(60, 35, 10, 0.9); col
 /* GB-3 (light theme): the seed box and status line follow the page, the map marks keep their dark outline. */
 html[data-theme="light"] .expedition-seed-input { background: #ffffff; color: #1b2033; border-color: rgba(70, 95, 170, 0.45); }
 html[data-theme="light"] .expedition-status { border-left-color: #2e7d46; }
+
+/* R4-CA-1: the river map. Water and banks use a pattern, an edge and words, not colour alone. */
+.plot-tile.plot-river:disabled { opacity: 1; color: #eaf6ff; cursor: default; border: 0; border-radius: 0;
+  background: repeating-linear-gradient(180deg, #1f5f8b 0 7px, #2b76a8 7px 14px) !important; }
+.plot-tile.plot-riverside { box-shadow: inset 0 0 0 2px #7fd3ff; }
+.plot-tile.plot-dried { box-shadow: none; outline: 2px dashed #ffd27a; outline-offset: -3px; }
+.dry-mark { position: absolute; right: 1px; top: 0; font-size: 0.6rem; font-weight: 700; background: #3a2a0a; color: #ffe2a8; padding: 0 2px; border-radius: 3px; pointer-events: none; }

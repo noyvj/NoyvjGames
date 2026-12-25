@@ -6,10 +6,39 @@ import canopy_runstate as runstate
 from canopy_handlers_core import on_clear, on_replant
 from canopy_handlers_panels import on_adopt_plot
 from canopy_hazards import fires
-from canopy_helpers import _write_local_storage_item, ui_pref
-from canopy_renderer import render
+from canopy_helpers import _log_event, _write_local_storage_item, ui_pref
+from canopy_land import LAND_MAPS, land_spec, line_cells, reset_land_run
+from canopy_plot import Plot
+from canopy_renderer import render, reset_session
 from canopy_survey import _survey_find, survey_queue
-from canopy_worldvars import CHALLENGE_NONE, UI_PREF_AGE_OVERLAY
+from canopy_rules import DIFFICULTY_NORMAL, SCENARIO_NONE
+from canopy_worldvars import CHALLENGE_NONE, PACE_NORMAL, UI_PREF_AGE_OVERLAY
+
+
+def start_land_map(map_id):
+    """R4-CA-1: a new forest on a river or road map, with the ordinary rules everywhere else."""
+    spec = LAND_MAPS.get(map_id)
+    if spec is None:
+        return False
+    reset_session(grid_size=spec["grid"], difficulty=DIFFICULTY_NORMAL, challenge=CHALLENGE_NONE, pace=PACE_NORMAL,
+                  scenario=SCENARIO_NONE, level=None, layout=None, expedition=None, land=map_id, _render_after=False)
+    _log_event("map", f"Map started: {spec['title']}", None)
+    render()
+    return True
+
+
+def leave_land_map():
+    """Back to free play: the forest stays, the river or road goes and its tiles become ordinary new plots."""
+    spec = land_spec()
+    if spec is None:
+        return False
+    for index in line_cells(spec):
+        runstate.plots[index] = Plot(index)
+    runstate.land_map = None
+    reset_land_run()
+    _log_event("map", f"Left {spec['title']}: free play", None)
+    render()
+    return True
 
 
 def quiet_grove_blocked():

@@ -1,5 +1,6 @@
 {
   "changelog": [
+    {"date": "2026-12-26", "entry": "New: river maps, in Activities. A river runs down one column: plots beside it grow about 20% faster, and clearing one dries out the plots downstream on the same bank (about 10% slower) until you replant it. Your ordinary forest grows as before."},
     {
       "date": "2026-12-25",
       "entry": "New: the weekly challenge. In weeks when the hub picks Canopy, a small card in the corner asks for a patchwork forest: 8 regrown plots with wildlife again and no plot bare or replanting, all at once. Take as long as you like, and step back at any time with nothing lost."

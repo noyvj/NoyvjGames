@@ -9,6 +9,7 @@ from canopy_desktop import desk_seed_state_fields
 from canopy_effects import vault_owned
 from canopy_ghost import best_trace_for_save
 from canopy_helpers import _index_or_none, _number_or
+from canopy_land import land_state_fields
 from canopy_levels import crew_stats, poacher_run, spirit_run, storm_run, vault_meta
 from canopy_regions import (
     wetland_wildlife_found, _apply_biome_map, biome_state, reset_biomes,
@@ -359,6 +360,7 @@ def get_state():
         **_biome_state_fields(),  # R4-CA-4
         **({"quiet_grove": True} if runstate.quiet_grove else {}),  # R4-PC-3
         **desk_seed_state_fields(),  # R4-CAPC-8: only when a seedling is stored
+        **land_state_fields(),  # R4-CA-1: only while a river or road map is played
         **_gb_state_fields(),
         **_best_trace_fields(),
     }
