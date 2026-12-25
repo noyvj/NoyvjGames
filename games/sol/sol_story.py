@@ -128,9 +128,14 @@ def story_note(entry_id):
     return True
 
 
+line_sources = {}  # kind -> fn(key) -> text or None; later modules add their own kinds of log line
+
+
 def story_line(entry_id):
     """The display text for a log entry id, or None if it is not a known one."""
     kind, _, key = entry_id.partition(":")
+    if kind in line_sources:
+        return line_sources[kind](key)
     if kind == "arrive":
         return STORY_ARRIVAL_LINES.get(key)
     if kind == "terraform":

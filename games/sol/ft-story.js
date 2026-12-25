@@ -1,0 +1,19 @@
+// R4-PS-1: relief requests.
+(function () {
+  "use strict";
+  const ft = window.SolFt;
+
+  ft.register({
+    id: "relief", title: "Relief", group: "Stories", about: "Outposts asking for one-off shipments",
+    render(body, data, act) {
+      body.append(ft.para("Answered " + data.done.length + " of " + data.total + ". Requests wait as long as you like."));
+      data.waiting.forEach((r) => body.append(ft.card([
+        ft.para(r.outpost + " needs " + r.amount + " " + r.resource + " from " + r.world + "."),
+        ft.para("Lasting thanks: " + r.perk + ".", "ft-note"),
+        ft.button("Send", () => act("send", r.id), { key: "send-" + r.id, disabled: !r.can, title: "Send " + r.amount + " " + r.resource }),
+      ])));
+      if (!data.waiting.length) body.append(ft.para("No requests right now. New worlds bring new neighbours.", "ft-note"));
+      data.done.forEach((r) => body.append(ft.card([ft.para(r.outpost + " ✓"), ft.para(r.thanks + " (" + r.perk + ")", "ft-note")], "ft-done")));
+    },
+  });
+})();
