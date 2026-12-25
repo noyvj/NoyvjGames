@@ -13,7 +13,8 @@ from aftermath_achievements import (
     save_achievement_progress,
 )
 from aftermath_persist import (
-    _sanitize_meta, run_log_history, save_highest_awarded_run, save_legacy_event_counts, save_legacy_events,
+    _sanitize_meta, clean_counts, clean_names, clean_scores, clean_skill_data, run_log_history, save_highest_awarded_run,
+    save_legacy_event_counts, save_legacy_events,
     save_meta, save_run_history,
 )
 from aftermath_rules import EVENT_LABEL, SEVERITY_VARIATION_MAX, SKILLS
@@ -200,23 +201,22 @@ def import_progress_code(code):
         return False
 
     try:
-        st_data = bundle["skill_tree"]
+        if not isinstance(bundle["skill_tree"], dict):
+            return False
         new_skill_tree = SkillTreeState()
-        new_skill_tree.knowledge_points = st_data.get("knowledge_points", 0)
-        new_skill_tree.unlocked = set(st_data.get("unlocked", []))
-        new_skill_tree.lifetime_knowledge = st_data.get("lifetime_knowledge", new_skill_tree.knowledge_points)
-
-        new_run_history = list(bundle.get("run_history", []))
-        new_legacy_events = set(bundle.get("legacy_events", []))
-        new_legacy_event_counts = {
-            str(k): int(v) for k, v in dict(bundle.get("legacy_event_counts", {})).items()
-        }
+        new_skill_tree.knowledge_points, new_skill_tree.unlocked, new_skill_tree.lifetime_knowledge = clean_skill_data(
+            bundle["skill_tree"]
+        )
+        new_run_history = clean_scores(bundle.get("run_history", []))
+        new_legacy_events = clean_names(bundle.get("legacy_events", []))
+        new_legacy_event_counts = clean_counts(bundle.get("legacy_event_counts", {}))
         new_achievement_progress = _default_achievement_progress()
         for key, value in dict(bundle.get("achievement_progress", {})).items():
             if key in new_achievement_progress:
                 new_achievement_progress[key] = bool(value)
         new_highest_awarded_run = int(bundle.get("highest_awarded_run", 0))
-    except (ValueError, TypeError, AttributeError):
+        new_meta = _sanitize_meta(bundle.get("meta", {}))
+    except (ValueError, TypeError, AttributeError, OverflowError):
         return False
 
     runstate.skill_tree = new_skill_tree
@@ -225,7 +225,7 @@ def import_progress_code(code):
     runstate.legacy_event_counts = new_legacy_event_counts
     runstate.achievement_progress = new_achievement_progress
     runstate.highest_awarded_run = new_highest_awarded_run
-    runstate.meta = _sanitize_meta(bundle.get("meta", {}))
+    runstate.meta = new_meta
     save_meta()
 
     runstate.skill_tree.save()

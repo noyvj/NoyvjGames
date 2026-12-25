@@ -6,7 +6,7 @@ from js import localStorage
 
 import aftermath_runstate as runstate
 from aftermath_persist import (
-    _storage_write, load_curriculum_progress, load_highest_awarded_run, load_legacy_event_counts,
+    _storage_write, clean_skill_data, load_curriculum_progress, load_highest_awarded_run, load_legacy_event_counts,
     load_legacy_events, load_run_history,
 )
 from aftermath_rules import SKILLS, SKILL_TREE_STORAGE_KEY
@@ -107,16 +107,7 @@ class SkillTreeState:
             data = json.loads(raw)
         except ValueError:
             return instance
-        instance.knowledge_points = data.get("knowledge_points", 0)
-        instance.unlocked = set(data.get("unlocked", []))
-        # Defensive fallback for a save made before this field existed
-        # (ACHIEVEMENTS-SYSTEM-DESIGN.md §4's pattern): default to whatever
-        # the current spendable balance is rather than 0, so an existing
-        # player's lifetime total isn't understated the moment this field
-        # ships -- an underestimate (missing already-spent knowledge) is
-        # far less surprising than a stale save silently reporting fewer
-        # lifetime points than the player can literally see they're holding.
-        instance.lifetime_knowledge = data.get("lifetime_knowledge", instance.knowledge_points)
+        instance.knowledge_points, instance.unlocked, instance.lifetime_knowledge = clean_skill_data(data)
         return instance
 
 

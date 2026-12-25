@@ -1,6 +1,7 @@
 """Saving and loading: storage helpers and health, the saved records (skill tree, run history, legacy, societal memory, curriculum, meta and its sanitizers, second founding data) and the skill-tree strength."""
 
 import json
+import math
 import time
 
 import ghost as ghost_lib
@@ -85,6 +86,56 @@ def _read_json(key):
         return None, None
 
 
+# Records read back from the browser (or a pasted progress code) can be hand-edited or half written. These keep what is
+# usable and drop the rest, so one bad value never stops the page from starting.
+def _finite(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def clean_scores(value):
+    return [v for v in value if _finite(v)] if isinstance(value, list) else []
+
+
+def clean_names(value):
+    return {v for v in value if isinstance(v, str)} if isinstance(value, list) else set()
+
+
+def clean_counts(value):
+    if not isinstance(value, dict):
+        return {}
+    return {str(key): int(count) for key, count in value.items() if _finite(count)}
+
+
+def clean_skill_data(data):
+    """(knowledge points, unlocked skill ids, lifetime knowledge) from a saved skill tree."""
+    if not isinstance(data, dict):
+        return 0, set(), 0
+    points = data.get("knowledge_points", 0)
+    points = points if _finite(points) and points >= 0 else 0
+    unlocked = data.get("unlocked", [])
+    unlocked = {s for s in unlocked if isinstance(s, str) and s in SKILLS} if isinstance(unlocked, list) else set()
+    # A save from before the lifetime total existed counts what is in hand (ACHIEVEMENTS-SYSTEM-DESIGN.md §4).
+    lifetime = data.get("lifetime_knowledge", points)
+    return points, unlocked, lifetime if _finite(lifetime) and lifetime >= 0 else points
+
+
+def clean_run_log(value):
+    """The finished runs that have what Past Runs, the Codex and the chronicle draw from."""
+    out = []
+    for entry in value if isinstance(value, list) else []:
+        if not (isinstance(entry, dict) and _finite(entry.get("run_number")) and _finite(entry.get("score"))):
+            continue
+        events = entry.get("event_log")
+        if not isinstance(events, list) or not all(
+            isinstance(e, dict) and isinstance(e.get("type"), str) and e["type"] in EVENT_LABEL and _finite(e.get("damage"))
+            and _finite(e.setdefault("severity", 1.0))
+            for e in events
+        ):
+            continue
+        out.append(entry)
+    return out
+
+
 def unsaved_progress():
     """Which kinds of progress in memory differ from what the browser has stored. Normally empty:
     every change is written at once. Not empty if the stored copy was cleared or replaced from outside
@@ -96,14 +147,13 @@ def unsaved_progress():
         problems.append("skill tree")
     elif found and (
         not isinstance(stored, dict)
-        or stored.get("knowledge_points", 0) != mine["knowledge_points"]
-        or sorted(stored.get("unlocked", [])) != mine["unlocked"]
+        or clean_skill_data(stored)[:2] != (mine["knowledge_points"], set(mine["unlocked"]))
     ):
         problems.append("skill tree")
     elif not found and (mine["knowledge_points"] or mine["unlocked"]):
         problems.append("skill tree")
     found, stored = _read_json(RUN_HISTORY_STORAGE_KEY)
-    if found is None or (found and stored != runstate.run_history) or (not found and runstate.run_history):
+    if found is None or (found and clean_scores(stored) != runstate.run_history) or (not found and runstate.run_history):
         problems.append("run history")
     found, stored = _read_json(META_STORAGE_KEY)
     if found is None or (found and _sanitize_meta(stored) != runstate.meta) or (not found and runstate.meta != _default_meta()):
@@ -146,7 +196,7 @@ def load_highest_awarded_run():
         return 0
     try:
         return int(json.loads(raw))
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, OverflowError):
         return 0
 
 
@@ -159,7 +209,7 @@ def load_legacy_events():
     if not raw:
         return set()
     try:
-        return set(json.loads(raw))
+        return clean_names(json.loads(raw))
     except ValueError:
         return set()
 
@@ -303,7 +353,7 @@ def load_run_history():
     if not raw:
         return []
     try:
-        return json.loads(raw)
+        return clean_scores(json.loads(raw))
     except ValueError:
         return []
 
@@ -320,12 +370,9 @@ def load_legacy_event_counts():
     if not raw:
         return {}
     try:
-        data = json.loads(raw)
+        return clean_counts(json.loads(raw))
     except ValueError:
         return {}
-    if not isinstance(data, dict):
-        return {}
-    return {str(key): int(value) for key, value in data.items() if isinstance(value, (int, float))}
 
 
 def save_legacy_event_counts(counts):
@@ -342,10 +389,9 @@ def load_run_log_history():
     if not raw:
         return []
     try:
-        data = json.loads(raw)
+        return clean_run_log(json.loads(raw))
     except ValueError:
         return []
-    return data if isinstance(data, list) else []
 
 
 def save_run_log_history(history):
@@ -689,7 +735,7 @@ def load_meta():
         return _default_meta()
     try:
         return _sanitize_meta(json.loads(raw))
-    except ValueError:
+    except (ValueError, OverflowError):
         return _default_meta()
 
 
