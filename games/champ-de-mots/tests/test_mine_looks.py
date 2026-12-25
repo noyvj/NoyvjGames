@@ -28,3 +28,17 @@ def test_robot_eyes_follow_growth_and_wilting(game_env):
     assert game_env.elements["mine-robot"].getAttribute("data-mood") == "grow"
     state.advance_day(10)
     assert module.robot_mood() == "wilt"
+
+
+def test_the_crow_is_off_until_asked_and_notices_a_miss(game_env, monkeypatch):
+    module, state = game_env.module, game_env.state
+    store = {}
+    looks = __import__("champ_mine_looks")
+    monkeypatch.setattr(looks, "pref_get", lambda key, default=None: store.get(key, default))
+    module.render()
+    assert "mine-crow" not in [c.id for c in game_env.elements["mine-strip"].children]
+    store[looks.PREF_CROW] = "1"
+    state.review(state.plots[0].plot_id, False)
+    assert module.crow_line() == module.CROW_MISSED
+    module.render()
+    assert "mine-crow" in [c.id for c in game_env.elements["mine-strip"].children]

@@ -1,12 +1,13 @@
 """Made for you: looks and company. R4-PN-4, the Moonlit farm look (a dark sky, soft lamps and still fireflies); R4-PN-17, the
 Hydroponic bay (a dark space-station garden tended by little robots); R4-PN-8, a silent
-watering-can robot whose eyes react when plots grow or wilt. Looks are a per-device preference, not part of the save, and only mine.css draws them. Nothing here moves or changes a plot.
+watering-can robot whose eyes react when plots grow or wilt; R4-PN-18, the crow, an optional dry, dark bird. Looks are a per-device preference, not part of the save, and only mine.css draws them. Nothing here moves or changes a plot.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
 from champ_extras import ui_button, ui_text
 from champ_mine import STRIP, register_tool
 from champ_model import is_wilting, state
+from champ_points import practice_score
 from champ_util import _element, pref_get, pref_set
 from champ_watering import water_listeners
 
@@ -118,3 +119,77 @@ water_listeners.append(note_growth)
 STRIP.append(_strip_robot)
 register_tool("robot", "Watering-can robot", "🤖", "Looks and friends", _render_robot,
               note="A quiet little robot above the farm. It never speaks: its eyes react when plots grow or wilt.")
+
+
+# --- R4-PN-18: the crow ------------------------------------------------------
+
+PREF_CROW = "champ-mine-crow"
+crow = {"missed": None}  # practice_score() at the last wrong farm answer, this session
+# (French, English); dry and a little dark, about the farm only
+CROW_LINES = (
+    ("Pas mal.", "Not bad."),
+    ("Les mots aussi ont soif.", "Words get thirsty too."),
+    ("Je regarde. Je juge un peu.", "I am watching. I am judging a little."),
+    ("Encore un mot. Le ver de terre attend.", "One more word. The earthworm is waiting."),
+    ("Les épouvantails ne me font pas peur.", "Scarecrows do not scare me."),
+    ("Il fait nuit quelque part.", "It is night somewhere."),
+    ("Tout a une fin, même ce champ. Mais pas aujourd'hui.", "Everything ends, even this field. But not today."),
+    ("Bravo. Je suis presque impressionné.", "Bravo. I am almost impressed."),
+)
+CROW_MISSED = ("Une erreur ? Je l'ai mangée.", "A mistake? I ate it.")
+CROW_WILTING = ("Les mauvaises herbes sont ravies.", "The weeds are delighted.")
+
+
+def note_miss(plot_id, correct):
+    crow["missed"] = None if correct else practice_score()
+
+
+def crow_line():
+    if crow["missed"] == practice_score():
+        return CROW_MISSED
+    turn = state.current_day + practice_score()
+    if turn % 3 == 0 and any(is_wilting(p, state.current_day) for p in state.plots):
+        return CROW_WILTING
+    return CROW_LINES[turn % len(CROW_LINES)]
+
+
+def crow_on():
+    return pref_get(PREF_CROW, "0") == "1"
+
+
+def crow_svg():
+    return ('<svg viewBox="0 0 48 40" width="48" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+            '<path d="M6 30 L18 22 Q18 8 30 8 Q38 8 38 16 L47 19 L38 21 Q37 32 24 32 L16 32 L4 37 Z" fill="#23252f" '
+            'stroke="#8b90a8" stroke-width="1.5"/><circle cx="31" cy="15" r="2.4" fill="#ffd45a"/>'
+            '<path d="M22 32 V39 M28 32 V39" stroke="#8b90a8" stroke-width="1.5"/></svg>')
+
+
+def _strip_crow(strip):
+    if not crow_on():
+        return False
+    french, english = crow_line()
+    box = ui_text("div", "", "mine-companion")
+    box.id = "mine-crow"
+    art = ui_text("span", "")
+    art.innerHTML = crow_svg()
+    box.appendChild(art)
+    words = ui_text("p", french, "mine-companion-line")
+    words.setAttribute("lang", "fr")
+    box.appendChild(words)
+    box.appendChild(ui_text("p", f"({english})", "mine-companion-line"))
+    strip.appendChild(box)
+    return True
+
+
+def _render_crow(body):
+    on = crow_on()
+    button = ui_button(f"Crow: {'here' if on else 'away'} (press to change)",
+                       lambda: pref_set(PREF_CROW, "0" if on else "1"), "crow-toggle-button")
+    button.setAttribute("aria-pressed", "true" if on else "false")
+    body.appendChild(button)
+
+
+state.on_review_listeners.append(note_miss)
+STRIP.append(_strip_crow)
+register_tool("crow", "The crow", "🐦‍⬛", "Looks and friends", _render_crow,
+              note="Optional. A dry, slightly dark crow sits above the farm and comments in French and English.")
