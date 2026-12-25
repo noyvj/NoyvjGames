@@ -4,6 +4,7 @@ import json
 
 def test_offered_once_to_a_new_keeper(game_env):
     m = game_env.module
+    game_env.tick(3)  # time passing alone is not experience
     assert m.ramp_offer() is True and m.ramp_stage() == m.RAMP_LAST_STAGE
     m.ramp_choose(False)
     assert m.ramp_offer() is False and m.ramp_stage() == m.RAMP_LAST_STAGE

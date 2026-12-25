@@ -86,3 +86,8 @@ html.reduce-motion[data-level="gothic_hollow"] #plot-grid .plot-tile { animation
 .tale-choices { display: flex; flex-direction: column; gap: 0.3rem; }
 .tale-choices .grove-button { text-align: left; margin: 0; }
 .forest-3d { width: 100%; max-width: 640px; aspect-ratio: 16 / 11; touch-action: pan-y; cursor: grab; background: linear-gradient(#a9c9d8, #dfe8d0); border-radius: 10px; align-self: center; }
+/* Buttons keep whole words and wrap onto a new row instead of squeezing. */
+.grove-activity .grove-button { overflow-wrap: normal; word-break: normal; }
+.grove-row > .grove-button { flex: 0 0 auto; max-width: 100%; }
+[data-night="true"] #plot-grid .tile-sprite { filter: brightness(0.42) saturate(0.6) hue-rotate(45deg); }
+[data-level="gothic_hollow"] #plot-grid .tile-sprite { filter: brightness(0.4) sepia(0.7) hue-rotate(-25deg); }

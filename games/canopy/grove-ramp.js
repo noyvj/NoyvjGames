@@ -6,7 +6,7 @@
   if (!grove || !toolbar) return;
   /* What appears at each step, one step every five minutes of play. */
   const STEPS = [
-    ["more in Activities", "#grove-toggle-button, #almanac-toggle-button, #finds-panel"],
+    ["activities, the almanac and forest finds", "#grove-toggle-button, #almanac-toggle-button, #finds-panel"],
     ["adopting, surveying and clear-cutting", "#adopt-plot-button, #specialist-row, #survey-toggle-button, #clear-cut-button"],
     ["the session summary and worked example", "#session-summary-toggle-button, #example-toggle-button"],
     ["contracts, carbon and the forest lab", "#contracts-toggle-button, #carbon-details, #lab-details, #layout-details"],

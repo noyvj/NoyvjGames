@@ -407,7 +407,7 @@ def _ramp():
 def ramp_offer():
     """Only someone with a forest they have not touched yet, and no earlier record, is asked."""
     untouched = not runstate.total_replants and not any(p.clear_count for p in runstate.plots) and runstate.forest_tick < 60
-    return untouched and not _ramp()["choice"] and not grove_get("explored", []) and not achievement_ledger
+    return untouched and not _ramp()["choice"] and not explored("act") and not achievement_ledger
 
 
 def ramp_choose(on):
