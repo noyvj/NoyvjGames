@@ -25,7 +25,7 @@ Run one slightly overcommitted person's day (and, in story mode, the days of the
 | 8 | Roster | Schema 2 with per-character state and migration, character switching, 5 authored characters, per-character home scenes | Done |
 | 9 | Story mode | Anchor preset choice (3 presets), roles, thread engine (invitation, ripple, shared object, both sides), 4 launch threads, hand-off rules, bond values, story achievements, story toggle wiring | Done |
 | 10 | Make it you | Personal touches (name, portrait, home objects, favourites, pet, usual wake), preset customisation, "Personal Touch" achievements | Done |
-| 11 | Check-in (optional, hidden by default) | Quick check-in, backfill, default tags only, export/delete, pause, not-medical footer, mirror mode and capped Rhythm import behind toggles, separability tests. No sync | Not built (by instruction) |
+| 11 | Check-in (optional, hidden by default) | Quick check-in, backfill, default tags only, export/delete, pause, not-medical footer, mirror mode and capped Rhythm import behind toggles, separability tests. No sync | Done (Rhythm extra is drawn only) |
 | 12 | Polish + hub update | Thread balance, more threads, copy lint pass, colorblind and 375px audit, dev logs, tag | Done |
 
 ## Working conventions
@@ -38,7 +38,7 @@ Run one slightly overcommitted person's day (and, in story mode, the days of the
   `world.keep(key, default, loader)`), `runs.py` (one character's days), `day.py` (planning actions and Run the day; hook lists
   `fixed_sources`, `bonus_sources`, `before_run`, `after_run`, `char_sources`, `allowed_sources`), `sim.py` (one day), `curve.py`,
   `blocks.py`, `schedule.py`, `people.py` (cast, presets, starting days), `events.py` + `events_1.py` / `events_2.py`, `shop.py`,
-  `modes.py`, `story.py` + `threads_1.py` / `threads_2.py`, `personal.py`, `achievements.py`, `hints.py`, `info.py`, `debrief.py`,
+  `modes.py`, `checkin.py` (see Check-in), `story.py` + `threads_1.py` / `threads_2.py`, `personal.py`, `achievements.py`, `hints.py`, `info.py`, `debrief.py`,
   `view.py` (the whole reply; modules append to `view.parts`), `render.py` (ring, strip and mini ring SVG), `art.py` (faces and room SVG).
   Desktop and phone extras: `cards.py` (hover card), `week.py` (weekly routine), `blockjobs.py` (duplicate, lock, split), `rooms.py`
   (moving things, notes), `compare.py` (everyone's days), `slots.py` (kept-game summaries), `receipts.py`, `undo.py`.
@@ -67,4 +67,14 @@ Run one slightly overcommitted person's day (and, in story mode, the days of the
 ## Choices made while building (where the plan was open)
 - A character can retire after 14 days (plan said 30), to keep every achievement easy to reach.
 - Story mode leaves two days of your own between days spent as somebody else.
-- Milestone 11 (check-in) is not built, so there is no check-in data, export or sync. "Data Owner" became "Keepsake".
+- "Data Owner" became "Keepsake". No achievement is tied to the check-in: an award would put its use into the save and the figures.
+
+## Check-in (milestone 11): the privacy rule every change must keep
+- Check-in data lives only in `localStorage["undersleep_checkin_v1"]` (entries and its four switches). It never goes into `S`,
+  `get_state()`, a save, a share card, an achievement, a request or a console line. There is no sync.
+- `checkin.py` (pure: `handle(store_text, request_text)`) is never imported by the engine and is not in `ENGINE_MODULES`;
+  `app-checkin.js` loads it only once the player turns the check-in on. It only ever redraws, never calls `A.send` or `A.persist`.
+- Mirror mode and the Rhythm extra are drawn on top (a ring mark, a portrait rim, a dashed stretch on the Rhythm meter) for "you"
+  only. They change no number the engine uses, because anything derived would travel in the save. Pause rests both.
+- No advice, streaks, reminders, charts or remarks about what was entered. `tests/test_checkin.py` and
+  `tests/test_checkin_browser.py` hold the separability proofs.
