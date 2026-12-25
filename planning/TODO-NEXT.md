@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 640/992 items checked off (64.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 675/992 items checked off (68.0%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -13,16 +13,16 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | GR. Grid: general ideas | 14/15 | 93% | █████████░ |
 | PG. Grid: made for you | 25/29 | 86% | █████████░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
+| PC. Canopy: made for you | 24/30 | 80% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
+| CA. Canopy: general ideas | 11/14 | 79% | ████████░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
-| PC. Canopy: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PI. Tide: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | CLP. Chronicle: made for you | 0/28 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
 | TI. Tide: general ideas | 0/15 | 0% | ░░░░░░░░░░ |
-| CA. Canopy: general ideas | 0/14 | 0% | ░░░░░░░░░░ |
 | DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
 | PA. Aftermath: made for you | 0/7 | 0% | ░░░░░░░░░░ |
 | PD. Drift: made for you | 0/7 | 0% | ░░░░░░░░░░ |
@@ -59,7 +59,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 55 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 592/592 | 100% | ██████████ |
-| **All sections** | **640/992** | **64.5%** | ██████░░░░ |
+| **All sections** | **675/992** | **68.0%** | ███████░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -226,52 +226,52 @@ Dropped (you said no): CA-15.
 - [ ] R4-CA-1: (big) Add a river across the forest: plots next to the water grow faster, and clearing upstream plots dries out the ones downstream. You see how one decision travels across the map. [needs you]
 - [ ] R4-CA-2: (big) Add access roads: clearing plots that touch a road is cheaper, but each road splits the forest and lowers wildlife counts on both sides. You get a real spatial trade-off to plan around. [needs you]
 - [ ] R4-CA-3: (big) Add natural regrowth: a bare plot beside three or more mature plots slowly recovers for free, with visible drifting seeds. You see that protecting an intact core helps the whole forest heal. [needs you]
-- [ ] R4-CA-4: (big) Add two new regions, a boreal forest and a tropical rainforest, each with its own growth speed, wildlife list and one main real-world cause of loss with a named source. You get fresh maps to replay with different rhythms. [Claude: design]
-- [ ] R4-CA-5: (small) Add a meadow strip option for a cleared plot: a cheap, quick habitat that earns a little biodiversity but little timber value. You get a middle path between clearing and full replanting. [local AI: yes]
-- [ ] R4-CA-6: (small) Add a paint tool: pick Clear, Replant or Adopt, then drag across many plots to apply it. Big forests become quick to manage. [local AI: yes]
-- [ ] R4-CA-7: (small) Show a projected outcome on each stakeholder request ("accepting changes your value by about -40 over 10 seasons") before you choose. You can make informed choices instead of guessing. [local AI: yes]
-- [ ] R4-CA-8: (small) Add a carbon readout that converts your standing forest into tonnes of CO2 stored, using a per-hectare figure read live from a named source. You see your forest's size in real-world terms. [local AI: in steps]
-- [ ] R4-CA-9: (small) Extend undo to replant and preserve actions as well as clearing, for a short time. Misclicks stop being costly. [local AI: yes]
-- [ ] R4-CA-10: (small) Add an age overlay that tints each plot by how old its trees are, with the age printed on it. You can spot which parts of the forest are fragile young growth. [local AI: yes]
-- [ ] R4-CA-11: (small) Show tree rings when you tap a mature plot: one ring per season it has survived, with a notch for each nearby clearing. You get a quiet, readable history of each plot. [local AI: yes]
-- [ ] R4-CA-12: (small) Add a season-matched replanting bonus: seedlings planted in the right season establish faster, and the season strip hints at the best moment. You get a small planning choice that rewards paying attention. [local AI: yes]
-- [ ] R4-CA-13: (small) Show a payback line on every clear action: how many seasons until replanting that plot would have beaten the quick income. You learn the long game at the exact moment you decide. [local AI: yes]
-- [ ] R4-CA-14: (small) Add a short fact card for each wildlife species in the log, with its conservation status read live from a named source such as the IUCN Red List. The wildlife log becomes something worth reading. [local AI: in steps]
+- [x] R4-CA-4: (big) Add two new regions, a boreal forest and a tropical rainforest, each with its own growth speed, wildlife list and one main real-world cause of loss with a named source. You get fresh maps to replay with different rhythms. [Claude: design]
+- [x] R4-CA-5: (small) Add a meadow strip option for a cleared plot: a cheap, quick habitat that earns a little biodiversity but little timber value. You get a middle path between clearing and full replanting. [local AI: yes]
+- [x] R4-CA-6: (small) Add a paint tool: pick Clear, Replant or Adopt, then drag across many plots to apply it. Big forests become quick to manage. [local AI: yes]
+- [x] R4-CA-7: (small) Show a projected outcome on each stakeholder request ("accepting changes your value by about -40 over 10 seasons") before you choose. You can make informed choices instead of guessing. [local AI: yes]
+- [x] R4-CA-8: (small) Add a carbon readout that converts your standing forest into tonnes of CO2 stored, using a per-hectare figure read live from a named source. You see your forest's size in real-world terms. [local AI: in steps]
+- [x] R4-CA-9: (small) Extend undo to replant and preserve actions as well as clearing, for a short time. Misclicks stop being costly. [local AI: yes]
+- [x] R4-CA-10: (small) Add an age overlay that tints each plot by how old its trees are, with the age printed on it. You can spot which parts of the forest are fragile young growth. [local AI: yes]
+- [x] R4-CA-11: (small) Show tree rings when you tap a mature plot: one ring per season it has survived, with a notch for each nearby clearing. You get a quiet, readable history of each plot. [local AI: yes]
+- [x] R4-CA-12: (small) Add a season-matched replanting bonus: seedlings planted in the right season establish faster, and the season strip hints at the best moment. You get a small planning choice that rewards paying attention. [local AI: yes]
+- [x] R4-CA-13: (small) Show a payback line on every clear action: how many seasons until replanting that plot would have beaten the quick income. You learn the long game at the exact moment you decide. [local AI: yes]
+- [x] R4-CA-14: (small) Add a short fact card for each wildlife species in the log, with its conservation status read live from a named source such as the IUCN Red List. The wildlife log becomes something worth reading. [local AI: in steps]
 
 ## PC. Canopy: made for you
 
 30 ideas on the sheet: 30 yes, 0 no, 0 later, 0 not answered yet.
 
 - [ ] R4-PC-1: (big) Add wildlife rescue: when you clear a plot, displaced animals appear and you can carry them to a mature plot by tapping both, earning a shelter badge for each species. This is a gentle healer role with no failure state. [needs you]
-- [ ] R4-PC-2: (big) Add a Night Forest look: a dark low-poly version of the grid where fireflies, owls and bats appear and eight new night animals join the wildlife log. It gives you a moody look and a new collection to complete. [Claude: look and animals]
-- [ ] R4-PC-3: (small) Add a Quiet Grove calm mode: no requests, no events, just tending and watching the forest grow, with the same progress counting toward your totals. It is a relaxed mode where progress can never be lost. [local AI: yes]
+- [x] R4-PC-2: (big) Add a Night Forest look: a dark low-poly version of the grid where fireflies, owls and bats appear and eight new night animals join the wildlife log. It gives you a moody look and a new collection to complete. [Claude: look and animals]
+- [x] R4-PC-3: (small) Add a Quiet Grove calm mode: no requests, no events, just tending and watching the forest grow, with the same progress counting toward your totals. It is a relaxed mode where progress can never be lost. [local AI: yes]
 - [ ] R4-PC-4: (big) Add a Dome Garden level set on Mars: the same forest rules with thin soil, a sealed dome and strange hardy wildlife. It brings your space and science fiction taste into the forest. [needs you]
-- [ ] R4-PC-5: (big) Add a Valley Map where each short forest you finish (about five minutes) restores one patch of a large painted valley, and the full map shows every patch. Short wins build one bigger picture you can see. [Claude: painted art]
+- [x] R4-PC-5: (big) Add a Valley Map where each short forest you finish (about five minutes) restores one patch of a large painted valley, and the full map shows every patch. Short wins build one bigger picture you can see. [Claude: painted art]
 - [ ] R4-PC-6: (big) Add three ways to master the forest (Ranger, Naturalist, Planner), each with its own list of goals and badge so you can reach 100% in different ways. This gives you the many-ways-to-play feel. [needs you]
 - [ ] R4-PC-7: (big) Add forest fog: unexplored plots start hidden in mist and clear as you tend their neighbours, though fog never stops play. This follows your dark foggy-forest taste and exploration. [needs you]
-- [ ] R4-PC-8: (big) Add forest floor finds: tending mature plots reveals 30 small things (fungi, feathers, old tools) that go on a shelf. This follows your "one of everything" collecting habit. [local AI: in steps]
-- [ ] R4-PC-9: (small) Add a ranger's field notebook drawn in a rough hand-sketched look that fills with sketches as you discover things. This follows your liking for hand-drawn art and a notebook you fill in. [local AI: yes]
-- [ ] R4-PC-10: (big) Add a Gothic Hollow level: twisted dark woods with ravens and lantern light, using the same rules. This follows your dark, moody and gothic taste. [Claude: look and levels]
-- [ ] R4-PC-11: (big) Add a branching story where you steer a ranger who made a costly mistake years ago and must decide how to face it. This follows your Lifeline-style story taste and your rule against all-good heroes. [Claude: story writing]
+- [x] R4-PC-8: (big) Add forest floor finds: tending mature plots reveals 30 small things (fungi, feathers, old tools) that go on a shelf. This follows your "one of everything" collecting habit. [local AI: in steps]
+- [x] R4-PC-9: (small) Add a ranger's field notebook drawn in a rough hand-sketched look that fills with sketches as you discover things. This follows your liking for hand-drawn art and a notebook you fill in. [local AI: yes]
+- [x] R4-PC-10: (big) Add a Gothic Hollow level: twisted dark woods with ravens and lantern light, using the same rules. This follows your dark, moody and gothic taste. [Claude: look and levels]
+- [x] R4-PC-11: (big) Add a branching story where you steer a ranger who made a costly mistake years ago and must decide how to face it. This follows your Lifeline-style story taste and your rule against all-good heroes. [Claude: story writing]
 - [ ] R4-PC-12: (big) Add farmer partners: neighbouring farmers ask you to plan hedgerows and tree lines on their land, and each has their own view. This follows your helper role and the multiple-viewpoints rule. [needs you]
 - [ ] R4-PC-13: (big) Add a shared grove: two friends tend one forest by invite link, each owning half the plots and sending help across the border. This follows your wish for optional friend ties and co-op play. [Claude: backend]
-- [ ] R4-PC-14: (big) Add a low-poly 3D view of the forest you can rotate, alongside the flat grid. This follows your low-poly taste and your wish for scenes over charts. [Claude: 3D]
-- [ ] R4-PC-15: (small) Add an Explorer family of ten achievements for trying every kind of action, season and plot state. This follows your preference for exploration and completion achievements. [Claude: achievements]
-- [ ] R4-PC-16: (small) Add a routine card where you pick three chores (water, tend, check wildlife) shown as a strip you tick each visit. This follows your preference for a calm routine you know by heart. [local AI: yes]
-- [ ] R4-PC-17: (small) Add a mystery of the dying plot: you check soil, camera trap and water samples and name the cause. This follows your investigation and deduction taste. [local AI: yes]
-- [ ] R4-PC-18: (big) Add grove puzzles: stone panels hidden in the forest ask you to plant tree lines that satisfy clues, with every solved panel unlocking something. This follows your love of spatial and logic puzzles with an intricate Witness-style depth. [Claude: new puzzle engine]
-- [ ] R4-PC-19: (small) Add a silent stag companion that follows the pointer and shows feelings with its posture, never words. This follows your liking for wordless companions that show emotion. [local AI: yes]
-- [ ] R4-PC-20: (big) Add a cabin in the woods: a side-view cutaway of a little cabin that you furnish with the things you find. This follows your dream game's cabin and cutaway views. [Claude: cutaway art]
-- [ ] R4-PC-21: (small) Add a carbon balance puzzle: match what a plot takes in and gives out to earn a growth boost. This follows your maths and chemistry interest, and the result visibly counts. [local AI: yes]
-- [ ] R4-PC-22: (small) Add a drone surveyor, a small low-poly robot that scans plots and fills a scan log. This follows your robot and computers taste. [local AI: yes]
-- [ ] R4-PC-23: (small) Add camera traps: frame a shot of each animal for a photo album. This follows your collecting habit and the photo taste. [local AI: yes]
-- [ ] R4-PC-24: (big) Add three voices: short branching days as a logger, a ranger and a landowner who each see the same forest differently. This follows your wish for several points of view. [Claude: story writing]
-- [ ] R4-PC-25: (small) Add a guided ramp where new tools appear every few minutes of play during the first half hour. This follows your wish to start simple and then pick up fast. [local AI: yes]
-- [ ] R4-PC-26: (small) Add seed merging: three matching seedlings combine into a rarer kind, with no timers or energy. This follows your liking for merge games without their timers. [local AI: yes]
-- [ ] R4-PC-27: (big) Give adopted trees favourites and dislikes that they hint at, with small gifts (water, mulch) raising their friendship for perks. This follows your dream-game friendship and gift ideas. [Claude: backend]
-- [ ] R4-PC-28: (small) Add a forager's recipe book, handed to you, for turning finds into tea, lantern oil and more for the cabin. This follows your preference for handed recipes and collecting. [local AI: yes]
-- [ ] R4-PC-29: (small) Add forest anomalies: two photos of the same plot with one change, which you spot and file in a catalogue. This follows your taste for anomaly-style games. [local AI: yes]
-- [ ] R4-PC-30: (small) Add a cross-section view of one plot showing roots, soil layers and burrows. This follows your wish for cutaway views and pictures over charts. [local AI: yes]
+- [x] R4-PC-14: (big) Add a low-poly 3D view of the forest you can rotate, alongside the flat grid. This follows your low-poly taste and your wish for scenes over charts. [Claude: 3D]
+- [x] R4-PC-15: (small) Add an Explorer family of ten achievements for trying every kind of action, season and plot state. This follows your preference for exploration and completion achievements. [Claude: achievements]
+- [x] R4-PC-16: (small) Add a routine card where you pick three chores (water, tend, check wildlife) shown as a strip you tick each visit. This follows your preference for a calm routine you know by heart. [local AI: yes]
+- [x] R4-PC-17: (small) Add a mystery of the dying plot: you check soil, camera trap and water samples and name the cause. This follows your investigation and deduction taste. [local AI: yes]
+- [x] R4-PC-18: (big) Add grove puzzles: stone panels hidden in the forest ask you to plant tree lines that satisfy clues, with every solved panel unlocking something. This follows your love of spatial and logic puzzles with an intricate Witness-style depth. [Claude: new puzzle engine]
+- [x] R4-PC-19: (small) Add a silent stag companion that follows the pointer and shows feelings with its posture, never words. This follows your liking for wordless companions that show emotion. [local AI: yes]
+- [x] R4-PC-20: (big) Add a cabin in the woods: a side-view cutaway of a little cabin that you furnish with the things you find. This follows your dream game's cabin and cutaway views. [Claude: cutaway art]
+- [x] R4-PC-21: (small) Add a carbon balance puzzle: match what a plot takes in and gives out to earn a growth boost. This follows your maths and chemistry interest, and the result visibly counts. [local AI: yes]
+- [x] R4-PC-22: (small) Add a drone surveyor, a small low-poly robot that scans plots and fills a scan log. This follows your robot and computers taste. [local AI: yes]
+- [x] R4-PC-23: (small) Add camera traps: frame a shot of each animal for a photo album. This follows your collecting habit and the photo taste. [local AI: yes]
+- [x] R4-PC-24: (big) Add three voices: short branching days as a logger, a ranger and a landowner who each see the same forest differently. This follows your wish for several points of view. [Claude: story writing]
+- [x] R4-PC-25: (small) Add a guided ramp where new tools appear every few minutes of play during the first half hour. This follows your wish to start simple and then pick up fast. [local AI: yes]
+- [x] R4-PC-26: (small) Add seed merging: three matching seedlings combine into a rarer kind, with no timers or energy. This follows your liking for merge games without their timers. [local AI: yes]
+- [x] R4-PC-27: (big) Give adopted trees favourites and dislikes that they hint at, with small gifts (water, mulch) raising their friendship for perks. This follows your dream-game friendship and gift ideas. [Claude: backend]
+- [x] R4-PC-28: (small) Add a forager's recipe book, handed to you, for turning finds into tea, lantern oil and more for the cabin. This follows your preference for handed recipes and collecting. [local AI: yes]
+- [x] R4-PC-29: (small) Add forest anomalies: two photos of the same plot with one change, which you spot and file in a catalogue. This follows your taste for anomaly-style games. [local AI: yes]
+- [x] R4-PC-30: (small) Add a cross-section view of one plot showing roots, soil layers and burrows. This follows your wish for cutaway views and pictures over charts. [local AI: yes]
 
 ## CAPC. Canopy: PC view
 

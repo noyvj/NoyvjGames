@@ -565,3 +565,7 @@ Recommended: small number changes, since you like looter-style choices, with a s
 
 Recommended: yes.
 
+### NY1. Many ideas on the next list are marked "needs you" because they change how a game plays (for example Canopy's river, roads, regrowth and Mars level). Should I build them without asking about each one, always as an optional mode or switch that is off until the player turns it on?
+
+Recommended: yes. Current saves, scores and achievements stay as they are, and you can drop any you dislike after trying it.
+

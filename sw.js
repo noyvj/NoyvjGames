@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 195;
+const SW_VERSION = 197;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,41 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/canopy/data/forest_carbon.json",
+  "games/canopy/data/wildlife_status.json",
+  "games/canopy/canopy_activities.py",
+  "games/canopy/canopy_handlers_extra.py",
+  "games/canopy/canopy_journal.py",
+  "games/canopy/canopy_places.py",
+  "games/canopy/canopy_puzzles.py",
+  "games/canopy/canopy_runs.py",
+  "games/canopy/canopy_tales.py",
+  "games/canopy/data/tales.json",
+  "games/canopy/grove-3d.js",
+  "games/canopy/grove-anomaly.js",
+  "games/canopy/grove-cabin.js",
+  "games/canopy/grove-calm.js",
+  "games/canopy/grove-camera.js",
+  "games/canopy/grove-carbon.js",
+  "games/canopy/grove-drone.js",
+  "games/canopy/grove-friend.js",
+  "games/canopy/grove-mystery.js",
+  "games/canopy/grove-night.js",
+  "games/canopy/grove-notebook.js",
+  "games/canopy/grove-nursery.js",
+  "games/canopy/grove-panels.js",
+  "games/canopy/grove-ramp.js",
+  "games/canopy/grove-recipes.js",
+  "games/canopy/grove-routine.js",
+  "games/canopy/grove-section.js",
+  "games/canopy/grove-stag.js",
+  "games/canopy/grove-tales.js",
+  "games/canopy/grove-valley.js",
+  "games/canopy/grove-voices.js",
+  "games/canopy/grove.css",
+  "games/canopy/grove.js",
+  "games/canopy/paint.js",
+  "games/canopy/view-tools.js",
   "games/grid/data/reference_plants.json",
   "games/grid/data/solar_learning_curve.json",
   "games/grid/deck.css",

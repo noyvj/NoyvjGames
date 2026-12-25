@@ -922,17 +922,22 @@
    "files": [
     {
      "path": "games/canopy/achievements.json",
-     "bytes": 5353,
+     "bytes": 6729,
      "precached": true
     },
     {
      "path": "games/canopy/boot.js",
-     "bytes": 25224,
+     "bytes": 28825,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_achievements.py",
      "bytes": 19179,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/canopy_activities.py",
+     "bytes": 18203,
      "precached": true
     },
     {
@@ -952,7 +957,7 @@
     },
     {
      "path": "games/canopy/canopy_charts.py",
-     "bytes": 12977,
+     "bytes": 13501,
      "precached": true
     },
     {
@@ -992,12 +997,12 @@
     },
     {
      "path": "games/canopy/canopy_forecast.py",
-     "bytes": 7188,
+     "bytes": 8139,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_forestlog.py",
-     "bytes": 3514,
+     "bytes": 6012,
      "precached": true
     },
     {
@@ -1012,12 +1017,17 @@
     },
     {
      "path": "games/canopy/canopy_gridview.py",
-     "bytes": 6478,
+     "bytes": 9644,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_handlers_core.py",
-     "bytes": 16712,
+     "bytes": 20120,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/canopy_handlers_extra.py",
+     "bytes": 2808,
      "precached": true
     },
     {
@@ -1027,22 +1037,27 @@
     },
     {
      "path": "games/canopy/canopy_handlers_panels.py",
-     "bytes": 13953,
+     "bytes": 14616,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_hazards.py",
-     "bytes": 16597,
+     "bytes": 16834,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_helpers.py",
-     "bytes": 14831,
+     "bytes": 15083,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_infopanels.py",
      "bytes": 11432,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/canopy_journal.py",
+     "bytes": 2888,
      "precached": true
     },
     {
@@ -1057,7 +1072,7 @@
     },
     {
      "path": "games/canopy/canopy_levels.py",
-     "bytes": 29416,
+     "bytes": 29643,
      "precached": true
     },
     {
@@ -1067,12 +1082,17 @@
     },
     {
      "path": "games/canopy/canopy_loading.py",
-     "bytes": 16112,
+     "bytes": 16295,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/canopy_places.py",
+     "bytes": 9487,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_plot.py",
-     "bytes": 12538,
+     "bytes": 16372,
      "precached": true
     },
     {
@@ -1081,38 +1101,48 @@
      "precached": true
     },
     {
+     "path": "games/canopy/canopy_puzzles.py",
+     "bytes": 20535,
+     "precached": true
+    },
+    {
      "path": "games/canopy/canopy_realworld.py",
-     "bytes": 6571,
+     "bytes": 9482,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_records.py",
-     "bytes": 8824,
+     "bytes": 9609,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_regions.py",
-     "bytes": 12480,
+     "bytes": 23633,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_renderer.py",
-     "bytes": 45581,
+     "bytes": 47945,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_rules.py",
-     "bytes": 17009,
+     "bytes": 18547,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/canopy_runs.py",
+     "bytes": 4814,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_runstate.py",
-     "bytes": 11672,
+     "bytes": 11755,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_savestate.py",
-     "bytes": 16139,
+     "bytes": 18904,
      "precached": true
     },
     {
@@ -1132,7 +1162,7 @@
     },
     {
      "path": "games/canopy/canopy_stakeholders.py",
-     "bytes": 20897,
+     "bytes": 22471,
      "precached": true
     },
     {
@@ -1146,13 +1176,18 @@
      "precached": true
     },
     {
+     "path": "games/canopy/canopy_tales.py",
+     "bytes": 2274,
+     "precached": true
+    },
+    {
      "path": "games/canopy/canopy_tend.py",
-     "bytes": 9337,
+     "bytes": 9980,
      "precached": true
     },
     {
      "path": "games/canopy/canopy_tick.py",
-     "bytes": 6580,
+     "bytes": 6675,
      "precached": true
     },
     {
@@ -1172,12 +1207,12 @@
     },
     {
      "path": "games/canopy/canopy_worldvars.py",
-     "bytes": 15016,
+     "bytes": 19343,
      "precached": true
     },
     {
      "path": "games/canopy/changelog.json",
-     "bytes": 25196,
+     "bytes": 27736,
      "precached": true
     },
     {
@@ -1193,7 +1228,7 @@
     {
      "path": "games/canopy/data/forest_carbon.json",
      "bytes": 3462,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/canopy/data/region_losses.json",
@@ -1201,9 +1236,14 @@
      "precached": false
     },
     {
+     "path": "games/canopy/data/tales.json",
+     "bytes": 15666,
+     "precached": true
+    },
+    {
      "path": "games/canopy/data/wildlife_status.json",
      "bytes": 16773,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/canopy/desktop-card.js",
@@ -1262,22 +1302,142 @@
     },
     {
      "path": "games/canopy/game.py",
-     "bytes": 3447,
+     "bytes": 3605,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-3d.js",
+     "bytes": 7158,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-anomaly.js",
+     "bytes": 4875,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-cabin.js",
+     "bytes": 4978,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-calm.js",
+     "bytes": 1030,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-camera.js",
+     "bytes": 4610,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-carbon.js",
+     "bytes": 3643,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-drone.js",
+     "bytes": 2928,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-friend.js",
+     "bytes": 2017,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-mystery.js",
+     "bytes": 2256,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-night.js",
+     "bytes": 1114,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-notebook.js",
+     "bytes": 3731,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-nursery.js",
+     "bytes": 1484,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-panels.js",
+     "bytes": 4659,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-ramp.js",
+     "bytes": 2709,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-recipes.js",
+     "bytes": 1457,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-routine.js",
+     "bytes": 1792,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-section.js",
+     "bytes": 3648,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-stag.js",
+     "bytes": 4181,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-tales.js",
+     "bytes": 1456,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-valley.js",
+     "bytes": 4856,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove-voices.js",
+     "bytes": 992,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove.css",
+     "bytes": 8449,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/grove.js",
+     "bytes": 4927,
      "precached": true
     },
     {
      "path": "games/canopy/index.html",
-     "bytes": 59677,
+     "bytes": 48595,
      "precached": true
     },
     {
      "path": "games/canopy/levels.json",
-     "bytes": 3604,
+     "bytes": 3841,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/paint.js",
+     "bytes": 3629,
      "precached": true
     },
     {
      "path": "games/canopy/pc-config.json",
-     "bytes": 4401,
+     "bytes": 4689,
      "precached": false
     },
     {
@@ -1287,7 +1447,7 @@
     },
     {
      "path": "games/canopy/pc.html",
-     "bytes": 64512,
+     "bytes": 53696,
      "precached": true
     },
     {
@@ -1322,7 +1482,7 @@
     },
     {
      "path": "games/canopy/shortcuts.js",
-     "bytes": 1674,
+     "bytes": 1735,
      "precached": true
     },
     {
@@ -1332,12 +1492,12 @@
     },
     {
      "path": "games/canopy/sources.json",
-     "bytes": 3875,
+     "bytes": 4385,
      "precached": false
     },
     {
      "path": "games/canopy/story.json",
-     "bytes": 9714,
+     "bytes": 12227,
      "precached": true
     },
     {
@@ -1352,7 +1512,7 @@
     },
     {
      "path": "games/canopy/style-3-features.css",
-     "bytes": 23931,
+     "bytes": 25548,
      "precached": true
     },
     {
@@ -1383,6 +1543,11 @@
     {
      "path": "games/canopy/tutorial-steps.js",
      "bytes": 4164,
+     "precached": true
+    },
+    {
+     "path": "games/canopy/view-tools.js",
+     "bytes": 1037,
      "precached": true
     }
    ],
@@ -1725,7 +1890,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15553627,
+   "bytes": 15749102,
    "bytes_complete": true
   },
   "grid": {
