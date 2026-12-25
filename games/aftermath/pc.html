@@ -77,8 +77,6 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../../shared/pc-shell.css">
 <link rel="stylesheet" href="pc.css">
-<link rel="stylesheet" href="view-desktop.css">
-<link rel="stylesheet" href="view-phone.css">
   <link rel="stylesheet" href="../../shared/theme-light-games.css">
   <script src="../../shared/theme.js" data-floating-toggle></script>
   <script src="../../shared/lite-mode.js"></script>
@@ -768,6 +766,8 @@
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
+  <!-- LZ-4: the other layouts, watch mode and More to do are fetched when first needed (modules.json). -->
+  <script src="../../shared/lazy-packs.js" data-game-id="aftermath" data-manifest="modules.json"></script>
   <script src="tutorial-steps.js"></script>
   <script src="boot.js"></script>
   <!--
@@ -813,8 +813,6 @@
   <script src="../../shared/offline-status.js" data-game-id="aftermath"></script>
   <script src="feedback.js"></script>
   <script src="view-common.js"></script>
-  <script src="view-desktop.js"></script>
-  <script src="view-phone.js"></script>
 <button type="button" class="secondary" id="noyvj-report-menu-button" onclick="window.NoyvjReport &amp;&amp; window.NoyvjReport.open()">Report a problem</button>
 <script src="../../shared/pc-shell.js"></script>
 </body>

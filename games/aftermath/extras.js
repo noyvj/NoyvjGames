@@ -380,6 +380,6 @@
     },
   });
 
-  V.onUpdate(function () { refresh(); });
+  V.onRedraw(refresh);
   refresh();
 })();

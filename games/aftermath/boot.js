@@ -1,7 +1,7 @@
 // Boot: load Pyodide, write the shared Python helpers and every aftermath_*.py module into Pyodide's file system, then
 // run game.py (the entry point), which imports them. Add a new Python module to AFTERMATH_PY_MODULES below (and to
 // sw.js and offline-manifest.json) or the page cannot import it. Keep the list in dependency order; it must match
-// _PART_NAMES in game.py (a test checks both against the .py files on disk).
+// _PART_NAMES in game.py less the lazy packs (a test checks both against the .py files on disk).
 const AFTERMATH_PY_MODULES = [
   "aftermath_runstate.py",
   "aftermath_rules.py",
@@ -41,10 +41,7 @@ const AFTERMATH_PY_MODULES = [
   "aftermath_actions.py",
   "aftermath_savestate.py",
   "aftermath_handlers.py",
-  "aftermath_watch.py",
-  "aftermath_views.py",
-  "aftermath_extras.py",
-];
+]; // aftermath_watch.py, aftermath_views.py and aftermath_extras.py are lazy packs (modules.json, LZ-4)
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
 const weeklyReady = new Promise((resolve) => {
@@ -54,6 +51,39 @@ const weeklyReady = new Promise((resolve) => {
   tag.onerror = () => resolve();
   document.head.appendChild(tag);
 });
+
+// LZ-4 lazy packs (modules.json). loadPack() is silent when it works; a failure shows the loader's card with "Try again".
+let engineStarted;
+const engineReady = new Promise((resolve) => { engineStarted = resolve; });
+function loadPack(id) {
+  return NoyvjPacks.load(id, { ui: false }).catch(() => NoyvjPacks.load(id));
+}
+// A Python pack also has to join the running game (adopt_part in game.py). Twice is harmless.
+function loadPart(id) {
+  return engineReady.then(() => loadPack(id)).then(() => {
+    const adopt = window.pyodide.globals.get("adopt_part");
+    try {
+      if (!adopt(NoyvjPacks.info(id).url.replace(/\.py$/, ""))) throw new Error("pack not adopted: " + id);
+    } finally { adopt.destroy(); }
+  });
+}
+window.aftermathPacks = { load: loadPack, part: loadPart };
+
+// Watch mode is a pack too: its button fetches it first, then presses on to shared/watch-mode.js.
+(function () {
+  const button = document.getElementById("watch-toggle-button");
+  if (!button) return;
+  let ready = false;
+  button.addEventListener("click", (event) => {
+    if (ready) return;
+    event.preventDefault();
+    event.stopPropagation(); // watch-mode.js listens on the document: it must not see this click yet
+    loadPart("watch").then(() => {
+      ready = true;
+      if (window.NoyvjWatch) window.NoyvjWatch.start();
+    }).catch(() => { /* the card said why; the button can be pressed again */ });
+  });
+})();
 
 async function main() {
   const pyodide = await loadPyodide();
@@ -89,21 +119,24 @@ async function main() {
   // three-line convention every other achievements-rollout game uses.
   // "What's New" changelog (K16, planning/TODO.md) -- same fetch
   // convention as achievements.json above.
-  const [achievementsJson, changelogJson, code] = await Promise.all([
+  const [achievementsJson, code] = await Promise.all([
     fetch("achievements.json").then((response) => response.text()),
-    fetch("changelog.json").then((response) => response.text()),
     fetch("game.py").then((response) => response.text()),
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
-  window.CHANGELOG_JSON = changelogJson;
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
+  engineStarted();
 
-  // R4-PA: the "More to do" panel (goals, keepsakes and the rest), added after the game so the page is ready.
-  const extrasScript = document.createElement("script");
-  extrasScript.src = "extras.js";
-  document.body.appendChild(extrasScript);
+  // LZ-4: nothing below holds up the game. The What's New list is read after it; "More to do" (R4-PA: goals,
+  // keepsakes and the rest) is a lazy pack.
+  fetch("changelog.json").then((response) => (response.ok ? response.text() : Promise.reject(response.status))).then((text) => {
+    window.CHANGELOG_JSON = text;
+    const refresh = pyodide.globals.get("refresh_changelog");
+    if (refresh) { refresh(); refresh.destroy(); }
+  }).catch(() => { /* no list this visit */ });
+  loadPart("more-engine").then(() => loadPack("more")).catch(() => { /* the loader's card offered a retry */ });
 
   if (window.GameTutorial) {
     GameTutorial.init(window.AFTERMATH_PC_TUTORIAL_STEPS || AFTERMATH_TUTORIAL_STEPS, { gameId: "aftermath" });

@@ -85,11 +85,8 @@ CHANGELOG_FILENAME = "changelog.json"
 
 
 def _read_changelog_json():
-    """Same loading contract as _read_achievements_json(): the boot script
-    fetches changelog.json and hands it to Python as a window global before
-    this file runs; the pytest harness's fake `js` module has no such
-    attribute, so this falls through to reading the file straight off disk,
-    keeping the module importable outside a real browser."""
+    """The boot script fetches changelog.json after the game has started (LZ-4), sets the window global and calls
+    refresh_changelog(); the pytest harness has no such global, so this reads the file straight off disk."""
     try:
         import js as _js  # noqa: PLC0415 -- Pyodide-only import, deliberately lazy
     except ImportError:
@@ -109,16 +106,27 @@ def _read_changelog_json():
 # Degrades to "no changelog" rather than crashing this module's whole
 # import -- same defensive shape as ACHIEVEMENTS below, since a "what's
 # new" panel is additive, not core to Aftermath's gameplay.
-try:
-    CHANGELOG = sorted(json.loads(_read_changelog_json()), key=lambda entry: entry["date"], reverse=True)
-except Exception:
-    CHANGELOG = []
+def _load_changelog():
+    try:
+        return sorted(json.loads(_read_changelog_json()), key=lambda entry: entry["date"], reverse=True)
+    except Exception:
+        return []
+
+
+CHANGELOG = _load_changelog()
+
+
+def refresh_changelog():
+    """The list arrived after the game started: read it and redraw the button and panel."""
+    CHANGELOG[:] = _load_changelog()
+    update_changelog_display()
 
 
 def update_changelog_display():
     toggle = document.getElementById("changelog-toggle-button")
     panel = document.getElementById("changelog-panel")
-    toggle.innerText = "Hide What's New" if runstate.changelog_open else f"\U0001f4cb What's New ({len(CHANGELOG)})"
+    count = f" ({len(CHANGELOG)})" if CHANGELOG else ""
+    toggle.innerText = "Hide What's New" if runstate.changelog_open else f"\U0001f4cb What's New{count}"
     panel.hidden = not runstate.changelog_open
     if not runstate.changelog_open:
         return
