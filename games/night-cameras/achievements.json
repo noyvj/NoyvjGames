@@ -1,0 +1,74 @@
+{
+  "achievements": [
+    {
+      "id": "first_case",
+      "label": "First Case",
+      "description": "Close your first case."
+    },
+    {
+      "id": "ten_cases",
+      "label": "Ten Cases",
+      "description": "Close 10 cases."
+    },
+    {
+      "id": "chapter_closed",
+      "label": "Chapter Closed",
+      "description": "Close all six cases of any chapter."
+    },
+    {
+      "id": "whole_night",
+      "label": "Whole Night",
+      "description": "Close all 36 cases."
+    },
+    {
+      "id": "clean_eye",
+      "label": "Clean Eye",
+      "description": "Get the first answer right in 5 cases."
+    },
+    {
+      "id": "twenty_clean",
+      "label": "Twenty Clean",
+      "description": "Get the first answer right in 20 cases."
+    },
+    {
+      "id": "spotless",
+      "label": "Spotless Log",
+      "description": "A Clean seal on every case (play a case again to better its seal)."
+    },
+    {
+      "id": "right_camera",
+      "label": "Right Camera",
+      "description": "Close 5 cases having watched only as many cameras as the case needs."
+    },
+    {
+      "id": "blind_corner",
+      "label": "Blind Corner Cleared",
+      "description": "Close a case where a camera dropped out (Tampered Footage)."
+    },
+    {
+      "id": "two_events",
+      "label": "Two Events",
+      "description": "Close a night that held two events."
+    },
+    {
+      "id": "book_half",
+      "label": "Night Book Half",
+      "description": "Collect 20 notes in the Night Book."
+    },
+    {
+      "id": "book_full",
+      "label": "Night Book Full",
+      "description": "Collect all 40 notes in the Night Book."
+    },
+    {
+      "id": "second_opinion",
+      "label": "Second Opinion",
+      "description": "Open all three suggestions on one case."
+    },
+    {
+      "id": "quiet_building",
+      "label": "Quiet Building",
+      "description": "Light all six areas on the annex map."
+    }
+  ]
+}

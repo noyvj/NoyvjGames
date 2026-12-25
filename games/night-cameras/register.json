@@ -1,0 +1,46 @@
+{
+  "name": "Night Cameras",
+  "working_title": true,
+  "blurb": "A quiet night desk with eight cameras: find out what happened by switching views, frame by frame. Thirty-six cases, no jump scares, nothing timed. Working title.",
+  "tags": [
+    "quick"
+  ],
+  "tag_labels": [
+    "Quick"
+  ],
+  "glow": "#9fd6ff",
+  "bg": [
+    "#121527",
+    "#07080d"
+  ],
+  "status": "All 7 folder milestones complete: you watch the night desk at Hollis Cold Annex and work out who did one small odd thing, and when, by switching between eight cameras and stepping through twelve frames of the night (36 cases in six chapters including blind corners, cameras that drop out and two-event nights, each proved by a solver to have one story and a smallest camera set with no spare camera; your own who-was-where notes, a Night Book of 40 notes, an annex map, a suggestion ladder, three goals, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "watch", "n": 1},
+    {"action": "watch", "n": 5},
+    {"action": "watch", "n": 8},
+    {"action": "frame", "t": 6},
+    {"action": "frame_step", "by": 1},
+    {"action": "frame_step", "by": -1},
+    {"action": "mark", "who": "oskar", "t": 3, "room": "coat"},
+    {"action": "note", "who": "oskar"},
+    {"action": "clear_notes"},
+    {"action": "answer", "picks": [{"cause": "oskar", "k": 9}]},
+    {"action": "answer", "picks": [{"cause": "bea", "k": 5}]},
+    {"action": "hint"},
+    {"action": "fresh"},
+    {"action": "next"},
+    {"action": "step", "by": 1},
+    {"action": "step", "by": -1},
+    {"action": "case", "id": "c1n1"},
+    {"action": "case", "id": "c4n2"},
+    {"action": "case", "id": "c6n1"},
+    {"action": "answer", "picks": [{"cause": "sunniva", "k": 5}, {"cause": "draught", "k": 8}]},
+    {"action": "difficulty", "level": "easy"},
+    {"action": "difficulty", "level": "hard"},
+    {"action": "difficulty", "level": "normal"}
+  ],
+  "smoke_steps": 300
+}
