@@ -79,10 +79,6 @@ def clean_choice(choices):
     return lambda value: value if isinstance(value, str) and value in choices else None
 
 
-def clean_true(value):
-    return True if value is True else None
-
-
 # --- bonuses -------------------------------------------------------------------------------------------------------------
 def add_hook(kind, label, fn):
     hooks.setdefault(kind, []).append((label, fn))

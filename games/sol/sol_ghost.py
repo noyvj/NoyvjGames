@@ -95,8 +95,6 @@ def _build_splits_panel():
 
 
 # --- A-29: the Ghost Run ----------------------------------------------------------------------
-ghost_open_track = None
-
 _splits_refs = {}
 
 

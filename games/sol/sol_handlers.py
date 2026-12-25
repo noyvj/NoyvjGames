@@ -642,16 +642,8 @@ def on_prestige(event=None):
         _recompute_research()
         sol_ft.on_prestige()
         runstate.unlocked_bodies = set()
-        # Prestige is a genuine "run reset", not a lifetime wipe: visited_bodies
-        # goes back to just Earth (matching a fresh planet_state, since nothing
-        # else has been visited yet in this new run), current_planet returns to
-        # Earth, and the Governor's own run-scoped counters (not the lifetime
-        # ones in the stats panel) reset to their fresh-game defaults.
-        # any_generator_ever_built resets too -- deliberately -- so a player who
-        # already automated everything pre-prestige gets a genuine second shot
-        # at the pure-clicker achievements (A2/A13) in their New Game+, without
-        # touching manual_labor_hit/off_the_grid_hit themselves, which (once
-        # True) never reset.
+        # A prestige resets the run, not the lifetime records: visited worlds, where you stand and the Governor's run
+        # counters start over, as does any_generator_ever_built, so the pure-clicker achievements are open again.
         runstate.visited_bodies = {"Earth"}
         runstate.current_planet = "Earth"
         runstate.governor_priority = "balance"

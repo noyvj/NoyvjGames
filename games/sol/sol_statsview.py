@@ -138,18 +138,7 @@ def update_stats_panel_display():
 
 
 def update_cross_summary(viewer, target):
-    # Shows `target`'s governed stats on `viewer`'s own view — e.g. Earth's
-    # view shows a "Mars (governed)" widget, Mars's view shows an "Earth
-    # (governed)" widget, and so on for every pair of real economies, once
-    # there are more than two. Ids are viewer-prefixed (via _dom_id) so each
-    # view's widget for the same target doesn't collide with any other
-    # view's widget for that same target.
-    #
-    # The widget is hidden until `target` is open (`world_open`: Earth always,
-    # except in a Mars or Venus start before research reaches it) — enforced
-    # here so every view is consistent, not just Earth's own (which used to be the only one gated, via
-    # update_travel_display(), leaking every other view's not-yet-unlocked
-    # bodies' names/existence).
+    # `target`'s numbers on `viewer`'s page (ids are prefixed by viewer), hidden until `target` is open.
     state = planet_state[target]
 
     def widget_id(field):

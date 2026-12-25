@@ -274,26 +274,8 @@ def _return_to_earth():
 
 
 # --- Reset this world only (A18) ---
-# Distinct from a full save wipe (which the save-widget's own UI already
-# offers): this only clears ONE planet's own economy -- resources,
-# buildings, ecology, trade routes, terraforming -- back to its fresh-game
-# defaults. Research/unlocked_bodies/visited_bodies/achievements/current_
-# planet are all untouched, since re-locking a world you already unlocked
-# via research (or "unvisiting" it) isn't what "reset this world" means.
-#
-# Z22 cross-game audit: this used to gate on a native browser confirm()
-# dialog (`_confirm()`, a lazy `import js` per call). That predated
-# shared/confirm-dialog.js entirely -- SOL is one of two games flagged as
-# such (Aftermath's skill-tree reset is the other). Migrated to the shared
-# ConfirmDialog for the same reasons every other game's reset/retire-style
-# action already gets it: a native confirm() blocks Pyodide's whole event
-# loop, can't offer "don't ask me again," and looks nothing like the rest
-# of this site. Same `_confirm_dialog_ask()` helper shape as Grid's/Herd's/
-# Loop's/Trade Empire's own copies (lazy `from js import window`, fall
-# through to calling on_confirm() immediately when `window` or
-# `window.ConfirmDialog` isn't available -- which is what the pytest
-# fake-DOM harness's `js` module does by default, and what a page that
-# somehow loaded without confirm-dialog.js would do too).
+# Clears one world's economy. Research, unlocked and visited worlds, achievements and where you stand are kept.
+# Asks through shared/confirm-dialog.js; without it (tests, a page that did not load it) it goes ahead.
 def _confirm_dialog_ask(action_id, message, confirm_label, on_confirm):
     try:
         from js import window  # noqa: PLC0415 -- Pyodide-only, deliberately lazy

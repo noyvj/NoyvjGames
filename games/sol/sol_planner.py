@@ -20,14 +20,7 @@ from sol_util import _dom_id, _format_duration, _make_button, _make_text
 
 
 def update_win_display():
-    # Milestone 11: the win condition is recomputed fresh every call rather
-    # than tracked with a separate "achieved" flag -- simpler than keeping a
-    # flag in sync, and necessary now that terraform_progress CAN regress
-    # again: A18's "reset this world" and A1's prestige both zero a
-    # planet's terraform_progress back out on purpose. The banner is a
-    # sibling of every per-planet view in the HTML (not inside any of
-    # them), so it stays visible regardless of current_planet and isn't
-    # touched by _hide_all_views().
+    # Worked out fresh each time: a world reset or a prestige can undo it. The banner sits outside the world views.
     complete = runstate._scarcity is None and all(planet_state[p]["terraform_progress"] >= TERRAFORM_MAX for p in PLANETS)
     document.getElementById("win-banner").hidden = not complete
 

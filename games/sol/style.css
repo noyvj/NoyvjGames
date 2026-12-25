@@ -1,9 +1,5 @@
-/* SOL styles, part 3 of 3 and the last file (loaded after style-1-base.css and style-2-panels.css; the order is the cascade).
-   style.css stays the final stylesheet because scripts/generate-pc-pages.py puts the Desktop stylesheets right after the first
-   `href="style.css"` link. It starts with the blanket [hidden] rule (shared/tests/test_hidden_attribute_rule.py expects it here;
-   it used to sit mid-file, which is safe because no other rule in these files sets display with !important), then the
-   round-3 additions (trophy shelf, rhythm, chains, splits, anomaly strip, Charter, Eras, Scarcity Run, ghost) and the light-theme polish.
-   Put new rules in the part file for their area, not here. */
+/* SOL styles, part 3 of 3 (the order is the cascade). It must stay the last file: generate-pc-pages.py adds the Desktop styles
+   after the first style.css link, and a shared test expects the blanket [hidden] rule here. New rules go in the part for their area. */
 
 /* Site-wide: a bare `display:` rule on a class must never defeat the HTML hidden attribute
    (playtest audit 2026-10-06, S2: Continuum, Aftermath, Drift, Champ de Mots, hub). */
@@ -136,19 +132,7 @@ html[data-theme="light"] .scarcity-strip, html[data-theme="light"] .ghost-strip 
 html[data-theme="light"] .scarcity-strip { border-left-color: #8a5a00; }
 html[data-theme="light"] .ghost-strip { border-left-color: #2f5fb0; }
 
-/* ============================================================
-   Y11b light-theme polish (2026-09-27). Light-only rules from a
-   computed-style WCAG contrast scan of the light theme (fresh game, the
-   Research, Governor, Overview, Settings and What's New panels open).
-   Dark is untouched. Findings: pale accent text (research status green,
-   ecology/reset amber, prestige/epilogue/report greens, spark floaters)
-   picked for a dark panel, dimmed opacity-.4-.7 captions, locked and
-   researched research nodes dimmed to .5-.65 (2.1-3.7:1), the Governor
-   priority buttons (`button.priority-option`, ID-free but not in the
-   shared layer) keeping light text on a translucent-dark fill, and the
-   pale info "i". Hues are kept, only lightness is deepened, and locked
-   research stays distinguishable by its "Locked" label as before.
-   ============================================================ */
+/* Y11b light-theme polish (2026-09-27): light-only rules from a WCAG contrast scan. Hues are kept, only lightness is deepened. */
 html[data-theme="light"] .hub-back-link { opacity: 1; color: #2a4ba0; }
 html[data-theme="light"] .info-toggle summary {
   color: #2a4ba0; background: rgba(70, 95, 170, 0.14); border-color: rgba(70, 95, 170, 0.45);
@@ -211,7 +195,5 @@ html[data-theme="light"] .chains-intro,
 html[data-theme="light"] .splits-intro,
 html[data-theme="light"] .chain-card-count { opacity: 1; color: #46507a; }
 html[data-theme="light"] .governor-report-card-mood, html[data-theme="light"] .governor-report-card-doctrine { color: #46507a; }
-
-html[data-theme="light"] .anomaly-strip { border-color: rgba(30, 40, 80, 0.35); }
 
 html[data-theme="light"] { --mega-ring-fill: #2f6fb3; --mega-ring-rest: #c9d3e6; --mega-ring-hole: #f4f6fb; }

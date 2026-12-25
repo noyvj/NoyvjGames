@@ -1,11 +1,5 @@
 /* SOL styles, part 1 of 3: text scale, page shell, planet views, section cards, gauges, planet art, icon labels and info buttons. Loaded in order by index.html: style-1 and style-2, then style.css. */
-/* Settings panel: text scaling. settings.js sets --text-scale on the root
-   element and persists it to localStorage; every font-size in this file is
-   already in rem (confirmed by grep before relying on this), so scaling
-   the root font-size scales the whole game uniformly with zero other
-   changes -- same approach Continuum's Phase 5 accessibility.js already
-   established (see games/continuum/CLAUDE.md). Default 1 here means a page
-   that never runs settings.js still renders at exactly today's size. */
+/* Text scaling: settings.js sets --text-scale on the root; every font size here is in rem. */
 :root {
   --text-scale: 1;
 }
@@ -307,15 +301,7 @@ button.priority-option.selected {
   text-align: center;
 }
 
-/* Every non-Earth view's final element is its "Return to Earth" button,
-   right after the last .section (cross-summary) block -- which already
-   carries its own margin-top via .section, but nothing separates the
-   button itself from that block's content without this. Mars (the first
-   second-planet view) had this rule from Milestone 6; Moon/Venus/Asteroid
-   Belt/Pluto/Jupiter's Moons/Saturn's Moons never got the same rule added
-   when their views were built in later milestones, so their return
-   buttons sat flush against the last summary with no visual breathing
-   room. */
+/* Room above the "Return to Earth" button that ends every other world's view. */
 #mars-return-to-earth-button,
 #moon-return-to-earth-button,
 #venus-return-to-earth-button,
@@ -372,17 +358,7 @@ button.priority-option.selected {
   text-decoration: underline;
 }
 
-/* Icon labels — pure CSS, no markup/game.py change. Every section label
-   across every planet follows a consistent id-suffix naming convention
-   (e.g. "resource-label", "mars-resource-label", "moon-resource-label"),
-   so one `[id$="..."]` attribute-selector per section type reaches every
-   planet's copy at once, without needing per-planet rules or touching
-   the shared `.resource-label`/`.ecology-label`/`.generator-info`
-   classes those labels also carry (which some other, differently-themed
-   labels reuse — id-suffix targeting keeps this precise). Breaks up the
-   numbers-only readout with a small icon per concept, so at a glance
-   "what kind of thing is this row" doesn't require reading the label
-   text first. */
+/* Icons on section labels, matched by id suffix so one rule reaches every world's copy. */
 [id$="resource-label"]::before {
   content: "⛏️ ";
 }
@@ -447,14 +423,7 @@ button.priority-option.selected {
   content: "🛰️ ";
 }
 
-/* Info toggles — plain <details>/<summary>, zero JS. For a mechanic that
-   isn't self-explanatory from its label alone (what does funding research
-   actually unlock? why is a planet's ecology dropping?), a small "ⓘ"
-   disclosure sits next to the label; clicking it reveals a short plain-
-   language explanation, collapsed by default so it never competes with
-   the numbers for attention. Native <details> handles open/closed state
-   entirely in the browser — no proxy, no event handler, no game.py
-   involvement at all. */
+/* Info toggles: plain <details>, no script. */
 .info-toggle {
   display: inline-block;
   margin-left: 0.4rem;
@@ -503,21 +472,7 @@ button.priority-option.selected {
   border-radius: 8px;
 }
 
-/* ============================================================
-   Full visual pass — content-window redesign (2026-09-05)
-   Every view was a stack of plain text lines with a flat-color
-   meter underneath. This section turns that into an actual game
-   screen: a CSS-drawn planet illustration per world up top, each
-   .section restyled into a distinct HUD "card" with a colored
-   accent bar, meters redrawn as segmented glowing gauges instead
-   of flat bars, priority/travel buttons given stacked icon+label
-   faces, and the away-planet summary rows turned into a small
-   card grid instead of plain paragraphs. Pure CSS — no HTML
-   structural changes beyond the small decorative wrapper divs
-   each planet-visual needs, no id/class renames, no game.py
-   changes, nothing touched that any test or the innerText-driven
-   render loop depends on.
-   ============================================================ */
+/* === Views as game screens: a drawn planet per world, sections as cards, glowing meters === */
 
 /* --- Planet visual (hero illustration) --- */
 .planet-visual {
@@ -774,16 +729,7 @@ button.priority-option::before {
   line-height: 1;
 }
 
-/* --- UI decluttering pass (TODO.md closing task): every planet view
-   was stacking six or seven of these cross-summary cards (one per
-   other governed world) unconditionally, on top of that planet's own
-   automation/ecology/terraform/trade/sky-city sections -- the single
-   densest part of SOL's layout. Grouped behind one <details>
-   disclosure per view, collapsed by default (look-but-don't-touch
-   status, not something checked every turn), same idiom as
-   .info-toggle above and Tide's .ticker-history-toggle. Purely a
-   wrapper -- game.py's update_cross_summary() still toggles each
-   inner .cross-summary div's own `hidden` by its own id. */
+/* The other worlds' status cards sit behind one closed <details> in each view. */
 .cross-summary-group {
   margin-top: 1.25rem;
 }

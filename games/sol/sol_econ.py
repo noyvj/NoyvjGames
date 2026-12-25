@@ -140,13 +140,7 @@ def other_real_planets(planet):
 
 
 def current_trade_destination(planet):
-    # Milestone 9f: the destination is now player-selectable (via the
-    # "Change Destination" button/_cycle_trade_destination) rather than
-    # always resolving to the first other real planet. It's lazily
-    # defaulted here — the first time it's asked for — to that same first
-    # other real planet, so pre-9f behavior (and pre-9f tests) still holds
-    # for anyone who's never cycled it, and it keeps working automatically
-    # as later milestones add more real economies.
+    # Chosen by the player; until then, the first other world.
     state = planet_state[planet]
     if state["trade_destination"] is None:
         others = other_real_planets(planet)

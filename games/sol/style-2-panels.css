@@ -1,16 +1,5 @@
 /* SOL styles, part 2 of 3: console design pass 2, achievements, reset button, terraform tint, research tree, reports, prestige, settings, toolbar buttons, overview, build plan, prestige tree, epilogue and stats extras, sparks, captain's log. Loaded in order by index.html: style-1 and style-2, then style.css. */
-/* ============================================================
-   Design pass 2 — embed controls & readouts into the console
-   (2026-09-06). The first pass gave every view an illustrated
-   scene and card-style sections, but the buttons and numbers
-   inside those cards still read as generic flat web UI dropped
-   on top. This pass gives labels a mounted "nameplate" look,
-   numeric readouts a recessed digital-screen look, and buttons a
-   physical beveled-switch look with a status LED — so the whole
-   panel reads as one console the player is operating, not a
-   webpage with numbers on it. Pure CSS on existing selectors —
-   no new elements, no id/class changes, nothing game.py touches.
-   ============================================================ */
+/* === Console look: nameplate labels, recessed readouts, bevelled switch buttons === */
 
 /* --- Nameplates: labels read as an engraved plate mounted on
    the console rather than plain floating uppercase text. */
@@ -129,14 +118,7 @@ button.priority-option.selected::after {
   gap: 0.65rem;
 }
 
-/* Found during this session's live-browser verification pass: the
-   `display: grid` above wins the cascade over the browser's own default
-   `[hidden] { display: none }` UA rule (equal specificity, author rule
-   comes later), so toggling the panel closed left its `hidden` attribute
-   and toggle-button label correct while the card grid stayed visibly on
-   screen the whole time. Every element that both carries a `hidden`
-   attribute AND its own `display` override needs this same explicit
-   override -- .achievements-panel was the only one with this shape. */
+/* `display: grid` above would beat the [hidden] default, so say it again. */
 .achievements-panel[hidden] {
   display: none;
 }
@@ -491,18 +473,7 @@ button.priority-option.selected::after {
   cursor: pointer;
 }
 
-/* Reduced-motion override: a manual, persisted toggle independent of the
-   OS-level `prefers-reduced-motion` media query already gating several
-   animations in this file (planet spin/pulse, rock drift, meter shimmer).
-   Rather than duplicating every individual @keyframes/animation/transition
-   rule with a second selector, this one blanket rule (applied only when
-   settings.js sets the attribute) collapses every animation/transition on
-   the page to effectively instant -- the same standard "force-disable"
-   pattern used site-wide for this kind of manual override, and strictly
-   additive to the existing media-query-gated rules elsewhere in this file
-   (an OS-level reduced-motion user gets the same effect either way; this
-   just also covers a player whose OS setting is untouched but who wants
-   motion off in-game). */
+/* The in-game Reduce motion switch: stops every animation and transition, like the OS setting. */
 html[data-reduced-motion="true"] *,
 html[data-reduced-motion="true"] *::before,
 html[data-reduced-motion="true"] *::after {
@@ -512,13 +483,7 @@ html[data-reduced-motion="true"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* ============================================================
-   "What's New" changelog panel (site-wide goal, planning/TODO.md, origin
-   K16). Reuses .section for the panel shell (same hidden-until-opened
-   idiom as #achievements-panel/#settings-panel), and the same glass-panel
-   card language as .achievement-card for each entry. Needs the same
-   explicit [hidden] override .achievements-panel needed, since this is
-   also a grid. */
+/* === What's New panel (a grid, so it needs its own [hidden] rule) === */
 .changelog-panel {
   text-align: left;
   display: grid;

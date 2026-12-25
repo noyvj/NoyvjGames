@@ -41,10 +41,6 @@ _scarcity_specs = {}
 _scarcity_refs = {}
 
 
-def scarcity_active():
-    return runstate._scarcity is not None
-
-
 def scarcity_yield(planet):
     """The day's resource-mix factor for a world (1 outside a run)."""
     return 1.0 if runstate._scarcity is None else runstate._scarcity["spec"]["yields"].get(planet, 1.0)
@@ -90,11 +86,6 @@ def _scarcity_status_line():
 
 
 # --- A-12 helpers shared with the Stats & Share card --------------------------------------
-def scarcity_today_words():
-    today = _today_utc()
-    return challenges.seed_words(today) if today else None
-
-
 def scarcity_share_lines():
     """Lines for the Stats & Share card: today's seed and today's result."""
     today = _today_utc()

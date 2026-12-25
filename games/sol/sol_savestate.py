@@ -29,14 +29,8 @@ from sol_story import ACHIEVEMENTS, STORY_LOG_MAX, story_line, story_log
 from sol_util import _clean_ids, _display_toast, _read_local_storage_item, _write_local_storage_item
 
 
-# --- Save system (SAVE-SYSTEM-DESIGN.md Phase 1) ---
-# Bridges to the plain-JS block in index.html: Python only ever crosses
-# the Pyodide/JS boundary as a plain string (json.dumps/json.loads),
-# never a raw dict/set — Pyodide auto-converts a returned `str` to a
-# native JS string with no proxy involved, and the reverse on the way
-# in, which sidesteps PyProxy lifetime/conversion entirely. The JS side
-# owns the actual fetch() calls to the /saves API (documented plain-JS
-# exception, same pattern as every other game's feedback prompt).
+# --- Save system ---
+# Only plain JSON strings cross to JavaScript, which owns the requests to the save API.
 
 
 def serialize_state():
@@ -229,31 +223,8 @@ def _clean_save(data):
 def deserialize_state(data):
     data = _clean_save(data)
 
-    # Merge in place rather than clear()+update(): a save whose
-    # planet_state is missing a body (an older save format from before
-    # that body's economy existed, or a corrupted payload) must not wipe
-    # that body's freshly-initialized state out of the dict entirely --
-    # every other function (tick() in particular) does `planet_state[p]`
-    # for every `p in PLANETS` unconditionally, so a missing key would
-    # crash the whole game on the very next tick.
-    #
-    # The same reasoning applies one level down: a body's own saved dict
-    # must be merged key-by-key too, not swapped in wholesale. A save
-    # made before a later milestone added a new per-planet field (e.g.
-    # "trade_destination" pre-9f, "terraform_progress" pre-8,
-    # "sky_city_count" pre-10) would otherwise wipe that planet's
-    # freshly-initialized default for the missing field, and the very
-    # next access (tick()'s terraform step, current_trade_destination(),
-    # _buy_sky_city()) would KeyError and crash the game.
-    #
-    # And the same reasoning applies one level further OUT: every
-    # top-level scalar (plus "planet_state" itself) is read with a
-    # `.get(..., <current live value>)` fallback rather than bare `[...]`
-    # indexing, so a save missing any single top-level field -- a
-    # corrupted payload, or a hand-edited/truncated save code -- falls
-    # back to whatever is already running instead of KeyError-ing inside
-    # deserialize_state() itself, before the game even gets as far as the
-    # next tick().
+    # Merge, never replace: an older save lacks worlds and keys that the game needs every tick. A missing value
+    # keeps what is already running.
     for planet, saved_planet_state in data.get("planet_state", {}).items():
         planet_state[planet].update(saved_planet_state)
     # U10: research is a set of nodes now. A save from before the tree only

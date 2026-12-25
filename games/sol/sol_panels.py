@@ -12,16 +12,8 @@ from sol_rhythm import governor_mood
 from sol_rules import PLANETS, PLANET_DISPLAY_NAMES, planet_state
 
 
-# ===========================================================================
-# "What's New" changelog panel (site-wide goal, planning/TODO.md, origin K16)
-# ===========================================================================
-# Same static-JSON-asset loading contract as ACHIEVEMENTS above (and Le
-# Champ de Mots' own precedent): the boot script fetches changelog.json and
-# hands it to Python as a window global before this module runs; the
-# pytest harness's fake `js` has no such attribute, so this falls through
-# to reading the file straight off disk. A flat, hand-written list of
-# highlights pulled from CLAUDE.md's own milestone table and build notes —
-# not a full duplicate of the dev logs, just a quick "what's new" view.
+# --- What's New panel ---
+# changelog.json: a window global from the boot script, or the file itself under pytest.
 CHANGELOG_FILENAME = "changelog.json"
 
 
