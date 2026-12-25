@@ -107,6 +107,7 @@ const GRID_PY_MODULES = [
   "grid_extras_handlers.py",
   "grid_scenarios_ui.py",
   "grid_brownout_ui.py",
+  "grid_haunt.py",
   "grid_family_ui.py",
   "grid_tiles_ui.py",
   "grid_script_ui.py",

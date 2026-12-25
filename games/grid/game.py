@@ -157,6 +157,7 @@ _PART_NAMES = (
     "grid_extras_handlers",
     "grid_scenarios_ui",
     "grid_brownout_ui",
+    "grid_haunt",
     "grid_family_ui",
     "grid_tiles_ui",
     "grid_script_ui",
