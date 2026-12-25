@@ -43,6 +43,7 @@ const CANOPY_PY_MODULES = [
   "canopy_hazards.py",
   "canopy_desktop.py",
   "canopy_activities.py",
+  "canopy_puzzles.py",
   "canopy_session.py",
   "canopy_comfort.py",
   "canopy_sessionview.py",
@@ -105,6 +106,7 @@ const CANOPY_EXTRA_SCRIPTS = [
   "grove.js",
   "grove-calm.js",
   "grove-routine.js",
+  "grove-mystery.js",
 ];
 
 function loadExtraScripts() {
