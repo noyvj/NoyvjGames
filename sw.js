@@ -209,8 +209,7 @@ const PRECACHE_URLS = [
   "games/sol/style-2-panels.css",
   "games/sol/tutorial-steps.js",
   "games/sol/challenges.py",
-  // Climate quartet + Info Page games (added when the precache list was
-  // discovered to have never been extended past SOL).
+  // The games, one block each. scripts/sw-precache-game.py adds a game's new files after its game.py line.
   "games/canopy/index.html",
   "games/canopy/style.css",
   "games/canopy/game.py",
@@ -504,7 +503,7 @@ const PRECACHE_URLS = [
   "games/herd/herd_modifiers.py",
   "games/herd/herd_week.py",
   "games/herd/week.js",
-  // F-12: everything else Herd loads, so it opens offline even when these were fetched before the worker took control.
+  // Herd's other files.
   "games/herd/achievements.json",
   "games/herd/changelog.json",
   "games/herd/pc-config.json",
@@ -1686,11 +1685,6 @@ const PRECACHE_URLS = [
   "games/evidence-hunt/render.py",
   "games/evidence-hunt/hints.py",
   "games/evidence-hunt/info.py",
-  // Audit fix 2026-09-27: Trade Empire is hub-linked and has been for a while
-  // (see CLAUDE.md's Current games table) -- both were mistakenly left off
-  // this list under a stale "not hub-linked yet" comment. Trade Empire has the
-  // same single-engine-file shape as every game above. (Continuum's engine modules
-  // are in the F-12 block at the end of this list.)
   "games/trade-empire/index.html",
   "games/trade-empire/style.css",
   "games/trade-empire/game.py",
@@ -3020,7 +3014,7 @@ const PRECACHE_URLS = [
   "games/champ-de-mots/pc.html",
   "games/champ-de-mots/pc.css",
   "games/champ-de-mots/pc.js",
-  // F-12: files the games load at boot that were missing here (shared/tests/test_sw_precache.py derives them).
+  // More files games load at boot (shared/tests/test_sw_precache.py derives what must be here).
   "games/aftermath/achievements.json",
   "games/aftermath/changelog.json",
   "games/canopy/achievements.json",
