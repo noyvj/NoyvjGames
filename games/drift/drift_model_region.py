@@ -4,7 +4,7 @@ import copy
 
 import drift_runstate as runstate
 from drift_civics import (
-    check_charter, civics_contribution, civics_coverage, civics_income, civics_new_round, civics_throughput,
+    MODULE_COST, build_modular, build_permanent, check_charter, civics_contribution, civics_coverage, civics_income, civics_new_round, civics_throughput,
     new_civics, restore_round_civics, shape_multiplier,
 )
 from drift_rules import (
@@ -319,7 +319,7 @@ class RegionState:
         Services purchase but not both."""
         if not self.votes_enabled or (self.vote is not None and self.vote["round"] == self.round_number):
             return False
-        costs = [INVEST_COST[t] for t in VOTE_CHOICES]
+        costs = [self.cost_of(t) for t in VOTE_CHOICES]
         return min(costs) <= self.funds < sum(costs)
 
     def cast_vote(self, choice):
@@ -493,7 +493,21 @@ class RegionState:
         self._log_decision("policy", policy)
         return True
 
+    def cost_of(self, capacity_type):
+        """What the capacity button costs now (DR-5: Housing builds a modular unit while that choice is on)."""
+        if capacity_type == "housing" and self.civics["homes_mode"]:
+            return MODULE_COST
+        return INVEST_COST[capacity_type]
+
+    def build_modular(self):
+        return build_modular(self)
+
+    def build_permanent(self):
+        return build_permanent(self)
+
     def invest(self, capacity_type):
+        if capacity_type == "housing" and self.civics["homes_mode"]:
+            return self.build_modular()
         cost = INVEST_COST[capacity_type]
         if self.funds < cost:
             return False
@@ -911,10 +925,11 @@ class RegionState:
     def total_invested(self):
         given = dict(start_profile(self.atlas_region)["capacity"]) if self.atlas_region else {}  # GI-4: not bought
         given["housing"] = given.get("housing", 0.0) + self.lucky_homes * CAPACITY_PER_INVESTMENT["housing"]  # GI-16
+        given["housing"] += self.civics["home_units"]  # DR-5: modular and permanent homes count at their own price
         return sum(
             max(0.0, self.capacity[t] - given.get(t, 0.0)) / CAPACITY_PER_INVESTMENT[t] * INVEST_COST[t]
             for t in CAPACITY_TYPES
-        ) + self.community_spaces / COMMUNITY_CAPACITY * COMMUNITY_COST
+        ) + self.community_spaces / COMMUNITY_CAPACITY * COMMUNITY_COST + self.civics["home_spend"]
 
     def investment_roi(self):
         """Integration contribution returned per fund invested (all

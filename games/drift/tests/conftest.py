@@ -49,6 +49,7 @@ ELEMENT_IDS = [
     "opportunity-line",
     "goals-body",
     "charter-line",
+    "homes-box",
     "charter-summary",
     "charter-body",
     "night-watch",

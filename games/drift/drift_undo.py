@@ -228,6 +228,10 @@ def _apply_decision(sim, verb, arg):
         return sim.brace()
     if verb == "community":
         return sim.invest_community()
+    if verb == "modular":
+        return sim.build_modular()
+    if verb == "permanent":
+        return sim.build_permanent()
     if verb == "partner":
         action, _, partner_id = (arg or "").partition(":")
         return {"sign": sign_partner, "end": end_partner}.get(action, lambda *_: False)(sim, partner_id)
@@ -317,7 +321,8 @@ def _decision_label(verb, arg):
         return "move capacity " + (arg or "").replace(">", " to ")
     if verb == "council":
         return f"council: {(arg or '').replace('_', ' ')}"
-    return "Community Spaces" if verb == "community" else "brace"
+    named = {"community": "Community Spaces", "modular": "Modular units", "permanent": "Permanent homes"}
+    return named.get(verb, "brace")
 
 
 def scrubber_choices(round_number):

@@ -8,13 +8,14 @@ from js import document
 import drift_runstate as runstate
 from drift_assist import tag_opt_in_run
 from drift_civics import (
+    PERMANENT_COST, PERMANENT_ROUNDS, PERMANENT_UNITS, module_upkeep, modules_running,
     ARRIVAL_SHAPES, CHARTER, CHARTER_BY_ID, GOALS, PARTNERS, SISTER_INCOME, SISTER_ROUND, charter_next, charter_rows,
     charter_stretch, check_goals, end_partner, link_sister, open_goals, own_sister_code, set_shape, sign_partner,
     sister_region,
 )
 from drift_model_region import region
 from drift_rules import (
-    CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, INVEST_COST, POLICY_BASE_COST, STRAIN_LEVEL_THRESHOLDS,
+    CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, CAPACITY_TYPES, POLICY_BASE_COST, STRAIN_LEVEL_THRESHOLDS,
     THRIVING_WELLBEING_SCORE,
 )
 
@@ -136,6 +137,42 @@ def partner_action(arg):
     return ""
 
 
+# ---- DR-5: modular or permanent homes ----
+def homes_html():
+    """The permanent-homes button under Housing and what modular units cost to run. Empty while the choice is off and
+    nothing from it is standing."""
+    mode, waiting = region.civics["homes_mode"], region.civics["building"]
+    lines = []
+    if mode:
+        short = region.funds < PERMANENT_COST
+        lines.append(
+            f'<button type="button" class="secondary" data-act="home:permanent"{" disabled" if short else ""}>'
+            f'Permanent homes ({PERMANENT_COST:.0f})</button>'
+            f'<p class="invest-effect">+{PERMANENT_UNITS:.0f} capacity after {PERMANENT_ROUNDS} rounds, then nothing to keep. '
+            "After about 6 rounds a permanent home has cost less than a modular one of the same size.</p>"
+        )
+    if waiting:
+        soonest = min(ready for ready, _units in waiting) - region.round_number
+        lines.append(
+            f'<p class="invest-effect homes-status">🏗️ Permanent homes being built: {sum(u for _r, u in waiting):.0f} capacity, '
+            f"the next in {soonest} round{'s' if soonest != 1 else ''}.</p>"
+        )
+    units = modules_running(region)
+    if units:
+        lines.append(
+            f'<p class="invest-effect homes-status">Modular units standing: {units}, costing {module_upkeep(region):.0f} a round. '
+            "Moving their capacity elsewhere ends the cost.</p>"
+        )
+    return "".join(lines)
+
+
+def home_action(arg):
+    if arg != "permanent" or not region.civics["homes_mode"] or not region.build_permanent():
+        return ""
+    return (f"Permanent homes started: +{PERMANENT_UNITS:.0f} Housing capacity in {PERMANENT_ROUNDS} rounds. "
+            f"Funds {region.funds:.0f}.")
+
+
 # ---- DR-4: who is left behind: the wellbeing scores split by group ----
 def group_scores():
     """[(group, 0-100 score, what it is made of)]. Each is a plain mix of the game's own numbers, not a survey."""
@@ -188,7 +225,7 @@ def opportunity_text():
     key, amount = region.last_spend
     options = []
     for capacity_type in CAPACITY_TYPES:
-        count = int(amount // INVEST_COST[capacity_type])
+        count = int(amount // region.cost_of(capacity_type))
         if capacity_type != key and count:
             built = count * CAPACITY_PER_INVESTMENT[capacity_type]
             options.append(f"{count} {CAPACITY_LABEL[capacity_type]} (+{built:.0f} capacity)")
@@ -372,6 +409,7 @@ def render_community():
     _fill("report-groups", groups)
     document.getElementById("goals-body").innerHTML = goals_html()
     render_charter()
+    _fill("homes-box", homes_html())
     render_night_watch()
     render_sister()
     line = document.getElementById("opportunity-line")

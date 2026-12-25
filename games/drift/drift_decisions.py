@@ -10,7 +10,7 @@ from drift_civics import (
 from drift_grants import grant_card_text
 from drift_model_region import region
 from drift_rules import (
-    CAPACITY_LABEL, EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, INVEST_COST, VOTE_CHOICES, VOTE_FLAVOUR, VOTE_REBATE_FRACTION,
+    CAPACITY_LABEL, EMERGENCY_OPTIONS, EMERGENCY_ROUNDS, VOTE_CHOICES, VOTE_FLAVOUR, VOTE_REBATE_FRACTION,
     _small_int,
 )
 
@@ -22,7 +22,7 @@ def vote_flavour(choice):
 
 
 def vote_rebate_text(choice):
-    amount = INVEST_COST[choice] * VOTE_REBATE_FRACTION
+    amount = region.cost_of(choice) * VOTE_REBATE_FRACTION
     return f"{VOTE_REBATE_FRACTION * 100:.0f}% back (about {amount:.0f} funds) on your next {CAPACITY_LABEL[choice]} purchase this round"
 
 

@@ -18,7 +18,7 @@ const DRIFT_TUTORIAL_STEPS = [
   {
     selector: "#capacity",
     title: "Capacity investments",
-    text: "Spend funds on Housing, Integration Services, or Infrastructure. Each adds capacity that counts against arrival pressure — but Integration Services does something the other two don't: it's the only one that moves arrived people from pending to integrated.",
+    text: "Spend funds on Housing, Integration Services, or Infrastructure. Each adds capacity that counts against arrival pressure — but Integration Services does something the other two don't: it's the only one that moves arrived people from pending to integrated. An optional rule in Optional systems splits Housing into cheap modular units and slower permanent homes.",
   },
   {
     selector: "#integration",

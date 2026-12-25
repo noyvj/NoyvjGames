@@ -148,7 +148,8 @@ def hours_per_round(region):
 
 
 def civics_new_round(region):
-    """Called once at the end of each round."""
+    """Called once at the end of each round, after the round number has moved on."""
+    _finish_homes(region)
     if region.civics["volunteers"]:
         region.civics["hours"] = min(VOLUNTEER_MAX_HOURS, region.civics["hours"] + hours_per_round(region))
 
@@ -212,6 +213,87 @@ def open_goals(region):
     rows = [(label, min(current(region), target), target)
             for goal_id, label, current, target in GOALS if goal_id not in region.civics["goals_done"]]
     return rows[:GOALS_SHOWN]
+
+
+# DR-5: modular or permanent homes (optional). While it is on, the Housing button builds modular units: cheap and up at
+# once, with a running cost. Permanent homes cost more, take rounds to build and cost nothing to keep. A permanent home
+# costs 2 funds per unit of capacity; a modular one 1.4 plus 0.1 a round, so it has cost more after about 6 rounds.
+MODULE_COST = 14.0
+MODULE_UNITS = 10.0
+MODULE_UPKEEP = 1.0
+PERMANENT_COST = 32.0
+PERMANENT_UNITS = 16.0
+PERMANENT_ROUNDS = 3
+_HOMES_MAX = 100000
+
+
+def modules_running(region):
+    """The modular units still charged for: never more than the Housing actually standing can hold (moving capacity
+    away, or losing it, ends the cost)."""
+    return min(region.civics["modules"], int(region.capacity["housing"] // MODULE_UNITS))
+
+
+def module_upkeep(region):
+    return modules_running(region) * MODULE_UPKEEP
+
+
+def _home_refund(region, cost):
+    """The council rebate or an advisor's discount on a Housing purchase, as invest() applies it."""
+    return cost * max(region.rebate.pop("housing", 0.0), region.round_discount.get("housing", 0.0))
+
+
+def build_modular(region):
+    if region.funds < MODULE_COST:
+        return False
+    paid = MODULE_COST - _home_refund(region, MODULE_COST)
+    region.funds -= paid
+    region.capacity["housing"] += MODULE_UNITS
+    region.civics["modules"] += 1
+    region.civics["home_units"] += MODULE_UNITS
+    region.civics["home_spend"] += MODULE_COST
+    region._record_spend("housing", paid)
+    region._log_decision("modular")
+    return True
+
+
+def build_permanent(region):
+    if region.funds < PERMANENT_COST:
+        return False
+    paid = PERMANENT_COST - _home_refund(region, PERMANENT_COST)
+    region.funds -= paid
+    region.civics["building"] = region.civics["building"] + [[region.round_number + PERMANENT_ROUNDS, PERMANENT_UNITS]]
+    region.civics["home_spend"] += PERMANENT_COST
+    region._record_spend("housing", paid)
+    region._log_decision("permanent")
+    return True
+
+
+def _finish_homes(region):
+    """Permanent homes whose round has come join the Housing capacity."""
+    due = [units for ready, units in region.civics["building"] if ready <= region.round_number]
+    if not due:
+        return
+    region.civics["building"] = [b for b in region.civics["building"] if b[0] > region.round_number]
+    region.capacity["housing"] += sum(due)
+    region.civics["home_units"] += sum(due)
+
+
+def uses_homes_choice(region):
+    return bool(region.civics["homes_mode"] or region.civics["modules"] or region.civics["building"])
+
+
+def _load_homes(region, raw):
+    region.civics["homes_mode"] = raw.get("homes_mode") is True
+    if _round_number(raw.get("modules")):
+        region.civics["modules"] = min(_HOMES_MAX, raw["modules"])
+    for entry in raw.get("building") if isinstance(raw.get("building"), list) else []:
+        if (isinstance(entry, list) and len(entry) == 2 and _round_number(entry[0]) and entry[1] == PERMANENT_UNITS
+                and len(region.civics["building"]) < 500):
+            region.civics["building"].append([entry[0], PERMANENT_UNITS])
+    for key in ("home_units", "home_spend"):
+        value = raw.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and 0 < value < 10 ** 9:
+            region.civics[key] = float(value)
 
 
 # PD-5: the region charter. Every CHARTER_EVERY rounds the council sets one goal for the stretch; clearing it adds a
@@ -366,7 +448,8 @@ def sister_region(region):
 
 
 # What a round spends or builds: Reset this round puts these back, and leaves the choices about which systems are on.
-ROUND_KEYS = ("partners", "festival", "hours", "cafe_until", "helpers_until", "goals_done")
+ROUND_KEYS = ("partners", "festival", "hours", "cafe_until", "helpers_until", "goals_done", "modules", "building",
+              "home_units", "home_spend")
 
 
 def restore_round_civics(region, saved):
@@ -393,20 +476,21 @@ def civics_contribution(region):
 def civics_income(region, completed_round):
     held = region.civics["sister"]
     trade = SISTER_INCOME if held and completed_round >= held["since"] else 0.0
-    return trade - partner_effect(region, "upkeep")
+    return trade - partner_effect(region, "upkeep") - module_upkeep(region)
 
 
 def uses_optional_civics(region):
     """True when the region uses something that tags the run (personal and tier bests stay clean)."""
     return bool(region.civics["partners"] or region.civics["festivals"] or region.civics["volunteers"]
-                or region.civics["sister"])
+                or region.civics["sister"] or uses_homes_choice(region))
 
 
 def new_civics():
     """Everything a region records for these features; only the parts that differ from this are saved."""
     return {"shape": "steady", "partners": [], "festivals": False, "festival": None,
             "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0, "goals_done": [],
-            "sister": None, "charter": []}
+            "sister": None, "charter": [], "homes_mode": False, "modules": 0, "building": [], "home_units": 0.0,
+            "home_spend": 0.0}
 
 
 def is_shaped(region):
@@ -452,6 +536,7 @@ def load_civics(region, data):
     held = raw.get("sister")
     if isinstance(held, dict) and read_sister_code(held.get("code")) and _round_number(held.get("since")):
         region.civics["sister"] = {"code": read_sister_code(held["code"])["code"], "since": held["since"]}
+    _load_homes(region, raw)
     seen = set()
     for entry in raw.get("charter") if isinstance(raw.get("charter"), list) else []:
         clause = entry.get("id") if isinstance(entry, dict) else None

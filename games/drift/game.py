@@ -233,7 +233,7 @@ def setup():
     for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body", "slot-bar", "district-body",
                     "legacy-capacity",
                     "shape-picker",
-                    "partners-body", "night-watch-body"):
+                    "partners-body", "night-watch-body", "homes-box"):
         document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
     document.getElementById("night-watch").hidden = True
     document.getElementById("night-watch").addEventListener("keydown", create_proxy(on_night_key))

@@ -12,7 +12,7 @@ from drift_pages import _read_local_storage_item, _write_local_storage_item
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, AUTOPILOT_DEFAULT_RULES, AUTOPILOT_LOG_MAX,
     AUTOPILOT_MAX_BUYS_PER_ROUND, AUTOPILOT_RESERVES, AUTOPILOT_ROUND_CHOICES, AUTOPILOT_SERVICES_SHARES,
-    AUTOPILOT_SURPLUS_CHOICES, CAPACITY_LABEL, CAPACITY_TYPES, COUNCIL_BY_ID, INVEST_COST,
+    AUTOPILOT_SURPLUS_CHOICES, CAPACITY_LABEL, CAPACITY_TYPES, COUNCIL_BY_ID,
 )
 from drift_tiers import current_tier_id, tier_name
 from drift_trendgraph import wellbeing_band, wellbeing_curve
@@ -51,13 +51,13 @@ def _autopilot_pick():
     rules = region.autopilot
     spare = region.funds - rules["reserve"]
     target = rules["services_share"]
-    if target is not None and spare >= INVEST_COST["services"]:
+    if target is not None and spare >= region.cost_of("services"):
         total = region.total_capacity()
         share = region.capacity["services"] / total if total > 0 else 0.0
         if share < target:
             return "services", f"services were {share * 100:.0f}% of capacity, target {target * 100:.0f}%"
     surplus = rules["surplus"]
-    if surplus is not None and spare >= INVEST_COST[surplus]:
+    if surplus is not None and spare >= region.cost_of(surplus):
         return surplus, "surplus above the reserve"
     return None, None
 
@@ -160,10 +160,13 @@ budget_templates = _load_templates()
 
 def round_purchase_counts():
     """How many purchases of each capacity type were made since this round began (from the funds spent)."""
-    return {
-        kind: int(round(region.round_spend.get(kind, 0.0) / INVEST_COST[kind]))
+    counts = {
+        kind: int(round(region.round_spend.get(kind, 0.0) / region.cost_of(kind)))
         for kind in CAPACITY_TYPES
     }
+    if region.civics["homes_mode"]:  # DR-5: a plan repeats the Housing button, not the permanent homes beside it
+        counts["housing"] = sum(e[3] for e in region.decision_log if e[0] == region.round_number and e[1] == "modular")
+    return counts
 
 
 def template_summary(template):

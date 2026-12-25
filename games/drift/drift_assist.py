@@ -7,7 +7,7 @@ from drift_civics import uses_optional_civics
 from drift_model_region import region
 from drift_rules import (
     CALENDAR_KINDS, CAPACITY_LABEL, CAPACITY_PER_INVESTMENT, INTEGRATION_RATE_PER_SERVICES_UNIT,
-    INVEST_COST, POLICIES, POLICY_BASE_COST, POLICY_MAX_LEVEL,
+    POLICIES, POLICY_BASE_COST, POLICY_MAX_LEVEL,
 )
 
 
@@ -36,12 +36,12 @@ def plan_suggestion(rs=None):
         guard += 1
         share = capacity["services"] / have if have > 0 else 0.0
         kind = "services" if share < ASSIST_SERVICES_SHARE else "housing"
-        if funds < INVEST_COST[kind]:
+        if funds < r.cost_of(kind):
             other = "housing" if kind == "services" else "services"
-            if funds < INVEST_COST[other]:
+            if funds < r.cost_of(other):
                 break
             kind = other
-        funds -= INVEST_COST[kind]
+        funds -= r.cost_of(kind)
         capacity[kind] += CAPACITY_PER_INVESTMENT[kind]
         have += CAPACITY_PER_INVESTMENT[kind]
         bought[kind] += 1
@@ -49,10 +49,10 @@ def plan_suggestion(rs=None):
     pending = r.pending_population()
     extra_services = 0
     while (
-        extra_services < 3 and funds >= INVEST_COST["services"]
+        extra_services < 3 and funds >= r.cost_of("services")
         and pending > 0 and capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT * 3 < pending
     ):
-        funds -= INVEST_COST["services"]
+        funds -= r.cost_of("services")
         capacity["services"] += CAPACITY_PER_INVESTMENT["services"]
         bought["services"] += 1
         extra_services += 1
@@ -60,16 +60,16 @@ def plan_suggestion(rs=None):
     if bought["housing"]:
         items.append({
             "kind": "capacity", "key": "housing", "label": CAPACITY_LABEL["housing"], "count": bought["housing"],
-            "cost": bought["housing"] * INVEST_COST["housing"],
+            "cost": bought["housing"] * r.cost_of("housing"),
             "reason": f"Housing adds the most capacity per fund ({CAPACITY_PER_INVESTMENT['housing']:.0f} for "
-                      f"{INVEST_COST['housing']:.0f}); {gap_text}." if gap_start > 0
+                      f"{r.cost_of('housing'):.0f}); {gap_text}." if gap_start > 0
             else "Housing adds the most capacity per fund, and the extra keeps strain down as arrivals climb.",
         })
     if bought["services"]:
         roi_text = f" Your return so far is {roi:.2f} funds back per fund invested." if roi is not None else ""
         items.append({
             "kind": "capacity", "key": "services", "label": CAPACITY_LABEL["services"], "count": bought["services"],
-            "cost": bought["services"] * INVEST_COST["services"],
+            "cost": bought["services"] * r.cost_of("services"),
             "reason": "Integration Services is the only capacity that moves pending people to integrated, "
                       f"and services are {capacity['services'] / max(1.0, have) * 100:.0f}% of your capacity after this."
                       f"{roi_text}",

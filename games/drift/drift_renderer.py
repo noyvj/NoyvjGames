@@ -3,6 +3,7 @@
 from js import document
 
 import drift_runstate as runstate
+from drift_civics import MODULE_UNITS, MODULE_UPKEEP
 from drift_achievements import _ever_reached_critical_strain, update_achievements_display
 from drift_collection import render_collection_summary, render_skins
 from drift_community import render_community
@@ -31,7 +32,7 @@ from drift_regional import _sync_spillover, render_neighbor, render_policies, re
 from drift_report import render_batch3
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, CAPACITY_EFFECT_SUMMARY, CAPACITY_ICON, CAPACITY_LABEL, CAPACITY_TYPES,
-    INVEST_COST, REALLOCATION_FUNDS_COST, REALLOCATION_LOSS_FRACTION, REALLOCATION_UNITS,
+    REALLOCATION_FUNDS_COST, REALLOCATION_LOSS_FRACTION, REALLOCATION_UNITS,
     THRIVING_WELLBEING_SCORE, subscore_arrow, subscore_sparkline, trend_indicator,
 )
 from drift_tiers import _maybe_update_tier_best, render_atlas_status
@@ -45,6 +46,9 @@ from drift_visuals import (
     REGION_VISUAL_BUILDING_IDS, _pulse, push_townview, region_visual_building_count, region_visual_height_scale,
     render_pending_pipeline, scaled_seconds, strain_consequence_message, strain_heartbeat_seconds,
 )
+
+
+MODULAR_EFFECT_SUMMARY = f"Up at once, +{MODULE_UNITS:.0f} capacity. Costs {MODULE_UPKEEP:.0f} fund a round to keep."
 
 
 def _trend_word(subscore_log, key):
@@ -363,11 +367,13 @@ def render():
             f"{region.capacity[capacity_type]:.0f}"
         )
         button = document.getElementById(f"{capacity_type}-invest-button")
-        button.innerText = f"{CAPACITY_LABEL[capacity_type]} ({INVEST_COST[capacity_type]:.0f})"
-        button.disabled = region.funds < INVEST_COST[capacity_type]
+        cost = region.cost_of(capacity_type)
+        modular = capacity_type == "housing" and region.civics["homes_mode"]
+        button.innerText = f"{'Modular units' if modular else CAPACITY_LABEL[capacity_type]} ({cost:.0f})"
+        button.disabled = region.funds < cost
         # I7: one-line effect summary directly on each investment row.
         document.getElementById(f"{capacity_type}-effect-display").innerText = (
-            CAPACITY_EFFECT_SUMMARY[capacity_type]
+            MODULAR_EFFECT_SUMMARY if modular else CAPACITY_EFFECT_SUMMARY[capacity_type]
         )
 
     # I13: opt-in difficulty toggle -- purely reflects the current

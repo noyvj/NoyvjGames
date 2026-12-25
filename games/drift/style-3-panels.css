@@ -408,3 +408,7 @@ html[data-drift-difficulty="hard"] details:has(> #roi-display) { display: none; 
 .charter-title { margin: 0.3rem 0; font-size: 0.95rem; }
 .charter-list { margin: 0.3rem 0; padding-left: 1.4rem; font-size: 0.85rem; line-height: 1.45; }
 .charter-list li { margin: 0.2rem 0; }
+
+/* R4-DR-5: permanent homes under the Housing button */
+#homes-box button { margin-top: 0.35rem; }
+#homes-box .invest-effect { margin-top: 0.2rem; }
