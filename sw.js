@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 191;
+const SW_VERSION = 192;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -498,6 +498,33 @@ const PRECACHE_URLS = [
   "games/herd/sources.json",
   "games/herd/story.json",
   "icons/favicon-herd.svg",
+  "games/lexis/app-6-rooms.js",
+  "games/lexis/app-7-puzzles.js",
+  "games/lexis/app-8-worlds.js",
+  "games/lexis/app-9-friends.js",
+  "games/lexis/hail.py",
+  "games/lexis/levels.py",
+  "games/lexis/rooms.py",
+  "games/lexis/roomkit.py",
+  "games/lexis/talks.py",
+  "games/lexis/room_bases.py",
+  "games/lexis/room_courier.py",
+  "games/lexis/room_crate.py",
+  "games/lexis/room_filter.py",
+  "games/lexis/room_guardian.py",
+  "games/lexis/room_listen.py",
+  "games/lexis/room_machine.py",
+  "games/lexis/room_message.py",
+  "games/lexis/room_mural.py",
+  "games/lexis/room_pair.py",
+  "games/lexis/room_paths.py",
+  "games/lexis/room_shelf.py",
+  "games/lexis/room_sketches.py",
+  "games/lexis/room_spectrum.py",
+  "games/lexis/room_tiles.py",
+  "games/signal/signal_ledger.py",
+  "games/signal/app-6-collection.js",
+  "games/signal/app-7-listeners.js",
   "games/logic-gates/desk-board.js",
   "games/logic-gates/desk-controls.js",
   "games/logic-gates/desk-file.js",

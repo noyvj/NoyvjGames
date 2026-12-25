@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 533/992 items checked off (53.7%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 560/992 items checked off (56.5%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -10,9 +10,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 
 | Section | Done | % | |
 |---|---:|---:|---|
+| PU. Signal: made for you | 5/6 | 83% | ████████░░ |
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
-| PX. Lexis: made for you | 6/29 | 21% | ██░░░░░░░░ |
-| PU. Signal: made for you | 1/6 | 17% | ██░░░░░░░░ |
 | GR. Grid: general ideas | 2/15 | 13% | █░░░░░░░░░ |
 | PG. Grid: made for you | 1/29 | 3% | ░░░░░░░░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
@@ -61,8 +60,8 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | OCP. Overclock: made for you | 0/1 | 0% | ░░░░░░░░░░ |
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
-| **Done: 52 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 519/519 | 100% | ██████████ |
-| **All sections** | **533/992** | **53.7%** | █████░░░░░ |
+| **Done: 53 sections at 100%** (SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 548/548 | 100% | ██████████ |
+| **All sections** | **560/992** | **56.5%** | ██████░░░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -908,11 +907,11 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 5 yes, 0 no, 0 later, 25 not answered yet.
 
-- [ ] R4-PU-1: (small) Pattern album: every layout of transmitters you meet, such as pairs, triangles and lines, is filed in an album with a count of how many you have discovered. You get a collector's page. [local AI: yes]
+- [x] R4-PU-1: (small) Pattern album: every layout of transmitters you meet, such as pairs, triangles and lines, is filed in an album with a count of how many you have discovered. You get a collector's page. [local AI: yes]
 - [x] R4-PU-2: (small) Quiet streak: the total number of puzzles you have solved is shown big and can never go down, with the streak small beside it. You get steady progress that cannot be lost.
-- [ ] R4-PU-3: (small) Three goals panel: three standing goals, such as "ten Hard solves at par", "fill six album pages" and "three archive weeks". You get the goal layout you like. [local AI: yes]
-- [ ] R4-PU-4: (big) Distress calls: each solve locates a lost probe on a sector map, and clearing a sector opens the next. You get short wins that build into a bigger picture, in space. [Claude: design]
-- [ ] R4-PU-5: (big) Two listeners: an invite link splits a board's pings between two players who each see only their own readings and talk it out in any app they like. You get an optional friend tie with no chat built in. [Claude: backend]
+- [x] R4-PU-3: (small) Three goals panel: three standing goals, such as "ten Hard solves at par", "fill six album pages" and "three archive weeks". You get the goal layout you like. [local AI: yes]
+- [x] R4-PU-4: (big) Distress calls: each solve locates a lost probe on a sector map, and clearing a sector opens the next. You get short wins that build into a bigger picture, in space. [Claude: design]
+- [x] R4-PU-5: (big) Two listeners: an invite link splits a board's pings between two players who each see only their own readings and talk it out in any app they like. You get an optional friend tie with no chat built in. [Claude: backend]
 - [ ] R4-PU-add: When you have answered the rest of this section on the ideas sheet (25 ideas: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## SIPC. Signal: PC view
@@ -956,35 +955,35 @@ Dropped (you said no): PG-30.
 30 ideas on the sheet: 29 yes, 0 no, 1 later, 0 not answered yet.
 Parked in LATER.md (you said later): PX-25.
 
-- [ ] R4-PX-1: (big) The machine planet: a language that is secretly a tiny machine instruction set, where you learn what each code does and then write a short program. You get computers and robots as the puzzle. [Claude: design]
-- [ ] R4-PX-2: (big) The broken guardian: a lone damaged robot on an abandoned station whose log you piece together, with a quiet, tragic story and optional reading. You get a character in the spirit of the ones you like. [needs you]
-- [ ] R4-PX-3: (big) Crew choices: between planets, short branching talks with the crew, with a captain who makes real mistakes and no effect on the puzzles. You get optional story told your way. [needs you]
+- [x] R4-PX-1: (big) The machine planet: a language that is secretly a tiny machine instruction set, where you learn what each code does and then write a short program. You get computers and robots as the puzzle. [Claude: design]
+- [x] R4-PX-2: (big) The broken guardian: a lone damaged robot on an abandoned station whose log you piece together, with a quiet, tragic story and optional reading. You get a character in the spirit of the ones you like. [needs you]
+- [x] R4-PX-3: (big) Crew choices: between planets, short branching talks with the crew, with a captain who makes real mistakes and no effect on the puzzles. You get optional story told your way. [needs you]
 - [x] R4-PX-4: (small) Glyph museum: all signs from every planet on one wall, with the meanings you have confirmed filling in. You get a collector's page.
-- [ ] R4-PX-5: (small) Three open goals: three contact goals visible across planets at all times, in any order. You get the goal layout you like. [local AI: yes]
-- [ ] R4-PX-6: (small) Listening post: a calm screen where the ship plays back messages you have already decoded as a quiet running log. You get a watch mode for late at night. [local AI: yes]
-- [ ] R4-PX-7: (big) Branching voyage: choose which planet to visit next, and the crew react differently depending on your order. You get a Lifeline-style path with your own choices (your branching-story taste). Your note: "Yes but you get to all of them at some point and give an initial signal that everyone gives. Always the same message just different languages as a show of difficulty" [needs you]
-- [ ] R4-PX-8: (big) The silent courier: a drone that never speaks and answers only in the signs you have learned, its meaning growing as you learn. You get a quiet robot character who shows feeling (your droid taste). [Claude: design]
-- [ ] R4-PX-9: (small) Dry crew asides: dry, dark one-line asides added to the crew log, never about mental health. You get humour in your tone (your dry-and-dark taste). [local AI: yes]
-- [ ] R4-PX-10: (small) Specimen shelf: objects seen in the scenes, such as lamps and trays, kept as specimens on a shelf. You get a one-of-each collection (your collect-everything taste). [local AI: yes]
-- [ ] R4-PX-11: (big) Translator pair: one friend sees the scene, the other holds the notebook, and they talk it out in any app. You get a co-op puzzle (your Keep Talking taste). [Claude: backend]
-- [ ] R4-PX-12: (small) Mystery message: make a short message from your languages for a friend to decode. You get a friend gift with no chat (your gifts-and-notes taste). [Claude: backend]
-- [ ] R4-PX-13: (big) Grammar filter: decide which garbled messages obey a language's rules, like regular expressions. You get a coding-style puzzle (your coding taste). [Claude: design]
+- [x] R4-PX-5: (small) Three open goals: three contact goals visible across planets at all times, in any order. You get the goal layout you like. [local AI: yes]
+- [x] R4-PX-6: (small) Listening post: a calm screen where the ship plays back messages you have already decoded as a quiet running log. You get a watch mode for late at night. [local AI: yes]
+- [x] R4-PX-7: (big) Branching voyage: choose which planet to visit next, and the crew react differently depending on your order. You get a Lifeline-style path with your own choices (your branching-story taste). Your note: "Yes but you get to all of them at some point and give an initial signal that everyone gives. Always the same message just different languages as a show of difficulty" [needs you]
+- [x] R4-PX-8: (big) The silent courier: a drone that never speaks and answers only in the signs you have learned, its meaning growing as you learn. You get a quiet robot character who shows feeling (your droid taste). [Claude: design]
+- [x] R4-PX-9: (small) Dry crew asides: dry, dark one-line asides added to the crew log, never about mental health. You get humour in your tone (your dry-and-dark taste). [local AI: yes]
+- [x] R4-PX-10: (small) Specimen shelf: objects seen in the scenes, such as lamps and trays, kept as specimens on a shelf. You get a one-of-each collection (your collect-everything taste). [local AI: yes]
+- [x] R4-PX-11: (big) Translator pair: one friend sees the scene, the other holds the notebook, and they talk it out in any app. You get a co-op puzzle (your Keep Talking taste). [Claude: backend]
+- [x] R4-PX-12: (small) Mystery message: make a short message from your languages for a friend to decode. You get a friend gift with no chat (your gifts-and-notes taste). [Claude: backend]
+- [x] R4-PX-13: (big) Grammar filter: decide which garbled messages obey a language's rules, like regular expressions. You get a coding-style puzzle (your coding taste). [Claude: design]
 - [x] R4-PX-14: (small) Number bench: convert and add Pulse numbers with binary switches. You get a binary puzzle (your maths and binary taste).
-- [ ] R4-PX-15: (big) Spectrum planet: a planet that speaks in light lines, and you decide which element each means. You get sci-fi science to decode (your chemistry and science-fiction taste). [Claude: design]
-- [ ] R4-PX-16: (small) Base puzzle: numbers written in base 5 or base 12 from tally marks. You get a maths puzzle (your maths taste). [local AI: yes]
-- [ ] R4-PX-17: (big) Sign tiles: slide signs on a board to change a world rule in a small sandbox. You get a Baba Is You style puzzle (your rule-puzzle taste). [Claude: design]
-- [ ] R4-PX-18: (big) Path panels: draw a path through signs that spells a valid message. You get a Witness-style puzzle from the grammar (your Witness taste). [Claude: design]
-- [ ] R4-PX-19: (big) Evidence board: pin fragments of an impossible message and name what is sending it, creepy but calm. You get an investigation (your Phasmophobia-style taste). [needs you]
+- [x] R4-PX-15: (big) Spectrum planet: a planet that speaks in light lines, and you decide which element each means. You get sci-fi science to decode (your chemistry and science-fiction taste). [Claude: design]
+- [x] R4-PX-16: (small) Base puzzle: numbers written in base 5 or base 12 from tally marks. You get a maths puzzle (your maths taste). [local AI: yes]
+- [x] R4-PX-17: (big) Sign tiles: slide signs on a board to change a world rule in a small sandbox. You get a Baba Is You style puzzle (your rule-puzzle taste). [Claude: design]
+- [x] R4-PX-18: (big) Path panels: draw a path through signs that spells a valid message. You get a Witness-style puzzle from the grammar (your Witness taste). [Claude: design]
+- [x] R4-PX-19: (big) Evidence board: pin fragments of an impossible message and name what is sending it, creepy but calm. You get an investigation (your Phasmophobia-style taste). [needs you]
 - [x] R4-PX-20: (small) Low-poly globes: each planet as a dark low-poly globe with its lamps lit. You get a moody look (your dark low-poly taste).
-- [ ] R4-PX-21: (small) Previously on Marigold: a two-line recap of your last scene when you return. You get a friendly welcome back (your welcome-back taste). [Claude: backend]
-- [ ] R4-PX-22: (small) Full completion bar: one percentage bar across signs, scenes and achievements. You get a reachable 100 percent (your reachable-100% taste). [local AI: yes]
-- [ ] R4-PX-23: (small) Postcard mural: each decoded phrase sends a postcard home, and the postcards form a growing mural. You get short wins building a bigger picture (your short-wins taste). [local AI: yes]
-- [ ] R4-PX-24: (small) Unpack the crate: place alien objects in a lab by following words. You get a calm Unpacking-like game (your Unpacking taste). [local AI: yes]
+- [x] R4-PX-21: (small) Previously on Marigold: a two-line recap of your last scene when you return. You get a friendly welcome back (your welcome-back taste). [Claude: backend]
+- [x] R4-PX-22: (small) Full completion bar: one percentage bar across signs, scenes and achievements. You get a reachable 100 percent (your reachable-100% taste). [local AI: yes]
+- [x] R4-PX-23: (small) Postcard mural: each decoded phrase sends a postcard home, and the postcards form a growing mural. You get short wins building a bigger picture (your short-wins taste). [local AI: yes]
+- [x] R4-PX-24: (small) Unpack the crate: place alien objects in a lab by following words. You get a calm Unpacking-like game (your Unpacking taste). [local AI: yes]
 - [x] R4-PX-26: (small) Star map: faint signals on a star map that you tune to reveal their place and strength. You get exploration and completion (your exploration taste).
 - [x] R4-PX-27: (small) Riddle achievements: achievements with cryptic riddle descriptions. You get hidden goals that give a clue (your cryptic-description taste).
 - [x] R4-PX-28: (small) Confirm stamps: a tiny stamp animation each time a sign is confirmed. You get a small reward every few minutes (your small-rewards taste).
-- [ ] R4-PX-29: (small) Sketch page: rough pencil sketches of each species in the crew notebook, drawn by code. You get a hand-drawn touch (your hand-drawn-on-occasion taste). [local AI: yes]
-- [ ] R4-PX-30: (small) Contact settings: Gentle, Standard and Sharp settings that change the number of scenes and distractor signs, each checked to stay deducible. You get a difficulty you choose (your choose-difficulty taste). [local AI: yes]
+- [x] R4-PX-29: (small) Sketch page: rough pencil sketches of each species in the crew notebook, drawn by code. You get a hand-drawn touch (your hand-drawn-on-occasion taste). [local AI: yes]
+- [x] R4-PX-30: (small) Contact settings: Gentle, Standard and Sharp settings that change the number of scenes and distractor signs, each checked to stay deducible. You get a difficulty you choose (your choose-difficulty taste). [local AI: yes]
 
 ## LEPC. Lexis: PC view
 

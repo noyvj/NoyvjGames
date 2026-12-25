@@ -8537,17 +8537,17 @@
     },
     {
      "path": "games/signal/app-1-core.js",
-     "bytes": 8121,
+     "bytes": 8141,
      "precached": true
     },
     {
      "path": "games/signal/app-2-render.js",
-     "bytes": 19391,
+     "bytes": 19431,
      "precached": true
     },
     {
      "path": "games/signal/app-3-engine.js",
-     "bytes": 9676,
+     "bytes": 9868,
      "precached": true
     },
     {
@@ -8561,28 +8561,38 @@
      "precached": true
     },
     {
+     "path": "games/signal/app-6-collection.js",
+     "bytes": 7604,
+     "precached": true
+    },
+    {
+     "path": "games/signal/app-7-listeners.js",
+     "bytes": 3899,
+     "precached": true
+    },
+    {
      "path": "games/signal/app.js",
-     "bytes": 24912,
+     "bytes": 24939,
      "precached": true
     },
     {
      "path": "games/signal/changelog.json",
-     "bytes": 2615,
+     "bytes": 3430,
      "precached": true
     },
     {
      "path": "games/signal/game.py",
-     "bytes": 6307,
+     "bytes": 6328,
      "precached": true
     },
     {
      "path": "games/signal/index.html",
-     "bytes": 21597,
+     "bytes": 25196,
      "precached": true
     },
     {
      "path": "games/signal/pc-config.json",
-     "bytes": 2435,
+     "bytes": 2716,
      "precached": false
     },
     {
@@ -8592,7 +8602,7 @@
     },
     {
      "path": "games/signal/pc.html",
-     "bytes": 24644,
+     "bytes": 28596,
      "precached": true
     },
     {
@@ -8607,7 +8617,12 @@
     },
     {
      "path": "games/signal/signal_actions.py",
-     "bytes": 13743,
+     "bytes": 14247,
+     "precached": true
+    },
+    {
+     "path": "games/signal/signal_ledger.py",
+     "bytes": 11954,
      "precached": true
     },
     {
@@ -8617,7 +8632,7 @@
     },
     {
      "path": "games/signal/signal_records.py",
-     "bytes": 12182,
+     "bytes": 12674,
      "precached": true
     },
     {
@@ -8627,7 +8642,7 @@
     },
     {
      "path": "games/signal/signal_rules.py",
-     "bytes": 5236,
+     "bytes": 5564,
      "precached": true
     },
     {
@@ -8637,12 +8652,12 @@
     },
     {
      "path": "games/signal/signal_savestate.py",
-     "bytes": 7987,
+     "bytes": 8337,
      "precached": true
     },
     {
      "path": "games/signal/signal_session.py",
-     "bytes": 9639,
+     "bytes": 10085,
      "precached": true
     },
     {
@@ -8657,7 +8672,7 @@
     },
     {
      "path": "games/signal/style.css",
-     "bytes": 22085,
+     "bytes": 25092,
      "precached": true
     }
    ],
@@ -8894,7 +8909,7 @@
     }
    ],
    "cdn": [],
-   "bytes": 821737,
+   "bytes": 859268,
    "bytes_complete": true
   },
   "lexis": {
@@ -8906,7 +8921,7 @@
     },
     {
      "path": "games/lexis/achievements.py",
-     "bytes": 5067,
+     "bytes": 5132,
      "precached": true
     },
     {
@@ -8916,17 +8931,17 @@
     },
     {
      "path": "games/lexis/app-1-core.js",
-     "bytes": 12353,
+     "bytes": 12686,
      "precached": true
     },
     {
      "path": "games/lexis/app-2-station.js",
-     "bytes": 12200,
+     "bytes": 15725,
      "precached": true
     },
     {
      "path": "games/lexis/app-3-bridge.js",
-     "bytes": 15329,
+     "bytes": 17082,
      "precached": true
     },
     {
@@ -8940,8 +8955,28 @@
      "precached": true
     },
     {
+     "path": "games/lexis/app-6-rooms.js",
+     "bytes": 6036,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/app-7-puzzles.js",
+     "bytes": 12969,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/app-8-worlds.js",
+     "bytes": 17493,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/app-9-friends.js",
+     "bytes": 10214,
+     "precached": true
+    },
+    {
      "path": "games/lexis/app.js",
-     "bytes": 18691,
+     "bytes": 20441,
      "precached": true
     },
     {
@@ -8961,7 +8996,7 @@
     },
     {
      "path": "games/lexis/changelog.json",
-     "bytes": 3032,
+     "bytes": 5512,
      "precached": true
     },
     {
@@ -9006,12 +9041,12 @@
     },
     {
      "path": "games/lexis/far.py",
-     "bytes": 6850,
+     "bytes": 6883,
      "precached": true
     },
     {
      "path": "games/lexis/game.py",
-     "bytes": 28411,
+     "bytes": 34269,
      "precached": true
     },
     {
@@ -9025,8 +9060,13 @@
      "precached": true
     },
     {
+     "path": "games/lexis/hail.py",
+     "bytes": 1436,
+     "precached": true
+    },
+    {
      "path": "games/lexis/index.html",
-     "bytes": 29654,
+     "bytes": 32340,
      "precached": true
     },
     {
@@ -9040,13 +9080,18 @@
      "precached": true
     },
     {
+     "path": "games/lexis/levels.py",
+     "bytes": 3117,
+     "precached": true
+    },
+    {
      "path": "games/lexis/museum.py",
      "bytes": 2292,
      "precached": true
     },
     {
      "path": "games/lexis/notebook.py",
-     "bytes": 7247,
+     "bytes": 7685,
      "precached": true
     },
     {
@@ -9056,17 +9101,17 @@
     },
     {
      "path": "games/lexis/pc-config.json",
-     "bytes": 1951,
+     "bytes": 2090,
      "precached": false
     },
     {
      "path": "games/lexis/pc.css",
-     "bytes": 9862,
+     "bytes": 10783,
      "precached": true
     },
     {
      "path": "games/lexis/pc.html",
-     "bytes": 32347,
+     "bytes": 35196,
      "precached": true
     },
     {
@@ -9081,7 +9126,92 @@
     },
     {
      "path": "games/lexis/report.py",
-     "bytes": 5341,
+     "bytes": 5391,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_bases.py",
+     "bytes": 3510,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_courier.py",
+     "bytes": 3964,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_crate.py",
+     "bytes": 3109,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_filter.py",
+     "bytes": 3247,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_guardian.py",
+     "bytes": 3201,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_listen.py",
+     "bytes": 3216,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_machine.py",
+     "bytes": 5495,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_message.py",
+     "bytes": 4624,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_mural.py",
+     "bytes": 2642,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_pair.py",
+     "bytes": 4278,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_paths.py",
+     "bytes": 4811,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_shelf.py",
+     "bytes": 3063,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_sketches.py",
+     "bytes": 2849,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_spectrum.py",
+     "bytes": 4176,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/room_tiles.py",
+     "bytes": 5643,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/roomkit.py",
+     "bytes": 2066,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/rooms.py",
+     "bytes": 2803,
      "precached": true
     },
     {
@@ -9111,12 +9241,17 @@
     },
     {
      "path": "games/lexis/story.py",
-     "bytes": 8469,
+     "bytes": 11456,
      "precached": true
     },
     {
      "path": "games/lexis/style.css",
-     "bytes": 24079,
+     "bytes": 31117,
+     "precached": true
+    },
+    {
+     "path": "games/lexis/talks.py",
+     "bytes": 6314,
      "precached": true
     },
     {
@@ -9389,7 +9524,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 14599878,
+   "bytes": 14753059,
    "bytes_complete": true
   },
   "heist-committee": {
