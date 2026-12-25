@@ -69,3 +69,46 @@ def test_voices_change_with_strain(game_env):
         game_env.advance_round()
     lines = dict(m.voices())
     assert "full" in lines["Long-time residents"] and "places short" in lines["City staff"]
+
+
+# ---- DR-3: community partners ----
+
+
+def test_each_partner_helps_and_has_its_price(game_env):
+    m, region = game_env.module, game_env.region
+    game_env.invest("services")
+    base_coverage, base_funds = region.coverage_bonus(), region.funds
+    assert m.handle_action("partner:sign:faith")
+    assert region.funds == base_funds - 50 and region.coverage_bonus() == base_coverage + 6
+    assert m.handle_action("partner:sign:faith") == ""
+    assert m.handle_action("partner:sign:workers")
+    assert region.coverage_bonus() == base_coverage + 1
+    assert m.runstate.assisted_run
+    assert m.handle_action("partner:end:faith") and region.civics["partners"] == ["workers"]
+    assert m.handle_action("partner:sign:nobody") == ""
+
+
+def test_the_school_board_raises_throughput_and_costs_funds_each_round(game_env):
+    m, region = game_env.module, game_env.region
+    for _ in range(3):
+        game_env.invest("services")
+    game_env.advance_round()
+    plain = region.integration_this_round()
+    m.handle_action("partner:sign:school")
+    assert abs(region.integration_this_round() - min(region.pending_population(), plain * 1.15)) < 1e-6
+    before = region.funds
+    game_env.advance_round()
+    assert region.ledger[-1]["income"] == round(region.funds - before, 2)
+    assert region.ledger[-1]["income"] < 50 + region.integration_contribution()
+
+
+def test_reset_round_undoes_a_signing_and_a_save_keeps_it(game_env):
+    m, region = game_env.module, game_env.region
+    m.handle_action("partner:sign:faith")
+    assert m.reset_round() and region.civics["partners"] == [] and region.funds == 300.0
+    m.handle_action("partner:sign:faith")
+    game_env.advance_round()
+    assert m.replay_matches(region)
+    saved = m.get_state()
+    assert m.load_state(saved) and region.civics["partners"] == ["faith"]
+    assert m.load_state(dict(saved, civics={"partners": "faith"})) and region.civics["partners"] == []

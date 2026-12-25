@@ -5,6 +5,7 @@ import copy
 from js import document
 
 import drift_runstate as runstate
+from drift_civics import end_partner, sign_partner
 from drift_collection import _collect_after_round
 from drift_ledger import latest_recap
 from drift_model_region import RegionState, region
@@ -226,6 +227,9 @@ def _apply_decision(sim, verb, arg):
         return sim.brace()
     if verb == "community":
         return sim.invest_community()
+    if verb == "partner":
+        action, _, partner_id = (arg or "").partition(":")
+        return {"sign": sign_partner, "end": end_partner}.get(action, lambda *_: False)(sim, partner_id)
     if verb == "council":
         sim.council_picks.append(arg)
         sim._log_decision("council", arg)

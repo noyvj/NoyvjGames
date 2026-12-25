@@ -44,6 +44,7 @@ ELEMENT_IDS = [
     "shape-picker",
     "voices-box",
     "voices-body",
+    "partners-body",
     "region-week-button",
     "scenario-toggle-button",
     "slot-bar",

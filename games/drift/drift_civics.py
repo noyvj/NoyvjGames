@@ -32,9 +32,76 @@ def shape_multiplier(shape, round_number):
     return 1.0
 
 
+# DR-3: local groups that offer help for a favour. Signing is a choice; a partnership can be ended any time.
+PARTNERS = {
+    "school": {
+        "label": "School board", "offer": "+15% integration throughput",
+        "price": "4 funds every round for extra school places", "throughput": 0.15, "upkeep": 4.0,
+    },
+    "faith": {
+        "label": "Faith hall", "offer": "+6 effective capacity against strain (beds and a shared kitchen)",
+        "price": "50 funds once, to make the hall safe to use", "coverage": 6.0, "cost": 50.0,
+    },
+    "workers": {
+        "label": "Workers' club", "offer": "+20% funds contributed back by integrated people",
+        "price": "your utility crews help them first: 5 less effective capacity",
+        "contribution": 0.2, "coverage": -5.0,
+    },
+}
+
+
+def partner_effect(region, key):
+    return sum(PARTNERS[p].get(key, 0.0) for p in region.civics["partners"])
+
+
+def sign_partner(region, partner_id):
+    partner = PARTNERS.get(partner_id)
+    if partner is None or partner_id in region.civics["partners"]:
+        return False
+    cost = partner.get("cost", 0.0)
+    if region.funds < cost:
+        return False
+    region.funds -= cost
+    region.civics["partners"] = [p for p in PARTNERS if p == partner_id or p in region.civics["partners"]]
+    region.round_buys += 1
+    region._log_decision("partner", f"sign:{partner_id}")
+    return True
+
+
+def end_partner(region, partner_id):
+    if partner_id not in region.civics["partners"]:
+        return False
+    region.civics["partners"] = [p for p in region.civics["partners"] if p != partner_id]
+    region.round_buys += 1
+    region._log_decision("partner", f"end:{partner_id}")
+    return True
+
+
+# The effects the engine adds in (RegionState calls these).
+def civics_coverage(region):
+    return partner_effect(region, "coverage")
+
+
+def civics_throughput(region):
+    return partner_effect(region, "throughput")
+
+
+def civics_contribution(region):
+    return partner_effect(region, "contribution")
+
+
+def civics_income(region, completed_round):
+    return -partner_effect(region, "upkeep")
+
+
+def uses_optional_civics(region):
+    """True when the region uses something that tags the run (personal and tier bests stay clean)."""
+    return bool(region.civics["partners"])
+
+
 def new_civics():
     """Everything a region records for these features; only the parts that differ from this are saved."""
-    return {"shape": "steady"}
+    return {"shape": "steady", "partners": []}
 
 
 def is_shaped(region):
@@ -63,3 +130,5 @@ def load_civics(region, data):
         return
     if isinstance(raw.get("shape"), str) and raw["shape"] in ARRIVAL_SHAPES:
         region.civics["shape"] = raw["shape"]
+    if isinstance(raw.get("partners"), list):
+        region.civics["partners"] = [p for p in PARTNERS if p in raw["partners"]]

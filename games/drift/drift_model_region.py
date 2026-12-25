@@ -3,7 +3,9 @@
 import copy
 
 import drift_runstate as runstate
-from drift_civics import new_civics, shape_multiplier
+from drift_civics import (
+    civics_contribution, civics_coverage, civics_income, civics_throughput, new_civics, shape_multiplier,
+)
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
     BACKGROUND_SEVERITY_RISE_PER_ROUND, BASE_ARRIVALS_PER_ROUND, BASE_REGIONAL_INCOME_PER_ROUND,
@@ -266,6 +268,7 @@ class RegionState:
         """Capacity-equivalent units counted against arrivals without being built:
         sponsorship plus whatever the council programs add (or take away)."""
         bonus = self.policy_effect("sponsorship") + self.program_effect("coverage") + self.advisor_effect("coverage")
+        bonus += civics_coverage(self)
         option = self.emergency_active()  # GI-26
         return bonus + (option["coverage"] if option is not None else 0.0)
 
@@ -398,6 +401,7 @@ class RegionState:
             "vote": copy.deepcopy(self.vote), "rebate": dict(self.rebate), "emergency": copy.deepcopy(self.emergency),
             "advisors": list(self.advisors), "advisor_ready": dict(self.advisor_ready),
             "round_discount": dict(self.round_discount),
+            "civics": copy.deepcopy(self.civics), "integrated_population": self.integrated_population,
         }
 
     def restore_round_scoped(self, snap):
@@ -407,6 +411,8 @@ class RegionState:
         self.advisors = list(snap.get("advisors", []))
         self.advisor_ready = dict(snap.get("advisor_ready", {}))
         self.round_discount = dict(snap.get("round_discount", {}))
+        self.civics = copy.deepcopy(snap.get("civics", self.civics))
+        self.integrated_population = snap.get("integrated_population", self.integrated_population)
 
     # ---- GI-7: Grant Applications ----
     @staticmethod
@@ -572,7 +578,7 @@ class RegionState:
         throughput = (
             (self.capacity["services"] * INTEGRATION_RATE_PER_SERVICES_UNIT + self.community_throughput())
             * max(0.1, 1.0 + self.policy_effect("language_access") + (LEARNING_INTEGRATION_BONUS if self.learning_active else 0.0)
-                  + self.program_effect("throughput") + self.advisor_effect("throughput"))
+                  + self.program_effect("throughput") + self.advisor_effect("throughput") + civics_throughput(self))
         )
         option = self.emergency_active()  # GI-26: rationing slows integration while it is in force
         if option is not None:
@@ -587,7 +593,7 @@ class RegionState:
         that enabled it and keeps paying after that."""
         return (
             self.integrated_population * INTEGRATION_CONTRIBUTION_PER_PERSON
-            * max(0.1, 1.0 + self.policy_effect("credentialing") + self.program_effect("contribution"))
+            * max(0.1, 1.0 + self.policy_effect("credentialing") + self.program_effect("contribution") + civics_contribution(self))
         )
 
     def has_crossed_to_net_positive(self):
@@ -706,6 +712,7 @@ class RegionState:
         self.cumulative_integration_contribution += contribution
         income += self.program_effect("income")  # GI-1: council programs and their trade-offs
         income += self.advisor_effect("income") - self.advisor_payroll()  # GI-3
+        income += civics_income(self, completed_round)
         income += PERFECT_FIT_FUNDS_PER_STREAK * min(self.perfect_fit_streak, PERFECT_FIT_STREAK_CAP)
         event = self.calendar_event(completed_round)  # GI-2 / GI-11
         braced = completed_round in self.braced_rounds

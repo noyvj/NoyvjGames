@@ -3,7 +3,8 @@ their buttons (data-act) run; drift_extras.handle_action() dispatches to them.""
 
 from js import document
 
-from drift_civics import ARRIVAL_SHAPES, set_shape
+from drift_assist import tag_opt_in_run
+from drift_civics import ARRIVAL_SHAPES, PARTNERS, end_partner, set_shape, sign_partner
 from drift_model_region import region
 from drift_rules import STRAIN_LEVEL_THRESHOLDS
 
@@ -97,6 +98,34 @@ def voices_html():
     return "".join(f'<p class="voice-line"><strong>{who}:</strong> {line}</p>' for who, line in voices())
 
 
+# ---- DR-3: community partners ----
+def partners_html():
+    rows = ['<p class="comparison-message">Local groups offer help for a favour. Signing one up tags the run like '
+            "Planner assist: it will not update personal or tier bests. Achievements still count.</p>"]
+    for partner_id, partner in PARTNERS.items():
+        signed = partner_id in region.civics["partners"]
+        short = region.funds < partner.get("cost", 0.0)
+        act = "end" if signed else "sign"
+        label = "End partnership" if signed else "Sign up"
+        rows.append(
+            f'<div class="extras-row"><strong>{partner["label"]}{" (partner)" if signed else ""}</strong>'
+            f'<p class="comparison-message">Offers: {partner["offer"]}. In return: {partner["price"]}.</p>'
+            f'<button type="button" class="secondary" data-act="partner:{act}:{partner_id}"'
+            f'{" disabled" if short and not signed else ""}>{label}</button></div>'
+        )
+    return "".join(rows)
+
+
+def partner_action(arg):
+    action, _, partner_id = arg.partition(":")
+    if action == "sign" and sign_partner(region, partner_id):
+        tag_opt_in_run()
+        return f'{PARTNERS[partner_id]["label"]} is now a partner: {PARTNERS[partner_id]["offer"]}.'
+    if action == "end" and end_partner(region, partner_id):
+        return f'The partnership with the {PARTNERS[partner_id]["label"].lower()} has ended.'
+    return ""
+
+
 def _fill(element_id, html):
     element = document.getElementById(element_id)
     element.innerHTML = html
@@ -105,6 +134,7 @@ def _fill(element_id, html):
 
 def render_community():
     _fill("shape-picker", shape_picker_html())
+    document.getElementById("partners-body").innerHTML = partners_html()
     spoken = voices_html()
     document.getElementById("voices-body").innerHTML = spoken
     document.getElementById("voices-box").hidden = not spoken
