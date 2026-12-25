@@ -256,3 +256,17 @@ def test_timeline_for_two(base, width, height):
         page.press("#pair-code-input", "Enter")
         assert page.locator("#pair-error").inner_text() == "" and no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_vault(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#vault-toggle-button")
+        assert page.locator("#vault-room .vault-case.lit").count() > 9
+        assert page.locator("#vault-room .vault-case:not(.lit)").count() > 9
+        page.locator("#vault-room .vault-case.lit").first.click()
+        page.click("#vault-about button >> text=Open in the archive")
+        assert page.locator("#archive-panel").is_visible() and no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

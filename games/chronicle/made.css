@@ -8,8 +8,9 @@
 .goals-strip ol { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.2rem 0 0; padding: 0; list-style: none; }
 .goals-strip li { flex: 1 1 8rem; min-width: 0; }
 .goals-strip .goal-btn { width: 100%; height: 100%; font-size: 0.78rem; padding: 0.15rem 0.4rem; overflow-wrap: anywhere; }
-html { scroll-padding-top: 7rem; }
+html { scroll-padding-top: 10rem; }
 @media (max-width: 480px) {
+  .goals-strip { top: 3.3rem; }
   .goals-strip ol { flex-wrap: nowrap; }
   .goals-strip li { flex: 1 1 0; }
   .goals-strip .goal-btn { font-size: 0.72rem; line-height: 1.2; }
@@ -60,3 +61,14 @@ html[data-sleep="true"] #tray .card { width: 100%; max-width: none; }
 .pair-slots { padding-left: 1.4rem; display: grid; gap: 0.3rem; }
 .pair-slots button { width: 100%; text-align: left; overflow-wrap: anywhere; }
 .pair-code { font-family: ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; border: 1px dashed var(--edge); border-radius: 8px; padding: 0.35rem 0.6rem; }
+/* the vault is dim in every theme */
+.panel.vault-panel { --text: #e8ecf8; --muted: #aab6d6; --accent-ink: #f4d98a; --btn: #222d4b; --edge: #7e90c2; --focus: #ffd666; background: #0a0c14; color: #e8ecf8; }
+.vault-panel h2 { color: #f4d98a; }
+.vault-bay { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: end; column-gap: 0.4rem; margin: 0.9rem 0; }
+.vault-bay h3 { margin: 0 0 0.2rem; font-size: 0.9rem; }
+.vault-lamp { width: 2.6rem; grid-row: 1 / span 2; align-self: start; }
+.vault-shelf { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.2rem; }
+.vault-plank { grid-column: 1 / -1; width: 100%; height: 0.55rem; }
+button.vault-case { background: transparent; border: 1px solid transparent; padding: 0; width: 48px; height: 48px; }
+button.vault-case:hover { border-color: #f4d98a; }
+.vault-art { width: 46px; height: 44px; }
