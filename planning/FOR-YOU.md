@@ -676,3 +676,8 @@ Recommended: yes.
 ### Sv2. Live Wikipedia, GBIF and PubChem facts are shown from the saved copy first. Keep?
 
 Recommended: yes.
+
+### CR1. Chronicle: the world mosaic is built as one map. Should I now add the maps of different eras you asked for?
+
+Recommended: yes, a few broad eras with the same simple coloured shapes and no borders, filled by the puzzles you have already solved.
+
