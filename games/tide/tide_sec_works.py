@@ -5,7 +5,7 @@ from tide_coasts import heritage_sites
 from tide_keep import button, has_keep, hget, keep_ids, note, section
 from tide_stories import HERITAGE_STORIES
 from tide_model_coast import (
-    TURBINE_COST, TURBINE_MAX, DRAIN_COST, DRAIN_MAX, PUMP_COST, PUMP_MAX, PUMP_UPKEEP, RAIN_EVERY, SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
+    MEETING_EVERY, MEETING_PLANS, TURBINE_COST, TURBINE_MAX, DRAIN_COST, DRAIN_MAX, PUMP_COST, PUMP_MAX, PUMP_UPKEEP, RAIN_EVERY, SAND_COST, SAND_SEASONS, KING_SURGE_FACTOR, ZONE_DAMAGE_CUT, ZONE_GROWTH_SHARE, HATCHERY_COST, HATCHERY_DIE, HATCHERY_INCOME, HATCHERY_MAX, HATCHERY_SAFE, QUOTA_LEVELS, SEAWEED_COST, SEAWEED_MAX, SEAWEED_UPKEEP, SEAWEED_UPTAKE, STOCK_FULL_CATCH,
 )
 
 
@@ -302,3 +302,26 @@ def retreat_body(state):
 
 
 section("retreat", "works", "Managed retreat: who says what", "Residents, farmers and the council each see the same move differently.", retreat_body)
+
+
+# ---- R4-TI-3 town meeting ------------------------------------------------------
+def meeting_body(state):
+    if locked(state):
+        return locked(state)
+    if not state.meeting_open():
+        return note(f"The next meeting is at the start of Season {(max(state.meeting_number(), 0) + 1) * MEETING_EVERY + 1}. Meetings never block the season.")
+    cards = []
+    for plan_id, (who, words, funds, acidity, walls) in MEETING_PLANS.items():
+        effects = [f"{funds:+d} funds"] + ([f"{acidity:+g} acidity"] if acidity else []) + ([f"+{walls} adaptation"] if walls else [])
+        cards.append(f'<p class="comparison-message"><strong>{who}</strong>: "{words}" ({", ".join(effects)})</p>'
+                     + f'<div class="hb-row">{button("meeting", "pick", f"Back {who.lower()}", arg=plan_id, off=state.funds < -funds)}</div>')
+    return note("The meeting is open. Three groups speak; choose one plan or the compromise.", "reef-warning") + "".join(cards)
+
+
+def meeting_act(state, name, arg):
+    if state.meeting_choose(arg):
+        return f"The town went with {MEETING_PLANS[arg][0].lower()}."
+    return "That plan cannot be chosen now."
+
+
+section("meeting", "works", "Town meeting", "Every five seasons three groups argue for different plans, and you choose.", meeting_body, meeting_act)

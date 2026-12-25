@@ -71,6 +71,17 @@ field("flow", {}, c_amounts())
 field("opening", -1.0, c_float(-1.0, 10**7, -1.0))
 
 
+# R4-TI-3: a town meeting every five seasons. Each plan: (who, what they say, funds, acidity, free wall units).
+MEETING_EVERY = 5
+MEETING_PLANS = {
+    "fishers": ("The fishers", "Let the boats work harder this season. The money pays for everything else.", 45, 1.5, 0),
+    "residents": ("The residents", "Put it into the sea defences. One wall section now, paid from the funds.", -20, 0.0, 1),
+    "stewards": ("The water stewards", "Rest the water. Pay the crews to clear runoff before it reaches the sea.", -30, -2.0, 0),
+    "compromise": ("A compromise", "A little of each: a short extra season for the boats and a runoff clean-up.", 10, -0.5, 0),
+}
+field("met", 0, c_int(0, 10**5))
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -277,6 +288,31 @@ class SettlementCoastMixin:
             f"Farmers: inland fields would be used for the new homes. 'With fishing yield at {self.fish_yield_multiplier() * 100:.0f}% we cannot spare the land.'",
             f"Council: the retreat costs {RETREAT_COST} funds; you have {self.funds:.0f}. 'Cheaper than rebuilding after every storm, but we will be asked why.'",
         ]
+
+    # ---- R4-TI-3 town meeting ----------------------------------------------
+    def meeting_number(self):
+        """1 from season 6, 2 from season 11 and so on; 0 before the first."""
+        return (self.season - 1) // MEETING_EVERY
+
+    def meeting_open(self):
+        return self.extras_ok() and self.meeting_number() > hget(self, "met")
+
+    def meeting_choose(self, plan_id):
+        plan = MEETING_PLANS.get(plan_id)
+        if plan is None or not self.meeting_open():
+            return False
+        who, _words, funds, acidity, walls = plan
+        if funds < 0 and not self.pay(-funds, "Town meeting"):
+            return False
+        if funds > 0:
+            self.funds += funds
+            self.note_spend("Town meeting", -funds)
+        self.acidity = max(0.0, self.acidity + acidity)
+        self.capacity["adaptation"] += walls
+        hset(self, "met", self.meeting_number())
+        self._log_ticker(f"Town meeting: the town went with {who.lower()}.")
+        self._chronicle_event(f"At the town meeting the town chose the plan of {who.lower()}.")
+        return True
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""

@@ -185,3 +185,13 @@ def test_retreat_records_three_points_of_view(game_env):
     expected = state.retreat_voices(5)
     assert [v.split(":")[0] for v in expected] == ["Residents", "Farmers", "Council"]
     assert state.managed_retreat() and state.ticker_log[-3:] == expected
+
+
+def test_town_meeting_opens_every_five_seasons_and_takes_one_choice(game_env):
+    state = game_env.state
+    assert not state.meeting_open()
+    state.season = 6
+    assert state.meeting_open() and state.meeting_choose("stewards") and state.funds == 270
+    assert not state.meeting_open() and not state.meeting_choose("fishers")
+    state.season = 11
+    assert state.meeting_open()
