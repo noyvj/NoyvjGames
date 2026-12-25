@@ -1,5 +1,6 @@
 {
   "changelog": [
+    {"date": "2026-12-25", "entry": "A Venus start on the New Game screen, beside the Mars start: research is paid in Sulfur, three Auto-Scrubbers and two Recyclers are already running, and the first research level opens Earth, the Moon and Mars. In a Mars or Venus start the goals list now points at your home world."},
     {"date": "2026-12-25", "entry": "A More button with many new things: a Why view and bottleneck hints, buy One, Ten or Max, pause on big moments, a trade map and orbital depot, quiet finished worlds, research forks, signature buildings, world themes and resource colours, Wonders, Album, Numbers, Recipes and Mastery collections, relief requests, robots, tales, the Warden, riddle achievements, rescues, signals, sums, transfer windows, tidy plots, a break-it lab, Other Stars, a pen pal and a two-player split by link, three play styles, sitting goals, a Window Seat view, Mars and Quick starts on New Game, and one-word buttons everywhere."},
     {
       "date": "2026-12-25",

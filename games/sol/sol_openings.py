@@ -1,10 +1,17 @@
-"""R4-SO-11 (start on Mars) and R4-PS-9 (the express opening), both picked on the New Game screen. The rules that
+"""R4-SO-11 (start on Mars or Venus) and R4-PS-9 (the express opening), both picked on the New Game screen. The rules that
 differ (home purse, open worlds, first-level research price) live beside `opening` in sol_ft."""
 
 import sol_runstate as runstate
-from sol_ft import OPENINGS, refuse, state, view, world_open
+from sol_ft import HOME_STARTS, OPENINGS, refuse, state, view, world_open
 from sol_rules import PLANETS, RESEARCH_NODES, planet_state, researched_nodes
 from sol_run import _full_render
+
+# R4-SO-11: the fixed starting kits. Mars has stock and one machine; Venus has less stock and more machines already
+# running, so its first choice is Recyclers or more Scrubbers rather than a first machine.
+START_KITS = {
+    "mars": {"resource_count": 40.0, "generator_count": 1, "recycler_count": 1},
+    "venus": {"resource_count": 10.0, "generator_count": 3, "recycler_count": 2},
+}
 
 
 def is_untouched():
@@ -17,16 +24,19 @@ def _start(kind):
     if kind not in OPENINGS or not is_untouched():
         return refuse("An opening is chosen on a new game.")
     state["opening"] = kind
-    if kind == "mars":
-        planet_state["Mars"].update(resource_count=40.0, generator_count=1, recycler_count=1)
+    world = HOME_STARTS.get(kind)
+    if world:
+        planet_state[world].update(START_KITS[kind])
         runstate.any_generator_ever_built = True  # the kit counts: "Off the Grid" is not handed out
-        runstate.unlocked_bodies = {"Mars"}
-        runstate.visited_bodies = {"Mars"}
-        runstate.current_planet = "Mars"
+        runstate.unlocked_bodies = {world}
+        runstate.visited_bodies = {world}
+        runstate.current_planet = world
     else:
         planet_state["Earth"]["resource_count"] = 10.0
     _full_render()
-    return "Mars start: research is paid in Water Ice." if kind == "mars" else "Quick start: follow the coach line."
+    if not world:
+        return "Quick start: follow the coach line."
+    return f"{world} start: research is paid in {PLANETS[world]['resource_name']}."
 
 
 def coach_step():
@@ -50,4 +60,5 @@ def coach_step():
     return f"Research Near Bodies ({done} of {total} nodes). Its last node opens the Moon and Mars."
 
 
-view("openings", lambda: {"opening": state["opening"], "coach": coach_step(), "earth": world_open("Earth")}, start=_start)
+view("openings", lambda: {"opening": state["opening"], "home": HOME_STARTS.get(state["opening"], "Earth"),
+                          "coach": coach_step(), "earth": world_open("Earth")}, start=_start)

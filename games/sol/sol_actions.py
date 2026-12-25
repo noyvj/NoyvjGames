@@ -6,7 +6,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import sol_runstate as runstate
-from sol_ft import factor, home_world, on_world_reset, state as ft_state, world_open
+from sol_ft import HOME_STARTS, factor, home_world, on_world_reset, state as ft_state, world_open
 from sol_charter import stamp_bonus
 from sol_econ import (
     _forget_close_call_history, _recompute_research, fork_swap_cost, _update_travel_progress, _yield_multiplier,
@@ -56,8 +56,8 @@ def research_node_action(node_id):
     if runstate.completed_tiers > before:
         tier = RESEARCH_TIERS[before]
         runstate.unlocked_bodies.update(tier["unlocks"])
-        if ft_state["opening"] == "mars":
-            runstate.unlocked_bodies.add("Earth")  # R4-SO-11: a Mars start reaches Earth with the first level
+        if ft_state["opening"] in HOME_STARTS:
+            runstate.unlocked_bodies.add("Earth")  # R4-SO-11: a Mars or Venus start reaches Earth with the first level
         for body in tier["unlocks"]:
             _note_split(body)
         update_travel_display()

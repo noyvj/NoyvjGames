@@ -14,6 +14,7 @@ import sol_runstate as runstate
 import sol_session
 from sol_achievements import recent_trophies
 from sol_actions import _buy_generator, _buy_recycler, _mine, _travel_to
+from sol_ft import home_world, world_open
 from sol_rules import PLANET_DISPLAY_NAMES, PLANETS, planet_state
 from sol_run import _full_render
 from sol_savestate import serialize_state
@@ -59,9 +60,9 @@ def watch_start():
 
 
 def _next_world(current):
-    open_worlds = [p for p in PLANETS if p == "Earth" or p in runstate.unlocked_bodies]
+    open_worlds = [p for p in PLANETS if world_open(p)]  # a Mars or Venus start has no Earth at first
     if current not in open_worlds:
-        return "Earth"
+        return home_world()
     return open_worlds[(open_worlds.index(current) + 1) % len(open_worlds)]
 
 
