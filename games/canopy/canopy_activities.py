@@ -211,3 +211,62 @@ def camera_snap(index, x, y):
         album[name] = max(stars, album.get(name, 0))
         grove_set("album", album)
     return stars
+
+
+# --- R4-PC-26: the nursery ------------------------------------------------------------------------------------------
+# Planting and tending give you a seedling of that plot's species. Three matching ones merge into a rarer kind (made-up
+# game kinds). No timers, no energy, and nothing is ever taken except by your own merge.
+NURSERY_KINDS = {
+    "standard": ("Forest seedling", "Silver birch", "Ghost birch"),
+    "pine": ("Pine seedling", "Blue pine", "Starlit pine"),
+    "oak": ("Acorn", "Copper oak", "Golden-crown oak"),
+    "orchard": ("Apple pip", "Honey apple", "Moon apple"),
+    "meadow": ("Wildflower seed", "Sky poppy", "Lantern orchid"),
+}
+NURSERY_CAP = 99
+
+
+def _nursery():
+    stored = grove_get("nursery", {})
+    tray = {}
+    for species, names in NURSERY_KINDS.items():
+        counts = stored.get(species) if isinstance(stored.get(species), list) else []
+        tray[species] = [min(NURSERY_CAP, c) if type(c) is int and c > 0 else 0 for c in (counts + [0, 0, 0])[:len(names)]]
+    return tray
+
+
+def nursery_gain(species):
+    tray = _nursery()
+    species = species if species in tray else "standard"
+    tray[species][0] = min(NURSERY_CAP, tray[species][0] + 1)
+    grove_set("nursery", tray)
+
+
+def nursery_merge(species, tier):
+    """Turns three of one kind into one of the next kind."""
+    tray = _nursery()
+    if species not in tray or type(tier) is not int or not 0 <= tier < 2 or tray[species][tier] < 3:
+        return False
+    tray[species][tier] -= 3
+    tray[species][tier + 1] = min(NURSERY_CAP, tray[species][tier + 1] + 1)
+    grove_set("nursery", tray)
+    grove_count("merges")
+    grove_add("rare_kinds", NURSERY_KINDS[species][tier + 1])
+    return True
+
+
+def nursery_json():
+    tray, found = _nursery(), grove_get("rare_kinds", [])
+    return json.dumps({
+        "rows": [{"species": s, "kinds": [{"name": n, "count": tray[s][i], "known": i == 0 or n in found} for i, n in enumerate(names)]}
+                 for s, names in NURSERY_KINDS.items()],
+        "merges": grove_get("merges", 0), "rare": len(found), "rare_total": 2 * len(NURSERY_KINDS),
+    })
+
+
+def _nursery_listener(kind, index):
+    if kind in ("replant", "tend") and type(index) is int and 0 <= index < len(runstate.plots):
+        nursery_gain(runstate.plots[index].species or "standard")
+
+
+event_listeners.append(_nursery_listener)

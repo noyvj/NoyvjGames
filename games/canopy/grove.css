@@ -29,3 +29,5 @@
 .grove-plots { display: grid; gap: 0.25rem; max-width: 340px; }
 .grove-plots .grove-button { margin: 0; padding: 0.2rem; }
 .grove-section { width: 100%; max-width: 420px; align-self: center; }
+.nursery-row { border-bottom: 1px solid rgba(127, 127, 127, 0.3); padding-bottom: 0.3rem; }
+.nursery-kind { font-size: 0.85rem; }
