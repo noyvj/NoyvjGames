@@ -25,5 +25,7 @@ def test_picking_a_look_changes_only_the_page(game_env):
 def test_every_look_has_a_stylesheet_rule():
     assert "looks.css" in page_text("index.html")
     css = (Path(__file__).resolve().parents[1] / "looks.css").read_text(encoding="utf-8")
-    for look in ("amber", "green", "tron"):
+    for look in ("amber", "green", "tron", "blueprint"):
         assert f"#game.look-{look}" in css
+    for plant in ("coal", "gas", "nuclear", "solar", "wind", "hydro", "battery"):
+        assert f".plant-icon--{plant} {{ background" in css
