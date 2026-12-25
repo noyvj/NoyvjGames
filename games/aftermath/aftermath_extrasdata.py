@@ -32,3 +32,22 @@ def goal_rows(unlocked, rank_of, names):
             "done": level >= GOAL_LEVEL, "reward": branch["reward"], "next": step,
         })
     return rows
+
+
+# R4-PA-3: the Memento Cabinet. One keepsake for each kind of event this settlement has come through.
+KEEPSAKES = {
+    "flood": ("Flood marker", "A painted post showing how high the water got."),
+    "heatwave": ("Paper fan", "Folded by hand and passed along the queue at the cool room."),
+    "storm": ("Bent weathervane", "It still points. Nobody is sure at what."),
+    "supply_chain": ("Last full crate", "Labelled 'share this' in marker."),
+    "infrastructure_failure": ("Lantern", "Lit every night the grid was out."),
+    "civil_unrest": ("Meeting bell", "Rung to start the talk that cooled things down."),
+    "heat_mortality": ("Stopped clock", "Set to the hour the neighbours started checking on each other."),
+}
+
+
+def cabinet_rows(faced):
+    """The cabinet's shelves: owned keepsakes show their name and story, the rest only name the event that leaves them."""
+    rows = [{"id": key, "owned": key in faced, "name": name, "story": story} for key, (name, story) in KEEPSAKES.items()]
+    owned = sum(1 for row in rows if row["owned"])
+    return {"items": rows, "owned": owned, "of": len(rows), "percent": round(100 * owned / len(rows))}

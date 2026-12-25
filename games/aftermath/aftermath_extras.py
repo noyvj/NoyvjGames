@@ -3,8 +3,8 @@
 import json
 
 import aftermath_runstate as runstate
-from aftermath_extrasdata import goal_rows
-from aftermath_rules import SKILLS
+from aftermath_extrasdata import cabinet_rows, goal_rows
+from aftermath_rules import EVENT_LABEL, SKILLS
 from aftermath_skillmap import skill_rank
 
 
@@ -13,6 +13,15 @@ def _goals():
     return goal_rows(runstate.skill_tree.unlocked, skill_rank, names)
 
 
+def _cabinet():
+    faced = set(runstate.legacy_events)
+    faced.update(entry.get("type") for entry in runstate.run.event_log if isinstance(entry, dict))
+    cabinet = cabinet_rows(faced)
+    for item in cabinet["items"]:
+        item["event"] = EVENT_LABEL[item["id"]]
+    return cabinet
+
+
 def extras_state():
     """Everything the More to do panel shows, as one JSON string."""
-    return json.dumps({"goals": _goals()})
+    return json.dumps({"goals": _goals(), "cabinet": _cabinet()})

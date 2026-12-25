@@ -24,3 +24,13 @@ def test_a_branch_reaches_five_through_ranks(game_env):
         {"early_warning", "climate_hardening"}, lambda skill: 3,
         {skill: skill for b in aftermath_extrasdata.GOAL_BRANCHES.values() for skill in b["skills"]})
     assert rows[0]["done"] and rows[0]["level"] == 5 and "Aurora sky" in rows[0]["next"]
+
+
+def test_the_cabinet_fills_from_events_this_settlement_has_faced(game_env):
+    empty = _extras(game_env)["cabinet"]
+    assert empty["owned"] == 0 and empty["of"] == len(game_env.module.EVENT_LABEL) and empty["percent"] == 0
+    game_env.module.legacy_events.add("storm")
+    game_env.resolve_event()
+    after = _extras(game_env)["cabinet"]
+    owned = {item["id"] for item in after["items"] if item["owned"]}
+    assert owned == {"storm", "flood"} and after["percent"] == round(200 / after["of"])

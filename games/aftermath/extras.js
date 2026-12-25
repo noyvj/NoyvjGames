@@ -160,6 +160,51 @@
     },
   });
 
+  // Low-poly keepsakes: flat polygons only, drawn once per shelf.
+  const KEEPSAKE_ART = {
+    flood: [["#7a5a3a", "22,6 26,6 27,42 21,42"], ["#e8e2d0", "22,14 26,14 26,17 22,17"], ["#e8e2d0", "22,24 26,24 26,27 22,27"], ["#4a86c8", "6,38 16,34 26,39 36,34 42,38 42,44 6,44"]],
+    heatwave: [["#e07a4a", "24,34 6,18 14,10"], ["#f0a060", "24,34 14,10 24,7"], ["#e07a4a", "24,34 24,7 34,10"], ["#f0a060", "24,34 34,10 42,18"], ["#8a5a3a", "22,34 26,34 25,43 23,43"]],
+    storm: [["#8c98a8", "23,14 25,14 25,44 23,44"], ["#c9a24a", "6,18 30,10 30,22"], ["#e0c060", "30,15 42,9 39,17 44,23"]],
+    supply_chain: [["#a8743c", "8,18 24,10 40,18 24,26"], ["#8a5c2c", "8,18 24,26 24,44 8,36"], ["#704a24", "40,18 24,26 24,44 40,36"]],
+    infrastructure_failure: [["#5a6478", "18,10 30,10 34,16 14,16"], ["#ffd56a", "16,16 32,16 34,36 14,36"], ["#fff0b8", "21,20 27,20 28,32 20,32"], ["#5a6478", "13,36 35,36 31,43 17,43"]],
+    civil_unrest: [["#c9a24a", "24,8 33,18 37,34 11,34 15,18"], ["#e0c060", "24,8 24,34 15,34 18,18"], ["#8a6a2a", "8,34 40,34 40,38 8,38"], ["#8a6a2a", "21,38 27,38 24,44"]],
+    heat_mortality: [["#d8dde8", "24,6 40,15 40,33 24,42 8,33 8,15"], ["#aab4c8", "24,6 24,24 8,15"], ["#2a3040", "23,12 25,12 25,25 23,25"], ["#2a3040", "24,23 34,29 33,31 23,25"]],
+  };
+  function art(id, owned) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 48 48");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "af-art" + (owned ? "" : " af-art--missing"));
+    (KEEPSAKE_ART[id] || []).forEach(function (part) {
+      const shape = document.createElementNS(ns, "polygon");
+      shape.setAttribute("points", part[1]);
+      shape.setAttribute("fill", owned ? part[0] : "#3a4354");
+      svg.appendChild(shape);
+    });
+    return svg;
+  }
+
+  api.addTab({
+    id: "cabinet",
+    label: "Keepsakes",
+    badge: function (data) { return " " + data.cabinet.percent + "%"; },
+    draw: function (host, data) {
+      const c = data.cabinet;
+      host.appendChild(el("p", "", "Memento Cabinet: " + c.owned + " of " + c.of + " (" + c.percent + "%). Each kind of event you come through leaves one."));
+      const shelf = el("ul", "af-shelf");
+      c.items.forEach(function (item) {
+        const slot = el("li", item.owned ? "" : "af-slot--empty");
+        slot.appendChild(art(item.id, item.owned));
+        slot.appendChild(el("strong", "", item.owned ? item.name : "Empty shelf"));
+        slot.appendChild(el("span", "", item.owned ? item.story : "Left by: " + item.event
+          + (item.id === "heat_mortality" ? " (Heat season scenario)" : "")));
+        shelf.appendChild(slot);
+      });
+      host.appendChild(shelf);
+    },
+  });
+
   V.onUpdate(function () { refresh(); });
   refresh();
 })();
