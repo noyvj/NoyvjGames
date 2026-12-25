@@ -138,6 +138,27 @@ DRAIN_BOOST_SHARE = 0.7
 field("drain_boost", False, c_bool)
 
 
+# R4-PI-23: harbour residents. Gifts cost a little; a favourite counts double, a hated thing sets you back.
+GIFT_COST, FRIEND_PERK_AT, FRIEND_MAX = 10, 5, 8
+GIFTS = ("Fresh bread", "Sea glass", "Coil of rope", "Jar of honey", "Old almanac", "Smoked fish", "Wildflowers", "Lamp oil")
+RESIDENTS = {
+    "ada": {"name": "Ada, the net mender", "love": "Coil of rope", "like": ("Lamp oil", "Fresh bread"), "hate": "Smoked fish",
+            "hints": ("'My hands are never idle. Something to tie with is never wasted.'", "'I smell fish all day. Spare me it at night.'"),
+            "perk": "output earns 5% more"},
+    "bram": {"name": "Bram, the mason", "love": "Jar of honey", "like": ("Fresh bread", "Wildflowers"), "hate": "Sea glass",
+             "hints": ("'A sweet thing on a cold wall. That is living.'", "'Do not bring me glass. I spend my days picking it out of mortar.'"),
+             "perk": "adaptation costs 10% less"},
+    "cleo": {"name": "Cleo, the teacher", "love": "Old almanac", "like": ("Sea glass", "Wildflowers"), "hate": "Lamp oil",
+             "hints": ("'Old tables of tides and moons. The children love to check them.'", "'The smell of lamp oil gives me a headache.'"),
+             "perk": "the school's runoff patrol takes up 0.3 acidity a season"},
+    "dov": {"name": "Dov, the fisher", "love": "Smoked fish", "like": ("Lamp oil", "Coil of rope"), "hate": "Old almanac",
+            "hints": ("'Someone else's smoking recipe? I will take that every time.'", "'Do not hand me a book full of tides. I live them.'"),
+            "perk": "storm surges are 5% weaker"},
+}
+field("friends", {}, c_counts(set(RESIDENTS), 0, FRIEND_MAX))
+field("gifted", {}, c_counts(set(RESIDENTS), 0, 10**5))
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -162,11 +183,13 @@ class SettlementCoastMixin:
         return QUOTA_LEVELS[hget(self, "quota")][1] * self.stock_factor()
 
     def coast_income_factor(self):
-        return COLD_STORE_INCOME if self.has_upgrade("fleet") else 1.0
+        factor = COLD_STORE_INCOME if self.has_upgrade("fleet") else 1.0
+        return factor * 1.05 if self.has_perk("ada") else factor
 
     def coast_acidity_uptake(self):
         uptake = hget(self, "seaweed") * SEAWEED_UPTAKE
-        return uptake + BREAKWATER_UPTAKE if self.has_upgrade("reef") else uptake
+        uptake += BREAKWATER_UPTAKE if self.has_upgrade("reef") else 0.0
+        return uptake + 0.3 if self.has_perk("cleo") else uptake
 
     def coast_damage_factor(self):
         return 1.0 - ZONE_DAMAGE_CUT if hget(self, "zoning") else 1.0
@@ -175,6 +198,8 @@ class SettlementCoastMixin:
         factor = STONE_TOE_SURGE if self.has_upgrade("seawall") else 1.0
         if hget(self, "drain_boost"):
             factor *= DRAIN_BOOST_SHARE
+        if self.has_perk("dov"):
+            factor *= 0.95
         if hget(self, "warden") == "repair":
             factor *= WARDEN_SURGE
         wait = self.seasons_until_storm()
@@ -454,6 +479,32 @@ class SettlementCoastMixin:
             return False
         hset(self, "drain_boost", False)
         return True
+
+    # ---- R4-PI-23 residents --------------------------------------------------
+    def friendship(self, who):
+        return hget(self, "friends").get(who, 0)
+
+    def has_perk(self, who):
+        return self.friendship(who) >= FRIEND_PERK_AT
+
+    def give_gift(self, who, gift):
+        """+2 for the favourite, +1 for a liked thing, -1 for the hated one, 0 otherwise. One gift a season each."""
+        person = RESIDENTS.get(who)
+        if person is None or gift not in GIFTS or not self.extras_ok() or hget(self, "gifted").get(who) == self.season:
+            return None
+        if not self.pay(GIFT_COST, "Gifts"):
+            return None
+        change = 2 if gift == person["love"] else 1 if gift in person["like"] else -1 if gift == person["hate"] else 0
+        had_perk = self.has_perk(who)
+        friends = hget(self, "friends")
+        friends[who] = max(0, min(FRIEND_MAX, self.friendship(who) + change))
+        hset(self, "friends", {k: v for k, v in friends.items() if v})
+        gifted = hget(self, "gifted")
+        gifted[who] = self.season
+        hset(self, "gifted", gifted)
+        if self.has_perk(who) and not had_perk:
+            self._log_ticker(f"{person['name']} is a real friend now: {person['perk']}.")
+        return change
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""

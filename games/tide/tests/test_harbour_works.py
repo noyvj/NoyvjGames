@@ -381,3 +381,15 @@ def test_chart_look_marks_the_coast_and_draws_a_compass(game_env):
     click(game_env, "chart:toggle")
     assert "coastline-grid--chart" in game_env.elements["coastline-grid"].className
     assert "compass-rose" in game_env.elements["hb-chart-body"].innerHTML
+
+
+def test_gifts_build_friendship_to_a_perk(game_env):
+    m, state = game_env.module, game_env.state
+    assert state.give_gift("bram", "Sea glass") == -1 and state.friendship("bram") == 0
+    assert state.give_gift("bram", "Jar of honey") is None  # one a season
+    for _ in range(3):
+        state.season += 1
+        assert state.give_gift("bram", "Jar of honey") == 2
+    assert state.has_perk("bram") and state.invest_cost("adaptation") == 27
+    m.render()
+    assert "Perk active" in game_env.elements["hb-residents-body"].innerHTML

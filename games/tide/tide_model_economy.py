@@ -90,6 +90,8 @@ class SettlementEconomyMixin:
             factor *= 1 - DOMINO_DISCOUNT
         if category == "adaptation" and "engineer" in self.crew:  # GD-11
             factor *= 1 - ENGINEER_DISCOUNT
+        if category == "adaptation" and self.has_perk("bram"):  # R4-PI-23
+            factor *= 0.9
         return int(math.ceil(base * factor)) if factor != 1.0 else base
 
     def balance_multiplier(self):
