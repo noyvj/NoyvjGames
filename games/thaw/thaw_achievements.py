@@ -109,21 +109,24 @@ ACHIEVEMENT_CHECKS = {
     ),
 }
 
+def _dampening_percent():
+    """Whole per cent of dampening built, rounded down (the 1e-6 absorbs float error such as 56.999999999)."""
+    return min(100, int(region.feedback_dampening_fraction() * 100 + 1e-6))
+
+
 # Progress readouts, only for achievements with a genuine numeric scale-up
 # — a one-shot milestone (e.g. "witness the tipping point") gets no
 # progress row at all, the honest shape for it per the design doc.
 ACHIEVEMENT_PROGRESS = {
     "triple_threat": lambda: (_invested_count(), len(CATEGORIES)),
-    "quarter_dampening": lambda: (min(100, round(region.feedback_dampening_fraction() * 100)), 25),
-    "half_dampening": lambda: (min(100, round(region.feedback_dampening_fraction() * 100)), 50),
-    "max_dampening": lambda: (
-        min(100, round(region.feedback_dampening_fraction() * 100)),
-        round(MAX_FEEDBACK_DAMPENING * 100),
-    ),
-    "degree_saved_5": lambda: (max(0, min(5, round(region.temperature_saved()))), 5),
-    "degree_saved_10": lambda: (max(0, min(10, round(region.temperature_saved()))), 10),
-    "degree_saved_20": lambda: (max(0, min(20, round(region.temperature_saved()))), 20),
-    "well_funded": lambda: (max(0, min(WELL_FUNDED_TARGET, round(region.funds))), WELL_FUNDED_TARGET),
+    "quarter_dampening": lambda: (_dampening_percent(), 25),
+    "half_dampening": lambda: (_dampening_percent(), 50),
+    "max_dampening": lambda: (_dampening_percent(), round(MAX_FEEDBACK_DAMPENING * 100)),
+    # int(), not round(): 4.6 degrees saved must not read "5 of 5" on a card that is still locked.
+    "degree_saved_5": lambda: (max(0, min(5, int(region.temperature_saved()))), 5),
+    "degree_saved_10": lambda: (max(0, min(10, int(region.temperature_saved()))), 10),
+    "degree_saved_20": lambda: (max(0, min(20, int(region.temperature_saved()))), 20),
+    "well_funded": lambda: (max(0, min(WELL_FUNDED_TARGET, int(region.funds))), WELL_FUNDED_TARGET),
     "long_haul": lambda: (min(region.round_number, LONG_HAUL_ROUND_TARGET), LONG_HAUL_ROUND_TARGET),
     # G-27: three more with a real numeric scale.
     "slow_burn": lambda: (

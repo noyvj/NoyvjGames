@@ -45,9 +45,9 @@
   window.thawCompare = function (accelerationFactor) {
     const key = Math.round(accelerationFactor * 100) / 100;
     const hit = cache.get(key);
+    if (hit && hit.pending) return; // the answer is on its way
     if (hit && Date.now() - hit.at < 60000) { show(hit.text); return; }
-    if (hit) return; // in flight
-    cache.set(key, { at: Date.now(), text: null });
+    cache.set(key, { at: Date.now(), text: null, pending: true });
     fetch(`${API_BASE}/stats/games/thaw/percentile?field=region.average_acceleration_factor&value=${key}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {

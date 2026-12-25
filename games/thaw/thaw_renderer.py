@@ -294,7 +294,10 @@ def render():
     # G10: one combined tooltip covering all three managed regions, each
     # with its projected temperature after the coming round.
     if previews_hidden():  # GG-23 (or a ladder challenge's blind stretch): no preview at all
-        document.getElementById("advance-round-button").title = "Hard mode: no preview of the next round."
+        document.getElementById("advance-round-button").title = (
+            "Hard mode: no preview of the next round." if runstate.hard_mode
+            else "This challenge starts blind: no preview of the next round yet."
+        )
         document.getElementById("easy-preview").innerText = ""
     else:
         document.getElementById("advance-round-button").title = "\n".join(

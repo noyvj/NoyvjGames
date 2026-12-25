@@ -14,8 +14,19 @@ Not a bug: the smoke test's "carbon_ledger is negative" (grants are negative by 
 Fixed: a preset stopped after one unit when a ladder rule closed one of its categories; preset previews and the spend
 confirmation ignored the unit cap and the round number; the forecast planner ignored loadout and Station dampening;
 the replay measured round 1 from 0 on a warm start; a saved log's region name reached the page unescaped.
-Read closely: model, handlers, mechanics, timeline, loading, events, presets. The drawing modules and page scripts
-were only skimmed.
+Second pass (the drawing modules and page scripts), fixed, tests in `tests/test_view_fixes.py` and
+`tests/test_community_compare_browser.py`:
+- The spoken round summary and the run-overlay wording ignored the chosen temperature unit.
+- A ladder challenge's blind stretch told the player "Hard mode" was on.
+- Rate inspector: with the Gambler loadout the rows did not add up to the total; a loadout or Station head start was
+  called a policy stance; the sensor puzzle's bonus was called an emergency rescue.
+- Achievement cards rounded progress up, so a locked card could read "5 of 5".
+- The community comparison vanished after its answer was a minute old (never fetched again).
+- The run report's PNG export never released its temporary object URL.
+
+Read: every `thaw_*.py` view module and every page script except `tutorial-steps.js`.
+Left: a failed Cold Case comparison is not retried until reload; a hand-edited Desktop layout preference of the
+wrong type would stop that Desktop script (no save or normal use can produce one).
 
 Owner questions (left as they are):
 1. After a run is over, the focus view's Invest buttons are disabled but the main and Region B/C ones are not.
