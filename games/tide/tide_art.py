@@ -1,5 +1,7 @@
 """Harbour views drawn as SVG from the live settlement: Lighthouse Night (R4-PI-1) and the cross-section (R4-PI-15)."""
 
+import tide_runstate as runstate
+from tide_almanac import planner_plan, project_plan
 from tide_harbour import DECORATORS
 from tide_rules import COASTLINE_COLS, COASTLINE_ROWS
 from tide_keep import button, c_bool, field, hget, hset, note, section
@@ -112,3 +114,45 @@ def decorate_coast(state):
 
 
 DECORATORS.append(decorate_coast)
+
+
+# ---- R4-PI-19 harbour watch: the saved plan as a slow sunrise to sunset --------
+_watch = {"on": False, "run": 0}
+WATCH_SECONDS_PER_STEP = 6
+
+
+def lapse_points():
+    """The Season Planner's staged plan run on a copy of the town (nothing is spent)."""
+    return project_plan(planner_plan, runstate.planner_length)
+
+
+def lapse_line(point):
+    start = "Now" if point["step"] == 0 else f"Planned season {point['step']}"
+    return (f"{start}: {point['rows_dry']} rows dry, fishing yield {point['fish_yield'] * 100:.0f}%, "
+            f"acidity {point['acidity']:.1f}, funds {point['funds']:.0f}.")
+
+
+def watch_body(state):
+    start = button("lapse", "toggle", "Stop watching" if _watch["on"] else "Watch the day", pressed=_watch["on"])
+    empty = not any(any(season.values()) for season in planner_plan[: runstate.planner_length])
+    hint = note("Your Season Planner plan is empty, so this shows the town just waiting.") if empty else ""
+    if not _watch["on"]:
+        return note("Stages a plan in the Season Planner, then watch it unfold slowly here. Nothing is spent.") + f'<div class="hb-row">{start}</div>' + hint
+    points = lapse_points()
+    total = len(points) * WATCH_SECONDS_PER_STEP
+    lines = "".join(f'<li style="animation-delay:{i * WATCH_SECONDS_PER_STEP}s">{lapse_line(p)}</li>' for i, p in enumerate(points))
+    rise = "".join(
+        f'<span class="lapse-water" style="height:{max(6, 100 - p["rows_dry"] * 14)}%;animation-delay:{i * WATCH_SECONDS_PER_STEP}s"></span>'
+        for i, p in enumerate(points))
+    return (f'<div class="lapse-sky lapse-run-{_watch["run"] % 2}" style="animation-duration:{total}s" aria-hidden="true">'
+            f'<span class="lapse-sun" style="animation-duration:{total}s"></span>{rise}</div>'
+            f'<ol class="lapse-lines" aria-live="polite">{lines}</ol><div class="hb-row">{start}</div>' + hint)
+
+
+def watch_act(state, name, arg):
+    _watch["on"] = not _watch["on"]
+    _watch["run"] += 1
+    return "Watching the planned day." if _watch["on"] else "Stopped watching."
+
+
+section("lapse", "views", "Harbour watch", "Your planned seasons pass from sunrise to sunset. Calm, and nothing to do.", watch_body, watch_act)

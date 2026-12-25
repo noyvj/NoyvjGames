@@ -58,3 +58,15 @@ html[data-reduced-motion="true"] .night-beam { animation: none; }
 .drain-cell--4 { border-style: ridge !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #b02a37; }
 .drain-cell--5 { border-style: groove !important; border-width: 4px !important; box-shadow: inset 0 0 0 2px #555; }
 .hb-scroll { overflow-x: auto; max-width: 100%; }
+
+/* R4-PI-19 harbour watch */
+.lapse-sky { position: relative; height: 8rem; overflow: hidden; border-radius: 0.4rem; border: 1px solid currentColor; animation: lapse-day linear forwards; background: #f6c58f; }
+@keyframes lapse-day { 0% { background-color: #f6a672; } 25% { background-color: #a9d8ff; } 70% { background-color: #8fc8f5; } 90% { background-color: #e8825a; } 100% { background-color: #2b2350; } }
+.lapse-sun { position: absolute; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #ffe27a; left: 0; top: 80%; animation: lapse-sun linear forwards; }
+@keyframes lapse-sun { 0% { left: 2%; top: 75%; } 50% { left: 47%; top: 8%; } 100% { left: 90%; top: 80%; } }
+.lapse-water { position: absolute; left: 0; bottom: 0; width: 100%; background: #1d5f8a; opacity: 0; animation: lapse-show 1.5s ease forwards; }
+.lapse-lines li { opacity: 0; animation: lapse-show 1.5s ease forwards; }
+@keyframes lapse-show { to { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) { .lapse-sky, .lapse-sun { animation: none; } .lapse-lines li, .lapse-water { animation: none; opacity: 0.9; } }
+html[data-reduced-motion="true"] .lapse-sky, html[data-reduced-motion="true"] .lapse-sun { animation: none; }
+html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true"] .lapse-water { animation: none; opacity: 0.9; }

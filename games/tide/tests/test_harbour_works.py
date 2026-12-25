@@ -365,3 +365,13 @@ def test_every_saboteur_case_has_exactly_one_boat_breaking_the_rule(game_env):
         assert breakers == [culprit]
     click(game_env, "saboteur:name", str(m.case_records(0)[0]))
     assert "0" in m.keep_ids("saboteur")
+
+
+def test_harbour_watch_plays_the_plan_without_spending(game_env):
+    m, state = game_env.module, game_env.state
+    m.planner_plan[0]["adaptation"] = 2
+    click(game_env, "lapse:toggle")
+    html = game_env.elements["hb-lapse-body"].innerHTML
+    assert "Planned season 1" in html and "lapse-sun" in html
+    assert state.funds == 300 and state.season == 1 and m.runstate.state is state
+    m.planner_plan[0]["adaptation"] = 0
