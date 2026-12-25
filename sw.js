@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 218;
+const SW_VERSION = 219;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -278,10 +278,13 @@ const PRECACHE_URLS = [
   "shared/skill-tree.js",
   "shared/skill-tree.css",
   "games/canopy/levels.json",
+  "games/grid/modules.json",
   "games/grid/data/components.json",
   "games/grid/index.html",
   "games/grid/style.css",
   "games/grid/game.py",
+  "games/grid/grid_packs.py",
+  "games/grid/grid_savecheck.py",
   "games/grid/grid_continent.py",
   "games/grid/grid_continent_ui.py",
   "games/grid/grid_fault.py",

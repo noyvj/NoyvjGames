@@ -1907,7 +1907,7 @@
     },
     {
      "path": "games/grid/boot.js",
-     "bytes": 10567,
+     "bytes": 9176,
      "precached": true
     },
     {
@@ -1967,7 +1967,7 @@
     },
     {
      "path": "games/grid/game.py",
-     "bytes": 17409,
+     "bytes": 17791,
      "precached": true
     },
     {
@@ -2037,7 +2037,7 @@
     },
     {
      "path": "games/grid/grid_callouts.py",
-     "bytes": 9340,
+     "bytes": 9185,
      "precached": true
     },
     {
@@ -2062,7 +2062,7 @@
     },
     {
      "path": "games/grid/grid_career_data.py",
-     "bytes": 14478,
+     "bytes": 14605,
      "precached": true
     },
     {
@@ -2123,12 +2123,14 @@
     {
      "path": "games/grid/grid_coop.py",
      "bytes": 2923,
-     "precached": true
+     "precached": true,
+     "pack": "two-operators-rules"
     },
     {
      "path": "games/grid/grid_coop_ui.py",
-     "bytes": 4601,
-     "precached": true
+     "bytes": 4568,
+     "precached": true,
+     "pack": "two-operators"
     },
     {
      "path": "games/grid/grid_crew.py",
@@ -2137,8 +2139,9 @@
     },
     {
      "path": "games/grid/grid_curve.py",
-     "bytes": 4837,
-     "precached": true
+     "bytes": 4733,
+     "precached": true,
+     "pack": "solar-curve"
     },
     {
      "path": "games/grid/grid_custom.py",
@@ -2157,12 +2160,12 @@
     },
     {
      "path": "games/grid/grid_daily_ui.py",
-     "bytes": 5417,
+     "bytes": 5290,
      "precached": true
     },
     {
      "path": "games/grid/grid_deck.py",
-     "bytes": 5566,
+     "bytes": 6635,
      "precached": true
     },
     {
@@ -2212,12 +2215,12 @@
     },
     {
      "path": "games/grid/grid_files.py",
-     "bytes": 2681,
+     "bytes": 2673,
      "precached": true
     },
     {
      "path": "games/grid/grid_fleet.py",
-     "bytes": 7768,
+     "bytes": 7804,
      "precached": true
     },
     {
@@ -2232,18 +2235,19 @@
     },
     {
      "path": "games/grid/grid_handlers_panels.py",
-     "bytes": 14750,
+     "bytes": 14872,
      "precached": true
     },
     {
      "path": "games/grid/grid_handlers_play.py",
-     "bytes": 15416,
+     "bytes": 15077,
      "precached": true
     },
     {
      "path": "games/grid/grid_haunt.py",
      "bytes": 6597,
-     "precached": true
+     "precached": true,
+     "pack": "haunted-substation"
     },
     {
      "path": "games/grid/grid_help.py",
@@ -2257,7 +2261,7 @@
     },
     {
      "path": "games/grid/grid_loading.py",
-     "bytes": 5796,
+     "bytes": 5513,
      "precached": true
     },
     {
@@ -2302,12 +2306,17 @@
     },
     {
      "path": "games/grid/grid_note.py",
-     "bytes": 1758,
+     "bytes": 1753,
      "precached": true
     },
     {
      "path": "games/grid/grid_orders.py",
      "bytes": 4678,
+     "precached": true
+    },
+    {
+     "path": "games/grid/grid_packs.py",
+     "bytes": 2434,
      "precached": true
     },
     {
@@ -2362,7 +2371,7 @@
     },
     {
      "path": "games/grid/grid_ribbon.py",
-     "bytes": 3898,
+     "bytes": 3726,
      "precached": true
     },
     {
@@ -2377,7 +2386,7 @@
     },
     {
      "path": "games/grid/grid_runs.py",
-     "bytes": 7940,
+     "bytes": 8220,
      "precached": true
     },
     {
@@ -2401,8 +2410,13 @@
      "precached": true
     },
     {
+     "path": "games/grid/grid_savecheck.py",
+     "bytes": 3967,
+     "precached": true
+    },
+    {
      "path": "games/grid/grid_savegame.py",
-     "bytes": 24539,
+     "bytes": 24729,
      "precached": true
     },
     {
@@ -2418,12 +2432,14 @@
     {
      "path": "games/grid/grid_script.py",
      "bytes": 3622,
-     "precached": true
+     "precached": true,
+     "pack": "storm-scripts-rules"
     },
     {
      "path": "games/grid/grid_script_ui.py",
      "bytes": 3129,
-     "precached": true
+     "precached": true,
+     "pack": "storm-scripts"
     },
     {
      "path": "games/grid/grid_seasons.py",
@@ -2503,17 +2519,20 @@
     {
      "path": "games/grid/grid_terminal.py",
      "bytes": 4959,
-     "precached": true
+     "precached": true,
+     "pack": "terminal"
     },
     {
      "path": "games/grid/grid_tiles.py",
      "bytes": 3139,
-     "precached": true
+     "precached": true,
+     "pack": "rule-tiles-rules"
     },
     {
      "path": "games/grid/grid_tiles_ui.py",
      "bytes": 3457,
-     "precached": true
+     "precached": true,
+     "pack": "rule-tiles"
     },
     {
      "path": "games/grid/grid_timeline.py",
@@ -2567,7 +2586,7 @@
     },
     {
      "path": "games/grid/grid_works.py",
-     "bytes": 8119,
+     "bytes": 8161,
      "precached": true
     },
     {
@@ -2577,7 +2596,7 @@
     },
     {
      "path": "games/grid/index.html",
-     "bytes": 68615,
+     "bytes": 68717,
      "precached": true
     },
     {
@@ -2597,7 +2616,7 @@
     },
     {
      "path": "games/grid/mobile-gauges.js",
-     "bytes": 6495,
+     "bytes": 6665,
      "precached": true
     },
     {
@@ -2628,6 +2647,11 @@
     {
      "path": "games/grid/mobile.css",
      "bytes": 8278,
+     "precached": true
+    },
+    {
+     "path": "games/grid/modules.json",
+     "bytes": 1583,
      "precached": true
     },
     {
@@ -2662,7 +2686,7 @@
     },
     {
      "path": "games/grid/pc.html",
-     "bytes": 76174,
+     "bytes": 76276,
      "precached": true
     },
     {
@@ -2697,7 +2721,7 @@
     },
     {
      "path": "games/grid/style-1-base.css",
-     "bytes": 16339,
+     "bytes": 16486,
      "precached": true
     },
     {
@@ -2712,7 +2736,7 @@
     },
     {
      "path": "games/grid/style-4-rounds.css",
-     "bytes": 10075,
+     "bytes": 9776,
      "precached": true
     },
     {
@@ -2870,6 +2894,16 @@
     {
      "path": "shared/layout-pref.js",
      "bytes": 2407,
+     "precached": true
+    },
+    {
+     "path": "shared/lazy-packs.css",
+     "bytes": 3563,
+     "precached": true
+    },
+    {
+     "path": "shared/lazy-packs.js",
+     "bytes": 32236,
      "precached": true
     },
     {
@@ -3080,7 +3114,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15698604,
+   "bytes": 15742240,
    "bytes_complete": true
   },
   "tide": {
