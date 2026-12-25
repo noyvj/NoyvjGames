@@ -315,3 +315,25 @@ def test_world_mosaic(base, width, height):
         page.locator("#mosaic-panel").screenshot(path="/private/tmp/claude-501/-Users-alexhart-BCM-Project-folder-bcm206/16b56002-fd33-4675-b592-acdd8a6adbd3/scratchpad/mosaic%d.png" % width)
         assert no_sideways_scroll(page) and page.page_errors == []
         browser.close()
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_archivist(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#archivist-toggle-button")
+        assert page.locator(".archivist-lamp").count() == 1
+        page.locator("#archivist-body .class-options button").first.click()
+        assert page.locator("#archivist-body .scrap").count() == 5
+        for _try in range(30):
+            left = page.locator("#archivist-body .scrap")
+            if left.count() == 0:
+                break
+            left.first.click()
+            gaps = page.locator("#archivist-body .pair-slots button:not([disabled])")
+            gaps.nth(_try % gaps.count()).click()
+        assert "Shelves restored: 1 of" in page.inner_text("#archivist-body")
+        assert "Sources (" in page.inner_text("#archivist-body")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

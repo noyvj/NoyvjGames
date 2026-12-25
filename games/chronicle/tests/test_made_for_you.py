@@ -7,6 +7,7 @@ from pathlib import Path
 import play
 import progress
 import puzzles
+import scraps
 import tree
 from core import S
 from puzzle import Rng
@@ -422,3 +423,43 @@ def test_every_solved_puzzle_lays_one_tile(p, g, sample):
     page = (GAME_DIR / "app-31-mosaic.js").read_text()
     land = re.findall(r'^    "([.#]{24})",$', page, re.M)
     assert len(land) == 11 and 50 <= sum(row.count("#") for row in land) <= 130
+
+
+# ---- CLP-3: the archivist's shelves ----------------------------------------------------------------------------------
+
+def mend(p, sample):
+    board = S["boards"]["scraps"]
+    pieces = scraps.tear(sample.date_claim(board["event"])["text"])
+    for slot in range(5):
+        have = p.call("boot")["view"]["scraps"]["open"]["scraps"]
+        n = next(s["n"] for s in have if s["text"] == pieces[slot])
+        r = p.call("scraps_place", scrap=n, slot=slot)
+    return r["view"]
+
+
+def test_every_record_tears_into_five_scraps_that_join_back(sample):
+    for event_id in sample.event_ids("event"):
+        text = sample.date_claim(event_id)["text"]
+        pieces = scraps.tear(text)
+        assert len(pieces) == 5 and all(pieces) and " ".join(pieces) == " ".join(text.split())
+
+
+def test_a_shelf_opens_only_for_a_found_moment_and_is_mended_once(p, g, sample):
+    v = p.call("boot")["view"]["scraps"]
+    assert [s["state"] for s in v["shelves"]] == ["waiting"] * 3
+    assert p.call("scraps_open", shelf="s1")["ok"] is False
+    S["sets"][sample.id]["learned"].add("e-louisiana")
+    v = p.call("scraps_open", shelf="s1")["view"]["scraps"]["open"]
+    assert v["placed"] == 0 and v["record"] is None and len(v["scraps"]) == 5 and S["boards"]["scraps"]["event"] == "e-louisiana"
+    wrong = next(s["n"] for s in v["scraps"] if s["text"] != scraps.tear(sample.date_claim("e-louisiana")["text"])[0])
+    r = p.call("scraps_place", scrap=wrong, slot=0)["view"]["scraps"]["open"]
+    assert "slides back" in r["message"] and r["placed"] == 0 and len(r["scraps"]) == 5
+    view = mend(p, sample)
+    assert view["scraps"]["open"]["record"]["sources"] and view["scraps"]["restored"] == 1
+    assert view["understood"]["counts"]["scraps"] == 1 and view["solves"] == 1
+    S["sets"][sample.id]["learned"].add("e-washington-oath")          # an earlier moment does not undo the mending
+    saved = state_json(g)
+    reload(g, saved)
+    v = p.call("scraps_open", shelf="s1")["view"]["scraps"]
+    assert v["shelves"][0]["state"] == "restored" and v["open"]["placed"] == 5 and v["restored"] == 1
+    assert S["boards"]["scraps"]["event"] == "e-louisiana"

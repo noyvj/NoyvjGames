@@ -87,3 +87,9 @@ button.dig-tile:hover { border-color: var(--hover-edge); }
 #tree-lens { overflow-wrap: anywhere; }
 .mosaic-art { width: 100%; max-width: 46rem; height: auto; display: block; margin: 0.4rem 0; background: #16263f; border-radius: 10px; }
 .mosaic-empty { fill: none; stroke: #46608f; stroke-width: 0.6; }
+.archivist-top { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.archivist-lamp { width: 5rem; height: auto; flex: none; }
+.archivist-line { font-style: italic; margin: 0; flex: 1 1 10rem; }
+.scrap-pile { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.scrap-pile button.scrap { border-style: dashed; border-radius: 2px 10px 3px 8px; text-align: left; overflow-wrap: anywhere; }
+.scrap-pile button.scrap[aria-pressed="true"] { border-style: solid; outline: 3px solid var(--focus); }
