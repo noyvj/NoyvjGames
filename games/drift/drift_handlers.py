@@ -10,6 +10,7 @@ from drift_assist import ASSIST_MODES, plan_suggestion, plan_summary_line, set_a
 from drift_calendar import (
     _reset_civic_notes, _round_marks, council_options, council_pick, round_announcement_text,
 )
+from drift_community import on_night_key, set_night_watch
 from drift_collection import (
     SKIN_BY_ID, _check_new_achievements_for_toast, _collect_after_round, _seed_achievement_toast_baseline,
     choose_skin, render_collection_summary, render_skins,
@@ -53,9 +54,25 @@ from drift_undo import (
 from drift_visuals import _pop_building, region_visual_building_count
 
 
+def on_toggle_night(event=None):
+    set_night_watch(not runstate.night_open)
+
+
+def set_night_focus():
+    """The redraw replaced the Night watch buttons; keep the keyboard on Run."""
+    _refocus("night:run")
+
+
 def on_systems_click(event=None):
     """One listener for every button the optional systems render (seasons and the rest): see drift_extras."""
     action = action_from_event(event)
+    if action == "night:close":
+        set_night_watch(False)
+        return
+    if action == "night:run":
+        on_autopilot_run()
+        set_night_focus()
+        return
     if action and action.startswith("slot:"):
         message = switcher["run"](action.partition(":")[2])
     else:

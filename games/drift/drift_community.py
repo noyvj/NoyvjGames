@@ -3,6 +3,7 @@ their buttons (data-act) run; drift_extras.handle_action() dispatches to them.""
 
 from js import document
 
+import drift_runstate as runstate
 from drift_assist import tag_opt_in_run
 from drift_civics import (
     ARRIVAL_SHAPES, GOALS, PARTNERS, check_goals, end_partner, open_goals, set_shape, sign_partner,
@@ -211,6 +212,73 @@ def goals_html():
     return f'<ul class="goal-list">{rows}</ul>{count}'
 
 
+# ---- PD-3: Night watch, a dim screen for the Autopilot. Nothing moves on its own: each press runs the rules once. ----
+NIGHT_BUILDINGS = 8
+NIGHT_WINDOWS = 6  # windows in each building
+NIGHT_PER_WINDOW = 5.0  # capacity behind one lit window
+
+
+def windows_lit():
+    return min(NIGHT_BUILDINGS * NIGHT_WINDOWS, int(region.total_capacity() // NIGHT_PER_WINDOW))
+
+
+def night_watch_html(already_lit=0):
+    """The dim scene: one lit window for every 5 capacity built. Windows beyond `already_lit` fade in one by one."""
+    lit = windows_lit()
+    buildings = []
+    for building in range(NIGHT_BUILDINGS):
+        cells = []
+        for floor in range(NIGHT_WINDOWS):
+            number = floor * NIGHT_BUILDINGS + building  # fill the lowest floor across the town first
+            if number >= lit:
+                cells.append('<i class="night-window"></i>')
+            elif number >= already_lit:
+                cells.append(f'<i class="night-window night-window--lit night-window--new" style="animation-delay:{(number - already_lit) * 0.15:.2f}s"></i>')
+            else:
+                cells.append('<i class="night-window night-window--lit"></i>')
+        buildings.append(f'<span class="night-building">{"".join(cells)}</span>')
+    rounds = region.autopilot.get("rounds", 10)
+    return (
+        "<h2>Night watch</h2>"
+        f'<div class="night-town" aria-hidden="true">{"".join(buildings)}</div>'
+        f'<p class="night-line" role="status">Round {region.round_number}. {lit} of {NIGHT_BUILDINGS * NIGHT_WINDOWS} '
+        f"windows lit (one for every {NIGHT_PER_WINDOW:.0f} capacity). Strain is {region.strain_level()}; wellbeing "
+        f"{region.wellbeing_score():.0f}.</p>"
+        f'<p class="night-line">{runstate.round_tools_message or "Nothing moves on its own. Each press runs your Autopilot rules once."}</p>'
+        f'<div class="night-buttons"><button type="button" class="secondary" data-act="night:run">Run the Autopilot ({rounds} rounds)</button>'
+        '<button type="button" class="secondary" data-act="night:close">Close</button></div>'
+    )
+
+
+def render_night_watch():
+    document.getElementById("night-watch").hidden = not runstate.night_open
+    if not runstate.night_open:
+        return
+    document.getElementById("night-watch-body").innerHTML = night_watch_html(runstate.night_lit)
+    runstate.night_lit = windows_lit()
+
+
+def set_night_watch(is_open):
+    runstate.night_open = bool(is_open)
+    runstate.night_lit = windows_lit() if is_open else 0  # what is already built is simply lit
+    render_night_watch()
+    target = "#night-watch" if is_open else "#night-watch-button"
+    try:
+        document.querySelector(target).focus()
+    except Exception:  # noqa: BLE001 -- no DOM focus here
+        pass
+
+
+def on_night_key(event):
+    """Keys stay inside the Night watch screen, so 1, 2, 3 or Enter cannot act on the game behind it."""
+    key = getattr(event, "key", "")
+    if key == "Escape":
+        event.preventDefault()
+        set_night_watch(False)
+    if key != "Tab":
+        event.stopPropagation()
+
+
 def _fill(element_id, html):
     element = document.getElementById(element_id)
     element.innerHTML = html
@@ -224,6 +292,7 @@ def render_community():
     _fill("coda-groups", groups)
     _fill("report-groups", groups)
     document.getElementById("goals-body").innerHTML = goals_html()
+    render_night_watch()
     line = document.getElementById("opportunity-line")
     line.innerText = opportunity_text()
     line.hidden = line.innerText == ""

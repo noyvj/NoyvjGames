@@ -26,7 +26,8 @@ from drift_handlers import (
     on_region_name_input, on_reset_round, on_rewind, on_support_neighbor, on_toggle_accelerated_severity,
     on_toggle_achievements, on_toggle_calendar, on_toggle_changelog, on_toggle_coda, on_toggle_collection,
     on_scrubber_change, on_scrubber_clear, on_scrubber_run, on_systems_click, on_toggle_crisis_start, on_toggle_district, on_toggle_dual,
-    on_toggle_info_page, on_toggle_ledger, on_toggle_region_week, on_toggle_scrubber, setup_batch3,
+    on_toggle_info_page, on_toggle_ledger, on_toggle_night, on_toggle_region_week, on_toggle_scrubber, setup_batch3,
+    on_night_key,
 )
 from drift_ghost import _ghost_el
 from drift_messages import CODA_LEGACY_CHOICES
@@ -193,6 +194,7 @@ def setup():
         ("calendar-brace-button", on_brace),
         ("autopilot-run-button", on_autopilot_run),
         ("copy-summary-button", on_copy_summary),
+        ("night-watch-button", on_toggle_night),
     ):
         document.getElementById(button_id).addEventListener("click", create_proxy(handler))
     for branch in COUNCIL_BRANCHES:
@@ -229,8 +231,10 @@ def setup():
     for body_id in ("extras-body", "decision-card", "advisors-body", "collection-list", "dual-body", "legacy-body", "slot-bar", "district-body",
                     "legacy-capacity",
                     "shape-picker",
-                    "partners-body"):
+                    "partners-body", "night-watch-body"):
         document.getElementById(body_id).addEventListener("click", create_proxy(on_systems_click))
+    document.getElementById("night-watch").hidden = True
+    document.getElementById("night-watch").addEventListener("keydown", create_proxy(on_night_key))
     document.getElementById("summary-copy-area").hidden = True
     for select_id in ("scrubber-round-select", "scrubber-decision-select"):  # GI-10
         document.getElementById(select_id).addEventListener("change", create_proxy(on_scrubber_change))

@@ -25,5 +25,6 @@ window.KeyboardShortcuts.init({
     { toggle: "settings-toggle-button", panel: "settings-panel" },
     { toggle: "info-page-toggle-button", panel: "info-page-panel" },
     { toggle: "coda-button", panel: "coda-section" },
+    { toggle: "night-watch-button", panel: "night-watch" },
   ],
 });

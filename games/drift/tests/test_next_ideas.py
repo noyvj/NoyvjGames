@@ -263,3 +263,46 @@ def test_every_goal_can_be_listed_as_met(game_env):
     m, region = game_env.module, game_env.region
     region.civics["goals_done"] = [goal[0] for goal in m.GOALS]
     assert "Every goal is met" in m.goals_html()
+
+
+# ---- PD-3: Night watch ----
+
+
+def test_night_watch_lights_windows_as_capacity_grows_and_runs_the_autopilot(game_env):
+    m, region = game_env.module, game_env.region
+    overlay = m.document.getElementById("night-watch")
+    body = m.document.getElementById("night-watch-body")
+    assert overlay.hidden
+    game_env.invest("housing")
+    m.on_toggle_night()
+    assert not overlay.hidden
+    assert body.innerHTML.count("night-window--lit") == 2 and "night-window--new" not in body.innerHTML
+    rounds = region.round_number
+    m.on_autopilot_run()
+    assert region.round_number > rounds
+    assert "night-window--new" in body.innerHTML
+    assert body.innerHTML.count("night-window--lit") == m.windows_lit()
+    m.on_toggle_night()
+    assert overlay.hidden and "night_open" not in m.get_state()
+
+
+def test_keys_stay_inside_the_night_watch_screen(game_env):
+    m = game_env.module
+
+    class Key:
+        def __init__(self, key):
+            self.key, self.stopped = key, False
+
+        def stopPropagation(self):
+            self.stopped = True
+
+        def preventDefault(self):
+            pass
+
+    m.on_toggle_night()
+    one, tab, escape = Key("1"), Key("Tab"), Key("Escape")
+    m.on_night_key(one)
+    m.on_night_key(tab)
+    assert one.stopped and not tab.stopped
+    m.on_night_key(escape)
+    assert m.document.getElementById("night-watch").hidden
