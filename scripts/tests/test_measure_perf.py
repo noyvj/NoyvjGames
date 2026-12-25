@@ -113,10 +113,14 @@ def test_cold_loads_block_the_service_worker_so_two_runs_count_the_same_files(mo
     assert [c.get("service_workers") for c in fake.contexts] == ["block", "block"]
 
 
-def test_rebaselining_sizes_leaves_the_timing_budgets_alone(monkeypatch):
+def test_rebaselining_sizes_leaves_the_timing_budgets_alone(monkeypatch, tmp_path):
+    report = tmp_path / "PERF-BUDGET.md"
+    report.write_text("| sol | 1000 | 1200 | 300 | 5700 | 900 | 2400 / 0 | 1200 / 5700 |\n", encoding="utf-8")
+    monkeypatch.setattr(mp, "REPORT_FILE", report)
     monkeypatch.setattr(mp, "measure_sizes", lambda p, slug, *a: (None, "boom") if slug == "bad"
                         else ({"own_kb": 900.0, "total_kb": 6500.0}, None))
     budgets = {"games": {"sol": dict(BUDGET)}}
     failed = mp.rebaseline_sizes(None, ["sol", "bad"], budgets, "http://x", 5)
     assert budgets["games"]["sol"] == dict(BUDGET, own_kb=900.0, total_kb=6500.0)
     assert failed == ["bad: boom"] and "bad" not in budgets["games"]
+    assert report.read_text(encoding="utf-8") == "| sol | 1000 | 1200 | 900 | 6500 | 900 | 2400 / 0 | 1200 / 6500 |\n"

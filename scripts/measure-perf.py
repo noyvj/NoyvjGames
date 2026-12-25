@@ -372,9 +372,25 @@ def measure_sizes(playwright, slug, base, timeout_s):
     return {"own_kb": round(sizes["own"] / 1024, 1), "total_kb": round((sizes["own"] + sizes["cdn"]) / 1024, 1)}, None
 
 
+def refresh_report_sizes(measured):
+    """Put new size figures into the report's existing rows; the timing columns and their run date stay."""
+    if not REPORT_FILE.exists():
+        return
+    lines = REPORT_FILE.read_text(encoding="utf8").split("\n")
+    for i, line in enumerate(lines):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        sizes = measured.get(cells[0])
+        if not line.startswith("| ") or not sizes or len(cells) != 8 or " / " not in cells[7]:
+            continue
+        cells[3], cells[4] = fmt(sizes["own_kb"], "KB"), fmt(sizes["total_kb"], "KB")
+        cells[7] = "%s / %s" % (cells[7].split(" / ")[0], fmt(sizes["total_kb"], "KB"))
+        lines[i] = "| %s |" % " | ".join(cells)
+    REPORT_FILE.write_text("\n".join(lines), encoding="utf8")
+
+
 def rebaseline_sizes(playwright, slugs, budgets, base, timeout_s):
     """Write the measured sizes into the budgets; the timing budgets stay. Returns what could not be measured."""
-    failed = []
+    failed, measured = [], {}
     for slug in slugs:
         sizes, note = measure_sizes(playwright, slug, base, timeout_s)
         if sizes is None:
@@ -382,6 +398,8 @@ def rebaseline_sizes(playwright, slugs, budgets, base, timeout_s):
             continue
         print("%-22s own %7.1f KB  total %8.1f KB" % (slug, sizes["own_kb"], sizes["total_kb"]))
         budgets["games"].setdefault(slug, {}).update(sizes)
+        measured[slug] = sizes
+    refresh_report_sizes(measured)
     return failed
 
 
