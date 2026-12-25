@@ -1,0 +1,26 @@
+/* The newer panels built by grid_deck.py. */
+.deck-mount:empty, #deck-notices:empty { display: none; }
+.deck-notice p { margin: 0.35rem 0; }
+.deck-panel { overflow-wrap: anywhere; }
+.deck-panel button, .deck-notice button { margin: 0.25rem 0.35rem 0.25rem 0; min-height: 44px; }
+.deck-panel input[type="text"], .deck-panel select { max-width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; }
+.deck-panel input[type="text"] { width: 100%; }
+.deck-panel ul, .deck-panel ol { padding-left: 1.2rem; }
+.deck-panel h4 { margin: 0.6rem 0 0.2rem; }
+.deck-row { border-top: 1px solid rgba(140, 160, 255, 0.2); padding: 0.4rem 0; }
+.deck-wide { overflow-x: auto; }
+.deck-panel table { border-collapse: collapse; font-size: 0.85rem; }
+.deck-panel td, .deck-panel th { border: 1px solid rgba(140, 160, 255, 0.3); padding: 0.2rem 0.4rem; text-align: left; }
+.deck-panel [aria-pressed="true"] { outline: 2px solid #e0c24c; }
+/* R4-GR-12 calm view: the advanced rows and panels wait until a first renewable and battery are built. */
+body:has(#game.calm-view) :is(#nuclear-row, #hydro-row, #challenge-panel, #town-panel, #storm-panel, #rnd-panel,
+  #newplants-panel, #market-panel, #autopilot-panel, #campaign-panel, #custom-panel, #replay-panel, #compare-panel,
+  #neighbours-panel, #dispatch-panel, #plan-table, #fleet-overview, #deck-city, #deck-plants, #deck-play) { display: none !important; }
+.deck-timeline { font-family: monospace; letter-spacing: 0.12em; font-size: 0.95rem; white-space: nowrap; overflow-x: auto; }
+.deck-terminal { background: #05070a; color: #9fe6a0; font-family: monospace; font-size: 0.85rem; border-radius: 8px; padding: 0.5rem 0.7rem; max-height: 14rem; overflow-y: auto; }
+#terminal-panel input { font-family: monospace; background: #05070a; color: #9fe6a0; }
+.style-highlight { outline: 2px solid #e0c24c; outline-offset: 2px; border-radius: 4px; font-weight: 700; }
+.capacity-panel { width: 100%; }
+.capacity-panel > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 0.4rem; }
+.capacity-panel > summary::before { content: "▸"; }
+.capacity-panel[open] > summary::before { content: "▾"; }

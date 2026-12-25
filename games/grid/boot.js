@@ -19,6 +19,16 @@ const GRID_PY_MODULES = [
   "grid_neighbours.py",
   "grid_dispatch.py",
   "grid_siting.py",
+  "grid_book.py",
+  "grid_city.py",
+  "grid_coop.py",
+  "grid_island.py",
+  "grid_moon.py",
+  "grid_brownout.py",
+  "grid_family.py",
+  "grid_tiles.py",
+  "grid_script.py",
+  "grid_works.py",
   "grid_daily.py",
   "grid_state_round.py",
   "grid_state_extras.py",
@@ -45,6 +55,24 @@ const GRID_PY_MODULES = [
   "grid_custom_ui.py",
   "grid_after_action.py",
   "grid_ui.py",
+  "grid_deck.py",
+  "grid_city_ui.py",
+  "grid_calm.py",
+  "grid_looks.py",
+  "grid_spark.py",
+  "grid_note.py",
+  "grid_orders.py",
+  "grid_restore.py",
+  "grid_help.py",
+  "grid_crew.py",
+  "grid_gift.py",
+  "grid_units.py",
+  "grid_priority.py",
+  "grid_files.py",
+  "grid_styles.py",
+  "grid_clever.py",
+  "grid_bests.py",
+  "grid_works_ui.py",
   "grid_features_ui.py",
   "grid_achievement_cards.py",
   "grid_runs.py",
@@ -55,6 +83,9 @@ const GRID_PY_MODULES = [
   "grid_arbitrage.py",
   "grid_schematic.py",
   "grid_realgrid.py",
+  "grid_curve.py",
+  "grid_catalogue.py",
+  "grid_timeline.py",
   "grid_slots.py",
   "grid_gridley.py",
   "grid_callouts.py",
@@ -74,6 +105,14 @@ const GRID_PY_MODULES = [
   "grid_handlers_panels.py",
   "grid_handlers_play.py",
   "grid_extras_handlers.py",
+  "grid_scenarios_ui.py",
+  "grid_brownout_ui.py",
+  "grid_haunt.py",
+  "grid_family_ui.py",
+  "grid_tiles_ui.py",
+  "grid_script_ui.py",
+  "grid_coop_ui.py",
+  "grid_terminal.py",
   "grid_watch.py",
 ];
 
@@ -167,6 +206,8 @@ async function startEngine(loading) {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
+  window.REFERENCE_PLANTS_JSON = await fetch('data/reference_plants.json').then((response) => (response.ok ? response.text() : undefined));
+  window.SOLAR_CURVE_JSON = await fetch('data/solar_learning_curve.json').then((response) => (response.ok ? response.text() : undefined));
   window.CAPACITY_FACTORS_JSON = await fetch('data/capacity_factors.json').then((response) => (response.ok ? response.text() : undefined));
   await weeklyReady;
   loading.done(); // game.py sets its own button states as it starts
@@ -174,6 +215,15 @@ async function startEngine(loading) {
   // ("No module named 'seed'"); forget it before the game imports its modules.
   pyodide.runPython("import importlib; importlib.invalidate_caches()");
   await pyodide.runPythonAsync(code);
+  // R4-GR-13: the real solar price curve, read live from Our World in Data; the dated snapshot stays if the read fails.
+  fetch("https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv")
+    .then((response) => (response.ok ? response.text() : Promise.reject()))
+    .then((csv) => {
+      window.SOLAR_CURVE_LIVE_CSV = csv;
+      window.SOLAR_CURVE_LIVE_DATE = new Date().toISOString().slice(0, 10);
+      pyodide.globals.get("render")();
+    })
+    .catch(() => {});
 
   if (window.GameTutorial) {
     GameTutorial.init(window.GRID_PC_TUTORIAL_STEPS || GRID_TUTORIAL_STEPS, { gameId: "grid" });

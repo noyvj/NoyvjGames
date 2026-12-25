@@ -75,6 +75,8 @@
 <link rel="stylesheet" href="style-6-features.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="grid-tools.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="looks.css">
 <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="../../shared/theme-light-games.css">
   <script src="../../shared/theme.js" data-floating-toggle></script>
@@ -422,6 +424,7 @@
       <p id="round-display" class="status-line">Round 1</p>
       <p id="demand-display" class="status-line">Demand: 100</p>
       <p id="electrification-display" class="callout" hidden></p>
+      <div id="deck-notices" role="status"></div>
       <!-- C27: emergency-response scenario status (only shown in that scenario) -->
       <p id="emergency-status-display" class="callout" hidden></p>
       <p id="boss-display" class="callout" hidden></p>
@@ -552,7 +555,7 @@
       <p id="real-grid-verdict" class="comparison-message"></p>
       <div id="real-grid-table" class="shadow-table"></div>
       <p id="real-grid-source" class="comparison-message" hidden></p>
-      <details id="capacity-factor-panel" class="info-toggle"><summary>Nameplate against what plants really deliver</summary><div id="capacity-factor-table" class="shadow-table"></div><p id="capacity-factor-source" class="comparison-message"></p></details>
+      <details id="capacity-factor-panel" class="capacity-panel"><summary>Nameplate against what plants really deliver</summary><div id="capacity-factor-table" class="shadow-table"></div><p id="capacity-factor-source" class="comparison-message"></p></details>
       <p id="renewable-blurb" class="comparison-message" hidden></p>
       <!-- C3: regional grid -- a lighter multi-grid mode, one-way like the sister-settlement pattern. -->
       <p class="meter-label">Regional grid (share your spare capacity)</p>
@@ -840,6 +843,10 @@
     <p id="auto-advance-status" class="comparison-message" hidden></p>
     <details id="autoplan-panel" class="section"><summary>Auto-plan (one suggested build)</summary><p id="autoplan-text" class="comparison-message"></p><button id="autoplan-build-button" class="primary" type="button">Build the suggestion</button></details>
 
+    <div id="deck-city" class="deck-mount"></div>
+    <div id="deck-plants" class="deck-mount"></div>
+    <div id="deck-goals" class="deck-mount"></div>
+    <div id="deck-play" class="deck-mount"></div>
     <div id="feedback-prompt" class="section">
       <p class="feedback-question">Did this change how you think about energy transition &amp; emissions?</p>
       <div class="feedback-buttons">

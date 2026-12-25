@@ -14,6 +14,7 @@ from grid_rules import (
     STEEP_DEMAND_GROWTH_MULTIPLIER, WEAR_TIER_GLYPH,
 )
 from grid_weekly import sync_weekly
+from grid_deck import render_deck
 from grid_viewdata import render_viewdata
 from grid_ui import panel_open
 from grid_whatif import render_career_whatif
@@ -344,6 +345,7 @@ def render():
         mix_pct = runstate.state.capacity_share(plant_type) * 100
         document.getElementById(f"{plant_type}-mix-bar").style.width = f"{mix_pct:.0f}%"
         document.getElementById(f"{plant_type}-mix-pct").innerText = f"{mix_pct:.0f}%"
+    render_deck()
     sync_weekly(render)  # Z-6: the weekly challenge card, when this is Grid's week
     render_viewdata()  # the numbers the Desktop tools and the phone layout draw with
 

@@ -126,6 +126,8 @@ def test_c13_scenarios(game_env):
     btn.dispatch("click", None)
     assert s.scenario == "electrified"
     btn.dispatch("click", None)
+    assert s.scenario == "moon_base"  # R4-PG-11 added a sixth scenario
+    btn.dispatch("click", None)
     assert s.scenario == "standard" and s.funds == 500 and sum(s.plant_counts.values()) == 0
     game_env.build("coal")
     assert btn.disabled

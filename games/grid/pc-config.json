@@ -88,6 +88,10 @@
     ]
   },
   "composites": [
+    {"id": "pc-deckcity-panel", "title": "City and people", "members": ["#deck-city"], "group": "Game", "label": "🏙️ City and people"},
+    {"id": "pc-deckplants-panel", "title": "Plants and crews", "members": ["#deck-plants"], "group": "Game", "label": "🛠️ Plants and crews"},
+    {"id": "pc-deckgoals-panel", "title": "Goals and collections", "members": ["#deck-goals"], "group": "Game", "label": "🎯 Goals and collections"},
+    {"id": "pc-deckplay-panel", "title": "Stories and puzzles", "members": ["#deck-play"], "group": "Game", "label": "🧩 Stories and puzzles"},
     {
       "id": "pc-plantable-panel",
       "title": "Plan Table",
@@ -351,6 +355,7 @@
       "#boss-display",
       "#policy-lever-banner",
       "#electrification-display",
+      "#deck-notices",
       "#active-policy-display",
       "#demand-response-level-display",
       "#demand-response-button",

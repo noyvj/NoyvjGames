@@ -4,6 +4,7 @@ Part of the split of the old single-file game.py: see "File map" in games/grid/C
 """
 
 from grid_rules import (
+    SCENARIOS,
     BAU_EMISSIONS_FACTOR, DEMAND_ANALYTICS_COST_MULTIPLIER, DEMAND_RESPONSE_BASE_COST,
     DEMAND_RESPONSE_COST_GROWTH, DEMAND_RESPONSE_MIN_GROWTH, DEMAND_RESPONSE_REDUCTION_PER_LEVEL,
     GENERATION_TYPES, GRADE_THRESHOLDS, GRANT_CLEAN_FUNDS, GRANT_CLEAN_ROUNDS, GRANT_CONTEST_ROUNDS,
@@ -218,6 +219,7 @@ class GridStateExtras:
         Single source of truth for advance_round()/projection()/the
         demand-growth-arrow tooltip, so all three always agree."""
         growth = self.base_demand_growth
+        growth = SCENARIOS[self.scenario].get("growth", growth)  # a small special scenario grows slowly
         if self.daily_active():  # GC-29: the date sets the pace of the round being moved into
             growth = self.daily_growth(into or self.round_number + 1)
         if self.steeper_demand_growth_enabled:

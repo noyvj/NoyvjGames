@@ -14,6 +14,7 @@ import copy
 FEATURE_FIELDS = []  # (name, default factory, clean function), in registration order
 ROUND_START_HOOKS = []  # functions(state), run at the start of advance_round()
 BUILD_BLOCKERS = []  # functions(state, plant_type) -> reason text, or "" when building is allowed
+AFTER_BUILD_HOOKS = []  # functions(state, plant_type), run after a successful build_plant()
 AFTER_RETIRE_HOOKS = []  # functions(state, plant_type), run after a successful retire_plant()
 CAPACITY_ADJUSTERS = []  # functions(state, capacity) -> capacity, applied to this round's output for revenue
 REVENUE_MULTIPLIERS = []  # functions(state, capacity, demand) -> factor on this round's base revenue (1.0 = none)
@@ -41,6 +42,12 @@ def revenue_multiplier(function):
 def build_blocker(function):
     """Decorator: function(state, plant_type) returns why building is paused right now ("" = allowed)."""
     BUILD_BLOCKERS.append(function)
+    return function
+
+
+def after_build_hook(function):
+    """Decorator: run function(state, plant_type) after a successful build."""
+    AFTER_BUILD_HOOKS.append(function)
     return function
 
 
@@ -127,6 +134,10 @@ class GridStateFeatures:
         for multiplier in REVENUE_MULTIPLIERS:
             factor *= multiplier(self, capacity, demand)
         return factor
+
+    def features_after_build(self, plant_type):
+        for hook in AFTER_BUILD_HOOKS:
+            hook(self, plant_type)
 
     def features_after_retire(self, plant_type):
         for hook in AFTER_RETIRE_HOOKS:
