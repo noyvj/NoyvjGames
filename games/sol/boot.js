@@ -18,6 +18,7 @@ const SOL_PY_MODULES = [
   "sol_doctrines.py",
   "sol_sim.py",
   "sol_headless.py",
+  "sol_riddles.py",
   "sol_achievements.py",
   "sol_panels.py",
   "sol_statsview.py",

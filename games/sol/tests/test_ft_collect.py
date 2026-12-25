@@ -33,3 +33,13 @@ def test_a_plaque_is_earned_at_each_named_size_and_kept(game_env):
     assert [p["name"] for p in json.loads(m.ft_data("shelf"))["earned"]] == ["Thousand", "Million"]
     m.lifetime_resources_generated_by_automation = 0
     assert json.loads(m.ft_data("shelf"))["next"]["name"] == "Billion"
+
+
+def test_riddle_achievements_are_earned_by_the_place_and_stay(game_env):
+    m = game_env.module
+    assert not [a for a in m.achievement_ids_earned() if a.startswith("riddle_")]
+    m.planet_state["Mars"]["terraform_progress"] = 60.0
+    assert "riddle_great_mountain" in m.achievement_ids_earned()
+    m.planet_state["Mars"]["terraform_progress"] = 0.0
+    assert "riddle_great_mountain" in m.achievement_ids_earned()
+    assert all("?" != e["description"] and len(e["description"]) > 20 for e in m.ACHIEVEMENTS)

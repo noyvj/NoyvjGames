@@ -9,6 +9,7 @@ from sol_charter import CHARTER_MEMBER_STAMPS, mission_stamps
 from sol_codex import CLUES, codex_found
 from sol_observatory import CHART, COMETS_TO_CATCH, point_state, revealed_points
 from sol_rhythm import CHAINS, IN_RHYTHM_STREAK, chains_found
+from sol_riddles import RIDDLE_CHECKS
 from sol_rules import GAS_GIANT_BODIES, PLANETS, RESEARCH_TIERS, TICK_INTERVAL_MS, planet_state
 from sol_runmods import ANOMALIES, anomalies_seen
 from sol_scarcity import scarcity_days
@@ -92,6 +93,7 @@ ACHIEVEMENT_CHECKS = {
     "outplayed_governor": lambda: any(r.get("under_par") for r in scarcity_days.values()),
     "seven_scarce_days": lambda: len(scarcity_days) >= SCARCITY_DAYS_FOR_ACHIEVEMENT,
 }
+ACHIEVEMENT_CHECKS.update(RIDDLE_CHECKS)  # R4-PS-10
 
 # Progress readouts, only for achievements with a natural numeric scale-up —
 # a plain earned/not-yet is the honest shape for the rest, rather than

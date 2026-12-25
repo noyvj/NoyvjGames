@@ -585,7 +585,7 @@ def test_the_three_scarcity_achievements_and_the_catalogue_size(game_env):
     m = game_env.module
     ids = {entry["id"] for entry in m.ACHIEVEMENTS}
     assert {"scarcity_survivor", "outplayed_governor", "seven_scarce_days"} <= ids
-    assert len(m.ACHIEVEMENTS) == 36
+    assert len(m.ACHIEVEMENTS) == 42
     assert not {"scarcity_survivor", "outplayed_governor", "seven_scarce_days"} & set(m.achievement_ids_earned())
     for i in range(6):
         m.scarcity_days[challenges.add_days("2026-10-01", i)] = {"ticks": 900, "tries": 1}

@@ -72,6 +72,7 @@ _PART_NAMES = (
     "sol_doctrines",
     "sol_sim",
     "sol_headless",
+    "sol_riddles",
     "sol_achievements",
     "sol_panels",
     "sol_statsview",
