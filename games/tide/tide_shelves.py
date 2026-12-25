@@ -6,7 +6,7 @@ import json
 import os
 
 from tide_harbour import DECORATORS
-from tide_model_coast import BUOY_SITES, GOAL_LEVEL, STANDING_GOALS
+from tide_model_coast import BUOY_SITES, GOAL_LEVEL, SHELL_IDS, SHELL_NAMES, STANDING_GOALS
 from tide_keep import button, has_keep, keep_add, keep_ids, note, section
 
 # (measure, threshold) for each of the 24 jars, in the data file's order. measure: acid = highest acidity this run,
@@ -157,3 +157,17 @@ def goals_watch(state):
 
 
 DECORATORS.append(goals_watch)
+
+
+# ---- R4-PI-11 shell shelf -------------------------------------------------------
+def shells_body(state):
+    have = keep_ids("shells")
+    shelves = []
+    for kind, names in SHELL_NAMES.items():
+        cells = "".join(f'<span class="jar">\U0001F41A {n}</span>' if n in have else '<span class="jar jar--empty">\u25cc ?</span>' for n in names)
+        got = len([n for n in names if n in have])
+        shelves.append(note(f"After a storm graded {kind}: {got} of {len(names)}") + f'<div class="jar-shelf">{cells}</div>')
+    return note(f"{len([n for n in SHELL_IDS if n in have])} of {len(SHELL_IDS)} shells. Each storm (storm seasons on) leaves the next shell of its kind.") + "".join(shelves)
+
+
+section("shells", "shelves", "Shell shelf", "Storms leave shells behind. The kind depends on how the storm went, never on luck.", shells_body)

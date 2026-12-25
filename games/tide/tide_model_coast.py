@@ -109,6 +109,18 @@ field("warden", "", c_choice(("repair", "scrap", "honour")))
 field("warden_read", 0, c_int(0, 3))
 
 
+# R4-PI-11: shells wash up after storms, ten of each kind, in a fixed order. No luck.
+SHELL_NAMES = {
+    "Shrugged Off": ("Pale cockle", "Banded periwinkle", "Butter clam", "Little tower shell", "Painted top shell",
+                     "Pink tellin", "Cream whelk egg case", "Striped venus", "Tortoise limpet", "Glass-green nerite"),
+    "Battered": ("Chipped scallop", "Barnacled mussel", "Worn whelk", "Split razor shell", "Holed slipper limpet",
+                 "Scarred oyster", "Rolled cowrie", "Cracked sand dollar", "Frosted sea urchin test", "Knotted conch"),
+    "Breached": ("Deep-grey ark shell", "Black horse mussel", "Heavy quahog", "Ridged murex", "Great spiral shell",
+                 "Moon snail", "Pearl-lined ormer", "Dark cuttlebone", "Coral-crusted clam", "Lantern shell"),
+}
+SHELL_IDS = tuple(name for names in SHELL_NAMES.values() for name in names)
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -396,6 +408,17 @@ class SettlementCoastMixin:
                                "honour": "The town put a plaque on the Warden Engine and let it rest."}[choice])
         return True
 
+    # ---- R4-PI-11 shell shelf ------------------------------------------------
+    def wash_up_shell(self):
+        """After a storm: the next shell of that storm's kind that is not on the shelf yet."""
+        if not self.storm_log or self.storm_log[-1]["season"] != self.season:
+            return None
+        for name in SHELL_NAMES.get(self.last_storm_result, ()):
+            if keep_add("shells", name):
+                self._log_ticker(f"After the storm a shell washed up: {name}.")
+                return name
+        return None
+
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""
         parts = {"funds": [], "acidity": []}
@@ -436,6 +459,7 @@ class SettlementCoastMixin:
             self.funds += earned
             parts["funds"].append(("Tidal power", earned))
         self.check_goals()
+        self.wash_up_shell()
         return parts
 
     def _advance_stock(self):

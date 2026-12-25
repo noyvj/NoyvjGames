@@ -294,3 +294,13 @@ def test_the_warden_story_ends_in_one_choice_per_run(game_env):
         click(game_env, "warden:read")
     assert click(game_env, "warden:choose", "repair")[1].startswith("The Warden turns") and state.funds == 240
     assert state.coast_surge_factor() == 0.85 and not state.warden_choose("scrap")
+
+
+def test_each_storm_kind_leaves_the_next_shell_in_order(game_env):
+    m, state = game_env.module, game_env.state
+    assert len(m.SHELL_IDS) == 30 and len(set(m.SHELL_IDS)) == 30
+    state.set_storm_mode(True)
+    for _ in range(10):
+        state.advance_season()
+    assert len(state.storm_log) == 2
+    assert m.keep_ids("shells") == ["Deep-grey ark shell", "Black horse mussel"]  # undefended: both breached
