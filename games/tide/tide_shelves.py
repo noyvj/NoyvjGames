@@ -6,6 +6,7 @@ import json
 import os
 
 from tide_harbour import DECORATORS
+from tide_model_coast import BUOY_SITES
 from tide_keep import button, has_keep, keep_add, keep_ids, note, section
 
 # (measure, threshold) for each of the 24 jars, in the data file's order. measure: acid = highest acidity this run,
@@ -106,3 +107,28 @@ def jars_act(state, name, arg):
 
 section("jars", "shelves", "Specimen Jars", "Deep-water creatures turn up as the ocean changes. A calm, slightly eerie shelf to complete.", jars_body, jars_act)
 DECORATORS.append(collect_jars)
+
+
+# ---- R4-PI-4 survey robot and buoys ------------------------------------------------
+def robot_body(state):
+    placed = state.harbour.get("buoys", [])
+    ever = keep_ids("buoys")
+    sites = []
+    for i, (name, _share) in enumerate(BUOY_SITES):
+        if i in placed:
+            sites.append(f'<span class="buoy buoy--set">\u25c9 {name}: {state.site_acidity(i):.1f}</span>')
+        else:
+            mark = " \u2713" if str(i) in ever else ""
+            sites.append(button("robot", "scan", f"\u25cb Scan {name}{mark}", arg=i, off=not state.can_scan()))
+    ready = "The robot is ready." if state.can_scan() else "The robot has scanned this season; it can go out again next season."
+    return (note(f"{len(placed)} of {len(BUOY_SITES)} buoys in the water this run; {len(ever)} stretches collected ever (\u2713). {ready}")
+            + f'<div class="jar-shelf">{"".join(sites)}</div>')
+
+
+def robot_act(state, name, arg):
+    if arg.isdigit() and state.scan_site(int(arg)):
+        return f"Buoy placed at {BUOY_SITES[int(arg)][0]}: {state.site_acidity(int(arg)):.1f} acidity."
+    return "The robot cannot scan that now."
+
+
+section("robot", "shelves", "Survey robot and buoys", "Send the little robot to one stretch of sea each season. It reports the water there and leaves a buoy.", robot_body, robot_act)

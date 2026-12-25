@@ -217,3 +217,13 @@ def test_specimen_jars_fill_as_the_ocean_changes_not_by_luck(game_env):
     click(game_env, "jars:open", have[0])
     body = game_env.elements["hb-jars-body"].innerHTML
     assert "Read the latest from Wikipedia" in body and "WoRMS" in body
+
+
+def test_survey_robot_places_one_buoy_a_season_up_to_twelve(game_env):
+    state = game_env.state
+    assert len(game_env.module.BUOY_SITES) == 12
+    assert state.scan_site(8) and not state.scan_site(9)
+    game_env.advance_season()
+    assert state.scan_site(9) and state.harbour["buoys"] == [8, 9]
+    game_env.module.render()
+    assert "River mouth" in game_env.elements["hb-robot-body"].innerHTML

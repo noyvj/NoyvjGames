@@ -6,7 +6,7 @@ import math
 from tide_coasts import tile_row_state
 from tide_stories import HERITAGE_STORIES
 from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER, RETREAT_COST, TIDE_AMPLITUDE, TIDE_PERIOD_FACTOR
-from tide_keep import keep_add, c_amounts, c_bool, c_counts, c_float, c_int, field, hget, hset
+from tide_keep import keep_add, c_amounts, c_bool, c_ids, c_counts, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
 QUOTA_LEVELS = {
@@ -80,6 +80,16 @@ MEETING_PLANS = {
     "compromise": ("A compromise", "A little of each: a short extra season for the boats and a runoff clean-up.", 10, -0.5, 0),
 }
 field("met", 0, c_int(0, 10**5))
+
+
+# R4-PI-4: a survey robot scans one stretch of sea a season and leaves a buoy there. Each stretch has its own water.
+BUOY_SITES = (
+    ("Harbour mouth", 1.0), ("Ferry lane", 1.1), ("Oyster flats", 1.2), ("Kelp edge", 0.8), ("Old jetty", 1.3), ("North bank", 0.9),
+    ("Deep channel", 1.15), ("Sand spit", 0.95), ("River mouth", 1.35), ("Seal rocks", 0.75), ("Lighthouse reef", 0.85), ("Far buoy", 0.7),
+)
+_BUOY_IDS = set(range(len(BUOY_SITES)))
+field("buoys", [], c_ids(_BUOY_IDS))
+field("scanned", 0, c_int(0, 10**5))
 
 
 class SettlementCoastMixin:
@@ -313,6 +323,23 @@ class SettlementCoastMixin:
         self._log_ticker(f"Town meeting: the town went with {who.lower()}.")
         self._chronicle_event(f"At the town meeting the town chose the plan of {who.lower()}.")
         return True
+
+    # ---- R4-PI-4 survey robot ------------------------------------------------
+    def can_scan(self):
+        return hget(self, "scanned") != self.season
+
+    def scan_site(self, index):
+        if index not in _BUOY_IDS or index in hget(self, "buoys") or not self.can_scan():
+            return False
+        hset(self, "buoys", hget(self, "buoys") + [index])
+        hset(self, "scanned", self.season)
+        keep_add("buoys", str(index))
+        name, _share = BUOY_SITES[index]
+        self._log_ticker(f"The survey robot reads {self.site_acidity(index):.1f} acidity at the {name.lower()} and leaves a buoy.")
+        return True
+
+    def site_acidity(self, index):
+        return self.acidity * BUOY_SITES[index][1]
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""

@@ -49,6 +49,8 @@ def _ensure():
 def render_harbour():
     if _ensure() is None:
         return
+    for decorate in DECORATORS:  # first, so what they collect shows on this redraw
+        decorate(runstate.state)
     focused = getattr(document, "activeElement", None)
     focused_id = getattr(focused, "id", "") if focused is not None else ""
     for sid, entry in SECTIONS.items():
@@ -63,8 +65,6 @@ def render_harbour():
                 again = document.getElementById(focused_id)
                 if again is not None:
                     again.focus()
-    for decorate in DECORATORS:
-        decorate(runstate.state)
 
 
 def handle_harbour(action, arg):
