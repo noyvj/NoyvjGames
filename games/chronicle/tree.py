@@ -55,7 +55,7 @@ def blocked(node):
     if parent and parent not in S["tree"]:
         return "Open \u201c%s\u201d first." % NODES[parent][2]
     if have(branch) < need:
-        return "Needs %d %s (you have %d)." % (need, next(w for b, _t, w in BRANCHES if b == branch), have(branch))
+        return "%s: %d of the %d needed." % (next(w for b, _t, w in BRANCHES if b == branch).capitalize(), have(branch), need)
     if progress.understood()["total"] < reputation:
         return "Needs the reputation of %s (%d things understood)." % (rank_of(reputation), reputation)
     if points() < cost:

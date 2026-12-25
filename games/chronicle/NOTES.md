@@ -32,3 +32,5 @@ No `pc.html`: `app-5-kit.js` sets `html[data-layout]` to `pc` (900px+ with a mou
 ## Made for you (R4-CLP, 2026-12-25)
 - Later engine features live in modules listed in `EXTRAS` (game.py); each has `ACTIONS`, `READERS`, `view(cset)`, `saved()`, `merge(data)`. A save key appears only when non-empty. Page: `app-23-*.js` onward, styles in `made.css`; `A.panel(button, panel, draw)` opens a panel, `A.button(...)` makes a redraw-safe button.
 - Every exercise counts: `progress.record(kind, id)` (the practice ledger) feeds the "things I understand" total (CLP-27).
+- Modules: `progress` (ledger, checklist, goals), `shelf` (bookmarks, restore points), `classrun`, `play` (glitch hunt, logic grid), `puzzles` (shortest chain, case file, shared timeline code `CH2.`), `dig`, `tree` (Historian's Tree: one understood total point each; all node costs together stay far below the sample's total, and nothing already open is ever locked). The vault is page-only (`app-28-vault.js`) over the `archive` read.
+- Exercises give out no date or source for a moment the player has not found. The shared timeline uses any card, labelled only by title, and adds nothing to the archive.
