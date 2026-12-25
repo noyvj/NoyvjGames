@@ -692,7 +692,7 @@ ATLAS_BY_ID = {a["id"]: a for a in ATLAS_REGIONS}
 
 
 # GI-10: the decision log behind the What-if replay.
-DECISION_VERBS = ("invest", "policy", "realloc", "brace", "council", "community", "partner", "festival")
+DECISION_VERBS = ("invest", "policy", "realloc", "brace", "council", "community", "partner", "festival", "volunteer")
 DECISION_LOG_MAX = 2000
 SCRUBBER_MIN_ROUND = 3
 

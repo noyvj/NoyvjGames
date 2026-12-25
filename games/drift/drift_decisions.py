@@ -4,7 +4,9 @@ delegated listener (see drift_extras). Also the vote's text, actions and save fr
 
 from js import document
 
-from drift_civics import FESTIVAL_COST, FESTIVALS, festival_due, hold_festival
+from drift_civics import (
+    FESTIVAL_COST, FESTIVALS, PROGRAMMES, festival_due, hold_festival, hours_per_round, programme_running, run_programme,
+)
 from drift_grants import grant_card_text
 from drift_model_region import region
 from drift_rules import (
@@ -188,6 +190,32 @@ def festival_action(theme):
     return f"{FESTIVALS[theme]['label']} festival held."
 
 
+# ---- R4-DR-9: volunteer hours ----
+def volunteer_card_html():
+    if not region.civics["volunteers"]:
+        return ""
+    hours = region.civics["hours"]
+    buttons = "".join(
+        f'<button type="button" class="secondary" data-act="volunteer:{key}"'
+        f'{" disabled" if hours < spec["hours"] or programme_running(region, key) or (key == "buddy" and region.pending_population() <= 0) else ""}>'
+        f'{spec["label"]}{" (running)" if programme_running(region, key) else ""} ({spec["hours"]} h)</button>'
+        for key, spec in PROGRAMMES.items()
+    )
+    does = " ".join(f"{spec['label']}: {spec['does']}." for spec in PROGRAMMES.values())
+    return (
+        f'<p class="decision-line decision-volunteers">🙋 Volunteer hours: {hours} (+{hours_per_round(region)} a round; '
+        f"more as social cohesion grows). {does}</p>"
+        f'<div class="decision-buttons" role="group" aria-label="Volunteer programmes">{buttons}</div>'
+    )
+
+
+def volunteer_action(programme):
+    if not run_programme(region, programme):
+        return ""
+    spec = PROGRAMMES[programme]
+    return f"{spec['label']}: {spec['does']}."
+
+
 def decision_card_parts():
     """The card's paragraphs as HTML strings, in the order they show."""
     parts = []
@@ -203,6 +231,9 @@ def decision_card_parts():
     festival = festival_card_html()
     if festival:
         parts.append(festival)
+    volunteers = volunteer_card_html()
+    if volunteers:
+        parts.append(volunteers)
     return parts
 
 

@@ -167,3 +167,51 @@ def test_each_theme_helps_something_different(game_env):
     assert m.hold_festival(region, "food") and region.integrated_population == 6.0
     assert region.coverage_bonus() == coverage
     assert not m.hold_festival(region, "parade")
+
+
+# ---- DR-9: volunteer hours ----
+
+
+def test_hours_grow_with_cohesion_and_buy_what_money_cannot(game_env):
+    m, region = game_env.module, game_env.region
+    assert not m.run_programme(region, "buddy")
+    m.handle_action("toggle:volunteers")
+    for _ in range(3):
+        game_env.invest("services")
+    for _ in range(8):
+        game_env.advance_round()
+    hours = region.civics["hours"]
+    assert hours >= 10 and m.hours_per_round(region) > 1
+    funds = region.funds
+    plain = region.integration_this_round()
+    assert m.handle_action("volunteer:cafe") and region.funds == funds
+    assert region.civics["hours"] == hours - 10
+    assert region.integration_this_round() >= plain
+    assert m.handle_action("volunteer:cafe") == ""
+    m.render()
+    assert "Language café (running)" in m.document.getElementById("decision-card").innerHTML
+    assert m.replay_matches(region)
+    saved = m.get_state()
+    kept = dict(region.civics)
+    assert m.load_state(saved) and region.civics == kept
+
+
+def test_helpers_add_capacity_and_the_buddy_programme_moves_people(game_env):
+    m, region = game_env.module, game_env.region
+    region.civics.update(volunteers=True, hours=20)
+    region.total_arrivals = 30.0
+    m.round_start_snapshot = m._take_round_start_snapshot()
+    coverage = region.coverage_bonus()
+    assert m.run_programme(region, "helpers") and region.coverage_bonus() == coverage + 8
+    assert m.run_programme(region, "buddy") and region.integrated_population == 8.0
+    assert region.civics["hours"] == 6
+    assert m.reset_round() and region.integrated_population == 0.0 and region.civics["hours"] == 20
+
+
+def test_reset_round_leaves_the_systems_and_the_shape_as_chosen(game_env):
+    m, region = game_env.module, game_env.region
+    m.handle_action("shape:waves")
+    m.handle_action("toggle:volunteers")
+    game_env.invest("housing")
+    assert m.reset_round()
+    assert region.civics["volunteers"] and region.civics["shape"] == "waves"

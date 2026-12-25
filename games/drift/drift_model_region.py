@@ -4,7 +4,8 @@ import copy
 
 import drift_runstate as runstate
 from drift_civics import (
-    civics_contribution, civics_coverage, civics_income, civics_throughput, new_civics, shape_multiplier,
+    civics_contribution, civics_coverage, civics_income, civics_new_round, civics_throughput,
+    new_civics, restore_round_civics, shape_multiplier,
 )
 from drift_rules import (
     ACCELERATED_SEVERITY_MULTIPLIER, ARRIVALS_PER_SEVERITY_POINT, AUTOPILOT_DEFAULT_RULES,
@@ -411,7 +412,7 @@ class RegionState:
         self.advisors = list(snap.get("advisors", []))
         self.advisor_ready = dict(snap.get("advisor_ready", {}))
         self.round_discount = dict(snap.get("round_discount", {}))
-        self.civics = copy.deepcopy(snap.get("civics", self.civics))
+        restore_round_civics(self, snap.get("civics", {}))
         self.integrated_population = snap.get("integrated_population", self.integrated_population)
 
     # ---- GI-7: Grant Applications ----
@@ -750,6 +751,7 @@ class RegionState:
         self.round_number += 1
         self.rebate = {}  # GI-23: a rebate never carries into the next round
         self.round_discount = {}
+        civics_new_round(self)  # DR-9: volunteer hours
         self._update_grants(completed_round)  # GI-7
         self._grant_lucky_break()  # GI-16
 

@@ -1,5 +1,8 @@
 """The small engine pieces that sit beside RegionState (R4-DR / R4-PD): the region's `civics` record, arrival shapes
-(DR-6). Pure functions on a region; no DOM. drift_model_region calls them, so this module imports nothing from it."""
+(DR-6), community partners (DR-3), festivals (DR-7) and volunteer hours (DR-9). Pure functions on a region; no DOM.
+drift_model_region calls them, so this module imports nothing from it."""
+
+import copy
 
 # DR-6: how arrivals are spread over the first rounds. Chosen before round 1; no luck.
 ARRIVAL_SHAPES = {
@@ -122,13 +125,74 @@ def _festival_coverage(region):
     return FESTIVAL_COVERAGE
 
 
+# DR-9: an optional second budget. Hours arrive each round and grow with social cohesion.
+VOLUNTEER_STEP = 20.0  # one extra hour a round for every this much social cohesion
+VOLUNTEER_MAX_HOURS = 60
+BUDDY_PEOPLE = 8.0
+CAFE_THROUGHPUT = 0.15
+CAFE_ROUNDS = 4
+HELPER_COVERAGE = 8.0
+HELPER_ROUNDS = 3
+PROGRAMMES = {
+    "buddy": {"label": "Buddy programme", "hours": 6, "does": f"up to {BUDDY_PEOPLE:.0f} waiting people settle in now"},
+    "cafe": {"label": "Language café", "hours": 10, "does": f"+{CAFE_THROUGHPUT * 100:.0f}% integration throughput for {CAFE_ROUNDS} rounds"},
+    "helpers": {"label": "Neighbourhood helpers", "hours": 8, "does": f"+{HELPER_COVERAGE:.0f} effective capacity for {HELPER_ROUNDS} rounds"},
+}
+
+
+def hours_per_round(region):
+    return 1 + int(region.social_cohesion() // VOLUNTEER_STEP)
+
+
+def civics_new_round(region):
+    """Called once at the end of each round."""
+    if region.civics["volunteers"]:
+        region.civics["hours"] = min(VOLUNTEER_MAX_HOURS, region.civics["hours"] + hours_per_round(region))
+
+
+def programme_running(region, programme):
+    key = {"cafe": "cafe_until", "helpers": "helpers_until"}.get(programme)
+    return bool(key) and region.round_number < region.civics[key]
+
+
+def run_programme(region, programme):
+    spec = PROGRAMMES.get(programme)
+    if (spec is None or not region.civics["volunteers"] or region.civics["hours"] < spec["hours"]
+            or programme_running(region, programme)):
+        return False
+    if programme == "buddy":
+        if region.pending_population() <= 0:
+            return False
+        region.integrated_population += min(region.pending_population(), BUDDY_PEOPLE)
+    elif programme == "cafe":
+        region.civics["cafe_until"] = region.round_number + CAFE_ROUNDS
+    else:
+        region.civics["helpers_until"] = region.round_number + HELPER_ROUNDS
+    region.civics["hours"] -= spec["hours"]
+    region.round_buys += 1
+    region._log_decision("volunteer", programme)
+    return True
+
+
+# What a round spends or builds: Reset this round puts these back, and leaves the choices about which systems are on.
+ROUND_KEYS = ("partners", "festival", "hours", "cafe_until", "helpers_until")
+
+
+def restore_round_civics(region, saved):
+    for key in ROUND_KEYS:
+        if key in saved:
+            region.civics[key] = copy.deepcopy(saved[key])
+
+
 # The effects the engine adds in (RegionState calls these).
 def civics_coverage(region):
-    return partner_effect(region, "coverage") + _festival_coverage(region)
+    helpers = HELPER_COVERAGE if programme_running(region, "helpers") else 0.0
+    return partner_effect(region, "coverage") + _festival_coverage(region) + helpers
 
 
 def civics_throughput(region):
-    return partner_effect(region, "throughput")
+    cafe = CAFE_THROUGHPUT if programme_running(region, "cafe") else 0.0
+    return partner_effect(region, "throughput") + cafe
 
 
 def civics_contribution(region):
@@ -141,12 +205,13 @@ def civics_income(region, completed_round):
 
 def uses_optional_civics(region):
     """True when the region uses something that tags the run (personal and tier bests stay clean)."""
-    return bool(region.civics["partners"] or region.civics["festivals"])
+    return bool(region.civics["partners"] or region.civics["festivals"] or region.civics["volunteers"])
 
 
 def new_civics():
     """Everything a region records for these features; only the parts that differ from this are saved."""
-    return {"shape": "steady", "partners": [], "festivals": False, "festival": None}
+    return {"shape": "steady", "partners": [], "festivals": False, "festival": None,
+            "volunteers": False, "hours": 0, "cafe_until": 0, "helpers_until": 0}
 
 
 def is_shaped(region):
@@ -181,3 +246,9 @@ def load_civics(region, data):
     held = raw.get("festival")
     if isinstance(held, dict) and held.get("choice") in FESTIVALS and _round_number(held.get("round")):
         region.civics["festival"] = {"round": held["round"], "choice": held["choice"]}
+    region.civics["volunteers"] = raw.get("volunteers") is True
+    if _round_number(raw.get("hours")):
+        region.civics["hours"] = min(VOLUNTEER_MAX_HOURS, raw["hours"])
+    for key in ("cafe_until", "helpers_until"):
+        if _round_number(raw.get(key)):
+            region.civics[key] = raw[key]
