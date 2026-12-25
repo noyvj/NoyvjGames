@@ -31,6 +31,7 @@
     select.value = ui.get(KEY, "");
   }
 
+  extra.push(["mission", "Mission control"]); // R4-PS-21: always available
   window.SolSkins = { extra };
 
   ui.ready.then(() => {

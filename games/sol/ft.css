@@ -58,3 +58,15 @@ html[data-tints="on"] .ft-tint-text { color: var(--tint) !important; -webkit-tex
 html[data-tints="on"][data-theme="light"] .ft-tint-text { color: var(--shade) !important; -webkit-text-fill-color: var(--shade); }
 .ft-window .ft-tint-text { color: var(--tint) !important; -webkit-text-fill-color: var(--tint); }
 .ft-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border: 1px solid #fff; border-radius: 3px; background: var(--tint); }
+
+/* R4-PS-21: mission control, green readouts on black like an old computer. */
+html[data-skin="mission"] { --skin: #3ddc6a; }
+html[data-skin="mission"] body, html[data-skin="mission"] body * { font-family: "Courier New", ui-monospace, monospace !important;
+  color: #5dfc8a !important; -webkit-text-fill-color: #5dfc8a !important; text-shadow: none !important; }
+html[data-skin="mission"] body { background: #000 !important; }
+html[data-skin="mission"] .section, html[data-skin="mission"] button, html[data-skin="mission"] input, html[data-skin="mission"] select,
+html[data-skin="mission"] .ft-window, html[data-skin="mission"] .ft-bar, html[data-skin="mission"] .overview-card, html[data-skin="mission"] .sol-sheet-card {
+  background: #001207 !important; border-color: #3ddc6a !important; box-shadow: none !important; }
+html[data-skin="mission"] .meter { background: #002a10 !important; }
+html[data-skin="mission"] .meter-fill { background: #3ddc6a !important; }
+html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !important; }
