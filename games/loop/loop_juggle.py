@@ -7,7 +7,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import loop_runstate as runstate
-from loop_bridge import _confirm_dialog_ask
+from loop_bridge import _confirm_dialog_ask, _element
 from loop_rules import (
     CIRCULARITY_BONUS_WEIGHT, CIRCULARITY_INVESTMENTS, EXPORT_PRICE_PER_UNIT, EXTRACTION_COST_PER_UNIT, GOODS_CATEGORIES,
     IMPORT_SUPPLY_PER_UNIT, JUGGLE_DAMAGE_SCALE, JUGGLE_FUNDS, JUGGLE_MAX_BUYS, JUGGLE_SALE_PRICE, JUGGLE_SPILL,
@@ -211,17 +211,6 @@ def result_text():
 
 
 # --- panel ------------------------------------------------------------------------------------------------------------
-def _element(tag, text="", class_name=None, element_id=None):
-    item = document.createElement(tag)
-    if element_id:
-        item.id = element_id
-    if class_name:
-        item.className = class_name
-    if text:
-        item.innerText = text
-    return item
-
-
 def _button(parent, element_id, on_click, text=""):
     button = _element("button", text, "secondary goods-category-button", element_id)
     button.setAttribute("type", "button")

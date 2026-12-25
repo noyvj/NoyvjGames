@@ -470,13 +470,6 @@ WASTE_STREAM_SPECIALIZATION_BONUS = 0.25
 # never grows the save without bound.
 PASSPORT_MAX_ENTRIES = 40
 PASSPORT_SOURCES = ("extraction", "repair", "reuse", "recycle", "trade")
-PASSPORT_SOURCE_LABEL = {
-    "extraction": "newly mined",
-    "repair": "kept in use by repair",
-    "reuse": "passed on by reuse",
-    "recycle": "recovered by recycling",
-    "trade": "brought in by trade",
-}
 _GOLDEN = 0.6180339887498949
 
 # H7: the traced unit is also a NAMED product with a small ongoing story. Each

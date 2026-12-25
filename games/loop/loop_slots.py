@@ -9,6 +9,7 @@ import time
 from js import document
 
 import loop_runstate as runstate
+from loop_bridge import _element
 
 SLOT_COUNT = 3
 SLOT_NAME_MAX = 20
@@ -148,17 +149,6 @@ def slot_detail(index):
         return "empty, starts a new chain"
     when = ago_text(max(0, slot_now() - entry["played"])) if entry["played"] else "a while ago"
     return f"{entry['pct']}% circular, played {when}"
-
-
-def _element(tag, text="", class_name=None, element_id=None):
-    item = document.createElement(tag)
-    if element_id:
-        item.id = element_id
-    if class_name:
-        item.className = class_name
-    if text:
-        item.innerText = text
-    return item
 
 
 def build_slots():

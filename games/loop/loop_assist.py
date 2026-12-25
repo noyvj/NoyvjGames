@@ -12,7 +12,6 @@ ASSIST_BUTTONS = {
     "trade": "trade-link-invest-button", "regional": "regional-trade-invest-button",
     "overseas": "overseas-trade-invest-button",
 }
-ASSIST_LABELS = {"off": "Off", "hints": "Hints", "guided": "Guided"}
 
 
 def assist_options():

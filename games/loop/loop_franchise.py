@@ -7,19 +7,9 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import loop_runstate as runstate
+from loop_bridge import _element
 from loop_career import career_franchise
 from loop_rules import FRANCHISE_MAX_LEVEL, FRANCHISE_REVENUE_BONUS, GOODS_TIERS
-
-
-def _element(tag, text="", class_name=None, element_id=None):
-    item = document.createElement(tag)
-    if element_id:
-        item.id = element_id
-    if class_name:
-        item.className = class_name
-    if text:
-        item.innerText = text
-    return item
 
 
 def build_franchise(on_click):

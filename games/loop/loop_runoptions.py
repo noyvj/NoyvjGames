@@ -7,20 +7,10 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import loop_runstate as runstate
+from loop_bridge import _element
 from loop_rules import (
     CHAIN_SIZES, DEFAULT_CHAIN_SIZE, DEFAULT_GOODS_TIER, FRANCHISE_MAX_LEVEL, GOODS_TIERS, TUNER_FIELDS, TUNER_LABELS,
 )
-
-
-def _element(tag, text="", class_name=None, element_id=None):
-    item = document.createElement(tag)
-    if element_id:
-        item.id = element_id
-    if class_name:
-        item.className = class_name
-    if text:
-        item.innerText = text
-    return item
 
 
 def size_label(size=None):
