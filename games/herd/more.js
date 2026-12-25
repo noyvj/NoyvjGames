@@ -147,5 +147,71 @@
     },
   });
 
+  // Barn robots: low-poly helpers bought with parts, drawn at work. Each is one group so it can move as a whole.
+  const ROBOT_ART = {
+    milker: [["#8a98ac", "6,14 26,10 30,28 8,32"], ["#c8d4e4", "26,14 36,20 30,28"], ["#40b8c8", "12,17 20,16 21,22 13,23"], ["#3a4354", "10,32 16,32 15,40 9,40"], ["#3a4354", "24,30 30,29 31,40 25,40"]],
+    pusher: [["#c89a40", "8,22 30,18 36,34 6,36"], ["#e0b860", "12,14 24,12 28,20 10,22"], ["#8a6a2a", "36,26 46,30 46,38 36,34"], ["#2a3040", "8,36 16,36 14,42 10,42"], ["#2a3040", "26,35 34,35 32,42 28,42"]],
+    sniffer: [["#7cc86a", "18,18 30,18 34,28 24,34 14,28"], ["#c8d4e4", "4,12 18,16 16,20 4,16"], ["#c8d4e4", "44,12 30,16 32,20 44,16"], ["#ffd56a", "22,23 26,23 26,27 22,27"]],
+    scraper: [["#6a7488", "10,20 34,20 32,32 12,32"], ["#aab4c8", "4,32 44,32 40,40 8,40"], ["#e07a4a", "18,12 26,12 28,20 16,20"]],
+    lamp: [["#5a6478", "14,30 32,30 36,38 10,38"], ["#8a98ac", "22,14 26,14 26,30 22,30"], ["#ffe2a0", "18,6 30,6 34,14 14,14"], ["#2a3040", "10,38 18,38 16,44 12,44"], ["#2a3040", "28,38 36,38 34,44 30,44"]],
+  };
+  function robot(id, parent, x, y, owned) {
+    const outer = svg("g", { transform: "translate(" + x + " " + y + ")" }, parent);
+    const inner = svg("g", { "class": owned ? "more-robot more-robot--" + id : "" }, outer);
+    ROBOT_ART[id].forEach(function (part) { svg("polygon", { points: part[1], fill: owned ? part[0] : "#343d4f" }, inner); });
+  }
+  function barnScene(barn) {
+    const owned = barn.robots.filter(function (r) { return r.owned; });
+    const picture = svg("svg", { viewBox: "0 0 320 110", role: "img", "class": "more-scene" });
+    picture.setAttribute("aria-label", owned.length ? "In the barn: " + owned.map(function (r) { return r.name; }).join(", ") + " at work." : "An empty barn, waiting for its first robot.");
+    svg("rect", { width: 320, height: 110, fill: "#1a1410" }, picture);
+    svg("polygon", { points: "0,30 160,4 320,30 320,40 160,16 0,40", fill: "#5a3a24" }, picture);
+    svg("polygon", { points: "0,84 320,84 320,110 0,110", fill: "#2c2a28" }, picture);
+    owned.forEach(function (r, i) { robot(r.id, picture, 10 + i * 62, r.id === "sniffer" ? 30 : 46, true); });
+    return picture;
+  }
+  P.addTab({
+    id: "barn", label: "Barn robots",
+    badge: function (s) { return " " + s.barn.owned + "/" + s.barn.of; },
+    draw: function (host, s) {
+      const b = s.barn;
+      host.appendChild(barnScene(b));
+      host.appendChild(el("p", "", "Parts: " + b.parts + ". One arrives with every round you play. Robots change no number on the farm; they are yours to collect."));
+      const grid = el("ul", "more-grid");
+      b.robots.forEach(function (r) {
+        const item = el("li", r.owned ? "" : "more-empty");
+        const art = svg("svg", { viewBox: "0 0 48 48", "aria-hidden": "true", "class": "more-art" });
+        robot(r.id, art, 0, 0, r.owned);
+        item.appendChild(art);
+        item.appendChild(el("strong", "", r.name));
+        item.appendChild(el("span", "", r.what));
+        if (r.owned) item.appendChild(el("span", "", "✓ Rounds worked: " + r.rounds));
+        else {
+          const build = P.button("secondary", "Build (" + r.cost + " parts)", function () { P.act("build_robot", r.id); });
+          build.disabled = !r.affordable;
+          build.setAttribute("data-key", "build-" + r.id);
+          item.appendChild(build);
+        }
+        grid.appendChild(item);
+      });
+      host.appendChild(grid);
+    },
+  });
+
+  // The robots you own also trundle about on the pasture picture.
+  const pasture = document.getElementById("pasture-visual");
+  let shown = "";
+  P.onState(function (s) {
+    const owned = s.barn.robots.filter(function (r) { return r.owned; });
+    const key = owned.map(function (r) { return r.id; }).join();
+    if (!pasture || key === shown) return;
+    shown = key;
+    let layer = document.getElementById("more-pasture-robots");
+    if (layer) layer.remove();
+    if (!owned.length) return;
+    layer = svg("svg", { viewBox: "0 0 320 50", "aria-hidden": "true", id: "more-pasture-robots", "class": "more-pasture-robots" }, pasture);
+    owned.forEach(function (r, i) { robot(r.id, layer, 6 + i * 48, 2, true); });
+  });
+
   window.HerdMore = P;
 })();

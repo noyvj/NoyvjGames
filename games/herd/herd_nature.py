@@ -46,6 +46,9 @@ def clean_store(data):
         "animals": [a for a in ANIMALS if isinstance(seen, list) and a in seen],
         "visit": number("visit"), "farms_helped": number("farms_helped"), "best_stars": min(3, number("best_stars")),
         "night_visits": number("night_visits"), "cows_counted": number("cows_counted"),
+        "parts": number("parts"), "last_round": number("last_round"),
+        "robots": {key: data["robots"][key] for key in ROBOTS
+                   if isinstance(data.get("robots"), dict) and _whole(data["robots"].get(key))},
     }
 
 
@@ -116,3 +119,14 @@ def clean_plan(plan):
             return None
         cleaned.append(dict(points))
     return cleaned if sum(sum(p.values()) for p in cleaned) == EFFORT else None
+
+
+# R4-PH-4: barn robots. A part arrives with every round you play; robots are a collection that works in the barn and
+# keeps a tally. They change no number on the farm.
+ROBOTS = {
+    "milker": ("Milking robot", 5, "Milks at the cow's own pace."),
+    "pusher": ("Feed pusher", 8, "Nudges the feed back where the herd can reach it."),
+    "sniffer": ("Methane sniffer drone", 12, "Hovers the barn looking for leaks."),
+    "scraper": ("Slurry scraper", 15, "Keeps the floor clean and the store topped up."),
+    "lamp": ("Night lamp rover", 20, "Walks the fence after dark with a warm light."),
+}

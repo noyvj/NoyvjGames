@@ -5,7 +5,7 @@ import json
 
 import herd_runstate as runstate
 from herd_nature import (
-    EFFORT, animals_here, best_cut, clean_plan, clean_store, methane_cut, notebook_rows, visit_farms, visit_stars,
+    EFFORT, ROBOTS, animals_here, best_cut, clean_plan, clean_store, methane_cut, notebook_rows, visit_farms, visit_stars,
 )
 from herd_rules import MAX_PRESSURE
 from herd_util import _read_local_storage_item, _write_local_storage_item
@@ -44,6 +44,12 @@ def _note_farm(store):
     """Ticks any animal that has come back; returns the new ids."""
     if not _real_farm():
         return []
+    round_number = runstate.farm.round_number
+    if round_number == store["last_round"] + 1 and store["last_round"]:  # one round played: a part arrives
+        store["parts"] += 1
+        for key in store["robots"]:
+            store["robots"][key] += 1
+    store["last_round"] = round_number
     new = [a for a in animals_here(_snapshot()) if a not in store["animals"]]
     store["animals"] += new
     return new
@@ -103,6 +109,25 @@ def night_count():
     return json.dumps({"ok": True, "text": f"{herd} cattle, all present. They barely look up."})
 
 
+def _barn(store):
+    return {
+        "parts": store["parts"], "owned": len(store["robots"]), "of": len(ROBOTS),
+        "robots": [{"id": key, "name": name, "cost": cost, "what": what, "owned": key in store["robots"],
+                    "rounds": store["robots"].get(key, 0), "affordable": store["parts"] >= cost}
+                   for key, (name, cost, what) in ROBOTS.items()],
+    }
+
+
+def build_robot(key):
+    store = _load()
+    if key not in ROBOTS or key in store["robots"] or store["parts"] < ROBOTS[key][1]:
+        return json.dumps({"ok": False, "text": "Not enough parts for that robot yet."})
+    store["parts"] -= ROBOTS[key][1]
+    store["robots"][key] = 0
+    _save(store)
+    return json.dumps({"ok": True, "text": f"{ROBOTS[key][0]} is at work."})
+
+
 def more_state():
     """Everything the More to do panel shows, as one JSON string (reading it also notes anything new on the farm)."""
     store = _load()
@@ -112,4 +137,4 @@ def more_state():
         _save(store)
     notebook = notebook_rows(store["animals"])
     notebook["new"] = new
-    return json.dumps({"notebook": notebook, "officer": _officer(store), "night": _night(store)})
+    return json.dumps({"notebook": notebook, "officer": _officer(store), "night": _night(store), "barn": _barn(store)})

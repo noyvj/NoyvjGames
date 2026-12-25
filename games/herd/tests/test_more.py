@@ -82,3 +82,21 @@ def test_the_night_pasture_counts_visits_and_cows(game_env):
     herd_more.night_count()
     night = _state()["night"]
     assert night["visits"] == 1 and night["counted"] == 3 and night["herd"] == 3 and night["haze"] == 0
+
+
+def test_a_part_arrives_each_round_and_robots_keep_a_tally(game_env):
+    import herd_more
+
+    _state()  # note where the farm is now
+    assert not json.loads(herd_more.build_robot("milker"))["ok"]
+    for _ in range(5):
+        game_env.advance_round()
+        _state()
+    barn = _state()["barn"]
+    assert barn["parts"] == 5 and barn["owned"] == 0
+    before = game_env.module.get_state()
+    assert json.loads(herd_more.build_robot("milker"))["ok"]
+    assert game_env.module.get_state() == before  # nothing on the farm changes
+    game_env.advance_round()
+    milker = _state()["barn"]["robots"][0]
+    assert milker["owned"] and milker["rounds"] == 1 and _state()["barn"]["parts"] == 1
