@@ -336,6 +336,7 @@
     var lastPlanet = lsGet(PLANET_KEY);       // read before the first send overwrites it
     send({ action: "open" });
     if (saved) showRecap(lastPlanet);
+    A.openFromLink();
     guard("recap-close-button", function () { $("recap").hidden = true; });
     if (lsGet(BRIEF_KEY) === null) {      // the mission brief opens by itself the first time only
       $("crew-log-panel").hidden = false;

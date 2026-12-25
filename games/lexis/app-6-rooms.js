@@ -141,7 +141,19 @@
     body.appendChild(grid);
   };
 
+  // "?pair=CODE&seat=s" and "?message=CODE": a friend's link opens its room once the engine is ready.
+  function openFromLink() {
+    var query = new URLSearchParams(window.location.search);
+    var pairCode = query.get("pair"), messageCode = query.get("message");
+    if (!pairCode && !messageCode) return;
+    $("rooms-panel").hidden = false;
+    $("rooms-toggle-button").setAttribute("aria-expanded", "true");
+    openRoom(pairCode ? "pair" : "message");
+    if (pairCode) call("seat", { code: pairCode, seat: query.get("seat") });
+    else call("read", { code: messageCode });
+  }
+
   // what the other parts use (see the File map in CLAUDE.md)
   A.roomViews = roomViews; A.refreshRooms = refreshRooms; A.roomEl = el; A.roomButton = button;
-  A.roomSvg = svg; A.roomSign = sign;
+  A.roomSvg = svg; A.roomSign = sign; A.openFromLink = openFromLink;
 })();
