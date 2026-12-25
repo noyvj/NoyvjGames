@@ -36,6 +36,7 @@ const TRADE_PY_MODULES = [
   "trade_panels_fleet.py",
   "trade_panels_systems.py",
   "trade_album_ui.py",
+  "trade_night.py",
   "trade_mapview.py",
   "trade_achievements.py",
   "trade_summary.py",

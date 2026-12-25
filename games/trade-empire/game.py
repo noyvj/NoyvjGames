@@ -93,6 +93,7 @@ _PART_NAMES = (
     "trade_panels_fleet",
     "trade_panels_systems",
     "trade_album_ui",
+    "trade_night",
     "trade_mapview",
     "trade_achievements",
     "trade_summary",

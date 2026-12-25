@@ -10,6 +10,7 @@ window.KeyboardShortcuts.init({
     { toggle: "charter-toggle-button", panel: "charter-panel" },
     { toggle: "captains-toggle-button", panel: "captains-panel" },
     { toggle: "album-toggle-button", panel: "album-panel" },
+    { toggle: "night-toggle-button", panel: "night-panel" },
     { toggle: "lab-toggle-button", panel: "lab-panel" },
     { toggle: "desk-toggle-button", panel: "desk-panel" },
     { toggle: "chain-toggle-button", panel: "chain-panel" },

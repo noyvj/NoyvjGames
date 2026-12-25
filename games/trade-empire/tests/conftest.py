@@ -109,8 +109,13 @@ ELEMENT_IDS = [
     "captains-toggle-button",
     "album-toggle-button",
     "album-body",
+    "night-toggle-button",
+    "night-next-button",
+    "night-caption",
+    "night-view",
     "captains-panel",
     "album-panel",
+    "night-panel",
     "captains-summary-display",
     # Blackout (J-29/J-30).
     "blackout-toggle-button",

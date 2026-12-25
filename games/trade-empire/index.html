@@ -119,6 +119,7 @@
       <button id="charter-toggle-button" class="secondary" type="button" aria-controls="charter-panel" aria-expanded="false">📜 Charter</button>
       <button id="captains-toggle-button" class="secondary" type="button" aria-controls="captains-panel" aria-expanded="false">🎖️ Captains</button>
       <button id="album-toggle-button" class="secondary" type="button" aria-controls="album-panel" aria-expanded="false">💌 Colonies</button>
+      <button id="night-toggle-button" class="secondary" type="button" aria-controls="night-panel" aria-expanded="false">🌙 Night freight</button>
       <button id="lab-toggle-button" class="secondary" type="button" aria-controls="lab-panel" aria-expanded="false">🛠️ Fleet Lab</button>
       <button id="desk-toggle-button" class="secondary" type="button" aria-controls="desk-panel" aria-expanded="false">🏛️ Market Desk</button>
       <button id="chain-toggle-button" class="secondary" type="button" aria-controls="chain-panel" aria-expanded="false">🔗 Chain Builder</button>
@@ -257,6 +258,12 @@
     <div id="album-panel" class="section album-panel" hidden>
       <p class="panel-label">Colony album</p>
       <div id="album-body"></div>
+    </div>
+    <div id="night-panel" class="section night-panel" hidden>
+      <p class="panel-label">Night freight</p>
+      <p id="night-caption" aria-live="polite"></p>
+      <div id="night-view"></div>
+      <button id="night-next-button" class="secondary" type="button">Follow another ship</button>
     </div>
     <div id="captains-panel" class="section captains-panel" hidden>
       <p class="panel-label">Fleet Captains
