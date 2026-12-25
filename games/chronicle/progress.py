@@ -199,4 +199,15 @@ def checklist(cset):
     return {"set": cset.id, "title": cset.title, "found": found, "total": total, "groups": groups}
 
 
+def years():
+    """Every year the player has something recorded for, in any set, with how many moments."""
+    seen = {}
+    for set_id in SET_ORDER:
+        for event_id in _prog(set_id)["learned"]:
+            year = year_of(SETS[set_id].events[event_id])
+            seen[year] = seen.get(year, 0) + 1
+    return [{"year": y, "label": ("%d BCE" % -y) if y < 0 else str(y), "count": seen[y]} for y in sorted(seen)]
+
+
+READERS["years"] = lambda req: years()
 READERS["checklist"] = lambda req: checklist(_set_for(req))

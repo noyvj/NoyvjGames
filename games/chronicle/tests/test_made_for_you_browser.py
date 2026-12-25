@@ -54,3 +54,32 @@ def test_welcome_back_card_shows_only_with_progress(base, width, height):
         page.click("#welcome-close-button")
         assert page.locator("#welcome-card").is_hidden() and page.page_errors == []
         browser.close()
+
+
+def seeded(page, state):
+    """Start from a saved state, the way a returning player does."""
+    page.evaluate("s => localStorage.setItem('chronicle:state', JSON.stringify(s))", state)
+    page.reload()
+    page.wait_for_function("!document.querySelector('#welcome-card').hidden", timeout=90000)
+    page.click("#welcome-close-button")
+
+
+LEARNED = ["e-washington-oath", "e-farewell", "e-jefferson-oath", "e-louisiana", "e-capitol-burned", "e-removal-act",
+           "e-fort-sumter", "e-emancipation", "e-gettysburg", "c-bastille", "c-waterloo"]
+SEED = {"schema": 3, "sets": {"presidents-sample": {"learned": LEARNED}}}
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_same_year_panel(base, width, height):
+    with sync_api.sync_playwright() as p:
+        browser, page = open_game(p, base, width, height)
+        seeded(page, SEED)
+        page.click("#year-toggle-button")
+        page.click("#year-chips button >> text=1789")
+        body = page.inner_text("#year-body")
+        assert "2 moments" in body and "Sources (" in body
+        page.fill("#year-input", "1500")
+        page.press("#year-input", "Enter")
+        assert "Nothing you have found" in page.inner_text("#year-body")
+        assert no_sideways_scroll(page) and page.page_errors == []
+        browser.close()

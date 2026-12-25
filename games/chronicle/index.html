@@ -120,7 +120,7 @@
     <ul id="pins-list" class="note-list"></ul>
   </section>
 
-  <section id="year-panel" class="panel" hidden aria-labelledby="year-heading"><h2 id="year-heading">Same year, around the world</h2><p class="note">Pick a year to see the moments you have found from it, in every set. Use a minus sign for BCE.</p><label for="year-input">Year</label> <input id="year-input" type="number" min="-3000" max="3000" step="1"> <button id="year-go-button" type="button">Show</button><div id="year-body" aria-live="polite"></div></section>
+  <section id="year-panel" class="panel" hidden aria-labelledby="year-heading"><h2 id="year-heading">Same year, around the world</h2><p class="note">Pick a year to see the moments you have found from it, in every set. Use a minus sign for BCE.</p><label for="year-input">Year</label> <input id="year-input" type="number" min="-3000" max="3000" step="1"> <button id="year-go-button" type="button">Show</button><div id="year-chips" class="year-chips" role="group" aria-label="Years you have found something from"></div><div id="year-body" aria-live="polite"></div></section>
 
   <section id="achievements-panel" class="panel" hidden aria-labelledby="ach-heading">
     <h2 id="ach-heading">Achievements</h2>
@@ -417,6 +417,7 @@
 <script src="app-21-offline.js"></script>
 <script src="app-22-pins.js"></script>
 <script src="app-23-progress.js"></script>
+<script src="app-24-shelf.js"></script>
 <script src="app.js"></script>
 <script src="../../shared/last-played.js" data-game-id="chronicle"></script>
 <script src="../../shared/whats-new-banner.js" data-game-id="chronicle"></script>

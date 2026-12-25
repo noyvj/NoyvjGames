@@ -96,3 +96,13 @@ def test_the_view_says_where_you_are_in_each_mode_without_dates(p, g, sample):
     for mode, start in (("web", None), ("myth", None), ("account", None), ("decision", None), ("review", None)):
         where = p.call("mode", mode=mode)["view"]["where"]
         assert where.endswith("American presidents (sample)") and "186" not in where and "18" + "03" not in where
+
+
+# ---- CLP-21: the same year in every set ------------------------------------------------------------------------------
+
+def test_years_lists_only_what_has_been_found(p, g, sample):
+    assert p.call("years")["years"] == []
+    S["sets"][sample.id]["learned"] |= {"e-washington-oath", "c-bastille", "e-kennedy"}
+    assert p.call("years")["years"] == [{"year": 1789, "label": "1789", "count": 2}, {"year": 1963, "label": "1963", "count": 1}]
+    got = p.call("year", year=1789)["year"]["entries"]
+    assert {e["id"] for e in got} == {"e-washington-oath", "c-bastille"}

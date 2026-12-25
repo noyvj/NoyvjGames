@@ -15,3 +15,7 @@ html { scroll-padding-top: 7rem; }
   .goals-strip .goal-btn { font-size: 0.72rem; line-height: 1.2; }
 }
 .welcome-next { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.year-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
+.year-sources summary { cursor: pointer; font-size: 0.85rem; }
+.year-sources ul { padding-left: 1.1rem; overflow-wrap: anywhere; }
+#year-input { max-width: 8rem; }
