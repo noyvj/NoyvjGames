@@ -273,3 +273,16 @@ def test_every_radio_story_path_reaches_an_ending(game_env):
         click(game_env, "radio:reply", str(index))
     assert m.radio_path(game_env.state)[1] == "light"
     assert m.get_state()["harbour"]["radio"][0] == "start"
+
+
+def test_a_friends_save_becomes_a_checked_sister_settlement(game_env):
+    m, state = game_env.module, game_env.state
+    assert m.set_friend(state, "{}") == "That code does not hold a Tide harbour." and "friend" not in state.harbour
+    assert m.set_friend(state, "not json").startswith("That code")
+    import json
+    theirs = {"season": 9, "funds": 120, "acidity": 3, "sea_level": 40, "cumulative_damage": 30, "population": 90,
+              "capacity": {"output": 1, "reduction": 2, "adaptation": 4}, "settlement_name": "<b>x</b>"}
+    assert m.set_friend(state, json.dumps(theirs)).startswith("Your friend")
+    m.render()
+    html = game_env.elements["hb-friend-body"].innerHTML
+    assert "<b>x</b>" not in html and "more sea defence than you" in html

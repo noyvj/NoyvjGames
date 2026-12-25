@@ -40,3 +40,5 @@ html[data-reduced-motion="true"] .night-beam { animation: none; }
 /* R4-PI-6 sea fog: flat grey with stripes, never colour alone. */
 .coastline-tile.coastline-fog { background: repeating-linear-gradient(45deg, #7c8796 0 4px, #9aa4b3 4px 8px) !important; color: transparent !important; }
 .radio-you { padding-left: 1rem; font-style: italic; }
+.hb-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.hb-table th, .hb-table td { border: 1px solid currentColor; padding: 0.15rem 0.3rem; text-align: left; }
