@@ -38,3 +38,16 @@ def test_the_lab_is_post_game_only_and_every_breakage_can_be_found(game_env):
     after = m.get_state()
     after.pop("breakages")
     assert {k: v for k, v in after.items() if k != "achievements_earned"} == {k: v for k, v in before.items() if k != "achievements_earned"}
+
+
+def test_a_postcard_reads_back_and_the_pal_sends_one_gift_a_visit(game_env):
+    m = game_env.module
+    code = m.postcard("Ana <b>", 0)
+    assert m.read_postcard(code.lower()) == ("ANA B", "Earth") and m.read_postcard(code[:-1] + "0x") is None
+    assert json.loads(m.ft_action("penpal", "write", "0:me"))["ok"] is False
+    assert json.loads(m.ft_action("penpal", "add", code))["ok"]
+    assert json.loads(m.ft_action("penpal", "gift", ""))["ok"] and game_env.earth["resource_count"] == 40
+    assert json.loads(m.ft_action("penpal", "gift", ""))["ok"] is False
+    data = m.get_state()
+    m.load_state(data)
+    assert m.get_state()["penpal"] == ["ANA B", "Earth"]

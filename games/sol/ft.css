@@ -102,3 +102,6 @@ html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !imp
 .ft-open { color: #8fe0a8; font-weight: 700; }
 .ft-plot { display: grid; grid-template-columns: repeat(6, minmax(0, 2.8rem)); gap: 3px; justify-content: center; }
 .ft-plot button.secondary.ft-button { margin: 0; padding: 0; min-width: 0; width: 100%; min-height: 2.6rem; font-size: 1.1rem; }
+#sol-more label { display: block; margin-top: 0.4rem; font-size: 0.85rem; }
+#sol-more input[type="text"], #sol-more select { max-width: 100%; padding: 0.4rem; border-radius: 8px; border: 1px solid #5a6290; background: #0d0f1c; color: #e8ebf5; font-size: 1rem; }
+.ft-code { font-family: monospace; user-select: all; overflow-wrap: anywhere; font-size: 1rem; }

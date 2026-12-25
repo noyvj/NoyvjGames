@@ -113,6 +113,7 @@ _PART_NAMES = (
     "sol_windows",
     "sol_tidy",
     "sol_breakit",
+    "sol_penpal",
     "sol_watch",
 )
 _PARTS = [importlib.import_module(_name) for _name in _PART_NAMES]
