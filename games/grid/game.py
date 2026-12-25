@@ -105,6 +105,7 @@ _PART_NAMES = (
     "grid_note",
     "grid_orders",
     "grid_files",
+    "grid_styles",
     "grid_works_ui",
     "grid_features_ui",
     "grid_achievement_cards",

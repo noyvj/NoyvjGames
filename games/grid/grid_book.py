@@ -42,6 +42,19 @@ def book_get(key, default=0):
     return career.get("book", {}).get(key, default) if career else default
 
 
+def book_put(key, value):
+    """Replace a preference (None removes it): unlike book_set, the newest value wins."""
+    if runstate.career is None:
+        return
+    book = dict(runstate.career.get("book", {}))
+    if value is None:
+        book.pop(key, None)
+    else:
+        book[key] = value
+    runstate.career["book"] = book
+    _store()
+
+
 def book_set(key, value):
     """Store a value (the better of old and new). Returns True when something changed."""
     if runstate.career is None or runstate.sandbox_active or runstate.watch_active:
