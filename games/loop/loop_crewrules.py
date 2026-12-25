@@ -27,6 +27,57 @@ def _whole(value, top=10**7):
     return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= top
 
 
+# R4-PL-3: named strategies, recognised from the chain as it stands when its loop first closes. (key, name, how)
+STRATEGIES = (
+    ("repair_first", "Repair first", "Repair supplies more than any other source."),
+    ("reuse_first", "Reuse first", "Reuse supplies more than any other source."),
+    ("recycle_first", "Recycling first", "Recycling supplies more than any other source."),
+    ("trade_heavy", "Trade-heavy", "Imports supply at least half of the circular material."),
+    ("home_grown", "Home-grown", "Close with no trade partner at all."),
+    ("one_trick", "One trick", "Close using one station and no trade."),
+    ("balanced", "Balanced bench", "All three stations, within one unit of each other."),
+    ("full_table", "Full table", "All three trade partners."),
+    ("sprint", "Sprint", "Close by cycle 2."),
+    ("slow_burn", "Slow burn", "Close on cycle 12 or later."),
+    ("persuader", "Persuader", "Close after running a demand-side campaign."),
+    ("specialist", "Specialist", "Close with a waste focus set."),
+)
+SPRINT_CYCLE = 2
+SLOW_CYCLE = 12
+COUNTED_KEEP = 200
+
+
+def classify(units, supply, imports, partners, closed_cycle, culture, focus):
+    """The strategy keys a closed chain matches. `units` and `supply` are per station, `imports` is the imported
+    supply and `partners` the three trade counts."""
+    sources = dict(supply, imports=imports)
+    total = sum(sources.values())
+    found = [
+        f"{station}_first" for station in STATIONS
+        if sources[station] > 0 and all(sources[station] > v for k, v in sources.items() if k != station)
+    ]
+    used = [s for s in STATIONS if units[s]]
+    if imports > 0 and imports * 2 >= total:
+        found.append("trade_heavy")
+    if not any(partners):
+        found.append("home_grown")
+        if len(used) == 1:
+            found.append("one_trick")
+    if len(used) == len(STATIONS) and max(units.values()) - min(units.values()) <= 1:
+        found.append("balanced")
+    if all(partners):
+        found.append("full_table")
+    if closed_cycle <= SPRINT_CYCLE:
+        found.append("sprint")
+    if closed_cycle >= SLOW_CYCLE:
+        found.append("slow_burn")
+    if culture:
+        found.append("persuader")
+    if focus:
+        found.append("specialist")
+    return found
+
+
 def clean_store(data):
     """The browser record behind the extras, with anything unexpected replaced by its empty form."""
     data = data if isinstance(data, dict) else {}
@@ -37,4 +88,11 @@ def clean_store(data):
         "robots": {k: min(v, MAX_XP) for k, v in robots.items() if k in ids and _whole(v)},
         "crew": {s: k for s, k in crew.items() if s in STATIONS and ids.get(k) == s},
         "credited": data["credited"] if _whole(data.get("credited")) else 1,
+        "strategies": {
+            k: v for k, v in (data.get("strategies") if isinstance(data.get("strategies"), dict) else {}).items()
+            if k in {s[0] for s in STRATEGIES} and _whole(v)
+        },
+        "counted": [
+            x for x in (data.get("counted") if isinstance(data.get("counted"), list) else []) if isinstance(x, str)
+        ][-COUNTED_KEEP:],
     }

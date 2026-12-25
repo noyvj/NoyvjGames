@@ -6,7 +6,8 @@ import json
 import loop_runstate as runstate
 from loop_bridge import _window
 from loop_crewrules import (
-    CYCLES_PER_LEVEL, MAX_LEVEL, MAX_XP, ROBOTS, STATIONS, clean_store, level_for,
+    COUNTED_KEEP, CYCLES_PER_LEVEL, MAX_LEVEL, MAX_XP, ROBOTS, STATIONS, STRATEGIES, classify, clean_store,
+    level_for,
 )
 from loop_handlers import restart_chain
 from loop_renderer import render
@@ -103,6 +104,31 @@ def crew_assign(key):
     return _answer(False, "That robot has not turned up yet.")
 
 
+def _note_strategies(store, chain):
+    """Counts each closed chain once, under every strategy it matches. Tuned (custom) chains are left out."""
+    closed = chain.first_loop_closed_cycle
+    if closed is None or chain.tuning or not chain.is_loop_closed():
+        return
+    mark = f"{runstate.chains_completed_count}:{chain.goods_category}:{closed}:{chain.first_close_extracted or 0:.1f}"
+    if mark in store["counted"]:
+        return
+    store["counted"] = (store["counted"] + [mark])[-COUNTED_KEEP:]
+    partners = (chain.trade_link_investment, chain.regional_trade_investment, chain.overseas_trade_investment)
+    for key in classify(
+        chain.circularity_investment, {s: chain.measure_supply(s) for s in STATIONS}, chain.imported_supply(),
+        partners, closed, chain.culture_level, chain.waste_focus,
+    ):
+        store["strategies"][key] = store["strategies"].get(key, 0) + 1
+
+
+def _strategies(store):
+    found = store["strategies"]
+    return {
+        "found": len(found), "of": len(STRATEGIES), "percent": round(100 * len(found) / len(STRATEGIES)),
+        "list": [{"name": name, "how": how, "count": found.get(key, 0)} for key, name, how in STRATEGIES],
+    }
+
+
 def _station(chain):
     return {"on": chain.station, "fresh": chain.cycle_number == 1 and chain.lifetime_investment_spend == 0}
 
@@ -131,7 +157,8 @@ def more_state():
     before = json.dumps(store, sort_keys=True)
     with runstate.real_chain():
         _credit_crew(store, runstate.chain)
-        data = {"crew": _crew(store, runstate.chain), "station": _station(runstate.chain)}
+        _note_strategies(store, runstate.chain)
+        data = {"crew": _crew(store, runstate.chain), "station": _station(runstate.chain), "strategies": _strategies(store)}
     if json.dumps(store, sort_keys=True) != before:
         _save(store)
     return json.dumps(data)

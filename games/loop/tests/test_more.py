@@ -81,3 +81,25 @@ def test_docking_with_a_chain_under_way_files_it_first(game_env):
     assert json.loads(loop_more.station_set(True))["ok"]
     assert game_env.chain.station and game_env.chain.cycle_number == 1
     assert len(game_env.module.get_state()["past_chains"]) == 1
+
+
+def test_a_closed_chain_is_counted_once_under_each_strategy_it_matches(game_env):
+    chain = game_env.chain
+    chain.funds = 1000.0
+    chain.invest_many("repair", 17)
+    assert _state()["strategies"]["found"] == 0
+    chain.note_loop_closed()
+    for _ in range(3):
+        got = _state()["strategies"]
+    names = {s["name"]: s["count"] for s in got["list"] if s["count"]}
+    assert names == {"Repair first": 1, "Home-grown": 1, "One trick": 1, "Sprint": 1}
+    assert got["of"] == 12 and got["found"] == 4
+
+
+def test_classify_recognises_trade_and_balance(game_env):
+    import loop_crewrules as rules
+
+    found = rules.classify(
+        {"repair": 3, "reuse": 3, "recycle": 4}, {"repair": 9, "reuse": 12, "recycle": 20}, 41, (1, 1, 1), 14, 1, "reuse",
+    )
+    assert set(found) == {"trade_heavy", "balanced", "full_table", "slow_burn", "persuader", "specialist"}

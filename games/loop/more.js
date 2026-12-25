@@ -96,5 +96,23 @@
     },
   });
 
+  P.addTab({
+    id: "strategies", label: "Strategies",
+    badge: function (s) { return " " + s.strategies.found + "/" + s.strategies.of; },
+    draw: function (host, s) {
+      const c = s.strategies;
+      host.appendChild(el("p", "", "Strategies you have closed a chain with: " + c.found + " of " + c.of + " (" + c.percent + "%). A chain can count for more than one."));
+      const list = el("ul", "more-grid");
+      c.list.forEach(function (one) {
+        const item = el("li", one.count ? "" : "more-empty");
+        item.appendChild(el("strong", "", (one.count ? "✓ " : "") + one.name));
+        item.appendChild(el("span", "", one.how));
+        item.appendChild(el("span", "", one.count ? "Closed " + one.count + " chain" + (one.count > 1 ? "s" : "") : "Not yet"));
+        list.appendChild(item);
+      });
+      host.appendChild(list);
+    },
+  });
+
   window.LoopMore = P;
 })();
