@@ -11,7 +11,7 @@ from aftermath_extrasdata import (
     MARATHON_EVENTS, convoy_return, goal_rows, judge_clinic, marathon_schedule, night_view,
 )
 from aftermath_model_run import RunState
-from aftermath_persist import save_meta
+from aftermath_persist import _storage_write, save_meta
 from aftermath_renderer import render
 from aftermath_rules import EVENT_LABEL, MARATHON_STORAGE_KEY, SKILLS
 from aftermath_savestate import get_state, load_state
@@ -160,7 +160,7 @@ def keep_marathon():
     """R4-PA-5: keeps the marathon in progress in this browser, so closing the tab loses nothing."""
     run = runstate.run
     if run.marathon and not run.is_complete() and not runstate.watch_active:
-        localStorage.setItem(MARATHON_STORAGE_KEY, json.dumps(get_state()))
+        _storage_write(MARATHON_STORAGE_KEY, json.dumps(get_state()))  # never raises; a full store shows on the badge
 
 
 def _marathon():

@@ -2,7 +2,6 @@
 
 import copy
 import json
-import math
 
 import ghost as ghost_lib
 
@@ -18,7 +17,7 @@ from aftermath_mutation import clean_mutation
 from aftermath_districts import clean_layout, layout_to_lists
 from aftermath_gauntlet import clean_gauntlet_key
 from aftermath_model_run import RunState
-from aftermath_persist import _now, skill_tree_strength
+from aftermath_persist import _finite, _now, skill_tree_strength
 from aftermath_profiles import sync_profile_storage
 from aftermath_renderer import render
 from aftermath_rules import DEFAULT_SCENARIO, EVENT_LABEL, SKILLS
@@ -141,7 +140,7 @@ stop_watching = None  # set by aftermath_watch.py, which is imported after this 
 
 def _number(value, name, whole=False):
     """A required save field as a finite number (a whole one, 0 or more, when `whole`); ValueError otherwise."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if not _finite(value):
         raise ValueError(f"the save's {name} is not a number")
     if whole and (value != int(value) or value < 0):
         raise ValueError(f"the save's {name} is not a whole number")

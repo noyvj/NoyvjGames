@@ -69,3 +69,37 @@ def test_a_progress_code_with_junk_in_it_imports_the_good_parts_and_the_page_sti
     assert game_env.module.skill_tree.unlocked == {"early_warning"}
     game_env.module.render()
     assert game_env.module.progress_summary_text()
+
+
+def _import(game_env, **bundle):
+    bundle.setdefault("skill_tree", {"knowledge_points": 3, "unlocked": ["community_reserves"]})
+    game_env.elements["progress-import-input"].value = base64.b64encode(json.dumps(bundle).encode()).decode()
+    game_env.module.on_import_progress()
+
+
+def test_a_fresh_run_still_pays_out_after_progress_from_elsewhere_is_imported(game_env):
+    before = game_env.run.resources
+    _import(game_env, highest_awarded_run=9)
+    assert game_env.run.run_number == 10 and game_env.run.resources > before  # the imported tree's bonus too
+    while not game_env.run.is_complete():
+        game_env.resolve_event()
+    assert game_env.module.skill_tree.knowledge_points > 3
+    assert game_env.module.highest_awarded_run == 10
+
+
+def test_importing_leaves_a_run_under_way_alone(game_env):
+    game_env.invest_resilience()
+    run = game_env.run
+    _import(game_env, highest_awarded_run=9)
+    assert game_env.run is run and run.run_number == 1
+
+
+def test_a_full_store_never_breaks_a_marathon(game_env):
+    extras = __import__("aftermath_extras")
+
+    def full(key, value):
+        raise RuntimeError("quota")
+
+    game_env.local_storage.setItem = full
+    assert json.loads(extras.start_marathon())["ok"] is True
+    assert game_env.run.marathon
