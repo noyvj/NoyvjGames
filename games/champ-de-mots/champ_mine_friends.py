@@ -9,7 +9,7 @@ import random
 from js import document
 
 from champ_extras import ui_button, ui_text
-from champ_mine import Run, choice_question, register_tool, whole
+from champ_mine import STRIP, Run, choice_question, register_tool, whole
 from champ_model import state
 
 
@@ -144,3 +144,84 @@ def _load_duet(raw):
 register_tool("duet", "Two-person translation", "👥", "Looks and friends", _render_duet,
               note="A co-op practice for two, talked out in any app. A right answer waters that word's plot on the farm "
                    "of whoever answers.", save=_save_duet, load=_load_duet)
+
+
+# --- R4-PN-14: cheer cards --------------------------------------------------
+
+CHEERS = (
+    ("Bravo !", "Well done!", "👏"), ("Courage !", "Hang in there!", "💪"),
+    ("Continue comme ça !", "Keep it up!", "🌱"), ("Bonne chance !", "Good luck!", "🍀"),
+    ("Félicitations !", "Congratulations!", "🎉"), ("Bien joué !", "Nicely played!", "⭐"),
+    ("Chapeau !", "Hats off!", "🎩"), ("Quel beau champ !", "What a lovely field!", "🌻"),
+)
+SHELF = 5
+cheers = {"got": [], "note": "", "code": ""}  # got: cheer numbers, newest last
+
+
+def cheer_code(number):
+    return f"CHEER-{number + 1}"
+
+
+def add_cheer(text):
+    parts = str(text).strip().upper().split("-")
+    number = int(parts[1]) - 1 if len(parts) == 2 and parts[0] == "CHEER" and parts[1].isdigit() else -1
+    if not 0 <= number < len(CHEERS):
+        cheers["note"] = "That is not a cheer code. It looks like CHEER-1."
+        return False
+    cheers["got"] = (cheers["got"] + [number])[-SHELF:]
+    cheers["note"] = f"Pinned to your farm: {CHEERS[number][0]}"
+    return True
+
+
+def clear_cheers():
+    cheers.update({"got": [], "note": "Cards taken down."})
+
+
+def _strip_cheers(strip):
+    if not cheers["got"]:
+        return False
+    box = ui_text("div", "", "mine-cheers")
+    box.id = "mine-cheers"
+    for number in cheers["got"]:
+        french, english, icon = CHEERS[number]
+        card = ui_text("span", f"{icon} {french}", "mine-cheer")
+        card.setAttribute("title", english)
+        box.appendChild(card)
+    strip.appendChild(box)
+    return True
+
+
+def _choose(number):
+    cheers.update({"code": cheer_code(number), "note": f"Send this code to your friend: {cheer_code(number)}"})
+
+
+def _render_cheers(body):
+    body.appendChild(ui_text("p", "Send a cheer: pick one, then send its code in any app.", "practice-context"))
+    for number, (french, english, icon) in enumerate(CHEERS):
+        body.appendChild(ui_button(f"{icon} {french} ({english})", lambda n=number: _choose(n),
+                                   f"cheer-send-{number}-button"))
+    body.appendChild(ui_text("p", "Got a code from a friend?", "practice-context"))
+    field = text_field(body, "cheer-code", "Cheer code")
+    body.appendChild(ui_button("Pin it to my farm", lambda: add_cheer(field.value), "cheer-add-button", "primary"))
+    if cheers["note"]:
+        note = ui_text("p", cheers["note"], "status-line")
+        note.id = "cheer-note"
+        note.setAttribute("role", "status")
+        body.appendChild(note)
+    if cheers["got"]:
+        body.appendChild(ui_button("Take my cards down", clear_cheers, "cheer-clear-button"))
+
+
+def _save_cheers():
+    return list(cheers["got"]) if cheers["got"] else None
+
+
+def _load_cheers(raw):
+    got = raw if isinstance(raw, list) else []
+    cheers.update({"got": [n for n in got if type(n) is int and 0 <= n < len(CHEERS)][-SHELF:], "note": "", "code": ""})
+
+
+STRIP.append(_strip_cheers)
+register_tool("cheers", "Cheer cards", "💌", "Looks and friends", _render_cheers,
+              note="A small French cheer for a friend's farm. Preset words only, so there is no chat.",
+              save=_save_cheers, load=_load_cheers)
