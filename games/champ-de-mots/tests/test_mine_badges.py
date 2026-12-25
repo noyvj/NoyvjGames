@@ -40,3 +40,25 @@ def test_words_seen_only_climbs_and_saves(game_env):
     assert module.words_seen() == 0
     module.load_state(saved)
     assert module.words_seen() == after
+
+
+def test_completion_counts_tests_games_and_plots_up_to_a_hundred(game_env):
+    module, state = game_env.module, game_env.state
+    assert module.completion_percent() == 0
+    module.start_proficiency_test(state.plots[0].sequence)
+    runstate = __import__("champ_runstate")
+    while runstate.proficiency_result is None and runstate.proficiency_index < len(runstate.proficiency_questions):
+        module.submit_proficiency_answer(runstate.proficiency_questions[runstate.proficiency_index]["question"]["answer"])
+        module.next_proficiency_question()
+    assert module.passed_weeks == [state.plots[0].sequence]
+    saved = module.get_state()
+    for plot in state.plots:
+        plot.stage = "automated"
+    for mode in module.ARCADE_MODES:
+        module.record_practice(mode, False)
+    module.passed_weeks[:] = sorted({p.sequence for p in state.plots})
+    assert module.completion_percent() == 100
+    module.load_state({"version": 1, "current_day": 0, "plots": {}})
+    assert module.passed_weeks == []
+    module.load_state(saved)
+    assert module.passed_weeks == [state.plots[0].sequence]

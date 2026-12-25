@@ -1,5 +1,6 @@
 """Made for you: counts that grow. R4-PN-20, smart routes: when one answer waters several plots, the routine that did it is
-logged with its best haul. R4-PN-21, a lifetime count of words seen.
+logged with its best haul. R4-PN-21, a lifetime count of words seen; R4-PN-28,
+the course completion bar.
 Part of the split of the old single-file game.py: see "File map" in games/champ-de-mots/CLAUDE.md.
 """
 
@@ -9,7 +10,8 @@ from champ_minigames_core import route_listeners
 from champ_mine import ROUTES, STRIP, register_tool, whole
 from champ_model import state
 from champ_points import practice_listeners
-from champ_rules import PRACTICE_MODES
+from champ_proficiency import test_listeners
+from champ_rules import PRACTICE_MODES, STAGE_AUTOMATED
 
 
 routes = {"found": {}, "new": ""}  # found: mode -> [best plots at once, times]; "new" is for this session only
@@ -125,3 +127,67 @@ state.on_review_listeners.append(_saw_review)
 STRIP.append(_strip_words)
 register_tool("words", "Words seen", "👁️", "Collections", _render_words,
               note="Every question answered and every plot reviewed adds to it.", save=_save_words, load=_load_words)
+
+
+# --- R4-PN-28: course completion ---------------------------------------------
+
+ARCADE_MODES = ("blitz", "sprint", "racer", "boutique", "cafe", "pairs", "gaps", "listenpick", "wordorder")
+PASS_PERCENT = 80
+passed_weeks = []  # week sequences whose weekly test was passed, changed in place
+
+
+def _note_test(sequence, correct, total):
+    if total and correct * 100 >= total * PASS_PERCENT and sequence not in passed_weeks:
+        passed_weeks.append(sequence)
+
+
+def completion_parts():
+    """[(label, done, out of)] for the three things the bar averages."""
+    weeks = {plot.sequence for plot in state.plots}
+    return [
+        ("Plots Automated", sum(1 for p in state.plots if p.stage == STAGE_AUTOMATED), len(state.plots)),
+        ("Arcade games tried", sum(1 for m in ARCADE_MODES if runstate.practice_ledger[m]["total"]), len(ARCADE_MODES)),
+        (f"Weekly tests passed ({PASS_PERCENT}% or better)", len(weeks.intersection(passed_weeks)), len(weeks)),
+    ]
+
+
+def completion_percent():
+    """The average of the three, rounded down, so 100 means all of it."""
+    parts = completion_parts()
+    return int(100 * sum(done / total for _label, done, total in parts) / len(parts) + 1e-9)
+
+
+def _bar(body, percent, label):
+    bar = ui_text("div", "", "mine-bar")
+    bar.setAttribute("role", "progressbar")
+    bar.setAttribute("aria-label", label)
+    bar.setAttribute("aria-valuemin", "0")
+    bar.setAttribute("aria-valuemax", "100")
+    bar.setAttribute("aria-valuenow", str(percent))
+    fill = ui_text("span", "")
+    fill.style.width = f"{percent}%"
+    bar.appendChild(fill)
+    body.appendChild(bar)
+
+
+def _render_completion(body):
+    percent = completion_percent()
+    body.appendChild(ui_text("p", f"{percent}%", "mine-bignumber"))
+    _bar(body, percent, "Course completion")
+    for label, done, total in completion_parts():
+        body.appendChild(ui_text("p", f"{label}: {done} of {total}", "dashboard-practice-row"))
+
+
+def _save_completion():
+    return sorted(passed_weeks) if passed_weeks else None
+
+
+def _load_completion(raw):
+    weeks = {plot.sequence for plot in state.plots}
+    passed_weeks[:] = sorted({w for w in raw if type(w) is int and w in weeks}) if isinstance(raw, list) else []
+
+
+test_listeners.append(_note_test)
+register_tool("completion", "Course completion", "📊", "Collections", _render_completion,
+              note="One bar for the whole course, and all of it can be reached.", save=_save_completion,
+              load=_load_completion, label=lambda: f"📊 Course completion: {completion_percent()}%")

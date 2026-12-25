@@ -124,6 +124,9 @@ def start_proficiency_test(sequence, event=None):
     return runstate.proficiency_questions
 
 
+test_listeners = []    # fn(week sequence, correct, total) when the last question of a weekly test is answered
+
+
 def submit_proficiency_answer(given):
     if runstate.proficiency_index >= len(runstate.proficiency_questions) or runstate.proficiency_result is not None:
         return None
@@ -148,6 +151,10 @@ def submit_proficiency_answer(given):
             credit_review_plot(plot, "proficiency")
     else:
         note_answer(question.get("plot_id"), False)  # a miss changes no schedule, only the card
+    if runstate.proficiency_score["total"] == len(runstate.proficiency_questions):
+        for listener in test_listeners:
+            listener(runstate.proficiency_sequence, runstate.proficiency_score["correct"],
+                     runstate.proficiency_score["total"])
     render()
     return runstate.proficiency_result
 
