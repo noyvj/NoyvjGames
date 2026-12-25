@@ -54,3 +54,21 @@ def test_auto_pause_on_low_ecology(base):
         page.wait_for_function("window.NoyvjTime.get('sol').paused", timeout=15000)
         assert page.page_errors == []
         browser.close()
+
+
+def test_mars_start_from_the_new_game_screen(base):
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 320, "height": 700}, service_workers="block")
+        ctx.route("**/*fastapicloud*/**", lambda route: route.abort())
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + "index.html")
+        page.click("#opening-screen button[data-opening='mars']")
+        page.click("#opening-screen [data-action='tutorial-no']", timeout=60000)
+        page.wait_for_selector("#mars-view #research", state="attached", timeout=90000)
+        page.wait_for_selector("#mars-view", state="visible")
+        assert page.locator("#mars-return-to-earth-button").is_hidden()
+        assert errors == []
+        browser.close()

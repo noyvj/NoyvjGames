@@ -5,7 +5,7 @@ Imported late: nothing here is saved."""
 import json
 
 import sol_runstate as runstate
-from sol_ft import factor, factors, prefs
+from sol_ft import factor, factors, prefs, world_open
 from sol_actions import _travel_to
 from sol_charter import stamp_bonus
 from sol_codex import goals_list
@@ -67,7 +67,7 @@ def _world(planet):
         "key": planet,
         "name": PLANET_DISPLAY_NAMES.get(planet, planet),
         "resource": cfg["resource_name"],
-        "unlocked": planet == "Earth" or planet in runstate.unlocked_bodies,
+        "unlocked": world_open(planet),
         "current": planet == runstate.current_planet,
         "count": state["resource_count"],
         "terraform": state["terraform_progress"],

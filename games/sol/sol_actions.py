@@ -6,7 +6,7 @@ from js import document
 from pyodide.ffi import create_proxy
 
 import sol_runstate as runstate
-from sol_ft import factor, on_world_reset
+from sol_ft import factor, home_world, on_world_reset, state as ft_state, world_open
 from sol_charter import stamp_bonus
 from sol_econ import (
     _forget_close_call_history, _recompute_research, fork_swap_cost, _update_travel_progress, _yield_multiplier,
@@ -36,7 +36,7 @@ def research_node_action(node_id):
     node = RESEARCH_NODE_BY_ID.get(node_id)
     if node is None or research_node_status(node) != "available":
         return False
-    earth = planet_state["Earth"]
+    earth = planet_state[home_world()]  # the purse research is paid from
     if node.get("fork_other") in researched_nodes:  # R4-SO-4: swap a fork to this side for a small fee
         fee = fork_swap_cost(node)
         if earth["resource_count"] < fee:
@@ -56,6 +56,8 @@ def research_node_action(node_id):
     if runstate.completed_tiers > before:
         tier = RESEARCH_TIERS[before]
         runstate.unlocked_bodies.update(tier["unlocks"])
+        if ft_state["opening"] == "mars":
+            runstate.unlocked_bodies.add("Earth")  # R4-SO-11: a Mars start reaches Earth with the first level
         for body in tier["unlocks"]:
             _note_split(body)
         update_travel_display()
@@ -247,7 +249,7 @@ def _report_arrival(planet):
 
 
 def _travel_to(planet):
-    if planet != "Earth" and planet not in runstate.unlocked_bodies:
+    if not world_open(planet):
         return False
     if planet == runstate.current_planet:
         return True

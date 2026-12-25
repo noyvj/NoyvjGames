@@ -9,7 +9,7 @@ from sol_econ import (
     research_node_status, sky_city_local_cost, sky_city_mars_cost, trade_route_cost, update_ecology_display,
     update_generator_display, update_sky_city_display,
 )
-from sol_ft import factor, prefs, view
+from sol_ft import factor, home_world, prefs, view, world_open
 from sol_rules import (
     GAS_GIANT_BODIES, LOW_ECOLOGY_THRESHOLD, PLANETS, PLANET_DISPLAY_NAMES, RESEARCH_NODES,
     SPECIALIZATION_OUTPUT_DECAY_PENALTY, SPECIALIZATION_STABILITY_DECAY_CUT, TERRAFORM_ECOLOGY_THRESHOLD,
@@ -26,7 +26,7 @@ def name_of(planet):
 
 
 def open_worlds():
-    return [p for p in PLANETS if p == "Earth" or p in runstate.unlocked_bodies or p in runstate.visited_bodies]
+    return [p for p in PLANETS if world_open(p) or p in runstate.visited_bodies]
 
 
 def rate_of(planet):
@@ -91,7 +91,7 @@ def bottleneck(planet):
                           "Go to Mars and mine or automate Water Ice.", "click-button", "Mars")
         if have >= sky_city_local_cost(planet):
             return answer("A Sky City is ready to build.", "Build it for a bigger output bonus.", "buy-sky-city-button")
-    if planet == "Earth":
+    if planet == home_world():
         waiting = [n for n in RESEARCH_NODES if research_node_status(n) == "available"]
         if waiting:
             cost = min(research_node_cost(n) for n in waiting)
@@ -203,8 +203,8 @@ def _hints_data():
     research = {}
     for node in RESEARCH_NODES:
         if research_node_status(node) == "available":
-            research[node["id"]] = wait_text(research_node_cost(node), planet_state["Earth"]["resource_count"],
-                                             rate_of("Earth"))
+            research[node["id"]] = wait_text(research_node_cost(node), planet_state[home_world()]["resource_count"],
+                                             rate_of(home_world()))
     return {"world": planet, "warning": ecology_warning(planet), "waits": _waits(planet), "research": research}
 
 

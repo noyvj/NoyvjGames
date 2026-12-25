@@ -8,6 +8,7 @@ from js import document, setTimeout
 from pyodide.ffi import create_proxy
 
 import sol_runstate as runstate
+from sol_ft import world_open
 from sol_rules import (
     GAS_GIANT_BODIES, PLANETS, PLANET_DISPLAY_NAMES, SCARCITY_OFF_KEYS, TERRAFORM_MAX, TICK_INTERVAL_MS,
     TODAY_OVERRIDE, planet_state,
@@ -217,7 +218,7 @@ def _spawn_floater(anchor, glyph, css_class, event=None):
 
 
 def _overview_planets():
-    return [p for p in PLANETS if p == "Earth" or p in runstate.unlocked_bodies]
+    return [p for p in PLANETS if world_open(p)]
 
 
 def _read_local_storage_item(key):

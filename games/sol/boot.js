@@ -41,6 +41,7 @@ const SOL_PY_MODULES = [
   "sol_signatures.py",
   "sol_depot.py",
   "sol_rescue.py",
+  "sol_openings.py",
   "sol_watch.py",
 ];
 

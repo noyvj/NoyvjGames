@@ -139,3 +139,21 @@ def refuse(message):
 
 def world_key(text):
     return text if text in PLANETS else None
+
+
+# --- openings (R4-SO-11, R4-PS-9): which world is home, and which are open -------------------------------------------------
+OPENINGS = ("mars", "express")
+field("opening", str, clean_choice(OPENINGS), keep=False)
+EXPRESS_RESEARCH_SHARE = 0.25  # of the normal price, first research level only
+
+
+def home_world():
+    """The world research is paid from."""
+    return "Mars" if state["opening"] == "mars" else "Earth"
+
+
+def world_open(planet):
+    """Can the player be on `planet`? Earth always, except in a Mars start before research has reached it."""
+    if planet == "Earth" and state["opening"] != "mars":
+        return True
+    return planet in runstate.unlocked_bodies

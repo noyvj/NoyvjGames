@@ -5,7 +5,7 @@ import math
 from js import document
 
 import sol_runstate as runstate
-from sol_ft import factor, prefs
+from sol_ft import EXPRESS_RESEARCH_SHARE, factor, home_world, prefs, state as ft_state
 from sol_rules import (
     CLOSE_CALL_FLOOR, CLOSE_CALL_RECOVERY, LOW_ECOLOGY_PENALTY_MULTIPLIER, LOW_ECOLOGY_THRESHOLD, PLANETS,
     PLANET_DISPLAY_NAMES, FORK_NODES, RESEARCH_FORKS, RESEARCH_FORK_SWAP_SHARE, RESEARCH_FUND_COST, RESEARCH_NODES, RESEARCH_NODE_BY_ID, RESEARCH_TIERS,
@@ -43,9 +43,12 @@ def _yield_multiplier():
 def research_node_cost(node):
     if _sandbox_active():
         return 0
+    cost = node["cost"]
+    if ft_state["opening"] == "express" and node["tier"] == 0:
+        cost = math.ceil(cost * EXPRESS_RESEARCH_SHARE)  # R4-PS-9
     if prestige_has("deep_research"):
-        return math.ceil(node["cost"] / 1.5)
-    return node["cost"]
+        return math.ceil(cost / 1.5)
+    return cost
 
 
 def fork_swap_cost(node):
@@ -472,7 +475,7 @@ def update_research_node_flags():
         update_research_fork_list()  # fork prices are checked once a second
     if not _research_node_buttons:
         return
-    earth_iron = planet_state["Earth"]["resource_count"]
+    earth_iron = planet_state[home_world()]["resource_count"]
     for button, node in _research_node_buttons:
         want = earth_iron < research_node_cost(node)
         if bool(button.disabled) != want:
@@ -483,7 +486,8 @@ def update_research_fork_list():
     """R4-SO-4: every fork whose branch is researched, with Choose / Swap buttons (shown after its level too)."""
     container = document.getElementById("research-fork-list")
     container.innerHTML = ""
-    earth_iron = planet_state["Earth"]["resource_count"]
+    earth_iron = planet_state[home_world()]["resource_count"]
+    currency = PLANETS[home_world()]["resource_name"]
     shown = 0
     for node in FORK_NODES:
         if node["requires"][0] not in researched_nodes:
@@ -507,7 +511,7 @@ def update_research_fork_list():
             button = document.createElement("button")
             button.type = "button"
             button.className = "secondary research-node-button"
-            button.innerText = f"{'Swap' if swap else 'Choose'} ({cost} Iron)"
+            button.innerText = f"{'Swap' if swap else 'Choose'} ({cost} {currency})"
             button.setAttribute("data-node", node["id"])
             button.disabled = earth_iron < cost
             row.appendChild(button)
@@ -524,7 +528,7 @@ def update_research_node_list():
     tier_index = runstate.completed_tiers
     if tier_index >= len(RESEARCH_TIERS):
         return
-    earth_iron = planet_state["Earth"]["resource_count"]
+    earth_iron = planet_state[home_world()]["resource_count"]
     for node in RESEARCH_NODES:
         if node["tier"] != tier_index:
             continue
@@ -550,7 +554,7 @@ def update_research_node_list():
             button = document.createElement("button")
             button.type = "button"
             button.className = "secondary research-node-button"
-            button.innerText = f"Research ({cost} Iron)"
+            button.innerText = f"Research ({cost} {PLANETS[home_world()]['resource_name']})"
             button.setAttribute("data-node", node["id"])
             button.disabled = status == "locked" or earth_iron < cost
             if status == "available":

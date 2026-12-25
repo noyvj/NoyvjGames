@@ -72,3 +72,5 @@ html[data-skin="mission"] .meter-fill { background: #3ddc6a !important; }
 html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !important; }
 .ft-signature .ft-card { margin: 0; border-width: 0; padding: 0; }
 .ft-signature button.secondary.ft-button { width: auto; min-height: 44px; text-transform: none; }
+#ft-coach { font-size: 0.9rem; border-left: 4px solid #6fb3ff; }
+#ft-coach[hidden], #mars-return-to-earth-button[hidden] { display: none; }
