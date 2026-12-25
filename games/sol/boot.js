@@ -47,6 +47,7 @@ const SOL_PY_MODULES = [
   "sol_styles.py",
   "sol_robots.py",
   "sol_coach.py",
+  "sol_shelf.py",
   "sol_watch.py",
 ];
 

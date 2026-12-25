@@ -24,3 +24,12 @@ def test_style_goals_stick_and_a_full_list_earns_the_badge(game_env):
     assert styles["miner"]["earned"] and not styles["trader"]["earned"]
     m.total_manual_clicks = 0
     assert {s["id"]: s for s in json.loads(m.ft_data("styles"))["styles"]}["miner"]["earned"]
+
+
+def test_a_plaque_is_earned_at_each_named_size_and_kept(game_env):
+    m = game_env.module
+    assert json.loads(m.ft_data("shelf"))["earned"] == []
+    m.lifetime_resources_generated_by_automation = 2.5e6
+    assert [p["name"] for p in json.loads(m.ft_data("shelf"))["earned"]] == ["Thousand", "Million"]
+    m.lifetime_resources_generated_by_automation = 0
+    assert json.loads(m.ft_data("shelf"))["next"]["name"] == "Billion"
