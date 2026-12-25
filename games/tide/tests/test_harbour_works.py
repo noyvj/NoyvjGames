@@ -424,3 +424,12 @@ def test_the_tide_routine_counts_rounds_in_order(game_env):
     for i in range(3):
         m.do_step(state, i)
     assert state.harbour["routine_streak"] == 1 and "1" in m.keep_ids("rounds")
+
+
+def test_every_flag_letter_is_distinct_and_messages_decode(game_env):
+    m = game_env.module
+    assert len({m.flag_of(chr(65 + i)) for i in range(26)}) == 26
+    for letter in m.letters_of(0):
+        click(game_env, "flags:letter", letter)
+    assert "0" in m.keep_ids("flags")
+    assert "Message read: TIDE HIGH" in game_env.elements["hb-flags-body"].innerHTML

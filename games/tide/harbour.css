@@ -83,3 +83,12 @@ html[data-reduced-motion="true"] .lapse-lines li, html[data-reduced-motion="true
 .lens-board { display: grid; grid-template-columns: repeat(5, minmax(0, 3rem)); gap: 2px; }
 .lens-board .lens-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid currentColor; min-width: 0; padding: 0; font-size: 1.1rem; }
 .lens-board .lens-cell--lit { background: #fff1a8 !important; color: #1b1b1b !important; }
+
+/* R4-PI-28 signal flags */
+.flag { width: 2.4rem; height: 1.9rem; }
+.flag-hoist { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.flag-word { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; }
+.flag-answer { font-size: 1.2rem; letter-spacing: 0.2rem; }
+.flag-key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); gap: 0.25rem; }
+#tide-harbour .flag-key { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0.2rem; }
+.flag-key .flag { pointer-events: none; }
