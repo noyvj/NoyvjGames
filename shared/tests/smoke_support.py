@@ -839,6 +839,21 @@ def engine_game(slug):
             import game as module                    # noqa: PLC0415 -- resolved through that path
             module.handle(json.dumps({"action": "reset"}))
             yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, space_museum_request
+        elif slug == "the-quiet-program":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, the_quiet_program_request
+        elif slug == "night-cameras":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, night_cameras_request
+        elif slug == "three-sides-of-the-story":
+            load_conftest(slug)
+            import game as module                    # noqa: PLC0415 -- resolved through that path
+            module.handle(json.dumps({"action": "reset"}))
+            yield (lambda req: json.loads(module.handle(json.dumps(req)))), module.get_state, three_sides_of_the_story_request
         else:
             raise KeyError(slug)
 
@@ -1018,9 +1033,24 @@ def space_museum_request(rng, last):
     return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'room', 'id': 'r02'}, {'action': 'room', 'id': 'r07'}, {'action': 'room', 'id': 'r99'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'place', 'object': 'm.s01', 'slot': '1'}, {'action': 'place', 'object': 'm.s02', 'slot': '2'}, {'action': 'place', 'object': 'm.s07', 'slot': '3'}, {'action': 'place', 'object': 'm.s10', 'slot': '4'}, {'action': 'place', 'object': 'm.s13', 'slot': '5'}, {'action': 'place', 'object': 'm.s16', 'slot': '6'}, {'action': 'place', 'object': 'm.f01', 'slot': '1'}, {'action': 'place', 'object': 's.tide.underway', 'slot': '2'}, {'action': 'remove', 'object': 'm.s01'}, {'action': 'remove', 'object': 'm.s07'}, {'action': 'seen'}, {'action': 'sign', 'first': 'Quiet', 'second': 'Corner'}, {'action': 'card', 'slot': '5', 'word': 'Kept'}, {'action': 'look', 'value': 2}, {'action': 'look', 'value': 0}, {'action': 'hint'}, {'action': 'use'}, {'action': 'again'}, {'action': 'extend', 'game': 'tide', 'name': 'Tide', 'achievements': [{'id': 'underway', 'label': 'Underway', 'description': 'Begin.'}]}, {'action': 'read', 'local': {'tide': '{"achievements_earned": ["underway"]}'}, 'today': '2026-12-24'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
 
 
+def the_quiet_program_request(rng, last):
+    """The Quiet Program: one of the requests listed in games/the-quiet-program/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'say', 'token': 's:A:hm>sd'}, {'action': 'say', 'token': 's:A:sd>yw'}, {'action': 'say', 'token': 'r'}, {'action': 'unsay', 'index': 0}, {'action': 'send'}, {'action': 'back'}, {'action': 'restore'}, {'action': 'check'}, {'action': 'hint'}, {'action': 'route'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'evening', 'id': 'c1e1'}, {'action': 'evening', 'id': 'c2e3'}, {'action': 'evening', 'id': 'c4e1'}, {'action': 'evening', 'id': 'c5e6'}, {'action': 'hour', 'n': 1}, {'action': 'ending', 'id': 'archived'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def night_cameras_request(rng, last):
+    """Night Cameras: one of the requests listed in games/night-cameras/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'watch', 'n': 1}, {'action': 'watch', 'n': 5}, {'action': 'watch', 'n': 8}, {'action': 'frame', 't': 6}, {'action': 'frame_step', 'by': 1}, {'action': 'frame_step', 'by': -1}, {'action': 'mark', 'who': 'oskar', 't': 3, 'room': 'coat'}, {'action': 'note', 'who': 'oskar'}, {'action': 'clear_notes'}, {'action': 'answer', 'picks': [{'cause': 'oskar', 'k': 9}]}, {'action': 'answer', 'picks': [{'cause': 'bea', 'k': 5}]}, {'action': 'hint'}, {'action': 'fresh'}, {'action': 'next'}, {'action': 'step', 'by': 1}, {'action': 'step', 'by': -1}, {'action': 'case', 'id': 'c1n1'}, {'action': 'case', 'id': 'c4n2'}, {'action': 'case', 'id': 'c6n1'}, {'action': 'answer', 'picks': [{'cause': 'sunniva', 'k': 5}, {'cause': 'draught', 'k': 8}]}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
+def three_sides_of_the_story_request(rng, last):
+    """Three Sides of the Story: one of the requests listed in games/three-sides-of-the-story/register.json (scripts/register_game.py)."""
+    return dict(rng.choice([{'action': 'reset'}, {'action': 'open'}, {'action': 'pick', 'i': 0}, {'action': 'pick', 'i': 1}, {'action': 'pick', 'i': 2}, {'action': 'rewind', 'to': 0}, {'action': 'rewind', 'to': 2}, {'action': 'thread', 'id': 'ilse'}, {'action': 'thread', 'id': 'dev'}, {'action': 'thread', 'id': 'rosa'}, {'action': 'thread', 'id': 'council'}, {'action': 'day', 'thread': 'ilse', 'day': 3}, {'action': 'compare', 'event': 'reservoir-report'}, {'action': 'compare', 'event': 'the-rumour'}, {'action': 'card', 'id': 'drip-how'}, {'action': 'hint'}, {'action': 'take'}, {'action': 'difficulty', 'level': 'easy'}, {'action': 'difficulty', 'level': 'hard'}, {'action': 'difficulty', 'level': 'normal'}]))
+
+
 # Which games the harness drives how --------------------------------------------------------------
 
 FAKE_DOM_GAMES = ["aftermath", "canopy", "champ-de-mots", "continuum", "drift", "grid", "herd", "loop",
                   "sol", "thaw", "tide", "trade-empire"]
-ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum"]
+ENGINE_GAMES = ["signal", "chronicle", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning", "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "reaction-bench", "rule-finder", "constellations", "mirror-lab", "picture-grid", "teach-the-machine", "zero-g-shift", "slingshot", "radio-decode", "robot-repair-shop", "ai-mistakes", "binary-bakery", "circuit-playground", "last-line", "material-match", "orbit-maths", "overclock", "pattern-match", "query-the-archive", "repair-the-ships-code", "fog-rescue", "water-works", "derelict-garden", "memory-archivist", "anomaly-catalogue", "food-bank", "housing-board", "shared-station", "saboteur-puzzle", "keep-talking", "undersleep", "terminal-logs", "loadout-lab", "glitch-hunter", "space-museum", "the-quiet-program", "night-cameras", "three-sides-of-the-story"]
 ALL_GAMES = sorted(FAKE_DOM_GAMES + ENGINE_GAMES)

@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Three Sides of the Story",
+  "description": "One dry week in a river town, lived three times: as a fruit farmer, a water engineer and a clinic nurse. A branching text story where each of them is partly right. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/three-sides-of-the-story/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/three-sides-of-the-story.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Short session",
+    "Civilization building"
+  ],
+  "dateCreated": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "timeRequired": "PT20M"
+}

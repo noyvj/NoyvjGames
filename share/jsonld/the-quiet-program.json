@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "The Quiet Program",
+  "description": "A quiet routing puzzle: advise Wick, a gentle old program that forgets things, as it carries the last post across a failing network. Thirty Evenings, nothing timed. Working title.",
+  "url": "https://noyvj.github.io/NoyvjGames/games/the-quiet-program/",
+  "image": "https://noyvj.github.io/NoyvjGames/share/the-quiet-program.png",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "gamePlatform": "Web browser",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Noyvj",
+    "url": "https://github.com/noyvj"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoyvjGames",
+    "url": "https://noyvj.github.io/NoyvjGames/"
+  },
+  "genre": [
+    "Systems simulation"
+  ],
+  "dateCreated": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "timeRequired": "PT5M"
+}

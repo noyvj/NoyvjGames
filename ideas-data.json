@@ -683,6 +683,31 @@
        "n": "Sm2",
        "text": "**Space Museum: signed-out players' older save codes are not read. Leave it that way?** Recommended: yes, signing in covers it.",
        "answered": false
+      },
+      {
+       "n": "Qp1",
+       "text": "**The Quiet Program: endings open once the last Evening is delivered. Should they need all 30?** Recommended: no, keep the last Evening only.",
+       "answered": false
+      },
+      {
+       "n": "Nc1",
+       "text": "**Night Cameras: opening the answer suggestion does not lower the seal. Keep suggestions free?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Ts1",
+       "text": "**Three Sides of the Story: the Council is open from the start, and Compare shows every played side at once. Keep both?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "Un1",
+       "text": "**Undersleep: the check-in's Rhythm extra only shows on the meter and changes no stars or pay (a real bonus would put check-in-derived numbers into saves). Keep it that way?** Recommended: yes.",
+       "answered": false
+      },
+      {
+       "n": "So5",
+       "text": "**SOL: your earlier answer was Mars start first, Venus later; the Venus start is now built. Keep it?** Recommended: yes.",
+       "answered": false
       }
      ]
     }

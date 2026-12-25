@@ -232,7 +232,9 @@ def cards_by_row():
     html = (Path(__file__).resolve().parents[2] / "index.html").read_text(encoding="utf-8")
     out = {}
     for tags, slug in re.findall(r'data-tags="([^"]*)">\s*<a class="title-card-link" href="games/([a-z0-9-]+)/', html):
-        out.setdefault(tags.split()[0], []).append(slug)
+        parts = tags.split()
+        subjects = [t for t in parts if t in ("climate", "space", "economy", "civilization", "language-learning")]
+        out.setdefault((subjects or parts)[0], []).append(slug)
     return out
 
 

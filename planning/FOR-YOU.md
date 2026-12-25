@@ -585,3 +585,23 @@ Recommended: yes, the museum percentage never needs them.
 ### Sm2. Space Museum: signed-out players' older save codes are not read. Leave it that way?
 
 Recommended: yes, signing in covers it.
+
+### Qp1. The Quiet Program: endings open once the last Evening is delivered. Should they need all 30?
+
+Recommended: no, keep the last Evening only.
+
+### Nc1. Night Cameras: opening the answer suggestion does not lower the seal. Keep suggestions free?
+
+Recommended: yes.
+
+### Ts1. Three Sides of the Story: the Council is open from the start, and Compare shows every played side at once. Keep both?
+
+Recommended: yes.
+
+### Un1. Undersleep: the check-in's Rhythm extra only shows on the meter and changes no stars or pay (a real bonus would put check-in-derived numbers into saves). Keep it that way?
+
+Recommended: yes.
+
+### So5. SOL: your earlier answer was Mars start first, Venus later; the Venus start is now built. Keep it?
+
+Recommended: yes.

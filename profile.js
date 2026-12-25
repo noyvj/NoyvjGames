@@ -63,6 +63,9 @@
     "loadout-lab": "Loadout Lab",
     "glitch-hunter": "Glitch Hunter",
     "space-museum": "Space Museum",
+    "the-quiet-program": "The Quiet Program",
+    "night-cameras": "Night Cameras",
+    "three-sides-of-the-story": "Three Sides of the Story",
   };
   let games = [];                       // [{slug, name, href}] from the lobby page
   let ownData = null;                   // the owner's own profile data, when viewing it

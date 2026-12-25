@@ -193,6 +193,12 @@
    "pyodide_ms": 3676,
    "total_kb": 5935.7
   },
+  "night-cameras": {
+   "first_interactive_ms": 3793,
+   "own_kb": 574.4,
+   "pyodide_ms": 3777,
+   "total_kb": 6012.3
+  },
   "orbit-maths": {
    "first_interactive_ms": 4832,
    "own_kb": 598.6,
@@ -330,6 +336,18 @@
    "own_kb": 314.7,
    "pyodide_ms": 1443,
    "total_kb": 5754.7
+  },
+  "the-quiet-program": {
+   "first_interactive_ms": 3981,
+   "own_kb": 582.5,
+   "pyodide_ms": 3973,
+   "total_kb": 6027.1
+  },
+  "three-sides-of-the-story": {
+   "first_interactive_ms": 4633,
+   "own_kb": 554.8,
+   "pyodide_ms": 4621,
+   "total_kb": 5999.5
   },
   "tide": {
    "first_interactive_ms": 1627,

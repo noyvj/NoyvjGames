@@ -3073,3 +3073,42 @@ html[data-hub-reduced-motion="true"] .game-row-track, html[data-lite="true"] .ga
   font: 700 44px/1 system-ui, sans-serif;
   color: #c9c2ff;
 }
+
+/* The Quiet Program: registered by scripts/register_game.py; colours from games/the-quiet-program/register.json. */
+.title-card-thumb--the-quiet-program {
+  --thumb-glow: #ffd9a0;
+  background: radial-gradient(circle at 50% 45%, #ffd9a033 0 30%, transparent 31%), linear-gradient(160deg, #161a30 0%, #07080f 100%);
+}
+.title-card-thumb--the-quiet-program::before {
+  content: "T";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #ffd9a0;
+}
+
+/* Night Cameras: registered by scripts/register_game.py; colours from games/night-cameras/register.json. */
+.title-card-thumb--night-cameras {
+  --thumb-glow: #9fd6ff;
+  background: radial-gradient(circle at 50% 45%, #9fd6ff33 0 30%, transparent 31%), linear-gradient(160deg, #121527 0%, #07080d 100%);
+}
+.title-card-thumb--night-cameras::before {
+  content: "N";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #9fd6ff;
+}
+
+/* Three Sides of the Story: registered by scripts/register_game.py; colours from games/three-sides-of-the-story/register.json. */
+.title-card-thumb--three-sides-of-the-story {
+  --thumb-glow: #f2c176;
+  background: radial-gradient(circle at 50% 45%, #f2c17633 0 30%, transparent 31%), linear-gradient(160deg, #1a1c28 0%, #0b0d12 100%);
+}
+.title-card-thumb--three-sides-of-the-story::before {
+  content: "T";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 700 44px/1 system-ui, sans-serif;
+  color: #f2c176;
+}

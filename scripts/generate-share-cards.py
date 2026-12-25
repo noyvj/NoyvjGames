@@ -101,6 +101,9 @@ THEMES = {
     "loadout-lab": (["#1c2233", "#0a0d14"], "stars", "#ffd66b", "#141a24", ("letter", "L", "#ffffff")),
     "glitch-hunter": (["#1c2033", "#0d0f17"], "stars", "#c9a7ff", "#141a24", ("letter", "G", "#ffffff")),
     "space-museum": (["#191a33", "#0a0b14"], "stars", "#c9c2ff", "#141a24", ("letter", "S", "#ffffff")),
+    "the-quiet-program": (["#161a30", "#07080f"], "stars", "#ffd9a0", "#141a24", ("letter", "T", "#ffffff")),
+    "night-cameras": (["#121527", "#07080d"], "stars", "#9fd6ff", "#141a24", ("letter", "N", "#ffffff")),
+    "three-sides-of-the-story": (["#1a1c28", "#0b0d12"], "stars", "#f2c176", "#141a24", ("letter", "T", "#ffffff")),
     "trade-empire": (["#1a1f3a", "#0d0f1e"], "network", "#e0c34c", "#171b30", ("letter", "$", "#e0c34c")),
 }
 FALLBACK_THEME = (["#1a1f3a", "#0d0f1e"], "stars", "#8fb0e8", "#2c4a7c", ("letter", "?", "#ffffff"))

@@ -152,12 +152,12 @@
       ]
     },
     "glitch-hunter": {
-      "commit_count": 7,
+      "commit_count": 8,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Space Museum; tick QI-24",
         "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Milestone 7: Glitch Hunter Desktop boot, registration data and docs",
-        "Milestone 6: Glitch Hunter achievements manifest and reachability test"
+        "Milestone 7: Glitch Hunter Desktop boot, registration data and docs"
       ]
     },
     "grid": {
@@ -206,12 +206,12 @@
       ]
     },
     "keep-talking": {
-      "commit_count": 8,
+      "commit_count": 9,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Space Museum; tick QI-24",
         "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files",
-        "Register Tern Locker and Undersleep; tick L-27 and QI-31-R; note F-12; owner question PY1"
+        "Register Terminal Logs; tick QI-30-R; fix inspiration entries in three sources files"
       ]
     },
     "last-line": {
@@ -242,12 +242,12 @@
       ]
     },
     "loadout-lab": {
-      "commit_count": 9,
+      "commit_count": 10,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Space Museum; tick QI-24",
         "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "Milestone 7: Loadout Lab Desktop boot and wrap-up",
-        "Milestone 6: Loadout Lab achievements"
+        "Milestone 7: Loadout Lab Desktop boot and wrap-up"
       ]
     },
     "logic-gates": {
@@ -296,10 +296,12 @@
       ]
     },
     "night-cameras": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 10,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Night Cameras: resume note naming the open case",
+        "Night Cameras: play the closing chime once, hide the answer form once closed, refresh noted names",
+        "Night Cameras: story lines that agree with the walks; drop an unused import"
       ]
     },
     "orbit-maths": {
@@ -456,12 +458,12 @@
       ]
     },
     "space-museum": {
-      "commit_count": 9,
+      "commit_count": 10,
       "last_updated": "2026-12-25",
       "recent_commits": [
+        "Register Space Museum; tick QI-24",
         "Milestone 7: Space Museum Desktop boot, docs and refresh against current main (QI-24-7)",
-        "Milestone 7 (in progress): Space Museum Desktop page, register.json, favicon and checks (QI-24-7)",
-        "Milestone 6: Space Museum 14 achievements, manifest and reachability test (QI-24-6)"
+        "Milestone 7 (in progress): Space Museum Desktop page, register.json, favicon and checks (QI-24-7)"
       ]
     },
     "station-medic": {
@@ -510,17 +512,21 @@
       ]
     },
     "the-quiet-program": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 10,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "The Quiet Program: a resume note for the hub's pick-up strip",
+        "The Quiet Program: advice buttons on one line, habits in the Desktop side column, room under the net",
+        "Milestone 7: Desktop boot, register.json and docs for The Quiet Program"
       ]
     },
     "three-sides-of-the-story": {
-      "commit_count": 1,
-      "last_updated": "2026-10-13",
+      "commit_count": 8,
+      "last_updated": "2026-12-25",
       "recent_commits": [
-        "Start 31 planned games from their plans (scripts/new_game.py) so the local AI can build their milestones"
+        "Three Sides: resume note for the hub's pick-up strip",
+        "Three Sides: indent fix in the graph test",
+        "Milestone 7: Desktop boot, register.json and docs"
       ]
     },
     "tide": {
@@ -542,12 +548,12 @@
       ]
     },
     "undersleep": {
-      "commit_count": 43,
+      "commit_count": 45,
       "last_updated": "2026-12-25",
       "recent_commits": [
-        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2",
-        "R4-UNMO-1: the tutorial's ring step fits both layouts",
-        "Docs and What's New for the Desktop and phone items"
+        "Merge undersleep-checkin",
+        "Milestone 11: Undersleep's optional on-device check-in",
+        "Register Loadout Lab and Glitch Hunter; tick QI-22, QI-23; move CH-11 to CH-13, FY-11 and RES-5 to the next list; resume notes, random-use exemptions and precache fixes; FOR-YOU Lb1, Gl1, Sm1, Sm2"
       ]
     },
     "water-works": {
@@ -570,5 +576,5 @@
     }
   },
   "generated_at": "2026-12-25",
-  "total_commits": 3968
+  "total_commits": 3999
 }

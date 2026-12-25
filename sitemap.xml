@@ -781,6 +781,42 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/the-quiet-program/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/the-quiet-program/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/night-cameras/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/night-cameras/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/games/three-sides-of-the-story/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noyvj.github.io/NoyvjGames/game/three-sides-of-the-story/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://noyvj.github.io/NoyvjGames/games/trade-empire/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>

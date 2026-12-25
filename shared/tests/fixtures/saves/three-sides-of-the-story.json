@@ -1,0 +1,52 @@
+{
+ "achievements_earned": [
+  "first_day",
+  "same_moment",
+  "notebook_half",
+  "second_opinion"
+ ],
+ "cards": [
+  "drip-how"
+ ],
+ "compared": [
+  "reservoir-report"
+ ],
+ "current": "dev",
+ "paths": {
+  "rosa": [
+   2,
+   0
+  ]
+ },
+ "rewinds": 3,
+ "rungs": {
+  "ilse-1a": 3
+ },
+ "schema": 1,
+ "seen": [
+  "council-1",
+  "dev-1a",
+  "dev-1b",
+  "dev-2a",
+  "ilse-1a",
+  "ilse-1b",
+  "rosa-1a",
+  "rosa-1b",
+  "rosa-2a",
+  "rosa-2b"
+ ],
+ "versions": {
+  "dev": {
+   "reservoir-report": "high",
+   "sprinkler-ban": "high"
+  },
+  "ilse": {
+   "reservoir-report": "high"
+  },
+  "rosa": {
+   "reservoir-report": "high",
+   "sprinkler-ban": "high",
+   "wet-patch": "high"
+  }
+ }
+}
