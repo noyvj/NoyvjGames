@@ -22,3 +22,9 @@
 - Deferred: the "buy 2 cows" event files one purchase line for two cows, so one of them counts as bought in round 1
   (ages and hall of fame only). `test_farm_events.py` pins the one-line form, so it was left alone.
 - Deferred: barn-robot parts can be earned again by loading an old save and advancing (nothing on the farm changes).
+
+## QA-3 bloat cleanup
+- Removed a second, rougher herd-slider script in `settings.js` that Python always wrote over, and four unused
+  constants. The five files touched went from 75,988 to 73,643 bytes (2,345 cut, all on the boot path).
+- Checked: no unused CSS selectors or repeated rules (the apparent ones are built from parts at run time).
+- Left alone: long explanatory comments, and `_lerp_color`, which is copied in Canopy (a shared helper would fix both).

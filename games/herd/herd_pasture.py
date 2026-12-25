@@ -54,7 +54,6 @@ COW_QUIPS = {
     ],
 }
 COW_MOOD_WORDS = {"hop": "hopping", "nap": "napping", "graze": "calm"}
-COW_IDS = [element_id for element_id, _threshold in PASTURE_COW_THRESHOLDS]
 
 
 def herd_mood():
