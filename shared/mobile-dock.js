@@ -26,6 +26,10 @@
  * the game's own render logic depends on -- game.py keeps finding the
  * same element via the same id, wherever in the DOM it currently lives.
  *
+ * It also publishes how much of the bottom of the screen the docked bar
+ * covers as --mobile-dock-clearance on <html> (0px when nothing is docked),
+ * so the floating theme and story pills can sit above the bar's buttons.
+ *
  * IMPORTANT for whoever adds a mobile media query for the docked panel:
  * `position: fixed` is positioned relative to the nearest ancestor that
  * has a `transform`/`filter`/`backdrop-filter`/`will-change` property set
@@ -38,6 +42,18 @@
  * child of <body>, which has no such ancestor.
  */
 (function () {
+  const bars = [];
+  function publishClearance() {
+    let clearance = 0;
+    bars.forEach((el) => {
+      if (!el.classList.contains("mobile-docked") || getComputedStyle(el).position !== "fixed") return;
+      const r = el.getBoundingClientRect();
+      // Only a bar at the bottom edge that reaches the left side, where the pills are.
+      if (r.height && r.left < 60 && r.bottom >= window.innerHeight - 80) clearance = Math.max(clearance, window.innerHeight - r.top);
+    });
+    document.documentElement.style.setProperty("--mobile-dock-clearance", `${Math.round(clearance)}px`);
+  }
+
   window.MobileDock = {
     init(selector, options) {
       const el = document.querySelector(selector);
@@ -64,6 +80,12 @@
       }
 
       apply(mql.matches);
+      bars.push(el);
+      // The bar grows, shrinks and hides as the game renders; a sheet can also move without resizing.
+      if (window.ResizeObserver) new ResizeObserver(publishClearance).observe(el);
+      window.addEventListener("resize", publishClearance);
+      el.addEventListener("transitionend", publishClearance);
+      publishClearance();
       // Older WebKit only supports addListener; both are wired for safety.
       if (mql.addEventListener) {
         mql.addEventListener("change", (e) => apply(e.matches));

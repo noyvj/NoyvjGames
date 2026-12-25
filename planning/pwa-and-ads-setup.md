@@ -4,33 +4,26 @@ Site-shell level — same manifest, service worker, and ad bar shared across the
 
 ## 1. Manifest (`manifest.json`, site root)
 
-```json
-{
-  "name": "NoyvjGames",
-  "short_name": "NoyvjGames",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0b0d17",
-  "theme_color": "#0b0d17",
-  "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
-}
-```
+`manifest.json` in the repo root is the reference for its fields. Every path in it is relative (`"start_url": "."`, `icons/icon-192.png`), because GitHub Pages serves the site under `/NoyvjGames/` and a `/`-rooted path 404s there. Pages link it relatively too (`manifest.json` from the hub, `../../manifest.json` from a game).
 
-Linked in every page's `<head>` via `<link rel="manifest" href="/manifest.json">`.
-
-Icons are placeholder solid-color PNGs (`/icons/icon-192.png`, `/icons/icon-512.png`) — swap for real art later.
+Icons are placeholder solid-color PNGs (`icons/icon-192.png`, `icons/icon-512.png`) — swap for real art later.
 
 ## 2. Service worker (`sw.js`, site root)
 
-Cache-first strategy, precaching the hub shell and each game's core files as they're built. Registered on every page via:
+First built cache-first, then stale-while-revalidate; now (the site-level milestone 10 rework, see the dev logs):
+
+- **Same-origin files are network-first.** The request revalidates with the server; the cached copy is used when the network fails, takes more than 4 seconds or answers with a server error (500 and up). Offline, a link with a query (an invite, a run code) or a folder address gets the page cached without it.
+- **The Pyodide runtime and other exact-versioned jsDelivr files are cache-first** in their own cache (`runtime-cdn-cache-v1`, at most 24 files), which survives site updates.
+- **Other cross-origin requests** (the ad script) are served from the cache and refreshed behind. The backend and anything with an `Authorization` header are never cached.
+- **Every hub game is precached at install** (`PRECACHE_URLS`, checked by `shared/tests/test_sw_precache.py`). Bump `SW_VERSION` when the list or the worker's behaviour changes; `scripts/sw-precache-game.py <slug>` does both for new files.
+- Files a player downloaded for offline (`hub-offline.js`) are carried over to the new cache on a version bump.
+
+Registered with a relative path (never `/sw.js`, for the same subpath reason):
 
 ```html
 <script>
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js");
+    navigator.serviceWorker.register("../../sw.js");   // the hub: register("sw.js", { updateViaCache: "none" })
   }
 </script>
 ```

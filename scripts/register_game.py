@@ -295,7 +295,7 @@ def main(argv):
         if gp.exists() and f'href="icons/favicon-{slug}.svg"' in read(gp):
             write(gp, read(gp).replace(f'href="icons/favicon-{slug}.svg"', f'href="../../icons/favicon-{slug}.svg"'), "favicon path", dry)
 
-    print("\n".join(["Changes:"] + ["  " + c for c in changes] or ["  (none: already registered)"]))
+    print("\n".join(["Changes:"] + (["  " + c for c in changes] or ["  (none: already registered)"])))
     if dry:
         return 0
 

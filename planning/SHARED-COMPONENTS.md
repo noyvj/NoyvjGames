@@ -908,3 +908,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: yes, after you have tried the first five.
 - **Wk4** Weekly challenge: the Drift "Standard" tier challenge assumes the Crisis Calendar stays on. Is that what you want?
   Decision: yes.
+
+## Phone and narrow-window behaviour of three shared pieces (quality pass, 2026-12-25)
+
+- **Confirm dialog:** Escape is Cancel. The key is consumed, so a game's own Escape handler does not also fire while the dialog is open.
+- **Mobile dock:** `shared/mobile-dock.js` publishes `--mobile-dock-clearance` on `<html>` (the height a docked bar covers, else `0px`). The floating theme and story pills sit above it. A game with its own floating control at the bottom of a phone screen should use the same variable.
+- **Desktop top bar:** below 480px `shared/pc-shell.css` lays `#pc-topbar` out as one column, whatever columns the game's `pc.css` gives it.

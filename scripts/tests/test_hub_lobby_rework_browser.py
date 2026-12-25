@@ -14,9 +14,6 @@ from hub_browser_fixtures import chromium, harness  # noqa: F401  (pytest fixtur
 
 SEEN = "localStorage.setItem('hub-onboarding-seen','1');localStorage.setItem('tutorial-seen:hub','1');"
 SIGNED_IN = "localStorage.setItem('hub_bearer_token','t');localStorage.setItem('hub_account_username','u');"
-FIRST_SLUGS = ("sol", "canopy", "grid", "tide", "aftermath", "herd", "thaw", "loop", "drift", "champ-de-mots",
-               "continuum", "signal", "lexis", "heist-committee", "lighthouse", "pocket-bazaar", "dead-reckoning",
-               "logic-gates", "robot-script", "hull-repair", "station-medic", "stranded", "evidence-hunt", "trade-empire")
 
 
 def hub(harness, *scripts, **kwargs):

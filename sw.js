@@ -2,7 +2,7 @@
 // the precache list; ordinary content deploys don't need it, because
 // same-origin requests are network-first (see the fetch handler below) and
 // so always pick up fresh files whenever the player is online.
-const SW_VERSION = 219;
+const SW_VERSION = 220;
 const CACHE_NAME = "site-cache-v" + SW_VERSION;
 // How long a same-origin network request may take before we give up and
 // serve the cached copy instead (a slow/flaky connection shouldn't hang).
@@ -209,8 +209,7 @@ const PRECACHE_URLS = [
   "games/sol/style-2-panels.css",
   "games/sol/tutorial-steps.js",
   "games/sol/challenges.py",
-  // Climate quartet + Info Page games (added when the precache list was
-  // discovered to have never been extended past SOL).
+  // The games, one block each. scripts/sw-precache-game.py adds a game's new files after its game.py line.
   "games/canopy/index.html",
   "games/canopy/style.css",
   "games/canopy/game.py",
@@ -507,7 +506,7 @@ const PRECACHE_URLS = [
   "games/herd/herd_modifiers.py",
   "games/herd/herd_week.py",
   "games/herd/week.js",
-  // F-12: everything else Herd loads, so it opens offline even when these were fetched before the worker took control.
+  // Herd's other files.
   "games/herd/achievements.json",
   "games/herd/changelog.json",
   "games/herd/pc-config.json",
@@ -1690,11 +1689,6 @@ const PRECACHE_URLS = [
   "games/evidence-hunt/render.py",
   "games/evidence-hunt/hints.py",
   "games/evidence-hunt/info.py",
-  // Audit fix 2026-09-27: Trade Empire is hub-linked and has been for a while
-  // (see CLAUDE.md's Current games table) -- both were mistakenly left off
-  // this list under a stale "not hub-linked yet" comment. Trade Empire has the
-  // same single-engine-file shape as every game above. (Continuum's engine modules
-  // are in the F-12 block at the end of this list.)
   "games/trade-empire/index.html",
   "games/trade-empire/style.css",
   "games/trade-empire/game.py",
@@ -3024,7 +3018,7 @@ const PRECACHE_URLS = [
   "games/champ-de-mots/pc.html",
   "games/champ-de-mots/pc.css",
   "games/champ-de-mots/pc.js",
-  // F-12: files the games load at boot that were missing here (shared/tests/test_sw_precache.py derives them).
+  // More files games load at boot (shared/tests/test_sw_precache.py derives what must be here).
   "games/aftermath/achievements.json",
   "games/aftermath/changelog.json",
   "games/canopy/achievements.json",
@@ -3272,7 +3266,7 @@ self.addEventListener("activate", (event) => {
 // Same-origin requests are NETWORK-FIRST (and bypass the browser's own HTTP cache, see the
 // fetch below): try the network (bounded by a
 // timeout), refresh the cache with any good response, and fall back to the
-// cached copy only when offline / slow / erroring. This is what fixes the
+// cached copy only when offline / slow / erroring (a server error, 500 and up). This is what fixes the
 // old "reload twice after a deploy" trap -- the previous stale-while-
 // revalidate strategy always served the *old* cached copy first, so a
 // returning player saw the previous version until their next load.
@@ -3325,6 +3319,19 @@ function runtimeResponse(event) {
   );
 }
 
+// Offline, and nothing is cached under this exact address: a link with a query (an invite, a run code,
+// ?debug=1), a folder address, or the other spelling of one (the hub is precached as "./" and the games
+// link back to "index.html") still gets the page that is cached.
+function cachedPageFor(cache, request) {
+  const url = new URL(request.url);
+  url.search = "";
+  url.hash = "";
+  const other = new URL(url.href);
+  if (url.pathname.endsWith("/")) other.pathname += "index.html";
+  else if (url.pathname.endsWith("/index.html")) other.pathname = url.pathname.slice(0, -"index.html".length);
+  return cache.match(url.href, { ignoreSearch: true }).then((hit) => hit || cache.match(other.href));
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || request.headers.has("range")) return;
@@ -3353,16 +3360,24 @@ self.addEventListener("fetch", (event) => {
         // changed). Without it the browser's HTTP cache answered first: GitHub Pages sends
         // max-age=600, so a fresh deploy could stay invisible for ten minutes even though this
         // worker is "network-first" (and a local dev server's heuristic caching did the same).
-        const fromNetwork = fetch(request, { cache: "no-cache" }).then((response) => {
-          if (cacheable(response)) cache.put(request, response.clone());
-          return response;
-        });
+        const fromNetwork = fetch(request, { cache: "no-cache" });
+        // waitUntil: a slow response can arrive after the cached copy was served, and must still be stored.
+        event.waitUntil(
+          fromNetwork.then((response) => (cacheable(response) ? cache.put(request, response.clone()) : null))
+            .catch(() => null)
+        );
         const timeout = new Promise((_, reject) =>
           setTimeout(() => reject(new Error("timeout")), NETWORK_TIMEOUT_MS)
         );
-        return Promise.race([fromNetwork, timeout]).catch(() =>
-          cache.match(request).then((cached) => cached || fromNetwork)
-        );
+        return Promise.race([fromNetwork, timeout])
+          .then((response) => response.status >= 500
+            ? cache.match(request).then((cached) => cached || response)
+            : response)
+          .catch(() => cache.match(request).then((cached) => cached || fromNetwork.catch((error) =>
+            cachedPageFor(cache, request).then((page) => {
+              if (page) return page;
+              throw error;
+            }))));
       })
     );
     return;

@@ -33,7 +33,7 @@ def stale_games():
             current = json.loads(match.group(1).replace("<\\/", "</"))
         except ValueError:
             continue
-        if current != json.loads(ld.read_text()):
+        if current != json.loads(ld.read_text(encoding="utf-8")):
             out.append(game.name)
     return out
 
@@ -63,7 +63,7 @@ def main(argv):
         index.write_text(text[:match.start(1)] + body + text[match.end(1):] if match else insert(text, body), encoding="utf-8")
         config = ROOT / "games" / slug / "pc-config.json"
         if config.exists():
-            (ROOT / "games" / slug / "pc.html").write_text(gpc.build(slug, json.loads(config.read_text())))
+            (ROOT / "games" / slug / "pc.html").write_text(gpc.build(slug, json.loads(config.read_text(encoding="utf-8"))), encoding="utf-8")
     print("synced: %s" % (", ".join(stale) or "nothing to do"))
     return 0
 

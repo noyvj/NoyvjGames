@@ -7,10 +7,10 @@
  *    that cache (caches.open(CACHE_NAME) then cache.match(request)). So this file finds the live
  *    cache (the highest site-cache-v<N>) and adds the game's files to it under their absolute URLs.
  *    The worker's offline fallback then finds them like anything it cached itself.
- *  - sw.js's activate step deletes every cache that is not the current one. A deploy that bumps
- *    SW_VERSION therefore wipes these downloads. The page notices (a recorded download whose files
- *    are no longer all cached shows "Needs downloading again") and never pretends otherwise.
- *    Keeping them across versions needs a small sw.js change, see planning notes in the report.
+ *  - A deploy that bumps SW_VERSION makes a new cache; sw.js's activate step carries the previous
+ *    one's files over, so downloads survive an update. If they are lost anyway (the browser freed the
+ *    space), the page notices (a recorded download whose files are no longer all cached shows "Needs
+ *    downloading again") and never pretends otherwise.
  *  - Files sw.js precaches anyway are marked "precached" in offline-manifest.json and are never
  *    removed by "Remove". The Python runtime (Pyodide) is shared by every game and is only removed
  *    when no other game is available offline.
@@ -372,7 +372,7 @@
         button.textContent = st.state === "stale" ? "Download again (" + sizePhrase(st) + ")" : "Download for offline (" + sizePhrase(st) + ")";
         button.disabled = offline;
         note.textContent = message || (st.state === "stale"
-          ? "Needs downloading again: an update cleared the stored copy."
+          ? "Needs downloading again: the stored copy is no longer complete."
           : offline ? "You are offline: connect to download this game." : "Not stored on this device. It will not open without a connection.");
       }
     }
@@ -520,7 +520,7 @@
       }
       const est = await estimate();
       const use = est && est.usage !== undefined ? " This site uses " + formatBytes(est.usage) + " of " + formatBytes(est.quota) + " available on this device in total." : "";
-      const staleNote = stale ? " " + stale + " needs downloading again (an update cleared the stored files)." : "";
+      const staleNote = stale ? " " + stale + " needs downloading again (some stored files are missing)." : "";
       total.textContent = ready
         ? ready + (ready === 1 ? " game is" : " games are") + " stored for offline use, taking " + formatBytes(stored) + " of extra space." + staleNote + use
         : "No games are stored for offline use." + staleNote + use + " Open the hub, choose Show more on a game and press Download for offline.";

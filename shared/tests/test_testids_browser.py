@@ -3,7 +3,6 @@ planning/game-template.md, section 'data-testid convention'). Real scripts in he
 no network. The test pins the NAMES, because other tests and future Playwright scripts rely on
 them, and checks that every id in a component is unique on the page."""
 
-import json
 
 import pytest
 

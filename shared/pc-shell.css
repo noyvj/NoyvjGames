@@ -193,6 +193,15 @@ html[data-layout="pc"] #game {
 #pc-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
 #pc-stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 0.4rem; position: relative; }
 
+/* A very narrow window: the columns a game gives its top bar leave the icon buttons no room, and they
+   stack over the title. One column instead: link, title, then the toolbar in a row. */
+@media (max-width: 480px) {
+  html[data-layout="pc"] #game > #pc-topbar { display: flex; flex-direction: column; align-items: stretch; padding-right: 0; }
+  html[data-layout="pc"] #game > #pc-topbar > h1 { margin: 0; }
+  html[data-layout="pc"] #game > #pc-topbar > .hub-back-link { align-self: flex-start; }
+  html[data-layout="pc"] #game > #pc-topbar > .game-toolbar { justify-content: flex-start; }
+}
+
 /* Readout chips (shell-built from ordinary text lines). */
 #pc-readouts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .pc-readout {

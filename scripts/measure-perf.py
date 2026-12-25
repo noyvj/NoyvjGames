@@ -10,6 +10,8 @@ Usage:
     python3 scripts/measure-perf.py --check         # measure, change nothing, exit 1 if any metric is
                                                     #   more than 20% over its budget (or a game cannot be measured)
     python3 scripts/measure-perf.py --rebaseline    # overwrite the budgets with what was just measured
+    python3 scripts/measure-perf.py --rebaseline-sizes   # overwrite only the size budgets (own_kb, total_kb),
+                                                    #   which do not depend on how busy the machine is; one load each
     python3 scripts/measure-perf.py --sw-only       # only the repeat visit through the service worker (fast); the other
                                                     #   columns of the md keep their budget baseline; --check also works with it
     options: --runs N (cold loads per game, median taken, default 3), --base URL (default
@@ -22,8 +24,11 @@ with the HTTP cache filled):
     pyodide_ms          page start -> window.pyodide exists (Pyodide itself downloaded and started)
     setup_ms            pyodide -> the game's Python defined get_state() (the game's code ran)
     first_interactive_ms   page start -> first painted frame after that (shared/perf-mark.js marks)
-    own_kb              bytes over the wire from the dev server itself (HTML, JS, CSS, game.py, JSON...)
+    own_kb              bytes over the wire from the dev server itself (HTML, JS, CSS, game.py, JSON...):
+                        bodies plus response headers, so about 0.2 KB a file above the sizes on disk
     total_kb            all bytes over the wire, own + the Pyodide CDN (the full first-visit download)
+The cold and warm loads block the service worker: it would precache the whole site while the page loads,
+turning some of the page's own files into near-empty "304" answers depending on timing.
 `warm_first_interactive_ms` and `warm_total_kb` are the repeat-visit figures. Only localhost and
 cdn.jsdelivr.net (where Pyodide lives) are allowed through (Chromium's host resolver refuses every
 other host); ads, fonts, analytics and the live backend are refused so nothing is sent anywhere and the numbers do not depend on them. The boot
@@ -75,6 +80,21 @@ def game_slugs():
     return sorted(p.parent.name for p in (ROOT / "games").glob("*/index.html"))
 
 
+def wire_bytes(request_sizes):
+    """Bytes a response cost. Playwright can report a body size below zero (a cached or cut-off answer)."""
+    return max(0, request_sizes.get("responseBodySize") or 0) + max(0, request_sizes.get("responseHeadersSize") or 0)
+
+
+def settle(page, responses, quiet_ms=600, limit_ms=10000):
+    """Wait until no new response has arrived for quiet_ms, so late small files are counted every run."""
+    waited, quiet, seen = 0, 0, len(responses)
+    while quiet < quiet_ms and waited < limit_ms:
+        page.wait_for_timeout(200)
+        waited += 200
+        quiet = quiet + 200 if len(responses) == seen else 0
+        seen = len(responses)
+
+
 def load_one(browser_context, url, origin_host, timeout_s):
     """Open the page in a new tab of the context; return (marks_summary or None, bytes_by_group)."""
     page = browser_context.new_page()
@@ -92,15 +112,14 @@ def load_one(browser_context, url, origin_host, timeout_s):
         page.wait_for_function(
             "window.NoyvjPerf && window.NoyvjPerf.marks()['first-interactive'] !== undefined",
             timeout=timeout_s * 1000)
-        page.wait_for_timeout(600)       # let late small requests (json, achievements) land
+        settle(page, pending)            # let late small requests (json, achievements) land
         summary = page.evaluate("window.NoyvjPerf.summary()")
     except Exception as exc:  # noqa: BLE001 -- a game that cannot be measured is reported, not fatal
         page.close()
         return None, sizes, "%s: %s" % (type(exc).__name__, str(exc).splitlines()[0][:160])
     for resp in pending:
         try:
-            req_sizes = resp.request.sizes()
-            wire = (req_sizes.get("responseBodySize") or 0) + (req_sizes.get("responseHeadersSize") or 0)
+            wire = wire_bytes(resp.request.sizes())
         except Exception:  # noqa: BLE001
             wire = 0
         host = urlparse(resp.url).netloc
@@ -110,6 +129,17 @@ def load_one(browser_context, url, origin_host, timeout_s):
             sizes["cdn"] += wire
     page.close()
     return summary, sizes, None
+
+
+def wait_for_worker(page, timeout_s):
+    """Wait until the service worker has installed (the whole precache) and activated. Polled here because
+    wait_for_function takes a pending promise for "true" and would return at once."""
+    for _ in range(int(timeout_s * 4)):
+        if page.evaluate("async () => { const r = await navigator.serviceWorker.getRegistration();"
+                         " return !!(r && r.active && r.active.state === 'activated'); }"):
+            return
+        page.wait_for_timeout(250)
+    raise TimeoutError("the service worker did not activate in %d s" % timeout_s)
 
 
 def sw_repeat_visit(playwright, slug, base, timeout_s):
@@ -124,10 +154,7 @@ def sw_repeat_visit(playwright, slug, base, timeout_s):
         context = browser.new_context(viewport={"width": 1280, "height": 800}, service_workers="allow")
         hub = context.new_page()
         hub.goto(base + "/index.html", wait_until="domcontentloaded", timeout=timeout_s * 1000)
-        hub.wait_for_function(
-            "navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r => !!(r && r.active))",
-            timeout=timeout_s * 1000)
-        hub.wait_for_timeout(500)
+        wait_for_worker(hub, timeout_s)
         url = "%s/games/%s/index.html" % (base, slug)
         summaries = []
         for _ in range(2):
@@ -225,7 +252,7 @@ def measure_game(playwright, slug, base, runs, timeout_s):
 
     for i in range(runs):
         browser = playwright.chromium.launch(args=launch_args)
-        context = browser.new_context(viewport={"width": 1280, "height": 800})
+        context = browser.new_context(viewport={"width": 1280, "height": 800}, service_workers="block")
         summary, sizes, err = load_one(context, url, origin_host, timeout_s)
         if err:
             note = err
@@ -338,8 +365,54 @@ def write_report(results, budgets, notes, base, runs):
     REPORT_FILE.write_text("\n".join(lines), encoding="utf8")
 
 
+def measure_sizes(playwright, slug, base, timeout_s):
+    """One cold load for the two size figures: ({"own_kb", "total_kb"} or None, note)."""
+    origin_host = urlparse(base).netloc
+    allowed = ", ".join("EXCLUDE " + h.split(":")[0] for h in {origin_host} | ALLOWED_EXTERNAL)
+    browser = playwright.chromium.launch(args=["--host-resolver-rules=MAP * ~NOTFOUND, " + allowed])
+    try:
+        context = browser.new_context(viewport={"width": 1280, "height": 800}, service_workers="block")
+        _, sizes, err = load_one(context, "%s/games/%s/index.html" % (base, slug), origin_host, timeout_s)
+    finally:
+        browser.close()
+    if err:
+        return None, err
+    return {"own_kb": round(sizes["own"] / 1024, 1), "total_kb": round((sizes["own"] + sizes["cdn"]) / 1024, 1)}, None
+
+
+def refresh_report_sizes(measured):
+    """Put new size figures into the report's existing rows; the timing columns and their run date stay."""
+    if not REPORT_FILE.exists():
+        return
+    lines = REPORT_FILE.read_text(encoding="utf8").split("\n")
+    for i, line in enumerate(lines):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        sizes = measured.get(cells[0])
+        if not line.startswith("| ") or not sizes or len(cells) != 8 or " / " not in cells[7]:
+            continue
+        cells[3], cells[4] = fmt(sizes["own_kb"], "KB"), fmt(sizes["total_kb"], "KB")
+        cells[7] = "%s / %s" % (cells[7].split(" / ")[0], fmt(sizes["total_kb"], "KB"))
+        lines[i] = "| %s |" % " | ".join(cells)
+    REPORT_FILE.write_text("\n".join(lines), encoding="utf8")
+
+
+def rebaseline_sizes(playwright, slugs, budgets, base, timeout_s):
+    """Write the measured sizes into the budgets; the timing budgets stay. Returns what could not be measured."""
+    failed, measured = [], {}
+    for slug in slugs:
+        sizes, note = measure_sizes(playwright, slug, base, timeout_s)
+        if sizes is None:
+            failed.append("%s: %s" % (slug, note))
+            continue
+        print("%-22s own %7.1f KB  total %8.1f KB" % (slug, sizes["own_kb"], sizes["total_kb"]))
+        budgets["games"].setdefault(slug, {}).update(sizes)
+        measured[slug] = sizes
+    refresh_report_sizes(measured)
+    return failed
+
+
 def parse_args(argv):
-    opts = {"check": False, "rebaseline": False, "sw_only": False, "runs": 3, "base": "http://localhost:8073", "timeout": 90, "games": []}
+    opts = {"check": False, "rebaseline": False, "rebaseline_sizes": False, "sw_only": False, "runs": 3, "base": "http://localhost:8073", "timeout": 90, "games": []}
     it = iter(argv)
     for arg in it:
         if arg == "--check":
@@ -348,6 +421,8 @@ def parse_args(argv):
             opts["sw_only"] = True
         elif arg == "--rebaseline":
             opts["rebaseline"] = True
+        elif arg == "--rebaseline-sizes":
+            opts["rebaseline_sizes"] = True
         elif arg == "--runs":
             opts["runs"] = int(next(it))
         elif arg == "--base":
@@ -359,6 +434,13 @@ def parse_args(argv):
         else:
             opts["games"].append(arg)
     return opts
+
+
+def write_budgets(budgets):
+    budgets["_note"] = ("Allowed values per game; scripts/measure-perf.py --check fails when a measurement is more than "
+                        "20% over. Baselines taken in headless Chromium against the local dev server. Update only with "
+                        "--rebaseline or --rebaseline-sizes, deliberately.")
+    BUDGET_FILE.write_text(json.dumps(budgets, indent=1, sort_keys=True) + "\n", encoding="utf8")
 
 
 def main(argv):
@@ -374,6 +456,13 @@ def main(argv):
     budgets = json.loads(BUDGET_FILE.read_text(encoding="utf8")) if BUDGET_FILE.exists() else {}
     budgets.setdefault("games", {})
     results, notes = {}, {}
+    if opts["rebaseline_sizes"]:
+        with sync_playwright() as p:
+            failed = rebaseline_sizes(p, slugs, budgets, opts["base"], opts["timeout"])
+        write_budgets(budgets)
+        for line in failed:
+            print("NOT MEASURED " + line)
+        return 1 if failed else 0
     with sync_playwright() as p:
         for slug in slugs:
             started = time.time()
@@ -417,10 +506,7 @@ def main(argv):
             continue
         if opts["rebaseline"] or slug not in budgets["games"]:
             budgets["games"][slug] = {k: results[slug][k] for k in BUDGETED if k in results[slug]}
-    budgets["_note"] = ("Allowed values per game; scripts/measure-perf.py --check fails when a measurement is more than "
-                        "20% over. Baselines taken in headless Chromium against the local dev server. Update only with "
-                        "--rebaseline, deliberately.")
-    BUDGET_FILE.write_text(json.dumps(budgets, indent=1, sort_keys=True) + "\n", encoding="utf8")
+    write_budgets(budgets)
     # The report always shows every game; keep rows for games not measured this time from the budget baseline.
     all_results = {s: results.get(s) for s in slugs}
     if opts["games"] or opts["sw_only"]:

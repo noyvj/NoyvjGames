@@ -202,7 +202,7 @@ def collect_ideas():
 def cmd_intake(_args):
     git("fetch", "-q", "--prune")
     branches, ideas, tooling = collect_ideas()
-    done = ticked_ids((ROOT / "planning" / "TODO-NEXT.md").read_text())
+    done = ticked_ids((ROOT / "planning" / "TODO-NEXT.md").read_text(encoding="utf-8"))
     by_game = {}
     for item in ideas:
         by_game.setdefault(item["game"] or "(none)", []).append(item)
@@ -241,7 +241,7 @@ def cmd_prepare(args):
     slug = args.slug
     git("fetch", "-q", "--prune")
     _, ideas, _ = collect_ideas()
-    done = ticked_ids((ROOT / "planning" / "TODO-NEXT.md").read_text())
+    done = ticked_ids((ROOT / "planning" / "TODO-NEXT.md").read_text(encoding="utf-8"))
     commits = [i for i in ideas if i["game"] == slug and i["id"] not in done]   # already-ticked ids are re-runs of audited work
     if not commits:
         print("nothing waiting for %s" % slug)
@@ -268,7 +268,7 @@ def cmd_prepare(args):
         for t in tests:
             tp = wt / t
             if tp.exists() and t.endswith(".py"):
-                for w in weak_tests(tp.read_text()):
+                for w in weak_tests(tp.read_text(encoding="utf-8")):
                     print("  WEAK TEST %s::%s" % (Path(t).name, w))
         print("  static findings: %s" % ("none" if not findings else ""))
         for line in findings:
@@ -281,12 +281,12 @@ def cmd_prepare(args):
     print("  flake8: %s" % ("clean" if not out.strip() else "\n    " + "\n    ".join(out.strip().splitlines()[:8])))
     code, out = run([sys.executable, "scripts/generate-pc-pages.py", "--check"], cwd=wt)
     print("  pc pages: %s" % ("up to date" if code == 0 else "STALE: regenerate this game's pc.html only (importlib build)"))
-    sw = (ROOT / "sw.js").read_text()
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     miss = []
     for page in ("index.html", "pc.html"):
         p = wt / "games" / slug / page
         if p.exists():
-            miss += missing_precache(p.read_text(), slug, sw, lambda rel: (wt / rel).exists())
+            miss += missing_precache(p.read_text(encoding="utf-8"), slug, sw, lambda rel: (wt / rel).exists())
     print("  not precached (sw.js): %s" % (", ".join(sorted(set(miss))) if miss else "none"))
     print("\nnext: review the flagged items (fix small, revert big), commit on audit/%s, then `live %s`, then `finish %s`." % (slug, slug, slug))
     return 0
@@ -377,7 +377,7 @@ def tick(todo_paths, ids):
     """Tick the accepted items in every list that holds them (TODO-NEXT.md first, then TODO.md); returns how many were ticked."""
     if not isinstance(todo_paths, (list, tuple)):
         todo_paths = [todo_paths]
-    texts = {p: p.read_text() for p in todo_paths}
+    texts = {p: p.read_text(encoding="utf-8") for p in todo_paths}
     ticked = 0
     for rid in [i for i in items_to_tick(ids) if not i.startswith("T-")]:
         found = False
@@ -388,7 +388,7 @@ def tick(todo_paths, ids):
         if not found:
             print("  note: %s not found as an open item (already ticked?)" % rid)
     for p, text in texts.items():
-        p.write_text(text)
+        p.write_text(text, encoding="utf-8")
     return ticked
 
 
@@ -406,12 +406,12 @@ def cmd_finish(args):
         raise SystemExit("the audit worktree has uncommitted changes: commit or discard them first")
     git("merge", "--no-ff", "-q", "-m", "Merge audited local-ai: %s (audit by Noyvj)" % slug, branch)
     sw_path = ROOT / "sw.js"
-    sw = sw_path.read_text()
+    sw = sw_path.read_text(encoding="utf-8")
     miss = []
     for page in ("index.html", "pc.html"):
         p = ROOT / "games" / slug / page
         if p.exists():
-            miss += missing_precache(p.read_text(), slug, sw, lambda rel: (ROOT / rel).exists())
+            miss += missing_precache(p.read_text(encoding="utf-8"), slug, sw, lambda rel: (ROOT / rel).exists())
     miss = sorted(set(miss))
     if miss:
         anchor = '  "games/%s/' % slug
@@ -419,7 +419,9 @@ def cmd_finish(args):
         if pos >= 0:
             end = sw.find("\n", pos) + 1
             sw = sw[:end] + "".join('  "%s",\n' % m for m in miss) + sw[end:]
-            sw_path.write_text(sw)
+            # sw.js's own rule: a changed precache list needs a new cache version
+            sw = re.sub(r"const SW_VERSION = (\d+);", lambda m: "const SW_VERSION = %d;" % (int(m.group(1)) + 1), sw, count=1)
+            sw_path.write_text(sw, encoding="utf-8")
             print("precached: " + ", ".join(miss))
         else:
             print("could not find a place in sw.js for: " + ", ".join(miss))
@@ -431,14 +433,14 @@ def cmd_finish(args):
     git("add", "sw.js", "offline-manifest.json", "planning/TODO-NEXT.md", "planning/TODO.md")
     git("commit", "-q", "-m", "Audited %s: tick %s%s; precache check\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" % (
         slug, ", ".join(accepted) or "nothing", ("; partial: " + ", ".join(partial)) if partial else ""),
-        "--", "sw.js", "offline-manifest.json", "planning/TODO-NEXT.md", check=False)
+        "--", "sw.js", "offline-manifest.json", "planning/TODO-NEXT.md", "planning/TODO.md", check=False)
     if wt.exists():
         git("worktree", "remove", "-f", "-f", str(wt))
     git("branch", "-D", branch, check=False)
     print("merged %s, ticked %d of %d accepted ids (a chain ticks its items only when every step is accepted), worktree and branch closed" % (slug, n_ticked, len(accepted)))
     if args.delete_remote:
         git("fetch", "-q", "--prune")
-        handled = set(accepted) | set(partial) | ticked_ids((ROOT / "planning" / "TODO-NEXT.md").read_text())   # ticked earlier = audited earlier
+        handled = set(accepted) | set(partial) | ticked_ids((ROOT / "planning" / "TODO-NEXT.md").read_text(encoding="utf-8"))   # ticked earlier = audited earlier
         victims = []
         for b in [x.strip() for x in git("branch", "-r").splitlines() if "/local-ai/" in x]:
             ids = {parse_subject(s) for s in git("log", "--no-merges", "--format=%s", "main.." + b).splitlines()} - {None}
@@ -476,7 +478,7 @@ def cmd_sweep_tests(_args):
             cmd_finish(argparse.Namespace(slug=slug, accepted="T-*", partial="", delete_remote=True))
             print("%-18s merged (%s)" % (slug, gates.group(1).strip()))
         else:
-            (ROOT / ".claude" / "worktrees" / ("audit-%s-report.txt" % slug)).write_text(report)
+            (ROOT / ".claude" / "worktrees" / ("audit-%s-report.txt" % slug)).write_text(report, encoding="utf-8")
             print("%-18s LEFT FOR REVIEW: see .claude/worktrees/audit-%s-report.txt (worktree audit-%s)" % (slug, slug, slug))
     if not slugs:
         print("no test-writing tasks waiting")

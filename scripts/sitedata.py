@@ -56,9 +56,6 @@ PUBLIC_PAGES = [
      "What NoyvjGames stores about you, what it does not, and the plain-language terms.", True),
 ]
 
-# Pages that must never be listed or linked from public pages.
-OWNER_ONLY = ["admin.html", "ideas.html", "warframe_build_tracker", "ideas-data.json", "ideas-answers.local.json"]
-
 
 def read_json(name, default=None):
     try:

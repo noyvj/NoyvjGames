@@ -83,3 +83,22 @@ def test_tick_marks_items_in_either_list(tmp_path):
     live.write_text("- [ ] FY-9: y\n", encoding="utf-8")
     assert audit.tick([nxt, live], ["R4-A-1", "FY-9", "NOPE-1"]) == 2
     assert "- [x] R4-A-1:" in nxt.read_text() and "- [x] FY-9:" in live.read_text()
+
+
+def test_finish_commits_both_todo_lists_and_bumps_the_worker_version_when_it_precaches(tmp_path, monkeypatch):
+    (tmp_path / "games" / "demo").mkdir(parents=True)
+    (tmp_path / "planning").mkdir()
+    (tmp_path / "games" / "demo" / "index.html").write_text('<script src="new.js"></script>', encoding="utf-8")
+    (tmp_path / "games" / "demo" / "new.js").write_text("", encoding="utf-8")
+    (tmp_path / "sw.js").write_text('const SW_VERSION = 7;\nconst PRECACHE_URLS = [\n  "games/demo/index.html",\n];\n', encoding="utf-8")
+    (tmp_path / "planning" / "TODO-NEXT.md").write_text("- [ ] R4-AB-1: a \u2192 b\n", encoding="utf-8")
+    (tmp_path / "planning" / "TODO.md").write_text("", encoding="utf-8")
+    calls = []
+    monkeypatch.setattr(audit, "ROOT", tmp_path)
+    monkeypatch.setattr(audit, "git", lambda *args, **kwargs: calls.append(args) or "")
+    monkeypatch.setattr(audit, "run", lambda cmd, **kwargs: (0, ""))
+    audit.cmd_finish(audit.argparse.Namespace(slug="demo", accepted="R4-AB-1", partial="", delete_remote=False))
+    sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
+    assert '"games/demo/new.js",' in sw and "const SW_VERSION = 8;" in sw
+    commit = next(c for c in calls if c[0] == "commit")
+    assert {"planning/TODO.md", "planning/TODO-NEXT.md"} <= set(commit[commit.index("--"):])
