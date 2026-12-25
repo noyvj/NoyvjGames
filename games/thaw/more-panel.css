@@ -51,7 +51,7 @@ html[data-lite="true"] [class*="more-robot"] { animation: none; }
 .more-wiring-out { align-self: flex-end; padding-bottom: 12px; }
 .more-name { width: 100%; box-sizing: border-box; min-height: 44px; background: #10151e; color: #eef2f8; border: 1px solid #5a6a84; border-radius: 6px; padding: 4px; }
 .more-orla { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.45; }
-.more-link { color: #9fd0ff; display: inline-flex; align-items: center; min-height: 44px; }
+.more-dialog a.more-link, .more-dialog a.more-link:visited { color: #9fd0ff; display: inline-flex; align-items: center; min-height: 44px; }
 .more-source { font-size: 0.8rem; color: #cbd6e8; }
 .more-log { max-height: 260px; overflow: auto; padding: 8px; background: #0b101a; border: 1px solid #3a4354; border-radius: 8px; }
 .more-log p { margin: 4px 0; }
