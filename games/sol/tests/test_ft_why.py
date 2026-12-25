@@ -39,3 +39,11 @@ def test_saved_fields_appear_only_when_not_default(game_env):
     del data["demo_list"]
     game_env.module.load_state(data)
     assert sol_ft.state["demo_list"] == []
+
+
+def test_trade_map_lists_each_route(game_env):
+    m = game_env.module
+    assert json.loads(m.ft_data("trade"))["flows"] == []
+    game_env.earth["trade_routes"] = {"Mars": 4}
+    flow = json.loads(m.ft_data("trade"))["flows"][0]
+    assert flow["from"] == "Earth" and flow["to"] == "Mars" and flow["routes"] == 4 and flow["rate"] == 2.0

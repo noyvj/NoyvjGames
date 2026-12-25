@@ -30,3 +30,6 @@ button.secondary.ft-why { width: auto; min-height: 44px; min-width: 44px; margin
 .ft-step { display: flex; justify-content: center; gap: 0.3rem; margin: 0.2rem 0 0.4rem; }
 .ft-step button.secondary { width: auto; min-width: 56px; min-height: 44px; margin: 0; padding: 0.2rem 0.6rem; text-transform: none; }
 .ft-step button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; font-weight: 700; }
+.ft-trade-svg { width: 100%; max-width: 30rem; height: auto; display: block; margin: 0 auto; }
+.ft-trade-list { font-size: 0.82rem; text-align: left; margin: 0.4rem 0 0; padding-left: 1.2rem; }
+#ft-trade-map[hidden] { display: none; }
