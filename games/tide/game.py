@@ -97,6 +97,7 @@ _PART_NAMES = (
     "tide_shelves",
     "tide_radio",
     "tide_friend",
+    "tide_warden",
     "tide_renderer",
     "tide_loading",
     "tide_actions",

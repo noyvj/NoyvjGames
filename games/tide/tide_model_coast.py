@@ -6,7 +6,7 @@ import math
 from tide_coasts import tile_row_state
 from tide_stories import HERITAGE_STORIES
 from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER, RETREAT_COST, TIDE_AMPLITUDE, TIDE_PERIOD_FACTOR
-from tide_keep import keep_add, c_amounts, c_bool, c_ids, c_counts, c_float, c_int, field, hget, hset
+from tide_keep import keep_add, c_amounts, c_bool, c_choice, c_ids, c_counts, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
 QUOTA_LEVELS = {
@@ -103,6 +103,12 @@ STONE_TOE_SURGE, BREAKWATER_UPTAKE, COLD_STORE_INCOME = 0.9, 0.3, 1.1
 field("goals", [], c_ids(set(STANDING_GOALS)))
 
 
+# R4-PI-9: the Warden Engine. What you do with it changes a number only for the two working choices.
+WARDEN_REPAIR_COST, WARDEN_SURGE, WARDEN_SCRAP_FUNDS = 60, 0.85, 40
+field("warden", "", c_choice(("repair", "scrap", "honour")))
+field("warden_read", 0, c_int(0, 3))
+
+
 class SettlementCoastMixin:
     """A fourth part of SettlementState; `_coast_init()` is called at the end of the town `__init__`."""
 
@@ -138,6 +144,8 @@ class SettlementCoastMixin:
 
     def coast_surge_factor(self):
         factor = STONE_TOE_SURGE if self.has_upgrade("seawall") else 1.0
+        if hget(self, "warden") == "repair":
+            factor *= WARDEN_SURGE
         wait = self.seasons_until_storm()
         if hget(self, "king") and self.extras_ok() and wait is not None and self.is_king_season(self.season + wait):
             factor *= KING_SURGE_FACTOR
@@ -372,6 +380,21 @@ class SettlementCoastMixin:
             if not self.has_upgrade(goal_id) and self.goal_level(goal_id) >= GOAL_LEVEL:
                 hset(self, "goals", hget(self, "goals") + [goal_id])
                 self._log_ticker(f"{label} reached: the {upgrade} is yours ({effect}).")
+
+    # ---- R4-PI-9 the Warden Engine -------------------------------------------
+    def warden_choose(self, choice):
+        if choice not in ("repair", "scrap", "honour") or hget(self, "warden") or not self.extras_ok():
+            return False
+        if choice == "repair" and not self.pay(WARDEN_REPAIR_COST, "Warden repairs"):
+            return False
+        if choice == "scrap":
+            self.funds += WARDEN_SCRAP_FUNDS
+            self.note_spend("Warden sold for parts", -WARDEN_SCRAP_FUNDS)
+        hset(self, "warden", choice)
+        self._chronicle_event({"repair": "The Warden Engine was repaired and set back on the wall.",
+                               "scrap": "The Warden Engine was taken apart and sold.",
+                               "honour": "The town put a plaque on the Warden Engine and let it rest."}[choice])
+        return True
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""

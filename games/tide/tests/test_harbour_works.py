@@ -257,18 +257,18 @@ def test_sea_fog_clears_row_by_row_with_buoys(game_env):
 def test_every_radio_story_path_reaches_an_ending(game_env):
     m = game_env.module
     reached = set()
-    for node, (_s, _t, replies) in m.NODES.items():
-        assert all(n in m.NODES for _r, n in replies)
+    for node, (_s, _t, replies) in m.RADIO_NODES.items():
+        assert all(n in m.RADIO_NODES for _r, n in replies)
 
     def walk(node, seen):
         assert node not in seen
-        if not m.NODES[node][2]:
+        if not m.RADIO_NODES[node][2]:
             reached.add(node)
-        for _r, n in m.NODES[node][2]:
+        for _r, n in m.RADIO_NODES[node][2]:
             walk(n, seen | {node})
 
     walk("start", set())
-    assert reached == set(m.ENDINGS) and len(reached) == 3
+    assert reached == set(m.RADIO_ENDINGS) and len(reached) == 3
     for index in (0, 1, 0, 0, 0, 0):
         click(game_env, "radio:reply", str(index))
     assert m.radio_path(game_env.state)[1] == "light"
@@ -286,3 +286,11 @@ def test_a_friends_save_becomes_a_checked_sister_settlement(game_env):
     m.render()
     html = game_env.elements["hb-friend-body"].innerHTML
     assert "<b>x</b>" not in html and "more sea defence than you" in html
+
+
+def test_the_warden_story_ends_in_one_choice_per_run(game_env):
+    state = game_env.state
+    for _ in range(3):
+        click(game_env, "warden:read")
+    assert click(game_env, "warden:choose", "repair")[1].startswith("The Warden turns") and state.funds == 240
+    assert state.coast_surge_factor() == 0.85 and not state.warden_choose("scrap")

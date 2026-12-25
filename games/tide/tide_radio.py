@@ -4,7 +4,7 @@ All people are invented. Nothing is timed; a call waits for your reply."""
 from tide_keep import button, field, hget, hset, keep_add, keep_ids, note, section
 
 # node id -> (speaker, what they say, ((your reply, next node), ...)). A node with no replies is an ending.
-NODES = {
+RADIO_NODES = {
     "start": ("Dov, the fisher", "Harbour, Dov on the Kittiwake. Nets came up light again. Third week. Anyone listening?",
               (("I'm listening. How light?", "light"), ("Maybe it is just the season, Dov.", "season"))),
     "light": ("Dov, the fisher", "Half what my mother hauled from the same mark. Shells on the net floats are thin, too. You can crack them with a thumb.",
@@ -39,7 +39,7 @@ NODES = {
     "channel": ("Ending: the morning number", "Every dawn Nell reads one number over the radio. Within a season the boats quote it like the weather. When it dips, people ask what they did. It is a start.", ()),
     "school": ("Ending: the next keeper", "Eight children take turns on the step with a bucket. Nell corrects their handwriting. Book thirty-two has a drawing of a fish on the cover, and nobody laughs.", ()),
 }
-ENDINGS = tuple(n for n, (_s, _t, replies) in NODES.items() if not replies)
+RADIO_ENDINGS = tuple(n for n, (_s, _t, replies) in RADIO_NODES.items() if not replies)
 
 
 def _clean_path(value):
@@ -48,7 +48,7 @@ def _clean_path(value):
         return []
     out = ["start"]
     for step in value[1:40]:
-        if not isinstance(step, str) or step not in [n for _r, n in NODES[out[-1]][2]]:
+        if not isinstance(step, str) or step not in [n for _r, n in RADIO_NODES[out[-1]][2]]:
             break
         out.append(step)
     return out
@@ -63,12 +63,12 @@ def radio_path(state):
 
 def radio_reply(state, index):
     path = radio_path(state)
-    replies = NODES[path[-1]][2]
+    replies = RADIO_NODES[path[-1]][2]
     if not 0 <= index < len(replies):
         return False
     path = path + [replies[index][1]]
     hset(state, "radio", path)
-    if path[-1] in ENDINGS:
+    if path[-1] in RADIO_ENDINGS:
         keep_add("endings", path[-1])
     return True
 
@@ -78,16 +78,16 @@ def radio_body(state):
     lines = []
     for previous, current in zip([None] + path[:-1], path):
         if previous is not None:
-            reply = next(r for r, n in NODES[previous][2] if n == current)
+            reply = next(r for r, n in RADIO_NODES[previous][2] if n == current)
             lines.append(f'<p class="comparison-message radio-you">You: {reply}</p>')
-        speaker, words, _ = NODES[current]
+        speaker, words, _ = RADIO_NODES[current]
         lines.append(f'<p class="comparison-message"><strong>{speaker}:</strong> {words}</p>')
-    replies = NODES[path[-1]][2]
+    replies = RADIO_NODES[path[-1]][2]
     buttons = "".join(button("radio", "reply", reply, arg=i) for i, (reply, _n) in enumerate(replies))
     if not replies:
         buttons = button("radio", "again", "Tune in again from the start")
     return (f'<div class="radio-log" role="log" aria-live="polite">{"".join(lines[-7:])}</div><div class="hb-row">{buttons}</div>'
-            + note(f"Endings heard: {len(keep_ids('endings'))} of {len(ENDINGS)}."))
+            + note(f"Endings heard: {len(keep_ids('endings'))} of {len(RADIO_ENDINGS)}."))
 
 
 def radio_act(state, name, arg):
@@ -95,7 +95,7 @@ def radio_act(state, name, arg):
         hset(state, "radio", [])
         return "The radio crackles back to the first call."
     if arg.isdigit() and radio_reply(state, int(arg)):
-        speaker, words, _ = NODES[radio_path(state)[-1]]
+        speaker, words, _ = RADIO_NODES[radio_path(state)[-1]]
         return f"{speaker}: {words}"
     return ""
 
