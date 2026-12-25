@@ -154,6 +154,7 @@ _PART_NAMES = (
     "champ_mine_friends",
     "champ_mine_breaks",
     "champ_mine_badges",
+    "champ_mine_phrases",
     "champ_renderer",
     "champ_desk",
     "champ_setup",
