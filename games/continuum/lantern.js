@@ -60,11 +60,13 @@
       var action = target.getAttribute("data-lantern");
       if (action === "close") close(); else call(action, target.getAttribute("data-arg"));
     });
-    box.addEventListener("keydown", onKey);
     window.addEventListener("resize", function () { if (!box.hidden) draw(); });
   }
 
+  /* While the walk is open every key stops here, so the game's own shortcuts cannot restart the clock behind it. */
   function onKey(event) {
+    event.stopPropagation();
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === "Tab") { // the dialog keeps the keyboard while it is open
       var all = Array.prototype.filter.call(box.querySelectorAll("button"), function (b) { return !b.disabled; });
       var next = all.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1);
@@ -78,12 +80,12 @@
     else if (event.key === "g") { call("give"); }
     else { return; }
     event.preventDefault();
-    event.stopPropagation();
   }
 
   function open() {
     if (!box) build();
     box.hidden = false;
+    document.addEventListener("keydown", onKey, true);
     call("open");
     var first = box.querySelector('[data-lantern="forward"]');
     if (first) first.focus();
@@ -92,6 +94,7 @@
   function close() {
     if (!box || box.hidden) return;
     box.hidden = true;
+    document.removeEventListener("keydown", onKey, true);
     call("close");
     toggle.focus();
   }
