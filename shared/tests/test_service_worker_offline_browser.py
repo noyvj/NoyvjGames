@@ -15,14 +15,14 @@ PAGE = "<!doctype html><title>t</title><h1>%s</h1>"
 
 def small_worker():
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-    sw = re.sub(r"const PRECACHE_URLS = \[.*?\n\];", 'const PRECACHE_URLS = [\n  "game/index.html",\n  "start.html"\n];', sw, flags=re.S)
+    sw = re.sub(r"const PRECACHE_URLS = \[.*?\n\];", 'const PRECACHE_URLS = [\n  "./",\n  "game/index.html",\n  "start.html"\n];', sw, flags=re.S)
     assert ").then(precacheRuntime)" in sw
     return sw.replace(").then(precacheRuntime)", ")")          # no CDN downloads from a test
 
 
 class Site:
     def __init__(self):
-        self.files = {"/sw.js": small_worker(), "/game/index.html": PAGE % "the game", "/start.html": PAGE % "start"}
+        self.files = {"/sw.js": small_worker(), "/index.html": PAGE % "the hub", "/game/index.html": PAGE % "the game", "/start.html": PAGE % "start"}
         self.broken = False
         site = self
 
@@ -80,6 +80,7 @@ def test_offline_a_link_with_a_query_or_a_folder_address_opens_the_cached_page(v
     assert heading(page, site.url + "/game/index.html") == "the game"
     assert heading(page, site.url + "/game/index.html?job=ABC123") == "the game"
     assert heading(page, site.url + "/game/") == "the game"
+    assert heading(page, site.url + "/index.html") == "the hub"          # precached as "./"
 
 
 def test_a_server_error_serves_the_cached_copy_and_an_uncached_page_still_shows_the_error(visit):

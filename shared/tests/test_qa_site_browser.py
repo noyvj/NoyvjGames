@@ -74,3 +74,14 @@ def test_desktop_top_bar_does_not_stack_its_icons_over_the_title_at_360px(harnes
     buttons = [p.locator(".pc-icon-button").nth(i).bounding_box() for i in range(4)]
     assert len({round(b["y"]) for b in buttons}) == 1
     assert buttons[0]["y"] >= title["y"] + title["height"]
+
+
+def test_opening_a_game_offline_does_not_report_the_service_worker_as_an_error(harness):
+    h = harness()
+    h.pages["/t.html"] = page_html(script("error-boundary.js"), "<p>x</p>")
+    p = h.goto()
+    offline = "Failed to register a ServiceWorker for scope ('x') with script ('sw.js'): An unknown error occurred when fetching the script."
+    assert p.evaluate("(m) => NoyvjErrors.report(new TypeError(m))", offline) is False
+    p.evaluate("(m) => { Promise.reject(new TypeError(m)); }", offline)
+    p.wait_for_timeout(100)
+    assert p.evaluate("NoyvjErrors.list().length") == 0

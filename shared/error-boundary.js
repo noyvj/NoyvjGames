@@ -13,8 +13,8 @@
  *
  * Not reported (they are noise, not bugs in the game): cross-origin "Script error." lines, the
  * harmless "ResizeObserver loop" notice, ad-script failures (an ad blocker causes these), network
- * failures from fetch (offline, or the backend asleep: every caller already handles those), and
- * aborted requests.
+ * failures from fetch (offline, or the backend asleep: every caller already handles those), a
+ * service worker that could not register or update (offline), and aborted requests.
  *
  * The panel is built with textContent only, owns its styles (no per-game CSS), never steals
  * focus, and follows the site theme. API: window.NoyvjErrors.report(error, source), .list(),
@@ -40,6 +40,7 @@
     /^(?:\w+:\s*)?script error\.?$/i,
     /resizeobserver loop/i,
     /adsbygoogle/i,
+    /failed to (register|update) a serviceworker/i,     // offline: a page re-registering sw.js cannot fetch it
     /^(?:\w+:\s*)?(failed to fetch|load failed|networkerror)/i,
     /networkerror when attempting to fetch/i,
     /the user aborted a request|the operation was aborted|aborterror/i,

@@ -3316,13 +3316,16 @@ function runtimeResponse(event) {
 }
 
 // Offline, and nothing is cached under this exact address: a link with a query (an invite, a run code,
-// ?debug=1) or a folder address still gets the page that is cached without it.
+// ?debug=1), a folder address, or the other spelling of one (the hub is precached as "./" and the games
+// link back to "index.html") still gets the page that is cached.
 function cachedPageFor(cache, request) {
   const url = new URL(request.url);
-  if (url.pathname.endsWith("/")) url.pathname += "index.html";
   url.search = "";
   url.hash = "";
-  return cache.match(request, { ignoreSearch: true }).then((hit) => hit || cache.match(url.href));
+  const other = new URL(url.href);
+  if (url.pathname.endsWith("/")) other.pathname += "index.html";
+  else if (url.pathname.endsWith("/index.html")) other.pathname = url.pathname.slice(0, -"index.html".length);
+  return cache.match(url.href, { ignoreSearch: true }).then((hit) => hit || cache.match(other.href));
 }
 
 self.addEventListener("fetch", (event) => {
