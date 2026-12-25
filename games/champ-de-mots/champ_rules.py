@@ -125,6 +125,7 @@ PRACTICE_MODES = {
     "carepackage": "Care packages",
     "bedtime": "Bedtime ten",
     "marathon": "Marathon plan",
+    "penfriend": "Pen-friend in Paris",
     # FS-17 to FS-22: the six exam formats (formats.py), one ledger entry each
     "clock": "Clock reading",
     "truefalse": "True or false reading",

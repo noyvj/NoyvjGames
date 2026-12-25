@@ -11,6 +11,7 @@ import champ_extras
 from champ_extras import open_extra, register_extra, ui_button, ui_text
 from champ_calendar import study_today
 from champ_grading import check_question_answer
+from champ_growth import plot_for_fr
 from champ_model import state
 from champ_points import record_practice
 from champ_questions import generate_question
@@ -23,6 +24,25 @@ GROUPS = ("Today", "Games", "Collections", "Looks and friends")
 TOOLS = {}              # key -> spec, in the order registered
 STRIP = []              # fn(strip) -> True if it added something above the farm
 current = {"key": None}
+ROUTES = []             # fn(mode, count): one answer watered `count` plots (R4-PN-20)
+
+
+def note_route(mode, count):
+    if count >= 2:
+        for listener in ROUTES:
+            listener(mode, count)
+
+
+def water_words(words, mode):
+    """Water the plot behind each French word or plot id in `words` (unknown ones are skipped); returns how many."""
+    plots = []
+    for word in words:
+        plot = state.plots_by_id.get(word) or plot_for_fr(word)
+        if plot is not None and plot not in plots:
+            plots.append(plot)
+    count = sum(1 for plot in plots if water_plot(plot) is not None)
+    note_route(mode, count)
+    return count
 
 
 def register_tool(key, title, icon, group, render_body, note="", save=None, load=None, on_open=None, label=None):

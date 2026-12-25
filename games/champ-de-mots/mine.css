@@ -37,3 +37,7 @@
 }
 #farm[data-look="moonlit"] .row { background: rgba(8, 12, 32, 0.78); border-radius: 0.6rem; box-shadow: 0 0 14px rgba(255, 214, 130, 0.22); margin-bottom: 0.5rem; padding: 0.35rem; }
 #farm[data-look="moonlit"] :is(.row-label, .row-chapter, .row-progress, .row-lock, .row-due, .row-perfect-badge, .semester-title, .semester-progress, .semester-band h2, .semester-band h3, .semester-band summary) { color: #e9ecff; }
+
+.mine-chat { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0; text-align: left; }
+.mine-chat p.mine-bubble { align-self: flex-start; max-width: 85%; margin: 0; padding: 0.45rem 0.7rem; border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; background: rgba(120, 140, 200, 0.22); }
+.mine-chat p.mine-bubble--me { align-self: flex-end; border-radius: 0.9rem 0.9rem 0.2rem 0.9rem; background: rgba(90, 160, 100, 0.28); }
