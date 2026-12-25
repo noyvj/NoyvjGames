@@ -14,7 +14,7 @@ HOW = (
 )
 
 PLEDGE = (
-    "Nothing is timed. The frames do not play by themselves unless you press for them; a case waits as long as you like.",
+    "Nothing is timed. The frames never play by themselves; a case waits as long as you like.",
     "Nothing is lost. Notes are kept, wrong answers cost only the seal, and any case can be played again.",
     "No jump scares, no sudden noise, no flashing and nothing grim. Every night has a plain explanation.",
     "No randomness and no luck: a case is the same every time.",
