@@ -5,7 +5,7 @@ import math
 
 from tide_coasts import tile_row_state
 from tide_stories import HERITAGE_STORIES
-from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER, TIDE_AMPLITUDE, TIDE_PERIOD_FACTOR
+from tide_rules import COASTLINE_ROWS, FLOODED, POP_PER_ROW, POP_PER_ROW_PER_TIER, RETREAT_COST, TIDE_AMPLITUDE, TIDE_PERIOD_FACTOR
 from tide_keep import keep_add, c_amounts, c_bool, c_counts, c_float, c_int, field, hget, hset
 
 # R4-TI-1: the quota dial. level -> (name, share of the normal catch, change to the fish stock each season).
@@ -268,6 +268,15 @@ class SettlementCoastMixin:
         if story:
             keep_add("stories", site_id)
             self._log_ticker("Saved, and with it a story: " + " ".join(story))
+
+    # ---- R4-TI-2 managed retreat: three points of view ----------------------
+    def retreat_voices(self, row):
+        per_row = POP_PER_ROW + POP_PER_ROW_PER_TIER * self.current_tier_index()
+        return [
+            f"Residents: row {row + 1} houses {per_row} people who would move inland. 'We are leaving homes we built; make the new ones worth it.'",
+            f"Farmers: inland fields would be used for the new homes. 'With fishing yield at {self.fish_yield_multiplier() * 100:.0f}% we cannot spare the land.'",
+            f"Council: the retreat costs {RETREAT_COST} funds; you have {self.funds:.0f}. 'Cheaper than rebuilding after every storm, but we will be asked why.'",
+        ]
 
     def _advance_coast(self, newly_flooded):
         """Runs once per resolved season after storms; returns breakdown parts to add."""

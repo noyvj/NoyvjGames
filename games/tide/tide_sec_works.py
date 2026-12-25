@@ -288,3 +288,17 @@ def stories_body(state):
 
 
 section("stories", "shelves", "Heritage stories", "Each saved site has a short story. Invented, like the town.", stories_body)
+
+
+# ---- R4-TI-2 managed retreat voices ------------------------------------------------
+def retreat_body(state):
+    row = state.next_retreat_row()
+    if row is None or len(state.retreat_rows) >= 2:
+        return note("There is no more retreat to make.")
+    voices = "".join(f"<li>{v}</li>" for v in state.retreat_voices(row))
+    return (note(f"Before you press the Managed retreat button (Coastal programmes), hear the three sides about row {row + 1}.")
+            + f'<ul class="hb-flow">{voices}</ul>'
+            + note("All three are right about something. There is no wrong choice, only a cost."))
+
+
+section("retreat", "works", "Managed retreat: who says what", "Residents, farmers and the council each see the same move differently.", retreat_body)

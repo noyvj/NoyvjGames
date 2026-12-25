@@ -226,6 +226,7 @@ class SettlementTownMixin:
         if not self.can_retreat():
             return False
         row = self.next_retreat_row()
+        voices = self.retreat_voices(row)  # R4-TI-2: said before the funds are spent
         if flooded_row_count(self.sea_level, self.coastline) <= RETREAT_EARLY_MAX_FLOODED:  # D-10
             self.early_retreats += 1
         self.funds -= RETREAT_COST
@@ -237,6 +238,8 @@ class SettlementTownMixin:
         self._chronicle_event(f"The council chose an orderly retreat from row {row + 1}.")
         self._update_heritage()
         self._update_population(orderly=True)
+        for voice in voices:
+            self._log_ticker(voice)
         return True
 
     # ---- D5 / D15 population -----------------------------------------
