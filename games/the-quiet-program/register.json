@@ -1,0 +1,45 @@
+{
+  "name": "The Quiet Program",
+  "working_title": true,
+  "blurb": "A quiet routing puzzle: advise Wick, a gentle old program that forgets things, as it carries the last post across a failing network. Thirty Evenings, nothing timed. Working title.",
+  "tags": [
+    "deep-systems"
+  ],
+  "tag_labels": [
+    "Deep systems"
+  ],
+  "glow": "#ffd9a0",
+  "bg": [
+    "#161a30",
+    "#07080f"
+  ],
+  "status": "All 7 folder milestones complete: you advise Wick, a gentle old relay program that forgets things, as it carries post across the invented Harrow Net of 14 stations (30 Evenings in five chapters with up to four posted habits, each proved deliverable with its fewest-lines par by an A* solver, free Step back and Restore, a Can this still deliver? check, a suggestion ladder, three goals, 40 memory fragments, a net map, three Quiet Hours and three endings, 14 achievements, Easy/Normal/Hard, Desktop boot). Nothing is timed or lost and there is no luck.",
+  "session": "short",
+  "smoke_actions": [
+    {"action": "reset"},
+    {"action": "open"},
+    {"action": "say", "token": "s:A:hm>sd"},
+    {"action": "say", "token": "s:A:sd>yw"},
+    {"action": "say", "token": "r"},
+    {"action": "unsay", "index": 0},
+    {"action": "send"},
+    {"action": "back"},
+    {"action": "restore"},
+    {"action": "check"},
+    {"action": "hint"},
+    {"action": "route"},
+    {"action": "next"},
+    {"action": "step", "by": 1},
+    {"action": "step", "by": -1},
+    {"action": "evening", "id": "c1e1"},
+    {"action": "evening", "id": "c2e3"},
+    {"action": "evening", "id": "c4e1"},
+    {"action": "evening", "id": "c5e6"},
+    {"action": "hour", "n": 1},
+    {"action": "ending", "id": "archived"},
+    {"action": "difficulty", "level": "easy"},
+    {"action": "difficulty", "level": "hard"},
+    {"action": "difficulty", "level": "normal"}
+  ],
+  "smoke_steps": 300
+}

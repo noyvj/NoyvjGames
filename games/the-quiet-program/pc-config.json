@@ -1,0 +1,44 @@
+{
+  "windows": [
+    ["map-panel", "map-toggle-button", "Net map"],
+    ["archive-panel", "archive-toggle-button", "Memory fragments"],
+    ["quiet-panel", "quiet-toggle-button", "Quiet Hours"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About The Quiet Program"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["map-toggle-button", "🗺️"],
+      ["archive-toggle-button", "🗂️"],
+      ["quiet-toggle-button", "🕯️"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#evening-panel"],
+    "side": ["#difficulty-slot", "#goals", "#hint-box"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Difficulty, goals and suggestions",
+  "hints": [
+    ["1-9", "Add an advice line"],
+    ["S", "Send the beat"],
+    ["B", "Step back"],
+    ["R", "Restore"],
+    ["H", "Suggestion"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
