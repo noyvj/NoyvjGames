@@ -1,0 +1,43 @@
+{
+  "windows": [
+    ["compare-panel", "compare-toggle-button", "Compare"],
+    ["notebook-panel", "notebook-toggle-button", "Notebook"],
+    ["cards-panel", "cards-toggle-button", "Fact cards"],
+    ["achievements-panel", "achievements-toggle-button", "Achievements"],
+    ["changelog-panel", "changelog-toggle-button", "What's New"],
+    ["settings-panel", "settings-toggle-button", "Settings"],
+    ["info-page-panel", "info-page-toggle-button", "About Three Sides of the Story"]
+  ],
+  "toolbar": {
+    "icons": [
+      ["compare-toggle-button", "⚖️"],
+      ["notebook-toggle-button", "📓"],
+      ["cards-toggle-button", "💧"],
+      ["achievements-toggle-button", "🏆"],
+      ["settings-toggle-button", "⚙️"]
+    ],
+    "menu": [
+      {"heading": "Help", "ids": ["tutorial-restart-button", "info-page-toggle-button", "credits-link"]},
+      {"heading": "Records", "ids": ["changelog-toggle-button"]}
+    ]
+  },
+  "composites": [],
+  "adopt": [],
+  "zones": {
+    "topbar": [".hub-back-link", "h1", ".game-toolbar"],
+    "stagebar": ["#stats", "#toast"],
+    "stage": ["#thread-tabs", "#thread-panel"],
+    "side": ["#gauge-box", "#map-panel", "#hint-box", "#goals", "#difficulty-slot"],
+    "hidden": [".tagline"]
+  },
+  "readouts": [],
+  "side_label": "Reservoir, week map, suggestions and goals",
+  "hints": [
+    ["1-4", "Answer"],
+    ["B", "Rewind one"],
+    ["[ ]", "Change thread"],
+    ["H", "Suggestion"],
+    ["?", "All shortcuts"]
+  ],
+  "notify": null
+}
