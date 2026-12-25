@@ -153,5 +153,6 @@ The long history (per-item build notes, audit logs, site-wide-goal write-ups) wa
 - Colony album: `trade_keepsakes.py` (state in the module dict `album`, changed in place; saved under `album`, only the parts in use), `trade_album_data.py` (all invented text and the wishlists), `trade_album_ui.py` (`#album-panel`, delegated `data-act="relief:<colony>"` / `mind:<ship>`; redraws only when its HTML changes).
 - Wishes are checked in `tick()` on each delivery; gifts, goodwill, postcards and known minds carry over a charter renewal (`album_lifetime()` / `album_restore_lifetime()`).
 - Goodwill is the only number it changes: `goodwill_multiplier()` adds 1% per point (max 5) in `proceeds_for()`. The relief shuttle is its own, one at a time, and costs nothing.
+- Their three buttons sit in a second `.game-toolbar-views` row below the ledger: a fourth row in the top toolbar pushes the phone's empire card off the first screen.
 - Night freight: `trade_night.py` (`#night-panel`). Galaxy view: `galaxy3d.js` (`#galaxy-panel`, reads `te_do("galaxy")`, never changes the game; holds still when motion is reduced).
 - Tests: `test_colony_album.py`, `test_night_freight.py`, `test_galaxy_view.py`.
