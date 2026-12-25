@@ -399,6 +399,13 @@ def get_state():
     return game.to_dict()
 
 
+def resume_note():
+    """One plain line for the hub's "Pick up where you stopped" strip (read by shared/last-played.js)."""
+    if not game.plans and not game.won:
+        return ""
+    return "%s; %d of %d Evenings kept" % (evenings.BY_ID[game.current]["name"], len(game.won), evenings.TOTAL)
+
+
 def load_state(data):
     game.load(data)
     _refresh_view()

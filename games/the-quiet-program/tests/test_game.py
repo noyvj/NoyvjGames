@@ -155,3 +155,11 @@ def test_everything_delivered_lights_the_whole_net_and_keeps_thirty_seven_fragme
 def test_bad_requests_are_refused_quietly():
     import game
     assert "error" in game.handle("nonsense") and "error" in game.handle("[1]") and "error" in game.handle('{"action":"launch"}')
+
+
+def test_the_resume_note_names_the_evening_once_something_is_done():
+    import game
+    fresh()
+    assert game.resume_note() == ""
+    deliver("c1e1")
+    assert game.resume_note() == "Good evening; 1 of 30 Evenings kept"
