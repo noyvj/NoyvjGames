@@ -1,6 +1,6 @@
 # Next TODO list (from the Round 4 ideas, started 2026-10-12)
 
-**Progress: 733/992 items checked off (73.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
+**Progress: 753/992 items checked off (75.9%).** This is the NEXT list, written alongside the live `planning/TODO.md` (which is untouched). It becomes the live list once the current one is archived. Run `python3 scripts/todo-progress.py planning/TODO-NEXT.md` after ticking items.
 
 How it is built: one section per Round 4 section on the ideas sheet (`planning/IMPROVEMENT-IDEAS-ROUND-4.md`), in the sheet's order, ids `R4-<section code>-<number>`. Only ideas you answered "yes" to are items, with your note where you wrote one. A section that is not fully answered keeps its heading and ends with one item to add the rest once you have answered them. "No" answers are dropped (listed under the heading); "later" answers are parked in `planning/LATER.md`.
 
@@ -13,6 +13,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | GR. Grid: general ideas | 14/15 | 93% | █████████░ |
 | PG. Grid: made for you | 25/29 | 86% | █████████░ |
 | PA. Aftermath: made for you | 6/7 | 86% | █████████░ |
+| PE. Trade Empire: made for you | 6/7 | 86% | █████████░ |
 | PT. Thaw: made for you | 5/6 | 83% | ████████░░ |
 | PL. Loop: made for you | 5/6 | 83% | ████████░░ |
 | PU. Signal: made for you | 5/6 | 83% | ████████░░ |
@@ -20,16 +21,15 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | CHMG. Le Champ de Mots: minigame ideas by week | 4/5 | 80% | ████████░░ |
 | CA. Canopy: general ideas | 11/14 | 79% | ████████░░ |
 | PI. Tide: made for you | 23/30 | 77% | ████████░░ |
+| DR. Drift: general ideas | 7/10 | 70% | ███████░░░ |
 | PH. Herd: made for you | 4/6 | 67% | ███████░░░ |
+| PO. Continuum: made for you | 4/6 | 67% | ███████░░░ |
+| PD. Drift: made for you | 3/7 | 43% | ████░░░░░░ |
 | DP. Dream game puzzles | 0/66 | 0% | ░░░░░░░░░░ |
 | PN. Le Champ de Mots: made for you | 0/30 | 0% | ░░░░░░░░░░ |
 | PW. Whole site: made for you | 0/29 | 0% | ░░░░░░░░░░ |
 | CLP. Chronicle: made for you | 0/28 | 0% | ░░░░░░░░░░ |
 | XG. Whole site: general ideas | 0/17 | 0% | ░░░░░░░░░░ |
-| DR. Drift: general ideas | 0/10 | 0% | ░░░░░░░░░░ |
-| PD. Drift: made for you | 0/7 | 0% | ░░░░░░░░░░ |
-| PE. Trade Empire: made for you | 0/7 | 0% | ░░░░░░░░░░ |
-| PO. Continuum: made for you | 0/6 | 0% | ░░░░░░░░░░ |
 | M. Five new game concepts | 0/5 | 0% | ░░░░░░░░░░ |
 | AF. Aftermath: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
 | HE. Herd: general ideas | 0/1 | 0% | ░░░░░░░░░░ |
@@ -58,7 +58,7 @@ How it is built: one section per Round 4 section on the ideas sheet (`planning/I
 | AU. Sound | 0/1 | 0% | ░░░░░░░░░░ |
 | Y8. Carried over: site search listing | 0/1 | 0% | ░░░░░░░░░░ |
 | **Done: 56 sections at 100%** (SO, PS, SOPC, SOMO, CAPC, CAMO, GRPC, GRMO, TI, TIPC, TIMO, AFPC, AFMO, HEPC, HEMO, THPC, THMO, LOPC, LOMO, DRPC, DRMO, TEPC, TEMO, COPC, COMO, CHPC, CHMO, SIPC, SIMO, PX, LEPC, LEMO, HCPC, HCMO, LHPC, LHMO, PBPC, PBMO, DEPC, DEMO, CLPC, CLMO, UNPC, UNMO, LLPC, LLMO, OCPC, OCMO, LGPC, LGMO, RSPC, RSMO, HRPC, HRMO, SMPC, SMMO) | 607/607 | 100% | ██████████ |
-| **All sections** | **733/992** | **73.9%** | ███████░░░ |
+| **All sections** | **753/992** | **75.9%** | ████████░░ |
 
 <!-- PROGRESS-CHART:END -->
 
@@ -666,14 +666,14 @@ Dropped (you said no): PG-30.
 20 ideas on the sheet: 9 yes, 0 no, 0 later, 11 not answered yet.
 
 - [ ] R4-DR-1: (big) Arrival mix: newcomers arrive as a mix of families, single adults, older people and children with different needs, shown as a small composition bar each round. You get a reason to match services to who actually arrived instead of one headcount. [needs you]
-- [ ] R4-DR-2: (small) Voices panel: after each round four short comments appear from newcomers, long-time residents, local business owners and city staff, each reacting from their own point of view. You get to see that the same decision lands differently for different people. [local AI: yes]
-- [ ] R4-DR-3: (big) Community partners: local groups such as a school board, a faith hall or a workers' club offer help for a favour in return, and you choose which to sign up. You get new allies to build around, each with its own price. [Claude: backend]
-- [ ] R4-DR-4: (small) Who is left behind: the end-of-run screen shows wellbeing split by group rather than one average, and names the group that did worst. You get an honest picture of whether the region worked for everyone. [local AI: yes]
+- [x] R4-DR-2: (small) Voices panel: after each round four short comments appear from newcomers, long-time residents, local business owners and city staff, each reacting from their own point of view. You get to see that the same decision lands differently for different people. [local AI: yes]
+- [x] R4-DR-3: (big) Community partners: local groups such as a school board, a faith hall or a workers' club offer help for a favour in return, and you choose which to sign up. You get new allies to build around, each with its own price. [Claude: backend]
+- [x] R4-DR-4: (small) Who is left behind: the end-of-run screen shows wellbeing split by group rather than one average, and names the group that did worst. You get an honest picture of whether the region worked for everyone. [local AI: yes]
 - [ ] R4-DR-5: (big) Modular versus permanent housing: fast, cheap modular units help right away but cost more to run each round, while permanent homes are slow and dear but cheap to keep. You get a classic build-now-or-build-well choice. [needs you]
-- [ ] R4-DR-6: (small) Arrival shapes: choose a starting pattern of arrivals such as a sudden surge, a slow trickle or two waves, each with a plain-words description. You get very different early games without any luck. [local AI: yes]
-- [ ] R4-DR-7: (small) Festival planning: a cohesion festival now and then lets you pick one theme, such as food, sport or craft, each helping a different part of the community. You get a friendly, low-stress decision between the big spending rounds. [Claude: backend]
-- [ ] R4-DR-8: (small) Opportunity line: after you spend, a small line says what that same money could have bought instead, in plain words. You get a clearer feel for the real cost of each choice. [local AI: yes]
-- [ ] R4-DR-9: (big) Volunteer hours: a second resource that grows from cohesion and is spent on things money cannot buy, such as buddy programmes and language cafes. You get a second budget to juggle that rewards good community-building. [Claude: backend]
+- [x] R4-DR-6: (small) Arrival shapes: choose a starting pattern of arrivals such as a sudden surge, a slow trickle or two waves, each with a plain-words description. You get very different early games without any luck. [local AI: yes]
+- [x] R4-DR-7: (small) Festival planning: a cohesion festival now and then lets you pick one theme, such as food, sport or craft, each helping a different part of the community. You get a friendly, low-stress decision between the big spending rounds. [Claude: backend]
+- [x] R4-DR-8: (small) Opportunity line: after you spend, a small line says what that same money could have bought instead, in plain words. You get a clearer feel for the real cost of each choice. [local AI: yes]
+- [x] R4-DR-9: (big) Volunteer hours: a second resource that grows from cohesion and is spent on things money cannot buy, such as buddy programmes and language cafes. You get a second budget to juggle that rewards good community-building. [Claude: backend]
 - [ ] R4-DR-add: When you have answered the rest of this section on the ideas sheet (11 ideas: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## PD. Drift: made for you
@@ -681,11 +681,11 @@ Dropped (you said no): PG-30.
 30 ideas on the sheet: 6 yes, 0 no, 0 later, 24 not answered yet.
 
 - [ ] R4-PD-1: (big) Neighbour book: every household you house becomes a card in a book with a short invented note, and you fill the pages for each background. You get a collector's goal inside a game where you are the helper. [needs you]
-- [ ] R4-PD-2: (small) Three goals panel: Drift shows three goals at all times with no order, such as "services to 60", "five perfect fits" and "reach Stable". You get the goal layout you like best. [local AI: yes]
-- [ ] R4-PD-3: (small) Night watch: a dim, calm screen for the autopilot that shows the region's windows lighting up as it runs. You get a relaxed way to leave it on late at night. [local AI: yes]
+- [x] R4-PD-2: (small) Three goals panel: Drift shows three goals at all times with no order, such as "services to 60", "five perfect fits" and "reach Stable". You get the goal layout you like best. [local AI: yes]
+- [x] R4-PD-3: (small) Night watch: a dim, calm screen for the autopilot that shows the region's windows lighting up as it runs. You get a relaxed way to leave it on late at night. [local AI: yes]
 - [ ] R4-PD-4: (big) Arkship mode: the same game retold as a space habitat taking in refugees from a failing colony, with ring-ships in place of towns. You get your space setting for the same systems. [needs you]
 - [ ] R4-PD-5: (small) Region charter: every five-round council goal you clear adds a clause to a charter page that grows as you play. You get short wins that build into a document you can read. [needs you]
-- [ ] R4-PD-6: (big) Sister region: paste a friend's finished-run code and their region appears on your map as a sister, giving a small shared bonus to both. You get an optional friend tie with no chat. [Claude: backend]
+- [x] R4-PD-6: (big) Sister region: paste a friend's finished-run code and their region appears on your map as a sister, giving a small shared bonus to both. You get an optional friend tie with no chat. [Claude: backend]
 - [ ] R4-PD-add: When you have answered the rest of this section on the ideas sheet (24 ideas: 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## DRPC. Drift: PC view
@@ -728,12 +728,12 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 6 yes, 0 no, 0 later, 24 not answered yet.
 
-- [ ] R4-PE-1: (small) Colony wishlists: each colony shows three things it wants, and filling all three unlocks a gift at level 5. You get the "get X to level 5 to unlock Z" goals you like. [local AI: yes]
-- [ ] R4-PE-2: (small) Relief runs: when a colony is short of something, you can send a free relief run for a permanent goodwill bonus and a thank-you note. You get a helper role in a trading game. [local AI: yes]
-- [ ] R4-PE-3: (small) Colony postcards: each colony you develop sends a short invented postcard, and you collect the full album. You get a collector's goal with a gentle story. [local AI: yes]
-- [ ] R4-PE-4: (small) Night freight: a calm view that follows one ship at a time across a dim map, with nothing needing a click. You get a quiet way to leave it running half asleep. [local AI: yes]
-- [ ] R4-PE-5: (big) Ship minds: each automated ship gets a robot mind with a name and a quirk, and you collect all of them. You get a robots-and-collecting hook inside the trading loop. [Claude: design]
-- [ ] R4-PE-6: (big) Low-poly galaxy view: an optional rotating low-poly view of the colonies and lanes, dark and moody. You get your favourite look on top of the same game. [Claude: art]
+- [x] R4-PE-1: (small) Colony wishlists: each colony shows three things it wants, and filling all three unlocks a gift at level 5. You get the "get X to level 5 to unlock Z" goals you like. [local AI: yes]
+- [x] R4-PE-2: (small) Relief runs: when a colony is short of something, you can send a free relief run for a permanent goodwill bonus and a thank-you note. You get a helper role in a trading game. [local AI: yes]
+- [x] R4-PE-3: (small) Colony postcards: each colony you develop sends a short invented postcard, and you collect the full album. You get a collector's goal with a gentle story. [local AI: yes]
+- [x] R4-PE-4: (small) Night freight: a calm view that follows one ship at a time across a dim map, with nothing needing a click. You get a quiet way to leave it running half asleep. [local AI: yes]
+- [x] R4-PE-5: (big) Ship minds: each automated ship gets a robot mind with a name and a quirk, and you collect all of them. You get a robots-and-collecting hook inside the trading loop. [Claude: design]
+- [x] R4-PE-6: (big) Low-poly galaxy view: an optional rotating low-poly view of the colonies and lanes, dark and moody. You get your favourite look on top of the same game. [Claude: art]
 - [ ] R4-PE-add: When you have answered the rest of this section on the ideas sheet (24 ideas: 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## TEPC. Trade Empire: PC view
@@ -776,11 +776,11 @@ Dropped (you said no): PG-30.
 
 30 ideas on the sheet: 5 yes, 0 no, 0 later, 25 not answered yet.
 
-- [ ] R4-PO-1: (big) Lantern keeper: a hands-on mode where you walk the city carrying supplies to residents who need them, each delivery lifting a stat. You get a first-person helper role inside your city. [Claude: design]
+- [x] R4-PO-1: (big) Lantern keeper: a hands-on mode where you walk the city carrying supplies to residents who need them, each delivery lifting a stat. You get a first-person helper role inside your city. [Claude: design]
 - [ ] R4-PO-2: (big) Relic hunt: each era leaves relics to find in the Look Back views, eight per era, filling a museum case. You get a collection with a clear 100 percent. [needs you]
-- [ ] R4-PO-3: (small) Night and fog look: a preset that shows the 3D city at night with lantern glow and low fog. You get the dark, moody feel you like. [local AI: yes]
-- [ ] R4-PO-4: (big) Robot caretakers: in the last eras you commission and name robot helpers that each take a job, and collect all the models. You get your robots theme late in the game. [Claude: design]
-- [ ] R4-PO-5: (small) Era sprints: play one era alone from a fixed start in under 20 minutes, with a medal that fills a tile on a grid of all eight. You get short wins that add up to the full picture. [local AI: yes]
+- [x] R4-PO-3: (small) Night and fog look: a preset that shows the 3D city at night with lantern glow and low fog. You get the dark, moody feel you like. [local AI: yes]
+- [x] R4-PO-4: (big) Robot caretakers: in the last eras you commission and name robot helpers that each take a job, and collect all the models. You get your robots theme late in the game. [Claude: design]
+- [x] R4-PO-5: (small) Era sprints: play one era alone from a fixed start in under 20 minutes, with a medal that fills a tile on a grid of all eight. You get short wins that add up to the full picture. [local AI: yes]
 - [ ] R4-PO-add: When you have answered the rest of this section on the ideas sheet (25 ideas: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30), read the answers from the owner note and add the yes ones here as items. [needs you]
 
 ## COPC. Continuum: PC view

@@ -6782,12 +6782,12 @@
     },
     {
      "path": "games/drift/boot.js",
-     "bytes": 5779,
+     "bytes": 5824,
      "precached": true
     },
     {
      "path": "games/drift/changelog.json",
-     "bytes": 24684,
+     "bytes": 25788,
      "precached": true
     },
     {
@@ -6837,7 +6837,7 @@
     },
     {
      "path": "games/drift/drift_assist.py",
-     "bytes": 11134,
+     "bytes": 11212,
      "precached": true
     },
     {
@@ -6846,13 +6846,23 @@
      "precached": true
     },
     {
+     "path": "games/drift/drift_civics.py",
+     "bytes": 15201,
+     "precached": true
+    },
+    {
      "path": "games/drift/drift_collection.py",
-     "bytes": 25443,
+     "bytes": 25499,
+     "precached": true
+    },
+    {
+     "path": "games/drift/drift_community.py",
+     "bytes": 15446,
      "precached": true
     },
     {
      "path": "games/drift/drift_decisions.py",
-     "bytes": 7906,
+     "bytes": 10702,
      "precached": true
     },
     {
@@ -6872,12 +6882,12 @@
     },
     {
      "path": "games/drift/drift_extras.py",
-     "bytes": 7304,
+     "bytes": 9146,
      "precached": true
     },
     {
      "path": "games/drift/drift_ghost.py",
-     "bytes": 5455,
+     "bytes": 5516,
      "precached": true
     },
     {
@@ -6887,7 +6897,7 @@
     },
     {
      "path": "games/drift/drift_handlers.py",
-     "bytes": 27801,
+     "bytes": 28715,
      "precached": true
     },
     {
@@ -6912,22 +6922,22 @@
     },
     {
      "path": "games/drift/drift_messages.py",
-     "bytes": 26054,
+     "bytes": 26466,
      "precached": true
     },
     {
      "path": "games/drift/drift_model_region.py",
-     "bytes": 50287,
+     "bytes": 51272,
      "precached": true
     },
     {
      "path": "games/drift/drift_newsview.py",
-     "bytes": 8266,
+     "bytes": 8330,
      "precached": true
     },
     {
      "path": "games/drift/drift_pages.py",
-     "bytes": 16220,
+     "bytes": 16282,
      "precached": true
     },
     {
@@ -6942,12 +6952,12 @@
     },
     {
      "path": "games/drift/drift_regionweek.py",
-     "bytes": 4790,
+     "bytes": 4846,
      "precached": true
     },
     {
      "path": "games/drift/drift_renderer.py",
-     "bytes": 21754,
+     "bytes": 21870,
      "precached": true
     },
     {
@@ -6957,17 +6967,17 @@
     },
     {
      "path": "games/drift/drift_rules.py",
-     "bytes": 40522,
+     "bytes": 40558,
      "precached": true
     },
     {
      "path": "games/drift/drift_runstate.py",
-     "bytes": 4296,
+     "bytes": 4474,
      "precached": true
     },
     {
      "path": "games/drift/drift_savestate.py",
-     "bytes": 14625,
+     "bytes": 14781,
      "precached": true
     },
     {
@@ -6997,7 +7007,7 @@
     },
     {
      "path": "games/drift/drift_tiers.py",
-     "bytes": 12669,
+     "bytes": 12725,
      "precached": true
     },
     {
@@ -7007,7 +7017,7 @@
     },
     {
      "path": "games/drift/drift_undo.py",
-     "bytes": 16131,
+     "bytes": 16827,
      "precached": true
     },
     {
@@ -7027,12 +7037,12 @@
     },
     {
      "path": "games/drift/game.py",
-     "bytes": 11087,
+     "bytes": 11597,
      "precached": true
     },
     {
      "path": "games/drift/index.html",
-     "bytes": 56935,
+     "bytes": 58480,
      "precached": true
     },
     {
@@ -7042,7 +7052,7 @@
     },
     {
      "path": "games/drift/pc-config.json",
-     "bytes": 3249,
+     "bytes": 3312,
      "precached": false
     },
     {
@@ -7052,7 +7062,7 @@
     },
     {
      "path": "games/drift/pc.html",
-     "bytes": 60962,
+     "bytes": 62570,
      "precached": true
     },
     {
@@ -7087,7 +7097,7 @@
     },
     {
      "path": "games/drift/shortcuts.js",
-     "bytes": 1611,
+     "bytes": 1671,
      "precached": true
     },
     {
@@ -7112,7 +7122,7 @@
     },
     {
      "path": "games/drift/style-3-panels.css",
-     "bytes": 23480,
+     "bytes": 26047,
      "precached": true
     },
     {
@@ -7420,7 +7430,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15232719,
+   "bytes": 15279432,
    "bytes_complete": true
   },
   "champ-de-mots": {
@@ -8422,7 +8432,7 @@
     },
     {
      "path": "games/continuum/boot.js",
-     "bytes": 9799,
+     "bytes": 9931,
      "precached": true
     },
     {
@@ -8433,6 +8443,11 @@
     {
      "path": "games/continuum/card.js",
      "bytes": 6881,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/caretakers.py",
+     "bytes": 3710,
      "precached": true
     },
     {
@@ -8447,7 +8462,7 @@
     },
     {
      "path": "games/continuum/changelog.json",
-     "bytes": 20380,
+     "bytes": 21121,
      "precached": true
     },
     {
@@ -8472,7 +8487,7 @@
     },
     {
      "path": "games/continuum/continuum_advance.py",
-     "bytes": 6879,
+     "bytes": 7148,
      "precached": true
     },
     {
@@ -8493,6 +8508,11 @@
     {
      "path": "games/continuum/continuum_beyond.py",
      "bytes": 6283,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/continuum_caretakers.py",
+     "bytes": 3393,
      "precached": true
     },
     {
@@ -8551,6 +8571,11 @@
      "precached": true
     },
     {
+     "path": "games/continuum/continuum_lantern.py",
+     "bytes": 5364,
+     "precached": true
+    },
+    {
      "path": "games/continuum/continuum_orders.py",
      "bytes": 12038,
      "precached": true
@@ -8567,12 +8592,12 @@
     },
     {
      "path": "games/continuum/continuum_progress.py",
-     "bytes": 14212,
+     "bytes": 14506,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_renderer.py",
-     "bytes": 6163,
+     "bytes": 6532,
      "precached": true
     },
     {
@@ -8597,12 +8622,12 @@
     },
     {
      "path": "games/continuum/continuum_runstate.py",
-     "bytes": 7867,
+     "bytes": 8114,
      "precached": true
     },
     {
      "path": "games/continuum/continuum_savestate.py",
-     "bytes": 5164,
+     "bytes": 5356,
      "precached": true
     },
     {
@@ -8612,7 +8637,7 @@
     },
     {
      "path": "games/continuum/continuum_setup.py",
-     "bytes": 11572,
+     "bytes": 12280,
      "precached": true
     },
     {
@@ -8628,6 +8653,11 @@
     {
      "path": "games/continuum/continuum_sim_tables.py",
      "bytes": 17594,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/continuum_sprints.py",
+     "bytes": 5542,
      "precached": true
     },
     {
@@ -8697,7 +8727,7 @@
     },
     {
      "path": "games/continuum/game.py",
-     "bytes": 4590,
+     "bytes": 4668,
      "precached": true
     },
     {
@@ -8722,12 +8752,22 @@
     },
     {
      "path": "games/continuum/index.html",
-     "bytes": 69113,
+     "bytes": 69580,
      "precached": true
     },
     {
      "path": "games/continuum/info_content.py",
      "bytes": 46112,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/lantern.js",
+     "bytes": 12291,
+     "precached": true
+    },
+    {
+     "path": "games/continuum/lantern.py",
+     "bytes": 5054,
      "precached": true
     },
     {
@@ -8777,7 +8817,7 @@
     },
     {
      "path": "games/continuum/pc-config.json",
-     "bytes": 5090,
+     "bytes": 5407,
      "precached": false
     },
     {
@@ -8817,7 +8857,7 @@
     },
     {
      "path": "games/continuum/pc.html",
-     "bytes": 73866,
+     "bytes": 74614,
      "precached": true
     },
     {
@@ -8902,12 +8942,12 @@
     },
     {
      "path": "games/continuum/render3d-scenes.js",
-     "bytes": 28462,
+     "bytes": 30800,
      "precached": true
     },
     {
      "path": "games/continuum/render3d.js",
-     "bytes": 36202,
+     "bytes": 36689,
      "precached": true
     },
     {
@@ -8951,6 +8991,11 @@
      "precached": false
     },
     {
+     "path": "games/continuum/sprints.py",
+     "bytes": 4392,
+     "precached": true
+    },
+    {
      "path": "games/continuum/statlog.py",
      "bytes": 9086,
      "precached": true
@@ -8972,7 +9017,7 @@
     },
     {
      "path": "games/continuum/style.css",
-     "bytes": 35316,
+     "bytes": 36004,
      "precached": true
     },
     {
@@ -9017,7 +9062,7 @@
     },
     {
      "path": "games/continuum/ui-extra.css",
-     "bytes": 8949,
+     "bytes": 9705,
      "precached": true
     },
     {
@@ -9335,7 +9380,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 16491794,
+   "bytes": 16540371,
    "bytes_complete": true
   },
   "signal": {
@@ -28379,12 +28424,12 @@
     },
     {
      "path": "games/trade-empire/boot.js",
-     "bytes": 5677,
+     "bytes": 5769,
      "precached": true
     },
     {
      "path": "games/trade-empire/changelog.json",
-     "bytes": 19814,
+     "bytes": 20863,
      "precached": true
     },
     {
@@ -28398,13 +28443,18 @@
      "precached": true
     },
     {
+     "path": "games/trade-empire/galaxy3d.js",
+     "bytes": 10858,
+     "precached": true
+    },
+    {
      "path": "games/trade-empire/game.py",
-     "bytes": 6104,
+     "bytes": 6192,
      "precached": true
     },
     {
      "path": "games/trade-empire/index.html",
-     "bytes": 106021,
+     "bytes": 107823,
      "precached": true
     },
     {
@@ -28419,7 +28469,7 @@
     },
     {
      "path": "games/trade-empire/pc-config.json",
-     "bytes": 2903,
+     "bytes": 3155,
      "precached": false
     },
     {
@@ -28439,7 +28489,7 @@
     },
     {
      "path": "games/trade-empire/pc.html",
-     "bytes": 109528,
+     "bytes": 111654,
      "precached": true
     },
     {
@@ -28464,7 +28514,7 @@
     },
     {
      "path": "games/trade-empire/shortcuts.js",
-     "bytes": 931,
+     "bytes": 1116,
      "precached": true
     },
     {
@@ -28494,7 +28544,7 @@
     },
     {
      "path": "games/trade-empire/style.css",
-     "bytes": 26244,
+     "bytes": 27759,
      "precached": true
     },
     {
@@ -28505,6 +28555,16 @@
     {
      "path": "games/trade-empire/trade_achievements.py",
      "bytes": 20830,
+     "precached": true
+    },
+    {
+     "path": "games/trade-empire/trade_album_data.py",
+     "bytes": 6025,
+     "precached": true
+    },
+    {
+     "path": "games/trade-empire/trade_album_ui.py",
+     "bytes": 6263,
      "precached": true
     },
     {
@@ -28519,7 +28579,7 @@
     },
     {
      "path": "games/trade-empire/trade_bridge.py",
-     "bytes": 6250,
+     "bytes": 7072,
      "precached": true
     },
     {
@@ -28604,7 +28664,7 @@
     },
     {
      "path": "games/trade-empire/trade_handlers_core.py",
-     "bytes": 11147,
+     "bytes": 11291,
      "precached": true
     },
     {
@@ -28623,8 +28683,13 @@
      "precached": true
     },
     {
+     "path": "games/trade-empire/trade_keepsakes.py",
+     "bytes": 12629,
+     "precached": true
+    },
+    {
      "path": "games/trade-empire/trade_loading.py",
-     "bytes": 16697,
+     "bytes": 16770,
      "precached": true
     },
     {
@@ -28658,6 +28723,11 @@
      "precached": true
     },
     {
+     "path": "games/trade-empire/trade_night.py",
+     "bytes": 4539,
+     "precached": true
+    },
+    {
      "path": "games/trade-empire/trade_orders.py",
      "bytes": 7128,
      "precached": true
@@ -28679,7 +28749,7 @@
     },
     {
      "path": "games/trade-empire/trade_renderer.py",
-     "bytes": 4517,
+     "bytes": 4652,
      "precached": true
     },
     {
@@ -28694,7 +28764,7 @@
     },
     {
      "path": "games/trade-empire/trade_runstate.py",
-     "bytes": 8630,
+     "bytes": 8778,
      "precached": true
     },
     {
@@ -28704,17 +28774,17 @@
     },
     {
      "path": "games/trade-empire/trade_savestate.py",
-     "bytes": 11302,
+     "bytes": 11428,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_setup.py",
-     "bytes": 13781,
+     "bytes": 14314,
      "precached": true
     },
     {
      "path": "games/trade-empire/trade_ships.py",
-     "bytes": 17376,
+     "bytes": 17471,
      "precached": true
     },
     {
@@ -28724,7 +28794,7 @@
     },
     {
      "path": "games/trade-empire/trade_tick.py",
-     "bytes": 9698,
+     "bytes": 10056,
      "precached": true
     },
     {
@@ -29037,7 +29107,7 @@
      "kind": "pyodide"
     }
    ],
-   "bytes": 15287850,
+   "bytes": 15337707,
    "bytes_complete": true
   }
  }
