@@ -84,3 +84,9 @@ html[data-skin="mission"] button:focus-visible { outline: 3px solid #d8ffe2 !imp
 .ft-window-bar button.secondary.ft-why { margin: 0; }
 #ft-window-line { margin: 0; padding: 0.6rem 1rem 1.2rem; text-align: center; font-size: 0.9rem; }
 #ft-window-summary { position: absolute; inset: auto 0 0 0; max-height: 80%; overflow-y: auto; background: #12152a; padding: 0.8rem 1rem 1.4rem; text-align: left; font-size: 0.9rem; }
+#ft-goals { position: fixed; inset: 0; z-index: 10003; background: rgba(6, 7, 12, 0.72); display: flex; align-items: center; justify-content: center; }
+#ft-goals[hidden], #ft-sitting[hidden], #ft-plan[hidden] { display: none; }
+#ft-goals .ft-window { padding: 0.8rem 1rem 1rem; }
+#ft-goals li { margin: 0.25rem 0; }
+#ft-plan { border: 3px double #e0a43a; text-align: left; }
+.ft-ask { margin-top: 0.4rem; }
