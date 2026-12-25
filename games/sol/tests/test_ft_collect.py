@@ -10,3 +10,17 @@ def test_forty_sights_open_by_deeds_and_stay(game_env):
     assert json.loads(m.ft_data("wonders"))["found"] == 5
     game_env.earth.update(generator_count=0, recycler_count=0, terraform_progress=0.0)
     assert json.loads(m.ft_data("wonders"))["found"] == 5 and len(m.get_state()["wonders"]) == 5
+
+
+def test_style_goals_stick_and_a_full_list_earns_the_badge(game_env):
+    m = game_env.module
+    m.total_manual_clicks = 1200
+    m.lifetime_resources_mined_by_click = 900.0
+    m.best_click_streak = 25
+    m.manual_labor_hit = True
+    for planet in ("Earth", "Mars", "Moon"):
+        m.planet_state[planet]["player_actions"] = 12
+    styles = {s["id"]: s for s in json.loads(m.ft_data("styles"))["styles"]}
+    assert styles["miner"]["earned"] and not styles["trader"]["earned"]
+    m.total_manual_clicks = 0
+    assert {s["id"]: s for s in json.loads(m.ft_data("styles"))["styles"]}["miner"]["earned"]
