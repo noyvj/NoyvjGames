@@ -26,3 +26,4 @@
 .af-shelf li.af-slot--empty { border-style: dashed; border-bottom-style: solid; color: #b8c2d4; }
 .af-art { width: 56px; height: 56px; }
 .af-night { display: block; width: 100%; height: auto; border-radius: 10px; }
+.af-more-head button { flex: 0 0 auto; width: auto; margin: 0; }

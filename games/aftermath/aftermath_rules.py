@@ -401,6 +401,7 @@ SKILLS = {
 }
 
 SKILL_TREE_STORAGE_KEY = "aftermath_skill_tree_v1"
+MARATHON_STORAGE_KEY = "aftermath_marathon_v1"  # R4-PA-5: the marathon in progress
 RUN_HISTORY_STORAGE_KEY = "aftermath_run_history_v1"
 
 # Iteration Pass 2 — legacy system (stretch goal, built after the

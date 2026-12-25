@@ -5,6 +5,7 @@ import time
 import math
 
 import aftermath_runstate as runstate
+from aftermath_extrasdata import MARATHON_KNOWLEDGE_CAP
 from aftermath_achievements import _note_achievement_progress, _season_run_finished
 from aftermath_boss import (
     BOSS_PHASES, BOSS_REUSES_EMERGENCY_ACTIONS, BOSS_SEVERITY_FACTOR, boss_knowledge,
@@ -13,7 +14,7 @@ from aftermath_bonuses import (
     DEFAULT_LOOK, TIMER_MAX_STEP, adaptive_growth_bonus, category_memory_bonus, category_mitigation_bonus,
     category_skill_bonus, early_warning_mitigation_bonus, entry_aid, founding_owned,
     founding_star_resources, look_for_skill_count, mutual_aid_mitigation_bonus, neighbour_aid_due,
-    convoy_arrive, convoy_given, extra_rules,
+    convoy_arrive, convoy_given, extra_rules, note_marathon,
     record_societal_memory, run_timer_enabled, starting_resilience_bonus, starting_resources_bonus,
 )
 from aftermath_challenges import _note_challenge_result, _note_gauntlet_result, _record_shared_daily, file_run_ghost
@@ -48,6 +49,8 @@ from aftermath_variants import (
 
 
 class RunState:
+    marathon = False  # R4-PA-5: set on a marathon run only
+
     def __init__(self, run_number=1, extended=False, scenario=DEFAULT_SCENARIO,
                  normalised=False, draw=None, custom_events=None, custom_name=None, challenge=None, gauntlet=None):
         """Reads current skill-tree bonuses at creation time — a new run
@@ -823,6 +826,8 @@ class RunState:
         elif self.is_complete() and self.normalised:
             _note_challenge_result(self)  # E-4: a friend's challenge earns nothing for the tree
             _record_shared_daily(self)  # Z-5c: Today's run on today's seed counts once in the shared daily record
+        elif self.is_complete() and self.marathon:
+            note_marathon(self)  # R4-PA-5
         elif self.is_complete():
             if self.run_number > runstate.highest_awarded_run:
                 runstate.skill_tree.add_knowledge(self.knowledge_points_earned())
@@ -980,7 +985,7 @@ class RunState:
             "boss_bonus": boss_bonus,
             "boss_held": boss_held,
             "insight_bonus": insights * INSIGHT_BONUS_KNOWLEDGE,
-            "total": total,
+            "total": min(total, MARATHON_KNOWLEDGE_CAP) if self.marathon else total,
             "schedule_factor": factor,
         }
 

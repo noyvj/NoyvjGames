@@ -103,6 +103,9 @@ def clean_extras(data):
         clinic = [k for k in clinic if isinstance(k, str) and len(k) <= 16][-CLINIC_KEPT:]
         if clinic:
             extras["clinic"] = clinic
+    marathon = data.get("marathon")
+    if isinstance(marathon, dict) and _whole(marathon.get("finished")) and _whole(marathon.get("best")) and marathon["finished"]:
+        extras["marathon"] = {"finished": marathon["finished"], "best": marathon["best"]}
     given = data.get("given")
     if isinstance(given, dict):
         given = {town: amount for town, amount in given.items() if town in TOWNS and _whole(amount) and amount}
@@ -172,3 +175,19 @@ def judge_clinic(cases, shelf, picks):
         return "Choose one way to help each neighbour."
     short = [f"{n - shelf[k]} more {SUPPLIES[k]}" for k, n in _shelf_count(cases, picks).items() if n > shelf[k]]
     return "That plan needs " + " and ".join(short) + ". Change a choice and try again." if short else ""
+
+
+# R4-PA-5: the marathon, 40 events on one long timeline. Its knowledge is capped so it is a way to spend an evening,
+# not a shortcut through the tree; it keeps its own finished count and best and joins no other comparison.
+MARATHON_EVENTS = 40
+MARATHON_KNOWLEDGE_CAP = 30
+_MARATHON_TYPES = ("flood", "heatwave", "supply_chain", "storm", "infrastructure_failure", "civil_unrest", "heat_mortality")
+
+
+def marathon_schedule(run_number):
+    """Every type in turn, shuffled in blocks of seven, so the same run number always gives the same timeline."""
+    events, block = [], 0
+    while len(events) < MARATHON_EVENTS:
+        block += 1
+        events += sorted(_MARATHON_TYPES, key=lambda t: _mix(run_number * 131 + block * 17 + _MARATHON_TYPES.index(t) * 977))
+    return events[:MARATHON_EVENTS]

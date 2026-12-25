@@ -140,6 +140,7 @@
   }
 
   function refresh() {
+    V.call("keep_marathon");
     const raw = V.call("extras_state");
     if (!raw) return;
     state = JSON.parse(raw);
@@ -343,6 +344,35 @@
       go.disabled = picks.indexOf(-1) >= 0;
       go.setAttribute("data-key", "clinic-go");
       host.appendChild(go);
+    },
+  });
+
+  // Marathon: forty events, kept in this browser after every change.
+  let confirmResume = false;
+  api.addTab({
+    id: "marathon",
+    label: "Marathon",
+    draw: function (host, data) {
+      const m = data.marathon;
+      host.appendChild(el("p", "", m.events + " events on one long timeline, with every kind of shock. No clock, and it is kept as you go. It gives at most 30 knowledge."));
+      host.appendChild(el("p", "", "Marathons finished: " + m.finished + (m.finished ? ", best " + m.best + " resources." : ".")));
+      if (m.running) host.appendChild(el("p", "", "You are on event " + (m.at + 1) + " of " + m.events + ". Close this and carry on whenever you like."));
+      if (m.resume !== null) {
+        const node = button("secondary", confirmResume ? "Confirm: replace this run" : "Resume marathon (" + m.resume + " of " + m.events + " done)", function () {
+          if (!confirmResume) { confirmResume = true; draw(); return; }
+          confirmResume = false;
+          api.act("resume_marathon");
+        });
+        node.setAttribute("data-key", "marathon-resume");
+        host.appendChild(node);
+      }
+      if (!m.running) {
+        const start = button("", "Start a marathon", function () { api.act("start_marathon"); });
+        start.disabled = !m.can_start;
+        start.setAttribute("data-key", "marathon-start");
+        host.appendChild(start);
+        if (!m.can_start) host.appendChild(el("p", "", "A marathon starts between runs."));
+      }
     },
   });
 

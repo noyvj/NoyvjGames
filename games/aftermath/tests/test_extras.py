@@ -112,3 +112,43 @@ def test_the_clinic_opens_after_a_heatwave_and_recovery_is_paid_once(game_env):
     assert game_env.run.event_log[1]["clinic"] == clinic["recovers"]
     after = _extras(game_env)["clinic"]
     assert not after["open"] and after["helped"] == 4
+
+
+def test_a_marathon_is_forty_events_kept_as_you_go_and_capped(game_env):
+    import aftermath_extras
+    import aftermath_extrasdata as data
+
+    assert data.marathon_schedule(4) == data.marathon_schedule(4)
+    assert len(data.marathon_schedule(4)) == 40 and set(data.marathon_schedule(4)) == set(data._MARATHON_TYPES)
+    assert json.loads(aftermath_extras.start_marathon())["ok"]
+    assert game_env.run.marathon and len(game_env.run.schedule) == 40 and game_env.run.off_records
+    game_env.resolve_event()
+    assert not _extras(game_env)["marathon"]["can_start"]
+    aftermath_extras.keep_marathon()
+    saved = game_env.module.get_state()
+    assert saved["marathon"] is True
+    game_env.module.load_state(json.loads(json.dumps(saved)))
+    assert game_env.run.marathon and game_env.run.event_index == 1
+    game_env.start_new_run()
+    assert _extras(game_env)["marathon"]["resume"] == 1
+    assert json.loads(aftermath_extras.resume_marathon())["ok"] and game_env.run.marathon
+    for _ in range(10):
+        for _step in range(5):
+            game_env.invest_growth()
+        game_env.resolve_event()
+    history_before = list(game_env.module.run_history)
+    knowledge = game_env.module.skill_tree.knowledge_points
+    while not game_env.run.is_complete():
+        game_env.resolve_event()
+    assert game_env.module.skill_tree.knowledge_points - knowledge == data.MARATHON_KNOWLEDGE_CAP
+    assert game_env.module.run_history == history_before
+    after = _extras(game_env)["marathon"]
+    assert after["finished"] == 1 and after["best"] > 0 and after["resume"] is None
+
+
+def test_an_older_save_loads_as_an_ordinary_run(game_env):
+    game_env.resolve_event()
+    saved = game_env.module.get_state()
+    assert "marathon" not in saved
+    game_env.module.load_state(saved)
+    assert not game_env.run.marathon

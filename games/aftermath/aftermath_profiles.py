@@ -24,6 +24,7 @@ from aftermath_persist import (
 )
 from aftermath_renderer import render
 from aftermath_rules import (
+    MARATHON_STORAGE_KEY,
     AWARDED_RUN_STORAGE_KEY, LEGACY_COUNTS_STORAGE_KEY, LEGACY_STORAGE_KEY, RUN_HISTORY_STORAGE_KEY,
     RUN_LOG_HISTORY_STORAGE_KEY, SKILL_TREE_STORAGE_KEY,
 )
@@ -34,7 +35,7 @@ from aftermath_skilltree import SkillTreeState
 PROFILE_KEYS = (
     SKILL_TREE_STORAGE_KEY, RUN_HISTORY_STORAGE_KEY, AWARDED_RUN_STORAGE_KEY, LEGACY_STORAGE_KEY,
     LEGACY_COUNTS_STORAGE_KEY, SOCIETAL_MEMORY_STORAGE_KEY, CURRICULUM_STORAGE_KEY, RUN_LOG_HISTORY_STORAGE_KEY,
-    META_STORAGE_KEY, ACHIEVEMENT_PROGRESS_STORAGE_KEY,
+    META_STORAGE_KEY, ACHIEVEMENT_PROGRESS_STORAGE_KEY, MARATHON_STORAGE_KEY,
 )
 WIDGET_PROFILES_KEY = "forests:aftermath"  # written by the shared save widget: {"active": id, "list": [...]}
 FIRST_PROFILE_ID = "f1"  # the widget's id for the profile that adopts whatever the browser already held

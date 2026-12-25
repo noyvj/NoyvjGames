@@ -10,9 +10,11 @@ from aftermath_extrasdata import convoy_return
 from aftermath_persist import (
     FOUNDING_CATEGORY_BONUS, FOUNDING_SILENCES, FOUNDING_START_GROWTH, FOUNDING_START_RESOURCES,
     FOUNDING_STAR_RESOURCES, SOCIETAL_MEMORY_BONUS, VERY_BAD_RUN_SCORE, _el, _now, run_log_history,
-    save_meta, save_societal_memory, societal_memory,
+    save_highest_awarded_run, save_meta, save_societal_memory, societal_memory,
 )
-from aftermath_rules import EVENT_CATEGORY, EVENT_LABEL, GROWTH_COST, GROWTH_INCOME_PER_UNIT, SKILLS
+from aftermath_rules import (
+    EVENT_CATEGORY, EVENT_LABEL, GROWTH_COST, GROWTH_INCOME_PER_UNIT, MARATHON_STORAGE_KEY, SKILLS,
+)
 
 
 # E-4: every helper below reads the skill tree through an optional `unlocked`
@@ -413,4 +415,19 @@ def convoy_given(run_state):
 
 def extra_rules(run_state):
     """R4-PA: a run that received convoy help plays by different numbers, so it is off the records."""
-    return bool(convoy_given(run_state))
+    return bool(convoy_given(run_state)) or run_state.marathon
+
+
+def note_marathon(run_state):
+    """A finished marathon: capped knowledge (once) and its own record; nothing else is compared with it."""
+    if run_state.run_number <= runstate.highest_awarded_run:
+        return
+    runstate.skill_tree.add_knowledge(run_state.knowledge_points_earned())
+    runstate.skill_tree.save()
+    runstate.highest_awarded_run = run_state.run_number
+    save_highest_awarded_run(runstate.highest_awarded_run)
+    extras = runstate.meta.setdefault("extras", {})
+    record = extras.get("marathon", {"finished": 0, "best": 0})
+    extras["marathon"] = {"finished": record["finished"] + 1, "best": max(record["best"], int(round(run_state.run_score())))}
+    save_meta()
+    localStorage.removeItem(MARATHON_STORAGE_KEY)

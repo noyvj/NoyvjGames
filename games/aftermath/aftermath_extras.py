@@ -2,15 +2,19 @@
 
 import json
 
+from js import localStorage
+
 import aftermath_runstate as runstate
 from aftermath_bonuses import convoy_due, convoy_given
 from aftermath_extrasdata import (
     CLINIC_EVENTS, CLINIC_KEPT, CLINIC_RECOVERY, CONVOY_AMOUNTS, SUPPLIES, TOWNS, cabinet_rows, clinic_puzzle,
-    convoy_return, goal_rows, judge_clinic, night_view,
+    MARATHON_EVENTS, convoy_return, goal_rows, judge_clinic, marathon_schedule, night_view,
 )
+from aftermath_model_run import RunState
 from aftermath_persist import save_meta
 from aftermath_renderer import render
-from aftermath_rules import EVENT_LABEL, SKILLS
+from aftermath_rules import EVENT_LABEL, MARATHON_STORAGE_KEY, SKILLS
+from aftermath_savestate import get_state, load_state
 from aftermath_skillmap import skill_rank
 
 
@@ -138,6 +142,63 @@ def solve_clinic(picks_json):
                                                         " The run is over, so this one counts toward your helped total."))
 
 
+def _kept_marathon():
+    """The marathon kept in this browser, if it is one that has not been finished."""
+    try:
+        data = json.loads(localStorage.getItem(MARATHON_STORAGE_KEY) or "")
+    except ValueError:
+        return None
+    if not isinstance(data, dict) or data.get("marathon") is not True:
+        return None
+    number = data.get("run_number")
+    if not isinstance(number, int) or number <= runstate.highest_awarded_run:
+        return None
+    return data
+
+
+def keep_marathon():
+    """R4-PA-5: keeps the marathon in progress in this browser, so closing the tab loses nothing."""
+    run = runstate.run
+    if run.marathon and not run.is_complete() and not runstate.watch_active:
+        localStorage.setItem(MARATHON_STORAGE_KEY, json.dumps(get_state()))
+
+
+def _marathon():
+    run = runstate.run
+    record = runstate.meta.get("extras", {}).get("marathon", {"finished": 0, "best": 0})
+    kept = _kept_marathon()
+    return {
+        "events": MARATHON_EVENTS, "running": bool(run.marathon and not run.is_complete()),
+        "at": run.event_index if run.marathon else 0, "finished": record["finished"], "best": record["best"],
+        "can_start": run.can_change_options() and not run.marathon and not runstate.watch_active,
+        "resume": kept.get("event_index", 0) if kept and not run.marathon else None,
+    }
+
+
+def start_marathon():
+    if not _marathon()["can_start"]:
+        return _result(False, "A marathon starts between runs: finish this one, or start a new run first.")
+    number = max(0 if runstate.run.normalised else runstate.run.run_number, runstate.highest_awarded_run)
+    if runstate.run.is_complete() or runstate.run.normalised:
+        number += 1
+    run = RunState(run_number=max(1, number), custom_events=marathon_schedule(max(1, number)), custom_name="Marathon")
+    run.marathon = True
+    runstate.run = run
+    keep_marathon()
+    return _result(True, f"Marathon begun: {MARATHON_EVENTS} events, as slowly as you like.")
+
+
+def resume_marathon():
+    kept = _kept_marathon()
+    if kept is None:
+        return _result(False, "No marathon is waiting.")
+    try:
+        load_state(kept)
+    except (KeyError, TypeError, ValueError):
+        return _result(False, "That kept marathon could not be read.")
+    return _result(True, f"Welcome back: {runstate.run.event_index} of {MARATHON_EVENTS} events behind you.")
+
+
 def extras_state():
     """Everything the More to do panel shows, as one JSON string."""
-    return json.dumps({"goals": _goals(), "cabinet": _cabinet(), "night": _night(), "convoys": _convoys(), "clinic": _clinic()})
+    return json.dumps({"goals": _goals(), "cabinet": _cabinet(), "night": _night(), "convoys": _convoys(), "clinic": _clinic(), "marathon": _marathon()})
