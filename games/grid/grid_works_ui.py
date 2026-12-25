@@ -5,7 +5,7 @@ from grid_deck import btn, panel, para
 from grid_rules import PLANT_LABEL
 from grid_works import (
     BIOMASS_CAPACITY, BIOMASS_EMISSIONS, BIOMASS_REFUND, BIOMASS_UPKEEP, CCS_EMISSIONS_CUT, CCS_FEE,
-    CCS_OUTPUT_PENALTY, CCS_UPKEEP, COMMUNITY_MAX_SETS, COMMUNITY_PER_ROUND, COMMUNITY_SET_CAPACITY, COMMUNITY_SET_COST,
+    CCS_OUTPUT_PENALTY, CCS_UPKEEP, LEGACY, COMMUNITY_MAX_SETS, COMMUNITY_PER_ROUND, COMMUNITY_SET_CAPACITY, COMMUNITY_SET_COST,
     REPOWER_FEE,
 )
 
@@ -95,3 +95,26 @@ def _community(arg, value):
 
 
 panel("community-panel", "deck-plants", "Community solar", community_body, actions={"community-buy": _community})
+
+
+def legacy_body():
+    state = runstate.state
+    out = para("Some costs outlive a plant. With this on, retiring one adds a small cost each round while its site is "
+               "cleaned up. Off by default. The amounts are this game's own.")
+    out += btn("legacy-toggle", "Legacy costs: ON" if state.legacy_on else "Legacy costs: OFF", pressed=state.legacy_on)
+    out += "<ul>" + "".join(
+        f"<li>{PLANT_LABEL[t]}: {what.lower()} ({cost} a round for {rounds} rounds)</li>"
+        for t, (what, cost, rounds) in LEGACY.items()) + "</ul>"
+    if state.legacy_lines:
+        out += "<h4>Still being paid</h4><ul>" + "".join(
+            f"<li>{LEGACY[line['plant']][0]}: {LEGACY[line['plant']][1]} a round, {line['left']} round(s) left</li>"
+            for line in state.legacy_lines) + "</ul>"
+    return out
+
+
+def _toggle_legacy(arg, value):
+    runstate.state.legacy_on = not runstate.state.legacy_on
+
+
+panel("legacy-panel", "deck-plants", "Legacy costs", legacy_body, actions={"legacy-toggle": _toggle_legacy},
+      summary=lambda: f"Legacy costs ({len(runstate.state.legacy_lines)} running)" if runstate.state.legacy_lines else "Legacy costs")

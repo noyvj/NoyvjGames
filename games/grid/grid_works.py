@@ -3,8 +3,20 @@ None of it is sold in campaign levels, challenges or the daily grid, and replay 
 
 from grid_rules import EMISSIONS_FACTOR, PLANT_CAPACITY
 from grid_state_features import (
-    after_retire_hook, capacity_adjuster, clean_int, clean_text, feature_field, note_money, round_end_hook,
+    after_retire_hook, capacity_adjuster, clean_bool, clean_int, clean_text, feature_field, note_money, round_end_hook,
 )
+
+# R4-GR-11 legacy costs (opt-in). type: (what is left behind, funds a round, for how many rounds) - game numbers
+LEGACY = {
+    "coal": ("Coal ash ponds to drain and cap", 3, 5),
+    "gas": ("Pipes to make safe and the site to clear", 1, 3),
+    "nuclear": ("Used fuel to store and a reactor to take apart", 5, 8),
+    "solar": ("Old panels to take back and recycle", 1, 2),
+    "wind": ("Blades to cut up and foundations to clear", 1, 2),
+    "hydro": ("Silt to move and the river bank to restore", 2, 4),
+    "battery": ("Spent cells to recycle safely", 1, 2),
+}
+LEGACY_MAX = 200
 
 # R4-GR-7 carbon capture retrofit. All three numbers are this game's own.
 CCS_FEE = {"coal": 45, "gas": 35}
@@ -153,3 +165,34 @@ def capture_running_cost(state, info):
 @round_end_hook
 def community_solar_arrives(state, info):
     state.community_online += min(state.community_waiting(), COMMUNITY_PER_ROUND)
+
+
+def _clean_legacy(raw):
+    out = []
+    for entry in raw if isinstance(raw, list) else []:
+        if isinstance(entry, dict) and entry.get("plant") in LEGACY:
+            left = clean_int(0, LEGACY[entry["plant"]][2])(entry.get("left"))
+            if left:
+                out.append({"plant": entry["plant"], "left": left})
+    return out[:LEGACY_MAX]
+
+
+feature_field("legacy_on", lambda: False, clean_bool)
+feature_field("legacy_lines", list, _clean_legacy)
+
+
+@after_retire_hook
+def leave_a_legacy(state, plant_type):
+    if state.legacy_on and plant_type in LEGACY and len(state.legacy_lines) < LEGACY_MAX:
+        state.legacy_lines = state.legacy_lines + [{"plant": plant_type, "left": LEGACY[plant_type][2]}]
+
+
+@round_end_hook
+def pay_legacy(state, info):
+    if not state.legacy_lines:
+        return
+    due = sum(LEGACY[line["plant"]][1] for line in state.legacy_lines)
+    state.legacy_lines = [
+        {"plant": line["plant"], "left": line["left"] - 1} for line in state.legacy_lines if line["left"] > 1
+    ]
+    pay_upkeep(state, due, "Legacy clean-up of retired plants: {:.0f} funds last round.")
