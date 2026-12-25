@@ -1796,3 +1796,9 @@ The owner answered these on the ideas sheet; "yes" means the recommended answer 
   Decision: not yet. The first version stays separate, so the main score, leaderboard and achievement counts are untouched; both can be later items.
 - **La71** Herd: Extension Officer farms. One fixed set of three farms, or a new set each season drawn from the run seed?
   Decision: one fixed set for now, so three stars is proven reachable without luck.
+
+## FY-D6 Weekly challenge (2026-12-25)
+
+`herd_weekly.py` over `shared/weekly.py` and `shared/weekly.js`: the hub picks one game and modifier per UTC week from `shared/weekly-schedule.json`. `herd_cap_profit`: the challenge ladder's methane cap goal at bronze or better, read from the live farm with `_evaluate_cap`. Farms on custom rules, a loadout or the sandbox are not judged. Separate from the Ranch of the Week.
+
+A `weekly_lib.Adapter` shows the corner card only in this game's week, checks only once the player has taken it on (`noyvj-weekly-v1`, per device) and never writes into a save, so old saves load unchanged. Wording rule: never "missed", "failed" or a streak; a goal not met this time says nothing is wasted.

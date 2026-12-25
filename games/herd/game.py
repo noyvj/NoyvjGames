@@ -100,6 +100,7 @@ _PART_NAMES = (
     "herd_summary",
     "herd_modes",
     "herd_week",
+    "herd_weekly",
     "herd_renderer",
     "herd_loading",
     "herd_handlers_play",
