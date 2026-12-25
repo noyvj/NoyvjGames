@@ -4,7 +4,7 @@ number in the town changes, and which boats call is fixed by the season, never b
 
 from tide_keep import button, c_int, field, has_keep, hget, hset, keep_add, keep_ids, note, section
 
-BOATS = ("Kittiwake", "Bramble", "Little Oda", "Marigold", "Sea Pink", "Two Sisters", "Tern", "Halfpenny", "Wren")
+RESCUE_BOATS = ("Kittiwake", "Bramble", "Little Oda", "Marigold", "Sea Pink", "Two Sisters", "Tern", "Halfpenny", "Wren")
 GATES = (("n", "North gate"), ("s", "South gate"))
 RESCUE_RULE = ("A shallow boat comes in by the sheltered gate, the one away from the wind. A deep-keeled boat always "
                "needs the South gate, which has the deep channel.")
@@ -25,7 +25,7 @@ field("rescue", {}, clean_rescue)
 def calls_for(season):
     """The boats calling in this storm season: name, the side the wind blows from, and whether the hull is deep."""
     count = 1 + (season // 5) % 3
-    return [{"name": BOATS[(season + i) % len(BOATS)], "wind": "north" if (season // 2 + i) % 2 == 0 else "south",
+    return [{"name": RESCUE_BOATS[(season + i) % len(RESCUE_BOATS)], "wind": "north" if (season // 2 + i) % 2 == 0 else "south",
              "deep": (season + 2 * i) % 3 == 0} for i in range(count)]
 
 
@@ -57,7 +57,7 @@ def harbour_drawing(calls, picks):
 
 
 def rescue_body(state):
-    count = f"Different boats guided home: {len(keep_ids('boats'))} of {len(BOATS)}."
+    count = f"Different boats guided home: {len(keep_ids('boats'))} of {len(RESCUE_BOATS)}."
     if not state.storm_mode:
         return note("Boats only call in storm seasons. Turn on storm seasons to hear them.") + note(count)
     if not state.storm_this_season():

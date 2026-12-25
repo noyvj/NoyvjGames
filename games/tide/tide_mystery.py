@@ -6,7 +6,7 @@ from tide_keep import button, has_keep, keep_add, keep_ids, note, section
 
 WIKI = "https://en.wikipedia.org/wiki/"
 # id, title, three log entries, (cause id, label, why it does not fit -- "" for the right one) x3, explanation, article
-CASES = (
+MYSTERY_CASES = (
     ("sparks", "Lights in the wake",
      ("21:40. Black night, no moon. Short blue flashes wherever the oars dip.",
       "21:55. The water is dark until something moves it. A thrown pebble makes a ring of sparks.",
@@ -66,7 +66,7 @@ _ui = {"case": 0, "said": ""}
 
 
 def case_by_id(case_id):
-    return next(c for c in CASES if c[0] == case_id)
+    return next(c for c in MYSTERY_CASES if c[0] == case_id)
 
 
 def right_cause(case):
@@ -74,15 +74,15 @@ def right_cause(case):
 
 
 def mystery_body(state):
-    case_id, title, log, causes, fact, page = CASES[_ui["case"]]
+    case_id, title, log, causes, fact, page = MYSTERY_CASES[_ui["case"]]
     solved = has_keep("mysteries", case_id)
     tabs = "".join(button("mystery", "case", ("\u2713 " if has_keep("mysteries", c[0]) else "") + str(i + 1), arg=i,
-                          pressed=i == _ui["case"], title=f"Case {i + 1}: {c[1]}") for i, c in enumerate(CASES))
+                          pressed=i == _ui["case"], title=f"Case {i + 1}: {c[1]}") for i, c in enumerate(MYSTERY_CASES))
     entries = "".join(f"<li>{line}</li>" for line in log)
     out = (f'<div class="hb-row" role="group" aria-label="Case">{tabs}</div>'
            f'<p class="comparison-message"><strong>{title}</strong></p><ul class="mystery-log">{entries}</ul>')
     if solved:
-        label = next(l for c, l, _w in causes if c == right_cause(CASES[_ui["case"]]))
+        label = next(l for c, l, _w in causes if c == right_cause(MYSTERY_CASES[_ui["case"]]))
         out += note(f"\u2713 Solved: {label}.") + note(fact) + note(
             f'Source: <a href="{WIKI}{page}" target="_blank" rel="noopener">Wikipedia: {page.replace("_", " ")}</a> '
             "(CC BY-SA), read 2026-12-26.")
@@ -91,16 +91,16 @@ def mystery_body(state):
             button("mystery", "guess", label, arg=cause) for cause, label, _why in causes) + "</div>"
         if _ui["said"]:
             out += note(_ui["said"], "reef-warning")
-    return out + note(f"Cases solved: {len(keep_ids('mysteries'))} of {len(CASES)}.")
+    return out + note(f"Cases solved: {len(keep_ids('mysteries'))} of {len(MYSTERY_CASES)}.")
 
 
 def mystery_act(state, name, arg):
     if name == "case":
-        if not arg.isdigit() or int(arg) >= len(CASES):
+        if not arg.isdigit() or int(arg) >= len(MYSTERY_CASES):
             return ""
         _ui.update(case=int(arg), said="")
-        return f"Case {int(arg) + 1}: {CASES[int(arg)][1]}."
-    case = CASES[_ui["case"]]
+        return f"Case {int(arg) + 1}: {MYSTERY_CASES[int(arg)][1]}."
+    case = MYSTERY_CASES[_ui["case"]]
     cause = next((c for c in case[3] if c[0] == arg), None)
     if name != "guess" or cause is None:
         return ""

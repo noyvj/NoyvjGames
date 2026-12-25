@@ -5,7 +5,7 @@ from tide_keep import button, has_keep, keep_add, keep_ids, note, section
 
 NEEDS = ("plank", "mast", "rudder", "sail")
 # (id, name, rule in words, (attribute, test, value), {need: ((words, value) x2)}, captain's log)
-BOATS = (
+YARD_BOATS = (
     ("teal", "The Teal", "Wood parts in oak or larch only, and a canvas sail.", ("in", ("oak", "larch", "canvas")),
      {"plank": (("Oak plank", "oak"), ("Pine plank", "pine")), "mast": (("Elm mast", "elm"), ("Larch mast", "larch")),
       "rudder": (("Oak rudder", "oak"), ("Beech rudder", "beech")), "sail": (("Nylon sail", "nylon"), ("Canvas sail", "canvas"))},
@@ -52,10 +52,10 @@ def answer(boat):
 
 def yard_body(state):
     index = _ui["boat"]
-    boat_id, name, rule, _rule, parts, log = BOATS[index]
+    boat_id, name, rule, _rule, parts, log = YARD_BOATS[index]
     done = has_keep("boatyard", boat_id)
     tabs = "".join(button("boatyard", "boat", ("\u2713 " if has_keep("boatyard", b[0]) else "") + b[1].split()[-1], arg=i,
-                          pressed=i == index, title=f"Boat {i + 1}: {b[1]}") for i, b in enumerate(BOATS))
+                          pressed=i == index, title=f"Boat {i + 1}: {b[1]}") for i, b in enumerate(YARD_BOATS))
     out = f'<div class="hb-row" role="group" aria-label="Boat">{tabs}</div>' + note(f"<strong>{name}</strong>. {rule}")
     if done:
         out += note("\u2713 Restored and on the shelf.") + note(f"<em>{log}</em>")
@@ -70,15 +70,15 @@ def yard_body(state):
     if _ui["said"]:
         out += note(_ui["said"])
     shelf = "".join(f'<span class="jar">\u26f5 {b[1]}</span>' if has_keep("boatyard", b[0])
-                    else '<span class="jar jar--empty">\u25cc Empty berth</span>' for b in BOATS)
-    return out + f'<div class="jar-shelf">{shelf}</div>' + note(f"Boats on the shelf: {len(keep_ids('boatyard'))} of {len(BOATS)}.")
+                    else '<span class="jar jar--empty">\u25cc Empty berth</span>' for b in YARD_BOATS)
+    return out + f'<div class="jar-shelf">{shelf}</div>' + note(f"Boats on the shelf: {len(keep_ids('boatyard'))} of {len(YARD_BOATS)}.")
 
 
 def yard_act(state, name, arg):
-    if name == "boat" and arg.isdigit() and int(arg) < len(BOATS):
+    if name == "boat" and arg.isdigit() and int(arg) < len(YARD_BOATS):
         _ui.update(boat=int(arg), fitted={}, said="")
-        return f"{BOATS[int(arg)][1]}."
-    boat = BOATS[_ui["boat"]]
+        return f"{YARD_BOATS[int(arg)][1]}."
+    boat = YARD_BOATS[_ui["boat"]]
     if name == "fit":
         need, _, number = arg.partition(".")
         if need not in NEEDS or number not in ("0", "1"):

@@ -17,7 +17,7 @@ def test_calls_are_fixed_by_the_season_and_one_to_three(game_env):
     calls = game_env.module.calls_for
     assert calls(5) == calls(5)
     assert {len(calls(s)) for s in range(1, 40)} == {1, 2, 3}
-    assert len({b["name"] for s in range(5, 200, 5) for b in calls(s)}) == len(game_env.module.BOATS)
+    assert len({b["name"] for s in range(5, 200, 5) for b in calls(s)}) == len(game_env.module.RESCUE_BOATS)
 
 
 def test_no_calls_outside_a_storm_season_and_no_number_changes(game_env):

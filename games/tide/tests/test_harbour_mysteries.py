@@ -8,7 +8,7 @@ def click(env, action, arg=""):
 
 
 def test_six_cases_each_with_three_logs_three_causes_one_right_and_a_source(game_env):
-    cases = game_env.module.CASES
+    cases = game_env.module.MYSTERY_CASES
     assert len(cases) == 6 and len({c[0] for c in cases}) == 6
     for _id, _title, log, causes, fact, page in cases:
         assert len(log) == 3 and len(causes) == 3 and fact and page
@@ -17,7 +17,7 @@ def test_six_cases_each_with_three_logs_three_causes_one_right_and_a_source(game
 
 def test_wrong_guess_lets_you_try_again_and_right_one_is_kept(game_env):
     m = game_env.module
-    for i, case in enumerate(m.CASES):
+    for i, case in enumerate(m.MYSTERY_CASES):
         click(game_env, "mystery:case", str(i))
         wrong = next(c for c, _l, why in case[3] if why)
         assert "Try again" in click(game_env, "mystery:guess", wrong)[1]

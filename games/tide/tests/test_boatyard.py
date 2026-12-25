@@ -9,8 +9,8 @@ def click(env, action, arg=""):
 
 def test_six_boats_each_with_exactly_one_fitting_part_per_need(game_env):
     m = game_env.module
-    assert len(m.BOATS) == 6 and len({b[0] for b in m.BOATS}) == 6
-    for boat in m.BOATS:
+    assert len(m.YARD_BOATS) == 6 and len({b[0] for b in m.YARD_BOATS}) == 6
+    for boat in m.YARD_BOATS:
         assert boat[5] and set(boat[4]) == set(m.NEEDS)
         for need in m.NEEDS:
             assert sum(m.passes(boat[3], value) for _w, value in boat[4][need]) == 1
@@ -18,7 +18,7 @@ def test_six_boats_each_with_exactly_one_fitting_part_per_need(game_env):
 
 def test_wrong_parts_are_named_and_right_ones_restore_the_boat(game_env):
     m = game_env.module
-    for i, boat in enumerate(m.BOATS):
+    for i, boat in enumerate(m.YARD_BOATS):
         click(game_env, "boatyard:boat", str(i))
         right = m.answer(boat)
         assert click(game_env, "boatyard:check")[1] == ""
@@ -32,7 +32,7 @@ def test_wrong_parts_are_named_and_right_ones_restore_the_boat(game_env):
 
 def test_shelf_travels_in_a_save_and_old_saves_load(game_env):
     m = game_env.module
-    for need, i in m.answer(m.BOATS[0]).items():
+    for need, i in m.answer(m.YARD_BOATS[0]).items():
         click(game_env, "boatyard:fit", f"{need}.{i}")
     click(game_env, "boatyard:check")
     data = m.get_state()
