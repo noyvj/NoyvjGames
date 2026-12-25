@@ -1768,12 +1768,12 @@
     {
      "path": "games/grid/data/reference_plants.json",
      "bytes": 8069,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/grid/data/solar_learning_curve.json",
      "bytes": 6017,
-     "precached": false
+     "precached": true
     },
     {
      "path": "games/grid/deck.css",
