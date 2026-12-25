@@ -1,7 +1,4 @@
-/* The More to do launcher and dialog. */
-.more-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 8px; width: 100%; }
-.more-strip-extra { display: contents; }
-.more-strip button { min-height: 44px; width: auto; flex: 1 1 130px; margin: 0; }
+/* The More to do dialog (the launcher's rules are in style.css: it shows before this file is loaded). */
 .more-overlay { position: fixed; inset: 0; z-index: 100000; background: rgba(6, 9, 14, 0.78); display: flex;
   align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
 .more-dialog { width: min(640px, 100%); max-height: 100%; overflow: auto; background: #151b25; color: #eef2f8;

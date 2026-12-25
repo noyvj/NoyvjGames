@@ -5,7 +5,6 @@
 const THAW_PY_MODULES = [
   "thaw_runstate.py",
   "thaw_rules.py",
-  "thaw_fieldrules.py",
   "thaw_coldcase.py",
   "thaw_model.py",
   "thaw_bridge.py",
@@ -41,7 +40,6 @@ const THAW_PY_MODULES = [
   "thaw_loading.py",
   "thaw_handlers.py",
   "thaw_desk.py",
-  "thaw_more.py",
 ];
 
 // Z-6: the weekly challenge card (shared/weekly.js) and its schedule, loaded while Pyodide starts; a page without them just has none.
@@ -79,6 +77,46 @@ function thawWatchDifficulty() {
     window.pyodide.globals.get("render")();
   });
   if (api.get("thaw") === "hard") setHardMode(true);
+}
+
+// LZ-4: the More to do panel (drone fleet and the rest) is a set of lazy packs (modules.json): a plain button stands in
+// for it, and nothing else of it is fetched until that button is pressed. A failed pack leaves the game and the save
+// alone, shows the loader's Try again card, and the button can be pressed again.
+function thawMountMore(pyodide) {
+  const status = document.getElementById("status");
+  if (!status || !window.NoyvjPacks) return;
+  const strip = document.createElement("div");
+  strip.id = "more-stub";
+  strip.className = "more-strip";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary more-open";
+  button.textContent = "More to do";
+  button.setAttribute("aria-haspopup", "dialog");
+  strip.appendChild(button);
+  status.insertBefore(strip, status.firstChild);
+  let busy = false;
+  button.addEventListener("click", async () => {
+    if (busy) return;
+    busy = true;
+    button.setAttribute("aria-busy", "true");
+    try {
+      await Promise.all(["more-engine", "more-style", "more-panel"].map((id) => window.NoyvjPacks.load(id)));
+      // the ice cores are the one optional part: without them the archive says it could not load
+      const cores = await window.NoyvjPacks.load("more-cores").catch(() => null);
+      if (cores) window.ICE_CORES_JSON = JSON.stringify(cores);
+      pyodide.runPython("import thaw_more\nglobals().update({name: getattr(thaw_more, name) for name in thaw_more.PAGE_NAMES})");
+      await window.NoyvjPacks.load("more-tabs"); // replaces this button with the panel's own launcher
+      const launcher = document.querySelector(".more-strip .more-open");
+      if (launcher) launcher.focus(); // closing the panel returns here
+      if (window.ThawMore) window.ThawMore.open();
+    } catch (error) {
+      // the loader has already said what went wrong
+    } finally {
+      busy = false;
+      button.removeAttribute("aria-busy");
+    }
+  });
 }
 
 async function main() {
@@ -121,19 +159,11 @@ async function main() {
   ]);
   window.ACHIEVEMENTS_JSON = achievementsJson;
   window.CHANGELOG_JSON = changelogJson;
-  // R4-PT-4: the ice core list (without it the archive says it could not load).
-  window.ICE_CORES_JSON = await fetch("data/ice_cores.json").then((response) => (response.ok ? response.text() : undefined), () => undefined);
   await weeklyReady;
   pyodide.runPython("import importlib; importlib.invalidate_caches()"); // files written just now must all be importable
   await pyodide.runPythonAsync(code);
   thawWatchDifficulty();
-  // R4-PT: the More to do panel (drone fleet and the rest), added after the game so the page is ready.
-  ["more-panel.js", "more.js"].forEach((src) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = false; // the shell before the tabs
-    document.body.appendChild(script);
-  });
+  thawMountMore(pyodide); // R4-PT, added after the game so the page is ready
 
   if (window.GameTutorial) {
     GameTutorial.init(window.THAW_PC_TUTORIAL_STEPS || THAW_TUTORIAL_STEPS, { gameId: "thaw" });
