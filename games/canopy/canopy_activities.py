@@ -266,7 +266,10 @@ def nursery_json():
 
 def _nursery_listener(kind, index):
     if kind in ("replant", "tend") and type(index) is int and 0 <= index < len(runstate.plots):
-        nursery_gain(runstate.plots[index].species or "standard")
+        species = runstate.plots[index].species or "standard"
+        nursery_gain(species)
+        if kind == "replant":
+            grove_add("planted_kinds", species)  # R4-PC-28: the recipe book remembers
 
 
 event_listeners.append(_nursery_listener)
