@@ -254,7 +254,8 @@
     }
     const openKey = "noyvj-weekly-open:" + week.week;
     let open;
-    try { const saved = localStorage.getItem(openKey); open = saved === null ? window.innerWidth >= 700 : saved === "1"; } catch (e) { open = true; }
+    const desktop = window.NOYVJ_LAYOUT === "pc";   // the Desktop layout keeps its main buttons under this corner, so the card starts folded there
+    try { const saved = localStorage.getItem(openKey); open = saved === null ? window.innerWidth >= 700 && !desktop : saved === "1"; } catch (e) { open = !desktop; }
 
     const root = el("aside", "noyvj-weekly");
     root.id = "noyvj-weekly-banner";

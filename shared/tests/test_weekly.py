@@ -19,6 +19,15 @@ import weekly as weekly_lib  # noqa: E402
 
 SCHEDULE = json.loads((ROOT / "shared" / "weekly-schedule.json").read_text(encoding="utf-8"))
 PILOT_GAMES = {"grid", "drift", "thaw", "aftermath", "sol"}
+ADOPTING_GAMES = PILOT_GAMES | {"loop", "herd", "tide", "canopy", "continuum", "trade-empire"}   # FY-D6
+
+
+def adapter_path(game):
+    return ROOT / "games" / game / f"{'trade' if game == 'trade-empire' else game}_weekly.py"
+
+
+def prefix(game):
+    return game.replace("-", "_")        # a modifier id has no hyphen (weekly.js)
 
 
 # ---- the schedule file ------------------------------------------------------------------------
@@ -32,24 +41,24 @@ def test_every_entry_names_a_real_game_and_a_modifier_its_adapter_implements():
     for entry in SCHEDULE["rotation"]:
         game = entry["game"]
         assert (ROOT / "games" / game).is_dir(), game
-        adapter = ROOT / "games" / game / f"{game}_weekly.py"
+        adapter = adapter_path(game)
         assert adapter.is_file(), f"{game} has no weekly adapter"
         assert f'"{entry["modifier"]}"' in adapter.read_text(encoding="utf-8"), f"{adapter.name} does not implement {entry['modifier']}"
 
 
 def test_every_modifier_an_adapter_implements_is_in_the_schedule():
     wanted = {entry["modifier"] for entry in SCHEDULE["rotation"]}
-    for game in PILOT_GAMES:
-        source = (ROOT / "games" / game / f"{game}_weekly.py").read_text(encoding="utf-8")
-        found = set(re.findall(rf'"({game}_[a-z0-9_]+)"', source)) - {f"{game}_weekly"}
+    for game in ADOPTING_GAMES:
+        source = adapter_path(game).read_text(encoding="utf-8")
+        found = set(re.findall(rf'"({prefix(game)}_[a-z0-9_]+)"', source)) - {f"{prefix(game)}_weekly"}
         assert found and found <= wanted, (game, found - wanted)
 
 
-def test_modifiers_are_unique_and_only_the_pilot_games_appear():
+def test_modifiers_are_unique_and_only_the_adopting_games_appear():
     modifiers = [entry["modifier"] for entry in SCHEDULE["rotation"]]
     assert len(modifiers) == len(set(modifiers))
-    assert {entry["game"] for entry in SCHEDULE["rotation"]} == PILOT_GAMES
-    assert all(entry["modifier"].startswith(entry["game"] + "_") for entry in SCHEDULE["rotation"])
+    assert {entry["game"] for entry in SCHEDULE["rotation"]} == ADOPTING_GAMES
+    assert all(entry["modifier"].startswith(prefix(entry["game"]) + "_") for entry in SCHEDULE["rotation"])
 
 
 def test_no_game_comes_up_two_weeks_in_a_row_including_the_wrap():
@@ -61,7 +70,7 @@ def test_every_challenge_fits_the_one_to_two_hour_rule_and_the_loaders_text_limi
     for entry in SCHEDULE["rotation"]:
         assert 10 <= entry["minutes"] <= 120, entry["modifier"]
         assert 0 < len(entry["title"]) <= 90 and 0 < len(entry["rules"]) <= 240 and 0 < len(entry["done_when"]) <= 240, entry["modifier"]
-        assert entry["title"].split(":")[0].lower() == entry["game"], entry["title"]       # "Grid: ...", "SOL: ..."
+        assert entry["title"].split(":")[0].lower().replace(" ", "-") == entry["game"], entry["title"]       # "Grid: ...", "SOL: ..."
 
 
 def test_no_entry_uses_words_that_punish_or_press():

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Z-6: the weekly hub-wide challenge rotation. The pick for a week is a pure function of the UTC date: the week number counted from `anchor` (a Monday) picks rotation[week mod length], so the schedule never runs out and everybody sees the same one. Every entry names a real game and a modifier id that game's weekly adapter (games/<game>/<game>_weekly.py) implements, uses only things the game already does, and should take 1 to 2 hours at most. Add entries at the end only (the order decides which week gets which).",
+  "note": "Z-6: the weekly hub-wide challenge rotation. The pick for a week is a pure function of the UTC date: the week number counted from `anchor` (a Monday) picks rotation[week mod length], so the schedule never runs out and everybody sees the same one. Every entry names a real game and a modifier id that game's weekly adapter (games/<game>/<game>_weekly.py; trade_weekly.py for trade-empire) implements, uses only things the game already does, and should take 1 to 2 hours at most. Add entries at the end only (the order decides which week gets which).",
   "anchor": "2026-12-21",
   "rotation": [
     {
@@ -74,6 +74,42 @@
       "title": "Drift: Demanding tier, Thriving by round 12",
       "rules": "Begin the Demanding tier (Crisis Start: 150 funds and a backlog already arrived) and bring your region to Thriving by round 12. It has to be chosen before round 1.",
       "done_when": "Your region reaches Thriving in round 12 or earlier on the Demanding tier."
+    },
+    {
+      "game": "loop", "modifier": "loop_factory_floor", "minutes": 20,
+      "title": "Loop: solve the Factory floor puzzle",
+      "rules": "Play the Factory floor level (Bottleneck mode), open from the start: close its loop inside 20 cycles. Taking it on opens the level for you if your chain has not started; your own chain is kept.",
+      "done_when": "The level says it is solved."
+    },
+    {
+      "game": "herd", "modifier": "herd_cap_profit", "minutes": 30,
+      "title": "Herd: bronze on profit under the methane cap",
+      "rules": "Play 20 rounds in which no round adds more than 15 methane, and finish with 350 funds or more. It is read from your own farm, on standard rules and the standard loadout.",
+      "done_when": "The challenge ladder's rule for a bronze medal or better is met."
+    },
+    {
+      "game": "tide", "modifier": "tide_first_tide_par", "minutes": 20,
+      "title": "Tide: First Tide trial at par",
+      "rules": "Play the First Tide Harbor Trial (12 seasons) and reach its par of 119 points. Taking it on starts the trial for you if your run has not started.",
+      "done_when": "The trial finishes with 119 points or more."
+    },
+    {
+      "game": "canopy", "modifier": "canopy_patchwork", "minutes": 15,
+      "title": "Canopy: a patchwork forest",
+      "rules": "Clear and replant trees in your own forest until 8 regrown plots have wildlife again and no plot is bare or replanting, all at once. Take as long as you like.",
+      "done_when": "Both of those hold at the same moment (the card shows each one)."
+    },
+    {
+      "game": "continuum", "modifier": "continuum_tribal_sprint", "minutes": 30,
+      "title": "Continuum: a medal in the Tribal sprint",
+      "rules": "Play the Tribal era sprint (20 seasons from the same small town) and finish with any medal. Taking it on starts the sprint for you if your city has not started; your city is kept.",
+      "done_when": "The Tribal sprint ends with a bronze medal or better (a medal needs a town that has not shrunk)."
+    },
+    {
+      "game": "trade-empire", "modifier": "trade_empire_ore_to_alloy", "minutes": 15,
+      "title": "Trade Empire: silver on Ore to Alloy",
+      "rules": "In the Chain Builder, lock in the Ore to Alloy puzzle at silver or gold. Taking it on opens the puzzle for you if you have sold nothing yet; your corporation is kept.",
+      "done_when": "You lock in a silver or gold chain on that puzzle."
     }
   ]
 }
