@@ -146,6 +146,7 @@ Grid has no `handle()` and no view dict: it is DOM-driven. `runstate.state` is t
 
 ## The 2026-12-23 feature batch
 How its pieces plug in (modules, hooks, save keys) is in `NOTES.md`, section "The 2026-12-23 feature batch".
+- **The R4 idea panels (2026-12-25, GR and PG).** Every new panel registers with `grid_deck.panel(id, mount, title, body, ...)` (mounts `deck-city`, `deck-plants`, `deck-goals`, `deck-play`; notices via `@notice`); saved fields use `feature_field`, cross-run collections go in the record book (`grid_book.py`, never rolled back by a load), after-action work uses `on_after_action`. Rules that change the engine are opt-in or their own scenario (`grid_moon.py`, `grid_island.py`). Module list: NOTES "R4 idea panels".
 
 ## Long history
 The long history, per-item build notes and audit logs are in `NOTES.md` (same folder). Read only the section you are told to: `grep -n "^## " NOTES.md` lists them.
