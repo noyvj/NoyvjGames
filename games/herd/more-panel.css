@@ -2,7 +2,7 @@
 .more-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 8px; width: 100%; }
 .more-strip-extra { display: contents; }
 .more-strip button { min-height: 44px; width: auto; flex: 1 1 130px; margin: 0; }
-.more-overlay { position: fixed; inset: 0; z-index: 1200; background: rgba(6, 9, 14, 0.78); display: flex;
+.more-overlay { position: fixed; inset: 0; z-index: 100000; background: rgba(6, 9, 14, 0.78); display: flex;
   align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
 .more-dialog { width: min(640px, 100%); max-height: 100%; overflow: auto; background: #151b25; color: #eef2f8;
   border: 1px solid #5a6a84; border-radius: 12px; padding: 12px; box-sizing: border-box; text-align: left;
@@ -42,3 +42,4 @@ html[data-lite="true"] .more-cow > g { animation: none; } /* a11y.css already st
   @keyframes more-hover { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -8px); } }
 }
 html[data-lite="true"] [class*="more-robot"] { animation: none; }
+.more-head button { flex: 0 0 auto; white-space: nowrap; }
